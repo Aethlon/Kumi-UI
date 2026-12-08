@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "timeline",
+  "type": "registry:ui",
+  "title": "Timeline",
+  "description": "Event rail with markers, time, title and description.",
+  "category": "Data display",
+  "version": "0.1.0",
+  "status": "stable",
+  "files": [
+    {
+      "path": "packages/ui/src/data-display/timeline/timeline.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  }
+}

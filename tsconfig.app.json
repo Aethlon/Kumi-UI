@@ -3,7 +3,13 @@
     "tsBuildInfoFile": "./node_modules/.tmp/tsconfig.app.tsbuildinfo",
     "baseUrl": ".",
     "paths": {
-      "@/*": ["./src/*"]
+      "@/*": ["./src/*"],
+      "@kumi/ui": ["./packages/ui/src/index.ts"],
+      "@kumi/ui/*": ["./packages/ui/src/*"],
+      "@kumi/utils": ["./packages/utils/src/index.ts"],
+      "@kumi/hooks": ["./packages/hooks/src/index.ts"],
+      "@kumi/icons": ["./packages/icons/src/index.ts"],
+      "@kumi/tokens/*": ["./packages/tokens/src/*"]
     },
     "target": "es2023",
     "lib": ["ES2023", "DOM"],
@@ -27,5 +33,5 @@
     "erasableSyntaxOnly": true,
     "noFallthroughCasesInSwitch": true
   },
-  "include": ["src"]
+  "include": ["apps/docs/src"]
 }

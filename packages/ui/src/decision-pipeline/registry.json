@@ -1,0 +1,27 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "decision-pipeline",
+  "type": "registry:ui",
+  "title": "Decision pipeline",
+  "description": "One request through a chain of typed model calls, each showing the value it extracted and its cost.",
+  "category": "Agents",
+  "version": "0.1.0",
+  "status": "stable",
+  "files": [
+    {
+      "path": "packages/ui/src/agents/decision-pipeline/decision-pipeline.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "dependencies": [
+    "@phosphor-icons/react",
+    "motion"
+  ]
+}

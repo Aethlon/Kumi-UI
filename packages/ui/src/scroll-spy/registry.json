@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "scroll-spy",
+  "type": "registry:ui",
+  "title": "Scroll spy",
+  "description": "Section rail that tracks the section in view, with smooth jumps.",
+  "category": "Navigation",
+  "version": "0.1.0",
+  "status": "stable",
+  "files": [
+    {
+      "path": "packages/ui/src/navigation/scroll-spy/scroll-spy.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  }
+}

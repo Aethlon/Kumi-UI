@@ -1,0 +1,27 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "human-input-request",
+  "type": "registry:ui",
+  "title": "Human input request",
+  "description": "Agent asks, operator answers inline — with undo.",
+  "category": "Agents",
+  "version": "0.1.0",
+  "status": "stable",
+  "files": [
+    {
+      "path": "packages/ui/src/agents/human-input-request/human-input-request.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "registryDependencies": [
+    "button",
+    "input"
+  ]
+}

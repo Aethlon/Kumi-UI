@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "resizable-panels",
+  "type": "registry:ui",
+  "title": "Resizable panels",
+  "description": "Drag or arrow-key adjustable two-pane workspace.",
+  "category": "Navigation",
+  "version": "0.1.0",
+  "status": "stable",
+  "files": [
+    {
+      "path": "packages/ui/src/navigation/resizable-panels/resizable-panels.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  }
+}

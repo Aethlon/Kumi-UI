@@ -1,0 +1,31 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "generative-form",
+  "type": "registry:ui",
+  "title": "Generative form",
+  "description": "Agent-generated form rendered from a field schema.",
+  "category": "Generative",
+  "version": "0.1.0",
+  "status": "stable",
+  "files": [
+    {
+      "path": "packages/ui/src/generative/generative-form/generative-form.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "registryDependencies": [
+    "button",
+    "field",
+    "input",
+    "native-select",
+    "switch",
+    "textarea"
+  ]
+}

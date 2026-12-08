@@ -1,11 +1,11 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "count-up",
-  "title": "Count Up",
-  "description": "Kumi Count Up component, built on Base UI.",
+  "title": "Count up",
+  "description": "Animates a number from zero to its value on mount.",
   "files": [
     {
-      "path": "src/components/ui/count-up.tsx",
+      "path": ".kumi-registry/count-up.tsx",
       "content": "import { useEffect, useRef, useState } from \"react\"\n\n/* CountUp — eased tween (no springs); strings render as-is (durations, padded ids). */\n\ninterface CountUpProps {\n  value: number | string\n  duration?: number\n  decimals?: number\n}\n\nfunction CountUp({ value, duration = 1.4, decimals = 0 }: CountUpProps) {\n  const [display, setDisplay] = useState(0)\n  const frameRef = useRef(0)\n\n  useEffect(() => {\n    if (typeof value === \"string\") return\n    if (window.matchMedia(\"(prefers-reduced-motion: reduce)\").matches) {\n      setDisplay(value)\n      return\n    }\n    let start: number | null = null\n    const tick = (now: number) => {\n      if (start === null) start = now\n      const progress = Math.min((now - start) / (duration * 1000), 1)\n      const eased = 1 - Math.pow(1 - progress, 3)\n      setDisplay(value * eased)\n      if (progress < 1) frameRef.current = requestAnimationFrame(tick)\n    }\n    frameRef.current = requestAnimationFrame(tick)\n    return () => cancelAnimationFrame(frameRef.current)\n  }, [value, duration])\n\n  if (typeof value === \"string\") return <>{value}</>\n  return <>{display.toFixed(decimals)}</>\n}\n\nexport { CountUp }\n",
       "type": "registry:ui"
     }

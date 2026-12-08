@@ -1,0 +1,26 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "diagnostics-panel",
+  "type": "registry:ui",
+  "title": "Diagnostics panel",
+  "description": "Errors, warnings and infos with file locations.",
+  "category": "Developer",
+  "version": "0.1.0",
+  "status": "stable",
+  "files": [
+    {
+      "path": "packages/ui/src/developer/diagnostics-panel/diagnostics-panel.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "registryDependencies": [
+    "badge"
+  ]
+}

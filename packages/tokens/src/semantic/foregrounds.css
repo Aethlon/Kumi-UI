@@ -1,0 +1,15 @@
+/* semantic/foregrounds.css — dark (:root) semantics, layer 2. See README.md layering rules. */
+:root {
+  --foreground: var(--s02-ghost);
+  --card-foreground: var(--s02-ghost);
+  --popover-foreground: var(--s02-ghost);
+  --primary-foreground: var(--s02-abyss);
+  --secondary-foreground: var(--s02-ghost);
+  --muted-foreground: var(--s02-smoke);
+  --accent-foreground: var(--s02-ghost);
+  --destructive-foreground: var(--s02-abyss);
+  --sidebar-foreground: var(--s02-ghost);
+  --sidebar-primary-foreground: var(--s02-abyss);
+  --sidebar-accent-foreground: var(--s02-ghost);
+  --brand-foreground: var(--s02-teal-ink);
+}

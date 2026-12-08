@@ -1,0 +1,5 @@
+import { RangeSlider } from "@kumi/ui/range-slider"
+
+export default function RangeSliderDemo() {
+  return <RangeSlider label="Throttle window" defaultValue={[20, 80]} />
+}

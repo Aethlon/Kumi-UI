@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "agent-steering",
+  "type": "registry:ui",
+  "title": "Agent steering",
+  "description": "Queue a note for a running agent or interrupt it now; applied notes join the plan.",
+  "category": "Agents",
+  "version": "0.1.0",
+  "status": "stable",
+  "files": [
+    {
+      "path": "packages/ui/src/agents/agent-steering/agent-steering.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "button",
+    "input"
+  ]
+}

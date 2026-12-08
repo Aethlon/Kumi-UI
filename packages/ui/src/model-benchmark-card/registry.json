@@ -1,0 +1,26 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "model-benchmark-card",
+  "type": "registry:ui",
+  "title": "Model benchmark card",
+  "description": "Ranked model scores with speed and cost.",
+  "category": "Intelligence",
+  "version": "0.1.0",
+  "status": "stable",
+  "files": [
+    {
+      "path": "packages/ui/src/intelligence/model-benchmark-card/model-benchmark-card.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "registryDependencies": [
+    "badge"
+  ]
+}

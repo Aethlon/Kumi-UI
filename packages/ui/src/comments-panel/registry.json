@@ -1,0 +1,33 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "comments-panel",
+  "type": "registry:ui",
+  "title": "Comments panel",
+  "description": "Comment feed with All, Questions and Edits tabs, kind badges, resolve and a composer.",
+  "category": "Conversation",
+  "version": "0.1.0",
+  "status": "stable",
+  "files": [
+    {
+      "path": "packages/ui/src/conversation/comments-panel/comments-panel.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "dependencies": [
+    "@phosphor-icons/react"
+  ],
+  "registryDependencies": [
+    "avatar",
+    "badge",
+    "button",
+    "input",
+    "send-button"
+  ]
+}

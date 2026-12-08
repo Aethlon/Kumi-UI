@@ -1,8 +1,8 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "regex-tester",
-  "title": "Regex Tester",
-  "description": "Kumi Regex Tester component, built on Base UI.",
+  "title": "Regex tester",
+  "description": "Pattern tester with live match highlighting and counts.",
   "registryDependencies": [
     "field",
     "input",
@@ -11,7 +11,7 @@
   ],
   "files": [
     {
-      "path": "src/components/ui/regex-tester.tsx",
+      "path": ".kumi-registry/regex-tester.tsx",
       "content": "import * as React from \"react\"\n\nimport { Field } from \"@/components/ui/field\"\nimport { Input } from \"@/components/ui/input\"\nimport { Textarea } from \"@/components/ui/textarea\"\nimport { cn } from \"@/lib/utils\"\n\nfunction RegexTester({\n  defaultPattern = \"\\\\b\\\\w+@\\\\w+\\\\.com\\\\b\",\n  defaultText = \"Ping jane@example.com and ops@grid.io before 08:41.\",\n  className,\n}: {\n  defaultPattern?: string\n  defaultText?: string\n  className?: string\n}) {\n  const [pattern, setPattern] = React.useState(defaultPattern)\n  const [text, setText] = React.useState(defaultText)\n\n  const result = React.useMemo(() => {\n    try {\n      const regex = new RegExp(pattern, \"g\")\n      const matches = Array.from(text.matchAll(regex))\n      return { matches, error: null as string | null }\n    } catch (error) {\n      return { matches: [], error: error instanceof Error ? error.message : \"Invalid pattern\" }\n    }\n  }, [pattern, text])\n\n  const parts: React.ReactNode[] = []\n  let cursor = 0\n  result.matches.forEach((match, index) => {\n    if (match.index > cursor) parts.push(text.slice(cursor, match.index))\n    parts.push(\n      <mark key={index} className=\"rounded bg-brand/20 px-0.5 text-foreground\">\n        {match[0]}\n      </mark>,\n    )\n    cursor = match.index + match[0].length\n  })\n  if (cursor < text.length) parts.push(text.slice(cursor))\n\n  return (\n    <div data-slot=\"regex-tester\" className={cn(\"grid w-full max-w-xl gap-3\", className)}>\n      <Field label=\"Pattern\" error={result.error ?? undefined}>\n        <Input\n          value={pattern}\n          onChange={(event) => setPattern(event.target.value)}\n          className=\"font-dotmatrix text-xs\"\n          aria-invalid={result.error ? true : undefined}\n          placeholder=\"Regular expression…\"\n        />\n      </Field>\n      <Field label=\"Test text\">\n        <Textarea value={text} onChange={(event) => setText(event.target.value)} rows={3} />\n      </Field>\n      <div className=\"rounded-2xl bg-card p-4 shadow-[var(--shadow-card)]\">\n        <p className=\"pb-2 font-dotmatrix text-xs text-muted-foreground\">\n          {result.matches.length} {result.matches.length === 1 ? \"MATCH\" : \"MATCHES\"}\n          {result.matches.length > 0\n            ? ` · ${Array.from(new Set(result.matches.map((m) => m[0]))).length} UNIQUE`\n            : \"\"}\n        </p>\n        <p className=\"text-sm leading-relaxed font-normal break-words text-muted-foreground\">{parts}</p>\n      </div>\n    </div>\n  )\n}\n\nexport { RegexTester }\n",
       "type": "registry:ui"
     }

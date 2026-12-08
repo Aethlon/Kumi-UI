@@ -1,8 +1,8 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "copy-button",
-  "title": "Copy Button",
-  "description": "Kumi Copy Button component, built on Base UI.",
+  "title": "Copy button",
+  "description": "Clipboard button that morphs copy to check, then resets.",
   "dependencies": [
     "@phosphor-icons/react",
     "motion"
@@ -14,7 +14,7 @@
   ],
   "files": [
     {
-      "path": "src/components/ui/copy-button.tsx",
+      "path": ".kumi-registry/copy-button.tsx",
       "content": "import * as React from \"react\"\nimport { AnimatePresence, motion } from \"motion/react\"\nimport { Copy } from \"@phosphor-icons/react\"\n\nimport { Button } from \"@/components/ui/button\"\nimport { CheckIcon } from \"@/lib/icons\"\nimport { cn } from \"@/lib/utils\"\n\n/*\n * CopyButton — clipboard write with a copy → check morph.\n * Icon crossfades/scales via AnimatePresence, label flips to the\n * copied label, then resets after 1600ms (same cadence as\n * MessageActions). Icons follow the current tree: Phosphor Copy\n * (weight=\"light\") + the lib CheckIcon wrapper.\n */\nfunction CopyButton({\n  text,\n  label = \"Copy\",\n  copiedLabel = \"Copied\",\n  variant = \"outline\",\n  size = \"default\",\n  onCopy,\n  className,\n  ...props\n}: Omit<React.ComponentProps<typeof Button>, \"onClick\"> & {\n  text: string\n  label?: string\n  copiedLabel?: string\n  onCopy?: () => void\n}) {\n  const [copied, setCopied] = React.useState(false)\n\n  React.useEffect(() => {\n    if (!copied) return\n    const timer = window.setTimeout(() => setCopied(false), 1600)\n    return () => window.clearTimeout(timer)\n  }, [copied])\n\n  async function handleCopy() {\n    try {\n      await navigator.clipboard.writeText(text)\n    } catch {\n      /* clipboard unavailable */\n    }\n    onCopy?.()\n    setCopied(true)\n  }\n\n  const showLabel = label !== \"\"\n\n  return (\n    <Button\n      variant={variant}\n      size={size}\n      onClick={handleCopy}\n      aria-label={copied ? copiedLabel : label || \"Copy\"}\n      className={cn(showLabel && \"min-w-28\", className)}\n      {...props}\n    >\n      <span\n        className=\"relative inline-flex size-4 shrink-0 items-center justify-center\"\n        aria-hidden\n      >\n        <AnimatePresence mode=\"wait\" initial={false}>\n          <motion.span\n            key={copied ? \"check\" : \"copy\"}\n            className=\"absolute inset-0 flex items-center justify-center\"\n            initial={{ opacity: 0, scale: 0.6 }}\n            animate={{ opacity: 1, scale: 1 }}\n            exit={{ opacity: 0, scale: 0.6 }}\n            transition={{ duration: 0.15, ease: [0.25, 1, 0.5, 1] }}\n          >\n            {copied ? (\n              <CheckIcon className=\"text-brand\" />\n            ) : (\n              <Copy size={16} weight=\"light\" />\n            )}\n          </motion.span>\n        </AnimatePresence>\n      </span>\n      {showLabel ? (\n        <span aria-live=\"polite\">{copied ? copiedLabel : label}</span>\n      ) : null}\n    </Button>\n  )\n}\n\nexport { CopyButton }\n",
       "type": "registry:ui"
     }

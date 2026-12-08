@@ -1,8 +1,8 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "diagnostics-panel",
-  "title": "Diagnostics Panel",
-  "description": "Kumi Diagnostics Panel component, built on Base UI.",
+  "title": "Diagnostics panel",
+  "description": "Errors, warnings and infos with file locations.",
   "registryDependencies": [
     "badge",
     "icons",
@@ -10,7 +10,7 @@
   ],
   "files": [
     {
-      "path": "src/components/ui/diagnostics-panel.tsx",
+      "path": ".kumi-registry/diagnostics-panel.tsx",
       "content": "import { Badge } from \"@/components/ui/badge\"\nimport { InfoIcon, OctagonXIcon, TriangleAlertIcon } from \"@/lib/icons\"\nimport { cn } from \"@/lib/utils\"\n\ntype DiagnosticSeverity = \"error\" | \"warning\" | \"info\"\n\ninterface Diagnostic {\n  message: string\n  severity: DiagnosticSeverity\n  file?: string\n  line?: number\n}\n\nfunction SeverityGlyph({ severity }: { severity: DiagnosticSeverity }) {\n  if (severity === \"error\") return <OctagonXIcon className=\"size-4 shrink-0 text-rx-rose\" />\n  if (severity === \"warning\") return <TriangleAlertIcon className=\"size-4 shrink-0 text-rx-amber\" />\n  return <InfoIcon className=\"size-4 shrink-0 text-rx-sky\" />\n}\n\nfunction DiagnosticsPanel({\n  diagnostics,\n  title = \"Diagnostics\",\n  className,\n}: {\n  diagnostics: Diagnostic[]\n  title?: string\n  className?: string\n}) {\n  const errors = diagnostics.filter((d) => d.severity === \"error\").length\n  const warnings = diagnostics.filter((d) => d.severity === \"warning\").length\n\n  return (\n    <div\n      data-slot=\"diagnostics-panel\"\n      className={cn(\"flex w-full max-w-md flex-col gap-3 rounded-2xl bg-card p-4 shadow-[var(--shadow-card)]\", className)}\n    >\n      <div className=\"flex items-center gap-2\">\n        <p className=\"text-sm font-normal text-foreground\">{title}</p>\n        <span className=\"ml-auto flex gap-1.5\">\n          {errors > 0 ? (\n            <Badge className=\"bg-rx-rose/10 font-dotmatrix text-[0.6rem] text-rx-rose\">{errors} ERRORS</Badge>\n          ) : null}\n          {warnings > 0 ? (\n            <Badge className=\"bg-rx-amber/10 font-dotmatrix text-[0.6rem] text-rx-amber\">{warnings} WARNINGS</Badge>\n          ) : null}\n          {errors === 0 && warnings === 0 ? (\n            <Badge className=\"bg-brand/10 font-dotmatrix text-[0.6rem] text-brand\">CLEAN</Badge>\n          ) : null}\n        </span>\n      </div>\n      <ul className=\"grid gap-2\">\n        {diagnostics.map((diagnostic, index) => (\n          <li key={index} className=\"flex items-center gap-2.5 text-sm\">\n            <SeverityGlyph severity={diagnostic.severity} />\n            <span className=\"min-w-0 flex-1 truncate font-normal text-foreground\">\n              {diagnostic.message}\n            </span>\n            {diagnostic.file ? (\n              <span className=\"shrink-0 font-dotmatrix text-xs text-muted-foreground\">\n                {diagnostic.file}{diagnostic.line ? `:${diagnostic.line}` : \"\"}\n              </span>\n            ) : null}\n          </li>\n        ))}\n        {diagnostics.length === 0 ? (\n          <li className=\"py-2 text-sm font-normal text-muted-foreground\">No diagnostics.</li>\n        ) : null}\n      </ul>\n    </div>\n  )\n}\n\nexport { DiagnosticsPanel }\nexport type { Diagnostic, DiagnosticSeverity }\n",
       "type": "registry:ui"
     }

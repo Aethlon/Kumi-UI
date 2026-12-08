@@ -1,15 +1,15 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "agent-roster",
-  "title": "Agent Roster",
-  "description": "Kumi Agent Roster component, built on Base UI.",
+  "title": "Agent roster",
+  "description": "Fleet list with per-agent status and current task.",
   "registryDependencies": [
     "status-indicator",
     "utils"
   ],
   "files": [
     {
-      "path": "src/components/ui/agent-roster.tsx",
+      "path": ".kumi-registry/agent-roster.tsx",
       "content": "import { StatusIndicator, type Status } from \"@/components/ui/status-indicator\"\nimport { cn } from \"@/lib/utils\"\n\ninterface RosterAgent {\n  name: string\n  role: string\n  status: Status\n  task?: string\n}\n\nfunction AgentRoster({\n  agents,\n  className,\n}: {\n  agents: RosterAgent[]\n  className?: string\n}) {\n  return (\n    <ul\n      data-slot=\"agent-roster\"\n      aria-label=\"Agents\"\n      className={cn(\"flex w-full max-w-md flex-col gap-1\", className)}\n    >\n      {agents.map((agent) => (\n        <li\n          key={agent.name}\n          className=\"flex items-center gap-3 rounded-xl px-3 py-2.5 transition-colors duration-200 ease-[var(--ease-snappy)] hover:bg-muted/60\"\n        >\n          <span\n            aria-hidden\n            className=\"flex size-9 shrink-0 items-center justify-center rounded-lg bg-muted font-dotmatrix text-xs text-foreground\"\n          >\n            {agent.name.split(/\\s+/).slice(0, 2).map((p) => p.charAt(0).toUpperCase()).join(\"\")}\n          </span>\n          <span className=\"min-w-0 flex-1\">\n            <span className=\"block truncate text-sm font-normal text-foreground\">{agent.name}</span>\n            <span className=\"block truncate text-xs font-normal text-muted-foreground\">\n              {agent.role}{agent.task ? ` · ${agent.task}` : \"\"}\n            </span>\n          </span>\n          <StatusIndicator status={agent.status} showLabel={false} />\n        </li>\n      ))}\n    </ul>\n  )\n}\n\nexport { AgentRoster }\nexport type { RosterAgent }\n",
       "type": "registry:ui"
     }

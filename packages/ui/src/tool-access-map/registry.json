@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "tool-access-map",
+  "type": "registry:ui",
+  "title": "Tool access map",
+  "description": "Agent in the centre with its tools ringed around it by used, idle, failed and active links.",
+  "category": "Intelligence",
+  "version": "0.1.0",
+  "status": "stable",
+  "files": [
+    {
+      "path": "packages/ui/src/intelligence/tool-access-map/tool-access-map.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  }
+}

@@ -1,8 +1,8 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "human-input-request",
-  "title": "Human Input Request",
-  "description": "Kumi Human Input Request component, built on Base UI.",
+  "title": "Human input request",
+  "description": "Agent asks, operator answers inline — with undo.",
   "registryDependencies": [
     "button",
     "icons",
@@ -11,7 +11,7 @@
   ],
   "files": [
     {
-      "path": "src/components/ui/human-input-request.tsx",
+      "path": ".kumi-registry/human-input-request.tsx",
       "content": "import * as React from \"react\"\n\nimport { Button } from \"@/components/ui/button\"\nimport { Input } from \"@/components/ui/input\"\nimport { CheckIcon } from \"@/lib/icons\"\nimport { cn } from \"@/lib/utils\"\n\nfunction HumanInputRequest({\n  prompt,\n  placeholder = \"Type your answer…\",\n  onSubmit,\n  onSkip,\n  className,\n}: {\n  prompt: string\n  placeholder?: string\n  onSubmit?: (value: string) => void\n  onSkip?: () => void\n  className?: string\n}) {\n  const [value, setValue] = React.useState(\"\")\n  const [sent, setSent] = React.useState<string | null>(null)\n\n  function submit() {\n    const text = value.trim()\n    if (!text) return\n    setSent(text)\n    onSubmit?.(text)\n  }\n\n  if (sent !== null) {\n    return (\n      <div\n        data-slot=\"human-input-request\"\n        data-state=\"sent\"\n        className={cn(\"flex w-full max-w-md items-center gap-2.5 rounded-xl bg-muted/40 px-3 py-2.5\", className)}\n      >\n        <CheckIcon className=\"size-4 shrink-0 text-brand\" />\n        <p className=\"min-w-0 flex-1 truncate text-sm font-normal text-muted-foreground\">\n          Sent · <span className=\"text-foreground\">{sent}</span>\n        </p>\n        <Button variant=\"ghost\" size=\"sm\" onClick={() => setSent(null)}>\n          Undo\n        </Button>\n      </div>\n    )\n  }\n\n  return (\n    <div\n      data-slot=\"human-input-request\"\n      className={cn(\"flex w-full max-w-md flex-col gap-3 rounded-2xl bg-card p-4 shadow-[var(--shadow-card)]\", className)}\n    >\n      <p className=\"text-sm font-normal text-foreground\">{prompt}</p>\n      <div className=\"flex gap-2\">\n        <Input\n          value={value}\n          onChange={(event) => setValue(event.target.value)}\n          onKeyDown={(event) => {\n            if (event.key === \"Enter\") submit()\n          }}\n          placeholder={placeholder}\n          aria-label=\"Your answer\"\n          className=\"min-w-0 flex-1\"\n        />\n        {onSkip ? (\n          <Button variant=\"ghost\" onClick={onSkip}>\n            Skip\n          </Button>\n        ) : null}\n        <Button onClick={submit} disabled={value.trim().length === 0}>\n          Send\n        </Button>\n      </div>\n    </div>\n  )\n}\n\nexport { HumanInputRequest }\n",
       "type": "registry:ui"
     }

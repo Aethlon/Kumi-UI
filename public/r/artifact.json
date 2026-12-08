@@ -2,14 +2,14 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "artifact",
   "title": "Artifact",
-  "description": "Kumi Artifact component, built on Base UI.",
+  "description": "Container for generated content with version and actions.",
   "registryDependencies": [
     "badge",
     "utils"
   ],
   "files": [
     {
-      "path": "src/components/ui/artifact.tsx",
+      "path": ".kumi-registry/artifact.tsx",
       "content": "import * as React from \"react\"\n\nimport { Badge } from \"@/components/ui/badge\"\nimport { cn } from \"@/lib/utils\"\n\nfunction Artifact({\n  title,\n  version,\n  actions,\n  footer,\n  className,\n  children,\n}: {\n  title: string\n  version?: string\n  actions?: React.ReactNode\n  footer?: React.ReactNode\n  className?: string\n  children: React.ReactNode\n}) {\n  return (\n    <section\n      data-slot=\"artifact\"\n      aria-label={title}\n      className={cn(\n        \"flex w-full max-w-xl flex-col overflow-hidden rounded-2xl bg-card shadow-[var(--shadow-card)]\",\n        className,\n      )}\n    >\n      <header className=\"flex items-center gap-3 px-4 pt-3.5 pb-1\">\n        <h3 className=\"min-w-0 flex-1 truncate text-sm font-normal text-foreground\">\n          {title}\n        </h3>\n        {version ? (\n          <Badge variant=\"secondary\" className=\"font-dotmatrix text-[0.6rem]\">\n            {version}\n          </Badge>\n        ) : null}\n        {actions}\n      </header>\n      <div className=\"min-w-0 px-4 pb-4\">{children}</div>\n      {footer ? (\n        <footer className=\"bg-muted/40 px-4 py-2.5 font-dotmatrix text-[0.65rem] text-muted-foreground\">\n          {footer}\n        </footer>\n      ) : null}\n    </section>\n  )\n}\n\nexport { Artifact }\n",
       "type": "registry:ui"
     }

@@ -1,8 +1,8 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "message-actions",
-  "title": "Message Actions",
-  "description": "Kumi Message Actions component, built on Base UI.",
+  "title": "Message actions",
+  "description": "Copy-with-confirmation, retry and feedback bar.",
   "dependencies": [
     "@phosphor-icons/react"
   ],
@@ -13,7 +13,7 @@
   ],
   "files": [
     {
-      "path": "src/components/ui/message-actions.tsx",
+      "path": ".kumi-registry/message-actions.tsx",
       "content": "import * as React from \"react\"\nimport { ArrowClockwise, Copy } from \"@phosphor-icons/react\"\n\nimport { Button } from \"@/components/ui/button\"\nimport { CheckIcon } from \"@/lib/icons\"\nimport { cn } from \"@/lib/utils\"\n\nfunction MessageActions({\n  text,\n  onCopy,\n  onRegenerate,\n  className,\n}: {\n  text?: string\n  onCopy?: () => void\n  onRegenerate?: () => void\n  className?: string\n}) {\n  const [copied, setCopied] = React.useState(false)\n  const [feedback, setFeedback] = React.useState<\"good\" | \"bad\" | null>(null)\n\n  React.useEffect(() => {\n    if (!copied) return\n    const timer = window.setTimeout(() => setCopied(false), 1600)\n    return () => window.clearTimeout(timer)\n  }, [copied])\n\n  async function copy() {\n    if (text) {\n      try {\n        await navigator.clipboard.writeText(text)\n      } catch {\n        /* clipboard unavailable */\n      }\n    }\n    onCopy?.()\n    setCopied(true)\n  }\n\n  return (\n    <div\n      data-slot=\"message-actions\"\n      className={cn(\"flex items-center gap-1\", className)}\n    >\n      <Button\n        variant=\"ghost\"\n        size=\"sm\"\n        onClick={copy}\n        aria-label={copied ? \"Copied\" : \"Copy response\"}\n        className=\"gap-1.5 text-muted-foreground\"\n      >\n        {copied ? (\n          <CheckIcon className=\"text-brand\" />\n        ) : (\n          <Copy size={16} weight=\"light\" />\n        )}\n        {copied ? \"Copied\" : \"Copy\"}\n      </Button>\n      {onRegenerate ? (\n        <Button\n          variant=\"ghost\"\n          size=\"sm\"\n          onClick={onRegenerate}\n          className=\"gap-1.5 text-muted-foreground\"\n        >\n          <ArrowClockwise size={16} weight=\"light\" />\n          Retry\n        </Button>\n      ) : null}\n      <span className=\"mx-1 h-4 w-px bg-border\" aria-hidden />\n      <Button\n        variant=\"ghost\"\n        size=\"sm\"\n        aria-pressed={feedback === \"good\"}\n        onClick={() => setFeedback((f) => (f === \"good\" ? null : \"good\"))}\n        className={cn(\n          \"text-muted-foreground\",\n          feedback === \"good\" && \"bg-brand/10 text-brand hover:text-brand\",\n        )}\n      >\n        Helpful\n      </Button>\n      <Button\n        variant=\"ghost\"\n        size=\"sm\"\n        aria-pressed={feedback === \"bad\"}\n        onClick={() => setFeedback((f) => (f === \"bad\" ? null : \"bad\"))}\n        className={cn(\n          \"text-muted-foreground\",\n          feedback === \"bad\" && \"bg-muted text-foreground\",\n        )}\n      >\n        Not helpful\n      </Button>\n    </div>\n  )\n}\n\nexport { MessageActions }\n",
       "type": "registry:ui"
     }

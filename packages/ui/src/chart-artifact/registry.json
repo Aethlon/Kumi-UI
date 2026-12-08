@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "chart-artifact",
+  "type": "registry:ui",
+  "title": "Chart artifact",
+  "description": "Generated bar or line chart in an artifact container.",
+  "category": "Generative",
+  "version": "0.1.0",
+  "status": "stable",
+  "files": [
+    {
+      "path": "packages/ui/src/generative/chart-artifact/chart-artifact.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "dependencies": [
+    "recharts"
+  ],
+  "registryDependencies": [
+    "artifact",
+    "chart"
+  ]
+}

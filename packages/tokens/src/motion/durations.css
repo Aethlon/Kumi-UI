@@ -1,0 +1,9 @@
+/* motion/durations.css — layer 3 duration tokens. */
+:root {
+  --duration-micro: 250ms;
+  --duration-enter: 550ms;
+  --duration-exit: 320ms;
+  --duration-menu: 320ms;
+  --duration-menu-exit: 200ms;
+  --duration-layout: 450ms;
+}

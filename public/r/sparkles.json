@@ -2,13 +2,13 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "sparkles",
   "title": "Sparkles",
-  "description": "Kumi Sparkles component, built on Base UI.",
+  "description": "Quiet field of breathing brand dots behind layered content.",
   "registryDependencies": [
     "utils"
   ],
   "files": [
     {
-      "path": "src/components/ui/sparkles.tsx",
+      "path": ".kumi-registry/sparkles.tsx",
       "content": "import * as React from \"react\"\n\nimport { cn } from \"@/lib/utils\"\n\nfunction seededValue(index: number, salt: number) {\n  const value = Math.sin(index * 127.1 + salt * 311.7) * 43758.5453123\n  return value - Math.floor(value)\n}\n\ninterface SparklesProps {\n  children?: React.ReactNode\n  className?: string\n  count?: number\n  /** Multiplier on `count` (2 renders twice as many dots, capped at 240). */\n  density?: number\n}\n\nfunction Sparkles({ children, className, count = 40, density = 1 }: SparklesProps) {\n  const total = Math.max(0, Math.min(240, Math.round(count * density)))\n  const dots = Array.from({ length: total }, (_, index) => ({\n    left: seededValue(index, 1) * 100,\n    top: seededValue(index, 2) * 100,\n    delay: seededValue(index, 3) * 1.8,\n  }))\n\n  return (\n    <div data-slot=\"sparkles\" className={cn(\"relative overflow-hidden\", className)}>\n      <span aria-hidden className=\"pointer-events-none absolute inset-0\">\n        {dots.map((dot, index) => (\n          <span\n            key={index}\n            className=\"s02-breathe absolute size-[3px] rounded-full bg-brand\"\n            style={{\n              left: `${dot.left.toFixed(2)}%`,\n              top: `${dot.top.toFixed(2)}%`,\n              animationDelay: `${(-dot.delay).toFixed(2)}s`,\n            }}\n          />\n        ))}\n      </span>\n      {children ? <div className=\"relative z-10\">{children}</div> : null}\n    </div>\n  )\n}\n\nexport { Sparkles }\nexport type { SparklesProps }\n",
       "type": "registry:ui"
     }

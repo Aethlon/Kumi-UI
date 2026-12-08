@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "banner",
   "title": "Banner",
-  "description": "Kumi Banner component, built on Base UI.",
+  "description": "Application-wide message bar with action and dismiss.",
   "dependencies": [
     "class-variance-authority"
   ],
@@ -12,7 +12,7 @@
   ],
   "files": [
     {
-      "path": "src/components/ui/banner.tsx",
+      "path": ".kumi-registry/banner.tsx",
       "content": "import * as React from \"react\"\nimport { cva, type VariantProps } from \"class-variance-authority\"\n\nimport { XIcon } from \"@/lib/icons\"\nimport { cn } from \"@/lib/utils\"\n\nconst bannerVariants = cva(\n  \"flex w-full items-center gap-3 rounded-xl px-4 py-3 text-sm font-normal shadow-[var(--shadow-surface)]\",\n  {\n    variants: {\n      variant: {\n        default: \"bg-muted text-foreground\",\n        brand: \"bg-brand/10 text-foreground\",\n        destructive: \"bg-muted text-destructive\",\n      },\n    },\n    defaultVariants: { variant: \"default\" },\n  },\n)\n\nfunction Banner({\n  className,\n  variant,\n  action,\n  dismissible = false,\n  onDismiss,\n  children,\n  ...props\n}: React.ComponentProps<\"div\"> &\n  VariantProps<typeof bannerVariants> & {\n    action?: React.ReactNode\n    dismissible?: boolean\n    onDismiss?: () => void\n  }) {\n  const [visible, setVisible] = React.useState(true)\n  if (!visible) return null\n\n  function dismiss() {\n    setVisible(false)\n    onDismiss?.()\n  }\n\n  return (\n    <div\n      data-slot=\"banner\"\n      role=\"region\"\n      className={cn(bannerVariants({ variant }), className)}\n      {...props}\n    >\n      <div className=\"min-w-0 flex-1\">{children}</div>\n      {action}\n      {dismissible ? (\n        <button\n          type=\"button\"\n          aria-label=\"Dismiss\"\n          onClick={dismiss}\n          className=\"inline-flex shrink-0 items-center justify-center rounded-md p-1 opacity-70 outline-none transition-opacity hover:opacity-100 focus-visible:ring-2 focus-visible:ring-ring/60\"\n        >\n          <XIcon className=\"size-4\" />\n        </button>\n      ) : null}\n    </div>\n  )\n}\n\nexport { Banner, bannerVariants }\n",
       "type": "registry:ui"
     }

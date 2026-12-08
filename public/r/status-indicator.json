@@ -1,8 +1,8 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "status-indicator",
-  "title": "Status Indicator",
-  "description": "Kumi Status Indicator component, built on Base UI.",
+  "title": "Status indicator",
+  "description": "Online, running, paused, error and offline states at a glance.",
   "dependencies": [
     "class-variance-authority"
   ],
@@ -11,7 +11,7 @@
   ],
   "files": [
     {
-      "path": "src/components/ui/status-indicator.tsx",
+      "path": ".kumi-registry/status-indicator.tsx",
       "content": "import { cva, type VariantProps } from \"class-variance-authority\"\n\nimport { cn } from \"@/lib/utils\"\n\nconst statusDotVariants = cva(\"size-2 shrink-0 rounded-full\", {\n  variants: {\n    status: {\n      online: \"bg-brand\",\n      busy: \"bg-rx-amber s02-breathe\",\n      running: \"bg-rx-amber s02-breathe\",\n      idle: \"bg-muted-foreground\",\n      offline: \"bg-muted-foreground/40\",\n      paused: \"bg-rx-sky\",\n      error: \"bg-rx-rose\",\n      complete: \"bg-brand\",\n    },\n  },\n  defaultVariants: { status: \"idle\" },\n})\n\ntype Status = NonNullable<VariantProps<typeof statusDotVariants>[\"status\"]>\n\nconst DEFAULT_LABELS: Record<Status, string> = {\n  online: \"Online\",\n  busy: \"Busy\",\n  running: \"Running\",\n  idle: \"Idle\",\n  offline: \"Offline\",\n  paused: \"Paused\",\n  error: \"Error\",\n  complete: \"Complete\",\n}\n\nfunction StatusIndicator({\n  className,\n  status = \"idle\",\n  label,\n  showLabel = true,\n  ...props\n}: React.ComponentProps<\"span\"> &\n  VariantProps<typeof statusDotVariants> & {\n    label?: string\n    showLabel?: boolean\n  }) {\n  const resolved: Status = status ?? \"idle\"\n  const resolvedLabel = label ?? DEFAULT_LABELS[resolved]\n  return (\n    <span\n      data-slot=\"status-indicator\"\n      data-status={resolved}\n      role=\"status\"\n      title={resolvedLabel}\n      className={cn(\"inline-flex items-center gap-2 text-sm text-muted-foreground\", className)}\n      {...props}\n    >\n      <span aria-hidden className={statusDotVariants({ status: resolved })} />\n      {showLabel ? (\n        <span>{resolvedLabel}</span>\n      ) : (\n        <span className=\"sr-only\">{resolvedLabel}</span>\n      )}\n    </span>\n  )\n}\n\nexport { StatusIndicator, statusDotVariants }\nexport type { Status }\n",
       "type": "registry:ui"
     }

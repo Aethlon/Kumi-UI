@@ -1,14 +1,14 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "trace-waterfall",
-  "title": "Trace Waterfall",
-  "description": "Kumi Trace Waterfall component, built on Base UI.",
+  "title": "Trace waterfall",
+  "description": "Span waterfall for one agent run.",
   "registryDependencies": [
     "utils"
   ],
   "files": [
     {
-      "path": "src/components/ui/trace-waterfall.tsx",
+      "path": ".kumi-registry/trace-waterfall.tsx",
       "content": "import { cn } from \"@/lib/utils\"\n\ninterface TraceSpan {\n  label: string\n  /** start offset in percent */\n  start: number\n  /** duration in percent */\n  duration: number\n  depth?: number\n  cost?: string\n}\n\nfunction TraceWaterfall({\n  spans,\n  title = \"Execution trace\",\n  className,\n}: {\n  spans: TraceSpan[]\n  title?: string\n  className?: string\n}) {\n  return (\n    <div\n      data-slot=\"trace-waterfall\"\n      className={cn(\"flex w-full max-w-xl flex-col gap-2 rounded-2xl bg-card p-4 shadow-[var(--shadow-card)]\", className)}\n    >\n      <p className=\"text-sm font-normal text-foreground\">{title}</p>\n      <div className=\"grid gap-1.5\">\n        {spans.map((span, index) => (\n          <div key={index} className=\"flex items-center gap-3\">\n            <span\n              className=\"w-44 shrink-0 truncate text-xs font-normal text-muted-foreground\"\n              style={{ paddingLeft: `${(span.depth ?? 0) * 14}px` }}\n            >\n              {span.label}\n            </span>\n            <div className=\"relative h-4 flex-1 rounded-md bg-muted/40\">\n              <div\n                title={`${span.label} · ${Math.round(span.duration)}% of run`}\n                className=\"absolute top-1/2 h-2.5 -translate-y-1/2 rounded-full bg-brand transition-all duration-500 ease-[var(--ease-smooth)]\"\n                style={{\n                  left: `${Math.min(96, Math.max(0, span.start))}%`,\n                  width: `${Math.max(2, span.duration)}%`,\n                  opacity: 1 - (span.depth ?? 0) * 0.18,\n                }}\n              />\n            </div>\n            {span.cost ? (\n              <span className=\"w-14 shrink-0 text-right font-dotmatrix text-[0.65rem] text-muted-foreground\">\n                {span.cost}\n              </span>\n            ) : null}\n          </div>\n        ))}\n      </div>\n    </div>\n  )\n}\n\nexport { TraceWaterfall }\nexport type { TraceSpan }\n",
       "type": "registry:ui"
     }

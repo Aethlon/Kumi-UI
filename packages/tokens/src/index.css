@@ -1,0 +1,22 @@
+/* @kumi/tokens — import order is load-bearing (see README.md).
+   Dependency order: primitives -> semantics (dark :root) -> themes (light
+   overrides) -> system (radius/spacing/motion tokens, originally after the
+   light block) -> Tailwind bridge -> base/utilities/motion -> scoped themes.
+   `@import "tailwindcss"` stays OUT of this package: the app entry owns it. */
+@import "./primitives/typography.css";
+@import "./primitives/colors.css";
+@import "./semantic/surfaces.css";
+@import "./semantic/foregrounds.css";
+@import "./semantic/borders.css";
+@import "./semantic/states.css";
+@import "./themes/light.css";
+@import "./primitives/radius.css";
+@import "./primitives/spacing.css";
+@import "./motion/easing.css";
+@import "./motion/durations.css";
+@import "./tailwind.css";
+@import "./base.css";
+@import "./utilities.css";
+@import "./motion/choreography.css";
+@import "./themes/dark.css";
+@import "./themes/basecolor.css";

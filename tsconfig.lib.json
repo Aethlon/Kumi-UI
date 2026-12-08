@@ -1,8 +1,13 @@
 {
   "compilerOptions": {
     "target": "ES2022",
-    "lib": ["ES2022", "DOM"],
-    "types": ["vite/client"],
+    "lib": [
+      "ES2022",
+      "DOM"
+    ],
+    "types": [
+      "vite/client"
+    ],
     "module": "ESNext",
     "moduleResolution": "bundler",
     "jsx": "react-jsx",
@@ -12,9 +17,39 @@
     "verbatimModuleSyntax": true,
     "noEmit": false,
     "paths": {
-      "@/*": ["./src/*"]
+      "@/*": [
+        "./src/*"
+      ],
+      "@kumi/ui": [
+        "./packages/ui/src/index.ts"
+      ],
+      "@kumi/ui/*": [
+        "./packages/ui/src/*"
+      ],
+      "@kumi/utils": [
+        "./packages/utils/src/index.ts"
+      ],
+      "@kumi/hooks": [
+        "./packages/hooks/src/index.ts"
+      ],
+      "@kumi/icons": [
+        "./packages/icons/src/index.ts"
+      ],
+      "@kumi/tokens/*": [
+        "./packages/tokens/src/*"
+      ]
     }
   },
-  "include": ["src/lib", "src/components"],
-  "exclude": ["node_modules", "dist"]
+  "include": [
+    "tooling/lib-entry.ts",
+    "packages/ui/src",
+    "packages/utils/src",
+    "packages/hooks/src",
+    "packages/icons/src",
+    "src"
+  ],
+  "exclude": [
+    "node_modules",
+    "dist"
+  ]
 }

@@ -17,7 +17,7 @@ Auto-derived from `src/components/ui/*.tsx` (exact slug or documented alias). Re
 | `agent-flame-graph` | shipped |
 | `agent-fleet` | shipped |
 | `agent-graph` | via `agent-tree` |
-| `agent-handoff` | remaining |
+| `agent-handoff` | via `handoff-card` |
 | `agent-inbox` | shipped |
 | `agent-issue-stack` | via `agent-board` |
 | `agent-lanes` | shipped |
@@ -27,7 +27,7 @@ Auto-derived from `src/components/ui/*.tsx` (exact slug or documented alias). Re
 | `agent-monitor` | shipped |
 | `agent-org-chart` | shipped |
 | `agent-overlap-map` | via `agent-org-chart` |
-| `agent-plan` | remaining |
+| `agent-plan` | via `plan-viewer` |
 | `agent-queue` | shipped |
 | `agent-recap` | shipped |
 | `agent-router` | shipped |
@@ -77,29 +77,29 @@ Auto-derived from `src/components/ui/*.tsx` (exact slug or documented alias). Re
 | `decision-card` | shipped |
 | `decision-inbox` | via `agent-inbox` |
 | `decision-loop` | shipped |
-| `decision-pipeline` | remaining |
+| `decision-pipeline` | shipped |
 | `decision-table` | shipped |
 | `decision-tree` | shipped |
 | `permission-request` | shipped |
 | `human-input-request` | shipped |
-| `autonomy-dial` | remaining |
+| `autonomy-dial` | shipped |
 | `review-center` | shipped |
-| `smart-recommendation` | remaining |
+| `smart-recommendation` | shipped |
 
 ## Context and memory
 
 | Component | Status |
 |---|---|
-| `context-compaction` | remaining |
-| `context-map` | remaining |
+| `context-compaction` | shipped |
+| `context-map` | shipped |
 | `context-window` | shipped |
 | `memory-graph` | shipped |
 | `memory-panel` | shipped |
 | `memory-card` | shipped |
 | `retrieval-result` | shipped |
-| `rerank-list` | remaining |
-| `tool-access-map` | remaining |
-| `tool-activity` | remaining |
+| `rerank-list` | shipped |
+| `tool-access-map` | shipped |
+| `tool-activity` | shipped |
 | `tool-call-card` | via `tool-call` |
 | `tool-calls-network` | via `trace-waterfall` |
 
@@ -109,7 +109,7 @@ Auto-derived from `src/components/ui/*.tsx` (exact slug or documented alias). Re
 |---|---|
 | `cost-waterfall` | shipped |
 | `cost-tracker` | shipped |
-| `critical-path` | remaining |
+| `critical-path` | shipped |
 | `latency-indicator` | shipped |
 | `latency-range` | via `latency-indicator` |
 | `model-benchmark-card` | shipped |
@@ -138,7 +138,7 @@ Auto-derived from `src/components/ui/*.tsx` (exact slug or documented alias). Re
 | `scheduled-runs` | via `event-calendar` |
 | `running-now` | via `agent-roster` |
 | `run-controls` | via `execution-controls` |
-| `run-transit` | remaining |
+| `run-transit` | shipped |
 | `delegate-board` | via `agent-board` |
 
 ## Developer
@@ -184,7 +184,7 @@ Auto-derived from `src/components/ui/*.tsx` (exact slug or documented alias). Re
 | `setup-guide` | shipped |
 | `profile-menu` | shipped |
 | `integration-picker` | shipped |
-| `integration-settings` | remaining |
+| `integration-settings` | shipped |
 | `filter-menu` | shipped |
 | `pagination` | shipped |
 | `empty-state` | via `empty` |
@@ -244,6 +244,7 @@ Auto-derived from `src/components/ui/*.tsx` (exact slug or documented alias). Re
 | `widget-card` | shipped |
 | `slide-artifact` | shipped |
 | `flow-builder` | shipped |
+| `voice-session` | shipped |
 
 ## Conversation extras
 
@@ -264,7 +265,7 @@ Auto-derived from `src/components/ui/*.tsx` (exact slug or documented alias). Re
 | `ephemeral-message` | shipped |
 | `thread-list` | shipped |
 | `response-stream` | shipped |
-| `voice-session` | remaining |
+| `voice-session` | shipped |
 | `attachment-preview` | shipped |
 | `queued-message-bar` | shipped |
 | `draft-indicator` | shipped |
@@ -272,5 +273,5 @@ Auto-derived from `src/components/ui/*.tsx` (exact slug or documented alias). Re
 
 ## Summary
 
-- Tracked: **218** - shipped: **204** - remaining: **14**
-- Library total: **286** components
+- Tracked: **219** - shipped: **219** - remaining: **0**
+- Library total: **298** components

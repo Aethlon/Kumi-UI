@@ -1,0 +1,18 @@
+/* primitives/typography.css — data face (OpenMono, SIL OFL 1.1, via CDN so the shipped CSS works stand-alone). Font-family stacks become Tailwind utilities in ../tailwind.css; letterforms load here. */
+/* Data face: OpenMono (Anomaly/OpenCode, SIL OFL 1.1, built on Iosevka).
+   Loaded from CDN so the shipped CSS works stand-alone in apps, the npm
+   package, and registry copy-ins. Regular 400 + Medium 500 only. */
+@font-face {
+  font-family: "OpenMono";
+  src: url("https://cdn.jsdelivr.net/gh/anomalyco/openmono@dev/fonts/OpenMono/woff2/OpenMono-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "OpenMono";
+  src: url("https://cdn.jsdelivr.net/gh/anomalyco/openmono@dev/fonts/OpenMono/woff2/OpenMono-Medium.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}

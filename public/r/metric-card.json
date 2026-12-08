@@ -1,8 +1,8 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "metric-card",
-  "title": "Metric Card",
-  "description": "Kumi Metric Card component, built on Base UI.",
+  "title": "Metric card",
+  "description": "KPI card with delta badge, live state and a chart slot.",
   "registryDependencies": [
     "badge",
     "icons",
@@ -10,7 +10,7 @@
   ],
   "files": [
     {
-      "path": "src/components/ui/metric-card.tsx",
+      "path": ".kumi-registry/metric-card.tsx",
       "content": "import * as React from \"react\"\n\nimport { Badge } from \"@/components/ui/badge\"\nimport { ChevronDownIcon, ChevronUpIcon } from \"@/lib/icons\"\nimport { cn } from \"@/lib/utils\"\n\nfunction MetricCard({\n  className,\n  label,\n  value,\n  delta,\n  trend = \"flat\",\n  live = false,\n  children,\n}: {\n  className?: string\n  label: string\n  value: string\n  delta?: string\n  trend?: \"up\" | \"down\" | \"flat\"\n  live?: boolean\n  children?: React.ReactNode\n}) {\n  return (\n    <div\n      data-slot=\"metric-card\"\n      className={cn(\n        \"flex flex-col gap-3 rounded-2xl bg-card p-5 shadow-[var(--shadow-card)]\",\n        className,\n      )}\n    >\n      <div className=\"flex items-center justify-between gap-3\">\n        <p className=\"text-micro\">{label}</p>\n        {live ? (\n          <Badge className=\"bg-brand/10 font-dotmatrix text-brand\">LIVE</Badge>\n        ) : delta ? (\n          <Badge\n            variant=\"secondary\"\n            className=\"gap-1 font-dotmatrix [&_svg]:size-3\"\n          >\n            {trend === \"up\" ? <ChevronUpIcon /> : trend === \"down\" ? <ChevronDownIcon /> : null}\n            {delta}\n          </Badge>\n        ) : null}\n      </div>\n      <p className=\"font-dotmatrix text-3xl text-foreground\">{value}</p>\n      {children}\n    </div>\n  )\n}\n\nexport { MetricCard }\n",
       "type": "registry:ui"
     }

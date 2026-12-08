@@ -1,15 +1,15 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "table-artifact",
-  "title": "Table Artifact",
-  "description": "Kumi Table Artifact component, built on Base UI.",
+  "title": "Table artifact",
+  "description": "Generated data table in an artifact container.",
   "registryDependencies": [
     "artifact",
     "table"
   ],
   "files": [
     {
-      "path": "src/components/ui/table-artifact.tsx",
+      "path": ".kumi-registry/table-artifact.tsx",
       "content": "import { Artifact } from \"@/components/ui/artifact\"\nimport {\n  Table,\n  TableBody,\n  TableCell,\n  TableHead,\n  TableHeader,\n  TableRow,\n} from \"@/components/ui/table\"\n\ninterface TableArtifactColumn {\n  key: string\n  label: string\n}\n\ntype TableArtifactRow = Record<string, string | number>\n\nfunction TableArtifact({\n  title,\n  columns,\n  rows,\n  version,\n  className,\n}: {\n  title: string\n  columns: TableArtifactColumn[]\n  rows: TableArtifactRow[]\n  version?: string\n  className?: string\n}) {\n  return (\n    <Artifact title={title} version={version} className={className}>\n      <Table>\n        <TableHeader>\n          <TableRow>\n            {columns.map((column) => (\n              <TableHead key={column.key} className=\"text-micro\">\n                {column.label}\n              </TableHead>\n            ))}\n          </TableRow>\n        </TableHeader>\n        <TableBody>\n          {rows.map((row, rowIndex) => (\n            <TableRow key={rowIndex}>\n              {columns.map((column, columnIndex) => (\n                <TableCell\n                  key={column.key}\n                  className={\n                    columnIndex === 0\n                      ? \"font-normal text-foreground\"\n                      : typeof row[column.key] === \"number\"\n                        ? \"font-dotmatrix\"\n                        : undefined\n                  }\n                >\n                  {String(row[column.key] ?? \"\")}\n                </TableCell>\n              ))}\n            </TableRow>\n          ))}\n        </TableBody>\n      </Table>\n    </Artifact>\n  )\n}\n\nexport { TableArtifact }\nexport type { TableArtifactColumn, TableArtifactRow }\n",
       "type": "registry:ui"
     }

@@ -1,5 +1,6 @@
 node_modules/
 dist/
+.kumi-registry/
 *.tgz
 zz-test/
 .DS_Store

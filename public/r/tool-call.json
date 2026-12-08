@@ -1,8 +1,8 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "tool-call",
-  "title": "Tool Call",
-  "description": "Kumi Tool Call component, built on Base UI.",
+  "title": "Tool call",
+  "description": "Collapsible tool invocation with arguments and result.",
   "registryDependencies": [
     "collapsible",
     "icons",
@@ -11,7 +11,7 @@
   ],
   "files": [
     {
-      "path": "src/components/ui/tool-call.tsx",
+      "path": ".kumi-registry/tool-call.tsx",
       "content": "import {\n  Collapsible,\n  CollapsibleContent,\n  CollapsibleTrigger,\n} from \"@/components/ui/collapsible\"\nimport { Spinner } from \"@/components/ui/spinner\"\nimport { CheckIcon, ChevronDownIcon, OctagonXIcon } from \"@/lib/icons\"\nimport { cn } from \"@/lib/utils\"\n\ntype ToolCallStatus = \"running\" | \"complete\" | \"error\" | \"pending\"\n\nfunction StatusGlyph({ status }: { status: ToolCallStatus }) {\n  if (status === \"running\") return <Spinner className=\"size-3.5\" />\n  if (status === \"complete\")\n    return (\n      <span className=\"s02-check-pop flex size-4 items-center justify-center rounded-full bg-brand/10 text-brand [&_svg]:size-3\">\n        <CheckIcon />\n      </span>\n    )\n  if (status === \"error\")\n    return <OctagonXIcon className=\"size-4 text-rx-rose\" />\n  return <span aria-hidden className=\"size-1.5 rounded-full bg-muted-foreground/50\" />\n}\n\nfunction ToolCall({\n  name,\n  status = \"complete\",\n  duration,\n  args,\n  result,\n  defaultOpen = false,\n  className,\n}: {\n  name: string\n  status?: ToolCallStatus\n  duration?: string\n  args?: string\n  result?: string\n  defaultOpen?: boolean\n  className?: string\n}) {\n  return (\n    <Collapsible\n      defaultOpen={defaultOpen}\n      data-slot=\"tool-call\"\n      className={cn(\"w-full max-w-md rounded-xl bg-muted/40\", className)}\n    >\n      <CollapsibleTrigger className=\"group flex w-full items-center gap-2.5 rounded-xl px-3 py-2.5 text-left outline-none transition-colors duration-200 ease-[var(--ease-snappy)] hover:bg-muted/70 focus-visible:ring-3 focus-visible:ring-ring/50\">\n        <StatusGlyph status={status} />\n        <span className=\"font-dotmatrix text-sm text-foreground\">{name}</span>\n        {duration ? (\n          <span className=\"font-dotmatrix text-xs text-muted-foreground\">\n            {duration}\n          </span>\n        ) : null}\n        <span className=\"ml-auto font-dotmatrix text-[0.65rem] tracking-widest text-muted-foreground uppercase\">\n          {status}\n        </span>\n        <ChevronDownIcon className=\"size-4 text-muted-foreground transition-transform duration-300 ease-[var(--ease-smooth)] group-data-open:rotate-180\" />\n      </CollapsibleTrigger>\n      <CollapsibleContent className=\"overflow-hidden transition-[height] duration-[var(--duration-layout)] ease-[var(--ease-smooth)]\">\n        <div className=\"grid gap-3 px-3 pb-3\">\n          {args ? (\n            <div>\n              <p className=\"text-micro pb-1.5\">Arguments</p>\n              <pre className=\"overflow-x-auto rounded-lg bg-card p-3 font-dotmatrix text-xs leading-relaxed text-muted-foreground\">\n                {args}\n              </pre>\n            </div>\n          ) : null}\n          {result ? (\n            <div>\n              <p className=\"text-micro pb-1.5\">Result</p>\n              <pre\n                className={cn(\n                  \"overflow-x-auto rounded-lg bg-card p-3 font-dotmatrix text-xs leading-relaxed\",\n                  status === \"error\" ? \"text-rx-rose\" : \"text-muted-foreground\",\n                )}\n              >\n                {result}\n              </pre>\n            </div>\n          ) : null}\n        </div>\n      </CollapsibleContent>\n    </Collapsible>\n  )\n}\n\nexport { ToolCall }\nexport type { ToolCallStatus }\n",
       "type": "registry:ui"
     }

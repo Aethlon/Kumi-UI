@@ -1,0 +1,49 @@
+/* primitives/colors.css — layer 1 raw values (--s02-*), theme-independent. Components never reference these directly. */
+/* -----------------------------------------------------------------------------
+   1 · PRIMITIVES
+   Raw values. These never change between themes; the semantic layer decides
+   which primitive a theme maps to.
+   -------------------------------------------------------------------------- */
+:root {
+  /* neutral ramp · dark end (surfaces are darker, text is lighter) */
+  --s02-abyss: #09090b;
+  --s02-ash: #141416;
+  --s02-charcoal: #1d1d22;
+  --s02-graphite: #2f2f37;
+  --s02-smoke: #a1a1aa; /* boosted: muted text must stay legible on abyss */
+  --s02-ghost: #f4f4f5;
+
+  /* neutral ramp · light end (surfaces are lighter, text is darker) */
+  --s02-paper: #f6f6f7;
+  --s02-white: #ffffff;
+  --s02-haze: #efeff2;
+  --s02-mist: #e3e3e8;
+  --s02-slate: #3f3f46; /* boosted: muted text must stay legible on paper */
+  --s02-ink: #0a0a0c;
+
+  /* brand · the one and only brand hue — a calm teal, fixed in both themes */
+  --s02-teal: #2dd4bf;
+  --s02-teal-deep: #0d9488;
+  --s02-teal-ink: #08312c;
+
+  /* aurora · the only gradient in the system */
+  --s02-sky: #7dd3fc;
+  --s02-sky-deep: #38bdf8;
+  --s02-flamingo: #f472b6;
+  --s02-flamingo-deep: #ec4899;
+  --s02-blush: #fbcfe8;
+  --s02-blush-deep: #f9a8d4;
+  --s02-sage: #9fd0b2;
+  --s02-sage-deep: #7cc39b;
+
+  /* reactive hues · one per action family */
+  --s02-rx-teal: #2dd4bf;
+  --s02-rx-sky: #38bdf8;
+  --s02-rx-emerald: #34d399;
+  --s02-rx-lime: #a3e635;
+  --s02-rx-amber: #fbbf24;
+  --s02-rx-orange: #fb923c;
+  --s02-rx-rose: #fb7185;
+  --s02-rx-cyan: #22d3ee;
+  --s02-rx-violet: #a78bfa;
+}

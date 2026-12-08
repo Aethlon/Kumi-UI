@@ -1,15 +1,15 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "execution-summary",
-  "title": "Execution Summary",
-  "description": "Kumi Execution Summary component, built on Base UI.",
+  "title": "Execution summary",
+  "description": "Completed work, outcome and run metrics.",
   "registryDependencies": [
     "badge",
     "utils"
   ],
   "files": [
     {
-      "path": "src/components/ui/execution-summary.tsx",
+      "path": ".kumi-registry/execution-summary.tsx",
       "content": "import { Badge } from \"@/components/ui/badge\"\nimport { cn } from \"@/lib/utils\"\n\ninterface SummaryMetric {\n  label: string\n  value: string\n}\n\nfunction ExecutionSummary({\n  title = \"Execution summary\",\n  outcome = \"complete\",\n  summary,\n  metrics = [],\n  className,\n}: {\n  title?: string\n  outcome?: string\n  summary?: string\n  metrics?: SummaryMetric[]\n  className?: string\n}) {\n  return (\n    <div\n      data-slot=\"execution-summary\"\n      className={cn(\"flex w-full max-w-md flex-col gap-3 rounded-2xl bg-card p-4 shadow-[var(--shadow-card)]\", className)}\n    >\n      <div className=\"flex items-center justify-between gap-3\">\n        <p className=\"text-sm font-normal text-foreground\">{title}</p>\n        <Badge className=\"bg-brand/10 font-dotmatrix text-[0.6rem] text-brand\">\n          {outcome.toUpperCase()}\n        </Badge>\n      </div>\n      {summary ? (\n        <p className=\"text-sm font-normal text-muted-foreground\">{summary}</p>\n      ) : null}\n      {metrics.length > 0 ? (\n        <div className=\"grid grid-cols-3 gap-3\">\n          {metrics.map((metric) => (\n            <div key={metric.label} className=\"grid gap-1\">\n              <span className=\"text-micro\">{metric.label}</span>\n              <span className=\"truncate font-dotmatrix text-base text-foreground\">\n                {metric.value}\n              </span>\n            </div>\n          ))}\n        </div>\n      ) : null}\n    </div>\n  )\n}\n\nexport { ExecutionSummary }\nexport type { SummaryMetric }\n",
       "type": "registry:ui"
     }

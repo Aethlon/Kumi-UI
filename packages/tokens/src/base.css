@@ -1,0 +1,85 @@
+/* base.css — @layer base + mobile/touch safeguards, preserved verbatim from system02.css. */
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    /* 400, not 300: light weights disappear at small sizes on dark surfaces */
+    font-weight: 400;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+
+  html {
+    @apply font-sans;
+    scroll-behavior: smooth;
+    /* Rem anchor: 1rem = 16px so Tailwind's rem spacing lands exactly on the
+       8pt grid (p-2 = 8px, p-4 = 16px, p-6 = 24px, p-8 = 32px, p-12 = 48px).
+       Type scales with the reader's font size; spacing stays measured. */
+    font-size: 100%;
+  }
+
+  ::selection {
+    background-color: var(--s02-graphite);
+    color: var(--s02-ghost);
+  }
+
+  .light ::selection,
+  [data-theme="light"] ::selection {
+    background-color: var(--s02-mist);
+    color: var(--s02-ink);
+  }
+
+  ::-webkit-scrollbar {
+    width: 4px;
+    height: 4px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--s02-graphite);
+    border-radius: 2px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--s02-smoke);
+  }
+}
+
+/* =============================================================================
+   MOBILE / TOUCH · appended safeguards (desktop density unchanged)
+   -----------------------------------------------------------------------------
+   Tradeoff, deliberately scoped: `min-height: 2.5rem` applies only to
+   `[data-slot="button"]` and tabs. Smallest icon buttons (icon-xs) therefore
+   become 40px tall on coarse pointers (width unchanged) — an acceptable,
+   touch-only cost. A blanket `button, a, input, …` rule was rejected: it
+   would inflate kbd/h-9 inputs and break dense rows. Switch, checkbox and
+   radio are excluded — they already expand their hit area with an
+   `::after` inset slop (approx. 40px), and forcing min-height on their
+   fixed-geometry tracks (size-4 / h-[18.4px]) would distort them.
+   No input font-size override: the rem anchor is 112.5% (1rem = 18px > the
+   16px iOS auto-zoom threshold), so text inputs already avoid focus zoom.
+   `img, video { max-width: 100% }` is omitted — Tailwind preflight does it.
+   ============================================================================= */
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+
+@media (pointer: coarse) {
+  [data-slot="button"],
+  [role="tab"] {
+    min-height: 2.5rem;
+  }
+}

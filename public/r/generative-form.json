@@ -1,8 +1,8 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "generative-form",
-  "title": "Generative Form",
-  "description": "Kumi Generative Form component, built on Base UI.",
+  "title": "Generative form",
+  "description": "Agent-generated form rendered from a field schema.",
   "registryDependencies": [
     "button",
     "field",
@@ -14,7 +14,7 @@
   ],
   "files": [
     {
-      "path": "src/components/ui/generative-form.tsx",
+      "path": ".kumi-registry/generative-form.tsx",
       "content": "import * as React from \"react\"\n\nimport { Button } from \"@/components/ui/button\"\nimport { Field } from \"@/components/ui/field\"\nimport { Input } from \"@/components/ui/input\"\nimport {\n  NativeSelect,\n  NativeSelectOption,\n} from \"@/components/ui/native-select\"\nimport { Switch } from \"@/components/ui/switch\"\nimport { Textarea } from \"@/components/ui/textarea\"\nimport { cn } from \"@/lib/utils\"\n\ninterface GenerativeField {\n  name: string\n  label: string\n  type: \"text\" | \"number\" | \"select\" | \"switch\" | \"textarea\"\n  options?: string[]\n  placeholder?: string\n  defaultValue?: string | boolean\n}\n\nfunction GenerativeForm({\n  fields,\n  submitLabel = \"Submit\",\n  onSubmit,\n  className,\n}: {\n  fields: GenerativeField[]\n  submitLabel?: string\n  onSubmit?: (values: Record<string, string | boolean>) => void\n  className?: string\n}) {\n  const [values, setValues] = React.useState<Record<string, string | boolean>>(\n    () =>\n      Object.fromEntries(fields.map((field) => [field.name, field.defaultValue ?? \"\"])),\n  )\n\n  function set(name: string, value: string | boolean) {\n    setValues((current) => ({ ...current, [name]: value }))\n  }\n\n  return (\n    <form\n      data-slot=\"generative-form\"\n      className={cn(\"grid w-full max-w-sm gap-4\", className)}\n      onSubmit={(event) => {\n        event.preventDefault()\n        onSubmit?.(values)\n      }}\n    >\n      {fields.map((field) => (\n        <Field key={field.name} label={field.label}>\n          {field.type === \"select\" ? (\n            <NativeSelect\n              value={String(values[field.name] ?? \"\")}\n              onChange={(event) => set(field.name, event.target.value)}\n            >\n              {(field.options ?? []).map((option) => (\n                <NativeSelectOption key={option} value={option}>\n                  {option}\n                </NativeSelectOption>\n              ))}\n            </NativeSelect>\n          ) : field.type === \"switch\" ? (\n            <span className=\"inline-flex items-center gap-2 py-1\">\n              <Switch\n                checked={values[field.name] === true}\n                onCheckedChange={(checked) => set(field.name, checked === true)}\n              />\n              <span className=\"text-sm font-normal text-muted-foreground\">\n                {values[field.name] === true ? \"On\" : \"Off\"}\n              </span>\n            </span>\n          ) : field.type === \"textarea\" ? (\n            <Textarea\n              placeholder={field.placeholder}\n              value={String(values[field.name] ?? \"\")}\n              onChange={(event) => set(field.name, event.target.value)}\n            />\n          ) : (\n            <Input\n              type={field.type === \"number\" ? \"number\" : \"text\"}\n              placeholder={field.placeholder}\n              value={String(values[field.name] ?? \"\")}\n              onChange={(event) => set(field.name, event.target.value)}\n            />\n          )}\n        </Field>\n      ))}\n      <Button type=\"submit\" className=\"w-fit\">\n        {submitLabel}\n      </Button>\n    </form>\n  )\n}\n\nexport { GenerativeForm }\nexport type { GenerativeField }\n",
       "type": "registry:ui"
     }

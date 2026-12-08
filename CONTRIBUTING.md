@@ -32,10 +32,47 @@ then verify them with the commands below before opening a pull request.
 | `npm run build:lib`  | Build the library to `dist/` (`index.js`, `index.css`, types)       |
 | `npm run typecheck`  | Run `tsc -b` across the workspace configs                           |
 | `npm run lint`       | Run `oxlint`                                                        |
-| `npm run registry`   | Regenerate the shadcn registry and `llms.txt`                       |
-| `npm run check`      | Run typecheck and lint together                                     |
+| `npm test`           | Unit suites + the architecture guard                                |
+| `npm run registry`   | Regenerate the shadcn registry, `llms.txt` and MDX                 |
+| `npm run check`      | Run typecheck, lint and tests together                              |
 
-`typecheck`, `lint`, and `build:lib` must pass (0 errors) for any change.
+`typecheck`, `lint`, `npm test` and `build:lib` must pass (0 errors) for any change.
+
+## Repository layout
+
+The repository — see
+[architecture/overview.md](./architecture/overview.md) for the contract
+(dependency ladder: `tokens → utils → hooks → icons → ui → blocks → apps`;
+lower layers never import upward; production packages never import from
+`apps/`):
+
+```
+apps/
+  docs/            public documentation site
+  playground/      internal sandbox / visual QA (never shipped)
+packages/
+  tokens/          design tokens (CSS primitives → semantics → themes)
+  utils/           framework-free helpers (cn() and peers)
+  hooks/           React hooks with no UI of their own
+  icons/           Phosphor wrappers (16px default, weight light)
+  ui/              one flat folder per component (298)
+  blocks/          sections composed from ui only
+  registry/        typed registry metadata contracts
+tooling/scripts/   registry, llms, mdx, agent artifacts, scaffold, boundaries
+tests/             architecture guard + unit/integration suites
+architecture/      the monorepo contract (8 documents)
+```
+
+**Where a new component goes:** `packages/ui/src/<slug>/` — atomic/accessible
+primitives — following the folder contract in
+[architecture/component-standard.md](./architecture/component-standard.md)
+(`<slug>.tsx`, `<slug>.variants.ts`, `<slug>.types.ts`, `<slug>.test.tsx`,
+`registry.json`, `index.ts`, `examples/*.tsx`, `docs/<slug>.mdx`). A
+product-shaped section composed from `ui` components goes in
+`packages/blocks/<slug>/` instead (see `packages/blocks/AGENTS.md`); new
+values go in `packages/tokens/`, new helpers in `packages/utils/`, new
+hooks in `packages/hooks/`, new icons in `packages/icons/` — never in
+`apps/`.
 
 ## Design rules (summary)
 
@@ -43,7 +80,7 @@ then verify them with the commands below before opening a pull request.
 short version:
 
 - **Tokens only.** Consume semantic and system tokens from
-  `src/styles/system02.css`; never hardcode hex values, primitive tokens, or
+  `packages/tokens/src`; never hardcode hex values, primitive tokens, or
   Tailwind palette utilities (`bg-neutral-*`, `text-zinc-*`), and never use
   `dark:` variants. If a color needs to differ by theme, it is a token.
 - **Typography.** No `font-bold`, ever. Body and labels are `font-normal`;
@@ -53,22 +90,36 @@ short version:
   no colored surfaces. Separation comes from spacing and brightness.
 - **Motion.** Eased tweens only (`--ease-snappy`, `--ease-smooth`,
   `--ease-spring`, `--ease-exit`). No spring physics, no bounce.
-- **Icons.** Hugeicons only (via `@/lib/icons`, or
-  `HugeiconsIcon` directly), always `strokeWidth={1.2}`.
+- **Icons.** Phosphor only, through `@kumi/icons`: 16px default, `weight="light"`,
+  `currentColor`. No second icon set.
 
 Read DESIGN-GUIDE.md before styling anything new; when in doubt, the guide
 wins.
 
 ## Adding a component
 
-1. Implement the component in `src/components/ui/`, styled to Kumi
-   (tokens only, rules above).
-2. Export it from the barrel file, `src/lib/index.ts`.
-3. Add a demo at `src/docs/demos/<slug>.tsx`.
-4. Add a catalog entry in `src/docs/catalog.ts`.
-5. Run `npm run registry` to regenerate the shadcn registry and `llms.txt`.
-6. Confirm `npm run typecheck`, `npm run lint`, and `npm run build:lib` all
-   pass, and that `dist/index.css` contains any new classes.
+1. Scaffold the folder contract and regenerate the package entry:
+
+   ```bash
+   node tooling/scripts/scaffold-component.mjs <slug> --category core
+   ```
+
+   Categories: `core`, `forms`, `navigation`, `overlays`, `data-display`,
+   `conversation`, `composer`, `agents`, `developer`, `intelligence`,
+   `generative`. Do not hand-edit `packages/ui/src/index.ts`.
+2. Fill in `packages/ui/src/<slug>/<slug>.tsx` (tokens only, rules above),
+   move variant strings into `<slug>.variants.ts` (cva), declare props in
+   `<slug>.types.ts`.
+3. Keep a co-located `<slug>.test.tsx`: render, variants, interaction and a
+   keyboard check where applicable.
+4. Maintain `registry.json` — `name` must equal the folder slug, `type` is
+   `registry:ui`, and every `capabilities` flag is true only with evidence.
+5. Add examples under `examples/` (default plus one edge case) and fill
+   `docs/<slug>.mdx`.
+6. Add the catalog entry in `apps/docs/src/catalog.ts`.
+7. `npm run registry`, then `npm test` (includes
+   `tests/architecture.test.tsx`), `npm run typecheck`, `npm run lint` and
+   `npm run build:lib` — all must pass.
 
 ## Pull requests
 

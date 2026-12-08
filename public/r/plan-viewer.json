@@ -1,8 +1,8 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "plan-viewer",
-  "title": "Plan Viewer",
-  "description": "Kumi Plan Viewer component, built on Base UI.",
+  "title": "Plan viewer",
+  "description": "Plan document with numbered steps and an approve action.",
   "dependencies": [
     "motion"
   ],
@@ -15,7 +15,7 @@
   ],
   "files": [
     {
-      "path": "src/components/ui/plan-viewer.tsx",
+      "path": ".kumi-registry/plan-viewer.tsx",
       "content": "import * as React from \"react\"\nimport { AnimatePresence, motion } from \"motion/react\"\n\nimport { Button } from \"@/components/ui/button\"\nimport { TaskChecklist, type TaskState } from \"@/components/ui/task-checklist\"\nimport { CheckIcon, ChevronLeftIcon } from \"@/lib/icons\"\nimport { easeSmooth } from \"@/lib/motion\"\nimport { cn } from \"@/lib/utils\"\n\ninterface PlanStep {\n  title: string\n  detail?: string\n  state: TaskState\n}\n\nconst morphTransition = { ...easeSmooth, duration: 0.25 }\n\nfunction PlanViewer({\n  title,\n  goal,\n  steps,\n  onApprove,\n  className,\n}: {\n  title: string\n  goal: string\n  steps: PlanStep[]\n  onApprove?: () => void\n  className?: string\n}) {\n  const [approved, setApproved] = React.useState(false)\n\n  function approve() {\n    setApproved(true)\n    onApprove?.()\n  }\n\n  return (\n    <motion.div\n      layout\n      data-slot=\"plan-viewer\"\n      data-state={approved ? \"approved\" : \"pending\"}\n      transition={morphTransition}\n      className={cn(\n        \"flex w-full max-w-xl flex-col gap-4 rounded-2xl bg-card p-5 shadow-[var(--shadow-card)]\",\n        className,\n      )}\n    >\n      <div className=\"flex flex-col gap-1.5\">\n        <p className=\"text-micro\">Plan</p>\n        <p className=\"text-base font-normal text-foreground\">{title}</p>\n        <p className=\"text-sm leading-relaxed font-normal text-muted-foreground\">\n          {goal}\n        </p>\n      </div>\n\n      <TaskChecklist\n        title=\"Steps\"\n        steps={steps.map((step, index) => ({\n          label: `${String(index + 1).padStart(2, \"0\")} · ${step.title}`,\n          detail: step.detail,\n          state: step.state,\n        }))}\n        className=\"max-w-none rounded-none bg-transparent p-0 shadow-none\"\n      />\n\n      <AnimatePresence mode=\"wait\" initial={false}>\n        {approved ? (\n          <motion.div\n            key=\"approved\"\n            initial={{ opacity: 0, y: 6, height: \"auto\" }}\n            animate={{ opacity: 1, y: 0, height: \"auto\" }}\n            exit={{ opacity: 0, y: -6, height: \"auto\" }}\n            transition={morphTransition}\n            className=\"flex items-center gap-2.5 rounded-xl bg-muted/40 px-3 py-2.5\"\n          >\n            <CheckIcon className=\"size-4 shrink-0 text-brand\" />\n            <p className=\"min-w-0 flex-1 truncate text-sm font-normal text-muted-foreground\">\n              Plan approved · {title}\n            </p>\n            <Button\n              variant=\"ghost\"\n              size=\"sm\"\n              onClick={() => setApproved(false)}\n              className=\"gap-1 text-muted-foreground\"\n            >\n              <ChevronLeftIcon className=\"size-3.5\" />\n              Undo\n            </Button>\n          </motion.div>\n        ) : (\n          <motion.div\n            key=\"pending\"\n            initial={{ opacity: 0, y: 6, height: \"auto\" }}\n            animate={{ opacity: 1, y: 0, height: \"auto\" }}\n            exit={{ opacity: 0, y: -6, height: \"auto\" }}\n            transition={morphTransition}\n            className=\"flex items-center justify-end\"\n          >\n            <Button size=\"sm\" onClick={approve}>\n              Approve plan\n            </Button>\n          </motion.div>\n        )}\n      </AnimatePresence>\n    </motion.div>\n  )\n}\n\nexport { PlanViewer }\nexport type { PlanStep }\n",
       "type": "registry:ui"
     }

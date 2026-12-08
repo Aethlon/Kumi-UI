@@ -1,0 +1,29 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "agent-run-timeline",
+  "type": "registry:ui",
+  "title": "Agent run timeline",
+  "description": "Live run events with tool calls, controls and step progress.",
+  "category": "Agents",
+  "version": "0.1.0",
+  "status": "stable",
+  "files": [
+    {
+      "path": "packages/ui/src/agents/agent-run-timeline/agent-run-timeline.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "registryDependencies": [
+    "execution-controls",
+    "task-checklist",
+    "timeline",
+    "tool-call"
+  ]
+}

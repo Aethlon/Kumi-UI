@@ -1,0 +1,12 @@
+/* semantic/surfaces.css — dark (:root) semantics, layer 2. See README.md layering rules. */
+:root {
+  color-scheme: dark;
+
+  --background: var(--s02-abyss);
+  --card: var(--s02-ash);
+  --popover: var(--s02-ash);
+  --muted: var(--s02-charcoal);
+  --accent: var(--s02-charcoal);
+  --sidebar: var(--s02-abyss);
+  --overlay: rgb(0 0 0 / 80%);
+}

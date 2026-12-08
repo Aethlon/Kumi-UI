@@ -1,8 +1,8 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "queued-message-bar",
-  "title": "Queued Message Bar",
-  "description": "Kumi Queued Message Bar component, built on Base UI.",
+  "title": "Queued message bar",
+  "description": "Sends waiting above the composer, with remove and send-now.",
   "registryDependencies": [
     "button",
     "icons",
@@ -10,7 +10,7 @@
   ],
   "files": [
     {
-      "path": "src/components/ui/queued-message-bar.tsx",
+      "path": ".kumi-registry/queued-message-bar.tsx",
       "content": "import { Button } from \"@/components/ui/button\"\nimport { XIcon } from \"@/lib/icons\"\nimport { cn } from \"@/lib/utils\"\n\ninterface QueuedMessage {\n  id: string\n  text: string\n}\n\nfunction QueuedMessageBar({\n  items,\n  onRemove,\n  onSendNow,\n  className,\n}: {\n  items: QueuedMessage[]\n  onRemove?: (id: string) => void\n  onSendNow?: (id: string) => void\n  className?: string\n}) {\n  if (items.length === 0) return null\n\n  return (\n    <div\n      data-slot=\"queued-message-bar\"\n      aria-live=\"polite\"\n      className={cn(\"flex w-full flex-col gap-1.5\", className)}\n    >\n      <div className=\"flex items-center gap-2 px-1\">\n        <span className=\"font-dotmatrix text-[0.65rem] tracking-widest text-muted-foreground uppercase\">\n          Queued\n        </span>\n        <span className=\"font-dotmatrix text-[0.65rem] text-muted-foreground tabular-nums\">\n          {items.length}\n        </span>\n      </div>\n      <ul className=\"flex flex-col gap-1.5\">\n        {items.map((item, index) => (\n          <li\n            key={item.id}\n            className=\"flex items-center gap-2 rounded-lg bg-muted px-3 py-2\"\n          >\n            <span\n              aria-hidden\n              className=\"shrink-0 font-dotmatrix text-[0.65rem] text-muted-foreground tabular-nums\"\n            >\n              {String(index + 1).padStart(2, \"0\")}\n            </span>\n            <span\n              className=\"min-w-0 flex-1 truncate text-sm font-normal text-foreground\"\n              title={item.text}\n            >\n              {item.text}\n            </span>\n            {index === 0 && onSendNow ? (\n              <Button\n                variant=\"ghost\"\n                size=\"xs\"\n                aria-label={`Send now: ${item.text}`}\n                onClick={() => onSendNow(item.id)}\n                className=\"shrink-0 text-brand hover:bg-brand/10 hover:text-brand\"\n              >\n                Send now\n              </Button>\n            ) : null}\n            {onRemove ? (\n              <Button\n                variant=\"ghost\"\n                size=\"icon-xs\"\n                aria-label={`Remove queued message: ${item.text}`}\n                onClick={() => onRemove(item.id)}\n                className=\"shrink-0\"\n              >\n                <XIcon />\n              </Button>\n            ) : null}\n          </li>\n        ))}\n      </ul>\n    </div>\n  )\n}\n\nexport { QueuedMessageBar }\nexport type { QueuedMessage }\n",
       "type": "registry:ui"
     }

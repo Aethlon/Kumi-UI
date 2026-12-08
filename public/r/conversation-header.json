@@ -1,8 +1,8 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "conversation-header",
-  "title": "Conversation Header",
-  "description": "Kumi Conversation Header component, built on Base UI.",
+  "title": "Conversation header",
+  "description": "Session title, model badge and header actions.",
   "registryDependencies": [
     "button",
     "icons",
@@ -10,7 +10,7 @@
   ],
   "files": [
     {
-      "path": "src/components/ui/conversation-header.tsx",
+      "path": ".kumi-registry/conversation-header.tsx",
       "content": "import * as React from \"react\"\n\nimport { Button } from \"@/components/ui/button\"\nimport { ChevronLeftIcon } from \"@/lib/icons\"\nimport { cn } from \"@/lib/utils\"\n\nfunction ConversationHeader({\n  title,\n  subtitle,\n  badge,\n  actions,\n  onBack,\n  className,\n}: {\n  title: string\n  subtitle?: string\n  badge?: React.ReactNode\n  actions?: React.ReactNode\n  onBack?: () => void\n  className?: string\n}) {\n  return (\n    <header\n      data-slot=\"conversation-header\"\n      className={cn(\"flex items-center gap-2 px-2 py-2\", className)}\n    >\n      {onBack ? (\n        <Button variant=\"ghost\" size=\"icon-sm\" onClick={onBack} aria-label=\"Back to conversations\">\n          <ChevronLeftIcon />\n        </Button>\n      ) : null}\n      <div className=\"min-w-0 flex-1\">\n        <p className=\"truncate text-sm font-normal text-foreground\">{title}</p>\n        {subtitle ? (\n          <p className=\"truncate text-xs font-normal text-muted-foreground\">{subtitle}</p>\n        ) : null}\n      </div>\n      {badge}\n      {actions ? <div className=\"flex shrink-0 items-center gap-1\">{actions}</div> : null}\n    </header>\n  )\n}\n\nexport { ConversationHeader }\n",
       "type": "registry:ui"
     }

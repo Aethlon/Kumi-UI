@@ -1,14 +1,14 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "rating-input",
-  "title": "Rating Input",
-  "description": "Kumi Rating Input component, built on Base UI.",
+  "title": "Rating input",
+  "description": "Star rating with hover preview and toggle-off.",
   "registryDependencies": [
     "utils"
   ],
   "files": [
     {
-      "path": "src/components/ui/rating-input.tsx",
+      "path": ".kumi-registry/rating-input.tsx",
       "content": "import * as React from \"react\"\n\nimport { cn } from \"@/lib/utils\"\n\nfunction RatingInput({\n  value,\n  defaultValue = 0,\n  onValueChange,\n  max = 5,\n  label = \"Rating\",\n  className,\n}: {\n  value?: number\n  defaultValue?: number\n  onValueChange?: (value: number) => void\n  max?: number\n  label?: string\n  className?: string\n}) {\n  const [internal, setInternal] = React.useState(defaultValue)\n  const [hovered, setHovered] = React.useState<number | null>(null)\n  const current = value ?? internal\n  const shown = hovered ?? current\n\n  function select(next: number) {\n    const valueToSet = next === current ? 0 : next\n    if (value === undefined) setInternal(valueToSet)\n    onValueChange?.(valueToSet)\n  }\n\n  return (\n    <div\n      role=\"radiogroup\"\n      aria-label={label}\n      data-slot=\"rating-input\"\n      className={cn(\"inline-flex items-center gap-1\", className)}\n      onMouseLeave={() => setHovered(null)}\n    >\n      {Array.from({ length: max }, (_, index) => index + 1).map((star) => (\n        <button\n          key={star}\n          type=\"button\"\n          role=\"radio\"\n          aria-checked={star === current}\n          aria-label={`${star} of ${max}`}\n          onClick={() => select(star)}\n          onMouseEnter={() => setHovered(star)}\n          onFocus={() => setHovered(star)}\n          onBlur={() => setHovered(null)}\n          className={cn(\n            \"flex size-8 items-center justify-center rounded-lg text-xl leading-none outline-none transition-all duration-200 ease-[var(--ease-snappy)] hover:scale-110 focus-visible:ring-3 focus-visible:ring-ring/50\",\n            star <= shown ? \"text-brand\" : \"text-muted-foreground/40\",\n          )}\n        >\n          <span aria-hidden>{star <= shown ? \"★\" : \"☆\"}</span>\n        </button>\n      ))}\n      <span className=\"pl-1 font-dotmatrix text-xs text-muted-foreground\">\n        {shown > 0 ? `${shown}/${max}` : \"—\"}\n      </span>\n    </div>\n  )\n}\n\nexport { RatingInput }\n",
       "type": "registry:ui"
     }

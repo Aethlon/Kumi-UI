@@ -207,6 +207,7 @@ Direct usage: `<HugeiconsIcon icon={Some01Icon} size={16} strokeWidth={1.2} colo
 ## 7. Theming & Dynamic Fonts
 
 - **Dark is default** (`:root` in `src/index.css`); light theme = `.light` class override of the same tokens. Add themes by adding another selector block that overrides the same variables — never edit components.
+- Exactly one brand hue (teal `--brand`), fixed in both themes. There is no accent picker, no accent-attribute overrides, and no accent API on `ThemeProvider`/`useTheme` — never add one.
 - `ThemeProvider` (from `@/lib/theme`) toggles `.light`, persists to localStorage, respects `prefers-color-scheme`.
 - Fonts: Inter (400-700 + italics) via Google Fonts `@import` in `index.css`; OpenMono (400/500, SIL OFL) via CDN `@font-face` in `system02.css`. Tokens: `--font-sans`/`--font-serif` = Inter, `--font-mono`/`--font-dotmatrix` = OpenMono.
 - **Never** put theme-specific logic in components. If a color needs to change between themes, it's a token.

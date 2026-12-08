@@ -1,8 +1,8 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "task-checklist",
-  "title": "Task Checklist",
-  "description": "Kumi Task Checklist component, built on Base UI.",
+  "title": "Task checklist",
+  "description": "Execution plan with done, running and blocked steps.",
   "registryDependencies": [
     "icons",
     "spinner",
@@ -10,7 +10,7 @@
   ],
   "files": [
     {
-      "path": "src/components/ui/task-checklist.tsx",
+      "path": ".kumi-registry/task-checklist.tsx",
       "content": "import { Spinner } from \"@/components/ui/spinner\"\nimport { CheckIcon, OctagonXIcon } from \"@/lib/icons\"\nimport { cn } from \"@/lib/utils\"\n\ntype TaskState = \"done\" | \"running\" | \"pending\" | \"blocked\"\n\ninterface TaskStep {\n  label: string\n  state: TaskState\n  detail?: string\n}\n\nfunction TaskGlyph({ state }: { state: TaskState }) {\n  if (state === \"done\")\n    return (\n      <span className=\"s02-check-pop flex size-5 shrink-0 items-center justify-center rounded-full bg-brand/10 text-brand [&_svg]:size-3\">\n        <CheckIcon />\n      </span>\n    )\n  if (state === \"running\") return <Spinner className=\"size-4 shrink-0\" />\n  if (state === \"blocked\") return <OctagonXIcon className=\"size-4 shrink-0 text-rx-rose\" />\n  return (\n    <span\n      aria-hidden\n      className=\"size-2 shrink-0 translate-x-[3px] translate-y-[3px] rounded-full bg-muted-foreground/50\"\n    />\n  )\n}\n\nfunction TaskChecklist({\n  title = \"Execution plan\",\n  steps,\n  className,\n}: {\n  title?: string\n  steps: TaskStep[]\n  className?: string\n}) {\n  const done = steps.filter((step) => step.state === \"done\").length\n\n  return (\n    <div\n      data-slot=\"task-checklist\"\n      className={cn(\n        \"flex w-full max-w-md flex-col gap-3 rounded-2xl bg-card p-4 shadow-[var(--shadow-card)]\",\n        className,\n      )}\n    >\n      <div className=\"flex items-baseline justify-between gap-3\">\n        <p className=\"text-sm font-normal text-foreground\">{title}</p>\n        <p className=\"font-dotmatrix text-xs text-muted-foreground\">\n          {done} / {steps.length}\n        </p>\n      </div>\n      <ol className=\"grid gap-2.5\">\n        {steps.map((step) => (\n          <li key={step.label} className=\"flex items-center gap-2.5\">\n            <TaskGlyph state={step.state} />\n            <span\n              className={cn(\n                \"min-w-0 flex-1 truncate text-sm transition-[color,opacity] duration-[var(--duration-micro)] ease-[var(--ease-snappy)]\",\n                step.state === \"done\"\n                  ? \"font-normal text-muted-foreground line-through decoration-muted-foreground/50\"\n                  : step.state === \"pending\"\n                    ? \"font-normal text-muted-foreground\"\n                    : \"font-normal text-foreground\",\n              )}\n            >\n              {step.label}\n            </span>\n            {step.detail ? (\n              <span className=\"font-dotmatrix text-xs text-muted-foreground\">\n                {step.detail}\n              </span>\n            ) : null}\n            <span className=\"sr-only\">({step.state})</span>\n          </li>\n        ))}\n      </ol>\n    </div>\n  )\n}\n\nexport { TaskChecklist }\nexport type { TaskStep, TaskState }\n",
       "type": "registry:ui"
     }

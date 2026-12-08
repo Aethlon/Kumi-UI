@@ -1,0 +1,14 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&display=swap");
+@import "tailwindcss";
+
+/* Deterministic CSS: always scan the shipped sources so every component
+   utility lands in the bundle, even when automatic content detection would
+   miss files (gitignored, built outside the app root, etc.).
+   Paths are relative to this file (apps/docs/src/index.css). */
+@source "../../../packages/ui/src";
+@source "./";
+
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@import "../../../packages/tokens/src/index.css";
+@import "./styles/code.css";

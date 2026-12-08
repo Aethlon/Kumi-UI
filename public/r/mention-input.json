@@ -1,15 +1,15 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "mention-input",
-  "title": "Mention Input",
-  "description": "Kumi Mention Input component, built on Base UI.",
+  "title": "Mention input",
+  "description": "Type @ to reference files, agents and tools inline.",
   "registryDependencies": [
     "input",
     "utils"
   ],
   "files": [
     {
-      "path": "src/components/ui/mention-input.tsx",
+      "path": ".kumi-registry/mention-input.tsx",
       "content": "import * as React from \"react\"\n\nimport { Input } from \"@/components/ui/input\"\nimport { cn } from \"@/lib/utils\"\n\ninterface Mention {\n  id: string\n  label: string\n  detail?: string\n}\n\nfunction MentionInput({\n  mentions,\n  value,\n  defaultValue = \"\",\n  onValueChange,\n  onMentionSelect,\n  placeholder = \"Reference with @…\",\n  className,\n}: {\n  mentions: Mention[]\n  value?: string\n  defaultValue?: string\n  onValueChange?: (value: string) => void\n  onMentionSelect?: (mention: Mention) => void\n  placeholder?: string\n  className?: string\n}) {\n  const [internal, setInternal] = React.useState(defaultValue)\n  const current = value ?? internal\n\n  const atIndex = current.lastIndexOf(\"@\")\n  const afterAt = atIndex >= 0 ? current.slice(atIndex + 1) : null\n  const query = afterAt !== null && !/\\s/.test(afterAt) ? afterAt : null\n  const open = query !== null && query.length > 0\n  const visible = open\n    ? mentions.filter((mention) =>\n        mention.label.toLowerCase().includes(query.toLowerCase()),\n      )\n    : []\n\n  function set(next: string) {\n    if (value === undefined) setInternal(next)\n    onValueChange?.(next)\n  }\n\n  function pick(mention: Mention) {\n    const next = `${current.slice(0, atIndex)}@${mention.label} `\n    set(next)\n    onMentionSelect?.(mention)\n  }\n\n  return (\n    <div data-slot=\"mention-input\" className={cn(\"relative w-full max-w-sm\", className)}>\n      <Input\n        value={current}\n        onChange={(event) => set(event.target.value)}\n        onKeyDown={(event) => {\n          if (event.key === \"Enter\" && open && visible[0]) {\n            event.preventDefault()\n            pick(visible[0])\n          }\n        }}\n        placeholder={placeholder}\n        aria-label=\"Message with mentions\"\n        aria-expanded={open}\n      />\n      {open && visible.length > 0 ? (\n        <ul\n          role=\"listbox\"\n          aria-label=\"Mentions\"\n          className=\"s02-menu-in absolute inset-x-0 top-full z-50 mt-1.5 max-h-48 overflow-y-auto rounded-lg bg-popover p-1 shadow-[var(--shadow-surface)]\"\n        >\n          {visible.map((mention) => (\n            <li key={mention.id}>\n              <button\n                type=\"button\"\n                role=\"option\"\n                aria-selected={false}\n                onClick={() => pick(mention)}\n                className=\"flex w-full items-center gap-2 rounded-md px-2 py-1.5 text-left text-sm font-normal text-muted-foreground outline-none transition-colors duration-200 ease-[var(--ease-snappy)] hover:bg-muted hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/50\"\n              >\n                <span className=\"font-dotmatrix text-brand\">@{mention.label}</span>\n                {mention.detail ? (\n                  <span className=\"truncate text-xs\">{mention.detail}</span>\n                ) : null}\n              </button>\n            </li>\n          ))}\n        </ul>\n      ) : null}\n    </div>\n  )\n}\n\nexport { MentionInput }\nexport type { Mention }\n",
       "type": "registry:ui"
     }

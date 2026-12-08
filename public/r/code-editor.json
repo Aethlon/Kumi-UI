@@ -1,14 +1,14 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "code-editor",
-  "title": "Code Editor",
-  "description": "Kumi Code Editor component, built on Base UI.",
+  "title": "Code editor",
+  "description": "Editable code surface with gutter and line count.",
   "registryDependencies": [
     "utils"
   ],
   "files": [
     {
-      "path": "src/components/ui/code-editor.tsx",
+      "path": ".kumi-registry/code-editor.tsx",
       "content": "import * as React from \"react\"\n\nimport { cn } from \"@/lib/utils\"\n\nfunction CodeEditor({\n  value,\n  defaultValue = \"\",\n  onValueChange,\n  filename,\n  placeholder = \"// Write code…\",\n  className,\n}: {\n  value?: string\n  defaultValue?: string\n  onValueChange?: (value: string) => void\n  filename?: string\n  placeholder?: string\n  className?: string\n}) {\n  const [internal, setInternal] = React.useState(defaultValue)\n  const gutterRef = React.useRef<HTMLPreElement>(null)\n  const current = value ?? internal\n  const lines = current.split(\"\\n\").length\n\n  function syncScroll(event: React.UIEvent<HTMLTextAreaElement>) {\n    if (gutterRef.current) {\n      gutterRef.current.scrollTop = event.currentTarget.scrollTop\n    }\n  }\n\n  return (\n    <div\n      data-slot=\"code-editor\"\n      className={cn(\"flex w-full max-w-xl flex-col overflow-hidden rounded-2xl bg-card shadow-[var(--shadow-card)]\", className)}\n    >\n      {filename ? (\n        <p className=\"px-4 pt-3 font-dotmatrix text-xs text-muted-foreground\">{filename}</p>\n      ) : null}\n      <div className=\"flex min-h-40\">\n        <pre\n          ref={gutterRef}\n          aria-hidden\n          className=\"w-11 shrink-0 overflow-hidden px-3 py-3 text-right font-dotmatrix text-xs leading-5 text-muted-foreground/60 select-none\"\n        >\n          {Array.from({ length: lines }, (_, index) => (\n            <div key={index}>{index + 1}</div>\n          ))}\n        </pre>\n        <textarea\n          value={current}\n          onChange={(event) => {\n            if (value === undefined) setInternal(event.target.value)\n            onValueChange?.(event.target.value)\n          }}\n          onScroll={syncScroll}\n          onKeyDown={(event) => {\n            if (event.key === \"Tab\") {\n              event.preventDefault()\n              const target = event.currentTarget\n              const start = target.selectionStart\n              const next = `${current.slice(0, start)}  ${current.slice(target.selectionEnd)}`\n              if (value === undefined) setInternal(next)\n              onValueChange?.(next)\n              requestAnimationFrame(() => {\n                target.selectionStart = target.selectionEnd = start + 2\n              })\n            }\n          }}\n          placeholder={placeholder}\n          aria-label={filename ? `Editor for ${filename}` : \"Code editor\"}\n          spellCheck={false}\n          className=\"min-w-0 flex-1 resize-y bg-transparent px-2 py-3 font-dotmatrix text-xs leading-5 text-foreground outline-none placeholder:text-muted-foreground/50\"\n        />\n      </div>\n      <p className=\"px-4 pb-2.5 font-dotmatrix text-[0.6rem] text-muted-foreground\">\n        {lines} LINES · {current.length} CHARS\n      </p>\n    </div>\n  )\n}\n\nexport { CodeEditor }\n",
       "type": "registry:ui"
     }

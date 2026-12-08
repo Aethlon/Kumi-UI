@@ -1,0 +1,29 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "notification-stack",
+  "type": "registry:ui",
+  "title": "Notification stack",
+  "description": "Toast cards fanned in a deck — dismiss the front to reveal the next.",
+  "category": "Data display",
+  "version": "0.1.0",
+  "status": "stable",
+  "files": [
+    {
+      "path": "packages/ui/src/data-display/notification-stack/notification-stack.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "button"
+  ]
+}

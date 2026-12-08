@@ -1,15 +1,15 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "prompt-composer",
-  "title": "Prompt Composer",
-  "description": "Kumi Prompt Composer component, built on Base UI.",
+  "title": "Prompt composer",
+  "description": "Auto-resizing prompt input with toolbar slots and send/stop.",
   "registryDependencies": [
     "send-button",
     "utils"
   ],
   "files": [
     {
-      "path": "src/components/ui/prompt-composer.tsx",
+      "path": ".kumi-registry/prompt-composer.tsx",
       "content": "import * as React from \"react\"\n\nimport { SendButton } from \"@/components/ui/send-button\"\nimport { cn } from \"@/lib/utils\"\n\nfunction PromptComposer({\n  value,\n  defaultValue = \"\",\n  onValueChange,\n  onSubmit,\n  placeholder = \"Message the agent…\",\n  streaming = false,\n  onStop,\n  attachments,\n  leftActions,\n  rightActions,\n  footer,\n  className,\n}: {\n  value?: string\n  defaultValue?: string\n  onValueChange?: (value: string) => void\n  onSubmit?: (value: string) => void\n  placeholder?: string\n  streaming?: boolean\n  onStop?: () => void\n  attachments?: React.ReactNode\n  leftActions?: React.ReactNode\n  rightActions?: React.ReactNode\n  footer?: React.ReactNode\n  className?: string\n}) {\n  const textareaRef = React.useRef<HTMLTextAreaElement>(null)\n  const [internal, setInternal] = React.useState(defaultValue)\n  const current = value ?? internal\n\n  React.useEffect(() => {\n    const el = textareaRef.current\n    if (!el) return\n    el.style.height = \"auto\"\n    el.style.height = `${Math.min(el.scrollHeight, 200)}px`\n  }, [current])\n\n  function submit() {\n    const text = current.trim()\n    if (!text || streaming) return\n    onSubmit?.(text)\n    if (value === undefined) setInternal(\"\")\n    onValueChange?.(\"\")\n  }\n\n  return (\n    <div\n      data-slot=\"prompt-composer\"\n      className={cn(\n        \"w-full rounded-2xl bg-card p-2 shadow-[var(--shadow-card)] transition-shadow duration-200 ease-[var(--ease-smooth)] focus-within:shadow-[var(--shadow-card),0_0_0_3px_color-mix(in_srgb,var(--brand)_18%,transparent)]\",\n        className,\n      )}\n    >\n      {attachments ? <div className=\"px-1.5 pt-1 pb-2\">{attachments}</div> : null}\n      <textarea\n        ref={textareaRef}\n        value={current}\n        onChange={(event) => {\n          if (value === undefined) setInternal(event.target.value)\n          onValueChange?.(event.target.value)\n        }}\n        onKeyDown={(event) => {\n          if (event.key === \"Enter\" && !event.shiftKey) {\n            event.preventDefault()\n            submit()\n          }\n        }}\n        placeholder={placeholder}\n        aria-label=\"Prompt\"\n        rows={1}\n        className=\"max-h-50 w-full resize-none bg-transparent px-2.5 pt-1.5 pb-2 text-sm font-normal text-foreground outline-none placeholder:text-muted-foreground/70\"\n      />\n      <div className=\"flex items-center gap-1.5 px-1\">\n        {leftActions}\n        <div className=\"ml-auto flex items-center gap-1.5\">\n          {rightActions}\n          <SendButton\n            state={streaming ? \"stop\" : \"send\"}\n            onSend={submit}\n            onStop={onStop}\n            disabled={!streaming && current.trim().length === 0}\n          />\n        </div>\n      </div>\n      {footer ? (\n        <div className=\"px-2.5 pt-2 pb-0.5 font-dotmatrix text-[0.65rem] text-muted-foreground\">\n          {footer}\n        </div>\n      ) : null}\n    </div>\n  )\n}\n\nexport { PromptComposer }\n",
       "type": "registry:ui"
     }

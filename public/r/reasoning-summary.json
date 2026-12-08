@@ -1,8 +1,8 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "reasoning-summary",
-  "title": "Reasoning Summary",
-  "description": "Kumi Reasoning Summary component, built on Base UI.",
+  "title": "Reasoning summary",
+  "description": "Expandable model reasoning with per-step timing.",
   "dependencies": [
     "@phosphor-icons/react"
   ],
@@ -13,7 +13,7 @@
   ],
   "files": [
     {
-      "path": "src/components/ui/reasoning-summary.tsx",
+      "path": ".kumi-registry/reasoning-summary.tsx",
       "content": "import { Brain } from \"@phosphor-icons/react\"\n\nimport {\n  Collapsible,\n  CollapsibleContent,\n  CollapsibleTrigger,\n} from \"@/components/ui/collapsible\"\nimport { ChevronDownIcon } from \"@/lib/icons\"\nimport { cn } from \"@/lib/utils\"\n\ninterface ReasoningStep {\n  label: string\n  duration?: string\n}\n\nfunction ReasoningSummary({\n  steps,\n  totalDuration,\n  defaultOpen = false,\n  className,\n}: {\n  steps: ReasoningStep[]\n  totalDuration?: string\n  defaultOpen?: boolean\n  className?: string\n}) {\n  return (\n    <Collapsible\n      defaultOpen={defaultOpen}\n      data-slot=\"reasoning-summary\"\n      className={cn(\"w-full max-w-md\", className)}\n    >\n      <CollapsibleTrigger className=\"group flex w-full items-center gap-2 rounded-lg px-2 py-1.5 text-left outline-none transition-colors duration-200 ease-[var(--ease-snappy)] hover:bg-muted/60 focus-visible:ring-3 focus-visible:ring-ring/50\">\n        <Brain size={16} weight=\"light\" className=\"shrink-0 text-muted-foreground\" />\n        <span className=\"text-sm font-normal text-muted-foreground\">\n          Reasoning\n        </span>\n        {totalDuration ? (\n          <span className=\"font-dotmatrix text-xs text-muted-foreground\">\n            {totalDuration}\n          </span>\n        ) : null}\n        <ChevronDownIcon className=\"ml-auto size-4 text-muted-foreground transition-transform duration-300 ease-[var(--ease-smooth)] group-data-open:rotate-180\" />\n      </CollapsibleTrigger>\n      <CollapsibleContent className=\"overflow-hidden transition-[height] duration-[var(--duration-layout)] ease-[var(--ease-smooth)]\">\n        <ol className=\"mt-1 grid gap-1 pl-2 shadow-[inset_2px_0_0_var(--brand)]\">\n          {steps.map((step) => (\n            <li\n              key={step.label}\n              className=\"flex items-baseline gap-2.5 rounded-md px-2 py-1 text-sm font-normal text-muted-foreground transition-colors duration-200 ease-[var(--ease-snappy)] hover:bg-muted/60 hover:text-foreground\"\n            >\n              <span aria-hidden className=\"size-1.5 shrink-0 translate-y-[-2px] rounded-full bg-brand/70\" />\n              <span className=\"min-w-0 flex-1\">{step.label}</span>\n              {step.duration ? (\n                <span className=\"font-dotmatrix text-xs\">{step.duration}</span>\n              ) : null}\n            </li>\n          ))}\n        </ol>\n      </CollapsibleContent>\n    </Collapsible>\n  )\n}\n\nexport { ReasoningSummary }\nexport type { ReasoningStep }\n",
       "type": "registry:ui"
     }

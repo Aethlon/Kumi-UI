@@ -1,14 +1,14 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "widget-card",
-  "title": "Widget Card",
-  "description": "Kumi Widget Card component, built on Base UI.",
+  "title": "Widget card",
+  "description": "Inline interactive widget surface with title and footer.",
   "registryDependencies": [
     "utils"
   ],
   "files": [
     {
-      "path": "src/components/ui/widget-card.tsx",
+      "path": ".kumi-registry/widget-card.tsx",
       "content": "import * as React from \"react\"\n\nimport { cn } from \"@/lib/utils\"\n\nfunction WidgetCard({\n  title,\n  action,\n  footer,\n  className,\n  children,\n}: {\n  title: string\n  action?: React.ReactNode\n  footer?: React.ReactNode\n  className?: string\n  children: React.ReactNode\n}) {\n  return (\n    <section\n      data-slot=\"widget-card\"\n      aria-label={title}\n      className={cn(\n        \"flex w-full max-w-sm flex-col gap-3 rounded-2xl bg-card p-4 shadow-[var(--shadow-card)]\",\n        className,\n      )}\n    >\n      <div className=\"flex items-center gap-2\">\n        <h3 className=\"min-w-0 flex-1 truncate text-sm font-normal text-foreground\">{title}</h3>\n        {action}\n      </div>\n      <div className=\"min-w-0\">{children}</div>\n      {footer}\n    </section>\n  )\n}\n\nexport { WidgetCard }\n",
       "type": "registry:ui"
     }

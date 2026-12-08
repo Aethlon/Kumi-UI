@@ -1,0 +1,9 @@
+/* motion/easing.css — layer 3 easing curves (eased tweens only, no spring physics). Mirrored in src/lib/motion.ts. */
+:root {
+  /* eased tweens · smooth by default. --ease-spring is a gentle overshoot
+     *curve* on a tween (no physics loop), used only for menus/popovers. */
+  --ease-snappy: cubic-bezier(0.25, 1, 0.5, 1);
+  --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-exit: cubic-bezier(0.55, 0, 1, 0.45);
+  --ease-spring: cubic-bezier(0.34, 1.4, 0.64, 1);
+}

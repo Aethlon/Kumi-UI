@@ -1,0 +1,34 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "retry-policy-card",
+  "type": "registry:ui",
+  "title": "Retry policy",
+  "description": "Backoff configuration: retries, strategy, base delay and jitter.",
+  "category": "Agents",
+  "version": "0.1.0",
+  "status": "stable",
+  "files": [
+    {
+      "path": "packages/ui/src/agents/retry-policy-card/retry-policy-card.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "button",
+    "field",
+    "number-input",
+    "segmented-control",
+    "slider",
+    "switch"
+  ]
+}

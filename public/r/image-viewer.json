@@ -1,15 +1,15 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "image-viewer",
-  "title": "Image Viewer",
-  "description": "Kumi Image Viewer component, built on Base UI.",
+  "title": "Image viewer",
+  "description": "Generated or attached image in a focused dialog.",
   "registryDependencies": [
     "button",
     "dialog"
   ],
   "files": [
     {
-      "path": "src/components/ui/image-viewer.tsx",
+      "path": ".kumi-registry/image-viewer.tsx",
       "content": "import { Button } from \"@/components/ui/button\"\nimport {\n  Dialog,\n  DialogContent,\n  DialogDescription,\n  DialogHeader,\n  DialogTitle,\n  DialogTrigger,\n} from \"@/components/ui/dialog\"\n\nfunction ImageViewer({\n  src,\n  alt,\n  caption,\n  triggerLabel = \"View image\",\n  className,\n}: {\n  src: string\n  alt: string\n  caption?: string\n  triggerLabel?: string\n  className?: string\n}) {\n  return (\n    <Dialog>\n      <DialogTrigger render={<Button variant=\"outline\" className={className} />}>\n        {triggerLabel}\n      </DialogTrigger>\n      <DialogContent className=\"max-w-2xl\">\n        <DialogHeader>\n          <DialogTitle>{alt}</DialogTitle>\n          {caption ? <DialogDescription>{caption}</DialogDescription> : null}\n        </DialogHeader>\n        <img\n          src={src}\n          alt={alt}\n          className=\"max-h-[60vh] w-full rounded-xl object-contain\"\n        />\n        {caption ? (\n          <p className=\"text-center font-dotmatrix text-xs text-muted-foreground\">{caption}</p>\n        ) : null}\n      </DialogContent>\n    </Dialog>\n  )\n}\n\nexport { ImageViewer }\n",
       "type": "registry:ui"
     }

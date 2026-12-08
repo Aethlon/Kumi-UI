@@ -1,6 +1,2 @@
-import { clsx, type ClassValue } from "clsx"
-import { twMerge } from "tailwind-merge"
-
-export function cn(...inputs: ClassValue[]) {
-  return twMerge(clsx(inputs))
-}
+/* Bridge: implementation moved to @kumi/utils (packages/utils/src/cn.ts). */
+export { cn } from "../../packages/utils/src/cn"

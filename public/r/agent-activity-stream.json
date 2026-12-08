@@ -1,8 +1,8 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "agent-activity-stream",
-  "title": "Agent Activity Stream",
-  "description": "Kumi Agent Activity Stream component, built on Base UI.",
+  "title": "Agent activity stream",
+  "description": "Real-time execution events on a quiet rail.",
   "dependencies": [
     "motion"
   ],
@@ -12,7 +12,7 @@
   ],
   "files": [
     {
-      "path": "src/components/ui/agent-activity-stream.tsx",
+      "path": ".kumi-registry/agent-activity-stream.tsx",
       "content": "import { motion, useReducedMotion } from \"motion/react\"\n\nimport { fadeUp, staggerContainer } from \"@/lib/motion\"\nimport { cn } from \"@/lib/utils\"\n\ninterface ActivityEvent {\n  time: string\n  label: string\n  actor?: string\n  live?: boolean\n}\n\nfunction AgentActivityStream({\n  events,\n  className,\n}: {\n  events: ActivityEvent[]\n  className?: string\n}) {\n  const reduceMotion = useReducedMotion()\n  if (reduceMotion) {\n    return (\n      <ol\n        data-slot=\"agent-activity-stream\"\n        aria-label=\"Agent activity\"\n        className={cn(\"relative flex w-full max-w-md flex-col gap-4 pl-1\", className)}\n      >\n        <span aria-hidden className=\"absolute top-2 bottom-2 left-[7px] w-px bg-border\" />\n        {events.map((event, index) => (\n          <li key={index} className=\"relative flex items-baseline gap-3 pl-5\">\n            <span\n              aria-hidden\n              className={cn(\n                \"absolute top-1.5 left-0 size-[13px] rounded-full border bg-background\",\n                event.live ? \"border-brand bg-brand s02-breathe\" : \"border-muted-foreground/40\",\n              )}\n            />\n            <span className=\"min-w-0 flex-1\">\n              <span className=\"block truncate text-sm font-normal text-foreground\">\n                {event.label}\n              </span>\n              {event.actor ? (\n                <span className=\"mt-0.5 block font-dotmatrix text-[0.65rem] text-muted-foreground\">\n                  {event.actor}\n                </span>\n              ) : null}\n            </span>\n            <span className=\"shrink-0 font-dotmatrix text-xs text-muted-foreground\">\n              {event.time}\n            </span>\n          </li>\n        ))}\n      </ol>\n    )\n  }\n  return (\n    <motion.ol\n      data-slot=\"agent-activity-stream\"\n      aria-label=\"Agent activity\"\n      variants={staggerContainer}\n      initial=\"hidden\"\n      animate=\"visible\"\n      className={cn(\"relative flex w-full max-w-md flex-col gap-4 pl-1\", className)}\n    >\n      <span aria-hidden className=\"absolute top-2 bottom-2 left-[7px] w-px bg-border\" />\n      {events.map((event, index) => (\n        <motion.li\n          key={index}\n          variants={fadeUp}\n          className=\"relative flex items-baseline gap-3 pl-5\"\n        >\n          <span\n            aria-hidden\n            className={cn(\n              \"absolute top-1.5 left-0 size-[13px] rounded-full border bg-background\",\n              event.live ? \"border-brand bg-brand s02-breathe\" : \"border-muted-foreground/40\",\n            )}\n          />\n          <span className=\"min-w-0 flex-1\">\n            <span className=\"block truncate text-sm font-normal text-foreground\">\n              {event.label}\n            </span>\n            {event.actor ? (\n              <span className=\"mt-0.5 block font-dotmatrix text-[0.65rem] text-muted-foreground\">\n                {event.actor}\n              </span>\n            ) : null}\n          </span>\n          <span className=\"shrink-0 font-dotmatrix text-xs text-muted-foreground\">\n            {event.time}\n          </span>\n        </motion.li>\n      ))}\n    </motion.ol>\n  )\n}\n\nexport { AgentActivityStream }\nexport type { ActivityEvent }\n",
       "type": "registry:ui"
     }

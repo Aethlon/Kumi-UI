@@ -1,8 +1,8 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "quality-gate",
-  "title": "Quality Gate",
-  "description": "Kumi Quality Gate component, built on Base UI.",
+  "title": "Quality gate",
+  "description": "Validation checks with an overall pass, fail or pending verdict.",
   "registryDependencies": [
     "badge",
     "icons",
@@ -10,7 +10,7 @@
   ],
   "files": [
     {
-      "path": "src/components/ui/quality-gate.tsx",
+      "path": ".kumi-registry/quality-gate.tsx",
       "content": "import { Badge } from \"@/components/ui/badge\"\nimport { CheckIcon, OctagonXIcon } from \"@/lib/icons\"\nimport { cn } from \"@/lib/utils\"\n\ntype GateStatus = \"pass\" | \"fail\" | \"pending\"\n\ninterface QualityCheck {\n  label: string\n  status: GateStatus\n  detail?: string\n}\n\nfunction QualityGate({\n  title = \"Quality gate\",\n  checks,\n  className,\n}: {\n  title?: string\n  checks: QualityCheck[]\n  className?: string\n}) {\n  const failed = checks.some((check) => check.status === \"fail\")\n  const pending = checks.some((check) => check.status === \"pending\")\n  const overall: GateStatus = failed ? \"fail\" : pending ? \"pending\" : \"pass\"\n\n  return (\n    <div\n      data-slot=\"quality-gate\"\n      className={cn(\n        \"flex w-full max-w-md flex-col gap-3 rounded-2xl bg-card p-4 shadow-[var(--shadow-card)]\",\n        className,\n      )}\n    >\n      <div className=\"flex items-center justify-between gap-3\">\n        <p className=\"text-sm font-normal text-foreground\">{title}</p>\n        <Badge\n          variant=\"secondary\"\n          className={cn(\n            \"font-dotmatrix text-[0.6rem]\",\n            overall === \"pass\" && \"bg-brand/10 text-brand\",\n            overall === \"fail\" && \"bg-rx-rose/10 text-rx-rose\",\n            overall === \"pending\" && \"bg-rx-amber/10 text-rx-amber\",\n          )}\n        >\n          {overall.toUpperCase()}\n        </Badge>\n      </div>\n      <ul className=\"grid gap-2\">\n        {checks.map((check) => (\n          <li key={check.label} className=\"flex items-center gap-2.5 text-sm\">\n            {check.status === \"pass\" ? (\n              <CheckIcon className=\"size-4 shrink-0 text-brand\" />\n            ) : check.status === \"fail\" ? (\n              <OctagonXIcon className=\"size-4 shrink-0 text-rx-rose\" />\n            ) : (\n              <span aria-hidden className=\"size-1.5 shrink-0 translate-x-[3px] rounded-full bg-rx-amber\" />\n            )}\n            <span className=\"min-w-0 flex-1 truncate font-normal text-foreground\">\n              {check.label}\n            </span>\n            {check.detail ? (\n              <span className=\"font-dotmatrix text-xs text-muted-foreground\">\n                {check.detail}\n              </span>\n            ) : null}\n          </li>\n        ))}\n      </ul>\n    </div>\n  )\n}\n\nexport { QualityGate }\nexport type { QualityCheck, GateStatus }\n",
       "type": "registry:ui"
     }

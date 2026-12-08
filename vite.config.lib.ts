@@ -4,6 +4,10 @@ import react from "@vitejs/plugin-react"
 import tailwindcss from "@tailwindcss/vite"
 import dts from "vite-plugin-dts"
 
+const root = import.meta.dirname
+
+/* npm packages stay external; workspace packages (@kumi/*) are bundled so the
+   published package is self-contained. */
 const external = [
   "react",
   "react-dom",
@@ -21,34 +25,41 @@ const external = [
 export default defineConfig({
   plugins: [
     react(),
-    tailwindcss({ input: "src/index.css" }),
+    tailwindcss(),
     dts({
       tsconfigPath: "./tsconfig.lib.json",
-      rollupTypes: false,
+      rollupTypes: true,
       insertTypesEntry: true,
-      entryRoot: "src",
+      entryRoot: ".",
     }),
   ],
   resolve: {
-    alias: {
-      "@": path.resolve(import.meta.dirname, "./src"),
-    },
+    alias: [
+      { find: /^@\//, replacement: path.resolve(root, "./src/") },
+      {
+        find: /^@kumi\/ui\/(.+)$/,
+        replacement: path.resolve(root, "./packages/ui/src/$1"),
+      },
+      { find: "@kumi/ui", replacement: path.resolve(root, "./packages/ui/src/index.ts") },
+      { find: "@kumi/utils", replacement: path.resolve(root, "./packages/utils/src/index.ts") },
+      { find: "@kumi/hooks", replacement: path.resolve(root, "./packages/hooks/src/index.ts") },
+      { find: "@kumi/icons", replacement: path.resolve(root, "./packages/icons/src/index.ts") },
+    ],
   },
+  publicDir: false,
   build: {
     lib: {
-      entry: "src/lib/index.ts",
+      entry: path.resolve(root, "./tooling/lib-entry.ts"),
       formats: ["es"],
       fileName: "index",
     },
     outDir: "dist",
+    emptyOutDir: true,
     sourcemap: true,
     cssCodeSplit: false,
     rollupOptions: {
-      external: (id) => external.some((p) => id === p || id.startsWith(`${p}/`)),
-      output: {
-        preserveModules: true,
-        preserveModulesRoot: "src",
-      },
+      external: (id) => external.some((pkg) => id === pkg || id.startsWith(`${pkg}/`)),
+      output: { assetFileNames: "index.[ext]" },
     },
   },
 })

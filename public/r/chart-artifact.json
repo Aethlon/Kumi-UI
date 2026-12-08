@@ -1,8 +1,8 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "chart-artifact",
-  "title": "Chart Artifact",
-  "description": "Kumi Chart Artifact component, built on Base UI.",
+  "title": "Chart artifact",
+  "description": "Generated bar or line chart in an artifact container.",
   "dependencies": [
     "recharts"
   ],
@@ -12,7 +12,7 @@
   ],
   "files": [
     {
-      "path": "src/components/ui/chart-artifact.tsx",
+      "path": ".kumi-registry/chart-artifact.tsx",
       "content": "import {\n  Bar,\n  BarChart,\n  CartesianGrid,\n  Cell,\n  Line,\n  LineChart,\n  XAxis,\n} from \"recharts\"\n\nimport { Artifact } from \"@/components/ui/artifact\"\nimport type { ChartConfig } from \"@/components/ui/chart\"\nimport {\n  ChartContainer,\n  ChartTooltip,\n  ChartTooltipContent,\n} from \"@/components/ui/chart\"\n\ninterface ChartArtifactPoint {\n  label: string\n  value: number\n}\n\nconst config = {\n  value: { label: \"Value\", color: \"var(--chart-1)\" },\n} satisfies ChartConfig\n\nfunction formatValue(value: number) {\n  return value.toLocaleString(undefined, { maximumFractionDigits: 1 })\n}\n\nfunction ChartArtifact({\n  title,\n  data,\n  kind = \"bar\",\n  version,\n  className,\n}: {\n  title: string\n  data: ChartArtifactPoint[]\n  kind?: \"bar\" | \"line\"\n  version?: string\n  className?: string\n}) {\n  const last = data[data.length - 1]\n\n  return (\n    <Artifact\n      title={title}\n      version={version}\n      className={className}\n      footer={\n        last\n          ? `${data.length} POINTS · LAST ${formatValue(last.value)}`\n          : undefined\n      }\n    >\n      {data.length === 0 ? (\n        <p className=\"py-6 text-sm font-normal text-muted-foreground\">\n          No data to chart yet.\n        </p>\n      ) : (\n        <ChartContainer config={config} className=\"h-48 w-full\">\n          {kind === \"bar\" ? (\n            <BarChart data={data} accessibilityLayer>\n              <CartesianGrid vertical={false} />\n              <XAxis\n                dataKey=\"label\"\n                tickLine={false}\n                axisLine={false}\n                tickMargin={8}\n              />\n              <ChartTooltip cursor={false} content={<ChartTooltipContent />} />\n              <Bar dataKey=\"value\" radius={4} fill=\"var(--color-value)\">\n                {data.map((point, index) => (\n                  <Cell\n                    key={`${point.label}-${index}`}\n                    fill={\n                      index === data.length - 1\n                        ? \"var(--chart-2)\"\n                        : \"var(--color-value)\"\n                    }\n                  />\n                ))}\n              </Bar>\n            </BarChart>\n          ) : (\n            <LineChart data={data} accessibilityLayer>\n              <CartesianGrid vertical={false} />\n              <XAxis\n                dataKey=\"label\"\n                tickLine={false}\n                axisLine={false}\n                tickMargin={8}\n              />\n              <ChartTooltip cursor={false} content={<ChartTooltipContent />} />\n              <Line\n                dataKey=\"value\"\n                type=\"monotone\"\n                stroke=\"var(--color-value)\"\n                strokeWidth={2}\n                dot={false}\n                activeDot={{ r: 3 }}\n              />\n            </LineChart>\n          )}\n        </ChartContainer>\n      )}\n    </Artifact>\n  )\n}\n\nexport { ChartArtifact }\nexport type { ChartArtifactPoint }\n",
       "type": "registry:ui"
     }

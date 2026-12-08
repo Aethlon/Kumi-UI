@@ -1,0 +1,27 @@
+/* semantic/states.css — dark (:root) semantics, layer 2. See README.md layering rules. */
+:root {
+  --primary: var(--s02-ghost);
+  --secondary: var(--s02-ash);
+  --destructive: #f0f0f2;
+  --chart-1: var(--s02-ghost);
+  --chart-2: var(--brand);
+  --chart-3: var(--s02-smoke);
+  --chart-4: oklch(0.439 0 0);
+  --chart-5: oklch(0.269 0 0);
+  --sidebar-primary: var(--s02-ghost);
+  --sidebar-accent: var(--s02-charcoal);
+  --brand: var(--s02-teal);
+  --aurora-sky: var(--s02-sky);
+  --aurora-flamingo: var(--s02-flamingo);
+  --aurora-blush: var(--s02-blush);
+  --aurora-sage: var(--s02-sage);
+  --rx-teal: var(--s02-rx-teal);
+  --rx-sky: var(--s02-rx-sky);
+  --rx-emerald: var(--s02-rx-emerald);
+  --rx-lime: var(--s02-rx-lime);
+  --rx-amber: var(--s02-rx-amber);
+  --rx-orange: var(--s02-rx-orange);
+  --rx-rose: var(--s02-rx-rose);
+  --rx-cyan: var(--s02-rx-cyan);
+  --rx-violet: var(--s02-rx-violet);
+}

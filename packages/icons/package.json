@@ -1,0 +1,21 @@
+{
+  "name": "@kumi/icons",
+  "version": "0.1.0",
+  "description": "Kumi Phosphor icon wrappers (lucide-compatible API, weight light).",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "files": [
+    "src"
+  ],
+  "sideEffects": false,
+  "peerDependencies": {
+    "@phosphor-icons/react": "^2.1.10",
+    "react": "^19.2.8"
+  }
+}

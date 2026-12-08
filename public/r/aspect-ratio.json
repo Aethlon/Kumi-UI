@@ -1,14 +1,14 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "aspect-ratio",
-  "title": "Aspect Ratio",
-  "description": "Kumi Aspect Ratio component, built on Base UI.",
+  "title": "Aspect ratio",
+  "description": "Locks content to a fixed width-to-height ratio.",
   "registryDependencies": [
     "utils"
   ],
   "files": [
     {
-      "path": "src/components/ui/aspect-ratio.tsx",
+      "path": ".kumi-registry/aspect-ratio.tsx",
       "content": "import { cn } from \"@/lib/utils\"\n\ntype AspectRatioPreset = \"16/9\" | \"19/9\" | \"21/9\" | \"4/3\" | \"1/1\" | \"9/16\" | \"3/2\" | \"2/3\"\n\nconst ASPECT_RATIO_PRESETS: Record<AspectRatioPreset, number> = {\n  \"16/9\": 16 / 9,\n  \"19/9\": 19 / 9,\n  \"21/9\": 21 / 9,\n  \"4/3\": 4 / 3,\n  \"1/1\": 1,\n  \"9/16\": 9 / 16,\n  \"3/2\": 3 / 2,\n  \"2/3\": 2 / 3,\n}\n\nfunction AspectRatio({\n  ratio,\n  preset,\n  className,\n  style,\n  ...props\n}: React.ComponentProps<\"div\"> & {\n  /** Explicit ratio (width / height). Wins over `preset` when both are given. */\n  ratio?: number\n  /** Named ratio preset, used when `ratio` is not given. */\n  preset?: AspectRatioPreset\n}) {\n  const resolvedRatio = ratio ?? (preset ? ASPECT_RATIO_PRESETS[preset] : 16 / 9)\n\n  return (\n    <div\n      data-slot=\"aspect-ratio\"\n      data-preset={preset}\n      style={\n        {\n          ...style,\n          \"--ratio\": resolvedRatio,\n        } as React.CSSProperties\n      }\n      className={cn(\"relative aspect-(--ratio)\", className)}\n      {...props}\n    />\n  )\n}\n\nexport { AspectRatio, ASPECT_RATIO_PRESETS }\nexport type { AspectRatioPreset }\n",
       "type": "registry:ui"
     }

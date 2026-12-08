@@ -1,0 +1,26 @@
+/* primitives/spacing.css — layer 1/3 spacing scale (8pt grid) + layout measures. Canonical: docs/SPACING-SYSTEM.md. */
+:root {
+  /* --- spacing scale · 8pt grid, 4/2 half-steps. Canonical: docs/SPACING-SYSTEM.md.
+     Every gap, pad and margin must resolve to one of these values. --- */
+  --space-0: 0;
+  --space-1: 0.125rem; /* 2px  hairline / ring offset */
+  --space-2: 0.25rem;  /* 4px  icon nudge, badge pad */
+  --space-3: 0.5rem;   /* 8px  tight inline gap */
+  --space-4: 0.75rem;  /* 12px control padding */
+  --space-5: 1rem;     /* 16px default gap / pad */
+  --space-6: 1.5rem;   /* 24px card pad, block gap */
+  --space-7: 2rem;     /* 32px between components */
+  --space-8: 2.5rem;   /* 40px small section */
+  --space-9: 3rem;     /* 48px section */
+  --space-10: 4rem;    /* 64px large section */
+  --space-11: 5rem;    /* 80px block separation */
+  --space-12: 6rem;    /* 96px hero / major division */
+  --space-13: 8rem;    /* 128px full-bleed band */
+
+  /* --- layout measures --- */
+  --page-max: 80rem;   /* 1280px */
+  --prose-max: 62ch;
+  --rail-width: 16rem;
+  --stage-pad: var(--space-8);
+  --stage-pad-lg: var(--space-9);
+}

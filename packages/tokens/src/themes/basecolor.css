@@ -1,0 +1,138 @@
+/* themes/basecolor.css — theme-generator scoped [data-basecolor] primitive overrides + the load-bearing semantic remaps. Residual block preserved verbatim from system02.css (imported last among themes). */
+/* =============================================================================
+   Theme generator base palettes — scoped overrides
+   -----------------------------------------------------------------------------
+   Appended for the Theme generator page (docs route "create"): a preview
+   stage sets data-basecolor on its wrapper and only that stage retints —
+   the global app theme (and :root primitives) are untouched. Neutral has
+   no block: it is the default ramp above.
+
+   The two generic remap blocks below are load-bearing, not decoration:
+   semantics (--background, --card, …) are declared on :root as
+   var(--s02-*) and inherit their *computed* value, so redefining
+   primitives alone on a descendant would never reach components.
+   The remaps re-declare the same semantic names on the stage element,
+   where var(--s02-*) resolves against the stage's tinted primitives.
+   Light-context variants follow the app's .light / [data-theme="light"]
+   convention so a stage inside a light app maps to the light end.
+   ============================================================================= */
+[data-basecolor="stone"] {
+  /* dark end · warm */
+  --s02-abyss: #0c0a09;
+  --s02-ash: #1c1917;
+  --s02-charcoal: #292524;
+  --s02-graphite: #44403c;
+  --s02-smoke: #a8a29e;
+  --s02-ghost: #f5f5f4;
+  /* light end · warm */
+  --s02-paper: #fafaf9;
+  --s02-haze: #f5f5f4;
+  --s02-mist: #e7e5e4;
+  --s02-slate: #57534e;
+}
+
+[data-basecolor="zinc"] {
+  /* dark end · cool blue-gray */
+  --s02-abyss: #020617;
+  --s02-ash: #0f172a;
+  --s02-charcoal: #1e293b;
+  --s02-graphite: #334155;
+  --s02-smoke: #94a3b8;
+  --s02-ghost: #f1f5f9;
+  /* light end · cool blue-gray */
+  --s02-paper: #f8fafc;
+  --s02-haze: #f1f5f9;
+  --s02-mist: #e2e8f0;
+  --s02-slate: #475569;
+}
+
+[data-basecolor="mauve"] {
+  /* dark end · purple-gray */
+  --s02-abyss: #0f0b14;
+  --s02-ash: #1a1420;
+  --s02-charcoal: #251d30;
+  --s02-graphite: #3d334d;
+  --s02-smoke: #aba0bb;
+  --s02-ghost: #f5f0f8;
+  /* light end · purple-gray */
+  --s02-paper: #faf8fb;
+  --s02-haze: #f2eef6;
+  --s02-mist: #e4ddef;
+  --s02-slate: #5a4f6d;
+}
+
+[data-basecolor="olive"] {
+  /* dark end · green-gray */
+  --s02-abyss: #0b0d09;
+  --s02-ash: #151810;
+  --s02-charcoal: #21251a;
+  --s02-graphite: #39402d;
+  --s02-smoke: #a6b096;
+  --s02-ghost: #f3f6ec;
+  /* light end · green-gray */
+  --s02-paper: #f7f9f3;
+  --s02-haze: #eef2e6;
+  --s02-mist: #dde4cf;
+  --s02-slate: #54604a;
+}
+
+/* scoped semantics · dark end (resolved against the stage's primitives) */
+[data-basecolor] {
+  color-scheme: dark;
+
+  --background: var(--s02-abyss);
+  --foreground: var(--s02-ghost);
+  --card: var(--s02-ash);
+  --card-foreground: var(--s02-ghost);
+  --popover: var(--s02-ash);
+  --popover-foreground: var(--s02-ghost);
+  --primary: var(--s02-ghost);
+  --primary-foreground: var(--s02-abyss);
+  --secondary: var(--s02-ash);
+  --secondary-foreground: var(--s02-ghost);
+  --muted: var(--s02-charcoal);
+  --muted-foreground: var(--s02-smoke);
+  --accent: var(--s02-charcoal);
+  --accent-foreground: var(--s02-ghost);
+  --destructive: var(--s02-smoke);
+  --destructive-foreground: var(--s02-ghost);
+  --chart-1: var(--s02-ghost);
+  --chart-3: var(--s02-smoke);
+  --sidebar: var(--s02-abyss);
+  --sidebar-foreground: var(--s02-ghost);
+  --sidebar-primary: var(--s02-ghost);
+  --sidebar-primary-foreground: var(--s02-abyss);
+  --sidebar-accent: var(--s02-charcoal);
+  --sidebar-accent-foreground: var(--s02-ghost);
+}
+
+/* scoped semantics · light end, when the stage sits in a light app */
+.light [data-basecolor],
+[data-theme="light"] [data-basecolor] {
+  color-scheme: light;
+
+  --background: var(--s02-paper);
+  --foreground: var(--s02-ink);
+  --card: var(--s02-white);
+  --card-foreground: var(--s02-ink);
+  --popover: var(--s02-white);
+  --popover-foreground: var(--s02-ink);
+  --primary: var(--s02-ink);
+  --primary-foreground: var(--s02-white);
+  --secondary: var(--s02-haze);
+  --secondary-foreground: var(--s02-ink);
+  --muted: var(--s02-haze);
+  --muted-foreground: var(--s02-slate);
+  --accent: var(--s02-mist);
+  --accent-foreground: var(--s02-ink);
+  --destructive: var(--s02-slate);
+  --destructive-foreground: var(--s02-white);
+  --chart-1: var(--s02-ink);
+  --chart-3: var(--s02-slate);
+  --sidebar: var(--s02-paper);
+  --sidebar-foreground: var(--s02-ink);
+  --sidebar-primary: var(--s02-ink);
+  --sidebar-primary-foreground: var(--s02-white);
+  --sidebar-accent: var(--s02-mist);
+  --sidebar-accent-foreground: var(--s02-ink);
+}

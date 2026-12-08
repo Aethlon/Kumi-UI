@@ -1,14 +1,14 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "app-shell",
-  "title": "App Shell",
-  "description": "Kumi App Shell component, built on Base UI.",
+  "title": "App shell",
+  "description": "Shared application frame: sidebar, header and content.",
   "registryDependencies": [
     "utils"
   ],
   "files": [
     {
-      "path": "src/components/ui/app-shell.tsx",
+      "path": ".kumi-registry/app-shell.tsx",
       "content": "import * as React from \"react\"\n\nimport { cn } from \"@/lib/utils\"\n\nfunction AppShell({\n  className,\n  sidebar,\n  header,\n  children,\n}: {\n  className?: string\n  sidebar?: React.ReactNode\n  header?: React.ReactNode\n  children: React.ReactNode\n}) {\n  return (\n    <div data-slot=\"app-shell\" className={cn(\"flex min-h-svh w-full min-w-0 bg-background\", className)}>\n      {sidebar ? (\n        <aside data-slot=\"app-shell-sidebar\" className=\"hidden min-w-0 shrink-0 md:block\">\n          {sidebar}\n        </aside>\n      ) : null}\n      <div className=\"flex min-h-0 min-w-0 flex-1 flex-col\">\n        {header ? (\n          <header data-slot=\"app-shell-header\" className=\"shrink-0\">\n            {header}\n          </header>\n        ) : null}\n        <main data-slot=\"app-shell-content\" className=\"min-h-0 min-w-0 flex-1\">\n          {children}\n        </main>\n      </div>\n    </div>\n  )\n}\n\nexport { AppShell }\n",
       "type": "registry:ui"
     }

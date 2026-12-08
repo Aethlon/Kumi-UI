@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "chip",
   "title": "Chip",
-  "description": "Kumi Chip component, built on Base UI.",
+  "description": "Removable or selectable label with a soft fill.",
   "dependencies": [
     "class-variance-authority"
   ],
@@ -12,7 +12,7 @@
   ],
   "files": [
     {
-      "path": "src/components/ui/chip.tsx",
+      "path": ".kumi-registry/chip.tsx",
       "content": "import { cva, type VariantProps } from \"class-variance-authority\"\n\nimport { XIcon } from \"@/lib/icons\"\nimport { cn } from \"@/lib/utils\"\n\nconst chipVariants = cva(\n  \"inline-flex w-fit shrink-0 items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-normal whitespace-nowrap transition-[transform,box-shadow,background-color,color] duration-[var(--duration-micro)] ease-[var(--ease-snappy)] outline-none select-none hover:-translate-y-px hover:shadow-[var(--shadow-surface)] focus-visible:ring-3 focus-visible:ring-ring/50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-3.5\",\n  {\n    variants: {\n      variant: {\n        default: \"bg-primary text-primary-foreground\",\n        secondary: \"bg-secondary text-secondary-foreground shadow-[var(--shadow-surface)]\",\n        muted: \"bg-muted text-muted-foreground\",\n        outline: \"bg-transparent text-foreground shadow-[inset_0_0_0_1px_var(--border)]\",\n        brand: \"bg-brand/10 text-brand\",\n      },\n    },\n    defaultVariants: { variant: \"muted\" },\n  },\n)\n\nfunction Chip({\n  className,\n  variant,\n  selected = false,\n  onRemove,\n  removeLabel = \"Remove\",\n  children,\n  ...props\n}: React.ComponentProps<\"span\"> &\n  VariantProps<typeof chipVariants> & {\n    selected?: boolean\n    onRemove?: () => void\n    removeLabel?: string\n  }) {\n  return (\n    <span\n      data-slot=\"chip\"\n      data-selected={selected || undefined}\n      className={cn(\n        chipVariants({ variant }),\n        selected && \"bg-primary text-primary-foreground shadow-none\",\n        className,\n      )}\n      {...props}\n    >\n      {children}\n      {onRemove ? (\n        <button\n          type=\"button\"\n          aria-label={removeLabel}\n          onClick={onRemove}\n          className=\"ml-0.5 inline-flex items-center justify-center rounded-full opacity-70 outline-none transition-[opacity,transform] duration-[var(--duration-micro)] ease-[var(--ease-snappy)] hover:rotate-90 hover:opacity-100 focus-visible:rotate-90 focus-visible:ring-2 focus-visible:ring-ring/60\"\n        >\n          <XIcon className=\"size-3\" />\n        </button>\n      ) : null}\n    </span>\n  )\n}\n\nexport { Chip, chipVariants }\n",
       "type": "registry:ui"
     }

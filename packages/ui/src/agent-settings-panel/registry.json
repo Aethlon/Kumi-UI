@@ -1,0 +1,31 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "agent-settings-panel",
+  "type": "registry:ui",
+  "title": "Agent settings",
+  "description": "Per-agent name, temperature, step limit and tool selection.",
+  "category": "Agents",
+  "version": "0.1.0",
+  "status": "stable",
+  "files": [
+    {
+      "path": "packages/ui/src/agents/agent-settings-panel/agent-settings-panel.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "registryDependencies": [
+    "button",
+    "chip",
+    "field",
+    "input",
+    "number-input",
+    "slider"
+  ]
+}

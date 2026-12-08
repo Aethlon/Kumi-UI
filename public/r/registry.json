@@ -14,7 +14,7 @@
       ],
       "files": [
         {
-          "path": "src/lib/utils.ts",
+          "path": "packages/utils/src/cn.ts",
           "type": "registry:lib"
         }
       ]
@@ -29,7 +29,7 @@
       ],
       "files": [
         {
-          "path": "src/lib/icons.tsx",
+          "path": "packages/icons/src/index.ts",
           "type": "registry:lib"
         }
       ]
@@ -41,7 +41,7 @@
       "description": "ThemeProvider and useTheme. Toggles the .light class.",
       "files": [
         {
-          "path": "src/lib/theme.tsx",
+          "path": "packages/ui/src/theme.tsx",
           "type": "registry:lib"
         }
       ]
@@ -56,7 +56,7 @@
       ],
       "files": [
         {
-          "path": "src/lib/motion.ts",
+          "path": "packages/ui/src/motion.ts",
           "type": "registry:lib"
         }
       ]
@@ -68,7 +68,7 @@
       "description": "Breakpoint hook used by the sidebar.",
       "files": [
         {
-          "path": "src/hooks/use-mobile.ts",
+          "path": "packages/hooks/src/use-mobile.ts",
           "type": "registry:hook"
         }
       ]
@@ -80,7 +80,7 @@
       "description": "Token layer, base styles and motion utilities. Import it from your Tailwind entry.",
       "files": [
         {
-          "path": "src/styles/system02.css",
+          "path": ".kumi-registry/system02.css",
           "type": "registry:file",
           "target": "~/src/styles/system02.css"
         }
@@ -90,10 +90,10 @@
       "name": "accordion",
       "type": "registry:ui",
       "title": "Accordion",
-      "description": "Kumi Accordion component, built on Base UI.",
+      "description": "Vertically stacked disclosure panels.",
       "files": [
         {
-          "path": "src/components/ui/accordion.tsx",
+          "path": ".kumi-registry/accordion.tsx",
           "type": "registry:ui"
         }
       ],
@@ -109,10 +109,10 @@
       "name": "activity-heatmap",
       "type": "registry:ui",
       "title": "Activity Heatmap",
-      "description": "Kumi Activity Heatmap component, built on Base UI.",
+      "description": "Kumi Activity Heatmap component.",
       "files": [
         {
-          "path": "src/components/ui/activity-heatmap.tsx",
+          "path": ".kumi-registry/activity-heatmap.tsx",
           "type": "registry:ui"
         }
       ],
@@ -123,11 +123,11 @@
     {
       "name": "agent-activity-log",
       "type": "registry:ui",
-      "title": "Agent Activity Log",
-      "description": "Kumi Agent Activity Log component, built on Base UI.",
+      "title": "Agent activity log",
+      "description": "Story-like timeline of steps, tool calls, handoffs and questions.",
       "files": [
         {
-          "path": "src/components/ui/agent-activity-log.tsx",
+          "path": ".kumi-registry/agent-activity-log.tsx",
           "type": "registry:ui"
         }
       ],
@@ -138,11 +138,11 @@
     {
       "name": "agent-activity-stream",
       "type": "registry:ui",
-      "title": "Agent Activity Stream",
-      "description": "Kumi Agent Activity Stream component, built on Base UI.",
+      "title": "Agent activity stream",
+      "description": "Real-time execution events on a quiet rail.",
       "files": [
         {
-          "path": "src/components/ui/agent-activity-stream.tsx",
+          "path": ".kumi-registry/agent-activity-stream.tsx",
           "type": "registry:ui"
         }
       ],
@@ -157,11 +157,11 @@
     {
       "name": "agent-board",
       "type": "registry:ui",
-      "title": "Agent Board",
-      "description": "Kumi Agent Board component, built on Base UI.",
+      "title": "Agent board",
+      "description": "Needs you, running and done columns for agent tasks — drag between them.",
       "files": [
         {
-          "path": "src/components/ui/agent-board.tsx",
+          "path": ".kumi-registry/agent-board.tsx",
           "type": "registry:ui"
         }
       ],
@@ -172,11 +172,11 @@
     {
       "name": "agent-card",
       "type": "registry:ui",
-      "title": "Agent Card",
-      "description": "Kumi Agent Card component, built on Base UI.",
+      "title": "Agent card",
+      "description": "Agent identity, status, current task and progress.",
       "files": [
         {
-          "path": "src/components/ui/agent-card.tsx",
+          "path": ".kumi-registry/agent-card.tsx",
           "type": "registry:ui"
         }
       ],
@@ -189,11 +189,11 @@
     {
       "name": "agent-checkpoints",
       "type": "registry:ui",
-      "title": "Agent Checkpoints",
-      "description": "Kumi Agent Checkpoints component, built on Base UI.",
+      "title": "Agent checkpoints",
+      "description": "Git-like checkpoint rail with rewind to any point.",
       "files": [
         {
-          "path": "src/components/ui/agent-checkpoints.tsx",
+          "path": ".kumi-registry/agent-checkpoints.tsx",
           "type": "registry:ui"
         }
       ],
@@ -208,11 +208,11 @@
     {
       "name": "agent-crew",
       "type": "registry:ui",
-      "title": "Agent Crew",
-      "description": "Kumi Agent Crew component, built on Base UI.",
+      "title": "Agent crew",
+      "description": "Crew lead connected to subagent status cards.",
       "files": [
         {
-          "path": "src/components/ui/agent-crew.tsx",
+          "path": ".kumi-registry/agent-crew.tsx",
           "type": "registry:ui"
         }
       ],
@@ -225,11 +225,11 @@
     {
       "name": "agent-cursors",
       "type": "registry:ui",
-      "title": "Agent Cursors",
-      "description": "Kumi Agent Cursors component, built on Base UI.",
+      "title": "Agent cursors",
+      "description": "Multiplayer-style document with drifting agent pointers and hover comments.",
       "files": [
         {
-          "path": "src/components/ui/agent-cursors.tsx",
+          "path": ".kumi-registry/agent-cursors.tsx",
           "type": "registry:ui"
         }
       ],
@@ -244,10 +244,10 @@
       "name": "agent-finder",
       "type": "registry:ui",
       "title": "Agent Finder",
-      "description": "Kumi Agent Finder component, built on Base UI.",
+      "description": "Run as a Finder window: agents in the sidebar, tool calls as documents, Quick Look preview.",
       "files": [
         {
-          "path": "src/components/ui/agent-finder.tsx",
+          "path": ".kumi-registry/agent-finder.tsx",
           "type": "registry:ui"
         }
       ],
@@ -259,11 +259,11 @@
     {
       "name": "agent-findings",
       "type": "registry:ui",
-      "title": "Agent Findings",
-      "description": "Kumi Agent Findings component, built on Base UI.",
+      "title": "Agent findings",
+      "description": "Swarm progress beside a findings feed that slides in as agents report.",
       "files": [
         {
-          "path": "src/components/ui/agent-findings.tsx",
+          "path": ".kumi-registry/agent-findings.tsx",
           "type": "registry:ui"
         }
       ],
@@ -277,11 +277,11 @@
     {
       "name": "agent-flame-graph",
       "type": "registry:ui",
-      "title": "Agent Flame Graph",
-      "description": "Kumi Agent Flame Graph component, built on Base UI.",
+      "title": "Agent flame graph",
+      "description": "Multi-agent call stack as depth-coloured bars, switchable between time, tokens and cost.",
       "files": [
         {
-          "path": "src/components/ui/agent-flame-graph.tsx",
+          "path": ".kumi-registry/agent-flame-graph.tsx",
           "type": "registry:ui"
         }
       ],
@@ -296,11 +296,11 @@
     {
       "name": "agent-fleet",
       "type": "registry:ui",
-      "title": "Agent Fleet",
-      "description": "Kumi Agent Fleet component, built on Base UI.",
+      "title": "Agent fleet",
+      "description": "Several agents side by side — select a card to expand its tree summary inline.",
       "files": [
         {
-          "path": "src/components/ui/agent-fleet.tsx",
+          "path": ".kumi-registry/agent-fleet.tsx",
           "type": "registry:ui"
         }
       ],
@@ -312,11 +312,11 @@
     {
       "name": "agent-inbox",
       "type": "registry:ui",
-      "title": "Agent Inbox",
-      "description": "Kumi Agent Inbox component, built on Base UI.",
+      "title": "Agent inbox",
+      "description": "Operator inbox for approvals, questions and errors, decided in place.",
       "files": [
         {
-          "path": "src/components/ui/agent-inbox.tsx",
+          "path": ".kumi-registry/agent-inbox.tsx",
           "type": "registry:ui"
         }
       ],
@@ -329,11 +329,11 @@
     {
       "name": "agent-lanes",
       "type": "registry:ui",
-      "title": "Agent Lanes",
-      "description": "Kumi Agent Lanes component, built on Base UI.",
+      "title": "Agent lanes",
+      "description": "One timeline lane per agent with running, done and blocked spans against a now line.",
       "files": [
         {
-          "path": "src/components/ui/agent-lanes.tsx",
+          "path": ".kumi-registry/agent-lanes.tsx",
           "type": "registry:ui"
         }
       ],
@@ -347,11 +347,11 @@
     {
       "name": "agent-ledger",
       "type": "registry:ui",
-      "title": "Agent Ledger",
-      "description": "Kumi Agent Ledger component, built on Base UI.",
+      "title": "Agent ledger",
+      "description": "Everything the agent changed, with per-row undo and a change count.",
       "files": [
         {
-          "path": "src/components/ui/agent-ledger.tsx",
+          "path": ".kumi-registry/agent-ledger.tsx",
           "type": "registry:ui"
         }
       ],
@@ -364,11 +364,11 @@
     {
       "name": "agent-metro-map",
       "type": "registry:ui",
-      "title": "Agent Metro Map",
-      "description": "Kumi Agent Metro Map component, built on Base UI.",
+      "title": "Agent metro map",
+      "description": "Agent lines with stations, shared interchanges and a travelling train per line.",
       "files": [
         {
-          "path": "src/components/ui/agent-metro-map.tsx",
+          "path": ".kumi-registry/agent-metro-map.tsx",
           "type": "registry:ui"
         }
       ],
@@ -383,11 +383,11 @@
     {
       "name": "agent-mode-selector",
       "type": "registry:ui",
-      "title": "Agent Mode Selector",
-      "description": "Kumi Agent Mode Selector component, built on Base UI.",
+      "title": "Agent mode selector",
+      "description": "Ask, plan, edit and agent modes in one segmented control.",
       "files": [
         {
-          "path": "src/components/ui/agent-mode-selector.tsx",
+          "path": ".kumi-registry/agent-mode-selector.tsx",
           "type": "registry:ui"
         }
       ],
@@ -398,11 +398,11 @@
     {
       "name": "agent-monitor",
       "type": "registry:ui",
-      "title": "Agent Monitor",
-      "description": "Kumi Agent Monitor component, built on Base UI.",
+      "title": "Agent monitor",
+      "description": "One agent at work: ticking step timer, cost so far, finished tool calls and an approval prompt.",
       "files": [
         {
-          "path": "src/components/ui/agent-monitor.tsx",
+          "path": ".kumi-registry/agent-monitor.tsx",
           "type": "registry:ui"
         }
       ],
@@ -419,11 +419,11 @@
     {
       "name": "agent-org-chart",
       "type": "registry:ui",
-      "title": "Agent Org Chart",
-      "description": "Kumi Agent Org Chart component, built on Base UI.",
+      "title": "Agent org chart",
+      "description": "People and agents in one reporting tree, with an escalation route.",
       "files": [
         {
-          "path": "src/components/ui/agent-org-chart.tsx",
+          "path": ".kumi-registry/agent-org-chart.tsx",
           "type": "registry:ui"
         }
       ],
@@ -438,11 +438,11 @@
     {
       "name": "agent-queue",
       "type": "registry:ui",
-      "title": "Agent Queue",
-      "description": "Kumi Agent Queue component, built on Base UI.",
+      "title": "Agent queue",
+      "description": "Worker slots and a priority queue, with a depth chart over time.",
       "files": [
         {
-          "path": "src/components/ui/agent-queue.tsx",
+          "path": ".kumi-registry/agent-queue.tsx",
           "type": "registry:ui"
         }
       ],
@@ -457,28 +457,29 @@
     {
       "name": "agent-recap",
       "type": "registry:ui",
-      "title": "Agent Recap",
-      "description": "Kumi Agent Recap component, built on Base UI.",
+      "title": "Agent recap",
+      "description": "While-you-were-away recap: needs you, failed and done, each with an action.",
       "files": [
         {
-          "path": "src/components/ui/agent-recap.tsx",
+          "path": ".kumi-registry/agent-recap.tsx",
           "type": "registry:ui"
         }
       ],
       "registryDependencies": [
         "button",
         "icons",
+        "sparkline",
         "utils"
       ]
     },
     {
       "name": "agent-roster",
       "type": "registry:ui",
-      "title": "Agent Roster",
-      "description": "Kumi Agent Roster component, built on Base UI.",
+      "title": "Agent roster",
+      "description": "Fleet list with per-agent status and current task.",
       "files": [
         {
-          "path": "src/components/ui/agent-roster.tsx",
+          "path": ".kumi-registry/agent-roster.tsx",
           "type": "registry:ui"
         }
       ],
@@ -490,11 +491,11 @@
     {
       "name": "agent-router",
       "type": "registry:ui",
-      "title": "Agent Router",
-      "description": "Kumi Agent Router component, built on Base UI.",
+      "title": "Agent router",
+      "description": "A request routed across agent candidates with confidence scores — and a sent-to-a-person fallback when confidence runs low.",
       "files": [
         {
-          "path": "src/components/ui/agent-router.tsx",
+          "path": ".kumi-registry/agent-router.tsx",
           "type": "registry:ui"
         }
       ],
@@ -508,11 +509,11 @@
     {
       "name": "agent-run-timeline",
       "type": "registry:ui",
-      "title": "Agent Run Timeline",
-      "description": "Kumi Agent Run Timeline component, built on Base UI.",
+      "title": "Agent run timeline",
+      "description": "Live run events with tool calls, controls and step progress.",
       "files": [
         {
-          "path": "src/components/ui/agent-run-timeline.tsx",
+          "path": ".kumi-registry/agent-run-timeline.tsx",
           "type": "registry:ui"
         }
       ],
@@ -527,11 +528,11 @@
     {
       "name": "agent-sequence",
       "type": "registry:ui",
-      "title": "Agent Sequence",
-      "description": "Kumi Agent Sequence component, built on Base UI.",
+      "title": "Agent sequence",
+      "description": "Sequence diagram of calls, replies and retry loops between run participants.",
       "files": [
         {
-          "path": "src/components/ui/agent-sequence.tsx",
+          "path": ".kumi-registry/agent-sequence.tsx",
           "type": "registry:ui"
         }
       ],
@@ -545,11 +546,11 @@
     {
       "name": "agent-settings-panel",
       "type": "registry:ui",
-      "title": "Agent Settings Panel",
-      "description": "Kumi Agent Settings Panel component, built on Base UI.",
+      "title": "Agent settings",
+      "description": "Per-agent name, temperature, step limit and tool selection.",
       "files": [
         {
-          "path": "src/components/ui/agent-settings-panel.tsx",
+          "path": ".kumi-registry/agent-settings-panel.tsx",
           "type": "registry:ui"
         }
       ],
@@ -566,11 +567,11 @@
     {
       "name": "agent-state-machine",
       "type": "registry:ui",
-      "title": "Agent State Machine",
-      "description": "Kumi Agent State Machine component, built on Base UI.",
+      "title": "Agent state machine",
+      "description": "Run states as nodes with curved transitions and per-edge counts.",
       "files": [
         {
-          "path": "src/components/ui/agent-state-machine.tsx",
+          "path": ".kumi-registry/agent-state-machine.tsx",
           "type": "registry:ui"
         }
       ],
@@ -584,11 +585,11 @@
     {
       "name": "agent-steering",
       "type": "registry:ui",
-      "title": "Agent Steering",
-      "description": "Kumi Agent Steering component, built on Base UI.",
+      "title": "Agent steering",
+      "description": "Queue a note for a running agent or interrupt it now; applied notes join the plan.",
       "files": [
         {
-          "path": "src/components/ui/agent-steering.tsx",
+          "path": ".kumi-registry/agent-steering.tsx",
           "type": "registry:ui"
         }
       ],
@@ -605,11 +606,11 @@
     {
       "name": "agent-trail",
       "type": "registry:ui",
-      "title": "Agent Trail",
-      "description": "Kumi Agent Trail component, built on Base UI.",
+      "title": "Agent trail",
+      "description": "Quiet dotted rail of run steps with a live expanded step and an approval pause.",
       "files": [
         {
-          "path": "src/components/ui/agent-trail.tsx",
+          "path": ".kumi-registry/agent-trail.tsx",
           "type": "registry:ui"
         }
       ],
@@ -625,11 +626,11 @@
     {
       "name": "agent-tree",
       "type": "registry:ui",
-      "title": "Agent Tree",
-      "description": "Kumi Agent Tree component, built on Base UI.",
+      "title": "Agent tree",
+      "description": "Nested agents with status, cost and expandable branches.",
       "files": [
         {
-          "path": "src/components/ui/agent-tree.tsx",
+          "path": ".kumi-registry/agent-tree.tsx",
           "type": "registry:ui"
         }
       ],
@@ -642,11 +643,11 @@
     {
       "name": "agent-workbench",
       "type": "registry:ui",
-      "title": "Agent Workbench",
-      "description": "Kumi Agent Workbench component, built on Base UI.",
+      "title": "Agent workbench",
+      "description": "One agent at work: requester, agent and Given / Tools / Output columns.",
       "files": [
         {
-          "path": "src/components/ui/agent-workbench.tsx",
+          "path": ".kumi-registry/agent-workbench.tsx",
           "type": "registry:ui"
         }
       ],
@@ -660,11 +661,11 @@
     {
       "name": "ai-answer",
       "type": "registry:ui",
-      "title": "Ai Answer",
-      "description": "Kumi Ai Answer component, built on Base UI.",
+      "title": "AI answer",
+      "description": "Composite answer: reasoning, streamed body, sources and actions.",
       "files": [
         {
-          "path": "src/components/ui/ai-answer.tsx",
+          "path": ".kumi-registry/ai-answer.tsx",
           "type": "registry:ui"
         }
       ],
@@ -677,13 +678,31 @@
       ]
     },
     {
-      "name": "alert-dialog",
+      "name": "alert",
       "type": "registry:ui",
-      "title": "Alert Dialog",
-      "description": "Kumi Alert Dialog component, built on Base UI.",
+      "title": "Alert",
+      "description": "Inline status message with title, description and optional action.",
       "files": [
         {
-          "path": "src/components/ui/alert-dialog.tsx",
+          "path": ".kumi-registry/alert.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "utils"
+      ]
+    },
+    {
+      "name": "alert-dialog",
+      "type": "registry:ui",
+      "title": "Alert dialog",
+      "description": "A modal confirmation for destructive decisions.",
+      "files": [
+        {
+          "path": ".kumi-registry/alert-dialog.tsx",
           "type": "registry:ui"
         }
       ],
@@ -696,31 +715,13 @@
       ]
     },
     {
-      "name": "alert",
-      "type": "registry:ui",
-      "title": "Alert",
-      "description": "Kumi Alert component, built on Base UI.",
-      "files": [
-        {
-          "path": "src/components/ui/alert.tsx",
-          "type": "registry:ui"
-        }
-      ],
-      "dependencies": [
-        "class-variance-authority"
-      ],
-      "registryDependencies": [
-        "utils"
-      ]
-    },
-    {
       "name": "api-playground",
       "type": "registry:ui",
-      "title": "Api Playground",
-      "description": "Kumi Api Playground component, built on Base UI.",
+      "title": "API playground",
+      "description": "Method and URL request builder with a response view.",
       "files": [
         {
-          "path": "src/components/ui/api-playground.tsx",
+          "path": ".kumi-registry/api-playground.tsx",
           "type": "registry:ui"
         }
       ],
@@ -734,11 +735,11 @@
     {
       "name": "app-shell",
       "type": "registry:ui",
-      "title": "App Shell",
-      "description": "Kumi App Shell component, built on Base UI.",
+      "title": "App shell",
+      "description": "Shared application frame: sidebar, header and content.",
       "files": [
         {
-          "path": "src/components/ui/app-shell.tsx",
+          "path": ".kumi-registry/app-shell.tsx",
           "type": "registry:ui"
         }
       ],
@@ -749,11 +750,11 @@
     {
       "name": "approval-card",
       "type": "registry:ui",
-      "title": "Approval Card",
-      "description": "Kumi Approval Card component, built on Base UI.",
+      "title": "Approval card",
+      "description": "Approve or deny a pending agent action, with undo.",
       "files": [
         {
-          "path": "src/components/ui/approval-card.tsx",
+          "path": ".kumi-registry/approval-card.tsx",
           "type": "registry:ui"
         }
       ],
@@ -771,11 +772,11 @@
     {
       "name": "approval-queue",
       "type": "registry:ui",
-      "title": "Approval Queue",
-      "description": "Kumi Approval Queue component, built on Base UI.",
+      "title": "Approval queue",
+      "description": "Pending approvals decided one at a time.",
       "files": [
         {
-          "path": "src/components/ui/approval-queue.tsx",
+          "path": ".kumi-registry/approval-queue.tsx",
           "type": "registry:ui"
         }
       ],
@@ -791,10 +792,10 @@
       "name": "artifact",
       "type": "registry:ui",
       "title": "Artifact",
-      "description": "Kumi Artifact component, built on Base UI.",
+      "description": "Container for generated content with version and actions.",
       "files": [
         {
-          "path": "src/components/ui/artifact.tsx",
+          "path": ".kumi-registry/artifact.tsx",
           "type": "registry:ui"
         }
       ],
@@ -806,11 +807,11 @@
     {
       "name": "aspect-ratio",
       "type": "registry:ui",
-      "title": "Aspect Ratio",
-      "description": "Kumi Aspect Ratio component, built on Base UI.",
+      "title": "Aspect ratio",
+      "description": "Locks content to a fixed width-to-height ratio.",
       "files": [
         {
-          "path": "src/components/ui/aspect-ratio.tsx",
+          "path": ".kumi-registry/aspect-ratio.tsx",
           "type": "registry:ui"
         }
       ],
@@ -821,11 +822,11 @@
     {
       "name": "attachment-preview",
       "type": "registry:ui",
-      "title": "Attachment Preview",
-      "description": "Kumi Attachment Preview component, built on Base UI.",
+      "title": "Attachment preview",
+      "description": "One attachment card with image thumbnail, enlarge dialog and remove.",
       "files": [
         {
-          "path": "src/components/ui/attachment-preview.tsx",
+          "path": ".kumi-registry/attachment-preview.tsx",
           "type": "registry:ui"
         }
       ],
@@ -843,11 +844,11 @@
     {
       "name": "attachment-tray",
       "type": "registry:ui",
-      "title": "Attachment Tray",
-      "description": "Kumi Attachment Tray component, built on Base UI.",
+      "title": "Attachment tray",
+      "description": "Removable chips for files attached to a prompt.",
       "files": [
         {
-          "path": "src/components/ui/attachment-tray.tsx",
+          "path": ".kumi-registry/attachment-tray.tsx",
           "type": "registry:ui"
         }
       ],
@@ -859,11 +860,11 @@
     {
       "name": "audio-waveform",
       "type": "registry:ui",
-      "title": "Audio Waveform",
-      "description": "Kumi Audio Waveform component, built on Base UI.",
+      "title": "Audio waveform",
+      "description": "Voice waveform bars with a playing breathe state.",
       "files": [
         {
-          "path": "src/components/ui/audio-waveform.tsx",
+          "path": ".kumi-registry/audio-waveform.tsx",
           "type": "registry:ui"
         }
       ],
@@ -874,11 +875,11 @@
     {
       "name": "autonomy-dial",
       "type": "registry:ui",
-      "title": "Autonomy Dial",
-      "description": "Kumi Autonomy Dial component, built on Base UI.",
+      "title": "Autonomy dial",
+      "description": "Careful / Balanced / Hands-off gauge — actions glide between running on its own and asking you first.",
       "files": [
         {
-          "path": "src/components/ui/autonomy-dial.tsx",
+          "path": ".kumi-registry/autonomy-dial.tsx",
           "type": "registry:ui"
         }
       ],
@@ -895,10 +896,10 @@
       "name": "avatar",
       "type": "registry:ui",
       "title": "Avatar",
-      "description": "Kumi Avatar component, built on Base UI.",
+      "description": "Identity marker with fallback initials, groups and status.",
       "files": [
         {
-          "path": "src/components/ui/avatar.tsx",
+          "path": ".kumi-registry/avatar.tsx",
           "type": "registry:ui"
         }
       ],
@@ -912,11 +913,11 @@
     {
       "name": "back-to-top",
       "type": "registry:ui",
-      "title": "Back To Top",
-      "description": "Kumi Back To Top component, built on Base UI.",
+      "title": "Back to top",
+      "description": "Return-to-top control that appears after scrolling.",
       "files": [
         {
-          "path": "src/components/ui/back-to-top.tsx",
+          "path": ".kumi-registry/back-to-top.tsx",
           "type": "registry:ui"
         }
       ],
@@ -932,10 +933,10 @@
       "name": "badge",
       "type": "registry:ui",
       "title": "Badge",
-      "description": "Kumi Badge component, built on Base UI.",
+      "description": "Compact status label in six variants.",
       "files": [
         {
-          "path": "src/components/ui/badge.tsx",
+          "path": ".kumi-registry/badge.tsx",
           "type": "registry:ui"
         }
       ],
@@ -951,10 +952,10 @@
       "name": "banner",
       "type": "registry:ui",
       "title": "Banner",
-      "description": "Kumi Banner component, built on Base UI.",
+      "description": "Application-wide message bar with action and dismiss.",
       "files": [
         {
-          "path": "src/components/ui/banner.tsx",
+          "path": ".kumi-registry/banner.tsx",
           "type": "registry:ui"
         }
       ],
@@ -969,11 +970,11 @@
     {
       "name": "blur-text",
       "type": "registry:ui",
-      "title": "Blur Text",
-      "description": "Kumi Blur Text component, built on Base UI.",
+      "title": "Blur text",
+      "description": "Word-by-word blur-to-clear heading reveal on entering view.",
       "files": [
         {
-          "path": "src/components/ui/blur-text.tsx",
+          "path": ".kumi-registry/blur-text.tsx",
           "type": "registry:ui"
         }
       ],
@@ -988,11 +989,11 @@
     {
       "name": "bottom-nav",
       "type": "registry:ui",
-      "title": "Bottom Nav",
-      "description": "Kumi Bottom Nav component, built on Base UI.",
+      "title": "Bottom navigation",
+      "description": "Mobile bottom bar with icon and label targets.",
       "files": [
         {
-          "path": "src/components/ui/bottom-nav.tsx",
+          "path": ".kumi-registry/bottom-nav.tsx",
           "type": "registry:ui"
         }
       ],
@@ -1005,10 +1006,10 @@
       "name": "breadcrumb",
       "type": "registry:ui",
       "title": "Breadcrumb",
-      "description": "Kumi Breadcrumb component, built on Base UI.",
+      "description": "Hierarchical path with links, separators and overflow.",
       "files": [
         {
-          "path": "src/components/ui/breadcrumb.tsx",
+          "path": ".kumi-registry/breadcrumb.tsx",
           "type": "registry:ui"
         }
       ],
@@ -1024,10 +1025,29 @@
       "name": "bubble",
       "type": "registry:ui",
       "title": "Bubble",
-      "description": "Kumi Bubble component, built on Base UI.",
+      "description": "Chat bubble group for agent and human turns.",
       "files": [
         {
-          "path": "src/components/ui/bubble.tsx",
+          "path": ".kumi-registry/bubble.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "@base-ui/react",
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "utils"
+      ]
+    },
+    {
+      "name": "button",
+      "type": "registry:ui",
+      "title": "Button",
+      "description": "Six variants across four sizes, with loading, disabled and icon states.",
+      "files": [
+        {
+          "path": ".kumi-registry/button.tsx",
           "type": "registry:ui"
         }
       ],
@@ -1042,11 +1062,11 @@
     {
       "name": "button-group",
       "type": "registry:ui",
-      "title": "Button Group",
-      "description": "Kumi Button Group component, built on Base UI.",
+      "title": "Button group",
+      "description": "Joined actions sharing one visual surface.",
       "files": [
         {
-          "path": "src/components/ui/button-group.tsx",
+          "path": ".kumi-registry/button-group.tsx",
           "type": "registry:ui"
         }
       ],
@@ -1056,32 +1076,13 @@
       ]
     },
     {
-      "name": "button",
-      "type": "registry:ui",
-      "title": "Button",
-      "description": "Kumi Button component, built on Base UI.",
-      "files": [
-        {
-          "path": "src/components/ui/button.tsx",
-          "type": "registry:ui"
-        }
-      ],
-      "dependencies": [
-        "@base-ui/react",
-        "class-variance-authority"
-      ],
-      "registryDependencies": [
-        "utils"
-      ]
-    },
-    {
       "name": "calendar",
       "type": "registry:ui",
       "title": "Calendar",
-      "description": "Kumi Calendar component, built on Base UI.",
+      "description": "Date grid and a popover date picker.",
       "files": [
         {
-          "path": "src/components/ui/calendar.tsx",
+          "path": ".kumi-registry/calendar.tsx",
           "type": "registry:ui"
         }
       ],
@@ -1089,7 +1090,6 @@
         "react-day-picker"
       ],
       "registryDependencies": [
-        "calendar",
         "date-picker",
         "utils"
       ]
@@ -1097,11 +1097,11 @@
     {
       "name": "canvas-artifact",
       "type": "registry:ui",
-      "title": "Canvas Artifact",
-      "description": "Kumi Canvas Artifact component, built on Base UI.",
+      "title": "Canvas artifact",
+      "description": "Pointer-drawn canvas surface with clear and PNG export.",
       "files": [
         {
-          "path": "src/components/ui/canvas-artifact.tsx",
+          "path": ".kumi-registry/canvas-artifact.tsx",
           "type": "registry:ui"
         }
       ],
@@ -1118,10 +1118,10 @@
       "name": "card",
       "type": "registry:ui",
       "title": "Card",
-      "description": "Kumi Card component, built on Base UI.",
+      "description": "Composed surface with header, content, footer and action slots.",
       "files": [
         {
-          "path": "src/components/ui/card.tsx",
+          "path": ".kumi-registry/card.tsx",
           "type": "registry:ui"
         }
       ],
@@ -1133,10 +1133,10 @@
       "name": "carousel",
       "type": "registry:ui",
       "title": "Carousel",
-      "description": "Kumi Carousel component, built on Base UI.",
+      "description": "Slide deck with arrow keys, dots and hover-pause.",
       "files": [
         {
-          "path": "src/components/ui/carousel.tsx",
+          "path": ".kumi-registry/carousel.tsx",
           "type": "registry:ui"
         }
       ],
@@ -1147,13 +1147,31 @@
       ]
     },
     {
-      "name": "chart-artifact",
+      "name": "chart",
       "type": "registry:ui",
-      "title": "Chart Artifact",
-      "description": "Kumi Chart Artifact component, built on Base UI.",
+      "title": "Chart",
+      "description": "Recharts wrapper wired to the token system.",
       "files": [
         {
-          "path": "src/components/ui/chart-artifact.tsx",
+          "path": ".kumi-registry/chart.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "recharts"
+      ],
+      "registryDependencies": [
+        "utils"
+      ]
+    },
+    {
+      "name": "chart-artifact",
+      "type": "registry:ui",
+      "title": "Chart artifact",
+      "description": "Generated bar or line chart in an artifact container.",
+      "files": [
+        {
+          "path": ".kumi-registry/chart-artifact.tsx",
           "type": "registry:ui"
         }
       ],
@@ -1168,11 +1186,11 @@
     {
       "name": "chart-widget",
       "type": "registry:ui",
-      "title": "Chart Widget",
-      "description": "Kumi Chart Widget component, built on Base UI.",
+      "title": "Chart widget",
+      "description": "Live-updating sparkline with pause control and delta readout.",
       "files": [
         {
-          "path": "src/components/ui/chart-widget.tsx",
+          "path": ".kumi-registry/chart-widget.tsx",
           "type": "registry:ui"
         }
       ],
@@ -1186,31 +1204,13 @@
       ]
     },
     {
-      "name": "chart",
-      "type": "registry:ui",
-      "title": "Chart",
-      "description": "Kumi Chart component, built on Base UI.",
-      "files": [
-        {
-          "path": "src/components/ui/chart.tsx",
-          "type": "registry:ui"
-        }
-      ],
-      "dependencies": [
-        "recharts"
-      ],
-      "registryDependencies": [
-        "utils"
-      ]
-    },
-    {
       "name": "checkbox",
       "type": "registry:ui",
       "title": "Checkbox",
-      "description": "Kumi Checkbox component, built on Base UI.",
+      "description": "Binary selection with an animated check indicator.",
       "files": [
         {
-          "path": "src/components/ui/checkbox.tsx",
+          "path": ".kumi-registry/checkbox.tsx",
           "type": "registry:ui"
         }
       ],
@@ -1226,10 +1226,10 @@
       "name": "chip",
       "type": "registry:ui",
       "title": "Chip",
-      "description": "Kumi Chip component, built on Base UI.",
+      "description": "Removable or selectable label with a soft fill.",
       "files": [
         {
-          "path": "src/components/ui/chip.tsx",
+          "path": ".kumi-registry/chip.tsx",
           "type": "registry:ui"
         }
       ],
@@ -1244,11 +1244,11 @@
     {
       "name": "cited-answer",
       "type": "registry:ui",
-      "title": "Cited Answer",
-      "description": "Kumi Cited Answer component, built on Base UI.",
+      "title": "Cited answer",
+      "description": "Answer with inline citation markers that highlight, scroll to and expand their source.",
       "files": [
         {
-          "path": "src/components/ui/cited-answer.tsx",
+          "path": ".kumi-registry/cited-answer.tsx",
           "type": "registry:ui"
         }
       ],
@@ -1262,11 +1262,11 @@
     {
       "name": "code-artifact",
       "type": "registry:ui",
-      "title": "Code Artifact",
-      "description": "Kumi Code Artifact component, built on Base UI.",
+      "title": "Code artifact",
+      "description": "Generated code in an artifact container.",
       "files": [
         {
-          "path": "src/components/ui/code-artifact.tsx",
+          "path": ".kumi-registry/code-artifact.tsx",
           "type": "registry:ui"
         }
       ],
@@ -1278,11 +1278,11 @@
     {
       "name": "code-block",
       "type": "registry:ui",
-      "title": "Code Block",
-      "description": "Kumi Code Block component, built on Base UI.",
+      "title": "Code block",
+      "description": "Syntax-neutral code card with line numbers, highlight and copy.",
       "files": [
         {
-          "path": "src/components/ui/code-block.tsx",
+          "path": ".kumi-registry/code-block.tsx",
           "type": "registry:ui"
         }
       ],
@@ -1298,11 +1298,11 @@
     {
       "name": "code-editor",
       "type": "registry:ui",
-      "title": "Code Editor",
-      "description": "Kumi Code Editor component, built on Base UI.",
+      "title": "Code editor",
+      "description": "Editable code surface with gutter and line count.",
       "files": [
         {
-          "path": "src/components/ui/code-editor.tsx",
+          "path": ".kumi-registry/code-editor.tsx",
           "type": "registry:ui"
         }
       ],
@@ -1313,11 +1313,11 @@
     {
       "name": "collaboration-stream",
       "type": "registry:ui",
-      "title": "Collaboration Stream",
-      "description": "Kumi Collaboration Stream component, built on Base UI.",
+      "title": "Collaboration stream",
+      "description": "Agents talking to each other — handoff and question rows tinted, with file chips and a composer.",
       "files": [
         {
-          "path": "src/components/ui/collaboration-stream.tsx",
+          "path": ".kumi-registry/collaboration-stream.tsx",
           "type": "registry:ui"
         }
       ],
@@ -1335,10 +1335,10 @@
       "name": "collapsible",
       "type": "registry:ui",
       "title": "Collapsible",
-      "description": "Kumi Collapsible component, built on Base UI.",
+      "description": "A single disclosure region with trigger and content.",
       "files": [
         {
-          "path": "src/components/ui/collapsible.tsx",
+          "path": ".kumi-registry/collapsible.tsx",
           "type": "registry:ui"
         }
       ],
@@ -1349,11 +1349,11 @@
     {
       "name": "color-picker",
       "type": "registry:ui",
-      "title": "Color Picker",
-      "description": "Kumi Color Picker component, built on Base UI.",
+      "title": "Color picker",
+      "description": "Preset swatches plus a custom color and hex field.",
       "files": [
         {
-          "path": "src/components/ui/color-picker.tsx",
+          "path": ".kumi-registry/color-picker.tsx",
           "type": "registry:ui"
         }
       ],
@@ -1369,10 +1369,10 @@
       "name": "combobox",
       "type": "registry:ui",
       "title": "Combobox",
-      "description": "Kumi Combobox component, built on Base UI.",
+      "description": "Type-to-filter single selection with keyboard support.",
       "files": [
         {
-          "path": "src/components/ui/combobox.tsx",
+          "path": ".kumi-registry/combobox.tsx",
           "type": "registry:ui"
         }
       ],
@@ -1381,24 +1381,7 @@
       ],
       "registryDependencies": [
         "icons",
-        "utils"
-      ]
-    },
-    {
-      "name": "command-trigger",
-      "type": "registry:ui",
-      "title": "Command Trigger",
-      "description": "Kumi Command Trigger component, built on Base UI.",
-      "files": [
-        {
-          "path": "src/components/ui/command-trigger.tsx",
-          "type": "registry:ui"
-        }
-      ],
-      "registryDependencies": [
-        "command",
-        "icons",
-        "kbd",
+        "spinner",
         "utils"
       ]
     },
@@ -1406,10 +1389,10 @@
       "name": "command",
       "type": "registry:ui",
       "title": "Command",
-      "description": "Kumi Command component, built on Base UI.",
+      "description": "Searchable command palette with grouping and keyboard navigation.",
       "files": [
         {
-          "path": "src/components/ui/command.tsx",
+          "path": ".kumi-registry/command.tsx",
           "type": "registry:ui"
         }
       ],
@@ -1423,13 +1406,31 @@
       ]
     },
     {
-      "name": "comment-thread",
+      "name": "command-trigger",
       "type": "registry:ui",
-      "title": "Comment Thread",
-      "description": "Kumi Comment Thread component, built on Base UI.",
+      "title": "Command trigger",
+      "description": "Search-field button opening a command palette, shortcut included.",
       "files": [
         {
-          "path": "src/components/ui/comment-thread.tsx",
+          "path": ".kumi-registry/command-trigger.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "command",
+        "icons",
+        "kbd",
+        "utils"
+      ]
+    },
+    {
+      "name": "comment-thread",
+      "type": "registry:ui",
+      "title": "Comment thread",
+      "description": "Anchored comment card with foldable status lines, async reply and a thinking shimmer.",
+      "files": [
+        {
+          "path": ".kumi-registry/comment-thread.tsx",
           "type": "registry:ui"
         }
       ],
@@ -1446,11 +1447,11 @@
     {
       "name": "comments-panel",
       "type": "registry:ui",
-      "title": "Comments Panel",
-      "description": "Kumi Comments Panel component, built on Base UI.",
+      "title": "Comments panel",
+      "description": "Comment feed with All, Questions and Edits tabs, kind badges, resolve and a composer.",
       "files": [
         {
-          "path": "src/components/ui/comments-panel.tsx",
+          "path": ".kumi-registry/comments-panel.tsx",
           "type": "registry:ui"
         }
       ],
@@ -1469,11 +1470,11 @@
     {
       "name": "commit-trail",
       "type": "registry:ui",
-      "title": "Commit Trail",
-      "description": "Kumi Commit Trail component, built on Base UI.",
+      "title": "Commit trail",
+      "description": "Commit history on a vertical rail with tag badges.",
       "files": [
         {
-          "path": "src/components/ui/commit-trail.tsx",
+          "path": ".kumi-registry/commit-trail.tsx",
           "type": "registry:ui"
         }
       ],
@@ -1484,11 +1485,11 @@
     {
       "name": "confidence-indicator",
       "type": "registry:ui",
-      "title": "Confidence Indicator",
-      "description": "Kumi Confidence Indicator component, built on Base UI.",
+      "title": "Confidence indicator",
+      "description": "Estimated confidence as a tone-shifting meter.",
       "files": [
         {
-          "path": "src/components/ui/confidence-indicator.tsx",
+          "path": ".kumi-registry/confidence-indicator.tsx",
           "type": "registry:ui"
         }
       ],
@@ -1499,11 +1500,11 @@
     {
       "name": "connection-status-card",
       "type": "registry:ui",
-      "title": "Connection Status Card",
-      "description": "Kumi Connection Status Card component, built on Base UI.",
+      "title": "Connection status",
+      "description": "Provider or integration health with latency and reconnect.",
       "files": [
         {
-          "path": "src/components/ui/connection-status-card.tsx",
+          "path": ".kumi-registry/connection-status-card.tsx",
           "type": "registry:ui"
         }
       ],
@@ -1519,11 +1520,11 @@
     {
       "name": "context-compaction",
       "type": "registry:ui",
-      "title": "Context Compaction",
-      "description": "Kumi Context Compaction component, built on Base UI.",
+      "title": "Context compaction",
+      "description": "Stacked context bar that folds older slices into a single summary, freeing tokens.",
       "files": [
         {
-          "path": "src/components/ui/context-compaction.tsx",
+          "path": ".kumi-registry/context-compaction.tsx",
           "type": "registry:ui"
         }
       ],
@@ -1536,11 +1537,11 @@
     {
       "name": "context-map",
       "type": "registry:ui",
-      "title": "Context Map",
-      "description": "Kumi Context Map component, built on Base UI.",
+      "title": "Context map",
+      "description": "Treemap of what fills the context window, with one-click compaction of old turns.",
       "files": [
         {
-          "path": "src/components/ui/context-map.tsx",
+          "path": ".kumi-registry/context-map.tsx",
           "type": "registry:ui"
         }
       ],
@@ -1553,11 +1554,11 @@
     {
       "name": "context-menu",
       "type": "registry:ui",
-      "title": "Context Menu",
-      "description": "Kumi Context Menu component, built on Base UI.",
+      "title": "Context menu",
+      "description": "Right-click menu with nested groups and shortcuts.",
       "files": [
         {
-          "path": "src/components/ui/context-menu.tsx",
+          "path": ".kumi-registry/context-menu.tsx",
           "type": "registry:ui"
         }
       ],
@@ -1572,11 +1573,11 @@
     {
       "name": "context-meter",
       "type": "registry:ui",
-      "title": "Context Meter",
-      "description": "Kumi Context Meter component, built on Base UI.",
+      "title": "Context meter",
+      "description": "Context-window utilization bar with segment breakdown.",
       "files": [
         {
-          "path": "src/components/ui/context-meter.tsx",
+          "path": ".kumi-registry/context-meter.tsx",
           "type": "registry:ui"
         }
       ],
@@ -1587,11 +1588,11 @@
     {
       "name": "context-window",
       "type": "registry:ui",
-      "title": "Context Window",
-      "description": "Kumi Context Window component, built on Base UI.",
+      "title": "Context window",
+      "description": "Token window as a 216-cell field — isolate a segment from the legend, compact conversation to free cells.",
       "files": [
         {
-          "path": "src/components/ui/context-window.tsx",
+          "path": ".kumi-registry/context-window.tsx",
           "type": "registry:ui"
         }
       ],
@@ -1602,13 +1603,28 @@
       ]
     },
     {
-      "name": "conversation-header",
+      "name": "conversation",
       "type": "registry:ui",
-      "title": "Conversation Header",
-      "description": "Kumi Conversation Header component, built on Base UI.",
+      "title": "Conversation",
+      "description": "Chat shell: header, scrolling thread and composer slots.",
       "files": [
         {
-          "path": "src/components/ui/conversation-header.tsx",
+          "path": ".kumi-registry/conversation.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "utils"
+      ]
+    },
+    {
+      "name": "conversation-header",
+      "type": "registry:ui",
+      "title": "Conversation header",
+      "description": "Session title, model badge and header actions.",
+      "files": [
+        {
+          "path": ".kumi-registry/conversation-header.tsx",
           "type": "registry:ui"
         }
       ],
@@ -1621,11 +1637,11 @@
     {
       "name": "conversation-list",
       "type": "registry:ui",
-      "title": "Conversation List",
-      "description": "Kumi Conversation List component, built on Base UI.",
+      "title": "Conversation list",
+      "description": "Searchable thread index with previews and unread counts.",
       "files": [
         {
-          "path": "src/components/ui/conversation-list.tsx",
+          "path": ".kumi-registry/conversation-list.tsx",
           "type": "registry:ui"
         }
       ],
@@ -1635,28 +1651,13 @@
       ]
     },
     {
-      "name": "conversation",
-      "type": "registry:ui",
-      "title": "Conversation",
-      "description": "Kumi Conversation component, built on Base UI.",
-      "files": [
-        {
-          "path": "src/components/ui/conversation.tsx",
-          "type": "registry:ui"
-        }
-      ],
-      "registryDependencies": [
-        "utils"
-      ]
-    },
-    {
       "name": "copy-button",
       "type": "registry:ui",
-      "title": "Copy Button",
-      "description": "Kumi Copy Button component, built on Base UI.",
+      "title": "Copy button",
+      "description": "Clipboard button that morphs copy to check, then resets.",
       "files": [
         {
-          "path": "src/components/ui/copy-button.tsx",
+          "path": ".kumi-registry/copy-button.tsx",
           "type": "registry:ui"
         }
       ],
@@ -1673,11 +1674,11 @@
     {
       "name": "cost-tracker",
       "type": "registry:ui",
-      "title": "Cost Tracker",
-      "description": "Kumi Cost Tracker component, built on Base UI.",
+      "title": "Cost tracker",
+      "description": "Inference spend against a budget with run counts.",
       "files": [
         {
-          "path": "src/components/ui/cost-tracker.tsx",
+          "path": ".kumi-registry/cost-tracker.tsx",
           "type": "registry:ui"
         }
       ],
@@ -1688,11 +1689,11 @@
     {
       "name": "cost-waterfall",
       "type": "registry:ui",
-      "title": "Cost Waterfall",
-      "description": "Kumi Cost Waterfall component, built on Base UI.",
+      "title": "Cost waterfall",
+      "description": "Per-step cost bars accumulating to a run total, switchable to tokens.",
       "files": [
         {
-          "path": "src/components/ui/cost-waterfall.tsx",
+          "path": ".kumi-registry/cost-waterfall.tsx",
           "type": "registry:ui"
         }
       ],
@@ -1704,11 +1705,11 @@
     {
       "name": "count-up",
       "type": "registry:ui",
-      "title": "Count Up",
-      "description": "Kumi Count Up component, built on Base UI.",
+      "title": "Count up",
+      "description": "Animates a number from zero to its value on mount.",
       "files": [
         {
-          "path": "src/components/ui/count-up.tsx",
+          "path": ".kumi-registry/count-up.tsx",
           "type": "registry:ui"
         }
       ]
@@ -1716,11 +1717,11 @@
     {
       "name": "critical-path",
       "type": "registry:ui",
-      "title": "Critical Path",
-      "description": "Kumi Critical Path component, built on Base UI.",
+      "title": "Critical path",
+      "description": "Agent spans per lane with the critical chain in brand and a dashed connector between consecutive critical spans.",
       "files": [
         {
-          "path": "src/components/ui/critical-path.tsx",
+          "path": ".kumi-registry/critical-path.tsx",
           "type": "registry:ui"
         }
       ],
@@ -1731,11 +1732,11 @@
     {
       "name": "data-table",
       "type": "registry:ui",
-      "title": "Data Table",
-      "description": "Kumi Data Table component, built on Base UI.",
+      "title": "Data table",
+      "description": "Table with search filter, column sorting and pagination.",
       "files": [
         {
-          "path": "src/components/ui/data-table.tsx",
+          "path": ".kumi-registry/data-table.tsx",
           "type": "registry:ui"
         }
       ],
@@ -1750,11 +1751,11 @@
     {
       "name": "date-picker",
       "type": "registry:ui",
-      "title": "Date Picker",
-      "description": "Kumi Date Picker component, built on Base UI.",
+      "title": "Date picker",
+      "description": "Popover single-date picker composing Calendar and Popover.",
       "files": [
         {
-          "path": "src/components/ui/date-picker.tsx",
+          "path": ".kumi-registry/date-picker.tsx",
           "type": "registry:ui"
         }
       ],
@@ -1771,11 +1772,11 @@
     {
       "name": "date-range-picker",
       "type": "registry:ui",
-      "title": "Date Range Picker",
-      "description": "Kumi Date Range Picker component, built on Base UI.",
+      "title": "Date range picker",
+      "description": "Popover range calendar with today, clear and done.",
       "files": [
         {
-          "path": "src/components/ui/date-range-picker.tsx",
+          "path": ".kumi-registry/date-range-picker.tsx",
           "type": "registry:ui"
         }
       ],
@@ -1792,11 +1793,11 @@
     {
       "name": "date-time-picker",
       "type": "registry:ui",
-      "title": "Date Time Picker",
-      "description": "Kumi Date Time Picker component, built on Base UI.",
+      "title": "Date time picker",
+      "description": "Calendar date plus hour and minute in one popover.",
       "files": [
         {
-          "path": "src/components/ui/date-time-picker.tsx",
+          "path": ".kumi-registry/date-time-picker.tsx",
           "type": "registry:ui"
         }
       ],
@@ -1814,11 +1815,11 @@
     {
       "name": "decision-card",
       "type": "registry:ui",
-      "title": "Decision Card",
-      "description": "Kumi Decision Card component, built on Base UI.",
+      "title": "Decision card",
+      "description": "Agent question with options, custom answer and undo.",
       "files": [
         {
-          "path": "src/components/ui/decision-card.tsx",
+          "path": ".kumi-registry/decision-card.tsx",
           "type": "registry:ui"
         }
       ],
@@ -1833,11 +1834,11 @@
     {
       "name": "decision-loop",
       "type": "registry:ui",
-      "title": "Decision Loop",
-      "description": "Kumi Decision Loop component, built on Base UI.",
+      "title": "Decision loop",
+      "description": "Staged loop with a fail path back to the start, an evaluate gate and action or human outcome.",
       "files": [
         {
-          "path": "src/components/ui/decision-loop.tsx",
+          "path": ".kumi-registry/decision-loop.tsx",
           "type": "registry:ui"
         }
       ],
@@ -1852,11 +1853,11 @@
     {
       "name": "decision-pipeline",
       "type": "registry:ui",
-      "title": "Decision Pipeline",
-      "description": "Kumi Decision Pipeline component, built on Base UI.",
+      "title": "Decision pipeline",
+      "description": "One request through a chain of typed model calls, each showing the value it extracted and its cost.",
       "files": [
         {
-          "path": "src/components/ui/decision-pipeline.tsx",
+          "path": ".kumi-registry/decision-pipeline.tsx",
           "type": "registry:ui"
         }
       ],
@@ -1871,11 +1872,11 @@
     {
       "name": "decision-table",
       "type": "registry:ui",
-      "title": "Decision Table",
-      "description": "Kumi Decision Table component, built on Base UI.",
+      "title": "Decision table",
+      "description": "DMN-style rules over named inputs with the matched rule highlighted.",
       "files": [
         {
-          "path": "src/components/ui/decision-table.tsx",
+          "path": ".kumi-registry/decision-table.tsx",
           "type": "registry:ui"
         }
       ],
@@ -1886,11 +1887,11 @@
     {
       "name": "decision-tree",
       "type": "registry:ui",
-      "title": "Decision Tree",
-      "description": "Kumi Decision Tree component, built on Base UI.",
+      "title": "Decision tree",
+      "description": "Agent options as branches with consequences, risk and a choose action.",
       "files": [
         {
-          "path": "src/components/ui/decision-tree.tsx",
+          "path": ".kumi-registry/decision-tree.tsx",
           "type": "registry:ui"
         }
       ],
@@ -1907,11 +1908,11 @@
     {
       "name": "description-list",
       "type": "registry:ui",
-      "title": "Description List",
-      "description": "Kumi Description List component, built on Base UI.",
+      "title": "Description list",
+      "description": "Key-value rows for detail panels.",
       "files": [
         {
-          "path": "src/components/ui/description-list.tsx",
+          "path": ".kumi-registry/description-list.tsx",
           "type": "registry:ui"
         }
       ],
@@ -1922,11 +1923,11 @@
     {
       "name": "diagnostics-panel",
       "type": "registry:ui",
-      "title": "Diagnostics Panel",
-      "description": "Kumi Diagnostics Panel component, built on Base UI.",
+      "title": "Diagnostics panel",
+      "description": "Errors, warnings and infos with file locations.",
       "files": [
         {
-          "path": "src/components/ui/diagnostics-panel.tsx",
+          "path": ".kumi-registry/diagnostics-panel.tsx",
           "type": "registry:ui"
         }
       ],
@@ -1940,10 +1941,10 @@
       "name": "dialog",
       "type": "registry:ui",
       "title": "Dialog",
-      "description": "Kumi Dialog component, built on Base UI.",
+      "description": "Modal surface with header, footer, close and overlay choreography.",
       "files": [
         {
-          "path": "src/components/ui/dialog.tsx",
+          "path": ".kumi-registry/dialog.tsx",
           "type": "registry:ui"
         }
       ],
@@ -1959,11 +1960,11 @@
     {
       "name": "diff-timeline",
       "type": "registry:ui",
-      "title": "Diff Timeline",
-      "description": "Kumi Diff Timeline component, built on Base UI.",
+      "title": "Diff timeline",
+      "description": "Per-file change bars with expandable edit rows.",
       "files": [
         {
-          "path": "src/components/ui/diff-timeline.tsx",
+          "path": ".kumi-registry/diff-timeline.tsx",
           "type": "registry:ui"
         }
       ],
@@ -1976,11 +1977,11 @@
     {
       "name": "diff-viewer",
       "type": "registry:ui",
-      "title": "Diff Viewer",
-      "description": "Kumi Diff Viewer component, built on Base UI.",
+      "title": "Diff viewer",
+      "description": "Unified diff with gutter numbers and change stats.",
       "files": [
         {
-          "path": "src/components/ui/diff-viewer.tsx",
+          "path": ".kumi-registry/diff-viewer.tsx",
           "type": "registry:ui"
         }
       ],
@@ -1992,10 +1993,10 @@
       "name": "dock",
       "type": "registry:ui",
       "title": "Dock",
-      "description": "Kumi Dock component, built on Base UI.",
+      "description": "Floating icon dock that magnifies on hover.",
       "files": [
         {
-          "path": "src/components/ui/dock.tsx",
+          "path": ".kumi-registry/dock.tsx",
           "type": "registry:ui"
         }
       ],
@@ -2006,11 +2007,11 @@
     {
       "name": "document-viewer",
       "type": "registry:ui",
-      "title": "Document Viewer",
-      "description": "Kumi Document Viewer component, built on Base UI.",
+      "title": "Document viewer",
+      "description": "Paged document reading with page navigation.",
       "files": [
         {
-          "path": "src/components/ui/document-viewer.tsx",
+          "path": ".kumi-registry/document-viewer.tsx",
           "type": "registry:ui"
         }
       ],
@@ -2023,11 +2024,11 @@
     {
       "name": "draft-indicator",
       "type": "registry:ui",
-      "title": "Draft Indicator",
-      "description": "Kumi Draft Indicator component, built on Base UI.",
+      "title": "Draft indicator",
+      "description": "Autosave pill: idle, saving and saved states with a save hook.",
       "files": [
         {
-          "path": "src/components/ui/draft-indicator.tsx",
+          "path": ".kumi-registry/draft-indicator.tsx",
           "type": "registry:ui"
         }
       ],
@@ -2042,10 +2043,10 @@
       "name": "drawer",
       "type": "registry:ui",
       "title": "Drawer",
-      "description": "Kumi Drawer component, built on Base UI.",
+      "description": "Bottom sheet with swipe handling.",
       "files": [
         {
-          "path": "src/components/ui/drawer.tsx",
+          "path": ".kumi-registry/drawer.tsx",
           "type": "registry:ui"
         }
       ],
@@ -2059,11 +2060,11 @@
     {
       "name": "dropdown-menu",
       "type": "registry:ui",
-      "title": "Dropdown Menu",
-      "description": "Kumi Dropdown Menu component, built on Base UI.",
+      "title": "Dropdown menu",
+      "description": "Menu on a trigger with checkbox, radio and submenu groups.",
       "files": [
         {
-          "path": "src/components/ui/dropdown-menu.tsx",
+          "path": ".kumi-registry/dropdown-menu.tsx",
           "type": "registry:ui"
         }
       ],
@@ -2078,11 +2079,11 @@
     {
       "name": "editor-tabs",
       "type": "registry:ui",
-      "title": "Editor Tabs",
-      "description": "Kumi Editor Tabs component, built on Base UI.",
+      "title": "Editor tabs",
+      "description": "Open-file tabs with dirty markers and close.",
       "files": [
         {
-          "path": "src/components/ui/editor-tabs.tsx",
+          "path": ".kumi-registry/editor-tabs.tsx",
           "type": "registry:ui"
         }
       ],
@@ -2095,11 +2096,11 @@
     {
       "name": "emoji-picker",
       "type": "registry:ui",
-      "title": "Emoji Picker",
-      "description": "Kumi Emoji Picker component, built on Base UI.",
+      "title": "Emoji picker",
+      "description": "Searchable emoji grid in a popover for the composer.",
       "files": [
         {
-          "path": "src/components/ui/emoji-picker.tsx",
+          "path": ".kumi-registry/emoji-picker.tsx",
           "type": "registry:ui"
         }
       ],
@@ -2117,10 +2118,10 @@
       "name": "empty",
       "type": "registry:ui",
       "title": "Empty",
-      "description": "Kumi Empty component, built on Base UI.",
+      "description": "Empty-state composition: media, title, description and action.",
       "files": [
         {
-          "path": "src/components/ui/empty.tsx",
+          "path": ".kumi-registry/empty.tsx",
           "type": "registry:ui"
         }
       ],
@@ -2134,11 +2135,11 @@
     {
       "name": "env-viewer",
       "type": "registry:ui",
-      "title": "Env Viewer",
-      "description": "Kumi Env Viewer component, built on Base UI.",
+      "title": "Env viewer",
+      "description": "Environment variables with masked secrets and filter.",
       "files": [
         {
-          "path": "src/components/ui/env-viewer.tsx",
+          "path": ".kumi-registry/env-viewer.tsx",
           "type": "registry:ui"
         }
       ],
@@ -2155,11 +2156,11 @@
     {
       "name": "ephemeral-message",
       "type": "registry:ui",
-      "title": "Ephemeral Message",
-      "description": "Kumi Ephemeral Message component, built on Base UI.",
+      "title": "Ephemeral message",
+      "description": "Self-dismissing chat note with a draining progress hairline.",
       "files": [
         {
-          "path": "src/components/ui/ephemeral-message.tsx",
+          "path": ".kumi-registry/ephemeral-message.tsx",
           "type": "registry:ui"
         }
       ],
@@ -2170,11 +2171,11 @@
     {
       "name": "error-stack-trace",
       "type": "registry:ui",
-      "title": "Error Stack Trace",
-      "description": "Kumi Error Stack Trace component, built on Base UI.",
+      "title": "Error stack trace",
+      "description": "Framed stack trace with copy-to-clipboard.",
       "files": [
         {
-          "path": "src/components/ui/error-stack-trace.tsx",
+          "path": ".kumi-registry/error-stack-trace.tsx",
           "type": "registry:ui"
         }
       ],
@@ -2190,11 +2191,11 @@
     {
       "name": "error-state",
       "type": "registry:ui",
-      "title": "Error State",
-      "description": "Kumi Error State component, built on Base UI.",
+      "title": "Error state",
+      "description": "Failed-operation panel with a retry action.",
       "files": [
         {
-          "path": "src/components/ui/error-state.tsx",
+          "path": ".kumi-registry/error-state.tsx",
           "type": "registry:ui"
         }
       ],
@@ -2207,11 +2208,11 @@
     {
       "name": "eval-dashboard",
       "type": "registry:ui",
-      "title": "Eval Dashboard",
-      "description": "Kumi Eval Dashboard component, built on Base UI.",
+      "title": "Eval dashboard",
+      "description": "Evaluation scores with an average verdict.",
       "files": [
         {
-          "path": "src/components/ui/eval-dashboard.tsx",
+          "path": ".kumi-registry/eval-dashboard.tsx",
           "type": "registry:ui"
         }
       ],
@@ -2224,10 +2225,10 @@
       "name": "event-calendar",
       "type": "registry:ui",
       "title": "Event Calendar",
-      "description": "Kumi Event Calendar component, built on Base UI.",
+      "description": "Kumi Event Calendar component.",
       "files": [
         {
-          "path": "src/components/ui/event-calendar.tsx",
+          "path": ".kumi-registry/event-calendar.tsx",
           "type": "registry:ui"
         }
       ],
@@ -2240,11 +2241,11 @@
     {
       "name": "execution-controls",
       "type": "registry:ui",
-      "title": "Execution Controls",
-      "description": "Kumi Execution Controls component, built on Base UI.",
+      "title": "Execution controls",
+      "description": "Pause, resume, retry and cancel for a live run.",
       "files": [
         {
-          "path": "src/components/ui/execution-controls.tsx",
+          "path": ".kumi-registry/execution-controls.tsx",
           "type": "registry:ui"
         }
       ],
@@ -2261,11 +2262,11 @@
     {
       "name": "execution-summary",
       "type": "registry:ui",
-      "title": "Execution Summary",
-      "description": "Kumi Execution Summary component, built on Base UI.",
+      "title": "Execution summary",
+      "description": "Completed work, outcome and run metrics.",
       "files": [
         {
-          "path": "src/components/ui/execution-summary.tsx",
+          "path": ".kumi-registry/execution-summary.tsx",
           "type": "registry:ui"
         }
       ],
@@ -2277,11 +2278,11 @@
     {
       "name": "fallback-chain",
       "type": "registry:ui",
-      "title": "Fallback Chain",
-      "description": "Kumi Fallback Chain component, built on Base UI.",
+      "title": "Fallback chain",
+      "description": "Models tried in order until one serves the response, with per-attempt latency.",
       "files": [
         {
-          "path": "src/components/ui/fallback-chain.tsx",
+          "path": ".kumi-registry/fallback-chain.tsx",
           "type": "registry:ui"
         }
       ],
@@ -2296,10 +2297,10 @@
       "name": "field",
       "type": "registry:ui",
       "title": "Field",
-      "description": "Kumi Field component, built on Base UI.",
+      "description": "Label, hint and error frame wired to any control.",
       "files": [
         {
-          "path": "src/components/ui/field.tsx",
+          "path": ".kumi-registry/field.tsx",
           "type": "registry:ui"
         }
       ],
@@ -2311,11 +2312,11 @@
     {
       "name": "file-explorer",
       "type": "registry:ui",
-      "title": "File Explorer",
-      "description": "Kumi File Explorer component, built on Base UI.",
+      "title": "File explorer",
+      "description": "Expandable workspace tree with selection.",
       "files": [
         {
-          "path": "src/components/ui/file-explorer.tsx",
+          "path": ".kumi-registry/file-explorer.tsx",
           "type": "registry:ui"
         }
       ],
@@ -2331,11 +2332,11 @@
     {
       "name": "file-icon",
       "type": "registry:ui",
-      "title": "File Icon",
-      "description": "Kumi File Icon component, built on Base UI.",
+      "title": "File icon",
+      "description": "Language tile derived from a filename extension.",
       "files": [
         {
-          "path": "src/components/ui/file-icon.tsx",
+          "path": ".kumi-registry/file-icon.tsx",
           "type": "registry:ui"
         }
       ],
@@ -2346,11 +2347,11 @@
     {
       "name": "file-upload",
       "type": "registry:ui",
-      "title": "File Upload",
-      "description": "Kumi File Upload component, built on Base UI.",
+      "title": "File upload",
+      "description": "Drag-and-drop dropzone with a removable file list.",
       "files": [
         {
-          "path": "src/components/ui/file-upload.tsx",
+          "path": ".kumi-registry/file-upload.tsx",
           "type": "registry:ui"
         }
       ],
@@ -2365,11 +2366,11 @@
     {
       "name": "filter-menu",
       "type": "registry:ui",
-      "title": "Filter Menu",
-      "description": "Kumi Filter Menu component, built on Base UI.",
+      "title": "Filter menu",
+      "description": "Grouped filter popover with collapsible checkbox groups, applied chips and clear all.",
       "files": [
         {
-          "path": "src/components/ui/filter-menu.tsx",
+          "path": ".kumi-registry/filter-menu.tsx",
           "type": "registry:ui"
         }
       ],
@@ -2387,11 +2388,11 @@
     {
       "name": "flip-card",
       "type": "registry:ui",
-      "title": "Flip Card",
-      "description": "Kumi Flip Card component, built on Base UI.",
+      "title": "Flip card",
+      "description": "Two-sided card that flips on hover or tap.",
       "files": [
         {
-          "path": "src/components/ui/flip-card.tsx",
+          "path": ".kumi-registry/flip-card.tsx",
           "type": "registry:ui"
         }
       ],
@@ -2402,11 +2403,11 @@
     {
       "name": "floating-action-button",
       "type": "registry:ui",
-      "title": "Floating Action Button",
-      "description": "Kumi Floating Action Button component, built on Base UI.",
+      "title": "Floating action button",
+      "description": "Corner FAB that fans out into labelled quick actions.",
       "files": [
         {
-          "path": "src/components/ui/floating-action-button.tsx",
+          "path": ".kumi-registry/floating-action-button.tsx",
           "type": "registry:ui"
         }
       ],
@@ -2420,11 +2421,11 @@
     {
       "name": "flow-builder",
       "type": "registry:ui",
-      "title": "Flow Builder",
-      "description": "Kumi Flow Builder component, built on Base UI.",
+      "title": "Flow builder",
+      "description": "Vertical automation flow with insert points, If/else branches and an animated test run.",
       "files": [
         {
-          "path": "src/components/ui/flow-builder.tsx",
+          "path": ".kumi-registry/flow-builder.tsx",
           "type": "registry:ui"
         }
       ],
@@ -2440,11 +2441,11 @@
     {
       "name": "form-field",
       "type": "registry:ui",
-      "title": "Form Field",
-      "description": "Kumi Form Field component, built on Base UI.",
+      "title": "Form field",
+      "description": "Labelled control with required and optional states, errors, hints and a character counter.",
       "files": [
         {
-          "path": "src/components/ui/form-field.tsx",
+          "path": ".kumi-registry/form-field.tsx",
           "type": "registry:ui"
         }
       ],
@@ -2457,10 +2458,10 @@
       "name": "funnel-chart",
       "type": "registry:ui",
       "title": "Funnel Chart",
-      "description": "Kumi Funnel Chart component, built on Base UI.",
+      "description": "Kumi Funnel Chart component.",
       "files": [
         {
-          "path": "src/components/ui/funnel-chart.tsx",
+          "path": ".kumi-registry/funnel-chart.tsx",
           "type": "registry:ui"
         }
       ],
@@ -2472,10 +2473,10 @@
       "name": "gantt-chart",
       "type": "registry:ui",
       "title": "Gantt Chart",
-      "description": "Kumi Gantt Chart component, built on Base UI.",
+      "description": "Kumi Gantt Chart component.",
       "files": [
         {
-          "path": "src/components/ui/gantt-chart.tsx",
+          "path": ".kumi-registry/gantt-chart.tsx",
           "type": "registry:ui"
         }
       ],
@@ -2487,10 +2488,10 @@
       "name": "gauge",
       "type": "registry:ui",
       "title": "Gauge",
-      "description": "Kumi Gauge component, built on Base UI.",
+      "description": "Kumi Gauge component.",
       "files": [
         {
-          "path": "src/components/ui/gauge.tsx",
+          "path": ".kumi-registry/gauge.tsx",
           "type": "registry:ui"
         }
       ],
@@ -2501,11 +2502,11 @@
     {
       "name": "generative-form",
       "type": "registry:ui",
-      "title": "Generative Form",
-      "description": "Kumi Generative Form component, built on Base UI.",
+      "title": "Generative form",
+      "description": "Agent-generated form rendered from a field schema.",
       "files": [
         {
-          "path": "src/components/ui/generative-form.tsx",
+          "path": ".kumi-registry/generative-form.tsx",
           "type": "registry:ui"
         }
       ],
@@ -2522,11 +2523,11 @@
     {
       "name": "guardrail-funnel",
       "type": "registry:ui",
-      "title": "Guardrail Funnel",
-      "description": "Kumi Guardrail Funnel component, built on Base UI.",
+      "title": "Guardrail funnel",
+      "description": "Requests per guardrail stage, passed versus hatched blocked.",
       "files": [
         {
-          "path": "src/components/ui/guardrail-funnel.tsx",
+          "path": ".kumi-registry/guardrail-funnel.tsx",
           "type": "registry:ui"
         }
       ],
@@ -2537,11 +2538,11 @@
     {
       "name": "guardrail-status",
       "type": "registry:ui",
-      "title": "Guardrail Status",
-      "description": "Kumi Guardrail Status component, built on Base UI.",
+      "title": "Guardrail status",
+      "description": "Safety and filter verdicts with a clear or blocked state.",
       "files": [
         {
-          "path": "src/components/ui/guardrail-status.tsx",
+          "path": ".kumi-registry/guardrail-status.tsx",
           "type": "registry:ui"
         }
       ],
@@ -2554,11 +2555,11 @@
     {
       "name": "handoff-card",
       "type": "registry:ui",
-      "title": "Handoff Card",
-      "description": "Kumi Handoff Card component, built on Base UI.",
+      "title": "Handoff card",
+      "description": "Task passed between agents with accept and working states.",
       "files": [
         {
-          "path": "src/components/ui/handoff-card.tsx",
+          "path": ".kumi-registry/handoff-card.tsx",
           "type": "registry:ui"
         }
       ],
@@ -2574,11 +2575,11 @@
     {
       "name": "hover-card",
       "type": "registry:ui",
-      "title": "Hover Card",
-      "description": "Kumi Hover Card component, built on Base UI.",
+      "title": "Hover card",
+      "description": "A preview surface revealed on hover.",
       "files": [
         {
-          "path": "src/components/ui/hover-card.tsx",
+          "path": ".kumi-registry/hover-card.tsx",
           "type": "registry:ui"
         }
       ],
@@ -2592,11 +2593,11 @@
     {
       "name": "human-input-request",
       "type": "registry:ui",
-      "title": "Human Input Request",
-      "description": "Kumi Human Input Request component, built on Base UI.",
+      "title": "Human input request",
+      "description": "Agent asks, operator answers inline — with undo.",
       "files": [
         {
-          "path": "src/components/ui/human-input-request.tsx",
+          "path": ".kumi-registry/human-input-request.tsx",
           "type": "registry:ui"
         }
       ],
@@ -2610,11 +2611,11 @@
     {
       "name": "icon-button",
       "type": "registry:ui",
-      "title": "Icon Button",
-      "description": "Kumi Icon Button component, built on Base UI.",
+      "title": "Icon button",
+      "description": "Icon-only button with a tooltip label and pressed state.",
       "files": [
         {
-          "path": "src/components/ui/icon-button.tsx",
+          "path": ".kumi-registry/icon-button.tsx",
           "type": "registry:ui"
         }
       ],
@@ -2626,11 +2627,11 @@
     {
       "name": "image-artifact",
       "type": "registry:ui",
-      "title": "Image Artifact",
-      "description": "Kumi Image Artifact component, built on Base UI.",
+      "title": "Image artifact",
+      "description": "Generated image in an artifact container.",
       "files": [
         {
-          "path": "src/components/ui/image-artifact.tsx",
+          "path": ".kumi-registry/image-artifact.tsx",
           "type": "registry:ui"
         }
       ],
@@ -2641,11 +2642,11 @@
     {
       "name": "image-viewer",
       "type": "registry:ui",
-      "title": "Image Viewer",
-      "description": "Kumi Image Viewer component, built on Base UI.",
+      "title": "Image viewer",
+      "description": "Generated or attached image in a focused dialog.",
       "files": [
         {
-          "path": "src/components/ui/image-viewer.tsx",
+          "path": ".kumi-registry/image-viewer.tsx",
           "type": "registry:ui"
         }
       ],
@@ -2657,11 +2658,11 @@
     {
       "name": "inline-diff",
       "type": "registry:ui",
-      "title": "Inline Diff",
-      "description": "Kumi Inline Diff component, built on Base UI.",
+      "title": "Inline diff",
+      "description": "Word-level prose diff with per-chunk accept and reject.",
       "files": [
         {
-          "path": "src/components/ui/inline-diff.tsx",
+          "path": ".kumi-registry/inline-diff.tsx",
           "type": "registry:ui"
         }
       ],
@@ -2670,13 +2671,31 @@
       ]
     },
     {
-      "name": "input-group",
+      "name": "input",
       "type": "registry:ui",
-      "title": "Input Group",
-      "description": "Kumi Input Group component, built on Base UI.",
+      "title": "Input",
+      "description": "Single-line text field on a filled matte surface.",
       "files": [
         {
-          "path": "src/components/ui/input-group.tsx",
+          "path": ".kumi-registry/input.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "utils"
+      ]
+    },
+    {
+      "name": "input-group",
+      "type": "registry:ui",
+      "title": "Input group",
+      "description": "Field with inline addons, buttons and text.",
+      "files": [
+        {
+          "path": ".kumi-registry/input-group.tsx",
           "type": "registry:ui"
         }
       ],
@@ -2693,11 +2712,11 @@
     {
       "name": "input-otp",
       "type": "registry:ui",
-      "title": "Input Otp",
-      "description": "Kumi Input Otp component, built on Base UI.",
+      "title": "Input OTP",
+      "description": "One-time-code field with grouped slots.",
       "files": [
         {
-          "path": "src/components/ui/input-otp.tsx",
+          "path": ".kumi-registry/input-otp.tsx",
           "type": "registry:ui"
         }
       ],
@@ -2710,31 +2729,13 @@
       ]
     },
     {
-      "name": "input",
-      "type": "registry:ui",
-      "title": "Input",
-      "description": "Kumi Input component, built on Base UI.",
-      "files": [
-        {
-          "path": "src/components/ui/input.tsx",
-          "type": "registry:ui"
-        }
-      ],
-      "dependencies": [
-        "@base-ui/react"
-      ],
-      "registryDependencies": [
-        "utils"
-      ]
-    },
-    {
       "name": "integration-picker",
       "type": "registry:ui",
-      "title": "Integration Picker",
-      "description": "Kumi Integration Picker component, built on Base UI.",
+      "title": "Integration picker",
+      "description": "Searchable, categorized integration list with connect actions and a detail tile.",
       "files": [
         {
-          "path": "src/components/ui/integration-picker.tsx",
+          "path": ".kumi-registry/integration-picker.tsx",
           "type": "registry:ui"
         }
       ],
@@ -2752,11 +2753,11 @@
     {
       "name": "integration-settings",
       "type": "registry:ui",
-      "title": "Integration Settings",
-      "description": "Kumi Integration Settings component, built on Base UI.",
+      "title": "Integration settings",
+      "description": "Settings for a connected service: enabled switch, masked API key, validated site address, time zone and a sticky save bar.",
       "files": [
         {
-          "path": "src/components/ui/integration-settings.tsx",
+          "path": ".kumi-registry/integration-settings.tsx",
           "type": "registry:ui"
         }
       ],
@@ -2775,11 +2776,11 @@
     {
       "name": "json-viewer",
       "type": "registry:ui",
-      "title": "Json Viewer",
-      "description": "Kumi Json Viewer component, built on Base UI.",
+      "title": "JSON viewer",
+      "description": "Collapsible JSON tree with typed values.",
       "files": [
         {
-          "path": "src/components/ui/json-viewer.tsx",
+          "path": ".kumi-registry/json-viewer.tsx",
           "type": "registry:ui"
         }
       ],
@@ -2792,10 +2793,10 @@
       "name": "kanban-board",
       "type": "registry:ui",
       "title": "Kanban Board",
-      "description": "Kumi Kanban Board component, built on Base UI.",
+      "description": "Kumi Kanban Board component.",
       "files": [
         {
-          "path": "src/components/ui/kanban-board.tsx",
+          "path": ".kumi-registry/kanban-board.tsx",
           "type": "registry:ui"
         }
       ],
@@ -2807,10 +2808,10 @@
       "name": "kbd",
       "type": "registry:ui",
       "title": "Kbd",
-      "description": "Kumi Kbd component, built on Base UI.",
+      "description": "Keyboard key and key groups.",
       "files": [
         {
-          "path": "src/components/ui/kbd.tsx",
+          "path": ".kumi-registry/kbd.tsx",
           "type": "registry:ui"
         }
       ],
@@ -2822,10 +2823,10 @@
       "name": "label",
       "type": "registry:ui",
       "title": "Label",
-      "description": "Kumi Label component, built on Base UI.",
+      "description": "Accessible form label tied to a control.",
       "files": [
         {
-          "path": "src/components/ui/label.tsx",
+          "path": ".kumi-registry/label.tsx",
           "type": "registry:ui"
         }
       ],
@@ -2836,11 +2837,11 @@
     {
       "name": "latency-indicator",
       "type": "registry:ui",
-      "title": "Latency Indicator",
-      "description": "Kumi Latency Indicator component, built on Base UI.",
+      "title": "Latency indicator",
+      "description": "p50/p95 latency with a sample strip.",
       "files": [
         {
-          "path": "src/components/ui/latency-indicator.tsx",
+          "path": ".kumi-registry/latency-indicator.tsx",
           "type": "registry:ui"
         }
       ],
@@ -2852,10 +2853,10 @@
       "name": "list",
       "type": "registry:ui",
       "title": "List",
-      "description": "Kumi List component, built on Base UI.",
+      "description": "Structured item collection with interactive rows.",
       "files": [
         {
-          "path": "src/components/ui/list.tsx",
+          "path": ".kumi-registry/list.tsx",
           "type": "registry:ui"
         }
       ],
@@ -2866,11 +2867,11 @@
     {
       "name": "live-preview",
       "type": "registry:ui",
-      "title": "Live Preview",
-      "description": "Kumi Live Preview component, built on Base UI.",
+      "title": "Live preview",
+      "description": "Reloadable iframe preview with a URL bar.",
       "files": [
         {
-          "path": "src/components/ui/live-preview.tsx",
+          "path": ".kumi-registry/live-preview.tsx",
           "type": "registry:ui"
         }
       ],
@@ -2885,11 +2886,11 @@
     {
       "name": "log-viewer",
       "type": "registry:ui",
-      "title": "Log Viewer",
-      "description": "Kumi Log Viewer component, built on Base UI.",
+      "title": "Log viewer",
+      "description": "Streamed log lines filtered by level.",
       "files": [
         {
-          "path": "src/components/ui/log-viewer.tsx",
+          "path": ".kumi-registry/log-viewer.tsx",
           "type": "registry:ui"
         }
       ],
@@ -2901,11 +2902,11 @@
     {
       "name": "magnetic-button",
       "type": "registry:ui",
-      "title": "Magnetic Button",
-      "description": "Kumi Magnetic Button component, built on Base UI.",
+      "title": "Magnetic button",
+      "description": "Button that leans toward the pointer (exploratory).",
       "files": [
         {
-          "path": "src/components/ui/magnetic-button.tsx",
+          "path": ".kumi-registry/magnetic-button.tsx",
           "type": "registry:ui"
         }
       ],
@@ -2916,11 +2917,11 @@
     {
       "name": "markdown-renderer",
       "type": "registry:ui",
-      "title": "Markdown Renderer",
-      "description": "Kumi Markdown Renderer component, built on Base UI.",
+      "title": "Markdown renderer",
+      "description": "Safe-subset markdown: headings, lists, inline code and links.",
       "files": [
         {
-          "path": "src/components/ui/markdown-renderer.tsx",
+          "path": ".kumi-registry/markdown-renderer.tsx",
           "type": "registry:ui"
         }
       ],
@@ -2933,10 +2934,10 @@
       "name": "marker",
       "type": "registry:ui",
       "title": "Marker",
-      "description": "Kumi Marker component, built on Base UI.",
+      "description": "Compact status marker in default, separator and border variants.",
       "files": [
         {
-          "path": "src/components/ui/marker.tsx",
+          "path": ".kumi-registry/marker.tsx",
           "type": "registry:ui"
         }
       ],
@@ -2952,10 +2953,10 @@
       "name": "marquee",
       "type": "registry:ui",
       "title": "Marquee",
-      "description": "Kumi Marquee component, built on Base UI.",
+      "description": "Infinite ticker with edge-faded scrolling items.",
       "files": [
         {
-          "path": "src/components/ui/marquee.tsx",
+          "path": ".kumi-registry/marquee.tsx",
           "type": "registry:ui"
         }
       ],
@@ -2966,11 +2967,11 @@
     {
       "name": "mask-input",
       "type": "registry:ui",
-      "title": "Mask Input",
-      "description": "Kumi Mask Input component, built on Base UI.",
+      "title": "Mask input",
+      "description": "Formatted input that follows a digit mask.",
       "files": [
         {
-          "path": "src/components/ui/mask-input.tsx",
+          "path": ".kumi-registry/mask-input.tsx",
           "type": "registry:ui"
         }
       ],
@@ -2982,11 +2983,11 @@
     {
       "name": "mega-menu",
       "type": "registry:ui",
-      "title": "Mega Menu",
-      "description": "Kumi Mega Menu component, built on Base UI.",
+      "title": "Mega menu",
+      "description": "Wide three-column dropdown with promo strip, opened on hover intent.",
       "files": [
         {
-          "path": "src/components/ui/mega-menu.tsx",
+          "path": ".kumi-registry/mega-menu.tsx",
           "type": "registry:ui"
         }
       ],
@@ -3003,11 +3004,11 @@
     {
       "name": "memory-card",
       "type": "registry:ui",
-      "title": "Memory Card",
-      "description": "Kumi Memory Card component, built on Base UI.",
+      "title": "Memory card",
+      "description": "Stored memory with type badge, source and actions.",
       "files": [
         {
-          "path": "src/components/ui/memory-card.tsx",
+          "path": ".kumi-registry/memory-card.tsx",
           "type": "registry:ui"
         }
       ],
@@ -3024,11 +3025,11 @@
     {
       "name": "memory-graph",
       "type": "registry:ui",
-      "title": "Memory Graph",
-      "description": "Kumi Memory Graph component, built on Base UI.",
+      "title": "Memory graph",
+      "description": "Radial map of memories around the agent with tools on dashed links; hover traces a node's connections.",
       "files": [
         {
-          "path": "src/components/ui/memory-graph.tsx",
+          "path": ".kumi-registry/memory-graph.tsx",
           "type": "registry:ui"
         }
       ],
@@ -3039,11 +3040,11 @@
     {
       "name": "memory-panel",
       "type": "registry:ui",
-      "title": "Memory Panel",
-      "description": "Kumi Memory Panel component, built on Base UI.",
+      "title": "Memory panel",
+      "description": "What the assistant remembers: master switch, category filters, inline edit, pause and forget with undo.",
       "files": [
         {
-          "path": "src/components/ui/memory-panel.tsx",
+          "path": ".kumi-registry/memory-panel.tsx",
           "type": "registry:ui"
         }
       ],
@@ -3060,11 +3061,11 @@
     {
       "name": "memory-search",
       "type": "registry:ui",
-      "title": "Memory Search",
-      "description": "Kumi Memory Search component, built on Base UI.",
+      "title": "Memory search",
+      "description": "Semantic and lexical retrieval over stored memories.",
       "files": [
         {
-          "path": "src/components/ui/memory-search.tsx",
+          "path": ".kumi-registry/memory-search.tsx",
           "type": "registry:ui"
         }
       ],
@@ -3077,11 +3078,11 @@
     {
       "name": "mention-input",
       "type": "registry:ui",
-      "title": "Mention Input",
-      "description": "Kumi Mention Input component, built on Base UI.",
+      "title": "Mention input",
+      "description": "Type @ to reference files, agents and tools inline.",
       "files": [
         {
-          "path": "src/components/ui/mention-input.tsx",
+          "path": ".kumi-registry/mention-input.tsx",
           "type": "registry:ui"
         }
       ],
@@ -3093,11 +3094,11 @@
     {
       "name": "menu-bar",
       "type": "registry:ui",
-      "title": "Menu Bar",
-      "description": "Kumi Menu Bar component, built on Base UI.",
+      "title": "Menu bar",
+      "description": "Desktop-style menu bar built from menu primitives.",
       "files": [
         {
-          "path": "src/components/ui/menu-bar.tsx",
+          "path": ".kumi-registry/menu-bar.tsx",
           "type": "registry:ui"
         }
       ],
@@ -3111,13 +3112,28 @@
       ]
     },
     {
-      "name": "message-actions",
+      "name": "message",
       "type": "registry:ui",
-      "title": "Message Actions",
-      "description": "Kumi Message Actions component, built on Base UI.",
+      "title": "Message",
+      "description": "Structured message row with avatar, header, content and footer.",
       "files": [
         {
-          "path": "src/components/ui/message-actions.tsx",
+          "path": ".kumi-registry/message.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "utils"
+      ]
+    },
+    {
+      "name": "message-actions",
+      "type": "registry:ui",
+      "title": "Message actions",
+      "description": "Copy-with-confirmation, retry and feedback bar.",
+      "files": [
+        {
+          "path": ".kumi-registry/message-actions.tsx",
           "type": "registry:ui"
         }
       ],
@@ -3133,11 +3149,11 @@
     {
       "name": "message-editor",
       "type": "registry:ui",
-      "title": "Message Editor",
-      "description": "Kumi Message Editor component, built on Base UI.",
+      "title": "Message editor",
+      "description": "Edit a sent prompt with save and cancel.",
       "files": [
         {
-          "path": "src/components/ui/message-editor.tsx",
+          "path": ".kumi-registry/message-editor.tsx",
           "type": "registry:ui"
         }
       ],
@@ -3149,11 +3165,11 @@
     {
       "name": "message-scroller",
       "type": "registry:ui",
-      "title": "Message Scroller",
-      "description": "Kumi Message Scroller component, built on Base UI.",
+      "title": "Message scroller",
+      "description": "Scroll management for long threads with jump-to-end.",
       "files": [
         {
-          "path": "src/components/ui/message-scroller.tsx",
+          "path": ".kumi-registry/message-scroller.tsx",
           "type": "registry:ui"
         }
       ],
@@ -3167,28 +3183,13 @@
       ]
     },
     {
-      "name": "message",
-      "type": "registry:ui",
-      "title": "Message",
-      "description": "Kumi Message component, built on Base UI.",
-      "files": [
-        {
-          "path": "src/components/ui/message.tsx",
-          "type": "registry:ui"
-        }
-      ],
-      "registryDependencies": [
-        "utils"
-      ]
-    },
-    {
       "name": "metric-card",
       "type": "registry:ui",
-      "title": "Metric Card",
-      "description": "Kumi Metric Card component, built on Base UI.",
+      "title": "Metric card",
+      "description": "KPI card with delta badge, live state and a chart slot.",
       "files": [
         {
-          "path": "src/components/ui/metric-card.tsx",
+          "path": ".kumi-registry/metric-card.tsx",
           "type": "registry:ui"
         }
       ],
@@ -3201,11 +3202,11 @@
     {
       "name": "model-benchmark-card",
       "type": "registry:ui",
-      "title": "Model Benchmark Card",
-      "description": "Kumi Model Benchmark Card component, built on Base UI.",
+      "title": "Model benchmark card",
+      "description": "Ranked model scores with speed and cost.",
       "files": [
         {
-          "path": "src/components/ui/model-benchmark-card.tsx",
+          "path": ".kumi-registry/model-benchmark-card.tsx",
           "type": "registry:ui"
         }
       ],
@@ -3217,11 +3218,11 @@
     {
       "name": "model-picker",
       "type": "registry:ui",
-      "title": "Model Picker",
-      "description": "Kumi Model Picker component, built on Base UI.",
+      "title": "Model picker",
+      "description": "Popover model menu with quality and speed bars, price and extended thinking.",
       "files": [
         {
-          "path": "src/components/ui/model-picker.tsx",
+          "path": ".kumi-registry/model-picker.tsx",
           "type": "registry:ui"
         }
       ],
@@ -3238,11 +3239,11 @@
     {
       "name": "model-router",
       "type": "registry:ui",
-      "title": "Model Router",
-      "description": "Kumi Model Router component, built on Base UI.",
+      "title": "Model router",
+      "description": "Gateway traffic split across models with travelling streaks; Cost, Balanced and Quality profiles recompute the shares.",
       "files": [
         {
-          "path": "src/components/ui/model-router.tsx",
+          "path": ".kumi-registry/model-router.tsx",
           "type": "registry:ui"
         }
       ],
@@ -3257,11 +3258,11 @@
     {
       "name": "model-selector",
       "type": "registry:ui",
-      "title": "Model Selector",
-      "description": "Kumi Model Selector component, built on Base UI.",
+      "title": "Model selector",
+      "description": "Provider-grouped model picker for the composer.",
       "files": [
         {
-          "path": "src/components/ui/model-selector.tsx",
+          "path": ".kumi-registry/model-selector.tsx",
           "type": "registry:ui"
         }
       ],
@@ -3273,11 +3274,11 @@
     {
       "name": "model-usage",
       "type": "registry:ui",
-      "title": "Model Usage",
-      "description": "Kumi Model Usage component, built on Base UI.",
+      "title": "Model usage",
+      "description": "Per-company stacked model bars, switchable between tokens, cost and requests with mono totals.",
       "files": [
         {
-          "path": "src/components/ui/model-usage.tsx",
+          "path": ".kumi-registry/model-usage.tsx",
           "type": "registry:ui"
         }
       ],
@@ -3289,11 +3290,11 @@
     {
       "name": "multi-select",
       "type": "registry:ui",
-      "title": "Multi Select",
-      "description": "Kumi Multi Select component, built on Base UI.",
+      "title": "Multi select",
+      "description": "Searchable multi-choice popover with removable chips.",
       "files": [
         {
-          "path": "src/components/ui/multi-select.tsx",
+          "path": ".kumi-registry/multi-select.tsx",
           "type": "registry:ui"
         }
       ],
@@ -3310,11 +3311,11 @@
     {
       "name": "native-select",
       "type": "registry:ui",
-      "title": "Native Select",
-      "description": "Kumi Native Select component, built on Base UI.",
+      "title": "Native select",
+      "description": "The platform select, restyled to match the system.",
       "files": [
         {
-          "path": "src/components/ui/native-select.tsx",
+          "path": ".kumi-registry/native-select.tsx",
           "type": "registry:ui"
         }
       ],
@@ -3327,10 +3328,10 @@
       "name": "navbar",
       "type": "registry:ui",
       "title": "Navbar",
-      "description": "Kumi Navbar component, built on Base UI.",
+      "description": "Top application bar with brand, links and actions.",
       "files": [
         {
-          "path": "src/components/ui/navbar.tsx",
+          "path": ".kumi-registry/navbar.tsx",
           "type": "registry:ui"
         }
       ],
@@ -3341,11 +3342,11 @@
     {
       "name": "navigation-menu",
       "type": "registry:ui",
-      "title": "Navigation Menu",
-      "description": "Kumi Navigation Menu component, built on Base UI.",
+      "title": "Navigation menu",
+      "description": "Top-level nav with dropdown link panels.",
       "files": [
         {
-          "path": "src/components/ui/navigation-menu.tsx",
+          "path": ".kumi-registry/navigation-menu.tsx",
           "type": "registry:ui"
         }
       ],
@@ -3357,11 +3358,11 @@
     {
       "name": "navigation-rail",
       "type": "registry:ui",
-      "title": "Navigation Rail",
-      "description": "Kumi Navigation Rail component, built on Base UI.",
+      "title": "Navigation rail",
+      "description": "Collapsed icon navigation with an active-edge indicator.",
       "files": [
         {
-          "path": "src/components/ui/navigation-rail.tsx",
+          "path": ".kumi-registry/navigation-rail.tsx",
           "type": "registry:ui"
         }
       ],
@@ -3372,11 +3373,11 @@
     {
       "name": "notification-center",
       "type": "registry:ui",
-      "title": "Notification Center",
-      "description": "Kumi Notification Center component, built on Base UI.",
+      "title": "Notification center",
+      "description": "Unread-dot bell opening a mark-all-read feed.",
       "files": [
         {
-          "path": "src/components/ui/notification-center.tsx",
+          "path": ".kumi-registry/notification-center.tsx",
           "type": "registry:ui"
         }
       ],
@@ -3392,11 +3393,11 @@
     {
       "name": "notification-stack",
       "type": "registry:ui",
-      "title": "Notification Stack",
-      "description": "Kumi Notification Stack component, built on Base UI.",
+      "title": "Notification stack",
+      "description": "Toast cards fanned in a deck — dismiss the front to reveal the next.",
       "files": [
         {
-          "path": "src/components/ui/notification-stack.tsx",
+          "path": ".kumi-registry/notification-stack.tsx",
           "type": "registry:ui"
         }
       ],
@@ -3413,11 +3414,11 @@
     {
       "name": "number-input",
       "type": "registry:ui",
-      "title": "Number Input",
-      "description": "Kumi Number Input component, built on Base UI.",
+      "title": "Number input",
+      "description": "Numeric stepper with min, max and step.",
       "files": [
         {
-          "path": "src/components/ui/number-input.tsx",
+          "path": ".kumi-registry/number-input.tsx",
           "type": "registry:ui"
         }
       ],
@@ -3433,11 +3434,11 @@
     {
       "name": "option-selector-card",
       "type": "registry:ui",
-      "title": "Option Selector Card",
-      "description": "Kumi Option Selector Card component, built on Base UI.",
+      "title": "Option selector card",
+      "description": "Interactive choices presented inside chat.",
       "files": [
         {
-          "path": "src/components/ui/option-selector-card.tsx",
+          "path": ".kumi-registry/option-selector-card.tsx",
           "type": "registry:ui"
         }
       ],
@@ -3450,10 +3451,10 @@
       "name": "pagination",
       "type": "registry:ui",
       "title": "Pagination",
-      "description": "Kumi Pagination component, built on Base UI.",
+      "description": "Page navigation with previous, next, links and ellipsis.",
       "files": [
         {
-          "path": "src/components/ui/pagination.tsx",
+          "path": ".kumi-registry/pagination.tsx",
           "type": "registry:ui"
         }
       ],
@@ -3466,11 +3467,11 @@
     {
       "name": "password-input",
       "type": "registry:ui",
-      "title": "Password Input",
-      "description": "Kumi Password Input component, built on Base UI.",
+      "title": "Password input",
+      "description": "Secure field with a visibility toggle.",
       "files": [
         {
-          "path": "src/components/ui/password-input.tsx",
+          "path": ".kumi-registry/password-input.tsx",
           "type": "registry:ui"
         }
       ],
@@ -3485,11 +3486,11 @@
     {
       "name": "permission-request",
       "type": "registry:ui",
-      "title": "Permission Request",
-      "description": "Kumi Permission Request component, built on Base UI.",
+      "title": "Permission request",
+      "description": "Scoped access decision: once, always or denied.",
       "files": [
         {
-          "path": "src/components/ui/permission-request.tsx",
+          "path": ".kumi-registry/permission-request.tsx",
           "type": "registry:ui"
         }
       ],
@@ -3502,11 +3503,11 @@
     {
       "name": "petri-net",
       "type": "registry:ui",
-      "title": "Petri Net",
-      "description": "Kumi Petri Net component, built on Base UI.",
+      "title": "Petri net",
+      "description": "Places and transitions with tokens — fire an enabled transition to move a token through the net.",
       "files": [
         {
-          "path": "src/components/ui/petri-net.tsx",
+          "path": ".kumi-registry/petri-net.tsx",
           "type": "registry:ui"
         }
       ],
@@ -3523,11 +3524,11 @@
     {
       "name": "plan-viewer",
       "type": "registry:ui",
-      "title": "Plan Viewer",
-      "description": "Kumi Plan Viewer component, built on Base UI.",
+      "title": "Plan viewer",
+      "description": "Plan document with numbered steps and an approve action.",
       "files": [
         {
-          "path": "src/components/ui/plan-viewer.tsx",
+          "path": ".kumi-registry/plan-viewer.tsx",
           "type": "registry:ui"
         }
       ],
@@ -3546,10 +3547,10 @@
       "name": "popover",
       "type": "registry:ui",
       "title": "Popover",
-      "description": "Kumi Popover component, built on Base UI.",
+      "description": "Anchored floating surface with a header and description.",
       "files": [
         {
-          "path": "src/components/ui/popover.tsx",
+          "path": ".kumi-registry/popover.tsx",
           "type": "registry:ui"
         }
       ],
@@ -3563,11 +3564,11 @@
     {
       "name": "profile-menu",
       "type": "registry:ui",
-      "title": "Profile Menu",
-      "description": "Kumi Profile Menu component, built on Base UI.",
+      "title": "Profile menu",
+      "description": "Avatar popover with account details, profile completion and account actions.",
       "files": [
         {
-          "path": "src/components/ui/profile-menu.tsx",
+          "path": ".kumi-registry/profile-menu.tsx",
           "type": "registry:ui"
         }
       ],
@@ -3586,10 +3587,10 @@
       "name": "progress",
       "type": "registry:ui",
       "title": "Progress",
-      "description": "Kumi Progress component, built on Base UI.",
+      "description": "Determinate progress bar with label and value.",
       "files": [
         {
-          "path": "src/components/ui/progress.tsx",
+          "path": ".kumi-registry/progress.tsx",
           "type": "registry:ui"
         }
       ],
@@ -3603,11 +3604,11 @@
     {
       "name": "project-card",
       "type": "registry:ui",
-      "title": "Project Card",
-      "description": "Kumi Project Card component, built on Base UI.",
+      "title": "Project card",
+      "description": "Project summary with a progress ring, team avatars and a status picker; expands on hover.",
       "files": [
         {
-          "path": "src/components/ui/project-card.tsx",
+          "path": ".kumi-registry/project-card.tsx",
           "type": "registry:ui"
         }
       ],
@@ -3624,11 +3625,11 @@
     {
       "name": "prompt-composer",
       "type": "registry:ui",
-      "title": "Prompt Composer",
-      "description": "Kumi Prompt Composer component, built on Base UI.",
+      "title": "Prompt composer",
+      "description": "Auto-resizing prompt input with toolbar slots and send/stop.",
       "files": [
         {
-          "path": "src/components/ui/prompt-composer.tsx",
+          "path": ".kumi-registry/prompt-composer.tsx",
           "type": "registry:ui"
         }
       ],
@@ -3640,11 +3641,11 @@
     {
       "name": "prompt-history",
       "type": "registry:ui",
-      "title": "Prompt History",
-      "description": "Kumi Prompt History component, built on Base UI.",
+      "title": "Prompt history",
+      "description": "Searchable past prompts in a popover command list.",
       "files": [
         {
-          "path": "src/components/ui/prompt-history.tsx",
+          "path": ".kumi-registry/prompt-history.tsx",
           "type": "registry:ui"
         }
       ],
@@ -3661,11 +3662,11 @@
     {
       "name": "prompt-library",
       "type": "registry:ui",
-      "title": "Prompt Library",
-      "description": "Kumi Prompt Library component, built on Base UI.",
+      "title": "Prompt library",
+      "description": "Template list with inline variables and a live assembled preview.",
       "files": [
         {
-          "path": "src/components/ui/prompt-library.tsx",
+          "path": ".kumi-registry/prompt-library.tsx",
           "type": "registry:ui"
         }
       ],
@@ -3679,11 +3680,11 @@
     {
       "name": "prompt-version-card",
       "type": "registry:ui",
-      "title": "Prompt Version Card",
-      "description": "Kumi Prompt Version Card component, built on Base UI.",
+      "title": "Prompt version card",
+      "description": "Selectable prompt revisions with scores and a diff summary.",
       "files": [
         {
-          "path": "src/components/ui/prompt-version-card.tsx",
+          "path": ".kumi-registry/prompt-version-card.tsx",
           "type": "registry:ui"
         }
       ],
@@ -3694,11 +3695,11 @@
     {
       "name": "quality-gate",
       "type": "registry:ui",
-      "title": "Quality Gate",
-      "description": "Kumi Quality Gate component, built on Base UI.",
+      "title": "Quality gate",
+      "description": "Validation checks with an overall pass, fail or pending verdict.",
       "files": [
         {
-          "path": "src/components/ui/quality-gate.tsx",
+          "path": ".kumi-registry/quality-gate.tsx",
           "type": "registry:ui"
         }
       ],
@@ -3711,11 +3712,11 @@
     {
       "name": "queued-message-bar",
       "type": "registry:ui",
-      "title": "Queued Message Bar",
-      "description": "Kumi Queued Message Bar component, built on Base UI.",
+      "title": "Queued message bar",
+      "description": "Sends waiting above the composer, with remove and send-now.",
       "files": [
         {
-          "path": "src/components/ui/queued-message-bar.tsx",
+          "path": ".kumi-registry/queued-message-bar.tsx",
           "type": "registry:ui"
         }
       ],
@@ -3728,11 +3729,11 @@
     {
       "name": "quote-reply",
       "type": "registry:ui",
-      "title": "Quote Reply",
-      "description": "Kumi Quote Reply component, built on Base UI.",
+      "title": "Quote reply",
+      "description": "Quoted message block with brand edge and remove action.",
       "files": [
         {
-          "path": "src/components/ui/quote-reply.tsx",
+          "path": ".kumi-registry/quote-reply.tsx",
           "type": "registry:ui"
         }
       ],
@@ -3744,11 +3745,11 @@
     {
       "name": "radial-progress",
       "type": "registry:ui",
-      "title": "Radial Progress",
-      "description": "Kumi Radial Progress component, built on Base UI.",
+      "title": "Radial progress",
+      "description": "Circular progress indicator.",
       "files": [
         {
-          "path": "src/components/ui/radial-progress.tsx",
+          "path": ".kumi-registry/radial-progress.tsx",
           "type": "registry:ui"
         }
       ],
@@ -3759,11 +3760,11 @@
     {
       "name": "radio-group",
       "type": "registry:ui",
-      "title": "Radio Group",
-      "description": "Kumi Radio Group component, built on Base UI.",
+      "title": "Radio group",
+      "description": "Single choice from a set of options.",
       "files": [
         {
-          "path": "src/components/ui/radio-group.tsx",
+          "path": ".kumi-registry/radio-group.tsx",
           "type": "registry:ui"
         }
       ],
@@ -3777,11 +3778,11 @@
     {
       "name": "range-slider",
       "type": "registry:ui",
-      "title": "Range Slider",
-      "description": "Kumi Range Slider component, built on Base UI.",
+      "title": "Range slider",
+      "description": "Dual-thumb range with live min/max readouts.",
       "files": [
         {
-          "path": "src/components/ui/range-slider.tsx",
+          "path": ".kumi-registry/range-slider.tsx",
           "type": "registry:ui"
         }
       ],
@@ -3793,11 +3794,11 @@
     {
       "name": "rate-limit-planner",
       "type": "registry:ui",
-      "title": "Rate Limit Planner",
-      "description": "Kumi Rate Limit Planner component, built on Base UI.",
+      "title": "Rate limit planner",
+      "description": "Hourly planned load against the limit, with a multiplier slider to rescale the plan.",
       "files": [
         {
-          "path": "src/components/ui/rate-limit-planner.tsx",
+          "path": ".kumi-registry/rate-limit-planner.tsx",
           "type": "registry:ui"
         }
       ],
@@ -3809,11 +3810,11 @@
     {
       "name": "rating-input",
       "type": "registry:ui",
-      "title": "Rating Input",
-      "description": "Kumi Rating Input component, built on Base UI.",
+      "title": "Rating input",
+      "description": "Star rating with hover preview and toggle-off.",
       "files": [
         {
-          "path": "src/components/ui/rating-input.tsx",
+          "path": ".kumi-registry/rating-input.tsx",
           "type": "registry:ui"
         }
       ],
@@ -3824,11 +3825,11 @@
     {
       "name": "reaction-bar",
       "type": "registry:ui",
-      "title": "Reaction Bar",
-      "description": "Kumi Reaction Bar component, built on Base UI.",
+      "title": "Reaction bar",
+      "description": "Emoji reaction pills with toggle counts and active tint.",
       "files": [
         {
-          "path": "src/components/ui/reaction-bar.tsx",
+          "path": ".kumi-registry/reaction-bar.tsx",
           "type": "registry:ui"
         }
       ],
@@ -3839,11 +3840,11 @@
     {
       "name": "read-receipts",
       "type": "registry:ui",
-      "title": "Read Receipts",
-      "description": "Kumi Read Receipts component, built on Base UI.",
+      "title": "Read receipts",
+      "description": "Sent, delivered and seen ticks with a mono timestamp.",
       "files": [
         {
-          "path": "src/components/ui/read-receipts.tsx",
+          "path": ".kumi-registry/read-receipts.tsx",
           "type": "registry:ui"
         }
       ],
@@ -3857,11 +3858,11 @@
     {
       "name": "reasoning-summary",
       "type": "registry:ui",
-      "title": "Reasoning Summary",
-      "description": "Kumi Reasoning Summary component, built on Base UI.",
+      "title": "Reasoning summary",
+      "description": "Expandable model reasoning with per-step timing.",
       "files": [
         {
-          "path": "src/components/ui/reasoning-summary.tsx",
+          "path": ".kumi-registry/reasoning-summary.tsx",
           "type": "registry:ui"
         }
       ],
@@ -3877,11 +3878,11 @@
     {
       "name": "regex-tester",
       "type": "registry:ui",
-      "title": "Regex Tester",
-      "description": "Kumi Regex Tester component, built on Base UI.",
+      "title": "Regex tester",
+      "description": "Pattern tester with live match highlighting and counts.",
       "files": [
         {
-          "path": "src/components/ui/regex-tester.tsx",
+          "path": ".kumi-registry/regex-tester.tsx",
           "type": "registry:ui"
         }
       ],
@@ -3895,11 +3896,11 @@
     {
       "name": "request-inspector",
       "type": "registry:ui",
-      "title": "Request Inspector",
-      "description": "Kumi Request Inspector component, built on Base UI.",
+      "title": "Request inspector",
+      "description": "HTTP request and response detail with headers and bodies in tabs.",
       "files": [
         {
-          "path": "src/components/ui/request-inspector.tsx",
+          "path": ".kumi-registry/request-inspector.tsx",
           "type": "registry:ui"
         }
       ],
@@ -3912,11 +3913,11 @@
     {
       "name": "rerank-list",
       "type": "registry:ui",
-      "title": "Rerank List",
-      "description": "Kumi Rerank List component, built on Base UI.",
+      "title": "Rerank list",
+      "description": "Retrieval results reordered by a reranker, with similarity and relevance meters and a prompt cutoff.",
       "files": [
         {
-          "path": "src/components/ui/rerank-list.tsx",
+          "path": ".kumi-registry/rerank-list.tsx",
           "type": "registry:ui"
         }
       ],
@@ -3927,11 +3928,11 @@
     {
       "name": "resizable-panels",
       "type": "registry:ui",
-      "title": "Resizable Panels",
-      "description": "Kumi Resizable Panels component, built on Base UI.",
+      "title": "Resizable panels",
+      "description": "Drag or arrow-key adjustable two-pane workspace.",
       "files": [
         {
-          "path": "src/components/ui/resizable-panels.tsx",
+          "path": ".kumi-registry/resizable-panels.tsx",
           "type": "registry:ui"
         }
       ],
@@ -3942,11 +3943,11 @@
     {
       "name": "response-stream",
       "type": "registry:ui",
-      "title": "Response Stream",
-      "description": "Kumi Response Stream component, built on Base UI.",
+      "title": "Response stream",
+      "description": "One answer streaming with stop, resume from the exact character, retry and queued steering notes.",
       "files": [
         {
-          "path": "src/components/ui/response-stream.tsx",
+          "path": ".kumi-registry/response-stream.tsx",
           "type": "registry:ui"
         }
       ],
@@ -3963,11 +3964,11 @@
     {
       "name": "response-switcher",
       "type": "registry:ui",
-      "title": "Response Switcher",
-      "description": "Kumi Response Switcher component, built on Base UI.",
+      "title": "Response switcher",
+      "description": "Navigate alternative responses for one prompt.",
       "files": [
         {
-          "path": "src/components/ui/response-switcher.tsx",
+          "path": ".kumi-registry/response-switcher.tsx",
           "type": "registry:ui"
         }
       ],
@@ -3980,11 +3981,11 @@
     {
       "name": "retrieval-result",
       "type": "registry:ui",
-      "title": "Retrieval Result",
-      "description": "Kumi Retrieval Result component, built on Base UI.",
+      "title": "Retrieval result",
+      "description": "Retrieved chunk with relevance score and source.",
       "files": [
         {
-          "path": "src/components/ui/retrieval-result.tsx",
+          "path": ".kumi-registry/retrieval-result.tsx",
           "type": "registry:ui"
         }
       ],
@@ -3995,11 +3996,11 @@
     {
       "name": "retry-policy-card",
       "type": "registry:ui",
-      "title": "Retry Policy Card",
-      "description": "Kumi Retry Policy Card component, built on Base UI.",
+      "title": "Retry policy",
+      "description": "Backoff configuration: retries, strategy, base delay and jitter.",
       "files": [
         {
-          "path": "src/components/ui/retry-policy-card.tsx",
+          "path": ".kumi-registry/retry-policy-card.tsx",
           "type": "registry:ui"
         }
       ],
@@ -4020,11 +4021,11 @@
     {
       "name": "review-center",
       "type": "registry:ui",
-      "title": "Review Center",
-      "description": "Kumi Review Center component, built on Base UI.",
+      "title": "Review center",
+      "description": "One queued change at a time, highest risk first — approve, edit, reject or skip by button or A/E/R/S keys.",
       "files": [
         {
-          "path": "src/components/ui/review-center.tsx",
+          "path": ".kumi-registry/review-center.tsx",
           "type": "registry:ui"
         }
       ],
@@ -4041,11 +4042,11 @@
     {
       "name": "rewind-branches",
       "type": "registry:ui",
-      "title": "Rewind Branches",
-      "description": "Kumi Rewind Branches component, built on Base UI.",
+      "title": "Rewind branches",
+      "description": "Git graph of a run: rewind a checkpoint and fork a new attempt while the old future fades dashed.",
       "files": [
         {
-          "path": "src/components/ui/rewind-branches.tsx",
+          "path": ".kumi-registry/rewind-branches.tsx",
           "type": "registry:ui"
         }
       ],
@@ -4059,11 +4060,11 @@
     {
       "name": "root-cause-tree",
       "type": "registry:ui",
-      "title": "Root Cause Tree",
-      "description": "Kumi Root Cause Tree component, built on Base UI.",
+      "title": "Root cause tree",
+      "description": "Failure root with hypotheses checked, ruled out and confirmed on a brand path.",
       "files": [
         {
-          "path": "src/components/ui/root-cause-tree.tsx",
+          "path": ".kumi-registry/root-cause-tree.tsx",
           "type": "registry:ui"
         }
       ],
@@ -4077,11 +4078,11 @@
     {
       "name": "run-history",
       "type": "registry:ui",
-      "title": "Run History",
-      "description": "Kumi Run History component, built on Base UI.",
+      "title": "Run history",
+      "description": "Past runs with status, duration, tokens and selection.",
       "files": [
         {
-          "path": "src/components/ui/run-history.tsx",
+          "path": ".kumi-registry/run-history.tsx",
           "type": "registry:ui"
         }
       ],
@@ -4093,11 +4094,11 @@
     {
       "name": "run-transit",
       "type": "registry:ui",
-      "title": "Run Transit",
-      "description": "Kumi Run Transit component, built on Base UI.",
+      "title": "Run transit",
+      "description": "An agent carrying a job like a flight: dashed route, progress bar with a riding marker and ETA.",
       "files": [
         {
-          "path": "src/components/ui/run-transit.tsx",
+          "path": ".kumi-registry/run-transit.tsx",
           "type": "registry:ui"
         }
       ],
@@ -4112,11 +4113,11 @@
     {
       "name": "sandbox-status",
       "type": "registry:ui",
-      "title": "Sandbox Status",
-      "description": "Kumi Sandbox Status component, built on Base UI.",
+      "title": "Sandbox status",
+      "description": "Environment health: CPU, memory and disk meters with restart.",
       "files": [
         {
-          "path": "src/components/ui/sandbox-status.tsx",
+          "path": ".kumi-registry/sandbox-status.tsx",
           "type": "registry:ui"
         }
       ],
@@ -4133,11 +4134,11 @@
     {
       "name": "scroll-area",
       "type": "registry:ui",
-      "title": "Scroll Area",
-      "description": "Kumi Scroll Area component, built on Base UI.",
+      "title": "Scroll area",
+      "description": "Custom scrollbar container for long content.",
       "files": [
         {
-          "path": "src/components/ui/scroll-area.tsx",
+          "path": ".kumi-registry/scroll-area.tsx",
           "type": "registry:ui"
         }
       ],
@@ -4151,11 +4152,11 @@
     {
       "name": "scroll-spy",
       "type": "registry:ui",
-      "title": "Scroll Spy",
-      "description": "Kumi Scroll Spy component, built on Base UI.",
+      "title": "Scroll spy",
+      "description": "Section rail that tracks the section in view, with smooth jumps.",
       "files": [
         {
-          "path": "src/components/ui/scroll-spy.tsx",
+          "path": ".kumi-registry/scroll-spy.tsx",
           "type": "registry:ui"
         }
       ],
@@ -4166,11 +4167,11 @@
     {
       "name": "search-input",
       "type": "registry:ui",
-      "title": "Search Input",
-      "description": "Kumi Search Input component, built on Base UI.",
+      "title": "Search input",
+      "description": "Search field with icon and one-tap clear.",
       "files": [
         {
-          "path": "src/components/ui/search-input.tsx",
+          "path": ".kumi-registry/search-input.tsx",
           "type": "registry:ui"
         }
       ],
@@ -4183,11 +4184,11 @@
     {
       "name": "segmented-control",
       "type": "registry:ui",
-      "title": "Segmented Control",
-      "description": "Kumi Segmented Control component, built on Base UI.",
+      "title": "Segmented control",
+      "description": "Compact view switching with a gliding indicator.",
       "files": [
         {
-          "path": "src/components/ui/segmented-control.tsx",
+          "path": ".kumi-registry/segmented-control.tsx",
           "type": "registry:ui"
         }
       ],
@@ -4203,10 +4204,10 @@
       "name": "select",
       "type": "registry:ui",
       "title": "Select",
-      "description": "Kumi Select component, built on Base UI.",
+      "description": "Listbox select with groups, labels and scroll buttons.",
       "files": [
         {
-          "path": "src/components/ui/select.tsx",
+          "path": ".kumi-registry/select.tsx",
           "type": "registry:ui"
         }
       ],
@@ -4215,17 +4216,18 @@
       ],
       "registryDependencies": [
         "icons",
+        "spinner",
         "utils"
       ]
     },
     {
       "name": "send-button",
       "type": "registry:ui",
-      "title": "Send Button",
-      "description": "Kumi Send Button component, built on Base UI.",
+      "title": "Send button",
+      "description": "Send and stop-generation states in one control.",
       "files": [
         {
-          "path": "src/components/ui/send-button.tsx",
+          "path": ".kumi-registry/send-button.tsx",
           "type": "registry:ui"
         }
       ],
@@ -4241,10 +4243,10 @@
       "name": "separator",
       "type": "registry:ui",
       "title": "Separator",
-      "description": "Kumi Separator component, built on Base UI.",
+      "description": "Horizontal or vertical divider.",
       "files": [
         {
-          "path": "src/components/ui/separator.tsx",
+          "path": ".kumi-registry/separator.tsx",
           "type": "registry:ui"
         }
       ],
@@ -4258,11 +4260,11 @@
     {
       "name": "setup-guide",
       "type": "registry:ui",
-      "title": "Setup Guide",
-      "description": "Kumi Setup Guide component, built on Base UI.",
+      "title": "Setup guide",
+      "description": "Onboarding checklist grouped by stage, with progress and per-task actions.",
       "files": [
         {
-          "path": "src/components/ui/setup-guide.tsx",
+          "path": ".kumi-registry/setup-guide.tsx",
           "type": "registry:ui"
         }
       ],
@@ -4281,10 +4283,10 @@
       "name": "sheet",
       "type": "registry:ui",
       "title": "Sheet",
-      "description": "Kumi Sheet component, built on Base UI.",
+      "description": "Edge panel with header, footer and close choreography.",
       "files": [
         {
-          "path": "src/components/ui/sheet.tsx",
+          "path": ".kumi-registry/sheet.tsx",
           "type": "registry:ui"
         }
       ],
@@ -4301,10 +4303,10 @@
       "name": "sidebar",
       "type": "registry:ui",
       "title": "Sidebar",
-      "description": "Kumi Sidebar component, built on Base UI.",
+      "description": "Collapsible application sidebar with groups, menus and rails.",
       "files": [
         {
-          "path": "src/components/ui/sidebar.tsx",
+          "path": ".kumi-registry/sidebar.tsx",
           "type": "registry:ui"
         }
       ],
@@ -4325,13 +4327,28 @@
       ]
     },
     {
-      "name": "skeleton-text",
+      "name": "skeleton",
       "type": "registry:ui",
-      "title": "Skeleton Text",
-      "description": "Kumi Skeleton Text component, built on Base UI.",
+      "title": "Skeleton",
+      "description": "Loading placeholder with a shimmer sweep.",
       "files": [
         {
-          "path": "src/components/ui/skeleton-text.tsx",
+          "path": ".kumi-registry/skeleton.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "utils"
+      ]
+    },
+    {
+      "name": "skeleton-text",
+      "type": "registry:ui",
+      "title": "Skeleton text",
+      "description": "Multi-line text placeholder with a tapered final line.",
+      "files": [
+        {
+          "path": ".kumi-registry/skeleton-text.tsx",
           "type": "registry:ui"
         }
       ],
@@ -4341,28 +4358,13 @@
       ]
     },
     {
-      "name": "skeleton",
-      "type": "registry:ui",
-      "title": "Skeleton",
-      "description": "Kumi Skeleton component, built on Base UI.",
-      "files": [
-        {
-          "path": "src/components/ui/skeleton.tsx",
-          "type": "registry:ui"
-        }
-      ],
-      "registryDependencies": [
-        "utils"
-      ]
-    },
-    {
       "name": "slash-command-menu",
       "type": "registry:ui",
-      "title": "Slash Command Menu",
-      "description": "Kumi Slash Command Menu component, built on Base UI.",
+      "title": "Slash command menu",
+      "description": "Filterable / command list for the composer.",
       "files": [
         {
-          "path": "src/components/ui/slash-command-menu.tsx",
+          "path": ".kumi-registry/slash-command-menu.tsx",
           "type": "registry:ui"
         }
       ],
@@ -4374,11 +4376,11 @@
     {
       "name": "slide-artifact",
       "type": "registry:ui",
-      "title": "Slide Artifact",
-      "description": "Kumi Slide Artifact component, built on Base UI.",
+      "title": "Slide artifact",
+      "description": "Slide deck output with prev/next navigation.",
       "files": [
         {
-          "path": "src/components/ui/slide-artifact.tsx",
+          "path": ".kumi-registry/slide-artifact.tsx",
           "type": "registry:ui"
         }
       ],
@@ -4393,10 +4395,10 @@
       "name": "slider",
       "type": "registry:ui",
       "title": "Slider",
-      "description": "Kumi Slider component, built on Base UI.",
+      "description": "Range input for continuous values.",
       "files": [
         {
-          "path": "src/components/ui/slider.tsx",
+          "path": ".kumi-registry/slider.tsx",
           "type": "registry:ui"
         }
       ],
@@ -4410,11 +4412,11 @@
     {
       "name": "smart-recommendation",
       "type": "registry:ui",
-      "title": "Smart Recommendation",
-      "description": "Kumi Smart Recommendation component, built on Base UI.",
+      "title": "Smart recommendation",
+      "description": "Suggestion card with mono confidence, switchable alternatives, accept and dismiss with undo.",
       "files": [
         {
-          "path": "src/components/ui/smart-recommendation.tsx",
+          "path": ".kumi-registry/smart-recommendation.tsx",
           "type": "registry:ui"
         }
       ],
@@ -4431,11 +4433,11 @@
     {
       "name": "source-card",
       "type": "registry:ui",
-      "title": "Source Card",
-      "description": "Kumi Source Card component, built on Base UI.",
+      "title": "Source card",
+      "description": "Source metadata card plus an inline citation pill.",
       "files": [
         {
-          "path": "src/components/ui/source-card.tsx",
+          "path": ".kumi-registry/source-card.tsx",
           "type": "registry:ui"
         }
       ],
@@ -4448,10 +4450,10 @@
       "name": "sparkles",
       "type": "registry:ui",
       "title": "Sparkles",
-      "description": "Kumi Sparkles component, built on Base UI.",
+      "description": "Quiet field of breathing brand dots behind layered content.",
       "files": [
         {
-          "path": "src/components/ui/sparkles.tsx",
+          "path": ".kumi-registry/sparkles.tsx",
           "type": "registry:ui"
         }
       ],
@@ -4463,10 +4465,10 @@
       "name": "sparkline",
       "type": "registry:ui",
       "title": "Sparkline",
-      "description": "Kumi Sparkline component, built on Base UI.",
+      "description": "Kumi Sparkline component.",
       "files": [
         {
-          "path": "src/components/ui/sparkline.tsx",
+          "path": ".kumi-registry/sparkline.tsx",
           "type": "registry:ui"
         }
       ],
@@ -4482,10 +4484,10 @@
       "name": "spinner",
       "type": "registry:ui",
       "title": "Spinner",
-      "description": "Kumi Spinner component, built on Base UI.",
+      "description": "Indeterminate loading indicator.",
       "files": [
         {
-          "path": "src/components/ui/spinner.tsx",
+          "path": ".kumi-registry/spinner.tsx",
           "type": "registry:ui"
         }
       ],
@@ -4497,11 +4499,11 @@
     {
       "name": "split-button",
       "type": "registry:ui",
-      "title": "Split Button",
-      "description": "Kumi Split Button component, built on Base UI.",
+      "title": "Split button",
+      "description": "A primary action with a menu of alternatives.",
       "files": [
         {
-          "path": "src/components/ui/split-button.tsx",
+          "path": ".kumi-registry/split-button.tsx",
           "type": "registry:ui"
         }
       ],
@@ -4515,11 +4517,11 @@
     {
       "name": "starter-prompt",
       "type": "registry:ui",
-      "title": "Starter Prompt",
-      "description": "Kumi Starter Prompt component, built on Base UI.",
+      "title": "Starter prompt",
+      "description": "Suggested initial requests as tappable cards.",
       "files": [
         {
-          "path": "src/components/ui/starter-prompt.tsx",
+          "path": ".kumi-registry/starter-prompt.tsx",
           "type": "registry:ui"
         }
       ],
@@ -4531,10 +4533,10 @@
       "name": "stat",
       "type": "registry:ui",
       "title": "Stat",
-      "description": "Kumi Stat component, built on Base UI.",
+      "description": "Metric block with label, value and trend.",
       "files": [
         {
-          "path": "src/components/ui/stat.tsx",
+          "path": ".kumi-registry/stat.tsx",
           "type": "registry:ui"
         }
       ],
@@ -4546,11 +4548,11 @@
     {
       "name": "status-indicator",
       "type": "registry:ui",
-      "title": "Status Indicator",
-      "description": "Kumi Status Indicator component, built on Base UI.",
+      "title": "Status indicator",
+      "description": "Online, running, paused, error and offline states at a glance.",
       "files": [
         {
-          "path": "src/components/ui/status-indicator.tsx",
+          "path": ".kumi-registry/status-indicator.tsx",
           "type": "registry:ui"
         }
       ],
@@ -4565,10 +4567,10 @@
       "name": "stepper",
       "type": "registry:ui",
       "title": "Stepper",
-      "description": "Kumi Stepper component, built on Base UI.",
+      "description": "Step indicator for multi-stage flows.",
       "files": [
         {
-          "path": "src/components/ui/stepper.tsx",
+          "path": ".kumi-registry/stepper.tsx",
           "type": "registry:ui"
         }
       ],
@@ -4580,11 +4582,11 @@
     {
       "name": "streaming-text",
       "type": "registry:ui",
-      "title": "Streaming Text",
-      "description": "Kumi Streaming Text component, built on Base UI.",
+      "title": "Streaming text",
+      "description": "Incremental text reveal with a live cursor.",
       "files": [
         {
-          "path": "src/components/ui/streaming-text.tsx",
+          "path": ".kumi-registry/streaming-text.tsx",
           "type": "registry:ui"
         }
       ],
@@ -4595,11 +4597,11 @@
     {
       "name": "sunburst-chart",
       "type": "registry:ui",
-      "title": "Sunburst Chart",
-      "description": "Kumi Sunburst Chart component, built on Base UI.",
+      "title": "Sunburst chart",
+      "description": "Two-level concentric ring chart with hover isolation.",
       "files": [
         {
-          "path": "src/components/ui/sunburst-chart.tsx",
+          "path": ".kumi-registry/sunburst-chart.tsx",
           "type": "registry:ui"
         }
       ],
@@ -4611,10 +4613,10 @@
       "name": "switch",
       "type": "registry:ui",
       "title": "Switch",
-      "description": "Kumi Switch component, built on Base UI.",
+      "description": "Binary toggle for settings that apply immediately.",
       "files": [
         {
-          "path": "src/components/ui/switch.tsx",
+          "path": ".kumi-registry/switch.tsx",
           "type": "registry:ui"
         }
       ],
@@ -4628,11 +4630,26 @@
     {
       "name": "system-notice",
       "type": "registry:ui",
-      "title": "System Notice",
-      "description": "Kumi System Notice component, built on Base UI.",
+      "title": "System notice",
+      "description": "Centered system line between hairline rules.",
       "files": [
         {
-          "path": "src/components/ui/system-notice.tsx",
+          "path": ".kumi-registry/system-notice.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "utils"
+      ]
+    },
+    {
+      "name": "table",
+      "type": "registry:ui",
+      "title": "Table",
+      "description": "Composable table primitives with header, body, footer and caption.",
+      "files": [
+        {
+          "path": ".kumi-registry/table.tsx",
           "type": "registry:ui"
         }
       ],
@@ -4643,11 +4660,11 @@
     {
       "name": "table-artifact",
       "type": "registry:ui",
-      "title": "Table Artifact",
-      "description": "Kumi Table Artifact component, built on Base UI.",
+      "title": "Table artifact",
+      "description": "Generated data table in an artifact container.",
       "files": [
         {
-          "path": "src/components/ui/table-artifact.tsx",
+          "path": ".kumi-registry/table-artifact.tsx",
           "type": "registry:ui"
         }
       ],
@@ -4657,28 +4674,13 @@
       ]
     },
     {
-      "name": "table",
-      "type": "registry:ui",
-      "title": "Table",
-      "description": "Kumi Table component, built on Base UI.",
-      "files": [
-        {
-          "path": "src/components/ui/table.tsx",
-          "type": "registry:ui"
-        }
-      ],
-      "registryDependencies": [
-        "utils"
-      ]
-    },
-    {
       "name": "tabs",
       "type": "registry:ui",
       "title": "Tabs",
-      "description": "Kumi Tabs component, built on Base UI.",
+      "description": "Segmented content with line and pill variants.",
       "files": [
         {
-          "path": "src/components/ui/tabs.tsx",
+          "path": ".kumi-registry/tabs.tsx",
           "type": "registry:ui"
         }
       ],
@@ -4695,11 +4697,11 @@
     {
       "name": "tag-input",
       "type": "registry:ui",
-      "title": "Tag Input",
-      "description": "Kumi Tag Input component, built on Base UI.",
+      "title": "Tag input",
+      "description": "Tokenizing input — enter or comma to add, backspace to remove.",
       "files": [
         {
-          "path": "src/components/ui/tag-input.tsx",
+          "path": ".kumi-registry/tag-input.tsx",
           "type": "registry:ui"
         }
       ],
@@ -4711,11 +4713,11 @@
     {
       "name": "task-checklist",
       "type": "registry:ui",
-      "title": "Task Checklist",
-      "description": "Kumi Task Checklist component, built on Base UI.",
+      "title": "Task checklist",
+      "description": "Execution plan with done, running and blocked steps.",
       "files": [
         {
-          "path": "src/components/ui/task-checklist.tsx",
+          "path": ".kumi-registry/task-checklist.tsx",
           "type": "registry:ui"
         }
       ],
@@ -4729,10 +4731,10 @@
       "name": "terminal",
       "type": "registry:ui",
       "title": "Terminal",
-      "description": "Kumi Terminal component, built on Base UI.",
+      "description": "Grouped command and output lines in a window card.",
       "files": [
         {
-          "path": "src/components/ui/terminal.tsx",
+          "path": ".kumi-registry/terminal.tsx",
           "type": "registry:ui"
         }
       ],
@@ -4746,11 +4748,11 @@
     {
       "name": "text-scramble",
       "type": "registry:ui",
-      "title": "Text Scramble",
-      "description": "Kumi Text Scramble component, built on Base UI.",
+      "title": "Text scramble",
+      "description": "Decode reveal that scrambles glyphs and resolves left to right.",
       "files": [
         {
-          "path": "src/components/ui/text-scramble.tsx",
+          "path": ".kumi-registry/text-scramble.tsx",
           "type": "registry:ui"
         }
       ],
@@ -4762,10 +4764,10 @@
       "name": "textarea",
       "type": "registry:ui",
       "title": "Textarea",
-      "description": "Kumi Textarea component, built on Base UI.",
+      "description": "Multi-line text field with the same matte surface.",
       "files": [
         {
-          "path": "src/components/ui/textarea.tsx",
+          "path": ".kumi-registry/textarea.tsx",
           "type": "registry:ui"
         }
       ],
@@ -4776,11 +4778,11 @@
     {
       "name": "theme-toggle",
       "type": "registry:ui",
-      "title": "Theme Toggle",
-      "description": "Kumi Theme Toggle component, built on Base UI.",
+      "title": "Theme toggle",
+      "description": "Switches between dark and light through the theme context.",
       "files": [
         {
-          "path": "src/components/ui/theme-toggle.tsx",
+          "path": ".kumi-registry/theme-toggle.tsx",
           "type": "registry:ui"
         }
       ],
@@ -4798,11 +4800,11 @@
     {
       "name": "thinking-loader",
       "type": "registry:ui",
-      "title": "Thinking Loader",
-      "description": "Kumi Thinking Loader component, built on Base UI.",
+      "title": "Thinking loader",
+      "description": "Pill spinner with rotating phase labels, elapsed time and phase dots.",
       "files": [
         {
-          "path": "src/components/ui/thinking-loader.tsx",
+          "path": ".kumi-registry/thinking-loader.tsx",
           "type": "registry:ui"
         }
       ],
@@ -4814,11 +4816,11 @@
     {
       "name": "thread-list",
       "type": "registry:ui",
-      "title": "Thread List",
-      "description": "Kumi Thread List component, built on Base UI.",
+      "title": "Thread list",
+      "description": "Nested reply threads with indent guides and expandable replies.",
       "files": [
         {
-          "path": "src/components/ui/thread-list.tsx",
+          "path": ".kumi-registry/thread-list.tsx",
           "type": "registry:ui"
         }
       ],
@@ -4832,11 +4834,11 @@
     {
       "name": "threat-model",
       "type": "registry:ui",
-      "title": "Threat Model",
-      "description": "Kumi Threat Model component, built on Base UI.",
+      "title": "Threat model",
+      "description": "Data flow across trusted and public zones, with risky flows in rose and per-risk counts.",
       "files": [
         {
-          "path": "src/components/ui/threat-model.tsx",
+          "path": ".kumi-registry/threat-model.tsx",
           "type": "registry:ui"
         }
       ],
@@ -4850,11 +4852,11 @@
     {
       "name": "tilt-card",
       "type": "registry:ui",
-      "title": "Tilt Card",
-      "description": "Kumi Tilt Card component, built on Base UI.",
+      "title": "Tilt card",
+      "description": "Pointer-tilt surface with glare that settles back on leave (exploratory).",
       "files": [
         {
-          "path": "src/components/ui/tilt-card.tsx",
+          "path": ".kumi-registry/tilt-card.tsx",
           "type": "registry:ui"
         }
       ],
@@ -4865,11 +4867,11 @@
     {
       "name": "time-picker",
       "type": "registry:ui",
-      "title": "Time Picker",
-      "description": "Kumi Time Picker component, built on Base UI.",
+      "title": "Time picker",
+      "description": "Hour and minute picker in a popover.",
       "files": [
         {
-          "path": "src/components/ui/time-picker.tsx",
+          "path": ".kumi-registry/time-picker.tsx",
           "type": "registry:ui"
         }
       ],
@@ -4887,10 +4889,10 @@
       "name": "timeline",
       "type": "registry:ui",
       "title": "Timeline",
-      "description": "Kumi Timeline component, built on Base UI.",
+      "description": "Event rail with markers, time, title and description.",
       "files": [
         {
-          "path": "src/components/ui/timeline.tsx",
+          "path": ".kumi-registry/timeline.tsx",
           "type": "registry:ui"
         }
       ],
@@ -4902,10 +4904,10 @@
       "name": "toast",
       "type": "registry:ui",
       "title": "Toast",
-      "description": "Kumi Toast component, built on Base UI.",
+      "description": "Transient notification fired through the toast manager.",
       "files": [
         {
-          "path": "src/components/ui/toast.tsx",
+          "path": ".kumi-registry/toast.tsx",
           "type": "registry:ui"
         }
       ],
@@ -4919,13 +4921,32 @@
       ]
     },
     {
-      "name": "toggle-group",
+      "name": "toggle",
       "type": "registry:ui",
-      "title": "Toggle Group",
-      "description": "Kumi Toggle Group component, built on Base UI.",
+      "title": "Toggle",
+      "description": "A pressed-state button in outline and default variants.",
       "files": [
         {
-          "path": "src/components/ui/toggle-group.tsx",
+          "path": ".kumi-registry/toggle.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "@base-ui/react",
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "utils"
+      ]
+    },
+    {
+      "name": "toggle-group",
+      "type": "registry:ui",
+      "title": "Toggle group",
+      "description": "A set of related toggles sharing one selection model.",
+      "files": [
+        {
+          "path": ".kumi-registry/toggle-group.tsx",
           "type": "registry:ui"
         }
       ],
@@ -4939,32 +4960,13 @@
       ]
     },
     {
-      "name": "toggle",
-      "type": "registry:ui",
-      "title": "Toggle",
-      "description": "Kumi Toggle component, built on Base UI.",
-      "files": [
-        {
-          "path": "src/components/ui/toggle.tsx",
-          "type": "registry:ui"
-        }
-      ],
-      "dependencies": [
-        "@base-ui/react",
-        "class-variance-authority"
-      ],
-      "registryDependencies": [
-        "utils"
-      ]
-    },
-    {
       "name": "token-budget",
       "type": "registry:ui",
-      "title": "Token Budget",
-      "description": "Kumi Token Budget component, built on Base UI.",
+      "title": "Token budget",
+      "description": "Per-run token bars against a limit, with average and max.",
       "files": [
         {
-          "path": "src/components/ui/token-budget.tsx",
+          "path": ".kumi-registry/token-budget.tsx",
           "type": "registry:ui"
         }
       ],
@@ -4975,11 +4977,11 @@
     {
       "name": "token-counter",
       "type": "registry:ui",
-      "title": "Token Counter",
-      "description": "Kumi Token Counter component, built on Base UI.",
+      "title": "Token counter",
+      "description": "Input, output and total token accounting in mono.",
       "files": [
         {
-          "path": "src/components/ui/token-counter.tsx",
+          "path": ".kumi-registry/token-counter.tsx",
           "type": "registry:ui"
         }
       ],
@@ -4990,11 +4992,11 @@
     {
       "name": "token-flow",
       "type": "registry:ui",
-      "title": "Token Flow",
-      "description": "Kumi Token Flow component, built on Base UI.",
+      "title": "Token flow",
+      "description": "Sankey-style ribbons from inputs through models to outcomes, with hover highlighting.",
       "files": [
         {
-          "path": "src/components/ui/token-flow.tsx",
+          "path": ".kumi-registry/token-flow.tsx",
           "type": "registry:ui"
         }
       ],
@@ -5005,11 +5007,11 @@
     {
       "name": "token-forecast",
       "type": "registry:ui",
-      "title": "Token Forecast",
-      "description": "Kumi Token Forecast component, built on Base UI.",
+      "title": "Token forecast",
+      "description": "Usage history with a dashed forecast fan between low and high, marked at today.",
       "files": [
         {
-          "path": "src/components/ui/token-forecast.tsx",
+          "path": ".kumi-registry/token-forecast.tsx",
           "type": "registry:ui"
         }
       ],
@@ -5024,11 +5026,11 @@
     {
       "name": "token-usage-chart",
       "type": "registry:ui",
-      "title": "Token Usage Chart",
-      "description": "Kumi Token Usage Chart component, built on Base UI.",
+      "title": "Token usage chart",
+      "description": "Token consumption over time as bars.",
       "files": [
         {
-          "path": "src/components/ui/token-usage-chart.tsx",
+          "path": ".kumi-registry/token-usage-chart.tsx",
           "type": "registry:ui"
         }
       ],
@@ -5043,11 +5045,11 @@
     {
       "name": "tool-access-map",
       "type": "registry:ui",
-      "title": "Tool Access Map",
-      "description": "Kumi Tool Access Map component, built on Base UI.",
+      "title": "Tool access map",
+      "description": "Agent in the centre with its tools ringed around it by used, idle, failed and active links.",
       "files": [
         {
-          "path": "src/components/ui/tool-access-map.tsx",
+          "path": ".kumi-registry/tool-access-map.tsx",
           "type": "registry:ui"
         }
       ],
@@ -5058,11 +5060,11 @@
     {
       "name": "tool-activity",
       "type": "registry:ui",
-      "title": "Tool Activity",
-      "description": "Kumi Tool Activity component, built on Base UI.",
+      "title": "Tool activity",
+      "description": "Which tools an agent used, day by day, as a dot field with mono totals and a today marker.",
       "files": [
         {
-          "path": "src/components/ui/tool-activity.tsx",
+          "path": ".kumi-registry/tool-activity.tsx",
           "type": "registry:ui"
         }
       ],
@@ -5073,11 +5075,11 @@
     {
       "name": "tool-call",
       "type": "registry:ui",
-      "title": "Tool Call",
-      "description": "Kumi Tool Call component, built on Base UI.",
+      "title": "Tool call",
+      "description": "Collapsible tool invocation with arguments and result.",
       "files": [
         {
-          "path": "src/components/ui/tool-call.tsx",
+          "path": ".kumi-registry/tool-call.tsx",
           "type": "registry:ui"
         }
       ],
@@ -5091,11 +5093,11 @@
     {
       "name": "tool-result-card",
       "type": "registry:ui",
-      "title": "Tool Result Card",
-      "description": "Kumi Tool Result Card component, built on Base UI.",
+      "title": "Tool result card",
+      "description": "Structured tool output with copy and status.",
       "files": [
         {
-          "path": "src/components/ui/tool-result-card.tsx",
+          "path": ".kumi-registry/tool-result-card.tsx",
           "type": "registry:ui"
         }
       ],
@@ -5113,10 +5115,10 @@
       "name": "toolbar",
       "type": "registry:ui",
       "title": "Toolbar",
-      "description": "Kumi Toolbar component, built on Base UI.",
+      "description": "Grouped action bar with separators.",
       "files": [
         {
-          "path": "src/components/ui/toolbar.tsx",
+          "path": ".kumi-registry/toolbar.tsx",
           "type": "registry:ui"
         }
       ],
@@ -5129,10 +5131,10 @@
       "name": "tooltip",
       "type": "registry:ui",
       "title": "Tooltip",
-      "description": "Kumi Tooltip component, built on Base UI.",
+      "description": "Short contextual label on hover or focus.",
       "files": [
         {
-          "path": "src/components/ui/tooltip.tsx",
+          "path": ".kumi-registry/tooltip.tsx",
           "type": "registry:ui"
         }
       ],
@@ -5146,11 +5148,11 @@
     {
       "name": "trace-waterfall",
       "type": "registry:ui",
-      "title": "Trace Waterfall",
-      "description": "Kumi Trace Waterfall component, built on Base UI.",
+      "title": "Trace waterfall",
+      "description": "Span waterfall for one agent run.",
       "files": [
         {
-          "path": "src/components/ui/trace-waterfall.tsx",
+          "path": ".kumi-registry/trace-waterfall.tsx",
           "type": "registry:ui"
         }
       ],
@@ -5161,11 +5163,11 @@
     {
       "name": "tree-view",
       "type": "registry:ui",
-      "title": "Tree View",
-      "description": "Kumi Tree View component, built on Base UI.",
+      "title": "Tree view",
+      "description": "Generic expandable, selectable hierarchy.",
       "files": [
         {
-          "path": "src/components/ui/tree-view.tsx",
+          "path": ".kumi-registry/tree-view.tsx",
           "type": "registry:ui"
         }
       ],
@@ -5179,10 +5181,10 @@
       "name": "treemap",
       "type": "registry:ui",
       "title": "Treemap",
-      "description": "Kumi Treemap component, built on Base UI.",
+      "description": "Kumi Treemap component.",
       "files": [
         {
-          "path": "src/components/ui/treemap.tsx",
+          "path": ".kumi-registry/treemap.tsx",
           "type": "registry:ui"
         }
       ],
@@ -5193,11 +5195,11 @@
     {
       "name": "trend-chart",
       "type": "registry:ui",
-      "title": "Trend Chart",
-      "description": "Kumi Trend Chart component, built on Base UI.",
+      "title": "Trend chart",
+      "description": "Standalone line, area or bar trend with dashed comparison and a brand last point.",
       "files": [
         {
-          "path": "src/components/ui/trend-chart.tsx",
+          "path": ".kumi-registry/trend-chart.tsx",
           "type": "registry:ui"
         }
       ],
@@ -5212,11 +5214,11 @@
     {
       "name": "typing-indicator",
       "type": "registry:ui",
-      "title": "Typing Indicator",
-      "description": "Kumi Typing Indicator component, built on Base UI.",
+      "title": "Typing indicator",
+      "description": "Breathing dots with an agent-activity label.",
       "files": [
         {
-          "path": "src/components/ui/typing-indicator.tsx",
+          "path": ".kumi-registry/typing-indicator.tsx",
           "type": "registry:ui"
         }
       ],
@@ -5227,11 +5229,11 @@
     {
       "name": "ui-block-renderer",
       "type": "registry:ui",
-      "title": "Ui Block Renderer",
-      "description": "Kumi Ui Block Renderer component, built on Base UI.",
+      "title": "UI block renderer",
+      "description": "Agent-authored headings, stats, lists and actions from a block schema.",
       "files": [
         {
-          "path": "src/components/ui/ui-block-renderer.tsx",
+          "path": ".kumi-registry/ui-block-renderer.tsx",
           "type": "registry:ui"
         }
       ],
@@ -5243,11 +5245,11 @@
     {
       "name": "usage-meter",
       "type": "registry:ui",
-      "title": "Usage Meter",
-      "description": "Kumi Usage Meter component, built on Base UI.",
+      "title": "Usage meter",
+      "description": "Plan token usage as a stacked bar with legend, daily sparkline and a near-limit warning.",
       "files": [
         {
-          "path": "src/components/ui/usage-meter.tsx",
+          "path": ".kumi-registry/usage-meter.tsx",
           "type": "registry:ui"
         }
       ],
@@ -5262,11 +5264,11 @@
     {
       "name": "user-feedback-card",
       "type": "registry:ui",
-      "title": "User Feedback Card",
-      "description": "Kumi User Feedback Card component, built on Base UI.",
+      "title": "User feedback card",
+      "description": "Star rating and comment capture with a recorded state and undo.",
       "files": [
         {
-          "path": "src/components/ui/user-feedback-card.tsx",
+          "path": ".kumi-registry/user-feedback-card.tsx",
           "type": "registry:ui"
         }
       ],
@@ -5285,11 +5287,11 @@
     {
       "name": "voice-input",
       "type": "registry:ui",
-      "title": "Voice Input",
-      "description": "Kumi Voice Input component, built on Base UI.",
+      "title": "Voice input",
+      "description": "Mic toggle with live waveform, elapsed timer and transcript handoff.",
       "files": [
         {
-          "path": "src/components/ui/voice-input.tsx",
+          "path": ".kumi-registry/voice-input.tsx",
           "type": "registry:ui"
         }
       ],
@@ -5306,11 +5308,11 @@
     {
       "name": "voice-session",
       "type": "registry:ui",
-      "title": "Voice Session",
-      "description": "Kumi Voice Session component, built on Base UI.",
+      "title": "Voice session",
+      "description": "Live voice call with user and agent waveforms, a measured gap, transcript lines and ASR / LLM / TTS latency.",
       "files": [
         {
-          "path": "src/components/ui/voice-session.tsx",
+          "path": ".kumi-registry/voice-session.tsx",
           "type": "registry:ui"
         }
       ],
@@ -5318,6 +5320,7 @@
         "@phosphor-icons/react"
       ],
       "registryDependencies": [
+        "audio-waveform",
         "button",
         "utils"
       ]
@@ -5325,11 +5328,11 @@
     {
       "name": "webhook-log",
       "type": "registry:ui",
-      "title": "Webhook Log",
-      "description": "Kumi Webhook Log component, built on Base UI.",
+      "title": "Webhook log",
+      "description": "Webhook deliveries by status with expandable headers, body and retry.",
       "files": [
         {
-          "path": "src/components/ui/webhook-log.tsx",
+          "path": ".kumi-registry/webhook-log.tsx",
           "type": "registry:ui"
         }
       ],
@@ -5346,11 +5349,11 @@
     {
       "name": "widget-card",
       "type": "registry:ui",
-      "title": "Widget Card",
-      "description": "Kumi Widget Card component, built on Base UI.",
+      "title": "Widget card",
+      "description": "Inline interactive widget surface with title and footer.",
       "files": [
         {
-          "path": "src/components/ui/widget-card.tsx",
+          "path": ".kumi-registry/widget-card.tsx",
           "type": "registry:ui"
         }
       ],
@@ -5362,10 +5365,10 @@
       "name": "wizard",
       "type": "registry:ui",
       "title": "Wizard",
-      "description": "Kumi Wizard component, built on Base UI.",
+      "description": "Multi-step flow with render-prop step content.",
       "files": [
         {
-          "path": "src/components/ui/wizard.tsx",
+          "path": ".kumi-registry/wizard.tsx",
           "type": "registry:ui"
         }
       ],

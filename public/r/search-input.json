@@ -1,8 +1,8 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "search-input",
-  "title": "Search Input",
-  "description": "Kumi Search Input component, built on Base UI.",
+  "title": "Search input",
+  "description": "Search field with icon and one-tap clear.",
   "registryDependencies": [
     "icons",
     "input-group",
@@ -10,7 +10,7 @@
   ],
   "files": [
     {
-      "path": "src/components/ui/search-input.tsx",
+      "path": ".kumi-registry/search-input.tsx",
       "content": "import * as React from \"react\"\n\nimport {\n  InputGroup,\n  InputGroupAddon,\n  InputGroupButton,\n  InputGroupInput,\n} from \"@/components/ui/input-group\"\nimport { SearchIcon, XIcon } from \"@/lib/icons\"\nimport { cn } from \"@/lib/utils\"\n\nfunction SearchInput({\n  className,\n  value,\n  defaultValue,\n  onValueChange,\n  onChange,\n  placeholder = \"Search…\",\n  ...props\n}: Omit<React.ComponentProps<typeof InputGroupInput>, \"onValueChange\"> & {\n  onValueChange?: (value: string) => void\n}) {\n  const [internal, setInternal] = React.useState(defaultValue ?? \"\")\n  const current = value ?? internal\n  const hasValue = String(current).length > 0\n\n  function handleChange(event: React.ChangeEvent<HTMLInputElement>) {\n    if (value === undefined) setInternal(event.target.value)\n    onChange?.(event)\n    onValueChange?.(event.target.value)\n  }\n\n  function clear() {\n    if (value === undefined) setInternal(\"\")\n    onValueChange?.(\"\")\n    onChange?.({\n      target: { value: \"\" },\n      currentTarget: { value: \"\" },\n    } as React.ChangeEvent<HTMLInputElement>)\n  }\n\n  // Gradient fill + ring + corners on focus-within are inherited from InputGroup; aria-invalid (via props below) suppresses them there.\n  return (\n    <InputGroup className={cn(\"max-w-sm\", className)}>\n      <InputGroupAddon align=\"inline-start\">\n        <SearchIcon />\n      </InputGroupAddon>\n      <InputGroupInput\n        type=\"search\"\n        value={current}\n        onChange={handleChange}\n        placeholder={placeholder}\n        {...props}\n      />\n      {hasValue ? (\n        <InputGroupAddon align=\"inline-end\">\n          <InputGroupButton size=\"icon-xs\" onClick={clear} aria-label=\"Clear search\">\n            <XIcon />\n          </InputGroupButton>\n        </InputGroupAddon>\n      ) : null}\n    </InputGroup>\n  )\n}\n\nexport { SearchInput }\n",
       "type": "registry:ui"
     }

@@ -1,15 +1,15 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "button-group",
-  "title": "Button Group",
-  "description": "Kumi Button Group component, built on Base UI.",
+  "title": "Button group",
+  "description": "Joined actions sharing one visual surface.",
   "registryDependencies": [
     "separator",
     "utils"
   ],
   "files": [
     {
-      "path": "src/components/ui/button-group.tsx",
+      "path": ".kumi-registry/button-group.tsx",
       "content": "import * as React from \"react\"\n\nimport { Separator } from \"@/components/ui/separator\"\nimport { cn } from \"@/lib/utils\"\n\nfunction ButtonGroup({\n  className,\n  orientation = \"horizontal\",\n  ...props\n}: React.ComponentProps<\"div\"> & { orientation?: \"horizontal\" | \"vertical\" }) {\n  return (\n    <div\n      role=\"group\"\n      data-slot=\"button-group\"\n      data-orientation={orientation}\n      className={cn(\n        \"inline-flex w-fit items-stretch [&>*]:relative [&>*:hover]:z-10 [&>*:hover]:shadow-[var(--shadow-surface)] [&>*:focus-visible]:z-10\",\n        orientation === \"horizontal\" &&\n          \"[&>*:not(:first-child)]:-ml-px [&>*:not(:first-child)]:rounded-l-none [&>*:not(:last-child)]:rounded-r-none\",\n        orientation === \"vertical\" &&\n          \"flex-col [&>*:not(:first-child)]:-mt-px [&>*:not(:first-child)]:rounded-t-none [&>*:not(:last-child)]:rounded-b-none\",\n        className,\n      )}\n      {...props}\n    />\n  )\n}\n\nfunction ButtonGroupSeparator({\n  className,\n  ...props\n}: React.ComponentProps<typeof Separator>) {\n  return (\n    <Separator\n      data-slot=\"button-group-separator\"\n      orientation=\"vertical\"\n      className={cn(\"relative mx-[-1px] h-auto w-px self-stretch bg-border\", className)}\n      {...props}\n    />\n  )\n}\n\nexport { ButtonGroup, ButtonGroupSeparator }\n",
       "type": "registry:ui"
     }

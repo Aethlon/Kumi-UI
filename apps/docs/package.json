@@ -1,0 +1,12 @@
+{
+  "name": "@kumi/docs",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Kumi docs/showcase app — owns index.html, the app shell, the MDX docs and the standalone Vite config.",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  }
+}

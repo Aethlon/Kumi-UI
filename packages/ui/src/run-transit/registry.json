@@ -1,0 +1,29 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "run-transit",
+  "type": "registry:ui",
+  "title": "Run transit",
+  "description": "An agent carrying a job like a flight: dashed route, progress bar with a riding marker and ETA.",
+  "category": "Agents",
+  "version": "0.1.0",
+  "status": "stable",
+  "files": [
+    {
+      "path": "packages/ui/src/agents/run-transit/run-transit.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "badge"
+  ]
+}

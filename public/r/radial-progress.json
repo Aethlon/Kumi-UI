@@ -1,14 +1,14 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "radial-progress",
-  "title": "Radial Progress",
-  "description": "Kumi Radial Progress component, built on Base UI.",
+  "title": "Radial progress",
+  "description": "Circular progress indicator.",
   "registryDependencies": [
     "utils"
   ],
   "files": [
     {
-      "path": "src/components/ui/radial-progress.tsx",
+      "path": ".kumi-registry/radial-progress.tsx",
       "content": "import { useEffect, useState } from \"react\"\n\nimport { cn } from \"@/lib/utils\"\n\n/* RadialProgress — CSS dashoffset tween animates the ring; accent uses brand. */\n\ninterface RadialProgressProps {\n  value: number\n  size?: number\n  strokeWidth?: number\n  label?: string\n  accent?: boolean\n}\n\nfunction RadialProgress({\n  value,\n  size = 104,\n  strokeWidth = 6,\n  label,\n  accent = false,\n}: RadialProgressProps) {\n  const clamped = Math.min(Math.max(value, 0), 100)\n  const radius = (size - strokeWidth) / 2\n  const circumference = 2 * Math.PI * radius\n  const offset = circumference * (1 - clamped / 100)\n  // Frame flip after first paint starts the CSS tween (no rAF loop).\n  const [mounted, setMounted] = useState(false)\n  useEffect(() => {\n    const frame = requestAnimationFrame(() => setMounted(true))\n    return () => cancelAnimationFrame(frame)\n  }, [])\n  const displayedOffset = mounted ? offset : circumference\n\n  return (\n    <div className=\"flex flex-col items-start gap-3\">\n      <div className=\"relative\" style={{ width: size, height: size }}>\n        <svg width={size} height={size} className=\"-rotate-90\">\n          <circle\n            cx={size / 2}\n            cy={size / 2}\n            r={radius}\n            fill=\"none\"\n            stroke=\"currentColor\"\n            strokeWidth={strokeWidth}\n            className=\"text-muted\"\n          />\n          <circle\n            cx={size / 2}\n            cy={size / 2}\n            r={radius}\n            fill=\"none\"\n            stroke=\"currentColor\"\n            strokeWidth={strokeWidth}\n            strokeLinecap=\"round\"\n            strokeDasharray={circumference}\n            strokeDashoffset={displayedOffset}\n            className={cn(\n              \"transition-[stroke-dashoffset] duration-[var(--duration-enter)] ease-[var(--ease-smooth)]\",\n              accent ? \"text-brand\" : \"text-foreground\",\n            )}\n          />\n        </svg>\n        <div className=\"absolute inset-0 flex items-center justify-center\">\n          <span\n            className={cn(\n              \"font-dotmatrix text-lg\",\n              accent ? \"text-brand\" : \"text-foreground\",\n            )}\n          >\n            {Math.round(clamped)}\n          </span>\n        </div>\n      </div>\n      {label ? <p className=\"text-micro\">{label}</p> : null}\n    </div>\n  )\n}\n\nexport { RadialProgress }\n",
       "type": "registry:ui"
     }

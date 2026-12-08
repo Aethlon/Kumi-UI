@@ -1,8 +1,8 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "voice-input",
-  "title": "Voice Input",
-  "description": "Kumi Voice Input component, built on Base UI.",
+  "title": "Voice input",
+  "description": "Mic toggle with live waveform, elapsed timer and transcript handoff.",
   "dependencies": [
     "@phosphor-icons/react"
   ],
@@ -14,7 +14,7 @@
   ],
   "files": [
     {
-      "path": "src/components/ui/voice-input.tsx",
+      "path": ".kumi-registry/voice-input.tsx",
       "content": "import * as React from \"react\"\nimport { Microphone, Square } from \"@phosphor-icons/react\"\n\nimport { AudioWaveform } from \"@/components/ui/audio-waveform\"\nimport { Button } from \"@/components/ui/button\"\nimport { IconButton } from \"@/components/ui/icon-button\"\nimport { cn } from \"@/lib/utils\"\n\nconst WAVEFORM_DATA = [0.4, 0.8, 0.5, 1, 0.6, 0.9, 0.45, 0.75, 0.55, 0.85, 0.5, 0.7]\n\nfunction formatElapsed(totalSeconds: number): string {\n  const minutes = Math.floor(totalSeconds / 60)\n  const seconds = totalSeconds % 60\n  return `${String(minutes).padStart(2, \"0\")}:${String(seconds).padStart(2, \"0\")}`\n}\n\nfunction VoiceInput({\n  onTranscript,\n  defaultTranscript = \"Summarize the relay logs from this morning.\",\n  onToggle,\n  disabled = false,\n  className,\n}: {\n  onTranscript?: (text: string) => void\n  defaultTranscript?: string\n  onToggle?: (recording: boolean) => void\n  disabled?: boolean\n  className?: string\n}) {\n  const [recording, setRecording] = React.useState(false)\n  const [elapsed, setElapsed] = React.useState(0)\n\n  React.useEffect(() => {\n    if (!recording) return\n    const timer = setInterval(() => {\n      setElapsed((current) => current + 1)\n    }, 1000)\n    return () => clearInterval(timer)\n  }, [recording])\n\n  function start() {\n    setElapsed(0)\n    setRecording(true)\n    onToggle?.(true)\n  }\n\n  function stop(useTranscript: boolean) {\n    setRecording(false)\n    setElapsed(0)\n    onToggle?.(false)\n    if (useTranscript) onTranscript?.(defaultTranscript)\n  }\n\n  if (!recording) {\n    return (\n      <span data-slot=\"voice-input\" className={cn(\"inline-flex\", className)}>\n        <IconButton\n          label=\"Voice input\"\n          icon={<Microphone weight=\"light\" aria-hidden />}\n          disabled={disabled}\n          onClick={start}\n        />\n      </span>\n    )\n  }\n\n  const formatted = formatElapsed(elapsed)\n\n  return (\n    <span\n      data-slot=\"voice-input\"\n      data-recording=\"true\"\n      className={cn(\n        \"inline-flex items-center gap-2 rounded-full bg-brand/10 py-1 pr-1 pl-1.5\",\n        className,\n      )}\n    >\n      <Button\n        variant=\"ghost\"\n        size=\"icon-xs\"\n        aria-label=\"Stop recording\"\n        onClick={() => stop(false)}\n        className=\"shrink-0 bg-brand/10 text-brand hover:bg-brand/20 hover:text-brand\"\n      >\n        <Square size={12} weight=\"fill\" aria-hidden />\n      </Button>\n      <AudioWaveform\n        data={WAVEFORM_DATA}\n        playing\n        label=\"Recording waveform\"\n        className=\"h-5 w-16 max-w-none shrink-0\"\n      />\n      <span\n        role=\"timer\"\n        aria-label={`Recording, ${formatted}`}\n        className=\"font-dotmatrix text-xs text-brand tabular-nums\"\n      >\n        {formatted}\n      </span>\n      <Button\n        size=\"sm\"\n        aria-label=\"Use transcript\"\n        onClick={() => stop(true)}\n        className=\"shrink-0\"\n      >\n        Use\n      </Button>\n    </span>\n  )\n}\n\nexport { VoiceInput }\n",
       "type": "registry:ui"
     }

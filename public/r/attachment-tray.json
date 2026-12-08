@@ -1,15 +1,15 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "attachment-tray",
-  "title": "Attachment Tray",
-  "description": "Kumi Attachment Tray component, built on Base UI.",
+  "title": "Attachment tray",
+  "description": "Removable chips for files attached to a prompt.",
   "registryDependencies": [
     "icons",
     "utils"
   ],
   "files": [
     {
-      "path": "src/components/ui/attachment-tray.tsx",
+      "path": ".kumi-registry/attachment-tray.tsx",
       "content": "import { cn } from \"@/lib/utils\"\nimport { XIcon } from \"@/lib/icons\"\n\ninterface Attachment {\n  id: string\n  name: string\n  meta?: string\n}\n\nfunction AttachmentTray({\n  attachments,\n  onRemove,\n  className,\n}: {\n  attachments: Attachment[]\n  onRemove?: (id: string) => void\n  className?: string\n}) {\n  if (attachments.length === 0) return null\n\n  return (\n    <div\n      data-slot=\"attachment-tray\"\n      className={cn(\"flex flex-wrap items-center gap-1.5\", className)}\n    >\n      {attachments.map((attachment) => (\n        <span\n          key={attachment.id}\n          className=\"inline-flex max-w-48 items-center gap-1.5 rounded-lg bg-muted px-2 py-1 text-xs font-normal text-foreground\"\n        >\n          <span className=\"truncate\">{attachment.name}</span>\n          {attachment.meta ? (\n            <span className=\"font-dotmatrix text-[0.6rem] text-muted-foreground\">\n              {attachment.meta}\n            </span>\n          ) : null}\n          {onRemove ? (\n            <button\n              type=\"button\"\n              aria-label={`Remove ${attachment.name}`}\n              onClick={() => onRemove(attachment.id)}\n              className=\"inline-flex shrink-0 items-center justify-center rounded outline-none opacity-70 transition-opacity hover:opacity-100 focus-visible:ring-2 focus-visible:ring-ring/60\"\n            >\n              <XIcon className=\"size-3\" />\n            </button>\n          ) : null}\n        </span>\n      ))}\n    </div>\n  )\n}\n\nexport { AttachmentTray }\nexport type { Attachment }\n",
       "type": "registry:ui"
     }

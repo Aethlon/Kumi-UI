@@ -1,8 +1,8 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "menu-bar",
-  "title": "Menu Bar",
-  "description": "Kumi Menu Bar component, built on Base UI.",
+  "title": "Menu bar",
+  "description": "Desktop-style menu bar built from menu primitives.",
   "dependencies": [
     "@base-ui/react"
   ],
@@ -13,7 +13,7 @@
   ],
   "files": [
     {
-      "path": "src/components/ui/menu-bar.tsx",
+      "path": ".kumi-registry/menu-bar.tsx",
       "content": "import { Menubar as MenubarPrimitive } from \"@base-ui/react/menubar\"\n\nimport { Button } from \"@/components/ui/button\"\nimport {\n  DropdownMenu,\n  DropdownMenuCheckboxItem,\n  DropdownMenuContent,\n  DropdownMenuGroup,\n  DropdownMenuItem,\n  DropdownMenuLabel,\n  DropdownMenuRadioGroup,\n  DropdownMenuRadioItem,\n  DropdownMenuSeparator,\n  DropdownMenuShortcut,\n  DropdownMenuSub,\n  DropdownMenuSubContent,\n  DropdownMenuSubTrigger,\n  DropdownMenuTrigger,\n} from \"@/components/ui/dropdown-menu\"\nimport { cn } from \"@/lib/utils\"\n\nfunction Menubar({ className, ...props }: React.ComponentProps<typeof MenubarPrimitive>) {\n  return (\n    <MenubarPrimitive\n      data-slot=\"menubar\"\n      className={cn(\"flex items-center gap-1\", className)}\n      {...props}\n    />\n  )\n}\n\nfunction MenubarMenu(props: React.ComponentProps<typeof DropdownMenu>) {\n  return <DropdownMenu data-slot=\"menubar-menu\" {...props} />\n}\n\nfunction MenubarTrigger({\n  render,\n  children,\n  ...props\n}: React.ComponentProps<typeof DropdownMenuTrigger>) {\n  return (\n    <DropdownMenuTrigger\n      data-slot=\"menubar-trigger\"\n      render={render ?? <Button variant=\"ghost\" size=\"sm\" />}\n      {...props}\n    >\n      {children}\n    </DropdownMenuTrigger>\n  )\n}\n\nexport {\n  Menubar,\n  MenubarMenu,\n  MenubarTrigger,\n  DropdownMenuContent as MenubarContent,\n  DropdownMenuItem as MenubarItem,\n  DropdownMenuCheckboxItem as MenubarCheckboxItem,\n  DropdownMenuRadioGroup as MenubarRadioGroup,\n  DropdownMenuRadioItem as MenubarRadioItem,\n  DropdownMenuLabel as MenubarLabel,\n  DropdownMenuSeparator as MenubarSeparator,\n  DropdownMenuShortcut as MenubarShortcut,\n  DropdownMenuGroup as MenubarGroup,\n  DropdownMenuSub as MenubarSub,\n  DropdownMenuSubTrigger as MenubarSubTrigger,\n  DropdownMenuSubContent as MenubarSubContent,\n}\n",
       "type": "registry:ui"
     }

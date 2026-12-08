@@ -1,8 +1,8 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "tool-result-card",
-  "title": "Tool Result Card",
-  "description": "Kumi Tool Result Card component, built on Base UI.",
+  "title": "Tool result card",
+  "description": "Structured tool output with copy and status.",
   "dependencies": [
     "@phosphor-icons/react"
   ],
@@ -14,7 +14,7 @@
   ],
   "files": [
     {
-      "path": "src/components/ui/tool-result-card.tsx",
+      "path": ".kumi-registry/tool-result-card.tsx",
       "content": "import * as React from \"react\"\nimport { Copy } from \"@phosphor-icons/react\"\n\nimport { Badge } from \"@/components/ui/badge\"\nimport { Button } from \"@/components/ui/button\"\nimport { CheckIcon } from \"@/lib/icons\"\nimport { cn } from \"@/lib/utils\"\n\nfunction ToolResultCard({\n  title = \"Result\",\n  status = \"success\",\n  output,\n  duration,\n  className,\n}: {\n  title?: string\n  status?: \"success\" | \"error\"\n  output: string\n  duration?: string\n  className?: string\n}) {\n  const [copied, setCopied] = React.useState(false)\n\n  React.useEffect(() => {\n    if (!copied) return\n    const timer = window.setTimeout(() => setCopied(false), 1600)\n    return () => window.clearTimeout(timer)\n  }, [copied])\n\n  async function copy() {\n    try {\n      await navigator.clipboard.writeText(output)\n      setCopied(true)\n    } catch {\n      /* clipboard unavailable */\n    }\n  }\n\n  return (\n    <div\n      data-slot=\"tool-result-card\"\n      className={cn(\"flex w-full max-w-md flex-col gap-2.5 rounded-2xl bg-card p-4 shadow-[var(--shadow-card)]\", className)}\n    >\n      <div className=\"flex items-center gap-2\">\n        <span className=\"text-sm font-normal text-foreground\">{title}</span>\n        <Badge\n          variant=\"secondary\"\n          className={cn(\n            \"font-dotmatrix text-[0.6rem]\",\n            status === \"success\" ? \"bg-brand/10 text-brand\" : \"bg-rx-rose/10 text-rx-rose\",\n          )}\n        >\n          {status.toUpperCase()}\n        </Badge>\n        {duration ? (\n          <span className=\"font-dotmatrix text-xs text-muted-foreground\">{duration}</span>\n        ) : null}\n        <Button variant=\"ghost\" size=\"icon-xs\" className=\"ml-auto\" onClick={copy} aria-label={copied ? \"Copied\" : \"Copy result\"}>\n          {copied ? (\n            <CheckIcon className=\"text-brand\" />\n          ) : (\n            <Copy size={14} weight=\"light\" />\n          )}\n        </Button>\n      </div>\n      <pre\n        className={cn(\n          \"max-h-48 overflow-auto rounded-lg bg-muted/50 p-3 font-dotmatrix text-xs leading-relaxed\",\n          status === \"error\" ? \"text-rx-rose\" : \"text-muted-foreground\",\n        )}\n      >\n        {output}\n      </pre>\n    </div>\n  )\n}\n\nexport { ToolResultCard }\n",
       "type": "registry:ui"
     }

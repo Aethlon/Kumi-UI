@@ -1,8 +1,8 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "memory-search",
-  "title": "Memory Search",
-  "description": "Kumi Memory Search component, built on Base UI.",
+  "title": "Memory search",
+  "description": "Semantic and lexical retrieval over stored memories.",
   "registryDependencies": [
     "memory-card",
     "search-input",
@@ -10,7 +10,7 @@
   ],
   "files": [
     {
-      "path": "src/components/ui/memory-search.tsx",
+      "path": ".kumi-registry/memory-search.tsx",
       "content": "import * as React from \"react\"\n\nimport { MemoryCard, type MemoryType } from \"@/components/ui/memory-card\"\nimport { SearchInput } from \"@/components/ui/search-input\"\nimport { cn } from \"@/lib/utils\"\n\ninterface MemoryItem {\n  id: string\n  text: string\n  type?: MemoryType\n  source?: string\n  updated?: string\n}\n\nfunction MemorySearch({\n  memories,\n  placeholder = \"Search memory…\",\n  onForget,\n  className,\n}: {\n  memories: MemoryItem[]\n  placeholder?: string\n  onForget?: (id: string) => void\n  className?: string\n}) {\n  const [query, setQuery] = React.useState(\"\")\n  const visible = memories.filter((memory) =>\n    memory.text.toLowerCase().includes(query.trim().toLowerCase()),\n  )\n\n  return (\n    <div data-slot=\"memory-search\" className={cn(\"flex w-full max-w-md flex-col gap-3\", className)}>\n      <SearchInput value={query} onValueChange={setQuery} placeholder={placeholder} />\n      <p className=\"font-dotmatrix text-[0.65rem] text-muted-foreground\">\n        {visible.length} {visible.length === 1 ? \"MEMORY\" : \"MEMORIES\"}\n      </p>\n      {visible.map((memory) => (\n        <MemoryCard\n          key={memory.id}\n          text={memory.text}\n          type={memory.type}\n          source={memory.source}\n          updated={memory.updated}\n          onForget={onForget ? () => onForget(memory.id) : undefined}\n        />\n      ))}\n      {visible.length === 0 ? (\n        <p className=\"rounded-xl bg-muted/40 px-3 py-6 text-center text-sm font-normal text-muted-foreground\">\n          No memories match “{query}”.\n        </p>\n      ) : null}\n    </div>\n  )\n}\n\nexport { MemorySearch }\nexport type { MemoryItem }\n",
       "type": "registry:ui"
     }

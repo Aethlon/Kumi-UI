@@ -1,15 +1,15 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "message-editor",
-  "title": "Message Editor",
-  "description": "Kumi Message Editor component, built on Base UI.",
+  "title": "Message editor",
+  "description": "Edit a sent prompt with save and cancel.",
   "registryDependencies": [
     "button",
     "utils"
   ],
   "files": [
     {
-      "path": "src/components/ui/message-editor.tsx",
+      "path": ".kumi-registry/message-editor.tsx",
       "content": "import * as React from \"react\"\n\nimport { Button } from \"@/components/ui/button\"\nimport { cn } from \"@/lib/utils\"\n\nfunction MessageEditor({\n  initialValue,\n  onSave,\n  onCancel,\n  placeholder = \"Edit message…\",\n  className,\n}: {\n  initialValue: string\n  onSave: (value: string) => void\n  onCancel?: () => void\n  placeholder?: string\n  className?: string\n}) {\n  const [value, setValue] = React.useState(initialValue)\n\n  React.useEffect(() => {\n    setValue(initialValue)\n  }, [initialValue])\n\n  return (\n    <div\n      data-slot=\"message-editor\"\n      className={cn(\"grid w-full max-w-md gap-2 rounded-2xl bg-card p-3 shadow-[var(--shadow-card)]\", className)}\n    >\n      <textarea\n        value={value}\n        onChange={(event) => setValue(event.target.value)}\n        onKeyDown={(event) => {\n          if (event.key === \"Enter\" && (event.metaKey || event.ctrlKey)) {\n            onSave(value.trim())\n          }\n          if (event.key === \"Escape\") onCancel?.()\n        }}\n        placeholder={placeholder}\n        aria-label=\"Edit message\"\n        rows={3}\n        className=\"w-full resize-none rounded-lg bg-muted/40 px-3 py-2 text-sm font-normal text-foreground outline-none placeholder:text-muted-foreground/60 focus-visible:bg-muted focus-visible:ring-2 focus-visible:ring-ring/50\"\n      />\n      <div className=\"flex items-center justify-between\">\n        <span className=\"font-dotmatrix text-[0.65rem] text-muted-foreground\">\n          ⌘↵ SAVE · ESC CANCEL\n        </span>\n        <div className=\"flex gap-1.5\">\n          {onCancel ? (\n            <Button variant=\"ghost\" size=\"sm\" onClick={onCancel}>\n              Cancel\n            </Button>\n          ) : null}\n          <Button size=\"sm\" onClick={() => onSave(value.trim())} disabled={value.trim().length === 0}>\n            Save\n          </Button>\n        </div>\n      </div>\n    </div>\n  )\n}\n\nexport { MessageEditor }\n",
       "type": "registry:ui"
     }

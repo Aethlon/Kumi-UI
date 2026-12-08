@@ -2,13 +2,13 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "conversation",
   "title": "Conversation",
-  "description": "Kumi Conversation component, built on Base UI.",
+  "description": "Chat shell: header, scrolling thread and composer slots.",
   "registryDependencies": [
     "utils"
   ],
   "files": [
     {
-      "path": "src/components/ui/conversation.tsx",
+      "path": ".kumi-registry/conversation.tsx",
       "content": "import * as React from \"react\"\n\nimport { cn } from \"@/lib/utils\"\n\nfunction Conversation({\n  header,\n  composer,\n  className,\n  contentClassName,\n  children,\n}: {\n  header?: React.ReactNode\n  composer?: React.ReactNode\n  className?: string\n  contentClassName?: string\n  children: React.ReactNode\n}) {\n  return (\n    <section\n      data-slot=\"conversation\"\n      aria-label=\"Conversation\"\n      className={cn(\"flex h-full min-h-0 w-full flex-col\", className)}\n    >\n      {header ? <div className=\"shrink-0\">{header}</div> : null}\n      <div\n        data-slot=\"conversation-content\"\n        className={cn(\"min-h-0 flex-1 overflow-y-auto\", contentClassName)}\n      >\n        <div className=\"mx-auto flex w-full max-w-2xl flex-col gap-5 px-4 py-6\">\n          {children}\n        </div>\n      </div>\n      {composer ? (\n        <div className=\"shrink-0\">\n          <div className=\"mx-auto w-full max-w-2xl px-4 pb-4\">{composer}</div>\n        </div>\n      ) : null}\n    </section>\n  )\n}\n\nexport { Conversation }\n",
       "type": "registry:ui"
     }

@@ -1,0 +1,21 @@
+{
+  "name": "@kumi/tokens",
+  "version": "0.1.0",
+  "description": "Kumi design tokens: primitives -> semantics -> themes -> Tailwind bridge.",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "main": "./src/index.css",
+  "exports": {
+    ".": "./src/index.css",
+    "./index.css": "./src/index.css",
+    "./tailwind.css": "./src/tailwind.css",
+    "./src/*": "./src/*"
+  },
+  "files": [
+    "src"
+  ],
+  "sideEffects": [
+    "*.css"
+  ]
+}

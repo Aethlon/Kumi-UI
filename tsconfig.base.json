@@ -1,0 +1,24 @@
+{
+  "compilerOptions": {
+    "target": "ES2023",
+    "lib": ["ES2023", "DOM"],
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "jsx": "react-jsx",
+    "strict": true,
+    "skipLibCheck": true,
+    "verbatimModuleSyntax": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "noEmit": true,
+    "baseUrl": ".",
+    "paths": {
+      "@/*": ["./src/*"],
+      "@kumi/ui": ["packages/ui/src/index.ts"],
+      "@kumi/tokens/*": ["packages/tokens/src/*"],
+      "@kumi/utils": ["packages/utils/src/index.ts"],
+      "@kumi/hooks": ["packages/hooks/src/index.ts"],
+      "@kumi/icons": ["packages/icons/src/index.ts"]
+    }
+  }
+}

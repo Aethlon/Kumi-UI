@@ -96,15 +96,14 @@ The shadcn-compatible names. Every component reads these. Dark values live on
 
 - Dark is `:root`; light is `.light` + `[data-theme="light"]` on `<html>`
   (set together by `ThemeProvider`).
-- Accent hue via `[data-accent]` on `<html>`: `teal` (default, attribute
-  omitted), `azure`, `violet`, `rose`, `amber`. An accent remaps the
-  `--brand` family only; the rest of the UI stays monochrome.
+- Exactly one brand hue: teal, mapped to `--brand` in both themes
+  (`--s02-teal` dark, `--s02-teal-deep` light). It is fixed — there is no
+  accent picker and no accent API; the rest of the UI stays monochrome.
 - A theme overrides **semantics only** — never primitives, never components.
-- `ThemeProvider` + `useTheme` (`src/lib/theme.tsx`) expose
-  `theme`/`setTheme`/`toggleTheme` and `accent`/`setAccent`, persisted in
-  `localStorage` (`kumi-theme`, `kumi-accent`). Defaults: dark + teal;
-  the initial theme respects `prefers-color-scheme`. `toggleTheme` flips
-  dark ↔ light.
+- `ThemeProvider` + `useTheme` (`src/lib/theme.tsx`) expose only
+  `theme`/`setTheme`/`toggleTheme`, persisted in `localStorage`
+  (`kumi-theme`). Default: dark; the initial theme respects
+  `prefers-color-scheme`. `toggleTheme` flips dark ↔ light.
 - To add a theme: add a selector block that remaps the semantic layer. Nothing else.
 
 ---

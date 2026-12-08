@@ -1,8 +1,8 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "split-button",
-  "title": "Split Button",
-  "description": "Kumi Split Button component, built on Base UI.",
+  "title": "Split button",
+  "description": "A primary action with a menu of alternatives.",
   "registryDependencies": [
     "button",
     "dropdown-menu",
@@ -11,7 +11,7 @@
   ],
   "files": [
     {
-      "path": "src/components/ui/split-button.tsx",
+      "path": ".kumi-registry/split-button.tsx",
       "content": "import { Button } from \"@/components/ui/button\"\nimport {\n  DropdownMenu,\n  DropdownMenuContent,\n  DropdownMenuItem,\n  DropdownMenuTrigger,\n} from \"@/components/ui/dropdown-menu\"\nimport { ChevronDownIcon } from \"@/lib/icons\"\nimport { cn } from \"@/lib/utils\"\n\ninterface SplitButtonItem {\n  label: string\n  onSelect?: () => void\n  destructive?: boolean\n}\n\nfunction SplitButton({\n  label,\n  onClick,\n  items,\n  variant = \"default\",\n  size = \"default\",\n  className,\n  disabled,\n}: {\n  label: string\n  onClick?: () => void\n  items: SplitButtonItem[]\n  variant?: React.ComponentProps<typeof Button>[\"variant\"]\n  size?: React.ComponentProps<typeof Button>[\"size\"]\n  className?: string\n  disabled?: boolean\n}) {\n  return (\n    <div data-slot=\"split-button\" className={cn(\"inline-flex\", className)}>\n      <Button\n        variant={variant}\n        size={size}\n        onClick={onClick}\n        disabled={disabled}\n        className=\"rounded-r-none\"\n      >\n        {label}\n      </Button>\n      <DropdownMenu>\n        <DropdownMenuTrigger\n          render={\n            <Button\n              variant={variant}\n              size={size}\n              disabled={disabled}\n              aria-label=\"More actions\"\n              className=\"-ml-px rounded-l-none px-1.5\"\n            />\n          }\n        >\n          <ChevronDownIcon />\n        </DropdownMenuTrigger>\n        <DropdownMenuContent align=\"end\">\n          {items.map((item) => (\n            <DropdownMenuItem\n              key={item.label}\n              variant={item.destructive ? \"destructive\" : \"default\"}\n              onClick={item.onSelect}\n            >\n              {item.label}\n            </DropdownMenuItem>\n          ))}\n        </DropdownMenuContent>\n      </DropdownMenu>\n    </div>\n  )\n}\n\nexport { SplitButton }\nexport type { SplitButtonItem }\n",
       "type": "registry:ui"
     }

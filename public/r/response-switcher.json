@@ -1,8 +1,8 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "response-switcher",
-  "title": "Response Switcher",
-  "description": "Kumi Response Switcher component, built on Base UI.",
+  "title": "Response switcher",
+  "description": "Navigate alternative responses for one prompt.",
   "registryDependencies": [
     "button",
     "icons",
@@ -10,7 +10,7 @@
   ],
   "files": [
     {
-      "path": "src/components/ui/response-switcher.tsx",
+      "path": ".kumi-registry/response-switcher.tsx",
       "content": "import { Button } from \"@/components/ui/button\"\nimport { ChevronLeftIcon, ChevronRightIcon } from \"@/lib/icons\"\nimport { cn } from \"@/lib/utils\"\n\nfunction ResponseSwitcher({\n  count,\n  index,\n  onIndexChange,\n  className,\n}: {\n  count: number\n  index: number\n  onIndexChange: (index: number) => void\n  className?: string\n}) {\n  if (count <= 1) return null\n\n  return (\n    <div\n      data-slot=\"response-switcher\"\n      className={cn(\"inline-flex items-center gap-1\", className)}\n      aria-label={`Response ${index + 1} of ${count}`}\n    >\n      <Button\n        variant=\"ghost\"\n        size=\"icon-xs\"\n        aria-label=\"Previous response\"\n        disabled={index <= 0}\n        onClick={() => onIndexChange(Math.max(0, index - 1))}\n      >\n        <ChevronLeftIcon />\n      </Button>\n      <span className=\"min-w-10 text-center font-dotmatrix text-xs text-muted-foreground\">\n        {index + 1} / {count}\n      </span>\n      <Button\n        variant=\"ghost\"\n        size=\"icon-xs\"\n        aria-label=\"Next response\"\n        disabled={index >= count - 1}\n        onClick={() => onIndexChange(Math.min(count - 1, index + 1))}\n      >\n        <ChevronRightIcon />\n      </Button>\n    </div>\n  )\n}\n\nexport { ResponseSwitcher }\n",
       "type": "registry:ui"
     }

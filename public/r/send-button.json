@@ -1,8 +1,8 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "send-button",
-  "title": "Send Button",
-  "description": "Kumi Send Button component, built on Base UI.",
+  "title": "Send button",
+  "description": "Send and stop-generation states in one control.",
   "dependencies": [
     "@phosphor-icons/react"
   ],
@@ -12,7 +12,7 @@
   ],
   "files": [
     {
-      "path": "src/components/ui/send-button.tsx",
+      "path": ".kumi-registry/send-button.tsx",
       "content": "import { ArrowUp } from \"@phosphor-icons/react\"\n\nimport { Button } from \"@/components/ui/button\"\nimport { cn } from \"@/lib/utils\"\n\nfunction SendButton({\n  state = \"send\",\n  onSend,\n  onStop,\n  disabled,\n  className,\n}: {\n  state?: \"send\" | \"stop\"\n  onSend?: () => void\n  onStop?: () => void\n  disabled?: boolean\n  className?: string\n}) {\n  const streaming = state === \"stop\"\n  return (\n    <Button\n      size=\"icon\"\n      aria-label={streaming ? \"Stop generating\" : \"Send message\"}\n      disabled={disabled && !streaming}\n      onClick={streaming ? onStop : onSend}\n      className={cn(\"shrink-0\", className)}\n    >\n      {streaming ? (\n        <span aria-hidden className=\"size-2.5 rounded-[2px] bg-current\" />\n      ) : (\n        <ArrowUp size={16} weight=\"light\" />\n      )}\n    </Button>\n  )\n}\n\nexport { SendButton }\n",
       "type": "registry:ui"
     }
