@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "blur-text",
+  "title": "Blur Text",
+  "description": "Kumi Blur Text component, built on Base UI.",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "motion",
+    "utils"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/blur-text.tsx",
+      "content": "import * as React from \"react\"\nimport { motion, useReducedMotion } from \"motion/react\"\n\nimport { easeSmooth } from \"@/lib/motion\"\nimport { cn } from \"@/lib/utils\"\n\nconst STAGGER_SECONDS = 0.06\n\ninterface BlurTextProps {\n  text: string\n  className?: string\n  /** Base delay in seconds before the first word starts. */\n  delay?: number\n}\n\nfunction BlurText({ text, className, delay = 0 }: BlurTextProps) {\n  const reduceMotion = useReducedMotion()\n  const words = text.trim().split(/\\s+/).filter(Boolean)\n\n  if (words.length === 0) {\n    return <span data-slot=\"blur-text\" className={className} />\n  }\n\n  return (\n    <span data-slot=\"blur-text\" className={cn(\"inline\", className)}>\n      {words.map((word, index) => (\n        <React.Fragment key={`${word}-${index}`}>\n          {reduceMotion ? (\n            <span className=\"inline-block\">{word}</span>\n          ) : (\n            <motion.span\n              className=\"inline-block will-change-[filter,transform]\"\n              initial={{ opacity: 0, filter: \"blur(8px)\", y: 8 }}\n              whileInView={{ opacity: 1, filter: \"blur(0px)\", y: 0 }}\n              viewport={{ once: true }}\n              transition={{ ...easeSmooth, delay: delay + index * STAGGER_SECONDS }}\n            >\n              {word}\n            </motion.span>\n          )}\n          {index < words.length - 1 ? \" \" : null}\n        </React.Fragment>\n      ))}\n    </span>\n  )\n}\n\nexport { BlurText }\nexport type { BlurTextProps }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

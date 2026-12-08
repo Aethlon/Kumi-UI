@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "attachment-preview",
+  "title": "Attachment Preview",
+  "description": "Kumi Attachment Preview component, built on Base UI.",
+  "dependencies": [
+    "@phosphor-icons/react"
+  ],
+  "registryDependencies": [
+    "button",
+    "dialog",
+    "file-icon",
+    "icons",
+    "utils"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/attachment-preview.tsx",
+      "content": "import * as React from \"react\"\nimport { ArrowsOutSimple } from \"@phosphor-icons/react\"\n\nimport { Button } from \"@/components/ui/button\"\nimport {\n  Dialog,\n  DialogContent,\n  DialogDescription,\n  DialogHeader,\n  DialogTitle,\n} from \"@/components/ui/dialog\"\nimport { FileIcon } from \"@/components/ui/file-icon\"\nimport { XIcon } from \"@/lib/icons\"\nimport { cn } from \"@/lib/utils\"\n\ninterface PreviewAttachment {\n  name: string\n  src?: string\n  meta?: string\n}\n\nfunction AttachmentPreview({\n  attachment,\n  onRemove,\n  className,\n}: {\n  attachment: PreviewAttachment\n  onRemove?: () => void\n  className?: string\n}) {\n  const [open, setOpen] = React.useState(false)\n  const { name, src, meta } = attachment\n\n  return (\n    <div\n      data-slot=\"attachment-preview\"\n      className={cn(\n        \"inline-flex max-w-72 items-center gap-2.5 rounded-xl bg-muted px-2 py-2\",\n        className,\n      )}\n    >\n      {src ? (\n        <img\n          src={src}\n          alt=\"\"\n          className=\"size-10 shrink-0 rounded-lg object-cover\"\n        />\n      ) : (\n        <span className=\"flex size-10 shrink-0 items-center justify-center rounded-lg bg-card\">\n          <FileIcon filename={name} />\n        </span>\n      )}\n      <span className=\"min-w-0 flex-1\">\n        <span className=\"block truncate text-sm font-normal text-foreground\">\n          {name}\n        </span>\n        {meta ? (\n          <span className=\"block font-dotmatrix text-[0.65rem] text-muted-foreground\">\n            {meta}\n          </span>\n        ) : null}\n      </span>\n      {src ? (\n        <Dialog open={open} onOpenChange={setOpen}>\n          <Button\n            variant=\"ghost\"\n            size=\"icon-xs\"\n            aria-label={`Enlarge ${name}`}\n            onClick={() => setOpen(true)}\n            className=\"shrink-0\"\n          >\n            <ArrowsOutSimple weight=\"light\" aria-hidden />\n          </Button>\n          <DialogContent className=\"sm:max-w-2xl\">\n            <DialogHeader>\n              <DialogTitle className=\"truncate pr-8\">{name}</DialogTitle>\n              {meta ? (\n                <DialogDescription className=\"font-dotmatrix text-[0.65rem]\">\n                  {meta}\n                </DialogDescription>\n              ) : null}\n            </DialogHeader>\n            <img\n              src={src}\n              alt={name}\n              className=\"max-h-[70vh] w-full rounded-lg object-contain\"\n            />\n          </DialogContent>\n        </Dialog>\n      ) : null}\n      {onRemove ? (\n        <Button\n          variant=\"ghost\"\n          size=\"icon-xs\"\n          aria-label={`Remove ${name}`}\n          onClick={onRemove}\n          className=\"shrink-0\"\n        >\n          <XIcon />\n        </Button>\n      ) : null}\n    </div>\n  )\n}\n\nexport { AttachmentPreview }\nexport type { PreviewAttachment }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

@@ -1,0 +1,10 @@
+node_modules/
+dist/
+*.tgz
+zz-test/
+.DS_Store
+*.local
+*.log
+.idea/
+.vscode/*
+!.vscode/extensions.json

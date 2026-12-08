@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "mask-input",
+  "title": "Mask Input",
+  "description": "Kumi Mask Input component, built on Base UI.",
+  "registryDependencies": [
+    "input",
+    "utils"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/mask-input.tsx",
+      "content": "import * as React from \"react\"\n\nimport { Input } from \"@/components/ui/input\"\nimport { cn } from \"@/lib/utils\"\n\nfunction applyMask(digits: string, mask: string) {\n  let index = 0\n  let output = \"\"\n  for (const char of mask) {\n    if (char === \"#\") {\n      output += index < digits.length ? digits[index] : \"_\"\n      index += 1\n    } else {\n      output += char\n    }\n  }\n  return output\n}\n\nfunction MaskInput({\n  mask = \"####-####-####\",\n  value,\n  defaultValue = \"\",\n  onValueChange,\n  placeholder,\n  className,\n  ...props\n}: Omit<React.ComponentProps<typeof Input>, \"value\" | \"onChange\" | \"defaultValue\"> & {\n  mask?: string\n  value?: string\n  defaultValue?: string\n  onValueChange?: (value: string) => void\n}) {\n  const slots = (mask.match(/#/g) ?? []).length\n  const [internal, setInternal] = React.useState(\n    () => defaultValue.replace(/\\D/g, \"\").slice(0, slots),\n  )\n  const digits =\n    value !== undefined ? value.replace(/\\D/g, \"\").slice(0, slots) : internal\n\n  function handle(next: string) {\n    const extracted = next.replace(/\\D/g, \"\").slice(0, slots)\n    if (value === undefined) setInternal(extracted)\n    onValueChange?.(applyMask(extracted, mask))\n  }\n\n  return (\n    <Input\n      value={applyMask(digits, mask)}\n      onChange={(event) => handle(event.target.value)}\n      placeholder={placeholder ?? mask.replace(/#/g, \"•\")}\n      inputMode=\"numeric\"\n      autoComplete=\"off\"\n      className={cn(\"font-dotmatrix\", className)}\n      {...props}\n    />\n  )\n}\n\nexport { MaskInput }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

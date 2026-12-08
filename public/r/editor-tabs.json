@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "editor-tabs",
+  "title": "Editor Tabs",
+  "description": "Kumi Editor Tabs component, built on Base UI.",
+  "registryDependencies": [
+    "file-icon",
+    "icons",
+    "utils"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/editor-tabs.tsx",
+      "content": "import * as React from \"react\"\n\nimport { FileIcon } from \"@/components/ui/file-icon\"\nimport { XIcon } from \"@/lib/icons\"\nimport { cn } from \"@/lib/utils\"\n\ninterface EditorTab {\n  id: string\n  label: string\n  dirty?: boolean\n}\n\nfunction EditorTabs({\n  tabs,\n  activeId,\n  defaultActiveId,\n  onChange,\n  onClose,\n  className,\n}: {\n  tabs: EditorTab[]\n  activeId?: string\n  defaultActiveId?: string\n  onChange?: (id: string) => void\n  onClose?: (id: string) => void\n  className?: string\n}) {\n  const [internal, setInternal] = React.useState(defaultActiveId ?? tabs[0]?.id)\n  const current = activeId ?? internal\n\n  return (\n    <div\n      role=\"tablist\"\n      aria-label=\"Open files\"\n      data-slot=\"editor-tabs\"\n      className={cn(\"flex w-full items-center gap-1 overflow-x-auto\", className)}\n    >\n      {tabs.map((tab) => {\n        const active = tab.id === current\n        return (\n          <span\n            key={tab.id}\n            className={cn(\n              \"group inline-flex shrink-0 items-center gap-2 rounded-lg px-2.5 py-1.5 text-sm outline-none transition-colors duration-200 ease-[var(--ease-snappy)]\",\n              active\n                ? \"bg-card font-normal text-foreground shadow-[var(--shadow-surface)]\"\n                : \"font-normal text-muted-foreground hover:bg-muted/60 hover:text-foreground\",\n            )}\n          >\n            <button\n              type=\"button\"\n              role=\"tab\"\n              aria-selected={active}\n              onClick={() => {\n                if (activeId === undefined) setInternal(tab.id)\n                onChange?.(tab.id)\n              }}\n              className=\"inline-flex min-w-0 items-center gap-2 rounded outline-none focus-visible:ring-2 focus-visible:ring-ring/60\"\n            >\n              <FileIcon filename={tab.label} />\n              <span className=\"max-w-36 truncate\">{tab.label}</span>\n            </button>\n            {tab.dirty ? (\n              <span aria-hidden className=\"size-1.5 rounded-full bg-brand\" title=\"Unsaved changes\" />\n            ) : null}\n            {onClose ? (\n              <button\n                type=\"button\"\n                aria-label={`Close ${tab.label}`}\n                onClick={() => onClose(tab.id)}\n                className=\"inline-flex shrink-0 items-center justify-center rounded p-0.5 opacity-0 outline-none transition-opacity duration-200 ease-[var(--ease-snappy)] group-hover:opacity-70 hover:opacity-100 focus-visible:ring-2 focus-visible:ring-ring/60 focus-visible:opacity-100\"\n              >\n                <XIcon className=\"size-3\" />\n              </button>\n            ) : null}\n          </span>\n        )\n      })}\n    </div>\n  )\n}\n\nexport { EditorTabs }\nexport type { EditorTab }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

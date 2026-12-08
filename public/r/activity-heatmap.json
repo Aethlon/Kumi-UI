@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "activity-heatmap",
+  "title": "Activity Heatmap",
+  "description": "Kumi Activity Heatmap component, built on Base UI.",
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/activity-heatmap.tsx",
+      "content": "import { cn } from \"@/lib/utils\"\n\nfunction levelColor(level: number) {\n  if (level <= 0) return \"var(--muted)\"\n  if (level === 1) return \"color-mix(in srgb, var(--brand) 30%, transparent)\"\n  if (level === 2) return \"color-mix(in srgb, var(--brand) 55%, transparent)\"\n  if (level === 3) return \"color-mix(in srgb, var(--brand) 80%, transparent)\"\n  return \"var(--brand)\"\n}\n\nfunction ActivityHeatmap({\n  levels,\n  totalLabel,\n  className,\n}: {\n  levels?: number[]\n  totalLabel?: string\n  className?: string\n}) {\n  const cells =\n    levels ??\n    Array.from({ length: 52 * 7 }, (_, index) => {\n      const wave = Math.sin(index / 17) * 1.6 + 1.6\n      const pseudo = ((index * 37) % 11) / 3\n      return Math.max(0, Math.min(4, Math.round(wave + pseudo - 1)))\n    })\n  const total = cells.reduce((sum, level) => sum + level * 3, 0)\n\n  return (\n    <div data-slot=\"activity-heatmap\" className={cn(\"flex w-full max-w-xl flex-col gap-2.5\", className)}>\n      <div className=\"flex items-baseline justify-between gap-3\">\n        <p className=\"text-micro\">Activity</p>\n        <p className=\"font-dotmatrix text-xs text-muted-foreground\">\n          {totalLabel ?? `${total.toLocaleString(\"en-US\")} CONTRIBUTIONS`}\n        </p>\n      </div>\n      <div\n        role=\"img\"\n        aria-label={`${total} contributions in the last year`}\n        className=\"grid w-fit grid-flow-col grid-rows-7 gap-[3px]\"\n      >\n        {cells.map((level, index) => (\n          <span\n            key={index}\n            title={`${level * 3} contributions`}\n            className=\"s02-pop-in size-2.5 origin-center rounded-[3px] transition-transform duration-200 ease-[var(--ease-snappy)] hover:scale-125\"\n            style={{\n              background: levelColor(level),\n              animationDelay: `${(index % 52) * 24}ms`,\n              transformOrigin: \"center\",\n            }}\n          />\n        ))}\n      </div>\n      <div className=\"flex items-center gap-1.5 self-end font-dotmatrix text-[0.6rem] text-muted-foreground\">\n        LESS\n        {[0, 1, 2, 3, 4].map((level) => (\n          <span\n            key={level}\n            aria-hidden\n            className=\"size-2.5 rounded-[3px]\"\n            style={{ background: levelColor(level) }}\n          />\n        ))}\n        MORE\n      </div>\n    </div>\n  )\n}\n\nexport { ActivityHeatmap }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

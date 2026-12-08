@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "error-state",
+  "title": "Error State",
+  "description": "Kumi Error State component, built on Base UI.",
+  "registryDependencies": [
+    "button",
+    "icons",
+    "utils"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/error-state.tsx",
+      "content": "import { Button } from \"@/components/ui/button\"\nimport { OctagonXIcon } from \"@/lib/icons\"\nimport { cn } from \"@/lib/utils\"\n\nfunction ErrorState({\n  className,\n  title = \"Something went wrong\",\n  description,\n  onRetry,\n  retryLabel = \"Try again\",\n}: {\n  className?: string\n  title?: string\n  description?: string\n  onRetry?: () => void\n  retryLabel?: string\n}) {\n  return (\n    <div\n      data-slot=\"error-state\"\n      role=\"alert\"\n      className={cn(\n        \"flex flex-col items-center justify-center gap-3 rounded-2xl bg-card px-6 py-10 text-center shadow-[var(--shadow-card)]\",\n        className,\n      )}\n    >\n      <span className=\"flex size-11 items-center justify-center rounded-full bg-muted text-destructive [&_svg]:size-5\">\n        <OctagonXIcon />\n      </span>\n      <p className=\"text-base font-normal text-foreground\">{title}</p>\n      {description ? (\n        <p className=\"max-w-sm text-sm font-normal text-muted-foreground\">\n          {description}\n        </p>\n      ) : null}\n      {onRetry ? (\n        <Button size=\"sm\" variant=\"secondary\" onClick={onRetry} className=\"mt-1\">\n          {retryLabel}\n        </Button>\n      ) : null}\n    </div>\n  )\n}\n\nexport { ErrorState }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

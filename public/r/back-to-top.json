@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "back-to-top",
+  "title": "Back To Top",
+  "description": "Kumi Back To Top component, built on Base UI.",
+  "dependencies": [
+    "@phosphor-icons/react"
+  ],
+  "registryDependencies": [
+    "button",
+    "utils"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/back-to-top.tsx",
+      "content": "import * as React from \"react\"\nimport { ArrowUp } from \"@phosphor-icons/react\"\n\nimport { Button } from \"@/components/ui/button\"\nimport { cn } from \"@/lib/utils\"\n\nfunction BackToTop({\n  threshold = 400,\n  className,\n}: {\n  threshold?: number\n  className?: string\n}) {\n  const [visible, setVisible] = React.useState(false)\n\n  React.useEffect(() => {\n    function onScroll() {\n      setVisible(window.scrollY > threshold)\n    }\n    onScroll()\n    window.addEventListener(\"scroll\", onScroll, { passive: true })\n    return () => window.removeEventListener(\"scroll\", onScroll)\n  }, [threshold])\n\n  function scrollTop() {\n    const reduced = window.matchMedia(\"(prefers-reduced-motion: reduce)\").matches\n    window.scrollTo({ top: 0, behavior: reduced ? \"auto\" : \"smooth\" })\n  }\n\n  return (\n    <Button\n      data-slot=\"back-to-top\"\n      size=\"icon\"\n      variant=\"secondary\"\n      aria-label=\"Back to top\"\n      onClick={scrollTop}\n      aria-hidden={!visible}\n      tabIndex={visible ? 0 : -1}\n      className={cn(\n        \"fixed right-6 bottom-6 z-50 shadow-[var(--shadow-modal)] transition-all duration-300 ease-[var(--ease-smooth)]\",\n        visible ? \"translate-y-0 opacity-100\" : \"pointer-events-none translate-y-3 opacity-0\",\n        className,\n      )}\n    >\n      <ArrowUp size={16} weight=\"light\" />\n    </Button>\n  )\n}\n\nexport { BackToTop }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

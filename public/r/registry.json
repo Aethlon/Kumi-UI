@@ -1,0 +1,5164 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "kumi",
+  "homepage": "https://aethlon.github.io/Kumi-UI",
+  "items": [
+    {
+      "name": "utils",
+      "type": "registry:lib",
+      "title": "Utils",
+      "description": "The cn() class-merge helper.",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "files": [
+        {
+          "path": "src/lib/utils.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "icons",
+      "type": "registry:lib",
+      "title": "Icons",
+      "description": "Phosphor icon wrappers used across the library.",
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "files": [
+        {
+          "path": "src/lib/icons.tsx",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "theme",
+      "type": "registry:lib",
+      "title": "Theme",
+      "description": "ThemeProvider and useTheme. Toggles the .light class.",
+      "files": [
+        {
+          "path": "src/lib/theme.tsx",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "motion",
+      "type": "registry:lib",
+      "title": "Motion",
+      "description": "Eased tween presets for motion/react. No springs.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "src/lib/motion.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "use-mobile",
+      "type": "registry:hook",
+      "title": "Use mobile",
+      "description": "Breakpoint hook used by the sidebar.",
+      "files": [
+        {
+          "path": "src/hooks/use-mobile.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "system02",
+      "type": "registry:file",
+      "title": "Kumi tokens",
+      "description": "Token layer, base styles and motion utilities. Import it from your Tailwind entry.",
+      "files": [
+        {
+          "path": "src/styles/system02.css",
+          "type": "registry:file",
+          "target": "~/src/styles/system02.css"
+        }
+      ]
+    },
+    {
+      "name": "accordion",
+      "type": "registry:ui",
+      "title": "Accordion",
+      "description": "Kumi Accordion component, built on Base UI.",
+      "files": [
+        {
+          "path": "src/components/ui/accordion.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "icons",
+        "utils"
+      ]
+    },
+    {
+      "name": "activity-heatmap",
+      "type": "registry:ui",
+      "title": "Activity Heatmap",
+      "description": "Kumi Activity Heatmap component, built on Base UI.",
+      "files": [
+        {
+          "path": "src/components/ui/activity-heatmap.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "utils"
+      ]
+    },
+    {
+      "name": "agent-activity-log",
+      "type": "registry:ui",
+      "title": "Agent Activity Log",
+      "description": "Kumi Agent Activity Log component, built on Base UI.",
+      "files": [
+        {
+          "path": "src/components/ui/agent-activity-log.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "utils"
+      ]
+    },
+    {
+      "name": "agent-activity-stream",
+      "type": "registry:ui",
+      "title": "Agent Activity Stream",
+      "description": "Kumi Agent Activity Stream component, built on Base UI.",
+      "files": [
+        {
+          "path": "src/components/ui/agent-activity-stream.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "motion",
+        "utils"
+      ]
+    },
+    {
+      "name": "agent-board",
+      "type": "registry:ui",
+      "title": "Agent Board",
+      "description": "Kumi Agent Board component, built on Base UI.",
+      "files": [
+        {
+          "path": "src/components/ui/agent-board.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "utils"
+      ]
+    },
+    {
+      "name": "agent-card",
+      "type": "registry:ui",
+      "title": "Agent Card",
+      "description": "Kumi Agent Card component, built on Base UI.",
+      "files": [
+        {
+          "path": "src/components/ui/agent-card.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "progress",
+        "status-indicator",
+        "utils"
+      ]
+    },
+    {
+      "name": "agent-checkpoints",
+      "type": "registry:ui",
+      "title": "Agent Checkpoints",
+      "description": "Kumi Agent Checkpoints component, built on Base UI.",
+      "files": [
+        {
+          "path": "src/components/ui/agent-checkpoints.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "button",
+        "utils"
+      ]
+    },
+    {
+      "name": "agent-crew",
+      "type": "registry:ui",
+      "title": "Agent Crew",
+      "description": "Kumi Agent Crew component, built on Base UI.",
+      "files": [
+        {
+          "path": "src/components/ui/agent-crew.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "agent-card",
+        "status-indicator",
+        "utils"
+      ]
+    },
+    {
+      "name": "agent-cursors",
+      "type": "registry:ui",
+      "title": "Agent Cursors",
+      "description": "Kumi Agent Cursors component, built on Base UI.",
+      "files": [
+        {
+          "path": "src/components/ui/agent-cursors.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "utils"
+      ]
+    },
+    {
+      "name": "agent-finder",
+      "type": "registry:ui",
+      "title": "Agent Finder",
+      "description": "Kumi Agent Finder component, built on Base UI.",
+      "files": [
+        {
+          "path": "src/components/ui/agent-finder.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "icons",
+        "utils"
+      ]
+    },
+    {
+      "name": "agent-findings",
+      "type": "registry:ui",
+      "title": "Agent Findings",
+      "description": "Kumi Agent Findings component, built on Base UI.",
+      "files": [
+        {
+          "path": "src/components/ui/agent-findings.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "icons",
+        "progress",
+        "status-indicator",
+        "utils"
+      ]
+    },
+    {
+      "name": "agent-flame-graph",
+      "type": "registry:ui",
+      "title": "Agent Flame Graph",
+      "description": "Kumi Agent Flame Graph component, built on Base UI.",
+      "files": [
+        {
+          "path": "src/components/ui/agent-flame-graph.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "segmented-control",
+        "utils"
+      ]
+    },
+    {
+      "name": "agent-fleet",
+      "type": "registry:ui",
+      "title": "Agent Fleet",
+      "description": "Kumi Agent Fleet component, built on Base UI.",
+      "files": [
+        {
+          "path": "src/components/ui/agent-fleet.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "status-indicator",
+        "utils"
+      ]
+    },
+    {
+      "name": "agent-inbox",
+      "type": "registry:ui",
+      "title": "Agent Inbox",
+      "description": "Kumi Agent Inbox component, built on Base UI.",
+      "files": [
+        {
+          "path": "src/components/ui/agent-inbox.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "button",
+        "icons",
+        "utils"
+      ]
+    },
+    {
+      "name": "agent-lanes",
+      "type": "registry:ui",
+      "title": "Agent Lanes",
+      "description": "Kumi Agent Lanes component, built on Base UI.",
+      "files": [
+        {
+          "path": "src/components/ui/agent-lanes.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "utils"
+      ]
+    },
+    {
+      "name": "agent-ledger",
+      "type": "registry:ui",
+      "title": "Agent Ledger",
+      "description": "Kumi Agent Ledger component, built on Base UI.",
+      "files": [
+        {
+          "path": "src/components/ui/agent-ledger.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "badge",
+        "button",
+        "utils"
+      ]
+    },
+    {
+      "name": "agent-metro-map",
+      "type": "registry:ui",
+      "title": "Agent Metro Map",
+      "description": "Kumi Agent Metro Map component, built on Base UI.",
+      "files": [
+        {
+          "path": "src/components/ui/agent-metro-map.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "@phosphor-icons/react",
+        "motion"
+      ],
+      "registryDependencies": [
+        "utils"
+      ]
+    },
+    {
+      "name": "agent-mode-selector",
+      "type": "registry:ui",
+      "title": "Agent Mode Selector",
+      "description": "Kumi Agent Mode Selector component, built on Base UI.",
+      "files": [
+        {
+          "path": "src/components/ui/agent-mode-selector.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "segmented-control"
+      ]
+    },
+    {
+      "name": "agent-monitor",
+      "type": "registry:ui",
+      "title": "Agent Monitor",
+      "description": "Kumi Agent Monitor component, built on Base UI.",
+      "files": [
+        {
+          "path": "src/components/ui/agent-monitor.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "@phosphor-icons/react",
+        "motion"
+      ],
+      "registryDependencies": [
+        "button",
+        "chip",
+        "utils"
+      ]
+    },
+    {
+      "name": "agent-org-chart",
+      "type": "registry:ui",
+      "title": "Agent Org Chart",
+      "description": "Kumi Agent Org Chart component, built on Base UI.",
+      "files": [
+        {
+          "path": "src/components/ui/agent-org-chart.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "avatar",
+        "utils"
+      ]
+    },
+    {
+      "name": "agent-queue",
+      "type": "registry:ui",
+      "title": "Agent Queue",
+      "description": "Kumi Agent Queue component, built on Base UI.",
+      "files": [
+        {
+          "path": "src/components/ui/agent-queue.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "motion",
+        "utils"
+      ]
+    },
+    {
+      "name": "agent-recap",
+      "type": "registry:ui",
+      "title": "Agent Recap",
+      "description": "Kumi Agent Recap component, built on Base UI.",
+      "files": [
+        {
+          "path": "src/components/ui/agent-recap.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "button",
+        "icons",
+        "utils"
+      ]
+    },
+    {
+      "name": "agent-roster",
+      "type": "registry:ui",
+      "title": "Agent Roster",
+      "description": "Kumi Agent Roster component, built on Base UI.",
+      "files": [
+        {
+          "path": "src/components/ui/agent-roster.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "status-indicator",
+        "utils"
+      ]
+    },
+    {
+      "name": "agent-router",
+      "type": "registry:ui",
+      "title": "Agent Router",
+      "description": "Kumi Agent Router component, built on Base UI.",
+      "files": [
+        {
+          "path": "src/components/ui/agent-router.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "utils"
+      ]
+    },
+    {
+      "name": "agent-run-timeline",
+      "type": "registry:ui",
+      "title": "Agent Run Timeline",
+      "description": "Kumi Agent Run Timeline component, built on Base UI.",
+      "files": [
+        {
+          "path": "src/components/ui/agent-run-timeline.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "execution-controls",
+        "task-checklist",
+        "timeline",
+        "tool-call",
+        "utils"
+      ]
+    },
+    {
+      "name": "agent-sequence",
+      "type": "registry:ui",
+      "title": "Agent Sequence",
+      "description": "Kumi Agent Sequence component, built on Base UI.",
+      "files": [
+        {
+          "path": "src/components/ui/agent-sequence.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "utils"
+      ]
+    },
+    {
+      "name": "agent-settings-panel",
+      "type": "registry:ui",
+      "title": "Agent Settings Panel",
+      "description": "Kumi Agent Settings Panel component, built on Base UI.",
+      "files": [
+        {
+          "path": "src/components/ui/agent-settings-panel.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "button",
+        "chip",
+        "field",
+        "input",
+        "number-input",
+        "slider",
+        "utils"
+      ]
+    },
+    {
+      "name": "agent-state-machine",
+      "type": "registry:ui",
+      "title": "Agent State Machine",
+      "description": "Kumi Agent State Machine component, built on Base UI.",
+      "files": [
+        {
+          "path": "src/components/ui/agent-state-machine.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "utils"
+      ]
+    },
+    {
+      "name": "agent-steering",
+      "type": "registry:ui",
+      "title": "Agent Steering",
+      "description": "Kumi Agent Steering component, built on Base UI.",
+      "files": [
+        {
+          "path": "src/components/ui/agent-steering.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "button",
+        "input",
+        "motion",
+        "utils"
+      ]
+    },
+    {
+      "name": "agent-trail",
+      "type": "registry:ui",
+      "title": "Agent Trail",
+      "description": "Kumi Agent Trail component, built on Base UI.",
+      "files": [
+        {
+          "path": "src/components/ui/agent-trail.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "@phosphor-icons/react",
+        "motion"
+      ],
+      "registryDependencies": [
+        "motion",
+        "utils"
+      ]
+    },
+    {
+      "name": "agent-tree",
+      "type": "registry:ui",
+      "title": "Agent Tree",
+      "description": "Kumi Agent Tree component, built on Base UI.",
+      "files": [
+        {
+          "path": "src/components/ui/agent-tree.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "icons",
+        "status-indicator",
+        "utils"
+      ]
+    },
+    {
+      "name": "agent-workbench",
+      "type": "registry:ui",
+      "title": "Agent Workbench",
+      "description": "Kumi Agent Workbench component, built on Base UI.",
+      "files": [
+        {
+          "path": "src/components/ui/agent-workbench.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "avatar",
+        "chip",
+        "icons",
+        "utils"
+      ]
+    },
+    {
+      "name": "ai-answer",
+      "type": "registry:ui",
+      "title": "Ai Answer",
+      "description": "Kumi Ai Answer component, built on Base UI.",
+      "files": [
+        {
+          "path": "src/components/ui/ai-answer.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "message-actions",
+        "reasoning-summary",
+        "source-card",
+        "streaming-text",
+        "utils"
+      ]
+    },
+    {
+      "name": "alert-dialog",
+      "type": "registry:ui",
+      "title": "Alert Dialog",
+      "description": "Kumi Alert Dialog component, built on Base UI.",
+      "files": [
+        {
+          "path": "src/components/ui/alert-dialog.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "button",
+        "utils"
+      ]
+    },
+    {
+      "name": "alert",
+      "type": "registry:ui",
+      "title": "Alert",
+      "description": "Kumi Alert component, built on Base UI.",
+      "files": [
+        {
+          "path": "src/components/ui/alert.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "utils"
+      ]
+    },
+    {
+      "name": "api-playground",
+      "type": "registry:ui",
+      "title": "Api Playground",
+      "description": "Kumi Api Playground component, built on Base UI.",
+      "files": [
+        {
+          "path": "src/components/ui/api-playground.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "button",
+        "input",
+        "spinner",
+        "utils"
+      ]
+    },
+    {
+      "name": "app-shell",
+      "type": "registry:ui",
+      "title": "App Shell",
+      "description": "Kumi App Shell component, built on Base UI.",
+      "files": [
+        {
+          "path": "src/components/ui/app-shell.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "utils"
+      ]
+    },
+    {
+      "name": "approval-card",
+      "type": "registry:ui",
+      "title": "Approval Card",
+      "description": "Kumi Approval Card component, built on Base UI.",
+      "files": [
+        {
+          "path": "src/components/ui/approval-card.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "badge",
+        "button",
+        "icons",
+        "motion",
+        "utils"
+      ]
+    },
+    {
+      "name": "approval-queue",
+      "type": "registry:ui",
+      "title": "Approval Queue",
+      "description": "Kumi Approval Queue component, built on Base UI.",
+      "files": [
+        {
+          "path": "src/components/ui/approval-queue.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "badge",
+        "button",
+        "empty",
+        "icons",
+        "utils"
+      ]
+    },
+    {
+      "name": "artifact",
+      "type": "registry:ui",
+      "title": "Artifact",
+      "description": "Kumi Artifact component, built on Base UI.",
+      "files": [
+        {
+          "path": "src/components/ui/artifact.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "badge",
+        "utils"
+      ]
+    },
+    {
+      "name": "aspect-ratio",
+      "type": "registry:ui",
+      "title": "Aspect Ratio",
+      "description": "Kumi Aspect Ratio component, built on Base UI.",
+      "files": [
+        {
+          "path": "src/components/ui/aspect-ratio.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "utils"
+      ]
+    },
+    {
+      "name": "attachment-preview",
+      "type": "registry:ui",
+      "title": "Attachment Preview",
+      "description": "Kumi Attachment Preview component, built on Base UI.",
+      "files": [
+        {
+          "path": "src/components/ui/attachment-preview.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "button",
+        "dialog",
+        "file-icon",
+        "icons",
+        "utils"
+      ]
+    },
+    {
+      "name": "attachment-tray",
+      "type": "registry:ui",
+      "title": "Attachment Tray",
+      "description": "Kumi Attachment Tray component, built on Base UI.",
+      "files": [
+        {
+          "path": "src/components/ui/attachment-tray.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "icons",
+        "utils"
+      ]
+    },
+    {
+      "name": "audio-waveform",
+      "type": "registry:ui",
+      "title": "Audio Waveform",
+      "description": "Kumi Audio Waveform component, built on Base UI.",
+      "files": [
+        {
+          "path": "src/components/ui/audio-waveform.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "utils"
+      ]
+    },
+    {
+      "name": "avatar",
+      "type": "registry:ui",
+      "title": "Avatar",
+      "description": "Kumi Avatar component, built on Base UI.",
+      "files": [
+        {
+          "path": "src/components/ui/avatar.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "utils"
+      ]
+    },
+    {
+      "name": "back-to-top",
+      "type": "registry:ui",
+      "title": "Back To Top",
+      "description": "Kumi Back To Top component, built on Base UI.",
+      "files": [
+        {
+          "path": "src/components/ui/back-to-top.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "button",
+        "utils"
+      ]
+    },
+    {
+      "name": "badge",
+      "type": "registry:ui",
+      "title": "Badge",
+      "description": "Kumi Badge component, built on Base UI.",
+      "files": [
+        {
+          "path": "src/components/ui/badge.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "@base-ui/react",
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "utils"
+      ]
+    },
+    {
+      "name": "banner",
+      "type": "registry:ui",
+      "title": "Banner",
+      "description": "Kumi Banner component, built on Base UI.",
+      "files": [
+        {
+          "path": "src/components/ui/banner.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "icons",
+        "utils"
+      ]
+    },
+    {
+      "name": "blur-text",
+      "type": "registry:ui",
+      "title": "Blur Text",
+      "description": "Kumi Blur Text component, built on Base UI.",
+      "files": [
+        {
+          "path": "src/components/ui/blur-text.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "motion",
+        "utils"
+      ]
+    },
+    {
+      "name": "bottom-nav",
+      "type": "registry:ui",
+      "title": "Bottom Nav",
+      "description": "Kumi Bottom Nav component, built on Base UI.",
+      "files": [
+        {
+          "path": "src/components/ui/bottom-nav.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "navigation-rail",
+        "utils"
+      ]
+    },
+    {
+      "name": "breadcrumb",
+      "type": "registry:ui",
+      "title": "Breadcrumb",
+      "description": "Kumi Breadcrumb component, built on Base UI.",
+      "files": [
+        {
+          "path": "src/components/ui/breadcrumb.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "icons",
+        "utils"
+      ]
+    },
+    {
+      "name": "bubble",
+      "type": "registry:ui",
+      "title": "Bubble",
+      "description": "Kumi Bubble component, built on Base UI.",
+      "files": [
+        {
+          "path": "src/components/ui/bubble.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "@base-ui/react",
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "utils"
+      ]
+    },
+    {
+      "name": "button-group",
+      "type": "registry:ui",
+      "title": "Button Group",
+      "description": "Kumi Button Group component, built on Base UI.",
+      "files": [
+        {
+          "path": "src/components/ui/button-group.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "separator",
+        "utils"
+      ]
+    },
+    {
+      "name": "button",
+      "type": "registry:ui",
+      "title": "Button",
+      "description": "Kumi Button component, built on Base UI.",
+      "files": [
+        {
+          "path": "src/components/ui/button.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "@base-ui/react",
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "utils"
+      ]
+    },
+    {
+      "name": "calendar",
+      "type": "registry:ui",
+      "title": "Calendar",
+      "description": "Kumi Calendar component, built on Base UI.",
+      "files": [
+        {
+          "path": "src/components/ui/calendar.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "react-day-picker"
+      ],
+      "registryDependencies": [
+        "calendar",
+        "date-picker",
+        "utils"
+      ]
+    },
+    {
+      "name": "canvas-artifact",
+      "type": "registry:ui",
+      "title": "Canvas Artifact",
+      "description": "Kumi Canvas Artifact component, built on Base UI.",
+      "files": [
+        {
+          "path": "src/components/ui/canvas-artifact.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "artifact",
+        "button",
+        "utils"
+      ]
+    },
+    {
+      "name": "card",
+      "type": "registry:ui",
+      "title": "Card",
+      "description": "Kumi Card component, built on Base UI.",
+      "files": [
+        {
+          "path": "src/components/ui/card.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "utils"
+      ]
+    },
+    {
+      "name": "carousel",
+      "type": "registry:ui",
+      "title": "Carousel",
+      "description": "Kumi Carousel component, built on Base UI.",
+      "files": [
+        {
+          "path": "src/components/ui/carousel.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "button",
+        "icons",
+        "utils"
+      ]
+    },
+    {
+      "name": "chart-artifact",
+      "type": "registry:ui",
+      "title": "Chart Artifact",
+      "description": "Kumi Chart Artifact component, built on Base UI.",
+      "files": [
+        {
+          "path": "src/components/ui/chart-artifact.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "recharts"
+      ],
+      "registryDependencies": [
+        "artifact",
+        "chart"
+      ]
+    },
+    {
+      "name": "chart-widget",
+      "type": "registry:ui",
+      "title": "Chart Widget",
+      "description": "Kumi Chart Widget component, built on Base UI.",
+      "files": [
+        {
+          "path": "src/components/ui/chart-widget.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "button",
+        "sparkline",
+        "utils"
+      ]
+    },
+    {
+      "name": "chart",
+      "type": "registry:ui",
+      "title": "Chart",
+      "description": "Kumi Chart component, built on Base UI.",
+      "files": [
+        {
+          "path": "src/components/ui/chart.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "recharts"
+      ],
+      "registryDependencies": [
+        "utils"
+      ]
+    },
+    {
+      "name": "checkbox",
+      "type": "registry:ui",
+      "title": "Checkbox",
+      "description": "Kumi Checkbox component, built on Base UI.",
+      "files": [
+        {
+          "path": "src/components/ui/checkbox.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "icons",
+        "utils"
+      ]
+    },
+    {
+      "name": "chip",
+      "type": "registry:ui",
+      "title": "Chip",
+      "description": "Kumi Chip component, built on Base UI.",
+      "files": [
+        {
+          "path": "src/components/ui/chip.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "icons",
+        "utils"
+      ]
+    },
+    {
+      "name": "cited-answer",
+      "type": "registry:ui",
+      "title": "Cited Answer",
+      "description": "Kumi Cited Answer component, built on Base UI.",
+      "files": [
+        {
+          "path": "src/components/ui/cited-answer.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "utils"
+      ]
+    },
+    {
+      "name": "code-artifact",
+      "type": "registry:ui",
+      "title": "Code Artifact",
+      "description": "Kumi Code Artifact component, built on Base UI.",
+      "files": [
+        {
+          "path": "src/components/ui/code-artifact.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "artifact",
+        "code-block"
+      ]
+    },
+    {
+      "name": "code-block",
+      "type": "registry:ui",
+      "title": "Code Block",
+      "description": "Kumi Code Block component, built on Base UI.",
+      "files": [
+        {
+          "path": "src/components/ui/code-block.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "button",
+        "icons",
+        "utils"
+      ]
+    },
+    {
+      "name": "code-editor",
+      "type": "registry:ui",
+      "title": "Code Editor",
+      "description": "Kumi Code Editor component, built on Base UI.",
+      "files": [
+        {
+          "path": "src/components/ui/code-editor.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "utils"
+      ]
+    },
+    {
+      "name": "collaboration-stream",
+      "type": "registry:ui",
+      "title": "Collaboration Stream",
+      "description": "Kumi Collaboration Stream component, built on Base UI.",
+      "files": [
+        {
+          "path": "src/components/ui/collaboration-stream.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "chip",
+        "input",
+        "send-button",
+        "utils"
+      ]
+    },
+    {
+      "name": "collapsible",
+      "type": "registry:ui",
+      "title": "Collapsible",
+      "description": "Kumi Collapsible component, built on Base UI.",
+      "files": [
+        {
+          "path": "src/components/ui/collapsible.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "@base-ui/react"
+      ]
+    },
+    {
+      "name": "color-picker",
+      "type": "registry:ui",
+      "title": "Color Picker",
+      "description": "Kumi Color Picker component, built on Base UI.",
+      "files": [
+        {
+          "path": "src/components/ui/color-picker.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "button",
+        "icons",
+        "input",
+        "popover",
+        "utils"
+      ]
+    },
+    {
+      "name": "combobox",
+      "type": "registry:ui",
+      "title": "Combobox",
+      "description": "Kumi Combobox component, built on Base UI.",
+      "files": [
+        {
+          "path": "src/components/ui/combobox.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "icons",
+        "utils"
+      ]
+    },
+    {
+      "name": "command-trigger",
+      "type": "registry:ui",
+      "title": "Command Trigger",
+      "description": "Kumi Command Trigger component, built on Base UI.",
+      "files": [
+        {
+          "path": "src/components/ui/command-trigger.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "command",
+        "icons",
+        "kbd",
+        "utils"
+      ]
+    },
+    {
+      "name": "command",
+      "type": "registry:ui",
+      "title": "Command",
+      "description": "Kumi Command component, built on Base UI.",
+      "files": [
+        {
+          "path": "src/components/ui/command.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "cmdk"
+      ],
+      "registryDependencies": [
+        "dialog",
+        "icons",
+        "utils"
+      ]
+    },
+    {
+      "name": "comment-thread",
+      "type": "registry:ui",
+      "title": "Comment Thread",
+      "description": "Kumi Comment Thread component, built on Base UI.",
+      "files": [
+        {
+          "path": "src/components/ui/comment-thread.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "button",
+        "input",
+        "send-button",
+        "utils"
+      ]
+    },
+    {
+      "name": "comments-panel",
+      "type": "registry:ui",
+      "title": "Comments Panel",
+      "description": "Kumi Comments Panel component, built on Base UI.",
+      "files": [
+        {
+          "path": "src/components/ui/comments-panel.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "avatar",
+        "badge",
+        "button",
+        "input",
+        "send-button",
+        "utils"
+      ]
+    },
+    {
+      "name": "commit-trail",
+      "type": "registry:ui",
+      "title": "Commit Trail",
+      "description": "Kumi Commit Trail component, built on Base UI.",
+      "files": [
+        {
+          "path": "src/components/ui/commit-trail.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "utils"
+      ]
+    },
+    {
+      "name": "confidence-indicator",
+      "type": "registry:ui",
+      "title": "Confidence Indicator",
+      "description": "Kumi Confidence Indicator component, built on Base UI.",
+      "files": [
+        {
+          "path": "src/components/ui/confidence-indicator.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "utils"
+      ]
+    },
+    {
+      "name": "connection-status-card",
+      "type": "registry:ui",
+      "title": "Connection Status Card",
+      "description": "Kumi Connection Status Card component, built on Base UI.",
+      "files": [
+        {
+          "path": "src/components/ui/connection-status-card.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "button",
+        "status-indicator",
+        "utils"
+      ]
+    },
+    {
+      "name": "context-menu",
+      "type": "registry:ui",
+      "title": "Context Menu",
+      "description": "Kumi Context Menu component, built on Base UI.",
+      "files": [
+        {
+          "path": "src/components/ui/context-menu.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "icons",
+        "utils"
+      ]
+    },
+    {
+      "name": "context-meter",
+      "type": "registry:ui",
+      "title": "Context Meter",
+      "description": "Kumi Context Meter component, built on Base UI.",
+      "files": [
+        {
+          "path": "src/components/ui/context-meter.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "utils"
+      ]
+    },
+    {
+      "name": "context-window",
+      "type": "registry:ui",
+      "title": "Context Window",
+      "description": "Kumi Context Window component, built on Base UI.",
+      "files": [
+        {
+          "path": "src/components/ui/context-window.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "button",
+        "icons",
+        "utils"
+      ]
+    },
+    {
+      "name": "conversation-header",
+      "type": "registry:ui",
+      "title": "Conversation Header",
+      "description": "Kumi Conversation Header component, built on Base UI.",
+      "files": [
+        {
+          "path": "src/components/ui/conversation-header.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "button",
+        "icons",
+        "utils"
+      ]
+    },
+    {
+      "name": "conversation-list",
+      "type": "registry:ui",
+      "title": "Conversation List",
+      "description": "Kumi Conversation List component, built on Base UI.",
+      "files": [
+        {
+          "path": "src/components/ui/conversation-list.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "search-input",
+        "utils"
+      ]
+    },
+    {
+      "name": "conversation",
+      "type": "registry:ui",
+      "title": "Conversation",
+      "description": "Kumi Conversation component, built on Base UI.",
+      "files": [
+        {
+          "path": "src/components/ui/conversation.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "utils"
+      ]
+    },
+    {
+      "name": "copy-button",
+      "type": "registry:ui",
+      "title": "Copy Button",
+      "description": "Kumi Copy Button component, built on Base UI.",
+      "files": [
+        {
+          "path": "src/components/ui/copy-button.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "@phosphor-icons/react",
+        "motion"
+      ],
+      "registryDependencies": [
+        "button",
+        "icons",
+        "utils"
+      ]
+    },
+    {
+      "name": "cost-tracker",
+      "type": "registry:ui",
+      "title": "Cost Tracker",
+      "description": "Kumi Cost Tracker component, built on Base UI.",
+      "files": [
+        {
+          "path": "src/components/ui/cost-tracker.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "utils"
+      ]
+    },
+    {
+      "name": "cost-waterfall",
+      "type": "registry:ui",
+      "title": "Cost Waterfall",
+      "description": "Kumi Cost Waterfall component, built on Base UI.",
+      "files": [
+        {
+          "path": "src/components/ui/cost-waterfall.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "segmented-control",
+        "utils"
+      ]
+    },
+    {
+      "name": "count-up",
+      "type": "registry:ui",
+      "title": "Count Up",
+      "description": "Kumi Count Up component, built on Base UI.",
+      "files": [
+        {
+          "path": "src/components/ui/count-up.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "data-table",
+      "type": "registry:ui",
+      "title": "Data Table",
+      "description": "Kumi Data Table component, built on Base UI.",
+      "files": [
+        {
+          "path": "src/components/ui/data-table.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "button",
+        "icons",
+        "search-input",
+        "table",
+        "utils"
+      ]
+    },
+    {
+      "name": "date-picker",
+      "type": "registry:ui",
+      "title": "Date Picker",
+      "description": "Kumi Date Picker component, built on Base UI.",
+      "files": [
+        {
+          "path": "src/components/ui/date-picker.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "button",
+        "calendar",
+        "popover",
+        "utils"
+      ]
+    },
+    {
+      "name": "date-range-picker",
+      "type": "registry:ui",
+      "title": "Date Range Picker",
+      "description": "Kumi Date Range Picker component, built on Base UI.",
+      "files": [
+        {
+          "path": "src/components/ui/date-range-picker.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "button",
+        "calendar",
+        "popover",
+        "utils"
+      ]
+    },
+    {
+      "name": "date-time-picker",
+      "type": "registry:ui",
+      "title": "Date Time Picker",
+      "description": "Kumi Date Time Picker component, built on Base UI.",
+      "files": [
+        {
+          "path": "src/components/ui/date-time-picker.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "button",
+        "calendar",
+        "native-select",
+        "popover",
+        "utils"
+      ]
+    },
+    {
+      "name": "decision-card",
+      "type": "registry:ui",
+      "title": "Decision Card",
+      "description": "Kumi Decision Card component, built on Base UI.",
+      "files": [
+        {
+          "path": "src/components/ui/decision-card.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "button",
+        "icons",
+        "input",
+        "option-selector-card",
+        "utils"
+      ]
+    },
+    {
+      "name": "decision-loop",
+      "type": "registry:ui",
+      "title": "Decision Loop",
+      "description": "Kumi Decision Loop component, built on Base UI.",
+      "files": [
+        {
+          "path": "src/components/ui/decision-loop.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "badge",
+        "utils"
+      ]
+    },
+    {
+      "name": "decision-table",
+      "type": "registry:ui",
+      "title": "Decision Table",
+      "description": "Kumi Decision Table component, built on Base UI.",
+      "files": [
+        {
+          "path": "src/components/ui/decision-table.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "utils"
+      ]
+    },
+    {
+      "name": "decision-tree",
+      "type": "registry:ui",
+      "title": "Decision Tree",
+      "description": "Kumi Decision Tree component, built on Base UI.",
+      "files": [
+        {
+          "path": "src/components/ui/decision-tree.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "badge",
+        "button",
+        "input",
+        "utils"
+      ]
+    },
+    {
+      "name": "description-list",
+      "type": "registry:ui",
+      "title": "Description List",
+      "description": "Kumi Description List component, built on Base UI.",
+      "files": [
+        {
+          "path": "src/components/ui/description-list.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "utils"
+      ]
+    },
+    {
+      "name": "diagnostics-panel",
+      "type": "registry:ui",
+      "title": "Diagnostics Panel",
+      "description": "Kumi Diagnostics Panel component, built on Base UI.",
+      "files": [
+        {
+          "path": "src/components/ui/diagnostics-panel.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "badge",
+        "icons",
+        "utils"
+      ]
+    },
+    {
+      "name": "dialog",
+      "type": "registry:ui",
+      "title": "Dialog",
+      "description": "Kumi Dialog component, built on Base UI.",
+      "files": [
+        {
+          "path": "src/components/ui/dialog.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "button",
+        "icons",
+        "utils"
+      ]
+    },
+    {
+      "name": "diff-timeline",
+      "type": "registry:ui",
+      "title": "Diff Timeline",
+      "description": "Kumi Diff Timeline component, built on Base UI.",
+      "files": [
+        {
+          "path": "src/components/ui/diff-timeline.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "file-icon",
+        "icons",
+        "utils"
+      ]
+    },
+    {
+      "name": "diff-viewer",
+      "type": "registry:ui",
+      "title": "Diff Viewer",
+      "description": "Kumi Diff Viewer component, built on Base UI.",
+      "files": [
+        {
+          "path": "src/components/ui/diff-viewer.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "utils"
+      ]
+    },
+    {
+      "name": "dock",
+      "type": "registry:ui",
+      "title": "Dock",
+      "description": "Kumi Dock component, built on Base UI.",
+      "files": [
+        {
+          "path": "src/components/ui/dock.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "utils"
+      ]
+    },
+    {
+      "name": "document-viewer",
+      "type": "registry:ui",
+      "title": "Document Viewer",
+      "description": "Kumi Document Viewer component, built on Base UI.",
+      "files": [
+        {
+          "path": "src/components/ui/document-viewer.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "button",
+        "icons",
+        "utils"
+      ]
+    },
+    {
+      "name": "draft-indicator",
+      "type": "registry:ui",
+      "title": "Draft Indicator",
+      "description": "Kumi Draft Indicator component, built on Base UI.",
+      "files": [
+        {
+          "path": "src/components/ui/draft-indicator.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "button",
+        "icons",
+        "spinner",
+        "utils"
+      ]
+    },
+    {
+      "name": "drawer",
+      "type": "registry:ui",
+      "title": "Drawer",
+      "description": "Kumi Drawer component, built on Base UI.",
+      "files": [
+        {
+          "path": "src/components/ui/drawer.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "utils"
+      ]
+    },
+    {
+      "name": "dropdown-menu",
+      "type": "registry:ui",
+      "title": "Dropdown Menu",
+      "description": "Kumi Dropdown Menu component, built on Base UI.",
+      "files": [
+        {
+          "path": "src/components/ui/dropdown-menu.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "icons",
+        "utils"
+      ]
+    },
+    {
+      "name": "editor-tabs",
+      "type": "registry:ui",
+      "title": "Editor Tabs",
+      "description": "Kumi Editor Tabs component, built on Base UI.",
+      "files": [
+        {
+          "path": "src/components/ui/editor-tabs.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "file-icon",
+        "icons",
+        "utils"
+      ]
+    },
+    {
+      "name": "emoji-picker",
+      "type": "registry:ui",
+      "title": "Emoji Picker",
+      "description": "Kumi Emoji Picker component, built on Base UI.",
+      "files": [
+        {
+          "path": "src/components/ui/emoji-picker.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "button",
+        "input",
+        "popover",
+        "utils"
+      ]
+    },
+    {
+      "name": "empty",
+      "type": "registry:ui",
+      "title": "Empty",
+      "description": "Kumi Empty component, built on Base UI.",
+      "files": [
+        {
+          "path": "src/components/ui/empty.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "utils"
+      ]
+    },
+    {
+      "name": "env-viewer",
+      "type": "registry:ui",
+      "title": "Env Viewer",
+      "description": "Kumi Env Viewer component, built on Base UI.",
+      "files": [
+        {
+          "path": "src/components/ui/env-viewer.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "button",
+        "search-input",
+        "table",
+        "utils"
+      ]
+    },
+    {
+      "name": "ephemeral-message",
+      "type": "registry:ui",
+      "title": "Ephemeral Message",
+      "description": "Kumi Ephemeral Message component, built on Base UI.",
+      "files": [
+        {
+          "path": "src/components/ui/ephemeral-message.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "utils"
+      ]
+    },
+    {
+      "name": "error-stack-trace",
+      "type": "registry:ui",
+      "title": "Error Stack Trace",
+      "description": "Kumi Error Stack Trace component, built on Base UI.",
+      "files": [
+        {
+          "path": "src/components/ui/error-stack-trace.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "button",
+        "icons",
+        "utils"
+      ]
+    },
+    {
+      "name": "error-state",
+      "type": "registry:ui",
+      "title": "Error State",
+      "description": "Kumi Error State component, built on Base UI.",
+      "files": [
+        {
+          "path": "src/components/ui/error-state.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "button",
+        "icons",
+        "utils"
+      ]
+    },
+    {
+      "name": "eval-dashboard",
+      "type": "registry:ui",
+      "title": "Eval Dashboard",
+      "description": "Kumi Eval Dashboard component, built on Base UI.",
+      "files": [
+        {
+          "path": "src/components/ui/eval-dashboard.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "badge",
+        "utils"
+      ]
+    },
+    {
+      "name": "event-calendar",
+      "type": "registry:ui",
+      "title": "Event Calendar",
+      "description": "Kumi Event Calendar component, built on Base UI.",
+      "files": [
+        {
+          "path": "src/components/ui/event-calendar.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "button",
+        "icons",
+        "utils"
+      ]
+    },
+    {
+      "name": "execution-controls",
+      "type": "registry:ui",
+      "title": "Execution Controls",
+      "description": "Kumi Execution Controls component, built on Base UI.",
+      "files": [
+        {
+          "path": "src/components/ui/execution-controls.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "button",
+        "icons",
+        "status-indicator",
+        "utils"
+      ]
+    },
+    {
+      "name": "execution-summary",
+      "type": "registry:ui",
+      "title": "Execution Summary",
+      "description": "Kumi Execution Summary component, built on Base UI.",
+      "files": [
+        {
+          "path": "src/components/ui/execution-summary.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "badge",
+        "utils"
+      ]
+    },
+    {
+      "name": "fallback-chain",
+      "type": "registry:ui",
+      "title": "Fallback Chain",
+      "description": "Kumi Fallback Chain component, built on Base UI.",
+      "files": [
+        {
+          "path": "src/components/ui/fallback-chain.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "utils"
+      ]
+    },
+    {
+      "name": "field",
+      "type": "registry:ui",
+      "title": "Field",
+      "description": "Kumi Field component, built on Base UI.",
+      "files": [
+        {
+          "path": "src/components/ui/field.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "label",
+        "utils"
+      ]
+    },
+    {
+      "name": "file-explorer",
+      "type": "registry:ui",
+      "title": "File Explorer",
+      "description": "Kumi File Explorer component, built on Base UI.",
+      "files": [
+        {
+          "path": "src/components/ui/file-explorer.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "file-icon",
+        "icons",
+        "utils"
+      ]
+    },
+    {
+      "name": "file-icon",
+      "type": "registry:ui",
+      "title": "File Icon",
+      "description": "Kumi File Icon component, built on Base UI.",
+      "files": [
+        {
+          "path": "src/components/ui/file-icon.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "utils"
+      ]
+    },
+    {
+      "name": "file-upload",
+      "type": "registry:ui",
+      "title": "File Upload",
+      "description": "Kumi File Upload component, built on Base UI.",
+      "files": [
+        {
+          "path": "src/components/ui/file-upload.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "icons",
+        "utils"
+      ]
+    },
+    {
+      "name": "filter-menu",
+      "type": "registry:ui",
+      "title": "Filter Menu",
+      "description": "Kumi Filter Menu component, built on Base UI.",
+      "files": [
+        {
+          "path": "src/components/ui/filter-menu.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "button",
+        "checkbox",
+        "chip",
+        "popover",
+        "utils"
+      ]
+    },
+    {
+      "name": "flip-card",
+      "type": "registry:ui",
+      "title": "Flip Card",
+      "description": "Kumi Flip Card component, built on Base UI.",
+      "files": [
+        {
+          "path": "src/components/ui/flip-card.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "utils"
+      ]
+    },
+    {
+      "name": "floating-action-button",
+      "type": "registry:ui",
+      "title": "Floating Action Button",
+      "description": "Kumi Floating Action Button component, built on Base UI.",
+      "files": [
+        {
+          "path": "src/components/ui/floating-action-button.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "utils"
+      ]
+    },
+    {
+      "name": "flow-builder",
+      "type": "registry:ui",
+      "title": "Flow Builder",
+      "description": "Kumi Flow Builder component, built on Base UI.",
+      "files": [
+        {
+          "path": "src/components/ui/flow-builder.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "@phosphor-icons/react",
+        "motion"
+      ],
+      "registryDependencies": [
+        "button",
+        "utils"
+      ]
+    },
+    {
+      "name": "form-field",
+      "type": "registry:ui",
+      "title": "Form Field",
+      "description": "Kumi Form Field component, built on Base UI.",
+      "files": [
+        {
+          "path": "src/components/ui/form-field.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "label",
+        "utils"
+      ]
+    },
+    {
+      "name": "funnel-chart",
+      "type": "registry:ui",
+      "title": "Funnel Chart",
+      "description": "Kumi Funnel Chart component, built on Base UI.",
+      "files": [
+        {
+          "path": "src/components/ui/funnel-chart.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "utils"
+      ]
+    },
+    {
+      "name": "gantt-chart",
+      "type": "registry:ui",
+      "title": "Gantt Chart",
+      "description": "Kumi Gantt Chart component, built on Base UI.",
+      "files": [
+        {
+          "path": "src/components/ui/gantt-chart.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "utils"
+      ]
+    },
+    {
+      "name": "gauge",
+      "type": "registry:ui",
+      "title": "Gauge",
+      "description": "Kumi Gauge component, built on Base UI.",
+      "files": [
+        {
+          "path": "src/components/ui/gauge.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "utils"
+      ]
+    },
+    {
+      "name": "generative-form",
+      "type": "registry:ui",
+      "title": "Generative Form",
+      "description": "Kumi Generative Form component, built on Base UI.",
+      "files": [
+        {
+          "path": "src/components/ui/generative-form.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "button",
+        "field",
+        "input",
+        "native-select",
+        "switch",
+        "textarea",
+        "utils"
+      ]
+    },
+    {
+      "name": "guardrail-funnel",
+      "type": "registry:ui",
+      "title": "Guardrail Funnel",
+      "description": "Kumi Guardrail Funnel component, built on Base UI.",
+      "files": [
+        {
+          "path": "src/components/ui/guardrail-funnel.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "utils"
+      ]
+    },
+    {
+      "name": "guardrail-status",
+      "type": "registry:ui",
+      "title": "Guardrail Status",
+      "description": "Kumi Guardrail Status component, built on Base UI.",
+      "files": [
+        {
+          "path": "src/components/ui/guardrail-status.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "badge",
+        "icons",
+        "utils"
+      ]
+    },
+    {
+      "name": "handoff-card",
+      "type": "registry:ui",
+      "title": "Handoff Card",
+      "description": "Kumi Handoff Card component, built on Base UI.",
+      "files": [
+        {
+          "path": "src/components/ui/handoff-card.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "badge",
+        "button",
+        "utils"
+      ]
+    },
+    {
+      "name": "hover-card",
+      "type": "registry:ui",
+      "title": "Hover Card",
+      "description": "Kumi Hover Card component, built on Base UI.",
+      "files": [
+        {
+          "path": "src/components/ui/hover-card.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "utils"
+      ]
+    },
+    {
+      "name": "human-input-request",
+      "type": "registry:ui",
+      "title": "Human Input Request",
+      "description": "Kumi Human Input Request component, built on Base UI.",
+      "files": [
+        {
+          "path": "src/components/ui/human-input-request.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "button",
+        "icons",
+        "input",
+        "utils"
+      ]
+    },
+    {
+      "name": "icon-button",
+      "type": "registry:ui",
+      "title": "Icon Button",
+      "description": "Kumi Icon Button component, built on Base UI.",
+      "files": [
+        {
+          "path": "src/components/ui/icon-button.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "button",
+        "tooltip"
+      ]
+    },
+    {
+      "name": "image-artifact",
+      "type": "registry:ui",
+      "title": "Image Artifact",
+      "description": "Kumi Image Artifact component, built on Base UI.",
+      "files": [
+        {
+          "path": "src/components/ui/image-artifact.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "artifact"
+      ]
+    },
+    {
+      "name": "image-viewer",
+      "type": "registry:ui",
+      "title": "Image Viewer",
+      "description": "Kumi Image Viewer component, built on Base UI.",
+      "files": [
+        {
+          "path": "src/components/ui/image-viewer.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "button",
+        "dialog"
+      ]
+    },
+    {
+      "name": "inline-diff",
+      "type": "registry:ui",
+      "title": "Inline Diff",
+      "description": "Kumi Inline Diff component, built on Base UI.",
+      "files": [
+        {
+          "path": "src/components/ui/inline-diff.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "utils"
+      ]
+    },
+    {
+      "name": "input-group",
+      "type": "registry:ui",
+      "title": "Input Group",
+      "description": "Kumi Input Group component, built on Base UI.",
+      "files": [
+        {
+          "path": "src/components/ui/input-group.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "button",
+        "input",
+        "textarea",
+        "utils"
+      ]
+    },
+    {
+      "name": "input-otp",
+      "type": "registry:ui",
+      "title": "Input Otp",
+      "description": "Kumi Input Otp component, built on Base UI.",
+      "files": [
+        {
+          "path": "src/components/ui/input-otp.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "input-otp"
+      ],
+      "registryDependencies": [
+        "icons",
+        "utils"
+      ]
+    },
+    {
+      "name": "input",
+      "type": "registry:ui",
+      "title": "Input",
+      "description": "Kumi Input component, built on Base UI.",
+      "files": [
+        {
+          "path": "src/components/ui/input.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "utils"
+      ]
+    },
+    {
+      "name": "integration-picker",
+      "type": "registry:ui",
+      "title": "Integration Picker",
+      "description": "Kumi Integration Picker component, built on Base UI.",
+      "files": [
+        {
+          "path": "src/components/ui/integration-picker.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "button",
+        "chip",
+        "search-input",
+        "separator",
+        "utils"
+      ]
+    },
+    {
+      "name": "json-viewer",
+      "type": "registry:ui",
+      "title": "Json Viewer",
+      "description": "Kumi Json Viewer component, built on Base UI.",
+      "files": [
+        {
+          "path": "src/components/ui/json-viewer.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "icons",
+        "utils"
+      ]
+    },
+    {
+      "name": "kanban-board",
+      "type": "registry:ui",
+      "title": "Kanban Board",
+      "description": "Kumi Kanban Board component, built on Base UI.",
+      "files": [
+        {
+          "path": "src/components/ui/kanban-board.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "utils"
+      ]
+    },
+    {
+      "name": "kbd",
+      "type": "registry:ui",
+      "title": "Kbd",
+      "description": "Kumi Kbd component, built on Base UI.",
+      "files": [
+        {
+          "path": "src/components/ui/kbd.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "utils"
+      ]
+    },
+    {
+      "name": "label",
+      "type": "registry:ui",
+      "title": "Label",
+      "description": "Kumi Label component, built on Base UI.",
+      "files": [
+        {
+          "path": "src/components/ui/label.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "utils"
+      ]
+    },
+    {
+      "name": "latency-indicator",
+      "type": "registry:ui",
+      "title": "Latency Indicator",
+      "description": "Kumi Latency Indicator component, built on Base UI.",
+      "files": [
+        {
+          "path": "src/components/ui/latency-indicator.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "utils"
+      ]
+    },
+    {
+      "name": "list",
+      "type": "registry:ui",
+      "title": "List",
+      "description": "Kumi List component, built on Base UI.",
+      "files": [
+        {
+          "path": "src/components/ui/list.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "utils"
+      ]
+    },
+    {
+      "name": "live-preview",
+      "type": "registry:ui",
+      "title": "Live Preview",
+      "description": "Kumi Live Preview component, built on Base UI.",
+      "files": [
+        {
+          "path": "src/components/ui/live-preview.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "button",
+        "utils"
+      ]
+    },
+    {
+      "name": "log-viewer",
+      "type": "registry:ui",
+      "title": "Log Viewer",
+      "description": "Kumi Log Viewer component, built on Base UI.",
+      "files": [
+        {
+          "path": "src/components/ui/log-viewer.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "segmented-control",
+        "utils"
+      ]
+    },
+    {
+      "name": "magnetic-button",
+      "type": "registry:ui",
+      "title": "Magnetic Button",
+      "description": "Kumi Magnetic Button component, built on Base UI.",
+      "files": [
+        {
+          "path": "src/components/ui/magnetic-button.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "button"
+      ]
+    },
+    {
+      "name": "markdown-renderer",
+      "type": "registry:ui",
+      "title": "Markdown Renderer",
+      "description": "Kumi Markdown Renderer component, built on Base UI.",
+      "files": [
+        {
+          "path": "src/components/ui/markdown-renderer.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "code-block",
+        "utils"
+      ]
+    },
+    {
+      "name": "marker",
+      "type": "registry:ui",
+      "title": "Marker",
+      "description": "Kumi Marker component, built on Base UI.",
+      "files": [
+        {
+          "path": "src/components/ui/marker.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "@base-ui/react",
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "utils"
+      ]
+    },
+    {
+      "name": "marquee",
+      "type": "registry:ui",
+      "title": "Marquee",
+      "description": "Kumi Marquee component, built on Base UI.",
+      "files": [
+        {
+          "path": "src/components/ui/marquee.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "utils"
+      ]
+    },
+    {
+      "name": "mask-input",
+      "type": "registry:ui",
+      "title": "Mask Input",
+      "description": "Kumi Mask Input component, built on Base UI.",
+      "files": [
+        {
+          "path": "src/components/ui/mask-input.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "input",
+        "utils"
+      ]
+    },
+    {
+      "name": "mega-menu",
+      "type": "registry:ui",
+      "title": "Mega Menu",
+      "description": "Kumi Mega Menu component, built on Base UI.",
+      "files": [
+        {
+          "path": "src/components/ui/mega-menu.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "button",
+        "icons",
+        "popover",
+        "utils"
+      ]
+    },
+    {
+      "name": "memory-card",
+      "type": "registry:ui",
+      "title": "Memory Card",
+      "description": "Kumi Memory Card component, built on Base UI.",
+      "files": [
+        {
+          "path": "src/components/ui/memory-card.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "badge",
+        "button",
+        "icons",
+        "utils"
+      ]
+    },
+    {
+      "name": "memory-graph",
+      "type": "registry:ui",
+      "title": "Memory Graph",
+      "description": "Kumi Memory Graph component, built on Base UI.",
+      "files": [
+        {
+          "path": "src/components/ui/memory-graph.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "utils"
+      ]
+    },
+    {
+      "name": "memory-panel",
+      "type": "registry:ui",
+      "title": "Memory Panel",
+      "description": "Kumi Memory Panel component, built on Base UI.",
+      "files": [
+        {
+          "path": "src/components/ui/memory-panel.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "button",
+        "input",
+        "switch",
+        "utils"
+      ]
+    },
+    {
+      "name": "memory-search",
+      "type": "registry:ui",
+      "title": "Memory Search",
+      "description": "Kumi Memory Search component, built on Base UI.",
+      "files": [
+        {
+          "path": "src/components/ui/memory-search.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "memory-card",
+        "search-input",
+        "utils"
+      ]
+    },
+    {
+      "name": "mention-input",
+      "type": "registry:ui",
+      "title": "Mention Input",
+      "description": "Kumi Mention Input component, built on Base UI.",
+      "files": [
+        {
+          "path": "src/components/ui/mention-input.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "input",
+        "utils"
+      ]
+    },
+    {
+      "name": "menu-bar",
+      "type": "registry:ui",
+      "title": "Menu Bar",
+      "description": "Kumi Menu Bar component, built on Base UI.",
+      "files": [
+        {
+          "path": "src/components/ui/menu-bar.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "button",
+        "dropdown-menu",
+        "utils"
+      ]
+    },
+    {
+      "name": "message-actions",
+      "type": "registry:ui",
+      "title": "Message Actions",
+      "description": "Kumi Message Actions component, built on Base UI.",
+      "files": [
+        {
+          "path": "src/components/ui/message-actions.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "button",
+        "icons",
+        "utils"
+      ]
+    },
+    {
+      "name": "message-editor",
+      "type": "registry:ui",
+      "title": "Message Editor",
+      "description": "Kumi Message Editor component, built on Base UI.",
+      "files": [
+        {
+          "path": "src/components/ui/message-editor.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "button",
+        "utils"
+      ]
+    },
+    {
+      "name": "message-scroller",
+      "type": "registry:ui",
+      "title": "Message Scroller",
+      "description": "Kumi Message Scroller component, built on Base UI.",
+      "files": [
+        {
+          "path": "src/components/ui/message-scroller.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "@shadcn/react"
+      ],
+      "registryDependencies": [
+        "button",
+        "icons",
+        "utils"
+      ]
+    },
+    {
+      "name": "message",
+      "type": "registry:ui",
+      "title": "Message",
+      "description": "Kumi Message component, built on Base UI.",
+      "files": [
+        {
+          "path": "src/components/ui/message.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "utils"
+      ]
+    },
+    {
+      "name": "metric-card",
+      "type": "registry:ui",
+      "title": "Metric Card",
+      "description": "Kumi Metric Card component, built on Base UI.",
+      "files": [
+        {
+          "path": "src/components/ui/metric-card.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "badge",
+        "icons",
+        "utils"
+      ]
+    },
+    {
+      "name": "model-benchmark-card",
+      "type": "registry:ui",
+      "title": "Model Benchmark Card",
+      "description": "Kumi Model Benchmark Card component, built on Base UI.",
+      "files": [
+        {
+          "path": "src/components/ui/model-benchmark-card.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "badge",
+        "utils"
+      ]
+    },
+    {
+      "name": "model-picker",
+      "type": "registry:ui",
+      "title": "Model Picker",
+      "description": "Kumi Model Picker component, built on Base UI.",
+      "files": [
+        {
+          "path": "src/components/ui/model-picker.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "button",
+        "icons",
+        "label",
+        "popover",
+        "separator",
+        "switch",
+        "utils"
+      ]
+    },
+    {
+      "name": "model-router",
+      "type": "registry:ui",
+      "title": "Model Router",
+      "description": "Kumi Model Router component, built on Base UI.",
+      "files": [
+        {
+          "path": "src/components/ui/model-router.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "segmented-control",
+        "utils"
+      ]
+    },
+    {
+      "name": "model-selector",
+      "type": "registry:ui",
+      "title": "Model Selector",
+      "description": "Kumi Model Selector component, built on Base UI.",
+      "files": [
+        {
+          "path": "src/components/ui/model-selector.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "select",
+        "utils"
+      ]
+    },
+    {
+      "name": "model-usage",
+      "type": "registry:ui",
+      "title": "Model Usage",
+      "description": "Kumi Model Usage component, built on Base UI.",
+      "files": [
+        {
+          "path": "src/components/ui/model-usage.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "segmented-control",
+        "utils"
+      ]
+    },
+    {
+      "name": "multi-select",
+      "type": "registry:ui",
+      "title": "Multi Select",
+      "description": "Kumi Multi Select component, built on Base UI.",
+      "files": [
+        {
+          "path": "src/components/ui/multi-select.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "button",
+        "checkbox",
+        "chip",
+        "command",
+        "icons",
+        "popover",
+        "utils"
+      ]
+    },
+    {
+      "name": "native-select",
+      "type": "registry:ui",
+      "title": "Native Select",
+      "description": "Kumi Native Select component, built on Base UI.",
+      "files": [
+        {
+          "path": "src/components/ui/native-select.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "icons",
+        "utils"
+      ]
+    },
+    {
+      "name": "navbar",
+      "type": "registry:ui",
+      "title": "Navbar",
+      "description": "Kumi Navbar component, built on Base UI.",
+      "files": [
+        {
+          "path": "src/components/ui/navbar.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "utils"
+      ]
+    },
+    {
+      "name": "navigation-menu",
+      "type": "registry:ui",
+      "title": "Navigation Menu",
+      "description": "Kumi Navigation Menu component, built on Base UI.",
+      "files": [
+        {
+          "path": "src/components/ui/navigation-menu.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "icons",
+        "utils"
+      ]
+    },
+    {
+      "name": "navigation-rail",
+      "type": "registry:ui",
+      "title": "Navigation Rail",
+      "description": "Kumi Navigation Rail component, built on Base UI.",
+      "files": [
+        {
+          "path": "src/components/ui/navigation-rail.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "utils"
+      ]
+    },
+    {
+      "name": "notification-center",
+      "type": "registry:ui",
+      "title": "Notification Center",
+      "description": "Kumi Notification Center component, built on Base UI.",
+      "files": [
+        {
+          "path": "src/components/ui/notification-center.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "button",
+        "popover",
+        "utils"
+      ]
+    },
+    {
+      "name": "notification-stack",
+      "type": "registry:ui",
+      "title": "Notification Stack",
+      "description": "Kumi Notification Stack component, built on Base UI.",
+      "files": [
+        {
+          "path": "src/components/ui/notification-stack.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "button",
+        "icons",
+        "motion",
+        "utils"
+      ]
+    },
+    {
+      "name": "number-input",
+      "type": "registry:ui",
+      "title": "Number Input",
+      "description": "Kumi Number Input component, built on Base UI.",
+      "files": [
+        {
+          "path": "src/components/ui/number-input.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "@base-ui/react",
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "icons",
+        "utils"
+      ]
+    },
+    {
+      "name": "option-selector-card",
+      "type": "registry:ui",
+      "title": "Option Selector Card",
+      "description": "Kumi Option Selector Card component, built on Base UI.",
+      "files": [
+        {
+          "path": "src/components/ui/option-selector-card.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "icons",
+        "utils"
+      ]
+    },
+    {
+      "name": "pagination",
+      "type": "registry:ui",
+      "title": "Pagination",
+      "description": "Kumi Pagination component, built on Base UI.",
+      "files": [
+        {
+          "path": "src/components/ui/pagination.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "button",
+        "icons",
+        "utils"
+      ]
+    },
+    {
+      "name": "password-input",
+      "type": "registry:ui",
+      "title": "Password Input",
+      "description": "Kumi Password Input component, built on Base UI.",
+      "files": [
+        {
+          "path": "src/components/ui/password-input.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "input-group",
+        "utils"
+      ]
+    },
+    {
+      "name": "permission-request",
+      "type": "registry:ui",
+      "title": "Permission Request",
+      "description": "Kumi Permission Request component, built on Base UI.",
+      "files": [
+        {
+          "path": "src/components/ui/permission-request.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "button",
+        "icons",
+        "utils"
+      ]
+    },
+    {
+      "name": "petri-net",
+      "type": "registry:ui",
+      "title": "Petri Net",
+      "description": "Kumi Petri Net component, built on Base UI.",
+      "files": [
+        {
+          "path": "src/components/ui/petri-net.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "@phosphor-icons/react",
+        "motion"
+      ],
+      "registryDependencies": [
+        "button",
+        "motion",
+        "utils"
+      ]
+    },
+    {
+      "name": "plan-viewer",
+      "type": "registry:ui",
+      "title": "Plan Viewer",
+      "description": "Kumi Plan Viewer component, built on Base UI.",
+      "files": [
+        {
+          "path": "src/components/ui/plan-viewer.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "button",
+        "icons",
+        "motion",
+        "task-checklist",
+        "utils"
+      ]
+    },
+    {
+      "name": "popover",
+      "type": "registry:ui",
+      "title": "Popover",
+      "description": "Kumi Popover component, built on Base UI.",
+      "files": [
+        {
+          "path": "src/components/ui/popover.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "utils"
+      ]
+    },
+    {
+      "name": "profile-menu",
+      "type": "registry:ui",
+      "title": "Profile Menu",
+      "description": "Kumi Profile Menu component, built on Base UI.",
+      "files": [
+        {
+          "path": "src/components/ui/profile-menu.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "avatar",
+        "popover",
+        "progress",
+        "separator",
+        "utils"
+      ]
+    },
+    {
+      "name": "progress",
+      "type": "registry:ui",
+      "title": "Progress",
+      "description": "Kumi Progress component, built on Base UI.",
+      "files": [
+        {
+          "path": "src/components/ui/progress.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "utils"
+      ]
+    },
+    {
+      "name": "project-card",
+      "type": "registry:ui",
+      "title": "Project Card",
+      "description": "Kumi Project Card component, built on Base UI.",
+      "files": [
+        {
+          "path": "src/components/ui/project-card.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "avatar",
+        "radial-progress",
+        "segmented-control",
+        "utils"
+      ]
+    },
+    {
+      "name": "prompt-composer",
+      "type": "registry:ui",
+      "title": "Prompt Composer",
+      "description": "Kumi Prompt Composer component, built on Base UI.",
+      "files": [
+        {
+          "path": "src/components/ui/prompt-composer.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "send-button",
+        "utils"
+      ]
+    },
+    {
+      "name": "prompt-history",
+      "type": "registry:ui",
+      "title": "Prompt History",
+      "description": "Kumi Prompt History component, built on Base UI.",
+      "files": [
+        {
+          "path": "src/components/ui/prompt-history.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "button",
+        "command",
+        "popover",
+        "utils"
+      ]
+    },
+    {
+      "name": "prompt-library",
+      "type": "registry:ui",
+      "title": "Prompt Library",
+      "description": "Kumi Prompt Library component, built on Base UI.",
+      "files": [
+        {
+          "path": "src/components/ui/prompt-library.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "button",
+        "input",
+        "label",
+        "utils"
+      ]
+    },
+    {
+      "name": "prompt-version-card",
+      "type": "registry:ui",
+      "title": "Prompt Version Card",
+      "description": "Kumi Prompt Version Card component, built on Base UI.",
+      "files": [
+        {
+          "path": "src/components/ui/prompt-version-card.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "utils"
+      ]
+    },
+    {
+      "name": "quality-gate",
+      "type": "registry:ui",
+      "title": "Quality Gate",
+      "description": "Kumi Quality Gate component, built on Base UI.",
+      "files": [
+        {
+          "path": "src/components/ui/quality-gate.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "badge",
+        "icons",
+        "utils"
+      ]
+    },
+    {
+      "name": "queued-message-bar",
+      "type": "registry:ui",
+      "title": "Queued Message Bar",
+      "description": "Kumi Queued Message Bar component, built on Base UI.",
+      "files": [
+        {
+          "path": "src/components/ui/queued-message-bar.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "button",
+        "icons",
+        "utils"
+      ]
+    },
+    {
+      "name": "quote-reply",
+      "type": "registry:ui",
+      "title": "Quote Reply",
+      "description": "Kumi Quote Reply component, built on Base UI.",
+      "files": [
+        {
+          "path": "src/components/ui/quote-reply.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "icons",
+        "utils"
+      ]
+    },
+    {
+      "name": "radial-progress",
+      "type": "registry:ui",
+      "title": "Radial Progress",
+      "description": "Kumi Radial Progress component, built on Base UI.",
+      "files": [
+        {
+          "path": "src/components/ui/radial-progress.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "utils"
+      ]
+    },
+    {
+      "name": "radio-group",
+      "type": "registry:ui",
+      "title": "Radio Group",
+      "description": "Kumi Radio Group component, built on Base UI.",
+      "files": [
+        {
+          "path": "src/components/ui/radio-group.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "utils"
+      ]
+    },
+    {
+      "name": "range-slider",
+      "type": "registry:ui",
+      "title": "Range Slider",
+      "description": "Kumi Range Slider component, built on Base UI.",
+      "files": [
+        {
+          "path": "src/components/ui/range-slider.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "slider",
+        "utils"
+      ]
+    },
+    {
+      "name": "rate-limit-planner",
+      "type": "registry:ui",
+      "title": "Rate Limit Planner",
+      "description": "Kumi Rate Limit Planner component, built on Base UI.",
+      "files": [
+        {
+          "path": "src/components/ui/rate-limit-planner.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "slider",
+        "utils"
+      ]
+    },
+    {
+      "name": "rating-input",
+      "type": "registry:ui",
+      "title": "Rating Input",
+      "description": "Kumi Rating Input component, built on Base UI.",
+      "files": [
+        {
+          "path": "src/components/ui/rating-input.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "utils"
+      ]
+    },
+    {
+      "name": "reaction-bar",
+      "type": "registry:ui",
+      "title": "Reaction Bar",
+      "description": "Kumi Reaction Bar component, built on Base UI.",
+      "files": [
+        {
+          "path": "src/components/ui/reaction-bar.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "utils"
+      ]
+    },
+    {
+      "name": "read-receipts",
+      "type": "registry:ui",
+      "title": "Read Receipts",
+      "description": "Kumi Read Receipts component, built on Base UI.",
+      "files": [
+        {
+          "path": "src/components/ui/read-receipts.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "utils"
+      ]
+    },
+    {
+      "name": "reasoning-summary",
+      "type": "registry:ui",
+      "title": "Reasoning Summary",
+      "description": "Kumi Reasoning Summary component, built on Base UI.",
+      "files": [
+        {
+          "path": "src/components/ui/reasoning-summary.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "collapsible",
+        "icons",
+        "utils"
+      ]
+    },
+    {
+      "name": "regex-tester",
+      "type": "registry:ui",
+      "title": "Regex Tester",
+      "description": "Kumi Regex Tester component, built on Base UI.",
+      "files": [
+        {
+          "path": "src/components/ui/regex-tester.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "field",
+        "input",
+        "textarea",
+        "utils"
+      ]
+    },
+    {
+      "name": "request-inspector",
+      "type": "registry:ui",
+      "title": "Request Inspector",
+      "description": "Kumi Request Inspector component, built on Base UI.",
+      "files": [
+        {
+          "path": "src/components/ui/request-inspector.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "table",
+        "tabs",
+        "utils"
+      ]
+    },
+    {
+      "name": "resizable-panels",
+      "type": "registry:ui",
+      "title": "Resizable Panels",
+      "description": "Kumi Resizable Panels component, built on Base UI.",
+      "files": [
+        {
+          "path": "src/components/ui/resizable-panels.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "utils"
+      ]
+    },
+    {
+      "name": "response-stream",
+      "type": "registry:ui",
+      "title": "Response Stream",
+      "description": "Kumi Response Stream component, built on Base UI.",
+      "files": [
+        {
+          "path": "src/components/ui/response-stream.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "button",
+        "input",
+        "streaming-text",
+        "utils"
+      ]
+    },
+    {
+      "name": "response-switcher",
+      "type": "registry:ui",
+      "title": "Response Switcher",
+      "description": "Kumi Response Switcher component, built on Base UI.",
+      "files": [
+        {
+          "path": "src/components/ui/response-switcher.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "button",
+        "icons",
+        "utils"
+      ]
+    },
+    {
+      "name": "retrieval-result",
+      "type": "registry:ui",
+      "title": "Retrieval Result",
+      "description": "Kumi Retrieval Result component, built on Base UI.",
+      "files": [
+        {
+          "path": "src/components/ui/retrieval-result.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "utils"
+      ]
+    },
+    {
+      "name": "retry-policy-card",
+      "type": "registry:ui",
+      "title": "Retry Policy Card",
+      "description": "Kumi Retry Policy Card component, built on Base UI.",
+      "files": [
+        {
+          "path": "src/components/ui/retry-policy-card.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "button",
+        "field",
+        "icons",
+        "number-input",
+        "segmented-control",
+        "slider",
+        "switch",
+        "utils"
+      ]
+    },
+    {
+      "name": "review-center",
+      "type": "registry:ui",
+      "title": "Review Center",
+      "description": "Kumi Review Center component, built on Base UI.",
+      "files": [
+        {
+          "path": "src/components/ui/review-center.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "badge",
+        "button",
+        "kbd",
+        "utils"
+      ]
+    },
+    {
+      "name": "rewind-branches",
+      "type": "registry:ui",
+      "title": "Rewind Branches",
+      "description": "Kumi Rewind Branches component, built on Base UI.",
+      "files": [
+        {
+          "path": "src/components/ui/rewind-branches.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "utils"
+      ]
+    },
+    {
+      "name": "root-cause-tree",
+      "type": "registry:ui",
+      "title": "Root Cause Tree",
+      "description": "Kumi Root Cause Tree component, built on Base UI.",
+      "files": [
+        {
+          "path": "src/components/ui/root-cause-tree.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "utils"
+      ]
+    },
+    {
+      "name": "run-history",
+      "type": "registry:ui",
+      "title": "Run History",
+      "description": "Kumi Run History component, built on Base UI.",
+      "files": [
+        {
+          "path": "src/components/ui/run-history.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "status-indicator",
+        "utils"
+      ]
+    },
+    {
+      "name": "sandbox-status",
+      "type": "registry:ui",
+      "title": "Sandbox Status",
+      "description": "Kumi Sandbox Status component, built on Base UI.",
+      "files": [
+        {
+          "path": "src/components/ui/sandbox-status.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "button",
+        "progress",
+        "status-indicator",
+        "utils"
+      ]
+    },
+    {
+      "name": "scroll-area",
+      "type": "registry:ui",
+      "title": "Scroll Area",
+      "description": "Kumi Scroll Area component, built on Base UI.",
+      "files": [
+        {
+          "path": "src/components/ui/scroll-area.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "utils"
+      ]
+    },
+    {
+      "name": "scroll-spy",
+      "type": "registry:ui",
+      "title": "Scroll Spy",
+      "description": "Kumi Scroll Spy component, built on Base UI.",
+      "files": [
+        {
+          "path": "src/components/ui/scroll-spy.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "utils"
+      ]
+    },
+    {
+      "name": "search-input",
+      "type": "registry:ui",
+      "title": "Search Input",
+      "description": "Kumi Search Input component, built on Base UI.",
+      "files": [
+        {
+          "path": "src/components/ui/search-input.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "icons",
+        "input-group",
+        "utils"
+      ]
+    },
+    {
+      "name": "segmented-control",
+      "type": "registry:ui",
+      "title": "Segmented Control",
+      "description": "Kumi Segmented Control component, built on Base UI.",
+      "files": [
+        {
+          "path": "src/components/ui/segmented-control.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "motion",
+        "utils"
+      ]
+    },
+    {
+      "name": "select",
+      "type": "registry:ui",
+      "title": "Select",
+      "description": "Kumi Select component, built on Base UI.",
+      "files": [
+        {
+          "path": "src/components/ui/select.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "icons",
+        "utils"
+      ]
+    },
+    {
+      "name": "send-button",
+      "type": "registry:ui",
+      "title": "Send Button",
+      "description": "Kumi Send Button component, built on Base UI.",
+      "files": [
+        {
+          "path": "src/components/ui/send-button.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "button",
+        "utils"
+      ]
+    },
+    {
+      "name": "separator",
+      "type": "registry:ui",
+      "title": "Separator",
+      "description": "Kumi Separator component, built on Base UI.",
+      "files": [
+        {
+          "path": "src/components/ui/separator.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "utils"
+      ]
+    },
+    {
+      "name": "setup-guide",
+      "type": "registry:ui",
+      "title": "Setup Guide",
+      "description": "Kumi Setup Guide component, built on Base UI.",
+      "files": [
+        {
+          "path": "src/components/ui/setup-guide.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "button",
+        "checkbox",
+        "collapsible",
+        "progress",
+        "utils"
+      ]
+    },
+    {
+      "name": "sheet",
+      "type": "registry:ui",
+      "title": "Sheet",
+      "description": "Kumi Sheet component, built on Base UI.",
+      "files": [
+        {
+          "path": "src/components/ui/sheet.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "button",
+        "icons",
+        "utils"
+      ]
+    },
+    {
+      "name": "sidebar",
+      "type": "registry:ui",
+      "title": "Sidebar",
+      "description": "Kumi Sidebar component, built on Base UI.",
+      "files": [
+        {
+          "path": "src/components/ui/sidebar.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "@base-ui/react",
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "button",
+        "icons",
+        "input",
+        "separator",
+        "sheet",
+        "skeleton",
+        "tooltip",
+        "use-mobile",
+        "utils"
+      ]
+    },
+    {
+      "name": "skeleton-text",
+      "type": "registry:ui",
+      "title": "Skeleton Text",
+      "description": "Kumi Skeleton Text component, built on Base UI.",
+      "files": [
+        {
+          "path": "src/components/ui/skeleton-text.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "skeleton",
+        "utils"
+      ]
+    },
+    {
+      "name": "skeleton",
+      "type": "registry:ui",
+      "title": "Skeleton",
+      "description": "Kumi Skeleton component, built on Base UI.",
+      "files": [
+        {
+          "path": "src/components/ui/skeleton.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "utils"
+      ]
+    },
+    {
+      "name": "slash-command-menu",
+      "type": "registry:ui",
+      "title": "Slash Command Menu",
+      "description": "Kumi Slash Command Menu component, built on Base UI.",
+      "files": [
+        {
+          "path": "src/components/ui/slash-command-menu.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "command",
+        "utils"
+      ]
+    },
+    {
+      "name": "slide-artifact",
+      "type": "registry:ui",
+      "title": "Slide Artifact",
+      "description": "Kumi Slide Artifact component, built on Base UI.",
+      "files": [
+        {
+          "path": "src/components/ui/slide-artifact.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "artifact",
+        "button",
+        "icons",
+        "utils"
+      ]
+    },
+    {
+      "name": "slider",
+      "type": "registry:ui",
+      "title": "Slider",
+      "description": "Kumi Slider component, built on Base UI.",
+      "files": [
+        {
+          "path": "src/components/ui/slider.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "utils"
+      ]
+    },
+    {
+      "name": "source-card",
+      "type": "registry:ui",
+      "title": "Source Card",
+      "description": "Kumi Source Card component, built on Base UI.",
+      "files": [
+        {
+          "path": "src/components/ui/source-card.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "popover",
+        "utils"
+      ]
+    },
+    {
+      "name": "sparkles",
+      "type": "registry:ui",
+      "title": "Sparkles",
+      "description": "Kumi Sparkles component, built on Base UI.",
+      "files": [
+        {
+          "path": "src/components/ui/sparkles.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "utils"
+      ]
+    },
+    {
+      "name": "sparkline",
+      "type": "registry:ui",
+      "title": "Sparkline",
+      "description": "Kumi Sparkline component, built on Base UI.",
+      "files": [
+        {
+          "path": "src/components/ui/sparkline.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "motion",
+        "utils"
+      ]
+    },
+    {
+      "name": "spinner",
+      "type": "registry:ui",
+      "title": "Spinner",
+      "description": "Kumi Spinner component, built on Base UI.",
+      "files": [
+        {
+          "path": "src/components/ui/spinner.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "icons",
+        "utils"
+      ]
+    },
+    {
+      "name": "split-button",
+      "type": "registry:ui",
+      "title": "Split Button",
+      "description": "Kumi Split Button component, built on Base UI.",
+      "files": [
+        {
+          "path": "src/components/ui/split-button.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "button",
+        "dropdown-menu",
+        "icons",
+        "utils"
+      ]
+    },
+    {
+      "name": "starter-prompt",
+      "type": "registry:ui",
+      "title": "Starter Prompt",
+      "description": "Kumi Starter Prompt component, built on Base UI.",
+      "files": [
+        {
+          "path": "src/components/ui/starter-prompt.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "utils"
+      ]
+    },
+    {
+      "name": "stat",
+      "type": "registry:ui",
+      "title": "Stat",
+      "description": "Kumi Stat component, built on Base UI.",
+      "files": [
+        {
+          "path": "src/components/ui/stat.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "icons",
+        "utils"
+      ]
+    },
+    {
+      "name": "status-indicator",
+      "type": "registry:ui",
+      "title": "Status Indicator",
+      "description": "Kumi Status Indicator component, built on Base UI.",
+      "files": [
+        {
+          "path": "src/components/ui/status-indicator.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "utils"
+      ]
+    },
+    {
+      "name": "stepper",
+      "type": "registry:ui",
+      "title": "Stepper",
+      "description": "Kumi Stepper component, built on Base UI.",
+      "files": [
+        {
+          "path": "src/components/ui/stepper.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "icons",
+        "utils"
+      ]
+    },
+    {
+      "name": "streaming-text",
+      "type": "registry:ui",
+      "title": "Streaming Text",
+      "description": "Kumi Streaming Text component, built on Base UI.",
+      "files": [
+        {
+          "path": "src/components/ui/streaming-text.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "utils"
+      ]
+    },
+    {
+      "name": "sunburst-chart",
+      "type": "registry:ui",
+      "title": "Sunburst Chart",
+      "description": "Kumi Sunburst Chart component, built on Base UI.",
+      "files": [
+        {
+          "path": "src/components/ui/sunburst-chart.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "utils"
+      ]
+    },
+    {
+      "name": "switch",
+      "type": "registry:ui",
+      "title": "Switch",
+      "description": "Kumi Switch component, built on Base UI.",
+      "files": [
+        {
+          "path": "src/components/ui/switch.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "utils"
+      ]
+    },
+    {
+      "name": "system-notice",
+      "type": "registry:ui",
+      "title": "System Notice",
+      "description": "Kumi System Notice component, built on Base UI.",
+      "files": [
+        {
+          "path": "src/components/ui/system-notice.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "utils"
+      ]
+    },
+    {
+      "name": "table-artifact",
+      "type": "registry:ui",
+      "title": "Table Artifact",
+      "description": "Kumi Table Artifact component, built on Base UI.",
+      "files": [
+        {
+          "path": "src/components/ui/table-artifact.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "artifact",
+        "table"
+      ]
+    },
+    {
+      "name": "table",
+      "type": "registry:ui",
+      "title": "Table",
+      "description": "Kumi Table component, built on Base UI.",
+      "files": [
+        {
+          "path": "src/components/ui/table.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "utils"
+      ]
+    },
+    {
+      "name": "tabs",
+      "type": "registry:ui",
+      "title": "Tabs",
+      "description": "Kumi Tabs component, built on Base UI.",
+      "files": [
+        {
+          "path": "src/components/ui/tabs.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "@base-ui/react",
+        "class-variance-authority",
+        "motion"
+      ],
+      "registryDependencies": [
+        "motion",
+        "utils"
+      ]
+    },
+    {
+      "name": "tag-input",
+      "type": "registry:ui",
+      "title": "Tag Input",
+      "description": "Kumi Tag Input component, built on Base UI.",
+      "files": [
+        {
+          "path": "src/components/ui/tag-input.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "chip",
+        "utils"
+      ]
+    },
+    {
+      "name": "task-checklist",
+      "type": "registry:ui",
+      "title": "Task Checklist",
+      "description": "Kumi Task Checklist component, built on Base UI.",
+      "files": [
+        {
+          "path": "src/components/ui/task-checklist.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "icons",
+        "spinner",
+        "utils"
+      ]
+    },
+    {
+      "name": "terminal",
+      "type": "registry:ui",
+      "title": "Terminal",
+      "description": "Kumi Terminal component, built on Base UI.",
+      "files": [
+        {
+          "path": "src/components/ui/terminal.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "utils"
+      ]
+    },
+    {
+      "name": "text-scramble",
+      "type": "registry:ui",
+      "title": "Text Scramble",
+      "description": "Kumi Text Scramble component, built on Base UI.",
+      "files": [
+        {
+          "path": "src/components/ui/text-scramble.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "utils"
+      ]
+    },
+    {
+      "name": "textarea",
+      "type": "registry:ui",
+      "title": "Textarea",
+      "description": "Kumi Textarea component, built on Base UI.",
+      "files": [
+        {
+          "path": "src/components/ui/textarea.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "utils"
+      ]
+    },
+    {
+      "name": "theme-toggle",
+      "type": "registry:ui",
+      "title": "Theme Toggle",
+      "description": "Kumi Theme Toggle component, built on Base UI.",
+      "files": [
+        {
+          "path": "src/components/ui/theme-toggle.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "@phosphor-icons/react",
+        "class-variance-authority",
+        "motion"
+      ],
+      "registryDependencies": [
+        "button",
+        "theme",
+        "tooltip"
+      ]
+    },
+    {
+      "name": "thinking-loader",
+      "type": "registry:ui",
+      "title": "Thinking Loader",
+      "description": "Kumi Thinking Loader component, built on Base UI.",
+      "files": [
+        {
+          "path": "src/components/ui/thinking-loader.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "spinner",
+        "utils"
+      ]
+    },
+    {
+      "name": "thread-list",
+      "type": "registry:ui",
+      "title": "Thread List",
+      "description": "Kumi Thread List component, built on Base UI.",
+      "files": [
+        {
+          "path": "src/components/ui/thread-list.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "utils"
+      ]
+    },
+    {
+      "name": "threat-model",
+      "type": "registry:ui",
+      "title": "Threat Model",
+      "description": "Kumi Threat Model component, built on Base UI.",
+      "files": [
+        {
+          "path": "src/components/ui/threat-model.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "utils"
+      ]
+    },
+    {
+      "name": "tilt-card",
+      "type": "registry:ui",
+      "title": "Tilt Card",
+      "description": "Kumi Tilt Card component, built on Base UI.",
+      "files": [
+        {
+          "path": "src/components/ui/tilt-card.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "utils"
+      ]
+    },
+    {
+      "name": "time-picker",
+      "type": "registry:ui",
+      "title": "Time Picker",
+      "description": "Kumi Time Picker component, built on Base UI.",
+      "files": [
+        {
+          "path": "src/components/ui/time-picker.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "button",
+        "native-select",
+        "popover",
+        "utils"
+      ]
+    },
+    {
+      "name": "timeline",
+      "type": "registry:ui",
+      "title": "Timeline",
+      "description": "Kumi Timeline component, built on Base UI.",
+      "files": [
+        {
+          "path": "src/components/ui/timeline.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "utils"
+      ]
+    },
+    {
+      "name": "toast",
+      "type": "registry:ui",
+      "title": "Toast",
+      "description": "Kumi Toast component, built on Base UI.",
+      "files": [
+        {
+          "path": "src/components/ui/toast.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "button",
+        "icons",
+        "utils"
+      ]
+    },
+    {
+      "name": "toggle-group",
+      "type": "registry:ui",
+      "title": "Toggle Group",
+      "description": "Kumi Toggle Group component, built on Base UI.",
+      "files": [
+        {
+          "path": "src/components/ui/toggle-group.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "@base-ui/react",
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "toggle",
+        "utils"
+      ]
+    },
+    {
+      "name": "toggle",
+      "type": "registry:ui",
+      "title": "Toggle",
+      "description": "Kumi Toggle component, built on Base UI.",
+      "files": [
+        {
+          "path": "src/components/ui/toggle.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "@base-ui/react",
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "utils"
+      ]
+    },
+    {
+      "name": "token-budget",
+      "type": "registry:ui",
+      "title": "Token Budget",
+      "description": "Kumi Token Budget component, built on Base UI.",
+      "files": [
+        {
+          "path": "src/components/ui/token-budget.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "utils"
+      ]
+    },
+    {
+      "name": "token-counter",
+      "type": "registry:ui",
+      "title": "Token Counter",
+      "description": "Kumi Token Counter component, built on Base UI.",
+      "files": [
+        {
+          "path": "src/components/ui/token-counter.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "utils"
+      ]
+    },
+    {
+      "name": "token-flow",
+      "type": "registry:ui",
+      "title": "Token Flow",
+      "description": "Kumi Token Flow component, built on Base UI.",
+      "files": [
+        {
+          "path": "src/components/ui/token-flow.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "utils"
+      ]
+    },
+    {
+      "name": "token-forecast",
+      "type": "registry:ui",
+      "title": "Token Forecast",
+      "description": "Kumi Token Forecast component, built on Base UI.",
+      "files": [
+        {
+          "path": "src/components/ui/token-forecast.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "recharts"
+      ],
+      "registryDependencies": [
+        "chart",
+        "utils"
+      ]
+    },
+    {
+      "name": "token-usage-chart",
+      "type": "registry:ui",
+      "title": "Token Usage Chart",
+      "description": "Kumi Token Usage Chart component, built on Base UI.",
+      "files": [
+        {
+          "path": "src/components/ui/token-usage-chart.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "recharts"
+      ],
+      "registryDependencies": [
+        "chart",
+        "utils"
+      ]
+    },
+    {
+      "name": "tool-call",
+      "type": "registry:ui",
+      "title": "Tool Call",
+      "description": "Kumi Tool Call component, built on Base UI.",
+      "files": [
+        {
+          "path": "src/components/ui/tool-call.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "collapsible",
+        "icons",
+        "spinner",
+        "utils"
+      ]
+    },
+    {
+      "name": "tool-result-card",
+      "type": "registry:ui",
+      "title": "Tool Result Card",
+      "description": "Kumi Tool Result Card component, built on Base UI.",
+      "files": [
+        {
+          "path": "src/components/ui/tool-result-card.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "badge",
+        "button",
+        "icons",
+        "utils"
+      ]
+    },
+    {
+      "name": "toolbar",
+      "type": "registry:ui",
+      "title": "Toolbar",
+      "description": "Kumi Toolbar component, built on Base UI.",
+      "files": [
+        {
+          "path": "src/components/ui/toolbar.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "separator",
+        "utils"
+      ]
+    },
+    {
+      "name": "tooltip",
+      "type": "registry:ui",
+      "title": "Tooltip",
+      "description": "Kumi Tooltip component, built on Base UI.",
+      "files": [
+        {
+          "path": "src/components/ui/tooltip.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "utils"
+      ]
+    },
+    {
+      "name": "trace-waterfall",
+      "type": "registry:ui",
+      "title": "Trace Waterfall",
+      "description": "Kumi Trace Waterfall component, built on Base UI.",
+      "files": [
+        {
+          "path": "src/components/ui/trace-waterfall.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "utils"
+      ]
+    },
+    {
+      "name": "tree-view",
+      "type": "registry:ui",
+      "title": "Tree View",
+      "description": "Kumi Tree View component, built on Base UI.",
+      "files": [
+        {
+          "path": "src/components/ui/tree-view.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "file-icon",
+        "icons",
+        "utils"
+      ]
+    },
+    {
+      "name": "treemap",
+      "type": "registry:ui",
+      "title": "Treemap",
+      "description": "Kumi Treemap component, built on Base UI.",
+      "files": [
+        {
+          "path": "src/components/ui/treemap.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "utils"
+      ]
+    },
+    {
+      "name": "trend-chart",
+      "type": "registry:ui",
+      "title": "Trend Chart",
+      "description": "Kumi Trend Chart component, built on Base UI.",
+      "files": [
+        {
+          "path": "src/components/ui/trend-chart.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "recharts"
+      ],
+      "registryDependencies": [
+        "chart",
+        "utils"
+      ]
+    },
+    {
+      "name": "typing-indicator",
+      "type": "registry:ui",
+      "title": "Typing Indicator",
+      "description": "Kumi Typing Indicator component, built on Base UI.",
+      "files": [
+        {
+          "path": "src/components/ui/typing-indicator.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "utils"
+      ]
+    },
+    {
+      "name": "ui-block-renderer",
+      "type": "registry:ui",
+      "title": "Ui Block Renderer",
+      "description": "Kumi Ui Block Renderer component, built on Base UI.",
+      "files": [
+        {
+          "path": "src/components/ui/ui-block-renderer.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "button",
+        "utils"
+      ]
+    },
+    {
+      "name": "usage-meter",
+      "type": "registry:ui",
+      "title": "Usage Meter",
+      "description": "Kumi Usage Meter component, built on Base UI.",
+      "files": [
+        {
+          "path": "src/components/ui/usage-meter.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "sparkline",
+        "utils"
+      ]
+    },
+    {
+      "name": "user-feedback-card",
+      "type": "registry:ui",
+      "title": "User Feedback Card",
+      "description": "Kumi User Feedback Card component, built on Base UI.",
+      "files": [
+        {
+          "path": "src/components/ui/user-feedback-card.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "button",
+        "icons",
+        "motion",
+        "rating-input",
+        "textarea",
+        "utils"
+      ]
+    },
+    {
+      "name": "voice-input",
+      "type": "registry:ui",
+      "title": "Voice Input",
+      "description": "Kumi Voice Input component, built on Base UI.",
+      "files": [
+        {
+          "path": "src/components/ui/voice-input.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "audio-waveform",
+        "button",
+        "icon-button",
+        "utils"
+      ]
+    },
+    {
+      "name": "webhook-log",
+      "type": "registry:ui",
+      "title": "Webhook Log",
+      "description": "Kumi Webhook Log component, built on Base UI.",
+      "files": [
+        {
+          "path": "src/components/ui/webhook-log.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "button",
+        "segmented-control",
+        "spinner",
+        "utils"
+      ]
+    },
+    {
+      "name": "widget-card",
+      "type": "registry:ui",
+      "title": "Widget Card",
+      "description": "Kumi Widget Card component, built on Base UI.",
+      "files": [
+        {
+          "path": "src/components/ui/widget-card.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "utils"
+      ]
+    },
+    {
+      "name": "wizard",
+      "type": "registry:ui",
+      "title": "Wizard",
+      "description": "Kumi Wizard component, built on Base UI.",
+      "files": [
+        {
+          "path": "src/components/ui/wizard.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "button",
+        "icons",
+        "utils"
+      ]
+    }
+  ]
+}

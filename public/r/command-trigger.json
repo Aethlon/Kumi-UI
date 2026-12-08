@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "command-trigger",
+  "title": "Command Trigger",
+  "description": "Kumi Command Trigger component, built on Base UI.",
+  "registryDependencies": [
+    "command",
+    "icons",
+    "kbd",
+    "utils"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/command-trigger.tsx",
+      "content": "import * as React from \"react\"\n\nimport { CommandDialog } from \"@/components/ui/command\"\nimport { Kbd } from \"@/components/ui/kbd\"\nimport { SearchIcon } from \"@/lib/icons\"\nimport { cn } from \"@/lib/utils\"\n\n/*\n * CommandTrigger — a search-field-looking button that opens a\n * CommandDialog. Uncontrolled by default: it owns its open state\n * and listens for ⌘K / Ctrl+K (listener removed on unmount).\n * Pass open + onOpenChange to control it externally instead.\n */\nfunction CommandTrigger({\n  placeholder = \"Search…\",\n  children,\n  className,\n  open: openProp,\n  onOpenChange,\n}: {\n  placeholder?: string\n  children: React.ReactNode\n  className?: string\n  open?: boolean\n  onOpenChange?: (open: boolean) => void\n}) {\n  const [internalOpen, setInternalOpen] = React.useState(false)\n  const controlled = openProp !== undefined\n  const open = controlled ? openProp : internalOpen\n\n  const setOpen = React.useCallback(\n    (next: boolean | ((prev: boolean) => boolean)) => {\n      const value = typeof next === \"function\" ? next(open) : next\n      if (!controlled) setInternalOpen(value)\n      onOpenChange?.(value)\n    },\n    [controlled, onOpenChange, open],\n  )\n\n  React.useEffect(() => {\n    if (controlled) return\n    function onKeyDown(event: KeyboardEvent) {\n      if (\n        (event.metaKey || event.ctrlKey) &&\n        event.key.toLowerCase() === \"k\"\n      ) {\n        event.preventDefault()\n        setInternalOpen((prev) => !prev)\n      }\n    }\n    document.addEventListener(\"keydown\", onKeyDown)\n    return () => document.removeEventListener(\"keydown\", onKeyDown)\n  }, [controlled])\n\n  const isMac =\n    typeof navigator !== \"undefined\" &&\n    /Mac|iPhone|iPad|iPod/.test(navigator.platform)\n\n  return (\n    <>\n      <button\n        type=\"button\"\n        data-slot=\"command-trigger\"\n        aria-haspopup=\"dialog\"\n        aria-expanded={open}\n        aria-label=\"Open command palette\"\n        onClick={() => setOpen(true)}\n        className={cn(\n          \"flex h-9 w-full items-center gap-2 rounded-lg bg-muted px-2.5 text-sm font-normal text-muted-foreground shadow-[var(--shadow-surface)] transition-colors duration-200 ease-[var(--ease-snappy)] outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50\",\n          className,\n        )}\n      >\n        <SearchIcon className=\"size-4 shrink-0\" aria-hidden />\n        <span className=\"min-w-0 flex-1 truncate text-left\">{placeholder}</span>\n        <Kbd aria-hidden>{isMac ? \"⌘K\" : \"Ctrl K\"}</Kbd>\n      </button>\n      <CommandDialog open={open} onOpenChange={setOpen}>\n        {children}\n      </CommandDialog>\n    </>\n  )\n}\n\nexport { CommandTrigger }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

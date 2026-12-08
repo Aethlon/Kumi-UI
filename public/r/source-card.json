@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "source-card",
+  "title": "Source Card",
+  "description": "Kumi Source Card component, built on Base UI.",
+  "registryDependencies": [
+    "popover",
+    "utils"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/source-card.tsx",
+      "content": "import {\n  Popover,\n  PopoverContent,\n  PopoverDescription,\n  PopoverHeader,\n  PopoverTitle,\n  PopoverTrigger,\n} from \"@/components/ui/popover\"\nimport { cn } from \"@/lib/utils\"\n\nfunction hostLabel(url: string) {\n  try {\n    return new URL(url).hostname.replace(/^www\\./, \"\")\n  } catch {\n    return url\n  }\n}\n\nfunction SourceMark({ url }: { url: string }) {\n  const letter = hostLabel(url).charAt(0).toUpperCase() || \"•\"\n  return (\n    <span\n      aria-hidden\n      className=\"flex size-8 shrink-0 items-center justify-center rounded-lg bg-muted font-dotmatrix text-xs text-foreground\"\n    >\n      {letter}\n    </span>\n  )\n}\n\nfunction SourceCard({\n  title,\n  url,\n  snippet,\n  className,\n}: {\n  title: string\n  url: string\n  snippet?: string\n  className?: string\n}) {\n  return (\n    <a\n      href={url}\n      target=\"_blank\"\n      rel=\"noreferrer\"\n      data-slot=\"source-card\"\n      className={cn(\n        \"flex w-full max-w-sm items-start gap-3 rounded-xl bg-muted/40 p-3 outline-none transition-colors duration-200 ease-[var(--ease-snappy)] hover:bg-muted/70 focus-visible:ring-3 focus-visible:ring-ring/50\",\n        className,\n      )}\n    >\n      <SourceMark url={url} />\n      <span className=\"min-w-0\">\n        <span className=\"block truncate text-sm font-normal text-foreground\">\n          {title}\n        </span>\n        <span className=\"block truncate font-dotmatrix text-[0.65rem] text-muted-foreground\">\n          {hostLabel(url)}\n        </span>\n        {snippet ? (\n          <span className=\"mt-1 line-clamp-2 block text-xs font-normal text-muted-foreground\">\n            {snippet}\n          </span>\n        ) : null}\n      </span>\n    </a>\n  )\n}\n\nfunction InlineCitation({\n  index,\n  title,\n  url,\n  snippet,\n}: {\n  index: number\n  title: string\n  url: string\n  snippet?: string\n}) {\n  return (\n    <Popover>\n      <PopoverTrigger\n        render={\n          <button\n            type=\"button\"\n            data-slot=\"inline-citation\"\n            aria-label={`Source ${index}: ${title}`}\n            className=\"mx-0.5 inline-flex translate-y-[-1px] items-center rounded-md bg-brand/10 px-1.5 py-0.5 align-baseline font-dotmatrix text-[0.65rem] text-brand outline-none transition-colors duration-200 ease-[var(--ease-snappy)] hover:bg-brand/20 focus-visible:ring-2 focus-visible:ring-ring/60\"\n          />\n        }\n      >\n        {index}\n      </PopoverTrigger>\n      <PopoverContent className=\"w-72\">\n        <PopoverHeader>\n          <PopoverTitle>{title}</PopoverTitle>\n          <PopoverDescription>{hostLabel(url)}</PopoverDescription>\n        </PopoverHeader>\n        {snippet ? (\n          <p className=\"text-sm font-normal text-muted-foreground\">{snippet}</p>\n        ) : null}\n        <a\n          href={url}\n          target=\"_blank\"\n          rel=\"noreferrer\"\n          className=\"font-dotmatrix text-xs text-brand underline-offset-4 hover:underline\"\n        >\n          OPEN SOURCE\n        </a>\n      </PopoverContent>\n    </Popover>\n  )\n}\n\nexport { SourceCard, InlineCitation }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

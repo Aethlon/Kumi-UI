@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "motion",
+  "title": "Motion",
+  "description": "Eased tween presets for motion/react. No springs.",
+  "dependencies": [
+    "motion"
+  ],
+  "files": [
+    {
+      "path": "src/lib/motion.ts",
+      "content": "import type { Transition, Variants } from \"motion/react\"\n\n/* Kumi motion — mirrored from src/styles/system02.css (§3); keep in sync.\n   easeSpring is an overshoot curve on a tween, not spring physics. */\n\nexport const easeSnappy: Transition = {\n  type: \"tween\",\n  ease: [0.25, 1, 0.5, 1],\n  duration: 0.25,\n}\n\nexport const easeSmooth: Transition = {\n  type: \"tween\",\n  ease: [0.22, 1, 0.36, 1],\n  duration: 0.55,\n}\n\nexport const easeExit: Transition = {\n  type: \"tween\",\n  ease: [0.55, 0, 1, 0.45],\n  duration: 0.32,\n}\n\nexport const easeSpring: Transition = {\n  type: \"tween\",\n  ease: [0.34, 1.4, 0.64, 1],\n  duration: 0.45,\n}\n\nexport const staggerContainer: Variants = {\n  hidden: { opacity: 0 },\n  visible: { opacity: 1, transition: { staggerChildren: 0.07 } },\n}\n\nexport const fadeUp: Variants = {\n  hidden: { opacity: 0, y: 10 },\n  visible: { opacity: 1, y: 0, transition: easeSmooth },\n}\n\nexport const fadeIn: Variants = {\n  hidden: { opacity: 0 },\n  visible: { opacity: 1, transition: easeSmooth },\n}\n\nexport const scaleIn: Variants = {\n  hidden: { opacity: 0, scale: 0.97 },\n  visible: { opacity: 1, scale: 1, transition: easeSpring },\n}\n",
+      "type": "registry:lib"
+    }
+  ],
+  "type": "registry:lib"
+}

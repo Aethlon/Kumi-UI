@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "field",
+  "title": "Field",
+  "description": "Kumi Field component, built on Base UI.",
+  "registryDependencies": [
+    "label",
+    "utils"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/field.tsx",
+      "content": "import * as React from \"react\"\n\nimport { Label } from \"@/components/ui/label\"\nimport { cn } from \"@/lib/utils\"\n\nfunction Field({\n  className,\n  label,\n  htmlFor,\n  hint,\n  error,\n  required = false,\n  optional = false,\n  children,\n}: {\n  className?: string\n  label?: string\n  htmlFor?: string\n  hint?: string\n  error?: string\n  required?: boolean\n  optional?: boolean\n  children: React.ReactNode\n}) {\n  const generatedId = React.useId()\n  const inputId = htmlFor ?? generatedId\n  const hintId = `${inputId}-hint`\n  const errorId = `${inputId}-error`\n\n  return (\n    <div data-slot=\"field\" className={cn(\"grid gap-2\", className)}>\n      {label ? (\n        <div className=\"flex items-baseline gap-2\">\n          <Label htmlFor={inputId}>{label}</Label>\n          {required ? (\n            <span aria-hidden className=\"text-sm text-rx-rose\">*</span>\n          ) : null}\n          {optional ? (\n            <span className=\"text-xs font-normal text-muted-foreground\">Optional</span>\n          ) : null}\n        </div>\n      ) : null}\n      {React.Children.map(children, (child) => {\n        if (!React.isValidElement(child)) return child\n        const props = child.props as Record<string, unknown>\n        return React.cloneElement(child as React.ReactElement<Record<string, unknown>>, {\n          id: props.id ?? inputId,\n          \"aria-describedby\": error ? errorId : hint ? hintId : props[\"aria-describedby\"],\n          \"aria-invalid\": error ? true : props[\"aria-invalid\"],\n        } as Record<string, unknown>)\n      })}\n      {error ? (\n        <p id={errorId} role=\"alert\" className=\"text-sm font-normal text-destructive\">\n          {error}\n        </p>\n      ) : hint ? (\n        <p id={hintId} className=\"text-xs font-normal text-muted-foreground\">\n          {hint}\n        </p>\n      ) : null}\n    </div>\n  )\n}\n\nexport { Field }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

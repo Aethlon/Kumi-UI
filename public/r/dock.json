@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "dock",
+  "title": "Dock",
+  "description": "Kumi Dock component, built on Base UI.",
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/dock.tsx",
+      "content": "import * as React from \"react\"\n\nimport { cn } from \"@/lib/utils\"\n\ninterface DockItem {\n  id: string\n  label: string\n  icon: React.ReactNode\n}\n\nfunction Dock({\n  items,\n  onSelect,\n  className,\n}: {\n  items: DockItem[]\n  onSelect?: (id: string) => void\n  className?: string\n}) {\n  const [hovered, setHovered] = React.useState<number | null>(null)\n\n  function scaleFor(index: number) {\n    if (hovered === null) return 1\n    const distance = Math.abs(index - hovered)\n    if (distance === 0) return 1.35\n    if (distance === 1) return 1.15\n    return 1\n  }\n\n  return (\n    <div\n      data-slot=\"dock\"\n      role=\"toolbar\"\n      aria-label=\"Dock\"\n      onMouseLeave={() => setHovered(null)}\n      className={cn(\n        \"flex w-fit items-end gap-2 rounded-2xl bg-card px-3 py-2.5 shadow-[var(--shadow-card)]\",\n        className,\n      )}\n    >\n      {items.map((item, index) => (\n        <span key={item.id} className=\"group/dock-item relative flex\">\n          <button\n            type=\"button\"\n            aria-label={item.label}\n            onMouseEnter={() => setHovered(index)}\n            onFocus={() => setHovered(index)}\n            onClick={() => onSelect?.(item.id)}\n            className=\"flex size-11 items-center justify-center rounded-xl bg-muted text-foreground outline-none transition-transform duration-300 ease-[var(--ease-spring)] hover:bg-accent focus-visible:ring-3 focus-visible:ring-ring/50 [&_svg]:size-5\"\n            style={{ transform: `scale(${scaleFor(index)})` }}\n          >\n            {item.icon}\n          </button>\n          <span\n            aria-hidden\n            className=\"pointer-events-none absolute bottom-full left-1/2 z-10 mb-2 -translate-x-1/2\"\n          >\n            <span className=\"block font-dotmatrix text-xs whitespace-nowrap text-primary-foreground bg-primary rounded-md px-2 py-1 shadow-[var(--shadow-surface)] opacity-0 transition-opacity duration-[var(--duration-micro)] ease-[var(--ease-snappy)] group-hover/dock-item:opacity-100 group-hover/dock-item:s02-pop-in group-focus-within/dock-item:opacity-100 group-focus-within/dock-item:s02-pop-in\">\n              {item.label}\n            </span>\n          </span>\n        </span>\n      ))}\n    </div>\n  )\n}\n\nexport { Dock }\nexport type { DockItem }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

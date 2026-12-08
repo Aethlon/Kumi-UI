@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "stepper",
+  "title": "Stepper",
+  "description": "Kumi Stepper component, built on Base UI.",
+  "registryDependencies": [
+    "icons",
+    "utils"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/stepper.tsx",
+      "content": "import { CheckIcon } from \"@/lib/icons\"\nimport { cn } from \"@/lib/utils\"\n\n/* Stepper — active/done at full foreground, upcoming muted; hairline rail only. */\n\ninterface StepperProps {\n  steps: string[]\n  current: number\n  className?: string\n}\n\nfunction Stepper({ steps, current, className }: StepperProps) {\n  return (\n    <ol className={cn(\"flex flex-col gap-4\", className)}>\n      {steps.map((step, index) => {\n        const done = index < current\n        const active = index === current\n        return (\n          <li key={step} className=\"flex gap-3\">\n            <div className=\"flex flex-col items-center\">\n              <span\n                className={cn(\n                  \"relative flex size-6 items-center justify-center rounded-full font-dotmatrix text-xs\",\n                  done && \"bg-muted text-muted-foreground\",\n                  active && \"bg-muted text-foreground\",\n                  !done && !active && \"text-muted-foreground/50\",\n                )}\n              >\n                {active ? (\n                  <span\n                    aria-hidden\n                    className=\"absolute inset-0 rounded-full bg-brand/10 s02-breathe\"\n                  />\n                ) : null}\n                {done ? (\n                  <CheckIcon className=\"relative size-3 s02-check-pop\" />\n                ) : (\n                  <span className=\"relative\">\n                    {String(index + 1).padStart(2, \"0\")}\n                  </span>\n                )}\n              </span>\n              {index < steps.length - 1 ? (\n                <span className=\"mt-1 w-px flex-1 bg-border/40\" />\n              ) : null}\n            </div>\n            <span\n              className={cn(\n                \"pt-1 text-sm font-normal\",\n                active\n                  ? \"text-foreground\"\n                  : done\n                    ? \"text-muted-foreground\"\n                    : \"text-muted-foreground/50\",\n              )}\n            >\n              {step}\n            </span>\n          </li>\n        )\n      })}\n    </ol>\n  )\n}\n\nexport { Stepper }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

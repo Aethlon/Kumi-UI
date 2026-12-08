@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "toolbar",
+  "title": "Toolbar",
+  "description": "Kumi Toolbar component, built on Base UI.",
+  "registryDependencies": [
+    "separator",
+    "utils"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/toolbar.tsx",
+      "content": "import * as React from \"react\"\n\nimport { Separator } from \"@/components/ui/separator\"\nimport { cn } from \"@/lib/utils\"\n\nfunction Toolbar({\n  label = \"Toolbar\",\n  className,\n  children,\n}: {\n  label?: string\n  className?: string\n  children: React.ReactNode\n}) {\n  return (\n    <div\n      role=\"toolbar\"\n      aria-label={label}\n      aria-orientation=\"horizontal\"\n      data-slot=\"toolbar\"\n      className={cn(\n        \"flex w-fit items-center gap-1 rounded-xl bg-card p-1.5 shadow-[var(--shadow-card)] transition-[transform,box-shadow] duration-[var(--duration-micro)] ease-[var(--ease-snappy)] hover:-translate-y-px hover:shadow-[var(--shadow-modal)]\",\n        className,\n      )}\n    >\n      {children}\n    </div>\n  )\n}\n\nfunction ToolbarSeparator({ className }: { className?: string }) {\n  return (\n    <Separator\n      orientation=\"vertical\"\n      data-slot=\"toolbar-separator\"\n      className={cn(\"mx-1 h-5 w-px bg-border\", className)}\n    />\n  )\n}\n\nexport { Toolbar, ToolbarSeparator }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

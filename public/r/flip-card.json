@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "flip-card",
+  "title": "Flip Card",
+  "description": "Kumi Flip Card component, built on Base UI.",
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/flip-card.tsx",
+      "content": "import * as React from \"react\"\n\nimport { cn } from \"@/lib/utils\"\n\nfunction FlipCard({\n  front,\n  back,\n  className,\n}: {\n  front: React.ReactNode\n  back: React.ReactNode\n  className?: string\n}) {\n  const [flipped, setFlipped] = React.useState(false)\n\n  return (\n    <div\n      data-slot=\"flip-card\"\n      role=\"button\"\n      tabIndex={0}\n      aria-pressed={flipped}\n      aria-label={flipped ? \"Showing back — activate to flip to front\" : \"Showing front — activate to flip to back\"}\n      onMouseEnter={() => setFlipped(true)}\n      onMouseLeave={() => setFlipped(false)}\n      onClick={() => setFlipped((value) => !value)}\n      onKeyDown={(event) => {\n        if (event.key === \"Enter\" || event.key === \" \") {\n          event.preventDefault()\n          setFlipped((value) => !value)\n        }\n      }}\n      className={cn(\n        \"relative h-56 w-full max-w-sm cursor-pointer outline-none [perspective:1200px] focus-visible:ring-3 focus-visible:ring-ring/50 rounded-2xl\",\n        className,\n      )}\n    >\n      <div\n        className=\"absolute inset-0 transition-transform duration-[var(--duration-layout)] ease-[var(--ease-smooth)] [transform-style:preserve-3d]\"\n        style={{ transform: flipped ? \"rotateY(180deg)\" : \"rotateY(0deg)\" }}\n      >\n        <div className=\"absolute inset-0 flex flex-col justify-center gap-2 rounded-2xl bg-card p-6 shadow-[var(--shadow-card)] [backface-visibility:hidden]\">\n          {front}\n        </div>\n        <div\n          className=\"absolute inset-0 flex flex-col justify-center gap-2 rounded-2xl bg-brand/10 p-6 shadow-[var(--shadow-card)] [backface-visibility:hidden]\"\n          style={{ transform: \"rotateY(180deg)\" }}\n        >\n          {back}\n        </div>\n      </div>\n    </div>\n  )\n}\n\nexport { FlipCard }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

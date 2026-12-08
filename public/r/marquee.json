@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "marquee",
+  "title": "Marquee",
+  "description": "Kumi Marquee component, built on Base UI.",
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/marquee.tsx",
+      "content": "import * as React from \"react\"\n\nimport { cn } from \"@/lib/utils\"\n\nfunction Marquee({\n  items,\n  className,\n}: {\n  items: React.ReactNode[]\n  className?: string\n}) {\n  const doubled = [...items, ...items]\n  return (\n    <div\n      data-slot=\"marquee\"\n      className={cn(\n        \"w-full overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_12%,black_88%,transparent)]\",\n        className,\n      )}\n    >\n      <div className=\"s02-marquee flex w-max items-center gap-10 pr-10\">\n        {doubled.map((item, index) => (\n          <span key={index} className=\"shrink-0\" aria-hidden={index >= items.length}>\n            {item}\n          </span>\n        ))}\n      </div>\n    </div>\n  )\n}\n\nexport { Marquee }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

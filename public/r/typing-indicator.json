@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "typing-indicator",
+  "title": "Typing Indicator",
+  "description": "Kumi Typing Indicator component, built on Base UI.",
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/typing-indicator.tsx",
+      "content": "import { cn } from \"@/lib/utils\"\n\nfunction TypingIndicator({\n  label = \"Agent is typing\",\n  className,\n}: {\n  label?: string\n  className?: string\n}) {\n  return (\n    <div\n      data-slot=\"typing-indicator\"\n      role=\"status\"\n      aria-label={label}\n      className={cn(\"inline-flex items-center gap-2.5\", className)}\n    >\n      <span className=\"inline-flex items-center gap-1\" aria-hidden>\n        {[0, 1, 2].map((index) => (\n          <span\n            key={index}\n            className=\"s02-breathe size-1.5 rounded-full bg-muted-foreground\"\n            style={{ animationDelay: `${index * 180}ms` }}\n          />\n        ))}\n      </span>\n      <span className=\"text-sm font-normal text-muted-foreground\">{label}</span>\n    </div>\n  )\n}\n\nexport { TypingIndicator }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

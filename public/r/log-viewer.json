@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "log-viewer",
+  "title": "Log Viewer",
+  "description": "Kumi Log Viewer component, built on Base UI.",
+  "registryDependencies": [
+    "segmented-control",
+    "utils"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/log-viewer.tsx",
+      "content": "import * as React from \"react\"\n\nimport { SegmentedControl } from \"@/components/ui/segmented-control\"\nimport { cn } from \"@/lib/utils\"\n\ntype LogLevel = \"info\" | \"warn\" | \"error\" | \"debug\"\n\ninterface LogLine {\n  time: string\n  level: LogLevel\n  text: string\n}\n\nconst LEVEL_STYLES: Record<LogLevel, string> = {\n  info: \"text-muted-foreground\",\n  warn: \"text-rx-amber\",\n  error: \"text-rx-rose\",\n  debug: \"text-muted-foreground/60\",\n}\n\nconst LEVEL_DOT: Record<LogLevel, string> = {\n  info: \"bg-muted-foreground/50\",\n  warn: \"bg-rx-amber\",\n  error: \"bg-rx-rose\",\n  debug: \"bg-muted-foreground/30\",\n}\n\nfunction LogViewer({\n  lines,\n  title = \"Logs\",\n  className,\n}: {\n  lines: LogLine[]\n  title?: string\n  className?: string\n}) {\n  const [filter, setFilter] = React.useState<string>(\"all\")\n  const visible = lines.filter((line) => filter === \"all\" || line.level === filter)\n\n  return (\n    <div\n      data-slot=\"log-viewer\"\n      className={cn(\"flex w-full max-w-xl flex-col gap-3 rounded-2xl bg-card p-4 shadow-[var(--shadow-card)]\", className)}\n    >\n      <div className=\"flex flex-wrap items-center gap-3\">\n        <p className=\"text-sm font-normal text-foreground\">{title}</p>\n        <SegmentedControl\n          size=\"sm\"\n          value={filter}\n          onValueChange={setFilter}\n          options={[\n            { value: \"all\", label: \"All\" },\n            { value: \"info\", label: \"Info\" },\n            { value: \"warn\", label: \"Warn\" },\n            { value: \"error\", label: \"Error\" },\n          ]}\n        />\n        <span className=\"ml-auto font-dotmatrix text-xs text-muted-foreground\">\n          {visible.length} LINES\n        </span>\n      </div>\n      <div className=\"max-h-56 overflow-y-auto font-dotmatrix text-xs leading-relaxed\">\n        {visible.map((line, index) => (\n          <div key={index} className=\"flex items-baseline gap-3 py-0.5\">\n            <span className=\"shrink-0 text-muted-foreground/70\">{line.time}</span>\n            <span className={cn(\"inline-flex w-16 shrink-0 items-center gap-1.5 uppercase\", LEVEL_STYLES[line.level])}>\n              <span aria-hidden className={cn(\"size-1.5 rounded-full\", LEVEL_DOT[line.level])} />\n              {line.level}\n            </span>\n            <span className=\"min-w-0 flex-1 truncate text-foreground/90\">{line.text}</span>\n          </div>\n        ))}\n        {visible.length === 0 ? (\n          <p className=\"py-4 text-center text-muted-foreground\">No log lines at this level.</p>\n        ) : null}\n      </div>\n    </div>\n  )\n}\n\nexport { LogViewer }\nexport type { LogLine, LogLevel }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

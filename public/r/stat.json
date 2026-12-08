@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "stat",
+  "title": "Stat",
+  "description": "Kumi Stat component, built on Base UI.",
+  "registryDependencies": [
+    "icons",
+    "utils"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/stat.tsx",
+      "content": "import type { ReactNode } from \"react\"\n\nimport { ChevronDownIcon, ChevronUpIcon } from \"@/lib/icons\"\nimport { cn } from \"@/lib/utils\"\n\n/* Stat — live flag adds a brand pulse; trend stays monochrome (never red/green). */\n\ninterface StatProps {\n  label: string\n  value: ReactNode\n  delta?: string\n  trend?: \"up\" | \"down\" | \"flat\"\n  live?: boolean\n}\n\nfunction Stat({\n  label,\n  value,\n  delta,\n  trend = \"flat\",\n  live = false,\n}: StatProps) {\n  return (\n    <div className=\"transition-transform duration-200 ease-[var(--ease-snappy)] hover:-translate-y-px\">\n      <p className=\"text-micro\">{label}</p>\n      <div className=\"mt-2 flex items-center gap-2.5\">\n        {live ? (\n          <span\n            className=\"size-1.5 shrink-0 rounded-full bg-brand s02-breathe\"\n            aria-hidden\n          />\n        ) : null}\n        <span className=\"font-dotmatrix text-2xl text-foreground\">\n          {value}\n        </span>\n        {delta ? (\n          <span\n            className={cn(\n              \"flex items-center gap-0.5 font-dotmatrix text-xs transition-colors duration-200 ease-[var(--ease-snappy)] hover:text-foreground\",\n              trend === \"up\" && \"text-foreground\",\n              trend === \"down\" && \"text-muted-foreground\",\n              trend === \"flat\" && \"text-muted-foreground\",\n            )}\n          >\n            {trend === \"up\" ? <ChevronUpIcon className=\"size-3\" /> : null}\n            {trend === \"down\" ? <ChevronDownIcon className=\"size-3\" /> : null}\n            {delta}\n          </span>\n        ) : null}\n      </div>\n    </div>\n  )\n}\n\nexport { Stat }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

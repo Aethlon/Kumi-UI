@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "token-counter",
+  "title": "Token Counter",
+  "description": "Kumi Token Counter component, built on Base UI.",
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/token-counter.tsx",
+      "content": "import { cn } from \"@/lib/utils\"\n\nfunction TokenCounter({\n  input,\n  output,\n  className,\n}: {\n  input: number\n  output: number\n  className?: string\n}) {\n  const fmt = (value: number) => value.toLocaleString(\"en-US\")\n  return (\n    <div\n      data-slot=\"token-counter\"\n      aria-label={`${fmt(input)} input tokens, ${fmt(output)} output tokens`}\n      className={cn(\"inline-flex flex-wrap items-center gap-x-4 gap-y-1 font-dotmatrix text-xs text-muted-foreground\", className)}\n    >\n      <span>\n        IN <span className=\"text-foreground\">{fmt(input)}</span>\n      </span>\n      <span>\n        OUT <span className=\"text-foreground\">{fmt(output)}</span>\n      </span>\n      <span>\n        TOTAL <span className=\"text-brand\">{fmt(input + output)}</span>\n      </span>\n    </div>\n  )\n}\n\nexport { TokenCounter }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

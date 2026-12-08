@@ -1,0 +1,14 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&display=swap");
+@import "tailwindcss";
+
+/* Deterministic library CSS: always scan the shipped sources so
+   dist/index.css contains every component utility, even when the
+   automatic content detection would miss files (gitignored, built
+   outside the repo root, etc.). Paths are relative to this file. */
+@source "./components";
+@source "./lib";
+
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@import "./styles/system02.css";
+@import "./styles/code.css";

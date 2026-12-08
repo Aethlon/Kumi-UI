@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "theme-toggle",
+  "title": "Theme Toggle",
+  "description": "Kumi Theme Toggle component, built on Base UI.",
+  "dependencies": [
+    "@phosphor-icons/react",
+    "class-variance-authority",
+    "motion"
+  ],
+  "registryDependencies": [
+    "button",
+    "theme",
+    "tooltip"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/theme-toggle.tsx",
+      "content": "import { AnimatePresence, motion } from \"motion/react\"\nimport { Moon, Sun } from \"@phosphor-icons/react\"\nimport type { VariantProps } from \"class-variance-authority\"\n\nimport { Button, buttonVariants } from \"@/components/ui/button\"\nimport {\n  Tooltip,\n  TooltipContent,\n  TooltipProvider,\n  TooltipTrigger,\n} from \"@/components/ui/tooltip\"\nimport { useTheme, type Theme } from \"@/lib/theme\"\n\nconst ORDER: Theme[] = [\"dark\", \"light\"]\n\nconst LABELS: Record<Theme, string> = {\n  dark: \"Dark\",\n  light: \"Light\",\n}\n\n/*\n * ThemeToggle — toggles dark ↔ light through the theme context.\n * Icon-only by default; variant=\"labeled\" shows the current theme\n * name next to the icon. A tooltip announces the action and the\n * current theme. Icons are Phosphor (light) — the lib icon wrappers\n * currently export no Moon/Sun equivalents.\n */\nfunction ThemeToggle({\n  variant = \"icon\",\n  buttonVariant = \"ghost\",\n  className,\n}: {\n  variant?: \"icon\" | \"labeled\"\n  buttonVariant?: VariantProps<typeof buttonVariants>[\"variant\"]\n  className?: string\n}) {\n  const { theme, setTheme } = useTheme()\n\n  function cycle() {\n    const next = ORDER[(ORDER.indexOf(theme) + 1) % ORDER.length]\n    setTheme(next)\n  }\n\n  const icon =\n    theme === \"dark\" ? (\n      <Moon size={16} weight=\"light\" />\n    ) : (\n      <Sun size={16} weight=\"light\" />\n    )\n\n  const tooltipLabel = `Toggle theme (${LABELS[theme]})`\n\n  const button = (\n    <Button\n      variant={buttonVariant}\n      size={variant === \"icon\" ? \"icon\" : \"default\"}\n      onClick={cycle}\n      aria-label={tooltipLabel}\n      data-slot=\"theme-toggle\"\n      className={className}\n    >\n      <span\n        className=\"relative inline-flex size-4 shrink-0 items-center justify-center\"\n        aria-hidden\n      >\n        <AnimatePresence mode=\"wait\" initial={false}>\n          <motion.span\n            key={theme}\n            className=\"absolute inset-0 flex items-center justify-center\"\n            initial={{ opacity: 0, scale: 0.6 }}\n            animate={{ opacity: 1, scale: 1 }}\n            exit={{ opacity: 0, scale: 0.6 }}\n            transition={{ duration: 0.15, ease: [0.25, 1, 0.5, 1] }}\n          >\n            {icon}\n          </motion.span>\n        </AnimatePresence>\n      </span>\n      {variant === \"labeled\" ? <span>{LABELS[theme]}</span> : null}\n    </Button>\n  )\n\n  return (\n    <TooltipProvider>\n      <Tooltip>\n        <TooltipTrigger render={button} />\n        <TooltipContent>{tooltipLabel}</TooltipContent>\n      </Tooltip>\n    </TooltipProvider>\n  )\n}\n\nexport { ThemeToggle }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

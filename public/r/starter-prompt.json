@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "starter-prompt",
+  "title": "Starter Prompt",
+  "description": "Kumi Starter Prompt component, built on Base UI.",
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/starter-prompt.tsx",
+      "content": "import * as React from \"react\"\n\nimport { cn } from \"@/lib/utils\"\n\nfunction StarterPrompt({\n  icon,\n  title,\n  description,\n  onClick,\n  className,\n}: {\n  icon?: React.ReactNode\n  title: string\n  description?: string\n  onClick?: () => void\n  className?: string\n}) {\n  return (\n    <button\n      type=\"button\"\n      onClick={onClick}\n      data-slot=\"starter-prompt\"\n      className={cn(\n        \"flex flex-col items-start gap-2 rounded-2xl bg-card p-4 text-left shadow-[var(--shadow-card)] outline-none transition-transform duration-200 ease-[var(--ease-snappy)] hover:scale-[1.015] focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-[0.985]\",\n        className,\n      )}\n    >\n      {icon ? (\n        <span className=\"flex size-8 items-center justify-center rounded-lg bg-muted text-foreground [&_svg]:size-4\">\n          {icon}\n        </span>\n      ) : null}\n      <span>\n        <span className=\"block text-sm font-normal text-foreground\">{title}</span>\n        {description ? (\n          <span className=\"mt-0.5 block text-xs font-normal text-muted-foreground\">\n            {description}\n          </span>\n        ) : null}\n      </span>\n    </button>\n  )\n}\n\nfunction StarterPromptGroup({\n  className,\n  children,\n}: {\n  className?: string\n  children: React.ReactNode\n}) {\n  return (\n    <div\n      data-slot=\"starter-prompt-group\"\n      className={cn(\"grid gap-3 sm:grid-cols-2\", className)}\n    >\n      {children}\n    </div>\n  )\n}\n\nexport { StarterPrompt, StarterPromptGroup }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

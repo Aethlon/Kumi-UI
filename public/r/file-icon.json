@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "file-icon",
+  "title": "File Icon",
+  "description": "Kumi File Icon component, built on Base UI.",
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/file-icon.tsx",
+      "content": "import { cn } from \"@/lib/utils\"\n\nconst EXT_STYLES: Record<string, { label: string; className: string }> = {\n  ts: { label: \"TS\", className: \"bg-rx-sky/15 text-rx-sky\" },\n  tsx: { label: \"TSX\", className: \"bg-rx-sky/15 text-rx-sky\" },\n  js: { label: \"JS\", className: \"bg-rx-amber/15 text-rx-amber\" },\n  jsx: { label: \"JSX\", className: \"bg-rx-amber/15 text-rx-amber\" },\n  py: { label: \"PY\", className: \"bg-rx-emerald/15 text-rx-emerald\" },\n  rs: { label: \"RS\", className: \"bg-rx-orange/15 text-rx-orange\" },\n  go: { label: \"GO\", className: \"bg-rx-cyan/15 text-rx-cyan\" },\n  css: { label: \"CSS\", className: \"bg-rx-violet/15 text-rx-violet\" },\n  json: { label: \"{}\", className: \"bg-muted text-muted-foreground\" },\n  md: { label: \"MD\", className: \"bg-rx-rose/15 text-rx-rose\" },\n  png: { label: \"IMG\", className: \"bg-rx-lime/15 text-rx-lime\" },\n  jpg: { label: \"IMG\", className: \"bg-rx-lime/15 text-rx-lime\" },\n  svg: { label: \"SVG\", className: \"bg-rx-teal/15 text-rx-teal\" },\n  lock: { label: \"LOCK\", className: \"bg-muted text-muted-foreground\" },\n}\n\nfunction FileIcon({\n  filename,\n  className,\n}: {\n  filename: string\n  className?: string\n}) {\n  const ext = filename.split(\".\").at(-1)?.toLowerCase() ?? \"\"\n  const style = EXT_STYLES[ext] ?? EXT_STYLES.json\n  return (\n    <span\n      data-slot=\"file-icon\"\n      aria-hidden\n      className={cn(\n        \"inline-flex h-5 min-w-7 shrink-0 items-center justify-center rounded px-1 font-dotmatrix text-[0.55rem] font-medium tracking-wide\",\n        style.className,\n        className,\n      )}\n    >\n      {style.label}\n    </span>\n  )\n}\n\nexport { FileIcon }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

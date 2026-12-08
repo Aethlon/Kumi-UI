@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "agent-mode-selector",
+  "title": "Agent Mode Selector",
+  "description": "Kumi Agent Mode Selector component, built on Base UI.",
+  "registryDependencies": [
+    "segmented-control"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/agent-mode-selector.tsx",
+      "content": "import { SegmentedControl } from \"@/components/ui/segmented-control\"\n\ntype AgentMode = \"ask\" | \"plan\" | \"edit\" | \"agent\"\n\nconst MODES: { value: AgentMode; label: string }[] = [\n  { value: \"ask\", label: \"Ask\" },\n  { value: \"plan\", label: \"Plan\" },\n  { value: \"edit\", label: \"Edit\" },\n  { value: \"agent\", label: \"Agent\" },\n]\n\nfunction AgentModeSelector({\n  value,\n  defaultValue = \"agent\",\n  onValueChange,\n  className,\n}: {\n  value?: AgentMode\n  defaultValue?: AgentMode\n  onValueChange?: (mode: AgentMode) => void\n  className?: string\n}) {\n  return (\n    <SegmentedControl\n      data-slot=\"agent-mode-selector\"\n      options={MODES}\n      value={value}\n      defaultValue={defaultValue}\n      onValueChange={(next) => onValueChange?.(next as AgentMode)}\n      className={className}\n      size=\"sm\"\n    />\n  )\n}\n\nexport { AgentModeSelector }\nexport type { AgentMode }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

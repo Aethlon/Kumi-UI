@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "date-picker",
+  "title": "Date Picker",
+  "description": "Kumi Date Picker component, built on Base UI.",
+  "dependencies": [
+    "@phosphor-icons/react"
+  ],
+  "registryDependencies": [
+    "button",
+    "calendar",
+    "popover",
+    "utils"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/date-picker.tsx",
+      "content": "import * as React from \"react\"\nimport { Calendar as CalendarIcon } from \"@phosphor-icons/react\"\n\nimport { Button } from \"@/components/ui/button\"\nimport { Calendar } from \"@/components/ui/calendar\"\nimport {\n  Popover,\n  PopoverContent,\n  PopoverTrigger,\n} from \"@/components/ui/popover\"\nimport { cn } from \"@/lib/utils\"\n\n/*\n * DatePicker — minimal single-date popover. Selecting a day (or Today)\n * commits immediately and CLOSES the popover. Controlled by `value`\n * when the prop is present (even when undefined), uncontrolled via\n * `defaultValue` otherwise. Re-clicking the selected day clears it.\n */\n\ntype DatePickerProps = {\n  value?: Date\n  defaultValue?: Date\n  onValueChange?: (date: Date | undefined) => void\n  placeholder?: string\n  className?: string\n}\n\nfunction formatDate(date: Date) {\n  return date.toLocaleDateString(\"en-GB\", {\n    weekday: \"short\",\n    day: \"2-digit\",\n    month: \"short\",\n    year: \"numeric\",\n  })\n}\n\nfunction DatePicker(props: DatePickerProps) {\n  const { placeholder = \"SELECT A DATE\", className } = props\n  const isControlled = \"value\" in props\n  const [internal, setInternal] = React.useState<Date | undefined>(\n    props.defaultValue,\n  )\n  const [open, setOpen] = React.useState(false)\n  const current = isControlled ? props.value : internal\n\n  function commit(date: Date | undefined) {\n    if (!isControlled) setInternal(date)\n    props.onValueChange?.(date)\n  }\n\n  function handleSelect(date: Date | undefined) {\n    commit(date)\n    setOpen(false)\n  }\n\n  return (\n    <Popover open={open} onOpenChange={setOpen}>\n      <PopoverTrigger\n        render={\n          <Button\n            variant=\"outline\"\n            className={cn(\"gap-2\", className)}\n            aria-label=\"Select date\"\n          />\n        }\n      >\n        <CalendarIcon size={16} weight=\"light\" />\n        <span\n          className={cn(\n            \"font-dotmatrix text-xs\",\n            current ? \"text-foreground\" : \"text-muted-foreground\",\n          )}\n        >\n          {current ? formatDate(current) : placeholder}\n        </span>\n      </PopoverTrigger>\n      <PopoverContent align=\"start\" sideOffset={8} className=\"w-auto p-0\">\n        <Calendar\n          mode=\"single\"\n          selected={current}\n          onSelect={handleSelect}\n          defaultMonth={current}\n        />\n        <div className=\"flex items-center justify-between gap-3 border-t border-border/30 px-3 py-2\">\n          <Button\n            variant=\"ghost\"\n            size=\"sm\"\n            onClick={() => handleSelect(new Date())}\n          >\n            Today\n          </Button>\n          <span className=\"font-dotmatrix text-xs text-muted-foreground\">\n            {current ? formatDate(current).toUpperCase() : \"NO DATE SELECTED\"}\n          </span>\n        </div>\n      </PopoverContent>\n    </Popover>\n  )\n}\n\nexport { DatePicker }\nexport type { DatePickerProps }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

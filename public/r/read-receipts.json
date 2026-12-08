@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "read-receipts",
+  "title": "Read Receipts",
+  "description": "Kumi Read Receipts component, built on Base UI.",
+  "dependencies": [
+    "@phosphor-icons/react"
+  ],
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/read-receipts.tsx",
+      "content": "import { Check, Checks } from \"@phosphor-icons/react\"\n\nimport { cn } from \"@/lib/utils\"\n\ntype ReadReceiptStatus = \"sent\" | \"delivered\" | \"seen\"\n\nfunction ReadReceipts({\n  status,\n  time,\n  className,\n}: {\n  status: ReadReceiptStatus\n  time?: string\n  className?: string\n}) {\n  return (\n    <span\n      data-slot=\"read-receipts\"\n      data-status={status}\n      role=\"status\"\n      aria-label={`Message ${status}`}\n      className={cn(\"inline-flex items-center gap-1.5\", className)}\n    >\n      {time ? (\n        <span className=\"font-dotmatrix text-xs text-muted-foreground tabular-nums\">\n          {time}\n        </span>\n      ) : null}\n      <span aria-hidden className=\"inline-flex shrink-0 items-center\">\n        {status === \"sent\" ? (\n          <Check size={14} weight=\"light\" className=\"text-muted-foreground\" />\n        ) : (\n          <Checks\n            size={14}\n            weight=\"light\"\n            className={\n              status === \"seen\" ? \"text-brand\" : \"text-muted-foreground\"\n            }\n          />\n        )}\n      </span>\n    </span>\n  )\n}\n\nexport { ReadReceipts }\nexport type { ReadReceiptStatus }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

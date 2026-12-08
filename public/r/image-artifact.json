@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "image-artifact",
+  "title": "Image Artifact",
+  "description": "Kumi Image Artifact component, built on Base UI.",
+  "registryDependencies": [
+    "artifact"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/image-artifact.tsx",
+      "content": "import * as React from \"react\"\n\nimport { Artifact } from \"@/components/ui/artifact\"\n\nfunction ImageArtifact({\n  title,\n  src,\n  alt,\n  caption,\n  version,\n  actions,\n  className,\n}: {\n  title: string\n  src: string\n  alt: string\n  caption?: string\n  version?: string\n  actions?: React.ReactNode\n  className?: string\n}) {\n  return (\n    <Artifact title={title} version={version} actions={actions} className={className} footer={caption}>\n      <img src={src} alt={alt} className=\"max-h-72 w-full rounded-xl object-cover\" />\n    </Artifact>\n  )\n}\n\nexport { ImageArtifact }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

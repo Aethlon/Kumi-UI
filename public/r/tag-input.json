@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "tag-input",
+  "title": "Tag Input",
+  "description": "Kumi Tag Input component, built on Base UI.",
+  "registryDependencies": [
+    "chip",
+    "utils"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/tag-input.tsx",
+      "content": "import * as React from \"react\"\n\nimport { Chip } from \"@/components/ui/chip\"\nimport { cn } from \"@/lib/utils\"\n\nfunction TagInput({\n  tags,\n  defaultTags = [],\n  onTagsChange,\n  placeholder = \"Add a tag…\",\n  className,\n}: {\n  tags?: string[]\n  defaultTags?: string[]\n  onTagsChange?: (tags: string[]) => void\n  placeholder?: string\n  className?: string\n}) {\n  const [internal, setInternal] = React.useState<string[]>(defaultTags)\n  const [draft, setDraft] = React.useState(\"\")\n  const inputRef = React.useRef<HTMLInputElement>(null)\n  const current = tags ?? internal\n\n  function commit() {\n    apply([...current, ...draft.split(\",\").map((t) => t.trim()).filter(Boolean)])\n    setDraft(\"\")\n  }\n\n  function apply(next: string[]) {\n    const deduped = Array.from(new Set(next))\n    if (tags === undefined) setInternal(deduped)\n    onTagsChange?.(deduped)\n  }\n\n  return (\n    <div\n      data-slot=\"tag-input\"\n      onClick={() => inputRef.current?.focus()}\n      className={cn(\n        \"flex min-h-9 w-full max-w-sm flex-wrap items-center gap-1.5 rounded-lg bg-muted/40 px-2 py-1.5 transition-[background-color,box-shadow] duration-200 ease-[var(--ease-snappy)] outline-none hover:bg-muted/60 focus-within:bg-muted focus-within:ring-2 focus-within:ring-ring/50\",\n        className,\n      )}\n    >\n      {current.map((tag) => (\n        <Chip\n          key={tag}\n          variant=\"secondary\"\n          onRemove={() => apply(current.filter((t) => t !== tag))}\n          removeLabel={`Remove ${tag}`}\n        >\n          {tag}\n        </Chip>\n      ))}\n      <input\n        ref={inputRef}\n        value={draft}\n        onChange={(event) => setDraft(event.target.value)}\n        onKeyDown={(event) => {\n          if (event.key === \"Enter\" || event.key === \",\") {\n            event.preventDefault()\n            commit()\n          } else if (event.key === \"Backspace\" && draft === \"\" && current.length > 0) {\n            apply(current.slice(0, -1))\n          }\n        }}\n        placeholder={current.length === 0 ? placeholder : \"\"}\n        aria-label=\"New tag\"\n        className=\"h-6 min-w-24 flex-1 bg-transparent text-sm font-normal text-foreground outline-none placeholder:text-muted-foreground/60\"\n      />\n    </div>\n  )\n}\n\nexport { TagInput }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

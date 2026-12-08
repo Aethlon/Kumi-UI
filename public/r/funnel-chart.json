@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "funnel-chart",
+  "title": "Funnel Chart",
+  "description": "Kumi Funnel Chart component, built on Base UI.",
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/funnel-chart.tsx",
+      "content": "import { cn } from \"@/lib/utils\"\n\ninterface FunnelStage {\n  label: string\n  value: number\n}\n\nfunction FunnelChart({\n  stages,\n  className,\n}: {\n  stages: FunnelStage[]\n  className?: string\n}) {\n  const max = Math.max(...stages.map((stage) => stage.value), 1)\n\n  return (\n    <div data-slot=\"funnel-chart\" className={cn(\"flex w-full max-w-md flex-col gap-1.5\", className)}>\n      {stages.map((stage, index) => {\n        const width = Math.max(12, (stage.value / max) * 100)\n        const conversion =\n          index > 0 && stages[index - 1].value > 0\n            ? Math.round((stage.value / stages[index - 1].value) * 100)\n            : null\n        return (\n          <div key={stage.label} className=\"grid gap-1\">\n            <div className=\"flex items-baseline justify-between gap-3\">\n              <span className=\"text-sm font-normal text-foreground\">{stage.label}</span>\n              <span className=\"font-dotmatrix text-xs text-muted-foreground\">\n                {stage.value.toLocaleString(\"en-US\")}\n                {conversion !== null ? <span className=\"text-brand\"> · {conversion}%</span> : null}\n              </span>\n            </div>\n            <div\n              className=\"mx-auto h-7 rounded-md transition-all duration-500 ease-[var(--ease-smooth)]\"\n              style={{\n                width: `${width}%`,\n                backgroundColor: `color-mix(in srgb, var(--brand) ${88 - index * 13}%, transparent)`,\n                transitionDelay: `${index * 60}ms`,\n              }}\n            />\n          </div>\n        )\n      })}\n    </div>\n  )\n}\n\nexport { FunnelChart }\nexport type { FunnelStage }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

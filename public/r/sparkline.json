@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "sparkline",
+  "title": "Sparkline",
+  "description": "Kumi Sparkline component, built on Base UI.",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "motion",
+    "utils"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/sparkline.tsx",
+      "content": "import { motion, useReducedMotion } from \"motion/react\"\n\nimport { easeSmooth } from \"@/lib/motion\"\nimport { cn } from \"@/lib/utils\"\n\nfunction Sparkline({\n  data,\n  label = \"Trend\",\n  className,\n}: {\n  data: number[]\n  label?: string\n  className?: string\n}) {\n  const reduceMotion = useReducedMotion()\n  if (data.length === 0) return null\n  const max = Math.max(...data, 1)\n  const min = Math.min(...data, 0)\n  const range = max - min || 1\n  const step = 100 / Math.max(1, data.length - 1)\n  const points = data.map((value, index) => {\n    const x = index * step\n    const y = 30 - ((value - min) / range) * 26\n    return `${x.toFixed(1)},${y.toFixed(1)}`\n  })\n  const area = `0,32 ${points.join(\" \")} 100,32`\n  const path = points\n    .map((point, index) => `${index === 0 ? \"M\" : \"L\"}${point.replace(\",\", \" \")}`)\n    .join(\" \")\n\n  return (\n    <svg\n      data-slot=\"sparkline\"\n      role=\"img\"\n      aria-label={label}\n      viewBox=\"0 0 100 32\"\n      preserveAspectRatio=\"none\"\n      className={cn(\"h-10 w-full\", className)}\n    >\n      {reduceMotion ? (\n        <>\n          <polygon points={area} fill=\"var(--brand)\" opacity={0.12} />\n          <path\n            d={path}\n            fill=\"none\"\n            stroke=\"var(--chart-2)\"\n            strokeWidth={1.5}\n            strokeLinejoin=\"round\"\n            strokeLinecap=\"round\"\n            vectorEffect=\"non-scaling-stroke\"\n            pathLength={1}\n            strokeDasharray={1}\n          />\n        </>\n      ) : (\n        <>\n          <motion.polygon\n            points={area}\n            fill=\"var(--brand)\"\n            initial={{ opacity: 0 }}\n            animate={{ opacity: 0.12 }}\n            transition={{ ...easeSmooth, delay: 0.35, duration: 0.4 }}\n          />\n          <motion.path\n            d={path}\n            fill=\"none\"\n            stroke=\"var(--chart-2)\"\n            strokeWidth={1.5}\n            strokeLinejoin=\"round\"\n            strokeLinecap=\"round\"\n            vectorEffect=\"non-scaling-stroke\"\n            pathLength={1}\n            strokeDasharray={1}\n            initial={{ strokeDashoffset: 1 }}\n            animate={{ strokeDashoffset: 0 }}\n            transition={{ ...easeSmooth, duration: 0.9 }}\n          />\n        </>\n      )}\n    </svg>\n  )\n}\n\nexport { Sparkline }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

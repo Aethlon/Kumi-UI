@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "draft-indicator",
+  "title": "Draft Indicator",
+  "description": "Kumi Draft Indicator component, built on Base UI.",
+  "registryDependencies": [
+    "button",
+    "icons",
+    "spinner",
+    "utils"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/draft-indicator.tsx",
+      "content": "import * as React from \"react\"\n\nimport { Button } from \"@/components/ui/button\"\nimport { Spinner } from \"@/components/ui/spinner\"\nimport { CheckIcon } from \"@/lib/icons\"\nimport { cn } from \"@/lib/utils\"\n\ntype DraftState = \"idle\" | \"saving\" | \"saved\"\n\nfunction DraftIndicator({\n  state = \"idle\",\n  savedAt,\n  onSave,\n  onRetry,\n  className,\n}: {\n  state?: DraftState\n  savedAt?: string\n  onSave?: () => void\n  onRetry?: () => void\n  className?: string\n}) {\n  return (\n    <span\n      data-slot=\"draft-indicator\"\n      role=\"status\"\n      aria-live=\"polite\"\n      aria-label={\n        state === \"saving\"\n          ? \"Saving draft\"\n          : state === \"saved\"\n            ? `Draft saved${savedAt ? ` at ${savedAt}` : \"\"}`\n            : \"Draft\"\n      }\n      className={cn(\n        \"inline-flex items-center gap-1.5 rounded-full bg-muted px-2.5 py-1 text-xs font-normal text-muted-foreground\",\n        className,\n      )}\n    >\n      {state === \"saving\" ? (\n        <>\n          <Spinner className=\"size-3.5 shrink-0\" />\n          <span>Saving…</span>\n        </>\n      ) : state === \"saved\" ? (\n        <>\n          <CheckIcon className=\"size-3.5 shrink-0 text-brand\" aria-hidden />\n          <span>Saved</span>\n          {savedAt ? (\n            <span className=\"font-dotmatrix text-[0.65rem] tabular-nums\">\n              {savedAt}\n            </span>\n          ) : null}\n        </>\n      ) : (\n        <>\n          <span\n            aria-hidden\n            className=\"size-1.5 shrink-0 rounded-full bg-muted-foreground/60\"\n          />\n          <span>Draft</span>\n        </>\n      )}\n      {state === \"idle\" && onSave ? (\n        <Button\n          variant=\"ghost\"\n          size=\"xs\"\n          aria-label=\"Save draft now\"\n          onClick={onSave}\n          className=\"h-5 px-1.5\"\n        >\n          Save now\n        </Button>\n      ) : null}\n      {state === \"saved\" && onRetry ? (\n        <Button\n          variant=\"ghost\"\n          size=\"xs\"\n          aria-label=\"Retry saving draft\"\n          onClick={onRetry}\n          className=\"h-5 px-1.5\"\n        >\n          Retry\n        </Button>\n      ) : null}\n    </span>\n  )\n}\n\nfunction useDraftIndicator(initialState: DraftState = \"idle\") {\n  const [state, setState] = React.useState<DraftState>(initialState)\n  const [savedAt, setSavedAt] = React.useState<string | undefined>(undefined)\n  const timerRef = React.useRef<ReturnType<typeof setTimeout> | null>(null)\n\n  React.useEffect(\n    () => () => {\n      if (timerRef.current) clearTimeout(timerRef.current)\n    },\n    [],\n  )\n\n  const save = React.useCallback(() => {\n    if (timerRef.current) clearTimeout(timerRef.current)\n    setState(\"saving\")\n    timerRef.current = setTimeout(() => {\n      setSavedAt(\n        new Date().toLocaleTimeString([], {\n          hour: \"2-digit\",\n          minute: \"2-digit\",\n          second: \"2-digit\",\n          hour12: false,\n        }),\n      )\n      setState(\"saved\")\n    }, 900)\n  }, [])\n\n  const reset = React.useCallback(() => {\n    if (timerRef.current) clearTimeout(timerRef.current)\n    setState(\"idle\")\n    setSavedAt(undefined)\n  }, [])\n\n  return { state, savedAt, save, reset, setState }\n}\n\nexport { DraftIndicator, useDraftIndicator }\nexport type { DraftState }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

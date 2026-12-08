@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "token-usage-chart",
+  "title": "Token Usage Chart",
+  "description": "Kumi Token Usage Chart component, built on Base UI.",
+  "dependencies": [
+    "recharts"
+  ],
+  "registryDependencies": [
+    "chart",
+    "utils"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/token-usage-chart.tsx",
+      "content": "import { Bar, BarChart, CartesianGrid, XAxis } from \"recharts\"\n\nimport type { ChartConfig } from \"@/components/ui/chart\"\nimport {\n  ChartContainer,\n  ChartTooltip,\n  ChartTooltipContent,\n} from \"@/components/ui/chart\"\nimport { cn } from \"@/lib/utils\"\n\ninterface TokenUsagePoint {\n  label: string\n  tokens: number\n}\n\nconst config = {\n  tokens: { label: \"Tokens\", color: \"var(--chart-1)\" },\n} satisfies ChartConfig\n\nfunction TokenUsageChart({\n  data,\n  title = \"Token usage\",\n  className,\n}: {\n  data: TokenUsagePoint[]\n  title?: string\n  className?: string\n}) {\n  const total = data.reduce((sum, point) => sum + point.tokens, 0)\n\n  return (\n    <div\n      data-slot=\"token-usage-chart\"\n      className={cn(\"flex w-full max-w-md flex-col gap-2 rounded-2xl bg-card p-4 shadow-[var(--shadow-card)]\", className)}\n    >\n      <div className=\"flex items-baseline justify-between gap-3\">\n        <p className=\"text-sm font-normal text-foreground\">{title}</p>\n        <p className=\"font-dotmatrix text-xs text-muted-foreground\">\n          {(total / 1000).toFixed(1)}K TOTAL\n        </p>\n      </div>\n      <ChartContainer config={config} className=\"h-44 w-full\">\n        <BarChart data={data} accessibilityLayer>\n          <CartesianGrid vertical={false} />\n          <XAxis dataKey=\"label\" tickLine={false} axisLine={false} tickMargin={8} />\n          <ChartTooltip cursor={false} content={<ChartTooltipContent />} />\n          <Bar dataKey=\"tokens\" radius={4} fill=\"var(--color-tokens)\" />\n        </BarChart>\n      </ChartContainer>\n    </div>\n  )\n}\n\nexport { TokenUsageChart }\nexport type { TokenUsagePoint }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

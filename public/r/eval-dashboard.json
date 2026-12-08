@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "eval-dashboard",
+  "title": "Eval Dashboard",
+  "description": "Kumi Eval Dashboard component, built on Base UI.",
+  "registryDependencies": [
+    "badge",
+    "utils"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/eval-dashboard.tsx",
+      "content": "import { Badge } from \"@/components/ui/badge\"\nimport { cn } from \"@/lib/utils\"\n\ninterface EvalMetric {\n  label: string\n  /** score 0..1 */\n  score: number\n}\n\nfunction EvalDashboard({\n  metrics,\n  title = \"Evaluation\",\n  className,\n}: {\n  metrics: EvalMetric[]\n  title?: string\n  className?: string\n}) {\n  const average =\n    metrics.length > 0 ? metrics.reduce((sum, m) => sum + m.score, 0) / metrics.length : 0\n\n  return (\n    <div\n      data-slot=\"eval-dashboard\"\n      className={cn(\"flex w-full max-w-md flex-col gap-3.5 rounded-2xl bg-card p-4 shadow-[var(--shadow-card)]\", className)}\n    >\n      <div className=\"flex items-center justify-between gap-3\">\n        <p className=\"text-sm font-normal text-foreground\">{title}</p>\n        <Badge className=\"bg-brand/10 font-dotmatrix text-[0.65rem] text-brand\">\n          AVG {(average * 100).toFixed(0)}%\n        </Badge>\n      </div>\n      <div className=\"grid gap-3\">\n        {metrics.map((metric) => {\n          const pct = Math.min(100, Math.max(0, metric.score * 100))\n          return (\n            <div key={metric.label} className=\"grid gap-1.5\">\n              <div className=\"flex items-baseline justify-between gap-3\">\n                <span className=\"text-sm font-normal text-foreground\">{metric.label}</span>\n                <span className=\"font-dotmatrix text-xs text-muted-foreground\">{pct.toFixed(0)}%</span>\n              </div>\n              <div\n                role=\"meter\"\n                aria-valuenow={Math.round(pct)}\n                aria-valuemin={0}\n                aria-valuemax={100}\n                aria-label={metric.label}\n                className=\"h-1.5 w-full overflow-hidden rounded-full bg-muted\"\n              >\n                <span\n                  className={cn(\n                    \"block h-full rounded-full transition-all duration-500 ease-[var(--ease-smooth)]\",\n                    pct >= 75 ? \"bg-brand\" : pct >= 50 ? \"bg-rx-amber\" : \"bg-rx-rose\",\n                  )}\n                  style={{ width: `${pct}%` }}\n                />\n              </div>\n            </div>\n          )\n        })}\n      </div>\n    </div>\n  )\n}\n\nexport { EvalDashboard }\nexport type { EvalMetric }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

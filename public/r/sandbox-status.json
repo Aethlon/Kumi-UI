@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "sandbox-status",
+  "title": "Sandbox Status",
+  "description": "Kumi Sandbox Status component, built on Base UI.",
+  "dependencies": [
+    "@phosphor-icons/react"
+  ],
+  "registryDependencies": [
+    "button",
+    "progress",
+    "status-indicator",
+    "utils"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/sandbox-status.tsx",
+      "content": "import * as React from \"react\"\nimport { ArrowClockwise } from \"@phosphor-icons/react\"\n\nimport { Button } from \"@/components/ui/button\"\nimport { Progress } from \"@/components/ui/progress\"\nimport { StatusIndicator, type Status } from \"@/components/ui/status-indicator\"\nimport { cn } from \"@/lib/utils\"\n\ntype SandboxStatusValue = \"running\" | \"paused\" | \"error\"\n\nfunction MeterRow({ label, value }: { label: string; value: number }) {\n  const clamped = Math.min(100, Math.max(0, value))\n\n  return (\n    <div className=\"grid gap-1.5\">\n      <div className=\"flex items-baseline justify-between gap-3\">\n        <span className=\"text-sm font-normal text-muted-foreground\">{label}</span>\n        <span className=\"font-dotmatrix text-xs text-muted-foreground\">\n          {Math.round(clamped)}%\n        </span>\n      </div>\n      <Progress value={clamped} aria-label={`${label} usage`} />\n    </div>\n  )\n}\n\nfunction SandboxStatus({\n  name,\n  status = \"running\",\n  cpu,\n  memory,\n  disk,\n  uptime,\n  onRestart,\n  className,\n}: {\n  name: string\n  status?: SandboxStatusValue\n  cpu: number\n  memory: number\n  disk: number\n  uptime?: string\n  onRestart?: () => void\n  className?: string\n}) {\n  const [restarting, setRestarting] = React.useState(false)\n  const [restarted, setRestarted] = React.useState(false)\n\n  React.useEffect(() => {\n    if (!restarting) return\n    const timer = window.setTimeout(() => {\n      setRestarting(false)\n      setRestarted(true)\n    }, 900)\n    return () => window.clearTimeout(timer)\n  }, [restarting])\n\n  const effectiveStatus: Status =\n    restarting || restarted ? \"running\" : status\n\n  function restart() {\n    if (restarting) return\n    setRestarted(false)\n    setRestarting(true)\n    onRestart?.()\n  }\n\n  return (\n    <div\n      data-slot=\"sandbox-status\"\n      data-status={effectiveStatus}\n      data-restarting={restarting || undefined}\n      className={cn(\n        \"flex w-full max-w-md flex-col gap-4 rounded-2xl bg-card p-4 shadow-[var(--shadow-card)]\",\n        className,\n      )}\n    >\n      <div className=\"flex items-center justify-between gap-3\">\n        <p className=\"min-w-0 flex-1 truncate text-sm font-normal text-foreground\">\n          {name}\n        </p>\n        <StatusIndicator status={effectiveStatus} />\n      </div>\n\n      <div className=\"grid gap-3\">\n        <MeterRow label=\"CPU\" value={cpu} />\n        <MeterRow label=\"Memory\" value={memory} />\n        <MeterRow label=\"Disk\" value={disk} />\n      </div>\n\n      <div className=\"flex items-center justify-between gap-3\">\n        {uptime ? (\n          <span className=\"font-dotmatrix text-xs text-muted-foreground\">\n            UPTIME {uptime}\n          </span>\n        ) : (\n          <span aria-hidden />\n        )}\n        <Button\n          variant=\"ghost\"\n          size=\"sm\"\n          onClick={restart}\n          disabled={restarting}\n        >\n          <span\n            aria-hidden\n            className={cn(\"inline-flex\", restarting && \"animate-spin\")}\n          >\n            <ArrowClockwise size={16} weight=\"light\" />\n          </span>\n          {restarting ? \"Restarting\" : \"Restart\"}\n        </Button>\n      </div>\n    </div>\n  )\n}\n\nexport { SandboxStatus }\nexport type { SandboxStatusValue }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

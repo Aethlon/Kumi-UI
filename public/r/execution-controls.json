@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "execution-controls",
+  "title": "Execution Controls",
+  "description": "Kumi Execution Controls component, built on Base UI.",
+  "dependencies": [
+    "@phosphor-icons/react"
+  ],
+  "registryDependencies": [
+    "button",
+    "icons",
+    "status-indicator",
+    "utils"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/execution-controls.tsx",
+      "content": "import * as React from \"react\"\nimport { ArrowClockwise } from \"@phosphor-icons/react\"\n\nimport { Button } from \"@/components/ui/button\"\nimport { OctagonXIcon } from \"@/lib/icons\"\nimport type { Status } from \"@/components/ui/status-indicator\"\nimport { StatusIndicator } from \"@/components/ui/status-indicator\"\nimport { cn } from \"@/lib/utils\"\n\nfunction ExecutionControls({\n  initialState = \"running\",\n  onPause,\n  onResume,\n  onCancel,\n  onRetry,\n  className,\n}: {\n  initialState?: \"running\" | \"paused\"\n  onPause?: () => void\n  onResume?: () => void\n  onCancel?: () => void\n  onRetry?: () => void\n  className?: string\n}) {\n  const [state, setState] = React.useState<\"running\" | \"paused\">(initialState)\n  const status: Status = state === \"running\" ? \"running\" : \"paused\"\n\n  function toggle() {\n    if (state === \"running\") {\n      setState(\"paused\")\n      onPause?.()\n    } else {\n      setState(\"running\")\n      onResume?.()\n    }\n  }\n\n  return (\n    <div\n      data-slot=\"execution-controls\"\n      className={cn(\n        \"flex w-fit items-center gap-2 rounded-full bg-card p-1.5 shadow-[var(--shadow-card)]\",\n        className,\n      )}\n    >\n      <span className=\"pl-2\">\n        <StatusIndicator status={status} />\n      </span>\n      <Button size=\"sm\" variant=\"secondary\" onClick={toggle}>\n        {state === \"running\" ? \"Pause\" : \"Resume\"}\n      </Button>\n      {onRetry ? (\n        <Button size=\"sm\" variant=\"ghost\" onClick={onRetry} aria-label=\"Retry\">\n          <ArrowClockwise size={16} weight=\"light\" />\n          Retry\n        </Button>\n      ) : null}\n      {onCancel ? (\n        <Button\n          size=\"sm\"\n          variant=\"ghost\"\n          onClick={onCancel}\n          className=\"gap-1.5 text-destructive hover:text-destructive\"\n        >\n          <OctagonXIcon className=\"size-4\" />\n          Cancel\n        </Button>\n      ) : null}\n    </div>\n  )\n}\n\nexport { ExecutionControls }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

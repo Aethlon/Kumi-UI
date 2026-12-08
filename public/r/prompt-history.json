@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "prompt-history",
+  "title": "Prompt History",
+  "description": "Kumi Prompt History component, built on Base UI.",
+  "dependencies": [
+    "@phosphor-icons/react"
+  ],
+  "registryDependencies": [
+    "button",
+    "command",
+    "popover",
+    "utils"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/prompt-history.tsx",
+      "content": "import * as React from \"react\"\nimport { ClockCounterClockwise } from \"@phosphor-icons/react\"\n\nimport { Button } from \"@/components/ui/button\"\nimport {\n  Command,\n  CommandEmpty,\n  CommandGroup,\n  CommandInput,\n  CommandItem,\n  CommandList,\n} from \"@/components/ui/command\"\nimport {\n  Popover,\n  PopoverContent,\n  PopoverTrigger,\n} from \"@/components/ui/popover\"\nimport { cn } from \"@/lib/utils\"\n\ninterface PromptHistoryItem {\n  id: string\n  text: string\n  time?: string\n}\n\nfunction PromptHistory({\n  items,\n  onSelect,\n  emptyText = \"No prompt history yet.\",\n  className,\n}: {\n  items: PromptHistoryItem[]\n  onSelect?: (text: string) => void\n  emptyText?: string\n  className?: string\n}) {\n  const [open, setOpen] = React.useState(false)\n  const [query, setQuery] = React.useState(\"\")\n\n  const term = query.trim().toLowerCase()\n  const visible = term\n    ? items.filter((item) => item.text.toLowerCase().includes(term))\n    : items\n\n  function handleOpenChange(nextOpen: boolean) {\n    setOpen(nextOpen)\n    if (!nextOpen) setQuery(\"\")\n  }\n\n  function pick(text: string) {\n    onSelect?.(text)\n    handleOpenChange(false)\n  }\n\n  return (\n    <div data-slot=\"prompt-history\" className={cn(\"inline-flex\", className)}>\n      <Popover open={open} onOpenChange={handleOpenChange}>\n        <PopoverTrigger\n          render={\n            <Button\n              variant=\"ghost\"\n              size=\"icon\"\n              aria-label=\"Prompt history\"\n            />\n          }\n        >\n          <ClockCounterClockwise weight=\"light\" aria-hidden />\n        </PopoverTrigger>\n        <PopoverContent align=\"start\" className=\"w-80 p-0\">\n          <Command\n            label=\"Prompt history\"\n            shouldFilter={false}\n            className=\"rounded-lg shadow-none\"\n          >\n            <CommandInput\n              placeholder=\"Search prompt history…\"\n              aria-label=\"Search prompt history\"\n              value={query}\n              onValueChange={setQuery}\n            />\n            <CommandList>\n              {items.length === 0 ? (\n                <CommandEmpty>{emptyText}</CommandEmpty>\n              ) : visible.length === 0 ? (\n                <CommandEmpty>No prompts match.</CommandEmpty>\n              ) : (\n                <CommandGroup heading=\"History\">\n                  {visible.map((item) => (\n                    <CommandItem\n                      key={item.id}\n                      value={item.text}\n                      onSelect={() => pick(item.text)}\n                    >\n                      <span\n                        className=\"min-w-0 flex-1 truncate\"\n                        title={item.text}\n                      >\n                        {item.text}\n                      </span>\n                      {item.time ? (\n                        <span className=\"shrink-0 font-dotmatrix text-[0.65rem] text-muted-foreground tabular-nums\">\n                          {item.time}\n                        </span>\n                      ) : null}\n                    </CommandItem>\n                  ))}\n                </CommandGroup>\n              )}\n            </CommandList>\n          </Command>\n        </PopoverContent>\n      </Popover>\n    </div>\n  )\n}\n\nexport { PromptHistory }\nexport type { PromptHistoryItem }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

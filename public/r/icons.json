@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "icons",
+  "title": "Icons",
+  "description": "Phosphor icon wrappers used across the library.",
+  "dependencies": [
+    "@phosphor-icons/react"
+  ],
+  "files": [
+    {
+      "path": "src/lib/icons.tsx",
+      "content": "import {\n  CaretDown,\n  CaretLeft,\n  CaretRight,\n  CaretUp,\n  Check,\n  CheckCircle,\n  CircleNotch,\n  DotsThree,\n  Info,\n  MagnifyingGlass,\n  Minus,\n  Sidebar,\n  SidebarSimple,\n  Warning,\n  X,\n  XCircle,\n  type Icon as PhosphorIconComponent,\n  type IconProps as PhosphorIconProps,\n} from \"@phosphor-icons/react\"\n\n/* Phosphor wrappers mirroring the lucide API so callers need not\n   change markup; weight \"light\" matches the former strokeWidth 1.2. */\n\ntype IconProps = Omit<PhosphorIconProps, \"ref\"> & {\n  // Compat with the former Hugeicons API: accepted but mapped to weight.\n  strokeWidth?: string | number\n}\n\nfunction makeIcon(Source: PhosphorIconComponent) {\n  return function Icon({\n    strokeWidth: _strokeWidth,\n    weight,\n    color = \"currentColor\",\n    size,\n    ...props\n  }: IconProps) {\n    return (\n      <Source size={size} weight={weight ?? \"light\"} color={color} {...props} />\n    )\n  }\n}\n\nexport const XIcon = makeIcon(X)\nexport const CheckIcon = makeIcon(Check)\nexport const SearchIcon = makeIcon(MagnifyingGlass)\nexport const Loader2Icon = makeIcon(CircleNotch)\nexport const CircleCheckIcon = makeIcon(CheckCircle)\nexport const InfoIcon = makeIcon(Info)\nexport const TriangleAlertIcon = makeIcon(Warning)\nexport const OctagonXIcon = makeIcon(XCircle)\nexport const ChevronDownIcon = makeIcon(CaretDown)\nexport const ChevronUpIcon = makeIcon(CaretUp)\nexport const ChevronLeftIcon = makeIcon(CaretLeft)\nexport const ChevronRightIcon = makeIcon(CaretRight)\nexport const MoreHorizontalIcon = makeIcon(DotsThree)\nexport const MinusIcon = makeIcon(Minus)\nexport const PanelLeftCloseIcon = makeIcon(SidebarSimple)\nexport const PanelLeftOpenIcon = makeIcon(Sidebar)\n\n/* Compat shim: lets callers that rendered a Phosphor icon component via\n   the former HugeiconsIcon {icon, size, strokeWidth} API keep compiling. */\nfunction HugeiconsIcon({\n  icon: Source,\n  strokeWidth: _strokeWidth,\n  weight,\n  color = \"currentColor\",\n  size,\n  ...props\n}: { icon: PhosphorIconComponent } & IconProps) {\n  return (\n    <Source size={size} weight={weight ?? \"light\"} color={color} {...props} />\n  )\n}\n\nexport { HugeiconsIcon }\nexport type { IconProps as SystemIconProps }\n",
+      "type": "registry:lib"
+    }
+  ],
+  "type": "registry:lib"
+}

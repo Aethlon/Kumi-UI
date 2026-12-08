@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "emoji-picker",
+  "title": "Emoji Picker",
+  "description": "Kumi Emoji Picker component, built on Base UI.",
+  "dependencies": [
+    "@phosphor-icons/react"
+  ],
+  "registryDependencies": [
+    "button",
+    "input",
+    "popover",
+    "utils"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/emoji-picker.tsx",
+      "content": "import * as React from \"react\"\nimport { Smiley } from \"@phosphor-icons/react\"\n\nimport { Button } from \"@/components/ui/button\"\nimport { Input } from \"@/components/ui/input\"\nimport {\n  Popover,\n  PopoverContent,\n  PopoverTrigger,\n} from \"@/components/ui/popover\"\nimport { cn } from \"@/lib/utils\"\n\ninterface EmojiEntry {\n  char: string\n  name: string\n}\n\nconst DEFAULT_EMOJIS: EmojiEntry[] = [\n  { char: \"😀\", name: \"grinning face\" },\n  { char: \"😁\", name: \"beaming face\" },\n  { char: \"😂\", name: \"joy\" },\n  { char: \"🤣\", name: \"rolling on the floor laughing\" },\n  { char: \"😊\", name: \"smiling face with smiling eyes\" },\n  { char: \"😍\", name: \"heart eyes\" },\n  { char: \"😘\", name: \"face blowing a kiss\" },\n  { char: \"😎\", name: \"smiling face with sunglasses\" },\n  { char: \"🤔\", name: \"thinking face\" },\n  { char: \"😴\", name: \"sleepy face\" },\n  { char: \"😢\", name: \"crying face\" },\n  { char: \"😭\", name: \"loudly crying face\" },\n  { char: \"😡\", name: \"angry face\" },\n  { char: \"🥳\", name: \"partying face\" },\n  { char: \"👍\", name: \"thumbs up\" },\n  { char: \"👏\", name: \"clapping hands\" },\n  { char: \"🙏\", name: \"folded hands\" },\n  { char: \"🔥\", name: \"fire\" },\n  { char: \"❤️\", name: \"red heart\" },\n  { char: \"✨\", name: \"sparkles\" },\n  { char: \"🎉\", name: \"party popper\" },\n  { char: \"🚀\", name: \"rocket\" },\n  { char: \"👀\", name: \"eyes\" },\n  { char: \"💡\", name: \"light bulb\" },\n]\n\nfunction EmojiPicker({\n  emojis = DEFAULT_EMOJIS,\n  onSelect,\n  className,\n}: {\n  emojis?: EmojiEntry[]\n  onSelect?: (char: string) => void\n  className?: string\n}) {\n  const [open, setOpen] = React.useState(false)\n  const [query, setQuery] = React.useState(\"\")\n\n  const term = query.trim().toLowerCase()\n  const visible = term\n    ? emojis.filter(\n        (emoji) =>\n          emoji.name.toLowerCase().includes(term) || emoji.char.includes(term),\n      )\n    : emojis\n\n  function handleOpenChange(nextOpen: boolean) {\n    setOpen(nextOpen)\n    if (!nextOpen) setQuery(\"\")\n  }\n\n  function pick(char: string) {\n    onSelect?.(char)\n    handleOpenChange(false)\n  }\n\n  return (\n    <div data-slot=\"emoji-picker\" className={cn(\"inline-flex\", className)}>\n      <Popover open={open} onOpenChange={handleOpenChange}>\n        <PopoverTrigger\n          render={<Button variant=\"ghost\" size=\"sm\" aria-label=\"Emoji\" />}\n        >\n          <Smiley weight=\"light\" aria-hidden />\n          Emoji\n        </PopoverTrigger>\n        <PopoverContent align=\"start\" className=\"w-72\">\n          <Input\n            value={query}\n            onChange={(event) => setQuery(event.target.value)}\n            placeholder=\"Search emoji…\"\n            aria-label=\"Search emoji\"\n          />\n          {visible.length > 0 ? (\n            <div\n              className=\"grid grid-cols-6 gap-1\"\n              role=\"group\"\n              aria-label=\"Emoji\"\n            >\n              {visible.map((emoji) => (\n                <button\n                  key={`${emoji.char}-${emoji.name}`}\n                  type=\"button\"\n                  aria-label={emoji.name}\n                  title={emoji.name}\n                  onClick={() => pick(emoji.char)}\n                  className=\"flex size-9 items-center justify-center rounded-lg text-lg outline-none transition-colors duration-200 ease-[var(--ease-snappy)] hover:bg-muted focus-visible:ring-3 focus-visible:ring-ring/50\"\n                >\n                  <span aria-hidden>{emoji.char}</span>\n                </button>\n              ))}\n            </div>\n          ) : (\n            <p className=\"px-1 py-4 text-center text-sm font-normal text-muted-foreground\">\n              No emoji match.\n            </p>\n          )}\n        </PopoverContent>\n      </Popover>\n    </div>\n  )\n}\n\nexport { EmojiPicker, DEFAULT_EMOJIS }\nexport type { EmojiEntry }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

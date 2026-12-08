@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "treemap",
+  "title": "Treemap",
+  "description": "Kumi Treemap component, built on Base UI.",
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/treemap.tsx",
+      "content": "import { cn } from \"@/lib/utils\"\n\nconst PALETTE = [\n  \"var(--brand)\",\n  \"var(--rx-sky)\",\n  \"var(--rx-emerald)\",\n  \"var(--rx-amber)\",\n  \"var(--rx-rose)\",\n  \"var(--rx-violet)\",\n  \"var(--rx-cyan)\",\n  \"var(--rx-lime)\",\n]\n\ninterface TreemapItem {\n  label: string\n  value: number\n}\n\nfunction Treemap({\n  items,\n  title,\n  className,\n}: {\n  items: TreemapItem[]\n  title?: string\n  className?: string\n}) {\n  const total = items.reduce((sum, item) => sum + item.value, 0) || 1\n\n  return (\n    <div data-slot=\"treemap\" className={cn(\"flex w-full max-w-xl flex-col gap-2.5\", className)}>\n      {title ? (\n        <div className=\"flex items-baseline justify-between gap-3\">\n          <p className=\"text-sm font-normal text-foreground\">{title}</p>\n          <p className=\"font-dotmatrix text-xs text-muted-foreground\">\n            {total.toLocaleString(\"en-US\")} TOTAL\n          </p>\n        </div>\n      ) : null}\n      <div className=\"flex flex-wrap gap-1.5\" role=\"img\" aria-label={title ?? \"Treemap\"}>\n        {items.map((item, index) => {\n          const share = (item.value / total) * 100\n          const height = share > 18 ? 112 : share > 8 ? 84 : 64\n          return (\n            <div\n              key={item.label}\n              title={`${item.label}: ${item.value.toLocaleString(\"en-US\")}`}\n              className=\"flex min-w-28 flex-col justify-between rounded-lg p-3 transition-transform duration-200 ease-[var(--ease-snappy)] hover:scale-[1.02]\"\n              style={{\n                flexBasis: `${Math.max(14, share)}%`,\n                height,\n                background: `color-mix(in srgb, ${PALETTE[index % PALETTE.length]} 32%, var(--card))`,\n              }}\n            >\n              <span className=\"truncate text-xs font-normal text-foreground\">{item.label}</span>\n              <span className=\"font-dotmatrix text-sm text-foreground\">\n                {item.value.toLocaleString(\"en-US\")}\n              </span>\n            </div>\n          )\n        })}\n      </div>\n    </div>\n  )\n}\n\nexport { Treemap }\nexport type { TreemapItem }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

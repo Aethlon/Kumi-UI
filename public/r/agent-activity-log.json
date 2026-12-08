@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "agent-activity-log",
+  "title": "Agent Activity Log",
+  "description": "Kumi Agent Activity Log component, built on Base UI.",
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/agent-activity-log.tsx",
+      "content": "import { cn } from \"@/lib/utils\"\n\ntype AgentActivityKind = \"step\" | \"tool\" | \"handoff\" | \"question\"\n\ninterface AgentActivityEvent {\n  time: string\n  kind: AgentActivityKind\n  actor: string\n  text: string\n}\n\nconst KIND_DOT: Record<AgentActivityKind, string> = {\n  step: \"bg-brand\",\n  tool: \"bg-rx-sky\",\n  handoff: \"bg-rx-amber\",\n  question: \"bg-rx-amber\",\n}\n\nfunction AgentActivityLog({\n  events,\n  title = \"Activity log\",\n  className,\n}: {\n  events: AgentActivityEvent[]\n  title?: string\n  className?: string\n}) {\n  return (\n    <div\n      data-slot=\"agent-activity-log\"\n      className={cn(\n        \"flex w-full max-w-xl flex-col gap-3 rounded-2xl bg-card p-4 shadow-[var(--shadow-card)]\",\n        className,\n      )}\n    >\n      <div className=\"flex items-baseline justify-between gap-3\">\n        <p className=\"text-micro\">{title}</p>\n        <p className=\"font-dotmatrix text-xs text-muted-foreground\">\n          {events.length} EVENTS\n        </p>\n      </div>\n\n      {events.length === 0 ? (\n        <p className=\"py-2 text-sm font-normal text-muted-foreground\">\n          No activity yet.\n        </p>\n      ) : (\n        <ol className=\"relative grid gap-0.5\" aria-label={title}>\n          <span\n            aria-hidden\n            className=\"absolute top-4 bottom-4 left-[68px] w-px bg-border/60\"\n          />\n          {events.map((event, index) => (\n            <li\n              key={`${event.time}-${index}`}\n              data-kind={event.kind}\n              className={cn(\n                \"relative flex items-start gap-3 rounded-lg px-2 py-2\",\n                event.kind === \"question\" && \"bg-brand/10\",\n              )}\n            >\n              <span className=\"w-11 shrink-0 pt-0.5 font-dotmatrix text-xs text-muted-foreground\">\n                {event.time}\n              </span>\n              <span className=\"relative z-10 mt-1.5 flex size-2 shrink-0 justify-center\">\n                <span\n                  aria-hidden\n                  className={cn(\"size-2 rounded-full\", KIND_DOT[event.kind])}\n                />\n              </span>\n              <p className=\"min-w-0 flex-1 text-sm font-normal text-foreground\">\n                <span\n                  className={cn(\n                    \"mr-2 inline-flex -translate-y-px items-center rounded-md px-1.5 py-0.5 align-middle font-dotmatrix text-[0.6rem] tracking-widest uppercase\",\n                    event.kind === \"question\"\n                      ? \"bg-brand/10 text-brand\"\n                      : \"bg-muted text-muted-foreground\",\n                  )}\n                >\n                  {event.actor}\n                </span>\n                {event.text}\n              </p>\n            </li>\n          ))}\n        </ol>\n      )}\n    </div>\n  )\n}\n\nexport { AgentActivityLog }\nexport type { AgentActivityEvent, AgentActivityKind }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}
