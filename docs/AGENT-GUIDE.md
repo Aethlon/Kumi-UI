@@ -15,7 +15,7 @@ shadcn-compatible registry, a live documentation site, and zero runtime
 dependencies beyond React.
 
 - Package: `@kumi/ui` · registry namespace `@kumi`
-- Components: **298** in `src/components/ui/*.tsx`, one demo each in `src/docs/demos/`, one MDX guide each in `src/docs/mdx/`
+- Components: **298** folders in `packages/ui/src/<slug>/`, each with its source, `registry.json`, `examples/<slug>.tsx` and `docs/<slug>.mdx`
 - Live site: **https://kumi.aethlon.xyz** (Cloudflare Worker, static assets from `dist/`)
 - Source: **https://gitlab.com/jenithpaul66/kumi-ui** (`main`)
 

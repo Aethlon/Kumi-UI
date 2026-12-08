@@ -3,20 +3,32 @@ import type { ComponentType } from "react"
 import { CATALOG, CATEGORY_ORDER, type CatalogEntry } from "./catalog"
 
 /*
- * Demos are auto-discovered: dropping a file into ./demos registers it in the
- * viewer, and its raw source powers the Code tab. No manual wiring.
+ * Examples are auto-discovered from the component folders
+ * (packages/ui/src/<slug>/examples/<slug>.tsx): dropping a file there
+ * registers it in the viewer, and its raw source powers the Code tab.
  */
 
 interface DemoModule {
   default: ComponentType
 }
 
-const modules = import.meta.glob<DemoModule>("./demos/*.tsx", { eager: true })
-const sources = import.meta.glob<string>("./demos/*.tsx", {
+/* Literal patterns: Vite statically analyses import.meta.glob, so the glob
+   cannot live in a constant. */
+const modules = import.meta.glob<DemoModule>(
+  "../../../packages/ui/src/*/examples/*.tsx",
+  { eager: true },
+)
+const sources = import.meta.glob<string>("../../../packages/ui/src/*/examples/*.tsx", {
   eager: true,
   query: "?raw",
   import: "default",
 })
+
+/* "../../../packages/ui/src/button/examples/button.tsx" -> "button" */
+function demoSlug(path: string): string {
+  const parts = path.split("/")
+  return parts[parts.length - 3] ?? ""
+}
 
 export interface DemoEntry extends CatalogEntry {
   slug: string
@@ -26,7 +38,7 @@ export interface DemoEntry extends CatalogEntry {
 
 export const DEMOS: DemoEntry[] = Object.entries(modules)
   .flatMap(([path, mod]) => {
-    const slug = path.replace("./demos/", "").replace(/\.tsx$/, "")
+    const slug = demoSlug(path)
     const meta = CATALOG[slug]
     if (!meta) return []
     return [

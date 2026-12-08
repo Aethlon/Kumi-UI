@@ -50,11 +50,33 @@ describe("packages/ui component contract", () => {
     expect(folders.length).toBeGreaterThanOrEqual(298)
   })
 
-  it("every component folder has its source, entry and registry metadata", () => {
+  it("every component folder has source, entry, metadata, example and guide", () => {
     const missing: string[] = []
     for (const { slug, dir } of folders) {
-      for (const file of [`${slug}.tsx`, "index.ts", "registry.json"]) {
+      for (const file of [
+        `${slug}.tsx`,
+        "index.ts",
+        "registry.json",
+        `examples/${slug}.tsx`,
+        `docs/${slug}.mdx`,
+      ]) {
         if (!existsSync(join(dir, file))) missing.push(`${slug}/${file}`)
+      }
+    }
+    expect(missing).toEqual([])
+  })
+
+  it("exports its variants and props through contract modules", () => {
+    const missing: string[] = []
+    for (const { slug, dir } of folders) {
+      const source = readFileSync(join(dir, `${slug}.tsx`), "utf8")
+      const hasVariants = /export\s+(?:const|\{)[^;]*\b\w*Variants\b/.test(source)
+      const hasProps = /export\s+(?:interface|type)\s+\w+Props\b/.test(source)
+      if (hasVariants && !existsSync(join(dir, `${slug}.variants.ts`))) {
+        missing.push(`${slug}.variants.ts`)
+      }
+      if (hasProps && !existsSync(join(dir, `${slug}.types.ts`))) {
+        missing.push(`${slug}.types.ts`)
       }
     }
     expect(missing).toEqual([])
@@ -93,12 +115,12 @@ describe("packages/ui component contract", () => {
   })
 
   it("package sources resolve foundations through @kumi packages only", () => {
-    const allowed = new Set(["@kumi/ui/theme", "@kumi/ui/motion", "@kumi/utils", "@kumi/icons", "@kumi/hooks"])
+    const allowed = [/^@kumi\/ui\//, /^@kumi\/utils$/, /^@kumi\/icons$/, /^@kumi\/hooks$/]
     const offenders: string[] = []
     for (const file of sourceFiles(UI_SRC)) {
       const source = readFileSync(file, "utf8")
       for (const match of source.matchAll(/from\s+"(@kumi\/[^"]+)"/g)) {
-        if (!allowed.has(match[1])) offenders.push(`${file}: ${match[1]}`)
+        if (!allowed.some((pattern) => pattern.test(match[1]))) offenders.push(`${file}: ${match[1]}`)
       }
     }
     expect(offenders).toEqual([])

@@ -47,12 +47,13 @@ for (const m of docsSource.matchAll(/"?([\w-]+)"?:\s*\{[\s\S]*?variants:\s*\[([^
 }
 
 /* -------------------------------------------------------------------- mdx -- */
-const MDX_DIR = join(DOCS, "mdx")
-const mdxDir = existsSync(MDX_DIR) ? readdirSync(MDX_DIR).filter((f) => f.endsWith(".mdx")) : []
-const guides = mdxDir.map((file) => {
-  const slug = file.replace(/\.mdx$/, "")
-  return { slug, content: read(join(MDX_DIR, file)) }
-})
+/* Guides live in packages/ui/src/<slug>/docs/<slug>.mdx */
+const UI_DIR = join(ROOT, "packages/ui/src")
+const guides = readdirSync(UI_DIR, { withFileTypes: true })
+  .filter((entry) => entry.isDirectory())
+  .map((entry) => entry.name)
+  .filter((slug) => existsSync(join(UI_DIR, slug, "docs", `${slug}.mdx`)))
+  .map((slug) => ({ slug, content: read(join(UI_DIR, slug, "docs", `${slug}.mdx`)) }))
 
 mkdirSync(join(PUBLIC, "api"), { recursive: true })
 mkdirSync(join(PUBLIC, "m"), { recursive: true })

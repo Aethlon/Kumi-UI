@@ -14,13 +14,15 @@ type MdxModule = {
   default: ComponentType<Record<string, unknown>>
 }
 
-const modules = import.meta.glob("../mdx/*.mdx", { eager: true }) as unknown as Record<
-  string,
-  MdxModule
->
+const modules = import.meta.glob("../../../packages/ui/src/*/docs/*.mdx", {
+  eager: true,
+}) as unknown as Record<string, MdxModule>
+
+/* ".../button/docs/button.mdx" -> "button" */
+const guideSlug = (path: string) => path.split("/").at(-3) ?? ""
 
 export const MDX_SLUGS: string[] = Object.keys(modules)
-  .map((path) => path.split("/").pop()?.replace(/\.mdx$/, "") ?? "")
+  .map(guideSlug)
   .filter(Boolean)
   .sort()
 

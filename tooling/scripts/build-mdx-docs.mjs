@@ -40,8 +40,11 @@ function resolveDocsPath(relativePath) {
 
 const CATALOG_PATH = resolveDocsPath("catalog.ts")
 const DOCS_DATA_PATH = resolveDocsPath("componentDocsData.ts")
-const DEMOS_DIR = resolveDocsPath("demos")
-const MDX_DIR = resolveDocsPath("mdx")
+/* Examples and guides live inside each component folder:
+   packages/ui/src/<slug>/examples/<slug>.tsx and .../docs/<slug>.mdx */
+const UI_DIR = join(ROOT, "packages/ui/src")
+const DEMOS_DIR = UI_DIR
+const MDX_DIR = UI_DIR
 
 const HAND_WRITTEN_MIN_CHARS = 1200
 const MAX_FUNCTION_LINES = 28
@@ -408,9 +411,10 @@ function parseCatalog(source) {
 
 function demoSlugs() {
   if (!existsSync(DEMOS_DIR)) return []
-  return readdirSync(DEMOS_DIR)
-    .filter((file) => file.endsWith(".tsx"))
-    .map((file) => file.replace(/\.tsx$/, ""))
+  return readdirSync(DEMOS_DIR, { withFileTypes: true })
+    .filter((entry) => entry.isDirectory())
+    .map((entry) => entry.name)
+    .filter((slug) => existsSync(join(DEMOS_DIR, slug, "examples", `${slug}.tsx`)))
     .sort()
 }
 
@@ -699,7 +703,8 @@ const skippedMissingDemo = []
 let generated = 0
 
 for (const entry of entries) {
-  const mdxPath = join(MDX_DIR, `${entry.slug}.mdx`)
+  mkdirSync(join(MDX_DIR, entry.slug, "docs"), { recursive: true })
+  const mdxPath = join(MDX_DIR, entry.slug, "docs", `${entry.slug}.mdx`)
   if (existsSync(mdxPath)) {
     const existing = readFileSync(mdxPath, "utf8")
     if (existing.length > HAND_WRITTEN_MIN_CHARS) {
@@ -708,7 +713,7 @@ for (const entry of entries) {
     }
   }
 
-  const demoPath = join(DEMOS_DIR, `${entry.slug}.tsx`)
+  const demoPath = join(DEMOS_DIR, entry.slug, "examples", `${entry.slug}.tsx`)
   if (!existsSync(demoPath)) {
     skippedMissingDemo.push(entry.slug)
     continue
@@ -728,7 +733,9 @@ for (const entry of entries) {
   generated++
 }
 
-const totalMdx = readdirSync(MDX_DIR).filter((file) => file.endsWith(".mdx")).length
+const totalMdx = readdirSync(MDX_DIR, { withFileTypes: true })
+  .filter((entry) => entry.isDirectory())
+  .filter((entry) => existsSync(join(MDX_DIR, entry.name, "docs", `${entry.name}.mdx`))).length
 console.log(
   `MDX guides · ${generated} generated, ${skippedHandWritten.length} skipped (hand-written >${HAND_WRITTEN_MIN_CHARS} chars), ${skippedMissingDemo.length} skipped (demo missing)`,
 )
