@@ -147,7 +147,7 @@ Before any batch is called done:
 ```bash
 bun run typecheck     # 0 errors
 bun run lint          # 0 errors (warnings tolerated, pre-existing only)
-npm test              # 91 tests, all passing
+npm test              # 101 tests, all passing
 bun run build         # viewer builds
 bun run build:lib     # dist/index.js + index.css + types
 npm run registry      # registry.json → public/r/*.json + llms.txt + MDX
