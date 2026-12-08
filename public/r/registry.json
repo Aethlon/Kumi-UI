@@ -872,6 +872,26 @@
       ]
     },
     {
+      "name": "autonomy-dial",
+      "type": "registry:ui",
+      "title": "Autonomy Dial",
+      "description": "Kumi Autonomy Dial component, built on Base UI.",
+      "files": [
+        {
+          "path": "src/components/ui/autonomy-dial.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "@phosphor-icons/react",
+        "motion"
+      ],
+      "registryDependencies": [
+        "motion",
+        "utils"
+      ]
+    },
+    {
       "name": "avatar",
       "type": "registry:ui",
       "title": "Avatar",
@@ -1497,6 +1517,40 @@
       ]
     },
     {
+      "name": "context-compaction",
+      "type": "registry:ui",
+      "title": "Context Compaction",
+      "description": "Kumi Context Compaction component, built on Base UI.",
+      "files": [
+        {
+          "path": "src/components/ui/context-compaction.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "button",
+        "icons",
+        "utils"
+      ]
+    },
+    {
+      "name": "context-map",
+      "type": "registry:ui",
+      "title": "Context Map",
+      "description": "Kumi Context Map component, built on Base UI.",
+      "files": [
+        {
+          "path": "src/components/ui/context-map.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "button",
+        "icons",
+        "utils"
+      ]
+    },
+    {
       "name": "context-menu",
       "type": "registry:ui",
       "title": "Context Menu",
@@ -1660,6 +1714,21 @@
       ]
     },
     {
+      "name": "critical-path",
+      "type": "registry:ui",
+      "title": "Critical Path",
+      "description": "Kumi Critical Path component, built on Base UI.",
+      "files": [
+        {
+          "path": "src/components/ui/critical-path.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "utils"
+      ]
+    },
+    {
       "name": "data-table",
       "type": "registry:ui",
       "title": "Data Table",
@@ -1777,6 +1846,25 @@
       ],
       "registryDependencies": [
         "badge",
+        "utils"
+      ]
+    },
+    {
+      "name": "decision-pipeline",
+      "type": "registry:ui",
+      "title": "Decision Pipeline",
+      "description": "Kumi Decision Pipeline component, built on Base UI.",
+      "files": [
+        {
+          "path": "src/components/ui/decision-pipeline.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "@phosphor-icons/react",
+        "motion"
+      ],
+      "registryDependencies": [
         "utils"
       ]
     },
@@ -2658,6 +2746,29 @@
         "chip",
         "search-input",
         "separator",
+        "utils"
+      ]
+    },
+    {
+      "name": "integration-settings",
+      "type": "registry:ui",
+      "title": "Integration Settings",
+      "description": "Kumi Integration Settings component, built on Base UI.",
+      "files": [
+        {
+          "path": "src/components/ui/integration-settings.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "button",
+        "field",
+        "input",
+        "native-select",
+        "switch",
         "utils"
       ]
     },
@@ -3799,6 +3910,21 @@
       ]
     },
     {
+      "name": "rerank-list",
+      "type": "registry:ui",
+      "title": "Rerank List",
+      "description": "Kumi Rerank List component, built on Base UI.",
+      "files": [
+        {
+          "path": "src/components/ui/rerank-list.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "utils"
+      ]
+    },
+    {
       "name": "resizable-panels",
       "type": "registry:ui",
       "title": "Resizable Panels",
@@ -3961,6 +4087,25 @@
       ],
       "registryDependencies": [
         "status-indicator",
+        "utils"
+      ]
+    },
+    {
+      "name": "run-transit",
+      "type": "registry:ui",
+      "title": "Run Transit",
+      "description": "Kumi Run Transit component, built on Base UI.",
+      "files": [
+        {
+          "path": "src/components/ui/run-transit.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "badge",
         "utils"
       ]
     },
@@ -4259,6 +4404,27 @@
         "@base-ui/react"
       ],
       "registryDependencies": [
+        "utils"
+      ]
+    },
+    {
+      "name": "smart-recommendation",
+      "type": "registry:ui",
+      "title": "Smart Recommendation",
+      "description": "Kumi Smart Recommendation component, built on Base UI.",
+      "files": [
+        {
+          "path": "src/components/ui/smart-recommendation.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "@phosphor-icons/react",
+        "motion"
+      ],
+      "registryDependencies": [
+        "button",
+        "motion",
         "utils"
       ]
     },
@@ -4875,6 +5041,36 @@
       ]
     },
     {
+      "name": "tool-access-map",
+      "type": "registry:ui",
+      "title": "Tool Access Map",
+      "description": "Kumi Tool Access Map component, built on Base UI.",
+      "files": [
+        {
+          "path": "src/components/ui/tool-access-map.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "utils"
+      ]
+    },
+    {
+      "name": "tool-activity",
+      "type": "registry:ui",
+      "title": "Tool Activity",
+      "description": "Kumi Tool Activity component, built on Base UI.",
+      "files": [
+        {
+          "path": "src/components/ui/tool-activity.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "utils"
+      ]
+    },
+    {
       "name": "tool-call",
       "type": "registry:ui",
       "title": "Tool Call",
@@ -5104,6 +5300,25 @@
         "audio-waveform",
         "button",
         "icon-button",
+        "utils"
+      ]
+    },
+    {
+      "name": "voice-session",
+      "type": "registry:ui",
+      "title": "Voice Session",
+      "description": "Kumi Voice Session component, built on Base UI.",
+      "files": [
+        {
+          "path": "src/components/ui/voice-session.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "button",
         "utils"
       ]
     },

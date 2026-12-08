@@ -117,6 +117,9 @@
   - Registry dependencies: icons, utils
 - [Audio Waveform](https://aethlon.github.io/Kumi-UI/r/audio-waveform.json): Kumi Audio Waveform component, built on Base UI. — install: npx shadcn@latest add @kumi/audio-waveform
   - Registry dependencies: utils
+- [Autonomy Dial](https://aethlon.github.io/Kumi-UI/r/autonomy-dial.json): Kumi Autonomy Dial component, built on Base UI. — install: npx shadcn@latest add @kumi/autonomy-dial
+  - Dependencies: @phosphor-icons/react, motion
+  - Registry dependencies: motion, utils
 - [Avatar](https://aethlon.github.io/Kumi-UI/r/avatar.json): Kumi Avatar component, built on Base UI. — install: npx shadcn@latest add @kumi/avatar
   - Dependencies: @base-ui/react
   - Registry dependencies: utils
@@ -208,6 +211,10 @@
 - [Connection Status Card](https://aethlon.github.io/Kumi-UI/r/connection-status-card.json): Kumi Connection Status Card component, built on Base UI. — install: npx shadcn@latest add @kumi/connection-status-card
   - Dependencies: @phosphor-icons/react
   - Registry dependencies: button, status-indicator, utils
+- [Context Compaction](https://aethlon.github.io/Kumi-UI/r/context-compaction.json): Kumi Context Compaction component, built on Base UI. — install: npx shadcn@latest add @kumi/context-compaction
+  - Registry dependencies: button, icons, utils
+- [Context Map](https://aethlon.github.io/Kumi-UI/r/context-map.json): Kumi Context Map component, built on Base UI. — install: npx shadcn@latest add @kumi/context-map
+  - Registry dependencies: button, icons, utils
 - [Context Menu](https://aethlon.github.io/Kumi-UI/r/context-menu.json): Kumi Context Menu component, built on Base UI. — install: npx shadcn@latest add @kumi/context-menu
   - Dependencies: @base-ui/react
   - Registry dependencies: icons, utils
@@ -229,6 +236,8 @@
 - [Cost Waterfall](https://aethlon.github.io/Kumi-UI/r/cost-waterfall.json): Kumi Cost Waterfall component, built on Base UI. — install: npx shadcn@latest add @kumi/cost-waterfall
   - Registry dependencies: segmented-control, utils
 - [Count Up](https://aethlon.github.io/Kumi-UI/r/count-up.json): Kumi Count Up component, built on Base UI. — install: npx shadcn@latest add @kumi/count-up
+- [Critical Path](https://aethlon.github.io/Kumi-UI/r/critical-path.json): Kumi Critical Path component, built on Base UI. — install: npx shadcn@latest add @kumi/critical-path
+  - Registry dependencies: utils
 - [Data Table](https://aethlon.github.io/Kumi-UI/r/data-table.json): Kumi Data Table component, built on Base UI. — install: npx shadcn@latest add @kumi/data-table
   - Registry dependencies: button, icons, search-input, table, utils
 - [Date Picker](https://aethlon.github.io/Kumi-UI/r/date-picker.json): Kumi Date Picker component, built on Base UI. — install: npx shadcn@latest add @kumi/date-picker
@@ -245,6 +254,9 @@
 - [Decision Loop](https://aethlon.github.io/Kumi-UI/r/decision-loop.json): Kumi Decision Loop component, built on Base UI. — install: npx shadcn@latest add @kumi/decision-loop
   - Dependencies: @phosphor-icons/react
   - Registry dependencies: badge, utils
+- [Decision Pipeline](https://aethlon.github.io/Kumi-UI/r/decision-pipeline.json): Kumi Decision Pipeline component, built on Base UI. — install: npx shadcn@latest add @kumi/decision-pipeline
+  - Dependencies: @phosphor-icons/react, motion
+  - Registry dependencies: utils
 - [Decision Table](https://aethlon.github.io/Kumi-UI/r/decision-table.json): Kumi Decision Table component, built on Base UI. — install: npx shadcn@latest add @kumi/decision-table
   - Registry dependencies: utils
 - [Decision Tree](https://aethlon.github.io/Kumi-UI/r/decision-tree.json): Kumi Decision Tree component, built on Base UI. — install: npx shadcn@latest add @kumi/decision-tree
@@ -368,6 +380,9 @@
 - [Integration Picker](https://aethlon.github.io/Kumi-UI/r/integration-picker.json): Kumi Integration Picker component, built on Base UI. — install: npx shadcn@latest add @kumi/integration-picker
   - Dependencies: @phosphor-icons/react
   - Registry dependencies: button, chip, search-input, separator, utils
+- [Integration Settings](https://aethlon.github.io/Kumi-UI/r/integration-settings.json): Kumi Integration Settings component, built on Base UI. — install: npx shadcn@latest add @kumi/integration-settings
+  - Dependencies: @phosphor-icons/react
+  - Registry dependencies: button, field, input, native-select, switch, utils
 - [Json Viewer](https://aethlon.github.io/Kumi-UI/r/json-viewer.json): Kumi Json Viewer component, built on Base UI. — install: npx shadcn@latest add @kumi/json-viewer
   - Registry dependencies: icons, utils
 - [Kanban Board](https://aethlon.github.io/Kumi-UI/r/kanban-board.json): Kumi Kanban Board component, built on Base UI. — install: npx shadcn@latest add @kumi/kanban-board
@@ -523,6 +538,8 @@
   - Registry dependencies: field, input, textarea, utils
 - [Request Inspector](https://aethlon.github.io/Kumi-UI/r/request-inspector.json): Kumi Request Inspector component, built on Base UI. — install: npx shadcn@latest add @kumi/request-inspector
   - Registry dependencies: table, tabs, utils
+- [Rerank List](https://aethlon.github.io/Kumi-UI/r/rerank-list.json): Kumi Rerank List component, built on Base UI. — install: npx shadcn@latest add @kumi/rerank-list
+  - Registry dependencies: utils
 - [Resizable Panels](https://aethlon.github.io/Kumi-UI/r/resizable-panels.json): Kumi Resizable Panels component, built on Base UI. — install: npx shadcn@latest add @kumi/resizable-panels
   - Registry dependencies: utils
 - [Response Stream](https://aethlon.github.io/Kumi-UI/r/response-stream.json): Kumi Response Stream component, built on Base UI. — install: npx shadcn@latest add @kumi/response-stream
@@ -546,6 +563,9 @@
   - Registry dependencies: utils
 - [Run History](https://aethlon.github.io/Kumi-UI/r/run-history.json): Kumi Run History component, built on Base UI. — install: npx shadcn@latest add @kumi/run-history
   - Registry dependencies: status-indicator, utils
+- [Run Transit](https://aethlon.github.io/Kumi-UI/r/run-transit.json): Kumi Run Transit component, built on Base UI. — install: npx shadcn@latest add @kumi/run-transit
+  - Dependencies: motion
+  - Registry dependencies: badge, utils
 - [Sandbox Status](https://aethlon.github.io/Kumi-UI/r/sandbox-status.json): Kumi Sandbox Status component, built on Base UI. — install: npx shadcn@latest add @kumi/sandbox-status
   - Dependencies: @phosphor-icons/react
   - Registry dependencies: button, progress, status-indicator, utils
@@ -588,6 +608,9 @@
 - [Slider](https://aethlon.github.io/Kumi-UI/r/slider.json): Kumi Slider component, built on Base UI. — install: npx shadcn@latest add @kumi/slider
   - Dependencies: @base-ui/react
   - Registry dependencies: utils
+- [Smart Recommendation](https://aethlon.github.io/Kumi-UI/r/smart-recommendation.json): Kumi Smart Recommendation component, built on Base UI. — install: npx shadcn@latest add @kumi/smart-recommendation
+  - Dependencies: @phosphor-icons/react, motion
+  - Registry dependencies: button, motion, utils
 - [Source Card](https://aethlon.github.io/Kumi-UI/r/source-card.json): Kumi Source Card component, built on Base UI. — install: npx shadcn@latest add @kumi/source-card
   - Registry dependencies: popover, utils
 - [Sparkles](https://aethlon.github.io/Kumi-UI/r/sparkles.json): Kumi Sparkles component, built on Base UI. — install: npx shadcn@latest add @kumi/sparkles
@@ -676,6 +699,10 @@
 - [Token Usage Chart](https://aethlon.github.io/Kumi-UI/r/token-usage-chart.json): Kumi Token Usage Chart component, built on Base UI. — install: npx shadcn@latest add @kumi/token-usage-chart
   - Dependencies: recharts
   - Registry dependencies: chart, utils
+- [Tool Access Map](https://aethlon.github.io/Kumi-UI/r/tool-access-map.json): Kumi Tool Access Map component, built on Base UI. — install: npx shadcn@latest add @kumi/tool-access-map
+  - Registry dependencies: utils
+- [Tool Activity](https://aethlon.github.io/Kumi-UI/r/tool-activity.json): Kumi Tool Activity component, built on Base UI. — install: npx shadcn@latest add @kumi/tool-activity
+  - Registry dependencies: utils
 - [Tool Call](https://aethlon.github.io/Kumi-UI/r/tool-call.json): Kumi Tool Call component, built on Base UI. — install: npx shadcn@latest add @kumi/tool-call
   - Registry dependencies: collapsible, icons, spinner, utils
 - [Tool Result Card](https://aethlon.github.io/Kumi-UI/r/tool-result-card.json): Kumi Tool Result Card component, built on Base UI. — install: npx shadcn@latest add @kumi/tool-result-card
@@ -711,6 +738,9 @@
 - [Voice Input](https://aethlon.github.io/Kumi-UI/r/voice-input.json): Kumi Voice Input component, built on Base UI. — install: npx shadcn@latest add @kumi/voice-input
   - Dependencies: @phosphor-icons/react
   - Registry dependencies: audio-waveform, button, icon-button, utils
+- [Voice Session](https://aethlon.github.io/Kumi-UI/r/voice-session.json): Kumi Voice Session component, built on Base UI. — install: npx shadcn@latest add @kumi/voice-session
+  - Dependencies: @phosphor-icons/react
+  - Registry dependencies: button, utils
 - [Webhook Log](https://aethlon.github.io/Kumi-UI/r/webhook-log.json): Kumi Webhook Log component, built on Base UI. — install: npx shadcn@latest add @kumi/webhook-log
   - Dependencies: @phosphor-icons/react
   - Registry dependencies: button, segmented-control, spinner, utils

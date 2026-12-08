@@ -11,6 +11,18 @@ import "../index.css"
 /* ------------------------------------------------------------------ */
 /* Foundations — utils, motion presets, icons, theme (no UI).      */
 /* ------------------------------------------------------------------ */
+export * from "@/components/ui/context-compaction"
+export * from "@/components/ui/context-map"
+export * from "@/components/ui/rerank-list"
+export * from "@/components/ui/tool-access-map"
+export * from "@/components/ui/tool-activity"
+export * from "@/components/ui/critical-path"
+export * from "@/components/ui/integration-settings"
+export * from "@/components/ui/voice-session"
+export * from "@/components/ui/decision-pipeline"
+export * from "@/components/ui/autonomy-dial"
+export * from "@/components/ui/smart-recommendation"
+export * from "@/components/ui/run-transit"
 export * from "./utils"
 export * from "./motion"
 export * from "./icons"
