@@ -14,7 +14,7 @@ import { join } from "node:path"
 const ROOT = process.cwd()
 const REGISTRY_PATH = join(ROOT, "registry.json")
 const PUBLIC_DIR = join(ROOT, "public")
-const REGISTRY_BASE = "https://aethlon.github.io/Kumi-UI/r/"
+const REGISTRY_BASE = "https://kumi.aethlon.xyz/r/"
 const DESIGN_GUIDE_URL =
   "https://github.com/Aethlon/Kumi-UI/blob/main/DESIGN-GUIDE.md"
 
@@ -27,7 +27,7 @@ if (!existsSync(REGISTRY_PATH)) {
 
 const registry = JSON.parse(readFileSync(REGISTRY_PATH, "utf8"))
 const homepage =
-  registry.homepage ?? "https://aethlon.github.io/Kumi-UI"
+  registry.homepage ?? "https://kumi.aethlon.xyz"
 const items = [...(registry.items ?? [])].sort((a, b) =>
   a.name.localeCompare(b.name),
 )

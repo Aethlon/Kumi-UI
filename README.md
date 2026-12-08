@@ -45,7 +45,7 @@ Add the registry to your `components.json`:
 ```json
 {
   "registries": {
-    "@Kumi": "https://aethlon.github.io/Kumi-UI/r/{name}.json"
+    "@Kumi": "https://kumi.aethlon.xyz/r/{name}.json"
   }
 }
 ```

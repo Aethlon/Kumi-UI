@@ -6,7 +6,7 @@ import { CodeBlock } from "../CodeBlock"
 
 const REGISTRY_JSON = `{
   "registries": {
-    "@Kumi": "https://aethlon.github.io/Kumi-UI/r/{name}.json"
+    "@Kumi": "https://kumi.aethlon.xyz/r/{name}.json"
   }
 }`
 
@@ -67,7 +67,7 @@ const TROUBLESHOOTING = [
   {
     label: "Registry URL is a placeholder",
     detail:
-      "https://aethlon.github.io/Kumi-UI is a placeholder origin. When the production domain is known, update the @Kumi entry in your components.json to match it.",
+      "https://kumi.aethlon.xyz is a placeholder origin. When the production domain is known, update the @Kumi entry in your components.json to match it.",
   },
 ] as const
 

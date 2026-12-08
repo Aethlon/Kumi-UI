@@ -37,7 +37,7 @@ In the consumer's `components.json`:
 ```json
 {
   "registries": {
-    "@Kumi": "https://aethlon.github.io/Kumi-UI/r/{name}.json"
+    "@Kumi": "https://kumi.aethlon.xyz/r/{name}.json"
   }
 }
 ```
@@ -83,7 +83,7 @@ The registry is static JSON, ideal for GitHub Pages. The included workflow
 the registry and deploys `public/` on every push to `main`.
 
 The URL in `components.json`, `registry.json` and this document uses the
-placeholder `https://aethlon.github.io/Kumi-UI`. Update all three when the
+placeholder `https://kumi.aethlon.xyz`. Update all three when the
 real domain is known.
 
 ## Adding a component to both channels
@@ -109,4 +109,4 @@ tools can discover every registry item, its description, registry URL and
 install command. It is generated from `registry.json` by
 `scripts/build-llms.mjs` and regenerated as the last step of
 `npm run registry` (or standalone via `npm run llms`). Once deployed to Pages
-it is available at `https://aethlon.github.io/Kumi-UI/llms.txt`.
+it is available at `https://kumi.aethlon.xyz/llms.txt`.

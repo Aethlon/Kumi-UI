@@ -5,7 +5,7 @@
  * Then: npx shadcn build   (emits public/r/*.json)
  *
  * The registry is shadcn-compatible: consumers add
- *   "@kumi": "https://aethlon.github.io/Kumi-UI/r/{name}.json"
+ *   "@kumi": "https://kumi.aethlon.xyz/r/{name}.json"
  * to components.json → registries, then run
  *   npx shadcn@latest add @kumi/button
  */
@@ -16,7 +16,7 @@ import { join } from "node:path"
 const ROOT = process.cwd()
 const UI_DIR = join(ROOT, "src/components/ui")
 
-const HOMEPAGE = "https://aethlon.github.io/Kumi-UI"
+const HOMEPAGE = "https://kumi.aethlon.xyz"
 
 /* npm packages a registry item must install, matched by import specifier */
 const PACKAGE_DEPS = [

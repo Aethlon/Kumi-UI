@@ -209,7 +209,7 @@ ui/*.tsx ──build-registry.mjs──▶ registry.json ──shadcn build─�
 - `shadcn build` validates `registry.json` against
   `components.json` (style `base-nova`, aliases in that file) and emits
   one JSON per item into `public/r/`. Consumers add
-  `"@kumi": "https://aethlon.github.io/Kumi-UI/r/{name}.json"` and run
+  `"@kumi": "https://kumi.aethlon.xyz/r/{name}.json"` and run
   `npx shadcn@latest add @kumi/<slug>`.
 - `scripts/build-llms.mjs` renders `public/llms.txt` from
   `registry.json` (llmstxt.org convention) so AI tools can discover
