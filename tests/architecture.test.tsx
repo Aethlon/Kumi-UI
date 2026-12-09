@@ -55,6 +55,9 @@ describe("packages/ui component contract", () => {
     for (const { slug, dir } of folders) {
       for (const file of [
         `${slug}.tsx`,
+        `${slug}.variants.ts`,
+        `${slug}.types.ts`,
+        `${slug}.test.tsx`,
         "index.ts",
         "registry.json",
         `examples/${slug}.tsx`,
@@ -66,20 +69,28 @@ describe("packages/ui component contract", () => {
     expect(missing).toEqual([])
   })
 
-  it("exports its variants and props through contract modules", () => {
-    const missing: string[] = []
+  it("variant, type and test modules agree with the component", () => {
+    const problems: string[] = []
     for (const { slug, dir } of folders) {
       const source = readFileSync(join(dir, `${slug}.tsx`), "utf8")
-      const hasVariants = /export\s+(?:const|\{)[^;]*\b\w*Variants\b/.test(source)
-      const hasProps = /export\s+(?:interface|type)\s+\w+Props\b/.test(source)
-      if (hasVariants && !existsSync(join(dir, `${slug}.variants.ts`))) {
-        missing.push(`${slug}.variants.ts`)
+      const variants = readFileSync(join(dir, `${slug}.variants.ts`), "utf8")
+      const types = readFileSync(join(dir, `${slug}.types.ts`), "utf8")
+      const test = readFileSync(join(dir, `${slug}.test.tsx`), "utf8")
+
+      const exportsVariants = /export\s+(?:const|\{)[^;]*\b\w*Variants\b/.test(source)
+      const exportsProps = /export\s+(?:interface|type)\s+\w+Props\b/.test(source)
+
+      if (exportsVariants && !variants.includes('from "./' + slug + '"')) {
+        problems.push(`${slug}: variants exist in source but not in the module`)
       }
-      if (hasProps && !existsSync(join(dir, `${slug}.types.ts`))) {
-        missing.push(`${slug}.types.ts`)
+      if (exportsProps && !types.includes('from "./' + slug + '"')) {
+        problems.push(`${slug}: props type exists in source but not in the module`)
+      }
+      if (!/\.\/examples\//.test(test) && !/from "\.\/\w/.test(test)) {
+        problems.push(`${slug}: test does not render the component or its example`)
       }
     }
-    expect(missing).toEqual([])
+    expect(problems).toEqual([])
   })
 
   it("registry.json agrees with the folder it lives in", () => {

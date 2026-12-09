@@ -58,3 +58,21 @@ if (typeof navigator !== "undefined" && !navigator.clipboard) {
     value: { writeText: vi.fn(async () => undefined) },
   })
 }
+
+// IntersectionObserver: ScrollSpy and lazy sections observe in the browser.
+class IntersectionObserverStub {
+  root = null
+  rootMargin = ""
+  thresholds = []
+  observe() {}
+  unobserve() {}
+  disconnect() {}
+  takeRecords() {
+    return []
+  }
+}
+if (!("IntersectionObserver" in globalThis)) {
+  Object.defineProperty(globalThis, "IntersectionObserver", {
+    value: IntersectionObserverStub,
+  })
+}

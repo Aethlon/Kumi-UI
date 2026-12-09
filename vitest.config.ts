@@ -45,5 +45,10 @@ export default defineConfig({
     // The architecture guard walks the whole packages/ui tree from disk; on
     // cold / slow filesystems that legitimately exceeds Vitest's 5s default.
     testTimeout: 30_000,
+    // 298 co-located smoke files: a fresh jsdom per file costs more than the
+    // tests themselves. Reuse the environment per worker; the smoke tests are
+    // render-only and add no global state.
+    isolate: false,
+    maxWorkers: "50%",
   },
 })

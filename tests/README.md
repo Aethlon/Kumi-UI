@@ -19,7 +19,7 @@ Both are picked up by `test.include`
 | --- | --- | --- |
 | `tests/architecture.test.tsx` | Repository contract guard (node env) | Filesystem assertions that fail the build on a structural regression: every `packages/ui/src/<slug>/` folder exposes `<slug>.tsx` + `index.ts` + `registry.json`; every `registry.json` agrees with its folder (name, `registry:ui`, files, capabilities); package sources never import the app alias (`@/...`) and resolve foundations only through `@kumi/*`; every legacy `src/components/ui/*.tsx` is a pointer into `packages/ui`. Fast, deterministic, no rendering. |
 | `tests/*.test.tsx` (flat) | Cross-cutting suites | Whole-library sweeps that span many components at once (`smoke.test.tsx`, `interactions.test.tsx`). Keep cross-cutting suites here, not in component folders. |
-| `packages/ui/src/<slug>/<slug>.test.tsx` | Component unit | The default home for a component's tests: render, variants, props, interaction, keyboard, and a11y for exactly one `<slug>`. Co-located with `<slug>.tsx`, imported as `./<slug>` (or `@kumi/ui/<slug>`). |
+| `packages/ui/src/<slug>/<slug>.test.tsx` | Component smoke / unit | Every folder ships one. Generated files render the canonical example from `examples/` and check that `aria-labelledby` / `aria-describedby` references resolve; `button`, `dialog` and `switch` carry hand-written interaction and focus suites. |
 | `tests/accessibility/` | Planned stub | axe-core scans and keyboard/focus checks (see its README). |
 | `tests/visual/` | Planned stub | Playwright screenshot baselines (see its README). |
 | `tests/integration/` | Planned stub | RTL composed, multi-component flows (see its README). |
