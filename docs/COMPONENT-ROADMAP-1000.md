@@ -890,76 +890,76 @@ Existing: 356 components. Planned additions: 924. Target total: 1280.
 
 ## Generative (+73)
 
-- [ ] `image-preview` — Image Preview
-- [ ] `image-grid` — Image Grid
-- [ ] `image-carousel` — Image Carousel
-- [ ] `image-compare` — Image Compare
-- [ ] `before-after-slider` — Before After Slider
-- [ ] `image-editor-bar` — Image Editor Bar
-- [ ] `image-tools` — Image Tools
-- [ ] `prompt-gallery` — Prompt Gallery
-- [ ] `generation-card` — Generation Card
-- [ ] `generation-grid` — Generation Grid
-- [ ] `generation-history` — Generation History
-- [ ] `variant-grid` — Variant Grid
-- [ ] `style-picker` — Style Picker
-- [ ] `aspect-picker` — Aspect Picker
-- [ ] `seed-control` — Seed Control
-- [ ] `steps-slider` — Steps Slider
-- [ ] `guidance-slider` — Guidance Slider
-- [ ] `sampler-picker` — Sampler Picker
-- [ ] `model-picker-gen` — Model Picker Gen
-- [ ] `upscale-button` — Upscale Button
-- [ ] `inpaint-canvas` — Inpaint Canvas
-- [ ] `mask-editor` — Mask Editor
-- [ ] `brush-tools` — Brush Tools
-- [ ] `canvas-toolbar` — Canvas Toolbar
-- [ ] `artboard` — Artboard
-- [ ] `asset-card` — Asset Card
-- [ ] `asset-grid` — Asset Grid
-- [ ] `asset-list` — Asset List
-- [ ] `asset-picker` — Asset Picker
-- [ ] `media-card` — Media Card
-- [ ] `media-grid` — Media Grid
-- [ ] `media-row` — Media Row
-- [ ] `video-card` — Video Card
-- [ ] `video-preview` — Video Preview
-- [ ] `video-timeline` — Video Timeline
-- [ ] `audio-card` — Audio Card
-- [ ] `audio-player-card` — Audio Player Card
-- [ ] `waveform-editor` — Waveform Editor
-- [ ] `voice-picker` — Voice Picker
-- [ ] `voice-card` — Voice Card
-- [ ] `script-card` — Script Card
-- [ ] `storyboard-board` — Storyboard Board
-- [ ] `scene-card` — Scene Card
-- [ ] `character-card` — Character Card
-- [ ] `style-card` — Style Card
-- [ ] `preset-card` — Preset Card
-- [ ] `template-card` — Template Card
-- [ ] `template-gallery` — Template Gallery
-- [ ] `layout-card` — Layout Card
-- [ ] `block-card` — Block Card
-- [ ] `section-block` — Section Block
-- [ ] `hero-block` — Hero Block
-- [ ] `cta-block` — Cta Block
-- [ ] `feature-block` — Feature Block
-- [ ] `pricing-block` — Pricing Block
-- [ ] `testimonial-block` — Testimonial Block
-- [ ] `faq-block` — Faq Block
-- [ ] `gallery-block` — Gallery Block
-- [ ] `form-block` — Form Block
-- [ ] `widget-block` — Widget Block
-- [ ] `embed-card` — Embed Card
-- [ ] `embed-block` — Embed Block
-- [ ] `generated-text-card` — Generated Text Card
-- [ ] `generated-list-card` — Generated List Card
-- [ ] `generated-table-card` — Generated Table Card
-- [ ] `generated-chart-card` — Generated Chart Card
-- [ ] `ai-form-builder` — Ai Form Builder
-- [ ] `form-preview` — Form Preview
-- [ ] `schema-builder` — Schema Builder
-- [ ] `field-builder` — Field Builder
-- [ ] `block-builder` — Block Builder
-- [ ] `page-builder-bar` — Page Builder Bar
-- [ ] `canvas-frame` — Canvas Frame
+- [x] `image-preview` — Image Preview
+- [x] `image-grid` — Image Grid
+- [x] `image-carousel` — Image Carousel
+- [x] `image-compare` — Image Compare
+- [x] `before-after-slider` — Before After Slider
+- [x] `image-editor-bar` — Image Editor Bar
+- [x] `image-tools` — Image Tools
+- [x] `prompt-gallery` — Prompt Gallery
+- [x] `generation-card` — Generation Card
+- [x] `generation-grid` — Generation Grid
+- [x] `generation-history` — Generation History
+- [x] `variant-grid` — Variant Grid
+- [x] `style-picker` — Style Picker
+- [x] `aspect-picker` — Aspect Picker
+- [x] `seed-control` — Seed Control
+- [x] `steps-slider` — Steps Slider
+- [x] `guidance-slider` — Guidance Slider
+- [x] `sampler-picker` — Sampler Picker
+- [x] `model-picker-gen` — Model Picker Gen
+- [x] `upscale-button` — Upscale Button
+- [x] `inpaint-canvas` — Inpaint Canvas
+- [x] `mask-editor` — Mask Editor
+- [x] `brush-tools` — Brush Tools
+- [x] `canvas-toolbar` — Canvas Toolbar
+- [x] `artboard` — Artboard
+- [x] `asset-card` — Asset Card
+- [x] `asset-grid` — Asset Grid
+- [x] `asset-list` — Asset List
+- [x] `asset-picker` — Asset Picker
+- [x] `media-card` — Media Card
+- [x] `media-grid` — Media Grid
+- [x] `media-row` — Media Row
+- [x] `video-card` — Video Card
+- [x] `video-preview` — Video Preview
+- [x] `video-timeline` — Video Timeline
+- [x] `audio-card` — Audio Card
+- [x] `audio-player-card` — Audio Player Card
+- [x] `waveform-editor` — Waveform Editor
+- [x] `voice-picker` — Voice Picker
+- [x] `voice-card` — Voice Card
+- [x] `script-card` — Script Card
+- [x] `storyboard-board` — Storyboard Board
+- [x] `scene-card` — Scene Card
+- [x] `character-card` — Character Card
+- [x] `style-card` — Style Card
+- [x] `preset-card` — Preset Card
+- [x] `template-card` — Template Card
+- [x] `template-gallery` — Template Gallery
+- [x] `layout-card` — Layout Card
+- [x] `block-card` — Block Card
+- [x] `section-block` — Section Block
+- [x] `hero-block` — Hero Block
+- [x] `cta-block` — Cta Block
+- [x] `feature-block` — Feature Block
+- [x] `pricing-block` — Pricing Block
+- [x] `testimonial-block` — Testimonial Block
+- [x] `faq-block` — Faq Block
+- [x] `gallery-block` — Gallery Block
+- [x] `form-block` — Form Block
+- [x] `widget-block` — Widget Block
+- [x] `embed-card` — Embed Card
+- [x] `embed-block` — Embed Block
+- [x] `generated-text-card` — Generated Text Card
+- [x] `generated-list-card` — Generated List Card
+- [x] `generated-table-card` — Generated Table Card
+- [x] `generated-chart-card` — Generated Chart Card
+- [x] `ai-form-builder` — Ai Form Builder
+- [x] `form-preview` — Form Preview
+- [x] `schema-builder` — Schema Builder
+- [x] `field-builder` — Field Builder
+- [x] `block-builder` — Block Builder
+- [x] `page-builder-bar` — Page Builder Bar
+- [x] `canvas-frame` — Canvas Frame
