@@ -10,6 +10,77 @@ interface CitedSource {
   url?: string
 }
 
+const SOURCE_ACCENTS = [
+  {
+    badge: "bg-rx-sky/15 text-rx-sky border-rx-sky/30",
+    badgeActive: "bg-rx-sky text-background border-rx-sky",
+    sentenceHighlight: "bg-rx-sky/15 text-foreground shadow-[inset_0_-1.5px_0_var(--rx-sky)]",
+    cardRing: "ring-1 ring-rx-sky/50 bg-rx-sky/[0.06]",
+    numTile: "bg-rx-sky/15 text-rx-sky",
+  },
+  {
+    badge: "bg-rx-emerald/15 text-rx-emerald border-rx-emerald/30",
+    badgeActive: "bg-rx-emerald text-background border-rx-emerald",
+    sentenceHighlight: "bg-rx-emerald/15 text-foreground shadow-[inset_0_-1.5px_0_var(--rx-emerald)]",
+    cardRing: "ring-1 ring-rx-emerald/50 bg-rx-emerald/[0.06]",
+    numTile: "bg-rx-emerald/15 text-rx-emerald",
+  },
+  {
+    badge: "bg-rx-amber/15 text-rx-amber border-rx-amber/30",
+    badgeActive: "bg-rx-amber text-background border-rx-amber",
+    sentenceHighlight: "bg-rx-amber/15 text-foreground shadow-[inset_0_-1.5px_0_var(--rx-amber)]",
+    cardRing: "ring-1 ring-rx-amber/50 bg-rx-amber/[0.06]",
+    numTile: "bg-rx-amber/15 text-rx-amber",
+  },
+  {
+    badge: "bg-rx-violet/15 text-rx-violet border-rx-violet/30",
+    badgeActive: "bg-rx-violet text-background border-rx-violet",
+    sentenceHighlight: "bg-rx-violet/15 text-foreground shadow-[inset_0_-1.5px_0_var(--rx-violet)]",
+    cardRing: "ring-1 ring-rx-violet/50 bg-rx-violet/[0.06]",
+    numTile: "bg-rx-violet/15 text-rx-violet",
+  },
+] as const
+
+interface ClaimSegment {
+  leadingBreak: string
+  claimText: string
+  citationIndices: number[]
+}
+
+/**
+ * Parse text into claim segments so hovering Source `i` highlights the entire
+ * sentence/clause citing `[i+1]` while softening unrelated sentences.
+ */
+function parseClaimSegments(text: string): ClaimSegment[] {
+  const segments: ClaimSegment[] = []
+  // Split at sentence punctuation or newline while keeping trailing separators intact
+  const tokenRegex = /([\s\S]*?(?:(?:\[\d+\])+[.,;!?]?|[.!?\n]+|$))/g
+  let match: RegExpExecArray | null
+
+  while ((match = tokenRegex.exec(text)) !== null) {
+    const raw = match[1]
+    if (!raw) {
+      if (match.index === tokenRegex.lastIndex) tokenRegex.lastIndex += 1
+      continue
+    }
+    const leadMatch = /^([.,;!?\s]+)(.*)$/s.exec(raw)
+    const leadingBreak = leadMatch ? leadMatch[1] : ""
+    const body = leadMatch ? leadMatch[2] : raw
+
+    const cites: number[] = []
+    for (const m of body.matchAll(/\[(\d+)\]/g)) {
+      const idx = Number(m[1]) - 1
+      if (!Number.isNaN(idx)) cites.push(idx)
+    }
+
+    if (!leadingBreak && !body) continue
+    segments.push({ leadingBreak, claimText: body, citationIndices: cites })
+    if (tokenRegex.lastIndex >= text.length) break
+  }
+
+  return segments
+}
+
 function CitedAnswer({
   text,
   sources,
@@ -21,103 +92,150 @@ function CitedAnswer({
   sourcesLabel?: string
   className?: string
 }) {
-  const [activeIndex, setActiveIndex] = React.useState<number | null>(null)
+  const [hoveredIndex, setHoveredIndex] = React.useState<number | null>(null)
+  const [lockedIndex, setLockedIndex] = React.useState<number | null>(null)
   const [expandedIndex, setExpandedIndex] = React.useState<number | null>(null)
   const sourceRefs = React.useRef<(HTMLDivElement | null)[]>([])
 
-  function activate(index: number) {
-    setActiveIndex(index)
-  }
+  const activeIndex = hoveredIndex ?? lockedIndex
+  const hasFocus = activeIndex !== null && activeIndex >= 0 && activeIndex < sources.length
 
   function select(index: number) {
-    setActiveIndex(index)
-    setExpandedIndex(index)
-    const element = sourceRefs.current[index]
-    element?.scrollIntoView?.({ behavior: "smooth", block: "nearest" })
+    setLockedIndex((prev) => (prev === index ? null : index))
+    setExpandedIndex((prev) => (prev === index ? null : index))
+    sourceRefs.current[index]?.scrollIntoView?.({ behavior: "smooth", block: "nearest" })
   }
 
-  const parts = text.split(/(\[\d+\])/g)
+  const segments = React.useMemo(() => parseClaimSegments(text), [text])
+  const activeAccent = hasFocus ? SOURCE_ACCENTS[activeIndex % SOURCE_ACCENTS.length] : null
 
   return (
     <div
       data-slot="cited-answer"
       className={cn(
-        "flex w-full max-w-2xl flex-col gap-4 rounded-2xl bg-card p-4 shadow-[var(--shadow-card)]",
+        "flex w-full max-w-2xl flex-col gap-4 rounded-2xl border border-border/35 bg-card p-4 sm:p-5",
         className,
       )}
     >
-      <p className="text-sm font-normal whitespace-pre-wrap text-foreground">
-        {parts.map((part, partIndex) => {
-          const match = /^\[(\d+)\]$/.exec(part)
-          if (!match) return <React.Fragment key={partIndex}>{part}</React.Fragment>
+      <p className="text-sm font-normal leading-relaxed whitespace-pre-wrap text-foreground">
+        {segments.map((seg, segIdx) => {
+          const segMatchesFocus = hasFocus && seg.citationIndices.includes(activeIndex)
+          const parts = seg.claimText.split(/(\[\d+\])/g)
 
-          const n = Number(match[1])
-          const sourceIndex = n - 1
-          const exists = sourceIndex >= 0 && sourceIndex < sources.length
-          if (!exists) {
-            return (
-              <span key={partIndex} className="font-dotmatrix text-xs text-muted-foreground">
-                {part}
-              </span>
-            )
-          }
-
-          const active = activeIndex === sourceIndex
           return (
-            <button
-              key={partIndex}
-              type="button"
-              data-slot="cited-answer-marker"
-              aria-label={`Source ${n}: ${sources[sourceIndex].title}`}
-              onMouseEnter={() => activate(sourceIndex)}
-              onMouseLeave={() => setActiveIndex(null)}
-              onFocus={() => activate(sourceIndex)}
-              onBlur={() => setActiveIndex(null)}
-              onClick={() => select(sourceIndex)}
-              className={cn(
-                "mx-0.5 inline-flex translate-y-[-1px] items-center rounded-md px-1.5 py-0.5 align-baseline font-dotmatrix text-[0.65rem] outline-none transition-colors duration-200 ease-[var(--ease-snappy)] focus-visible:ring-2 focus-visible:ring-ring/60",
-                active
-                  ? "bg-brand/20 text-brand"
-                  : "bg-brand/10 text-brand hover:bg-brand/20",
-              )}
-            >
-              {n}
-            </button>
+            <React.Fragment key={segIdx}>
+              {seg.leadingBreak ? (
+                <span className={cn(hasFocus && "text-muted-foreground/45 transition-colors duration-200")}>
+                  {seg.leadingBreak}
+                </span>
+              ) : null}
+              <span
+                data-highlighted={segMatchesFocus || undefined}
+                className={cn(
+                  "rounded-sm transition-all duration-200 ease-[var(--ease-snappy)]",
+                  segMatchesFocus && activeAccent
+                    ? cn("px-1 py-0.5 -mx-0.5", activeAccent.sentenceHighlight)
+                    : hasFocus && "text-muted-foreground/40",
+                )}
+              >
+                {parts.map((part, partIndex) => {
+                  const m = /^\[(\d+)\]$/.exec(part)
+                  if (!m) return <React.Fragment key={partIndex}>{part}</React.Fragment>
+
+                  const n = Number(m[1])
+                  const sourceIndex = n - 1
+                  const exists = sourceIndex >= 0 && sourceIndex < sources.length
+                  if (!exists) {
+                    return (
+                      <span key={partIndex} className="font-dotmatrix text-xs text-muted-foreground">
+                        {part}
+                      </span>
+                    )
+                  }
+
+                  const accent = SOURCE_ACCENTS[sourceIndex % SOURCE_ACCENTS.length]
+                  const active = activeIndex === sourceIndex
+
+                  return (
+                    <button
+                      key={partIndex}
+                      type="button"
+                      data-slot="cited-answer-marker"
+                      aria-label={`Source ${n}: ${sources[sourceIndex].title}`}
+                      onMouseEnter={() => setHoveredIndex(sourceIndex)}
+                      onMouseLeave={() => setHoveredIndex(null)}
+                      onFocus={() => setHoveredIndex(sourceIndex)}
+                      onBlur={() => setHoveredIndex(null)}
+                      onClick={() => select(sourceIndex)}
+                      className={cn(
+                        "mx-0.5 inline-flex translate-y-[-1px] items-center rounded border px-1.5 py-0.25 align-baseline font-dotmatrix text-[0.65rem] outline-none transition-all duration-200 ease-[var(--ease-snappy)] focus-visible:ring-2 focus-visible:ring-ring/60",
+                        active ? accent.badgeActive : accent.badge,
+                      )}
+                    >
+                      {n}
+                    </button>
+                  )
+                })}
+              </span>
+            </React.Fragment>
           )
         })}
       </p>
 
       {sources.length > 0 ? (
-        <div className="flex flex-col gap-2">
-          <p className="text-micro">
-            {sourcesLabel}{" "}
-            <span className="tabular-nums">{sources.length}</span>
-          </p>
-          <div className="flex flex-col gap-2">
+        <div className="flex flex-col gap-2 border-t border-border/25 pt-3.5">
+          <div className="flex items-center justify-between gap-2">
+            <p className="text-micro">
+              {sourcesLabel} <span className="tabular-nums">{sources.length}</span>
+            </p>
+            <span className="font-dotmatrix text-[0.6rem] text-muted-foreground uppercase">
+              {hasFocus ? `FOCUSING SOURCE [${activeIndex + 1}]` : "HOVER SOURCE TO FOCUS CLAIM"}
+            </span>
+          </div>
+
+          <div className="grid gap-1.5">
             {sources.map((source, index) => {
+              const accent = SOURCE_ACCENTS[index % SOURCE_ACCENTS.length]
               const active = activeIndex === index
               const expanded = expandedIndex === index
+
               return (
                 <div
                   key={`${source.title}-${index}`}
                   ref={(element) => {
                     sourceRefs.current[index] = element
                   }}
+                  role="button"
+                  tabIndex={0}
                   data-slot="cited-answer-source"
                   data-active={active || undefined}
-                  onMouseEnter={() => activate(index)}
-                  onMouseLeave={() => setActiveIndex(null)}
+                  onMouseEnter={() => setHoveredIndex(index)}
+                  onMouseLeave={() => setHoveredIndex(null)}
+                  onFocus={() => setHoveredIndex(index)}
+                  onBlur={() => setHoveredIndex(null)}
+                  onClick={() => select(index)}
+                  onKeyDown={(e) => {
+                    if (e.key === "Enter" || e.key === " ") {
+                      e.preventDefault()
+                      select(index)
+                    }
+                  }}
                   className={cn(
-                    "flex w-full items-start gap-3 rounded-xl bg-muted/40 p-3 transition-colors duration-200 ease-[var(--ease-snappy)] hover:bg-muted/70",
-                    active && "bg-muted/70 ring-2 ring-brand/40",
+                    "flex w-full cursor-pointer items-start gap-3 rounded-xl border border-border/25 bg-muted/30 p-3 text-left transition-all duration-200 ease-[var(--ease-snappy)] outline-none hover:bg-muted/55 focus-visible:ring-2 focus-visible:ring-ring/60",
+                    active && accent.cardRing,
+                    hasFocus && !active && "opacity-55",
                   )}
                 >
                   <span
                     aria-hidden
-                    className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-background font-dotmatrix text-xs text-foreground"
+                    className={cn(
+                      "flex size-7 shrink-0 items-center justify-center rounded-md font-dotmatrix text-xs transition-colors",
+                      active ? accent.badgeActive : accent.numTile,
+                    )}
                   >
                     {index + 1}
                   </span>
+
                   <span className="min-w-0 flex-1">
                     <span className="flex items-center gap-1.5">
                       <span className="min-w-0 flex-1 truncate text-sm font-normal text-foreground">
@@ -128,6 +246,7 @@ function CitedAnswer({
                           href={source.url}
                           target="_blank"
                           rel="noreferrer"
+                          onClick={(e) => e.stopPropagation()}
                           aria-label={`Open source ${index + 1}: ${source.title}`}
                           className="shrink-0 rounded-md p-0.5 text-muted-foreground outline-none transition-colors duration-200 ease-[var(--ease-snappy)] hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/60"
                         >
@@ -140,7 +259,7 @@ function CitedAnswer({
                     </span>
                     <span
                       className={cn(
-                        "mt-1 block text-xs font-normal text-muted-foreground",
+                        "mt-1 block text-xs leading-relaxed font-normal text-muted-foreground",
                         expanded ? undefined : "line-clamp-2",
                       )}
                     >

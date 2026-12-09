@@ -1,6 +1,13 @@
 import * as React from "react"
-import { CaretLeft, CaretRight } from "@phosphor-icons/react"
+import { CaretLeft, CaretRight, Clock } from "@phosphor-icons/react"
 
+import {
+  AgentMark,
+  AgentStatusPill,
+  AgentSurface,
+  AgentSurfaceHeader,
+  AgentTelemetryStrip,
+} from "../agent-ui"
 import { Button } from "../button/button"
 import { cn } from "@kumi/utils"
 
@@ -13,6 +20,7 @@ function RunWindow({
   defaultStartHour = 2,
   defaultEndHour = 6,
   nowHour = 4.2,
+  showTelemetry = true,
   onChange,
   className,
 }: {
@@ -20,6 +28,7 @@ function RunWindow({
   defaultStartHour?: number
   defaultEndHour?: number
   nowHour?: number
+  showTelemetry?: boolean
   onChange?: (startHour: number, endHour: number) => void
   className?: string
 }) {
@@ -38,47 +47,57 @@ function RunWindow({
   const leftPct = (startHour / 24) * 100
   const widthPct = ((endHour - startHour) / 24) * 100
   const nowPct = (Math.min(24, Math.max(0, nowHour)) / 24) * 100
+  const inWindow = nowHour >= startHour && nowHour <= endHour
 
   return (
-    <section
+    <AgentSurface
       data-slot="run-window"
       aria-label={`${agent} run window`}
-      className={cn(
-        "flex w-full max-w-lg flex-col gap-3 rounded-2xl bg-card p-4 shadow-[var(--shadow-card)]",
-        className,
-      )}
+      className={cn("max-w-lg", className)}
     >
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <div>
-          <p className="text-micro">{agent}</p>
-          <p className="mt-0.5 font-dotmatrix text-sm text-foreground tabular-nums">
-            {formatHour(startHour)} – {formatHour(endHour)} UTC
-          </p>
-        </div>
-        <div className="flex items-center gap-1">
-          <Button
-            size="icon-xs"
-            variant="secondary"
-            disabled={startHour <= 0}
-            onClick={() => shift(-1)}
-            aria-label="Shift window earlier"
-          >
-            <CaretLeft size={13} weight="light" />
-          </Button>
-          <Button
-            size="icon-xs"
-            variant="secondary"
-            disabled={endHour >= 24}
-            onClick={() => shift(1)}
-            aria-label="Shift window later"
-          >
-            <CaretRight size={13} weight="light" />
-          </Button>
-        </div>
-      </div>
+      <AgentSurfaceHeader
+        icon={<AgentMark name={agent} active={inWindow} size="sm" />}
+        title={agent}
+        subtitle={`${formatHour(startHour)} – ${formatHour(endHour)} UTC`}
+        right={
+          <div className="flex items-center gap-1">
+            <AgentStatusPill
+              status={inWindow ? "running" : "idle"}
+              label={inWindow ? "Inside window" : "Outside window"}
+            />
+            <Button
+              size="icon-xs"
+              variant="secondary"
+              disabled={startHour <= 0}
+              onClick={() => shift(-1)}
+              aria-label="Shift window earlier"
+            >
+              <CaretLeft size={13} weight="light" />
+            </Button>
+            <Button
+              size="icon-xs"
+              variant="secondary"
+              disabled={endHour >= 24}
+              onClick={() => shift(1)}
+              aria-label="Shift window later"
+            >
+              <CaretRight size={13} weight="light" />
+            </Button>
+          </div>
+        }
+      />
+
+      {showTelemetry ? (
+        <AgentTelemetryStrip
+          cells={[
+            { label: "Window", value: `${formatHour(startHour)}–${formatHour(endHour)}` },
+            { label: "Duration", value: `${endHour - startHour}h` },
+            { label: "Now UTC", value: formatHour(Math.floor(nowHour)) },
+          ]}
+        />
+      ) : null}
 
       <div className="relative h-12 rounded-xl bg-muted/40 px-1">
-        {/* Tick marks every 6h */}
         {[0, 6, 12, 18, 24].map((tick) => (
           <span
             key={tick}
@@ -87,18 +106,17 @@ function RunWindow({
             style={{ left: `${(tick / 24) * 100}%` }}
           />
         ))}
-        {/* Allowed window block */}
         <div
           className="absolute top-2 bottom-2 flex items-center justify-between rounded-lg bg-foreground/85 px-1.5 text-background transition-[left,width] duration-300 ease-[var(--ease-smooth)]"
           style={{ left: `${leftPct}%`, width: `${widthPct}%` }}
         >
           <span aria-hidden className="h-4 w-0.5 rounded-full bg-background/50" />
-          <span className="truncate font-dotmatrix text-[0.6rem] uppercase">
+          <span className="inline-flex items-center gap-1 truncate font-dotmatrix text-[0.6rem] uppercase">
+            <Clock size={10} weight="light" aria-hidden />
             ALLOW
           </span>
           <span aria-hidden className="h-4 w-0.5 rounded-full bg-background/50" />
         </div>
-        {/* Now hairline */}
         <div
           aria-hidden
           className="absolute -top-1 -bottom-1 w-px bg-foreground"
@@ -113,7 +131,7 @@ function RunWindow({
         <span>18:00</span>
         <span>24:00</span>
       </div>
-    </section>
+    </AgentSurface>
   )
 }
 

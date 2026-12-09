@@ -6,7 +6,7 @@ import {
   type TouchEvent as ReactTouchEvent,
 } from "react"
 import { AnimatePresence, motion } from "motion/react"
-import { List, MagnifyingGlass, Moon, Star, Sun } from "@phosphor-icons/react"
+import { GithubLogo, List, MagnifyingGlass, Moon, Star, Sun } from "@phosphor-icons/react"
 
 import { Button } from "@kumi/ui/button"
 import { Input } from "@kumi/ui/input"
@@ -42,6 +42,7 @@ import { Tokens } from "./pages/Tokens"
 import { DocsIndex } from "./pages/DocsIndex"
 import { MdxDoc } from "./pages/MdxDoc"
 import { ComponentsBrowse } from "./pages/ComponentsBrowse"
+import { LandingNavbar } from "./pages/landing/LandingNavbar"
 
 interface NavItem {
   id: string
@@ -732,25 +733,36 @@ function Header({
           )}
         </div>
 
-        {/* Desktop: breadcrumb — unchanged behaviour, tighter semantics. */}
+        {/* Desktop: breadcrumb — parent segments navigate back cleanly. */}
         <nav
           aria-label="Breadcrumb"
           className="hidden min-w-0 items-center gap-1.5 font-dotmatrix text-xs text-muted-foreground md:flex"
         >
-          {crumbs.map((crumb, index) => (
-            <span key={crumb} className="flex min-w-0 items-center gap-1.5">
-              {index > 0 && <span className="text-muted-foreground/50">/</span>}
-              <span
-                aria-current={index === crumbs.length - 1 ? "page" : undefined}
-                className={cn(
-                  "truncate",
-                  index === crumbs.length - 1 && "text-foreground",
+          {crumbs.map((crumb, index) => {
+            const isLast = index === crumbs.length - 1
+            const parentRoute = !isLast && context.parent ? context.parent.route : null
+            return (
+              <span key={crumb} className="flex min-w-0 items-center gap-1.5">
+                {index > 0 && <span className="text-muted-foreground/50">/</span>}
+                {parentRoute !== null ? (
+                  <button
+                    type="button"
+                    onClick={() => onNavigate(parentRoute)}
+                    className="truncate transition-colors hover:text-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring/50"
+                  >
+                    {crumb}
+                  </button>
+                ) : (
+                  <span
+                    aria-current={isLast ? "page" : undefined}
+                    className={cn("truncate", isLast && "text-foreground")}
+                  >
+                    {crumb}
+                  </span>
                 )}
-              >
-                {crumb}
               </span>
-            </span>
-          ))}
+            )
+          })}
         </nav>
 
         <div className="ml-auto flex shrink-0 items-center gap-0.5 md:gap-1.5">
@@ -775,6 +787,16 @@ function Header({
           >
             <SearchIcon />
           </Button>
+          <a
+            href="https://github.com/Aethlon/Kumi-UI"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Kumi UI on GitHub"
+            title="View Kumi UI on GitHub (MIT)"
+            className="inline-flex size-11 items-center justify-center rounded-lg text-muted-foreground transition-colors duration-[var(--duration-micro)] ease-[var(--ease-snappy)] hover:bg-accent hover:text-foreground outline-none focus-visible:ring-3 focus-visible:ring-ring/50 md:size-7"
+          >
+            <GithubLogo size={16} weight="light" aria-hidden />
+          </a>
           <Button
             variant="ghost"
             size="icon"
@@ -811,9 +833,12 @@ function CommandPalette({
         <CommandList>
           <CommandEmpty>No results found.</CommandEmpty>
           <CommandGroup heading="Pages">
-            <CommandItem onSelect={() => go("")}>Overview</CommandItem>
+            <CommandItem onSelect={() => go("")}>Home / Overview</CommandItem>
             <CommandItem onSelect={() => go("components")}>
-              Components
+              Components catalog
+            </CommandItem>
+            <CommandItem onSelect={() => go("components/node-canvas")}>
+              Node canvas
             </CommandItem>
             <CommandItem onSelect={() => go("tokens")}>
               Design tokens
@@ -1079,6 +1104,10 @@ export default function Viewer() {
     const isFirst = isFirstRoute.current
     isFirstRoute.current = false
     currentRoute.current = route
+    document.title =
+      route === ""
+        ? "Kumi — Agent & Workflow Component Library"
+        : `${routeTitle(route)} — Kumi`
     if (navOpenRef.current) beginClose()
 
     if ("scrollRestoration" in history) history.scrollRestoration = "manual"
@@ -1433,49 +1462,71 @@ export default function Viewer() {
         {routeTitle(route)}
       </span>
 
-      <div className="mx-auto flex w-full max-w-[1440px]">
-        <aside className="sticky top-0 hidden h-svh w-64 shrink-0 md:block">
-          <SidebarNav
-            route={route}
-            onNavigate={go}
+      {route === "" ? (
+        <div className="flex min-h-svh flex-col">
+          <LandingNavbar
             onOpenSearch={() => setCommandOpen(true)}
-          />
-        </aside>
-
-        <div className="min-w-0 flex-1">
-          <Header
-            route={route}
-            navOpen={navOpen}
             onOpenNav={openNav}
-            onOpenSearch={() => setCommandOpen(true)}
-            onNavigate={go}
           />
-          <main
-            ref={mainRef}
-            tabIndex={-1}
-            className={cn(
-              "mx-auto w-full px-5 pt-10 pb-24 outline-none sm:px-10 lg:px-14",
-              route === "components" ||
-              route === "showcase" ||
-              route.startsWith("components/")
-                ? "max-w-none"
-                : "max-w-4xl",
-            )}
-          >
+          <main ref={mainRef} tabIndex={-1} className="w-full flex-1 outline-none">
             <AnimatePresence mode="wait" initial={false}>
               <motion.div
-                key={route}
-                initial={{ opacity: 0, y: 8 }}
+                key="landing"
+                initial={{ opacity: 0, y: 6 }}
                 animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -6 }}
-                transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+                exit={{ opacity: 0, y: -4 }}
+                transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
               >
                 {page}
               </motion.div>
             </AnimatePresence>
           </main>
         </div>
-      </div>
+      ) : (
+        <div className="mx-auto flex w-full max-w-[1440px]">
+          <aside className="sticky top-0 hidden h-svh w-64 shrink-0 md:block">
+            <SidebarNav
+              route={route}
+              onNavigate={go}
+              onOpenSearch={() => setCommandOpen(true)}
+            />
+          </aside>
+
+          <div className="min-w-0 flex-1">
+            <Header
+              route={route}
+              navOpen={navOpen}
+              onOpenNav={openNav}
+              onOpenSearch={() => setCommandOpen(true)}
+              onNavigate={go}
+            />
+            <main
+              ref={mainRef}
+              tabIndex={-1}
+              className={cn(
+                "mx-auto w-full px-5 pt-10 pb-24 outline-none sm:px-10 lg:px-14",
+                route === "components" ||
+                route === "showcase" ||
+                route.startsWith("components/")
+                  ? "max-w-none"
+                  : "max-w-4xl",
+              )}
+            >
+              <AnimatePresence mode="wait" initial={false}>
+                <motion.div
+                  key={route}
+                  initial={{ opacity: 0, y: 8 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -6 }}
+                  transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+                >
+                  {page}
+                </motion.div>
+              </AnimatePresence>
+            </main>
+          </div>
+        </div>
+      )}
 
       {/* Edge-swipe strip: 24px, below the header so the menu trigger stays
           tappable. pan-y leaves vertical scrolling to the browser. */}

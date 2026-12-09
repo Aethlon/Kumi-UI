@@ -1,6 +1,12 @@
 import * as React from "react"
-import { Check, Plus } from "@phosphor-icons/react"
+import { ArrowCounterClockwise, Check, FolderSimple, Plus } from "@phosphor-icons/react"
 
+import {
+  AgentStatusPill,
+  AgentSurface,
+  AgentSurfaceHeader,
+  AgentTelemetryStrip,
+} from "../agent-ui"
 import { Badge } from "../badge/badge"
 import { Button } from "../button/button"
 import { cn } from "@kumi/utils"
@@ -22,10 +28,14 @@ interface CaseStage {
 function CaseModel({
   stages: initialStages,
   title = "Adaptive case plan",
+  subtitle,
+  showTelemetry = true,
   className,
 }: {
   stages: CaseStage[]
   title?: string
+  subtitle?: string
+  showTelemetry?: boolean
   className?: string
 }) {
   const [stages, setStages] = React.useState(initialStages)
@@ -52,21 +62,47 @@ function CaseModel({
     )
   }
 
+  const allTasks = stages.flatMap((s) => s.tasks)
+  const doneTotal = allTasks.filter((t) => t.state === "done").length
+  const guardedTotal = allTasks.filter((t) => t.state === "guarded").length
+
   return (
-    <section
+    <AgentSurface
       data-slot="case-model"
       aria-label={title}
-      className={cn(
-        "flex w-full max-w-2xl flex-col gap-3 rounded-2xl bg-card p-4 shadow-[var(--shadow-card)]",
-        className,
-      )}
+      className={cn("max-w-2xl", className)}
     >
-      <div className="flex items-baseline justify-between gap-2">
-        <p className="text-micro">{title}</p>
-        <span className="font-dotmatrix text-xs text-muted-foreground tabular-nums">
-          CMMN · {stages.length} STAGES
-        </span>
-      </div>
+      <AgentSurfaceHeader
+        icon={<FolderSimple size={16} weight="light" className="text-foreground" aria-hidden />}
+        title={title}
+        subtitle={subtitle}
+        right={
+          <div className="flex items-center gap-1.5">
+            <AgentStatusPill
+              status={doneTotal === allTasks.length ? "done" : "running"}
+              label={`CMMN · ${doneTotal}/${allTasks.length}`}
+            />
+            <Button
+              size="icon-xs"
+              variant="ghost"
+              aria-label="Reset case"
+              onClick={() => setStages(initialStages)}
+            >
+              <ArrowCounterClockwise size={12} weight="light" />
+            </Button>
+          </div>
+        }
+      />
+
+      {showTelemetry ? (
+        <AgentTelemetryStrip
+          cells={[
+            { label: "Stages", value: stages.length },
+            { label: "Completed", value: `${doneTotal}/${allTasks.length}` },
+            { label: "Guarded", value: guardedTotal },
+          ]}
+        />
+      ) : null}
 
       <div className="grid gap-3 sm:grid-cols-2">
         {stages.map((stage) => {
@@ -103,7 +139,7 @@ function CaseModel({
                         )}
                         <span className="truncate">{task.label}</span>
                       </span>
-                      <Badge variant="outline" className="shrink-0 font-dotmatrix text-[0.6rem] uppercase">
+                      <Badge variant="outline" className="shrink-0 font-dotmatrix text-[0.58rem] uppercase">
                         {task.state}
                       </Badge>
                     </button>
@@ -120,13 +156,7 @@ function CaseModel({
           )
         })}
       </div>
-
-      <div className="flex justify-end">
-        <Button size="xs" variant="ghost" onClick={() => setStages(initialStages)}>
-          Reset case
-        </Button>
-      </div>
-    </section>
+    </AgentSurface>
   )
 }
 

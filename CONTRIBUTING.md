@@ -1,8 +1,6 @@
 # Contributing to Kumi Components
 
-Thank you for considering a contribution. Bug reports, fixes, new components,
-documentation improvements, and design feedback are all welcome. This guide
-covers the setup and conventions needed to get a change merged smoothly.
+Thank you for considering a contribution to **Kumi UI** (`https://github.com/Aethlon/Kumi-UI`, MIT License). Bug reports, motion & UI enhancements, accessibility fixes, and documentation refinements are warmly welcomed. We prioritize **improving existing components — smoother tween curves, sharper visuals, Base UI polish, and accessibility** — over adding unused standalone components. To request a feature improvement or a new component, open a GitHub Issue and we will notify you when it goes live.
 
 ## Prerequisites
 
@@ -80,18 +78,25 @@ hooks in `packages/hooks/`, new icons in `packages/icons/` — never in
 short version:
 
 - **Tokens only.** Consume semantic and system tokens from
-  `packages/tokens/src`; never hardcode hex values, primitive tokens, or
+  `packages/tokens/src` (`--background`, `--card`, `--brand`, `--rx-*`,
+  `--radius: 0.5rem`); never hardcode hex values, primitive tokens, or
   Tailwind palette utilities (`bg-neutral-*`, `text-zinc-*`), and never use
   `dark:` variants. If a color needs to differ by theme, it is a token.
 - **Typography.** No `font-bold`, ever. Body and labels are `font-normal`;
   only display/section headings are `font-semibold`. Data (IDs, timestamps,
   counters) uses `font-dotmatrix` (OpenMono); labels use `text-micro`.
-- **Surfaces.** Borderless and matte: no glassmorphism, no `backdrop-blur`,
-  no colored surfaces. Separation comes from spacing and brightness.
-- **Motion.** Eased tweens only (`--ease-snappy`, `--ease-smooth`,
-  `--ease-spring`, `--ease-exit`). No spring physics, no bounce.
-- **Icons.** Phosphor only, through `@kumi/icons`: 16px default, `weight="light"`,
-  `currentColor`. No second icon set.
+- **Surfaces & Signals.** Obsidian-matte base (`dark` default) with flat
+  `border-border/35` hairline framing, zero glassmorphism/backdrop blur, and
+  zero stacked drop-shadow mud. Use `--brand` and `--rx-*` intentionally for
+  live runs, approvals, errors, graph connectors, citations, and loaders.
+- **Motion & Looping.** Eased tweens only (`--ease-snappy`, `--ease-smooth`,
+  `--ease-spring` curve, `--ease-exit`) — zero spring physics. Kinetic demos
+  should loop cleanly while honoring `prefers-reduced-motion`, without manual
+  `Replay` button clutter.
+- **Icons.** Phosphor only (`@phosphor-icons/react`), through `@kumi/icons`:
+  16px default, `weight="light"`, `currentColor`.
+- **Base UI fidelity.** Menu & select items (`SelectItem`, `DropdownMenuItem`)
+  must highlight via `data-highlighted:` + `:hover` (not `data-active:`).
 
 Read DESIGN-GUIDE.md before styling anything new; when in doubt, the guide
 wins.
@@ -124,6 +129,8 @@ wins.
 ## Pull requests
 
 - Use conventional-ish titles: `feat:`, `fix:`, `docs:`, `chore:`, `refactor:`.
+- Maintain `AGENTS.md` and `DESIGN-GUIDE.md` compliance across tokens, motion,
+  and stage layout (`DemoFrame` Customize controls live below the dotted canvas).
 - Keep diffs focused — one concern per pull request, no drive-by reformatting.
 - Include screenshots or a short screen recording for any UI change.
 - Describe what changed and why, and link related issues.

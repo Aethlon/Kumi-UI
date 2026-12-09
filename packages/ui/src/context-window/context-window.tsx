@@ -145,7 +145,7 @@ function ContextWindow({
           >
             {compacted ? (
               <>
-                <CheckIcon className="text-brand" />
+                <CheckIcon className="text-foreground" />
                 Compacted
               </>
             ) : (

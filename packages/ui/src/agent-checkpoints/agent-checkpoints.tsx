@@ -1,148 +1,136 @@
 import * as React from "react"
-import { ArrowCounterClockwise } from "@phosphor-icons/react"
+import { ArrowCounterClockwise, ClockCounterClockwise } from "@phosphor-icons/react"
 
+import {
+  AgentStatusPill,
+  AgentSurface,
+  AgentSurfaceHeader,
+  AgentTelemetryStrip,
+} from "../agent-ui"
 import { Button } from "../button/button"
 import { cn } from "@kumi/utils"
 
 interface AgentCheckpoint {
   id: string
   label: string
-  time?: string
+  time: string
   note?: string
 }
 
 function AgentCheckpoints({
   checkpoints,
-  activeId,
-  defaultActiveId,
-  orientation = "vertical",
+  title = "Checkpoints",
+  subtitle,
+  showTelemetry = true,
   onRewind,
-  onSelect,
   className,
 }: {
   checkpoints: AgentCheckpoint[]
-  activeId?: string
-  defaultActiveId?: string
-  orientation?: "vertical" | "horizontal"
+  title?: string
+  subtitle?: string
+  showTelemetry?: boolean
   onRewind?: (id: string) => void
-  onSelect?: (id: string) => void
   className?: string
 }) {
-  const lastId = checkpoints[checkpoints.length - 1]?.id
-  const [internalId, setInternalId] = React.useState<string | undefined>(
-    defaultActiveId ?? activeId ?? lastId,
-  )
-  const active = activeId ?? internalId
-  const activeIndex = Math.max(
-    0,
-    checkpoints.findIndex((checkpoint) => checkpoint.id === active),
-  )
-
-  function select(id: string) {
-    if (activeId === undefined) setInternalId(id)
-    onSelect?.(id)
-  }
-
-  const horizontal = orientation === "horizontal"
+  const [activeIndex, setActiveIndex] = React.useState(() => Math.max(0, checkpoints.length - 1))
+  const [rewoundId, setRewoundId] = React.useState<string | null>(null)
+  const active = checkpoints[activeIndex]
 
   return (
-    <div
+    <AgentSurface
       data-slot="agent-checkpoints"
-      data-active-id={active}
-      data-orientation={orientation}
-      className={cn(
-        "flex w-full max-w-md flex-col gap-4 rounded-2xl bg-card p-4 shadow-[var(--shadow-card)]",
-        horizontal && "max-w-none",
-        className,
-      )}
+      aria-label={title}
+      className={cn("max-w-lg", className)}
     >
-      <p className="text-sm font-normal text-foreground">Checkpoints</p>
-      <ol
-        className={cn(
-          "relative flex",
-          horizontal ? "flex-row items-start" : "flex-col",
-        )}
-      >
-        <span
-          aria-hidden
-          className={cn(
-            "absolute bg-border/40",
-            horizontal
-              ? "top-[5px] right-4 left-4 h-px"
-              : "top-2 bottom-2 left-[5px] w-px",
-          )}
+      <AgentSurfaceHeader
+        icon={<ClockCounterClockwise size={16} weight="light" className="text-foreground" aria-hidden />}
+        title={title}
+        subtitle={subtitle}
+        right={
+          <AgentStatusPill
+            status={rewoundId ? "waiting" : "done"}
+            label={rewoundId ? `Rewound` : `${checkpoints.length} Saved`}
+          />
+        }
+      />
+
+      {showTelemetry ? (
+        <AgentTelemetryStrip
+          cells={[
+            { label: "Saved", value: checkpoints.length },
+            { label: "Inspecting", value: active ? `#${activeIndex + 1}` : "—" },
+            { label: "Timestamp", value: active?.time ?? "—" },
+          ]}
         />
-        {checkpoints.map((checkpoint, index) => {
-          const isActive = checkpoint.id === active
+      ) : null}
+
+      <ol className="relative grid gap-1.5 pl-4">
+        <span aria-hidden className="absolute top-3 bottom-3 left-[6px] w-px bg-border/45" />
+        {checkpoints.map((cp, index) => {
+          const isActive = index === activeIndex
           const isPast = index < activeIndex
-          const isFuture = index > activeIndex
+          const isRewound = rewoundId === cp.id
           return (
-            <li
-              key={checkpoint.id}
-              data-state={isActive ? "active" : isPast ? "past" : "future"}
-              className={cn(
-                "relative flex transition-opacity duration-[var(--duration-layout)] ease-[var(--ease-smooth)]",
-                horizontal ? "flex-1 flex-col gap-2" : "gap-3 pb-5 last:pb-0",
-                isFuture && "opacity-50",
-              )}
-            >
+            <li key={cp.id} className="relative">
+              <span
+                aria-hidden
+                className={cn(
+                  "absolute top-3.5 -left-4 size-3 -translate-x-1/2 rounded-full border transition-all",
+                  isActive
+                    ? "border-foreground bg-foreground ring-3 ring-foreground/15"
+                    : isPast
+                      ? "border-foreground/50 bg-foreground/50"
+                      : "border-border bg-card",
+                )}
+              />
               <button
                 type="button"
                 aria-pressed={isActive}
-                aria-label={`Select checkpoint ${checkpoint.label}`}
-                onClick={() => select(checkpoint.id)}
+                onClick={() => setActiveIndex(index)}
                 className={cn(
-                  "shrink-0 rounded-full transition-colors duration-[var(--duration-layout)] ease-[var(--ease-smooth)] focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none",
+                  "flex w-full items-center justify-between gap-2 rounded-lg px-3 py-2 text-left transition-colors outline-none focus-visible:ring-3 focus-visible:ring-ring/50",
                   isActive
-                    ? "size-[11px] bg-brand ring-4 ring-brand/15"
-                    : isPast
-                      ? "size-[11px] bg-foreground"
-                      : "size-[11px] bg-muted-foreground/50",
+                    ? "bg-muted/75 shadow-[var(--shadow-surface)]"
+                    : "hover:bg-muted/40",
                 )}
-              />
-              <div className={cn("flex min-w-0 flex-col gap-0.5", horizontal && "pr-3")}>
-                <div className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
-                  <button
-                    type="button"
-                    aria-pressed={isActive}
-                    onClick={() => select(checkpoint.id)}
-                    className="rounded-sm text-left text-sm font-normal text-foreground transition-colors duration-[var(--duration-layout)] ease-[var(--ease-smooth)] hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none"
-                  >
-                    {checkpoint.label}
-                  </button>
-                  {checkpoint.time ? (
-                    <span className="font-dotmatrix text-[0.65rem] text-muted-foreground">
-                      {checkpoint.time}
+              >
+                <span className="min-w-0 flex-1 truncate text-sm text-foreground">{cp.label}</span>
+                <span className="flex shrink-0 items-center gap-2">
+                  {isRewound ? (
+                    <span className="rounded bg-foreground px-1.5 py-0.5 font-dotmatrix text-[0.58rem] text-background uppercase">
+                      RESTORED
                     </span>
                   ) : null}
-                </div>
-                {checkpoint.note ? (
-                  <p className="text-xs font-normal text-muted-foreground">{checkpoint.note}</p>
-                ) : null}
-                {isActive ? (
-                  <div className="mt-2">
-                    <Button
-                      variant="secondary"
-                      size="sm"
-                      onClick={() => onRewind?.(checkpoint.id)}
-                      className="gap-1.5"
-                    >
-                      <ArrowCounterClockwise size={14} weight="light" />
-                      Rewind to here
-                    </Button>
-                  </div>
-                ) : null}
-              </div>
+                  <span className="font-dotmatrix text-xs text-muted-foreground tabular-nums">
+                    {cp.time}
+                  </span>
+                </span>
+              </button>
             </li>
           )
         })}
       </ol>
-      {checkpoints[activeIndex]?.note ? (
-        <p className="border-l border-border/40 pl-3 text-xs font-normal text-muted-foreground">
-          {checkpoints[activeIndex].note}
-        </p>
+
+      {active ? (
+        <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg bg-muted/40 px-3 py-2.5 text-xs">
+          <p className="min-w-0 flex-1 text-muted-foreground">
+            {active.note ?? `Snapshot ${active.id} at ${active.time}`}
+          </p>
+          <Button
+            variant="secondary"
+            size="xs"
+            onClick={() => {
+              setRewoundId(active.id)
+              onRewind?.(active.id)
+            }}
+            className="shrink-0 gap-1"
+          >
+            <ArrowCounterClockwise size={12} weight="light" aria-hidden />
+            Rewind to here
+          </Button>
+        </div>
       ) : null}
-    </div>
+    </AgentSurface>
   )
 }
 

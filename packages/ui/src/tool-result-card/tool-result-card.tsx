@@ -1,7 +1,7 @@
 import * as React from "react"
-import { Copy } from "@phosphor-icons/react"
+import { Copy, TerminalWindow, Warning } from "@phosphor-icons/react"
 
-import { Badge } from "../badge/badge"
+import { AgentStatusPill, AgentSurface, AgentSurfaceHeader } from "../agent-ui"
 import { Button } from "../button/button"
 import { CheckIcon } from "@kumi/icons"
 import { cn } from "@kumi/utils"
@@ -37,41 +37,52 @@ function ToolResultCard({
   }
 
   return (
-    <div
+    <AgentSurface
       data-slot="tool-result-card"
-      className={cn("flex w-full max-w-md flex-col gap-2.5 rounded-2xl bg-card p-4 shadow-[var(--shadow-card)]", className)}
+      className={cn("max-w-md gap-2.5", className)}
     >
-      <div className="flex items-center gap-2">
-        <span className="text-sm font-normal text-foreground">{title}</span>
-        <Badge
-          variant="secondary"
-          className={cn(
-            "font-dotmatrix text-[0.6rem]",
-            status === "success" ? "bg-brand/10 text-brand" : "bg-rx-rose/10 text-rx-rose",
-          )}
-        >
-          {status.toUpperCase()}
-        </Badge>
-        {duration ? (
-          <span className="font-dotmatrix text-xs text-muted-foreground">{duration}</span>
-        ) : null}
-        <Button variant="ghost" size="icon-xs" className="ml-auto" onClick={copy} aria-label={copied ? "Copied" : "Copy result"}>
-          {copied ? (
-            <CheckIcon className="text-brand" />
+      <AgentSurfaceHeader
+        icon={
+          status === "error" ? (
+            <Warning size={15} weight="light" className="text-foreground" aria-hidden />
           ) : (
-            <Copy size={14} weight="light" />
-          )}
-        </Button>
-      </div>
+            <TerminalWindow size={15} weight="light" className="text-foreground" aria-hidden />
+          )
+        }
+        title={title}
+        subtitle={duration ? `Duration · ${duration}` : undefined}
+        right={
+          <div className="flex items-center gap-1.5">
+            <AgentStatusPill
+              status={status === "success" ? "done" : "failed"}
+              label={status}
+            />
+            <Button
+              variant="ghost"
+              size="icon-xs"
+              onClick={copy}
+              aria-label={copied ? "Copied" : "Copy result"}
+            >
+              {copied ? (
+                <CheckIcon className="text-foreground" />
+              ) : (
+                <Copy size={14} weight="light" />
+              )}
+            </Button>
+          </div>
+        }
+      />
       <pre
         className={cn(
-          "max-h-48 overflow-auto rounded-lg bg-muted/50 p-3 font-dotmatrix text-xs leading-relaxed",
-          status === "error" ? "text-rx-rose" : "text-muted-foreground",
+          "max-h-48 overflow-auto rounded-lg bg-muted/45 p-3 font-dotmatrix text-xs leading-relaxed",
+          status === "error"
+            ? "text-foreground shadow-[inset_2px_0_0_var(--foreground)]"
+            : "text-muted-foreground",
         )}
       >
         {output}
       </pre>
-    </div>
+    </AgentSurface>
   )
 }
 

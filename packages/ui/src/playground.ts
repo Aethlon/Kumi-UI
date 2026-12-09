@@ -14,7 +14,7 @@ import * as React from "react"
 export type ControlDef = {
   key: string
   label: string
-  type: "select" | "switch" | "slider" | "text"
+  type: "select" | "switch" | "slider" | "text" | "chips"
   options?: { value: string; label: string }[]
   min?: number
   max?: number
@@ -39,6 +39,21 @@ function select(
     key,
     label,
     type: "select",
+    options: values.map((value) => ({ value, label: value })),
+    default: defaultValue,
+  }
+}
+
+function chips(
+  key: string,
+  label: string,
+  values: readonly string[],
+  defaultValue: string,
+): ControlDef {
+  return {
+    key,
+    label,
+    type: "chips",
     options: values.map((value) => ({ value, label: value })),
     default: defaultValue,
   }
@@ -219,6 +234,22 @@ export const PLAYGROUND: Record<string, ControlDef[]> = {
     toggle("showCursor", "Cursor", true),
   ],
   empty: [select("variant", "Variant", ["icon", "default"], "icon")],
+  "lattice-loader": [
+    chips(
+      "pattern",
+      "Pattern",
+      ["diagonal", "wave", "spiral", "ripple", "snake", "corners", "pulse"],
+      "diagonal",
+    ),
+    chips(
+      "tone",
+      "Tone",
+      ["sky", "emerald", "amber", "violet", "spectrum", "mono"],
+      "sky",
+    ),
+    chips("shape", "Shape", ["rounded", "circle", "square"], "rounded"),
+    chips("speed", "Speed", ["slow", "normal", "fast"], "normal"),
+  ],
 }
 
 const PRESETS: Record<string, PresetDef[]> = {
@@ -402,6 +433,12 @@ const PRESETS: Record<string, PresetDef[]> = {
   empty: [
     { label: "Icon media", values: { variant: "icon" } },
     { label: "Plain media", values: { variant: "default" } },
+  ],
+  "lattice-loader": [
+    { label: "Diagonal Sky", values: { pattern: "diagonal", tone: "sky", shape: "rounded", speed: "normal" } },
+    { label: "Spiral Emerald", values: { pattern: "spiral", tone: "emerald", shape: "circle", speed: "normal" } },
+    { label: "Ripple Spectrum", values: { pattern: "ripple", tone: "spectrum", shape: "rounded", speed: "fast" } },
+    { label: "Pulse Amber", values: { pattern: "pulse", tone: "amber", shape: "square", speed: "slow" } },
   ],
 }
 

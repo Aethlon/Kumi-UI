@@ -1,7 +1,5 @@
 import * as React from "react"
-import { ArrowClockwise } from "@phosphor-icons/react"
 
-import { Button } from "@kumi/ui/button"
 import {
   MessageScroller,
   MessageScrollerButton,
@@ -25,7 +23,13 @@ export default function MessageScrollerDemo() {
   )
 
   React.useEffect(() => {
-    if (events.length >= 12) return
+    if (events.length >= 12) {
+      const resetTimer = window.setTimeout(() => {
+        setEvents(SEED.map((text, index) => ({ id: index + 1, text })))
+        setRun((value) => value + 1)
+      }, 3000)
+      return () => window.clearTimeout(resetTimer)
+    }
     const timer = window.setTimeout(() => {
       setEvents((current) => [
         ...current,
@@ -38,11 +42,6 @@ export default function MessageScrollerDemo() {
     return () => window.clearTimeout(timer)
   }, [events.length])
 
-  function replay() {
-    setEvents(SEED.map((text, index) => ({ id: index + 1, text })))
-    setRun((value) => value + 1)
-  }
-
   return (
     <div className="flex w-full min-w-0 max-w-md flex-1 flex-col gap-2">
       <div className="flex items-center justify-between gap-3 px-1">
@@ -50,15 +49,6 @@ export default function MessageScrollerDemo() {
           <span aria-hidden className="s02-breathe size-1.5 rounded-full bg-brand" />
           live · {events.length} events
         </span>
-        <Button
-          variant="ghost"
-          size="sm"
-          onClick={replay}
-          className="gap-1.5 text-muted-foreground"
-        >
-          <ArrowClockwise size={14} weight="light" />
-          Replay
-        </Button>
       </div>
       <MessageScrollerProvider
         key={run}

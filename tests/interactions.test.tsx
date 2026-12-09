@@ -55,6 +55,15 @@ import { DecisionInbox } from "@kumi/ui/decision-inbox"
 import { AgentPlan } from "@kumi/ui/agent-plan"
 import { ConflictRadar } from "@kumi/ui/conflict-radar"
 import { OtpInput } from "@kumi/ui/otp-input"
+import { ToolCallsNetwork } from "@kumi/ui/tool-calls-network"
+import { HandoffSwimlanes } from "@kumi/ui/handoff-swimlanes"
+import { QualityGate } from "@kumi/ui/quality-gate"
+import { AgentFindings } from "@kumi/ui/agent-findings"
+import { SourceMap } from "@kumi/ui/source-map"
+import { AgentIssueStack } from "@kumi/ui/agent-issue-stack"
+import { CitedAnswer } from "@kumi/ui/cited-answer"
+import { LatticeLoader } from "@kumi/ui/lattice-loader"
+import { Carousel } from "@kumi/ui/carousel"
 
 describe("form controls", () => {
   it("Input accepts typed text", () => {
@@ -571,5 +580,168 @@ describe("regression & affectUI parity interactions", () => {
     fireEvent.paste(first, { clipboardData: { getData: () => "4921" } })
     expect(onComplete).toHaveBeenCalledWith("4921")
     expect(screen.getByText("Code verified")).toBeInTheDocument()
+  })
+
+  it("ToolCallsNetwork filters errors and switches inspector payload tabs", () => {
+    render(
+      <ToolCallsNetwork
+        calls={[
+          {
+            id: "c1",
+            name: "llm.plan",
+            kind: "llm",
+            startMs: 0,
+            durationMs: 240,
+            status: "200",
+            request: '{"step":"plan"}',
+            response: '{"ok":true}',
+          },
+          {
+            id: "c2",
+            name: "db.migrate",
+            kind: "tool",
+            startMs: 250,
+            durationMs: 420,
+            status: "500",
+            request: '{"sql":"ALTER"}',
+            response: '{"err":"lock timeout"}',
+            retries: 2,
+          },
+        ]}
+      />,
+    )
+    fireEvent.click(screen.getByRole("tab", { name: "Errors 1" }))
+    expect(screen.queryByText("llm.plan")).not.toBeInTheDocument()
+    expect(screen.getByText("db.migrate")).toBeInTheDocument()
+    fireEvent.click(screen.getByRole("tab", { name: "response" }))
+    expect(screen.getByText('{"err":"lock timeout"}')).toBeInTheDocument()
+  })
+
+  it("HandoffSwimlanes approves an interactive diamond gate", () => {
+    const onApprove = vi.fn()
+    render(
+      <HandoffSwimlanes
+        lanes={["Planner", "Operator"]}
+        steps={[
+          { id: "s1", lane: "Planner", label: "Draft", col: 0, nextIds: ["g1"] },
+          { id: "g1", lane: "Operator", label: "Prod gate", kind: "approval", col: 1 },
+        ]}
+        onApprove={onApprove}
+      />,
+    )
+    const gate = screen.getByRole("button", { name: "Approve gate: Prod gate" })
+    expect(gate).toHaveAttribute("aria-pressed", "false")
+    fireEvent.click(gate)
+    expect(gate).toHaveAttribute("aria-pressed", "true")
+    expect(onApprove).toHaveBeenCalledWith("g1")
+  })
+
+  it("QualityGate triggers rerun handler and displays status summary", () => {
+    const onRerun = vi.fn()
+    render(
+      <QualityGate
+        onRerun={onRerun}
+        checks={[
+          { label: "Typecheck", status: "pass" },
+          { label: "Lint", status: "fail", detail: "1 ERR" },
+        ]}
+      />,
+    )
+    expect(screen.getByText("1 Failed")).toBeInTheDocument()
+    fireEvent.click(screen.getByRole("button", { name: "Re-run checks" }))
+    expect(onRerun).toHaveBeenCalledTimes(1)
+  })
+
+  it("AgentFindings filters critical findings and dismisses entries", () => {
+    render(
+      <AgentFindings
+        agents={[{ agent: "Scout", progress: 1, status: "complete" }]}
+        findings={[
+          { id: "f1", agent: "Scout", severity: "crit", text: "Retry loop uncapped", time: "08:41" },
+          { id: "f2", agent: "Scout", severity: "info", text: "Tests queued", time: "08:42" },
+        ]}
+      />,
+    )
+    fireEvent.click(screen.getByRole("tab", { name: "crit" }))
+    expect(screen.getByText("Retry loop uncapped")).toBeInTheDocument()
+    expect(screen.queryByText("Tests queued")).not.toBeInTheDocument()
+    fireEvent.click(screen.getByRole("button", { name: "Dismiss finding f1" }))
+    expect(screen.getByText("No findings match this filter.")).toBeInTheDocument()
+  })
+
+  it("SourceMap switches active field and updates source snippet highlight", () => {
+    render(
+      <SourceMap
+        documentBody="Invoice INV-88 issued on 2026-12-09 for $420."
+        fields={[
+          { id: "inv", label: "Invoice", value: "INV-88", snippet: "INV-88" },
+          { id: "amt", label: "Amount", value: "$420", snippet: "$420" },
+        ]}
+      />,
+    )
+    expect(screen.getByText("INV-88", { selector: "mark" })).toBeInTheDocument()
+    fireEvent.click(screen.getByRole("button", { name: /Amount/ }))
+    expect(screen.getByText("$420", { selector: "mark" })).toBeInTheDocument()
+  })
+
+  it("AgentIssueStack dismisses and restores issue cards", () => {
+    render(
+      <AgentIssueStack
+        issues={[
+          { id: "i1", title: "Fix retry storm", kind: "bug", priority: "P0", agent: "Patcher" },
+        ]}
+      />,
+    )
+    fireEvent.click(screen.getByRole("button", { name: "Dismiss Fix retry storm" }))
+    expect(screen.getByText("Issue stack clear")).toBeInTheDocument()
+    fireEvent.click(screen.getByRole("button", { name: "Restore" }))
+    expect(screen.getByText("Fix retry storm")).toBeInTheDocument()
+  })
+
+  it("CitedAnswer highlights only the cited sentence when hovering a source", () => {
+    const { container } = render(
+      <CitedAnswer
+        text="Heartbeats arrive every 30 seconds[1]. Retries back off five times[2]."
+        sources={[
+          { title: "Relay handbook", host: "docs.kumi.example", snippet: "30s beat" },
+          { title: "Retry guide", host: "docs.kumi.example", snippet: "5 retries" },
+        ]}
+      />,
+    )
+
+    const sources = container.querySelectorAll('[data-slot="cited-answer-source"]')
+    expect(sources).toHaveLength(2)
+
+    fireEvent.mouseEnter(sources[0]!)
+    const firstSentence = screen.getByText(/Heartbeats arrive every 30 seconds/)
+    const secondSentence = screen.getByText(/Retries back off five times/)
+    expect(firstSentence).toHaveAttribute("data-highlighted", "true")
+    expect(secondSentence).not.toHaveAttribute("data-highlighted", "true")
+
+    fireEvent.mouseLeave(sources[0]!)
+    expect(firstSentence).not.toHaveAttribute("data-highlighted", "true")
+  })
+
+  it("LatticeLoader renders exact dot counts for 3x3, 4x4, and 5x5 grids", () => {
+    const { rerender, container } = render(<LatticeLoader grid={3} label="Three" />)
+    expect(container.querySelectorAll('[data-slot="lattice-loader"] [aria-hidden] > span')).toHaveLength(9)
+
+    rerender(<LatticeLoader grid={4} label="Four" />)
+    expect(container.querySelectorAll('[data-slot="lattice-loader"] [aria-hidden] > span')).toHaveLength(16)
+
+    rerender(<LatticeLoader grid={5} label="Five" />)
+    expect(container.querySelectorAll('[data-slot="lattice-loader"] [aria-hidden] > span')).toHaveLength(25)
+  })
+
+  it("Carousel displays minimal slide index and advances cleanly", () => {
+    render(
+      <Carousel
+        autoplayMs={0}
+        slides={[<div key="1">Slide A</div>, <div key="2">Slide B</div>]}
+      />,
+    )
+    expect(screen.getByText("01 / 02")).toBeInTheDocument()
+    fireEvent.click(screen.getByRole("button", { name: "Next slide" }))
+    expect(screen.getByText("02 / 02")).toBeInTheDocument()
   })
 })

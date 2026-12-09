@@ -1,58 +1,17 @@
-# Design direction — borderless landing, minimal components
+# Design direction — calm obsidian surfaces, live dotted stages
 
-Two surfaces, two densities. The landing sells the system; the component pages
-get out of the way.
+Two densities, one token contract. The landing introduces the system and open-source ethos; component pages keep the dotted stage hero-forward with Customize controls anchored below.
 
-## Landing — borderless, editorial
+## Landing (`apps/docs/src/pages/Overview.tsx`)
 
-**Rule: no boxes.** Cards are banned on the landing except where the surface
-*is* the product (a live stage). Structure comes from spacing, hairlines and
-type — never from nested cards.
+- **Section cadence:** Full-bleed dark obsidian Hero (with interactive 4-tab live stage: NodeCanvas, CitedAnswer + LatticeLoader, ApprovalGates, LatencyRange) → `01` Spatial workflow canvas (`NodeCanvas`) → `02` Architectural anatomy bento (`AgentPlan`, surface & telemetry tokens + `LatticeLoader` strip, `AgentCheckpoints`, 4 design principles) → `03` Drop-in integration (`Quickstart`) → `04` Open Source & MIT community (`https://github.com/Aethlon/Kumi-UI`, GitHub issue requests, motion/UI contribution priority) → Footer.
+- **Flat hairline discipline:** Bento cards, code containers, and stage wells use crisp `border border-border/35` flat rims rather than blurry stacked drop shadows or pill-heavy corner radii (`--radius: 0.5rem`).
+- **Typography:** Display `text-4xl/6xl` `font-semibold`; section titles `text-3xl/4xl`; body `text-base/sm` `font-normal`; data strips `font-dotmatrix`. Zero `font-bold`.
 
-| Element | Rule |
-|---|---|
-| Sections | Separated by a single hairline (`border-t border-border/40`) + `pt-16 sm:pt-24`. No stacked cards. |
-| Live demos | One rounded stage per section, `rounded-3xl bg-card` — the only card-like surface allowed. |
-| Type | Display `text-5xl/6xl` semibold tight; lede `text-lg` normal, `max-w-[62ch]`; body `text-sm` muted. |
-| Labels | At most one eyebrow per section (mono, uppercase, xs). No label above every block. |
-| Grid | 12-column max-width `80rem`, gutters `1.5rem` mobile / `2.5rem` desktop. |
-| Density | Sections breathe: `gap-16` between blocks, `gap-6` inside. |
-| Motion | Section reveal: fade + 8px rise, `--ease-smooth`, stagger 60ms. Nothing bounces. |
-| CTA | Primary solid, secondary ghost text with arrow. No third button style on the page. |
+## Component Pages (`apps/docs/src/DemoFrame.tsx` + `ComponentView.tsx`)
 
-**Section order:** hero (copy + live stage) → marquee (hairline-bounded) →
-one live playground → signature rows (text ↔ demo, alternating, no cards) →
-components index (hairline table, not cards) → install (single panel) →
-principles (3 columns, hairline top, no boxes) → CTA → footer.
-
-## Component page — minimal
-
-**Rule: one surface only.** The stage is the only panel. Everything else is
-text on the page background.
-
-| Element | Rule |
-|---|---|
-| Header | Category as a small muted line (not uppercase), H1 `text-3xl/4xl`, description `max-w-[62ch]`. |
-| Install | Mono command + copy icon, no card, hairline above. |
-| Rail | Borderless stack: Install → About → Meta (definition list) → Docs link. Hairline between sections. Width 16rem, sticky. |
-| Stage | Unchanged stage panel, caption underneath (slug + hint) over a hairline. |
-| Docs | Same page, `id="component-docs"`, `scroll-mt-24`. Sections separated by hairlines, no nested cards. |
-| Labels | One eyebrow maximum (category). Meta labels are small muted text, not uppercase mono walls. |
-| Nav | Prev/next as borderless text links over a hairline. |
-
-## Tokens that carry this
-
-- `--border` hairlines at `/40` opacity
-- `--shadow-card` only on the stage
-- `--duration-layout` + `--ease-smooth` for reveals; nothing else
-
-## Anti-patterns (currently in the build)
-
-- Card-in-card nesting (rail cards inside the page).
-- Uppercase mono labels above every block (`CORE`, `CATEGORY`, `FILE`, `DEPS`).
-- Arbitrary page padding (45/63/108px) with no scale.
-- Empty stage with a single row of controls and 600px of dead height.
-- Static demos with no controls and no state.
-
-These are being replaced by the minimal component page, the interactive props
-playground, and the borderless landing pass.
+- **Dotted canvas well:** Every component renders inside `[data-stage-frame]` (`rounded-2xl border border-border/35 bg-background/85`, `20px × 20px` subtle dot grid, `min-h-[280px] sm:min-h-[340px]`) so compact controls (`Badge`, `Button`, `Switch`, `Avatar`, `IconButton`) have breathing room.
+- **No chrome clutter:** No `"Live preview"` badge and no `"Replay"` button. Toolbar provides `Preview` / `Code` tabs, `Fullscreen` portal toggle (`Esc` exits), `Theme`, `View`, and `Copy`.
+- **Customize panel below canvas:** Live controls (`chips`, `select`, `switch`, `slider`, `text`) from `packages/ui/src/playground.ts` dock cleanly below `[data-stage-frame]` in ReactBits style.
+- **Looping examples:** Kinetic and multi-step demos (`Carousel`, `BlurText`, `TextScramble`, `StreamingText`, `CountUp`, `Bubble`, `Message`, `MessageScroller`, `ReasoningSummary`, `SourceCard`, `LatticeLoader`) loop calmly on their own schedule rather than requiring manual replay clicks.
+- **Agent Gallery (`AgentGallery.tsx`):** Cards render flat inside dotted canvas wells (`wide: true` for branching graphs/trees/queues) with zero card-inside-card shadow mud.

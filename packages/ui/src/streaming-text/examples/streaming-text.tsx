@@ -1,7 +1,5 @@
 import * as React from "react"
-import { ArrowClockwise } from "@phosphor-icons/react"
 
-import { Button } from "@kumi/ui/button"
 import { StreamingText } from "@kumi/ui/streaming-text"
 
 const TEXT =
@@ -10,6 +8,15 @@ const TEXT =
 export default function StreamingTextDemo() {
   const [run, setRun] = React.useState(0)
   const [done, setDone] = React.useState(false)
+
+  React.useEffect(() => {
+    if (!done) return
+    const timer = window.setTimeout(() => {
+      setDone(false)
+      setRun((value) => value + 1)
+    }, 2400)
+    return () => window.clearTimeout(timer)
+  }, [done])
 
   return (
     <div className="flex w-full min-w-0 max-w-md flex-1 flex-col gap-4">
@@ -35,33 +42,21 @@ export default function StreamingTextDemo() {
               }
             />
             <span className={done ? "text-muted-foreground" : "text-brand"}>
-              {done ? "complete" : "streaming"}
+              {done ? "complete · looping" : "streaming"}
             </span>
           </span>
-          <Button
-            variant="ghost"
-            size="sm"
-            onClick={() => {
-              setDone(false)
-              setRun((value) => value + 1)
-            }}
-            className="gap-1.5 text-muted-foreground"
-          >
-            <ArrowClockwise size={14} weight="light" />
-            Replay
-          </Button>
         </div>
       </div>
       <div className="rounded-xl bg-muted/30 px-4 py-3">
         <p className="font-dotmatrix text-xs text-muted-foreground">
           <span className="text-foreground">$</span>{" "}
           <StreamingText
-            key={`terminal-${run}`}
             text="bun run typecheck · 0 errors"
             cursor="block"
             speed={26}
             chunk={1}
             startDelay={500}
+            loop
           />
         </p>
       </div>

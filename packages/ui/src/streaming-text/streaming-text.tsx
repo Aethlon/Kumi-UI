@@ -24,6 +24,8 @@ function StreamingText({
   startDelay = 0,
   showCursor = true,
   cursor = "bar",
+  loop = false,
+  loopDelayMs = 2200,
   onComplete,
   className,
 }: {
@@ -37,11 +39,16 @@ function StreamingText({
   /** @deprecated use `cursor` */
   showCursor?: boolean
   cursor?: StreamingCursor
+  /** Continuously loop the stream animation. */
+  loop?: boolean
+  /** Pause in milliseconds after streaming finishes before restarting. */
+  loopDelayMs?: number
   onComplete?: () => void
   className?: string
 }) {
   const reduceMotion = useReducedMotion()
   const [count, setCount] = React.useState(0)
+  const [cycle, setCycle] = React.useState(0)
   const completed = React.useRef(false)
   const completeCallback = React.useRef(onComplete)
   completeCallback.current = onComplete
@@ -63,7 +70,7 @@ function StreamingText({
       window.clearTimeout(delay)
       window.clearInterval(interval)
     }
-  }, [text, speed, chunk, startDelay, reduceMotion])
+  }, [text, speed, chunk, startDelay, reduceMotion, cycle])
 
   const done = count >= text.length
 
@@ -72,6 +79,14 @@ function StreamingText({
     completed.current = true
     completeCallback.current?.()
   }, [done])
+
+  React.useEffect(() => {
+    if (!done || !loop || reduceMotion) return
+    const timer = window.setTimeout(() => {
+      setCycle((current) => current + 1)
+    }, loopDelayMs)
+    return () => window.clearTimeout(timer)
+  }, [done, loop, loopDelayMs, reduceMotion])
 
   const activeCursor: StreamingCursor =
     showCursor === false ? "none" : cursor

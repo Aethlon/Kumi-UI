@@ -1,5 +1,4 @@
 import * as React from "react"
-import { ArrowClockwise } from "@phosphor-icons/react"
 
 import {
   Bubble,
@@ -7,7 +6,6 @@ import {
   BubbleGroup,
   BubbleReactions,
 } from "@kumi/ui/bubble"
-import { Button } from "@kumi/ui/button"
 
 const SEQUENCE = [
   { id: 1, variant: "secondary" as const, align: "start" as const, text: "Relay 0420 is online." },
@@ -31,14 +29,16 @@ export default function BubbleDemo() {
 
   React.useEffect(() => {
     if (shown < SEQUENCE.length) return
-    const timer = window.setTimeout(() => setReacted(true), 700)
-    return () => window.clearTimeout(timer)
+    const reactTimer = window.setTimeout(() => setReacted(true), 700)
+    const loopTimer = window.setTimeout(() => {
+      setReacted(false)
+      setShown(1)
+    }, 3400)
+    return () => {
+      window.clearTimeout(reactTimer)
+      window.clearTimeout(loopTimer)
+    }
   }, [shown])
-
-  function replay() {
-    setReacted(false)
-    setShown(1)
-  }
 
   return (
     <div className="flex w-full min-w-0 max-w-md flex-1 flex-col gap-3">
@@ -72,15 +72,6 @@ export default function BubbleDemo() {
         <span className="font-dotmatrix text-[0.7rem] tracking-wide text-muted-foreground uppercase">
           {shown}/4 bubbles
         </span>
-        <Button
-          variant="ghost"
-          size="sm"
-          onClick={replay}
-          className="gap-1.5 text-muted-foreground"
-        >
-          <ArrowClockwise size={14} weight="light" />
-          Replay
-        </Button>
       </div>
     </div>
   )

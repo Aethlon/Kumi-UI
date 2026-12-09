@@ -7,7 +7,7 @@ import { cn } from "@kumi/utils"
 function Carousel({
   slides,
   label = "Carousel",
-  autoplayMs,
+  autoplayMs = 3400,
   className,
 }: {
   slides: React.ReactNode[]
@@ -59,7 +59,10 @@ function Carousel({
         if (!event.currentTarget.contains(event.relatedTarget as Node | null))
           setPaused(false)
       }}
-      className={cn("group relative w-full max-w-xl overflow-hidden rounded-2xl bg-card shadow-[var(--shadow-card)] outline-none focus-visible:ring-3 focus-visible:ring-ring/50", className)}
+      className={cn(
+        "group relative w-full max-w-lg overflow-hidden rounded-2xl border border-border/35 bg-card outline-none focus-visible:ring-3 focus-visible:ring-ring/50",
+        className,
+      )}
     >
       <div
         className="flex transition-transform duration-[var(--duration-layout)] ease-[var(--ease-smooth)]"
@@ -73,7 +76,7 @@ function Carousel({
             aria-label={`${slideIndex + 1} of ${slides.length}`}
             aria-hidden={slideIndex !== safe}
             inert={slideIndex !== safe}
-            className="min-h-48 w-full shrink-0 p-6"
+            className="flex min-h-36 w-full shrink-0 flex-col justify-center px-6 py-7 sm:px-8"
           >
             {slide}
           </div>
@@ -82,43 +85,48 @@ function Carousel({
       {slides.length > 1 ? (
         <>
           <Button
-            variant="secondary"
-            size="icon-sm"
+            variant="ghost"
+            size="icon-xs"
             aria-label="Previous slide"
             onClick={() => go(safe - 1)}
-            className="absolute top-1/2 left-3 -translate-y-1/2 opacity-0 transition-opacity duration-200 ease-[var(--ease-snappy)] group-hover:opacity-100 focus-visible:opacity-100"
+            className="absolute top-1/2 left-2 -translate-y-1/2 text-muted-foreground opacity-0 transition-opacity duration-200 ease-[var(--ease-snappy)] group-hover:opacity-100 hover:text-foreground focus-visible:opacity-100"
           >
             <ChevronLeftIcon />
           </Button>
           <Button
-            variant="secondary"
-            size="icon-sm"
+            variant="ghost"
+            size="icon-xs"
             aria-label="Next slide"
             onClick={() => go(safe + 1)}
-            className="absolute top-1/2 right-3 -translate-y-1/2 opacity-0 transition-opacity duration-200 ease-[var(--ease-snappy)] group-hover:opacity-100 focus-visible:opacity-100"
+            className="absolute top-1/2 right-2 -translate-y-1/2 text-muted-foreground opacity-0 transition-opacity duration-200 ease-[var(--ease-snappy)] group-hover:opacity-100 hover:text-foreground focus-visible:opacity-100"
           >
             <ChevronRightIcon />
           </Button>
-          <div className="absolute inset-x-0 bottom-1 flex justify-center gap-1.5">
-            {slides.map((_, dot) => (
-              <button
-                key={dot}
-                type="button"
-                aria-label={`Go to slide ${dot + 1}`}
-                aria-current={dot === safe || undefined}
-                onClick={() => go(dot)}
-                className="group/dot flex size-6 items-center justify-center rounded-full focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none"
-              >
-                <span
-                  className={cn(
-                    "h-1.5 rounded-full transition-all duration-300 ease-[var(--ease-smooth)]",
-                    dot === safe
-                      ? "w-5 bg-brand"
-                      : "w-1.5 bg-muted-foreground/40 group-hover/dot:bg-muted-foreground",
-                  )}
-                />
-              </button>
-            ))}
+          <div className="flex items-center justify-between gap-3 border-t border-border/20 px-6 py-2.5 sm:px-8">
+            <span className="font-dotmatrix text-[0.6rem] tracking-widest text-muted-foreground tabular-nums uppercase">
+              {String(safe + 1).padStart(2, "0")} / {String(slides.length).padStart(2, "0")}
+            </span>
+            <div className="flex items-center gap-1.5">
+              {slides.map((_, dot) => (
+                <button
+                  key={dot}
+                  type="button"
+                  aria-label={`Go to slide ${dot + 1}`}
+                  aria-current={dot === safe || undefined}
+                  onClick={() => go(dot)}
+                  className="group/dot flex h-4 items-center justify-center rounded-full focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none"
+                >
+                  <span
+                    className={cn(
+                      "h-1 rounded-full transition-all duration-300 ease-[var(--ease-smooth)]",
+                      dot === safe
+                        ? "w-5 bg-brand"
+                        : "w-1.5 bg-muted-foreground/35 group-hover/dot:bg-muted-foreground/75",
+                    )}
+                  />
+                </button>
+              ))}
+            </div>
           </div>
         </>
       ) : null}

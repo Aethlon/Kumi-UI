@@ -1,7 +1,5 @@
 import * as React from "react"
-import { ArrowClockwise } from "@phosphor-icons/react"
 
-import { Button } from "@kumi/ui/button"
 import { ReasoningSummary } from "@kumi/ui/reasoning-summary"
 
 const STEPS = [
@@ -27,8 +25,15 @@ export default function ReasoningSummaryDemo() {
 
   React.useEffect(() => {
     if (thinking) return
-    const timer = window.setTimeout(() => setOpen(false), 1400)
-    return () => window.clearTimeout(timer)
+    const closeTimer = window.setTimeout(() => setOpen(false), 1400)
+    const loopTimer = window.setTimeout(() => {
+      setVisible(1)
+      setOpen(true)
+    }, 4000)
+    return () => {
+      window.clearTimeout(closeTimer)
+      window.clearTimeout(loopTimer)
+    }
   }, [thinking])
 
   const steps = STEPS.slice(0, visible).map((step, index) => ({
@@ -53,18 +58,6 @@ export default function ReasoningSummaryDemo() {
         <span className="font-dotmatrix text-[0.7rem] tracking-wide text-muted-foreground uppercase">
           {thinking ? `step ${visible}/${STEPS.length}` : "collapsed after 1.4s"}
         </span>
-        <Button
-          variant="ghost"
-          size="sm"
-          onClick={() => {
-            setVisible(1)
-            setOpen(true)
-          }}
-          className="gap-1.5 text-muted-foreground"
-        >
-          <ArrowClockwise size={14} weight="light" />
-          Replay
-        </Button>
       </div>
       <p className="px-1 text-xs font-normal text-muted-foreground">
         Click the header to collapse mid-run — the panel animates its height on

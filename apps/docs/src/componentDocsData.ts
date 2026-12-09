@@ -698,6 +698,63 @@ const CURATED_DOCS: Record<string, Partial<ComponentDoc>> = {
     responsive: ["w-full up to max-w-sm; name, role and task truncate so long values never stretch the card."],
     related: ["agent-roster", "task-checklist", "status-indicator"],
   },
+  "node-canvas": {
+    whenToUse: [
+      "Building an n8n-style interactive graph viewer or visual automation pipeline editor.",
+      "Inspecting multi-branch agent topologies with live topological playback, parameter editing, and port wiring.",
+    ],
+    whenNotToUse: [
+      "Linear checklists where pan/zoom spatial positioning adds noise — use AgentPlan or AgentTrail.",
+      "Simple org hierarchies — use AgentOrgChart or AgentTree.",
+    ],
+    api: [
+      { prop: "nodes / defaultNodes", type: "NodeCanvasNode[]", default: "[]", description: "Controlled or initial nodes with world coordinates, kind, status, and ports." },
+      { prop: "edges / defaultEdges", type: "NodeCanvasEdge[]", default: "[]", description: "Controlled or initial directed port-to-port Bezier connections." },
+      { prop: "selectedNodeId", type: "string | null", description: "Controlled selected node ID for external inspector sync." },
+      { prop: "onExecute", type: "(nodes, edges) => void", description: "Triggered when clicking Execute; plays topological wave execution." },
+      { prop: "readOnly", type: "boolean", default: "false", description: "Disables node dragging, port wiring, node creation, and inline label edits." },
+      { prop: "showControls / showMinimap / showInspector", type: "boolean", default: "true", description: "Toggle the zoom/add-node HUD, radar minimap, and right-hand inspector drawer." },
+      { prop: "height", type: "number", default: "540", description: "Viewport canvas height in pixels." },
+    ],
+    keyboard: [
+      { keys: "Arrow keys (+Shift)", action: "Nudge the selected node by 16px (or 32px with Shift)" },
+      { keys: "Delete / Backspace", action: "Remove the selected node or edge connection" },
+      { keys: "Escape", action: "Cancel active port wiring or clear edge/menu focus" },
+    ],
+    a11y: [
+      "Every node exposes button semantics with kind label and focus-visible ring.",
+      "Input and output ports are focusable buttons with descriptive source/target aria-labels.",
+      "Prefers-reduced-motion settles topological execution instantly without animated dots.",
+    ],
+    motion: [
+      "Topological execution pulses travel along SVG Bezier paths via SMIL animateMotion and ease-snappy card rings.",
+      "Zoom, fit-to-view, and drawer transitions use pure tween curves with zero spring physics.",
+    ],
+    responsive: [
+      "Splits horizontally (canvas + 272px inspector) on desktop and collapses to a stacked drawer below 1024px.",
+      "Touch dragging pans the grid or repositions nodes cleanly via pointer capture.",
+    ],
+    related: ["agent-graph", "handoff-swimlanes", "agent-branches", "agent-state-machine"],
+  },
+  "lattice-loader": {
+    whenToUse: [
+      "Agent thinking, streaming synthesis, or multi-step tool waits needing geometric structure.",
+      "Compact inline indicators alongside labels in headers or status bars.",
+    ],
+    whenNotToUse: ["Determinate progress with a known percentage — use Progress or RadialProgress."],
+    api: [
+      { prop: "grid", type: "3 | 4 | 5", default: "3", description: "Matrix dimension (3x3, 4x4, or 5x5 dot grid)." },
+      { prop: "pattern", type: '"diagonal" | "wave" | "spiral" | "ripple" | "snake" | "corners" | "pulse"', default: '"diagonal"', description: "Mathematical phase choreography function." },
+      { prop: "tone", type: '"mono" | "sky" | "emerald" | "amber" | "violet" | "spectrum"', default: '"sky"', description: "Dot matrix color tone." },
+      { prop: "shape", type: '"circle" | "rounded" | "square"', default: '"rounded"', description: "Cell dot shape." },
+      { prop: "speed", type: '"slow" | "normal" | "fast"', default: '"normal"', description: "Cycle speed preset." },
+    ],
+    a11y: [
+      "Carries role=\"status\" and describes active label when provided.",
+      "Collapses continuous pulse animation cleanly under prefers-reduced-motion: reduce.",
+    ],
+    related: ["spinner", "thinking-state", "status-indicator", "agent-ui"],
+  },
 }
 
 const FALLBACK: ComponentDoc = {

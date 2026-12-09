@@ -1,10 +1,17 @@
+import * as React from "react"
+import { Pulse } from "@phosphor-icons/react"
+
+import {
+  AgentStatusPill,
+  AgentSurface,
+  AgentSurfaceHeader,
+  AgentTelemetryStrip,
+} from "../agent-ui"
 import { cn } from "@kumi/utils"
 
 interface TraceSpan {
   label: string
-  /** start offset in percent */
   start: number
-  /** duration in percent */
   duration: number
   depth?: number
   cost?: string
@@ -12,48 +19,116 @@ interface TraceSpan {
 
 function TraceWaterfall({
   spans,
-  title = "Execution trace",
+  title = "Trace waterfall",
+  subtitle,
+  showTelemetry = true,
   className,
 }: {
   spans: TraceSpan[]
   title?: string
+  subtitle?: string
+  showTelemetry?: boolean
   className?: string
 }) {
+  const [selectedIdx, setSelectedIdx] = React.useState<number>(0)
+  const selected = spans[selectedIdx]
+
+  const totalEnd = Math.max(
+    100,
+    ...spans.map((s) => Math.max(0, s.start) + Math.max(1, s.duration)),
+  )
+  const maxDepth = spans.reduce((m, s) => Math.max(m, s.depth ?? 0), 0)
+
   return (
-    <div
+    <AgentSurface
       data-slot="trace-waterfall"
-      className={cn("flex w-full max-w-xl flex-col gap-2 rounded-2xl bg-card p-4 shadow-[var(--shadow-card)]", className)}
+      aria-label={title}
+      className={cn("max-w-2xl", className)}
     >
-      <p className="text-sm font-normal text-foreground">{title}</p>
-      <div className="grid gap-1.5">
-        {spans.map((span, index) => (
-          <div key={index} className="flex items-center gap-3">
-            <span
-              className="w-44 shrink-0 truncate text-xs font-normal text-muted-foreground"
-              style={{ paddingLeft: `${(span.depth ?? 0) * 14}px` }}
+      <AgentSurfaceHeader
+        icon={<Pulse size={16} weight="light" className="text-foreground" aria-hidden />}
+        title={title}
+        subtitle={subtitle}
+        right={<AgentStatusPill status="done" label={`${spans.length} Spans`} />}
+      />
+
+      {showTelemetry ? (
+        <AgentTelemetryStrip
+          cells={[
+            { label: "Spans", value: spans.length },
+            { label: "Max depth", value: `L${maxDepth}` },
+            { label: "Window", value: `${totalEnd}%` },
+            { label: "Selected", value: selected?.cost ?? "—" },
+          ]}
+        />
+      ) : null}
+
+      <div className="grid gap-1">
+        <div
+          aria-hidden
+          className="grid grid-cols-[minmax(6.5rem,9.5rem)_minmax(0,1fr)_3.2rem] items-center gap-2 px-2 pb-1 font-dotmatrix text-[0.6rem] text-muted-foreground tabular-nums"
+        >
+          <span>SPAN</span>
+          <span className="flex justify-between border-b border-border/30 pb-0.5">
+            <span>0%</span>
+            <span>{Math.round(totalEnd / 2)}%</span>
+            <span>{totalEnd}%</span>
+          </span>
+          <span className="text-right">COST</span>
+        </div>
+
+        {spans.map((span, index) => {
+          const depth = span.depth ?? 0
+          const leftPct = (Math.max(0, span.start) / totalEnd) * 100
+          const widthPct = Math.max(4, (Math.max(1, span.duration) / totalEnd) * 100)
+          const isSelected = selectedIdx === index
+
+          return (
+            <button
+              key={`${span.label}-${index}`}
+              type="button"
+              aria-pressed={isSelected}
+              onClick={() => setSelectedIdx(index)}
+              className={cn(
+                "grid min-h-9 grid-cols-[minmax(6.5rem,9.5rem)_minmax(0,1fr)_3.2rem] items-center gap-2 rounded-lg px-2 py-1.5 text-left transition-colors outline-none focus-visible:ring-3 focus-visible:ring-ring/50",
+                isSelected ? "bg-muted/75 shadow-[var(--shadow-surface)]" : "hover:bg-muted/40",
+              )}
             >
-              {span.label}
-            </span>
-            <div className="relative h-4 flex-1 rounded-md bg-muted/40">
-              <div
-                title={`${span.label} · ${Math.round(span.duration)}% of run`}
-                className="absolute top-1/2 h-2.5 -translate-y-1/2 rounded-full bg-brand transition-all duration-500 ease-[var(--ease-smooth)]"
-                style={{
-                  left: `${Math.min(96, Math.max(0, span.start))}%`,
-                  width: `${Math.max(2, span.duration)}%`,
-                  opacity: 1 - (span.depth ?? 0) * 0.18,
-                }}
-              />
-            </div>
-            {span.cost ? (
-              <span className="w-14 shrink-0 text-right font-dotmatrix text-[0.65rem] text-muted-foreground">
-                {span.cost}
+              <span
+                className="truncate text-xs text-foreground"
+                style={{ paddingLeft: `${depth * 10}px` }}
+              >
+                {span.label}
               </span>
-            ) : null}
-          </div>
-        ))}
+
+              <span className="relative h-4 w-full rounded bg-muted/40">
+                <span
+                  aria-hidden
+                  className={cn(
+                    "absolute top-0.5 bottom-0.5 rounded-[3px] transition-opacity",
+                    isSelected ? "bg-foreground" : "bg-foreground/65",
+                  )}
+                  style={{ left: `${leftPct}%`, width: `${widthPct}%` }}
+                />
+              </span>
+
+              <span className="text-right font-dotmatrix text-[0.65rem] text-muted-foreground tabular-nums">
+                {span.cost ?? `${span.duration}%`}
+              </span>
+            </button>
+          )
+        })}
       </div>
-    </div>
+
+      {selected ? (
+        <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg bg-muted/40 px-3 py-2 font-dotmatrix text-xs">
+          <span className="truncate text-foreground">{selected.label}</span>
+          <span className="text-muted-foreground tabular-nums">
+            START {selected.start}% · DUR {selected.duration}% · DEPTH L{selected.depth ?? 0}
+          </span>
+        </div>
+      ) : null}
+    </AgentSurface>
   )
 }
 

@@ -1,4 +1,11 @@
-import { Badge } from "../badge/badge"
+import { CheckCircle } from "@phosphor-icons/react"
+
+import {
+  AgentStatusPill,
+  AgentSurface,
+  AgentSurfaceHeader,
+  AgentTelemetryStrip,
+} from "../agent-ui"
 import { cn } from "@kumi/utils"
 
 interface SummaryMetric {
@@ -19,33 +26,31 @@ function ExecutionSummary({
   metrics?: SummaryMetric[]
   className?: string
 }) {
+  const pillStatus = outcome.toLowerCase().includes("fail")
+    ? "failed"
+    : outcome.toLowerCase().includes("wait")
+      ? "waiting"
+      : "done"
+
   return (
-    <div
+    <AgentSurface
       data-slot="execution-summary"
-      className={cn("flex w-full max-w-md flex-col gap-3 rounded-2xl bg-card p-4 shadow-[var(--shadow-card)]", className)}
+      className={cn("max-w-md", className)}
     >
-      <div className="flex items-center justify-between gap-3">
-        <p className="text-sm font-normal text-foreground">{title}</p>
-        <Badge className="bg-brand/10 font-dotmatrix text-[0.6rem] text-brand">
-          {outcome.toUpperCase()}
-        </Badge>
-      </div>
+      <AgentSurfaceHeader
+        icon={<CheckCircle size={16} weight="light" className="text-foreground" aria-hidden />}
+        title={title}
+        right={<AgentStatusPill status={pillStatus} label={outcome} />}
+      />
       {summary ? (
-        <p className="text-sm font-normal text-muted-foreground">{summary}</p>
+        <p className="text-xs leading-relaxed text-muted-foreground">{summary}</p>
       ) : null}
       {metrics.length > 0 ? (
-        <div className="grid grid-cols-3 gap-3">
-          {metrics.map((metric) => (
-            <div key={metric.label} className="grid gap-1">
-              <span className="text-micro">{metric.label}</span>
-              <span className="truncate font-dotmatrix text-base text-foreground">
-                {metric.value}
-              </span>
-            </div>
-          ))}
-        </div>
+        <AgentTelemetryStrip
+          cells={metrics.map((m) => ({ label: m.label, value: m.value }))}
+        />
       ) : null}
-    </div>
+    </AgentSurface>
   )
 }
 

@@ -1,5 +1,14 @@
-import { Badge } from "../badge/badge"
-import { CheckIcon, OctagonXIcon } from "@kumi/icons"
+import * as React from "react"
+import { ArrowClockwise, Check, ShieldCheck, Warning } from "@phosphor-icons/react"
+
+import {
+  AgentStatusPill,
+  AgentSurface,
+  AgentSurfaceHeader,
+  AgentTelemetryStrip,
+} from "../agent-ui"
+import { Button } from "../button/button"
+import { Spinner } from "../spinner/spinner"
 import { cn } from "@kumi/utils"
 
 type GateStatus = "pass" | "fail" | "pending"
@@ -10,65 +19,110 @@ interface QualityCheck {
   detail?: string
 }
 
+interface QualityGateLabels {
+  title?: string
+  rerun?: string
+}
+
 function QualityGate({
-  title = "Quality gate",
   checks,
+  title = "Quality gate",
+  subtitle,
+  showTelemetry = true,
+  labels,
+  onRerun,
   className,
 }: {
-  title?: string
   checks: QualityCheck[]
+  title?: string
+  subtitle?: string
+  showTelemetry?: boolean
+  labels?: QualityGateLabels
+  onRerun?: () => void
   className?: string
 }) {
-  const failed = checks.some((check) => check.status === "fail")
-  const pending = checks.some((check) => check.status === "pending")
-  const overall: GateStatus = failed ? "fail" : pending ? "pending" : "pass"
+  const passCount = checks.filter((c) => c.status === "pass").length
+  const failCount = checks.filter((c) => c.status === "fail").length
+  const pendingCount = checks.filter((c) => c.status === "pending").length
+
+  const overallStatus =
+    failCount > 0 ? "failed" : pendingCount > 0 ? "running" : "done"
 
   return (
-    <div
+    <AgentSurface
       data-slot="quality-gate"
-      className={cn(
-        "flex w-full max-w-md flex-col gap-3 rounded-2xl bg-card p-4 shadow-[var(--shadow-card)]",
-        className,
-      )}
+      aria-label={labels?.title ?? title}
+      className={cn("max-w-md", className)}
     >
-      <div className="flex items-center justify-between gap-3">
-        <p className="text-sm font-normal text-foreground">{title}</p>
-        <Badge
-          variant="secondary"
-          className={cn(
-            "font-dotmatrix text-[0.6rem]",
-            overall === "pass" && "bg-brand/10 text-brand",
-            overall === "fail" && "bg-rx-rose/10 text-rx-rose",
-            overall === "pending" && "bg-rx-amber/10 text-rx-amber",
-          )}
-        >
-          {overall.toUpperCase()}
-        </Badge>
-      </div>
-      <ul className="grid gap-2">
-        {checks.map((check) => (
-          <li key={check.label} className="flex items-center gap-2.5 text-sm">
-            {check.status === "pass" ? (
-              <CheckIcon className="size-4 shrink-0 text-brand" />
-            ) : check.status === "fail" ? (
-              <OctagonXIcon className="size-4 shrink-0 text-rx-rose" />
-            ) : (
-              <span aria-hidden className="size-1.5 shrink-0 translate-x-[3px] rounded-full bg-rx-amber" />
-            )}
-            <span className="min-w-0 flex-1 truncate font-normal text-foreground">
-              {check.label}
-            </span>
-            {check.detail ? (
-              <span className="font-dotmatrix text-xs text-muted-foreground">
-                {check.detail}
-              </span>
+      <AgentSurfaceHeader
+        icon={<ShieldCheck size={16} weight="light" className="text-foreground" aria-hidden />}
+        title={labels?.title ?? title}
+        subtitle={subtitle}
+        right={
+          <div className="flex items-center gap-1.5">
+            <AgentStatusPill
+              status={overallStatus}
+              label={failCount > 0 ? `${failCount} Failed` : pendingCount > 0 ? "Verifying" : "All green"}
+            />
+            {onRerun ? (
+              <Button size="icon-xs" variant="ghost" aria-label={labels?.rerun ?? "Re-run checks"} onClick={onRerun}>
+                <ArrowClockwise size={13} weight="light" />
+              </Button>
             ) : null}
-          </li>
-        ))}
+          </div>
+        }
+      />
+
+      {showTelemetry ? (
+        <AgentTelemetryStrip
+          cells={[
+            { label: "Passing", value: `${passCount}/${checks.length}` },
+            { label: "Failed", value: failCount },
+            { label: "Pending", value: pendingCount },
+          ]}
+        />
+      ) : null}
+
+      <ul className="grid gap-1.5">
+        {checks.map((check) => {
+          return (
+            <li
+              key={check.label}
+              className={cn(
+                "flex items-center justify-between gap-3 rounded-lg px-3 py-2 text-xs",
+                check.status === "fail"
+                  ? "bg-muted/75 shadow-[inset_2px_0_0_var(--foreground)]"
+                  : "bg-muted/35",
+              )}
+            >
+              <div className="flex min-w-0 items-center gap-2.5">
+                {check.status === "pending" ? (
+                  <Spinner className="size-3.5 shrink-0" />
+                ) : check.status === "fail" ? (
+                  <Warning size={14} weight="light" className="shrink-0 text-foreground" aria-hidden />
+                ) : (
+                  <Check size={14} weight="light" className="shrink-0 text-foreground" aria-hidden />
+                )}
+                <span className="truncate text-sm text-foreground">{check.label}</span>
+              </div>
+              <div className="flex shrink-0 items-center gap-2">
+                {check.detail ? (
+                  <span className="font-dotmatrix text-[0.65rem] text-muted-foreground tabular-nums">
+                    {check.detail}
+                  </span>
+                ) : null}
+                <AgentStatusPill
+                  status={check.status === "pass" ? "done" : check.status === "fail" ? "failed" : "running"}
+                  label={check.status}
+                />
+              </div>
+            </li>
+          )
+        })}
       </ul>
-    </div>
+    </AgentSurface>
   )
 }
 
 export { QualityGate }
-export type { QualityCheck, GateStatus }
+export type { GateStatus, QualityCheck, QualityGateLabels }

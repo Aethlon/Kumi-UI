@@ -1,6 +1,7 @@
 import * as React from "react"
-import { Paperclip, PaperPlaneTilt, X } from "@phosphor-icons/react"
+import { EnvelopeSimple, Paperclip, PaperPlaneTilt, X } from "@phosphor-icons/react"
 
+import { AgentStatusPill, AgentSurface, AgentSurfaceHeader } from "../agent-ui"
 import { Button } from "../button/button"
 import { Textarea } from "../textarea/textarea"
 import { cn } from "@kumi/utils"
@@ -48,15 +49,35 @@ function EmailDraft({
   }
 
   return (
-    <section
+    <AgentSurface
       data-slot="email-draft"
       aria-label="Email draft"
-      className={cn(
-        "flex w-full max-w-lg flex-col gap-3 rounded-2xl bg-card p-4 shadow-[var(--shadow-card)]",
-        className,
-      )}
+      className={cn("max-w-lg", className)}
     >
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border/30 pb-2.5 text-xs">
+      <AgentSurfaceHeader
+        icon={<EnvelopeSimple size={15} weight="light" className="text-foreground" aria-hidden />}
+        title={subject}
+        right={
+          <div className="inline-flex rounded-md bg-muted/45 p-0.5">
+            {(["Direct", "Warm"] as const).map((t) => (
+              <button
+                key={t}
+                type="button"
+                aria-pressed={tone === t}
+                onClick={() => setTone(t)}
+                className={cn(
+                  "rounded px-2 py-0.5 font-dotmatrix text-[0.65rem] transition-colors",
+                  tone === t ? "bg-card text-foreground shadow-[var(--shadow-surface)]" : "text-muted-foreground",
+                )}
+              >
+                {t}
+              </button>
+            ))}
+          </div>
+        }
+      />
+
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border/25 pb-2 text-xs">
         <button
           type="button"
           onClick={() => setRecipientIdx((i) => (i + 1) % recipients.length)}
@@ -64,25 +85,8 @@ function EmailDraft({
         >
           TO: {to}
         </button>
-        <div className="inline-flex rounded-md bg-muted/45 p-0.5">
-          {(["Direct", "Warm"] as const).map((t) => (
-            <button
-              key={t}
-              type="button"
-              aria-pressed={tone === t}
-              onClick={() => setTone(t)}
-              className={cn(
-                "rounded px-2 py-0.5 font-dotmatrix text-[0.65rem] transition-colors",
-                tone === t ? "bg-card text-foreground" : "text-muted-foreground",
-              )}
-            >
-              {t}
-            </button>
-          ))}
-        </div>
+        <AgentStatusPill status="waiting" label="Draft ready" />
       </div>
-
-      <p className="text-sm font-normal text-foreground">{subject}</p>
 
       <Textarea value={body} onChange={(e) => setBody(e.target.value)} rows={4} aria-label="Email body" />
 
@@ -124,7 +128,7 @@ function EmailDraft({
           Send
         </Button>
       </div>
-    </section>
+    </AgentSurface>
   )
 }
 

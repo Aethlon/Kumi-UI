@@ -1,4 +1,12 @@
 import * as React from "react"
+import { SquaresFour } from "@phosphor-icons/react"
+
+import {
+  AgentStatusPill,
+  AgentSurface,
+  AgentSurfaceHeader,
+  AgentTelemetryStrip,
+} from "../agent-ui"
 import { cn } from "@kumi/utils"
 
 type FanOutCellStatus = "done" | "running" | "retrying" | "failed" | "queued"
@@ -14,14 +22,18 @@ interface FanOutTask {
 function FanOutGrid({
   tasks,
   title = "Worker fan-out",
+  subtitle,
   cost = "$0.18",
   eta = "14s left",
+  showTelemetry = true,
   className,
 }: {
   tasks: FanOutTask[]
   title?: string
+  subtitle?: string
   cost?: string
   eta?: string
+  showTelemetry?: boolean
   className?: string
 }) {
   const [selectedId, setSelectedId] = React.useState<string | null>(
@@ -39,20 +51,33 @@ function FanOutGrid({
   const selected = tasks.find((t) => t.id === selectedId)
 
   return (
-    <section
+    <AgentSurface
       data-slot="fan-out-grid"
       aria-label={title}
-      className={cn(
-        "flex w-full max-w-lg flex-col gap-3 rounded-2xl bg-card p-4 shadow-[var(--shadow-card)]",
-        className,
-      )}
+      className={cn("max-w-lg", className)}
     >
-      <div className="flex flex-wrap items-baseline justify-between gap-2">
-        <p className="text-micro">{title}</p>
-        <p className="font-dotmatrix text-xs text-muted-foreground tabular-nums">
-          {counts.done}/{tasks.length} DONE · {cost} · {eta.toUpperCase()}
-        </p>
-      </div>
+      <AgentSurfaceHeader
+        icon={<SquaresFour size={16} weight="light" className="text-foreground" aria-hidden />}
+        title={title}
+        subtitle={subtitle}
+        right={
+          <AgentStatusPill
+            status={counts.failed > 0 ? "failed" : counts.running > 0 ? "running" : "done"}
+            label={eta}
+          />
+        }
+      />
+
+      {showTelemetry ? (
+        <AgentTelemetryStrip
+          cells={[
+            { label: "Done", value: `${counts.done}/${tasks.length}` },
+            { label: "Running", value: counts.running },
+            { label: "Failed", value: counts.failed },
+            { label: "Cost", value: cost },
+          ]}
+        />
+      ) : null}
 
       <div className="grid grid-cols-6 gap-1.5 sm:grid-cols-8">
         {tasks.map((task) => {
@@ -69,7 +94,7 @@ function FanOutGrid({
                 task.status === "done" && "bg-foreground/85",
                 task.status === "running" && "bg-foreground/55 s02-breathe",
                 task.status === "retrying" && "bg-muted ring-1 ring-foreground/40",
-                task.status === "failed" && "bg-muted ring-1 ring-foreground/65",
+                task.status === "failed" && "bg-muted ring-1 ring-foreground/70",
                 task.status === "queued" && "bg-muted/35",
                 isSelected && "scale-105 ring-2 ring-foreground",
               )}
@@ -98,14 +123,7 @@ function FanOutGrid({
           <span className="text-muted-foreground">Select a shard to inspect</span>
         )}
       </div>
-
-      <div className="flex flex-wrap gap-3 font-dotmatrix text-[0.65rem] text-muted-foreground uppercase tabular-nums">
-        <span>{counts.running} RUNNING</span>
-        <span>{counts.retrying} RETRY</span>
-        <span>{counts.failed} FAILED</span>
-        <span>{counts.queued} QUEUED</span>
-      </div>
-    </section>
+    </AgentSurface>
   )
 }
 

@@ -1,6 +1,13 @@
 import * as React from "react"
-import { ArrowsLeftRight } from "@phosphor-icons/react"
+import { ArrowCounterClockwise, FlowArrow, Pause, Play } from "@phosphor-icons/react"
 
+import {
+  AgentStatusPill,
+  AgentSurface,
+  AgentSurfaceHeader,
+  AgentTelemetryStrip,
+} from "../agent-ui"
+import { Button } from "../button/button"
 import { cn } from "@kumi/utils"
 
 type AgentSequenceMessageType = "call" | "reply" | "retry"
@@ -17,247 +24,324 @@ interface AgentSequenceMessage {
   type?: AgentSequenceMessageType
 }
 
-interface RetryRun {
-  startIndex: number
-  endIndex: number
-  x1: number
-  x2: number
-}
-
-const VIEW_WIDTH = 760
-const BOX_Y = 10
-const BOX_H = 36
+const VIEW_WIDTH = 720
+const BOX_Y = 16
+const BOX_H = 34
+const LIFELINE_TOP = BOX_Y + BOX_H + 8
 const FIRST_MESSAGE_Y = 92
-const ROW_H = 48
-const LIFELINE_TOP = 56
+const ROW_H = 44
 
 function AgentSequence({
   participants,
   messages,
-  title = "Sequence",
+  title = "Agent sequence",
+  subtitle,
+  showTelemetry = true,
   className,
 }: {
   participants: AgentSequenceParticipant[]
   messages: AgentSequenceMessage[]
   title?: string
+  subtitle?: string
+  showTelemetry?: boolean
   className?: string
 }) {
-  const rawId = React.useId().replace(/[^a-zA-Z0-9]/g, "")
-  const markerId = (kind: string) => `agent-sequence-${rawId}-${kind}`
+  const uid = React.useId().replace(/:/g, "")
+  const [activeStep, setActiveStep] = React.useState<number>(messages.length > 0 ? 0 : -1)
+  const [playing, setPlaying] = React.useState(false)
 
-  const slot = participants.length > 0 ? VIEW_WIDTH / participants.length : VIEW_WIDTH
-  const centerX = (index: number) => slot * index + slot / 2
-  const boxW = Math.min(176, slot - 16)
-  const height = FIRST_MESSAGE_Y + messages.length * ROW_H + 8
+  React.useEffect(() => {
+    if (!playing || messages.length === 0) return
+    const id = window.setInterval(() => {
+      setActiveStep((curr) => {
+        if (curr >= messages.length - 1) {
+          setPlaying(false)
+          return curr
+        }
+        return curr + 1
+      })
+    }, 850)
+    return () => window.clearInterval(id)
+  }, [playing, messages.length])
 
-  const indexById = new Map(participants.map((participant, index) => [participant.id, index]))
+  const count = Math.max(1, participants.length)
+  const padX = Math.max(54, Math.min(88, 360 / count))
+  const span = VIEW_WIDTH - padX * 2
+  const centerX = (idx: number) =>
+    count === 1 ? VIEW_WIDTH / 2 : padX + (idx / (count - 1)) * span
+  const boxW = Math.min(138, Math.max(88, span / Math.max(1, count) - 14))
 
-  const retryRuns: RetryRun[] = []
-  messages.forEach((message, index) => {
-    if (message.type !== "retry") return
-    const fromIndex = indexById.get(message.from)
-    const toIndex = indexById.get(message.to)
-    if (fromIndex === undefined || toIndex === undefined) return
-    const runX1 = Math.min(centerX(fromIndex), centerX(toIndex))
-    const runX2 = Math.max(centerX(fromIndex), centerX(toIndex))
-    const last = retryRuns[retryRuns.length - 1]
-    if (last && last.endIndex === index - 1) {
-      last.endIndex = index
-      last.x1 = Math.min(last.x1, runX1)
-      last.x2 = Math.max(last.x2, runX2)
+  const indexById = new Map(participants.map((p, i) => [p.id, i]))
+  const height = FIRST_MESSAGE_Y + Math.max(1, messages.length) * ROW_H + 20
+
+  const retryRuns: { startIndex: number; endIndex: number; x1: number; x2: number }[] = []
+  messages.forEach((msg, idx) => {
+    if ((msg.type ?? "call") !== "retry") return
+    const f = indexById.get(msg.from)
+    const t = indexById.get(msg.to)
+    if (f === undefined || t === undefined) return
+    const xMin = Math.min(centerX(f), centerX(t))
+    const xMax = Math.max(centerX(f), centerX(t))
+    const prev = retryRuns[retryRuns.length - 1]
+    if (prev && prev.endIndex === idx - 1) {
+      prev.endIndex = idx
+      prev.x1 = Math.min(prev.x1, xMin)
+      prev.x2 = Math.max(prev.x2, xMax)
     } else {
-      retryRuns.push({ startIndex: index, endIndex: index, x1: runX1, x2: runX2 })
+      retryRuns.push({ startIndex: idx, endIndex: idx, x1: xMin, x2: xMax })
     }
   })
 
+  const retryCount = messages.filter((m) => m.type === "retry").length
+  const replyCount = messages.filter((m) => m.type === "reply").length
+  const selectedMsg = activeStep >= 0 ? messages[activeStep] : undefined
+
+  const markerId = (kind: AgentSequenceMessageType) => `${uid}-${kind}`
+
   return (
-    <div
+    <AgentSurface
       data-slot="agent-sequence"
-      className={cn(
-        "flex w-full max-w-2xl flex-col gap-3 rounded-2xl bg-card p-4 shadow-[var(--shadow-card)]",
-        className,
-      )}
+      aria-label={title}
+      className={cn("max-w-3xl", className)}
     >
-      <div className="flex items-center justify-between gap-3">
-        <div className="flex items-center gap-2">
-          <ArrowsLeftRight weight="light" className="size-4 shrink-0 text-brand" aria-hidden />
-          <p className="text-sm font-normal text-foreground">{title}</p>
-        </div>
-        <p className="font-dotmatrix text-xs text-muted-foreground tabular-nums">
-          {participants.length} PARTICIPANTS · {messages.length} MESSAGES
-        </p>
-      </div>
+      <AgentSurfaceHeader
+        icon={<FlowArrow size={16} weight="light" className="text-foreground" aria-hidden />}
+        title={title}
+        subtitle={subtitle}
+        right={
+          <div className="flex items-center gap-1.5">
+            <AgentStatusPill
+              status={playing ? "running" : "done"}
+              label={playing ? `Step ${activeStep + 1}/${messages.length}` : `${messages.length} Hops`}
+            />
+            {messages.length > 1 ? (
+              <>
+                <Button
+                  size="icon-xs"
+                  variant="ghost"
+                  aria-label="Reset sequence"
+                  onClick={() => {
+                    setPlaying(false)
+                    setActiveStep(0)
+                  }}
+                >
+                  <ArrowCounterClockwise size={12} weight="light" />
+                </Button>
+                <Button
+                  size="xs"
+                  variant="secondary"
+                  onClick={() => {
+                    if (!playing && activeStep >= messages.length - 1) setActiveStep(0)
+                    setPlaying((p) => !p)
+                  }}
+                  className="gap-1"
+                >
+                  {playing ? <Pause size={11} weight="light" /> : <Play size={11} weight="light" />}
+                  {playing ? "Pause" : "Replay"}
+                </Button>
+              </>
+            ) : null}
+          </div>
+        }
+      />
 
-      <svg
-        viewBox={`0 0 ${VIEW_WIDTH} ${height}`}
-        role="img"
-        aria-label={`${title}: ${messages.length} messages between ${participants.length} participants`}
-        className="h-auto w-full"
-      >
-        <title>{title}</title>
-        <defs>
-          {(
-            [
-              ["call", "var(--foreground)"],
-              ["reply", "var(--muted-foreground)"],
-              ["retry", "var(--rx-amber)"],
-            ] as const
-          ).map(([kind, fill]) => (
-            <marker
-              key={kind}
-              id={markerId(kind)}
-              markerWidth="9"
-              markerHeight="9"
-              refX="7"
-              refY="4.5"
-              orient="auto"
-            >
-              <path d="M0,0 L9,4.5 L0,9 z" style={{ fill }} />
-            </marker>
-          ))}
-        </defs>
+      {showTelemetry ? (
+        <AgentTelemetryStrip
+          cells={[
+            { label: "Participants", value: participants.length },
+            { label: "Messages", value: messages.length },
+            { label: "Retries", value: retryCount },
+            { label: "Replies", value: replyCount },
+          ]}
+        />
+      ) : null}
 
-        {retryRuns.map((run, runIndex) => {
-          const rectX = Math.max(8, run.x1 - 64)
-          const rectX2 = Math.min(VIEW_WIDTH - 8, run.x2 + 64)
-          const rectY = FIRST_MESSAGE_Y + run.startIndex * ROW_H - 22
-          const rectY2 = FIRST_MESSAGE_Y + run.endIndex * ROW_H + 22
-          const count = run.endIndex - run.startIndex + 1
-          const label = `retry ×${count}`
-          const labelW = label.length * 6.4 + 16
-          return (
-            <g key={runIndex}>
-              <rect
-                x={rectX}
-                y={rectY}
-                width={rectX2 - rectX}
-                height={rectY2 - rectY}
-                rx="10"
-                fill="none"
-                stroke="var(--rx-amber)"
-                strokeOpacity="0.55"
-                strokeDasharray="5 4"
-              />
-              <rect x={rectX + 10} y={rectY - 9} width={labelW} height="18" rx="9" fill="var(--rx-amber)" />
-              <text
-                x={rectX + 10 + labelW / 2}
-                y={rectY + 4}
-                textAnchor="middle"
-                fontSize="10"
-                style={{ fill: "var(--background)", fontFamily: "var(--font-dotmatrix)" }}
+      <div className="overflow-x-auto pb-1">
+        <svg
+          viewBox={`0 0 ${VIEW_WIDTH} ${height}`}
+          role="img"
+          aria-label={`${title}: ${participants.length} actors, ${messages.length} messages`}
+          className="h-auto w-full min-w-[540px]"
+        >
+          <defs>
+            {(["call", "reply", "retry"] as const).map((kind) => (
+              <marker
+                key={kind}
+                id={markerId(kind)}
+                markerWidth="8"
+                markerHeight="8"
+                refX="6.5"
+                refY="4"
+                orient="auto"
               >
-                {label}
-              </text>
-            </g>
-          )
-        })}
-
-        {participants.map((participant, index) => (
-          <g key={participant.id}>
-            <line
-              x1={centerX(index)}
-              x2={centerX(index)}
-              y1={LIFELINE_TOP}
-              y2={height - 10}
-              stroke="var(--border)"
-              strokeWidth="1.5"
-              strokeDasharray="3 5"
-            />
-            <rect
-              x={centerX(index) - boxW / 2}
-              y={BOX_Y}
-              width={boxW}
-              height={BOX_H}
-              rx="10"
-              fill="var(--muted)"
-            />
-            <text
-              x={centerX(index)}
-              y={BOX_Y + BOX_H / 2 + 5}
-              textAnchor="middle"
-              fontSize="13"
-              style={{ fill: "var(--foreground)", fontFamily: "var(--font-sans)" }}
-            >
-              {participant.label}
-            </text>
-          </g>
-        ))}
-
-        {messages.map((message, index) => {
-          const fromIndex = indexById.get(message.from)
-          const toIndex = indexById.get(message.to)
-          if (fromIndex === undefined || toIndex === undefined) return null
-          const type = message.type ?? "call"
-          const y = FIRST_MESSAGE_Y + index * ROW_H
-          const x1 = centerX(fromIndex)
-          const x2 = centerX(toIndex)
-          const isSelf = fromIndex === toIndex
-          const stroke =
-            type === "retry" ? "var(--rx-amber)" : type === "reply" ? "var(--muted-foreground)" : "var(--foreground)"
-          const chipW = Math.min(260, message.label.length * 6.4 + 18)
-          const rawChipX = isSelf ? x1 + 44 : (x1 + x2) / 2
-          const chipX = Math.min(VIEW_WIDTH - chipW / 2 - 8, Math.max(chipW / 2 + 8, rawChipX))
-
-          return (
-            <g key={index}>
-              {isSelf ? (
                 <path
-                  d={`M ${x1} ${y - 8} C ${x1 + 52} ${y - 8}, ${x1 + 52} ${y + 16}, ${x1 + 2} ${y + 16}`}
-                  fill="none"
-                  stroke={stroke}
-                  strokeWidth="1.5"
-                  strokeDasharray={type === "reply" ? "5 4" : undefined}
-                  markerEnd={`url(#${markerId(type)})`}
+                  d="M0,0 L8,4 L0,8 z"
+                  style={{ fill: kind === "reply" ? "var(--muted-foreground)" : "var(--foreground)" }}
                 />
-              ) : (
+              </marker>
+            ))}
+          </defs>
+
+          {retryRuns.map((run, runIndex) => {
+            const rectX = Math.max(8, run.x1 - 56)
+            const rectX2 = Math.min(VIEW_WIDTH - 8, run.x2 + 56)
+            const rectY = FIRST_MESSAGE_Y + run.startIndex * ROW_H - 22
+            const rectY2 = FIRST_MESSAGE_Y + run.endIndex * ROW_H + 22
+            const n = run.endIndex - run.startIndex + 1
+            const tag = `RETRY ×${n}`
+            const tagW = tag.length * 6.2 + 16
+            return (
+              <g key={runIndex}>
+                <rect
+                  x={rectX}
+                  y={rectY}
+                  width={rectX2 - rectX}
+                  height={rectY2 - rectY}
+                  rx="8"
+                  fill="var(--muted)"
+                  fillOpacity="0.22"
+                  stroke="var(--foreground)"
+                  strokeOpacity="0.35"
+                  strokeDasharray="4 4"
+                />
+                <rect x={rectX + 8} y={rectY - 9} width={tagW} height="18" rx="5" fill="var(--foreground)" />
+                <text
+                  x={rectX + 8 + tagW / 2}
+                  y={rectY + 3.5}
+                  textAnchor="middle"
+                  fontSize="9.5"
+                  style={{ fill: "var(--background)", fontFamily: "var(--font-dotmatrix)" }}
+                >
+                  {tag}
+                </text>
+              </g>
+            )
+          })}
+
+          {participants.map((p, idx) => {
+            const x = centerX(idx)
+            const highlighted = selectedMsg && (selectedMsg.from === p.id || selectedMsg.to === p.id)
+            return (
+              <g key={p.id}>
                 <line
-                  x1={x1}
-                  x2={x2}
-                  y1={y}
-                  y2={y}
-                  stroke={stroke}
-                  strokeWidth="1.5"
-                  strokeDasharray={type === "reply" ? "5 4" : undefined}
-                  markerEnd={`url(#${markerId(type)})`}
+                  x1={x}
+                  x2={x}
+                  y1={LIFELINE_TOP}
+                  y2={height - 10}
+                  stroke="var(--border)"
+                  strokeWidth="1.25"
+                  strokeDasharray="3 5"
                 />
-              )}
-              <rect
-                x={chipX - chipW / 2}
-                y={y - 26}
-                width={chipW}
-                height="19"
-                rx="9.5"
-                fill="var(--muted)"
-              />
-              <text
-                x={chipX}
-                y={y - 12.5}
-                textAnchor="middle"
-                fontSize="10.5"
-                style={{
-                  fill: type === "reply" ? "var(--muted-foreground)" : "var(--foreground)",
-                  fontFamily: "var(--font-dotmatrix)",
+                <rect
+                  x={x - boxW / 2}
+                  y={BOX_Y}
+                  width={boxW}
+                  height={BOX_H}
+                  rx="8"
+                  fill={highlighted ? "var(--foreground)" : "var(--muted)"}
+                />
+                <text
+                  x={x}
+                  y={BOX_Y + BOX_H / 2 + 4.5}
+                  textAnchor="middle"
+                  fontSize="12"
+                  style={{
+                    fill: highlighted ? "var(--background)" : "var(--foreground)",
+                    fontFamily: "var(--font-sans)",
+                  }}
+                >
+                  {p.label}
+                </text>
+              </g>
+            )
+          })}
+
+          {messages.map((msg, idx) => {
+            const fromIndex = indexById.get(msg.from)
+            const toIndex = indexById.get(msg.to)
+            if (fromIndex === undefined || toIndex === undefined) return null
+            const kind = msg.type ?? "call"
+            const y = FIRST_MESSAGE_Y + idx * ROW_H
+            const x1 = centerX(fromIndex)
+            const x2 = centerX(toIndex)
+            const isSelf = fromIndex === toIndex
+            const isSelected = activeStep === idx
+            const dimmed = playing && idx > activeStep
+            const stroke = kind === "reply" ? "var(--muted-foreground)" : "var(--foreground)"
+            const chipW = Math.min(260, msg.label.length * 6.3 + 18)
+            const rawChipX = isSelf ? x1 + 44 : (x1 + x2) / 2
+            const chipX = Math.min(VIEW_WIDTH - chipW / 2 - 8, Math.max(chipW / 2 + 8, rawChipX))
+
+            return (
+              <g
+                key={idx}
+                opacity={dimmed ? 0.25 : 1}
+                style={{ cursor: "pointer" }}
+                onClick={() => {
+                  setPlaying(false)
+                  setActiveStep(idx)
                 }}
               >
-                {message.label}
-              </text>
-            </g>
-          )
-        })}
-      </svg>
-
-      <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5" aria-label="Message legend">
-        <span className="inline-flex items-center gap-1.5 font-dotmatrix text-[0.65rem] text-muted-foreground">
-          <span aria-hidden className="inline-block h-px w-5 bg-foreground" /> CALL
-        </span>
-        <span className="inline-flex items-center gap-1.5 font-dotmatrix text-[0.65rem] text-muted-foreground">
-          <span aria-hidden className="inline-block h-px w-5 border-t border-dashed border-muted-foreground" /> REPLY
-        </span>
-        <span className="inline-flex items-center gap-1.5 font-dotmatrix text-[0.65rem] text-muted-foreground">
-          <span aria-hidden className="inline-block h-px w-5 bg-rx-amber" /> RETRY LOOP
-        </span>
+                {isSelf ? (
+                  <path
+                    d={`M ${x1} ${y - 8} C ${x1 + 52} ${y - 8}, ${x1 + 52} ${y + 16}, ${x1 + 2} ${y + 16}`}
+                    fill="none"
+                    stroke={stroke}
+                    strokeWidth={isSelected ? 2 : 1.35}
+                    strokeDasharray={kind === "reply" ? "5 4" : undefined}
+                    markerEnd={`url(#${markerId(kind)})`}
+                  />
+                ) : (
+                  <line
+                    x1={x1}
+                    x2={x2}
+                    y1={y}
+                    y2={y}
+                    stroke={stroke}
+                    strokeWidth={isSelected ? 2 : 1.35}
+                    strokeDasharray={kind === "reply" ? "5 4" : undefined}
+                    markerEnd={`url(#${markerId(kind)})`}
+                  />
+                )}
+                <rect
+                  x={chipX - chipW / 2}
+                  y={y - 25}
+                  width={chipW}
+                  height="18"
+                  rx="6"
+                  fill={isSelected ? "var(--foreground)" : "var(--muted)"}
+                />
+                <text
+                  x={chipX}
+                  y={y - 12.5}
+                  textAnchor="middle"
+                  fontSize="10"
+                  style={{
+                    fill: isSelected ? "var(--background)" : "var(--foreground)",
+                    fontFamily: "var(--font-dotmatrix)",
+                  }}
+                >
+                  {msg.label}
+                </text>
+              </g>
+            )
+          })}
+        </svg>
       </div>
-    </div>
+
+      <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg bg-muted/40 px-3 py-2 text-xs">
+        {selectedMsg ? (
+          <>
+            <span className="font-dotmatrix text-foreground">
+              {selectedMsg.from} → {selectedMsg.to} · {(selectedMsg.type ?? "call").toUpperCase()}
+            </span>
+            <span className="truncate text-muted-foreground">{selectedMsg.label}</span>
+          </>
+        ) : (
+          <span className="text-muted-foreground">Click any hop to inspect actors</span>
+        )}
+      </div>
+    </AgentSurface>
   )
 }
 

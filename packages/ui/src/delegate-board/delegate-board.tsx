@@ -1,4 +1,13 @@
 import * as React from "react"
+import { ShareNetwork } from "@phosphor-icons/react"
+
+import {
+  AgentMark,
+  AgentStatusPill,
+  AgentSurface,
+  AgentSurfaceHeader,
+  AgentTelemetryStrip,
+} from "../agent-ui"
 import { Button } from "../button/button"
 import { Switch } from "../switch/switch"
 import { cn } from "@kumi/utils"
@@ -20,11 +29,15 @@ function DelegateBoard({
   agents,
   tasks: initialTasks,
   title = "Delegate work",
+  subtitle,
+  showTelemetry = true,
   className,
 }: {
   agents: DelegateAgent[]
   tasks: DelegateTask[]
   title?: string
+  subtitle?: string
+  showTelemetry?: boolean
   className?: string
 }) {
   const [tasks, setTasks] = React.useState(initialTasks)
@@ -70,26 +83,43 @@ function DelegateBoard({
   }
 
   const unassigned = tasks.filter((t) => !t.assignedTo)
+  const assignedCount = tasks.length - unassigned.length
 
   return (
-    <section
+    <AgentSurface
       data-slot="delegate-board"
       aria-label={title}
-      className={cn(
-        "flex w-full max-w-2xl flex-col gap-3 rounded-2xl bg-card p-4 shadow-[var(--shadow-card)]",
-        className,
-      )}
+      className={cn("max-w-2xl", className)}
     >
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <p className="text-micro">{title}</p>
-        <label className="flex items-center gap-2 text-xs text-muted-foreground">
-          <span>Auto-route</span>
-          <Switch checked={autoAssign} onCheckedChange={toggleAuto} aria-label="Auto-route tasks" />
-        </label>
-      </div>
+      <AgentSurfaceHeader
+        icon={<ShareNetwork size={16} weight="light" className="text-foreground" aria-hidden />}
+        title={title}
+        subtitle={subtitle}
+        right={
+          <label className="flex items-center gap-2 text-xs text-muted-foreground">
+            <span>Auto-route</span>
+            <Switch
+              checked={autoAssign}
+              onCheckedChange={toggleAuto}
+              aria-label="Auto-route tasks"
+            />
+          </label>
+        }
+      />
+
+      {showTelemetry ? (
+        <AgentTelemetryStrip
+          cells={[
+            { label: "Queued", value: unassigned.length },
+            { label: "Assigned", value: assignedCount },
+            { label: "Agents", value: agents.length },
+            { label: "Mode", value: autoAssign ? "Auto" : "Manual" },
+          ]}
+        />
+      ) : null}
 
       <div className="grid gap-3 md:grid-cols-[minmax(0,1fr)_minmax(0,1.25fr)]">
-        <div className="grid gap-1.5 content-start rounded-xl bg-muted/35 p-2.5">
+        <div className="grid content-start gap-1.5 rounded-xl bg-muted/35 p-2.5">
           <span className="text-micro px-1">Queue ({unassigned.length})</span>
           {unassigned.length === 0 ? (
             <p className="px-1 py-4 text-xs text-muted-foreground">All queued work assigned.</p>
@@ -104,7 +134,9 @@ function DelegateBoard({
                   onClick={() => setSelectedTaskId(task.id)}
                   className={cn(
                     "flex items-center justify-between gap-2 rounded-lg px-2.5 py-2 text-left text-xs transition-colors outline-none focus-visible:ring-3 focus-visible:ring-ring/50",
-                    selected ? "bg-foreground text-background" : "bg-card text-foreground",
+                    selected
+                      ? "bg-foreground text-background"
+                      : "bg-card text-foreground shadow-[var(--shadow-surface)]",
                   )}
                 >
                   <span className="truncate">{task.title}</span>
@@ -122,29 +154,38 @@ function DelegateBoard({
             const totalMin = projectedMinutes(agent)
             const assignedTasks = tasks.filter((t) => t.assignedTo === agent.id)
             return (
-              <div key={agent.id} className="rounded-xl bg-muted/35 p-3">
+              <div
+                key={agent.id}
+                className="flex flex-col gap-2 rounded-xl bg-muted/35 p-3"
+              >
                 <div className="flex items-center justify-between gap-2">
-                  <div>
-                    <p className="text-sm text-foreground">{agent.name}</p>
-                    <p className="font-dotmatrix text-[0.65rem] text-muted-foreground tabular-nums">
-                      BUSY ~{totalMin}M · {assignedTasks.length} TASKS
-                    </p>
+                  <div className="flex min-w-0 items-center gap-2">
+                    <AgentMark name={agent.name} active={assignedTasks.length > 0} size="sm" />
+                    <div className="min-w-0">
+                      <p className="truncate text-sm text-foreground">{agent.name}</p>
+                      <p className="font-dotmatrix text-[0.65rem] text-muted-foreground tabular-nums">
+                        BUSY ~{totalMin}M · {assignedTasks.length} TASKS
+                      </p>
+                    </div>
                   </div>
-                  <Button
-                    size="xs"
-                    variant="secondary"
-                    disabled={!selectedTaskId}
-                    onClick={() => assignTo(agent.id)}
-                  >
-                    Assign
-                  </Button>
+                  <div className="flex shrink-0 items-center gap-1.5">
+                    <AgentStatusPill status={assignedTasks.length > 0 ? "running" : "idle"} />
+                    <Button
+                      size="xs"
+                      variant="secondary"
+                      disabled={!selectedTaskId}
+                      onClick={() => assignTo(agent.id)}
+                    >
+                      Assign
+                    </Button>
+                  </div>
                 </div>
               </div>
             )
           })}
         </div>
       </div>
-    </section>
+    </AgentSurface>
   )
 }
 

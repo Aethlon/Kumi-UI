@@ -7,8 +7,30 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
-No unreleased changes yet. Add entries here as work lands, under
-`Added`, `Changed`, `Deprecated`, `Removed`, `Fixed`, or `Security`.
+> Scope note (2026-12-09): full dated-history rewrite deferred — see
+> `git log` (15 commits, all 2026-12-09). Entry below is the only
+> post-0.1.0 note added in this pass. Note on versioning: `package.json`
+> is `0.1.0` and `@kumi/ui` has never been published to npm; the
+> `[0.1.0]` section below is an in-repo milestone date, not an npm
+> release. Registry/docs deploys (e.g. `49ec6c8` kumi.aethlon.xyz) are
+> separate from npm releases.
+
+### Added
+
+- `docs/SHADCN-COMPARISON.md` blocks changelog audit: shadcn's 27
+  first-party blocks verified against live pages, the new-york-v4
+  registry, and `shadcn-ui/ui` source; Kumi equivalents/gaps mapped
+  per block (`login-form`, `signup-form`, `login-page`, `signup-page`
+  proposed; `packages/blocks/` currently empty).
+
+### Changed
+
+- Counts verified against the working tree supersede the `[0.1.0]`
+  figures below: 356 shipped folders in `packages/ui/src/` (354 at
+  HEAD plus uncommitted `lattice-loader`, `node-canvas`), 356 catalog
+  entries in `apps/docs/src/catalog.ts`, and 360 committed registry
+  items in `registry.json` (354 `registry:ui` + 6 base items;
+  `ba99aae`).
 
 ## [0.1.0] - 2026-12-09
 

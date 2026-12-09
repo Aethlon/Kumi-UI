@@ -5,11 +5,15 @@ import { AgentActivityLog } from "@kumi/ui/agent-activity-log"
 import { AgentActivityStream } from "@kumi/ui/agent-activity-stream"
 import { AgentBoard } from "@kumi/ui/agent-board"
 import { AgentCrew } from "@kumi/ui/agent-crew"
+import { AgentFleet } from "@kumi/ui/agent-fleet"
+import { AgentQueue } from "@kumi/ui/agent-queue"
+import { AgentTrail } from "@kumi/ui/agent-trail"
 import { AgentTree } from "@kumi/ui/agent-tree"
 import { AiAnswer } from "@kumi/ui/ai-answer"
 import { ApprovalCard } from "@kumi/ui/approval-card"
 import { ApprovalQueue } from "@kumi/ui/approval-queue"
 import { Button } from "@kumi/ui/button"
+import { CitedAnswer } from "@kumi/ui/cited-answer"
 import { ContextWindow } from "@kumi/ui/context-window"
 import { CostTracker } from "@kumi/ui/cost-tracker"
 import { CostWaterfall } from "@kumi/ui/cost-waterfall"
@@ -19,6 +23,7 @@ import { ExecutionSummary } from "@kumi/ui/execution-summary"
 import { GuardrailFunnel } from "@kumi/ui/guardrail-funnel"
 import { HumanInputRequest } from "@kumi/ui/human-input-request"
 import { LatencyIndicator } from "@kumi/ui/latency-indicator"
+import { LatticeLoader } from "@kumi/ui/lattice-loader"
 import { MessageActions } from "@kumi/ui/message-actions"
 import { PermissionRequest } from "@kumi/ui/permission-request"
 import { ReasoningSummary } from "@kumi/ui/reasoning-summary"
@@ -41,17 +46,18 @@ import { navigate } from "../route"
  */
 
 const HOVER_LIFT =
-  "transition-[box-shadow,translate] duration-[var(--duration-layout)] ease-[var(--ease-smooth)] hover:-translate-y-0.5 hover:shadow-[var(--shadow-modal)]"
+  "transition-colors duration-[var(--duration-micro)] ease-[var(--ease-snappy)] hover:border-border/65"
 
 /*
  * Dotted field over the aurora wash removed with the hero: the gallery is now
  * an editorial index of live stages, not a landing page.
  */
 
-/* Same dotted stage as DemoFrame (22px grid, border token at 60%). */
+/* Same dotted stage as DemoFrame (20px grid, crisp obsidian dots). */
 const STAGE_DOTS = {
-  backgroundImage: "radial-gradient(var(--border) 1px, transparent 1px)",
-  backgroundSize: "22px 22px",
+  backgroundImage:
+    "radial-gradient(color-mix(in srgb, var(--foreground) 13%, transparent) 1px, transparent 1px)",
+  backgroundSize: "20px 20px",
 } as const
 
 type StageSize = "compact" | "standard" | "tall"
@@ -90,6 +96,7 @@ const SECTIONS: AgentSectionSpec[] = [
       {
         slug: "agent-tree",
         stage: "tall",
+        wide: true,
         demo: (
           <AgentTree
             nodes={[
@@ -210,8 +217,51 @@ const SECTIONS: AgentSectionSpec[] = [
         ),
       },
       {
+        slug: "agent-fleet",
+        stage: "tall",
+        wide: true,
+        demo: (
+          <AgentFleet
+            title="Fleet"
+            agents={[
+              {
+                name: "Launch lead",
+                role: "Launch the new pricing page by Friday",
+                status: "running",
+                subagents: 4,
+                cost: "$5.91",
+                duration: "15m 42s",
+                steps: [
+                  { label: "Researcher", detail: "Compare five competitors", status: "complete" },
+                  { label: "Writer", detail: "Draft copy for three plans", status: "running" },
+                  { label: "Coder", detail: "Build page and wire checkout", status: "running" },
+                  { label: "Tester", detail: "Run checkout tests", status: "running" },
+                ],
+              },
+              {
+                name: "Support lead",
+                role: "Answer open tickets in the queue",
+                status: "running",
+                subagents: 4,
+                cost: "$4.43",
+                duration: "27m 42s",
+              },
+              {
+                name: "Market analyst",
+                role: "Write the weekly competitor report",
+                status: "complete",
+                subagents: 3,
+                cost: "$0.82",
+                duration: "42m 00s",
+              },
+            ]}
+          />
+        ),
+      },
+      {
         slug: "agent-activity-log",
         stage: "tall",
+        wide: true,
         demo: (
           <AgentActivityLog
             events={[
@@ -391,6 +441,58 @@ const SECTIONS: AgentSectionSpec[] = [
           />
         ),
       },
+      {
+        slug: "agent-trail",
+        stage: "tall",
+        demo: (
+          <AgentTrail
+            title="Fix the checkout crash"
+            steps={[
+              { label: "Read the bug report", status: "done", time: "8s" },
+              { label: "Reproduce the crash", status: "done", time: "34s" },
+              {
+                label: "Patch the checkout form",
+                status: "running",
+                substeps: [
+                  { label: "Found the empty-cart case", status: "done" },
+                  { label: "Added a guard and 2 tests", status: "running" },
+                ],
+              },
+              { label: "Open a pull request", status: "approval" },
+            ]}
+          />
+        ),
+      },
+      {
+        slug: "lattice-loader",
+        stage: "compact",
+        demo: (
+          <div className="flex items-center justify-center gap-6 py-4">
+            <LatticeLoader grid={3} pattern="diagonal" tone="sky" label="3×3 diagonal" />
+            <LatticeLoader grid={4} pattern="spiral" tone="emerald" label="4×4 spiral" />
+            <LatticeLoader grid={5} pattern="ripple" tone="spectrum" label="5×5 ripple" />
+          </div>
+        ),
+      },
+      {
+        slug: "agent-queue",
+        stage: "tall",
+        wide: true,
+        demo: (
+          <AgentQueue
+            workers={[
+              { id: "sonnet", name: "Sonnet 5.5", busy: true, job: "Score lead — Tailspin", progress: 68 },
+              { id: "gpt", name: "GPT-6 Sol", busy: true, job: "Draft reply — Hooli", progress: 44 },
+              { id: "gemini", name: "Gemini 3.8", busy: true, job: "Summarize #4964", progress: 82 },
+              { id: "haiku", name: "Haiku 5", busy: false },
+            ]}
+            queue={[
+              { id: "q1", label: "Nightly eval sweep", priority: "high" },
+              { id: "q2", label: "Rebuild token theme", priority: "normal" },
+            ]}
+          />
+        ),
+      },
     ],
   },
   {
@@ -459,6 +561,39 @@ const SECTIONS: AgentSectionSpec[] = [
           <MessageActions
             text="Indexing complete: 128 chunks scored and stored."
             onRegenerate={noop}
+          />
+        ),
+      },
+      {
+        slug: "cited-answer",
+        stage: "tall",
+        wide: true,
+        demo: (
+          <CitedAnswer
+            text="Relays send a heartbeat every 30 seconds, and two consecutive misses mark a relay offline[1]. The dashboard flags stale connections from the last-seen timestamp stored per relay[2], while retries use exponential backoff capped at five attempts[3]."
+            sources={[
+              {
+                title: "Relay telemetry handbook",
+                host: "docs.kumi.example",
+                snippet:
+                  "Heartbeats arrive every 30 seconds; two misses mark a relay offline and raise a fleet alert for on-call.",
+                url: "https://example.com/telemetry",
+              },
+              {
+                title: "Fleet connection guide",
+                host: "docs.kumi.example",
+                snippet:
+                  "Last-seen timestamps are recorded per relay at ingest time, so the dashboard can flag stale connections without polling the fleet.",
+                url: "https://example.com/fleet-connections",
+              },
+              {
+                title: "Retry policy reference",
+                host: "handbook.example.com",
+                snippet:
+                  "Reconnect attempts back off exponentially — 1s, 2s, 4s, 8s, 16s — and stop after five attempts before surfacing an error to the operator.",
+                url: "https://example.com/retry-policy",
+              },
+            ]}
           />
         ),
       },
@@ -580,7 +715,7 @@ function DemoCard({ card }: { card: AgentCardSpec }) {
   return (
     <article
       className={cn(
-        "group overflow-hidden rounded-2xl bg-card shadow-[var(--shadow-card)]",
+        "group overflow-hidden rounded-2xl border border-border/35 bg-background/85",
         HOVER_LIFT,
         card.wide && "sm:col-span-2",
       )}
@@ -588,7 +723,7 @@ function DemoCard({ card }: { card: AgentCardSpec }) {
       <div className="relative overflow-hidden">
         <div
           aria-hidden
-          className="pointer-events-none absolute inset-0 opacity-60"
+          className="pointer-events-none absolute inset-0"
           style={STAGE_DOTS}
         />
         <div
@@ -601,7 +736,7 @@ function DemoCard({ card }: { card: AgentCardSpec }) {
         </div>
       </div>
 
-      <div className="flex items-center justify-between gap-3 px-5 py-4 sm:px-6">
+      <div className="flex items-center justify-between gap-3 border-t border-border/25 bg-card/55 px-5 py-3.5 sm:px-6">
         <div className="min-w-0">
           <p className="truncate text-sm font-normal text-foreground">{title}</p>
           <p className="truncate font-dotmatrix text-[0.65rem] text-muted-foreground">

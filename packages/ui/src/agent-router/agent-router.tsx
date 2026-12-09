@@ -1,214 +1,152 @@
 import * as React from "react"
-import { useReducedMotion } from "motion/react"
+import { Compass, User } from "@phosphor-icons/react"
 
+import {
+  AgentMark,
+  AgentStatusPill,
+  AgentSurface,
+  AgentSurfaceHeader,
+  AgentTelemetryStrip,
+} from "../agent-ui"
+import { Progress } from "../progress/progress"
 import { cn } from "@kumi/utils"
 
 interface AgentRouterAgent {
   name: string
   role?: string
-  /** Routing confidence, 0–1. */
   confidence: number
   chosen?: boolean
 }
 
-function initials(name: string) {
-  return name
-    .split(/[\s\-_]+/)
-    .filter(Boolean)
-    .slice(0, 2)
-    .map((part) => part.charAt(0).toUpperCase())
-    .join("")
-}
-
 function clamp01(value: number) {
-  return Math.min(1, Math.max(0, value))
-}
-
-function bestIndex(agents: AgentRouterAgent[]) {
-  const flagged = agents.findIndex((agent) => agent.chosen)
-  if (flagged >= 0) return flagged
-  let best = 0
-  agents.forEach((agent, index) => {
-    if (agent.confidence > agents[best].confidence) best = index
-  })
-  return best
+  return Math.max(0, Math.min(1, value))
 }
 
 function AgentRouter({
   request,
   agents,
   fallbackThreshold = 0.5,
-  title = "Route request",
+  title = "Request router",
+  subtitle,
+  showTelemetry = true,
   className,
 }: {
   request: string
   agents: AgentRouterAgent[]
-  /** Below this confidence the request is sent to a person instead. */
   fallbackThreshold?: number
   title?: string
+  subtitle?: string
+  showTelemetry?: boolean
   className?: string
 }) {
-  const reduceMotion = useReducedMotion()
-  const [selected, setSelected] = React.useState(() =>
-    agents.length ? bestIndex(agents) : 0,
-  )
-  const [travelled, setTravelled] = React.useState(false)
+  const defaultIndex = React.useMemo(() => {
+    const explicit = agents.findIndex((a) => a.chosen)
+    if (explicit >= 0) return explicit
+    let best = 0
+    agents.forEach((a, i) => {
+      if (a.confidence > (agents[best]?.confidence ?? -1)) best = i
+    })
+    return best
+  }, [agents])
 
-  const routeKey = agents.map((a) => `${a.name}:${a.confidence}:${a.chosen ? 1 : 0}`).join("|")
-  React.useEffect(() => {
-    setSelected(agents.length ? bestIndex(agents) : 0)
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [routeKey])
-
-  React.useEffect(() => {
-    if (reduceMotion) {
-      setTravelled(true)
-      return
-    }
-    const frame = requestAnimationFrame(() => setTravelled(true))
-    return () => cancelAnimationFrame(frame)
-  }, [reduceMotion])
-
-  const clampedSelected = Math.min(selected, Math.max(agents.length - 1, 0))
-  const current = agents[clampedSelected]
+  const [selected, setSelected] = React.useState(defaultIndex)
+  const current = agents[selected] ?? agents[0]
+  const currentPct = current ? Math.round(clamp01(current.confidence) * 100) : 0
   const belowThreshold = current ? clamp01(current.confidence) < fallbackThreshold : false
-  const target = agents.length
-    ? ((clampedSelected + 0.5) / agents.length) * 100
-    : 0
 
   return (
-    <div
+    <AgentSurface
       data-slot="agent-router"
-      className={cn(
-        "flex w-full flex-col gap-4 rounded-2xl bg-card p-4 shadow-[var(--shadow-card)]",
-        className,
-      )}
+      aria-label={title}
+      className={cn("max-w-2xl", className)}
     >
-      <div className="flex items-baseline justify-between gap-3">
-        <p className="text-micro">{title}</p>
-        <p className="font-dotmatrix text-xs text-muted-foreground">
-          {agents.length} CANDIDATE{agents.length === 1 ? "" : "S"}
-        </p>
+      <AgentSurfaceHeader
+        icon={<Compass size={16} weight="light" className="text-foreground" aria-hidden />}
+        title={title}
+        subtitle={subtitle}
+        right={
+          <AgentStatusPill
+            status={belowThreshold ? "waiting" : "done"}
+            label={belowThreshold ? "Human fallback" : `→ ${current?.name ?? "None"}`}
+          />
+        }
+      />
+
+      <div className="rounded-lg bg-muted/35 px-3 py-2.5">
+        <p className="text-micro mb-1">Incoming prompt</p>
+        <p className="text-sm leading-snug text-foreground">{request}</p>
       </div>
 
-      <div className="rounded-xl bg-muted/50 px-3.5 py-3">
-        <p className="text-micro">Request</p>
-        <p className="mt-1.5 text-sm font-normal text-foreground">{request}</p>
-      </div>
+      {showTelemetry ? (
+        <AgentTelemetryStrip
+          cells={[
+            { label: "Candidates", value: agents.length },
+            { label: "Target", value: belowThreshold ? "Operator" : (current?.name ?? "—") },
+            { label: "Confidence", value: `${currentPct}%` },
+            { label: "Threshold", value: `${Math.round(fallbackThreshold * 100)}%` },
+          ]}
+        />
+      ) : null}
 
-      {agents.length ? (
+      {agents.length > 0 ? (
         <>
-          <div aria-hidden className="relative mx-1">
-            <div className="h-px w-full bg-border" />
-            <span
-              className={cn(
-                "absolute top-1/2 size-1.5 -translate-x-1/2 -translate-y-1/2 rounded-full",
-                belowThreshold ? "bg-muted-foreground" : "bg-brand",
-              )}
-              style={{
-                left: travelled ? `${target}%` : "0%",
-                transition: reduceMotion
-                  ? undefined
-                  : "left 900ms var(--ease-smooth)",
-              }}
-            />
-          </div>
-
-          <div className="flex gap-3 overflow-x-auto pb-1">
+          <div className="grid gap-2 sm:grid-cols-2">
             {agents.map((agent, index) => {
-              const isSelected = index === clampedSelected
               const pct = Math.round(clamp01(agent.confidence) * 100)
+              const isSelected = index === selected
               return (
-                <div
+                <button
                   key={`${agent.name}-${index}`}
-                  className="flex min-w-36 flex-1 flex-col items-center"
+                  type="button"
+                  aria-pressed={isSelected}
+                  aria-label={`Route to ${agent.name}, ${pct}% confidence`}
+                  onClick={() => setSelected(index)}
+                  className={cn(
+                    "flex flex-col gap-2 rounded-xl p-3 text-left transition-all duration-200 ease-[var(--ease-snappy)] outline-none focus-visible:ring-3 focus-visible:ring-ring/50",
+                    isSelected
+                      ? "bg-muted/80 shadow-[var(--shadow-surface)]"
+                      : "bg-muted/30 hover:bg-muted/50",
+                  )}
                 >
-                  <span
-                    aria-hidden
-                    className={cn(
-                      "h-3 w-px",
-                      isSelected && !belowThreshold ? "bg-brand" : "bg-border",
-                    )}
-                  />
-                  <button
-                    type="button"
-                    aria-pressed={isSelected}
-                    aria-label={`Route to ${agent.name}, ${pct}% confidence`}
-                    onClick={() => setSelected(index)}
-                    className={cn(
-                      "mt-2 w-full rounded-xl p-3 text-left transition-[background-color,transform] duration-[var(--duration-micro)] ease-[var(--ease-snappy)] outline-none hover:scale-[1.015] focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-[0.985]",
-                      isSelected
-                        ? "bg-brand/10"
-                        : "bg-muted/40 hover:bg-muted/60",
-                    )}
-                  >
-                    <span className="flex items-center gap-2.5">
-                      <span
-                        aria-hidden
-                        className={cn(
-                          "flex size-8 shrink-0 items-center justify-center rounded-lg font-dotmatrix text-xs",
-                          isSelected
-                            ? "bg-brand/15 text-brand"
-                            : "bg-muted text-muted-foreground",
-                        )}
-                      >
-                        {initials(agent.name)}
-                      </span>
-                      <span className="min-w-0 flex-1">
-                        <span
-                          className={cn(
-                            "block truncate text-sm font-normal",
-                            isSelected ? "text-foreground" : "text-muted-foreground",
-                          )}
-                        >
-                          {agent.name}
-                        </span>
+                  <div className="flex items-center justify-between gap-2">
+                    <div className="flex min-w-0 items-center gap-2">
+                      <AgentMark name={agent.name} active={isSelected && !belowThreshold} size="sm" />
+                      <div className="min-w-0">
+                        <p className="truncate text-sm text-foreground">{agent.name}</p>
                         {agent.role ? (
-                          <span className="block truncate text-xs font-normal text-muted-foreground">
-                            {agent.role}
-                          </span>
+                          <p className="truncate text-[0.72rem] text-muted-foreground">{agent.role}</p>
                         ) : null}
-                      </span>
+                      </div>
+                    </div>
+                    <span className="shrink-0 font-dotmatrix text-xs text-foreground tabular-nums">
+                      {pct}%
                     </span>
-                    <span className="mt-2.5 flex items-baseline justify-between gap-2">
-                      <span className="text-micro">Confidence</span>
-                      <span
-                        className={cn(
-                          "font-dotmatrix text-xs",
-                          isSelected && !belowThreshold
-                            ? "text-brand"
-                            : "text-muted-foreground",
-                        )}
-                      >
-                        {pct}%
-                      </span>
-                    </span>
-                  </button>
-                </div>
+                  </div>
+                  <Progress value={pct} className="h-1" />
+                </button>
               )
             })}
           </div>
 
           {belowThreshold && current ? (
-            <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 rounded-xl bg-brand/10 px-3.5 py-2.5">
-              <span aria-hidden className="size-1.5 shrink-0 rounded-full bg-brand" />
-              <p className="text-sm font-normal text-foreground">Sent to a person</p>
-              <p className="text-xs font-normal text-muted-foreground">
-                Top match{" "}
-                <span className="font-dotmatrix text-xs">
-                  {current.name.toUpperCase()} · {Math.round(clamp01(current.confidence) * 100)}%
+            <div className="flex flex-wrap items-center gap-2 rounded-lg bg-muted/65 px-3 py-2.5 shadow-[inset_2px_0_0_var(--foreground)]">
+              <User size={14} weight="light" className="shrink-0 text-foreground" aria-hidden />
+              <p className="min-w-0 flex-1 text-xs text-foreground">
+                Escalating to person — top match{" "}
+                <span className="font-dotmatrix">
+                  {current.name.toUpperCase()} ({currentPct}%)
                 </span>{" "}
-                is below the {Math.round(fallbackThreshold * 100)}% routing threshold.
+                is below {Math.round(fallbackThreshold * 100)}% confidence gate.
               </p>
             </div>
           ) : null}
         </>
       ) : (
-        <p className="text-sm font-normal text-muted-foreground">
-          No agents available to route this request.
+        <p className="py-3 text-center text-xs text-muted-foreground">
+          No candidate agents available.
         </p>
       )}
-    </div>
+    </AgentSurface>
   )
 }
 

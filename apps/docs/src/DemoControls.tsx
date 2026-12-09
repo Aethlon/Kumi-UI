@@ -19,9 +19,9 @@ import {
 } from "./playground"
 
 /*
- * Live props toolbar rendered above the demo stage (inside the Preview tab).
- * Preset buttons reset the control set to a named combination; each control
- * writes a single key back through `onChange`.
+ * Live props Customize panel rendered below the demo stage (inside the Preview tab).
+ * Supports select dropdowns, switches, sliders, text fields, and ReactBits-style
+ * segmented chip rows (`chips`). Preset buttons reset the control set cleanly.
  */
 
 function isPresetActive(
@@ -79,13 +79,42 @@ function Control({
     )
   }
 
+  if (control.type === "chips") {
+    const current = String(value ?? control.default ?? "")
+    return (
+      <div className="flex flex-wrap items-center gap-1.5">
+        <span className="w-16 shrink-0 text-micro">{control.label}</span>
+        <div role="group" aria-label={control.label} className="flex flex-wrap gap-1">
+          {(control.options ?? []).map((option) => {
+            const active = current === option.value
+            return (
+              <button
+                key={option.value}
+                type="button"
+                aria-pressed={active}
+                onClick={() => onChange(control.key, option.value)}
+                className={cn(
+                  "rounded-md px-2.5 py-1 font-dotmatrix text-[0.65rem] uppercase transition-[background-color,color,transform] duration-150 ease-[var(--ease-snappy)] focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none active:scale-[0.97]",
+                  active
+                    ? "bg-foreground text-background"
+                    : "bg-muted/45 text-muted-foreground hover:bg-accent hover:text-foreground",
+                )}
+              >
+                {option.label}
+              </button>
+            )
+          })}
+        </div>
+      </div>
+    )
+  }
+
   if (control.type === "switch") {
     return (
-      <span className="flex min-h-10 shrink-0 items-center gap-1.5">
+      <span className="flex min-h-9 shrink-0 items-center gap-2 rounded-lg border border-border/25 bg-background/55 px-2.5">
         <Switch
           checked={value === true}
           onCheckedChange={(checked) => onChange(control.key, checked === true)}
-          className="data-[size=default]:h-6 data-[size=default]:w-11"
           aria-label={control.label}
         />
         {/* Base UI's Switch generates its own id, so the label is a span;
@@ -155,49 +184,72 @@ function DemoControls({
 
   if (controls.length === 0) return null
 
+  const chipControls = controls.filter((c) => c.type === "chips")
+  const inlineControls = controls.filter((c) => c.type !== "chips")
+
   return (
     <div
       data-slot="demo-controls"
-      className="flex max-w-full min-w-0 flex-wrap items-center gap-x-3 gap-y-2 overflow-x-auto overscroll-x-contain px-1 pb-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden max-sm:flex-nowrap max-sm:pr-6 max-sm:[mask-image:linear-gradient(to_right,black_90%,transparent)]"
+      className="mt-3 flex flex-col gap-3.5 rounded-2xl border border-border/35 bg-card/70 p-4 sm:p-5"
     >
-      {presets.length > 0 ? (
-        <span
-          role="group"
-          aria-label="Presets"
-          className="flex min-w-0 flex-wrap items-center gap-1 max-sm:shrink-0 max-sm:flex-nowrap"
-        >
-          {presets.map((preset) => {
-            const active = isPresetActive(slug, preset, values)
-            return (
-              <button
-                key={preset.label}
-                type="button"
-                aria-pressed={active}
-                onClick={() => onPreset(preset)}
-                className={cn(
-                  "inline-flex min-h-10 shrink-0 items-center px-2.5 text-xs font-normal whitespace-nowrap text-muted-foreground capitalize transition-colors duration-[var(--duration-micro)] ease-[var(--ease-snappy)] hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none",
-                  active &&
-                    "text-foreground underline decoration-foreground decoration-2 underline-offset-4",
-                )}
-              >
-                {preset.label}
-              </button>
-            )
-          })}
-        </span>
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border/25 pb-2.5">
+        <span className="text-micro">Customize</span>
+        {presets.length > 0 ? (
+          <div
+            role="group"
+            aria-label="Presets"
+            className="flex min-w-0 flex-wrap items-center gap-1"
+          >
+            {presets.map((preset) => {
+              const active = isPresetActive(slug, preset, values)
+              return (
+                <button
+                  key={preset.label}
+                  type="button"
+                  aria-pressed={active}
+                  onClick={() => onPreset(preset)}
+                  className={cn(
+                    "inline-flex min-h-7 shrink-0 items-center rounded-md px-2 text-xs font-normal whitespace-nowrap capitalize transition-[background-color,color] duration-150 ease-[var(--ease-snappy)] focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none",
+                    active
+                      ? "bg-muted text-foreground"
+                      : "text-muted-foreground hover:bg-accent/60 hover:text-foreground",
+                  )}
+                >
+                  {preset.label}
+                </button>
+              )
+            })}
+          </div>
+        ) : null}
+      </div>
+
+      {inlineControls.length > 0 ? (
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-2.5">
+          {inlineControls.map((control) => (
+            <Control
+              key={control.key}
+              slug={slug}
+              control={control}
+              value={values[control.key]}
+              onChange={onChange}
+            />
+          ))}
+        </div>
       ) : null}
-      {presets.length > 0 && controls.length > 0 ? (
-        <span aria-hidden className="hidden h-4 w-px shrink-0 bg-border/60 sm:block" />
+
+      {chipControls.length > 0 ? (
+        <div className="grid gap-2.5">
+          {chipControls.map((control) => (
+            <Control
+              key={control.key}
+              slug={slug}
+              control={control}
+              value={values[control.key]}
+              onChange={onChange}
+            />
+          ))}
+        </div>
       ) : null}
-      {controls.map((control) => (
-        <Control
-          key={control.key}
-          slug={slug}
-          control={control}
-          value={values[control.key]}
-          onChange={onChange}
-        />
-      ))}
     </div>
   )
 }

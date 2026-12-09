@@ -91,11 +91,8 @@ function TokenBudget({
         />
         <div
           aria-hidden
-          className="pointer-events-none absolute inset-x-0 border-t border-dashed transition-[bottom] duration-500 ease-[var(--ease-smooth)]"
-          style={{
-            bottom: `${limitPct}%`,
-            borderColor: "color-mix(in srgb, var(--rx-rose) 70%, transparent)",
-          }}
+          className="pointer-events-none absolute inset-x-0 border-t border-dashed border-foreground/70 transition-[bottom] duration-500 ease-[var(--ease-smooth)]"
+          style={{ bottom: `${limitPct}%` }}
         />
       </div>
 
@@ -111,7 +108,9 @@ function TokenBudget({
           LIMIT <span className="text-foreground">{formatTokens(limit)}</span>
         </span>
         {overCount > 0 ? (
-          <span className="text-rx-rose">{overCount} OVER</span>
+          <span className="rounded bg-foreground px-1.5 py-0.5 text-[0.62rem] text-background">
+            {overCount} OVER
+          </span>
         ) : null}
       </div>
     </div>

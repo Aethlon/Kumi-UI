@@ -6,6 +6,7 @@ export default function BlurTextDemo() {
       <h2>
         <BlurText
           text="Interfaces that resolve with intent"
+          loop
           className="text-2xl font-semibold tracking-tight text-foreground"
         />
       </h2>

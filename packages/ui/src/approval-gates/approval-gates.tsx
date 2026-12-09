@@ -59,9 +59,11 @@ interface ApprovalGatesLabels {
   replay?: string
 }
 
+const EMPTY_DECIDED: ApprovalGateDecision[] = []
+
 function ApprovalGates({
   gates: initialGates,
-  decided: initialDecided = [],
+  decided: initialDecided = EMPTY_DECIDED,
   title = "Approvals",
   subtitle,
   showTelemetry = true,
@@ -92,14 +94,19 @@ function ApprovalGates({
   const [expandedHistoryId, setExpandedHistoryId] = React.useState<string | null>(null)
   const [draftArgs, setDraftArgs] = React.useState(initialGates[0]?.args ?? "")
 
+  const gatesSignature = initialGates.map((g) => g.id).join("|")
+  const decidedSignature = initialDecided.map((d) => d.id).join("|")
+
   React.useEffect(() => {
     setGates(initialGates)
     setCursor(0)
-  }, [initialGates])
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [gatesSignature])
 
   React.useEffect(() => {
     setHistory(initialDecided)
-  }, [initialDecided])
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [decidedSignature])
 
   const safeIndex = Math.min(cursor, Math.max(0, gates.length - 1))
   const top = gates[safeIndex]

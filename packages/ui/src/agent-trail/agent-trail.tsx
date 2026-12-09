@@ -1,6 +1,13 @@
 import { motion, useReducedMotion } from "motion/react"
-import { Check, Hourglass } from "@phosphor-icons/react"
+import { Check, Hand, ListChecks } from "@phosphor-icons/react"
 
+import {
+  AgentStatusPill,
+  AgentSurface,
+  AgentSurfaceHeader,
+  AgentTelemetryStrip,
+} from "../agent-ui"
+import { LatticeLoader } from "../lattice-loader/lattice-loader"
 import { fadeUp, staggerContainer } from "@kumi/ui/motion"
 import { cn } from "@kumi/utils"
 
@@ -8,182 +15,181 @@ type AgentTrailStatus = "done" | "running" | "approval" | "pending"
 
 interface AgentTrailSubstep {
   label: string
-  status: AgentTrailStatus
-  time?: string
+  status?: AgentTrailStatus
 }
 
 interface AgentTrailStep {
   label: string
-  status: AgentTrailStatus
+  status?: AgentTrailStatus
   time?: string
   substeps?: AgentTrailSubstep[]
 }
 
-function SubstepDot({ status }: { status: AgentTrailStatus }) {
+function StepGlyph({ status }: { status: AgentTrailStatus }) {
   if (status === "running") {
-    return <span aria-hidden className="mt-1.5 size-2 shrink-0 rounded-full bg-brand s02-breathe" />
-  }
-  if (status === "done") {
-    return <span aria-hidden className="mt-1.5 size-2 shrink-0 rounded-full bg-foreground/30" />
-  }
-  if (status === "approval") {
     return (
-      <span
-        aria-hidden
-        className="mt-1 flex size-2.5 shrink-0 items-center justify-center rounded-full border border-dashed border-brand bg-brand/10"
-      />
-    )
-  }
-  return (
-    <span
-      aria-hidden
-      className="mt-1.5 size-2 shrink-0 rounded-full border border-muted-foreground/40 bg-background"
-    />
-  )
-}
-
-function StepNode({ status }: { status: AgentTrailStatus }) {
-  if (status === "done") {
-    return (
-      <span
-        aria-hidden
-        className="absolute top-1 left-0 flex size-[15px] items-center justify-center rounded-full bg-foreground/15 text-foreground/70"
-      >
-        <Check weight="light" className="size-2.5" />
+      <span className="grid size-5 shrink-0 place-items-center rounded-full border border-rx-sky/50 bg-rx-sky/10">
+        <LatticeLoader grid={3} size="sm" tone="sky" />
       </span>
     )
   }
-  if (status === "running") {
+  if (status === "done") {
     return (
-      <span
-        aria-hidden
-        className="absolute top-1 left-px size-[13px] rounded-full bg-brand s02-breathe"
-      />
+      <span className="grid size-5 shrink-0 place-items-center rounded-full bg-rx-sky text-white">
+        <Check size={10} weight="bold" aria-hidden />
+      </span>
     )
   }
   if (status === "approval") {
     return (
-      <span
-        aria-hidden
-        className="absolute top-0.5 left-0 flex size-4 items-center justify-center rounded-full border border-dashed border-brand bg-brand/10 text-brand"
-      >
-        <Hourglass weight="light" className="size-2.5" />
+      <span className="grid size-5 shrink-0 place-items-center rounded-full border border-dashed border-rx-amber bg-rx-amber/12 text-rx-amber">
+        <Hand size={10} weight="light" aria-hidden />
       </span>
     )
   }
   return (
-    <span
-      aria-hidden
-      className="absolute top-1 left-px size-[13px] rounded-full border border-muted-foreground/40 bg-background"
-    />
+    <span className="grid size-5 shrink-0 place-items-center rounded-full border border-border/65 bg-card" />
   )
 }
 
-function StepBody({ step }: { step: AgentTrailStep }) {
+function StepRow({ step }: { step: AgentTrailStep }) {
+  const status = step.status ?? "pending"
   return (
-    <>
-      <StepNode status={step.status} />
-      <span className="min-w-0 flex-1">
-        <span
-          className={cn(
-            "block text-sm font-normal",
-            step.status === "pending" ? "text-muted-foreground" : "text-foreground",
-          )}
-        >
-          {step.label}
-        </span>
-        {step.status === "approval" ? (
-          <span className="mt-0.5 block font-dotmatrix text-xs text-brand">Waiting for approval</span>
-        ) : null}
-        {step.substeps?.length ? (
-          <ul className="mt-2 flex flex-col gap-1.5" aria-label={`Sub-steps of ${step.label}`}>
-            {step.substeps.map((substep, index) => (
-              <li key={`${substep.label}-${index}`} className="flex items-baseline gap-2.5">
-                <SubstepDot status={substep.status} />
-                <span
-                  className={cn(
-                    "min-w-0 flex-1 truncate text-xs font-normal",
-                    substep.status === "pending" ? "text-muted-foreground" : "text-foreground",
-                  )}
+    <div className="flex w-full items-start gap-3">
+      <div className="relative z-10 mt-0.5 shrink-0">
+        <StepGlyph status={status} />
+      </div>
+      <div className="min-w-0 flex-1">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div className="flex min-w-0 items-center gap-2">
+            <p
+              className={cn(
+                "text-sm leading-snug",
+                status === "pending" ? "text-muted-foreground" : "text-foreground",
+              )}
+            >
+              {step.label}
+            </p>
+            {status === "running" ? (
+              <span className="rounded bg-rx-sky/12 px-1.5 py-0.5 font-dotmatrix text-[0.58rem] text-rx-sky uppercase">
+                Editing
+              </span>
+            ) : status === "approval" ? (
+              <span className="rounded border border-rx-amber/35 bg-rx-amber/12 px-1.5 py-0.5 font-dotmatrix text-[0.58rem] text-rx-amber uppercase">
+                Approval
+              </span>
+            ) : null}
+          </div>
+          {step.time ? (
+            <span className="font-dotmatrix text-[0.65rem] text-muted-foreground tabular-nums">
+              {step.time}
+            </span>
+          ) : null}
+        </div>
+        {step.substeps && step.substeps.length > 0 ? (
+          <ul className="mt-2 grid gap-1.5 border-l border-rx-sky/35 pl-3.5">
+            {step.substeps.map((sub, i) => {
+              const s = sub.status ?? "pending"
+              return (
+                <li
+                  key={`${sub.label}-${i}`}
+                  className="flex items-center justify-between gap-2 text-xs text-muted-foreground"
                 >
-                  {substep.label}
-                </span>
-                {substep.time ? (
-                  <span className="shrink-0 font-dotmatrix text-[0.65rem] text-muted-foreground tabular-nums">
-                    {substep.time}
+                  <span className="flex min-w-0 items-center gap-2">
+                    <span
+                      aria-hidden
+                      className={cn(
+                        "size-1.5 shrink-0 rounded-full",
+                        s === "done" && "bg-rx-emerald",
+                        s === "running" && "bg-rx-sky s02-breathe",
+                        s === "pending" && "bg-muted-foreground/40",
+                      )}
+                    />
+                    <span className={cn("truncate", s === "running" && "text-foreground")}>
+                      {sub.label}
+                    </span>
                   </span>
-                ) : null}
-              </li>
-            ))}
+                  <span className="shrink-0 font-dotmatrix text-[0.58rem] uppercase">
+                    {s}
+                  </span>
+                </li>
+              )
+            })}
           </ul>
         ) : null}
-      </span>
-      {step.time ? (
-        <span className="shrink-0 font-dotmatrix text-xs text-muted-foreground tabular-nums">{step.time}</span>
-      ) : null}
-    </>
+      </div>
+    </div>
   )
 }
 
 function AgentTrail({
   steps,
-  title,
+  title = "Run trail",
+  subtitle,
+  showTelemetry = true,
   className,
 }: {
   steps: AgentTrailStep[]
   title?: string
+  subtitle?: string
+  showTelemetry?: boolean
   className?: string
 }) {
   const reduceMotion = useReducedMotion()
-  const doneCount = steps.filter((step) => step.status === "done").length
+  const doneCount = steps.filter((s) => s.status === "done").length
+  const approvalCount = steps.filter((s) => s.status === "approval").length
+  const runningCount = steps.filter((s) => s.status === "running").length
 
-  const header = title ? (
-    <div className="flex items-baseline justify-between gap-3">
-      <p className="text-sm font-normal text-foreground">{title}</p>
-      <p className="font-dotmatrix text-xs text-muted-foreground tabular-nums">
-        {doneCount}/{steps.length} DONE
-      </p>
-    </div>
-  ) : null
-
-  if (reduceMotion) {
-    return (
-      <div data-slot="agent-trail" className={cn("flex w-full max-w-md flex-col gap-3", className)}>
-        {header}
-        <ol aria-label="Agent trail" className="relative flex flex-col gap-4 pl-1">
-          <span aria-hidden className="absolute top-2 bottom-2 left-[7px] border-l border-dotted border-muted-foreground/30" />
-          {steps.map((step, index) => (
-            <li key={`${step.label}-${index}`} className="relative flex items-baseline gap-3 pl-6">
-              <StepBody step={step} />
-            </li>
-          ))}
-        </ol>
-      </div>
-    )
-  }
+  const List = reduceMotion ? "ol" : motion.ol
 
   return (
-    <div data-slot="agent-trail" className={cn("flex w-full max-w-md flex-col gap-3", className)}>
-      {header}
-      <motion.ol
+    <AgentSurface data-slot="agent-trail" aria-label={title} className={cn("max-w-lg", className)}>
+      <AgentSurfaceHeader
+        icon={<ListChecks size={16} weight="light" className="text-rx-sky" aria-hidden />}
+        title={title}
+        subtitle={subtitle}
+        right={
+          <AgentStatusPill
+            status={approvalCount > 0 ? "waiting" : runningCount > 0 ? "running" : "done"}
+            label={approvalCount > 0 ? "Needs approval" : runningCount > 0 ? "Running" : "Complete"}
+          />
+        }
+      />
+
+      {showTelemetry ? (
+        <AgentTelemetryStrip
+          cells={[
+            { label: "Steps", value: steps.length },
+            { label: "Done", value: doneCount },
+            { label: "Waiting", value: approvalCount },
+          ]}
+        />
+      ) : null}
+
+      <List
         aria-label="Agent trail"
-        variants={staggerContainer}
-        initial="hidden"
-        animate="visible"
-        className="relative flex flex-col gap-4 pl-1"
+        {...(!reduceMotion
+          ? { variants: staggerContainer, initial: "hidden", animate: "visible" }
+          : {})}
+        className="relative grid gap-3.5 pl-0.5"
       >
-        <span aria-hidden className="absolute top-2 bottom-2 left-[7px] border-l border-dotted border-muted-foreground/30" />
-        {steps.map((step, index) => (
-          <motion.li
-            key={`${step.label}-${index}`}
-            variants={fadeUp}
-            className="relative flex items-baseline gap-3 pl-6"
-          >
-            <StepBody step={step} />
-          </motion.li>
-        ))}
-      </motion.ol>
-    </div>
+        <span
+          aria-hidden
+          className="absolute top-3 bottom-3 left-[11px] border-l border-rx-sky/35"
+        />
+        {steps.map((step, index) =>
+          reduceMotion ? (
+            <li key={`${step.label}-${index}`}>
+              <StepRow step={step} />
+            </li>
+          ) : (
+            <motion.li key={`${step.label}-${index}`} variants={fadeUp}>
+              <StepRow step={step} />
+            </motion.li>
+          ),
+        )}
+      </List>
+    </AgentSurface>
   )
 }
 

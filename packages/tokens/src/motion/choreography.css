@@ -97,6 +97,19 @@
   0%, 100% { opacity: 1; }
   50% { opacity: 0.45; }
 }
+@keyframes s02-lattice-pulse {
+  0%, 100% {
+    opacity: 0.16;
+    transform: scale(0.72);
+  }
+  45% {
+    opacity: 1;
+    transform: scale(1.06);
+  }
+}
+.s02-lattice-dot {
+  animation: s02-lattice-pulse 1.35s var(--ease-smooth) infinite;
+}
 @utility s02-breathe {
   animation: s02-breathe 1.8s var(--ease-smooth) infinite;
 }
@@ -252,6 +265,7 @@
   .s02-marquee,
   .s02-breathe,
   .s02-twinkle,
+  .s02-lattice-dot,
   .s02-caret-blink,
   .animate-pulse,
   .shimmer-surface::after {

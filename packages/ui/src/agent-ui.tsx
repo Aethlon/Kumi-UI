@@ -3,8 +3,8 @@ import { cn } from "@kumi/utils"
 
 /* -----------------------------------------------------------------------------
    Shared Agentic Building Blocks
-   Pure ash-black matte instruments: deterministic 3x3 pixel marks, hairline KPI
-   telemetry strips, explicit monochrome state pills, and instrument frames.
+   Ash-black obsidian surfaces + crisp semantic colors, deterministic 3x3 pixel
+   marks, hairline KPI telemetry strips, and explicit status pills.
    -------------------------------------------------------------------------- */
 
 function hashSeed(seed: string): number {
@@ -16,14 +16,44 @@ function hashSeed(seed: string): number {
   return h >>> 0
 }
 
+export type AgentTone =
+  | "auto"
+  | "mono"
+  | "sky"
+  | "emerald"
+  | "amber"
+  | "rose"
+  | "violet"
+  | "cyan"
+  | "orange"
+
+const AUTO_PALETTE = ["sky", "violet", "emerald", "amber", "rose", "cyan", "orange"] as const
+
+const TONE_TILE: Record<Exclude<AgentTone, "auto">, { bg: string; dot: string }> = {
+  mono: { bg: "bg-muted/80", dot: "bg-foreground" },
+  sky: { bg: "bg-rx-sky/14 ring-1 ring-rx-sky/25", dot: "bg-rx-sky" },
+  emerald: { bg: "bg-rx-emerald/14 ring-1 ring-rx-emerald/25", dot: "bg-rx-emerald" },
+  amber: { bg: "bg-rx-amber/14 ring-1 ring-rx-amber/25", dot: "bg-rx-amber" },
+  rose: { bg: "bg-rx-rose/14 ring-1 ring-rx-rose/25", dot: "bg-rx-rose" },
+  violet: { bg: "bg-rx-violet/14 ring-1 ring-rx-violet/25", dot: "bg-rx-violet" },
+  cyan: { bg: "bg-rx-cyan/14 ring-1 ring-rx-cyan/25", dot: "bg-rx-cyan" },
+  orange: { bg: "bg-rx-orange/14 ring-1 ring-rx-orange/25", dot: "bg-rx-orange" },
+}
+
+export function resolveAgentTone(seed: string, tone: AgentTone = "auto"): Exclude<AgentTone, "auto"> {
+  if (tone !== "auto") return tone
+  return AUTO_PALETTE[hashSeed(seed || "agent") % AUTO_PALETTE.length]
+}
+
 /**
- * Deterministic 3x3 monochrome pixel sigil for agents and automated roles.
- * Symmetric left/right column bitmask gives each agent name an unmistakable geometric identity.
+ * Deterministic 3x3 pixel sigil for agents and automated roles.
+ * Symmetric column bitmask with semantic accent plate.
  */
 function AgentMark({
   name,
   solid = false,
   active = false,
+  tone = "auto",
   size = "md",
   className,
 }: {
@@ -32,18 +62,22 @@ function AgentMark({
   solid?: boolean
   /** Diagonal shimmer twinkle while active. */
   active?: boolean
+  /** Color tone: "auto" derives a deterministic accent from `name`. */
+  tone?: AgentTone
   size?: "sm" | "md" | "lg"
   className?: string
 }) {
   const hash = hashSeed(name || "agent")
-  // 6 independent bits mirrored horizontally across columns 0 & 2 for clean symmetry
+  const resolved = solid ? "mono" : resolveAgentTone(name, tone)
+  const palette = TONE_TILE[resolved]
+
   const cells = Array.from({ length: 9 }, (_, idx) => {
     if (solid) return true
     const row = Math.floor(idx / 3)
     const col = idx % 3
     const symCol = col === 2 ? 0 : col
     const bitIndex = row * 2 + symCol
-    if (idx === 4) return true // anchor center dot
+    if (idx === 4) return true
     return ((hash >> bitIndex) & 1) === 1
   })
 
@@ -55,7 +89,8 @@ function AgentMark({
       data-slot="agent-mark"
       aria-hidden
       className={cn(
-        "inline-grid shrink-0 grid-cols-3 grid-rows-3 gap-[1.5px] rounded-md bg-muted/80 shadow-[var(--shadow-surface)]",
+        "inline-grid shrink-0 grid-cols-3 grid-rows-3 gap-[1.5px] rounded-md",
+        palette.bg,
         boxSize,
         className,
       )}
@@ -66,13 +101,12 @@ function AgentMark({
           <span
             key={idx}
             className={cn(
-              "rounded-[1px] bg-foreground transition-opacity duration-200",
+              "rounded-[1px] transition-opacity duration-200",
+              palette.dot,
               !lit && "opacity-15",
               lit && active && "s02-twinkle",
             )}
-            style={
-              lit && active ? { animationDelay: `${diag * 160}ms` } : undefined
-            }
+            style={lit && active ? { animationDelay: `${diag * 160}ms` } : undefined}
           />
         )
       })}
@@ -106,15 +140,13 @@ function AgentStatusPill({
       data-slot="agent-status-pill"
       data-status={status}
       className={cn(
-        "inline-flex shrink-0 items-center gap-1.5 rounded-full px-2.5 py-1 font-dotmatrix text-[0.65rem] tracking-wide whitespace-nowrap",
-        status === "running" && "bg-foreground/10 text-foreground",
-        status === "waiting" &&
-          "bg-foreground text-background shadow-[var(--shadow-surface)]",
-        status === "done" && "bg-muted/70 text-foreground/85",
-        status === "failed" &&
-          "bg-muted/80 text-foreground ring-1 ring-foreground/35",
+        "inline-flex shrink-0 items-center gap-1.5 rounded-full px-2.5 py-0.5 font-dotmatrix text-[0.65rem] tracking-wide whitespace-nowrap",
+        status === "running" && "bg-rx-sky/12 text-rx-sky ring-1 ring-rx-sky/30",
+        status === "waiting" && "bg-rx-amber/12 text-rx-amber ring-1 ring-rx-amber/30",
+        status === "done" && "bg-rx-emerald/12 text-rx-emerald ring-1 ring-rx-emerald/25",
+        status === "failed" && "bg-rx-rose/12 text-rx-rose ring-1 ring-rx-rose/30",
         (status === "paused" || status === "idle") &&
-          "bg-muted/50 text-muted-foreground",
+          "bg-muted/60 text-muted-foreground ring-1 ring-border/35",
         className,
       )}
     >
@@ -122,10 +154,10 @@ function AgentStatusPill({
         aria-hidden
         className={cn(
           "size-1.5 shrink-0 rounded-full",
-          status === "waiting" && "bg-background s02-breathe",
-          status === "running" && "bg-foreground s02-breathe",
-          status === "done" && "bg-foreground/75",
-          status === "failed" && "bg-foreground",
+          status === "running" && "bg-rx-sky s02-breathe",
+          status === "waiting" && "bg-rx-amber s02-breathe",
+          status === "done" && "bg-rx-emerald",
+          status === "failed" && "bg-rx-rose",
           (status === "paused" || status === "idle") && "bg-muted-foreground/60",
         )}
       />
@@ -153,7 +185,7 @@ function AgentTelemetryStrip({
     <div
       data-slot="agent-telemetry-strip"
       className={cn(
-        "grid divide-y divide-border/25 rounded-xl bg-muted/35 sm:divide-x sm:divide-y-0",
+        "grid divide-y divide-border/25 rounded-xl border border-border/30 bg-muted/25 sm:divide-x sm:divide-y-0",
         cells.length === 2 && "sm:grid-cols-2",
         cells.length === 3 && "sm:grid-cols-3",
         cells.length >= 4 && "grid-cols-2 sm:grid-cols-4",
@@ -190,7 +222,7 @@ function AgentSurface({
   return (
     <section
       className={cn(
-        "flex w-full flex-col gap-3.5 rounded-2xl bg-card p-3.5 text-card-foreground shadow-[var(--shadow-card)] sm:p-4",
+        "flex w-full flex-col gap-3.5 rounded-2xl border border-border/35 bg-card p-3.5 text-card-foreground sm:p-4",
         className,
       )}
       {...props}
@@ -216,7 +248,7 @@ function AgentSurfaceHeader({
   return (
     <div
       className={cn(
-        "flex flex-wrap items-center justify-between gap-2.5",
+        "flex flex-wrap items-start justify-between gap-3 border-b border-border/25 pb-3",
         className,
       )}
     >
@@ -225,12 +257,12 @@ function AgentSurfaceHeader({
         <div className="min-w-0">
           <div className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
             <h3 className="text-sm font-normal text-foreground">{title}</h3>
-            {subtitle ? (
-              <span className="truncate text-xs text-muted-foreground">
-                {subtitle}
-              </span>
-            ) : null}
           </div>
+          {subtitle ? (
+            <p className="mt-0.5 truncate text-xs text-muted-foreground">
+              {subtitle}
+            </p>
+          ) : null}
         </div>
       </div>
       {right ? <div className="flex shrink-0 items-center gap-1.5">{right}</div> : null}

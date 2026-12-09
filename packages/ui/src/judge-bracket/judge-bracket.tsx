@@ -1,6 +1,12 @@
 import * as React from "react"
 import { Scales } from "@phosphor-icons/react"
 
+import {
+  AgentStatusPill,
+  AgentSurface,
+  AgentSurfaceHeader,
+  AgentTelemetryStrip,
+} from "../agent-ui"
 import { Badge } from "../badge/badge"
 import { cn } from "@kumi/utils"
 
@@ -16,30 +22,47 @@ interface JudgeMatch {
 function JudgeBracket({
   matches,
   title = "LLM judge bracket",
+  subtitle,
+  showTelemetry = true,
   className,
 }: {
   matches: JudgeMatch[]
   title?: string
+  subtitle?: string
+  showTelemetry?: boolean
   className?: string
 }) {
   const [selectedId, setSelectedId] = React.useState(matches[0]?.id ?? "")
   const selected = matches.find((m) => m.id === selectedId) ?? matches[0]
 
+  const winnerName = selected
+    ? selected.winner === "A"
+      ? selected.candidateA.name
+      : selected.candidateB.name
+    : "—"
+
   return (
-    <section
+    <AgentSurface
       data-slot="judge-bracket"
       aria-label={title}
-      className={cn(
-        "flex w-full max-w-2xl flex-col gap-3 rounded-2xl bg-card p-4 shadow-[var(--shadow-card)]",
-        className,
-      )}
+      className={cn("max-w-2xl", className)}
     >
-      <div className="flex items-baseline justify-between gap-2">
-        <p className="text-micro">{title}</p>
-        <span className="font-dotmatrix text-xs text-muted-foreground tabular-nums">
-          {matches.length} MATCHES
-        </span>
-      </div>
+      <AgentSurfaceHeader
+        icon={<Scales size={16} weight="light" className="text-foreground" aria-hidden />}
+        title={title}
+        subtitle={subtitle}
+        right={<AgentStatusPill status="done" label={`${matches.length} Matches`} />}
+      />
+
+      {showTelemetry ? (
+        <AgentTelemetryStrip
+          cells={[
+            { label: "Matches", value: matches.length },
+            { label: "Round", value: selected?.round ?? "—" },
+            { label: "Advances", value: winnerName },
+          ]}
+        />
+      ) : null}
 
       <div className="grid gap-2 sm:grid-cols-2">
         {matches.map((match) => {
@@ -53,7 +76,7 @@ function JudgeBracket({
               className={cn(
                 "flex flex-col gap-2 rounded-xl p-3 text-left transition-all duration-200 outline-none focus-visible:ring-3 focus-visible:ring-ring/50",
                 isSelected
-                  ? "bg-muted/75 shadow-[0_0_0_1px_color-mix(in_srgb,var(--foreground)_28%,transparent)]"
+                  ? "bg-muted/80 shadow-[var(--shadow-surface)]"
                   : "bg-muted/35 hover:bg-muted/55",
               )}
             >
@@ -65,17 +88,13 @@ function JudgeBracket({
                   <span className={match.winner === "A" ? "text-foreground" : "text-muted-foreground"}>
                     {match.candidateA.name}
                   </span>
-                  <span className="font-dotmatrix tabular-nums">
-                    {match.candidateA.score}
-                  </span>
+                  <span className="font-dotmatrix tabular-nums">{match.candidateA.score}</span>
                 </div>
                 <div className="flex items-center justify-between gap-2">
                   <span className={match.winner === "B" ? "text-foreground" : "text-muted-foreground"}>
                     {match.candidateB.name}
                   </span>
-                  <span className="font-dotmatrix tabular-nums">
-                    {match.candidateB.score}
-                  </span>
+                  <span className="font-dotmatrix tabular-nums">{match.candidateB.score}</span>
                 </div>
               </div>
             </button>
@@ -106,7 +125,7 @@ function JudgeBracket({
                       {entry.data.name}
                     </span>
                     {won ? (
-                      <Badge variant="default" className="font-dotmatrix text-[0.6rem]">
+                      <Badge variant="default" className="font-dotmatrix text-[0.58rem]">
                         ADVANCES
                       </Badge>
                     ) : null}
@@ -124,7 +143,7 @@ function JudgeBracket({
           </p>
         </div>
       ) : null}
-    </section>
+    </AgentSurface>
   )
 }
 

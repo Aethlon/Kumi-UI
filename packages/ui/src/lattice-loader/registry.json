@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "lattice-loader",
+  "type": "registry:ui",
+  "title": "Lattice loader",
+  "description": "Programmable 3x3, 4x4, and 5x5 matrix dot loader with 7 geometric animation presets, shapes, speeds, and color tones.",
+  "category": "Core",
+  "version": "0.1.0",
+  "status": "draft",
+  "files": [
+    {
+      "path": "packages/ui/src/lattice-loader/lattice-loader.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  }
+}

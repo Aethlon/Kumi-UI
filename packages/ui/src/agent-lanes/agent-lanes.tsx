@@ -1,13 +1,19 @@
+import * as React from "react"
 import { Timer } from "@phosphor-icons/react"
 
+import {
+  AgentMark,
+  AgentStatusPill,
+  AgentSurface,
+  AgentSurfaceHeader,
+  AgentTelemetryStrip,
+} from "../agent-ui"
 import { cn } from "@kumi/utils"
 
 type AgentLaneEventStatus = "running" | "done" | "blocked" | "pending"
 
 interface AgentLaneEvent {
-  /** start offset as a 0–1 fraction of the run window (values above 1 are read as percent) */
   start: number
-  /** duration as a 0–1 fraction of the run window (values above 1 are read as percent) */
   duration: number
   label: string
   status?: AgentLaneEventStatus
@@ -19,139 +25,193 @@ interface AgentLane {
   events: AgentLaneEvent[]
 }
 
-const DEFAULT_RULER = ["0s", "30s", "1m", "1m 30s", "2m", "now"]
+const DEFAULT_RULER = ["0s", "20s", "40s", "1m", "now"] as const
 
-const EVENT_BARS: Record<AgentLaneEventStatus, string> = {
-  running: "bg-brand text-brand-foreground s02-breathe",
-  done: "bg-foreground/25 text-foreground",
-  blocked: "bg-rx-amber text-background",
-  pending: "bg-muted-foreground/15 text-muted-foreground",
-}
-
-function initials(name: string) {
-  return name
-    .split(/\s+/)
-    .slice(0, 2)
-    .map((part) => part.charAt(0).toUpperCase())
-    .join("")
-}
-
-function toPercent(value: number): number {
-  const pct = value <= 1 ? value * 100 : value
-  return Math.min(100, Math.max(0, pct))
+const EVENT_COLORS: Record<AgentLaneEventStatus, { bar: string; hatch: string }> = {
+  running: {
+    bar: "border-rx-sky/50 bg-rx-sky/20 text-foreground",
+    hatch: "color-mix(in srgb, var(--rx-sky) 24%, transparent)",
+  },
+  done: {
+    bar: "border-rx-emerald/45 bg-rx-emerald/15 text-foreground",
+    hatch: "color-mix(in srgb, var(--rx-emerald) 20%, transparent)",
+  },
+  blocked: {
+    bar: "border-dashed border-rx-amber/65 bg-rx-amber/12 text-rx-amber",
+    hatch: "color-mix(in srgb, var(--rx-amber) 20%, transparent)",
+  },
+  pending: {
+    bar: "border-dashed border-border/55 bg-muted/30 text-muted-foreground",
+    hatch: "transparent",
+  },
 }
 
 function AgentLanes({
   agents,
-  title = "Agent lanes",
   ruler = DEFAULT_RULER,
+  title = "Execution roadmap",
+  subtitle,
+  showTelemetry = true,
   className,
 }: {
   agents: AgentLane[]
+  ruler?: readonly string[]
   title?: string
-  /** mono tick labels, spaced evenly across the window; the last tick sits on the now line */
-  ruler?: string[]
+  subtitle?: string
+  showTelemetry?: boolean
   className?: string
 }) {
-  return (
-    <div
-      data-slot="agent-lanes"
-      className={cn(
-        "flex w-full max-w-2xl flex-col gap-3 rounded-2xl bg-card p-4 shadow-[var(--shadow-card)]",
-        className,
-      )}
-    >
-      <div className="flex items-center justify-between gap-3">
-        <div className="flex items-center gap-2">
-          <Timer weight="light" className="size-4 shrink-0 text-brand" aria-hidden />
-          <p className="text-sm font-normal text-foreground">{title}</p>
-        </div>
-        <p className="font-dotmatrix text-xs text-muted-foreground tabular-nums">
-          {agents.length} {agents.length === 1 ? "AGENT" : "AGENTS"}
-        </p>
-      </div>
+  const [selected, setSelected] = React.useState<{ agent: string; event: AgentLaneEvent } | null>(
+    () => {
+      for (const a of agents) {
+        const running = a.events.find((e) => e.status === "running" || e.status === "blocked")
+        if (running) return { agent: a.name, event: running }
+      }
+      return agents[0]?.events[0] ? { agent: agents[0].name, event: agents[0].events[0] } : null
+    },
+  )
 
-      <div className="flex flex-col gap-2.5">
-        <div className="flex items-center gap-3" aria-hidden>
-          <span className="w-36 shrink-0 sm:w-44" />
-          <div className="relative flex flex-1 justify-between font-dotmatrix text-[0.65rem] text-muted-foreground">
-            {ruler.map((tick, index) => (
-              <span
-                key={`${tick}-${index}`}
-                className={cn(
-                  index === ruler.length - 1 && "text-brand",
-                  index > 0 && index < ruler.length - 1 && "hidden sm:block",
-                )}
+  const allEvents = agents.flatMap((a) => a.events)
+  const runningCount = allEvents.filter((e) => e.status === "running").length
+  const blockedCount = allEvents.filter((e) => e.status === "blocked").length
+
+  return (
+    <AgentSurface
+      data-slot="agent-lanes"
+      aria-label={title}
+      className={cn("max-w-3xl", className)}
+    >
+      <AgentSurfaceHeader
+        icon={<Timer size={16} weight="light" className="text-rx-sky" aria-hidden />}
+        title={title}
+        subtitle={subtitle}
+        right={
+          <AgentStatusPill
+            status={blockedCount > 0 ? "waiting" : runningCount > 0 ? "running" : "done"}
+            label={blockedCount > 0 ? `${blockedCount} Blocked` : runningCount > 0 ? `${runningCount} Running` : "Idle"}
+          />
+        }
+      />
+
+      {showTelemetry ? (
+        <AgentTelemetryStrip
+          cells={[
+            { label: "Lanes", value: agents.length },
+            { label: "Segments", value: allEvents.length },
+            { label: "Running", value: runningCount },
+            { label: "Blocked", value: blockedCount },
+          ]}
+        />
+      ) : null}
+
+      <div className="overflow-x-auto pb-1">
+        <div className="grid min-w-[540px] gap-3">
+          <div className="grid grid-cols-[9.5rem_minmax(0,1fr)] items-center gap-3">
+            <span className="text-micro">Lane</span>
+            <div className="flex items-center justify-between font-dotmatrix text-[0.62rem] text-muted-foreground tabular-nums">
+              {ruler.map((tick, index) => (
+                <span
+                  key={`${tick}-${index}`}
+                  className={cn(
+                    index === ruler.length - 1 &&
+                      "rounded bg-rx-violet/20 px-1.5 py-0.5 text-rx-violet",
+                  )}
+                >
+                  {tick}
+                </span>
+              ))}
+            </div>
+          </div>
+
+          <div className="grid gap-2.5">
+            {agents.map((lane) => (
+              <div
+                key={lane.name}
+                className="grid grid-cols-[9.5rem_minmax(0,1fr)] items-center gap-3"
               >
-                {tick}
-              </span>
+                <div className="flex min-w-0 items-center gap-2">
+                  <AgentMark
+                    name={lane.name}
+                    active={lane.events.some((e) => e.status === "running")}
+                    size="sm"
+                  />
+                  <div className="min-w-0">
+                    <p className="truncate text-xs text-foreground">{lane.name}</p>
+                    {lane.role ? (
+                      <p className="truncate text-[0.7rem] text-muted-foreground">{lane.role}</p>
+                    ) : null}
+                  </div>
+                </div>
+
+                <div className="relative h-8 rounded-lg border border-border/25 bg-background/60">
+                  {lane.events.map((event, idx) => {
+                    const status = event.status ?? "done"
+                    const colors = EVENT_COLORS[status]
+                    const left = Math.max(0, Math.min(1, event.start)) * 100
+                    const width = Math.max(4, Math.min(100 - left, event.duration * 100))
+                    const isSelected =
+                      selected?.agent === lane.name && selected?.event.label === event.label
+
+                    return (
+                      <button
+                        key={`${event.label}-${idx}`}
+                        type="button"
+                        onClick={() => setSelected({ agent: lane.name, event })}
+                        title={`${event.label} (${status})`}
+                        className={cn(
+                          "absolute top-1 bottom-1 flex items-center overflow-hidden rounded-[5px] border text-left transition-all outline-none focus-visible:ring-2 focus-visible:ring-ring/50",
+                          colors.bar,
+                          isSelected && "ring-2 ring-foreground",
+                        )}
+                        style={{
+                          left: `${left}%`,
+                          width: `${width}%`,
+                          backgroundImage:
+                            status !== "pending"
+                              ? `repeating-linear-gradient(-45deg, transparent, transparent 4px, ${colors.hatch} 4px, ${colors.hatch} 6px)`
+                              : undefined,
+                        }}
+                      >
+                        <span
+                          aria-hidden
+                          className="mx-1.5 size-1.5 shrink-0 rotate-45 bg-foreground"
+                        />
+                        {width >= 16 ? (
+                          <span className="truncate pr-1.5 font-dotmatrix text-[0.6rem]">
+                            {event.label}
+                          </span>
+                        ) : null}
+                      </button>
+                    )
+                  })}
+                  <span
+                    aria-hidden
+                    className="absolute -top-1 -bottom-1 right-0 w-px bg-rx-violet/70"
+                  />
+                </div>
+              </div>
             ))}
           </div>
         </div>
-
-        {agents.map((agent) => (
-          <div key={agent.name} className="flex items-center gap-3">
-            <div className="flex w-36 min-w-0 shrink-0 items-center gap-2.5 sm:w-44">
-              <span
-                aria-hidden
-                className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-muted font-dotmatrix text-xs text-foreground"
-              >
-                {initials(agent.name)}
-              </span>
-              <span className="min-w-0">
-                <span className="block truncate text-sm font-normal text-foreground">{agent.name}</span>
-                {agent.role ? (
-                  <span className="block truncate text-xs font-normal text-muted-foreground">{agent.role}</span>
-                ) : null}
-              </span>
-            </div>
-            <div className="relative h-7 min-w-0 flex-1 rounded-md bg-muted/40">
-              {agent.events.map((event, index) => {
-                const status = event.status ?? "done"
-                const left = toPercent(event.start)
-                const width = Math.max(2, Math.min(100 - left, toPercent(event.duration)))
-                return (
-                  <div
-                    key={`${event.label}-${index}`}
-                    title={`${event.label} · ${status}`}
-                    data-status={status}
-                    className={cn(
-                      "absolute top-1/2 flex h-4 -translate-y-1/2 items-center overflow-hidden rounded-full transition-[width,left] duration-500 ease-[var(--ease-smooth)]",
-                      EVENT_BARS[status],
-                    )}
-                    style={{ left: `${left}%`, width: `${width}%` }}
-                  >
-                    {width >= 18 ? (
-                      <span className="truncate px-2 font-dotmatrix text-[0.65rem]">{event.label}</span>
-                    ) : null}
-                  </div>
-                )
-              })}
-              <span
-                aria-hidden
-                title="Now"
-                className="absolute -top-1.5 -bottom-1.5 right-0 w-px bg-brand/70"
-              />
-            </div>
-          </div>
-        ))}
       </div>
 
-      <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5" aria-label="Event status legend">
-        <span className="inline-flex items-center gap-1.5 font-dotmatrix text-[0.65rem] text-muted-foreground">
-          <span aria-hidden className="size-2 rounded-full bg-brand" /> RUNNING
-        </span>
-        <span className="inline-flex items-center gap-1.5 font-dotmatrix text-[0.65rem] text-muted-foreground">
-          <span aria-hidden className="size-2 rounded-full bg-foreground/25" /> DONE
-        </span>
-        <span className="inline-flex items-center gap-1.5 font-dotmatrix text-[0.65rem] text-muted-foreground">
-          <span aria-hidden className="size-2 rounded-full bg-rx-amber" /> BLOCKED
-        </span>
-        <span className="inline-flex items-center gap-1.5 font-dotmatrix text-[0.65rem] text-muted-foreground">
-          <span aria-hidden className="size-2 rounded-full bg-muted-foreground/15" /> PENDING
-        </span>
+      <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-border/25 bg-muted/30 px-3 py-2 text-xs">
+        {selected ? (
+          <>
+            <span className="truncate text-foreground">
+              <span className="font-dotmatrix text-rx-sky">{selected.agent} · </span>
+              {selected.event.label}
+            </span>
+            <span className="font-dotmatrix text-[0.65rem] text-muted-foreground uppercase tabular-nums">
+              {selected.event.status ?? "done"} · START {Math.round(selected.event.start * 100)}% · SPAN{" "}
+              {Math.round(selected.event.duration * 100)}%
+            </span>
+          </>
+        ) : (
+          <span className="text-muted-foreground">Select a lane segment to inspect</span>
+        )}
       </div>
-    </div>
+    </AgentSurface>
   )
 }
 

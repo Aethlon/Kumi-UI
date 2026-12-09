@@ -2,7 +2,8 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" href="/kumi_fav.png" />
+    <link rel="apple-touch-icon" href="/kumi_fav.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
@@ -31,9 +32,7 @@
           var theme =
             stored === "light" || stored === "dark"
               ? stored
-              : window.matchMedia("(prefers-color-scheme: light)").matches
-                ? "light"
-                : "dark"
+              : "dark"
           var root = document.documentElement
           root.classList.toggle("light", theme === "light")
           root.dataset.theme = theme

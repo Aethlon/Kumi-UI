@@ -1,8 +1,6 @@
 import * as React from "react"
-import { ArrowClockwise } from "@phosphor-icons/react"
 
 import { Bubble, BubbleContent } from "@kumi/ui/bubble"
-import { Button } from "@kumi/ui/button"
 import { MessageActions } from "@kumi/ui/message-actions"
 import {
   Message,
@@ -31,6 +29,13 @@ export default function MessageDemo() {
     }
     if (phase === "typing") {
       const timer = window.setTimeout(() => setPhase("streaming"), 1500)
+      return () => window.clearTimeout(timer)
+    }
+    if (phase === "done") {
+      const timer = window.setTimeout(() => {
+        setPhase("idle")
+        setRun((value) => value + 1)
+      }, 2800)
       return () => window.clearTimeout(timer)
     }
     return
@@ -130,15 +135,6 @@ export default function MessageDemo() {
                 ? "streaming"
                 : "answered"}
         </span>
-        <Button
-          variant="ghost"
-          size="sm"
-          onClick={replay}
-          className="gap-1.5 text-muted-foreground"
-        >
-          <ArrowClockwise size={14} weight="light" />
-          Replay
-        </Button>
       </div>
     </div>
   )

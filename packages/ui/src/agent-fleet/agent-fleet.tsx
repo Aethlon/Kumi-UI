@@ -1,8 +1,15 @@
 import * as React from "react"
+import { ArrowRight } from "@phosphor-icons/react"
 
-import { Avatar, AvatarFallback } from "../avatar/avatar"
-import { Separator } from "../separator/separator"
-import { StatusIndicator, type Status } from "../status-indicator/status-indicator"
+import {
+  AgentMark,
+  AgentStatusPill,
+  AgentSurface,
+  AgentSurfaceHeader,
+  type AgentPillStatus,
+} from "../agent-ui"
+import { LatticeLoader } from "../lattice-loader/lattice-loader"
+import { type Status } from "../status-indicator/status-indicator"
 import { cn } from "@kumi/utils"
 
 interface AgentFleetStep {
@@ -15,30 +22,19 @@ interface AgentFleetAgent {
   name: string
   role: string
   status: Status
+  model?: string
   subagents?: number
   cost?: string
   duration?: string
-  /** Tree summary shown when the card is expanded. */
   steps?: AgentFleetStep[]
 }
 
-function initials(name: string) {
-  return name
-    .split(/[\s\-_]+/)
-    .filter(Boolean)
-    .slice(0, 2)
-    .map((part) => part.charAt(0).toUpperCase())
-    .join("")
-}
-
-function summaryLine(agent: AgentFleetAgent) {
-  const parts: string[] = []
-  if (agent.cost) parts.push(agent.cost)
-  if (agent.duration) parts.push(agent.duration)
-  if (agent.subagents !== undefined) {
-    parts.push(`${agent.subagents} SUB${agent.subagents === 1 ? "" : "S"}`)
-  }
-  return parts.join(" · ")
+function toPillStatus(status: Status): AgentPillStatus {
+  if (status === "running" || status === "busy" || status === "online") return "running"
+  if (status === "complete") return "done"
+  if (status === "error" || status === "offline") return "failed"
+  if (status === "paused") return "waiting"
+  return "idle"
 }
 
 function AgentFleet({
@@ -55,7 +51,26 @@ function AgentFleet({
   className?: string
 }) {
   const [selected, setSelected] = React.useState(defaultSelected)
-  const totalSubagents = agents.reduce((sum, agent) => sum + (agent.subagents ?? 0), 0)
+  const totalSubagents = agents.reduce((sum, a) => sum + (a.subagents ?? 0), 0)
+  const runningCount = agents.filter((a) => a.status === "running" || a.status === "busy").length
+  const pausedCount = agents.filter((a) => a.status === "paused").length
+  const totalCost = agents.reduce((sum, a) => {
+    const val = a.cost ? Number.parseFloat(a.cost.replace(/[^0-9.]/g, "")) : 0
+    return sum + (Number.isFinite(val) ? val : 0)
+  }, 0)
+
+  const activeIndex = selected >= 0 && selected < agents.length ? selected : -1
+  const activeAgent = activeIndex >= 0 ? agents[activeIndex] : undefined
+
+  const activeSteps: AgentFleetStep[] = activeAgent
+    ? (activeAgent.steps ??
+      (activeAgent.subagents
+        ? Array.from({ length: Math.max(activeAgent.subagents, 0) }, (_, i) => ({
+            label: `Subagent ${String(i + 1).padStart(2, "0")}`,
+            status: activeAgent.status,
+          }))
+        : [{ label: "Runs solo — no subagents", status: activeAgent.status }]))
+    : []
 
   function toggle(index: number) {
     if (index === selected) {
@@ -68,122 +83,161 @@ function AgentFleet({
   }
 
   return (
-    <div data-slot="agent-fleet" className={cn("flex w-full flex-col gap-3", className)}>
-      <div className="flex items-baseline justify-between gap-3">
-        <p className="text-micro">{title}</p>
-        <p className="font-dotmatrix text-xs text-muted-foreground">
-          {agents.length} AGENTS · {totalSubagents} SUBAGENTS
-        </p>
-      </div>
+    <AgentSurface data-slot="agent-fleet" className={cn("max-w-4xl", className)}>
+      <AgentSurfaceHeader
+        icon={<LatticeLoader grid={3} size="sm" tone="sky" paused={runningCount === 0} />}
+        title={title}
+        right={
+          <div className="flex flex-wrap items-center gap-3 font-dotmatrix text-[0.65rem] text-muted-foreground tabular-nums">
+            <span>
+              <strong className="font-normal text-foreground">{agents.length}</strong> agents /{" "}
+              {totalSubagents} subagents
+            </span>
+            {runningCount > 0 ? (
+              <span className="text-rx-sky">{runningCount} running</span>
+            ) : null}
+            {pausedCount > 0 ? (
+              <span className="text-rx-amber">{pausedCount} needs you</span>
+            ) : null}
+            {totalCost > 0 ? (
+              <span className="text-foreground">${totalCost.toFixed(2)}</span>
+            ) : null}
+          </div>
+        }
+      />
 
-      <div className="flex flex-col gap-3 sm:flex-row sm:overflow-x-auto sm:pb-2">
-        {agents.map((agent, index) => {
-          const isSelected = index === selected
-          const panelId = `fleet-summary-${index}`
-          const steps: AgentFleetStep[] =
-            agent.steps ??
-            (agent.subagents
-              ? Array.from({ length: Math.max(agent.subagents, 0) }, (_, i) => ({
-                  label: `Subagent ${String(i + 1).padStart(2, "0")}`,
-                  status: agent.status,
-                }))
-              : [{ label: "Runs solo — no subagents", status: agent.status }])
-          const meta = summaryLine(agent)
-          return (
-            <div
-              key={`${agent.name}-${index}`}
-              className={cn(
-                "w-full transition-[flex,min-width] duration-[var(--duration-layout)] ease-[var(--ease-smooth)] motion-reduce:transition-none sm:min-w-44",
-                isSelected ? "sm:flex-[2_1_0%] sm:min-w-[264px]" : "sm:flex-[1_1_0%] sm:min-w-[176px]",
-              )}
-            >
-              <button
-                type="button"
-                aria-pressed={isSelected}
-                aria-expanded={isSelected}
-                aria-controls={isSelected ? panelId : undefined}
-                aria-label={`${agent.name}, ${agent.role}${isSelected ? ", expanded" : ""}`}
-                onClick={() => toggle(index)}
-                className={cn(
-                  "h-full w-full rounded-xl bg-card p-3.5 text-left shadow-[var(--shadow-card)] transition-[background-color,transform,box-shadow] duration-200 ease-[var(--ease-snappy)] outline-none hover:-translate-y-0.5 focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-[0.99]",
-                  isSelected && "shadow-[var(--shadow-modal),0_0_0_1px_color-mix(in_srgb,var(--foreground)_18%,transparent)]",
-                )}
-              >
-                <span className="flex items-start gap-2.5">
-                  <Avatar
-                    className={cn(
-                      "size-9 shrink-0",
-                      isSelected && "ring-1 ring-foreground/30",
-                    )}
-                  >
-                    <AvatarFallback
-                      className={cn(
-                        "font-dotmatrix text-xs transition-colors duration-200",
-                        isSelected && "bg-foreground text-background",
-                      )}
-                    >
-                      {initials(agent.name)}
-                    </AvatarFallback>
-                  </Avatar>
-                  <span className="min-w-0 flex-1">
-                    <span className="block truncate text-sm font-normal text-foreground">
-                      {agent.name}
+      <div
+        className={cn(
+          "grid items-start gap-3",
+          activeAgent
+            ? "lg:grid-cols-[minmax(0,1fr)_36px_minmax(0,1fr)]"
+            : "grid-cols-1 sm:grid-cols-2",
+        )}
+      >
+        {/* Lead agent stack */}
+        <div className="grid gap-2">
+          {agents.map((agent, index) => {
+            const isSelected = index === activeIndex
+            const isRunning = agent.status === "running" || agent.status === "busy"
+            return (
+              <div key={`${agent.name}-${index}`} className="relative flex items-center">
+                <button
+                  type="button"
+                  aria-pressed={isSelected}
+                  aria-expanded={isSelected}
+                  aria-label={`${agent.name}, ${agent.role}${isSelected ? ", expanded" : ""}`}
+                  onClick={() => toggle(index)}
+                  className={cn(
+                    "w-full rounded-xl border p-3 text-left transition-all duration-200 ease-[var(--ease-snappy)] outline-none focus-visible:ring-3 focus-visible:ring-ring/50",
+                    isSelected
+                      ? "border-rx-sky/50 bg-rx-sky/[0.04]"
+                      : "border-border/30 bg-muted/25 hover:border-border/60 hover:bg-muted/45",
+                  )}
+                >
+                  <div className="flex items-start justify-between gap-2">
+                    <div className="flex min-w-0 items-center gap-2.5">
+                      <AgentMark name={agent.name} active={isRunning} size="sm" />
+                      <div className="min-w-0">
+                        <p className="truncate text-sm text-foreground">{agent.name}</p>
+                        <p className="truncate font-dotmatrix text-[0.62rem] text-muted-foreground">
+                          {agent.model ?? agent.role}
+                        </p>
+                      </div>
+                    </div>
+                    <AgentStatusPill status={toPillStatus(agent.status)} />
+                  </div>
+
+                  <p className="mt-2 truncate text-xs text-muted-foreground">{agent.role}</p>
+
+                  <div className="mt-2.5 flex items-center justify-between gap-2 border-t border-border/20 pt-2 font-dotmatrix text-[0.62rem] text-muted-foreground tabular-nums">
+                    <span>
+                      {agent.subagents ?? 0} subagent{agent.subagents === 1 ? "" : "s"}
                     </span>
-                    <span className="block truncate text-xs font-normal text-muted-foreground">
-                      {agent.role}
+                    <span>
+                      {[agent.cost, agent.duration].filter(Boolean).join(" · ") || "active"}
                     </span>
-                  </span>
-                  <StatusIndicator
-                    status={agent.status}
-                    showLabel={false}
-                    className="mt-1 shrink-0"
+                  </div>
+                </button>
+
+                {isSelected && activeAgent ? (
+                  <span
+                    aria-hidden
+                    className="hidden size-2.5 -mr-1.5 shrink-0 rounded-full border-2 border-rx-sky bg-background lg:block"
                   />
-                </span>
-
-                {meta ? (
-                  <span className="mt-3 block font-dotmatrix text-[0.65rem] text-muted-foreground">
-                    {meta}
-                  </span>
                 ) : null}
+              </div>
+            )
+          })}
+        </div>
 
-                {isSelected ? (
-                  <span id={panelId} className="s02-pop-in mt-3 block">
-                    <Separator className="mb-3" />
-                    <span className="text-micro">Tree summary</span>
-                    <span className="mt-2 flex flex-col gap-1.5">
-                      {steps.map((step, stepIndex) => (
-                        <span key={`${step.label}-${stepIndex}`} className="flex items-center gap-2">
-                          {step.status ? (
-                            <StatusIndicator
-                              status={step.status}
-                              showLabel={false}
-                              className="shrink-0 [&>span:first-child]:size-1.5"
-                            />
-                          ) : (
-                            <span
-                              aria-hidden
-                              className="size-1.5 shrink-0 rounded-full bg-muted-foreground/40"
-                            />
-                          )}
-                          <span className="min-w-0 flex-1 truncate text-xs font-normal text-foreground">
-                            {step.label}
-                          </span>
-                          {step.detail ? (
-                            <span className="shrink-0 font-dotmatrix text-[0.65rem] text-muted-foreground">
-                              {step.detail}
-                            </span>
-                          ) : null}
-                        </span>
-                      ))}
-                    </span>
-                  </span>
-                ) : null}
-              </button>
+        {/* SVG branching connectors (desktop split) */}
+        {activeAgent ? (
+          <div aria-hidden className="hidden h-full min-h-40 items-stretch justify-center lg:flex">
+            <svg viewBox="0 0 36 220" preserveAspectRatio="none" className="h-full w-9">
+              {activeSteps.map((_, idx) => {
+                const startY = Math.min(180, Math.max(24, activeIndex * 54 + 34))
+                const endY = idx * 64 + 32
+                const midX = 18
+                return (
+                  <path
+                    key={idx}
+                    d={`M 0 ${startY} C ${midX} ${startY}, ${midX} ${endY}, 36 ${endY}`}
+                    fill="none"
+                    stroke="var(--rx-sky)"
+                    strokeOpacity="0.65"
+                    strokeWidth="1.5"
+                  />
+                )
+              })}
+            </svg>
+          </div>
+        ) : null}
+
+        {/* Active lead's expanded sub-agent branch cards */}
+        {activeAgent ? (
+          <div
+            id={`fleet-summary-${activeIndex}`}
+            className="s02-pop-in grid gap-2"
+          >
+            <div className="flex items-center justify-between px-1 lg:hidden">
+              <span className="text-micro">{activeAgent.name} branches</span>
+              <ArrowRight size={12} weight="light" className="text-rx-sky" aria-hidden />
             </div>
-          )
-        })}
+
+            {activeSteps.map((step, stepIndex) => {
+              const stepStatus = step.status ?? activeAgent.status
+              return (
+                <div
+                  key={`${step.label}-${stepIndex}`}
+                  className={cn(
+                    "flex flex-col gap-1.5 rounded-xl border border-border/30 bg-muted/30 p-3",
+                    stepStatus === "paused" && "border-rx-amber/35 bg-rx-amber/[0.04]",
+                    stepStatus === "complete" && "border-rx-emerald/25",
+                  )}
+                >
+                  <div className="flex items-center justify-between gap-2">
+                    <div className="flex min-w-0 items-center gap-2">
+                      <AgentMark
+                        name={step.label}
+                        active={stepStatus === "running" || stepStatus === "busy"}
+                        size="sm"
+                      />
+                      <span className="truncate text-sm text-foreground">{step.label}</span>
+                    </div>
+                    <AgentStatusPill status={toPillStatus(stepStatus)} />
+                  </div>
+                  {step.detail ? (
+                    <p className="font-dotmatrix text-[0.65rem] text-muted-foreground">
+                      {step.detail}
+                    </p>
+                  ) : null}
+                </div>
+              )
+            })}
+          </div>
+        ) : null}
       </div>
-    </div>
+    </AgentSurface>
   )
 }
 

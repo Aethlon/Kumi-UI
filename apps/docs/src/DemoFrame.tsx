@@ -1,6 +1,7 @@
 import * as React from "react"
+import { createPortal } from "react-dom"
 import { AnimatePresence, motion } from "motion/react"
-import { ArrowClockwise, Code as CodeIcon, Copy, Eye } from "@phosphor-icons/react"
+import { Code as CodeIcon, Copy, CornersIn, CornersOut, Eye } from "@phosphor-icons/react"
 
 import { Button } from "@kumi/ui/button"
 import {
@@ -57,19 +58,37 @@ const THEME_LABELS: Record<PreviewTheme, string> = {
    Everything else (avatar grid, button row, kanban/agent boards with fixed
    shrink-0 columns capped by max-w-full, …) keeps the default w-fit. */
 const FULL_WIDTH = new Set([
+  "agent-activity-log",
+  "agent-board",
   "agent-branches",
+  "agent-crew",
+  "agent-findings",
   "agent-flame-graph",
   "agent-graph",
+  "agent-handoff",
+  "agent-inbox",
   "agent-lanes",
+  "agent-ledger",
   "agent-loop",
   "agent-metro-map",
+  "agent-org-chart",
+  "agent-overlap-map",
+  "agent-plan",
+  "agent-queue",
+  "agent-recap",
+  "agent-router",
   "agent-sequence",
+  "agent-state-machine",
+  "agent-steering",
   "agent-timing",
   "api-playground",
+  "approval-gates",
   "breakdown-chart",
+  "case-model",
   "chart",
   "chart-artifact",
   "chart-widget",
+  "chat-composer",
   "code-artifact",
   "code-block",
   "code-editor",
@@ -81,20 +100,28 @@ const FULL_WIDTH = new Set([
   "delegate-board",
   "diff-timeline",
   "diff-viewer",
+  "extraction-review",
+  "fan-out-grid",
   "flow-builder",
   "funnel-chart",
   "gantt-chart",
   "guardrail-funnel",
+  "handoff-relay",
   "handoff-swimlanes",
   "judge-bracket",
   "kanban-board",
   "kpi-chart",
   "latency-range",
+  "lattice-loader",
   "live-preview",
   "metering-chart",
+  "node-canvas",
+  "parallel-attempts",
   "plan-vs-actual",
   "repo-map",
   "resizable",
+  "run-controls",
+  "run-window",
   "scheduled-runs",
   "source-map",
   "sunburst-chart",
@@ -342,24 +369,10 @@ function StageDemo({
   )
 }
 
-function LiveBadge() {
-  return (
-    <span
-      data-live-badge
-      title="This preview is live — use the controls, switch theme or replay it"
-      className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-brand/10 px-2.5 py-1 font-dotmatrix text-[0.6rem] tracking-widest text-brand uppercase max-sm:px-2"
-    >
-      <span aria-hidden className="s02-breathe size-1.5 rounded-full bg-brand" />
-      <span className="max-sm:hidden">Live</span>
-    </span>
-  )
-}
-
 function DemoFrame({ entry }: { entry: DemoEntry }) {
   const Demo = entry.Component
-  const [resetKey, setResetKey] = React.useState(0)
-  const [spins, setSpins] = React.useState(0)
   const [copied, setCopied] = React.useState(false)
+  const [fullscreen, setFullscreen] = React.useState(false)
   const [previewTheme, setPreviewTheme] = React.useState<PreviewTheme>("app")
   const [previewWidth, setPreviewWidth] = React.useState<PreviewWidth>("full")
   const [device, setDevice] = React.useState<PreviewDevice>("desktop")
@@ -377,6 +390,15 @@ function DemoFrame({ entry }: { entry: DemoEntry }) {
     setValues(getDefaults(entry.slug))
   }
   const hasControls = getControls(entry.slug).length > 0
+
+  React.useEffect(() => {
+    if (!fullscreen) return
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setFullscreen(false)
+    }
+    window.addEventListener("keydown", onKeyDown)
+    return () => window.removeEventListener("keydown", onKeyDown)
+  }, [fullscreen])
 
   function handleValueChange(key: string, value: unknown) {
     setValues((current) => ({ ...current, [key]: value }))
@@ -430,13 +452,11 @@ function DemoFrame({ entry }: { entry: DemoEntry }) {
     }
   }
 
-  /* Replay = remount the demo through a new key (re-runs its entry
-     animation and drops any internal demo state) plus reseed the controls. */
-  function replay() {
-    setSpins((value) => value + 1)
-    setResetKey((value) => value + 1)
-    setValues(getDefaults(entry.slug))
-  }
+  const stageDotStyle = {
+    backgroundImage:
+      "radial-gradient(color-mix(in srgb, var(--foreground) 13%, transparent) 1px, transparent 1px)",
+    backgroundSize: "20px 20px",
+  } as const
 
   return (
     <Tabs defaultValue="preview" className="gap-4">
@@ -460,26 +480,19 @@ function DemoFrame({ entry }: { entry: DemoEntry }) {
               Code
             </TabsTrigger>
           </TabsList>
-          <LiveBadge />
         </div>
 
         <div className="ml-auto flex shrink-0 items-center justify-end gap-1 sm:gap-1.5">
           <Button
             variant="ghost"
             size="sm"
-            onClick={replay}
+            onClick={() => setFullscreen(true)}
             className="min-h-10 min-w-10 gap-1.5 px-2.5 max-sm:w-10 max-sm:px-0"
-            aria-label="Replay preview"
-            title="Replay preview"
+            aria-label="Open fullscreen preview"
+            title="Open fullscreen preview"
           >
-            <span
-              aria-hidden
-              className="inline-flex transition-transform duration-500 ease-[var(--ease-smooth)]"
-              style={{ transform: `rotate(${spins * 360}deg)` }}
-            >
-              <ArrowClockwise size={14} weight="light" />
-            </span>
-            <span className="max-sm:hidden">Replay</span>
+            <CornersOut size={14} weight="light" aria-hidden />
+            <span className="max-sm:hidden">Fullscreen</span>
           </Button>
           <PreviewSelect
             label="Theme"
@@ -517,21 +530,6 @@ function DemoFrame({ entry }: { entry: DemoEntry }) {
                 onChange={setPreviewWidth}
                 disabled={device !== "desktop"}
               />
-              <div aria-hidden className="h-px bg-border/60" />
-              <Button
-                variant="ghost"
-                size="sm"
-                className="min-h-10 w-full justify-start gap-2"
-                onClick={replay}
-              >
-                <span
-                  className="inline-flex transition-transform duration-500 ease-[var(--ease-smooth)]"
-                  style={{ transform: `rotate(${spins * 360}deg)` }}
-                >
-                  <ArrowClockwise size={14} weight="light" />
-                </span>
-                Reset preview
-              </Button>
             </PopoverContent>
           </Popover>
           <Button
@@ -552,29 +550,18 @@ function DemoFrame({ entry }: { entry: DemoEntry }) {
 
       <div className="relative">
         <TabsContent value="preview" className="stage-panel">
-          {hasControls ? (
-            <DemoControls
-              slug={entry.slug}
-              values={values}
-              onChange={handleValueChange}
-              onPreset={handlePreset}
-            />
-          ) : null}
           <div
             data-stage-frame
             data-stage-theme={previewTheme === "dark" ? "dark" : undefined}
             data-theme-transition={themeTransition ? "true" : undefined}
+            style={stageDotStyle}
             className={cn(
-              "relative border-t border-border/40 bg-transparent",
+              "relative overflow-hidden rounded-2xl border border-border/35 bg-background/85",
               previewTheme === "light" && "light",
             )}
           >
-            <div className="flex min-h-40 flex-col px-5 pt-5 pb-5 sm:min-h-0 sm:px-8 sm:pt-8 sm:pb-8">
-              <div className="flex items-center justify-between gap-3 font-dotmatrix text-[0.6rem] tracking-widest text-muted-foreground uppercase">
-                <span className="inline-flex items-center gap-1.5">
-                  <span className="size-1.5 rounded-full bg-brand" />
-                  Live preview
-                </span>
+            <div className="flex min-h-[280px] flex-col px-5 pt-4 pb-6 sm:min-h-[340px] sm:px-8 sm:pt-5 sm:pb-8">
+              <div className="flex items-center justify-end gap-3 font-dotmatrix text-[0.6rem] tracking-widest text-muted-foreground uppercase">
                 <AnimatePresence mode="wait" initial={false}>
                   <motion.span
                     key={`${previewTheme}-${device}-${previewWidth}`}
@@ -591,16 +578,10 @@ function DemoFrame({ entry }: { entry: DemoEntry }) {
                 </AnimatePresence>
               </div>
 
-              {/* True centering, independent of the demo root's own classes:
-                  the stage row centers the wrapper, the wrapper row centers
-                  the demo, and `[&>*]:w-fit` shrink-wraps block/grid roots
-                  (e.g. avatar's `grid`) to their content so they center
-                  instead of stretching full-width with left-aligned rows.
-                  FULL_WIDTH slugs opt back into w-full (see allowlist above).
-                  `max-w-full` keeps fit-content from overflowing the stage. */}
-              <div className="mt-5 flex flex-1 items-center justify-center sm:mt-6">
+              {/* Generous centered stage even for compact previews */}
+              <div className="flex flex-1 items-center justify-center py-4 sm:py-6">
                 <StageDemo
-                  key={`${entry.slug}-${resetKey}`}
+                  key={entry.slug}
                   maxWidth={stageMaxWidth}
                   fullWidth={FULL_WIDTH.has(entry.slug)}
                   values={values}
@@ -610,12 +591,92 @@ function DemoFrame({ entry }: { entry: DemoEntry }) {
               </div>
             </div>
           </div>
+
+          {hasControls ? (
+            <DemoControls
+              slug={entry.slug}
+              values={values}
+              onChange={handleValueChange}
+              onPreset={handlePreset}
+            />
+          ) : null}
         </TabsContent>
 
         <TabsContent value="code" className="stage-panel">
           <CodeBlock code={entry.code} />
         </TabsContent>
       </div>
+
+      {fullscreen
+        ? createPortal(
+            <div
+              role="dialog"
+              aria-modal="true"
+              aria-label={`${entry.title} fullscreen preview`}
+              data-stage-theme={previewTheme === "dark" ? "dark" : undefined}
+              data-theme-transition={themeTransition ? "true" : undefined}
+              className={cn(
+                "fixed inset-0 z-50 flex flex-col bg-background text-foreground",
+                previewTheme === "light" && "light",
+              )}
+              style={stageDotStyle}
+            >
+              <div className="flex items-center justify-between gap-3 border-b border-border/30 bg-background/90 px-5 py-3 sm:px-8">
+                <div className="flex min-w-0 items-center gap-3">
+                  <span className="truncate text-sm font-normal text-foreground">
+                    {entry.title}
+                  </span>
+                  <span className="hidden font-dotmatrix text-[0.62rem] text-muted-foreground uppercase sm:inline">
+                    {entry.slug} · ESC TO EXIT
+                  </span>
+                </div>
+                <div className="flex items-center gap-1.5">
+                  <PreviewSelect
+                    label="Fullscreen theme"
+                    labelPrefix="Theme"
+                    options={PREVIEW_THEMES}
+                    value={previewTheme}
+                    onChange={changeTheme}
+                  />
+                  <Button
+                    size="sm"
+                    variant="secondary"
+                    onClick={() => setFullscreen(false)}
+                    className="min-h-10 gap-1.5"
+                    aria-label="Exit fullscreen preview"
+                  >
+                    <CornersIn size={14} weight="light" aria-hidden />
+                    Exit fullscreen
+                  </Button>
+                </div>
+              </div>
+
+              <div className="flex flex-1 flex-col overflow-auto p-6 sm:p-10">
+                <div className="mx-auto flex w-full max-w-6xl flex-1 items-center justify-center">
+                  <StageDemo
+                    key={`${entry.slug}-fs`}
+                    maxWidth={FULL_WIDTH.has(entry.slug) ? "72rem" : stageMaxWidth}
+                    fullWidth={FULL_WIDTH.has(entry.slug)}
+                    values={values}
+                  >
+                    <Demo />
+                  </StageDemo>
+                </div>
+                {hasControls ? (
+                  <div className="mx-auto w-full max-w-5xl pt-4">
+                    <DemoControls
+                      slug={entry.slug}
+                      values={values}
+                      onChange={handleValueChange}
+                      onPreset={handlePreset}
+                    />
+                  </div>
+                ) : null}
+              </div>
+            </div>,
+            document.body,
+          )
+        : null}
     </Tabs>
   )
 }

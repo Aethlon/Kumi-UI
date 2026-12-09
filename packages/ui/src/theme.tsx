@@ -29,7 +29,7 @@ function getInitialTheme(defaultTheme?: Theme): Theme {
     // Storage unavailable (private mode): fall through to the defaults.
   }
   if (defaultTheme) return defaultTheme
-  return window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark"
+  return "dark"
 }
 
 export function ThemeProvider({

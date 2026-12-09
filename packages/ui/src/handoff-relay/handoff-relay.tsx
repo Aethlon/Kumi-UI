@@ -1,6 +1,13 @@
 import * as React from "react"
-import { ArrowCounterClockwise, Pause, Play } from "@phosphor-icons/react"
+import { ArrowCounterClockwise, ArrowsClockwise, Pause, Play } from "@phosphor-icons/react"
 
+import {
+  AgentMark,
+  AgentStatusPill,
+  AgentSurface,
+  AgentSurfaceHeader,
+  AgentTelemetryStrip,
+} from "../agent-ui"
 import { Button } from "../button/button"
 import { cn } from "@kumi/utils"
 
@@ -12,17 +19,17 @@ interface RelayHop {
   duration?: string
 }
 
-function initials(name: string) {
-  return name.slice(0, 2).toUpperCase()
-}
-
 function HandoffRelay({
   hops,
   title = "Handoff relay",
+  subtitle,
+  showTelemetry = true,
   className,
 }: {
   hops: RelayHop[]
   title?: string
+  subtitle?: string
+  showTelemetry?: boolean
   className?: string
 }) {
   const [activeIndex, setActiveIndex] = React.useState(0)
@@ -42,43 +49,60 @@ function HandoffRelay({
     return () => window.clearInterval(timer)
   }, [playing, hops.length])
 
+  const currentHop = hops[activeIndex]
+
   return (
-    <section
+    <AgentSurface
       data-slot="handoff-relay"
       aria-label={title}
-      className={cn(
-        "flex w-full max-w-xl flex-col gap-3.5 rounded-2xl bg-card p-4 shadow-[var(--shadow-card)]",
-        className,
-      )}
+      className={cn("max-w-xl", className)}
     >
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <p className="text-micro">{title}</p>
-        <div className="flex items-center gap-1.5">
-          <Button
-            size="xs"
-            variant="ghost"
-            onClick={() => {
-              setPlaying(false)
-              setActiveIndex(0)
-            }}
-            aria-label="Reset relay"
-          >
-            <ArrowCounterClockwise size={13} weight="light" />
-          </Button>
-          <Button
-            size="xs"
-            variant="secondary"
-            onClick={() => {
-              if (!playing && activeIndex >= hops.length - 1) setActiveIndex(0)
-              setPlaying((p) => !p)
-            }}
-            className="gap-1"
-          >
-            {playing ? <Pause size={12} weight="light" /> : <Play size={12} weight="light" />}
-            {playing ? "Pause" : "Replay"}
-          </Button>
-        </div>
-      </div>
+      <AgentSurfaceHeader
+        icon={<ArrowsClockwise size={16} weight="light" className="text-foreground" aria-hidden />}
+        title={title}
+        subtitle={subtitle}
+        right={
+          <div className="flex items-center gap-1.5">
+            <AgentStatusPill
+              status={playing ? "running" : "done"}
+              label={currentHop ? `Hop ${activeIndex + 1}/${hops.length}` : "Ready"}
+            />
+            <Button
+              size="icon-xs"
+              variant="ghost"
+              onClick={() => {
+                setPlaying(false)
+                setActiveIndex(0)
+              }}
+              aria-label="Reset relay"
+            >
+              <ArrowCounterClockwise size={13} weight="light" />
+            </Button>
+            <Button
+              size="xs"
+              variant="secondary"
+              onClick={() => {
+                if (!playing && activeIndex >= hops.length - 1) setActiveIndex(0)
+                setPlaying((p) => !p)
+              }}
+              className="gap-1"
+            >
+              {playing ? <Pause size={12} weight="light" /> : <Play size={12} weight="light" />}
+              {playing ? "Pause" : "Replay"}
+            </Button>
+          </div>
+        }
+      />
+
+      {showTelemetry ? (
+        <AgentTelemetryStrip
+          cells={[
+            { label: "Total Hops", value: hops.length },
+            { label: "Active", value: currentHop?.agent ?? "—" },
+            { label: "Latency", value: currentHop?.duration ?? "—" },
+          ]}
+        />
+      ) : null}
 
       <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
         {hops.map((hop, idx) => {
@@ -96,24 +120,15 @@ function HandoffRelay({
               className={cn(
                 "flex flex-col gap-1.5 rounded-xl p-2.5 text-left transition-all duration-200 ease-[var(--ease-snappy)] outline-none focus-visible:ring-3 focus-visible:ring-ring/50",
                 current
-                  ? "bg-muted/80 shadow-[0_0_0_1px_color-mix(in_srgb,var(--foreground)_32%,transparent)]"
+                  ? "bg-muted/85 shadow-[var(--shadow-surface)]"
                   : passed
-                    ? "bg-muted/50"
+                    ? "bg-muted/45"
                     : "bg-muted/25 opacity-60",
               )}
             >
-              <div className="flex items-center justify-between">
-                <span
-                  className={cn(
-                    "grid size-6 place-items-center rounded-md font-dotmatrix text-[0.65rem]",
-                    current
-                      ? "bg-foreground text-background"
-                      : "bg-card text-foreground",
-                  )}
-                >
-                  {initials(hop.agent)}
-                </span>
-                <span className="font-dotmatrix text-[0.65rem] text-muted-foreground tabular-nums">
+              <div className="flex items-center justify-between gap-1.5">
+                <AgentMark name={hop.agent} active={current} size="sm" />
+                <span className="font-dotmatrix text-[0.62rem] text-muted-foreground tabular-nums">
                   {hop.duration ?? `0${idx + 1}`}
                 </span>
               </div>
@@ -138,7 +153,7 @@ function HandoffRelay({
           </li>
         ))}
       </ol>
-    </section>
+    </AgentSurface>
   )
 }
 

@@ -1,0 +1,139 @@
+import { ArrowRight, GithubLogo, List, Moon, Sun } from "@phosphor-icons/react"
+
+import { Button } from "@kumi/ui/button"
+import { Kbd } from "@kumi/ui/kbd"
+import { useTheme } from "@kumi/ui/theme"
+import { SearchIcon } from "@kumi/icons"
+
+import { DEMOS } from "../../demos"
+import { navigate } from "../../route"
+import { GITHUB_REPO_URL } from "./landingData"
+
+const TOP_LINKS = [
+  { label: "Components", route: "components", href: "/components" },
+  { label: "Canvas", route: "components/node-canvas", href: "/components/node-canvas" },
+  { label: "Agents", route: "agents", href: "/agents" },
+  { label: "Tokens", route: "tokens", href: "/tokens" },
+  { label: "Docs", route: "docs", href: "/docs" },
+] as const
+
+export function LandingNavbar({
+  onOpenSearch,
+  onOpenNav,
+}: {
+  onOpenSearch?: () => void
+  onOpenNav?: () => void
+}) {
+  const { theme, toggleTheme } = useTheme()
+  const isDark = theme === "dark"
+
+  return (
+    <header className="sticky top-0 z-30 border-b border-border/30 bg-background">
+      <div className="mx-auto flex h-14 max-w-[1380px] items-center justify-between gap-4 px-5 sm:px-8 lg:px-12">
+        <div className="flex items-center gap-3">
+          {onOpenNav ? (
+            <Button
+              variant="ghost"
+              size="icon"
+              className="-ml-2 size-10 md:hidden"
+              onClick={onOpenNav}
+              aria-label="Open navigation"
+            >
+              <List size={18} weight="light" aria-hidden />
+            </Button>
+          ) : null}
+
+          <a
+            href="/"
+            onClick={(e) => {
+              e.preventDefault()
+              navigate("")
+            }}
+            className="flex items-baseline gap-2.5 rounded-md px-1 py-1 text-left outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
+          >
+            <span className="text-base font-semibold tracking-tight text-foreground">
+              kumi<span className="text-muted-foreground">.</span>
+            </span>
+            <span className="hidden font-dotmatrix text-[0.6rem] tracking-widest text-muted-foreground uppercase sm:inline">
+              {DEMOS.length} COMPONENTS · MIT
+            </span>
+          </a>
+        </div>
+
+        <nav aria-label="Primary navigation" className="hidden items-center gap-1 md:flex">
+          {TOP_LINKS.map((item) => (
+            <a
+              key={item.route}
+              href={item.href}
+              onClick={(e) => {
+                e.preventDefault()
+                navigate(item.route)
+              }}
+              className="rounded-md px-3 py-1.5 text-sm font-normal text-muted-foreground transition-colors duration-[var(--duration-micro)] ease-[var(--ease-snappy)] hover:text-foreground outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
+            >
+              {item.label}
+            </a>
+          ))}
+        </nav>
+
+        <div className="flex items-center gap-1.5">
+          {onOpenSearch ? (
+            <Button
+              variant="outline"
+              size="sm"
+              onClick={onOpenSearch}
+              className="hidden w-40 justify-between text-muted-foreground lg:flex"
+            >
+              <span className="flex items-center gap-2">
+                <SearchIcon />
+                Search
+              </span>
+              <Kbd>⌘K</Kbd>
+            </Button>
+          ) : null}
+          {onOpenSearch ? (
+            <Button
+              variant="ghost"
+              size="icon"
+              onClick={onOpenSearch}
+              aria-label="Search components"
+              className="size-9 lg:hidden"
+            >
+              <SearchIcon />
+            </Button>
+          ) : null}
+
+          <a
+            href={GITHUB_REPO_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Kumi UI on GitHub"
+            title="View Kumi UI on GitHub (MIT)"
+            className="inline-flex size-9 items-center justify-center rounded-lg text-muted-foreground transition-colors duration-[var(--duration-micro)] ease-[var(--ease-snappy)] hover:bg-accent hover:text-foreground outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
+          >
+            <GithubLogo size={17} weight="light" aria-hidden />
+          </a>
+
+          <Button
+            variant="ghost"
+            size="icon"
+            onClick={toggleTheme}
+            aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
+            className="size-9 text-muted-foreground hover:text-foreground"
+          >
+            {isDark ? <Sun size={16} weight="light" /> : <Moon size={16} weight="light" />}
+          </Button>
+
+          <Button
+            size="sm"
+            onClick={() => navigate("components")}
+            className="hidden gap-1.5 sm:inline-flex"
+          >
+            Browse components
+            <ArrowRight size={13} weight="light" aria-hidden />
+          </Button>
+        </div>
+      </div>
+    </header>
+  )
+}

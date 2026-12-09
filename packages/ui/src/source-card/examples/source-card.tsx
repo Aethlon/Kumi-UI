@@ -1,7 +1,5 @@
 import * as React from "react"
-import { ArrowClockwise } from "@phosphor-icons/react"
 
-import { Button } from "@kumi/ui/button"
 import { InlineCitation, SourceCard } from "@kumi/ui/source-card"
 
 const SOURCES = [
@@ -29,7 +27,13 @@ export default function SourceCardDemo() {
   const [visible, setVisible] = React.useState(1)
 
   React.useEffect(() => {
-    if (visible >= SOURCES.length) return
+    if (visible >= SOURCES.length) {
+      const loopTimer = window.setTimeout(() => {
+        setVisible(1)
+        setRun((value) => value + 1)
+      }, 3000)
+      return () => window.clearTimeout(loopTimer)
+    }
     const timer = window.setTimeout(
       () => setVisible((value) => Math.min(SOURCES.length, value + 1)),
       700
@@ -72,18 +76,6 @@ export default function SourceCardDemo() {
         <span className="font-dotmatrix text-[0.7rem] tracking-wide text-muted-foreground uppercase">
           {visible}/{SOURCES.length} sources retrieved
         </span>
-        <Button
-          variant="ghost"
-          size="sm"
-          onClick={() => {
-            setVisible(1)
-            setRun((value) => value + 1)
-          }}
-          className="gap-1.5 text-muted-foreground"
-        >
-          <ArrowClockwise size={14} weight="light" />
-          Rerun
-        </Button>
       </div>
     </div>
   )

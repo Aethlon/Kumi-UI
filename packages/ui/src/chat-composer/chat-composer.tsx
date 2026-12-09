@@ -1,6 +1,7 @@
 import * as React from "react"
 import { Microphone, PaperPlaneTilt, Plugs, ShieldCheck } from "@phosphor-icons/react"
 
+import { AgentSurface } from "../agent-ui"
 import { Button } from "../button/button"
 import { Textarea } from "../textarea/textarea"
 import { cn } from "@kumi/utils"
@@ -15,7 +16,12 @@ function ChatComposer({
   models?: string[]
   apps?: string[]
   placeholder?: string
-  onSend?: (payload: { prompt: string; model: string; apps: string[]; requireApproval: boolean }) => void
+  onSend?: (payload: {
+    prompt: string
+    model: string
+    apps: string[]
+    requireApproval: boolean
+  }) => void
   className?: string
 }) {
   const [prompt, setPrompt] = React.useState("")
@@ -43,14 +49,14 @@ function ChatComposer({
   }
 
   return (
-    <div
+    <AgentSurface
       data-slot="chat-composer"
       className={cn(
-        "flex w-full max-w-xl flex-col gap-2 rounded-2xl bg-card p-3 shadow-[var(--shadow-card)] focus-within:shadow-[var(--shadow-modal),0_0_0_1px_color-mix(in_srgb,var(--foreground)_22%,transparent)]",
+        "max-w-xl gap-2 p-3 focus-within:shadow-[var(--shadow-modal),0_0_0_1px_color-mix(in_srgb,var(--foreground)_22%,transparent)]",
         className,
       )}
     >
-      <div className="flex flex-wrap items-center gap-1.5 pb-1">
+      <div className="flex flex-wrap items-center gap-1.5 border-b border-border/25 pb-2">
         {apps.map((app) => {
           const active = enabledApps.includes(app)
           return (
@@ -132,7 +138,7 @@ function ChatComposer({
           </Button>
         </div>
       </div>
-    </div>
+    </AgentSurface>
   )
 }
 

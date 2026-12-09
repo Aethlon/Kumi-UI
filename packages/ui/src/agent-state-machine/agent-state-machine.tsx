@@ -1,9 +1,15 @@
 import * as React from "react"
 import { Graph } from "@phosphor-icons/react"
 
+import {
+  AgentStatusPill,
+  AgentSurface,
+  AgentSurfaceHeader,
+  AgentTelemetryStrip,
+} from "../agent-ui"
 import { cn } from "@kumi/utils"
 
-type AgentStateNodeState = "current" | "done" | "pending"
+type AgentStateNodeState = "pending" | "current" | "done"
 
 interface AgentStateNode {
   id: string
@@ -14,122 +20,171 @@ interface AgentStateNode {
 interface AgentStateTransition {
   from: string
   to: string
-  count: number
+  count?: number
 }
 
-const VIEW_WIDTH = 600
-const NODE_X = 20
-const NODE_W = 248
-const NODE_H = 46
-const PITCH = 72
-const PAD_TOP = 18
-const NODE_RIGHT = NODE_X + NODE_W
-
-function cubicMidpoint(
-  x0: number,
-  y0: number,
-  x1: number,
-  y1: number,
-  x2: number,
-  y2: number,
-  x3: number,
-  y3: number,
-) {
-  return {
-    x: (x0 + 3 * x1 + 3 * x2 + x3) / 8,
-    y: (y0 + 3 * y1 + 3 * y2 + y3) / 8,
-  }
-}
+const VIEW_WIDTH = 520
+const NODE_X = 96
+const NODE_W = 244
+const NODE_H = 42
+const PITCH = 62
+const PAD_TOP = 16
 
 function AgentStateMachine({
   nodes,
   transitions,
   title = "State machine",
+  subtitle,
+  showTelemetry = true,
   className,
 }: {
   nodes: AgentStateNode[]
   transitions: AgentStateTransition[]
   title?: string
+  subtitle?: string
+  showTelemetry?: boolean
   className?: string
 }) {
-  const rawId = React.useId().replace(/[^a-zA-Z0-9]/g, "")
-  const markerId = (kind: string) => `agent-state-machine-${rawId}-${kind}`
+  const uid = React.useId().replace(/:/g, "")
+  const [selectedId, setSelectedId] = React.useState<string | null>(
+    () => nodes.find((n) => n.state === "current")?.id ?? nodes[0]?.id ?? null,
+  )
 
-  const indexById = new Map(nodes.map((node, index) => [node.id, index]))
+  const indexById = new Map(nodes.map((n, i) => [n.id, i]))
+  const currentId = nodes.find((n) => n.state === "current")?.id
+  const height = PAD_TOP * 2 + Math.max(0, nodes.length - 1) * PITCH + NODE_H
+
   const centerY = (index: number) => PAD_TOP + index * PITCH + NODE_H / 2
-  const height = nodes.length === 0 ? 72 : PAD_TOP + (nodes.length - 1) * PITCH + NODE_H + 16
+  const markerId = (kind: "muted" | "active") => `${uid}-${kind}`
 
-  const pairOccurrences = new Map<string, number>()
-  const edges = transitions.flatMap((transition, index) => {
-    const fromIndex = indexById.get(transition.from)
-    const toIndex = indexById.get(transition.to)
-    if (fromIndex === undefined || toIndex === undefined) return []
-    const pairKey = `${transition.from}->${transition.to}`
-    const occurrence = pairOccurrences.get(pairKey) ?? 0
-    pairOccurrences.set(pairKey, occurrence + 1)
+  const backEdges = transitions
+    .map((tr) => {
+      const fi = indexById.get(tr.from)
+      const ti = indexById.get(tr.to)
+      if (fi === undefined || ti === undefined || fi <= ti) return null
+      return { tr, fi, ti }
+    })
+    .filter((e): e is NonNullable<typeof e> => e !== null)
 
-    const y1 = centerY(fromIndex)
-    const y2 = centerY(toIndex)
-    const isSelf = fromIndex === toIndex
-    const toState = nodes[toIndex].state ?? "pending"
-    const stroke = toState === "current" ? "var(--brand)" : "var(--muted-foreground)"
-    const dx = 84 + Math.abs(y2 - y1) * 0.16 + occurrence * 22
+  let backSlot = 0
+  const backLane = (fi: number, ti: number) => {
+    const idx = backEdges.findIndex((e) => e.fi === fi && e.ti === ti)
+    const slot = idx >= 0 ? idx : backSlot++
+    return NODE_X + NODE_W + 30 + slot * 34
+  }
 
-    if (isSelf) {
-      const c1x = NODE_RIGHT + 46 + occurrence * 14
-      const c1y = y1 - 24
-      const c2x = NODE_RIGHT + 46 + occurrence * 14
-      const c2y = y1 + 24
-      const mid = cubicMidpoint(NODE_RIGHT, y1 - 9, c1x, c1y, c2x, c2y, NODE_RIGHT, y1 + 9)
-      return [
-        {
-          key: index,
-          d: `M ${NODE_RIGHT} ${y1 - 9} C ${c1x} ${c1y}, ${c2x} ${c2y}, ${NODE_RIGHT} ${y1 + 9}`,
-          stroke,
-          marker: toState === "current" ? "brand" : "muted",
-          midX: mid.x,
-          midY: mid.y,
-          count: transition.count,
-        },
-      ]
-    }
+  const edges = transitions
+    .map((tr, index) => {
+      const fi = indexById.get(tr.from)
+      const ti = indexById.get(tr.to)
+      if (fi === undefined || ti === undefined) return null
+      const active =
+        selectedId === tr.from ||
+        selectedId === tr.to ||
+        (selectedId === null && tr.from === currentId)
+      const count = tr.count ?? 0
 
-    const c1x = NODE_RIGHT + dx
-    const c2x = NODE_RIGHT + dx
-    const mid = cubicMidpoint(NODE_RIGHT, y1, c1x, y1, c2x, y2, NODE_RIGHT, y2)
-    return [
-      {
-        key: index,
-        d: `M ${NODE_RIGHT} ${y1} C ${c1x} ${y1}, ${c2x} ${y2}, ${NODE_RIGHT} ${y2}`,
-        stroke,
-        marker: toState === "current" ? "brand" : "muted",
-        midX: mid.x,
-        midY: mid.y,
-        count: transition.count,
-      },
-    ]
-  })
+      if (fi === ti) {
+        const y = centerY(fi)
+        const rightX = NODE_X + NODE_W
+        const loopX = rightX + 34
+        return {
+          key: `${tr.from}-${tr.to}-${index}`,
+          from: tr.from,
+          to: tr.to,
+          d: `M ${rightX} ${y - 10} C ${loopX} ${y - 16}, ${loopX} ${y + 16}, ${rightX + 3} ${y + 10}`,
+          midX: loopX + 4,
+          midY: y,
+          active,
+          count,
+        }
+      }
+
+      if (ti > fi) {
+        const y1 = centerY(fi) + NODE_H / 2
+        const y2 = centerY(ti) - NODE_H / 2 - 3
+        if (ti === fi + 1) {
+          const x = NODE_X + NODE_W / 2
+          return {
+            key: `${tr.from}-${tr.to}-${index}`,
+            from: tr.from,
+            to: tr.to,
+            d: `M ${x} ${y1} L ${x} ${y2}`,
+            midX: x,
+            midY: (y1 + y2) / 2,
+            active,
+            count,
+          }
+        }
+        const laneX = Math.max(20, NODE_X - 30 - (ti - fi) * 14)
+        const sy = centerY(fi)
+        const ey = centerY(ti)
+        return {
+          key: `${tr.from}-${tr.to}-${index}`,
+          from: tr.from,
+          to: tr.to,
+          d: `M ${NODE_X} ${sy} C ${laneX} ${sy}, ${laneX} ${ey}, ${NODE_X - 3} ${ey}`,
+          midX: laneX + 10,
+          midY: (sy + ey) / 2,
+          active,
+          count,
+        }
+      }
+
+      const laneX = Math.min(VIEW_WIDTH - 22, backLane(fi, ti))
+      const rightX = NODE_X + NODE_W
+      const sy = centerY(fi)
+      const ey = centerY(ti)
+      return {
+        key: `${tr.from}-${tr.to}-${index}`,
+        from: tr.from,
+        to: tr.to,
+        d: `M ${rightX} ${sy} C ${laneX} ${sy}, ${laneX} ${ey}, ${rightX + 3} ${ey}`,
+        midX: laneX - 4,
+        midY: (sy + ey) / 2,
+        active,
+        count,
+      }
+    })
+    .filter((e): e is NonNullable<typeof e> => e !== null)
+
+  const loopCount = transitions.filter((t) => t.from === t.to).length
+  const selectedNode = nodes.find((n) => n.id === selectedId)
+  const outgoing = transitions.filter((t) => t.from === selectedId)
 
   return (
-    <div
+    <AgentSurface
       data-slot="agent-state-machine"
-      className={cn(
-        "flex w-full max-w-2xl flex-col gap-3 rounded-2xl bg-card p-4 shadow-[var(--shadow-card)]",
-        className,
-      )}
+      aria-label={title}
+      className={cn("max-w-xl", className)}
     >
-      <div className="flex items-center justify-between gap-3">
-        <div className="flex items-center gap-2">
-          <Graph weight="light" className="size-4 shrink-0 text-brand" aria-hidden />
-          <p className="text-sm font-normal text-foreground">{title}</p>
-        </div>
-        <p className="font-dotmatrix text-xs text-muted-foreground tabular-nums">
-          {nodes.length} STATES · {transitions.length} TRANSITIONS
-        </p>
-      </div>
+      <AgentSurfaceHeader
+        icon={<Graph size={16} weight="light" className="text-foreground" aria-hidden />}
+        title={title}
+        subtitle={subtitle}
+        right={
+          <AgentStatusPill
+            status={currentId ? "running" : "done"}
+            label={currentId ?? "Settled"}
+          />
+        }
+      />
+
+      {showTelemetry ? (
+        <AgentTelemetryStrip
+          cells={[
+            { label: "States", value: nodes.length },
+            { label: "Transitions", value: transitions.length },
+            { label: "Current", value: currentId ?? "—" },
+            { label: "Self-loops", value: loopCount },
+          ]}
+        />
+      ) : null}
 
       {nodes.length === 0 ? (
-        <p className="text-sm font-normal text-muted-foreground">No states recorded for this run yet.</p>
+        <p className="py-4 text-center text-xs text-muted-foreground">
+          No states recorded for this run yet.
+        </p>
       ) : (
         <svg
           viewBox={`0 0 ${VIEW_WIDTH} ${height}`}
@@ -137,27 +192,26 @@ function AgentStateMachine({
           aria-label={`${title}: ${nodes.length} states, ${transitions.length} transitions`}
           className="h-auto w-full"
         >
-          <title>{title}</title>
           <defs>
             <marker
               id={markerId("muted")}
-              markerWidth="9"
-              markerHeight="9"
-              refX="7"
-              refY="4.5"
+              markerWidth="8"
+              markerHeight="8"
+              refX="6.5"
+              refY="4"
               orient="auto"
             >
-              <path d="M0,0 L9,4.5 L0,9 z" style={{ fill: "var(--muted-foreground)" }} />
+              <path d="M0,0 L8,4 L0,8 z" style={{ fill: "var(--muted-foreground)" }} />
             </marker>
             <marker
-              id={markerId("brand")}
-              markerWidth="9"
-              markerHeight="9"
-              refX="7"
-              refY="4.5"
+              id={markerId("active")}
+              markerWidth="8"
+              markerHeight="8"
+              refX="6.5"
+              refY="4"
               orient="auto"
             >
-              <path d="M0,0 L9,4.5 L0,9 z" style={{ fill: "var(--brand)" }} />
+              <path d="M0,0 L8,4 L0,8 z" style={{ fill: "var(--foreground)" }} />
             </marker>
           </defs>
 
@@ -166,25 +220,30 @@ function AgentStateMachine({
               <path
                 d={edge.d}
                 fill="none"
-                stroke={edge.stroke}
-                strokeWidth="1.5"
-                strokeOpacity="0.75"
-                markerEnd={`url(#${markerId(edge.marker)})`}
+                stroke={edge.active ? "var(--foreground)" : "var(--muted-foreground)"}
+                strokeWidth={edge.active ? "1.6" : "1.2"}
+                strokeOpacity={edge.active ? "0.9" : "0.45"}
+                markerEnd={`url(#${markerId(edge.active ? "active" : "muted")})`}
               />
               {edge.count > 0 ? (
                 <g>
                   <circle
                     cx={edge.midX}
                     cy={edge.midY}
-                    r={11 + Math.max(0, String(edge.count).length - 1) * 3}
-                    fill="var(--brand)"
+                    r={10 + Math.max(0, String(edge.count).length - 1) * 3}
+                    fill={edge.active ? "var(--foreground)" : "var(--card)"}
+                    stroke="var(--border)"
+                    strokeWidth="1"
                   />
                   <text
                     x={edge.midX}
-                    y={edge.midY + 4}
+                    y={edge.midY + 3.5}
                     textAnchor="middle"
-                    fontSize="11"
-                    style={{ fill: "var(--brand-foreground)", fontFamily: "var(--font-dotmatrix)" }}
+                    fontSize="10"
+                    style={{
+                      fill: edge.active ? "var(--background)" : "var(--foreground)",
+                      fontFamily: "var(--font-dotmatrix)",
+                    }}
                   >
                     {edge.count}
                   </text>
@@ -196,26 +255,25 @@ function AgentStateMachine({
           {nodes.map((node, index) => {
             const state = node.state ?? "pending"
             const y = PAD_TOP + index * PITCH
-            const labelFill =
-              state === "pending" ? "var(--muted-foreground)" : state === "done" ? "var(--muted-foreground)" : "var(--foreground)"
-            const dotFill =
-              state === "current"
-                ? "var(--brand)"
-                : state === "done"
-                  ? "var(--muted-foreground)"
-                  : "none"
+            const isSelected = selectedId === node.id
+            const isCurrent = state === "current"
             return (
-              <g key={node.id}>
-                {state === "current" ? (
+              <g
+                key={node.id}
+                style={{ cursor: "pointer" }}
+                onClick={() => setSelectedId(node.id)}
+              >
+                {isCurrent ? (
                   <rect
-                    x={NODE_X - 5}
-                    y={y - 5}
-                    width={NODE_W + 10}
-                    height={NODE_H + 10}
-                    rx="14"
+                    x={NODE_X - 4}
+                    y={y - 4}
+                    width={NODE_W + 8}
+                    height={NODE_H + 8}
+                    rx="11"
                     fill="none"
-                    stroke="var(--brand)"
-                    strokeWidth="1.5"
+                    stroke="var(--foreground)"
+                    strokeOpacity="0.4"
+                    strokeWidth="1.25"
                     className="s02-breathe"
                   />
                 ) : null}
@@ -224,42 +282,31 @@ function AgentStateMachine({
                   y={y}
                   width={NODE_W}
                   height={NODE_H}
-                  rx="12"
-                  fill={state === "pending" ? "none" : "var(--muted)"}
-                  stroke={
-                    state === "current"
-                      ? "var(--brand)"
-                      : state === "pending"
-                        ? "var(--muted-foreground)"
-                        : "none"
-                  }
-                  strokeOpacity={state === "pending" ? 0.45 : undefined}
-                  strokeWidth={state === "current" ? 2 : 1.5}
-                  strokeDasharray={state === "pending" ? "5 4" : undefined}
-                />
-                <circle
-                  cx={NODE_X + 20}
-                  cy={y + NODE_H / 2}
-                  r="5"
-                  fill={dotFill}
-                  stroke={state === "pending" ? "var(--muted-foreground)" : "none"}
-                  strokeOpacity="0.5"
+                  rx="8"
+                  fill={isCurrent ? "var(--foreground)" : state === "pending" ? "var(--background)" : "var(--muted)"}
+                  stroke={isSelected || state === "pending" ? "var(--foreground)" : "var(--border)"}
+                  strokeOpacity={isSelected ? 0.85 : 0.45}
+                  strokeWidth={isSelected ? 1.5 : 1}
+                  strokeDasharray={state === "pending" ? "4 4" : undefined}
                 />
                 <text
-                  x={NODE_X + 36}
-                  y={y + NODE_H / 2 + 5}
-                  fontSize="13"
-                  style={{ fill: labelFill, fontFamily: "var(--font-sans)" }}
+                  x={NODE_X + 18}
+                  y={y + NODE_H / 2 + 4.5}
+                  fontSize="12.5"
+                  style={{
+                    fill: isCurrent ? "var(--background)" : "var(--foreground)",
+                    fontFamily: "var(--font-sans)",
+                  }}
                 >
                   {node.label}
                 </text>
                 <text
                   x={NODE_X + NODE_W - 14}
-                  y={y + NODE_H / 2 + 4}
+                  y={y + NODE_H / 2 + 3.5}
                   textAnchor="end"
                   fontSize="9"
                   style={{
-                    fill: state === "current" ? "var(--brand)" : "var(--muted-foreground)",
+                    fill: isCurrent ? "var(--background)" : "var(--muted-foreground)",
                     fontFamily: "var(--font-dotmatrix)",
                     letterSpacing: "0.08em",
                   }}
@@ -272,18 +319,17 @@ function AgentStateMachine({
         </svg>
       )}
 
-      <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5" aria-label="State legend">
-        <span className="inline-flex items-center gap-1.5 font-dotmatrix text-[0.65rem] text-muted-foreground">
-          <span aria-hidden className="size-2 rounded-full bg-brand" /> CURRENT
+      <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg bg-muted/40 px-3 py-2 text-xs">
+        <span className="font-dotmatrix text-foreground">
+          {selectedNode ? selectedNode.label : "Select state"}
         </span>
-        <span className="inline-flex items-center gap-1.5 font-dotmatrix text-[0.65rem] text-muted-foreground">
-          <span aria-hidden className="size-2 rounded-full bg-muted-foreground/60" /> DONE
-        </span>
-        <span className="inline-flex items-center gap-1.5 font-dotmatrix text-[0.65rem] text-muted-foreground">
-          <span aria-hidden className="size-2 rounded-full border border-dashed border-muted-foreground/60" /> PENDING
+        <span className="font-dotmatrix text-muted-foreground tabular-nums">
+          {outgoing.length > 0
+            ? `OUT → ${outgoing.map((o) => `${o.to}${o.count ? ` (${o.count})` : ""}`).join(", ")}`
+            : "TERMINAL / NO OUTGOING"}
         </span>
       </div>
-    </div>
+    </AgentSurface>
   )
 }
 

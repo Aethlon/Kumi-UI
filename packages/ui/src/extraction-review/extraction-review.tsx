@@ -1,8 +1,15 @@
 import * as React from "react"
-import { Flag } from "@phosphor-icons/react"
+import { Flag, MagnifyingGlass } from "@phosphor-icons/react"
 
+import {
+  AgentStatusPill,
+  AgentSurface,
+  AgentSurfaceHeader,
+  AgentTelemetryStrip,
+} from "../agent-ui"
 import { Badge } from "../badge/badge"
 import { Button } from "../button/button"
+import { Progress } from "../progress/progress"
 import { cn } from "@kumi/utils"
 
 interface ExtractionField {
@@ -16,11 +23,15 @@ interface ExtractionField {
 function ExtractionReview({
   fields,
   title = "Extraction review",
+  subtitle,
+  showTelemetry = true,
   onFlag,
   className,
 }: {
   fields: ExtractionField[]
   title?: string
+  subtitle?: string
+  showTelemetry?: boolean
   onFlag?: (id: string, flagged: boolean) => void
   className?: string
 }) {
@@ -28,27 +39,45 @@ function ExtractionReview({
   const [flagged, setFlagged] = React.useState<Record<string, boolean>>({})
 
   const active = fields.find((f) => f.id === selectedId) ?? fields[0]
+  const flaggedCount = Object.values(flagged).filter(Boolean).length
+  const avgConfidence =
+    fields.length > 0
+      ? Math.round((fields.reduce((s, f) => s + f.confidence, 0) / fields.length) * 100)
+      : 0
 
   return (
-    <section
+    <AgentSurface
       data-slot="extraction-review"
       aria-label={title}
-      className={cn(
-        "flex w-full max-w-xl flex-col gap-3 rounded-2xl bg-card p-4 shadow-[var(--shadow-card)]",
-        className,
-      )}
+      className={cn("max-w-xl", className)}
     >
-      <div className="flex items-baseline justify-between gap-2">
-        <p className="text-micro">{title}</p>
-        <span className="font-dotmatrix text-xs text-muted-foreground tabular-nums">
-          {Object.values(flagged).filter(Boolean).length} FLAGGED
-        </span>
-      </div>
+      <AgentSurfaceHeader
+        icon={<MagnifyingGlass size={16} weight="light" className="text-foreground" aria-hidden />}
+        title={title}
+        subtitle={subtitle}
+        right={
+          <AgentStatusPill
+            status={flaggedCount > 0 ? "waiting" : "done"}
+            label={flaggedCount > 0 ? `${flaggedCount} Flagged` : "Verified"}
+          />
+        }
+      />
+
+      {showTelemetry ? (
+        <AgentTelemetryStrip
+          cells={[
+            { label: "Fields", value: fields.length },
+            { label: "Avg Score", value: `${avgConfidence}%` },
+            { label: "Flagged", value: flaggedCount },
+          ]}
+        />
+      ) : null}
 
       <ul className="grid gap-1.5">
         {fields.map((item) => {
           const isSelected = item.id === active?.id
           const isFlagged = Boolean(flagged[item.id])
+          const pct = Math.round(item.confidence * 100)
           return (
             <li key={item.id}>
               <button
@@ -56,28 +85,31 @@ function ExtractionReview({
                 aria-pressed={isSelected}
                 onClick={() => setSelectedId(item.id)}
                 className={cn(
-                  "flex w-full items-center justify-between gap-3 rounded-lg px-3 py-2 text-left transition-colors outline-none focus-visible:ring-3 focus-visible:ring-ring/50",
+                  "flex w-full flex-col gap-1.5 rounded-lg px-3 py-2 text-left transition-colors outline-none focus-visible:ring-3 focus-visible:ring-ring/50",
                   isSelected
-                    ? "bg-muted/75 shadow-[var(--shadow-surface)]"
+                    ? "bg-muted/80 shadow-[var(--shadow-surface)]"
                     : "bg-muted/35 hover:bg-muted/55",
                 )}
               >
-                <div className="min-w-0 flex-1">
-                  <span className="block font-dotmatrix text-[0.65rem] text-muted-foreground uppercase">
-                    {item.field}
-                  </span>
-                  <span className="block truncate text-sm text-foreground">{item.value}</span>
+                <div className="flex w-full items-center justify-between gap-3">
+                  <div className="min-w-0 flex-1">
+                    <span className="block font-dotmatrix text-[0.65rem] text-muted-foreground uppercase">
+                      {item.field}
+                    </span>
+                    <span className="block truncate text-sm text-foreground">{item.value}</span>
+                  </div>
+                  <div className="flex shrink-0 items-center gap-2">
+                    {isFlagged ? (
+                      <Badge variant="default" className="font-dotmatrix text-[0.6rem]">
+                        LEARNING
+                      </Badge>
+                    ) : null}
+                    <span className="font-dotmatrix text-xs text-muted-foreground tabular-nums">
+                      {pct}%
+                    </span>
+                  </div>
                 </div>
-                <div className="flex shrink-0 items-center gap-2">
-                  {isFlagged ? (
-                    <Badge variant="default" className="font-dotmatrix text-[0.6rem]">
-                      LEARNING
-                    </Badge>
-                  ) : null}
-                  <span className="font-dotmatrix text-xs text-muted-foreground tabular-nums">
-                    {Math.round(item.confidence * 100)}%
-                  </span>
-                </div>
+                <Progress value={pct} className="h-0.5" />
               </button>
             </li>
           )
@@ -107,7 +139,7 @@ function ExtractionReview({
           </Button>
         </div>
       ) : null}
-    </section>
+    </AgentSurface>
   )
 }
 

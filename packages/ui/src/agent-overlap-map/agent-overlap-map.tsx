@@ -1,7 +1,15 @@
 import * as React from "react"
-import { Warning } from "@phosphor-icons/react"
+import { Intersect, Warning } from "@phosphor-icons/react"
 
+import {
+  AgentMark,
+  AgentStatusPill,
+  AgentSurface,
+  AgentSurfaceHeader,
+  AgentTelemetryStrip,
+} from "../agent-ui"
 import { Badge } from "../badge/badge"
+import { Button } from "../button/button"
 import { cn } from "@kumi/utils"
 
 interface OverlapConflict {
@@ -15,45 +23,60 @@ interface OverlapConflict {
 function AgentOverlapMap({
   conflicts,
   title = "Agent collisions",
+  subtitle,
+  showTelemetry = true,
   onResolve,
   className,
 }: {
   conflicts: OverlapConflict[]
   title?: string
+  subtitle?: string
+  showTelemetry?: boolean
   onResolve?: (conflictId: string) => void
   className?: string
 }) {
-  const [selectedId, setSelectedId] = React.useState<string | null>(
-    conflicts[0]?.id ?? null,
-  )
-  const [resolvedIds, setResolvedIds] = React.useState<Record<string, boolean>>({})
-
   const sorted = React.useMemo(() => {
     const rank = { critical: 0, high: 1, low: 2 }
     return [...conflicts].sort((a, b) => rank[a.urgency] - rank[b.urgency])
   }, [conflicts])
+
+  const [selectedId, setSelectedId] = React.useState<string | null>(sorted[0]?.id ?? null)
+  const [resolvedIds, setResolvedIds] = React.useState<Record<string, boolean>>({})
 
   const uniqueAgents = React.useMemo(
     () => Array.from(new Set(sorted.flatMap((c) => c.agents))),
     [sorted],
   )
   const active = sorted.find((c) => c.id === selectedId) ?? sorted[0]
+  const openCount = sorted.filter((c) => !resolvedIds[c.id]).length
 
   return (
-    <section
+    <AgentSurface
       data-slot="agent-overlap-map"
       aria-label={title}
-      className={cn(
-        "flex w-full max-w-xl flex-col gap-3 rounded-2xl bg-card p-4 shadow-[var(--shadow-card)]",
-        className,
-      )}
+      className={cn("max-w-xl", className)}
     >
-      <div className="flex flex-wrap items-baseline justify-between gap-2">
-        <p className="text-micro">{title}</p>
-        <span className="font-dotmatrix text-xs text-muted-foreground tabular-nums">
-          {sorted.filter((c) => !resolvedIds[c.id]).length} OPEN · {uniqueAgents.length} AGENTS
-        </span>
-      </div>
+      <AgentSurfaceHeader
+        icon={<Intersect size={16} weight="light" className="text-foreground" aria-hidden />}
+        title={title}
+        subtitle={subtitle}
+        right={
+          <AgentStatusPill
+            status={openCount > 0 ? "waiting" : "done"}
+            label={openCount > 0 ? `${openCount} Contended` : "Clear"}
+          />
+        }
+      />
+
+      {showTelemetry ? (
+        <AgentTelemetryStrip
+          cells={[
+            { label: "Open", value: openCount },
+            { label: "Agents", value: uniqueAgents.length },
+            { label: "Resolved", value: sorted.length - openCount },
+          ]}
+        />
+      ) : null}
 
       <div className="flex flex-wrap gap-1.5">
         {uniqueAgents.map((agent) => {
@@ -62,12 +85,11 @@ function AgentOverlapMap({
             <span
               key={agent}
               className={cn(
-                "rounded-md px-2 py-1 font-dotmatrix text-xs transition-colors duration-200",
-                hit
-                  ? "bg-foreground text-background"
-                  : "bg-muted/45 text-muted-foreground",
+                "inline-flex items-center gap-1.5 rounded-md px-2 py-1 font-dotmatrix text-xs transition-colors duration-200",
+                hit ? "bg-foreground text-background" : "bg-muted/40 text-muted-foreground",
               )}
             >
+              <AgentMark name={agent} active={Boolean(hit)} solid={Boolean(hit)} size="sm" />
               {agent}
             </span>
           )
@@ -87,8 +109,8 @@ function AgentOverlapMap({
                 className={cn(
                   "flex min-h-11 w-full items-start justify-between gap-3 rounded-xl px-3 py-2.5 text-left transition-colors duration-200 outline-none focus-visible:ring-3 focus-visible:ring-ring/50",
                   selected
-                    ? "bg-muted/65 shadow-[var(--shadow-surface)]"
-                    : "bg-muted/30 hover:bg-muted/45",
+                    ? "bg-muted/75 shadow-[var(--shadow-surface)]"
+                    : "bg-muted/30 hover:bg-muted/50",
                   resolved && "opacity-55",
                 )}
               >
@@ -104,8 +126,8 @@ function AgentOverlapMap({
                   </span>
                 </span>
                 <Badge
-                  variant={conflict.urgency === "critical" ? "default" : "outline"}
-                  className="shrink-0 font-dotmatrix text-[0.65rem] uppercase"
+                  variant={conflict.urgency === "critical" && !resolved ? "default" : "outline"}
+                  className="shrink-0 font-dotmatrix text-[0.62rem] uppercase"
                 >
                   {resolved ? "resolved" : conflict.urgency}
                 </Badge>
@@ -116,20 +138,23 @@ function AgentOverlapMap({
       </ul>
 
       {active && !resolvedIds[active.id] ? (
-        <div className="flex justify-end">
-          <button
-            type="button"
+        <div className="flex flex-wrap items-center justify-between gap-2 border-t border-border/25 pt-2.5">
+          <span className="font-dotmatrix text-[0.65rem] text-muted-foreground">
+            CONTENDED BY {active.agents.join(" & ").toUpperCase()}
+          </span>
+          <Button
+            size="sm"
+            variant="secondary"
             onClick={() => {
               setResolvedIds((prev) => ({ ...prev, [active.id]: true }))
               onResolve?.(active.id)
             }}
-            className="inline-flex min-h-9 items-center rounded-lg bg-secondary px-3 text-xs text-foreground shadow-[var(--shadow-surface)] transition-colors hover:bg-accent focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none sm:min-h-7"
           >
             Arbitrate {active.resource}
-          </button>
+          </Button>
         </div>
       ) : null}
-    </section>
+    </AgentSurface>
   )
 }
 

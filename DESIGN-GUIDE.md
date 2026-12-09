@@ -1,10 +1,8 @@
 # Kumi · Design Guide
 
-> Borderless. Matte. Motion-first. Zero glassmorphism. Zero bold type.
+> Obsidian matte surfaces. Purposeful telemetry colors. Eased tween motion. Zero glassmorphism. Zero bold body type.
 >
-> This is the canonical design contract for Kumi's component library. Code,
-> tokens, motion and docs must agree with this file. If they disagree, this file
-> wins and the code is the bug.
+> This is the canonical design contract for Kumi UI (`https://github.com/Aethlon/Kumi-UI`, MIT). Root [`AGENTS.md`](./AGENTS.md), `@kumi/tokens`, components, motion, and docs must agree with this file.
 
 ---
 
@@ -12,277 +10,93 @@
 
 | Principle | Rule |
 |---|---|
-| **Depth** | Created via brightness variation and elevation shadows — never blur, borders or glassmorphism. |
-| **Hierarchy** | Typographic tone (size + color) and semibold display headings. Body text is never bold. |
-| **Surfaces** | Opaque and matte. No `backdrop-filter`. The aurora wash is the one exception: a light field *behind* content, never a surface. |
-| **Emphasis** | Shift from `muted-foreground` → `foreground`. One brand hue for live/agentic/data. |
-| **Borders** | Borderless by default. A hairline (`border-border/30`, `bg-border/40`) only where a divider is semantically required. |
-| **Containers** | Avoid visible boxes. Sections breathe through spacing and type. |
-| **Motion** | Deliberate, mechanical eased tweens. No spring physics, ever. |
-| **Color** | Monochrome dominant. One solid accent (`--brand`). One gradient allowed: the aurora. |
-| **Theming** | Dark is default. Light is a semantic override. Components never know which theme is active. |
-| **Typography** | Fully rem-based. Raising `html { font-size }` scales the entire UI. |
+| **Depth** | Created via obsidian-ash surface contrast (`#09090b` → `#141416` → `#1d1d22`) and flat `1px` hairline rings — never glassmorphism, backdrop blur, or murky stacked drop shadows. |
+| **Hierarchy** | Established via typographic tone (`muted-foreground` → `foreground`), tabular OpenMono telemetry strips, and `font-semibold` headings (`font-bold` forbidden). |
+| **Surfaces** | Opaque and matte (`bg-background`, `bg-card`). Interactive stages use a subtle `20px × 20px` dotted canvas well (`border border-border/35 bg-background/85`). Zero card-inside-card shadow stacking. |
+| **Color & Telemetry** | Calm obsidian base chrome paired with purposeful semantic accents: `--brand` (`#3b82f6` sky blue dark / `#2563eb` light) + `--rx-sky`, `--rx-emerald`, `--rx-amber`, `--rx-rose`, `--rx-violet`, `--rx-cyan`, `--rx-orange` for live states, graph connectors, `AgentMark` tiles, `CitedAnswer` sentence focus, and `LatticeLoader` matrices. |
+| **Borders & Shape** | Base `--radius: 0.5rem` (8px). Crisp micro geometry (`rounded-md` / `rounded-lg` controls, `rounded-2xl` panels max). Hairlines stay whisper-thin (`border-border/25` to `border-border/35`). |
+| **Motion** | Eased tweens only (`--ease-snappy`, `--ease-smooth`, `--ease-spring` overshoot curve, `--ease-exit`). Zero spring physics. Continuous looping on kinetic showcases (`BlurText`, `TextScramble`, `StreamingText`, `CountUp`, `Carousel`, `LatticeLoader`). |
+| **Theming** | `"dark"` ash-black is default (`:root` + `ThemeProvider`). Light overrides cleanly via `.light` / `[data-stage-theme="light"]`. Components consume semantic/system tokens only. |
+| **Typography** | Fully `rem`-scaled. Raising `html { font-size }` scales every component proportionally. |
 
 ---
 
-## 2 · Token architecture
+## 2 · Token architecture (`packages/tokens/src/`)
 
-Three layers, one direction of dependency:
+Three strict layers, one direction of dependency:
 
 ```
-PRIMITIVES  --s02-*        raw values, theme-independent
-    ↓
-SEMANTICS   --background, --card, --brand …   theme-aware contract
-    ↓
-SYSTEM      --radius, --shadow-*, --ease-*, --duration-*
-    ↓
-COMPONENTS  consume semantics + system only
+PRIMITIVES   packages/tokens/src/primitives/*   (--s02-* raw palette, --radius, hairlines)
+     ↓
+SEMANTICS    packages/tokens/src/semantic/*     (--background, --card, --brand, --rx-*, --chart-*)
+  + THEMES   packages/tokens/src/themes/*       (.light / [data-stage-theme="dark"] overrides)
+     ↓
+COMPONENTS   consume semantic + system tokens only (never --s02-* or raw hex)
 ```
-
-**The rule:** a component may never reference a primitive or a raw color.
-It uses semantic utilities (`bg-card`, `text-muted-foreground`) or system
-variables (`shadow-[var(--shadow-card)]`).
-
-All tokens live in [`src/styles/system02.css`](../src/styles/system02.css), imported by `src/index.css`.
 
 ### 2.1 · Primitives (`--s02-*`)
 
-Raw values. They never change between themes.
-
 | Group | Tokens | Purpose |
 |---|---|---|
-| Neutral · dark end | `--s02-abyss`, `--s02-ash`, `--s02-charcoal`, `--s02-graphite`, `--s02-smoke`, `--s02-ghost` | Surfaces and text for dark theme |
-| Neutral · light end | `--s02-paper`, `--s02-white`, `--s02-haze`, `--s02-mist`, `--s02-slate`, `--s02-ink` | Surfaces and text for light theme |
-| Brand | `--s02-teal`, `--s02-teal-deep`, `--s02-teal-ink` | The one accent hue |
-| Aurora | `--s02-sky`, `--s02-flamingo`, `--s02-blush`, `--s02-sage` (+ `-deep`) | The only gradient |
-| Reactive | `--s02-rx-*` (8 hues) | One hue per reactive action family |
+| Neutral · dark end | `--s02-abyss`, `--s02-ash`, `--s02-charcoal`, `--s02-graphite`, `--s02-smoke`, `--s02-ghost` | Obsidian surface & ink ladder |
+| Neutral · light end | `--s02-paper`, `--s02-white`, `--s02-haze`, `--s02-mist`, `--s02-slate`, `--s02-ink` | Clean light surfaces & text |
+| Brand & Telemetry | `--s02-sky`, `--s02-emerald`, `--s02-amber`, `--s02-rose`, `--s02-violet`, `--s02-cyan`, `--s02-orange`, `--s02-teal` | Semantic statuses, graph edges, loaders & citations |
 
 ### 2.2 · Semantic contract
 
-The shadcn-compatible names. Every component reads these. Dark values live on
-`:root`, light on `.light`.
-
-| Token | Dark | Light | Use |
+| Token | Dark Default | Light | Use |
 |---|---|---|---|
-| `--background` | abyss | paper | Page |
-| `--foreground` | ghost | ink | Primary text |
-| `--card` / `--card-foreground` | ash / ghost | white / ink | Cards, modals |
-| `--popover` / `--popover-foreground` | ash / ghost | white / ink | Menus, popovers |
-| `--primary` / `--primary-foreground` | ghost / abyss | ink / white | Primary action (inverted) |
-| `--secondary` / `--secondary-foreground` | ash / ghost | haze / ink | Secondary action |
-| `--muted` / `--muted-foreground` | charcoal / smoke | haze / slate | Quiet surfaces / secondary text |
-| `--accent` / `--accent-foreground` | charcoal / ghost | mist / ink | Hover surfaces |
-| `--destructive` / `--destructive-foreground` | smoke / ghost | #4b4b52 / white | Destructive (monochrome — no red) |
-| `--border` | white 12% | ink 14% | Hairlines only |
-| `--input` | white 8% | ink 12% | Field fills |
-| `--ring` | neutral 400 | neutral 600 | Focus rings |
-| `--chart-1…5` | ghost, **brand**, smoke, … | ink, **brand**, slate, … | Data series |
-| `--sidebar*` (8) | abyss-based | paper-based | App chrome |
-| `--brand` / `--brand-foreground` | teal / teal-ink | teal-deep / white | Live, agentic, data |
-| `--overlay` | black 80% | ink 40% | Modal backdrops |
-| `--aurora-*` (4) | base hues | deep hues | The gradient |
-| `--rx-*` (8) | base hues | deep hues | Reactive families |
+| `--background` / `--foreground` | `--s02-abyss` (`#09090b`) / `--s02-ghost` | paper / ink | Canvas & primary text |
+| `--card` / `--popover` | `--s02-ash` (`#141416`) | white | Flat elevated containers & popovers |
+| `--primary` / `--primary-foreground` | `--s02-ghost` / `--s02-abyss` | ink / white | Primary solid inverted CTA |
+| `--secondary` | `--s02-ash` | haze | Secondary buttons & pills |
+| `--muted` / `--muted-foreground` | `--s02-charcoal` (`#1d1d22`) / `--s02-smoke` | haze / slate | Subtle wells & secondary labels |
+| `--accent` / `--accent-foreground` | `--s02-charcoal` / `--s02-ghost` | mist / ink | Option hover / `data-highlighted` states |
+| `--destructive` | `--s02-rx-rose` (`#fb7185`) | `#e11d48` | Failed tasks, errors & destructive actions |
+| `--border` / `--input` / `--ring` | hairline white alpha | dark ink alpha | Quiet dividers, input fills, focus rings |
+| `--brand` / `--brand-foreground` | `#3b82f6` / `#ffffff` | `#2563eb` / `#ffffff` | Live running indicators, active pathways, toggles |
+| `--rx-sky` / `--rx-emerald` / `--rx-amber` / `--rx-rose` / `--rx-violet` / `--rx-cyan` / `--rx-orange` | vivid dark telemetry | balanced saturated light | Running / Done / Needs approval / Failed / Agents / Canvas nodes |
+| `--chart-1..5` | sky, emerald, violet, amber, rose | synced semantic hues | Chart & waterfall series |
+| `--overlay` | `rgb(0 0 0 / 80%)` | ink 40% | Dialog & modal backdrops (solid, no blur) |
 
 ### 2.3 · System tokens
 
-| Group | Tokens |
-|---|---|
-| Shape | `--radius` (0.75rem) → `--radius-sm…4xl` derived in `@theme` |
-| Elevation | `--shadow-surface`, `--shadow-card`, `--shadow-modal` |
-| Easing | `--ease-snappy`, `--ease-smooth`, `--ease-spring`, `--ease-exit` |
-| Duration | `--duration-micro` 250ms · `--duration-enter` 550ms · `--duration-exit` 320ms · `--duration-menu` 320ms · `--duration-menu-exit` 200ms · `--duration-layout` 450ms |
-
-### 2.4 · Theme contract
-
-- Dark is `:root`; light is `.light` + `[data-theme="light"]` on `<html>`
-  (set together by `ThemeProvider`).
-- Exactly one brand hue: teal, mapped to `--brand` in both themes
-  (`--s02-teal` dark, `--s02-teal-deep` light). It is fixed — there is no
-  accent picker and no accent API; the rest of the UI stays monochrome.
-- A theme overrides **semantics only** — never primitives, never components.
-- `ThemeProvider` + `useTheme` (`src/lib/theme.tsx`) expose only
-  `theme`/`setTheme`/`toggleTheme`, persisted in `localStorage`
-  (`kumi-theme`). Default: dark; the initial theme respects
-  `prefers-color-scheme`. `toggleTheme` flips dark ↔ light.
-- To add a theme: add a selector block that remaps the semantic layer. Nothing else.
+- **Radius:** `--radius: 0.5rem` (8px) → crisp `rounded-md` / `rounded-lg` / `rounded-2xl`
+- **Elevation:** `--shadow-surface`, `--shadow-card`, `--shadow-modal` (1px hairline inner/outer rings, minimal vertical shadow)
+- **Easing & Durations:** `--ease-snappy` (250ms), `--ease-smooth` (550ms), `--ease-spring` (320ms cubic-bezier overshoot tween), `--ease-exit` (320ms), plus `--duration-layout` (450ms)
 
 ---
 
-## 3 · Typography
+## 3 · Typography & Iconography
 
-Two faces, strict roles. **Inter carries language; OpenMono carries data.**
-Inter (400–700 + italics) loads via a single Google Fonts `@import` in
-`index.css`. OpenMono (Anomaly/OpenCode, SIL OFL 1.1, built on Iosevka)
-loads via CDN `@font-face` in `system02.css` (Regular 400 + Medium 500) so
-the shipped CSS works stand-alone. `--font-sans` / `--font-serif` resolve to
-Inter; `--font-mono` / `--font-dotmatrix` resolve to OpenMono (the
-`font-dotmatrix` class name is kept for compatibility). Base size anchor:
-`html { font-size: 112.5% }` (18px) — raising it scales the whole UI.
+- **Typefaces:** `Inter` carries UI copy (`font-normal` default; `font-semibold` headings only; **`font-bold` forbidden**; `font-emphasis` italic for 1–2 headline accent words); `OpenMono` (`font-dotmatrix`, weight 500) carries telemetry IDs, timestamps, counters, percentages, badges, and keyboard caps.
+- **Icons:** `@kumi/icons` (`packages/icons/src/index.ts`) wrapping **`@phosphor-icons/react`** at **`size={16}`**, **`weight="light"`**, `color="currentColor"`. Direct Phosphor imports in `packages/ui` or `apps/docs` must also keep `weight="light"` unless intentionally solid (`fill`).
 
-| Weight / utility | Usage |
-|---|---|
-| `font-normal` (400) | Default for all body, labels, muted copy; active states, entity names |
-| `font-medium` (500) | Active states; OpenMono Medium for data |
-| `font-semibold` (600) | Display and section headings only |
-| `font-dotmatrix` | IDs, timestamps, counters, coordinates, percentages — OpenMono |
-| `font-emphasis` | One or two italic accent words in a heading — Inter italic semibold |
-| `font-light` (300) | Large display / body-lead only; never small text (illegible on dark) |
-| `font-bold` | **Forbidden.** |
+---
 
-Scale:
+## 4 · Motion, Looping & Base UI Interaction Laws
 
+- **Eased tweens only (`no type: "spring"`):** Entrances and exits use distinct curves; all motion honors `prefers-reduced-motion` (`choreography.css` + `<MotionConfig reducedMotion="user">`).
+- **Loop animations naturally:** Kinetic components (`BlurText`, `TextScramble`, `StreamingText`, `CountUp`, `Carousel`, `LatticeLoader`) expose `loop` / `autoplayMs` defaults cleanly in demos — never rely on manual `"Replay"` buttons in previews.
+- **Base UI `data-highlighted:` rule:** `@base-ui/react` items (`SelectItem`, `DropdownMenuItem`, `ComboboxItem`, etc.) receive **`data-highlighted`** on pointer hover and keyboard traversal (never `data-active`). Every item must style `hover:bg-accent/80 hover:text-foreground data-highlighted:bg-accent data-highlighted:text-foreground data-highlighted:translate-x-0.5` with `150ms` snappy transition.
+- **Switch proportions:** `<Switch>` locks `p-0.5` track padding with matching thumb travel (`translate-x-4` / `translate-x-3`). Avoid arbitrary width overrides in consumer wrappers.
+
+---
+
+## 5 · Component Pages, Stage Canvas & Playground (`apps/docs/src/`)
+
+- **Preview stage (`DemoFrame.tsx`):** Generous height (`min-h-[280px] sm:min-h-[340px]`), dotted obsidian canvas, fullscreen toggle (`Esc` exit), theme/device view toggles, and copy action — **no `"Live preview"` label** and **no `"Replay"` button**.
+- **Customize panel below canvas (`DemoControls.tsx` + `packages/ui/src/playground.ts`):** Register configurable controls (`"chips"`, `"select"`, `"switch"`, `"slider"`, `"text"`) in `packages/ui/src/playground.ts` and read them via `useDemoValues(slug)`. `DemoControls` renders **below** `[data-stage-frame]` cleanly.
+
+---
+
+## 6 · Verification
+
+Before completing any change:
+
+```bash
+npx tsc -p tsconfig.lib.json --noEmit
+npm run check      # typecheck + oxlint + vitest + boundaries guard
+npm run build:lib  # dist/index.js + dist/index.css + .d.ts
+npm run build      # docs bundle
 ```
-Display     text-5xl/6xl  font-semibold  tracking-tighter
-Heading 1   text-4xl      font-semibold  tracking-tight
-Heading 2   text-2xl      font-semibold
-Body lead   text-lg       font-normal
-Body        text-sm       font-normal
-Micro       text-micro    (xs · tabular · widest · uppercase · muted)
-Data        font-dotmatrix text-xs/sm
-```
-
-Rules:
-
-- **Data text** — `.font-dotmatrix` (OpenMono, weight 500)
-  for record IDs (`#A013F`), timestamps (`00:04:12`), counters
-  (`128 online`), coordinates (`37.77° N`), kbd keys. Not for headings,
-  body copy, button labels or nav.
-- **Emphasis** — `.font-emphasis` (Inter italic semibold) for at most one
-  or two accent words in a hero/display heading. Not for body copy,
-  labels, buttons or data. Prefer it over plain `italic` so the weight
-  stays consistent.
-
-All sizes are rem. The rem anchor is `html { font-size: 112.5% }` (18px
-base); raising it (e.g. 125%) scales the entire UI. Never add a px font
-size to a component.
-
----
-
-## 4 · Motion
-
-**Eased tweens only. No spring physics, no bounce.** `--ease-spring` is a
-gentle overshoot *curve* on a tween for menus/popovers — not an animated
-spring (no physics loop).
-
-| Token | Curve | Duration | Use |
-|---|---|---|---|
-| `--ease-snappy` | `cubic-bezier(0.25, 1, 0.5, 1)` | 250ms | Micro-interactions: buttons, tabs, rows, icons |
-| `--ease-smooth` | `cubic-bezier(0.22, 1, 0.36, 1)` | 550ms | Entrances, reveals |
-| `--ease-spring` | `cubic-bezier(0.34, 1.4, 0.64, 1)` | 320ms | Menus/popovers — gentle overshoot tween |
-| `--ease-exit` | `cubic-bezier(0.55, 0, 1, 0.45)` | 320ms | Exits — always a different curve than the entrance |
-
-Choreography utilities (CSS) and helpers (`src/lib/motion.ts`):
-
-| Pattern | CSS | Motion helper |
-|---|---|---|
-| Overlay enter/exit | `s02-overlay-in` / `s02-overlay-out` | `easeSmooth` / `easeExit` |
-| Popover enter/exit | `s02-pop-in` / `s02-pop-out` | `easeSmooth` / `easeExit` |
-| Menu enter/exit | `s02-menu-in` / `s02-menu-out` | `easeSpring` / `easeExit` |
-| List stagger | `s02-list-in` | `staggerContainer` |
-| Check indicator | `s02-check-pop` | — |
-| Running node | `s02-breathe` | — |
-| Loading sweep | `shimmer-surface` | — |
-| Aurora drift | `s02-aurora-a/b/c` (36s/48s/42s alternate) | — |
-
-Rules:
-
-- Buttons scale via CSS only: `hover:scale-[1.015] active:scale-[0.985]`, disabled states reset the scale. Ghost/link variants transition color only.
-- Entrances and exits must use different curves.
-- `prefers-reduced-motion` is honored twice: a global CSS collapse and `MotionConfig reducedMotion="user"` in the showcase. New motion must never fight it.
-
----
-
-## 5 · Color usage
-
-| Color | Allowed | Forbidden |
-|---|---|---|
-| Monochrome | Everything | `dark:` variants, palette utilities (`bg-neutral-*`), hardcoded hex in components |
-| `--brand` | Live/agentic emphasis, active timeline nodes, chart highlight, `bg-brand/10` badges | Button fills, large surfaces, headline text, nav states, glows |
-| Aurora | `.aurora-bg` backgrounds, `.text-aurora` hero accent words | Buttons, cards, surfaces, body copy |
-| `--rx-*` | Reactive action families | Decorative use |
-
----
-
-## 6 · Component conventions
-
-Every component in `src/components/ui/`:
-
-- Built on Base UI primitives (`@base-ui/react/*`), styled with `cva` + `cn`.
-- Marks its root with `data-slot="<name>"`.
-- Exports the component(s) + variants from a single file, re-exported by `src/lib/index.ts`.
-- Uses Hugeicons from `@/lib/icons` at `strokeWidth={1.2}`.
-- Focus is visible: `focus-visible:ring-3 focus-visible:ring-ring/50` (never removed).
-- Ghost inputs: no border box. Invalid state uses `aria-invalid:` ring.
-- Backdrops use `bg-overlay`; modals use `bg-card shadow-[var(--shadow-modal)]` with an `s02-*` enter/exit utility on `data-open`/`data-closed`.
-
-### Authoring checklist
-
-- [ ] No `font-bold` / `font-medium` (except semibold display headings)
-- [ ] No `backdrop-blur`, glassmorphism, or colored surfaces
-- [ ] No visible borders (`border-border/30` hairline max)
-- [ ] No `dark:` classes, no hex, no Tailwind palette utilities
-- [ ] Icons from `@/lib/icons`, stroke 1.2
-- [ ] No springs; overlays use `s02-*` utilities
-- [ ] IDs/timestamps/counters use `font-dotmatrix`
-- [ ] Labels use `text-micro`
-- [ ] Focus ring present and visible
-- [ ] Brand accent only for live/agentic/data emphasis
-- [ ] Tokens only — `grep -n "var(--s02-" src/components` returns nothing
-
-### Adding a component
-
-1. `bunx shadcn@latest add <component>` (Base UI style, `components.json` → `base-nova`).
-2. Restyle against this guide.
-3. Add it to `src/lib/index.ts`.
-4. Add a demo in `src/docs/demos/<slug>.tsx` (the viewer picks it up automatically).
-5. `bun run build:lib` and confirm the CSS emitted.
-6. `bun run registry` to regenerate registry JSON.
-
----
-
-## 7 · Accessibility
-
-- Focus rings on every interactive element.
-- Motion honors `prefers-reduced-motion`.
-- Target contrast: WCAG AA for text. Light theme uses boosted contrast tokens for this reason.
-- Overlays keep focus trapping and `aria-*` from Base UI; do not reimplement.
-- The showcase ships a skip-to-content link; keep it.
-
----
-
-## 8 · File map
-
-```
-src/
-  index.css              Tailwind entry: fonts + imports, no tokens
-  styles/system02.css    ALL tokens, base styles, s02 utilities, keyframes
-  lib/
-    utils.ts             cn()
-    motion.ts            easeSnappy/easeSmooth/easeExit, staggerContainer, fadeUp…
-    icons.tsx            Hugeicons wrappers
-    theme.tsx            ThemeProvider, useTheme
-    index.ts             public barrel
-  components/ui/         Base UI components, restyled to Kumi
-  docs/                  component viewer (preview + code per component)
-  showcase/              full gallery compositions
-  App.tsx                viewer entry
-```
-
----
-
-## 9 · Keeping everything in sync
-
-The source of truth chain is:
-
-```
-DESIGN-GUIDE.md  →  src/index.css  →  components  →  viewer demos  →  registry.json
-```
-
-- **Design change** → edit this guide + tokens together in the same change.
-- **Token change** → update `src/index.css`, the tables above, and `DESIGN-GUIDE.md` §2 in the same commit.
-- **Motion change** → update `src/index.css`, `src/lib/motion.ts` and §4 together.
-- **New component** → component + barrel export + viewer demo + registry entry in one commit.
-- Verify with `bun run typecheck && bun run lint && bun run build:lib`.
-
-Distribution (npm package + shadcn registry) is documented in
-[REGISTRY.md](./docs/REGISTRY.md) and [README.md](./README.md).

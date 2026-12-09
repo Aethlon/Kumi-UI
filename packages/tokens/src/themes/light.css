@@ -20,20 +20,20 @@
   --muted-foreground: var(--s02-slate);
   --accent: var(--s02-mist);
   --accent-foreground: var(--s02-ink);
-  --destructive: #18181b;
+  --destructive: #e11d48;
   --destructive-foreground: var(--s02-white);
 
   /* structure */
-  --border: oklch(0.145 0 0 / 14%);
-  --input: oklch(0.145 0 0 / 12%);
+  --border: oklch(0.145 0 0 / 12%);
+  --input: oklch(0.145 0 0 / 10%);
   --ring: oklch(0.371 0 0);
 
   /* data viz */
-  --chart-1: var(--s02-ink);
-  --chart-2: #27272a;
-  --chart-3: var(--s02-slate);
-  --chart-4: #71717a;
-  --chart-5: #a1a1aa;
+  --chart-1: #0284c7;
+  --chart-2: #059669;
+  --chart-3: #7c3aed;
+  --chart-4: #d97706;
+  --chart-5: #e11d48;
 
   /* app chrome */
   --sidebar: var(--s02-paper);
@@ -45,30 +45,33 @@
   --sidebar-border: oklch(0.145 0 0 / 10%);
   --sidebar-ring: oklch(0.371 0 0);
 
-  /* aethlon extensions · pure monochrome ink & paper */
-  --brand: var(--s02-ink);
+  /* aethlon extensions · crisp readable accents on light */
+  --brand: #2563eb;
   --brand-foreground: var(--s02-white);
   --overlay: rgb(17 17 20 / 40%);
 
-  --aurora-sky: #a1a1aa;
-  --aurora-flamingo: #71717a;
-  --aurora-blush: #d4d4d8;
-  --aurora-sage: #e4e4e7;
+  --aurora-sky: #0284c7;
+  --aurora-flamingo: #7c3aed;
+  --aurora-blush: #e11d48;
+  --aurora-sage: #059669;
 
-  --rx-teal: var(--s02-ink);
-  --rx-sky: #3f3f46;
-  --rx-emerald: #27272a;
-  --rx-lime: #52525b;
-  --rx-amber: #52525b;
-  --rx-orange: #52525b;
-  --rx-rose: #71717a;
-  --rx-cyan: #3f3f46;
-  --rx-violet: #52525b;
+  --rx-teal: #0d9488;
+  --rx-sky: #0284c7;
+  --rx-emerald: #059669;
+  --rx-lime: #65a30d;
+  --rx-amber: #d97706;
+  --rx-orange: #ea580c;
+  --rx-rose: #e11d48;
+  --rx-cyan: #0891b2;
+  --rx-violet: #7c3aed;
 
-  /* light elevation: soft + airy, strong inner top highlight to keep the matte edge */
-  --shadow-modal: 0 20px 40px rgb(17 17 20 / 12%), 0 2px 8px rgb(17 17 20 / 6%),
+  /* light elevation: crisp 1px edge instead of stacked heavy shadows */
+  --shadow-modal: 0 12px 28px rgb(17 17 20 / 9%),
+    0 0 0 1px rgb(17 17 20 / 8%),
     inset 0 1px 0 0 rgb(255 255 255 / 100%);
-  --shadow-card: 0 4px 16px rgb(17 17 20 / 6%),
+  --shadow-card: 0 1px 3px rgb(17 17 20 / 5%),
+    0 0 0 1px rgb(17 17 20 / 8%),
     inset 0 1px 0 0 rgb(255 255 255 / 100%);
-  --shadow-surface: inset 0 1px 0 0 rgb(255 255 255 / 90%);
+  --shadow-surface: 0 0 0 1px rgb(17 17 20 / 7%),
+    inset 0 1px 0 0 rgb(255 255 255 / 90%);
 }

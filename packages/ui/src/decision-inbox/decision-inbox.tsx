@@ -1,6 +1,12 @@
 import * as React from "react"
-import { Check } from "@phosphor-icons/react"
+import { Check, Scales } from "@phosphor-icons/react"
 
+import {
+  AgentStatusPill,
+  AgentSurface,
+  AgentSurfaceHeader,
+  AgentTelemetryStrip,
+} from "../agent-ui"
 import { Button } from "../button/button"
 import { cn } from "@kumi/utils"
 
@@ -14,32 +20,48 @@ interface QuickDecision {
 function DecisionInbox({
   items,
   title = "Open decisions",
+  subtitle,
+  showTelemetry = true,
   onDecide,
   className,
 }: {
   items: QuickDecision[]
   title?: string
+  subtitle?: string
+  showTelemetry?: boolean
   onDecide?: (id: string, choice: string) => void
   className?: string
 }) {
   const [choices, setChoices] = React.useState<Record<string, string>>({})
-  const openCount = items.filter((i) => !(i.id in choices)).length
+  const decidedCount = items.filter((i) => i.id in choices).length
+  const openCount = items.length - decidedCount
 
   return (
-    <section
+    <AgentSurface
       data-slot="decision-inbox"
       aria-label={title}
-      className={cn(
-        "flex w-full max-w-lg flex-col gap-3 rounded-2xl bg-card p-4 shadow-[var(--shadow-card)]",
-        className,
-      )}
+      className={cn("max-w-lg", className)}
     >
-      <div className="flex items-baseline justify-between gap-2">
-        <p className="text-micro">{title}</p>
-        <span className="font-dotmatrix text-xs text-muted-foreground tabular-nums">
-          {openCount} OPEN
-        </span>
-      </div>
+      <AgentSurfaceHeader
+        icon={<Scales size={16} weight="light" className="text-foreground" aria-hidden />}
+        title={title}
+        subtitle={subtitle}
+        right={
+          <span className="font-dotmatrix text-xs text-muted-foreground tabular-nums">
+            {openCount} OPEN
+          </span>
+        }
+      />
+
+      {showTelemetry ? (
+        <AgentTelemetryStrip
+          cells={[
+            { label: "Total", value: items.length },
+            { label: "Open", value: openCount },
+            { label: "Decided", value: decidedCount },
+          ]}
+        />
+      ) : null}
 
       <ul className="grid gap-2">
         {items.map((item) => {
@@ -56,27 +78,27 @@ function DecisionInbox({
                     <span className="text-foreground">{picked}</span> · {item.prompt}
                   </span>
                 </span>
-                <Button
-                  size="xs"
-                  variant="ghost"
-                  onClick={() =>
-                    setChoices((prev) => {
-                      const next = { ...prev }
-                      delete next[item.id]
-                      return next
-                    })
-                  }
-                >
-                  Undo
-                </Button>
+                <div className="flex shrink-0 items-center gap-1.5">
+                  <AgentStatusPill status="done" label={picked} />
+                  <Button
+                    size="xs"
+                    variant="ghost"
+                    onClick={() =>
+                      setChoices((prev) => {
+                        const next = { ...prev }
+                        delete next[item.id]
+                        return next
+                      })
+                    }
+                  >
+                    Undo
+                  </Button>
+                </div>
               </li>
             )
           }
           return (
-            <li
-              key={item.id}
-              className="flex flex-col gap-2.5 rounded-xl bg-muted/45 p-3"
-            >
+            <li key={item.id} className="flex flex-col gap-2.5 rounded-xl bg-muted/40 p-3">
               <p className="text-sm font-normal text-foreground">{item.prompt}</p>
               <div className="grid grid-cols-2 gap-2">
                 <Button
@@ -105,7 +127,7 @@ function DecisionInbox({
           )
         })}
       </ul>
-    </section>
+    </AgentSurface>
   )
 }
 

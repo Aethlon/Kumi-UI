@@ -1,6 +1,11 @@
 import * as React from "react"
-import { ArrowClockwise, PaperPlaneTilt, Play, Square } from "@phosphor-icons/react"
+import { ArrowClockwise, PaperPlaneTilt, Play, Sliders, Square } from "@phosphor-icons/react"
 
+import {
+  AgentStatusPill,
+  AgentSurface,
+  AgentSurfaceHeader,
+} from "../agent-ui"
 import { Button } from "../button/button"
 import { Input } from "../input/input"
 import { cn } from "@kumi/utils"
@@ -11,6 +16,8 @@ type RunControlsState = "running" | "stopped" | "idle"
 function RunControls({
   initialState = "running",
   initialMode = "act",
+  title = "Run controls",
+  subtitle,
   onStop,
   onResume,
   onRetry,
@@ -19,6 +26,8 @@ function RunControls({
 }: {
   initialState?: RunControlsState
   initialMode?: RunControlsMode
+  title?: string
+  subtitle?: string
   onStop?: () => void
   onResume?: () => void
   onRetry?: () => void
@@ -40,15 +49,24 @@ function RunControls({
   }
 
   return (
-    <section
+    <AgentSurface
       data-slot="run-controls"
       data-state={state}
-      aria-label="Run controls"
-      className={cn(
-        "flex w-full max-w-xl flex-col gap-2.5 rounded-2xl bg-card p-3.5 shadow-[var(--shadow-card)]",
-        className,
-      )}
+      aria-label={title}
+      className={cn("max-w-xl gap-2.5", className)}
     >
+      <AgentSurfaceHeader
+        icon={<Sliders size={15} weight="light" className="text-foreground" aria-hidden />}
+        title={title}
+        subtitle={subtitle}
+        right={
+          <AgentStatusPill
+            status={state === "running" ? "running" : state === "stopped" ? "paused" : "idle"}
+            label={state}
+          />
+        }
+      />
+
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div
           role="group"
@@ -145,7 +163,7 @@ function RunControls({
           Queue
         </Button>
       </form>
-    </section>
+    </AgentSurface>
   )
 }
 

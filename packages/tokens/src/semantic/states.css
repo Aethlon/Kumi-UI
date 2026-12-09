@@ -2,27 +2,28 @@
 :root {
   --primary: var(--s02-ghost);
   --secondary: var(--s02-ash);
-  --destructive: #e4e4e7;
-  --chart-1: var(--s02-ghost);
-  --chart-2: #d4d4d8;
-  --chart-3: var(--s02-smoke);
-  --chart-4: #71717a;
-  --chart-5: #52525b;
+  --destructive: var(--s02-rx-rose);
+  --chart-1: var(--s02-rx-sky);
+  --chart-2: var(--s02-rx-emerald);
+  --chart-3: var(--s02-rx-violet);
+  --chart-4: var(--s02-rx-amber);
+  --chart-5: var(--s02-rx-rose);
   --sidebar-primary: var(--s02-ghost);
   --sidebar-accent: var(--s02-charcoal);
-  /* Pure ash-black monochrome: no colored accent; emphasis uses silver-white luminance. */
-  --brand: var(--s02-ghost);
-  --aurora-sky: #f4f4f5;
-  --aurora-flamingo: #d4d4d8;
-  --aurora-blush: #a1a1aa;
-  --aurora-sage: #71717a;
-  --rx-teal: #f4f4f5;
-  --rx-sky: #d4d4d8;
-  --rx-emerald: #e4e4e7;
-  --rx-lime: #d4d4d8;
-  --rx-amber: #a1a1aa;
-  --rx-orange: #a1a1aa;
-  --rx-rose: #71717a;
-  --rx-cyan: #e4e4e7;
-  --rx-violet: #a1a1aa;
+  /* Ash-black obsidian surface + crisp electric blue primary brand & vibrant reactive hues */
+  --brand: #3b82f6;
+  --brand-foreground: #ffffff;
+  --aurora-sky: #38bdf8;
+  --aurora-flamingo: #a78bfa;
+  --aurora-blush: #fb7185;
+  --aurora-sage: #34d399;
+  --rx-teal: var(--s02-rx-teal);
+  --rx-sky: #38bdf8;
+  --rx-emerald: #34d399;
+  --rx-lime: var(--s02-rx-lime);
+  --rx-amber: #fbbf24;
+  --rx-orange: #fb923c;
+  --rx-rose: #fb7185;
+  --rx-cyan: #22d3ee;
+  --rx-violet: #a78bfa;
 }

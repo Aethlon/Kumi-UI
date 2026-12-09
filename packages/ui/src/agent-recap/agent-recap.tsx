@@ -1,8 +1,13 @@
 import * as React from "react"
+import { ArrowClockwise, Check, ClockCounterClockwise, Hand, Warning } from "@phosphor-icons/react"
 
-import { Sparkline } from "../sparkline/sparkline"
+import {
+  AgentStatusPill,
+  AgentSurface,
+  AgentSurfaceHeader,
+  AgentTelemetryStrip,
+} from "../agent-ui"
 import { Button } from "../button/button"
-import { CheckIcon, InfoIcon, TriangleAlertIcon } from "@kumi/icons"
 import { cn } from "@kumi/utils"
 
 type AgentRecapKind = "needs" | "failed" | "done"
@@ -14,163 +19,152 @@ interface AgentRecapItem {
   actionLabel?: string
 }
 
-const SECTIONS: {
-  kind: AgentRecapKind
-  title: string
-  dotClass: string
-  empty: string
-  defaultAction: string
-}[] = [
-  { kind: "needs", title: "Needs you", dotClass: "bg-brand", empty: "Nothing waiting on you", defaultAction: "Review" },
-  { kind: "failed", title: "Failed", dotClass: "bg-rx-rose", empty: "No failures while away", defaultAction: "Retry" },
-  { kind: "done", title: "Done", dotClass: "bg-brand/50", empty: "Nothing finished yet", defaultAction: "View" },
-]
-
-function SectionIcon({ kind }: { kind: AgentRecapKind }) {
-  if (kind === "failed") {
-    return (
-      <span
-        aria-hidden
-        className="flex size-6 shrink-0 items-center justify-center rounded-md bg-rx-rose/10 text-rx-rose"
-      >
-        <TriangleAlertIcon className="size-3.5" />
-      </span>
-    )
-  }
-  if (kind === "done") {
-    return (
-      <span
-        aria-hidden
-        className="flex size-6 shrink-0 items-center justify-center rounded-md bg-brand/10 text-brand"
-      >
-        <CheckIcon className="size-3.5" />
-      </span>
-    )
-  }
-  return (
-    <span
-      aria-hidden
-      className="flex size-6 shrink-0 items-center justify-center rounded-md bg-brand/10 text-brand"
-    >
-      <InfoIcon className="size-3.5" />
-    </span>
-  )
-}
-
 function AgentRecap({
   timeAway,
-  title = "While you were away",
-  activity = [],
-  needsYou = [],
-  failed = [],
-  done = [],
+  activity,
+  needsYou,
+  failed,
+  done,
+  title = "Away recap",
+  subtitle,
+  showTelemetry = true,
   onAction,
   className,
 }: {
   timeAway: string
-  title?: string
   activity?: number[]
-  needsYou?: AgentRecapItem[]
-  failed?: AgentRecapItem[]
-  done?: AgentRecapItem[]
+  needsYou: AgentRecapItem[]
+  failed: AgentRecapItem[]
+  done: AgentRecapItem[]
+  title?: string
+  subtitle?: string
+  showTelemetry?: boolean
   onAction?: (kind: AgentRecapKind, id: string) => void
   className?: string
 }) {
-  const [acted, setActed] = React.useState<ReadonlySet<string>>(new Set())
+  const [acted, setActed] = React.useState<Record<string, boolean>>({})
+  const bars = activity ?? []
+  const maxBar = Math.max(1, ...bars)
 
-  const itemsByKind: Record<AgentRecapKind, AgentRecapItem[]> = {
-    needs: needsYou,
-    failed,
-    done,
-  }
+  const sections: {
+    kind: AgentRecapKind
+    title: string
+    items: AgentRecapItem[]
+    defaultAction: string
+    empty: string
+  }[] = [
+    { kind: "needs", title: "Needs you", items: needsYou, defaultAction: "Open", empty: "Nothing waiting" },
+    { kind: "failed", title: "Failed", items: failed, defaultAction: "Retry", empty: "No failures" },
+    { kind: "done", title: "Completed", items: done, defaultAction: "Inspect", empty: "None yet" },
+  ]
 
-  function handleAction(kind: AgentRecapKind, id: string) {
-    setActed((prev) => new Set(prev).add(`${kind}:${id}`))
+  function trigger(kind: AgentRecapKind, id: string) {
+    setActed((prev) => ({ ...prev, [`${kind}:${id}`]: true }))
     onAction?.(kind, id)
   }
 
   return (
-    <div
+    <AgentSurface
       data-slot="agent-recap"
-      className={cn(
-        "flex w-full max-w-3xl flex-col gap-3 rounded-2xl bg-card p-4 shadow-[var(--shadow-card)]",
-        className,
-      )}
+      aria-label={title}
+      className={cn("max-w-3xl", className)}
     >
-      <div className="flex items-baseline justify-between gap-3">
-        <p className="text-sm font-normal text-foreground">{title}</p>
-        <span className="shrink-0 font-dotmatrix text-xs text-muted-foreground">
-          AWAY <span className="text-foreground">{timeAway}</span>
-        </span>
-      </div>
+      <AgentSurfaceHeader
+        icon={<ClockCounterClockwise size={16} weight="light" className="text-foreground" aria-hidden />}
+        title={title}
+        subtitle={subtitle ?? `Summary of agent activity while away (${timeAway})`}
+        right={
+          <AgentStatusPill
+            status={needsYou.length > 0 ? "waiting" : "done"}
+            label={needsYou.length > 0 ? `${needsYou.length} Needs you` : "All clear"}
+          />
+        }
+      />
 
-      {activity.length > 0 ? (
-        <div className="flex flex-col gap-1">
-          <p className="text-micro">Activity</p>
-          <Sparkline data={activity} label="Activity while you were away" className="h-12" />
+      {showTelemetry ? (
+        <AgentTelemetryStrip
+          cells={[
+            { label: "Away", value: timeAway },
+            { label: "Needs you", value: needsYou.length },
+            { label: "Failed", value: failed.length },
+            { label: "Done", value: done.length },
+          ]}
+        />
+      ) : null}
+
+      {bars.length > 0 ? (
+        <div className="grid gap-1.5 rounded-lg bg-muted/30 px-3 py-2">
+          <div className="flex items-center justify-between font-dotmatrix text-[0.6rem] text-muted-foreground uppercase">
+            <span>Background cadence</span>
+            <span className="tabular-nums">{bars.reduce((s, n) => s + n, 0)} TICKS</span>
+          </div>
+          <div className="flex h-7 items-end gap-1" aria-hidden>
+            {bars.map((val, idx) => (
+              <span
+                key={`${val}-${idx}`}
+                className="min-w-0 flex-1 rounded-t-[2px] bg-foreground/55 transition-[height] duration-300"
+                style={{ height: `${Math.max(12, Math.round((val / maxBar) * 100))}%` }}
+              />
+            ))}
+          </div>
         </div>
       ) : null}
 
-      <div className="grid gap-3 sm:grid-cols-3">
-        {SECTIONS.map((section) => {
-          const items = itemsByKind[section.kind]
-          return (
-            <section
-              key={section.kind}
-              aria-label={section.title}
-              className="flex min-w-0 flex-col gap-2 rounded-xl bg-muted/30 p-2.5"
-            >
-              <div className="flex items-center gap-2 px-1 pt-0.5">
-                <span aria-hidden className={cn("size-1.5 shrink-0 rounded-full", section.dotClass)} />
-                <p className="text-micro">{section.title}</p>
-                <span className="ml-auto font-dotmatrix text-xs text-muted-foreground">
-                  {items.length}
-                </span>
-              </div>
-              <ul className="flex flex-col gap-1.5">
-                {items.map((item) => {
-                  const isActed = acted.has(`${section.kind}:${item.id}`)
+      <div className="grid gap-3 md:grid-cols-3">
+        {sections.map((section) => (
+          <section key={section.kind} className="flex min-w-0 flex-col gap-2 rounded-xl bg-muted/30 p-2.5">
+            <div className="flex items-center justify-between gap-2 px-1">
+              <p className="text-micro">{section.title}</p>
+              <span className="font-dotmatrix text-[0.65rem] text-muted-foreground tabular-nums">
+                {section.items.length}
+              </span>
+            </div>
+
+            {section.items.length > 0 ? (
+              <ul className="grid gap-1.5">
+                {section.items.map((item) => {
+                  const key = `${section.kind}:${item.id}`
+                  const isActed = Boolean(acted[key])
                   return (
                     <li
                       key={item.id}
                       data-kind={section.kind}
                       className={cn(
-                        "flex items-start gap-2 rounded-lg bg-card p-2.5 shadow-[var(--shadow-surface)] transition-opacity duration-200 ease-[var(--ease-snappy)]",
-                        section.kind === "failed" && "bg-rx-rose/10 shadow-none",
+                        "flex items-start justify-between gap-2 rounded-lg bg-card p-2.5 shadow-[var(--shadow-surface)] transition-opacity",
+                        section.kind === "failed" && "shadow-[inset_2px_0_0_var(--foreground)]",
                         isActed && "opacity-50",
                       )}
                     >
-                      <SectionIcon kind={section.kind} />
-                      <div className="min-w-0 flex-1">
-                        <p className="text-sm font-normal break-words text-foreground">
-                          {item.label}
-                        </p>
-                        {item.detail ? (
-                          <p className="mt-0.5 truncate font-dotmatrix text-[0.65rem] text-muted-foreground">
-                            {item.detail}
-                          </p>
-                        ) : null}
+                      <div className="flex min-w-0 flex-1 items-start gap-2">
+                        {section.kind === "needs" ? (
+                          <Hand size={13} weight="light" className="mt-0.5 shrink-0 text-foreground" aria-hidden />
+                        ) : section.kind === "failed" ? (
+                          <Warning size={13} weight="light" className="mt-0.5 shrink-0 text-foreground" aria-hidden />
+                        ) : (
+                          <Check size={13} weight="light" className="mt-0.5 shrink-0 text-muted-foreground" aria-hidden />
+                        )}
+                        <div className="min-w-0 flex-1">
+                          <p className="text-xs leading-snug text-foreground">{item.label}</p>
+                          {item.detail ? (
+                            <p className="mt-0.5 truncate font-dotmatrix text-[0.6rem] text-muted-foreground">
+                              {item.detail}
+                            </p>
+                          ) : null}
+                        </div>
                       </div>
+
                       {isActed ? (
-                        <span
-                          aria-label="Done"
-                          className="flex size-6 shrink-0 items-center justify-center text-brand"
-                        >
-                          <CheckIcon className="size-3.5" />
-                        </span>
+                        <Check size={13} weight="light" className="mt-0.5 shrink-0 text-foreground" aria-label="Done" />
                       ) : (
                         <Button
-                          type="button"
                           size="xs"
                           variant={section.kind === "needs" ? "secondary" : "ghost"}
-                          onClick={() => handleAction(section.kind, item.id)}
-                          className={cn(
-                            "shrink-0",
-                            section.kind === "failed" &&
-                              "text-rx-rose hover:bg-rx-rose/10 hover:text-rx-rose",
-                            section.kind === "done" && "text-muted-foreground",
-                          )}
+                          onClick={() => trigger(section.kind, item.id)}
+                          className="shrink-0 gap-1"
                         >
+                          {section.kind === "failed" ? (
+                            <ArrowClockwise size={11} weight="light" aria-hidden />
+                          ) : null}
                           {item.actionLabel ?? section.defaultAction}
                         </Button>
                       )}
@@ -178,16 +172,13 @@ function AgentRecap({
                   )
                 })}
               </ul>
-              {items.length === 0 ? (
-                <p className="px-1 py-2 text-xs font-normal text-muted-foreground">
-                  {section.empty}
-                </p>
-              ) : null}
-            </section>
-          )
-        })}
+            ) : (
+              <p className="px-1 py-3 text-xs text-muted-foreground">{section.empty}</p>
+            )}
+          </section>
+        ))}
       </div>
-    </div>
+    </AgentSurface>
   )
 }
 

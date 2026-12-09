@@ -1,128 +1,195 @@
 import * as React from "react"
+import { CaretDown, CaretRight, TreeStructure } from "@phosphor-icons/react"
 
-import { Avatar, AvatarFallback } from "../avatar/avatar"
-import { Badge } from "../badge/badge"
-import { Button } from "../button/button"
-import { Card, CardContent, CardHeader, CardTitle } from "../card/card"
-import { StatusIndicator, type Status } from "../status-indicator/status-indicator"
-import { ChevronRightIcon } from "@kumi/icons"
+import {
+  AgentMark,
+  AgentStatusPill,
+  AgentSurface,
+  AgentSurfaceHeader,
+  type AgentPillStatus,
+} from "../agent-ui"
 import { cn } from "@kumi/utils"
 
 interface AgentNode {
   id: string
   name: string
-  role: string
-  status?: Status
+  role?: string
+  status?: "idle" | "running" | "busy" | "complete" | "paused" | "error"
   cost?: string
   children?: AgentNode[]
 }
 
-function initials(name: string) {
-  return name
-    .split(/\s+/)
-    .slice(0, 2)
-    .map((part) => part.charAt(0).toUpperCase())
-    .join("")
-}
-
 function parseCost(cost?: string) {
   if (!cost) return 0
-  const value = Number.parseFloat(cost.replace(/[^0-9.-]/g, ""))
-  return Number.isFinite(value) ? value : 0
+  const n = Number.parseFloat(cost.replace(/[^0-9.-]/g, ""))
+  return Number.isFinite(n) ? n : 0
 }
 
-function totalCost(nodes: AgentNode[]): number {
-  return nodes.reduce(
-    (sum, node) => sum + parseCost(node.cost) + totalCost(node.children ?? []),
-    0,
-  )
+function summarizeTree(nodes: AgentNode[]): {
+  count: number
+  running: number
+  failed: number
+  cost: number
+} {
+  let count = 0
+  let running = 0
+  let failed = 0
+  let cost = 0
+  for (const n of nodes) {
+    count += 1
+    if (n.status === "running" || n.status === "busy") running += 1
+    if (n.status === "error") failed += 1
+    cost += parseCost(n.cost)
+    if (n.children) {
+      const sub = summarizeTree(n.children)
+      count += sub.count
+      running += sub.running
+      failed += sub.failed
+      cost += sub.cost
+    }
+  }
+  return { count, running, failed, cost }
 }
 
-function collectCollapsedBeyond(nodes: AgentNode[], depth: number, into: Set<string>) {
-  for (const node of nodes) {
-    if (depth >= 2 && node.children?.length) into.add(node.id)
-    if (node.children) collectCollapsedBeyond(node.children, depth + 1, into)
+function collectCollapsedBeyond(nodes: AgentNode[], depth: number, out: Set<string>) {
+  for (const n of nodes) {
+    if (depth >= 2 && n.children?.length) out.add(n.id)
+    if (n.children) collectCollapsedBeyond(n.children, depth + 1, out)
   }
 }
 
-function AgentTreeRow({
+function toPillStatus(status: AgentNode["status"]): AgentPillStatus {
+  if (status === "running" || status === "busy") return "running"
+  if (status === "complete") return "done"
+  if (status === "error") return "failed"
+  if (status === "paused") return "waiting"
+  return "idle"
+}
+
+function TreeBranchNode({
   node,
-  depth,
   collapsed,
   onToggle,
+  visited = new Set<string>(),
 }: {
   node: AgentNode
-  depth: number
   collapsed: ReadonlySet<string>
   onToggle: (id: string) => void
+  visited?: Set<string>
 }) {
-  const hasChildren = Boolean(node.children?.length)
-  const open = hasChildren && !collapsed.has(node.id)
-  const panelId = `agent-tree-children-${node.id}`
+  if (visited.has(node.id)) return null
+  const nextVisited = new Set(visited)
+  nextVisited.add(node.id)
+
+  const children = node.children ?? []
+  const hasChildren = children.length > 0
+  const isCollapsed = collapsed.has(node.id)
+  const isRunning = node.status === "running" || node.status === "busy"
+  const isFailed = node.status === "error"
+  const pillStatus = toPillStatus(node.status)
+
+  const railColor = isFailed
+    ? "bg-rx-rose/65"
+    : isRunning
+      ? "bg-rx-sky/65"
+      : "bg-border/50"
 
   return (
-    <div>
+    <div className="flex flex-col items-center">
       <div
-        data-slot="agent-tree-row"
-        data-depth={depth}
-        className="flex items-center gap-2.5 rounded-lg px-1.5 py-1.5 transition-colors duration-[var(--duration-micro)] ease-[var(--ease-snappy)] hover:bg-muted/60"
-      >
-        {hasChildren ? (
-          <Button
-            variant="ghost"
-            size="icon-xs"
-            aria-expanded={open}
-            aria-controls={panelId}
-            aria-label={`${open ? "Collapse" : "Expand"} ${node.name}`}
-            onClick={() => onToggle(node.id)}
-            className="shrink-0"
-          >
-            <span
-              aria-hidden
-              className={cn(
-                "inline-flex transition-transform duration-[var(--duration-layout)] ease-[var(--ease-smooth)]",
-                open && "rotate-90",
-              )}
-            >
-              <ChevronRightIcon className="size-3.5" />
-            </span>
-          </Button>
-        ) : (
-          <span aria-hidden className="size-6 shrink-0" />
+        className={cn(
+          "relative flex w-52 flex-col gap-2 rounded-xl border p-3 transition-colors",
+          isFailed
+            ? "border-rx-rose/40 bg-rx-rose/[0.04]"
+            : isRunning
+              ? "border-rx-sky/40 bg-rx-sky/[0.03]"
+              : "border-border/35 bg-muted/25",
         )}
-
-        <Avatar className="shrink-0">
-          <AvatarFallback className="font-dotmatrix text-xs">{initials(node.name)}</AvatarFallback>
-        </Avatar>
-
-        <div className="min-w-0 flex-1">
-          <p className="truncate text-sm font-normal text-foreground">{node.name}</p>
-          <p className="truncate text-xs font-normal text-muted-foreground">{node.role}</p>
+      >
+        <div className="flex items-start justify-between gap-2">
+          <div className="flex min-w-0 items-center gap-2">
+            <AgentMark name={node.name} active={isRunning} size="sm" />
+            <div className="min-w-0">
+              <p className="truncate text-xs text-foreground">{node.name}</p>
+              {node.role ? (
+                <p className="truncate font-dotmatrix text-[0.6rem] text-muted-foreground">
+                  {node.role}
+                </p>
+              ) : null}
+            </div>
+          </div>
+          <AgentStatusPill status={pillStatus} />
         </div>
 
-        {node.status ? (
-          <StatusIndicator status={node.status} showLabel={false} className="shrink-0" />
-        ) : null}
-        {node.cost ? (
-          <span className="shrink-0 font-dotmatrix text-xs text-muted-foreground">{node.cost}</span>
-        ) : null}
+        <div className="flex items-center justify-between gap-2 border-t border-border/20 pt-2 font-dotmatrix text-[0.62rem] text-muted-foreground tabular-nums">
+          <span>{node.cost ?? "$0.00"}</span>
+          {hasChildren ? (
+            <button
+              type="button"
+              aria-expanded={!isCollapsed}
+              aria-label={isCollapsed ? `Expand ${node.name}` : `Collapse ${node.name}`}
+              onClick={() => onToggle(node.id)}
+              className="inline-flex items-center gap-1 rounded px-1.5 py-0.5 text-muted-foreground hover:bg-muted hover:text-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring/50"
+            >
+              <span>{children.length}</span>
+              {isCollapsed ? (
+                <CaretRight size={10} weight="light" />
+              ) : (
+                <CaretDown size={10} weight="light" />
+              )}
+            </button>
+          ) : (
+            <span>leaf</span>
+          )}
+        </div>
       </div>
 
-      {hasChildren && open ? (
-        <div
-          id={panelId}
-          className="s02-pop-in ml-6 border-l border-border/40 pl-3"
-        >
-          {node.children!.map((child) => (
-            <AgentTreeRow
-              key={child.id}
-              node={child}
-              depth={depth + 1}
-              collapsed={collapsed}
-              onToggle={onToggle}
-            />
-          ))}
-        </div>
+      {hasChildren && !isCollapsed ? (
+        <>
+          <span aria-hidden className={cn("h-5 w-[1.5px]", railColor)} />
+          <div className="relative flex items-start">
+            {children.map((child, idx) => {
+              const childLine =
+                child.status === "error"
+                  ? "bg-rx-rose/65"
+                  : child.status === "running" || child.status === "busy"
+                    ? "bg-rx-sky/65"
+                    : "bg-border/50"
+              return (
+                <div
+                  key={child.id}
+                  className="relative flex flex-col items-center px-2 pt-5"
+                >
+                  <span
+                    aria-hidden
+                    className={cn(
+                      "absolute top-0 left-1/2 h-5 w-[1.5px] -translate-x-1/2",
+                      childLine,
+                    )}
+                  />
+                  {children.length > 1 ? (
+                    <span
+                      aria-hidden
+                      className={cn(
+                        "absolute top-0 h-[1.5px]",
+                        railColor,
+                        idx === 0 && "left-1/2 right-0",
+                        idx === children.length - 1 && "left-0 right-1/2",
+                        idx > 0 && idx < children.length - 1 && "left-0 right-0",
+                      )}
+                    />
+                  ) : null}
+                  <TreeBranchNode
+                    node={child}
+                    collapsed={collapsed}
+                    onToggle={onToggle}
+                    visited={nextVisited}
+                  />
+                </div>
+              )
+            })}
+          </div>
+        </>
       ) : null}
     </div>
   )
@@ -130,17 +197,19 @@ function AgentTreeRow({
 
 function AgentTree({
   nodes,
-  title = "Agent tree",
+  title = "Agents",
+  subtitle,
   className,
 }: {
   nodes: AgentNode[]
   title?: string
+  subtitle?: string
   className?: string
 }) {
   const [collapsed, setCollapsed] = React.useState<ReadonlySet<string>>(() => {
-    const initial = new Set<string>()
-    collectCollapsedBeyond(nodes, 0, initial)
-    return initial
+    const init = new Set<string>()
+    collectCollapsedBeyond(nodes, 0, init)
+    return init
   })
 
   function toggle(id: string) {
@@ -152,30 +221,47 @@ function AgentTree({
     })
   }
 
-  const total = totalCost(nodes)
+  const stats = summarizeTree(nodes)
 
   return (
-    <Card data-slot="agent-tree" size="sm" className={cn("w-full max-w-md", className)}>
-      <CardHeader>
-        <div className="flex items-baseline justify-between gap-3">
-          <CardTitle className="truncate">{title}</CardTitle>
-          <Badge variant="outline" className="font-dotmatrix text-[0.65rem] tabular-nums">
-            TOTAL ${total.toFixed(2)}
-          </Badge>
+    <AgentSurface
+      data-slot="agent-tree"
+      aria-label={title}
+      className={cn("max-w-4xl", className)}
+    >
+      <AgentSurfaceHeader
+        icon={<TreeStructure size={16} weight="light" className="text-rx-sky" aria-hidden />}
+        title={title}
+        subtitle={subtitle}
+        right={
+          <div className="flex flex-wrap items-center gap-3 font-dotmatrix text-[0.65rem] text-muted-foreground tabular-nums">
+            <span>{stats.count} agents</span>
+            {stats.running > 0 ? (
+              <span className="text-rx-sky">{stats.running} running</span>
+            ) : null}
+            {stats.failed > 0 ? (
+              <span className="rounded bg-rx-rose/15 px-1.5 py-0.5 text-rx-rose">
+                {stats.failed} failed
+              </span>
+            ) : null}
+            <span className="text-foreground">${stats.cost.toFixed(2)}</span>
+          </div>
+        }
+      />
+
+      <div className="overflow-x-auto pb-2">
+        <div className="flex w-max min-w-full items-start justify-center gap-4 px-2 py-2">
+          {nodes.map((node) => (
+            <TreeBranchNode
+              key={node.id}
+              node={node}
+              collapsed={collapsed}
+              onToggle={toggle}
+            />
+          ))}
         </div>
-      </CardHeader>
-      <CardContent className="flex flex-col">
-        {nodes.map((node) => (
-          <AgentTreeRow
-            key={node.id}
-            node={node}
-            depth={0}
-            collapsed={collapsed}
-            onToggle={toggle}
-          />
-        ))}
-      </CardContent>
-    </Card>
+      </div>
+    </AgentSurface>
   )
 }
 

@@ -1,3 +1,4 @@
+import "@testing-library/jest-dom/vitest"
 import { StrictMode } from "react"
 
 import { fireEvent, render, screen } from "@testing-library/react"

@@ -42,6 +42,10 @@ interface TextScrambleProps {
   speed?: number
   mono?: boolean
   replayOnHover?: boolean
+  /** Continuously loop the scramble decode. */
+  loop?: boolean
+  /** Pause in milliseconds after decoding before restarting. Default: 2400. */
+  loopDelayMs?: number
 }
 
 function TextScramble({
@@ -50,6 +54,8 @@ function TextScramble({
   speed = 1,
   mono = false,
   replayOnHover = false,
+  loop = false,
+  loopDelayMs = 2400,
 }: TextScrambleProps) {
   const [display, setDisplay] = React.useState<string>(() =>
     prefersReducedMotion() ? text : initialScramble(text),
@@ -66,12 +72,18 @@ function TextScramble({
     setDisplay(initialScramble(text))
 
     let frame = 0
+    let loopTimer = 0
     let start: number | null = null
     const tick = (now: number) => {
       if (start === null) start = now
       const progress = Math.min((now - start) / duration, 1)
       if (progress >= 1) {
         setDisplay(text)
+        if (loop) {
+          loopTimer = window.setTimeout(() => {
+            setRunId((current) => current + 1)
+          }, loopDelayMs)
+        }
         return
       }
       const resolvedCount = Math.floor(progress * text.length)
@@ -79,8 +91,11 @@ function TextScramble({
       frame = requestAnimationFrame(tick)
     }
     frame = requestAnimationFrame(tick)
-    return () => cancelAnimationFrame(frame)
-  }, [text, speed, runId])
+    return () => {
+      cancelAnimationFrame(frame)
+      window.clearTimeout(loopTimer)
+    }
+  }, [text, speed, runId, loop, loopDelayMs])
 
   const handleMouseEnter = () => {
     if (!replayOnHover || prefersReducedMotion() || !text) return

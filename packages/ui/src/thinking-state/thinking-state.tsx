@@ -1,6 +1,7 @@
 import * as React from "react"
 import { CaretDown } from "@phosphor-icons/react"
 
+import { AgentStatusPill } from "../agent-ui"
 import { Spinner } from "../spinner/spinner"
 import { cn } from "@kumi/utils"
 
@@ -48,7 +49,7 @@ function ThinkingState({
           <span>{title}</span>
         </span>
         <span className="flex items-center gap-2 font-dotmatrix text-xs text-muted-foreground tabular-nums">
-          <span>{seconds}s</span>
+          <AgentStatusPill status={active ? "running" : "done"} label={`${seconds}s`} />
           <CaretDown
             size={13}
             weight="light"
@@ -85,7 +86,7 @@ function ThinkingState({
                   key={`${step}-${idx}`}
                   className="flex items-baseline gap-2.5 text-xs text-muted-foreground"
                 >
-                  <span className="font-dotmatrix text-[0.65rem] text-foreground/70">
+                  <span className="font-dotmatrix text-[0.65rem] text-foreground/70 tabular-nums">
                     0{idx + 1}
                   </span>
                   <span>{step}</span>

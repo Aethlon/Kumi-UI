@@ -1,4 +1,13 @@
 import * as React from "react"
+import { FolderOpen } from "@phosphor-icons/react"
+
+import {
+  AgentMark,
+  AgentStatusPill,
+  AgentSurface,
+  AgentSurfaceHeader,
+  AgentTelemetryStrip,
+} from "../agent-ui"
 import { cn } from "@kumi/utils"
 
 interface RepoMapFile {
@@ -11,33 +20,52 @@ interface RepoMapFile {
 function RepoMap({
   files,
   title = "Repository map",
+  subtitle,
+  showTelemetry = true,
   className,
 }: {
   files: RepoMapFile[]
   title?: string
+  subtitle?: string
+  showTelemetry?: boolean
   className?: string
 }) {
   const [selectedPath, setSelectedPath] = React.useState<string | null>(
     () => files.find((f) => f.agent)?.path ?? files[0]?.path ?? null,
   )
   const totalLines = Math.max(1, files.reduce((sum, f) => sum + f.lines, 0))
+  const editedCount = files.filter((f) => f.edited).length
+  const activeAgents = new Set(files.map((f) => f.agent).filter(Boolean)).size
   const selected = files.find((f) => f.path === selectedPath)
 
   return (
-    <section
+    <AgentSurface
       data-slot="repo-map"
       aria-label={title}
-      className={cn(
-        "flex w-full max-w-2xl flex-col gap-3 rounded-2xl bg-card p-4 shadow-[var(--shadow-card)]",
-        className,
-      )}
+      className={cn("max-w-2xl", className)}
     >
-      <div className="flex flex-wrap items-baseline justify-between gap-2">
-        <p className="text-micro">{title}</p>
-        <span className="font-dotmatrix text-xs text-muted-foreground tabular-nums">
-          {files.length} FILES · {totalLines.toLocaleString()} LOC
-        </span>
-      </div>
+      <AgentSurfaceHeader
+        icon={<FolderOpen size={16} weight="light" className="text-foreground" aria-hidden />}
+        title={title}
+        subtitle={subtitle}
+        right={
+          <AgentStatusPill
+            status={activeAgents > 0 ? "running" : "done"}
+            label={activeAgents > 0 ? `${activeAgents} Active` : "Idle"}
+          />
+        }
+      />
+
+      {showTelemetry ? (
+        <AgentTelemetryStrip
+          cells={[
+            { label: "Files", value: files.length },
+            { label: "Lines", value: totalLines.toLocaleString() },
+            { label: "Modified", value: editedCount },
+            { label: "Agents", value: activeAgents },
+          ]}
+        />
+      ) : null}
 
       <div className="flex min-h-36 flex-wrap gap-1.5">
         {files.map((file) => {
@@ -63,7 +91,8 @@ function RepoMap({
                   {file.path.split("/").pop()}
                 </span>
                 {file.agent ? (
-                  <span className="shrink-0 rounded bg-foreground px-1.5 py-0.5 font-dotmatrix text-[0.55rem] text-background uppercase">
+                  <span className="inline-flex shrink-0 items-center gap-1 rounded bg-foreground px-1.5 py-0.5 font-dotmatrix text-[0.55rem] text-background uppercase">
+                    <AgentMark name={file.agent} solid active size="sm" className="scale-75" />
                     {file.agent}
                   </span>
                 ) : null}
@@ -79,12 +108,12 @@ function RepoMap({
       {selected ? (
         <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg bg-muted/40 px-3 py-2 text-xs">
           <span className="truncate font-dotmatrix text-foreground">{selected.path}</span>
-          <span className="font-dotmatrix text-muted-foreground">
+          <span className="font-dotmatrix text-muted-foreground tabular-nums">
             {selected.lines} LINES{selected.agent ? ` · ACTIVE: ${selected.agent}` : ""}
           </span>
         </div>
       ) : null}
-    </section>
+    </AgentSurface>
   )
 }
 

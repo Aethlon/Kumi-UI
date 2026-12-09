@@ -1,93 +1,271 @@
+import * as React from "react"
+import { ArrowBendDownRight, Question, TerminalWindow } from "@phosphor-icons/react"
+
+import {
+  AgentMark,
+  AgentStatusPill,
+  AgentSurface,
+  AgentSurfaceHeader,
+  resolveAgentTone,
+} from "../agent-ui"
 import { cn } from "@kumi/utils"
 
 type AgentActivityKind = "step" | "tool" | "handoff" | "question"
+type ActivityFilter = "all" | AgentActivityKind
 
 interface AgentActivityEvent {
   time: string
-  kind: AgentActivityKind
-  actor: string
+  kind?: AgentActivityKind
+  actor?: string
   text: string
+  detail?: string
 }
 
-const KIND_DOT: Record<AgentActivityKind, string> = {
-  step: "bg-brand",
-  tool: "bg-rx-sky",
-  handoff: "bg-rx-amber",
-  question: "bg-rx-amber",
+interface AgentActivityLogLabels {
+  title?: string
+  all?: string
+  step?: string
+  tool?: string
+  handoff?: string
+  question?: string
+  empty?: string
+}
+
+const LANE_STROKE = [
+  "var(--rx-sky)",
+  "var(--rx-violet)",
+  "var(--rx-rose)",
+  "var(--rx-emerald)",
+  "var(--rx-amber)",
+] as const
+
+const LANE_DOT = [
+  "bg-rx-sky",
+  "bg-rx-violet",
+  "bg-rx-rose",
+  "bg-rx-emerald",
+  "bg-rx-amber",
+] as const
+
+function KindBadge({ kind }: { kind: AgentActivityKind }) {
+  if (kind === "tool") {
+    return (
+      <span className="inline-flex items-center gap-1 rounded bg-rx-cyan/12 px-1.5 py-0.5 font-dotmatrix text-[0.6rem] text-rx-cyan uppercase">
+        <TerminalWindow size={10} weight="light" aria-hidden />
+        Tool
+      </span>
+    )
+  }
+  if (kind === "handoff") {
+    return (
+      <span className="inline-flex items-center gap-1 rounded bg-rx-violet/12 px-1.5 py-0.5 font-dotmatrix text-[0.6rem] text-rx-violet uppercase">
+        <ArrowBendDownRight size={10} weight="light" aria-hidden />
+        Handoff
+      </span>
+    )
+  }
+  if (kind === "question") {
+    return (
+      <span className="inline-flex items-center gap-1 rounded bg-rx-amber/15 px-1.5 py-0.5 font-dotmatrix text-[0.6rem] text-rx-amber uppercase">
+        <Question size={10} weight="light" aria-hidden />
+        Question
+      </span>
+    )
+  }
+  return (
+    <span className="inline-flex items-center gap-1 rounded bg-muted/60 px-1.5 py-0.5 font-dotmatrix text-[0.6rem] text-muted-foreground uppercase">
+      Step
+    </span>
+  )
 }
 
 function AgentActivityLog({
   events,
-  title = "Activity log",
+  title = "Activity",
+  subtitle,
+  labels,
   className,
 }: {
   events: AgentActivityEvent[]
   title?: string
+  subtitle?: string
+  labels?: AgentActivityLogLabels
   className?: string
 }) {
-  return (
-    <div
-      data-slot="agent-activity-log"
-      className={cn(
-        "flex w-full max-w-xl flex-col gap-3 rounded-2xl bg-card p-4 shadow-[var(--shadow-card)]",
-        className,
-      )}
-    >
-      <div className="flex items-baseline justify-between gap-3">
-        <p className="text-micro">{title}</p>
-        <p className="font-dotmatrix text-xs text-muted-foreground">
-          {events.length} EVENTS
-        </p>
-      </div>
+  const [filter, setFilter] = React.useState<ActivityFilter>("all")
+  const [expandedIdx, setExpandedIdx] = React.useState<number | null>(null)
 
-      {events.length === 0 ? (
-        <p className="py-2 text-sm font-normal text-muted-foreground">
-          No activity yet.
-        </p>
-      ) : (
-        <ol className="relative grid gap-0.5" aria-label={title}>
-          <span
-            aria-hidden
-            className="absolute top-4 bottom-4 left-[68px] w-px bg-border/60"
+  const questionsCount = events.filter((e) => e.kind === "question").length
+  const visible = React.useMemo(
+    () => (filter === "all" ? events : events.filter((e) => (e.kind ?? "step") === filter)),
+    [events, filter],
+  )
+
+  const actorLaneMap = React.useMemo(() => {
+    const map = new Map<string, number>()
+    let next = 0
+    events.forEach((ev) => {
+      const actor = ev.actor ?? "System"
+      if (!map.has(actor)) {
+        map.set(actor, next % 3)
+        next += 1
+      }
+    })
+    return map
+  }, [events])
+
+  const filterLabels: { key: ActivityFilter; label: string }[] = [
+    { key: "all", label: labels?.all ?? "All" },
+    { key: "step", label: labels?.step ?? "Steps" },
+    { key: "tool", label: labels?.tool ?? "Tools" },
+    { key: "handoff", label: labels?.handoff ?? "Handoffs" },
+    { key: "question", label: labels?.question ?? "Questions" },
+  ]
+
+  return (
+    <AgentSurface
+      data-slot="agent-activity-log"
+      aria-label={labels?.title ?? title}
+      className={cn("max-w-2xl", className)}
+    >
+      <AgentSurfaceHeader
+        icon={<AgentMark name={title} active={events.length > 0} tone="sky" size="sm" />}
+        title={labels?.title ?? title}
+        subtitle={subtitle ?? `${events.length} events`}
+        right={
+          <AgentStatusPill
+            status={questionsCount > 0 ? "waiting" : "running"}
+            label={questionsCount > 0 ? `${questionsCount} Question` : `${events.length} Events`}
           />
-          {events.map((event, index) => (
-            <li
-              key={`${event.time}-${index}`}
-              data-kind={event.kind}
+        }
+      />
+
+      <div
+        role="tablist"
+        aria-label="Filter activity events"
+        className="flex flex-wrap items-center gap-1 border-b border-border/25 pb-2.5"
+      >
+        {filterLabels.map((entry) => {
+          const active = filter === entry.key
+          return (
+            <button
+              key={entry.key}
+              type="button"
+              role="tab"
+              aria-selected={active}
+              onClick={() => {
+                setFilter(entry.key)
+                setExpandedIdx(null)
+              }}
               className={cn(
-                "relative flex items-start gap-3 rounded-lg px-2 py-2",
-                event.kind === "question" && "bg-brand/10",
+                "min-h-8 rounded-md px-2.5 font-dotmatrix text-[0.65rem] uppercase transition-colors outline-none focus-visible:ring-3 focus-visible:ring-ring/50 sm:min-h-7",
+                active
+                  ? "bg-foreground text-background"
+                  : "bg-muted/35 text-muted-foreground hover:text-foreground",
               )}
             >
-              <span className="w-11 shrink-0 pt-0.5 font-dotmatrix text-xs text-muted-foreground">
-                {event.time}
-              </span>
-              <span className="relative z-10 mt-1.5 flex size-2 shrink-0 justify-center">
-                <span
-                  aria-hidden
-                  className={cn("size-2 rounded-full", KIND_DOT[event.kind])}
-                />
-              </span>
-              <p className="min-w-0 flex-1 text-sm font-normal text-foreground">
-                <span
-                  className={cn(
-                    "mr-2 inline-flex -translate-y-px items-center rounded-md px-1.5 py-0.5 align-middle font-dotmatrix text-[0.6rem] tracking-widest uppercase",
-                    event.kind === "question"
-                      ? "bg-brand/10 text-brand"
-                      : "bg-muted text-muted-foreground",
-                  )}
-                >
-                  {event.actor}
-                </span>
-                {event.text}
-              </p>
-            </li>
-          ))}
+              {entry.label}
+            </button>
+          )
+        })}
+      </div>
+
+      {visible.length === 0 ? (
+        <p className="py-4 text-center text-xs text-muted-foreground">
+          {labels?.empty ?? "No matching events in this filter."}
+        </p>
+      ) : (
+        <ol className="relative grid gap-1">
+          {visible.map((event, idx) => {
+            const kind = event.kind ?? "step"
+            const actor = event.actor ?? "Agent"
+            const lane = actorLaneMap.get(actor) ?? 0
+            const prevLane = idx > 0 ? (actorLaneMap.get(visible[idx - 1].actor ?? "Agent") ?? 0) : lane
+            const isOpen = expandedIdx === idx
+            const dotCls = LANE_DOT[lane % LANE_DOT.length]
+            const strokeVar = LANE_STROKE[lane % LANE_STROKE.length]
+            const tone = resolveAgentTone(actor)
+
+            return (
+              <li
+                key={`${event.time}-${actor}-${idx}`}
+                className={cn(
+                  "group relative flex items-stretch gap-3 rounded-lg px-2 py-2 transition-colors",
+                  kind === "question"
+                    ? "bg-rx-amber/[0.06] ring-1 ring-rx-amber/25"
+                    : "hover:bg-muted/30",
+                )}
+              >
+                {/* Left branching git/metro gutter */}
+                <div aria-hidden className="relative w-10 shrink-0">
+                  <svg viewBox="0 0 40 44" className="h-full w-full overflow-visible">
+                    <line
+                      x1="8"
+                      y1="-10"
+                      x2="8"
+                      y2="54"
+                      stroke="var(--rx-sky)"
+                      strokeOpacity="0.45"
+                      strokeWidth="1.5"
+                    />
+                    {lane > 0 ? (
+                      <path
+                        d={`M ${prevLane === 0 ? 8 : 8 + prevLane * 12} 0 C 8 10, ${8 + lane * 12} 10, ${8 + lane * 12} 22 L ${8 + lane * 12} 54`}
+                        fill="none"
+                        stroke={strokeVar}
+                        strokeOpacity="0.75"
+                        strokeWidth="1.5"
+                      />
+                    ) : null}
+                  </svg>
+                  <span
+                    className={cn("absolute top-3.5 size-2 -translate-x-1/2 rounded-full", dotCls)}
+                    style={{ left: `${8 + lane * 12}px` }}
+                  />
+                </div>
+
+                <div className="min-w-0 flex-1">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <div className="flex min-w-0 items-center gap-2">
+                      <AgentMark name={actor} tone={tone} size="sm" />
+                      <span className="text-xs text-foreground">{actor}</span>
+                      <KindBadge kind={kind} />
+                    </div>
+                    <span className="font-dotmatrix text-[0.65rem] text-muted-foreground tabular-nums">
+                      {event.time}
+                    </span>
+                  </div>
+
+                  <p className="mt-1 text-sm leading-snug text-muted-foreground group-hover:text-foreground">
+                    {event.text}
+                  </p>
+
+                  {event.detail ? (
+                    <div className="mt-1">
+                      <button
+                        type="button"
+                        aria-expanded={isOpen}
+                        onClick={() => setExpandedIdx(isOpen ? null : idx)}
+                        className="font-dotmatrix text-[0.62rem] text-rx-sky underline decoration-rx-sky/40 underline-offset-2 outline-none focus-visible:ring-2 focus-visible:ring-ring/50"
+                      >
+                        {isOpen ? "Hide detail" : "View payload"}
+                      </button>
+                      {isOpen ? (
+                        <pre className="mt-1.5 overflow-x-auto rounded-md border border-border/25 bg-background/70 p-2 font-dotmatrix text-[0.68rem] text-muted-foreground">
+                          {event.detail}
+                        </pre>
+                      ) : null}
+                    </div>
+                  ) : null}
+                </div>
+              </li>
+            )
+          })}
         </ol>
       )}
-    </div>
+    </AgentSurface>
   )
 }
 
 export { AgentActivityLog }
-export type { AgentActivityEvent, AgentActivityKind }
+export type { AgentActivityEvent, AgentActivityKind, AgentActivityLogLabels }

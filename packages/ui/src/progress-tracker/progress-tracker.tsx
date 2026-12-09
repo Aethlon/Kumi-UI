@@ -1,6 +1,12 @@
 import * as React from "react"
-import { ArrowCounterClockwise, Check, Play } from "@phosphor-icons/react"
+import { ArrowCounterClockwise, Check, ListChecks, Pause, Play } from "@phosphor-icons/react"
 
+import {
+  AgentStatusPill,
+  AgentSurface,
+  AgentSurfaceHeader,
+  AgentTelemetryStrip,
+} from "../agent-ui"
 import { Button } from "../button/button"
 import { Progress } from "../progress/progress"
 import { cn } from "@kumi/utils"
@@ -14,10 +20,14 @@ interface ProgressTrackerStep {
 function ProgressTracker({
   steps,
   title = "Workspace setup",
+  subtitle,
+  showTelemetry = true,
   className,
 }: {
   steps: ProgressTrackerStep[]
   title?: string
+  subtitle?: string
+  showTelemetry?: boolean
   className?: string
 }) {
   const [completed, setCompleted] = React.useState(2)
@@ -40,49 +50,59 @@ function ProgressTracker({
   const pct = steps.length > 0 ? Math.round((completed / steps.length) * 100) : 0
 
   return (
-    <section
+    <AgentSurface
       data-slot="progress-tracker"
       aria-label={title}
-      className={cn(
-        "flex w-full max-w-md flex-col gap-3 rounded-2xl bg-card p-4 shadow-[var(--shadow-card)]",
-        className,
-      )}
+      className={cn("max-w-md", className)}
     >
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <div>
-          <p className="text-micro">{title}</p>
-          <p className="mt-0.5 font-dotmatrix text-xs text-muted-foreground tabular-nums">
-            {completed}/{steps.length} · {pct}%
-          </p>
-        </div>
-        <div className="flex items-center gap-1">
-          <Button
-            size="icon-xs"
-            variant="ghost"
-            aria-label="Reset progress"
-            onClick={() => {
-              setPlaying(false)
-              setCompleted(0)
-            }}
-          >
-            <ArrowCounterClockwise size={13} weight="light" />
-          </Button>
-          <Button
-            size="xs"
-            variant="secondary"
-            onClick={() => {
-              if (completed >= steps.length) setCompleted(0)
-              setPlaying((p) => !p)
-            }}
-            className="gap-1"
-          >
-            <Play size={12} weight="light" aria-hidden />
-            {playing ? "Pause" : "Auto play"}
-          </Button>
-        </div>
-      </div>
+      <AgentSurfaceHeader
+        icon={<ListChecks size={16} weight="light" className="text-foreground" aria-hidden />}
+        title={title}
+        subtitle={subtitle}
+        right={
+          <div className="flex items-center gap-1">
+            <AgentStatusPill
+              status={completed >= steps.length ? "done" : playing ? "running" : "paused"}
+              label={`${pct}%`}
+            />
+            <Button
+              size="icon-xs"
+              variant="ghost"
+              aria-label="Reset progress"
+              onClick={() => {
+                setPlaying(false)
+                setCompleted(0)
+              }}
+            >
+              <ArrowCounterClockwise size={13} weight="light" />
+            </Button>
+            <Button
+              size="xs"
+              variant="secondary"
+              onClick={() => {
+                if (completed >= steps.length) setCompleted(0)
+                setPlaying((p) => !p)
+              }}
+              className="gap-1"
+            >
+              {playing ? <Pause size={12} weight="light" aria-hidden /> : <Play size={12} weight="light" aria-hidden />}
+              {playing ? "Pause" : "Auto play"}
+            </Button>
+          </div>
+        }
+      />
 
-      <Progress value={pct} aria-label={`${pct}% completed`} />
+      {showTelemetry ? (
+        <AgentTelemetryStrip
+          cells={[
+            { label: "Done", value: `${completed}/${steps.length}` },
+            { label: "Progress", value: `${pct}%` },
+            { label: "Left", value: Math.max(0, steps.length - completed) },
+          ]}
+        />
+      ) : null}
+
+      <Progress value={pct} aria-label={`${pct}% completed`} className="h-1" />
 
       <ol className="grid gap-1.5">
         {steps.map((step, idx) => {
@@ -126,7 +146,7 @@ function ProgressTracker({
           )
         })}
       </ol>
-    </section>
+    </AgentSurface>
   )
 }
 

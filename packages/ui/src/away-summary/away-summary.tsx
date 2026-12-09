@@ -1,6 +1,12 @@
 import * as React from "react"
-import { ArrowRight } from "@phosphor-icons/react"
+import { ArrowRight, Check, ClockCounterClockwise } from "@phosphor-icons/react"
 
+import {
+  AgentStatusPill,
+  AgentSurface,
+  AgentSurfaceHeader,
+  AgentTelemetryStrip,
+} from "../agent-ui"
 import { Button } from "../button/button"
 import { cn } from "@kumi/utils"
 
@@ -20,51 +26,96 @@ const SECTION_LABEL: Record<AwaySummaryItem["category"], string> = {
 function AwaySummary({
   durationAway = "2h 14m",
   items,
+  title = "While you were away",
+  subtitle,
+  showTelemetry = true,
   onAction,
   className,
 }: {
   durationAway?: string
   items: AwaySummaryItem[]
+  title?: string
+  subtitle?: string
+  showTelemetry?: boolean
   onAction?: (id: string) => void
   className?: string
 }) {
   const [handled, setHandled] = React.useState<Record<string, boolean>>({})
+  const [filter, setFilter] = React.useState<"all" | AwaySummaryItem["category"]>("all")
 
   function trigger(id: string) {
     setHandled((prev) => ({ ...prev, [id]: true }))
     onAction?.(id)
   }
 
+  const needsCount = items.filter((i) => i.category === "needs").length
+  const failedCount = items.filter((i) => i.category === "failed").length
+  const doneCount = items.filter((i) => i.category === "done").length
+  const visible =
+    filter === "all" ? items : items.filter((i) => i.category === filter)
+
   return (
-    <section
+    <AgentSurface
       data-slot="away-summary"
-      aria-label="While you were away"
-      className={cn(
-        "flex w-full max-w-lg flex-col gap-3 rounded-2xl bg-card p-4 shadow-[var(--shadow-card)]",
-        className,
-      )}
+      aria-label={title}
+      className={cn("max-w-lg", className)}
     >
-      <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-border/30 pb-3">
-        <div>
-          <p className="text-micro">While you were away</p>
-          <p className="mt-1 text-base font-normal text-foreground">
-            Gone for <span className="font-dotmatrix">{durationAway}</span>
-          </p>
-        </div>
-        <span className="font-dotmatrix text-xs text-muted-foreground tabular-nums">
-          {items.length} UPDATES
-        </span>
+      <AgentSurfaceHeader
+        icon={<ClockCounterClockwise size={16} weight="light" className="text-foreground" aria-hidden />}
+        title={title}
+        subtitle={subtitle ?? `Gone for ${durationAway}`}
+        right={
+          <AgentStatusPill
+            status={needsCount > 0 || failedCount > 0 ? "waiting" : "done"}
+            label={needsCount + failedCount > 0 ? `${needsCount + failedCount} Attention` : "Settled"}
+          />
+        }
+      />
+
+      {showTelemetry ? (
+        <AgentTelemetryStrip
+          cells={[
+            { label: "Away", value: durationAway },
+            { label: "Needs you", value: needsCount },
+            { label: "Failed", value: failedCount },
+            { label: "Done", value: doneCount },
+          ]}
+        />
+      ) : null}
+
+      <div role="tablist" aria-label="Filter updates" className="inline-flex w-fit rounded-md bg-muted/45 p-0.5">
+        {(["all", "needs", "failed", "done"] as const).map((tab) => (
+          <button
+            key={tab}
+            type="button"
+            role="tab"
+            aria-selected={filter === tab}
+            onClick={() => setFilter(tab)}
+            className={cn(
+              "rounded px-2 py-0.5 font-dotmatrix text-[0.6rem] uppercase transition-colors outline-none focus-visible:ring-2 focus-visible:ring-ring/50",
+              filter === tab
+                ? "bg-card text-foreground shadow-[var(--shadow-surface)]"
+                : "text-muted-foreground hover:text-foreground",
+            )}
+          >
+            {tab}
+          </button>
+        ))}
       </div>
 
       <ul className="grid gap-1.5">
-        {items.map((item) => {
+        {visible.map((item) => {
           const isHandled = Boolean(handled[item.id])
           return (
             <li
               key={item.id}
               className={cn(
-                "flex flex-wrap items-center justify-between gap-2 rounded-lg px-3 py-2 transition-opacity duration-200",
-                isHandled ? "bg-muted/25 opacity-55" : "bg-muted/45",
+                "flex flex-wrap items-center justify-between gap-2 rounded-lg px-3 py-2.5 transition-opacity duration-200",
+                isHandled
+                  ? "bg-muted/20 opacity-55"
+                  : item.category === "failed"
+                    ? "bg-muted/55 shadow-[inset_2px_0_0_var(--foreground)]"
+                    : "bg-muted/35",
               )}
             >
               <div className="min-w-0 flex-1">
@@ -81,15 +132,24 @@ function AwaySummary({
                   onClick={() => trigger(item.id)}
                   className="min-h-8 gap-1 sm:min-h-7"
                 >
-                  {isHandled ? "Handled" : item.actionLabel}
-                  {!isHandled ? <ArrowRight size={12} weight="light" aria-hidden /> : null}
+                  {isHandled ? (
+                    <>
+                      <Check size={11} weight="light" aria-hidden />
+                      Handled
+                    </>
+                  ) : (
+                    <>
+                      {item.actionLabel}
+                      <ArrowRight size={12} weight="light" aria-hidden />
+                    </>
+                  )}
                 </Button>
               ) : null}
             </li>
           )
         })}
       </ul>
-    </section>
+    </AgentSurface>
   )
 }
 

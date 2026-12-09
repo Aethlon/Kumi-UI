@@ -30,6 +30,15 @@ interface AgentGraphEdge {
   label?: string
 }
 
+const NODE_STROKES = [
+  "var(--rx-sky)",
+  "var(--rx-violet)",
+  "var(--rx-emerald)",
+  "var(--rx-amber)",
+  "var(--rx-rose)",
+  "var(--rx-cyan)",
+] as const
+
 function AgentGraph({
   nodes,
   edges,
@@ -52,39 +61,72 @@ function AgentGraph({
       null,
   )
   const [hoveredId, setHoveredId] = React.useState<string | null>(null)
-
   const focusId = hoveredId ?? selectedId
 
-  // Concentric 2-orbit placement: hub (first agent) centered, other agents inner ring, tools/user outer ring
+  // Metro-style multi-column DAG layout using BFS layer depth so lanes read left -> right like Ship v2.4
   const positions = React.useMemo(() => {
-    const map = new Map<string, { x: number; y: number }>()
-    const cx = 240
-    const cy = 140
-    const agents = nodes.filter((n) => n.kind === "agent")
-    const outer = nodes.filter((n) => n.kind !== "agent")
-
-    const hub = agents[0]
-    if (hub) map.set(hub.id, { x: cx, y: cy })
-
-    const innerRing = agents.slice(1)
-    innerRing.forEach((node, idx) => {
-      const angle = (idx / Math.max(1, innerRing.length)) * Math.PI * 2 - Math.PI / 2
-      map.set(node.id, {
-        x: cx + Math.cos(angle) * 95,
-        y: cy + Math.sin(angle) * 66,
-      })
+    const map = new Map<string, { x: number; y: number; color: string }>()
+    const inDeg = new Map<string, number>()
+    const adj = new Map<string, string[]>()
+    nodes.forEach((n) => {
+      inDeg.set(n.id, 0)
+      adj.set(n.id, [])
+    })
+    edges.forEach((e) => {
+      if (adj.has(e.from) && inDeg.has(e.to)) {
+        adj.get(e.from)!.push(e.to)
+        inDeg.set(e.to, (inDeg.get(e.to) ?? 0) + 1)
+      }
     })
 
-    outer.forEach((node, idx) => {
-      const angle = (idx / Math.max(1, outer.length)) * Math.PI * 2 - Math.PI / 4
-      map.set(node.id, {
-        x: cx + Math.cos(angle) * 176,
-        y: cy + Math.sin(angle) * 102,
-      })
+    const depthMap = new Map<string, number>()
+    const queue = nodes.filter((n) => (inDeg.get(n.id) ?? 0) === 0).map((n) => n.id)
+    queue.forEach((id) => depthMap.set(id, 0))
+    const seen = new Set(queue)
+
+    while (queue.length > 0) {
+      const id = queue.shift()!
+      const d = depthMap.get(id) ?? 0
+      for (const nextId of adj.get(id) ?? []) {
+        depthMap.set(nextId, Math.max(depthMap.get(nextId) ?? 0, d + 1))
+        if (!seen.has(nextId)) {
+          seen.add(nextId)
+          queue.push(nextId)
+        }
+      }
+    }
+    nodes.forEach((n) => {
+      if (!depthMap.has(n.id)) depthMap.set(n.id, 0)
     })
 
+    const layers = new Map<number, AgentGraphNode[]>()
+    nodes.forEach((n) => {
+      const d = depthMap.get(n.id) ?? 0
+      const list = layers.get(d) ?? []
+      list.push(n)
+      layers.set(d, list)
+    })
+
+    const layerKeys = Array.from(layers.keys()).sort((a, b) => a - b)
+    const maxLayer = Math.max(1, layerKeys.length - 1)
+
+    layerKeys.forEach((d, li) => {
+      const items = layers.get(d)!
+      const x = 58 + (li / maxLayer) * 384
+      items.forEach((node, idx) => {
+        const y = ((idx + 1) / (items.length + 1)) * 212 + 24
+        map.set(node.id, {
+          x,
+          y,
+          color:
+            node.status === "attention"
+              ? "var(--rx-amber)"
+              : NODE_STROKES[(idx + li) % NODE_STROKES.length],
+        })
+      })
+    })
     return map
-  }, [nodes])
+  }, [nodes, edges])
 
   const selected = nodes.find((n) => n.id === selectedId)
   const connectedSet = React.useMemo(() => {
@@ -105,68 +147,84 @@ function AgentGraph({
     <AgentSurface
       data-slot="agent-graph"
       aria-label={title}
-      className={cn("max-w-2xl", className)}
+      className={cn("max-w-3xl", className)}
     >
       <AgentSurfaceHeader
-        icon={
-          <span className="grid size-7 place-items-center rounded-md bg-muted/80 text-foreground shadow-[var(--shadow-surface)]">
-            <ShareNetwork size={15} weight="light" aria-hidden />
-          </span>
-        }
+        icon={<ShareNetwork size={15} weight="light" className="text-rx-sky" aria-hidden />}
         title={title}
         subtitle={subtitle}
         right={
           <AgentStatusPill
             status={needsAttention > 0 ? "waiting" : "running"}
-            label={needsAttention > 0 ? `${needsAttention} needs you` : "Live mesh"}
+            label={needsAttention > 0 ? `${needsAttention} Waiting` : "Live mesh"}
           />
         }
       />
+
+      {/* Colored filterable metro legend bar */}
+      <div className="flex flex-wrap items-center gap-1.5">
+        {nodes.map((n, idx) => {
+          const isSelected = n.id === selectedId
+          const stroke = NODE_STROKES[idx % NODE_STROKES.length]
+          return (
+            <button
+              key={n.id}
+              type="button"
+              onMouseEnter={() => setHoveredId(n.id)}
+              onMouseLeave={() => setHoveredId(null)}
+              onClick={() => setSelectedId(n.id)}
+              className={cn(
+                "inline-flex items-center gap-1.5 rounded-md border px-2 py-1 text-xs transition-colors outline-none focus-visible:ring-2 focus-visible:ring-ring/50",
+                isSelected
+                  ? "border-border bg-muted/70 text-foreground"
+                  : "border-border/25 bg-muted/25 text-muted-foreground hover:text-foreground",
+              )}
+            >
+              <span
+                aria-hidden
+                className="h-0.5 w-2.5 rounded-full"
+                style={{ backgroundColor: stroke }}
+              />
+              <span>{n.label}</span>
+            </button>
+          )
+        })}
+      </div>
 
       {showTelemetry ? (
         <AgentTelemetryStrip
           cells={[
             { label: "Nodes", value: nodes.length },
+            { label: "Links", value: edges.length },
             { label: "Calls", value: totalCalls },
-            { label: "Edges", value: `${edges.filter((e) => e.active).length} active` },
+            { label: "Attention", value: needsAttention },
           ]}
         />
       ) : null}
 
-      <div className="overflow-x-auto rounded-xl bg-muted/25 p-2">
-        <svg viewBox="0 0 480 280" className="min-w-[400px] w-full" role="img" aria-label={title}>
-          {/* Orbit reference hairlines */}
-          <ellipse cx={240} cy={140} rx={95} ry={66} fill="none" stroke="var(--foreground)" strokeOpacity={0.07} strokeDasharray="3 4" />
-          <ellipse cx={240} cy={140} rx={176} ry={102} fill="none" stroke="var(--foreground)" strokeOpacity={0.05} strokeDasharray="3 4" />
-
+      <div className="overflow-x-auto rounded-xl border border-border/30 bg-background/60 p-2">
+        <svg viewBox="0 0 500 260" className="h-auto w-full min-w-[440px]">
           {edges.map((edge, idx) => {
             const p1 = positions.get(edge.from)
             const p2 = positions.get(edge.to)
             if (!p1 || !p2) return null
-            const lit = !focusId || edge.from === focusId || edge.to === focusId
             const midX = (p1.x + p2.x) / 2
-            const midY = (p1.y + p2.y) / 2 - 12
-            const d = `M ${p1.x} ${p1.y} Q ${midX} ${midY}, ${p2.x} ${p2.y}`
-            const pathId = `graph-edge-${idx}`
+            const d = `M ${p1.x} ${p1.y} C ${midX} ${p1.y}, ${midX} ${p2.y}, ${p2.x} ${p2.y}`
+            const lit =
+              !focusId || (connectedSet.has(edge.from) && connectedSet.has(edge.to))
 
             return (
-              <g
-                key={`${edge.from}-${edge.to}-${idx}`}
-                style={{ opacity: lit ? 1 : 0.18 }}
-                className="transition-opacity duration-200"
-              >
+              <g key={`${edge.from}-${edge.to}-${idx}`} opacity={lit ? 1 : 0.2}>
                 <path
-                  id={pathId}
                   d={d}
                   fill="none"
-                  stroke="var(--foreground)"
-                  strokeOpacity={edge.active ? 0.65 : 0.22}
-                  strokeWidth={edge.active ? 1.6 : 1.1}
-                  strokeDasharray={edge.active ? "4 3" : undefined}
+                  stroke={edge.active ? p2.color : "var(--muted-foreground)"}
+                  strokeOpacity={edge.active ? 0.78 : 0.35}
+                  strokeWidth={edge.active ? 2 : 1.3}
                 />
-                {edge.active && lit ? (
-                  <circle r={2.8} fill="var(--foreground)">
-                    <animateMotion dur="1.8s" repeatCount="indefinite" path={d} />
+                {edge.active ? (
+                  <circle r="3" fill={p2.color}>
+                    <animateMotion dur="1.4s" repeatCount="indefinite" path={d} />
                   </circle>
                 ) : null}
               </g>
@@ -176,70 +234,47 @@ function AgentGraph({
           {nodes.map((node) => {
             const pos = positions.get(node.id)
             if (!pos) return null
+            const lit = !focusId || connectedSet.has(node.id)
             const isSelected = node.id === selectedId
-            const dimmed = focusId !== null && !connectedSet.has(node.id)
-            const attention = node.status === "attention"
-            const running = node.status === "running"
-            const w = node.kind === "agent" ? 96 : 82
-            const h = 30
+            const r = node.kind === "agent" ? 7 : 5.5
 
             return (
               <g
                 key={node.id}
-                role="button"
-                tabIndex={0}
-                aria-label={`${node.label} (${node.kind})`}
-                aria-pressed={isSelected}
-                style={{ opacity: dimmed ? 0.35 : 1 }}
+                opacity={lit ? 1 : 0.25}
+                style={{ cursor: "pointer" }}
                 onMouseEnter={() => setHoveredId(node.id)}
                 onMouseLeave={() => setHoveredId(null)}
                 onClick={() => setSelectedId(node.id)}
-                onKeyDown={(e) => {
-                  if (e.key === "Enter" || e.key === " ") {
-                    e.preventDefault()
-                    setSelectedId(node.id)
-                  }
-                }}
-                className="cursor-pointer transition-opacity duration-200 outline-none"
               >
-                {attention || running ? (
-                  <rect
-                    x={pos.x - w / 2 - 4}
-                    y={pos.y - h / 2 - 4}
-                    width={w + 8}
-                    height={h + 8}
-                    rx={10}
+                {isSelected ? (
+                  <circle
+                    cx={pos.x}
+                    cy={pos.y}
+                    r={r + 5}
                     fill="none"
-                    stroke="var(--foreground)"
-                    strokeOpacity={attention ? 0.55 : 0.3}
-                    strokeDasharray={attention ? "3 3" : undefined}
-                    className="s02-breathe"
+                    stroke={pos.color}
+                    strokeOpacity="0.45"
+                    strokeWidth="1.5"
                   />
                 ) : null}
-                <rect
-                  x={pos.x - w / 2}
-                  y={pos.y - h / 2}
-                  width={w}
-                  height={h}
-                  rx={node.kind === "agent" ? 8 : 6}
-                  fill={isSelected ? "var(--foreground)" : "var(--card)"}
-                  stroke="var(--foreground)"
-                  strokeOpacity={isSelected ? 1 : 0.18}
-                  strokeWidth={1}
-                />
                 <circle
-                  cx={pos.x - w / 2 + 12}
+                  cx={pos.x}
                   cy={pos.y}
-                  r={2.5}
-                  fill={isSelected ? "var(--background)" : "var(--foreground)"}
-                  fillOpacity={running || attention ? 1 : 0.45}
+                  r={r}
+                  fill="var(--background)"
+                  stroke={pos.color}
+                  strokeWidth="2.2"
                 />
                 <text
-                  x={pos.x + 4}
-                  y={pos.y + 3.5}
+                  x={pos.x}
+                  y={pos.y - 13}
                   textAnchor="middle"
-                  fill={isSelected ? "var(--background)" : "var(--foreground)"}
-                  className="font-dotmatrix text-[9.5px]"
+                  fontSize="10.5"
+                  style={{
+                    fill: isSelected ? "var(--foreground)" : "var(--muted-foreground)",
+                    fontFamily: "var(--font-sans)",
+                  }}
                 >
                   {node.label}
                 </text>
@@ -250,41 +285,23 @@ function AgentGraph({
       </div>
 
       {selected ? (
-        <div className="s02-pop-in flex flex-wrap items-center justify-between gap-2.5 rounded-xl bg-muted/45 px-3 py-2.5 text-xs">
-          <div className="flex min-w-0 flex-1 items-center gap-2.5">
+        <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-border/25 bg-muted/30 px-3 py-2 text-xs">
+          <span className="flex items-center gap-2 text-foreground">
             <AgentMark
               name={selected.label}
-              solid={selected.kind === "user"}
               active={selected.status === "running"}
               size="sm"
             />
-            <div className="min-w-0">
-              <p className="truncate text-foreground">
-                <span className="font-dotmatrix uppercase text-muted-foreground">
-                  {selected.kind} ·{" "}
-                </span>
-                {selected.label}
-              </p>
-              {selected.detail ? (
-                <p className="truncate text-muted-foreground">{selected.detail}</p>
-              ) : null}
-            </div>
-          </div>
-          <div className="flex items-center gap-2 font-dotmatrix text-muted-foreground tabular-nums">
-            {selected.calls !== undefined ? <span>{selected.calls} CALLS</span> : null}
-            {selected.cost ? <span className="text-foreground">{selected.cost}</span> : null}
-            <AgentStatusPill
-              status={
-                selected.status === "attention"
-                  ? "waiting"
-                  : selected.status === "running"
-                    ? "running"
-                    : selected.status === "done"
-                      ? "done"
-                      : "idle"
-              }
-            />
-          </div>
+            <span>{selected.label}</span>
+            {selected.detail ? (
+              <span className="text-muted-foreground">· {selected.detail}</span>
+            ) : null}
+          </span>
+          <span className="font-dotmatrix text-[0.65rem] text-muted-foreground uppercase tabular-nums">
+            {selected.kind}
+            {selected.calls !== undefined ? ` · ${selected.calls} CALLS` : ""}
+            {selected.cost ? ` · ${selected.cost}` : ""}
+          </span>
         </div>
       ) : null}
     </AgentSurface>

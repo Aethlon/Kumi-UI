@@ -1,3 +1,11 @@
+import { Gauge } from "@phosphor-icons/react"
+
+import {
+  AgentStatusPill,
+  AgentSurface,
+  AgentSurfaceHeader,
+  AgentTelemetryStrip,
+} from "../agent-ui"
 import { cn } from "@kumi/utils"
 
 interface PlanActualStep {
@@ -10,10 +18,14 @@ interface PlanActualStep {
 function PlanVsActual({
   steps,
   title = "Plan vs actual",
+  subtitle,
+  showTelemetry = true,
   className,
 }: {
   steps: PlanActualStep[]
   title?: string
+  subtitle?: string
+  showTelemetry?: boolean
   className?: string
 }) {
   const maxVal = Math.max(
@@ -23,25 +35,36 @@ function PlanVsActual({
   const totalPlanned = steps.reduce((sum, s) => sum + s.plannedSeconds, 0)
   const totalActual = steps.reduce((sum, s) => sum + s.actualSeconds, 0)
   const delta = totalActual - totalPlanned
+  const overruns = steps.filter((s) => s.actualSeconds > s.plannedSeconds).length
 
   return (
-    <section
+    <AgentSurface
       data-slot="plan-vs-actual"
       aria-label={title}
-      className={cn(
-        "flex w-full max-w-xl flex-col gap-3.5 rounded-2xl bg-card p-4 shadow-[var(--shadow-card)]",
-        className,
-      )}
+      className={cn("max-w-xl", className)}
     >
-      <div className="flex flex-wrap items-baseline justify-between gap-2">
-        <p className="text-micro">{title}</p>
-        <p className="font-dotmatrix text-xs text-muted-foreground tabular-nums">
-          ETA {totalActual}s vs {totalPlanned}s{" "}
-          <span className="text-foreground">
-            ({delta >= 0 ? `+${delta}s` : `${delta}s`})
-          </span>
-        </p>
-      </div>
+      <AgentSurfaceHeader
+        icon={<Gauge size={16} weight="light" className="text-foreground" aria-hidden />}
+        title={title}
+        subtitle={subtitle}
+        right={
+          <AgentStatusPill
+            status={delta > 0 ? "waiting" : "done"}
+            label={delta >= 0 ? `+${delta}s variance` : `${delta}s ahead`}
+          />
+        }
+      />
+
+      {showTelemetry ? (
+        <AgentTelemetryStrip
+          cells={[
+            { label: "Planned", value: `${totalPlanned}s` },
+            { label: "Actual", value: `${totalActual}s` },
+            { label: "Delta", value: delta >= 0 ? `+${delta}s` : `${delta}s` },
+            { label: "Overruns", value: overruns },
+          ]}
+        />
+      ) : null}
 
       <div className="grid gap-3">
         {steps.map((step) => {
@@ -58,13 +81,11 @@ function PlanVsActual({
                 </span>
               </div>
               <div className="relative h-4 rounded bg-muted/35">
-                {/* Dashed planned ghost */}
                 <div
                   aria-hidden
                   className="absolute inset-y-0 left-0 rounded border border-dashed border-muted-foreground/45"
                   style={{ width: `${plannedPct}%` }}
                 />
-                {/* Solid actual bar */}
                 <div
                   className={cn(
                     "absolute top-1 bottom-1 left-0 rounded-[3px] transition-[width] duration-500 ease-[var(--ease-smooth)]",
@@ -82,7 +103,7 @@ function PlanVsActual({
           )
         })}
       </div>
-    </section>
+    </AgentSurface>
   )
 }
 

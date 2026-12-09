@@ -134,7 +134,7 @@ function AgentMonitor({
       </CardHeader>
 
       <CardContent className="flex flex-col gap-3">
-        <div className="flex flex-col gap-1.5">
+        <div className="flex flex-col gap-1.5 rounded-lg bg-muted/35 p-3">
           <div className="flex items-baseline justify-between gap-3">
             <p className="text-micro">Current step</p>
             <span
@@ -172,8 +172,8 @@ function AgentMonitor({
         {showApproval ? (
           <>
             <Separator />
-            <div className="flex flex-col gap-2">
-              <span className="text-micro inline-flex items-center gap-1.5">
+            <div className="flex flex-col gap-2 rounded-lg bg-muted/45 p-2.5 shadow-[inset_2px_0_0_var(--foreground)]">
+              <span className="text-micro inline-flex items-center gap-1.5 text-foreground">
                 <TriangleAlertIcon className="size-3.5" aria-hidden />
                 Awaiting OK
               </span>
@@ -192,14 +192,15 @@ function AgentMonitor({
         {costText !== undefined ||
         tokensSoFar !== undefined ||
         finishedSteps.length > 0 ? (
-          <>
-            <Separator />
-            <div className="grid grid-cols-3 gap-x-3 gap-y-2">
-              <Stat label="Cost so far" value={costText ?? "—"} />
-              <Stat label="Tokens" value={tokensSoFar !== undefined ? formatTokens(tokensSoFar) : "—"} />
-              <Stat label="Steps done" value={finishedSteps.length} />
-            </div>
-          </>
+          <div className="grid grid-cols-3 divide-x divide-border/30 rounded-lg border border-border/30 bg-muted/25">
+            <Stat label="Cost so far" value={costText ?? "—"} className="px-2.5 py-2" />
+            <Stat
+              label="Tokens"
+              value={tokensSoFar !== undefined ? formatTokens(tokensSoFar) : "—"}
+              className="px-2.5 py-2"
+            />
+            <Stat label="Steps done" value={finishedSteps.length} className="px-2.5 py-2" />
+          </div>
         ) : null}
       </CardContent>
     </Card>

@@ -5,6 +5,7 @@ import { AgentFleet } from "@kumi/ui/agent-fleet"
 const AGENTS = [
   {
     name: "Orchestrator",
+    model: "Opus 4.5",
     role: "Plans and delegates",
     status: "running" as const,
     subagents: 4,
@@ -18,6 +19,7 @@ const AGENTS = [
   },
   {
     name: "Researcher",
+    model: "Sonnet 4.5",
     role: "Traces and runbooks",
     status: "complete" as const,
     subagents: 2,
@@ -30,6 +32,7 @@ const AGENTS = [
   },
   {
     name: "Coder",
+    model: "GPT-5",
     role: "Writes the patch",
     status: "running" as const,
     subagents: 3,
@@ -42,6 +45,7 @@ const AGENTS = [
   },
   {
     name: "Reviewer",
+    model: "Gemini 2.5",
     role: "Checks the diff",
     status: "idle" as const,
     cost: "$0.00",

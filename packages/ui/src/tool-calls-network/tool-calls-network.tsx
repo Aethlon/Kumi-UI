@@ -212,15 +212,17 @@ function ToolCallsNetwork({
       {selected ? (
         <div className="s02-pop-in rounded-xl bg-muted/40 p-3">
           <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
-            <div className="inline-flex rounded-md bg-background/50 p-0.5">
+            <div role="tablist" aria-label="Payload inspector" className="inline-flex rounded-md bg-background/50 p-0.5">
               {(["request", "response", "retries"] as const).map((t) => (
                 <button
                   key={t}
                   type="button"
+                  role="tab"
+                  aria-selected={tab === t}
                   onClick={() => setTab(t)}
                   className={cn(
-                    "rounded px-2 py-1 font-dotmatrix text-[0.65rem] uppercase transition-colors",
-                    tab === t ? "bg-card text-foreground" : "text-muted-foreground",
+                    "rounded px-2 py-1 font-dotmatrix text-[0.65rem] uppercase transition-colors outline-none focus-visible:ring-2 focus-visible:ring-ring/50",
+                    tab === t ? "bg-card text-foreground" : "text-muted-foreground hover:text-foreground",
                   )}
                 >
                   {t}

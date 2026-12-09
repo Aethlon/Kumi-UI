@@ -1,0 +1,19 @@
+# Lattice loader
+
+Programmable 3×3, 4×4, and 5×5 matrix dot loader with 7 geometric wave presets, cell shapes, speed presets, and vibrant or monochrome tones.
+
+## When to use
+
+- Agent reasoning indicators, streaming headers, inline status badges, and tool execution cards.
+- Replacing generic spinners with structured geometric feedback.
+
+## API
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `grid` | `3 \| 4 \| 5` | `3` | Matrix dimension (9, 16, or 25 cells) |
+| `pattern` | `"diagonal" \| "wave" \| "spiral" \| "ripple" \| "snake" \| "corners" \| "pulse"` | `"diagonal"` | Mathematical choreography function |
+| `tone` | `"mono" \| "sky" \| "emerald" \| "amber" \| "violet" \| "spectrum"` | `"sky"` | Color tone for active cells |
+| `shape` | `"circle" \| "rounded" \| "square"` | `"rounded"` | Cell geometry |
+| `size` | `"sm" \| "md" \| "lg"` | `"md"` | Dot and gap scale |
+| `speed` | `"slow" \| "normal" \| "fast"` | `"normal"` | Cycle cadence |

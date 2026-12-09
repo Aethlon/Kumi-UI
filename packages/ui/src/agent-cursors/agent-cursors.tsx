@@ -20,16 +20,10 @@ interface CursorPoint {
   y: number
 }
 
-const TONES = [
-  "bg-brand text-brand-foreground",
-  "bg-rx-sky text-background",
-  "bg-rx-violet text-background",
-  "bg-rx-amber text-background",
-  "bg-rx-rose text-background",
-  "bg-rx-emerald text-background",
+const TONE_CLASSES = [
+  "bg-foreground text-background",
+  "bg-muted text-foreground ring-1 ring-border/60",
 ] as const
-
-const TONE_BG = ["bg-brand", "bg-rx-sky", "bg-rx-violet", "bg-rx-amber", "bg-rx-rose", "bg-rx-emerald"] as const
 
 function clamp(value: number, min: number, max: number) {
   return Math.min(max, Math.max(min, value))
@@ -142,14 +136,14 @@ function AgentCursors({
         <div aria-hidden className="pointer-events-none absolute inset-0">
           {cursors.map((cursor, index) => {
             const point = points[index] ?? basePoint(cursor, index)
-            const tone = TONES[index % TONES.length]
-            const toneBg = TONE_BG[index % TONE_BG.length]
+            const toneClass = TONE_CLASSES[index % TONE_CLASSES.length]
             const labelStyle = cursor.color
               ? { backgroundColor: cursor.color, color: "var(--background)" }
               : undefined
             const barStyle = cursor.color
               ? { backgroundColor: cursor.color }
               : undefined
+            void toneClass
             return (
               <div
                 key={`${cursor.name}-${index}`}
@@ -167,19 +161,24 @@ function AgentCursors({
                 <span className="relative flex items-start">
                   <span
                     aria-hidden
-                    className={cn("h-5 w-[2px] shrink-0 rounded-full", toneBg)}
+                    className="h-5 w-[2px] shrink-0 rounded-full bg-foreground"
                     style={barStyle}
                   />
                   <span
                     className={cn(
-                      "relative ml-0.5 -mt-1 inline-flex items-center rounded-full px-2 py-0.5 text-[0.65rem] font-normal whitespace-nowrap transition-transform duration-[var(--duration-micro)] ease-[var(--ease-snappy)] group-hover:-translate-y-px",
-                      tone,
+                      "relative ml-0.5 -mt-1 inline-flex items-center rounded-md px-2 py-0.5 font-dotmatrix text-[0.62rem] font-normal whitespace-nowrap transition-transform duration-[var(--duration-micro)] ease-[var(--ease-snappy)] group-hover:-translate-y-px",
+                      index % 2 === 0
+                        ? "bg-foreground text-background"
+                        : "bg-muted text-foreground ring-1 ring-border/60",
                     )}
                     style={labelStyle}
                   >
                     <span
                       aria-hidden
-                      className={cn("absolute -bottom-0.5 left-0.5 size-1.5 rotate-45", toneBg)}
+                      className={cn(
+                        "absolute -bottom-0.5 left-0.5 size-1.5 rotate-45",
+                        index % 2 === 0 ? "bg-foreground" : "bg-muted",
+                      )}
                       style={barStyle}
                     />
                     {cursor.name}

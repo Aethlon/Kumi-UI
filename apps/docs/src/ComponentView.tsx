@@ -1,6 +1,6 @@
 import { useEffect, useState, type MouseEvent, type ReactNode } from "react"
 import { createPortal } from "react-dom"
-import { ArrowDown, Copy } from "@phosphor-icons/react"
+import { ArrowDown, ArrowUpRight, Copy, GithubLogo } from "@phosphor-icons/react"
 
 import { Button } from "@kumi/ui/button"
 import { CheckIcon, ChevronLeftIcon, ChevronRightIcon } from "@kumi/icons"
@@ -255,14 +255,24 @@ function ComponentView({ entry, previous, next, installCommand, onNavigate }: Co
             </dl>
           </RailSection>
 
-          <RailSection className="border-t border-border/40 pt-5">
+          <RailSection className="flex flex-col gap-1 border-t border-border/40 pt-5">
             <a
               href="#component-docs"
               onClick={jumpToDocs}
-              className="inline-flex min-h-11 items-center gap-1.5 text-sm font-normal text-muted-foreground transition-colors duration-[var(--duration-micro)] ease-[var(--ease-snappy)] hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none"
+              className="inline-flex min-h-10 items-center gap-1.5 text-sm font-normal text-muted-foreground transition-colors duration-[var(--duration-micro)] ease-[var(--ease-snappy)] hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none"
             >
               Guidance
               <ArrowDown size={14} weight="light" aria-hidden />
+            </a>
+            <a
+              href={`https://github.com/Aethlon/Kumi-UI/issues/new?title=${encodeURIComponent(`[${entry.slug}] `)}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex min-h-10 items-center gap-1.5 text-sm font-normal text-muted-foreground transition-colors duration-[var(--duration-micro)] ease-[var(--ease-snappy)] hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none"
+            >
+              <GithubLogo size={14} weight="light" aria-hidden />
+              Request feature / report bug
+              <ArrowUpRight size={12} weight="light" aria-hidden />
             </a>
           </RailSection>
         </aside>
