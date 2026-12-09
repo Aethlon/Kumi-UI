@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "decision-inbox",
+  "title": "Decision inbox",
+  "description": "Binary decision queue with one-tap answers and undo.",
+  "dependencies": [
+    "@phosphor-icons/react"
+  ],
+  "registryDependencies": [
+    "button",
+    "utils"
+  ],
+  "files": [
+    {
+      "path": ".kumi-registry/decision-inbox.tsx",
+      "content": "import * as React from \"react\"\nimport { Check } from \"@phosphor-icons/react\"\n\nimport { Button } from \"@/components/ui/button\"\nimport { cn } from \"@/lib/utils\"\n\ninterface QuickDecision {\n  id: string\n  prompt: string\n  optionA: string\n  optionB: string\n}\n\nfunction DecisionInbox({\n  items,\n  title = \"Open decisions\",\n  onDecide,\n  className,\n}: {\n  items: QuickDecision[]\n  title?: string\n  onDecide?: (id: string, choice: string) => void\n  className?: string\n}) {\n  const [choices, setChoices] = React.useState<Record<string, string>>({})\n  const openCount = items.filter((i) => !(i.id in choices)).length\n\n  return (\n    <section\n      data-slot=\"decision-inbox\"\n      aria-label={title}\n      className={cn(\n        \"flex w-full max-w-lg flex-col gap-3 rounded-2xl bg-card p-4 shadow-[var(--shadow-card)]\",\n        className,\n      )}\n    >\n      <div className=\"flex items-baseline justify-between gap-2\">\n        <p className=\"text-micro\">{title}</p>\n        <span className=\"font-dotmatrix text-xs text-muted-foreground tabular-nums\">\n          {openCount} OPEN\n        </span>\n      </div>\n\n      <ul className=\"grid gap-2\">\n        {items.map((item) => {\n          const picked = choices[item.id]\n          if (picked) {\n            return (\n              <li\n                key={item.id}\n                className=\"s02-pop-in flex items-center justify-between gap-2 rounded-xl bg-muted/30 px-3 py-2 text-xs text-muted-foreground\"\n              >\n                <span className=\"flex min-w-0 items-center gap-2 truncate\">\n                  <Check size={13} weight=\"light\" className=\"shrink-0 text-foreground\" aria-hidden />\n                  <span className=\"truncate\">\n                    <span className=\"text-foreground\">{picked}</span> · {item.prompt}\n                  </span>\n                </span>\n                <Button\n                  size=\"xs\"\n                  variant=\"ghost\"\n                  onClick={() =>\n                    setChoices((prev) => {\n                      const next = { ...prev }\n                      delete next[item.id]\n                      return next\n                    })\n                  }\n                >\n                  Undo\n                </Button>\n              </li>\n            )\n          }\n          return (\n            <li\n              key={item.id}\n              className=\"flex flex-col gap-2.5 rounded-xl bg-muted/45 p-3\"\n            >\n              <p className=\"text-sm font-normal text-foreground\">{item.prompt}</p>\n              <div className=\"grid grid-cols-2 gap-2\">\n                <Button\n                  size=\"sm\"\n                  variant=\"secondary\"\n                  className=\"min-h-10 sm:min-h-8\"\n                  onClick={() => {\n                    setChoices((prev) => ({ ...prev, [item.id]: item.optionA }))\n                    onDecide?.(item.id, item.optionA)\n                  }}\n                >\n                  {item.optionA}\n                </Button>\n                <Button\n                  size=\"sm\"\n                  className=\"min-h-10 sm:min-h-8\"\n                  onClick={() => {\n                    setChoices((prev) => ({ ...prev, [item.id]: item.optionB }))\n                    onDecide?.(item.id, item.optionB)\n                  }}\n                >\n                  {item.optionB}\n                </Button>\n              </div>\n            </li>\n          )\n        })}\n      </ul>\n    </section>\n  )\n}\n\nexport { DecisionInbox }\nexport type { QuickDecision }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

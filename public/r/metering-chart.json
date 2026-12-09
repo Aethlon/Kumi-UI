@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "metering-chart",
+  "title": "Metering chart",
+  "description": "Live metered consumption bars with rolling totals.",
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "path": ".kumi-registry/metering-chart.tsx",
+      "content": "import * as React from \"react\"\nimport { cn } from \"@/lib/utils\"\n\ninterface MeteringDay {\n  label: string\n  units: number\n  live?: boolean\n}\n\nfunction MeteringChart({\n  days: initialDays,\n  unitLabel = \"K TOKENS\",\n  title = \"Metered usage\",\n  className,\n}: {\n  days: MeteringDay[]\n  unitLabel?: string\n  title?: string\n  className?: string\n}) {\n  const [liveExtra, setLiveExtra] = React.useState(0)\n\n  React.useEffect(() => {\n    const timer = window.setInterval(() => {\n      setLiveExtra((v) => (v >= 24 ? 0 : v + 3))\n    }, 1200)\n    return () => window.clearInterval(timer)\n  }, [])\n\n  const rows = initialDays.map((d) => ({\n    ...d,\n    units: d.live ? d.units + liveExtra : d.units,\n  }))\n  const total = rows.reduce((s, r) => s + r.units, 0)\n  const maxUnits = Math.max(1, ...rows.map((r) => r.units))\n\n  return (\n    <section\n      data-slot=\"metering-chart\"\n      aria-label={title}\n      className={cn(\n        \"flex w-full max-w-lg flex-col gap-3 rounded-2xl bg-card p-4 shadow-[var(--shadow-card)]\",\n        className,\n      )}\n    >\n      <div className=\"flex flex-wrap items-baseline justify-between gap-2\">\n        <div>\n          <p className=\"text-micro\">{title}</p>\n          <p className=\"mt-1 font-dotmatrix text-xl text-foreground tabular-nums\">\n            {total.toLocaleString()}{\" \"}\n            <span className=\"text-xs text-muted-foreground\">{unitLabel}</span>\n          </p>\n        </div>\n        <span className=\"inline-flex items-center gap-1.5 rounded-full bg-muted/60 px-2.5 py-1 font-dotmatrix text-[0.65rem] text-foreground\">\n          <span aria-hidden className=\"s02-breathe size-1.5 rounded-full bg-foreground\" />\n          REAL-TIME\n        </span>\n      </div>\n\n      <div className=\"flex h-28 items-end gap-1.5 pt-2\">\n        {rows.map((day) => {\n          const pct = Math.max(8, (day.units / maxUnits) * 100)\n          return (\n            <div key={day.label} className=\"flex h-full flex-1 flex-col items-center justify-end gap-1.5\">\n              <div className=\"flex w-full flex-1 items-end\">\n                <span\n                  className={cn(\n                    \"w-full rounded-t-sm transition-[height] duration-500 ease-[var(--ease-smooth)]\",\n                    day.live\n                      ? \"bg-foreground shadow-[0_0_0_1px_color-mix(in_srgb,var(--foreground)_35%,transparent)]\"\n                      : \"bg-foreground/35\",\n                  )}\n                  style={{ height: `${pct}%` }}\n                />\n              </div>\n              <span className=\"font-dotmatrix text-[0.6rem] text-muted-foreground\">\n                {day.label}\n              </span>\n            </div>\n          )\n        })}\n      </div>\n    </section>\n  )\n}\n\nexport { MeteringChart }\nexport type { MeteringDay }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

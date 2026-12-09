@@ -6,7 +6,7 @@ Site: https://kumi.aethlon.xyz
 Catalog JSON: https://kumi.aethlon.xyz/api/components.json
 Registry: https://kumi.aethlon.xyz/r/{name}.json
 Install: npx shadcn@latest add @kumi/<name>
-Total: 298 components
+Total: 354 components
 
 ## Navigation
 
@@ -53,6 +53,14 @@ Needs you, running and done columns for agent tasks — drag between them.
 Install: npx shadcn@latest add @kumi/agent-board
 Source: https://kumi.aethlon.xyz/r/agent-board.json
 Docs: https://kumi.aethlon.xyz/m/agent-board.md
+
+### Agent branches (`agent-branches`)
+
+Fork and join lanes for parallel sub-agents.
+
+Install: npx shadcn@latest add @kumi/agent-branches
+Source: https://kumi.aethlon.xyz/r/agent-branches.json
+Docs: https://kumi.aethlon.xyz/m/agent-branches.md
 
 ### Agent card (`agent-card`)
 
@@ -118,6 +126,22 @@ Install: npx shadcn@latest add @kumi/agent-fleet
 Source: https://kumi.aethlon.xyz/r/agent-fleet.json
 Docs: https://kumi.aethlon.xyz/m/agent-fleet.md
 
+### Agent graph (`agent-graph`)
+
+Network of agents and tool calls with live pulse state.
+
+Install: npx shadcn@latest add @kumi/agent-graph
+Source: https://kumi.aethlon.xyz/r/agent-graph.json
+Docs: https://kumi.aethlon.xyz/m/agent-graph.md
+
+### Agent handoff (`agent-handoff`)
+
+Relay view of context kept and trimmed at each handoff.
+
+Install: npx shadcn@latest add @kumi/agent-handoff
+Source: https://kumi.aethlon.xyz/r/agent-handoff.json
+Docs: https://kumi.aethlon.xyz/m/agent-handoff.md
+
 ### Agent inbox (`agent-inbox`)
 
 Operator inbox for approvals, questions and errors, decided in place.
@@ -125,6 +149,14 @@ Operator inbox for approvals, questions and errors, decided in place.
 Install: npx shadcn@latest add @kumi/agent-inbox
 Source: https://kumi.aethlon.xyz/r/agent-inbox.json
 Docs: https://kumi.aethlon.xyz/m/agent-inbox.md
+
+### Agent issue stack (`agent-issue-stack`)
+
+Interactive stack of findings surfaced by agents.
+
+Install: npx shadcn@latest add @kumi/agent-issue-stack
+Source: https://kumi.aethlon.xyz/r/agent-issue-stack.json
+Docs: https://kumi.aethlon.xyz/m/agent-issue-stack.md
 
 ### Agent lanes (`agent-lanes`)
 
@@ -141,6 +173,14 @@ Everything the agent changed, with per-row undo and a change count.
 Install: npx shadcn@latest add @kumi/agent-ledger
 Source: https://kumi.aethlon.xyz/r/agent-ledger.json
 Docs: https://kumi.aethlon.xyz/m/agent-ledger.md
+
+### Agent loop (`agent-loop`)
+
+Multi-stage execution pipeline with counted loopback arcs.
+
+Install: npx shadcn@latest add @kumi/agent-loop
+Source: https://kumi.aethlon.xyz/r/agent-loop.json
+Docs: https://kumi.aethlon.xyz/m/agent-loop.md
 
 ### Agent metro map (`agent-metro-map`)
 
@@ -177,6 +217,22 @@ People and agents in one reporting tree, with an escalation route.
 Install: npx shadcn@latest add @kumi/agent-org-chart
 Source: https://kumi.aethlon.xyz/r/agent-org-chart.json
 Docs: https://kumi.aethlon.xyz/m/agent-org-chart.md
+
+### Agent overlap map (`agent-overlap-map`)
+
+Collision map linking agents touching shared resources.
+
+Install: npx shadcn@latest add @kumi/agent-overlap-map
+Source: https://kumi.aethlon.xyz/r/agent-overlap-map.json
+Docs: https://kumi.aethlon.xyz/m/agent-overlap-map.md
+
+### Agent plan (`agent-plan`)
+
+Editable step plan with live playback and retry.
+
+Install: npx shadcn@latest add @kumi/agent-plan
+Source: https://kumi.aethlon.xyz/r/agent-plan.json
+Docs: https://kumi.aethlon.xyz/m/agent-plan.md
 
 ### Agent queue (`agent-queue`)
 
@@ -249,6 +305,22 @@ Queue a note for a running agent or interrupt it now; applied notes join the pla
 Install: npx shadcn@latest add @kumi/agent-steering
 Source: https://kumi.aethlon.xyz/r/agent-steering.json
 Docs: https://kumi.aethlon.xyz/m/agent-steering.md
+
+### Agent time split (`agent-time-split`)
+
+Tick breakdown of working, tool, wait, and idle durations.
+
+Install: npx shadcn@latest add @kumi/agent-time-split
+Source: https://kumi.aethlon.xyz/r/agent-time-split.json
+Docs: https://kumi.aethlon.xyz/m/agent-time-split.md
+
+### Agent timing (`agent-timing`)
+
+Digital signal timing waveform across cooperating agents.
+
+Install: npx shadcn@latest add @kumi/agent-timing
+Source: https://kumi.aethlon.xyz/r/agent-timing.json
+Docs: https://kumi.aethlon.xyz/m/agent-timing.md
 
 ### Agent trail (`agent-trail`)
 
@@ -334,6 +406,14 @@ Install: npx shadcn@latest add @kumi/approval-card
 Source: https://kumi.aethlon.xyz/r/approval-card.json
 Docs: https://kumi.aethlon.xyz/m/approval-card.md
 
+### Approval gates (`approval-gates`)
+
+Stacked tool approval queue with inline argument edits.
+
+Install: npx shadcn@latest add @kumi/approval-gates
+Source: https://kumi.aethlon.xyz/r/approval-gates.json
+Docs: https://kumi.aethlon.xyz/m/approval-gates.md
+
 ### Approval queue (`approval-queue`)
 
 Pending approvals decided one at a time.
@@ -410,6 +490,16 @@ Install: npx shadcn@latest add @kumi/avatar
 Source: https://kumi.aethlon.xyz/r/avatar.json
 Docs: https://kumi.aethlon.xyz/m/avatar.md
 
+## Agents
+
+### Away summary (`away-summary`)
+
+Catch-up digest of items needing review or completed while away.
+
+Install: npx shadcn@latest add @kumi/away-summary
+Source: https://kumi.aethlon.xyz/r/away-summary.json
+Docs: https://kumi.aethlon.xyz/m/away-summary.md
+
 ## Navigation
 
 ### Back to top (`back-to-top`)
@@ -440,6 +530,16 @@ Install: npx shadcn@latest add @kumi/banner
 Source: https://kumi.aethlon.xyz/r/banner.json
 Docs: https://kumi.aethlon.xyz/m/banner.md
 
+## Forms
+
+### Billing schedule (`billing-schedule`)
+
+Interactive multi-phase billing builder with live totals.
+
+Install: npx shadcn@latest add @kumi/billing-schedule
+Source: https://kumi.aethlon.xyz/r/billing-schedule.json
+Docs: https://kumi.aethlon.xyz/m/billing-schedule.md
+
 ## Core
 
 ### Blur text (`blur-text`)
@@ -467,6 +567,16 @@ Hierarchical path with links, separators and overflow.
 Install: npx shadcn@latest add @kumi/breadcrumb
 Source: https://kumi.aethlon.xyz/r/breadcrumb.json
 Docs: https://kumi.aethlon.xyz/m/breadcrumb.md
+
+## Data display
+
+### Breakdown chart (`breakdown-chart`)
+
+Stacked proportion bars with slice switching and table.
+
+Install: npx shadcn@latest add @kumi/breakdown-chart
+Source: https://kumi.aethlon.xyz/r/breakdown-chart.json
+Docs: https://kumi.aethlon.xyz/m/breakdown-chart.md
 
 ## Conversation
 
@@ -536,7 +646,25 @@ Install: npx shadcn@latest add @kumi/carousel
 Source: https://kumi.aethlon.xyz/r/carousel.json
 Docs: https://kumi.aethlon.xyz/m/carousel.md
 
+## Agents
+
+### Case model (`case-model`)
+
+Adaptive case plan with guarded stages and milestones.
+
+Install: npx shadcn@latest add @kumi/case-model
+Source: https://kumi.aethlon.xyz/r/case-model.json
+Docs: https://kumi.aethlon.xyz/m/case-model.md
+
 ## Data display
+
+### Change summary (`change-summary`)
+
+Comparative metric rows with period-over-period deltas.
+
+Install: npx shadcn@latest add @kumi/change-summary
+Source: https://kumi.aethlon.xyz/r/change-summary.json
+Docs: https://kumi.aethlon.xyz/m/change-summary.md
 
 ### Chart (`chart`)
 
@@ -563,6 +691,16 @@ Live-updating sparkline with pause control and delta readout.
 Install: npx shadcn@latest add @kumi/chart-widget
 Source: https://kumi.aethlon.xyz/r/chart-widget.json
 Docs: https://kumi.aethlon.xyz/m/chart-widget.md
+
+## Composer
+
+### Chat composer (`chat-composer`)
+
+Rich composer with model picker, apps, voice, and approval toggle.
+
+Install: npx shadcn@latest add @kumi/chat-composer
+Source: https://kumi.aethlon.xyz/r/chat-composer.json
+Docs: https://kumi.aethlon.xyz/m/chat-composer.md
 
 ## Forms
 
@@ -670,6 +808,14 @@ Install: npx shadcn@latest add @kumi/command
 Source: https://kumi.aethlon.xyz/r/command.json
 Docs: https://kumi.aethlon.xyz/m/command.md
 
+### Command menu (`command-menu`)
+
+Searchable command bar with shortcuts and tool actions.
+
+Install: npx shadcn@latest add @kumi/command-menu
+Source: https://kumi.aethlon.xyz/r/command-menu.json
+Docs: https://kumi.aethlon.xyz/m/command-menu.md
+
 ### Command trigger (`command-trigger`)
 
 Search-field button opening a command palette, shortcut included.
@@ -706,6 +852,16 @@ Install: npx shadcn@latest add @kumi/commit-trail
 Source: https://kumi.aethlon.xyz/r/commit-trail.json
 Docs: https://kumi.aethlon.xyz/m/commit-trail.md
 
+## Data display
+
+### Compact breakdown (`compact-breakdown`)
+
+Period-switchable proportional breakdown card.
+
+Install: npx shadcn@latest add @kumi/compact-breakdown
+Source: https://kumi.aethlon.xyz/r/compact-breakdown.json
+Docs: https://kumi.aethlon.xyz/m/compact-breakdown.md
+
 ## Intelligence
 
 ### Confidence indicator (`confidence-indicator`)
@@ -715,6 +871,18 @@ Estimated confidence as a tone-shifting meter.
 Install: npx shadcn@latest add @kumi/confidence-indicator
 Source: https://kumi.aethlon.xyz/r/confidence-indicator.json
 Docs: https://kumi.aethlon.xyz/m/confidence-indicator.md
+
+## Agents
+
+### Conflict radar (`conflict-radar`)
+
+Concurrent branch conflict resolver with merge gate.
+
+Install: npx shadcn@latest add @kumi/conflict-radar
+Source: https://kumi.aethlon.xyz/r/conflict-radar.json
+Docs: https://kumi.aethlon.xyz/m/conflict-radar.md
+
+## Intelligence
 
 ### Connection status (`connection-status-card`)
 
@@ -892,6 +1060,14 @@ Docs: https://kumi.aethlon.xyz/m/decision-card.md
 
 ## Agents
 
+### Decision inbox (`decision-inbox`)
+
+Binary decision queue with one-tap answers and undo.
+
+Install: npx shadcn@latest add @kumi/decision-inbox
+Source: https://kumi.aethlon.xyz/r/decision-inbox.json
+Docs: https://kumi.aethlon.xyz/m/decision-inbox.md
+
 ### Decision loop (`decision-loop`)
 
 Staged loop with a fail path back to the start, an evaluate gate and action or human outcome.
@@ -923,6 +1099,22 @@ Agent options as branches with consequences, risk and a choose action.
 Install: npx shadcn@latest add @kumi/decision-tree
 Source: https://kumi.aethlon.xyz/r/decision-tree.json
 Docs: https://kumi.aethlon.xyz/m/decision-tree.md
+
+### Deep research progress (`deep-research-progress`)
+
+Linked discovered sources mapped to synthesizing report sections.
+
+Install: npx shadcn@latest add @kumi/deep-research-progress
+Source: https://kumi.aethlon.xyz/r/deep-research-progress.json
+Docs: https://kumi.aethlon.xyz/m/deep-research-progress.md
+
+### Delegate board (`delegate-board`)
+
+Task delegation board with projected agent load and auto-route.
+
+Install: npx shadcn@latest add @kumi/delegate-board
+Source: https://kumi.aethlon.xyz/r/delegate-board.json
+Docs: https://kumi.aethlon.xyz/m/delegate-board.md
 
 ## Data display
 
@@ -1022,6 +1214,16 @@ Install: npx shadcn@latest add @kumi/dropdown-menu
 Source: https://kumi.aethlon.xyz/r/dropdown-menu.json
 Docs: https://kumi.aethlon.xyz/m/dropdown-menu.md
 
+## Forms
+
+### Dropzone (`dropzone`)
+
+Multi-file upload dropzone with progress and error retry.
+
+Install: npx shadcn@latest add @kumi/dropzone
+Source: https://kumi.aethlon.xyz/r/dropzone.json
+Docs: https://kumi.aethlon.xyz/m/dropzone.md
+
 ## Developer
 
 ### Editor tabs (`editor-tabs`)
@@ -1031,6 +1233,16 @@ Open-file tabs with dirty markers and close.
 Install: npx shadcn@latest add @kumi/editor-tabs
 Source: https://kumi.aethlon.xyz/r/editor-tabs.json
 Docs: https://kumi.aethlon.xyz/m/editor-tabs.md
+
+## Conversation
+
+### Email draft (`email-draft`)
+
+Editable AI email draft with recipient switcher and attachments.
+
+Install: npx shadcn@latest add @kumi/email-draft
+Source: https://kumi.aethlon.xyz/r/email-draft.json
+Docs: https://kumi.aethlon.xyz/m/email-draft.md
 
 ## Composer
 
@@ -1051,6 +1263,16 @@ Empty-state composition: media, title, description and action.
 Install: npx shadcn@latest add @kumi/empty
 Source: https://kumi.aethlon.xyz/r/empty.json
 Docs: https://kumi.aethlon.xyz/m/empty.md
+
+## Core
+
+### Empty state (`empty-state`)
+
+Matte empty state panel with icon tile and recovery action.
+
+Install: npx shadcn@latest add @kumi/empty-state
+Source: https://kumi.aethlon.xyz/r/empty-state.json
+Docs: https://kumi.aethlon.xyz/m/empty-state.md
 
 ## Developer
 
@@ -1130,7 +1352,25 @@ Install: npx shadcn@latest add @kumi/execution-summary
 Source: https://kumi.aethlon.xyz/r/execution-summary.json
 Docs: https://kumi.aethlon.xyz/m/execution-summary.md
 
+## Data display
+
+### Experiment card (`experiment-card`)
+
+A/B test comparison plate with micro-chart and winner pick.
+
+Install: npx shadcn@latest add @kumi/experiment-card
+Source: https://kumi.aethlon.xyz/r/experiment-card.json
+Docs: https://kumi.aethlon.xyz/m/experiment-card.md
+
 ## Intelligence
+
+### Extraction review (`extraction-review`)
+
+Document extraction table with provenance spans and mismatch flags.
+
+Install: npx shadcn@latest add @kumi/extraction-review
+Source: https://kumi.aethlon.xyz/r/extraction-review.json
+Docs: https://kumi.aethlon.xyz/m/extraction-review.md
 
 ### Fallback chain (`fallback-chain`)
 
@@ -1139,6 +1379,16 @@ Models tried in order until one serves the response, with per-attempt latency.
 Install: npx shadcn@latest add @kumi/fallback-chain
 Source: https://kumi.aethlon.xyz/r/fallback-chain.json
 Docs: https://kumi.aethlon.xyz/m/fallback-chain.md
+
+## Agents
+
+### Fan-out grid (`fan-out-grid`)
+
+Parallel worker cell grid showing completion, retries, and failures.
+
+Install: npx shadcn@latest add @kumi/fan-out-grid
+Source: https://kumi.aethlon.xyz/r/fan-out-grid.json
+Docs: https://kumi.aethlon.xyz/m/fan-out-grid.md
 
 ## Forms
 
@@ -1292,6 +1542,22 @@ Install: npx shadcn@latest add @kumi/handoff-card
 Source: https://kumi.aethlon.xyz/r/handoff-card.json
 Docs: https://kumi.aethlon.xyz/m/handoff-card.md
 
+### Handoff relay (`handoff-relay`)
+
+Replayable baton relay across agent roles with chronological log.
+
+Install: npx shadcn@latest add @kumi/handoff-relay
+Source: https://kumi.aethlon.xyz/r/handoff-relay.json
+Docs: https://kumi.aethlon.xyz/m/handoff-relay.md
+
+### Handoff swimlanes (`handoff-swimlanes`)
+
+Horizontal swimlanes with handoffs and inline approval gates.
+
+Install: npx shadcn@latest add @kumi/handoff-swimlanes
+Source: https://kumi.aethlon.xyz/r/handoff-swimlanes.json
+Docs: https://kumi.aethlon.xyz/m/handoff-swimlanes.md
+
 ## Overlays
 
 ### Hover card (`hover-card`)
@@ -1406,6 +1672,16 @@ Install: npx shadcn@latest add @kumi/json-viewer
 Source: https://kumi.aethlon.xyz/r/json-viewer.json
 Docs: https://kumi.aethlon.xyz/m/json-viewer.md
 
+## Intelligence
+
+### Judge bracket (`judge-bracket`)
+
+Head-to-head LLM judge bracket with side-by-side comparison.
+
+Install: npx shadcn@latest add @kumi/judge-bracket
+Source: https://kumi.aethlon.xyz/r/judge-bracket.json
+Docs: https://kumi.aethlon.xyz/m/judge-bracket.md
+
 ## Agents
 
 ### Kanban Board (`kanban-board`)
@@ -1426,6 +1702,16 @@ Install: npx shadcn@latest add @kumi/kbd
 Source: https://kumi.aethlon.xyz/r/kbd.json
 Docs: https://kumi.aethlon.xyz/m/kbd.md
 
+## Data display
+
+### KPI chart (`kpi-chart`)
+
+Dual-series telemetry chart with interactive crosshair scrubbing.
+
+Install: npx shadcn@latest add @kumi/kpi-chart
+Source: https://kumi.aethlon.xyz/r/kpi-chart.json
+Docs: https://kumi.aethlon.xyz/m/kpi-chart.md
+
 ## Forms
 
 ### Label (`label`)
@@ -1445,6 +1731,14 @@ p50/p95 latency with a sample strip.
 Install: npx shadcn@latest add @kumi/latency-indicator
 Source: https://kumi.aethlon.xyz/r/latency-indicator.json
 Docs: https://kumi.aethlon.xyz/m/latency-indicator.md
+
+### Latency range (`latency-range`)
+
+Hourly p50-p95 range whisker chart against SLO target.
+
+Install: npx shadcn@latest add @kumi/latency-range
+Source: https://kumi.aethlon.xyz/r/latency-range.json
+Docs: https://kumi.aethlon.xyz/m/latency-range.md
 
 ## Data display
 
@@ -1626,6 +1920,14 @@ Docs: https://kumi.aethlon.xyz/m/message-scroller.md
 
 ## Data display
 
+### Metering chart (`metering-chart`)
+
+Live metered consumption bars with rolling totals.
+
+Install: npx shadcn@latest add @kumi/metering-chart
+Source: https://kumi.aethlon.xyz/r/metering-chart.json
+Docs: https://kumi.aethlon.xyz/m/metering-chart.md
+
 ### Metric card (`metric-card`)
 
 KPI card with delta badge, live state and a chart slot.
@@ -1766,6 +2068,16 @@ Install: npx shadcn@latest add @kumi/option-selector-card
 Source: https://kumi.aethlon.xyz/r/option-selector-card.json
 Docs: https://kumi.aethlon.xyz/m/option-selector-card.md
 
+## Forms
+
+### OTP input (`otp-input`)
+
+Segmented verification code field with paste support.
+
+Install: npx shadcn@latest add @kumi/otp-input
+Source: https://kumi.aethlon.xyz/r/otp-input.json
+Docs: https://kumi.aethlon.xyz/m/otp-input.md
+
 ## Navigation
 
 ### Pagination (`pagination`)
@@ -1775,6 +2087,16 @@ Page navigation with previous, next, links and ellipsis.
 Install: npx shadcn@latest add @kumi/pagination
 Source: https://kumi.aethlon.xyz/r/pagination.json
 Docs: https://kumi.aethlon.xyz/m/pagination.md
+
+## Intelligence
+
+### Parallel attempts (`parallel-attempts`)
+
+Live race across candidate models with scores and selection.
+
+Install: npx shadcn@latest add @kumi/parallel-attempts
+Source: https://kumi.aethlon.xyz/r/parallel-attempts.json
+Docs: https://kumi.aethlon.xyz/m/parallel-attempts.md
 
 ## Forms
 
@@ -1812,6 +2134,14 @@ Install: npx shadcn@latest add @kumi/plan-viewer
 Source: https://kumi.aethlon.xyz/r/plan-viewer.json
 Docs: https://kumi.aethlon.xyz/m/plan-viewer.md
 
+### Plan vs actual (`plan-vs-actual`)
+
+Actual execution bars layered over dashed planned estimates.
+
+Install: npx shadcn@latest add @kumi/plan-vs-actual
+Source: https://kumi.aethlon.xyz/r/plan-vs-actual.json
+Docs: https://kumi.aethlon.xyz/m/plan-vs-actual.md
+
 ## Overlays
 
 ### Popover (`popover`)
@@ -1841,6 +2171,18 @@ Determinate progress bar with label and value.
 Install: npx shadcn@latest add @kumi/progress
 Source: https://kumi.aethlon.xyz/r/progress.json
 Docs: https://kumi.aethlon.xyz/m/progress.md
+
+## Agents
+
+### Progress tracker (`progress-tracker`)
+
+Onboarding checklist with progress bar and auto-play.
+
+Install: npx shadcn@latest add @kumi/progress-tracker
+Source: https://kumi.aethlon.xyz/r/progress-tracker.json
+Docs: https://kumi.aethlon.xyz/m/progress-tracker.md
+
+## Data display
 
 ### Project card (`project-card`)
 
@@ -1956,6 +2298,14 @@ Docs: https://kumi.aethlon.xyz/m/rate-limit-planner.md
 
 ## Forms
 
+### Rating (`rating`)
+
+Star and thumbs feedback control with toggle clear.
+
+Install: npx shadcn@latest add @kumi/rating
+Source: https://kumi.aethlon.xyz/r/rating.json
+Docs: https://kumi.aethlon.xyz/m/rating.md
+
 ### Rating input (`rating-input`)
 
 Star rating with hover preview and toggle-off.
@@ -2000,6 +2350,14 @@ Install: npx shadcn@latest add @kumi/regex-tester
 Source: https://kumi.aethlon.xyz/r/regex-tester.json
 Docs: https://kumi.aethlon.xyz/m/regex-tester.md
 
+### Repo map (`repo-map`)
+
+Proportional codebase treemap showing active agent hotspots.
+
+Install: npx shadcn@latest add @kumi/repo-map
+Source: https://kumi.aethlon.xyz/r/repo-map.json
+Docs: https://kumi.aethlon.xyz/m/repo-map.md
+
 ### Request inspector (`request-inspector`)
 
 HTTP request and response detail with headers and bodies in tabs.
@@ -2017,6 +2375,16 @@ Retrieval results reordered by a reranker, with similarity and relevance meters 
 Install: npx shadcn@latest add @kumi/rerank-list
 Source: https://kumi.aethlon.xyz/r/rerank-list.json
 Docs: https://kumi.aethlon.xyz/m/rerank-list.md
+
+## Core
+
+### Resizable (`resizable`)
+
+Split pane layout with draggable and keyboard-accessible divider.
+
+Install: npx shadcn@latest add @kumi/resizable
+Source: https://kumi.aethlon.xyz/r/resizable.json
+Docs: https://kumi.aethlon.xyz/m/resizable.md
 
 ## Navigation
 
@@ -2092,6 +2460,18 @@ Install: npx shadcn@latest add @kumi/root-cause-tree
 Source: https://kumi.aethlon.xyz/r/root-cause-tree.json
 Docs: https://kumi.aethlon.xyz/m/root-cause-tree.md
 
+## Composer
+
+### Run controls (`run-controls`)
+
+Unified transport bar with stop, resume, retry, steer, and mode toggle.
+
+Install: npx shadcn@latest add @kumi/run-controls
+Source: https://kumi.aethlon.xyz/r/run-controls.json
+Docs: https://kumi.aethlon.xyz/m/run-controls.md
+
+## Agents
+
 ### Run history (`run-history`)
 
 Past runs with status, duration, tokens and selection.
@@ -2108,6 +2488,22 @@ Install: npx shadcn@latest add @kumi/run-transit
 Source: https://kumi.aethlon.xyz/r/run-transit.json
 Docs: https://kumi.aethlon.xyz/m/run-transit.md
 
+### Run window (`run-window`)
+
+Interactive UTC execution window slider on a 24h ruler.
+
+Install: npx shadcn@latest add @kumi/run-window
+Source: https://kumi.aethlon.xyz/r/run-window.json
+Docs: https://kumi.aethlon.xyz/m/run-window.md
+
+### Running now (`running-now`)
+
+Compact live run pill expanding into pausable background tasks.
+
+Install: npx shadcn@latest add @kumi/running-now
+Source: https://kumi.aethlon.xyz/r/running-now.json
+Docs: https://kumi.aethlon.xyz/m/running-now.md
+
 ### Sandbox status (`sandbox-status`)
 
 Environment health: CPU, memory and disk meters with restart.
@@ -2115,6 +2511,14 @@ Environment health: CPU, memory and disk meters with restart.
 Install: npx shadcn@latest add @kumi/sandbox-status
 Source: https://kumi.aethlon.xyz/r/sandbox-status.json
 Docs: https://kumi.aethlon.xyz/m/sandbox-status.md
+
+### Scheduled runs (`scheduled-runs`)
+
+Weekly session load planner with capacity bars and splits.
+
+Install: npx shadcn@latest add @kumi/scheduled-runs
+Source: https://kumi.aethlon.xyz/r/scheduled-runs.json
+Docs: https://kumi.aethlon.xyz/m/scheduled-runs.md
 
 ## Navigation
 
@@ -2280,6 +2684,16 @@ Install: npx shadcn@latest add @kumi/source-card
 Source: https://kumi.aethlon.xyz/r/source-card.json
 Docs: https://kumi.aethlon.xyz/m/source-card.md
 
+## Intelligence
+
+### Source map (`source-map`)
+
+Schema-to-document provenance viewer with missing-field markers.
+
+Install: npx shadcn@latest add @kumi/source-map
+Source: https://kumi.aethlon.xyz/r/source-map.json
+Docs: https://kumi.aethlon.xyz/m/source-map.md
+
 ## Core
 
 ### Sparkles (`sparkles`)
@@ -2338,6 +2752,14 @@ Install: npx shadcn@latest add @kumi/stat
 Source: https://kumi.aethlon.xyz/r/stat.json
 Docs: https://kumi.aethlon.xyz/m/stat.md
 
+### Stat card (`stat-card`)
+
+Compact metric plate with delta pill and spark bars.
+
+Install: npx shadcn@latest add @kumi/stat-card
+Source: https://kumi.aethlon.xyz/r/stat-card.json
+Docs: https://kumi.aethlon.xyz/m/stat-card.md
+
 ## Core
 
 ### Status indicator (`status-indicator`)
@@ -2357,6 +2779,16 @@ Step indicator for multi-stage flows.
 Install: npx shadcn@latest add @kumi/stepper
 Source: https://kumi.aethlon.xyz/r/stepper.json
 Docs: https://kumi.aethlon.xyz/m/stepper.md
+
+## Forms
+
+### Stepper form (`stepper-form`)
+
+Multi-step onboarding card with inline validation and completion.
+
+Install: npx shadcn@latest add @kumi/stepper-form
+Source: https://kumi.aethlon.xyz/r/stepper-form.json
+Docs: https://kumi.aethlon.xyz/m/stepper-form.md
 
 ## Conversation
 
@@ -2458,6 +2890,24 @@ Install: npx shadcn@latest add @kumi/terminal
 Source: https://kumi.aethlon.xyz/r/terminal.json
 Docs: https://kumi.aethlon.xyz/m/terminal.md
 
+## Forms
+
+### Text area (`text-area`)
+
+Auto-sizing multi-line input with expand toggle and character limit.
+
+Install: npx shadcn@latest add @kumi/text-area
+Source: https://kumi.aethlon.xyz/r/text-area.json
+Docs: https://kumi.aethlon.xyz/m/text-area.md
+
+### Text field (`text-field`)
+
+Labeled input with prefix, suffix, reveal, clear, and copy actions.
+
+Install: npx shadcn@latest add @kumi/text-field
+Source: https://kumi.aethlon.xyz/r/text-field.json
+Docs: https://kumi.aethlon.xyz/m/text-field.md
+
 ## Core
 
 ### Text scramble (`text-scramble`)
@@ -2499,6 +2949,14 @@ Source: https://kumi.aethlon.xyz/r/thinking-loader.json
 Docs: https://kumi.aethlon.xyz/m/thinking-loader.md
 
 ## Conversation
+
+### Thinking state (`thinking-state`)
+
+Collapsible reasoning trace with elapsed clock and sources.
+
+Install: npx shadcn@latest add @kumi/thinking-state
+Source: https://kumi.aethlon.xyz/r/thinking-state.json
+Docs: https://kumi.aethlon.xyz/m/thinking-state.md
 
 ### Thread list (`thread-list`)
 
@@ -2548,6 +3006,16 @@ Install: npx shadcn@latest add @kumi/timeline
 Source: https://kumi.aethlon.xyz/r/timeline.json
 Docs: https://kumi.aethlon.xyz/m/timeline.md
 
+## Core
+
+### Tips panel (`tips-panel`)
+
+Actionable improvement cards that transition cleanly to done.
+
+Install: npx shadcn@latest add @kumi/tips-panel
+Source: https://kumi.aethlon.xyz/r/tips-panel.json
+Docs: https://kumi.aethlon.xyz/m/tips-panel.md
+
 ## Overlays
 
 ### Toast (`toast`)
@@ -2557,6 +3025,14 @@ Transient notification fired through the toast manager.
 Install: npx shadcn@latest add @kumi/toast
 Source: https://kumi.aethlon.xyz/r/toast.json
 Docs: https://kumi.aethlon.xyz/m/toast.md
+
+### Toaster (`toaster`)
+
+Stacked notification deck supporting promise morphing and dismissal.
+
+Install: npx shadcn@latest add @kumi/toaster
+Source: https://kumi.aethlon.xyz/r/toaster.json
+Docs: https://kumi.aethlon.xyz/m/toaster.md
 
 ## Core
 
@@ -2647,6 +3123,26 @@ Collapsible tool invocation with arguments and result.
 Install: npx shadcn@latest add @kumi/tool-call
 Source: https://kumi.aethlon.xyz/r/tool-call.json
 Docs: https://kumi.aethlon.xyz/m/tool-call.md
+
+### Tool call card (`tool-call-card`)
+
+Expandable tool invocation cards with group counter and copy.
+
+Install: npx shadcn@latest add @kumi/tool-call-card
+Source: https://kumi.aethlon.xyz/r/tool-call-card.json
+Docs: https://kumi.aethlon.xyz/m/tool-call-card.md
+
+## Developer
+
+### Tool calls network (`tool-calls-network`)
+
+DevTools-style waterfall inspector for LLM and tool calls.
+
+Install: npx shadcn@latest add @kumi/tool-calls-network
+Source: https://kumi.aethlon.xyz/r/tool-calls-network.json
+Docs: https://kumi.aethlon.xyz/m/tool-calls-network.md
+
+## Agents
 
 ### Tool result card (`tool-result-card`)
 
@@ -2801,3 +3297,13 @@ Multi-step flow with render-prop step content.
 Install: npx shadcn@latest add @kumi/wizard
 Source: https://kumi.aethlon.xyz/r/wizard.json
 Docs: https://kumi.aethlon.xyz/m/wizard.md
+
+## Conversation
+
+### Writing assistant (`writing-assistant`)
+
+Interactive rewrite card with tone presets and dictation toggle.
+
+Install: npx shadcn@latest add @kumi/writing-assistant
+Source: https://kumi.aethlon.xyz/r/writing-assistant.json
+Docs: https://kumi.aethlon.xyz/m/writing-assistant.md

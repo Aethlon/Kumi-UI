@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "text-area",
+  "title": "Text area",
+  "description": "Auto-sizing multi-line input with expand toggle and character limit.",
+  "dependencies": [
+    "@phosphor-icons/react"
+  ],
+  "registryDependencies": [
+    "button",
+    "kbd",
+    "label",
+    "textarea",
+    "utils"
+  ],
+  "files": [
+    {
+      "path": ".kumi-registry/text-area.tsx",
+      "content": "import * as React from \"react\"\nimport { ArrowsInSimple, ArrowsOutSimple } from \"@phosphor-icons/react\"\n\nimport { Button } from \"@/components/ui/button\"\nimport { Kbd } from \"@/components/ui/kbd\"\nimport { Label } from \"@/components/ui/label\"\nimport { Textarea } from \"@/components/ui/textarea\"\nimport { cn } from \"@/lib/utils\"\n\nfunction TextArea({\n  label,\n  hint,\n  maxLength,\n  value,\n  defaultValue = \"\",\n  onValueChange,\n  onSubmit,\n  onChange,\n  className,\n  ...props\n}: React.ComponentProps<\"textarea\"> & {\n  label?: string\n  hint?: string\n  onValueChange?: (value: string) => void\n  onSubmit?: (value: string) => void\n}) {\n  const id = React.useId()\n  const [internal, setInternal] = React.useState(String(defaultValue))\n  const [expanded, setExpanded] = React.useState(false)\n  const current = value !== undefined ? String(value) : internal\n\n  return (\n    <div data-slot=\"text-area\" className={cn(\"grid w-full max-w-md gap-1.5\", className)}>\n      <div className=\"flex items-center justify-between gap-2\">\n        {label ? <Label htmlFor={id}>{label}</Label> : <span />}\n        <div className=\"flex items-center gap-2\">\n          {maxLength ? (\n            <span className=\"font-dotmatrix text-[0.65rem] text-muted-foreground tabular-nums\">\n              {current.length}/{maxLength}\n            </span>\n          ) : null}\n          <Button\n            size=\"icon-xs\"\n            variant=\"ghost\"\n            aria-label={expanded ? \"Compact editor height\" : \"Expand editor height\"}\n            onClick={() => setExpanded((e) => !e)}\n          >\n            {expanded ? <ArrowsInSimple size={12} weight=\"light\" /> : <ArrowsOutSimple size={12} weight=\"light\" />}\n          </Button>\n        </div>\n      </div>\n\n      <Textarea\n        id={id}\n        value={current}\n        maxLength={maxLength}\n        rows={expanded ? 7 : 3}\n        onChange={(e) => {\n          if (value === undefined) setInternal(e.target.value)\n          onValueChange?.(e.target.value)\n          onChange?.(e)\n        }}\n        onKeyDown={(e) => {\n          if ((e.metaKey || e.ctrlKey) && e.key === \"Enter\") {\n            e.preventDefault()\n            onSubmit?.(current)\n          }\n        }}\n        {...props}\n      />\n\n      <div className=\"flex items-center justify-between gap-2 text-xs text-muted-foreground\">\n        <span>{hint ?? \"Auto-sizes cleanly to input length.\"}</span>\n        {onSubmit ? (\n          <span className=\"hidden items-center gap-1 font-dotmatrix text-[0.65rem] sm:inline-flex\">\n            <Kbd>⌘↵</Kbd> send\n          </span>\n        ) : null}\n      </div>\n    </div>\n  )\n}\n\nexport { TextArea }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

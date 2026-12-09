@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "source-map",
+  "title": "Source map",
+  "description": "Schema-to-document provenance viewer with missing-field markers.",
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "path": ".kumi-registry/source-map.tsx",
+      "content": "import * as React from \"react\"\nimport { cn } from \"@/lib/utils\"\n\ninterface SourceMapField {\n  id: string\n  label: string\n  value: string | null\n  snippet?: string\n}\n\nfunction SourceMap({\n  documentTitle = \"Source document\",\n  documentBody,\n  fields,\n  className,\n}: {\n  documentTitle?: string\n  documentBody: string\n  fields: SourceMapField[]\n  className?: string\n}) {\n  const [activeId, setActiveId] = React.useState(fields[0]?.id ?? \"\")\n  const active = fields.find((f) => f.id === activeId)\n\n  const highlighted = React.useMemo(() => {\n    const snippet = active?.snippet\n    if (!snippet) return documentBody\n    const idx = documentBody.indexOf(snippet)\n    if (idx < 0) return documentBody\n    return (\n      <>\n        {documentBody.slice(0, idx)}\n        <mark className=\"rounded-sm bg-foreground/15 px-1 py-0.5 text-foreground shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--foreground)_30%,transparent)]\">\n          {snippet}\n        </mark>\n        {documentBody.slice(idx + snippet.length)}\n      </>\n    )\n  }, [active?.snippet, documentBody])\n\n  return (\n    <section\n      data-slot=\"source-map\"\n      aria-label=\"Source provenance map\"\n      className={cn(\n        \"grid w-full max-w-2xl gap-3 rounded-2xl bg-card p-4 shadow-[var(--shadow-card)] md:grid-cols-2\",\n        className,\n      )}\n    >\n      <div className=\"grid gap-1.5 content-start\">\n        <p className=\"text-micro mb-1\">Extracted schema</p>\n        {fields.map((field) => {\n          const selected = field.id === activeId\n          const missing = field.value === null\n          return (\n            <button\n              key={field.id}\n              type=\"button\"\n              aria-pressed={selected}\n              onClick={() => setActiveId(field.id)}\n              className={cn(\n                \"flex items-center justify-between gap-2 rounded-lg px-3 py-2 text-left text-xs transition-colors outline-none focus-visible:ring-3 focus-visible:ring-ring/50\",\n                selected\n                  ? \"bg-muted/80 shadow-[var(--shadow-surface)]\"\n                  : \"bg-muted/35 hover:bg-muted/55\",\n              )}\n            >\n              <span className=\"font-dotmatrix text-muted-foreground uppercase\">\n                {field.label}\n              </span>\n              <span className={missing ? \"font-dotmatrix text-muted-foreground/75\" : \"text-foreground\"}>\n                {field.value ?? \"Not in input\"}\n              </span>\n            </button>\n          )\n        })}\n      </div>\n\n      <div className=\"rounded-xl bg-muted/40 p-3\">\n        <p className=\"text-micro\">{documentTitle}</p>\n        <p className=\"mt-2 text-xs leading-relaxed text-muted-foreground\">\n          {highlighted}\n        </p>\n      </div>\n    </section>\n  )\n}\n\nexport { SourceMap }\nexport type { SourceMapField }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

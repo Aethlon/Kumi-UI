@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "tips-panel",
+  "title": "Tips panel",
+  "description": "Actionable improvement cards that transition cleanly to done.",
+  "dependencies": [
+    "@phosphor-icons/react"
+  ],
+  "registryDependencies": [
+    "button",
+    "utils"
+  ],
+  "files": [
+    {
+      "path": ".kumi-registry/tips-panel.tsx",
+      "content": "import * as React from \"react\"\nimport { ArrowRight, Check } from \"@phosphor-icons/react\"\n\nimport { Button } from \"@/components/ui/button\"\nimport { cn } from \"@/lib/utils\"\n\ninterface TipItem {\n  id: string\n  title: string\n  description: string\n  actionLabel: string\n}\n\nfunction TipsPanel({\n  tips,\n  title = \"Quick improvements\",\n  onApply,\n  className,\n}: {\n  tips: TipItem[]\n  title?: string\n  onApply?: (id: string) => void\n  className?: string\n}) {\n  const [done, setDone] = React.useState<Record<string, boolean>>({})\n\n  return (\n    <section\n      data-slot=\"tips-panel\"\n      aria-label={title}\n      className={cn(\"flex w-full max-w-2xl flex-col gap-3\", className)}\n    >\n      <p className=\"text-micro\">{title}</p>\n      <div className=\"grid gap-2.5 sm:grid-cols-3\">\n        {tips.map((tip) => {\n          const applied = Boolean(done[tip.id])\n          return (\n            <div\n              key={tip.id}\n              className={cn(\n                \"flex flex-col justify-between gap-3 rounded-2xl bg-card p-4 shadow-[var(--shadow-card)] transition-opacity duration-200\",\n                applied && \"opacity-60\",\n              )}\n            >\n              <div>\n                <p className=\"text-sm font-normal text-foreground\">{tip.title}</p>\n                <p className=\"mt-1 text-xs leading-relaxed text-muted-foreground\">\n                  {tip.description}\n                </p>\n              </div>\n              <Button\n                size=\"xs\"\n                variant={applied ? \"ghost\" : \"secondary\"}\n                disabled={applied}\n                onClick={() => {\n                  setDone((prev) => ({ ...prev, [tip.id]: true }))\n                  onApply?.(tip.id)\n                }}\n                className=\"w-fit gap-1\"\n              >\n                {applied ? (\n                  <>\n                    <Check size={12} weight=\"light\" aria-hidden />\n                    Done\n                  </>\n                ) : (\n                  <>\n                    {tip.actionLabel}\n                    <ArrowRight size={12} weight=\"light\" aria-hidden />\n                  </>\n                )}\n              </Button>\n            </div>\n          )\n        })}\n      </div>\n    </section>\n  )\n}\n\nexport { TipsPanel }\nexport type { TipItem }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

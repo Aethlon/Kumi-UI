@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "handoff-swimlanes",
+  "title": "Handoff swimlanes",
+  "description": "Horizontal swimlanes with handoffs and inline approval gates.",
+  "dependencies": [
+    "@phosphor-icons/react"
+  ],
+  "registryDependencies": [
+    "button",
+    "utils"
+  ],
+  "files": [
+    {
+      "path": ".kumi-registry/handoff-swimlanes.tsx",
+      "content": "import * as React from \"react\"\nimport { Check, ArrowRight } from \"@phosphor-icons/react\"\n\nimport { Button } from \"@/components/ui/button\"\nimport { cn } from \"@/lib/utils\"\n\ninterface SwimlaneStep {\n  id: string\n  lane: string\n  label: string\n  kind?: \"task\" | \"approval\" | \"handoff\"\n  detail?: string\n}\n\nfunction HandoffSwimlanes({\n  lanes,\n  steps,\n  title = \"Execution swimlanes\",\n  onApprove,\n  className,\n}: {\n  lanes: string[]\n  steps: SwimlaneStep[]\n  title?: string\n  onApprove?: (stepId: string) => void\n  className?: string\n}) {\n  const [approved, setApproved] = React.useState<Record<string, boolean>>({})\n\n  return (\n    <section\n      data-slot=\"handoff-swimlanes\"\n      aria-label={title}\n      className={cn(\n        \"flex w-full max-w-2xl flex-col gap-3 rounded-2xl bg-card p-4 shadow-[var(--shadow-card)]\",\n        className,\n      )}\n    >\n      <div className=\"flex items-baseline justify-between gap-2\">\n        <p className=\"text-micro\">{title}</p>\n        <span className=\"font-dotmatrix text-xs text-muted-foreground tabular-nums\">\n          {lanes.length} LANES · {steps.length} EVENTS\n        </span>\n      </div>\n\n      <div className=\"overflow-x-auto pb-1\">\n        <div className=\"min-w-[460px] grid gap-2\">\n          {lanes.map((lane) => {\n            const laneSteps = steps.filter((s) => s.lane === lane)\n            return (\n              <div\n                key={lane}\n                className=\"grid grid-cols-[6.5rem_minmax(0,1fr)] items-center gap-3 rounded-xl bg-muted/35 p-2.5\"\n              >\n                <span className=\"truncate font-dotmatrix text-xs text-foreground\">\n                  {lane}\n                </span>\n                <div className=\"flex flex-wrap items-center gap-2\">\n                  {laneSteps.map((step, idx) => {\n                    const isGate = step.kind === \"approval\"\n                    const isApproved = Boolean(approved[step.id])\n                    return (\n                      <React.Fragment key={step.id}>\n                        {idx > 0 ? (\n                          <ArrowRight size={12} weight=\"light\" className=\"text-muted-foreground\" aria-hidden />\n                        ) : null}\n                        {isGate ? (\n                          <Button\n                            size=\"xs\"\n                            variant={isApproved ? \"secondary\" : \"default\"}\n                            onClick={() => {\n                              setApproved((prev) => ({ ...prev, [step.id]: true }))\n                              onApprove?.(step.id)\n                            }}\n                            className=\"gap-1.5\"\n                          >\n                            {isApproved ? <Check size={12} weight=\"light\" aria-hidden /> : null}\n                            {isApproved ? `${step.label} · OK` : `Approve: ${step.label}`}\n                          </Button>\n                        ) : (\n                          <span className=\"inline-flex items-center gap-1.5 rounded-md bg-card px-2.5 py-1 text-xs text-foreground shadow-[var(--shadow-surface)]\">\n                            {step.label}\n                          </span>\n                        )}\n                      </React.Fragment>\n                    )\n                  })}\n                </div>\n              </div>\n            )\n          })}\n        </div>\n      </div>\n    </section>\n  )\n}\n\nexport { HandoffSwimlanes }\nexport type { SwimlaneStep }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

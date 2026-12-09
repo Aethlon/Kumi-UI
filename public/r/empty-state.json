@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "empty-state",
+  "title": "Empty state",
+  "description": "Matte empty state panel with icon tile and recovery action.",
+  "dependencies": [
+    "@phosphor-icons/react"
+  ],
+  "registryDependencies": [
+    "button",
+    "utils"
+  ],
+  "files": [
+    {
+      "path": ".kumi-registry/empty-state.tsx",
+      "content": "import type * as React from \"react\"\nimport { Tray } from \"@phosphor-icons/react\"\n\nimport { Button } from \"@/components/ui/button\"\nimport { cn } from \"@/lib/utils\"\n\nfunction EmptyState({\n  icon,\n  title = \"No runs yet\",\n  description = \"Dispatch an agent task or connect a repository to start streaming live telemetry.\",\n  actionLabel = \"New agent run\",\n  onAction,\n  variant = \"framed\",\n  className,\n}: {\n  icon?: React.ReactNode\n  title?: string\n  description?: string\n  actionLabel?: string\n  onAction?: () => void\n  variant?: \"framed\" | \"bare\"\n  className?: string\n}) {\n  return (\n    <div\n      data-slot=\"empty-state\"\n      data-variant={variant}\n      className={cn(\n        \"flex w-full max-w-md flex-col items-center gap-3 px-6 py-10 text-center\",\n        variant === \"framed\" && \"rounded-2xl bg-card shadow-[var(--shadow-card)]\",\n        className,\n      )}\n    >\n      <div className=\"grid size-11 place-items-center rounded-xl bg-muted/65 text-foreground shadow-[var(--shadow-surface)]\">\n        {icon ?? <Tray size={20} weight=\"light\" aria-hidden />}\n      </div>\n      <div className=\"grid gap-1\">\n        <p className=\"text-sm font-normal text-foreground\">{title}</p>\n        <p className=\"max-w-[34ch] text-xs leading-relaxed text-muted-foreground\">\n          {description}\n        </p>\n      </div>\n      {actionLabel ? (\n        <Button size=\"sm\" variant=\"secondary\" onClick={onAction} className=\"mt-1\">\n          {actionLabel}\n        </Button>\n      ) : null}\n    </div>\n  )\n}\n\nexport { EmptyState }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

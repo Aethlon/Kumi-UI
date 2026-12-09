@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "running-now",
+  "title": "Running now",
+  "description": "Compact live run pill expanding into pausable background tasks.",
+  "dependencies": [
+    "@phosphor-icons/react"
+  ],
+  "registryDependencies": [
+    "button",
+    "utils"
+  ],
+  "files": [
+    {
+      "path": ".kumi-registry/running-now.tsx",
+      "content": "import * as React from \"react\"\nimport { CaretDown, Pause, Play } from \"@phosphor-icons/react\"\n\nimport { Button } from \"@/components/ui/button\"\nimport { cn } from \"@/lib/utils\"\n\ninterface RunningTask {\n  id: string\n  agent: string\n  step: string\n  waitingOnUser?: boolean\n  paused?: boolean\n}\n\nfunction RunningNow({\n  tasks: initialTasks,\n  onOpen,\n  className,\n}: {\n  tasks: RunningTask[]\n  onOpen?: (id: string) => void\n  className?: string\n}) {\n  const [open, setOpen] = React.useState(true)\n  const [tasks, setTasks] = React.useState(initialTasks)\n\n  const activeCount = tasks.filter((t) => !t.paused).length\n\n  return (\n    <div\n      data-slot=\"running-now\"\n      className={cn(\"flex w-full max-w-sm flex-col gap-2\", className)}\n    >\n      <button\n        type=\"button\"\n        aria-expanded={open}\n        onClick={() => setOpen((o) => !o)}\n        className=\"flex min-h-10 w-full items-center justify-between gap-2 rounded-full bg-card px-3.5 py-2 text-xs shadow-[var(--shadow-card)] transition-colors hover:bg-muted/65 outline-none focus-visible:ring-3 focus-visible:ring-ring/50\"\n      >\n        <span className=\"flex items-center gap-2\">\n          <span\n            aria-hidden\n            className={cn(\n              \"size-2 rounded-full bg-foreground\",\n              activeCount > 0 && \"s02-breathe\",\n            )}\n          />\n          <span className=\"font-normal text-foreground\">\n            {activeCount} running now\n          </span>\n        </span>\n        <CaretDown\n          size={13}\n          weight=\"light\"\n          className={cn(\n            \"text-muted-foreground transition-transform duration-200\",\n            open && \"rotate-180\",\n          )}\n          aria-hidden\n        />\n      </button>\n\n      {open ? (\n        <ul className=\"s02-pop-in grid gap-1.5 rounded-2xl bg-card p-2 shadow-[var(--shadow-modal)]\">\n          {tasks.map((task) => (\n            <li\n              key={task.id}\n              className=\"flex items-center justify-between gap-2 rounded-xl bg-muted/40 px-3 py-2\"\n            >\n              <div className=\"min-w-0 flex-1\">\n                <p className=\"truncate text-xs font-normal text-foreground\">{task.agent}</p>\n                <p className=\"truncate font-dotmatrix text-[0.65rem] text-muted-foreground\">\n                  {task.waitingOnUser ? \"NEEDS YOU · \" : \"\"}\n                  {task.step}\n                </p>\n              </div>\n              <div className=\"flex shrink-0 items-center gap-1\">\n                <Button\n                  size=\"icon-xs\"\n                  variant=\"ghost\"\n                  aria-label={task.paused ? `Resume ${task.agent}` : `Pause ${task.agent}`}\n                  onClick={() =>\n                    setTasks((prev) =>\n                      prev.map((t) =>\n                        t.id === task.id ? { ...t, paused: !t.paused } : t,\n                      ),\n                    )\n                  }\n                >\n                  {task.paused ? <Play size={12} weight=\"light\" /> : <Pause size={12} weight=\"light\" />}\n                </Button>\n                <Button\n                  size=\"xs\"\n                  variant={task.waitingOnUser ? \"default\" : \"secondary\"}\n                  onClick={() => onOpen?.(task.id)}\n                >\n                  Open\n                </Button>\n              </div>\n            </li>\n          ))}\n        </ul>\n      ) : null}\n    </div>\n  )\n}\n\nexport { RunningNow }\nexport type { RunningTask }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

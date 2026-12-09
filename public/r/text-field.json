@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "text-field",
+  "title": "Text field",
+  "description": "Labeled input with prefix, suffix, reveal, clear, and copy actions.",
+  "dependencies": [
+    "@phosphor-icons/react"
+  ],
+  "registryDependencies": [
+    "icons",
+    "input-group",
+    "label",
+    "utils"
+  ],
+  "files": [
+    {
+      "path": ".kumi-registry/text-field.tsx",
+      "content": "import * as React from \"react\"\nimport { Check, Copy, Eye, EyeSlash } from \"@phosphor-icons/react\"\nimport { XIcon } from \"@/lib/icons\"\n\nimport { InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput, InputGroupText } from \"@/components/ui/input-group\"\nimport { Label } from \"@/components/ui/label\"\nimport { cn } from \"@/lib/utils\"\n\nfunction TextField({\n  label,\n  hint,\n  error,\n  prefix,\n  suffix,\n  clearable = true,\n  copyable = false,\n  password = false,\n  maxLength,\n  value,\n  defaultValue = \"\",\n  onValueChange,\n  onChange,\n  className,\n  ...props\n}: Omit<React.ComponentProps<typeof InputGroupInput>, \"prefix\"> & {\n  label?: string\n  hint?: string\n  error?: string\n  prefix?: React.ReactNode\n  suffix?: React.ReactNode\n  clearable?: boolean\n  copyable?: boolean\n  password?: boolean\n  onValueChange?: (value: string) => void\n}) {\n  const id = React.useId()\n  const [internal, setInternal] = React.useState(String(defaultValue))\n  const [showSecret, setShowSecret] = React.useState(false)\n  const [copied, setCopied] = React.useState(false)\n  const current = value !== undefined ? String(value) : internal\n\n  function update(next: string) {\n    if (value === undefined) setInternal(next)\n    onValueChange?.(next)\n  }\n\n  return (\n    <div data-slot=\"text-field\" className={cn(\"grid w-full max-w-sm gap-1.5\", className)}>\n      {label ? (\n        <div className=\"flex items-baseline justify-between gap-2\">\n          <Label htmlFor={id}>{label}</Label>\n          {maxLength ? (\n            <span className=\"font-dotmatrix text-[0.65rem] text-muted-foreground tabular-nums\">\n              {current.length}/{maxLength}\n            </span>\n          ) : null}\n        </div>\n      ) : null}\n\n      <InputGroup>\n        {prefix ? (\n          <InputGroupAddon align=\"inline-start\">\n            <InputGroupText className=\"font-dotmatrix text-xs\">{prefix}</InputGroupText>\n          </InputGroupAddon>\n        ) : null}\n        <InputGroupInput\n          id={id}\n          type={password && !showSecret ? \"password\" : \"text\"}\n          value={current}\n          maxLength={maxLength}\n          aria-invalid={error ? true : undefined}\n          onChange={(e) => {\n            update(e.target.value)\n            onChange?.(e)\n          }}\n          {...props}\n        />\n        <InputGroupAddon align=\"inline-end\" className=\"gap-1\">\n          {suffix ? <InputGroupText className=\"font-dotmatrix text-xs\">{suffix}</InputGroupText> : null}\n          {clearable && current.length > 0 ? (\n            <InputGroupButton size=\"icon-xs\" aria-label=\"Clear field\" onClick={() => update(\"\")}>\n              <XIcon />\n            </InputGroupButton>\n          ) : null}\n          {password ? (\n            <InputGroupButton\n              size=\"icon-xs\"\n              aria-label={showSecret ? \"Hide value\" : \"Show value\"}\n              onClick={() => setShowSecret((s) => !s)}\n            >\n              {showSecret ? (\n                <EyeSlash size={13} weight=\"light\" />\n              ) : (\n                <Eye size={13} weight=\"light\" />\n              )}\n            </InputGroupButton>\n          ) : null}\n          {copyable && current.length > 0 ? (\n            <InputGroupButton\n              size=\"icon-xs\"\n              aria-label=\"Copy value\"\n              onClick={() => {\n                navigator.clipboard?.writeText(current).catch(() => {})\n                setCopied(true)\n                window.setTimeout(() => setCopied(false), 1200)\n              }}\n            >\n              {copied ? <Check size={12} weight=\"light\" /> : <Copy size={12} weight=\"light\" />}\n            </InputGroupButton>\n          ) : null}\n        </InputGroupAddon>\n      </InputGroup>\n\n      {error ? (\n        <p className=\"text-xs text-foreground\">{error}</p>\n      ) : hint ? (\n        <p className=\"text-xs text-muted-foreground\">{hint}</p>\n      ) : null}\n    </div>\n  )\n}\n\nexport { TextField }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

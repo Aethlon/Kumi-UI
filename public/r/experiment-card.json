@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "experiment-card",
+  "title": "Experiment card",
+  "description": "A/B test comparison plate with micro-chart and winner pick.",
+  "dependencies": [
+    "@phosphor-icons/react"
+  ],
+  "registryDependencies": [
+    "button",
+    "utils"
+  ],
+  "files": [
+    {
+      "path": ".kumi-registry/experiment-card.tsx",
+      "content": "import * as React from \"react\"\nimport { Trophy } from \"@phosphor-icons/react\"\n\nimport { Button } from \"@/components/ui/button\"\nimport { cn } from \"@/lib/utils\"\n\ninterface ExperimentVariant {\n  id: string\n  name: string\n  rate: string\n  points: number[]\n}\n\nfunction ExperimentCard({\n  title = \"Retry backoff prompt v2\",\n  metric = \"Success rate\",\n  variants,\n  onPickWinner,\n  className,\n}: {\n  title?: string\n  metric?: string\n  variants: ExperimentVariant[]\n  onPickWinner?: (variantId: string) => void\n  className?: string\n}) {\n  const [winner, setWinner] = React.useState<string | null>(null)\n  const [altMetric, setAltMetric] = React.useState(false)\n\n  return (\n    <section\n      data-slot=\"experiment-card\"\n      aria-label={title}\n      className={cn(\n        \"group/exp flex w-full max-w-md flex-col gap-3 rounded-2xl bg-card p-4 shadow-[var(--shadow-card)]\",\n        className,\n      )}\n    >\n      <div className=\"flex items-baseline justify-between gap-2\">\n        <div>\n          <p className=\"text-sm font-normal text-foreground\">{title}</p>\n          <p className=\"font-dotmatrix text-[0.65rem] text-muted-foreground uppercase\">\n            A/B · {altMetric ? \"P95 LATENCY\" : metric.toUpperCase()}\n          </p>\n        </div>\n        <Button size=\"xs\" variant=\"ghost\" onClick={() => setAltMetric((m) => !m)}>\n          Switch metric\n        </Button>\n      </div>\n\n      <div className=\"grid gap-2\">\n        {variants.map((variant, vIdx) => {\n          const isWinner = winner === variant.id\n          const maxPt = Math.max(1, ...variant.points)\n          return (\n            <div\n              key={variant.id}\n              className={cn(\n                \"flex items-center justify-between gap-3 rounded-xl px-3 py-2.5 transition-colors\",\n                isWinner\n                  ? \"bg-muted/80 shadow-[0_0_0_1px_color-mix(in_srgb,var(--foreground)_30%,transparent)]\"\n                  : \"bg-muted/35\",\n              )}\n            >\n              <div className=\"min-w-0 flex-1\">\n                <p className=\"truncate text-xs text-foreground\">{variant.name}</p>\n                <p className=\"font-dotmatrix text-sm text-foreground tabular-nums\">\n                  {altMetric ? (vIdx === 0 ? \"412ms\" : \"298ms\") : variant.rate}\n                </p>\n              </div>\n              <div className=\"flex h-6 w-20 items-end gap-0.5\" aria-hidden>\n                {variant.points.map((pt, idx) => (\n                  <span\n                    key={idx}\n                    className=\"flex-1 rounded-t-[1px] bg-foreground\"\n                    style={{\n                      height: `${(pt / maxPt) * 100}%`,\n                      opacity: vIdx === 0 ? 0.45 : 0.9,\n                    }}\n                  />\n                ))}\n              </div>\n              <Button\n                size=\"xs\"\n                variant={isWinner ? \"default\" : \"secondary\"}\n                onClick={() => {\n                  setWinner(variant.id)\n                  onPickWinner?.(variant.id)\n                }}\n                className=\"gap-1\"\n              >\n                {isWinner ? <Trophy size={11} weight=\"light\" aria-hidden /> : null}\n                {isWinner ? \"Winner\" : \"Pick\"}\n              </Button>\n            </div>\n          )\n        })}\n      </div>\n    </section>\n  )\n}\n\nexport { ExperimentCard }\nexport type { ExperimentVariant }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

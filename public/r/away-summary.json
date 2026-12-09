@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "away-summary",
+  "title": "Away summary",
+  "description": "Catch-up digest of items needing review or completed while away.",
+  "dependencies": [
+    "@phosphor-icons/react"
+  ],
+  "registryDependencies": [
+    "button",
+    "utils"
+  ],
+  "files": [
+    {
+      "path": ".kumi-registry/away-summary.tsx",
+      "content": "import * as React from \"react\"\nimport { ArrowRight } from \"@phosphor-icons/react\"\n\nimport { Button } from \"@/components/ui/button\"\nimport { cn } from \"@/lib/utils\"\n\ninterface AwaySummaryItem {\n  id: string\n  category: \"needs\" | \"failed\" | \"done\"\n  title: string\n  actionLabel?: string\n}\n\nconst SECTION_LABEL: Record<AwaySummaryItem[\"category\"], string> = {\n  needs: \"Needs you\",\n  failed: \"Failed\",\n  done: \"Completed\",\n}\n\nfunction AwaySummary({\n  durationAway = \"2h 14m\",\n  items,\n  onAction,\n  className,\n}: {\n  durationAway?: string\n  items: AwaySummaryItem[]\n  onAction?: (id: string) => void\n  className?: string\n}) {\n  const [handled, setHandled] = React.useState<Record<string, boolean>>({})\n\n  function trigger(id: string) {\n    setHandled((prev) => ({ ...prev, [id]: true }))\n    onAction?.(id)\n  }\n\n  return (\n    <section\n      data-slot=\"away-summary\"\n      aria-label=\"While you were away\"\n      className={cn(\n        \"flex w-full max-w-lg flex-col gap-3 rounded-2xl bg-card p-4 shadow-[var(--shadow-card)]\",\n        className,\n      )}\n    >\n      <div className=\"flex flex-wrap items-baseline justify-between gap-2 border-b border-border/30 pb-3\">\n        <div>\n          <p className=\"text-micro\">While you were away</p>\n          <p className=\"mt-1 text-base font-normal text-foreground\">\n            Gone for <span className=\"font-dotmatrix\">{durationAway}</span>\n          </p>\n        </div>\n        <span className=\"font-dotmatrix text-xs text-muted-foreground tabular-nums\">\n          {items.length} UPDATES\n        </span>\n      </div>\n\n      <ul className=\"grid gap-1.5\">\n        {items.map((item) => {\n          const isHandled = Boolean(handled[item.id])\n          return (\n            <li\n              key={item.id}\n              className={cn(\n                \"flex flex-wrap items-center justify-between gap-2 rounded-lg px-3 py-2 transition-opacity duration-200\",\n                isHandled ? \"bg-muted/25 opacity-55\" : \"bg-muted/45\",\n              )}\n            >\n              <div className=\"min-w-0 flex-1\">\n                <span className=\"font-dotmatrix text-[0.6rem] tracking-widest text-muted-foreground uppercase\">\n                  {SECTION_LABEL[item.category]}\n                </span>\n                <p className=\"truncate text-sm text-foreground\">{item.title}</p>\n              </div>\n              {item.actionLabel ? (\n                <Button\n                  size=\"xs\"\n                  variant={item.category === \"done\" || isHandled ? \"ghost\" : \"secondary\"}\n                  disabled={isHandled}\n                  onClick={() => trigger(item.id)}\n                  className=\"min-h-8 gap-1 sm:min-h-7\"\n                >\n                  {isHandled ? \"Handled\" : item.actionLabel}\n                  {!isHandled ? <ArrowRight size={12} weight=\"light\" aria-hidden /> : null}\n                </Button>\n              ) : null}\n            </li>\n          )\n        })}\n      </ul>\n    </section>\n  )\n}\n\nexport { AwaySummary }\nexport type { AwaySummaryItem }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

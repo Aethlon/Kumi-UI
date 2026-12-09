@@ -165,6 +165,25 @@
           "type": "registry:ui"
         }
       ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "button",
+        "utils"
+      ]
+    },
+    {
+      "name": "agent-branches",
+      "type": "registry:ui",
+      "title": "Agent branches",
+      "description": "Fork and join lanes for parallel sub-agents.",
+      "files": [
+        {
+          "path": ".kumi-registry/agent-branches.tsx",
+          "type": "registry:ui"
+        }
+      ],
       "registryDependencies": [
         "utils"
       ]
@@ -314,6 +333,40 @@
       ]
     },
     {
+      "name": "agent-graph",
+      "type": "registry:ui",
+      "title": "Agent graph",
+      "description": "Network of agents and tool calls with live pulse state.",
+      "files": [
+        {
+          "path": ".kumi-registry/agent-graph.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "utils"
+      ]
+    },
+    {
+      "name": "agent-handoff",
+      "type": "registry:ui",
+      "title": "Agent handoff",
+      "description": "Relay view of context kept and trimmed at each handoff.",
+      "files": [
+        {
+          "path": ".kumi-registry/agent-handoff.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "badge",
+        "utils"
+      ]
+    },
+    {
       "name": "agent-inbox",
       "type": "registry:ui",
       "title": "Agent inbox",
@@ -324,6 +377,9 @@
           "type": "registry:ui"
         }
       ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
       "registryDependencies": [
         "badge",
         "button",
@@ -332,6 +388,26 @@
         "icons",
         "progress",
         "status-indicator",
+        "utils"
+      ]
+    },
+    {
+      "name": "agent-issue-stack",
+      "type": "registry:ui",
+      "title": "Agent issue stack",
+      "description": "Interactive stack of findings surfaced by agents.",
+      "files": [
+        {
+          "path": ".kumi-registry/agent-issue-stack.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "badge",
+        "button",
         "utils"
       ]
     },
@@ -367,6 +443,21 @@
       "registryDependencies": [
         "badge",
         "button",
+        "utils"
+      ]
+    },
+    {
+      "name": "agent-loop",
+      "type": "registry:ui",
+      "title": "Agent loop",
+      "description": "Multi-stage execution pipeline with counted loopback arcs.",
+      "files": [
+        {
+          "path": ".kumi-registry/agent-loop.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
         "utils"
       ]
     },
@@ -452,6 +543,45 @@
       ],
       "registryDependencies": [
         "avatar",
+        "utils"
+      ]
+    },
+    {
+      "name": "agent-overlap-map",
+      "type": "registry:ui",
+      "title": "Agent overlap map",
+      "description": "Collision map linking agents touching shared resources.",
+      "files": [
+        {
+          "path": ".kumi-registry/agent-overlap-map.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "badge",
+        "utils"
+      ]
+    },
+    {
+      "name": "agent-plan",
+      "type": "registry:ui",
+      "title": "Agent plan",
+      "description": "Editable step plan with live playback and retry.",
+      "files": [
+        {
+          "path": ".kumi-registry/agent-plan.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "button",
+        "input",
         "utils"
       ]
     },
@@ -621,6 +751,36 @@
         "button",
         "input",
         "motion",
+        "utils"
+      ]
+    },
+    {
+      "name": "agent-time-split",
+      "type": "registry:ui",
+      "title": "Agent time split",
+      "description": "Tick breakdown of working, tool, wait, and idle durations.",
+      "files": [
+        {
+          "path": ".kumi-registry/agent-time-split.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "utils"
+      ]
+    },
+    {
+      "name": "agent-timing",
+      "type": "registry:ui",
+      "title": "Agent timing",
+      "description": "Digital signal timing waveform across cooperating agents.",
+      "files": [
+        {
+          "path": ".kumi-registry/agent-timing.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
         "utils"
       ]
     },
@@ -800,6 +960,27 @@
       ]
     },
     {
+      "name": "approval-gates",
+      "type": "registry:ui",
+      "title": "Approval gates",
+      "description": "Stacked tool approval queue with inline argument edits.",
+      "files": [
+        {
+          "path": ".kumi-registry/approval-gates.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "badge",
+        "button",
+        "textarea",
+        "utils"
+      ]
+    },
+    {
       "name": "approval-queue",
       "type": "registry:ui",
       "title": "Approval queue",
@@ -942,6 +1123,25 @@
       ]
     },
     {
+      "name": "away-summary",
+      "type": "registry:ui",
+      "title": "Away summary",
+      "description": "Catch-up digest of items needing review or completed while away.",
+      "files": [
+        {
+          "path": ".kumi-registry/away-summary.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "button",
+        "utils"
+      ]
+    },
+    {
       "name": "back-to-top",
       "type": "registry:ui",
       "title": "Back to top",
@@ -999,6 +1199,23 @@
       ]
     },
     {
+      "name": "billing-schedule",
+      "type": "registry:ui",
+      "title": "Billing schedule",
+      "description": "Interactive multi-phase billing builder with live totals.",
+      "files": [
+        {
+          "path": ".kumi-registry/billing-schedule.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "button",
+        "input",
+        "utils"
+      ]
+    },
+    {
       "name": "blur-text",
       "type": "registry:ui",
       "title": "Blur text",
@@ -1049,6 +1266,21 @@
       ],
       "registryDependencies": [
         "icons",
+        "utils"
+      ]
+    },
+    {
+      "name": "breakdown-chart",
+      "type": "registry:ui",
+      "title": "Breakdown chart",
+      "description": "Stacked proportion bars with slice switching and table.",
+      "files": [
+        {
+          "path": ".kumi-registry/breakdown-chart.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
         "utils"
       ]
     },
@@ -1178,6 +1410,44 @@
       ]
     },
     {
+      "name": "case-model",
+      "type": "registry:ui",
+      "title": "Case model",
+      "description": "Adaptive case plan with guarded stages and milestones.",
+      "files": [
+        {
+          "path": ".kumi-registry/case-model.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "badge",
+        "button",
+        "utils"
+      ]
+    },
+    {
+      "name": "change-summary",
+      "type": "registry:ui",
+      "title": "Change summary",
+      "description": "Comparative metric rows with period-over-period deltas.",
+      "files": [
+        {
+          "path": ".kumi-registry/change-summary.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "utils"
+      ]
+    },
+    {
       "name": "chart",
       "type": "registry:ui",
       "title": "Chart",
@@ -1231,6 +1501,26 @@
       "registryDependencies": [
         "button",
         "sparkline",
+        "utils"
+      ]
+    },
+    {
+      "name": "chat-composer",
+      "type": "registry:ui",
+      "title": "Chat composer",
+      "description": "Rich composer with model picker, apps, voice, and approval toggle.",
+      "files": [
+        {
+          "path": ".kumi-registry/chat-composer.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "button",
+        "textarea",
         "utils"
       ]
     },
@@ -1437,6 +1727,24 @@
       ]
     },
     {
+      "name": "command-menu",
+      "type": "registry:ui",
+      "title": "Command menu",
+      "description": "Searchable command bar with shortcuts and tool actions.",
+      "files": [
+        {
+          "path": ".kumi-registry/command-menu.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "icons",
+        "input",
+        "kbd",
+        "utils"
+      ]
+    },
+    {
       "name": "command-trigger",
       "type": "registry:ui",
       "title": "Command trigger",
@@ -1514,6 +1822,21 @@
       ]
     },
     {
+      "name": "compact-breakdown",
+      "type": "registry:ui",
+      "title": "Compact breakdown",
+      "description": "Period-switchable proportional breakdown card.",
+      "files": [
+        {
+          "path": ".kumi-registry/compact-breakdown.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "utils"
+      ]
+    },
+    {
       "name": "confidence-indicator",
       "type": "registry:ui",
       "title": "Confidence indicator",
@@ -1525,6 +1848,25 @@
         }
       ],
       "registryDependencies": [
+        "utils"
+      ]
+    },
+    {
+      "name": "conflict-radar",
+      "type": "registry:ui",
+      "title": "Conflict radar",
+      "description": "Concurrent branch conflict resolver with merge gate.",
+      "files": [
+        {
+          "path": ".kumi-registry/conflict-radar.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "button",
         "utils"
       ]
     },
@@ -1867,6 +2209,25 @@
       ]
     },
     {
+      "name": "decision-inbox",
+      "type": "registry:ui",
+      "title": "Decision inbox",
+      "description": "Binary decision queue with one-tap answers and undo.",
+      "files": [
+        {
+          "path": ".kumi-registry/decision-inbox.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "button",
+        "utils"
+      ]
+    },
+    {
       "name": "decision-loop",
       "type": "registry:ui",
       "title": "Decision loop",
@@ -1937,6 +2298,38 @@
         "badge",
         "button",
         "input",
+        "utils"
+      ]
+    },
+    {
+      "name": "deep-research-progress",
+      "type": "registry:ui",
+      "title": "Deep research progress",
+      "description": "Linked discovered sources mapped to synthesizing report sections.",
+      "files": [
+        {
+          "path": ".kumi-registry/deep-research-progress.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "utils"
+      ]
+    },
+    {
+      "name": "delegate-board",
+      "type": "registry:ui",
+      "title": "Delegate board",
+      "description": "Task delegation board with projected agent load and auto-route.",
+      "files": [
+        {
+          "path": ".kumi-registry/delegate-board.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "button",
+        "switch",
         "utils"
       ]
     },
@@ -2112,6 +2505,26 @@
       ]
     },
     {
+      "name": "dropzone",
+      "type": "registry:ui",
+      "title": "Dropzone",
+      "description": "Multi-file upload dropzone with progress and error retry.",
+      "files": [
+        {
+          "path": ".kumi-registry/dropzone.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "button",
+        "progress",
+        "utils"
+      ]
+    },
+    {
       "name": "editor-tabs",
       "type": "registry:ui",
       "title": "Editor tabs",
@@ -2125,6 +2538,26 @@
       "registryDependencies": [
         "file-icon",
         "icons",
+        "utils"
+      ]
+    },
+    {
+      "name": "email-draft",
+      "type": "registry:ui",
+      "title": "Email draft",
+      "description": "Editable AI email draft with recipient switcher and attachments.",
+      "files": [
+        {
+          "path": ".kumi-registry/email-draft.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "button",
+        "textarea",
         "utils"
       ]
     },
@@ -2162,6 +2595,25 @@
       ],
       "dependencies": [
         "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "button",
+        "utils"
+      ]
+    },
+    {
+      "name": "empty-state",
+      "type": "registry:ui",
+      "title": "Empty state",
+      "description": "Matte empty state panel with icon tile and recovery action.",
+      "files": [
+        {
+          "path": ".kumi-registry/empty-state.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
       ],
       "registryDependencies": [
         "button",
@@ -2312,6 +2764,45 @@
       ]
     },
     {
+      "name": "experiment-card",
+      "type": "registry:ui",
+      "title": "Experiment card",
+      "description": "A/B test comparison plate with micro-chart and winner pick.",
+      "files": [
+        {
+          "path": ".kumi-registry/experiment-card.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "button",
+        "utils"
+      ]
+    },
+    {
+      "name": "extraction-review",
+      "type": "registry:ui",
+      "title": "Extraction review",
+      "description": "Document extraction table with provenance spans and mismatch flags.",
+      "files": [
+        {
+          "path": ".kumi-registry/extraction-review.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "badge",
+        "button",
+        "utils"
+      ]
+    },
+    {
       "name": "fallback-chain",
       "type": "registry:ui",
       "title": "Fallback chain",
@@ -2324,6 +2815,21 @@
       ],
       "dependencies": [
         "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "utils"
+      ]
+    },
+    {
+      "name": "fan-out-grid",
+      "type": "registry:ui",
+      "title": "Fan-out grid",
+      "description": "Parallel worker cell grid showing completion, retries, and failures.",
+      "files": [
+        {
+          "path": ".kumi-registry/fan-out-grid.tsx",
+          "type": "registry:ui"
+        }
       ],
       "registryDependencies": [
         "utils"
@@ -2612,6 +3118,44 @@
       ]
     },
     {
+      "name": "handoff-relay",
+      "type": "registry:ui",
+      "title": "Handoff relay",
+      "description": "Replayable baton relay across agent roles with chronological log.",
+      "files": [
+        {
+          "path": ".kumi-registry/handoff-relay.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "button",
+        "utils"
+      ]
+    },
+    {
+      "name": "handoff-swimlanes",
+      "type": "registry:ui",
+      "title": "Handoff swimlanes",
+      "description": "Horizontal swimlanes with handoffs and inline approval gates.",
+      "files": [
+        {
+          "path": ".kumi-registry/handoff-swimlanes.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "button",
+        "utils"
+      ]
+    },
+    {
       "name": "hover-card",
       "type": "registry:ui",
       "title": "Hover card",
@@ -2829,6 +3373,25 @@
       ]
     },
     {
+      "name": "judge-bracket",
+      "type": "registry:ui",
+      "title": "Judge bracket",
+      "description": "Head-to-head LLM judge bracket with side-by-side comparison.",
+      "files": [
+        {
+          "path": ".kumi-registry/judge-bracket.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "badge",
+        "utils"
+      ]
+    },
+    {
       "name": "kanban-board",
       "type": "registry:ui",
       "title": "Kanban Board",
@@ -2864,6 +3427,21 @@
       ]
     },
     {
+      "name": "kpi-chart",
+      "type": "registry:ui",
+      "title": "KPI chart",
+      "description": "Dual-series telemetry chart with interactive crosshair scrubbing.",
+      "files": [
+        {
+          "path": ".kumi-registry/kpi-chart.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "utils"
+      ]
+    },
+    {
       "name": "label",
       "type": "registry:ui",
       "title": "Label",
@@ -2886,6 +3464,21 @@
       "files": [
         {
           "path": ".kumi-registry/latency-indicator.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "utils"
+      ]
+    },
+    {
+      "name": "latency-range",
+      "type": "registry:ui",
+      "title": "Latency range",
+      "description": "Hourly p50-p95 range whisker chart against SLO target.",
+      "files": [
+        {
+          "path": ".kumi-registry/latency-range.tsx",
           "type": "registry:ui"
         }
       ],
@@ -3230,6 +3823,21 @@
       ]
     },
     {
+      "name": "metering-chart",
+      "type": "registry:ui",
+      "title": "Metering chart",
+      "description": "Live metered consumption bars with rolling totals.",
+      "files": [
+        {
+          "path": ".kumi-registry/metering-chart.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "utils"
+      ]
+    },
+    {
       "name": "metric-card",
       "type": "registry:ui",
       "title": "Metric card",
@@ -3498,6 +4106,24 @@
       ]
     },
     {
+      "name": "otp-input",
+      "type": "registry:ui",
+      "title": "OTP input",
+      "description": "Segmented verification code field with paste support.",
+      "files": [
+        {
+          "path": ".kumi-registry/otp-input.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "utils"
+      ]
+    },
+    {
       "name": "pagination",
       "type": "registry:ui",
       "title": "Pagination",
@@ -3511,6 +4137,25 @@
       "registryDependencies": [
         "button",
         "icons",
+        "utils"
+      ]
+    },
+    {
+      "name": "parallel-attempts",
+      "type": "registry:ui",
+      "title": "Parallel attempts",
+      "description": "Live race across candidate models with scores and selection.",
+      "files": [
+        {
+          "path": ".kumi-registry/parallel-attempts.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "badge",
         "utils"
       ]
     },
@@ -3594,6 +4239,21 @@
       ]
     },
     {
+      "name": "plan-vs-actual",
+      "type": "registry:ui",
+      "title": "Plan vs actual",
+      "description": "Actual execution bars layered over dashed planned estimates.",
+      "files": [
+        {
+          "path": ".kumi-registry/plan-vs-actual.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "utils"
+      ]
+    },
+    {
       "name": "popover",
       "type": "registry:ui",
       "title": "Popover",
@@ -3648,6 +4308,26 @@
         "@base-ui/react"
       ],
       "registryDependencies": [
+        "utils"
+      ]
+    },
+    {
+      "name": "progress-tracker",
+      "type": "registry:ui",
+      "title": "Progress tracker",
+      "description": "Onboarding checklist with progress bar and auto-play.",
+      "files": [
+        {
+          "path": ".kumi-registry/progress-tracker.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "button",
+        "progress",
         "utils"
       ]
     },
@@ -3861,6 +4541,24 @@
       ]
     },
     {
+      "name": "rating",
+      "type": "registry:ui",
+      "title": "Rating",
+      "description": "Star and thumbs feedback control with toggle clear.",
+      "files": [
+        {
+          "path": ".kumi-registry/rating.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "utils"
+      ]
+    },
+    {
       "name": "rating-input",
       "type": "registry:ui",
       "title": "Rating input",
@@ -3944,9 +4642,25 @@
         }
       ],
       "registryDependencies": [
+        "button",
         "field",
         "input",
         "textarea",
+        "utils"
+      ]
+    },
+    {
+      "name": "repo-map",
+      "type": "registry:ui",
+      "title": "Repo map",
+      "description": "Proportional codebase treemap showing active agent hotspots.",
+      "files": [
+        {
+          "path": ".kumi-registry/repo-map.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
         "utils"
       ]
     },
@@ -3975,6 +4689,21 @@
       "files": [
         {
           "path": ".kumi-registry/rerank-list.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "utils"
+      ]
+    },
+    {
+      "name": "resizable",
+      "type": "registry:ui",
+      "title": "Resizable",
+      "description": "Split pane layout with draggable and keyboard-accessible divider.",
+      "files": [
+        {
+          "path": ".kumi-registry/resizable.tsx",
           "type": "registry:ui"
         }
       ],
@@ -4133,6 +4862,26 @@
       ]
     },
     {
+      "name": "run-controls",
+      "type": "registry:ui",
+      "title": "Run controls",
+      "description": "Unified transport bar with stop, resume, retry, steer, and mode toggle.",
+      "files": [
+        {
+          "path": ".kumi-registry/run-controls.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "button",
+        "input",
+        "utils"
+      ]
+    },
+    {
       "name": "run-history",
       "type": "registry:ui",
       "title": "Run history",
@@ -4168,6 +4917,44 @@
       ]
     },
     {
+      "name": "run-window",
+      "type": "registry:ui",
+      "title": "Run window",
+      "description": "Interactive UTC execution window slider on a 24h ruler.",
+      "files": [
+        {
+          "path": ".kumi-registry/run-window.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "button",
+        "utils"
+      ]
+    },
+    {
+      "name": "running-now",
+      "type": "registry:ui",
+      "title": "Running now",
+      "description": "Compact live run pill expanding into pausable background tasks.",
+      "files": [
+        {
+          "path": ".kumi-registry/running-now.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "button",
+        "utils"
+      ]
+    },
+    {
       "name": "sandbox-status",
       "type": "registry:ui",
       "title": "Sandbox status",
@@ -4185,6 +4972,21 @@
         "button",
         "progress",
         "status-indicator",
+        "utils"
+      ]
+    },
+    {
+      "name": "scheduled-runs",
+      "type": "registry:ui",
+      "title": "Scheduled runs",
+      "description": "Weekly session load planner with capacity bars and splits.",
+      "files": [
+        {
+          "path": ".kumi-registry/scheduled-runs.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
         "utils"
       ]
     },
@@ -4507,6 +5309,21 @@
       ]
     },
     {
+      "name": "source-map",
+      "type": "registry:ui",
+      "title": "Source map",
+      "description": "Schema-to-document provenance viewer with missing-field markers.",
+      "files": [
+        {
+          "path": ".kumi-registry/source-map.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "utils"
+      ]
+    },
+    {
       "name": "sparkles",
       "type": "registry:ui",
       "title": "Sparkles",
@@ -4607,6 +5424,24 @@
       ]
     },
     {
+      "name": "stat-card",
+      "type": "registry:ui",
+      "title": "Stat card",
+      "description": "Compact metric plate with delta pill and spark bars.",
+      "files": [
+        {
+          "path": ".kumi-registry/stat-card.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "utils"
+      ]
+    },
+    {
       "name": "status-indicator",
       "type": "registry:ui",
       "title": "Status indicator",
@@ -4637,6 +5472,27 @@
       ],
       "registryDependencies": [
         "icons",
+        "utils"
+      ]
+    },
+    {
+      "name": "stepper-form",
+      "type": "registry:ui",
+      "title": "Stepper form",
+      "description": "Multi-step onboarding card with inline validation and completion.",
+      "files": [
+        {
+          "path": ".kumi-registry/stepper-form.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "button",
+        "field",
+        "input",
         "utils"
       ]
     },
@@ -4814,6 +5670,49 @@
       ]
     },
     {
+      "name": "text-area",
+      "type": "registry:ui",
+      "title": "Text area",
+      "description": "Auto-sizing multi-line input with expand toggle and character limit.",
+      "files": [
+        {
+          "path": ".kumi-registry/text-area.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "button",
+        "kbd",
+        "label",
+        "textarea",
+        "utils"
+      ]
+    },
+    {
+      "name": "text-field",
+      "type": "registry:ui",
+      "title": "Text field",
+      "description": "Labeled input with prefix, suffix, reveal, clear, and copy actions.",
+      "files": [
+        {
+          "path": ".kumi-registry/text-field.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "icons",
+        "input-group",
+        "label",
+        "utils"
+      ]
+    },
+    {
       "name": "text-scramble",
       "type": "registry:ui",
       "title": "Text scramble",
@@ -4875,6 +5774,25 @@
           "path": ".kumi-registry/thinking-loader.tsx",
           "type": "registry:ui"
         }
+      ],
+      "registryDependencies": [
+        "spinner",
+        "utils"
+      ]
+    },
+    {
+      "name": "thinking-state",
+      "type": "registry:ui",
+      "title": "Thinking state",
+      "description": "Collapsible reasoning trace with elapsed clock and sources.",
+      "files": [
+        {
+          "path": ".kumi-registry/thinking-state.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
       ],
       "registryDependencies": [
         "spinner",
@@ -4969,6 +5887,25 @@
       ]
     },
     {
+      "name": "tips-panel",
+      "type": "registry:ui",
+      "title": "Tips panel",
+      "description": "Actionable improvement cards that transition cleanly to done.",
+      "files": [
+        {
+          "path": ".kumi-registry/tips-panel.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "button",
+        "utils"
+      ]
+    },
+    {
       "name": "toast",
       "type": "registry:ui",
       "title": "Toast",
@@ -4985,6 +5922,25 @@
       "registryDependencies": [
         "button",
         "icons",
+        "utils"
+      ]
+    },
+    {
+      "name": "toaster",
+      "type": "registry:ui",
+      "title": "Toaster",
+      "description": "Stacked notification deck supporting promise morphing and dismissal.",
+      "files": [
+        {
+          "path": ".kumi-registry/toaster.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "button",
         "utils"
       ]
     },
@@ -5155,6 +6111,41 @@
         "collapsible",
         "icons",
         "spinner",
+        "utils"
+      ]
+    },
+    {
+      "name": "tool-call-card",
+      "type": "registry:ui",
+      "title": "Tool call card",
+      "description": "Expandable tool invocation cards with group counter and copy.",
+      "files": [
+        {
+          "path": ".kumi-registry/tool-call-card.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "button",
+        "spinner",
+        "utils"
+      ]
+    },
+    {
+      "name": "tool-calls-network",
+      "type": "registry:ui",
+      "title": "Tool calls network",
+      "description": "DevTools-style waterfall inspector for LLM and tool calls.",
+      "files": [
+        {
+          "path": ".kumi-registry/tool-calls-network.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
         "utils"
       ]
     },
@@ -5447,6 +6438,26 @@
       "registryDependencies": [
         "button",
         "icons",
+        "utils"
+      ]
+    },
+    {
+      "name": "writing-assistant",
+      "type": "registry:ui",
+      "title": "Writing assistant",
+      "description": "Interactive rewrite card with tone presets and dictation toggle.",
+      "files": [
+        {
+          "path": ".kumi-registry/writing-assistant.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "button",
+        "textarea",
         "utils"
       ]
     }

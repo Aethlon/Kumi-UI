@@ -8,7 +8,7 @@
   "llmsFull": "https://kumi.aethlon.xyz/llms-full.txt",
   "registryBase": "https://kumi.aethlon.xyz/r/{name}.json",
   "install": "npx shadcn@latest add @kumi/<name>",
-  "total": 298,
+  "total": 354,
   "components": [
     {
       "name": "accordion",
@@ -137,6 +137,33 @@
       "docs": "https://kumi.aethlon.xyz/components/agent-board",
       "guide": "https://kumi.aethlon.xyz/m/agent-board.md",
       "example": "https://kumi.aethlon.xyz/components/agent-board",
+      "capabilities": {
+        "ssr": true,
+        "darkMode": true,
+        "keyboardNavigation": true,
+        "responsive": true,
+        "reducedMotion": true
+      }
+    },
+    {
+      "name": "agent-branches",
+      "title": "Agent branches",
+      "description": "Fork and join lanes for parallel sub-agents.",
+      "category": "Agents",
+      "variants": [],
+      "status": "stable",
+      "tags": [
+        "agents",
+        "kumi",
+        "base-ui"
+      ],
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registry": "https://kumi.aethlon.xyz/r/agent-branches.json",
+      "docs": "https://kumi.aethlon.xyz/components/agent-branches",
+      "guide": "https://kumi.aethlon.xyz/m/agent-branches.md",
+      "example": "https://kumi.aethlon.xyz/components/agent-branches",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -362,6 +389,60 @@
       }
     },
     {
+      "name": "agent-graph",
+      "title": "Agent graph",
+      "description": "Network of agents and tool calls with live pulse state.",
+      "category": "Agents",
+      "variants": [],
+      "status": "stable",
+      "tags": [
+        "agents",
+        "kumi",
+        "base-ui"
+      ],
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registry": "https://kumi.aethlon.xyz/r/agent-graph.json",
+      "docs": "https://kumi.aethlon.xyz/components/agent-graph",
+      "guide": "https://kumi.aethlon.xyz/m/agent-graph.md",
+      "example": "https://kumi.aethlon.xyz/components/agent-graph",
+      "capabilities": {
+        "ssr": true,
+        "darkMode": true,
+        "keyboardNavigation": true,
+        "responsive": true,
+        "reducedMotion": true
+      }
+    },
+    {
+      "name": "agent-handoff",
+      "title": "Agent handoff",
+      "description": "Relay view of context kept and trimmed at each handoff.",
+      "category": "Agents",
+      "variants": [],
+      "status": "stable",
+      "tags": [
+        "agents",
+        "kumi",
+        "base-ui"
+      ],
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registry": "https://kumi.aethlon.xyz/r/agent-handoff.json",
+      "docs": "https://kumi.aethlon.xyz/components/agent-handoff",
+      "guide": "https://kumi.aethlon.xyz/m/agent-handoff.md",
+      "example": "https://kumi.aethlon.xyz/components/agent-handoff",
+      "capabilities": {
+        "ssr": true,
+        "darkMode": true,
+        "keyboardNavigation": true,
+        "responsive": true,
+        "reducedMotion": true
+      }
+    },
+    {
       "name": "agent-inbox",
       "title": "Agent inbox",
       "description": "Operator inbox for approvals, questions and errors, decided in place.",
@@ -380,6 +461,33 @@
       "docs": "https://kumi.aethlon.xyz/components/agent-inbox",
       "guide": "https://kumi.aethlon.xyz/m/agent-inbox.md",
       "example": "https://kumi.aethlon.xyz/components/agent-inbox",
+      "capabilities": {
+        "ssr": true,
+        "darkMode": true,
+        "keyboardNavigation": true,
+        "responsive": true,
+        "reducedMotion": true
+      }
+    },
+    {
+      "name": "agent-issue-stack",
+      "title": "Agent issue stack",
+      "description": "Interactive stack of findings surfaced by agents.",
+      "category": "Agents",
+      "variants": [],
+      "status": "stable",
+      "tags": [
+        "agents",
+        "kumi",
+        "base-ui"
+      ],
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registry": "https://kumi.aethlon.xyz/r/agent-issue-stack.json",
+      "docs": "https://kumi.aethlon.xyz/components/agent-issue-stack",
+      "guide": "https://kumi.aethlon.xyz/m/agent-issue-stack.md",
+      "example": "https://kumi.aethlon.xyz/components/agent-issue-stack",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -434,6 +542,33 @@
       "docs": "https://kumi.aethlon.xyz/components/agent-ledger",
       "guide": "https://kumi.aethlon.xyz/m/agent-ledger.md",
       "example": "https://kumi.aethlon.xyz/components/agent-ledger",
+      "capabilities": {
+        "ssr": true,
+        "darkMode": true,
+        "keyboardNavigation": true,
+        "responsive": true,
+        "reducedMotion": true
+      }
+    },
+    {
+      "name": "agent-loop",
+      "title": "Agent loop",
+      "description": "Multi-stage execution pipeline with counted loopback arcs.",
+      "category": "Agents",
+      "variants": [],
+      "status": "stable",
+      "tags": [
+        "agents",
+        "kumi",
+        "base-ui"
+      ],
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registry": "https://kumi.aethlon.xyz/r/agent-loop.json",
+      "docs": "https://kumi.aethlon.xyz/components/agent-loop",
+      "guide": "https://kumi.aethlon.xyz/m/agent-loop.md",
+      "example": "https://kumi.aethlon.xyz/components/agent-loop",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -542,6 +677,60 @@
       "docs": "https://kumi.aethlon.xyz/components/agent-org-chart",
       "guide": "https://kumi.aethlon.xyz/m/agent-org-chart.md",
       "example": "https://kumi.aethlon.xyz/components/agent-org-chart",
+      "capabilities": {
+        "ssr": true,
+        "darkMode": true,
+        "keyboardNavigation": true,
+        "responsive": true,
+        "reducedMotion": true
+      }
+    },
+    {
+      "name": "agent-overlap-map",
+      "title": "Agent overlap map",
+      "description": "Collision map linking agents touching shared resources.",
+      "category": "Agents",
+      "variants": [],
+      "status": "stable",
+      "tags": [
+        "agents",
+        "kumi",
+        "base-ui"
+      ],
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registry": "https://kumi.aethlon.xyz/r/agent-overlap-map.json",
+      "docs": "https://kumi.aethlon.xyz/components/agent-overlap-map",
+      "guide": "https://kumi.aethlon.xyz/m/agent-overlap-map.md",
+      "example": "https://kumi.aethlon.xyz/components/agent-overlap-map",
+      "capabilities": {
+        "ssr": true,
+        "darkMode": true,
+        "keyboardNavigation": true,
+        "responsive": true,
+        "reducedMotion": true
+      }
+    },
+    {
+      "name": "agent-plan",
+      "title": "Agent plan",
+      "description": "Editable step plan with live playback and retry.",
+      "category": "Agents",
+      "variants": [],
+      "status": "stable",
+      "tags": [
+        "agents",
+        "kumi",
+        "base-ui"
+      ],
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registry": "https://kumi.aethlon.xyz/r/agent-plan.json",
+      "docs": "https://kumi.aethlon.xyz/components/agent-plan",
+      "guide": "https://kumi.aethlon.xyz/m/agent-plan.md",
+      "example": "https://kumi.aethlon.xyz/components/agent-plan",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -794,6 +983,60 @@
       }
     },
     {
+      "name": "agent-time-split",
+      "title": "Agent time split",
+      "description": "Tick breakdown of working, tool, wait, and idle durations.",
+      "category": "Agents",
+      "variants": [],
+      "status": "stable",
+      "tags": [
+        "agents",
+        "kumi",
+        "base-ui"
+      ],
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registry": "https://kumi.aethlon.xyz/r/agent-time-split.json",
+      "docs": "https://kumi.aethlon.xyz/components/agent-time-split",
+      "guide": "https://kumi.aethlon.xyz/m/agent-time-split.md",
+      "example": "https://kumi.aethlon.xyz/components/agent-time-split",
+      "capabilities": {
+        "ssr": true,
+        "darkMode": true,
+        "keyboardNavigation": true,
+        "responsive": true,
+        "reducedMotion": true
+      }
+    },
+    {
+      "name": "agent-timing",
+      "title": "Agent timing",
+      "description": "Digital signal timing waveform across cooperating agents.",
+      "category": "Agents",
+      "variants": [],
+      "status": "stable",
+      "tags": [
+        "agents",
+        "kumi",
+        "base-ui"
+      ],
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registry": "https://kumi.aethlon.xyz/r/agent-timing.json",
+      "docs": "https://kumi.aethlon.xyz/components/agent-timing",
+      "guide": "https://kumi.aethlon.xyz/m/agent-timing.md",
+      "example": "https://kumi.aethlon.xyz/components/agent-timing",
+      "capabilities": {
+        "ssr": true,
+        "darkMode": true,
+        "keyboardNavigation": true,
+        "responsive": true,
+        "reducedMotion": true
+      }
+    },
+    {
       "name": "agent-trail",
       "title": "Agent trail",
       "description": "Quiet dotted rail of run steps with a live expanded step and an approval pause.",
@@ -1037,6 +1280,33 @@
       }
     },
     {
+      "name": "approval-gates",
+      "title": "Approval gates",
+      "description": "Stacked tool approval queue with inline argument edits.",
+      "category": "Agents",
+      "variants": [],
+      "status": "stable",
+      "tags": [
+        "agents",
+        "kumi",
+        "base-ui"
+      ],
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registry": "https://kumi.aethlon.xyz/r/approval-gates.json",
+      "docs": "https://kumi.aethlon.xyz/components/approval-gates",
+      "guide": "https://kumi.aethlon.xyz/m/approval-gates.md",
+      "example": "https://kumi.aethlon.xyz/components/approval-gates",
+      "capabilities": {
+        "ssr": true,
+        "darkMode": true,
+        "keyboardNavigation": true,
+        "responsive": true,
+        "reducedMotion": true
+      }
+    },
+    {
       "name": "approval-queue",
       "title": "Approval queue",
       "description": "Pending approvals decided one at a time.",
@@ -1253,6 +1523,33 @@
       }
     },
     {
+      "name": "away-summary",
+      "title": "Away summary",
+      "description": "Catch-up digest of items needing review or completed while away.",
+      "category": "Agents",
+      "variants": [],
+      "status": "stable",
+      "tags": [
+        "agents",
+        "kumi",
+        "base-ui"
+      ],
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registry": "https://kumi.aethlon.xyz/r/away-summary.json",
+      "docs": "https://kumi.aethlon.xyz/components/away-summary",
+      "guide": "https://kumi.aethlon.xyz/m/away-summary.md",
+      "example": "https://kumi.aethlon.xyz/components/away-summary",
+      "capabilities": {
+        "ssr": true,
+        "darkMode": true,
+        "keyboardNavigation": true,
+        "responsive": true,
+        "reducedMotion": true
+      }
+    },
+    {
       "name": "back-to-top",
       "title": "Back to top",
       "description": "Return-to-top control that appears after scrolling.",
@@ -1334,6 +1631,33 @@
       }
     },
     {
+      "name": "billing-schedule",
+      "title": "Billing schedule",
+      "description": "Interactive multi-phase billing builder with live totals.",
+      "category": "Forms",
+      "variants": [],
+      "status": "stable",
+      "tags": [
+        "forms",
+        "kumi",
+        "base-ui"
+      ],
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registry": "https://kumi.aethlon.xyz/r/billing-schedule.json",
+      "docs": "https://kumi.aethlon.xyz/components/billing-schedule",
+      "guide": "https://kumi.aethlon.xyz/m/billing-schedule.md",
+      "example": "https://kumi.aethlon.xyz/components/billing-schedule",
+      "capabilities": {
+        "ssr": true,
+        "darkMode": true,
+        "keyboardNavigation": true,
+        "responsive": true,
+        "reducedMotion": true
+      }
+    },
+    {
       "name": "blur-text",
       "title": "Blur text",
       "description": "Word-by-word blur-to-clear heading reveal on entering view.",
@@ -1406,6 +1730,33 @@
       "docs": "https://kumi.aethlon.xyz/components/breadcrumb",
       "guide": "https://kumi.aethlon.xyz/m/breadcrumb.md",
       "example": "https://kumi.aethlon.xyz/components/breadcrumb",
+      "capabilities": {
+        "ssr": true,
+        "darkMode": true,
+        "keyboardNavigation": true,
+        "responsive": true,
+        "reducedMotion": true
+      }
+    },
+    {
+      "name": "breakdown-chart",
+      "title": "Breakdown chart",
+      "description": "Stacked proportion bars with slice switching and table.",
+      "category": "Data display",
+      "variants": [],
+      "status": "stable",
+      "tags": [
+        "data-display",
+        "kumi",
+        "base-ui"
+      ],
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registry": "https://kumi.aethlon.xyz/r/breakdown-chart.json",
+      "docs": "https://kumi.aethlon.xyz/components/breakdown-chart",
+      "guide": "https://kumi.aethlon.xyz/m/breakdown-chart.md",
+      "example": "https://kumi.aethlon.xyz/components/breakdown-chart",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -1604,6 +1955,60 @@
       }
     },
     {
+      "name": "case-model",
+      "title": "Case model",
+      "description": "Adaptive case plan with guarded stages and milestones.",
+      "category": "Agents",
+      "variants": [],
+      "status": "stable",
+      "tags": [
+        "agents",
+        "kumi",
+        "base-ui"
+      ],
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registry": "https://kumi.aethlon.xyz/r/case-model.json",
+      "docs": "https://kumi.aethlon.xyz/components/case-model",
+      "guide": "https://kumi.aethlon.xyz/m/case-model.md",
+      "example": "https://kumi.aethlon.xyz/components/case-model",
+      "capabilities": {
+        "ssr": true,
+        "darkMode": true,
+        "keyboardNavigation": true,
+        "responsive": true,
+        "reducedMotion": true
+      }
+    },
+    {
+      "name": "change-summary",
+      "title": "Change summary",
+      "description": "Comparative metric rows with period-over-period deltas.",
+      "category": "Data display",
+      "variants": [],
+      "status": "stable",
+      "tags": [
+        "data-display",
+        "kumi",
+        "base-ui"
+      ],
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registry": "https://kumi.aethlon.xyz/r/change-summary.json",
+      "docs": "https://kumi.aethlon.xyz/components/change-summary",
+      "guide": "https://kumi.aethlon.xyz/m/change-summary.md",
+      "example": "https://kumi.aethlon.xyz/components/change-summary",
+      "capabilities": {
+        "ssr": true,
+        "darkMode": true,
+        "keyboardNavigation": true,
+        "responsive": true,
+        "reducedMotion": true
+      }
+    },
+    {
       "name": "chart",
       "title": "Chart",
       "description": "Recharts wrapper wired to the token system.",
@@ -1676,6 +2081,33 @@
       "docs": "https://kumi.aethlon.xyz/components/chart-widget",
       "guide": "https://kumi.aethlon.xyz/m/chart-widget.md",
       "example": "https://kumi.aethlon.xyz/components/chart-widget",
+      "capabilities": {
+        "ssr": true,
+        "darkMode": true,
+        "keyboardNavigation": true,
+        "responsive": true,
+        "reducedMotion": true
+      }
+    },
+    {
+      "name": "chat-composer",
+      "title": "Chat composer",
+      "description": "Rich composer with model picker, apps, voice, and approval toggle.",
+      "category": "Composer",
+      "variants": [],
+      "status": "stable",
+      "tags": [
+        "composer",
+        "kumi",
+        "base-ui"
+      ],
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registry": "https://kumi.aethlon.xyz/r/chat-composer.json",
+      "docs": "https://kumi.aethlon.xyz/components/chat-composer",
+      "guide": "https://kumi.aethlon.xyz/m/chat-composer.md",
+      "example": "https://kumi.aethlon.xyz/components/chat-composer",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -1982,6 +2414,33 @@
       }
     },
     {
+      "name": "command-menu",
+      "title": "Command menu",
+      "description": "Searchable command bar with shortcuts and tool actions.",
+      "category": "Navigation",
+      "variants": [],
+      "status": "stable",
+      "tags": [
+        "navigation",
+        "kumi",
+        "base-ui"
+      ],
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registry": "https://kumi.aethlon.xyz/r/command-menu.json",
+      "docs": "https://kumi.aethlon.xyz/components/command-menu",
+      "guide": "https://kumi.aethlon.xyz/m/command-menu.md",
+      "example": "https://kumi.aethlon.xyz/components/command-menu",
+      "capabilities": {
+        "ssr": true,
+        "darkMode": true,
+        "keyboardNavigation": true,
+        "responsive": true,
+        "reducedMotion": true
+      }
+    },
+    {
       "name": "command-trigger",
       "title": "Command trigger",
       "description": "Search-field button opening a command palette, shortcut included.",
@@ -2090,6 +2549,33 @@
       }
     },
     {
+      "name": "compact-breakdown",
+      "title": "Compact breakdown",
+      "description": "Period-switchable proportional breakdown card.",
+      "category": "Data display",
+      "variants": [],
+      "status": "stable",
+      "tags": [
+        "data-display",
+        "kumi",
+        "base-ui"
+      ],
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registry": "https://kumi.aethlon.xyz/r/compact-breakdown.json",
+      "docs": "https://kumi.aethlon.xyz/components/compact-breakdown",
+      "guide": "https://kumi.aethlon.xyz/m/compact-breakdown.md",
+      "example": "https://kumi.aethlon.xyz/components/compact-breakdown",
+      "capabilities": {
+        "ssr": true,
+        "darkMode": true,
+        "keyboardNavigation": true,
+        "responsive": true,
+        "reducedMotion": true
+      }
+    },
+    {
       "name": "confidence-indicator",
       "title": "Confidence indicator",
       "description": "Estimated confidence as a tone-shifting meter.",
@@ -2108,6 +2594,33 @@
       "docs": "https://kumi.aethlon.xyz/components/confidence-indicator",
       "guide": "https://kumi.aethlon.xyz/m/confidence-indicator.md",
       "example": "https://kumi.aethlon.xyz/components/confidence-indicator",
+      "capabilities": {
+        "ssr": true,
+        "darkMode": true,
+        "keyboardNavigation": true,
+        "responsive": true,
+        "reducedMotion": true
+      }
+    },
+    {
+      "name": "conflict-radar",
+      "title": "Conflict radar",
+      "description": "Concurrent branch conflict resolver with merge gate.",
+      "category": "Agents",
+      "variants": [],
+      "status": "stable",
+      "tags": [
+        "agents",
+        "kumi",
+        "base-ui"
+      ],
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registry": "https://kumi.aethlon.xyz/r/conflict-radar.json",
+      "docs": "https://kumi.aethlon.xyz/components/conflict-radar",
+      "guide": "https://kumi.aethlon.xyz/m/conflict-radar.md",
+      "example": "https://kumi.aethlon.xyz/components/conflict-radar",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -2630,6 +3143,33 @@
       }
     },
     {
+      "name": "decision-inbox",
+      "title": "Decision inbox",
+      "description": "Binary decision queue with one-tap answers and undo.",
+      "category": "Agents",
+      "variants": [],
+      "status": "stable",
+      "tags": [
+        "agents",
+        "kumi",
+        "base-ui"
+      ],
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registry": "https://kumi.aethlon.xyz/r/decision-inbox.json",
+      "docs": "https://kumi.aethlon.xyz/components/decision-inbox",
+      "guide": "https://kumi.aethlon.xyz/m/decision-inbox.md",
+      "example": "https://kumi.aethlon.xyz/components/decision-inbox",
+      "capabilities": {
+        "ssr": true,
+        "darkMode": true,
+        "keyboardNavigation": true,
+        "responsive": true,
+        "reducedMotion": true
+      }
+    },
+    {
       "name": "decision-loop",
       "title": "Decision loop",
       "description": "Staged loop with a fail path back to the start, an evaluate gate and action or human outcome.",
@@ -2729,6 +3269,60 @@
       "docs": "https://kumi.aethlon.xyz/components/decision-tree",
       "guide": "https://kumi.aethlon.xyz/m/decision-tree.md",
       "example": "https://kumi.aethlon.xyz/components/decision-tree",
+      "capabilities": {
+        "ssr": true,
+        "darkMode": true,
+        "keyboardNavigation": true,
+        "responsive": true,
+        "reducedMotion": true
+      }
+    },
+    {
+      "name": "deep-research-progress",
+      "title": "Deep research progress",
+      "description": "Linked discovered sources mapped to synthesizing report sections.",
+      "category": "Agents",
+      "variants": [],
+      "status": "stable",
+      "tags": [
+        "agents",
+        "kumi",
+        "base-ui"
+      ],
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registry": "https://kumi.aethlon.xyz/r/deep-research-progress.json",
+      "docs": "https://kumi.aethlon.xyz/components/deep-research-progress",
+      "guide": "https://kumi.aethlon.xyz/m/deep-research-progress.md",
+      "example": "https://kumi.aethlon.xyz/components/deep-research-progress",
+      "capabilities": {
+        "ssr": true,
+        "darkMode": true,
+        "keyboardNavigation": true,
+        "responsive": true,
+        "reducedMotion": true
+      }
+    },
+    {
+      "name": "delegate-board",
+      "title": "Delegate board",
+      "description": "Task delegation board with projected agent load and auto-route.",
+      "category": "Agents",
+      "variants": [],
+      "status": "stable",
+      "tags": [
+        "agents",
+        "kumi",
+        "base-ui"
+      ],
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registry": "https://kumi.aethlon.xyz/r/delegate-board.json",
+      "docs": "https://kumi.aethlon.xyz/components/delegate-board",
+      "guide": "https://kumi.aethlon.xyz/m/delegate-board.md",
+      "example": "https://kumi.aethlon.xyz/components/delegate-board",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -3008,6 +3602,33 @@
       }
     },
     {
+      "name": "dropzone",
+      "title": "Dropzone",
+      "description": "Multi-file upload dropzone with progress and error retry.",
+      "category": "Forms",
+      "variants": [],
+      "status": "stable",
+      "tags": [
+        "forms",
+        "kumi",
+        "base-ui"
+      ],
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registry": "https://kumi.aethlon.xyz/r/dropzone.json",
+      "docs": "https://kumi.aethlon.xyz/components/dropzone",
+      "guide": "https://kumi.aethlon.xyz/m/dropzone.md",
+      "example": "https://kumi.aethlon.xyz/components/dropzone",
+      "capabilities": {
+        "ssr": true,
+        "darkMode": true,
+        "keyboardNavigation": true,
+        "responsive": true,
+        "reducedMotion": true
+      }
+    },
+    {
       "name": "editor-tabs",
       "title": "Editor tabs",
       "description": "Open-file tabs with dirty markers and close.",
@@ -3026,6 +3647,33 @@
       "docs": "https://kumi.aethlon.xyz/components/editor-tabs",
       "guide": "https://kumi.aethlon.xyz/m/editor-tabs.md",
       "example": "https://kumi.aethlon.xyz/components/editor-tabs",
+      "capabilities": {
+        "ssr": true,
+        "darkMode": true,
+        "keyboardNavigation": true,
+        "responsive": true,
+        "reducedMotion": true
+      }
+    },
+    {
+      "name": "email-draft",
+      "title": "Email draft",
+      "description": "Editable AI email draft with recipient switcher and attachments.",
+      "category": "Conversation",
+      "variants": [],
+      "status": "stable",
+      "tags": [
+        "conversation",
+        "kumi",
+        "base-ui"
+      ],
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registry": "https://kumi.aethlon.xyz/r/email-draft.json",
+      "docs": "https://kumi.aethlon.xyz/components/email-draft",
+      "guide": "https://kumi.aethlon.xyz/m/email-draft.md",
+      "example": "https://kumi.aethlon.xyz/components/email-draft",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -3080,6 +3728,33 @@
       "docs": "https://kumi.aethlon.xyz/components/empty",
       "guide": "https://kumi.aethlon.xyz/m/empty.md",
       "example": "https://kumi.aethlon.xyz/components/empty",
+      "capabilities": {
+        "ssr": true,
+        "darkMode": true,
+        "keyboardNavigation": true,
+        "responsive": true,
+        "reducedMotion": true
+      }
+    },
+    {
+      "name": "empty-state",
+      "title": "Empty state",
+      "description": "Matte empty state panel with icon tile and recovery action.",
+      "category": "Core",
+      "variants": [],
+      "status": "stable",
+      "tags": [
+        "core",
+        "kumi",
+        "base-ui"
+      ],
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registry": "https://kumi.aethlon.xyz/r/empty-state.json",
+      "docs": "https://kumi.aethlon.xyz/components/empty-state",
+      "guide": "https://kumi.aethlon.xyz/m/empty-state.md",
+      "example": "https://kumi.aethlon.xyz/components/empty-state",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -3305,6 +3980,60 @@
       }
     },
     {
+      "name": "experiment-card",
+      "title": "Experiment card",
+      "description": "A/B test comparison plate with micro-chart and winner pick.",
+      "category": "Data display",
+      "variants": [],
+      "status": "stable",
+      "tags": [
+        "data-display",
+        "kumi",
+        "base-ui"
+      ],
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registry": "https://kumi.aethlon.xyz/r/experiment-card.json",
+      "docs": "https://kumi.aethlon.xyz/components/experiment-card",
+      "guide": "https://kumi.aethlon.xyz/m/experiment-card.md",
+      "example": "https://kumi.aethlon.xyz/components/experiment-card",
+      "capabilities": {
+        "ssr": true,
+        "darkMode": true,
+        "keyboardNavigation": true,
+        "responsive": true,
+        "reducedMotion": true
+      }
+    },
+    {
+      "name": "extraction-review",
+      "title": "Extraction review",
+      "description": "Document extraction table with provenance spans and mismatch flags.",
+      "category": "Intelligence",
+      "variants": [],
+      "status": "stable",
+      "tags": [
+        "intelligence",
+        "kumi",
+        "base-ui"
+      ],
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registry": "https://kumi.aethlon.xyz/r/extraction-review.json",
+      "docs": "https://kumi.aethlon.xyz/components/extraction-review",
+      "guide": "https://kumi.aethlon.xyz/m/extraction-review.md",
+      "example": "https://kumi.aethlon.xyz/components/extraction-review",
+      "capabilities": {
+        "ssr": true,
+        "darkMode": true,
+        "keyboardNavigation": true,
+        "responsive": true,
+        "reducedMotion": true
+      }
+    },
+    {
       "name": "fallback-chain",
       "title": "Fallback chain",
       "description": "Models tried in order until one serves the response, with per-attempt latency.",
@@ -3323,6 +4052,33 @@
       "docs": "https://kumi.aethlon.xyz/components/fallback-chain",
       "guide": "https://kumi.aethlon.xyz/m/fallback-chain.md",
       "example": "https://kumi.aethlon.xyz/components/fallback-chain",
+      "capabilities": {
+        "ssr": true,
+        "darkMode": true,
+        "keyboardNavigation": true,
+        "responsive": true,
+        "reducedMotion": true
+      }
+    },
+    {
+      "name": "fan-out-grid",
+      "title": "Fan-out grid",
+      "description": "Parallel worker cell grid showing completion, retries, and failures.",
+      "category": "Agents",
+      "variants": [],
+      "status": "stable",
+      "tags": [
+        "agents",
+        "kumi",
+        "base-ui"
+      ],
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registry": "https://kumi.aethlon.xyz/r/fan-out-grid.json",
+      "docs": "https://kumi.aethlon.xyz/components/fan-out-grid",
+      "guide": "https://kumi.aethlon.xyz/m/fan-out-grid.md",
+      "example": "https://kumi.aethlon.xyz/components/fan-out-grid",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -3764,6 +4520,60 @@
       }
     },
     {
+      "name": "handoff-relay",
+      "title": "Handoff relay",
+      "description": "Replayable baton relay across agent roles with chronological log.",
+      "category": "Agents",
+      "variants": [],
+      "status": "stable",
+      "tags": [
+        "agents",
+        "kumi",
+        "base-ui"
+      ],
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registry": "https://kumi.aethlon.xyz/r/handoff-relay.json",
+      "docs": "https://kumi.aethlon.xyz/components/handoff-relay",
+      "guide": "https://kumi.aethlon.xyz/m/handoff-relay.md",
+      "example": "https://kumi.aethlon.xyz/components/handoff-relay",
+      "capabilities": {
+        "ssr": true,
+        "darkMode": true,
+        "keyboardNavigation": true,
+        "responsive": true,
+        "reducedMotion": true
+      }
+    },
+    {
+      "name": "handoff-swimlanes",
+      "title": "Handoff swimlanes",
+      "description": "Horizontal swimlanes with handoffs and inline approval gates.",
+      "category": "Agents",
+      "variants": [],
+      "status": "stable",
+      "tags": [
+        "agents",
+        "kumi",
+        "base-ui"
+      ],
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registry": "https://kumi.aethlon.xyz/r/handoff-swimlanes.json",
+      "docs": "https://kumi.aethlon.xyz/components/handoff-swimlanes",
+      "guide": "https://kumi.aethlon.xyz/m/handoff-swimlanes.md",
+      "example": "https://kumi.aethlon.xyz/components/handoff-swimlanes",
+      "capabilities": {
+        "ssr": true,
+        "darkMode": true,
+        "keyboardNavigation": true,
+        "responsive": true,
+        "reducedMotion": true
+      }
+    },
+    {
       "name": "hover-card",
       "title": "Hover card",
       "description": "A preview surface revealed on hover.",
@@ -4088,6 +4898,33 @@
       }
     },
     {
+      "name": "judge-bracket",
+      "title": "Judge bracket",
+      "description": "Head-to-head LLM judge bracket with side-by-side comparison.",
+      "category": "Intelligence",
+      "variants": [],
+      "status": "stable",
+      "tags": [
+        "intelligence",
+        "kumi",
+        "base-ui"
+      ],
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registry": "https://kumi.aethlon.xyz/r/judge-bracket.json",
+      "docs": "https://kumi.aethlon.xyz/components/judge-bracket",
+      "guide": "https://kumi.aethlon.xyz/m/judge-bracket.md",
+      "example": "https://kumi.aethlon.xyz/components/judge-bracket",
+      "capabilities": {
+        "ssr": true,
+        "darkMode": true,
+        "keyboardNavigation": true,
+        "responsive": true,
+        "reducedMotion": true
+      }
+    },
+    {
       "name": "kanban-board",
       "title": "Kanban Board",
       "description": "Kumi Kanban Board component.",
@@ -4142,6 +4979,33 @@
       }
     },
     {
+      "name": "kpi-chart",
+      "title": "KPI chart",
+      "description": "Dual-series telemetry chart with interactive crosshair scrubbing.",
+      "category": "Data display",
+      "variants": [],
+      "status": "stable",
+      "tags": [
+        "data-display",
+        "kumi",
+        "base-ui"
+      ],
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registry": "https://kumi.aethlon.xyz/r/kpi-chart.json",
+      "docs": "https://kumi.aethlon.xyz/components/kpi-chart",
+      "guide": "https://kumi.aethlon.xyz/m/kpi-chart.md",
+      "example": "https://kumi.aethlon.xyz/components/kpi-chart",
+      "capabilities": {
+        "ssr": true,
+        "darkMode": true,
+        "keyboardNavigation": true,
+        "responsive": true,
+        "reducedMotion": true
+      }
+    },
+    {
       "name": "label",
       "title": "Label",
       "description": "Accessible form label tied to a control.",
@@ -4187,6 +5051,33 @@
       "docs": "https://kumi.aethlon.xyz/components/latency-indicator",
       "guide": "https://kumi.aethlon.xyz/m/latency-indicator.md",
       "example": "https://kumi.aethlon.xyz/components/latency-indicator",
+      "capabilities": {
+        "ssr": true,
+        "darkMode": true,
+        "keyboardNavigation": true,
+        "responsive": true,
+        "reducedMotion": true
+      }
+    },
+    {
+      "name": "latency-range",
+      "title": "Latency range",
+      "description": "Hourly p50-p95 range whisker chart against SLO target.",
+      "category": "Intelligence",
+      "variants": [],
+      "status": "stable",
+      "tags": [
+        "intelligence",
+        "kumi",
+        "base-ui"
+      ],
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registry": "https://kumi.aethlon.xyz/r/latency-range.json",
+      "docs": "https://kumi.aethlon.xyz/components/latency-range",
+      "guide": "https://kumi.aethlon.xyz/m/latency-range.md",
+      "example": "https://kumi.aethlon.xyz/components/latency-range",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -4709,6 +5600,33 @@
       }
     },
     {
+      "name": "metering-chart",
+      "title": "Metering chart",
+      "description": "Live metered consumption bars with rolling totals.",
+      "category": "Data display",
+      "variants": [],
+      "status": "stable",
+      "tags": [
+        "data-display",
+        "kumi",
+        "base-ui"
+      ],
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registry": "https://kumi.aethlon.xyz/r/metering-chart.json",
+      "docs": "https://kumi.aethlon.xyz/components/metering-chart",
+      "guide": "https://kumi.aethlon.xyz/m/metering-chart.md",
+      "example": "https://kumi.aethlon.xyz/components/metering-chart",
+      "capabilities": {
+        "ssr": true,
+        "darkMode": true,
+        "keyboardNavigation": true,
+        "responsive": true,
+        "reducedMotion": true
+      }
+    },
+    {
       "name": "metric-card",
       "title": "Metric card",
       "description": "KPI card with delta badge, live state and a chart slot.",
@@ -5114,6 +6032,33 @@
       }
     },
     {
+      "name": "otp-input",
+      "title": "OTP input",
+      "description": "Segmented verification code field with paste support.",
+      "category": "Forms",
+      "variants": [],
+      "status": "stable",
+      "tags": [
+        "forms",
+        "kumi",
+        "base-ui"
+      ],
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registry": "https://kumi.aethlon.xyz/r/otp-input.json",
+      "docs": "https://kumi.aethlon.xyz/components/otp-input",
+      "guide": "https://kumi.aethlon.xyz/m/otp-input.md",
+      "example": "https://kumi.aethlon.xyz/components/otp-input",
+      "capabilities": {
+        "ssr": true,
+        "darkMode": true,
+        "keyboardNavigation": true,
+        "responsive": true,
+        "reducedMotion": true
+      }
+    },
+    {
       "name": "pagination",
       "title": "Pagination",
       "description": "Page navigation with previous, next, links and ellipsis.",
@@ -5132,6 +6077,33 @@
       "docs": "https://kumi.aethlon.xyz/components/pagination",
       "guide": "https://kumi.aethlon.xyz/m/pagination.md",
       "example": "https://kumi.aethlon.xyz/components/pagination",
+      "capabilities": {
+        "ssr": true,
+        "darkMode": true,
+        "keyboardNavigation": true,
+        "responsive": true,
+        "reducedMotion": true
+      }
+    },
+    {
+      "name": "parallel-attempts",
+      "title": "Parallel attempts",
+      "description": "Live race across candidate models with scores and selection.",
+      "category": "Intelligence",
+      "variants": [],
+      "status": "stable",
+      "tags": [
+        "intelligence",
+        "kumi",
+        "base-ui"
+      ],
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registry": "https://kumi.aethlon.xyz/r/parallel-attempts.json",
+      "docs": "https://kumi.aethlon.xyz/components/parallel-attempts",
+      "guide": "https://kumi.aethlon.xyz/m/parallel-attempts.md",
+      "example": "https://kumi.aethlon.xyz/components/parallel-attempts",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -5249,6 +6221,33 @@
       }
     },
     {
+      "name": "plan-vs-actual",
+      "title": "Plan vs actual",
+      "description": "Actual execution bars layered over dashed planned estimates.",
+      "category": "Agents",
+      "variants": [],
+      "status": "stable",
+      "tags": [
+        "agents",
+        "kumi",
+        "base-ui"
+      ],
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registry": "https://kumi.aethlon.xyz/r/plan-vs-actual.json",
+      "docs": "https://kumi.aethlon.xyz/components/plan-vs-actual",
+      "guide": "https://kumi.aethlon.xyz/m/plan-vs-actual.md",
+      "example": "https://kumi.aethlon.xyz/components/plan-vs-actual",
+      "capabilities": {
+        "ssr": true,
+        "darkMode": true,
+        "keyboardNavigation": true,
+        "responsive": true,
+        "reducedMotion": true
+      }
+    },
+    {
       "name": "popover",
       "title": "Popover",
       "description": "Anchored floating surface with a header and description.",
@@ -5321,6 +6320,33 @@
       "docs": "https://kumi.aethlon.xyz/components/progress",
       "guide": "https://kumi.aethlon.xyz/m/progress.md",
       "example": "https://kumi.aethlon.xyz/components/progress",
+      "capabilities": {
+        "ssr": true,
+        "darkMode": true,
+        "keyboardNavigation": true,
+        "responsive": true,
+        "reducedMotion": true
+      }
+    },
+    {
+      "name": "progress-tracker",
+      "title": "Progress tracker",
+      "description": "Onboarding checklist with progress bar and auto-play.",
+      "category": "Agents",
+      "variants": [],
+      "status": "stable",
+      "tags": [
+        "agents",
+        "kumi",
+        "base-ui"
+      ],
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registry": "https://kumi.aethlon.xyz/r/progress-tracker.json",
+      "docs": "https://kumi.aethlon.xyz/components/progress-tracker",
+      "guide": "https://kumi.aethlon.xyz/m/progress-tracker.md",
+      "example": "https://kumi.aethlon.xyz/components/progress-tracker",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -5654,6 +6680,33 @@
       }
     },
     {
+      "name": "rating",
+      "title": "Rating",
+      "description": "Star and thumbs feedback control with toggle clear.",
+      "category": "Forms",
+      "variants": [],
+      "status": "stable",
+      "tags": [
+        "forms",
+        "kumi",
+        "base-ui"
+      ],
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registry": "https://kumi.aethlon.xyz/r/rating.json",
+      "docs": "https://kumi.aethlon.xyz/components/rating",
+      "guide": "https://kumi.aethlon.xyz/m/rating.md",
+      "example": "https://kumi.aethlon.xyz/components/rating",
+      "capabilities": {
+        "ssr": true,
+        "darkMode": true,
+        "keyboardNavigation": true,
+        "responsive": true,
+        "reducedMotion": true
+      }
+    },
+    {
       "name": "rating-input",
       "title": "Rating input",
       "description": "Star rating with hover preview and toggle-off.",
@@ -5789,6 +6842,33 @@
       }
     },
     {
+      "name": "repo-map",
+      "title": "Repo map",
+      "description": "Proportional codebase treemap showing active agent hotspots.",
+      "category": "Developer",
+      "variants": [],
+      "status": "stable",
+      "tags": [
+        "developer",
+        "kumi",
+        "base-ui"
+      ],
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registry": "https://kumi.aethlon.xyz/r/repo-map.json",
+      "docs": "https://kumi.aethlon.xyz/components/repo-map",
+      "guide": "https://kumi.aethlon.xyz/m/repo-map.md",
+      "example": "https://kumi.aethlon.xyz/components/repo-map",
+      "capabilities": {
+        "ssr": true,
+        "darkMode": true,
+        "keyboardNavigation": true,
+        "responsive": true,
+        "reducedMotion": true
+      }
+    },
+    {
       "name": "request-inspector",
       "title": "Request inspector",
       "description": "HTTP request and response detail with headers and bodies in tabs.",
@@ -5834,6 +6914,33 @@
       "docs": "https://kumi.aethlon.xyz/components/rerank-list",
       "guide": "https://kumi.aethlon.xyz/m/rerank-list.md",
       "example": "https://kumi.aethlon.xyz/components/rerank-list",
+      "capabilities": {
+        "ssr": true,
+        "darkMode": true,
+        "keyboardNavigation": true,
+        "responsive": true,
+        "reducedMotion": true
+      }
+    },
+    {
+      "name": "resizable",
+      "title": "Resizable",
+      "description": "Split pane layout with draggable and keyboard-accessible divider.",
+      "category": "Core",
+      "variants": [],
+      "status": "stable",
+      "tags": [
+        "core",
+        "kumi",
+        "base-ui"
+      ],
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registry": "https://kumi.aethlon.xyz/r/resizable.json",
+      "docs": "https://kumi.aethlon.xyz/components/resizable",
+      "guide": "https://kumi.aethlon.xyz/m/resizable.md",
+      "example": "https://kumi.aethlon.xyz/components/resizable",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -6059,6 +7166,33 @@
       }
     },
     {
+      "name": "run-controls",
+      "title": "Run controls",
+      "description": "Unified transport bar with stop, resume, retry, steer, and mode toggle.",
+      "category": "Composer",
+      "variants": [],
+      "status": "stable",
+      "tags": [
+        "composer",
+        "kumi",
+        "base-ui"
+      ],
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registry": "https://kumi.aethlon.xyz/r/run-controls.json",
+      "docs": "https://kumi.aethlon.xyz/components/run-controls",
+      "guide": "https://kumi.aethlon.xyz/m/run-controls.md",
+      "example": "https://kumi.aethlon.xyz/components/run-controls",
+      "capabilities": {
+        "ssr": true,
+        "darkMode": true,
+        "keyboardNavigation": true,
+        "responsive": true,
+        "reducedMotion": true
+      }
+    },
+    {
       "name": "run-history",
       "title": "Run history",
       "description": "Past runs with status, duration, tokens and selection.",
@@ -6113,6 +7247,60 @@
       }
     },
     {
+      "name": "run-window",
+      "title": "Run window",
+      "description": "Interactive UTC execution window slider on a 24h ruler.",
+      "category": "Agents",
+      "variants": [],
+      "status": "stable",
+      "tags": [
+        "agents",
+        "kumi",
+        "base-ui"
+      ],
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registry": "https://kumi.aethlon.xyz/r/run-window.json",
+      "docs": "https://kumi.aethlon.xyz/components/run-window",
+      "guide": "https://kumi.aethlon.xyz/m/run-window.md",
+      "example": "https://kumi.aethlon.xyz/components/run-window",
+      "capabilities": {
+        "ssr": true,
+        "darkMode": true,
+        "keyboardNavigation": true,
+        "responsive": true,
+        "reducedMotion": true
+      }
+    },
+    {
+      "name": "running-now",
+      "title": "Running now",
+      "description": "Compact live run pill expanding into pausable background tasks.",
+      "category": "Agents",
+      "variants": [],
+      "status": "stable",
+      "tags": [
+        "agents",
+        "kumi",
+        "base-ui"
+      ],
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registry": "https://kumi.aethlon.xyz/r/running-now.json",
+      "docs": "https://kumi.aethlon.xyz/components/running-now",
+      "guide": "https://kumi.aethlon.xyz/m/running-now.md",
+      "example": "https://kumi.aethlon.xyz/components/running-now",
+      "capabilities": {
+        "ssr": true,
+        "darkMode": true,
+        "keyboardNavigation": true,
+        "responsive": true,
+        "reducedMotion": true
+      }
+    },
+    {
       "name": "sandbox-status",
       "title": "Sandbox status",
       "description": "Environment health: CPU, memory and disk meters with restart.",
@@ -6131,6 +7319,33 @@
       "docs": "https://kumi.aethlon.xyz/components/sandbox-status",
       "guide": "https://kumi.aethlon.xyz/m/sandbox-status.md",
       "example": "https://kumi.aethlon.xyz/components/sandbox-status",
+      "capabilities": {
+        "ssr": true,
+        "darkMode": true,
+        "keyboardNavigation": true,
+        "responsive": true,
+        "reducedMotion": true
+      }
+    },
+    {
+      "name": "scheduled-runs",
+      "title": "Scheduled runs",
+      "description": "Weekly session load planner with capacity bars and splits.",
+      "category": "Agents",
+      "variants": [],
+      "status": "stable",
+      "tags": [
+        "agents",
+        "kumi",
+        "base-ui"
+      ],
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registry": "https://kumi.aethlon.xyz/r/scheduled-runs.json",
+      "docs": "https://kumi.aethlon.xyz/components/scheduled-runs",
+      "guide": "https://kumi.aethlon.xyz/m/scheduled-runs.md",
+      "example": "https://kumi.aethlon.xyz/components/scheduled-runs",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -6599,6 +7814,33 @@
       }
     },
     {
+      "name": "source-map",
+      "title": "Source map",
+      "description": "Schema-to-document provenance viewer with missing-field markers.",
+      "category": "Intelligence",
+      "variants": [],
+      "status": "stable",
+      "tags": [
+        "intelligence",
+        "kumi",
+        "base-ui"
+      ],
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registry": "https://kumi.aethlon.xyz/r/source-map.json",
+      "docs": "https://kumi.aethlon.xyz/components/source-map",
+      "guide": "https://kumi.aethlon.xyz/m/source-map.md",
+      "example": "https://kumi.aethlon.xyz/components/source-map",
+      "capabilities": {
+        "ssr": true,
+        "darkMode": true,
+        "keyboardNavigation": true,
+        "responsive": true,
+        "reducedMotion": true
+      }
+    },
+    {
       "name": "sparkles",
       "title": "Sparkles",
       "description": "Quiet field of breathing brand dots behind layered content.",
@@ -6761,6 +8003,33 @@
       }
     },
     {
+      "name": "stat-card",
+      "title": "Stat card",
+      "description": "Compact metric plate with delta pill and spark bars.",
+      "category": "Data display",
+      "variants": [],
+      "status": "stable",
+      "tags": [
+        "data-display",
+        "kumi",
+        "base-ui"
+      ],
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registry": "https://kumi.aethlon.xyz/r/stat-card.json",
+      "docs": "https://kumi.aethlon.xyz/components/stat-card",
+      "guide": "https://kumi.aethlon.xyz/m/stat-card.md",
+      "example": "https://kumi.aethlon.xyz/components/stat-card",
+      "capabilities": {
+        "ssr": true,
+        "darkMode": true,
+        "keyboardNavigation": true,
+        "responsive": true,
+        "reducedMotion": true
+      }
+    },
+    {
       "name": "status-indicator",
       "title": "Status indicator",
       "description": "Online, running, paused, error and offline states at a glance.",
@@ -6806,6 +8075,33 @@
       "docs": "https://kumi.aethlon.xyz/components/stepper",
       "guide": "https://kumi.aethlon.xyz/m/stepper.md",
       "example": "https://kumi.aethlon.xyz/components/stepper",
+      "capabilities": {
+        "ssr": true,
+        "darkMode": true,
+        "keyboardNavigation": true,
+        "responsive": true,
+        "reducedMotion": true
+      }
+    },
+    {
+      "name": "stepper-form",
+      "title": "Stepper form",
+      "description": "Multi-step onboarding card with inline validation and completion.",
+      "category": "Forms",
+      "variants": [],
+      "status": "stable",
+      "tags": [
+        "forms",
+        "kumi",
+        "base-ui"
+      ],
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registry": "https://kumi.aethlon.xyz/r/stepper-form.json",
+      "docs": "https://kumi.aethlon.xyz/components/stepper-form",
+      "guide": "https://kumi.aethlon.xyz/m/stepper-form.md",
+      "example": "https://kumi.aethlon.xyz/components/stepper-form",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -7085,6 +8381,60 @@
       }
     },
     {
+      "name": "text-area",
+      "title": "Text area",
+      "description": "Auto-sizing multi-line input with expand toggle and character limit.",
+      "category": "Forms",
+      "variants": [],
+      "status": "stable",
+      "tags": [
+        "forms",
+        "kumi",
+        "base-ui"
+      ],
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registry": "https://kumi.aethlon.xyz/r/text-area.json",
+      "docs": "https://kumi.aethlon.xyz/components/text-area",
+      "guide": "https://kumi.aethlon.xyz/m/text-area.md",
+      "example": "https://kumi.aethlon.xyz/components/text-area",
+      "capabilities": {
+        "ssr": true,
+        "darkMode": true,
+        "keyboardNavigation": true,
+        "responsive": true,
+        "reducedMotion": true
+      }
+    },
+    {
+      "name": "text-field",
+      "title": "Text field",
+      "description": "Labeled input with prefix, suffix, reveal, clear, and copy actions.",
+      "category": "Forms",
+      "variants": [],
+      "status": "stable",
+      "tags": [
+        "forms",
+        "kumi",
+        "base-ui"
+      ],
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registry": "https://kumi.aethlon.xyz/r/text-field.json",
+      "docs": "https://kumi.aethlon.xyz/components/text-field",
+      "guide": "https://kumi.aethlon.xyz/m/text-field.md",
+      "example": "https://kumi.aethlon.xyz/components/text-field",
+      "capabilities": {
+        "ssr": true,
+        "darkMode": true,
+        "keyboardNavigation": true,
+        "responsive": true,
+        "reducedMotion": true
+      }
+    },
+    {
       "name": "text-scramble",
       "title": "Text scramble",
       "description": "Decode reveal that scrambles glyphs and resolves left to right.",
@@ -7184,6 +8534,33 @@
       "docs": "https://kumi.aethlon.xyz/components/thinking-loader",
       "guide": "https://kumi.aethlon.xyz/m/thinking-loader.md",
       "example": "https://kumi.aethlon.xyz/components/thinking-loader",
+      "capabilities": {
+        "ssr": true,
+        "darkMode": true,
+        "keyboardNavigation": true,
+        "responsive": true,
+        "reducedMotion": true
+      }
+    },
+    {
+      "name": "thinking-state",
+      "title": "Thinking state",
+      "description": "Collapsible reasoning trace with elapsed clock and sources.",
+      "category": "Conversation",
+      "variants": [],
+      "status": "stable",
+      "tags": [
+        "conversation",
+        "kumi",
+        "base-ui"
+      ],
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registry": "https://kumi.aethlon.xyz/r/thinking-state.json",
+      "docs": "https://kumi.aethlon.xyz/components/thinking-state",
+      "guide": "https://kumi.aethlon.xyz/m/thinking-state.md",
+      "example": "https://kumi.aethlon.xyz/components/thinking-state",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -7328,6 +8705,33 @@
       }
     },
     {
+      "name": "tips-panel",
+      "title": "Tips panel",
+      "description": "Actionable improvement cards that transition cleanly to done.",
+      "category": "Core",
+      "variants": [],
+      "status": "stable",
+      "tags": [
+        "core",
+        "kumi",
+        "base-ui"
+      ],
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registry": "https://kumi.aethlon.xyz/r/tips-panel.json",
+      "docs": "https://kumi.aethlon.xyz/components/tips-panel",
+      "guide": "https://kumi.aethlon.xyz/m/tips-panel.md",
+      "example": "https://kumi.aethlon.xyz/components/tips-panel",
+      "capabilities": {
+        "ssr": true,
+        "darkMode": true,
+        "keyboardNavigation": true,
+        "responsive": true,
+        "reducedMotion": true
+      }
+    },
+    {
       "name": "toast",
       "title": "Toast",
       "description": "Transient notification fired through the toast manager.",
@@ -7346,6 +8750,33 @@
       "docs": "https://kumi.aethlon.xyz/components/toast",
       "guide": "https://kumi.aethlon.xyz/m/toast.md",
       "example": "https://kumi.aethlon.xyz/components/toast",
+      "capabilities": {
+        "ssr": true,
+        "darkMode": true,
+        "keyboardNavigation": true,
+        "responsive": true,
+        "reducedMotion": true
+      }
+    },
+    {
+      "name": "toaster",
+      "title": "Toaster",
+      "description": "Stacked notification deck supporting promise morphing and dismissal.",
+      "category": "Overlays",
+      "variants": [],
+      "status": "stable",
+      "tags": [
+        "overlays",
+        "kumi",
+        "base-ui"
+      ],
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registry": "https://kumi.aethlon.xyz/r/toaster.json",
+      "docs": "https://kumi.aethlon.xyz/components/toaster",
+      "guide": "https://kumi.aethlon.xyz/m/toaster.md",
+      "example": "https://kumi.aethlon.xyz/components/toaster",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -7616,6 +9047,60 @@
       "docs": "https://kumi.aethlon.xyz/components/tool-call",
       "guide": "https://kumi.aethlon.xyz/m/tool-call.md",
       "example": "https://kumi.aethlon.xyz/components/tool-call",
+      "capabilities": {
+        "ssr": true,
+        "darkMode": true,
+        "keyboardNavigation": true,
+        "responsive": true,
+        "reducedMotion": true
+      }
+    },
+    {
+      "name": "tool-call-card",
+      "title": "Tool call card",
+      "description": "Expandable tool invocation cards with group counter and copy.",
+      "category": "Agents",
+      "variants": [],
+      "status": "stable",
+      "tags": [
+        "agents",
+        "kumi",
+        "base-ui"
+      ],
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registry": "https://kumi.aethlon.xyz/r/tool-call-card.json",
+      "docs": "https://kumi.aethlon.xyz/components/tool-call-card",
+      "guide": "https://kumi.aethlon.xyz/m/tool-call-card.md",
+      "example": "https://kumi.aethlon.xyz/components/tool-call-card",
+      "capabilities": {
+        "ssr": true,
+        "darkMode": true,
+        "keyboardNavigation": true,
+        "responsive": true,
+        "reducedMotion": true
+      }
+    },
+    {
+      "name": "tool-calls-network",
+      "title": "Tool calls network",
+      "description": "DevTools-style waterfall inspector for LLM and tool calls.",
+      "category": "Developer",
+      "variants": [],
+      "status": "stable",
+      "tags": [
+        "developer",
+        "kumi",
+        "base-ui"
+      ],
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registry": "https://kumi.aethlon.xyz/r/tool-calls-network.json",
+      "docs": "https://kumi.aethlon.xyz/components/tool-calls-network",
+      "guide": "https://kumi.aethlon.xyz/m/tool-calls-network.md",
+      "example": "https://kumi.aethlon.xyz/components/tool-calls-network",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -8048,6 +9533,33 @@
       "docs": "https://kumi.aethlon.xyz/components/wizard",
       "guide": "https://kumi.aethlon.xyz/m/wizard.md",
       "example": "https://kumi.aethlon.xyz/components/wizard",
+      "capabilities": {
+        "ssr": true,
+        "darkMode": true,
+        "keyboardNavigation": true,
+        "responsive": true,
+        "reducedMotion": true
+      }
+    },
+    {
+      "name": "writing-assistant",
+      "title": "Writing assistant",
+      "description": "Interactive rewrite card with tone presets and dictation toggle.",
+      "category": "Conversation",
+      "variants": [],
+      "status": "stable",
+      "tags": [
+        "conversation",
+        "kumi",
+        "base-ui"
+      ],
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registry": "https://kumi.aethlon.xyz/r/writing-assistant.json",
+      "docs": "https://kumi.aethlon.xyz/components/writing-assistant",
+      "guide": "https://kumi.aethlon.xyz/m/writing-assistant.md",
+      "example": "https://kumi.aethlon.xyz/components/writing-assistant",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
