@@ -45,7 +45,7 @@ function StepGlyph({
       disabled={!onToggle}
       aria-label={step.label}
       onCheckedChange={(checked) => onToggle?.(index, checked === true)}
-      className="disabled:cursor-default disabled:opacity-100"
+      className="shrink-0 disabled:cursor-default disabled:opacity-100"
     />
   )
 }
@@ -71,7 +71,9 @@ function TaskChecklist({
   const body = (
     <>
       <div className="flex items-baseline justify-between gap-3">
-        <p className="text-sm font-normal text-foreground">{title}</p>
+        <p className="min-w-0 truncate text-sm font-normal text-foreground">
+          {title}
+        </p>
         <Badge variant="outline" className="font-dotmatrix text-[0.65rem] tabular-nums">
           {done} / {steps.length}
         </Badge>
@@ -83,20 +85,20 @@ function TaskChecklist({
         {steps.map((step, index) => (
           <li key={`${step.label}-${index}`} className="flex items-center gap-2.5">
             <StepGlyph step={step} index={index} onToggle={onStepToggle} />
+            {/* Done steps stay readable: muted tone + the checked box carry
+                the state — no strikethrough, which reads as disabled text. */}
             <span
               className={cn(
                 "min-w-0 flex-1 truncate text-sm transition-[color,opacity] duration-[var(--duration-micro)] ease-[var(--ease-snappy)]",
-                step.state === "done"
-                  ? "font-normal text-muted-foreground line-through decoration-muted-foreground/50"
-                  : step.state === "pending"
-                    ? "font-normal text-muted-foreground"
-                    : "font-normal text-foreground",
+                step.state === "done" || step.state === "pending"
+                  ? "font-normal text-muted-foreground"
+                  : "font-normal text-foreground",
               )}
             >
               {step.label}
             </span>
             {step.detail ? (
-              <span className="shrink-0 font-dotmatrix text-xs text-muted-foreground">
+              <span className="shrink-0 font-dotmatrix text-xs whitespace-nowrap text-muted-foreground">
                 {step.detail}
               </span>
             ) : null}

@@ -13,32 +13,47 @@ npx shadcn@latest add @kumi/copy-button
 ```tsx
 import { CopyButton } from "@kumi/ui/copy-button"
 
+// One button at a time: a variant switcher below it picks the
+// variant / size applied to the single CopyButton.
+const PRESETS = [
+  { value: "outline", label: "Outline", text: "npm install @kumi/ui", variant: "outline", size: "default" },
+  { value: "secondary", label: "Secondary", text: "AETHLON-02 / REV 2.4.0", variant: "secondary", size: "default" },
+  { value: "ghost", label: "Ghost · sm", text: "skipped telemetry", variant: "ghost", size: "sm", buttonLabel: "Copy payload", copiedLabel: "Payload copied" },
+  { value: "icon", label: "Icon only", text: "icon-only copy", variant: "outline", size: "icon", buttonLabel: "" },
+] as const
+
 export default function CopyButtonDemo() {
+  const [active, setActive] = React.useState(PRESETS[0])
   const [lastCopied, setLastCopied] = React.useState<string | null>(null)
 
   return (
-    <div className="grid gap-4">
-      <div className="flex flex-wrap items-center gap-2">
-        <CopyButton
-          text="npm install @kumi/components"
-          onCopy={() => setLastCopied("npm install @kumi/components")}
-        />
-        <CopyButton
-          variant="secondary"
-          text="AETHLON-02 / REV 2.4.0"
-          onCopy={() => setLastCopied("AETHLON-02 / REV 2.4.0")}
-        />
-        <CopyButton
-          variant="ghost"
-          size="sm"
-          text="skipped telemetry"
-          label="Copy payload"
-          copiedLabel="Payload copied"
-          onCopy={() => setLastCopied("skipped telemetry")}
-        />
-        <CopyButton
-          variant="outline"
-    // …
+    <div className="grid justify-items-center gap-4">
+      <CopyButton
+        key={active.value}
+        variant={active.variant}
+        size={active.size}
+        text={active.text}
+        label={"buttonLabel" in active ? active.buttonLabel : undefined}
+        copiedLabel={"copiedLabel" in active ? active.copiedLabel : undefined}
+        {...(active.value === "icon" ? { "aria-label": "Copy snippet" } : {})}
+        onCopy={() => setLastCopied(active.text)}
+      />
+      <div role="group" aria-label="CopyButton variant">
+        {PRESETS.map((preset) => (
+          <button
+            key={preset.value}
+            type="button"
+            aria-pressed={preset.value === active.value}
+            onClick={() => setActive(preset)}
+          >
+            {preset.label}
+          </button>
+        ))}
+      </div>
+      <p aria-live="polite">
+        {lastCopied ? `LAST: ${lastCopied}` : "NOTHING COPIED YET"}
+      </p>
+    </div>
   )
 }
 ```
@@ -71,5 +86,5 @@ export default function CopyButtonDemo() {
 
 ## Related
 
-- [`theme-toggle`](#/docs/theme-toggle) — Theme toggle
-- [`tilt-card`](#/docs/tilt-card) — Tilt card
+- [`theme-toggle`](/docs/theme-toggle) — Theme toggle
+- [`tilt-card`](/docs/tilt-card) — Tilt card

@@ -39,7 +39,8 @@ export default function FlipCardDemo() {
 
 ## API
 
-- `className` — string. Additional classes merged onto the root element.
+- `className` — string. Additional classes merged onto the root element. The root sizes itself to `min(100%, 24rem)` wide with a 4/3 aspect ratio (min-height 14rem) so the absolutely-positioned faces cannot collapse the card inside shrink-to-fit parents. To size the card below 24rem wide, also pass a `min-w-*` override (e.g. `min-w-48`).
+- Interaction — hover flips only on devices with a fine pointer (`hover: hover` and `pointer: fine`); on touch devices, tap toggles. `Enter` / `Space` always toggle; `aria-pressed` and the `aria-label` reflect the visible face.
 - `children` — ReactNode. Content rendered inside the component, where it accepts children.
 - Native props — standard HTML attributes for the underlying element (such as `id`, `aria-label`, and event handlers) are forwarded where the component renders a native element.
 

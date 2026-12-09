@@ -55,19 +55,29 @@ export const MDX_TITLES: Record<string, string> = Object.fromEntries(
 
 /* -------------------------------------------------------------------------
    Section deep links.
-   The app is hash-routed (#/docs/button), so a second fragment cannot carry
-   the section id. It lives in the query string instead:
-       /?section=usage#/docs/button
+   The app is path-routed (/docs/button), and the section id lives in the
+   query string:
+       /docs/button?section=usage
    Anchor clicks replace (never push) that parameter, so no route transition
    is triggered and no history entry is spammed.
    ---------------------------------------------------------------------- */
 
 const SECTION_PARAM = "section"
 
-/* Resolved once per page load: the only deep link we honour on mount. */
-const INITIAL_HASH =
-  typeof window === "undefined" ? "" : window.location.hash.replace(/^#\/?/, "")
-const INITIAL_SEGMENTS = INITIAL_HASH.split("/")
+/* Resolved once per page load: the only deep link we honour on mount.
+   The pathname carries the guide slug under path routing; a legacy
+   fragment-routed URL still in the address bar at module evaluation is
+   read as a fallback (the router rewrites it to its path form after). */
+const INITIAL_PATH_SEGMENTS =
+  typeof window === "undefined"
+    ? []
+    : window.location.pathname.replace(/^\/+|\/+$/g, "").split("/").filter(Boolean)
+const INITIAL_HASH_SEGMENTS =
+  typeof window === "undefined"
+    ? []
+    : window.location.hash.replace(/^#\/?/, "").split("/").filter(Boolean)
+const INITIAL_SEGMENTS =
+  INITIAL_PATH_SEGMENTS[0] === "docs" ? INITIAL_PATH_SEGMENTS : INITIAL_HASH_SEGMENTS
 const INITIAL_DOC_SLUG =
   INITIAL_SEGMENTS[0] === "docs" ? (INITIAL_SEGMENTS[1] ?? "") : ""
 const INITIAL_SECTION =
@@ -102,10 +112,11 @@ function flattenText(node: ReactNode): string {
 }
 
 function sectionHref(slug: string, id: string): string {
-  if (typeof window === "undefined") return `#/docs/${slug}`
+  if (typeof window === "undefined") return `/docs/${slug}`
   const url = new URL(window.location.href)
+  url.pathname = `/docs/${slug}`
   url.searchParams.set(SECTION_PARAM, id)
-  url.hash = `#/docs/${slug}`
+  url.hash = ""
   return url.toString()
 }
 
@@ -248,7 +259,7 @@ function Pre({ children, ...props }: ComponentPropsWithoutRef<"pre">) {
   }
   return (
     <pre
-      className="mt-6 max-w-full overflow-x-auto rounded-2xl bg-card px-5 py-4 font-dotmatrix text-xs leading-6 text-muted-foreground shadow-[var(--shadow-card)]"
+      className="mt-6 max-w-full overflow-x-auto rounded-2xl border-t border-border/40 bg-card px-5 py-4 font-dotmatrix text-xs leading-6 text-muted-foreground"
       {...props}
     >
       {children}
@@ -550,7 +561,7 @@ export function MdxDoc({ slug }: { slug: string }) {
     }
   }, [headings])
 
-  /* Honour a shared /?section=…#/docs/<slug> link once per page load.
+  /* Honour a shared /docs/<slug>?section=… link once per page load.
      Any later in-app navigation drops a now-stale section parameter. */
   useEffect(() => {
     const params = new URLSearchParams(window.location.search)

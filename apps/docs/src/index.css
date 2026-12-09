@@ -50,3 +50,32 @@ body {
 /* Overscroll containment lives in the token layer (base.css, `pointer:
    coarse`): the document scroller is the app shell and must not rubber-band
    past its ends. */
+
+/* Mobile sheet enter (docs shell). The sheet/scrim mount only while open,
+   dragging, settling, or closing (Viewer.tsx owns the 250ms settle/exit
+   inline transitions), so a mount keyframe needs only its `from`: the
+   settled state is each element's base style (no transform, opacity 1).
+   Fill `backwards` holds `from` for the run and then hands back to the
+   base style — which is also what lets the closing transition take over
+   cleanly once the class is dropped. Duration/ease mirror the drawer's
+   old 320ms tween, and the token layer's reduced-motion guard collapses
+   both animations to their end state. */
+.s02-sheet-in {
+  animation: s02-sheet-in var(--duration-menu) var(--ease-smooth) backwards;
+}
+
+.s02-scrim-in {
+  animation: s02-scrim-in var(--duration-menu) var(--ease-smooth) backwards;
+}
+
+@keyframes s02-sheet-in {
+  from {
+    transform: translate3d(-100%, 0, 0);
+  }
+}
+
+@keyframes s02-scrim-in {
+  from {
+    opacity: 0;
+  }
+}

@@ -80,7 +80,7 @@ const BRAND_HUES = [
   ["teal ink", "--s02-teal-ink", "#08312c"],
 ] as const
 
-const AURORA_HUES = [
+const SOFT_HUES = [
   ["sky", "--s02-sky", "#7dd3fc"],
   ["flamingo", "--s02-flamingo", "#f472b6"],
   ["blush", "--s02-blush", "#fbcfe8"],
@@ -291,7 +291,7 @@ export function Tokens() {
         <DocSection
           index="02"
           title="Layer 1 · primitives"
-          description="Raw values with no theme awareness. They define the neutral ends, the single brand hue, the aurora wash and the reactive families — and never reach a component."
+          description="Raw values with no theme awareness. They define the neutral ends, the single brand hue, the remaining soft hues and the reactive families — and never reach a component."
         >
           <div className="grid gap-10">
             <div>
@@ -326,9 +326,9 @@ export function Tokens() {
                 </div>
               </div>
               <div>
-                <SubHeading note="The only gradient">Aurora</SubHeading>
+                <SubHeading note="Library primitives · flat chips only">Soft hues</SubHeading>
                 <div className="mt-4 grid grid-cols-4 gap-3">
-                  {AURORA_HUES.map(([label, token, hex]) => (
+                  {SOFT_HUES.map(([label, token, hex]) => (
                     <HueTile key={token} token={token} hex={hex} label={label} />
                   ))}
                 </div>

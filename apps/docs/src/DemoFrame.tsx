@@ -164,9 +164,13 @@ function PreviewSelect<T extends string>({
         if (next) onChange(next as T)
       }}
     >
-      <SelectTrigger size="sm" className="w-fit" aria-label={label}>
+      <SelectTrigger
+        size="sm"
+        className="min-w-10 w-fit data-[size=sm]:h-10 max-sm:px-2 max-sm:[&_[data-slot=select-value]]:hidden"
+        aria-label={label}
+      >
         {labelPrefix ? (
-          <span className="text-muted-foreground">{labelPrefix}</span>
+          <span className="text-muted-foreground max-sm:hidden">{labelPrefix}</span>
         ) : null}
         <SelectValue>
           {options.find((option) => option.value === value)?.label ?? value}
@@ -183,9 +187,9 @@ function PreviewSelect<T extends string>({
   )
 }
 
-/* Segmented pill group used inside the "View" popover — mirrors the
-   Preview/Code pill treatment instead of nesting a second Select portal
-   inside the popover. */
+/* Flat underline group used inside the "View" popover — mirrors the
+   Preview/Code line-tab treatment instead of nesting a second Select
+   portal inside the popover. */
 function ViewGroup<T extends string>({
   label,
   options,
@@ -205,7 +209,7 @@ function ViewGroup<T extends string>({
       <div
         role="group"
         aria-label={label}
-        className="flex rounded-full bg-muted p-0.5"
+        className="flex gap-4 border-b border-border/40"
       >
         {options.map((option) => {
           const selected = option.value === value
@@ -217,9 +221,9 @@ function ViewGroup<T extends string>({
               disabled={disabled}
               onClick={() => onChange(option.value)}
               className={cn(
-                "flex-1 rounded-full px-2 py-1 text-xs font-normal whitespace-nowrap transition-colors duration-[var(--duration-micro)] ease-[var(--ease-snappy)] focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none disabled:pointer-events-none",
+                "relative inline-flex min-h-10 flex-1 items-center justify-center px-1.5 py-2 text-xs font-normal whitespace-nowrap transition-colors duration-[var(--duration-micro)] ease-[var(--ease-snappy)] focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none disabled:pointer-events-none",
                 selected
-                  ? "bg-card text-foreground shadow-[var(--shadow-surface)]"
+                  ? "text-foreground after:absolute after:inset-x-1.5 after:bottom-[-1px] after:h-0.5 after:bg-foreground after:content-['']"
                   : "text-muted-foreground hover:text-foreground",
               )}
             >
@@ -291,10 +295,10 @@ function LiveBadge() {
     <span
       data-live-badge
       title="This preview is live — use the controls, switch theme or replay it"
-      className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-brand/10 px-2.5 py-1 font-dotmatrix text-[0.6rem] tracking-widest text-brand uppercase"
+      className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-brand/10 px-2.5 py-1 font-dotmatrix text-[0.6rem] tracking-widest text-brand uppercase max-sm:px-2"
     >
       <span aria-hidden className="s02-breathe size-1.5 rounded-full bg-brand" />
-      Live
+      <span className="max-sm:hidden">Live</span>
     </span>
   )
 }
@@ -385,33 +389,34 @@ function DemoFrame({ entry }: { entry: DemoEntry }) {
   return (
     <Tabs defaultValue="preview" className="gap-4">
       <style>{STAGE_CSS}</style>
-      <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
-        <div className="flex min-w-0 items-center gap-2">
-          <TabsList className="h-auto w-fit shrink-0 rounded-full bg-muted p-1">
-            <TabsTrigger
-              value="preview"
-              className="gap-1.5 rounded-full px-3.5 py-1.5 group-data-[variant=default]/tabs-list:data-active:bg-card group-data-[variant=default]/tabs-list:data-active:shadow-[var(--shadow-surface)]"
-            >
-              <Eye size={14} weight="light" />
+      <div className="flex flex-nowrap items-center justify-between gap-2">
+        <div className="flex min-w-0 items-center gap-1.5 sm:gap-2">
+          <TabsList
+            variant="line"
+            className="group-data-horizontal/tabs:h-10 w-fit shrink-0 gap-2 border-b border-border/40 pb-[5px] sm:gap-6"
+          >
+            <TabsTrigger value="preview" className="h-full min-h-10 px-1.5 py-2 sm:px-2.5">
+              <span aria-hidden className="inline-flex max-sm:hidden">
+                <Eye size={14} weight="light" />
+              </span>
               Preview
             </TabsTrigger>
-            <TabsTrigger
-              value="code"
-              className="gap-1.5 rounded-full px-3.5 py-1.5 group-data-[variant=default]/tabs-list:data-active:bg-card group-data-[variant=default]/tabs-list:data-active:shadow-[var(--shadow-surface)]"
-            >
-              <CodeIcon size={14} weight="light" />
+            <TabsTrigger value="code" className="h-full min-h-10 px-1.5 py-2 sm:px-2.5">
+              <span aria-hidden className="inline-flex max-sm:hidden">
+                <CodeIcon size={14} weight="light" />
+              </span>
               Code
             </TabsTrigger>
           </TabsList>
           <LiveBadge />
         </div>
 
-        <div className="ml-auto flex flex-wrap items-center justify-end gap-1.5">
+        <div className="ml-auto flex shrink-0 items-center justify-end gap-1 sm:gap-1.5">
           <Button
             variant="ghost"
             size="sm"
             onClick={replay}
-            className="gap-1.5"
+            className="min-h-10 min-w-10 gap-1.5 px-2.5 max-sm:w-10 max-sm:px-0"
             aria-label="Replay preview"
             title="Replay preview"
           >
@@ -422,7 +427,7 @@ function DemoFrame({ entry }: { entry: DemoEntry }) {
             >
               <ArrowClockwise size={14} weight="light" />
             </span>
-            Replay
+            <span className="max-sm:hidden">Replay</span>
           </Button>
           <PreviewSelect
             label="Theme"
@@ -437,6 +442,7 @@ function DemoFrame({ entry }: { entry: DemoEntry }) {
                 <Button
                   variant="ghost"
                   size="icon-sm"
+                  className="size-10 min-h-10 min-w-10"
                   aria-label="View settings"
                   title="View settings"
                 />
@@ -463,7 +469,7 @@ function DemoFrame({ entry }: { entry: DemoEntry }) {
               <Button
                 variant="ghost"
                 size="sm"
-                className="w-full justify-start gap-2"
+                className="min-h-10 w-full justify-start gap-2"
                 onClick={replay}
               >
                 <span
@@ -476,13 +482,18 @@ function DemoFrame({ entry }: { entry: DemoEntry }) {
               </Button>
             </PopoverContent>
           </Popover>
-          <Button size="sm" onClick={copyCode} className="gap-1.5">
+          <Button
+            size="sm"
+            onClick={copyCode}
+            className="min-h-10 min-w-10 gap-1.5 px-2.5 max-sm:w-10 max-sm:px-0"
+            aria-label={copied ? "Copied" : "Copy code"}
+          >
             {copied ? (
               <CheckIcon className="text-brand" />
             ) : (
               <Copy size={14} weight="light" />
             )}
-            {copied ? "Copied" : "Copy"}
+            <span className="max-sm:hidden">{copied ? "Copied" : "Copy"}</span>
           </Button>
         </div>
       </div>
@@ -502,12 +513,12 @@ function DemoFrame({ entry }: { entry: DemoEntry }) {
             data-stage-theme={previewTheme === "dark" ? "dark" : undefined}
             data-theme-transition={themeTransition ? "true" : undefined}
             className={cn(
-              "relative overflow-hidden rounded-3xl bg-card shadow-[var(--shadow-card)] transition-colors duration-[var(--duration-layout)] ease-[var(--ease-smooth)]",
+              "relative border-t border-border/40 bg-transparent",
               previewTheme === "light" && "light",
             )}
           >
-            <div className="relative flex min-h-44 items-center justify-center px-4 pt-11 pb-8 sm:min-h-56 sm:px-6 sm:pt-12 sm:pb-10">
-              <div className="pointer-events-none absolute inset-x-4 top-3 z-10 flex items-center justify-between gap-3 font-dotmatrix text-[0.6rem] tracking-widest text-muted-foreground uppercase sm:inset-x-6">
+            <div className="flex min-h-40 flex-col px-5 pt-5 pb-5 sm:min-h-0 sm:px-8 sm:pt-8 sm:pb-8">
+              <div className="flex items-center justify-between gap-3 font-dotmatrix text-[0.6rem] tracking-widest text-muted-foreground uppercase">
                 <span className="inline-flex items-center gap-1.5">
                   <span className="size-1.5 rounded-full bg-brand" />
                   Live preview
@@ -535,14 +546,16 @@ function DemoFrame({ entry }: { entry: DemoEntry }) {
                   instead of stretching full-width with left-aligned rows.
                   FULL_WIDTH slugs opt back into w-full (see allowlist above).
                   `max-w-full` keeps fit-content from overflowing the stage. */}
-              <StageDemo
-                key={`${entry.slug}-${resetKey}`}
-                maxWidth={stageMaxWidth}
-                fullWidth={FULL_WIDTH.has(entry.slug)}
-                values={values}
-              >
-                <Demo />
-              </StageDemo>
+              <div className="mt-5 flex flex-1 items-center justify-center sm:mt-6">
+                <StageDemo
+                  key={`${entry.slug}-${resetKey}`}
+                  maxWidth={stageMaxWidth}
+                  fullWidth={FULL_WIDTH.has(entry.slug)}
+                  values={values}
+                >
+                  <Demo />
+                </StageDemo>
+              </div>
             </div>
           </div>
         </TabsContent>

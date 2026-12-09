@@ -1,4 +1,10 @@
-import { lazy, Suspense, useEffect, useRef, useState } from "react"
+import {
+  useEffect,
+  useRef,
+  useState,
+  type CSSProperties,
+  type TouchEvent as ReactTouchEvent,
+} from "react"
 import { AnimatePresence, motion } from "motion/react"
 import { List, MagnifyingGlass, Moon, Star, Sun } from "@phosphor-icons/react"
 
@@ -24,8 +30,6 @@ import {
 import { useTheme } from "@kumi/ui/theme"
 import { cn } from "@kumi/utils"
 
-const Gallery = lazy(() => import("./showcase/Gallery"))
-
 import { DEMO_BY_SLUG, DEMOS, demosByCategory } from "./demos"
 import { navigate, parseHash, useRoute } from "./route"
 import { ComponentView } from "./ComponentView"
@@ -37,6 +41,7 @@ import { AgentGallery } from "./pages/AgentGallery"
 import { Tokens } from "./pages/Tokens"
 import { DocsIndex } from "./pages/DocsIndex"
 import { MdxDoc } from "./pages/MdxDoc"
+import { ComponentsBrowse } from "./pages/ComponentsBrowse"
 
 interface NavItem {
   id: string
@@ -45,6 +50,7 @@ interface NavItem {
 
 const PAGES: NavItem[] = [
   { id: "", label: "Overview" },
+  { id: "components", label: "Components" },
   { id: "tokens", label: "Design tokens" },
   { id: "installation", label: "Installation" },
   { id: "theming", label: "Theming" },
@@ -62,15 +68,27 @@ const NAV_FAVORITES_KEY = "kumi-favorites"
 const SWIPE_EDGE = 24
 const SWIPE_COMMIT = 64
 const SWIPE_VELOCITY = 0.35
-const SHEET_TWEEN = "transform 320ms var(--ease-smooth)"
-const SCRIM_TWEEN = "opacity 320ms var(--ease-smooth)"
-/* Stable style objects: React skips diffing when the reference is equal,
-   which lets the gesture write transforms imperatively without a render. */
-const SHEET_CLOSED_STYLE = { transform: "translate3d(-100%, 0, 0)" } as const
-const SCRIM_CLOSED_STYLE = {
-  opacity: 0,
-  transition: SCRIM_TWEEN,
-} as const
+/* The scrim + sheet exist in the DOM only while open, dragging, settling,
+   or closing (250ms exit then unmount), so releasing a drag always settles
+   deterministically: open -> no inline transform, closed -> unmounted.
+   There is no mounted-but-off-screen state for an interrupted gesture to
+   strand, and no closed panel whose shadow can bleed into the page. The
+   250ms matches --duration-micro, the token behind these tweens. */
+const SHEET_MS = 250
+const SHEET_SETTLE_TWEEN = `transform ${SHEET_MS}ms var(--ease-smooth)`
+const SHEET_EXIT_TWEEN = `transform ${SHEET_MS}ms var(--ease-exit)`
+const SCRIM_SETTLE_TWEEN = `opacity ${SHEET_MS}ms var(--ease-smooth)`
+const SCRIM_EXIT_TWEEN = `opacity ${SHEET_MS}ms var(--ease-exit)`
+
+/* Panel width in px (w-[min(20rem,88vw)]) for drag maths before the sheet
+   is mounted — an edge drag starts with nothing in the DOM to measure. */
+function sheetWidthPx(): number {
+  const rootPx = Number.parseFloat(
+    window.getComputedStyle(document.documentElement).fontSize,
+  )
+  const remPx = Number.isFinite(rootPx) && rootPx > 0 ? rootPx : 16
+  return Math.min(20 * remPx, window.innerWidth * 0.88)
+}
 
 function loadCollapsed(): Record<string, boolean> {
   try {
@@ -243,7 +261,7 @@ function SidebarNav({
   /** "sheet" is the mobile drawer: bigger targets, close affordance. */
   variant?: "sidebar" | "sheet"
   onClose?: () => void
-  /** False for the always-mounted sheet while it is off-screen. */
+  /** False while the sheet is being dragged in or is closing out. */
   active?: boolean
 }) {
   const inSheet = variant === "sheet"
@@ -265,7 +283,6 @@ function SidebarNav({
         label: demo.title,
       })),
     })),
-    { label: "More", items: [{ id: "showcase", label: "Full showcase" }] },
   ]
 
   const labelById = new Map(
@@ -486,21 +503,23 @@ function SidebarNav({
             {`${resultCount} results`}
           </p>
         )}
-        <Button
-          variant="ghost"
-          size="sm"
-          onClick={onOpenSearch}
-          className={cn(
-            "justify-between text-muted-foreground",
-            inSheet && "h-11",
-          )}
-        >
-          <span className="flex items-center gap-2">
-            <SearchIcon />
-            Command palette
-          </span>
-          <Kbd>⌘K</Kbd>
-        </Button>
+        {/* The sheet already has the filter input above — a second search
+            affordance there is duplication. The header search icon and ⌘K
+            still open the palette from anywhere. */}
+        {!inSheet ? (
+          <Button
+            variant="ghost"
+            size="sm"
+            onClick={onOpenSearch}
+            className="justify-between text-muted-foreground"
+          >
+            <span className="flex items-center gap-2">
+              <SearchIcon />
+              Command palette
+            </span>
+            <Kbd>⌘K</Kbd>
+          </Button>
+        ) : null}
         </div>
       </div>
 
@@ -542,27 +561,19 @@ function SidebarNav({
         )}
       >
         {inSheet ? (
-          <div className="mb-3 flex flex-col gap-1.5 px-1.5 font-dotmatrix text-[0.65rem] text-muted-foreground">
-            <span className="flex items-center justify-between gap-3">
-              Open navigation
-              <Kbd>[</Kbd>
-            </span>
-            <span className="flex items-center justify-between gap-3">
-              Close
-              <Kbd>Esc</Kbd>
-            </span>
-            <span className="flex items-center justify-between gap-3">
-              Command palette
-              <Kbd>⌘K</Kbd>
-            </span>
-            <span className="mt-1 text-[0.6rem] leading-relaxed">
-              Swipe in from the left edge to open.
-            </span>
-          </div>
-        ) : null}
-        <p className="px-1.5 pt-3 font-dotmatrix text-[0.65rem] text-muted-foreground">
-          {`${DEMOS.length} COMPONENTS · V0.1.0`}
-        </p>
+          <>
+            <p className="px-1.5 font-dotmatrix text-[0.6rem] leading-relaxed text-muted-foreground">
+              {"[ open · Esc close · swipe ← to close"}
+            </p>
+            <p className="px-1.5 pt-1.5 font-dotmatrix text-[0.65rem] text-muted-foreground">
+              {`${DEMOS.length} COMPONENTS · V0.1.0`}
+            </p>
+          </>
+        ) : (
+          <p className="px-1.5 pt-3 font-dotmatrix text-[0.65rem] text-muted-foreground">
+            {`${DEMOS.length} COMPONENTS · V0.1.0`}
+          </p>
+        )}
       </div>
     </div>
   )
@@ -572,7 +583,8 @@ function routeTitle(route: string) {
   const { path, segments } = parseHash(route)
   if (path === "") return "Overview"
   if (segments[0] === "components") {
-    return DEMO_BY_SLUG.get(segments[1] ?? "")?.title ?? "Component not found"
+    if (!segments[1]) return "Components"
+    return DEMO_BY_SLUG.get(segments[1])?.title ?? "Component not found"
   }
   if (segments[0] === "docs") {
     const slug = (segments[1] ?? "").replace(/-/g, " ")
@@ -590,14 +602,14 @@ function routeTitle(route: string) {
     case "agents":
       return "Agent gallery"
     case "showcase":
-      return "Full showcase"
+      return "Components"
     default:
       return "Page not found"
   }
 }
 
 /* Stamp the current history entry so a later arrival on it can be read as
-   back/forward (internal hash pushes start with a null state). */
+   back/forward (internal pushes start with a null state). */
 function stampRouteState(route: string) {
   try {
     const previous = (history.state ?? {}) as Record<string, unknown>
@@ -619,11 +631,17 @@ function pageContext(route: string): PageContext {
   const { path, segments } = parseHash(route)
   if (path === "") return { title: "Overview", section: "Getting started" }
   if (segments[0] === "components") {
-    return {
-      title: DEMO_BY_SLUG.get(segments[1] ?? "")?.title ?? "Component not found",
-      section: "Components",
-      parent: { label: "Overview", route: "" },
+    if (!segments[1]) {
+      return { title: "Components", section: "Components" }
     }
+    return {
+      title: DEMO_BY_SLUG.get(segments[1])?.title ?? "Component not found",
+      section: "Components",
+      parent: { label: "Components", route: "components" },
+    }
+  }
+  if (path === "showcase") {
+    return { title: "Components", section: "Components" }
   }
   if (segments[0] === "docs") {
     return segments[1]
@@ -657,11 +675,13 @@ function Header({
   const crumbs =
     route === ""
       ? ["Overview"]
-      : route.startsWith("components/")
-        ? ["Components", context.title]
-        : route.startsWith("docs/")
-          ? ["Docs", context.title]
-          : [context.title]
+      : route === "components" || route === "showcase"
+        ? ["Components"]
+        : route.startsWith("components/")
+          ? ["Components", context.title]
+          : route.startsWith("docs/")
+            ? ["Docs", context.title]
+            : [context.title]
 
   return (
     <header className="sticky top-0 z-20 bg-background">
@@ -795,13 +815,13 @@ function CommandPalette({
           <CommandEmpty>No results found.</CommandEmpty>
           <CommandGroup heading="Pages">
             <CommandItem onSelect={() => go("")}>Overview</CommandItem>
+            <CommandItem onSelect={() => go("components")}>
+              Components
+            </CommandItem>
             <CommandItem onSelect={() => go("tokens")}>
               Design tokens
             </CommandItem>
             <CommandItem onSelect={() => go("docs")}>Docs</CommandItem>
-            <CommandItem onSelect={() => go("showcase")}>
-              Full showcase
-            </CommandItem>
           </CommandGroup>
           {groups.map((group) => (
             <CommandGroup key={group.category} heading={group.category}>
@@ -836,10 +856,10 @@ function ComponentPage({ slug }: { slug: string }) {
         </h1>
         <p className="mt-3 max-w-md font-normal text-muted-foreground">
           The component may exist in the library without a viewer demo. Browse
-          the full showcase for every composition.
+          the full catalog for every composition.
         </p>
-        <Button className="mt-6" onClick={() => navigate("showcase")}>
-          Open showcase
+        <Button className="mt-6" onClick={() => navigate("components")}>
+          Browse components
         </Button>
       </div>
     )
@@ -858,9 +878,9 @@ function ComponentPage({ slug }: { slug: string }) {
 
 function NotFoundPage({ route }: { route: string }) {
   const sections = [
-    { href: "#/", label: "Overview" },
-    { href: "#/tokens", label: "Design tokens" },
-    { href: "#/installation", label: "Installation" },
+    { href: "/", label: "Overview", target: "" },
+    { href: "/tokens", label: "Design tokens", target: "tokens" },
+    { href: "/installation", label: "Installation", target: "installation" },
   ]
 
   return (
@@ -881,6 +901,10 @@ function NotFoundPage({ route }: { route: string }) {
             <li key={section.href}>
               <a
                 href={section.href}
+                onClick={(event) => {
+                  event.preventDefault()
+                  navigate(section.target)
+                }}
                 className="rounded-lg text-sm font-normal text-brand underline underline-offset-4 outline-none transition-colors duration-[var(--duration-micro)] ease-[var(--ease-snappy)] hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50"
               >
                 {section.label}
@@ -890,7 +914,11 @@ function NotFoundPage({ route }: { route: string }) {
           {DEMOS.slice(0, 5).map((demo) => (
             <li key={demo.slug}>
               <a
-                href={`#/components/${demo.slug}`}
+                href={`/components/${demo.slug}`}
+                onClick={(event) => {
+                  event.preventDefault()
+                  navigate(`components/${demo.slug}`)
+                }}
                 className="rounded-lg text-sm font-normal text-brand underline underline-offset-4 outline-none transition-colors duration-[var(--duration-micro)] ease-[var(--ease-snappy)] hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50"
               >
                 {demo.title}
@@ -903,91 +931,149 @@ function NotFoundPage({ route }: { route: string }) {
   )
 }
 
-function ShowcaseScreen() {
-  return (
-    <div>
-      <Suspense
-        fallback={
-          <div className="flex min-h-svh items-center justify-center bg-background">
-            <p className="font-dotmatrix text-xs text-muted-foreground">
-              LOADING SHOWCASE…
-            </p>
-          </div>
-        }
-      >
-        <Gallery />
-      </Suspense>
-      <Button
-        variant="secondary"
-        size="sm"
-        className="fixed bottom-4 left-4 z-50"
-        onClick={() => navigate("")}
-      >
-        <ChevronLeftIcon />
-        Viewer
-      </Button>
-    </div>
-  )
-}
-
 export default function Viewer() {
   const route = useRoute()
+
+  /* Legacy "/showcase" alias: replaceState (no extra history entry) to the
+     browse index and notify the router, which re-renders as "components". */
+  useEffect(() => {
+    if (route !== "showcase") return
+    try {
+      window.history.replaceState(window.history.state, "", "/components")
+    } catch {
+      /* history unavailable */
+    }
+    window.dispatchEvent(new PopStateEvent("popstate", { state: null }))
+  }, [route])
+
   const [commandOpen, setCommandOpen] = useState(false)
   const [navOpen, setNavOpen] = useState(false)
+  /* Transient sheet phases. `dragOffset` (px; 0 = fully open) is the only
+     inline transform while a finger owns the sheet; `navSettling` tweens
+     it back to identity on release; `navClosing` tweens to -100% then
+     unmounts; `sheetEnter` plays the mount keyframe once per open. */
+  const [dragOffset, setDragOffset] = useState<number | null>(null)
+  const [navClosing, setNavClosing] = useState(false)
+  const [navSettling, setNavSettling] = useState(false)
+  const [sheetEnter, setSheetEnter] = useState(false)
   const mainRef = useRef<HTMLElement | null>(null)
   const sheetRef = useRef<HTMLDivElement | null>(null)
-  const scrimRef = useRef<HTMLDivElement | null>(null)
   const edgeRef = useRef<HTMLDivElement | null>(null)
   const navOpenRef = useRef(false)
   const navClosingRef = useRef(false)
   const isFirstRoute = useRef(true)
+  const sheetTimerRef = useRef<number | null>(null)
+  /* performance.now() of the last open. A sheet drag must start after it,
+     so the touch that opened the drawer can never be read as a drag. */
+  const openedAtRef = useRef(0)
+  const sheetGestureRef = useRef<{
+    startX: number
+    startY: number
+    time: number
+    axis: "x" | "y" | null
+    dx: number
+    width: number
+  } | null>(null)
 
-  /* Scroll memory per hash route: back/forward restores, a new entry
+  /* Scroll memory per route: back/forward restores, a new entry
      starts at the top. Entries we visit are stamped in history.state so
      an arrival on a stamped entry is unambiguously a return. */
   const scrollMemory = useRef<Map<string, number>>(new Map())
   const currentRoute = useRef(route)
 
+  /* Refs are set synchronously inside the transitions below; this effect
+     is only a safety net for any future setter added without one. */
   useEffect(() => {
     navOpenRef.current = navOpen
-    const sheet = sheetRef.current
-    const scrim = scrimRef.current
-    if (sheet) {
-      sheet.style.transition = SHEET_TWEEN
-      sheet.style.transform = navOpen
-        ? "translate3d(0, 0, 0)"
-        : "translate3d(-100%, 0, 0)"
-    }
-    if (scrim) {
-      scrim.style.transition = SCRIM_TWEEN
-      scrim.style.opacity = navOpen ? "1" : "0"
-    }
   }, [navOpen])
 
-  function paintSheet(offset: number, scrimOpacity: number, animate: boolean) {
-    const sheet = sheetRef.current
-    const scrim = scrimRef.current
-    if (sheet) {
-      sheet.style.transition = animate ? SHEET_TWEEN : "none"
-      sheet.style.transform = `translate3d(${offset}px, 0, 0)`
+  useEffect(
+    () => () => {
+      if (sheetTimerRef.current !== null) {
+        window.clearTimeout(sheetTimerRef.current)
+        sheetTimerRef.current = null
+      }
+    },
+    [],
+  )
+
+  function clearSheetTimer() {
+    if (sheetTimerRef.current !== null) {
+      window.clearTimeout(sheetTimerRef.current)
+      sheetTimerRef.current = null
     }
-    if (scrim) {
-      scrim.style.transition = animate ? SCRIM_TWEEN : "none"
-      scrim.style.opacity = String(scrimOpacity)
-    }
+  }
+
+  /* One timer drives every transient phase: after SHEET_MS the sheet is
+     either settled-open (inline transform dropped; the base style is the
+     identity) or fully unmounted. Open/close/drag-start clear it first,
+     so it can never fire against a newer intent. */
+  function scheduleSheetFinalize() {
+    clearSheetTimer()
+    sheetTimerRef.current = window.setTimeout(() => {
+      sheetTimerRef.current = null
+      setDragOffset(null)
+      if (navClosingRef.current) {
+        navClosingRef.current = false
+        setNavClosing(false)
+      }
+      if (navOpenRef.current) {
+        setNavSettling(false)
+      }
+    }, SHEET_MS)
   }
 
   function openNav() {
+    clearSheetTimer()
+    const wasOpen = navOpenRef.current
     navClosingRef.current = false
+    navOpenRef.current = true
+    openedAtRef.current = performance.now()
+    setNavClosing(false)
+    setDragOffset(null)
+    setNavSettling(false)
     setNavOpen(true)
+    // Enter keyframe only on a closed->open transition: adding the class
+    // to an already-mounted sheet would replay it from -100%.
+    if (!wasOpen) setSheetEnter(true)
+  }
+
+  /* Drag release, committing open (or bouncing back): tween from the
+     finger position to identity, then drop the inline style entirely. */
+  function settleSheetOpen() {
+    clearSheetTimer()
+    navClosingRef.current = false
+    navOpenRef.current = true
+    openedAtRef.current = performance.now()
+    setNavClosing(false)
+    setDragOffset(null)
+    setSheetEnter(false)
+    setNavSettling(true)
+    setNavOpen(true)
+    scheduleSheetFinalize()
+  }
+
+  function beginClose() {
+    clearSheetTimer()
+    navOpenRef.current = false
+    navClosingRef.current = true
+    setDragOffset(null)
+    setNavSettling(false)
+    setSheetEnter(false)
+    setNavOpen(false)
+    setNavClosing(true)
+    scheduleSheetFinalize()
   }
 
   function closeNav() {
-    navClosingRef.current = true
-    setNavOpen(false)
+    // Nothing open or mounted: entering the closing phase would mount the
+    // sheet just to animate it away. Stay unmounted instead.
+    if (!navOpenRef.current && sheetRef.current === null) return
+    const wasOpen = navOpenRef.current
+    beginClose()
     // The trigger is mobile-only; focusing it after a desktop resize would
     // throw focus away.
-    if (window.matchMedia("(max-width: 767px)").matches) {
+    if (wasOpen && window.matchMedia("(max-width: 767px)").matches) {
       document.getElementById("nav-trigger")?.focus({ preventScroll: true })
     }
   }
@@ -996,8 +1082,7 @@ export default function Viewer() {
     const isFirst = isFirstRoute.current
     isFirstRoute.current = false
     currentRoute.current = route
-    setNavOpen(false)
-    navClosingRef.current = false
+    if (navOpenRef.current) beginClose()
 
     if ("scrollRestoration" in history) history.scrollRestoration = "manual"
 
@@ -1056,8 +1141,7 @@ export default function Viewer() {
         !event.altKey
       ) {
         event.preventDefault()
-        navClosingRef.current = false
-        setNavOpen(true)
+        openNav()
       }
     }
     window.addEventListener("keydown", onKeyDown)
@@ -1067,7 +1151,8 @@ export default function Viewer() {
   /* Edge swipe: a 24px strip below the header. A gesture only takes over
      once it reads as horizontal (|dx| > |dy| after 8px), so vertical
      scrolling keeps working. Touch listeners stay passive; the strip's
-     touch-action is pan-y. */
+     touch-action is pan-y. The first horizontal move mounts the sheet via
+     `dragOffset`; release settles to open or closes+unmounts. */
   useEffect(() => {
     const edge = edgeRef.current
     if (!edge) return
@@ -1078,14 +1163,19 @@ export default function Viewer() {
     let width = 0
 
     const onStart = (event: TouchEvent) => {
-      if (event.touches.length !== 1 || navOpenRef.current) return
+      if (
+        event.touches.length !== 1 ||
+        navOpenRef.current ||
+        navClosingRef.current ||
+        sheetGestureRef.current
+      ) {
+        return
+      }
       const touch = event.touches[0]
       start = { x: touch.clientX, y: touch.clientY, time: performance.now() }
       axis = null
       dx = 0
-      width =
-        sheetRef.current?.getBoundingClientRect().width ??
-        Math.min(320, window.innerWidth * 0.88)
+      width = sheetWidthPx()
     }
 
     const onMove = (event: TouchEvent) => {
@@ -1102,11 +1192,7 @@ export default function Viewer() {
         axis = "x"
       }
       if (axis !== "x") return
-      paintSheet(
-        Math.max(-width, Math.min(0, -width + dx)),
-        Math.max(0, Math.min(1, dx / width)),
-        false,
-      )
+      setDragOffset(Math.max(-width, Math.min(0, -width + dx)))
     }
 
     const onEnd = () => {
@@ -1117,10 +1203,9 @@ export default function Viewer() {
       }
       const elapsed = Math.max(1, performance.now() - start.time)
       if (dx > SWIPE_COMMIT || dx / elapsed > SWIPE_VELOCITY) {
-        setNavOpen(true)
-        paintSheet(0, 1, true)
+        settleSheetOpen()
       } else {
-        paintSheet(-width, 0, true)
+        closeNav()
       }
       start = null
       axis = null
@@ -1138,82 +1223,64 @@ export default function Viewer() {
       edge.removeEventListener("touchend", onEnd)
       edge.removeEventListener("touchcancel", onEnd)
     }
-    // paintSheet only reads refs, so the mount-time closure stays valid.
+    // The helpers only read refs and call stable setters, so the
+    // mount-time closure stays valid for the strip's lifetime.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
   /* Swipe left on the open sheet closes it; vertical intent is left to
-     the nav list's own scrolling. */
-  useEffect(() => {
-    const sheet = sheetRef.current
-    if (!sheet) return
-
-    let start: { x: number; y: number; time: number } | null = null
-    let axis: "x" | "y" | null = null
-    let dx = 0
-    let width = 0
-
-    const onStart = (event: TouchEvent) => {
-      if (!navOpenRef.current || event.touches.length !== 1) return
-      const touch = event.touches[0]
-      start = { x: touch.clientX, y: touch.clientY, time: performance.now() }
-      axis = null
-      dx = 0
-      width = sheet.getBoundingClientRect().width
+     the nav list's own scrolling. Handlers ride on the conditionally
+     mounted sheet, and a drag may only begin after the open that mounted
+     it (`openedAtRef`): the hamburger tap's own touchstart predates that
+     stamp and its touchend arrives with no gesture recorded here, so the
+     opening tap can never be misread as a sheet drag or a close. */
+  function onSheetTouchStart(event: ReactTouchEvent<HTMLDivElement>) {
+    if (!navOpenRef.current || navClosingRef.current) return
+    if (event.touches.length !== 1) return
+    if (event.timeStamp < openedAtRef.current) return
+    const touch = event.touches[0]
+    sheetGestureRef.current = {
+      startX: touch.clientX,
+      startY: touch.clientY,
+      time: performance.now(),
+      axis: null,
+      dx: 0,
+      width: sheetRef.current?.getBoundingClientRect().width || sheetWidthPx(),
     }
+    // Grabbing the sheet ends any enter/settle tween; the drag owns the
+    // transform from here.
+    clearSheetTimer()
+    setNavSettling(false)
+    setSheetEnter(false)
+  }
 
-    const onMove = (event: TouchEvent) => {
-      if (!start) return
-      const touch = event.touches[0]
-      dx = touch.clientX - start.x
-      const dy = touch.clientY - start.y
-      if (axis === null) {
-        if (Math.abs(dx) < 8 && Math.abs(dy) < 8) return
-        if (Math.abs(dx) <= Math.abs(dy)) {
-          axis = "y"
-          return
-        }
-        axis = "x"
-      }
-      if (axis !== "x") return
-      const offset = Math.max(-width, Math.min(0, dx))
-      paintSheet(offset, 1 + offset / width, false)
+  function onSheetTouchMove(event: ReactTouchEvent<HTMLDivElement>) {
+    const gesture = sheetGestureRef.current
+    if (!gesture) return
+    const touch = event.touches[0]
+    if (!touch) return
+    const dx = touch.clientX - gesture.startX
+    const dy = touch.clientY - gesture.startY
+    if (gesture.axis === null) {
+      if (Math.abs(dx) < 8 && Math.abs(dy) < 8) return
+      gesture.axis = Math.abs(dx) <= Math.abs(dy) ? "y" : "x"
     }
+    if (gesture.axis !== "x") return
+    gesture.dx = dx
+    setDragOffset(Math.max(-gesture.width, Math.min(0, dx)))
+  }
 
-    const onEnd = () => {
-      if (axis !== "x" || !start) {
-        start = null
-        axis = null
-        return
-      }
-      const elapsed = Math.max(1, performance.now() - start.time)
-      if (dx < -SWIPE_COMMIT || dx / elapsed < -SWIPE_VELOCITY) {
-        navClosingRef.current = true
-        setNavOpen(false)
-        if (window.matchMedia("(max-width: 767px)").matches) {
-          document.getElementById("nav-trigger")?.focus({ preventScroll: true })
-        }
-      } else {
-        paintSheet(0, 1, true)
-      }
-      start = null
-      axis = null
-      dx = 0
+  function onSheetTouchEnd() {
+    const gesture = sheetGestureRef.current
+    sheetGestureRef.current = null
+    if (!gesture || gesture.axis !== "x") return
+    const elapsed = Math.max(1, performance.now() - gesture.time)
+    if (gesture.dx < -SWIPE_COMMIT || gesture.dx / elapsed < -SWIPE_VELOCITY) {
+      closeNav()
+    } else {
+      settleSheetOpen()
     }
-
-    const options: AddEventListenerOptions = { passive: true }
-    sheet.addEventListener("touchstart", onStart, options)
-    sheet.addEventListener("touchmove", onMove, options)
-    sheet.addEventListener("touchend", onEnd, options)
-    sheet.addEventListener("touchcancel", onEnd, options)
-    return () => {
-      sheet.removeEventListener("touchstart", onStart)
-      sheet.removeEventListener("touchmove", onMove)
-      sheet.removeEventListener("touchend", onEnd)
-      sheet.removeEventListener("touchcancel", onEnd)
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [])
+  }
 
   // Sheet behaviour: lock page scroll, trap Tab, close on Escape, and
   // close if the viewport grows past the mobile breakpoint.
@@ -1276,36 +1343,77 @@ export default function Viewer() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [navOpen])
 
-  if (route === "showcase") {
-    return <ShowcaseScreen />
-  }
-
-  const page = route.startsWith("components/") ? (
-    <ComponentPage slug={route.replace("components/", "")} />
-  ) : route === "docs" ? (
-    <DocsIndex />
-  ) : route.startsWith("docs/") ? (
-    <MdxDoc slug={route.replace("docs/", "")} />
-  ) : route === "tokens" ? (
-    <Tokens />
-  ) : route === "installation" ? (
-    <Installation />
-  ) : route === "theming" ? (
-    <Theming />
-  ) : route === "create" ? (
-    <Create />
-  ) : route === "agents" ? (
-    <AgentGallery />
-  ) : route === "" ? (
-    <Overview />
-  ) : (
-    <NotFoundPage route={route} />
-  )
+  const page =
+    route === "components" || route === "showcase" ? (
+      <ComponentsBrowse />
+    ) : route.startsWith("components/") ? (
+      <ComponentPage slug={route.replace("components/", "")} />
+    ) : route === "docs" ? (
+      <DocsIndex />
+    ) : route.startsWith("docs/") ? (
+      <MdxDoc slug={route.replace("docs/", "")} />
+    ) : route === "tokens" ? (
+      <Tokens />
+    ) : route === "installation" ? (
+      <Installation />
+    ) : route === "theming" ? (
+      <Theming />
+    ) : route === "create" ? (
+      <Create />
+    ) : route === "agents" ? (
+      <AgentGallery />
+    ) : route === "" ? (
+      <Overview />
+    ) : (
+      <NotFoundPage route={route} />
+    )
 
   function go(id: string) {
     navigate(id)
-    setNavOpen(false)
+    // Mobile sheet closes (the route effect would too); on desktop the
+    // sheet is unmounted and there is nothing to close.
+    if (navOpenRef.current) beginClose()
   }
+
+  /* The sheet/scrim render only in a live phase. Inline styles exist only
+     while dragging (finger-owned), settling (tween to identity), or
+     closing (tween out); a settled-open sheet has no inline style at all,
+     and a closed one is not in the DOM. */
+  const sheetMounted = navOpen || navClosing || dragOffset !== null
+  const playEnter =
+    sheetEnter &&
+    navOpen &&
+    dragOffset === null &&
+    !navClosing &&
+    !navSettling
+  const sheetStyle: CSSProperties | undefined =
+    dragOffset !== null
+      ? {
+          transform: `translate3d(${dragOffset}px, 0, 0)`,
+          transition: "none",
+        }
+      : navClosing
+        ? {
+            transform: "translate3d(-100%, 0, 0)",
+            transition: SHEET_EXIT_TWEEN,
+          }
+        : navSettling
+          ? {
+              transform: "translate3d(0, 0, 0)",
+              transition: SHEET_SETTLE_TWEEN,
+            }
+          : undefined
+  const scrimStyle: CSSProperties | undefined =
+    dragOffset !== null
+      ? {
+          opacity: Math.max(0, Math.min(1, 1 + dragOffset / sheetWidthPx())),
+          transition: "none",
+        }
+      : navClosing
+        ? { opacity: 0, transition: SCRIM_EXIT_TWEEN }
+        : navSettling
+          ? { opacity: 1, transition: SCRIM_SETTLE_TWEEN }
+          : undefined
 
   return (
     <div
@@ -1315,8 +1423,8 @@ export default function Viewer() {
       <a
         href="#main"
         onClick={(event) => {
-          // "#main" would rewrite the hash and route to the 404 view;
-          // move focus to the landmark programmatically instead.
+          // The hash is free for anchors now, but "#main" would still only
+          // scroll; move focus to the landmark programmatically instead.
           event.preventDefault()
           mainRef.current?.focus()
         }}
@@ -1350,7 +1458,11 @@ export default function Viewer() {
             tabIndex={-1}
             className={cn(
               "mx-auto w-full px-5 pt-10 pb-24 outline-none sm:px-10 lg:px-14",
-              route.startsWith("components/") ? "max-w-none" : "max-w-4xl",
+              route === "components" ||
+              route === "showcase" ||
+              route.startsWith("components/")
+                ? "max-w-none"
+                : "max-w-4xl",
             )}
           >
             <AnimatePresence mode="wait" initial={false}>
@@ -1377,45 +1489,62 @@ export default function Viewer() {
         style={{ width: SWIPE_EDGE, touchAction: "pan-y" }}
       />
 
-      {/* Scrim + sheet stay mounted so a finger drag can drive them frame by
-          frame. inert + aria-hidden keep the closed drawer out of the tab
-          order and the accessibility tree. */}
-      <div
-        ref={scrimRef}
-        aria-hidden
-        onClick={closeNav}
-        style={SCRIM_CLOSED_STYLE}
-        className={cn(
-          "fixed inset-0 z-40 bg-overlay md:hidden",
-          navOpen ? "pointer-events-auto" : "pointer-events-none",
-        )}
-      />
-      <div
-        ref={sheetRef}
-        id="mobile-navigation"
-        role="dialog"
-        aria-modal={navOpen ? true : undefined}
-        aria-label="Site navigation"
-        aria-hidden={!navOpen}
-        inert={!navOpen}
-        style={SHEET_CLOSED_STYLE}
-        className={cn(
-          "fixed inset-y-0 left-0 z-40 flex w-[min(20rem,88vw)] flex-col bg-background shadow-[var(--shadow-modal)] md:hidden",
-          navOpen ? "pointer-events-auto" : "pointer-events-none",
-        )}
-      >
-        <SidebarNav
-          variant="sheet"
-          active={navOpen}
-          route={route}
-          onNavigate={go}
-          onClose={closeNav}
-          onOpenSearch={() => {
-            setNavOpen(false)
-            setCommandOpen(true)
-          }}
-        />
-      </div>
+      {/* Scrim + sheet mount only while open, dragging, settling, or
+          closing (250ms exit). Closed = unmounted: nothing off-screen, no
+          shadow bleed at the edge, nothing in the tab order or a11y tree.
+          inert + aria-hidden cover the dragging-in/closing phases, when
+          the panel is mounted but the drawer is not open. */}
+      {sheetMounted ? (
+        <>
+          <div
+            aria-hidden
+            onClick={closeNav}
+            style={scrimStyle}
+            className={cn(
+              "fixed inset-0 z-40 bg-overlay md:hidden",
+              playEnter && "s02-scrim-in",
+              navOpen ? "pointer-events-auto" : "pointer-events-none",
+            )}
+          />
+          <div
+            ref={sheetRef}
+            id="mobile-navigation"
+            role="dialog"
+            aria-modal={navOpen ? true : undefined}
+            aria-label="Site navigation"
+            aria-hidden={!navOpen}
+            inert={!navOpen}
+            style={sheetStyle}
+            onTouchStart={onSheetTouchStart}
+            onTouchMove={onSheetTouchMove}
+            onTouchEnd={onSheetTouchEnd}
+            onTouchCancel={onSheetTouchEnd}
+            className={cn(
+              "fixed inset-y-0 left-0 z-40 flex w-[min(20rem,88vw)] flex-col bg-background md:hidden",
+              // Elevation only in the open state: a dragging or closing
+              // panel carries no shadow, so nothing smudges the left edge
+              // while it is off-screen or in transit.
+              navOpen &&
+                dragOffset === null &&
+                "shadow-[var(--shadow-modal)]",
+              playEnter && "s02-sheet-in",
+              navOpen ? "pointer-events-auto" : "pointer-events-none",
+            )}
+          >
+            <SidebarNav
+              variant="sheet"
+              active={navOpen}
+              route={route}
+              onNavigate={go}
+              onClose={closeNav}
+              onOpenSearch={() => {
+                beginClose()
+                setCommandOpen(true)
+              }}
+            />
+          </div>
+        </>
+      ) : null}
 
       <CommandPalette open={commandOpen} onOpenChange={setCommandOpen} />
       <Toaster />

@@ -14,6 +14,25 @@ describe("task-checklist", () => {
     expect(container).toBeTruthy()
   })
 
+  it("keeps done step labels readable (no strikethrough)", () => {
+    const { container } = render(<Story />)
+    const root = container.querySelector('[data-slot="task-checklist"]')
+    expect(root).toBeTruthy()
+
+    const labels = [...(root?.querySelectorAll("li") ?? [])].map((li) =>
+      [...li.querySelectorAll("span")].find(
+        (s) => !s.classList.contains("sr-only") && s.textContent?.trim(),
+      ),
+    )
+    expect(labels.length).toBeGreaterThan(0)
+    for (const label of labels) {
+      expect(label?.className).not.toContain("line-through")
+    }
+    // Done steps still expose their state through the checked box.
+    const doneBox = root?.querySelector('[role="checkbox"][aria-checked="true"]')
+    expect(doneBox).toBeTruthy()
+  })
+
   it("keeps aria references resolvable", () => {
     const { container } = render(<Story />)
     const attrs = ["aria-labelledby", "aria-describedby"]

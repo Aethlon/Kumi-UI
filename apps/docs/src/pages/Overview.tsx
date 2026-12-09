@@ -1,10 +1,8 @@
-import { useEffect, useRef, useState, type ReactNode } from "react"
+import { useEffect, useState, type ReactNode } from "react"
 import {
   AnimatePresence,
   motion,
   useReducedMotion,
-  useScroll,
-  useTransform,
   type Variants,
 } from "motion/react"
 import { ArrowRight, ArrowUpRight, Copy } from "@phosphor-icons/react"
@@ -576,33 +574,13 @@ function HeroStage() {
 }
 
 function Hero() {
-  const reduceMotion = useReducedMotion()
   const [heroManager, setHeroManager] = useState<PackageManager>("npm")
   const heroCommand =
     PACKAGE_MANAGERS.find((option) => option.value === heroManager)?.command ??
     PACKAGE_MANAGERS[0].command
-  const heroRef = useRef<HTMLElement>(null)
-  const { scrollYProgress } = useScroll({
-    target: heroRef,
-    offset: ["start start", "end start"],
-  })
-  /* Aurora-only lag: translateY tween over the hero's exit, overscanned so
-     no edge ever shows. Disabled outright under reduced motion. */
-  const auroraY = useTransform(scrollYProgress, [0, 1], [0, 72])
 
   return (
-    <section ref={heroRef} className="relative overflow-hidden pt-2 pb-10 sm:pt-6">
-      <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
-        <motion.div
-          style={reduceMotion ? undefined : { y: auroraY }}
-          className="absolute inset-x-0 -inset-y-20"
-        >
-          <div className="aurora-bg absolute inset-0 opacity-50">
-            <div className="aurora-layer" />
-          </div>
-        </motion.div>
-      </div>
-
+    <section className="relative overflow-hidden pt-2 pb-10 sm:pt-6">
       <motion.div variants={staggerContainer} initial="hidden" animate="visible">
         <motion.div
           variants={fadeUp}
@@ -672,7 +650,7 @@ function Hero() {
               <Button
                 className="h-9 px-4"
                 data-icon="inline-end"
-                onClick={() => navigate("showcase")}
+                onClick={() => navigate("components")}
               >
                 Browse components
                 <ArrowRight weight="light" />
@@ -1032,8 +1010,8 @@ function CatalogIndex() {
       >
         <button
           type="button"
-          onClick={() => navigate("showcase")}
-          aria-label={`Browse all ${DEMOS.length} components in the full showcase`}
+          onClick={() => navigate("components")}
+          aria-label={`Browse all ${DEMOS.length} components`}
           className="group flex items-center gap-1.5 text-sm font-normal text-muted-foreground outline-none transition-colors duration-200 ease-[var(--ease-snappy)] hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50"
         >
           Browse all {DEMOS.length} components
@@ -1177,7 +1155,7 @@ function Ship() {
           <Button
             variant="outline"
             className="h-9 px-4"
-            onClick={() => navigate("showcase")}
+            onClick={() => navigate("components")}
           >
             Browse components
           </Button>
@@ -1198,7 +1176,7 @@ const FOOTER_DOCS = [
 ] as const
 
 const FOOTER_LIBRARY = [
-  { label: `All ${DEMOS.length} components`, path: "showcase" },
+  { label: `All ${DEMOS.length} components`, path: "components" },
   { label: "Agent gallery", path: "agents" },
   { label: "Theme generator", path: "create" },
 ] as const

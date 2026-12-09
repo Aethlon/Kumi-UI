@@ -8,6 +8,7 @@ import { cn } from "@kumi/utils"
 
 import { CATALOG, CATEGORY_ORDER } from "../catalog"
 import { DEMO_BY_SLUG } from "../demos"
+import { navigate } from "../route"
 import { MDX_SLUGS, MDX_TITLES } from "./MdxDoc"
 
 /*
@@ -47,17 +48,17 @@ const PRESENT_CATEGORIES: string[] = CATEGORY_SEQUENCE.filter((category) =>
 const START_HERE = [
   {
     title: "Installation",
-    href: "#/installation",
+    href: "/installation",
     description: "Both install paths, the files they write, and how to verify the result.",
   },
   {
     title: "Theming",
-    href: "#/theming",
+    href: "/theming",
     description: "The provider, dark and light, and the semantic token contract behind both.",
   },
   {
     title: "Design tokens",
-    href: "#/tokens",
+    href: "/tokens",
     description: "Every token grouped by layer, with live values and swatches.",
   },
 ] as const
@@ -93,7 +94,7 @@ function DocHeader({
 }
 
 function GuideRow({ doc }: { doc: DocEntry }) {
-  const primary = doc.hasDemo ? `#/components/${doc.slug}` : `#/docs/${doc.slug}`
+  const primary = doc.hasDemo ? `/components/${doc.slug}` : `/docs/${doc.slug}`
 
   return (
     <li className="border-t border-border/40">
@@ -101,6 +102,10 @@ function GuideRow({ doc }: { doc: DocEntry }) {
         <div className="min-w-0">
           <a
             href={primary}
+            onClick={(event) => {
+              event.preventDefault()
+              navigate(primary)
+            }}
             className={cn(
               "inline-block rounded-sm text-base font-normal text-foreground hover:underline hover:decoration-border/60 hover:underline-offset-4",
               FOCUS_RING,
@@ -119,7 +124,11 @@ function GuideRow({ doc }: { doc: DocEntry }) {
           <span className="text-muted-foreground">{doc.slug}</span>
           {doc.hasDemo ? (
             <a
-              href={`#/docs/${doc.slug}`}
+              href={`/docs/${doc.slug}`}
+              onClick={(event) => {
+                event.preventDefault()
+                navigate(`/docs/${doc.slug}`)
+              }}
               className={cn(
                 "rounded-sm text-muted-foreground hover:text-foreground hover:underline hover:underline-offset-4",
                 FOCUS_RING,
@@ -284,6 +293,10 @@ export function DocsIndex() {
             <li key={item.href} className="border-t border-border/40">
               <a
                 href={item.href}
+                onClick={(event) => {
+                  event.preventDefault()
+                  navigate(item.href)
+                }}
                 className={cn(
                   "group flex items-baseline justify-between gap-6 py-4 rounded-sm",
                   FOCUS_RING,

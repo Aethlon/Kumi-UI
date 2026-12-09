@@ -284,9 +284,9 @@ function Hero() {
       </motion.p>
       <h1 className="mt-6 max-w-4xl text-5xl font-semibold tracking-tighter text-foreground md:text-6xl">
         <CascadeText as="span" text="Infrastructure for the " />
-        <CascadeText as="span" text="agentic" className="font-emphasis text-aurora" />
+        <CascadeText as="span" text="agentic" className="font-emphasis" />
         <CascadeText as="span" text=" era " />
-        <CascadeText as="span" text="live" className="font-emphasis text-aurora" />
+        <CascadeText as="span" text="live" className="font-emphasis" />
       </h1>
       <motion.p
         variants={fadeUp}

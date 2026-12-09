@@ -20,7 +20,7 @@ import {
 
 /*
  * Live props toolbar rendered above the demo stage (inside the Preview tab).
- * Preset pills reset the control set to a named combination; each control
+ * Preset buttons reset the control set to a named combination; each control
  * writes a single key back through `onChange`.
  */
 
@@ -49,7 +49,7 @@ function Control({
   if (control.type === "select") {
     const current = String(value ?? control.default ?? "")
     return (
-      <span className="flex shrink-0 items-center gap-1.5">
+      <span className="flex min-h-10 shrink-0 items-center gap-1.5">
         <label htmlFor={id} className="text-micro">
           {control.label}
         </label>
@@ -59,7 +59,12 @@ function Control({
             if (next) onChange(control.key, String(next))
           }}
         >
-          <SelectTrigger id={id} size="sm" className="w-fit" aria-label={control.label}>
+          <SelectTrigger
+            id={id}
+            size="sm"
+            className="min-h-10 w-fit data-[size=sm]:h-10"
+            aria-label={control.label}
+          >
             <SelectValue>{current}</SelectValue>
           </SelectTrigger>
           <SelectContent>
@@ -76,10 +81,11 @@ function Control({
 
   if (control.type === "switch") {
     return (
-      <span className="flex shrink-0 items-center gap-1.5">
+      <span className="flex min-h-10 shrink-0 items-center gap-1.5">
         <Switch
           checked={value === true}
           onCheckedChange={(checked) => onChange(control.key, checked === true)}
+          className="data-[size=default]:h-6 data-[size=default]:w-11"
           aria-label={control.label}
         />
         {/* Base UI's Switch generates its own id, so the label is a span;
@@ -93,7 +99,7 @@ function Control({
     const numeric =
       typeof value === "number" ? value : Number(control.default ?? 0)
     return (
-      <span className="flex shrink-0 items-center gap-1.5">
+      <span className="flex min-h-10 shrink-0 items-center gap-1.5">
         <label htmlFor={id} className="text-micro">
           {control.label}
         </label>
@@ -118,7 +124,7 @@ function Control({
   }
 
   return (
-    <span className="flex shrink-0 items-center gap-1.5">
+    <span className="flex min-h-10 shrink-0 items-center gap-1.5">
       <label htmlFor={id} className="text-micro">
         {control.label}
       </label>
@@ -126,7 +132,7 @@ function Control({
         id={id}
         value={typeof value === "string" ? value : String(control.default ?? "")}
         onChange={(event) => onChange(control.key, event.target.value)}
-        className="h-8 w-40"
+        className="h-10 min-h-10 w-40"
         aria-label={control.label}
       />
     </span>
@@ -169,9 +175,9 @@ function DemoControls({
                 aria-pressed={active}
                 onClick={() => onPreset(preset)}
                 className={cn(
-                  "shrink-0 rounded-full bg-muted px-2.5 py-1 text-xs font-normal whitespace-nowrap text-muted-foreground capitalize transition-colors duration-[var(--duration-micro)] ease-[var(--ease-snappy)] hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none",
+                  "inline-flex min-h-10 shrink-0 items-center px-2.5 text-xs font-normal whitespace-nowrap text-muted-foreground capitalize transition-colors duration-[var(--duration-micro)] ease-[var(--ease-snappy)] hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none",
                   active &&
-                    "bg-card text-foreground shadow-[var(--shadow-surface)]",
+                    "text-foreground underline decoration-foreground decoration-2 underline-offset-4",
                 )}
               >
                 {preset.label}

@@ -31,14 +31,6 @@ function CascadeText({
   const MotionTag = motion[as] as typeof motion.span
   const chars = Array.from(text)
 
-  /*
-   * Gradient fills (`text-aurora`) break on a parent whose children are
-   * inline-block paint layers — background-clip:text never reaches them.
-   * So each character paints its own slice, tiled by index (i/n … (i+1)/n)
-   * so the gradient stays continuous across unequal character widths.
-   */
-  const isGradient = Boolean(className?.includes("text-aurora"))
-
   return (
     <MotionTag
       className={cn("whitespace-pre-wrap", className)}
@@ -55,16 +47,7 @@ function CascadeText({
           key={`${char}-${index}`}
           aria-hidden="true"
           variants={charVariants}
-          className={cn("inline-block will-change-transform", isGradient && "text-aurora")}
-          style={
-            isGradient
-              ? {
-                  backgroundSize: `${chars.length * 100}% 100%`,
-                  backgroundPositionX: `${(index / chars.length) * 100}%`,
-                  backgroundRepeat: "no-repeat",
-                }
-              : undefined
-          }
+          className="inline-block will-change-transform"
         >
           {char === " " ? "\u00A0" : char}
         </motion.span>

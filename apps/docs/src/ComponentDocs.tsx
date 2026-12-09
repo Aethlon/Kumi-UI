@@ -140,7 +140,7 @@ function RelatedCard({
   const description = demo?.description ?? meta?.description ?? ""
 
   return (
-    <div className="flex flex-col rounded-2xl bg-card p-5 shadow-[var(--shadow-card)]">
+    <div className="flex flex-col rounded-2xl bg-card p-5">
       <p className="text-base font-normal text-foreground">{title}</p>
       {description ? (
         <p className="mt-1.5 line-clamp-2 text-sm font-normal text-muted-foreground">
@@ -211,7 +211,7 @@ function ComponentDocs({ slug, entry, doc, onNavigate }: ComponentDocsProps) {
           </TabsContent>
 
           <TabsContent value="manual">
-            <div className="rounded-2xl bg-card p-5 shadow-[var(--shadow-card)]">
+            <div className="rounded-2xl bg-card p-5">
               <p className="text-sm font-normal text-muted-foreground">
                 Copy{" "}
                 <code className="rounded-md bg-muted px-1.5 py-0.5 font-dotmatrix text-xs text-foreground">
@@ -240,7 +240,7 @@ function ComponentDocs({ slug, entry, doc, onNavigate }: ComponentDocsProps) {
 
       {resolved.api && resolved.api.length > 0 ? (
         <Section title="API reference">
-          <div className="overflow-hidden rounded-2xl bg-card shadow-[var(--shadow-card)]">
+          <div className="overflow-hidden rounded-2xl bg-card">
             <Table>
               <TableCaption>Props for {entry.title}.</TableCaption>
               <TableHeader>
@@ -274,7 +274,7 @@ function ComponentDocs({ slug, entry, doc, onNavigate }: ComponentDocsProps) {
 
       {resolved.keyboard && resolved.keyboard.length > 0 ? (
         <Section title="Keyboard interactions">
-          <div className="rounded-2xl bg-card p-5 shadow-[var(--shadow-card)]">
+          <div className="rounded-2xl bg-card p-5">
             <KeyboardList items={resolved.keyboard} />
           </div>
         </Section>
@@ -282,7 +282,7 @@ function ComponentDocs({ slug, entry, doc, onNavigate }: ComponentDocsProps) {
 
       {resolved.a11y && resolved.a11y.length > 0 ? (
         <Section title="Accessibility">
-          <div className="rounded-2xl bg-card p-5 shadow-[var(--shadow-card)]">
+          <div className="rounded-2xl bg-card p-5">
             <BulletList items={resolved.a11y} tone="brand" />
           </div>
         </Section>
@@ -290,7 +290,7 @@ function ComponentDocs({ slug, entry, doc, onNavigate }: ComponentDocsProps) {
 
       {resolved.motion && resolved.motion.length > 0 ? (
         <Section title="Motion">
-          <div className="rounded-2xl bg-card p-5 shadow-[var(--shadow-card)]">
+          <div className="rounded-2xl bg-card p-5">
             <BulletList items={resolved.motion} tone="brand" />
           </div>
         </Section>
@@ -298,7 +298,7 @@ function ComponentDocs({ slug, entry, doc, onNavigate }: ComponentDocsProps) {
 
       {resolved.responsive && resolved.responsive.length > 0 ? (
         <Section title="Responsive behavior">
-          <div className="rounded-2xl bg-card p-5 shadow-[var(--shadow-card)]">
+          <div className="rounded-2xl bg-card p-5">
             <BulletList items={resolved.responsive} tone="brand" />
           </div>
         </Section>

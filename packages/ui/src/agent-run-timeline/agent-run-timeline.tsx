@@ -69,14 +69,16 @@ function AgentRunTimeline({
     <div
       data-slot="agent-run-timeline"
       className={cn(
-        "flex w-full max-w-xl flex-col gap-5 rounded-2xl bg-card p-4 shadow-[var(--shadow-card)]",
+        "flex w-full min-w-0 max-w-xl flex-col gap-5 rounded-2xl bg-card p-3 shadow-[var(--shadow-card)] sm:p-4",
         className,
       )}
     >
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="grid gap-0.5">
+        <div className="grid min-w-0 gap-0.5">
           <span className="text-micro">Run</span>
-          <span className="font-dotmatrix text-sm text-foreground">{runId}</span>
+          <span className="min-w-0 truncate font-dotmatrix text-sm text-foreground">
+            {runId}
+          </span>
         </div>
         <ExecutionControls
           initialState="running"
@@ -88,7 +90,10 @@ function AgentRunTimeline({
       </div>
 
       {events.length > 0 ? (
-        <Timeline>
+        /* Tighter rail indent on small screens so the content column (and
+           the tool-call pills inside it) keeps usable width at ~390px;
+           the sm: classes restore the desktop rhythm. */
+        <Timeline className="pl-3 after:left-[5px] sm:pl-6 sm:after:left-[7px]">
           {events.map((event, index) => {
             const isLast = index === events.length - 1
             const toolStatus = event.tool?.status
@@ -99,13 +104,18 @@ function AgentRunTimeline({
               toolStatus === "complete" || (!toolStatus && !isRunning)
 
             return (
-              <TimelineItem key={`${event.time}-${event.title}-${index}`}>
+              <TimelineItem
+                key={`${event.time}-${event.title}-${index}`}
+                className="min-w-0 gap-2.5 sm:gap-4"
+              >
                 <TimelineMarker
                   {...(isRunning ? { "data-running": true } : {})}
                   {...(isComplete ? { "data-complete": true } : {})}
                 />
-                <TimelineContent>
-                  <TimelineTime>{event.time}</TimelineTime>
+                <TimelineContent className="min-w-0 flex-1">
+                  <TimelineTime className="whitespace-nowrap">
+                    {event.time}
+                  </TimelineTime>
                   <TimelineTitle>{event.title}</TimelineTitle>
                   {event.description ? (
                     <TimelineDescription>

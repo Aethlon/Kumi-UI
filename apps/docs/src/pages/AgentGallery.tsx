@@ -654,8 +654,8 @@ function AgentSection({ section }: { section: AgentSectionSpec }) {
 }
 
 const CLOSING_LINKS = [
-  { label: "Browse all components", href: "#/components/button" },
-  { label: "Documentation index", href: "#/docs" },
+  { label: "Browse all components", href: "/components" },
+  { label: "Documentation index", href: "/docs" },
 ] as const
 
 export function AgentGallery() {
@@ -691,6 +691,10 @@ export function AgentGallery() {
             <a
               key={link.href}
               href={link.href}
+              onClick={(event) => {
+                event.preventDefault()
+                navigate(link.href)
+              }}
               className="group inline-flex items-center gap-2 rounded-sm text-sm font-normal text-foreground outline-none transition-colors duration-[var(--duration-micro)] ease-[var(--ease-snappy)] hover:text-muted-foreground focus-visible:ring-3 focus-visible:ring-ring/50"
             >
               {link.label}

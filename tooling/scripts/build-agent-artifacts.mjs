@@ -76,9 +76,9 @@ const components = [...catalog.entries()]
     tags: [meta.category.toLowerCase().replace(/\s+/g, "-"), "kumi", "base-ui"],
     dependencies: ["@base-ui/react"],
     registry: `${SITE}/r/${slug}.json`,
-    docs: `${SITE}/#/components/${slug}`,
+    docs: `${SITE}/components/${slug}`,
     guide: `${SITE}/m/${slug}.md`,
-    example: `${SITE}/#/components/${slug}`,
+    example: `${SITE}/components/${slug}`,
     capabilities: {
       ssr: true,
       darkMode: true,
@@ -151,13 +151,14 @@ writeFileSync(join(PUBLIC, "llms-full.txt"), lines.join("\n"))
 /* --------------------------------------------------------------- sitemap -- */
 const urls = [
   `${SITE}/`,
-  `${SITE}/#/docs`,
-  `${SITE}/#/tokens`,
-  `${SITE}/#/installation`,
-  `${SITE}/#/theming`,
-  `${SITE}/#/create`,
-  `${SITE}/#/agents`,
-  ...components.map((c) => `${SITE}/#/components/${c.name}`),
+  `${SITE}/components`,
+  `${SITE}/docs`,
+  `${SITE}/tokens`,
+  `${SITE}/installation`,
+  `${SITE}/theming`,
+  `${SITE}/create`,
+  `${SITE}/agents`,
+  ...components.map((c) => `${SITE}/components/${c.name}`),
 ]
 const sitemap = [
   '<?xml version="1.0" encoding="UTF-8"?>',

@@ -26,9 +26,9 @@
         "@base-ui/react"
       ],
       "registry": "https://kumi.aethlon.xyz/r/accordion.json",
-      "docs": "https://kumi.aethlon.xyz/#/components/accordion",
+      "docs": "https://kumi.aethlon.xyz/components/accordion",
       "guide": "https://kumi.aethlon.xyz/m/accordion.md",
-      "example": "https://kumi.aethlon.xyz/#/components/accordion",
+      "example": "https://kumi.aethlon.xyz/components/accordion",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -53,9 +53,9 @@
         "@base-ui/react"
       ],
       "registry": "https://kumi.aethlon.xyz/r/activity-heatmap.json",
-      "docs": "https://kumi.aethlon.xyz/#/components/activity-heatmap",
+      "docs": "https://kumi.aethlon.xyz/components/activity-heatmap",
       "guide": "https://kumi.aethlon.xyz/m/activity-heatmap.md",
-      "example": "https://kumi.aethlon.xyz/#/components/activity-heatmap",
+      "example": "https://kumi.aethlon.xyz/components/activity-heatmap",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -80,9 +80,9 @@
         "@base-ui/react"
       ],
       "registry": "https://kumi.aethlon.xyz/r/agent-activity-log.json",
-      "docs": "https://kumi.aethlon.xyz/#/components/agent-activity-log",
+      "docs": "https://kumi.aethlon.xyz/components/agent-activity-log",
       "guide": "https://kumi.aethlon.xyz/m/agent-activity-log.md",
-      "example": "https://kumi.aethlon.xyz/#/components/agent-activity-log",
+      "example": "https://kumi.aethlon.xyz/components/agent-activity-log",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -107,9 +107,9 @@
         "@base-ui/react"
       ],
       "registry": "https://kumi.aethlon.xyz/r/agent-activity-stream.json",
-      "docs": "https://kumi.aethlon.xyz/#/components/agent-activity-stream",
+      "docs": "https://kumi.aethlon.xyz/components/agent-activity-stream",
       "guide": "https://kumi.aethlon.xyz/m/agent-activity-stream.md",
-      "example": "https://kumi.aethlon.xyz/#/components/agent-activity-stream",
+      "example": "https://kumi.aethlon.xyz/components/agent-activity-stream",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -134,9 +134,9 @@
         "@base-ui/react"
       ],
       "registry": "https://kumi.aethlon.xyz/r/agent-board.json",
-      "docs": "https://kumi.aethlon.xyz/#/components/agent-board",
+      "docs": "https://kumi.aethlon.xyz/components/agent-board",
       "guide": "https://kumi.aethlon.xyz/m/agent-board.md",
-      "example": "https://kumi.aethlon.xyz/#/components/agent-board",
+      "example": "https://kumi.aethlon.xyz/components/agent-board",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -161,9 +161,9 @@
         "@base-ui/react"
       ],
       "registry": "https://kumi.aethlon.xyz/r/agent-card.json",
-      "docs": "https://kumi.aethlon.xyz/#/components/agent-card",
+      "docs": "https://kumi.aethlon.xyz/components/agent-card",
       "guide": "https://kumi.aethlon.xyz/m/agent-card.md",
-      "example": "https://kumi.aethlon.xyz/#/components/agent-card",
+      "example": "https://kumi.aethlon.xyz/components/agent-card",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -188,9 +188,9 @@
         "@base-ui/react"
       ],
       "registry": "https://kumi.aethlon.xyz/r/agent-checkpoints.json",
-      "docs": "https://kumi.aethlon.xyz/#/components/agent-checkpoints",
+      "docs": "https://kumi.aethlon.xyz/components/agent-checkpoints",
       "guide": "https://kumi.aethlon.xyz/m/agent-checkpoints.md",
-      "example": "https://kumi.aethlon.xyz/#/components/agent-checkpoints",
+      "example": "https://kumi.aethlon.xyz/components/agent-checkpoints",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -215,9 +215,9 @@
         "@base-ui/react"
       ],
       "registry": "https://kumi.aethlon.xyz/r/agent-crew.json",
-      "docs": "https://kumi.aethlon.xyz/#/components/agent-crew",
+      "docs": "https://kumi.aethlon.xyz/components/agent-crew",
       "guide": "https://kumi.aethlon.xyz/m/agent-crew.md",
-      "example": "https://kumi.aethlon.xyz/#/components/agent-crew",
+      "example": "https://kumi.aethlon.xyz/components/agent-crew",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -242,9 +242,9 @@
         "@base-ui/react"
       ],
       "registry": "https://kumi.aethlon.xyz/r/agent-cursors.json",
-      "docs": "https://kumi.aethlon.xyz/#/components/agent-cursors",
+      "docs": "https://kumi.aethlon.xyz/components/agent-cursors",
       "guide": "https://kumi.aethlon.xyz/m/agent-cursors.md",
-      "example": "https://kumi.aethlon.xyz/#/components/agent-cursors",
+      "example": "https://kumi.aethlon.xyz/components/agent-cursors",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -269,9 +269,9 @@
         "@base-ui/react"
       ],
       "registry": "https://kumi.aethlon.xyz/r/agent-finder.json",
-      "docs": "https://kumi.aethlon.xyz/#/components/agent-finder",
+      "docs": "https://kumi.aethlon.xyz/components/agent-finder",
       "guide": "https://kumi.aethlon.xyz/m/agent-finder.md",
-      "example": "https://kumi.aethlon.xyz/#/components/agent-finder",
+      "example": "https://kumi.aethlon.xyz/components/agent-finder",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -296,9 +296,9 @@
         "@base-ui/react"
       ],
       "registry": "https://kumi.aethlon.xyz/r/agent-findings.json",
-      "docs": "https://kumi.aethlon.xyz/#/components/agent-findings",
+      "docs": "https://kumi.aethlon.xyz/components/agent-findings",
       "guide": "https://kumi.aethlon.xyz/m/agent-findings.md",
-      "example": "https://kumi.aethlon.xyz/#/components/agent-findings",
+      "example": "https://kumi.aethlon.xyz/components/agent-findings",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -323,9 +323,9 @@
         "@base-ui/react"
       ],
       "registry": "https://kumi.aethlon.xyz/r/agent-flame-graph.json",
-      "docs": "https://kumi.aethlon.xyz/#/components/agent-flame-graph",
+      "docs": "https://kumi.aethlon.xyz/components/agent-flame-graph",
       "guide": "https://kumi.aethlon.xyz/m/agent-flame-graph.md",
-      "example": "https://kumi.aethlon.xyz/#/components/agent-flame-graph",
+      "example": "https://kumi.aethlon.xyz/components/agent-flame-graph",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -350,9 +350,9 @@
         "@base-ui/react"
       ],
       "registry": "https://kumi.aethlon.xyz/r/agent-fleet.json",
-      "docs": "https://kumi.aethlon.xyz/#/components/agent-fleet",
+      "docs": "https://kumi.aethlon.xyz/components/agent-fleet",
       "guide": "https://kumi.aethlon.xyz/m/agent-fleet.md",
-      "example": "https://kumi.aethlon.xyz/#/components/agent-fleet",
+      "example": "https://kumi.aethlon.xyz/components/agent-fleet",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -377,9 +377,9 @@
         "@base-ui/react"
       ],
       "registry": "https://kumi.aethlon.xyz/r/agent-inbox.json",
-      "docs": "https://kumi.aethlon.xyz/#/components/agent-inbox",
+      "docs": "https://kumi.aethlon.xyz/components/agent-inbox",
       "guide": "https://kumi.aethlon.xyz/m/agent-inbox.md",
-      "example": "https://kumi.aethlon.xyz/#/components/agent-inbox",
+      "example": "https://kumi.aethlon.xyz/components/agent-inbox",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -404,9 +404,9 @@
         "@base-ui/react"
       ],
       "registry": "https://kumi.aethlon.xyz/r/agent-lanes.json",
-      "docs": "https://kumi.aethlon.xyz/#/components/agent-lanes",
+      "docs": "https://kumi.aethlon.xyz/components/agent-lanes",
       "guide": "https://kumi.aethlon.xyz/m/agent-lanes.md",
-      "example": "https://kumi.aethlon.xyz/#/components/agent-lanes",
+      "example": "https://kumi.aethlon.xyz/components/agent-lanes",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -431,9 +431,9 @@
         "@base-ui/react"
       ],
       "registry": "https://kumi.aethlon.xyz/r/agent-ledger.json",
-      "docs": "https://kumi.aethlon.xyz/#/components/agent-ledger",
+      "docs": "https://kumi.aethlon.xyz/components/agent-ledger",
       "guide": "https://kumi.aethlon.xyz/m/agent-ledger.md",
-      "example": "https://kumi.aethlon.xyz/#/components/agent-ledger",
+      "example": "https://kumi.aethlon.xyz/components/agent-ledger",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -458,9 +458,9 @@
         "@base-ui/react"
       ],
       "registry": "https://kumi.aethlon.xyz/r/agent-metro-map.json",
-      "docs": "https://kumi.aethlon.xyz/#/components/agent-metro-map",
+      "docs": "https://kumi.aethlon.xyz/components/agent-metro-map",
       "guide": "https://kumi.aethlon.xyz/m/agent-metro-map.md",
-      "example": "https://kumi.aethlon.xyz/#/components/agent-metro-map",
+      "example": "https://kumi.aethlon.xyz/components/agent-metro-map",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -485,9 +485,9 @@
         "@base-ui/react"
       ],
       "registry": "https://kumi.aethlon.xyz/r/agent-mode-selector.json",
-      "docs": "https://kumi.aethlon.xyz/#/components/agent-mode-selector",
+      "docs": "https://kumi.aethlon.xyz/components/agent-mode-selector",
       "guide": "https://kumi.aethlon.xyz/m/agent-mode-selector.md",
-      "example": "https://kumi.aethlon.xyz/#/components/agent-mode-selector",
+      "example": "https://kumi.aethlon.xyz/components/agent-mode-selector",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -512,9 +512,9 @@
         "@base-ui/react"
       ],
       "registry": "https://kumi.aethlon.xyz/r/agent-monitor.json",
-      "docs": "https://kumi.aethlon.xyz/#/components/agent-monitor",
+      "docs": "https://kumi.aethlon.xyz/components/agent-monitor",
       "guide": "https://kumi.aethlon.xyz/m/agent-monitor.md",
-      "example": "https://kumi.aethlon.xyz/#/components/agent-monitor",
+      "example": "https://kumi.aethlon.xyz/components/agent-monitor",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -539,9 +539,9 @@
         "@base-ui/react"
       ],
       "registry": "https://kumi.aethlon.xyz/r/agent-org-chart.json",
-      "docs": "https://kumi.aethlon.xyz/#/components/agent-org-chart",
+      "docs": "https://kumi.aethlon.xyz/components/agent-org-chart",
       "guide": "https://kumi.aethlon.xyz/m/agent-org-chart.md",
-      "example": "https://kumi.aethlon.xyz/#/components/agent-org-chart",
+      "example": "https://kumi.aethlon.xyz/components/agent-org-chart",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -566,9 +566,9 @@
         "@base-ui/react"
       ],
       "registry": "https://kumi.aethlon.xyz/r/agent-queue.json",
-      "docs": "https://kumi.aethlon.xyz/#/components/agent-queue",
+      "docs": "https://kumi.aethlon.xyz/components/agent-queue",
       "guide": "https://kumi.aethlon.xyz/m/agent-queue.md",
-      "example": "https://kumi.aethlon.xyz/#/components/agent-queue",
+      "example": "https://kumi.aethlon.xyz/components/agent-queue",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -593,9 +593,9 @@
         "@base-ui/react"
       ],
       "registry": "https://kumi.aethlon.xyz/r/agent-recap.json",
-      "docs": "https://kumi.aethlon.xyz/#/components/agent-recap",
+      "docs": "https://kumi.aethlon.xyz/components/agent-recap",
       "guide": "https://kumi.aethlon.xyz/m/agent-recap.md",
-      "example": "https://kumi.aethlon.xyz/#/components/agent-recap",
+      "example": "https://kumi.aethlon.xyz/components/agent-recap",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -620,9 +620,9 @@
         "@base-ui/react"
       ],
       "registry": "https://kumi.aethlon.xyz/r/agent-roster.json",
-      "docs": "https://kumi.aethlon.xyz/#/components/agent-roster",
+      "docs": "https://kumi.aethlon.xyz/components/agent-roster",
       "guide": "https://kumi.aethlon.xyz/m/agent-roster.md",
-      "example": "https://kumi.aethlon.xyz/#/components/agent-roster",
+      "example": "https://kumi.aethlon.xyz/components/agent-roster",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -647,9 +647,9 @@
         "@base-ui/react"
       ],
       "registry": "https://kumi.aethlon.xyz/r/agent-router.json",
-      "docs": "https://kumi.aethlon.xyz/#/components/agent-router",
+      "docs": "https://kumi.aethlon.xyz/components/agent-router",
       "guide": "https://kumi.aethlon.xyz/m/agent-router.md",
-      "example": "https://kumi.aethlon.xyz/#/components/agent-router",
+      "example": "https://kumi.aethlon.xyz/components/agent-router",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -674,9 +674,9 @@
         "@base-ui/react"
       ],
       "registry": "https://kumi.aethlon.xyz/r/agent-run-timeline.json",
-      "docs": "https://kumi.aethlon.xyz/#/components/agent-run-timeline",
+      "docs": "https://kumi.aethlon.xyz/components/agent-run-timeline",
       "guide": "https://kumi.aethlon.xyz/m/agent-run-timeline.md",
-      "example": "https://kumi.aethlon.xyz/#/components/agent-run-timeline",
+      "example": "https://kumi.aethlon.xyz/components/agent-run-timeline",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -701,9 +701,9 @@
         "@base-ui/react"
       ],
       "registry": "https://kumi.aethlon.xyz/r/agent-sequence.json",
-      "docs": "https://kumi.aethlon.xyz/#/components/agent-sequence",
+      "docs": "https://kumi.aethlon.xyz/components/agent-sequence",
       "guide": "https://kumi.aethlon.xyz/m/agent-sequence.md",
-      "example": "https://kumi.aethlon.xyz/#/components/agent-sequence",
+      "example": "https://kumi.aethlon.xyz/components/agent-sequence",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -728,9 +728,9 @@
         "@base-ui/react"
       ],
       "registry": "https://kumi.aethlon.xyz/r/agent-settings-panel.json",
-      "docs": "https://kumi.aethlon.xyz/#/components/agent-settings-panel",
+      "docs": "https://kumi.aethlon.xyz/components/agent-settings-panel",
       "guide": "https://kumi.aethlon.xyz/m/agent-settings-panel.md",
-      "example": "https://kumi.aethlon.xyz/#/components/agent-settings-panel",
+      "example": "https://kumi.aethlon.xyz/components/agent-settings-panel",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -755,9 +755,9 @@
         "@base-ui/react"
       ],
       "registry": "https://kumi.aethlon.xyz/r/agent-state-machine.json",
-      "docs": "https://kumi.aethlon.xyz/#/components/agent-state-machine",
+      "docs": "https://kumi.aethlon.xyz/components/agent-state-machine",
       "guide": "https://kumi.aethlon.xyz/m/agent-state-machine.md",
-      "example": "https://kumi.aethlon.xyz/#/components/agent-state-machine",
+      "example": "https://kumi.aethlon.xyz/components/agent-state-machine",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -782,9 +782,9 @@
         "@base-ui/react"
       ],
       "registry": "https://kumi.aethlon.xyz/r/agent-steering.json",
-      "docs": "https://kumi.aethlon.xyz/#/components/agent-steering",
+      "docs": "https://kumi.aethlon.xyz/components/agent-steering",
       "guide": "https://kumi.aethlon.xyz/m/agent-steering.md",
-      "example": "https://kumi.aethlon.xyz/#/components/agent-steering",
+      "example": "https://kumi.aethlon.xyz/components/agent-steering",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -809,9 +809,9 @@
         "@base-ui/react"
       ],
       "registry": "https://kumi.aethlon.xyz/r/agent-trail.json",
-      "docs": "https://kumi.aethlon.xyz/#/components/agent-trail",
+      "docs": "https://kumi.aethlon.xyz/components/agent-trail",
       "guide": "https://kumi.aethlon.xyz/m/agent-trail.md",
-      "example": "https://kumi.aethlon.xyz/#/components/agent-trail",
+      "example": "https://kumi.aethlon.xyz/components/agent-trail",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -836,9 +836,9 @@
         "@base-ui/react"
       ],
       "registry": "https://kumi.aethlon.xyz/r/agent-tree.json",
-      "docs": "https://kumi.aethlon.xyz/#/components/agent-tree",
+      "docs": "https://kumi.aethlon.xyz/components/agent-tree",
       "guide": "https://kumi.aethlon.xyz/m/agent-tree.md",
-      "example": "https://kumi.aethlon.xyz/#/components/agent-tree",
+      "example": "https://kumi.aethlon.xyz/components/agent-tree",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -863,9 +863,9 @@
         "@base-ui/react"
       ],
       "registry": "https://kumi.aethlon.xyz/r/agent-workbench.json",
-      "docs": "https://kumi.aethlon.xyz/#/components/agent-workbench",
+      "docs": "https://kumi.aethlon.xyz/components/agent-workbench",
       "guide": "https://kumi.aethlon.xyz/m/agent-workbench.md",
-      "example": "https://kumi.aethlon.xyz/#/components/agent-workbench",
+      "example": "https://kumi.aethlon.xyz/components/agent-workbench",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -890,9 +890,9 @@
         "@base-ui/react"
       ],
       "registry": "https://kumi.aethlon.xyz/r/ai-answer.json",
-      "docs": "https://kumi.aethlon.xyz/#/components/ai-answer",
+      "docs": "https://kumi.aethlon.xyz/components/ai-answer",
       "guide": "https://kumi.aethlon.xyz/m/ai-answer.md",
-      "example": "https://kumi.aethlon.xyz/#/components/ai-answer",
+      "example": "https://kumi.aethlon.xyz/components/ai-answer",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -917,9 +917,9 @@
         "@base-ui/react"
       ],
       "registry": "https://kumi.aethlon.xyz/r/alert.json",
-      "docs": "https://kumi.aethlon.xyz/#/components/alert",
+      "docs": "https://kumi.aethlon.xyz/components/alert",
       "guide": "https://kumi.aethlon.xyz/m/alert.md",
-      "example": "https://kumi.aethlon.xyz/#/components/alert",
+      "example": "https://kumi.aethlon.xyz/components/alert",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -944,9 +944,9 @@
         "@base-ui/react"
       ],
       "registry": "https://kumi.aethlon.xyz/r/alert-dialog.json",
-      "docs": "https://kumi.aethlon.xyz/#/components/alert-dialog",
+      "docs": "https://kumi.aethlon.xyz/components/alert-dialog",
       "guide": "https://kumi.aethlon.xyz/m/alert-dialog.md",
-      "example": "https://kumi.aethlon.xyz/#/components/alert-dialog",
+      "example": "https://kumi.aethlon.xyz/components/alert-dialog",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -971,9 +971,9 @@
         "@base-ui/react"
       ],
       "registry": "https://kumi.aethlon.xyz/r/api-playground.json",
-      "docs": "https://kumi.aethlon.xyz/#/components/api-playground",
+      "docs": "https://kumi.aethlon.xyz/components/api-playground",
       "guide": "https://kumi.aethlon.xyz/m/api-playground.md",
-      "example": "https://kumi.aethlon.xyz/#/components/api-playground",
+      "example": "https://kumi.aethlon.xyz/components/api-playground",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -998,9 +998,9 @@
         "@base-ui/react"
       ],
       "registry": "https://kumi.aethlon.xyz/r/app-shell.json",
-      "docs": "https://kumi.aethlon.xyz/#/components/app-shell",
+      "docs": "https://kumi.aethlon.xyz/components/app-shell",
       "guide": "https://kumi.aethlon.xyz/m/app-shell.md",
-      "example": "https://kumi.aethlon.xyz/#/components/app-shell",
+      "example": "https://kumi.aethlon.xyz/components/app-shell",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -1025,9 +1025,9 @@
         "@base-ui/react"
       ],
       "registry": "https://kumi.aethlon.xyz/r/approval-card.json",
-      "docs": "https://kumi.aethlon.xyz/#/components/approval-card",
+      "docs": "https://kumi.aethlon.xyz/components/approval-card",
       "guide": "https://kumi.aethlon.xyz/m/approval-card.md",
-      "example": "https://kumi.aethlon.xyz/#/components/approval-card",
+      "example": "https://kumi.aethlon.xyz/components/approval-card",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -1052,9 +1052,9 @@
         "@base-ui/react"
       ],
       "registry": "https://kumi.aethlon.xyz/r/approval-queue.json",
-      "docs": "https://kumi.aethlon.xyz/#/components/approval-queue",
+      "docs": "https://kumi.aethlon.xyz/components/approval-queue",
       "guide": "https://kumi.aethlon.xyz/m/approval-queue.md",
-      "example": "https://kumi.aethlon.xyz/#/components/approval-queue",
+      "example": "https://kumi.aethlon.xyz/components/approval-queue",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -1079,9 +1079,9 @@
         "@base-ui/react"
       ],
       "registry": "https://kumi.aethlon.xyz/r/artifact.json",
-      "docs": "https://kumi.aethlon.xyz/#/components/artifact",
+      "docs": "https://kumi.aethlon.xyz/components/artifact",
       "guide": "https://kumi.aethlon.xyz/m/artifact.md",
-      "example": "https://kumi.aethlon.xyz/#/components/artifact",
+      "example": "https://kumi.aethlon.xyz/components/artifact",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -1106,9 +1106,9 @@
         "@base-ui/react"
       ],
       "registry": "https://kumi.aethlon.xyz/r/aspect-ratio.json",
-      "docs": "https://kumi.aethlon.xyz/#/components/aspect-ratio",
+      "docs": "https://kumi.aethlon.xyz/components/aspect-ratio",
       "guide": "https://kumi.aethlon.xyz/m/aspect-ratio.md",
-      "example": "https://kumi.aethlon.xyz/#/components/aspect-ratio",
+      "example": "https://kumi.aethlon.xyz/components/aspect-ratio",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -1133,9 +1133,9 @@
         "@base-ui/react"
       ],
       "registry": "https://kumi.aethlon.xyz/r/attachment-preview.json",
-      "docs": "https://kumi.aethlon.xyz/#/components/attachment-preview",
+      "docs": "https://kumi.aethlon.xyz/components/attachment-preview",
       "guide": "https://kumi.aethlon.xyz/m/attachment-preview.md",
-      "example": "https://kumi.aethlon.xyz/#/components/attachment-preview",
+      "example": "https://kumi.aethlon.xyz/components/attachment-preview",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -1160,9 +1160,9 @@
         "@base-ui/react"
       ],
       "registry": "https://kumi.aethlon.xyz/r/attachment-tray.json",
-      "docs": "https://kumi.aethlon.xyz/#/components/attachment-tray",
+      "docs": "https://kumi.aethlon.xyz/components/attachment-tray",
       "guide": "https://kumi.aethlon.xyz/m/attachment-tray.md",
-      "example": "https://kumi.aethlon.xyz/#/components/attachment-tray",
+      "example": "https://kumi.aethlon.xyz/components/attachment-tray",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -1187,9 +1187,9 @@
         "@base-ui/react"
       ],
       "registry": "https://kumi.aethlon.xyz/r/audio-waveform.json",
-      "docs": "https://kumi.aethlon.xyz/#/components/audio-waveform",
+      "docs": "https://kumi.aethlon.xyz/components/audio-waveform",
       "guide": "https://kumi.aethlon.xyz/m/audio-waveform.md",
-      "example": "https://kumi.aethlon.xyz/#/components/audio-waveform",
+      "example": "https://kumi.aethlon.xyz/components/audio-waveform",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -1214,9 +1214,9 @@
         "@base-ui/react"
       ],
       "registry": "https://kumi.aethlon.xyz/r/autonomy-dial.json",
-      "docs": "https://kumi.aethlon.xyz/#/components/autonomy-dial",
+      "docs": "https://kumi.aethlon.xyz/components/autonomy-dial",
       "guide": "https://kumi.aethlon.xyz/m/autonomy-dial.md",
-      "example": "https://kumi.aethlon.xyz/#/components/autonomy-dial",
+      "example": "https://kumi.aethlon.xyz/components/autonomy-dial",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -1241,9 +1241,9 @@
         "@base-ui/react"
       ],
       "registry": "https://kumi.aethlon.xyz/r/avatar.json",
-      "docs": "https://kumi.aethlon.xyz/#/components/avatar",
+      "docs": "https://kumi.aethlon.xyz/components/avatar",
       "guide": "https://kumi.aethlon.xyz/m/avatar.md",
-      "example": "https://kumi.aethlon.xyz/#/components/avatar",
+      "example": "https://kumi.aethlon.xyz/components/avatar",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -1268,9 +1268,9 @@
         "@base-ui/react"
       ],
       "registry": "https://kumi.aethlon.xyz/r/back-to-top.json",
-      "docs": "https://kumi.aethlon.xyz/#/components/back-to-top",
+      "docs": "https://kumi.aethlon.xyz/components/back-to-top",
       "guide": "https://kumi.aethlon.xyz/m/back-to-top.md",
-      "example": "https://kumi.aethlon.xyz/#/components/back-to-top",
+      "example": "https://kumi.aethlon.xyz/components/back-to-top",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -1295,9 +1295,9 @@
         "@base-ui/react"
       ],
       "registry": "https://kumi.aethlon.xyz/r/badge.json",
-      "docs": "https://kumi.aethlon.xyz/#/components/badge",
+      "docs": "https://kumi.aethlon.xyz/components/badge",
       "guide": "https://kumi.aethlon.xyz/m/badge.md",
-      "example": "https://kumi.aethlon.xyz/#/components/badge",
+      "example": "https://kumi.aethlon.xyz/components/badge",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -1322,9 +1322,9 @@
         "@base-ui/react"
       ],
       "registry": "https://kumi.aethlon.xyz/r/banner.json",
-      "docs": "https://kumi.aethlon.xyz/#/components/banner",
+      "docs": "https://kumi.aethlon.xyz/components/banner",
       "guide": "https://kumi.aethlon.xyz/m/banner.md",
-      "example": "https://kumi.aethlon.xyz/#/components/banner",
+      "example": "https://kumi.aethlon.xyz/components/banner",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -1349,9 +1349,9 @@
         "@base-ui/react"
       ],
       "registry": "https://kumi.aethlon.xyz/r/blur-text.json",
-      "docs": "https://kumi.aethlon.xyz/#/components/blur-text",
+      "docs": "https://kumi.aethlon.xyz/components/blur-text",
       "guide": "https://kumi.aethlon.xyz/m/blur-text.md",
-      "example": "https://kumi.aethlon.xyz/#/components/blur-text",
+      "example": "https://kumi.aethlon.xyz/components/blur-text",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -1376,9 +1376,9 @@
         "@base-ui/react"
       ],
       "registry": "https://kumi.aethlon.xyz/r/bottom-nav.json",
-      "docs": "https://kumi.aethlon.xyz/#/components/bottom-nav",
+      "docs": "https://kumi.aethlon.xyz/components/bottom-nav",
       "guide": "https://kumi.aethlon.xyz/m/bottom-nav.md",
-      "example": "https://kumi.aethlon.xyz/#/components/bottom-nav",
+      "example": "https://kumi.aethlon.xyz/components/bottom-nav",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -1403,9 +1403,9 @@
         "@base-ui/react"
       ],
       "registry": "https://kumi.aethlon.xyz/r/breadcrumb.json",
-      "docs": "https://kumi.aethlon.xyz/#/components/breadcrumb",
+      "docs": "https://kumi.aethlon.xyz/components/breadcrumb",
       "guide": "https://kumi.aethlon.xyz/m/breadcrumb.md",
-      "example": "https://kumi.aethlon.xyz/#/components/breadcrumb",
+      "example": "https://kumi.aethlon.xyz/components/breadcrumb",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -1430,9 +1430,9 @@
         "@base-ui/react"
       ],
       "registry": "https://kumi.aethlon.xyz/r/bubble.json",
-      "docs": "https://kumi.aethlon.xyz/#/components/bubble",
+      "docs": "https://kumi.aethlon.xyz/components/bubble",
       "guide": "https://kumi.aethlon.xyz/m/bubble.md",
-      "example": "https://kumi.aethlon.xyz/#/components/bubble",
+      "example": "https://kumi.aethlon.xyz/components/bubble",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -1457,9 +1457,9 @@
         "@base-ui/react"
       ],
       "registry": "https://kumi.aethlon.xyz/r/button.json",
-      "docs": "https://kumi.aethlon.xyz/#/components/button",
+      "docs": "https://kumi.aethlon.xyz/components/button",
       "guide": "https://kumi.aethlon.xyz/m/button.md",
-      "example": "https://kumi.aethlon.xyz/#/components/button",
+      "example": "https://kumi.aethlon.xyz/components/button",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -1484,9 +1484,9 @@
         "@base-ui/react"
       ],
       "registry": "https://kumi.aethlon.xyz/r/button-group.json",
-      "docs": "https://kumi.aethlon.xyz/#/components/button-group",
+      "docs": "https://kumi.aethlon.xyz/components/button-group",
       "guide": "https://kumi.aethlon.xyz/m/button-group.md",
-      "example": "https://kumi.aethlon.xyz/#/components/button-group",
+      "example": "https://kumi.aethlon.xyz/components/button-group",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -1511,9 +1511,9 @@
         "@base-ui/react"
       ],
       "registry": "https://kumi.aethlon.xyz/r/calendar.json",
-      "docs": "https://kumi.aethlon.xyz/#/components/calendar",
+      "docs": "https://kumi.aethlon.xyz/components/calendar",
       "guide": "https://kumi.aethlon.xyz/m/calendar.md",
-      "example": "https://kumi.aethlon.xyz/#/components/calendar",
+      "example": "https://kumi.aethlon.xyz/components/calendar",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -1538,9 +1538,9 @@
         "@base-ui/react"
       ],
       "registry": "https://kumi.aethlon.xyz/r/canvas-artifact.json",
-      "docs": "https://kumi.aethlon.xyz/#/components/canvas-artifact",
+      "docs": "https://kumi.aethlon.xyz/components/canvas-artifact",
       "guide": "https://kumi.aethlon.xyz/m/canvas-artifact.md",
-      "example": "https://kumi.aethlon.xyz/#/components/canvas-artifact",
+      "example": "https://kumi.aethlon.xyz/components/canvas-artifact",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -1565,9 +1565,9 @@
         "@base-ui/react"
       ],
       "registry": "https://kumi.aethlon.xyz/r/card.json",
-      "docs": "https://kumi.aethlon.xyz/#/components/card",
+      "docs": "https://kumi.aethlon.xyz/components/card",
       "guide": "https://kumi.aethlon.xyz/m/card.md",
-      "example": "https://kumi.aethlon.xyz/#/components/card",
+      "example": "https://kumi.aethlon.xyz/components/card",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -1592,9 +1592,9 @@
         "@base-ui/react"
       ],
       "registry": "https://kumi.aethlon.xyz/r/carousel.json",
-      "docs": "https://kumi.aethlon.xyz/#/components/carousel",
+      "docs": "https://kumi.aethlon.xyz/components/carousel",
       "guide": "https://kumi.aethlon.xyz/m/carousel.md",
-      "example": "https://kumi.aethlon.xyz/#/components/carousel",
+      "example": "https://kumi.aethlon.xyz/components/carousel",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -1619,9 +1619,9 @@
         "@base-ui/react"
       ],
       "registry": "https://kumi.aethlon.xyz/r/chart.json",
-      "docs": "https://kumi.aethlon.xyz/#/components/chart",
+      "docs": "https://kumi.aethlon.xyz/components/chart",
       "guide": "https://kumi.aethlon.xyz/m/chart.md",
-      "example": "https://kumi.aethlon.xyz/#/components/chart",
+      "example": "https://kumi.aethlon.xyz/components/chart",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -1646,9 +1646,9 @@
         "@base-ui/react"
       ],
       "registry": "https://kumi.aethlon.xyz/r/chart-artifact.json",
-      "docs": "https://kumi.aethlon.xyz/#/components/chart-artifact",
+      "docs": "https://kumi.aethlon.xyz/components/chart-artifact",
       "guide": "https://kumi.aethlon.xyz/m/chart-artifact.md",
-      "example": "https://kumi.aethlon.xyz/#/components/chart-artifact",
+      "example": "https://kumi.aethlon.xyz/components/chart-artifact",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -1673,9 +1673,9 @@
         "@base-ui/react"
       ],
       "registry": "https://kumi.aethlon.xyz/r/chart-widget.json",
-      "docs": "https://kumi.aethlon.xyz/#/components/chart-widget",
+      "docs": "https://kumi.aethlon.xyz/components/chart-widget",
       "guide": "https://kumi.aethlon.xyz/m/chart-widget.md",
-      "example": "https://kumi.aethlon.xyz/#/components/chart-widget",
+      "example": "https://kumi.aethlon.xyz/components/chart-widget",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -1700,9 +1700,9 @@
         "@base-ui/react"
       ],
       "registry": "https://kumi.aethlon.xyz/r/checkbox.json",
-      "docs": "https://kumi.aethlon.xyz/#/components/checkbox",
+      "docs": "https://kumi.aethlon.xyz/components/checkbox",
       "guide": "https://kumi.aethlon.xyz/m/checkbox.md",
-      "example": "https://kumi.aethlon.xyz/#/components/checkbox",
+      "example": "https://kumi.aethlon.xyz/components/checkbox",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -1727,9 +1727,9 @@
         "@base-ui/react"
       ],
       "registry": "https://kumi.aethlon.xyz/r/chip.json",
-      "docs": "https://kumi.aethlon.xyz/#/components/chip",
+      "docs": "https://kumi.aethlon.xyz/components/chip",
       "guide": "https://kumi.aethlon.xyz/m/chip.md",
-      "example": "https://kumi.aethlon.xyz/#/components/chip",
+      "example": "https://kumi.aethlon.xyz/components/chip",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -1754,9 +1754,9 @@
         "@base-ui/react"
       ],
       "registry": "https://kumi.aethlon.xyz/r/cited-answer.json",
-      "docs": "https://kumi.aethlon.xyz/#/components/cited-answer",
+      "docs": "https://kumi.aethlon.xyz/components/cited-answer",
       "guide": "https://kumi.aethlon.xyz/m/cited-answer.md",
-      "example": "https://kumi.aethlon.xyz/#/components/cited-answer",
+      "example": "https://kumi.aethlon.xyz/components/cited-answer",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -1781,9 +1781,9 @@
         "@base-ui/react"
       ],
       "registry": "https://kumi.aethlon.xyz/r/code-artifact.json",
-      "docs": "https://kumi.aethlon.xyz/#/components/code-artifact",
+      "docs": "https://kumi.aethlon.xyz/components/code-artifact",
       "guide": "https://kumi.aethlon.xyz/m/code-artifact.md",
-      "example": "https://kumi.aethlon.xyz/#/components/code-artifact",
+      "example": "https://kumi.aethlon.xyz/components/code-artifact",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -1808,9 +1808,9 @@
         "@base-ui/react"
       ],
       "registry": "https://kumi.aethlon.xyz/r/code-block.json",
-      "docs": "https://kumi.aethlon.xyz/#/components/code-block",
+      "docs": "https://kumi.aethlon.xyz/components/code-block",
       "guide": "https://kumi.aethlon.xyz/m/code-block.md",
-      "example": "https://kumi.aethlon.xyz/#/components/code-block",
+      "example": "https://kumi.aethlon.xyz/components/code-block",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -1835,9 +1835,9 @@
         "@base-ui/react"
       ],
       "registry": "https://kumi.aethlon.xyz/r/code-editor.json",
-      "docs": "https://kumi.aethlon.xyz/#/components/code-editor",
+      "docs": "https://kumi.aethlon.xyz/components/code-editor",
       "guide": "https://kumi.aethlon.xyz/m/code-editor.md",
-      "example": "https://kumi.aethlon.xyz/#/components/code-editor",
+      "example": "https://kumi.aethlon.xyz/components/code-editor",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -1862,9 +1862,9 @@
         "@base-ui/react"
       ],
       "registry": "https://kumi.aethlon.xyz/r/collaboration-stream.json",
-      "docs": "https://kumi.aethlon.xyz/#/components/collaboration-stream",
+      "docs": "https://kumi.aethlon.xyz/components/collaboration-stream",
       "guide": "https://kumi.aethlon.xyz/m/collaboration-stream.md",
-      "example": "https://kumi.aethlon.xyz/#/components/collaboration-stream",
+      "example": "https://kumi.aethlon.xyz/components/collaboration-stream",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -1889,9 +1889,9 @@
         "@base-ui/react"
       ],
       "registry": "https://kumi.aethlon.xyz/r/collapsible.json",
-      "docs": "https://kumi.aethlon.xyz/#/components/collapsible",
+      "docs": "https://kumi.aethlon.xyz/components/collapsible",
       "guide": "https://kumi.aethlon.xyz/m/collapsible.md",
-      "example": "https://kumi.aethlon.xyz/#/components/collapsible",
+      "example": "https://kumi.aethlon.xyz/components/collapsible",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -1916,9 +1916,9 @@
         "@base-ui/react"
       ],
       "registry": "https://kumi.aethlon.xyz/r/color-picker.json",
-      "docs": "https://kumi.aethlon.xyz/#/components/color-picker",
+      "docs": "https://kumi.aethlon.xyz/components/color-picker",
       "guide": "https://kumi.aethlon.xyz/m/color-picker.md",
-      "example": "https://kumi.aethlon.xyz/#/components/color-picker",
+      "example": "https://kumi.aethlon.xyz/components/color-picker",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -1943,9 +1943,9 @@
         "@base-ui/react"
       ],
       "registry": "https://kumi.aethlon.xyz/r/combobox.json",
-      "docs": "https://kumi.aethlon.xyz/#/components/combobox",
+      "docs": "https://kumi.aethlon.xyz/components/combobox",
       "guide": "https://kumi.aethlon.xyz/m/combobox.md",
-      "example": "https://kumi.aethlon.xyz/#/components/combobox",
+      "example": "https://kumi.aethlon.xyz/components/combobox",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -1970,9 +1970,9 @@
         "@base-ui/react"
       ],
       "registry": "https://kumi.aethlon.xyz/r/command.json",
-      "docs": "https://kumi.aethlon.xyz/#/components/command",
+      "docs": "https://kumi.aethlon.xyz/components/command",
       "guide": "https://kumi.aethlon.xyz/m/command.md",
-      "example": "https://kumi.aethlon.xyz/#/components/command",
+      "example": "https://kumi.aethlon.xyz/components/command",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -1997,9 +1997,9 @@
         "@base-ui/react"
       ],
       "registry": "https://kumi.aethlon.xyz/r/command-trigger.json",
-      "docs": "https://kumi.aethlon.xyz/#/components/command-trigger",
+      "docs": "https://kumi.aethlon.xyz/components/command-trigger",
       "guide": "https://kumi.aethlon.xyz/m/command-trigger.md",
-      "example": "https://kumi.aethlon.xyz/#/components/command-trigger",
+      "example": "https://kumi.aethlon.xyz/components/command-trigger",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -2024,9 +2024,9 @@
         "@base-ui/react"
       ],
       "registry": "https://kumi.aethlon.xyz/r/comment-thread.json",
-      "docs": "https://kumi.aethlon.xyz/#/components/comment-thread",
+      "docs": "https://kumi.aethlon.xyz/components/comment-thread",
       "guide": "https://kumi.aethlon.xyz/m/comment-thread.md",
-      "example": "https://kumi.aethlon.xyz/#/components/comment-thread",
+      "example": "https://kumi.aethlon.xyz/components/comment-thread",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -2051,9 +2051,9 @@
         "@base-ui/react"
       ],
       "registry": "https://kumi.aethlon.xyz/r/comments-panel.json",
-      "docs": "https://kumi.aethlon.xyz/#/components/comments-panel",
+      "docs": "https://kumi.aethlon.xyz/components/comments-panel",
       "guide": "https://kumi.aethlon.xyz/m/comments-panel.md",
-      "example": "https://kumi.aethlon.xyz/#/components/comments-panel",
+      "example": "https://kumi.aethlon.xyz/components/comments-panel",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -2078,9 +2078,9 @@
         "@base-ui/react"
       ],
       "registry": "https://kumi.aethlon.xyz/r/commit-trail.json",
-      "docs": "https://kumi.aethlon.xyz/#/components/commit-trail",
+      "docs": "https://kumi.aethlon.xyz/components/commit-trail",
       "guide": "https://kumi.aethlon.xyz/m/commit-trail.md",
-      "example": "https://kumi.aethlon.xyz/#/components/commit-trail",
+      "example": "https://kumi.aethlon.xyz/components/commit-trail",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -2105,9 +2105,9 @@
         "@base-ui/react"
       ],
       "registry": "https://kumi.aethlon.xyz/r/confidence-indicator.json",
-      "docs": "https://kumi.aethlon.xyz/#/components/confidence-indicator",
+      "docs": "https://kumi.aethlon.xyz/components/confidence-indicator",
       "guide": "https://kumi.aethlon.xyz/m/confidence-indicator.md",
-      "example": "https://kumi.aethlon.xyz/#/components/confidence-indicator",
+      "example": "https://kumi.aethlon.xyz/components/confidence-indicator",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -2132,9 +2132,9 @@
         "@base-ui/react"
       ],
       "registry": "https://kumi.aethlon.xyz/r/connection-status-card.json",
-      "docs": "https://kumi.aethlon.xyz/#/components/connection-status-card",
+      "docs": "https://kumi.aethlon.xyz/components/connection-status-card",
       "guide": "https://kumi.aethlon.xyz/m/connection-status-card.md",
-      "example": "https://kumi.aethlon.xyz/#/components/connection-status-card",
+      "example": "https://kumi.aethlon.xyz/components/connection-status-card",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -2159,9 +2159,9 @@
         "@base-ui/react"
       ],
       "registry": "https://kumi.aethlon.xyz/r/context-compaction.json",
-      "docs": "https://kumi.aethlon.xyz/#/components/context-compaction",
+      "docs": "https://kumi.aethlon.xyz/components/context-compaction",
       "guide": "https://kumi.aethlon.xyz/m/context-compaction.md",
-      "example": "https://kumi.aethlon.xyz/#/components/context-compaction",
+      "example": "https://kumi.aethlon.xyz/components/context-compaction",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -2186,9 +2186,9 @@
         "@base-ui/react"
       ],
       "registry": "https://kumi.aethlon.xyz/r/context-map.json",
-      "docs": "https://kumi.aethlon.xyz/#/components/context-map",
+      "docs": "https://kumi.aethlon.xyz/components/context-map",
       "guide": "https://kumi.aethlon.xyz/m/context-map.md",
-      "example": "https://kumi.aethlon.xyz/#/components/context-map",
+      "example": "https://kumi.aethlon.xyz/components/context-map",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -2213,9 +2213,9 @@
         "@base-ui/react"
       ],
       "registry": "https://kumi.aethlon.xyz/r/context-menu.json",
-      "docs": "https://kumi.aethlon.xyz/#/components/context-menu",
+      "docs": "https://kumi.aethlon.xyz/components/context-menu",
       "guide": "https://kumi.aethlon.xyz/m/context-menu.md",
-      "example": "https://kumi.aethlon.xyz/#/components/context-menu",
+      "example": "https://kumi.aethlon.xyz/components/context-menu",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -2240,9 +2240,9 @@
         "@base-ui/react"
       ],
       "registry": "https://kumi.aethlon.xyz/r/context-meter.json",
-      "docs": "https://kumi.aethlon.xyz/#/components/context-meter",
+      "docs": "https://kumi.aethlon.xyz/components/context-meter",
       "guide": "https://kumi.aethlon.xyz/m/context-meter.md",
-      "example": "https://kumi.aethlon.xyz/#/components/context-meter",
+      "example": "https://kumi.aethlon.xyz/components/context-meter",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -2267,9 +2267,9 @@
         "@base-ui/react"
       ],
       "registry": "https://kumi.aethlon.xyz/r/context-window.json",
-      "docs": "https://kumi.aethlon.xyz/#/components/context-window",
+      "docs": "https://kumi.aethlon.xyz/components/context-window",
       "guide": "https://kumi.aethlon.xyz/m/context-window.md",
-      "example": "https://kumi.aethlon.xyz/#/components/context-window",
+      "example": "https://kumi.aethlon.xyz/components/context-window",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -2294,9 +2294,9 @@
         "@base-ui/react"
       ],
       "registry": "https://kumi.aethlon.xyz/r/conversation.json",
-      "docs": "https://kumi.aethlon.xyz/#/components/conversation",
+      "docs": "https://kumi.aethlon.xyz/components/conversation",
       "guide": "https://kumi.aethlon.xyz/m/conversation.md",
-      "example": "https://kumi.aethlon.xyz/#/components/conversation",
+      "example": "https://kumi.aethlon.xyz/components/conversation",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -2321,9 +2321,9 @@
         "@base-ui/react"
       ],
       "registry": "https://kumi.aethlon.xyz/r/conversation-header.json",
-      "docs": "https://kumi.aethlon.xyz/#/components/conversation-header",
+      "docs": "https://kumi.aethlon.xyz/components/conversation-header",
       "guide": "https://kumi.aethlon.xyz/m/conversation-header.md",
-      "example": "https://kumi.aethlon.xyz/#/components/conversation-header",
+      "example": "https://kumi.aethlon.xyz/components/conversation-header",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -2348,9 +2348,9 @@
         "@base-ui/react"
       ],
       "registry": "https://kumi.aethlon.xyz/r/conversation-list.json",
-      "docs": "https://kumi.aethlon.xyz/#/components/conversation-list",
+      "docs": "https://kumi.aethlon.xyz/components/conversation-list",
       "guide": "https://kumi.aethlon.xyz/m/conversation-list.md",
-      "example": "https://kumi.aethlon.xyz/#/components/conversation-list",
+      "example": "https://kumi.aethlon.xyz/components/conversation-list",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -2375,9 +2375,9 @@
         "@base-ui/react"
       ],
       "registry": "https://kumi.aethlon.xyz/r/copy-button.json",
-      "docs": "https://kumi.aethlon.xyz/#/components/copy-button",
+      "docs": "https://kumi.aethlon.xyz/components/copy-button",
       "guide": "https://kumi.aethlon.xyz/m/copy-button.md",
-      "example": "https://kumi.aethlon.xyz/#/components/copy-button",
+      "example": "https://kumi.aethlon.xyz/components/copy-button",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -2402,9 +2402,9 @@
         "@base-ui/react"
       ],
       "registry": "https://kumi.aethlon.xyz/r/cost-tracker.json",
-      "docs": "https://kumi.aethlon.xyz/#/components/cost-tracker",
+      "docs": "https://kumi.aethlon.xyz/components/cost-tracker",
       "guide": "https://kumi.aethlon.xyz/m/cost-tracker.md",
-      "example": "https://kumi.aethlon.xyz/#/components/cost-tracker",
+      "example": "https://kumi.aethlon.xyz/components/cost-tracker",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -2429,9 +2429,9 @@
         "@base-ui/react"
       ],
       "registry": "https://kumi.aethlon.xyz/r/cost-waterfall.json",
-      "docs": "https://kumi.aethlon.xyz/#/components/cost-waterfall",
+      "docs": "https://kumi.aethlon.xyz/components/cost-waterfall",
       "guide": "https://kumi.aethlon.xyz/m/cost-waterfall.md",
-      "example": "https://kumi.aethlon.xyz/#/components/cost-waterfall",
+      "example": "https://kumi.aethlon.xyz/components/cost-waterfall",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -2456,9 +2456,9 @@
         "@base-ui/react"
       ],
       "registry": "https://kumi.aethlon.xyz/r/count-up.json",
-      "docs": "https://kumi.aethlon.xyz/#/components/count-up",
+      "docs": "https://kumi.aethlon.xyz/components/count-up",
       "guide": "https://kumi.aethlon.xyz/m/count-up.md",
-      "example": "https://kumi.aethlon.xyz/#/components/count-up",
+      "example": "https://kumi.aethlon.xyz/components/count-up",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -2483,9 +2483,9 @@
         "@base-ui/react"
       ],
       "registry": "https://kumi.aethlon.xyz/r/critical-path.json",
-      "docs": "https://kumi.aethlon.xyz/#/components/critical-path",
+      "docs": "https://kumi.aethlon.xyz/components/critical-path",
       "guide": "https://kumi.aethlon.xyz/m/critical-path.md",
-      "example": "https://kumi.aethlon.xyz/#/components/critical-path",
+      "example": "https://kumi.aethlon.xyz/components/critical-path",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -2510,9 +2510,9 @@
         "@base-ui/react"
       ],
       "registry": "https://kumi.aethlon.xyz/r/data-table.json",
-      "docs": "https://kumi.aethlon.xyz/#/components/data-table",
+      "docs": "https://kumi.aethlon.xyz/components/data-table",
       "guide": "https://kumi.aethlon.xyz/m/data-table.md",
-      "example": "https://kumi.aethlon.xyz/#/components/data-table",
+      "example": "https://kumi.aethlon.xyz/components/data-table",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -2537,9 +2537,9 @@
         "@base-ui/react"
       ],
       "registry": "https://kumi.aethlon.xyz/r/date-picker.json",
-      "docs": "https://kumi.aethlon.xyz/#/components/date-picker",
+      "docs": "https://kumi.aethlon.xyz/components/date-picker",
       "guide": "https://kumi.aethlon.xyz/m/date-picker.md",
-      "example": "https://kumi.aethlon.xyz/#/components/date-picker",
+      "example": "https://kumi.aethlon.xyz/components/date-picker",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -2564,9 +2564,9 @@
         "@base-ui/react"
       ],
       "registry": "https://kumi.aethlon.xyz/r/date-range-picker.json",
-      "docs": "https://kumi.aethlon.xyz/#/components/date-range-picker",
+      "docs": "https://kumi.aethlon.xyz/components/date-range-picker",
       "guide": "https://kumi.aethlon.xyz/m/date-range-picker.md",
-      "example": "https://kumi.aethlon.xyz/#/components/date-range-picker",
+      "example": "https://kumi.aethlon.xyz/components/date-range-picker",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -2591,9 +2591,9 @@
         "@base-ui/react"
       ],
       "registry": "https://kumi.aethlon.xyz/r/date-time-picker.json",
-      "docs": "https://kumi.aethlon.xyz/#/components/date-time-picker",
+      "docs": "https://kumi.aethlon.xyz/components/date-time-picker",
       "guide": "https://kumi.aethlon.xyz/m/date-time-picker.md",
-      "example": "https://kumi.aethlon.xyz/#/components/date-time-picker",
+      "example": "https://kumi.aethlon.xyz/components/date-time-picker",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -2618,9 +2618,9 @@
         "@base-ui/react"
       ],
       "registry": "https://kumi.aethlon.xyz/r/decision-card.json",
-      "docs": "https://kumi.aethlon.xyz/#/components/decision-card",
+      "docs": "https://kumi.aethlon.xyz/components/decision-card",
       "guide": "https://kumi.aethlon.xyz/m/decision-card.md",
-      "example": "https://kumi.aethlon.xyz/#/components/decision-card",
+      "example": "https://kumi.aethlon.xyz/components/decision-card",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -2645,9 +2645,9 @@
         "@base-ui/react"
       ],
       "registry": "https://kumi.aethlon.xyz/r/decision-loop.json",
-      "docs": "https://kumi.aethlon.xyz/#/components/decision-loop",
+      "docs": "https://kumi.aethlon.xyz/components/decision-loop",
       "guide": "https://kumi.aethlon.xyz/m/decision-loop.md",
-      "example": "https://kumi.aethlon.xyz/#/components/decision-loop",
+      "example": "https://kumi.aethlon.xyz/components/decision-loop",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -2672,9 +2672,9 @@
         "@base-ui/react"
       ],
       "registry": "https://kumi.aethlon.xyz/r/decision-pipeline.json",
-      "docs": "https://kumi.aethlon.xyz/#/components/decision-pipeline",
+      "docs": "https://kumi.aethlon.xyz/components/decision-pipeline",
       "guide": "https://kumi.aethlon.xyz/m/decision-pipeline.md",
-      "example": "https://kumi.aethlon.xyz/#/components/decision-pipeline",
+      "example": "https://kumi.aethlon.xyz/components/decision-pipeline",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -2699,9 +2699,9 @@
         "@base-ui/react"
       ],
       "registry": "https://kumi.aethlon.xyz/r/decision-table.json",
-      "docs": "https://kumi.aethlon.xyz/#/components/decision-table",
+      "docs": "https://kumi.aethlon.xyz/components/decision-table",
       "guide": "https://kumi.aethlon.xyz/m/decision-table.md",
-      "example": "https://kumi.aethlon.xyz/#/components/decision-table",
+      "example": "https://kumi.aethlon.xyz/components/decision-table",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -2726,9 +2726,9 @@
         "@base-ui/react"
       ],
       "registry": "https://kumi.aethlon.xyz/r/decision-tree.json",
-      "docs": "https://kumi.aethlon.xyz/#/components/decision-tree",
+      "docs": "https://kumi.aethlon.xyz/components/decision-tree",
       "guide": "https://kumi.aethlon.xyz/m/decision-tree.md",
-      "example": "https://kumi.aethlon.xyz/#/components/decision-tree",
+      "example": "https://kumi.aethlon.xyz/components/decision-tree",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -2753,9 +2753,9 @@
         "@base-ui/react"
       ],
       "registry": "https://kumi.aethlon.xyz/r/description-list.json",
-      "docs": "https://kumi.aethlon.xyz/#/components/description-list",
+      "docs": "https://kumi.aethlon.xyz/components/description-list",
       "guide": "https://kumi.aethlon.xyz/m/description-list.md",
-      "example": "https://kumi.aethlon.xyz/#/components/description-list",
+      "example": "https://kumi.aethlon.xyz/components/description-list",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -2780,9 +2780,9 @@
         "@base-ui/react"
       ],
       "registry": "https://kumi.aethlon.xyz/r/diagnostics-panel.json",
-      "docs": "https://kumi.aethlon.xyz/#/components/diagnostics-panel",
+      "docs": "https://kumi.aethlon.xyz/components/diagnostics-panel",
       "guide": "https://kumi.aethlon.xyz/m/diagnostics-panel.md",
-      "example": "https://kumi.aethlon.xyz/#/components/diagnostics-panel",
+      "example": "https://kumi.aethlon.xyz/components/diagnostics-panel",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -2807,9 +2807,9 @@
         "@base-ui/react"
       ],
       "registry": "https://kumi.aethlon.xyz/r/dialog.json",
-      "docs": "https://kumi.aethlon.xyz/#/components/dialog",
+      "docs": "https://kumi.aethlon.xyz/components/dialog",
       "guide": "https://kumi.aethlon.xyz/m/dialog.md",
-      "example": "https://kumi.aethlon.xyz/#/components/dialog",
+      "example": "https://kumi.aethlon.xyz/components/dialog",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -2834,9 +2834,9 @@
         "@base-ui/react"
       ],
       "registry": "https://kumi.aethlon.xyz/r/diff-timeline.json",
-      "docs": "https://kumi.aethlon.xyz/#/components/diff-timeline",
+      "docs": "https://kumi.aethlon.xyz/components/diff-timeline",
       "guide": "https://kumi.aethlon.xyz/m/diff-timeline.md",
-      "example": "https://kumi.aethlon.xyz/#/components/diff-timeline",
+      "example": "https://kumi.aethlon.xyz/components/diff-timeline",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -2861,9 +2861,9 @@
         "@base-ui/react"
       ],
       "registry": "https://kumi.aethlon.xyz/r/diff-viewer.json",
-      "docs": "https://kumi.aethlon.xyz/#/components/diff-viewer",
+      "docs": "https://kumi.aethlon.xyz/components/diff-viewer",
       "guide": "https://kumi.aethlon.xyz/m/diff-viewer.md",
-      "example": "https://kumi.aethlon.xyz/#/components/diff-viewer",
+      "example": "https://kumi.aethlon.xyz/components/diff-viewer",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -2888,9 +2888,9 @@
         "@base-ui/react"
       ],
       "registry": "https://kumi.aethlon.xyz/r/dock.json",
-      "docs": "https://kumi.aethlon.xyz/#/components/dock",
+      "docs": "https://kumi.aethlon.xyz/components/dock",
       "guide": "https://kumi.aethlon.xyz/m/dock.md",
-      "example": "https://kumi.aethlon.xyz/#/components/dock",
+      "example": "https://kumi.aethlon.xyz/components/dock",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -2915,9 +2915,9 @@
         "@base-ui/react"
       ],
       "registry": "https://kumi.aethlon.xyz/r/document-viewer.json",
-      "docs": "https://kumi.aethlon.xyz/#/components/document-viewer",
+      "docs": "https://kumi.aethlon.xyz/components/document-viewer",
       "guide": "https://kumi.aethlon.xyz/m/document-viewer.md",
-      "example": "https://kumi.aethlon.xyz/#/components/document-viewer",
+      "example": "https://kumi.aethlon.xyz/components/document-viewer",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -2942,9 +2942,9 @@
         "@base-ui/react"
       ],
       "registry": "https://kumi.aethlon.xyz/r/draft-indicator.json",
-      "docs": "https://kumi.aethlon.xyz/#/components/draft-indicator",
+      "docs": "https://kumi.aethlon.xyz/components/draft-indicator",
       "guide": "https://kumi.aethlon.xyz/m/draft-indicator.md",
-      "example": "https://kumi.aethlon.xyz/#/components/draft-indicator",
+      "example": "https://kumi.aethlon.xyz/components/draft-indicator",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -2969,9 +2969,9 @@
         "@base-ui/react"
       ],
       "registry": "https://kumi.aethlon.xyz/r/drawer.json",
-      "docs": "https://kumi.aethlon.xyz/#/components/drawer",
+      "docs": "https://kumi.aethlon.xyz/components/drawer",
       "guide": "https://kumi.aethlon.xyz/m/drawer.md",
-      "example": "https://kumi.aethlon.xyz/#/components/drawer",
+      "example": "https://kumi.aethlon.xyz/components/drawer",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -2996,9 +2996,9 @@
         "@base-ui/react"
       ],
       "registry": "https://kumi.aethlon.xyz/r/dropdown-menu.json",
-      "docs": "https://kumi.aethlon.xyz/#/components/dropdown-menu",
+      "docs": "https://kumi.aethlon.xyz/components/dropdown-menu",
       "guide": "https://kumi.aethlon.xyz/m/dropdown-menu.md",
-      "example": "https://kumi.aethlon.xyz/#/components/dropdown-menu",
+      "example": "https://kumi.aethlon.xyz/components/dropdown-menu",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -3023,9 +3023,9 @@
         "@base-ui/react"
       ],
       "registry": "https://kumi.aethlon.xyz/r/editor-tabs.json",
-      "docs": "https://kumi.aethlon.xyz/#/components/editor-tabs",
+      "docs": "https://kumi.aethlon.xyz/components/editor-tabs",
       "guide": "https://kumi.aethlon.xyz/m/editor-tabs.md",
-      "example": "https://kumi.aethlon.xyz/#/components/editor-tabs",
+      "example": "https://kumi.aethlon.xyz/components/editor-tabs",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -3050,9 +3050,9 @@
         "@base-ui/react"
       ],
       "registry": "https://kumi.aethlon.xyz/r/emoji-picker.json",
-      "docs": "https://kumi.aethlon.xyz/#/components/emoji-picker",
+      "docs": "https://kumi.aethlon.xyz/components/emoji-picker",
       "guide": "https://kumi.aethlon.xyz/m/emoji-picker.md",
-      "example": "https://kumi.aethlon.xyz/#/components/emoji-picker",
+      "example": "https://kumi.aethlon.xyz/components/emoji-picker",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -3077,9 +3077,9 @@
         "@base-ui/react"
       ],
       "registry": "https://kumi.aethlon.xyz/r/empty.json",
-      "docs": "https://kumi.aethlon.xyz/#/components/empty",
+      "docs": "https://kumi.aethlon.xyz/components/empty",
       "guide": "https://kumi.aethlon.xyz/m/empty.md",
-      "example": "https://kumi.aethlon.xyz/#/components/empty",
+      "example": "https://kumi.aethlon.xyz/components/empty",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -3104,9 +3104,9 @@
         "@base-ui/react"
       ],
       "registry": "https://kumi.aethlon.xyz/r/env-viewer.json",
-      "docs": "https://kumi.aethlon.xyz/#/components/env-viewer",
+      "docs": "https://kumi.aethlon.xyz/components/env-viewer",
       "guide": "https://kumi.aethlon.xyz/m/env-viewer.md",
-      "example": "https://kumi.aethlon.xyz/#/components/env-viewer",
+      "example": "https://kumi.aethlon.xyz/components/env-viewer",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -3131,9 +3131,9 @@
         "@base-ui/react"
       ],
       "registry": "https://kumi.aethlon.xyz/r/ephemeral-message.json",
-      "docs": "https://kumi.aethlon.xyz/#/components/ephemeral-message",
+      "docs": "https://kumi.aethlon.xyz/components/ephemeral-message",
       "guide": "https://kumi.aethlon.xyz/m/ephemeral-message.md",
-      "example": "https://kumi.aethlon.xyz/#/components/ephemeral-message",
+      "example": "https://kumi.aethlon.xyz/components/ephemeral-message",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -3158,9 +3158,9 @@
         "@base-ui/react"
       ],
       "registry": "https://kumi.aethlon.xyz/r/error-stack-trace.json",
-      "docs": "https://kumi.aethlon.xyz/#/components/error-stack-trace",
+      "docs": "https://kumi.aethlon.xyz/components/error-stack-trace",
       "guide": "https://kumi.aethlon.xyz/m/error-stack-trace.md",
-      "example": "https://kumi.aethlon.xyz/#/components/error-stack-trace",
+      "example": "https://kumi.aethlon.xyz/components/error-stack-trace",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -3185,9 +3185,9 @@
         "@base-ui/react"
       ],
       "registry": "https://kumi.aethlon.xyz/r/error-state.json",
-      "docs": "https://kumi.aethlon.xyz/#/components/error-state",
+      "docs": "https://kumi.aethlon.xyz/components/error-state",
       "guide": "https://kumi.aethlon.xyz/m/error-state.md",
-      "example": "https://kumi.aethlon.xyz/#/components/error-state",
+      "example": "https://kumi.aethlon.xyz/components/error-state",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -3212,9 +3212,9 @@
         "@base-ui/react"
       ],
       "registry": "https://kumi.aethlon.xyz/r/eval-dashboard.json",
-      "docs": "https://kumi.aethlon.xyz/#/components/eval-dashboard",
+      "docs": "https://kumi.aethlon.xyz/components/eval-dashboard",
       "guide": "https://kumi.aethlon.xyz/m/eval-dashboard.md",
-      "example": "https://kumi.aethlon.xyz/#/components/eval-dashboard",
+      "example": "https://kumi.aethlon.xyz/components/eval-dashboard",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -3239,9 +3239,9 @@
         "@base-ui/react"
       ],
       "registry": "https://kumi.aethlon.xyz/r/event-calendar.json",
-      "docs": "https://kumi.aethlon.xyz/#/components/event-calendar",
+      "docs": "https://kumi.aethlon.xyz/components/event-calendar",
       "guide": "https://kumi.aethlon.xyz/m/event-calendar.md",
-      "example": "https://kumi.aethlon.xyz/#/components/event-calendar",
+      "example": "https://kumi.aethlon.xyz/components/event-calendar",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -3266,9 +3266,9 @@
         "@base-ui/react"
       ],
       "registry": "https://kumi.aethlon.xyz/r/execution-controls.json",
-      "docs": "https://kumi.aethlon.xyz/#/components/execution-controls",
+      "docs": "https://kumi.aethlon.xyz/components/execution-controls",
       "guide": "https://kumi.aethlon.xyz/m/execution-controls.md",
-      "example": "https://kumi.aethlon.xyz/#/components/execution-controls",
+      "example": "https://kumi.aethlon.xyz/components/execution-controls",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -3293,9 +3293,9 @@
         "@base-ui/react"
       ],
       "registry": "https://kumi.aethlon.xyz/r/execution-summary.json",
-      "docs": "https://kumi.aethlon.xyz/#/components/execution-summary",
+      "docs": "https://kumi.aethlon.xyz/components/execution-summary",
       "guide": "https://kumi.aethlon.xyz/m/execution-summary.md",
-      "example": "https://kumi.aethlon.xyz/#/components/execution-summary",
+      "example": "https://kumi.aethlon.xyz/components/execution-summary",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -3320,9 +3320,9 @@
         "@base-ui/react"
       ],
       "registry": "https://kumi.aethlon.xyz/r/fallback-chain.json",
-      "docs": "https://kumi.aethlon.xyz/#/components/fallback-chain",
+      "docs": "https://kumi.aethlon.xyz/components/fallback-chain",
       "guide": "https://kumi.aethlon.xyz/m/fallback-chain.md",
-      "example": "https://kumi.aethlon.xyz/#/components/fallback-chain",
+      "example": "https://kumi.aethlon.xyz/components/fallback-chain",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -3347,9 +3347,9 @@
         "@base-ui/react"
       ],
       "registry": "https://kumi.aethlon.xyz/r/field.json",
-      "docs": "https://kumi.aethlon.xyz/#/components/field",
+      "docs": "https://kumi.aethlon.xyz/components/field",
       "guide": "https://kumi.aethlon.xyz/m/field.md",
-      "example": "https://kumi.aethlon.xyz/#/components/field",
+      "example": "https://kumi.aethlon.xyz/components/field",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -3374,9 +3374,9 @@
         "@base-ui/react"
       ],
       "registry": "https://kumi.aethlon.xyz/r/file-explorer.json",
-      "docs": "https://kumi.aethlon.xyz/#/components/file-explorer",
+      "docs": "https://kumi.aethlon.xyz/components/file-explorer",
       "guide": "https://kumi.aethlon.xyz/m/file-explorer.md",
-      "example": "https://kumi.aethlon.xyz/#/components/file-explorer",
+      "example": "https://kumi.aethlon.xyz/components/file-explorer",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -3401,9 +3401,9 @@
         "@base-ui/react"
       ],
       "registry": "https://kumi.aethlon.xyz/r/file-icon.json",
-      "docs": "https://kumi.aethlon.xyz/#/components/file-icon",
+      "docs": "https://kumi.aethlon.xyz/components/file-icon",
       "guide": "https://kumi.aethlon.xyz/m/file-icon.md",
-      "example": "https://kumi.aethlon.xyz/#/components/file-icon",
+      "example": "https://kumi.aethlon.xyz/components/file-icon",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -3428,9 +3428,9 @@
         "@base-ui/react"
       ],
       "registry": "https://kumi.aethlon.xyz/r/file-upload.json",
-      "docs": "https://kumi.aethlon.xyz/#/components/file-upload",
+      "docs": "https://kumi.aethlon.xyz/components/file-upload",
       "guide": "https://kumi.aethlon.xyz/m/file-upload.md",
-      "example": "https://kumi.aethlon.xyz/#/components/file-upload",
+      "example": "https://kumi.aethlon.xyz/components/file-upload",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -3455,9 +3455,9 @@
         "@base-ui/react"
       ],
       "registry": "https://kumi.aethlon.xyz/r/filter-menu.json",
-      "docs": "https://kumi.aethlon.xyz/#/components/filter-menu",
+      "docs": "https://kumi.aethlon.xyz/components/filter-menu",
       "guide": "https://kumi.aethlon.xyz/m/filter-menu.md",
-      "example": "https://kumi.aethlon.xyz/#/components/filter-menu",
+      "example": "https://kumi.aethlon.xyz/components/filter-menu",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -3482,9 +3482,9 @@
         "@base-ui/react"
       ],
       "registry": "https://kumi.aethlon.xyz/r/flip-card.json",
-      "docs": "https://kumi.aethlon.xyz/#/components/flip-card",
+      "docs": "https://kumi.aethlon.xyz/components/flip-card",
       "guide": "https://kumi.aethlon.xyz/m/flip-card.md",
-      "example": "https://kumi.aethlon.xyz/#/components/flip-card",
+      "example": "https://kumi.aethlon.xyz/components/flip-card",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -3509,9 +3509,9 @@
         "@base-ui/react"
       ],
       "registry": "https://kumi.aethlon.xyz/r/floating-action-button.json",
-      "docs": "https://kumi.aethlon.xyz/#/components/floating-action-button",
+      "docs": "https://kumi.aethlon.xyz/components/floating-action-button",
       "guide": "https://kumi.aethlon.xyz/m/floating-action-button.md",
-      "example": "https://kumi.aethlon.xyz/#/components/floating-action-button",
+      "example": "https://kumi.aethlon.xyz/components/floating-action-button",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -3536,9 +3536,9 @@
         "@base-ui/react"
       ],
       "registry": "https://kumi.aethlon.xyz/r/flow-builder.json",
-      "docs": "https://kumi.aethlon.xyz/#/components/flow-builder",
+      "docs": "https://kumi.aethlon.xyz/components/flow-builder",
       "guide": "https://kumi.aethlon.xyz/m/flow-builder.md",
-      "example": "https://kumi.aethlon.xyz/#/components/flow-builder",
+      "example": "https://kumi.aethlon.xyz/components/flow-builder",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -3563,9 +3563,9 @@
         "@base-ui/react"
       ],
       "registry": "https://kumi.aethlon.xyz/r/form-field.json",
-      "docs": "https://kumi.aethlon.xyz/#/components/form-field",
+      "docs": "https://kumi.aethlon.xyz/components/form-field",
       "guide": "https://kumi.aethlon.xyz/m/form-field.md",
-      "example": "https://kumi.aethlon.xyz/#/components/form-field",
+      "example": "https://kumi.aethlon.xyz/components/form-field",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -3590,9 +3590,9 @@
         "@base-ui/react"
       ],
       "registry": "https://kumi.aethlon.xyz/r/funnel-chart.json",
-      "docs": "https://kumi.aethlon.xyz/#/components/funnel-chart",
+      "docs": "https://kumi.aethlon.xyz/components/funnel-chart",
       "guide": "https://kumi.aethlon.xyz/m/funnel-chart.md",
-      "example": "https://kumi.aethlon.xyz/#/components/funnel-chart",
+      "example": "https://kumi.aethlon.xyz/components/funnel-chart",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -3617,9 +3617,9 @@
         "@base-ui/react"
       ],
       "registry": "https://kumi.aethlon.xyz/r/gantt-chart.json",
-      "docs": "https://kumi.aethlon.xyz/#/components/gantt-chart",
+      "docs": "https://kumi.aethlon.xyz/components/gantt-chart",
       "guide": "https://kumi.aethlon.xyz/m/gantt-chart.md",
-      "example": "https://kumi.aethlon.xyz/#/components/gantt-chart",
+      "example": "https://kumi.aethlon.xyz/components/gantt-chart",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -3644,9 +3644,9 @@
         "@base-ui/react"
       ],
       "registry": "https://kumi.aethlon.xyz/r/gauge.json",
-      "docs": "https://kumi.aethlon.xyz/#/components/gauge",
+      "docs": "https://kumi.aethlon.xyz/components/gauge",
       "guide": "https://kumi.aethlon.xyz/m/gauge.md",
-      "example": "https://kumi.aethlon.xyz/#/components/gauge",
+      "example": "https://kumi.aethlon.xyz/components/gauge",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -3671,9 +3671,9 @@
         "@base-ui/react"
       ],
       "registry": "https://kumi.aethlon.xyz/r/generative-form.json",
-      "docs": "https://kumi.aethlon.xyz/#/components/generative-form",
+      "docs": "https://kumi.aethlon.xyz/components/generative-form",
       "guide": "https://kumi.aethlon.xyz/m/generative-form.md",
-      "example": "https://kumi.aethlon.xyz/#/components/generative-form",
+      "example": "https://kumi.aethlon.xyz/components/generative-form",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -3698,9 +3698,9 @@
         "@base-ui/react"
       ],
       "registry": "https://kumi.aethlon.xyz/r/guardrail-funnel.json",
-      "docs": "https://kumi.aethlon.xyz/#/components/guardrail-funnel",
+      "docs": "https://kumi.aethlon.xyz/components/guardrail-funnel",
       "guide": "https://kumi.aethlon.xyz/m/guardrail-funnel.md",
-      "example": "https://kumi.aethlon.xyz/#/components/guardrail-funnel",
+      "example": "https://kumi.aethlon.xyz/components/guardrail-funnel",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -3725,9 +3725,9 @@
         "@base-ui/react"
       ],
       "registry": "https://kumi.aethlon.xyz/r/guardrail-status.json",
-      "docs": "https://kumi.aethlon.xyz/#/components/guardrail-status",
+      "docs": "https://kumi.aethlon.xyz/components/guardrail-status",
       "guide": "https://kumi.aethlon.xyz/m/guardrail-status.md",
-      "example": "https://kumi.aethlon.xyz/#/components/guardrail-status",
+      "example": "https://kumi.aethlon.xyz/components/guardrail-status",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -3752,9 +3752,9 @@
         "@base-ui/react"
       ],
       "registry": "https://kumi.aethlon.xyz/r/handoff-card.json",
-      "docs": "https://kumi.aethlon.xyz/#/components/handoff-card",
+      "docs": "https://kumi.aethlon.xyz/components/handoff-card",
       "guide": "https://kumi.aethlon.xyz/m/handoff-card.md",
-      "example": "https://kumi.aethlon.xyz/#/components/handoff-card",
+      "example": "https://kumi.aethlon.xyz/components/handoff-card",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -3779,9 +3779,9 @@
         "@base-ui/react"
       ],
       "registry": "https://kumi.aethlon.xyz/r/hover-card.json",
-      "docs": "https://kumi.aethlon.xyz/#/components/hover-card",
+      "docs": "https://kumi.aethlon.xyz/components/hover-card",
       "guide": "https://kumi.aethlon.xyz/m/hover-card.md",
-      "example": "https://kumi.aethlon.xyz/#/components/hover-card",
+      "example": "https://kumi.aethlon.xyz/components/hover-card",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -3806,9 +3806,9 @@
         "@base-ui/react"
       ],
       "registry": "https://kumi.aethlon.xyz/r/human-input-request.json",
-      "docs": "https://kumi.aethlon.xyz/#/components/human-input-request",
+      "docs": "https://kumi.aethlon.xyz/components/human-input-request",
       "guide": "https://kumi.aethlon.xyz/m/human-input-request.md",
-      "example": "https://kumi.aethlon.xyz/#/components/human-input-request",
+      "example": "https://kumi.aethlon.xyz/components/human-input-request",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -3833,9 +3833,9 @@
         "@base-ui/react"
       ],
       "registry": "https://kumi.aethlon.xyz/r/icon-button.json",
-      "docs": "https://kumi.aethlon.xyz/#/components/icon-button",
+      "docs": "https://kumi.aethlon.xyz/components/icon-button",
       "guide": "https://kumi.aethlon.xyz/m/icon-button.md",
-      "example": "https://kumi.aethlon.xyz/#/components/icon-button",
+      "example": "https://kumi.aethlon.xyz/components/icon-button",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -3860,9 +3860,9 @@
         "@base-ui/react"
       ],
       "registry": "https://kumi.aethlon.xyz/r/image-artifact.json",
-      "docs": "https://kumi.aethlon.xyz/#/components/image-artifact",
+      "docs": "https://kumi.aethlon.xyz/components/image-artifact",
       "guide": "https://kumi.aethlon.xyz/m/image-artifact.md",
-      "example": "https://kumi.aethlon.xyz/#/components/image-artifact",
+      "example": "https://kumi.aethlon.xyz/components/image-artifact",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -3887,9 +3887,9 @@
         "@base-ui/react"
       ],
       "registry": "https://kumi.aethlon.xyz/r/image-viewer.json",
-      "docs": "https://kumi.aethlon.xyz/#/components/image-viewer",
+      "docs": "https://kumi.aethlon.xyz/components/image-viewer",
       "guide": "https://kumi.aethlon.xyz/m/image-viewer.md",
-      "example": "https://kumi.aethlon.xyz/#/components/image-viewer",
+      "example": "https://kumi.aethlon.xyz/components/image-viewer",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -3914,9 +3914,9 @@
         "@base-ui/react"
       ],
       "registry": "https://kumi.aethlon.xyz/r/inline-diff.json",
-      "docs": "https://kumi.aethlon.xyz/#/components/inline-diff",
+      "docs": "https://kumi.aethlon.xyz/components/inline-diff",
       "guide": "https://kumi.aethlon.xyz/m/inline-diff.md",
-      "example": "https://kumi.aethlon.xyz/#/components/inline-diff",
+      "example": "https://kumi.aethlon.xyz/components/inline-diff",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -3941,9 +3941,9 @@
         "@base-ui/react"
       ],
       "registry": "https://kumi.aethlon.xyz/r/input.json",
-      "docs": "https://kumi.aethlon.xyz/#/components/input",
+      "docs": "https://kumi.aethlon.xyz/components/input",
       "guide": "https://kumi.aethlon.xyz/m/input.md",
-      "example": "https://kumi.aethlon.xyz/#/components/input",
+      "example": "https://kumi.aethlon.xyz/components/input",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -3968,9 +3968,9 @@
         "@base-ui/react"
       ],
       "registry": "https://kumi.aethlon.xyz/r/input-group.json",
-      "docs": "https://kumi.aethlon.xyz/#/components/input-group",
+      "docs": "https://kumi.aethlon.xyz/components/input-group",
       "guide": "https://kumi.aethlon.xyz/m/input-group.md",
-      "example": "https://kumi.aethlon.xyz/#/components/input-group",
+      "example": "https://kumi.aethlon.xyz/components/input-group",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -3995,9 +3995,9 @@
         "@base-ui/react"
       ],
       "registry": "https://kumi.aethlon.xyz/r/input-otp.json",
-      "docs": "https://kumi.aethlon.xyz/#/components/input-otp",
+      "docs": "https://kumi.aethlon.xyz/components/input-otp",
       "guide": "https://kumi.aethlon.xyz/m/input-otp.md",
-      "example": "https://kumi.aethlon.xyz/#/components/input-otp",
+      "example": "https://kumi.aethlon.xyz/components/input-otp",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -4022,9 +4022,9 @@
         "@base-ui/react"
       ],
       "registry": "https://kumi.aethlon.xyz/r/integration-picker.json",
-      "docs": "https://kumi.aethlon.xyz/#/components/integration-picker",
+      "docs": "https://kumi.aethlon.xyz/components/integration-picker",
       "guide": "https://kumi.aethlon.xyz/m/integration-picker.md",
-      "example": "https://kumi.aethlon.xyz/#/components/integration-picker",
+      "example": "https://kumi.aethlon.xyz/components/integration-picker",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -4049,9 +4049,9 @@
         "@base-ui/react"
       ],
       "registry": "https://kumi.aethlon.xyz/r/integration-settings.json",
-      "docs": "https://kumi.aethlon.xyz/#/components/integration-settings",
+      "docs": "https://kumi.aethlon.xyz/components/integration-settings",
       "guide": "https://kumi.aethlon.xyz/m/integration-settings.md",
-      "example": "https://kumi.aethlon.xyz/#/components/integration-settings",
+      "example": "https://kumi.aethlon.xyz/components/integration-settings",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -4076,9 +4076,9 @@
         "@base-ui/react"
       ],
       "registry": "https://kumi.aethlon.xyz/r/json-viewer.json",
-      "docs": "https://kumi.aethlon.xyz/#/components/json-viewer",
+      "docs": "https://kumi.aethlon.xyz/components/json-viewer",
       "guide": "https://kumi.aethlon.xyz/m/json-viewer.md",
-      "example": "https://kumi.aethlon.xyz/#/components/json-viewer",
+      "example": "https://kumi.aethlon.xyz/components/json-viewer",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -4103,9 +4103,9 @@
         "@base-ui/react"
       ],
       "registry": "https://kumi.aethlon.xyz/r/kanban-board.json",
-      "docs": "https://kumi.aethlon.xyz/#/components/kanban-board",
+      "docs": "https://kumi.aethlon.xyz/components/kanban-board",
       "guide": "https://kumi.aethlon.xyz/m/kanban-board.md",
-      "example": "https://kumi.aethlon.xyz/#/components/kanban-board",
+      "example": "https://kumi.aethlon.xyz/components/kanban-board",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -4130,9 +4130,9 @@
         "@base-ui/react"
       ],
       "registry": "https://kumi.aethlon.xyz/r/kbd.json",
-      "docs": "https://kumi.aethlon.xyz/#/components/kbd",
+      "docs": "https://kumi.aethlon.xyz/components/kbd",
       "guide": "https://kumi.aethlon.xyz/m/kbd.md",
-      "example": "https://kumi.aethlon.xyz/#/components/kbd",
+      "example": "https://kumi.aethlon.xyz/components/kbd",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -4157,9 +4157,9 @@
         "@base-ui/react"
       ],
       "registry": "https://kumi.aethlon.xyz/r/label.json",
-      "docs": "https://kumi.aethlon.xyz/#/components/label",
+      "docs": "https://kumi.aethlon.xyz/components/label",
       "guide": "https://kumi.aethlon.xyz/m/label.md",
-      "example": "https://kumi.aethlon.xyz/#/components/label",
+      "example": "https://kumi.aethlon.xyz/components/label",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -4184,9 +4184,9 @@
         "@base-ui/react"
       ],
       "registry": "https://kumi.aethlon.xyz/r/latency-indicator.json",
-      "docs": "https://kumi.aethlon.xyz/#/components/latency-indicator",
+      "docs": "https://kumi.aethlon.xyz/components/latency-indicator",
       "guide": "https://kumi.aethlon.xyz/m/latency-indicator.md",
-      "example": "https://kumi.aethlon.xyz/#/components/latency-indicator",
+      "example": "https://kumi.aethlon.xyz/components/latency-indicator",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -4211,9 +4211,9 @@
         "@base-ui/react"
       ],
       "registry": "https://kumi.aethlon.xyz/r/list.json",
-      "docs": "https://kumi.aethlon.xyz/#/components/list",
+      "docs": "https://kumi.aethlon.xyz/components/list",
       "guide": "https://kumi.aethlon.xyz/m/list.md",
-      "example": "https://kumi.aethlon.xyz/#/components/list",
+      "example": "https://kumi.aethlon.xyz/components/list",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -4238,9 +4238,9 @@
         "@base-ui/react"
       ],
       "registry": "https://kumi.aethlon.xyz/r/live-preview.json",
-      "docs": "https://kumi.aethlon.xyz/#/components/live-preview",
+      "docs": "https://kumi.aethlon.xyz/components/live-preview",
       "guide": "https://kumi.aethlon.xyz/m/live-preview.md",
-      "example": "https://kumi.aethlon.xyz/#/components/live-preview",
+      "example": "https://kumi.aethlon.xyz/components/live-preview",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -4265,9 +4265,9 @@
         "@base-ui/react"
       ],
       "registry": "https://kumi.aethlon.xyz/r/log-viewer.json",
-      "docs": "https://kumi.aethlon.xyz/#/components/log-viewer",
+      "docs": "https://kumi.aethlon.xyz/components/log-viewer",
       "guide": "https://kumi.aethlon.xyz/m/log-viewer.md",
-      "example": "https://kumi.aethlon.xyz/#/components/log-viewer",
+      "example": "https://kumi.aethlon.xyz/components/log-viewer",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -4292,9 +4292,9 @@
         "@base-ui/react"
       ],
       "registry": "https://kumi.aethlon.xyz/r/magnetic-button.json",
-      "docs": "https://kumi.aethlon.xyz/#/components/magnetic-button",
+      "docs": "https://kumi.aethlon.xyz/components/magnetic-button",
       "guide": "https://kumi.aethlon.xyz/m/magnetic-button.md",
-      "example": "https://kumi.aethlon.xyz/#/components/magnetic-button",
+      "example": "https://kumi.aethlon.xyz/components/magnetic-button",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -4319,9 +4319,9 @@
         "@base-ui/react"
       ],
       "registry": "https://kumi.aethlon.xyz/r/markdown-renderer.json",
-      "docs": "https://kumi.aethlon.xyz/#/components/markdown-renderer",
+      "docs": "https://kumi.aethlon.xyz/components/markdown-renderer",
       "guide": "https://kumi.aethlon.xyz/m/markdown-renderer.md",
-      "example": "https://kumi.aethlon.xyz/#/components/markdown-renderer",
+      "example": "https://kumi.aethlon.xyz/components/markdown-renderer",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -4346,9 +4346,9 @@
         "@base-ui/react"
       ],
       "registry": "https://kumi.aethlon.xyz/r/marker.json",
-      "docs": "https://kumi.aethlon.xyz/#/components/marker",
+      "docs": "https://kumi.aethlon.xyz/components/marker",
       "guide": "https://kumi.aethlon.xyz/m/marker.md",
-      "example": "https://kumi.aethlon.xyz/#/components/marker",
+      "example": "https://kumi.aethlon.xyz/components/marker",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -4373,9 +4373,9 @@
         "@base-ui/react"
       ],
       "registry": "https://kumi.aethlon.xyz/r/marquee.json",
-      "docs": "https://kumi.aethlon.xyz/#/components/marquee",
+      "docs": "https://kumi.aethlon.xyz/components/marquee",
       "guide": "https://kumi.aethlon.xyz/m/marquee.md",
-      "example": "https://kumi.aethlon.xyz/#/components/marquee",
+      "example": "https://kumi.aethlon.xyz/components/marquee",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -4400,9 +4400,9 @@
         "@base-ui/react"
       ],
       "registry": "https://kumi.aethlon.xyz/r/mask-input.json",
-      "docs": "https://kumi.aethlon.xyz/#/components/mask-input",
+      "docs": "https://kumi.aethlon.xyz/components/mask-input",
       "guide": "https://kumi.aethlon.xyz/m/mask-input.md",
-      "example": "https://kumi.aethlon.xyz/#/components/mask-input",
+      "example": "https://kumi.aethlon.xyz/components/mask-input",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -4427,9 +4427,9 @@
         "@base-ui/react"
       ],
       "registry": "https://kumi.aethlon.xyz/r/mega-menu.json",
-      "docs": "https://kumi.aethlon.xyz/#/components/mega-menu",
+      "docs": "https://kumi.aethlon.xyz/components/mega-menu",
       "guide": "https://kumi.aethlon.xyz/m/mega-menu.md",
-      "example": "https://kumi.aethlon.xyz/#/components/mega-menu",
+      "example": "https://kumi.aethlon.xyz/components/mega-menu",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -4454,9 +4454,9 @@
         "@base-ui/react"
       ],
       "registry": "https://kumi.aethlon.xyz/r/memory-card.json",
-      "docs": "https://kumi.aethlon.xyz/#/components/memory-card",
+      "docs": "https://kumi.aethlon.xyz/components/memory-card",
       "guide": "https://kumi.aethlon.xyz/m/memory-card.md",
-      "example": "https://kumi.aethlon.xyz/#/components/memory-card",
+      "example": "https://kumi.aethlon.xyz/components/memory-card",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -4481,9 +4481,9 @@
         "@base-ui/react"
       ],
       "registry": "https://kumi.aethlon.xyz/r/memory-graph.json",
-      "docs": "https://kumi.aethlon.xyz/#/components/memory-graph",
+      "docs": "https://kumi.aethlon.xyz/components/memory-graph",
       "guide": "https://kumi.aethlon.xyz/m/memory-graph.md",
-      "example": "https://kumi.aethlon.xyz/#/components/memory-graph",
+      "example": "https://kumi.aethlon.xyz/components/memory-graph",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -4508,9 +4508,9 @@
         "@base-ui/react"
       ],
       "registry": "https://kumi.aethlon.xyz/r/memory-panel.json",
-      "docs": "https://kumi.aethlon.xyz/#/components/memory-panel",
+      "docs": "https://kumi.aethlon.xyz/components/memory-panel",
       "guide": "https://kumi.aethlon.xyz/m/memory-panel.md",
-      "example": "https://kumi.aethlon.xyz/#/components/memory-panel",
+      "example": "https://kumi.aethlon.xyz/components/memory-panel",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -4535,9 +4535,9 @@
         "@base-ui/react"
       ],
       "registry": "https://kumi.aethlon.xyz/r/memory-search.json",
-      "docs": "https://kumi.aethlon.xyz/#/components/memory-search",
+      "docs": "https://kumi.aethlon.xyz/components/memory-search",
       "guide": "https://kumi.aethlon.xyz/m/memory-search.md",
-      "example": "https://kumi.aethlon.xyz/#/components/memory-search",
+      "example": "https://kumi.aethlon.xyz/components/memory-search",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -4562,9 +4562,9 @@
         "@base-ui/react"
       ],
       "registry": "https://kumi.aethlon.xyz/r/mention-input.json",
-      "docs": "https://kumi.aethlon.xyz/#/components/mention-input",
+      "docs": "https://kumi.aethlon.xyz/components/mention-input",
       "guide": "https://kumi.aethlon.xyz/m/mention-input.md",
-      "example": "https://kumi.aethlon.xyz/#/components/mention-input",
+      "example": "https://kumi.aethlon.xyz/components/mention-input",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -4589,9 +4589,9 @@
         "@base-ui/react"
       ],
       "registry": "https://kumi.aethlon.xyz/r/menu-bar.json",
-      "docs": "https://kumi.aethlon.xyz/#/components/menu-bar",
+      "docs": "https://kumi.aethlon.xyz/components/menu-bar",
       "guide": "https://kumi.aethlon.xyz/m/menu-bar.md",
-      "example": "https://kumi.aethlon.xyz/#/components/menu-bar",
+      "example": "https://kumi.aethlon.xyz/components/menu-bar",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -4616,9 +4616,9 @@
         "@base-ui/react"
       ],
       "registry": "https://kumi.aethlon.xyz/r/message.json",
-      "docs": "https://kumi.aethlon.xyz/#/components/message",
+      "docs": "https://kumi.aethlon.xyz/components/message",
       "guide": "https://kumi.aethlon.xyz/m/message.md",
-      "example": "https://kumi.aethlon.xyz/#/components/message",
+      "example": "https://kumi.aethlon.xyz/components/message",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -4643,9 +4643,9 @@
         "@base-ui/react"
       ],
       "registry": "https://kumi.aethlon.xyz/r/message-actions.json",
-      "docs": "https://kumi.aethlon.xyz/#/components/message-actions",
+      "docs": "https://kumi.aethlon.xyz/components/message-actions",
       "guide": "https://kumi.aethlon.xyz/m/message-actions.md",
-      "example": "https://kumi.aethlon.xyz/#/components/message-actions",
+      "example": "https://kumi.aethlon.xyz/components/message-actions",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -4670,9 +4670,9 @@
         "@base-ui/react"
       ],
       "registry": "https://kumi.aethlon.xyz/r/message-editor.json",
-      "docs": "https://kumi.aethlon.xyz/#/components/message-editor",
+      "docs": "https://kumi.aethlon.xyz/components/message-editor",
       "guide": "https://kumi.aethlon.xyz/m/message-editor.md",
-      "example": "https://kumi.aethlon.xyz/#/components/message-editor",
+      "example": "https://kumi.aethlon.xyz/components/message-editor",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -4697,9 +4697,9 @@
         "@base-ui/react"
       ],
       "registry": "https://kumi.aethlon.xyz/r/message-scroller.json",
-      "docs": "https://kumi.aethlon.xyz/#/components/message-scroller",
+      "docs": "https://kumi.aethlon.xyz/components/message-scroller",
       "guide": "https://kumi.aethlon.xyz/m/message-scroller.md",
-      "example": "https://kumi.aethlon.xyz/#/components/message-scroller",
+      "example": "https://kumi.aethlon.xyz/components/message-scroller",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -4724,9 +4724,9 @@
         "@base-ui/react"
       ],
       "registry": "https://kumi.aethlon.xyz/r/metric-card.json",
-      "docs": "https://kumi.aethlon.xyz/#/components/metric-card",
+      "docs": "https://kumi.aethlon.xyz/components/metric-card",
       "guide": "https://kumi.aethlon.xyz/m/metric-card.md",
-      "example": "https://kumi.aethlon.xyz/#/components/metric-card",
+      "example": "https://kumi.aethlon.xyz/components/metric-card",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -4751,9 +4751,9 @@
         "@base-ui/react"
       ],
       "registry": "https://kumi.aethlon.xyz/r/model-benchmark-card.json",
-      "docs": "https://kumi.aethlon.xyz/#/components/model-benchmark-card",
+      "docs": "https://kumi.aethlon.xyz/components/model-benchmark-card",
       "guide": "https://kumi.aethlon.xyz/m/model-benchmark-card.md",
-      "example": "https://kumi.aethlon.xyz/#/components/model-benchmark-card",
+      "example": "https://kumi.aethlon.xyz/components/model-benchmark-card",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -4778,9 +4778,9 @@
         "@base-ui/react"
       ],
       "registry": "https://kumi.aethlon.xyz/r/model-picker.json",
-      "docs": "https://kumi.aethlon.xyz/#/components/model-picker",
+      "docs": "https://kumi.aethlon.xyz/components/model-picker",
       "guide": "https://kumi.aethlon.xyz/m/model-picker.md",
-      "example": "https://kumi.aethlon.xyz/#/components/model-picker",
+      "example": "https://kumi.aethlon.xyz/components/model-picker",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -4805,9 +4805,9 @@
         "@base-ui/react"
       ],
       "registry": "https://kumi.aethlon.xyz/r/model-router.json",
-      "docs": "https://kumi.aethlon.xyz/#/components/model-router",
+      "docs": "https://kumi.aethlon.xyz/components/model-router",
       "guide": "https://kumi.aethlon.xyz/m/model-router.md",
-      "example": "https://kumi.aethlon.xyz/#/components/model-router",
+      "example": "https://kumi.aethlon.xyz/components/model-router",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -4832,9 +4832,9 @@
         "@base-ui/react"
       ],
       "registry": "https://kumi.aethlon.xyz/r/model-selector.json",
-      "docs": "https://kumi.aethlon.xyz/#/components/model-selector",
+      "docs": "https://kumi.aethlon.xyz/components/model-selector",
       "guide": "https://kumi.aethlon.xyz/m/model-selector.md",
-      "example": "https://kumi.aethlon.xyz/#/components/model-selector",
+      "example": "https://kumi.aethlon.xyz/components/model-selector",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -4859,9 +4859,9 @@
         "@base-ui/react"
       ],
       "registry": "https://kumi.aethlon.xyz/r/model-usage.json",
-      "docs": "https://kumi.aethlon.xyz/#/components/model-usage",
+      "docs": "https://kumi.aethlon.xyz/components/model-usage",
       "guide": "https://kumi.aethlon.xyz/m/model-usage.md",
-      "example": "https://kumi.aethlon.xyz/#/components/model-usage",
+      "example": "https://kumi.aethlon.xyz/components/model-usage",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -4886,9 +4886,9 @@
         "@base-ui/react"
       ],
       "registry": "https://kumi.aethlon.xyz/r/multi-select.json",
-      "docs": "https://kumi.aethlon.xyz/#/components/multi-select",
+      "docs": "https://kumi.aethlon.xyz/components/multi-select",
       "guide": "https://kumi.aethlon.xyz/m/multi-select.md",
-      "example": "https://kumi.aethlon.xyz/#/components/multi-select",
+      "example": "https://kumi.aethlon.xyz/components/multi-select",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -4913,9 +4913,9 @@
         "@base-ui/react"
       ],
       "registry": "https://kumi.aethlon.xyz/r/native-select.json",
-      "docs": "https://kumi.aethlon.xyz/#/components/native-select",
+      "docs": "https://kumi.aethlon.xyz/components/native-select",
       "guide": "https://kumi.aethlon.xyz/m/native-select.md",
-      "example": "https://kumi.aethlon.xyz/#/components/native-select",
+      "example": "https://kumi.aethlon.xyz/components/native-select",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -4940,9 +4940,9 @@
         "@base-ui/react"
       ],
       "registry": "https://kumi.aethlon.xyz/r/navbar.json",
-      "docs": "https://kumi.aethlon.xyz/#/components/navbar",
+      "docs": "https://kumi.aethlon.xyz/components/navbar",
       "guide": "https://kumi.aethlon.xyz/m/navbar.md",
-      "example": "https://kumi.aethlon.xyz/#/components/navbar",
+      "example": "https://kumi.aethlon.xyz/components/navbar",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -4967,9 +4967,9 @@
         "@base-ui/react"
       ],
       "registry": "https://kumi.aethlon.xyz/r/navigation-menu.json",
-      "docs": "https://kumi.aethlon.xyz/#/components/navigation-menu",
+      "docs": "https://kumi.aethlon.xyz/components/navigation-menu",
       "guide": "https://kumi.aethlon.xyz/m/navigation-menu.md",
-      "example": "https://kumi.aethlon.xyz/#/components/navigation-menu",
+      "example": "https://kumi.aethlon.xyz/components/navigation-menu",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -4994,9 +4994,9 @@
         "@base-ui/react"
       ],
       "registry": "https://kumi.aethlon.xyz/r/navigation-rail.json",
-      "docs": "https://kumi.aethlon.xyz/#/components/navigation-rail",
+      "docs": "https://kumi.aethlon.xyz/components/navigation-rail",
       "guide": "https://kumi.aethlon.xyz/m/navigation-rail.md",
-      "example": "https://kumi.aethlon.xyz/#/components/navigation-rail",
+      "example": "https://kumi.aethlon.xyz/components/navigation-rail",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -5021,9 +5021,9 @@
         "@base-ui/react"
       ],
       "registry": "https://kumi.aethlon.xyz/r/notification-center.json",
-      "docs": "https://kumi.aethlon.xyz/#/components/notification-center",
+      "docs": "https://kumi.aethlon.xyz/components/notification-center",
       "guide": "https://kumi.aethlon.xyz/m/notification-center.md",
-      "example": "https://kumi.aethlon.xyz/#/components/notification-center",
+      "example": "https://kumi.aethlon.xyz/components/notification-center",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -5048,9 +5048,9 @@
         "@base-ui/react"
       ],
       "registry": "https://kumi.aethlon.xyz/r/notification-stack.json",
-      "docs": "https://kumi.aethlon.xyz/#/components/notification-stack",
+      "docs": "https://kumi.aethlon.xyz/components/notification-stack",
       "guide": "https://kumi.aethlon.xyz/m/notification-stack.md",
-      "example": "https://kumi.aethlon.xyz/#/components/notification-stack",
+      "example": "https://kumi.aethlon.xyz/components/notification-stack",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -5075,9 +5075,9 @@
         "@base-ui/react"
       ],
       "registry": "https://kumi.aethlon.xyz/r/number-input.json",
-      "docs": "https://kumi.aethlon.xyz/#/components/number-input",
+      "docs": "https://kumi.aethlon.xyz/components/number-input",
       "guide": "https://kumi.aethlon.xyz/m/number-input.md",
-      "example": "https://kumi.aethlon.xyz/#/components/number-input",
+      "example": "https://kumi.aethlon.xyz/components/number-input",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -5102,9 +5102,9 @@
         "@base-ui/react"
       ],
       "registry": "https://kumi.aethlon.xyz/r/option-selector-card.json",
-      "docs": "https://kumi.aethlon.xyz/#/components/option-selector-card",
+      "docs": "https://kumi.aethlon.xyz/components/option-selector-card",
       "guide": "https://kumi.aethlon.xyz/m/option-selector-card.md",
-      "example": "https://kumi.aethlon.xyz/#/components/option-selector-card",
+      "example": "https://kumi.aethlon.xyz/components/option-selector-card",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -5129,9 +5129,9 @@
         "@base-ui/react"
       ],
       "registry": "https://kumi.aethlon.xyz/r/pagination.json",
-      "docs": "https://kumi.aethlon.xyz/#/components/pagination",
+      "docs": "https://kumi.aethlon.xyz/components/pagination",
       "guide": "https://kumi.aethlon.xyz/m/pagination.md",
-      "example": "https://kumi.aethlon.xyz/#/components/pagination",
+      "example": "https://kumi.aethlon.xyz/components/pagination",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -5156,9 +5156,9 @@
         "@base-ui/react"
       ],
       "registry": "https://kumi.aethlon.xyz/r/password-input.json",
-      "docs": "https://kumi.aethlon.xyz/#/components/password-input",
+      "docs": "https://kumi.aethlon.xyz/components/password-input",
       "guide": "https://kumi.aethlon.xyz/m/password-input.md",
-      "example": "https://kumi.aethlon.xyz/#/components/password-input",
+      "example": "https://kumi.aethlon.xyz/components/password-input",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -5183,9 +5183,9 @@
         "@base-ui/react"
       ],
       "registry": "https://kumi.aethlon.xyz/r/permission-request.json",
-      "docs": "https://kumi.aethlon.xyz/#/components/permission-request",
+      "docs": "https://kumi.aethlon.xyz/components/permission-request",
       "guide": "https://kumi.aethlon.xyz/m/permission-request.md",
-      "example": "https://kumi.aethlon.xyz/#/components/permission-request",
+      "example": "https://kumi.aethlon.xyz/components/permission-request",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -5210,9 +5210,9 @@
         "@base-ui/react"
       ],
       "registry": "https://kumi.aethlon.xyz/r/petri-net.json",
-      "docs": "https://kumi.aethlon.xyz/#/components/petri-net",
+      "docs": "https://kumi.aethlon.xyz/components/petri-net",
       "guide": "https://kumi.aethlon.xyz/m/petri-net.md",
-      "example": "https://kumi.aethlon.xyz/#/components/petri-net",
+      "example": "https://kumi.aethlon.xyz/components/petri-net",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -5237,9 +5237,9 @@
         "@base-ui/react"
       ],
       "registry": "https://kumi.aethlon.xyz/r/plan-viewer.json",
-      "docs": "https://kumi.aethlon.xyz/#/components/plan-viewer",
+      "docs": "https://kumi.aethlon.xyz/components/plan-viewer",
       "guide": "https://kumi.aethlon.xyz/m/plan-viewer.md",
-      "example": "https://kumi.aethlon.xyz/#/components/plan-viewer",
+      "example": "https://kumi.aethlon.xyz/components/plan-viewer",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -5264,9 +5264,9 @@
         "@base-ui/react"
       ],
       "registry": "https://kumi.aethlon.xyz/r/popover.json",
-      "docs": "https://kumi.aethlon.xyz/#/components/popover",
+      "docs": "https://kumi.aethlon.xyz/components/popover",
       "guide": "https://kumi.aethlon.xyz/m/popover.md",
-      "example": "https://kumi.aethlon.xyz/#/components/popover",
+      "example": "https://kumi.aethlon.xyz/components/popover",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -5291,9 +5291,9 @@
         "@base-ui/react"
       ],
       "registry": "https://kumi.aethlon.xyz/r/profile-menu.json",
-      "docs": "https://kumi.aethlon.xyz/#/components/profile-menu",
+      "docs": "https://kumi.aethlon.xyz/components/profile-menu",
       "guide": "https://kumi.aethlon.xyz/m/profile-menu.md",
-      "example": "https://kumi.aethlon.xyz/#/components/profile-menu",
+      "example": "https://kumi.aethlon.xyz/components/profile-menu",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -5318,9 +5318,9 @@
         "@base-ui/react"
       ],
       "registry": "https://kumi.aethlon.xyz/r/progress.json",
-      "docs": "https://kumi.aethlon.xyz/#/components/progress",
+      "docs": "https://kumi.aethlon.xyz/components/progress",
       "guide": "https://kumi.aethlon.xyz/m/progress.md",
-      "example": "https://kumi.aethlon.xyz/#/components/progress",
+      "example": "https://kumi.aethlon.xyz/components/progress",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -5345,9 +5345,9 @@
         "@base-ui/react"
       ],
       "registry": "https://kumi.aethlon.xyz/r/project-card.json",
-      "docs": "https://kumi.aethlon.xyz/#/components/project-card",
+      "docs": "https://kumi.aethlon.xyz/components/project-card",
       "guide": "https://kumi.aethlon.xyz/m/project-card.md",
-      "example": "https://kumi.aethlon.xyz/#/components/project-card",
+      "example": "https://kumi.aethlon.xyz/components/project-card",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -5372,9 +5372,9 @@
         "@base-ui/react"
       ],
       "registry": "https://kumi.aethlon.xyz/r/prompt-composer.json",
-      "docs": "https://kumi.aethlon.xyz/#/components/prompt-composer",
+      "docs": "https://kumi.aethlon.xyz/components/prompt-composer",
       "guide": "https://kumi.aethlon.xyz/m/prompt-composer.md",
-      "example": "https://kumi.aethlon.xyz/#/components/prompt-composer",
+      "example": "https://kumi.aethlon.xyz/components/prompt-composer",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -5399,9 +5399,9 @@
         "@base-ui/react"
       ],
       "registry": "https://kumi.aethlon.xyz/r/prompt-history.json",
-      "docs": "https://kumi.aethlon.xyz/#/components/prompt-history",
+      "docs": "https://kumi.aethlon.xyz/components/prompt-history",
       "guide": "https://kumi.aethlon.xyz/m/prompt-history.md",
-      "example": "https://kumi.aethlon.xyz/#/components/prompt-history",
+      "example": "https://kumi.aethlon.xyz/components/prompt-history",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -5426,9 +5426,9 @@
         "@base-ui/react"
       ],
       "registry": "https://kumi.aethlon.xyz/r/prompt-library.json",
-      "docs": "https://kumi.aethlon.xyz/#/components/prompt-library",
+      "docs": "https://kumi.aethlon.xyz/components/prompt-library",
       "guide": "https://kumi.aethlon.xyz/m/prompt-library.md",
-      "example": "https://kumi.aethlon.xyz/#/components/prompt-library",
+      "example": "https://kumi.aethlon.xyz/components/prompt-library",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -5453,9 +5453,9 @@
         "@base-ui/react"
       ],
       "registry": "https://kumi.aethlon.xyz/r/prompt-version-card.json",
-      "docs": "https://kumi.aethlon.xyz/#/components/prompt-version-card",
+      "docs": "https://kumi.aethlon.xyz/components/prompt-version-card",
       "guide": "https://kumi.aethlon.xyz/m/prompt-version-card.md",
-      "example": "https://kumi.aethlon.xyz/#/components/prompt-version-card",
+      "example": "https://kumi.aethlon.xyz/components/prompt-version-card",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -5480,9 +5480,9 @@
         "@base-ui/react"
       ],
       "registry": "https://kumi.aethlon.xyz/r/quality-gate.json",
-      "docs": "https://kumi.aethlon.xyz/#/components/quality-gate",
+      "docs": "https://kumi.aethlon.xyz/components/quality-gate",
       "guide": "https://kumi.aethlon.xyz/m/quality-gate.md",
-      "example": "https://kumi.aethlon.xyz/#/components/quality-gate",
+      "example": "https://kumi.aethlon.xyz/components/quality-gate",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -5507,9 +5507,9 @@
         "@base-ui/react"
       ],
       "registry": "https://kumi.aethlon.xyz/r/queued-message-bar.json",
-      "docs": "https://kumi.aethlon.xyz/#/components/queued-message-bar",
+      "docs": "https://kumi.aethlon.xyz/components/queued-message-bar",
       "guide": "https://kumi.aethlon.xyz/m/queued-message-bar.md",
-      "example": "https://kumi.aethlon.xyz/#/components/queued-message-bar",
+      "example": "https://kumi.aethlon.xyz/components/queued-message-bar",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -5534,9 +5534,9 @@
         "@base-ui/react"
       ],
       "registry": "https://kumi.aethlon.xyz/r/quote-reply.json",
-      "docs": "https://kumi.aethlon.xyz/#/components/quote-reply",
+      "docs": "https://kumi.aethlon.xyz/components/quote-reply",
       "guide": "https://kumi.aethlon.xyz/m/quote-reply.md",
-      "example": "https://kumi.aethlon.xyz/#/components/quote-reply",
+      "example": "https://kumi.aethlon.xyz/components/quote-reply",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -5561,9 +5561,9 @@
         "@base-ui/react"
       ],
       "registry": "https://kumi.aethlon.xyz/r/radial-progress.json",
-      "docs": "https://kumi.aethlon.xyz/#/components/radial-progress",
+      "docs": "https://kumi.aethlon.xyz/components/radial-progress",
       "guide": "https://kumi.aethlon.xyz/m/radial-progress.md",
-      "example": "https://kumi.aethlon.xyz/#/components/radial-progress",
+      "example": "https://kumi.aethlon.xyz/components/radial-progress",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -5588,9 +5588,9 @@
         "@base-ui/react"
       ],
       "registry": "https://kumi.aethlon.xyz/r/radio-group.json",
-      "docs": "https://kumi.aethlon.xyz/#/components/radio-group",
+      "docs": "https://kumi.aethlon.xyz/components/radio-group",
       "guide": "https://kumi.aethlon.xyz/m/radio-group.md",
-      "example": "https://kumi.aethlon.xyz/#/components/radio-group",
+      "example": "https://kumi.aethlon.xyz/components/radio-group",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -5615,9 +5615,9 @@
         "@base-ui/react"
       ],
       "registry": "https://kumi.aethlon.xyz/r/range-slider.json",
-      "docs": "https://kumi.aethlon.xyz/#/components/range-slider",
+      "docs": "https://kumi.aethlon.xyz/components/range-slider",
       "guide": "https://kumi.aethlon.xyz/m/range-slider.md",
-      "example": "https://kumi.aethlon.xyz/#/components/range-slider",
+      "example": "https://kumi.aethlon.xyz/components/range-slider",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -5642,9 +5642,9 @@
         "@base-ui/react"
       ],
       "registry": "https://kumi.aethlon.xyz/r/rate-limit-planner.json",
-      "docs": "https://kumi.aethlon.xyz/#/components/rate-limit-planner",
+      "docs": "https://kumi.aethlon.xyz/components/rate-limit-planner",
       "guide": "https://kumi.aethlon.xyz/m/rate-limit-planner.md",
-      "example": "https://kumi.aethlon.xyz/#/components/rate-limit-planner",
+      "example": "https://kumi.aethlon.xyz/components/rate-limit-planner",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -5669,9 +5669,9 @@
         "@base-ui/react"
       ],
       "registry": "https://kumi.aethlon.xyz/r/rating-input.json",
-      "docs": "https://kumi.aethlon.xyz/#/components/rating-input",
+      "docs": "https://kumi.aethlon.xyz/components/rating-input",
       "guide": "https://kumi.aethlon.xyz/m/rating-input.md",
-      "example": "https://kumi.aethlon.xyz/#/components/rating-input",
+      "example": "https://kumi.aethlon.xyz/components/rating-input",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -5696,9 +5696,9 @@
         "@base-ui/react"
       ],
       "registry": "https://kumi.aethlon.xyz/r/reaction-bar.json",
-      "docs": "https://kumi.aethlon.xyz/#/components/reaction-bar",
+      "docs": "https://kumi.aethlon.xyz/components/reaction-bar",
       "guide": "https://kumi.aethlon.xyz/m/reaction-bar.md",
-      "example": "https://kumi.aethlon.xyz/#/components/reaction-bar",
+      "example": "https://kumi.aethlon.xyz/components/reaction-bar",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -5723,9 +5723,9 @@
         "@base-ui/react"
       ],
       "registry": "https://kumi.aethlon.xyz/r/read-receipts.json",
-      "docs": "https://kumi.aethlon.xyz/#/components/read-receipts",
+      "docs": "https://kumi.aethlon.xyz/components/read-receipts",
       "guide": "https://kumi.aethlon.xyz/m/read-receipts.md",
-      "example": "https://kumi.aethlon.xyz/#/components/read-receipts",
+      "example": "https://kumi.aethlon.xyz/components/read-receipts",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -5750,9 +5750,9 @@
         "@base-ui/react"
       ],
       "registry": "https://kumi.aethlon.xyz/r/reasoning-summary.json",
-      "docs": "https://kumi.aethlon.xyz/#/components/reasoning-summary",
+      "docs": "https://kumi.aethlon.xyz/components/reasoning-summary",
       "guide": "https://kumi.aethlon.xyz/m/reasoning-summary.md",
-      "example": "https://kumi.aethlon.xyz/#/components/reasoning-summary",
+      "example": "https://kumi.aethlon.xyz/components/reasoning-summary",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -5777,9 +5777,9 @@
         "@base-ui/react"
       ],
       "registry": "https://kumi.aethlon.xyz/r/regex-tester.json",
-      "docs": "https://kumi.aethlon.xyz/#/components/regex-tester",
+      "docs": "https://kumi.aethlon.xyz/components/regex-tester",
       "guide": "https://kumi.aethlon.xyz/m/regex-tester.md",
-      "example": "https://kumi.aethlon.xyz/#/components/regex-tester",
+      "example": "https://kumi.aethlon.xyz/components/regex-tester",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -5804,9 +5804,9 @@
         "@base-ui/react"
       ],
       "registry": "https://kumi.aethlon.xyz/r/request-inspector.json",
-      "docs": "https://kumi.aethlon.xyz/#/components/request-inspector",
+      "docs": "https://kumi.aethlon.xyz/components/request-inspector",
       "guide": "https://kumi.aethlon.xyz/m/request-inspector.md",
-      "example": "https://kumi.aethlon.xyz/#/components/request-inspector",
+      "example": "https://kumi.aethlon.xyz/components/request-inspector",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -5831,9 +5831,9 @@
         "@base-ui/react"
       ],
       "registry": "https://kumi.aethlon.xyz/r/rerank-list.json",
-      "docs": "https://kumi.aethlon.xyz/#/components/rerank-list",
+      "docs": "https://kumi.aethlon.xyz/components/rerank-list",
       "guide": "https://kumi.aethlon.xyz/m/rerank-list.md",
-      "example": "https://kumi.aethlon.xyz/#/components/rerank-list",
+      "example": "https://kumi.aethlon.xyz/components/rerank-list",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -5858,9 +5858,9 @@
         "@base-ui/react"
       ],
       "registry": "https://kumi.aethlon.xyz/r/resizable-panels.json",
-      "docs": "https://kumi.aethlon.xyz/#/components/resizable-panels",
+      "docs": "https://kumi.aethlon.xyz/components/resizable-panels",
       "guide": "https://kumi.aethlon.xyz/m/resizable-panels.md",
-      "example": "https://kumi.aethlon.xyz/#/components/resizable-panels",
+      "example": "https://kumi.aethlon.xyz/components/resizable-panels",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -5885,9 +5885,9 @@
         "@base-ui/react"
       ],
       "registry": "https://kumi.aethlon.xyz/r/response-stream.json",
-      "docs": "https://kumi.aethlon.xyz/#/components/response-stream",
+      "docs": "https://kumi.aethlon.xyz/components/response-stream",
       "guide": "https://kumi.aethlon.xyz/m/response-stream.md",
-      "example": "https://kumi.aethlon.xyz/#/components/response-stream",
+      "example": "https://kumi.aethlon.xyz/components/response-stream",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -5912,9 +5912,9 @@
         "@base-ui/react"
       ],
       "registry": "https://kumi.aethlon.xyz/r/response-switcher.json",
-      "docs": "https://kumi.aethlon.xyz/#/components/response-switcher",
+      "docs": "https://kumi.aethlon.xyz/components/response-switcher",
       "guide": "https://kumi.aethlon.xyz/m/response-switcher.md",
-      "example": "https://kumi.aethlon.xyz/#/components/response-switcher",
+      "example": "https://kumi.aethlon.xyz/components/response-switcher",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -5939,9 +5939,9 @@
         "@base-ui/react"
       ],
       "registry": "https://kumi.aethlon.xyz/r/retrieval-result.json",
-      "docs": "https://kumi.aethlon.xyz/#/components/retrieval-result",
+      "docs": "https://kumi.aethlon.xyz/components/retrieval-result",
       "guide": "https://kumi.aethlon.xyz/m/retrieval-result.md",
-      "example": "https://kumi.aethlon.xyz/#/components/retrieval-result",
+      "example": "https://kumi.aethlon.xyz/components/retrieval-result",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -5966,9 +5966,9 @@
         "@base-ui/react"
       ],
       "registry": "https://kumi.aethlon.xyz/r/retry-policy-card.json",
-      "docs": "https://kumi.aethlon.xyz/#/components/retry-policy-card",
+      "docs": "https://kumi.aethlon.xyz/components/retry-policy-card",
       "guide": "https://kumi.aethlon.xyz/m/retry-policy-card.md",
-      "example": "https://kumi.aethlon.xyz/#/components/retry-policy-card",
+      "example": "https://kumi.aethlon.xyz/components/retry-policy-card",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -5993,9 +5993,9 @@
         "@base-ui/react"
       ],
       "registry": "https://kumi.aethlon.xyz/r/review-center.json",
-      "docs": "https://kumi.aethlon.xyz/#/components/review-center",
+      "docs": "https://kumi.aethlon.xyz/components/review-center",
       "guide": "https://kumi.aethlon.xyz/m/review-center.md",
-      "example": "https://kumi.aethlon.xyz/#/components/review-center",
+      "example": "https://kumi.aethlon.xyz/components/review-center",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -6020,9 +6020,9 @@
         "@base-ui/react"
       ],
       "registry": "https://kumi.aethlon.xyz/r/rewind-branches.json",
-      "docs": "https://kumi.aethlon.xyz/#/components/rewind-branches",
+      "docs": "https://kumi.aethlon.xyz/components/rewind-branches",
       "guide": "https://kumi.aethlon.xyz/m/rewind-branches.md",
-      "example": "https://kumi.aethlon.xyz/#/components/rewind-branches",
+      "example": "https://kumi.aethlon.xyz/components/rewind-branches",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -6047,9 +6047,9 @@
         "@base-ui/react"
       ],
       "registry": "https://kumi.aethlon.xyz/r/root-cause-tree.json",
-      "docs": "https://kumi.aethlon.xyz/#/components/root-cause-tree",
+      "docs": "https://kumi.aethlon.xyz/components/root-cause-tree",
       "guide": "https://kumi.aethlon.xyz/m/root-cause-tree.md",
-      "example": "https://kumi.aethlon.xyz/#/components/root-cause-tree",
+      "example": "https://kumi.aethlon.xyz/components/root-cause-tree",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -6074,9 +6074,9 @@
         "@base-ui/react"
       ],
       "registry": "https://kumi.aethlon.xyz/r/run-history.json",
-      "docs": "https://kumi.aethlon.xyz/#/components/run-history",
+      "docs": "https://kumi.aethlon.xyz/components/run-history",
       "guide": "https://kumi.aethlon.xyz/m/run-history.md",
-      "example": "https://kumi.aethlon.xyz/#/components/run-history",
+      "example": "https://kumi.aethlon.xyz/components/run-history",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -6101,9 +6101,9 @@
         "@base-ui/react"
       ],
       "registry": "https://kumi.aethlon.xyz/r/run-transit.json",
-      "docs": "https://kumi.aethlon.xyz/#/components/run-transit",
+      "docs": "https://kumi.aethlon.xyz/components/run-transit",
       "guide": "https://kumi.aethlon.xyz/m/run-transit.md",
-      "example": "https://kumi.aethlon.xyz/#/components/run-transit",
+      "example": "https://kumi.aethlon.xyz/components/run-transit",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -6128,9 +6128,9 @@
         "@base-ui/react"
       ],
       "registry": "https://kumi.aethlon.xyz/r/sandbox-status.json",
-      "docs": "https://kumi.aethlon.xyz/#/components/sandbox-status",
+      "docs": "https://kumi.aethlon.xyz/components/sandbox-status",
       "guide": "https://kumi.aethlon.xyz/m/sandbox-status.md",
-      "example": "https://kumi.aethlon.xyz/#/components/sandbox-status",
+      "example": "https://kumi.aethlon.xyz/components/sandbox-status",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -6155,9 +6155,9 @@
         "@base-ui/react"
       ],
       "registry": "https://kumi.aethlon.xyz/r/scroll-area.json",
-      "docs": "https://kumi.aethlon.xyz/#/components/scroll-area",
+      "docs": "https://kumi.aethlon.xyz/components/scroll-area",
       "guide": "https://kumi.aethlon.xyz/m/scroll-area.md",
-      "example": "https://kumi.aethlon.xyz/#/components/scroll-area",
+      "example": "https://kumi.aethlon.xyz/components/scroll-area",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -6182,9 +6182,9 @@
         "@base-ui/react"
       ],
       "registry": "https://kumi.aethlon.xyz/r/scroll-spy.json",
-      "docs": "https://kumi.aethlon.xyz/#/components/scroll-spy",
+      "docs": "https://kumi.aethlon.xyz/components/scroll-spy",
       "guide": "https://kumi.aethlon.xyz/m/scroll-spy.md",
-      "example": "https://kumi.aethlon.xyz/#/components/scroll-spy",
+      "example": "https://kumi.aethlon.xyz/components/scroll-spy",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -6209,9 +6209,9 @@
         "@base-ui/react"
       ],
       "registry": "https://kumi.aethlon.xyz/r/search-input.json",
-      "docs": "https://kumi.aethlon.xyz/#/components/search-input",
+      "docs": "https://kumi.aethlon.xyz/components/search-input",
       "guide": "https://kumi.aethlon.xyz/m/search-input.md",
-      "example": "https://kumi.aethlon.xyz/#/components/search-input",
+      "example": "https://kumi.aethlon.xyz/components/search-input",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -6236,9 +6236,9 @@
         "@base-ui/react"
       ],
       "registry": "https://kumi.aethlon.xyz/r/segmented-control.json",
-      "docs": "https://kumi.aethlon.xyz/#/components/segmented-control",
+      "docs": "https://kumi.aethlon.xyz/components/segmented-control",
       "guide": "https://kumi.aethlon.xyz/m/segmented-control.md",
-      "example": "https://kumi.aethlon.xyz/#/components/segmented-control",
+      "example": "https://kumi.aethlon.xyz/components/segmented-control",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -6263,9 +6263,9 @@
         "@base-ui/react"
       ],
       "registry": "https://kumi.aethlon.xyz/r/select.json",
-      "docs": "https://kumi.aethlon.xyz/#/components/select",
+      "docs": "https://kumi.aethlon.xyz/components/select",
       "guide": "https://kumi.aethlon.xyz/m/select.md",
-      "example": "https://kumi.aethlon.xyz/#/components/select",
+      "example": "https://kumi.aethlon.xyz/components/select",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -6290,9 +6290,9 @@
         "@base-ui/react"
       ],
       "registry": "https://kumi.aethlon.xyz/r/send-button.json",
-      "docs": "https://kumi.aethlon.xyz/#/components/send-button",
+      "docs": "https://kumi.aethlon.xyz/components/send-button",
       "guide": "https://kumi.aethlon.xyz/m/send-button.md",
-      "example": "https://kumi.aethlon.xyz/#/components/send-button",
+      "example": "https://kumi.aethlon.xyz/components/send-button",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -6317,9 +6317,9 @@
         "@base-ui/react"
       ],
       "registry": "https://kumi.aethlon.xyz/r/separator.json",
-      "docs": "https://kumi.aethlon.xyz/#/components/separator",
+      "docs": "https://kumi.aethlon.xyz/components/separator",
       "guide": "https://kumi.aethlon.xyz/m/separator.md",
-      "example": "https://kumi.aethlon.xyz/#/components/separator",
+      "example": "https://kumi.aethlon.xyz/components/separator",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -6344,9 +6344,9 @@
         "@base-ui/react"
       ],
       "registry": "https://kumi.aethlon.xyz/r/setup-guide.json",
-      "docs": "https://kumi.aethlon.xyz/#/components/setup-guide",
+      "docs": "https://kumi.aethlon.xyz/components/setup-guide",
       "guide": "https://kumi.aethlon.xyz/m/setup-guide.md",
-      "example": "https://kumi.aethlon.xyz/#/components/setup-guide",
+      "example": "https://kumi.aethlon.xyz/components/setup-guide",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -6371,9 +6371,9 @@
         "@base-ui/react"
       ],
       "registry": "https://kumi.aethlon.xyz/r/sheet.json",
-      "docs": "https://kumi.aethlon.xyz/#/components/sheet",
+      "docs": "https://kumi.aethlon.xyz/components/sheet",
       "guide": "https://kumi.aethlon.xyz/m/sheet.md",
-      "example": "https://kumi.aethlon.xyz/#/components/sheet",
+      "example": "https://kumi.aethlon.xyz/components/sheet",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -6398,9 +6398,9 @@
         "@base-ui/react"
       ],
       "registry": "https://kumi.aethlon.xyz/r/sidebar.json",
-      "docs": "https://kumi.aethlon.xyz/#/components/sidebar",
+      "docs": "https://kumi.aethlon.xyz/components/sidebar",
       "guide": "https://kumi.aethlon.xyz/m/sidebar.md",
-      "example": "https://kumi.aethlon.xyz/#/components/sidebar",
+      "example": "https://kumi.aethlon.xyz/components/sidebar",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -6425,9 +6425,9 @@
         "@base-ui/react"
       ],
       "registry": "https://kumi.aethlon.xyz/r/skeleton.json",
-      "docs": "https://kumi.aethlon.xyz/#/components/skeleton",
+      "docs": "https://kumi.aethlon.xyz/components/skeleton",
       "guide": "https://kumi.aethlon.xyz/m/skeleton.md",
-      "example": "https://kumi.aethlon.xyz/#/components/skeleton",
+      "example": "https://kumi.aethlon.xyz/components/skeleton",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -6452,9 +6452,9 @@
         "@base-ui/react"
       ],
       "registry": "https://kumi.aethlon.xyz/r/skeleton-text.json",
-      "docs": "https://kumi.aethlon.xyz/#/components/skeleton-text",
+      "docs": "https://kumi.aethlon.xyz/components/skeleton-text",
       "guide": "https://kumi.aethlon.xyz/m/skeleton-text.md",
-      "example": "https://kumi.aethlon.xyz/#/components/skeleton-text",
+      "example": "https://kumi.aethlon.xyz/components/skeleton-text",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -6479,9 +6479,9 @@
         "@base-ui/react"
       ],
       "registry": "https://kumi.aethlon.xyz/r/slash-command-menu.json",
-      "docs": "https://kumi.aethlon.xyz/#/components/slash-command-menu",
+      "docs": "https://kumi.aethlon.xyz/components/slash-command-menu",
       "guide": "https://kumi.aethlon.xyz/m/slash-command-menu.md",
-      "example": "https://kumi.aethlon.xyz/#/components/slash-command-menu",
+      "example": "https://kumi.aethlon.xyz/components/slash-command-menu",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -6506,9 +6506,9 @@
         "@base-ui/react"
       ],
       "registry": "https://kumi.aethlon.xyz/r/slide-artifact.json",
-      "docs": "https://kumi.aethlon.xyz/#/components/slide-artifact",
+      "docs": "https://kumi.aethlon.xyz/components/slide-artifact",
       "guide": "https://kumi.aethlon.xyz/m/slide-artifact.md",
-      "example": "https://kumi.aethlon.xyz/#/components/slide-artifact",
+      "example": "https://kumi.aethlon.xyz/components/slide-artifact",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -6533,9 +6533,9 @@
         "@base-ui/react"
       ],
       "registry": "https://kumi.aethlon.xyz/r/slider.json",
-      "docs": "https://kumi.aethlon.xyz/#/components/slider",
+      "docs": "https://kumi.aethlon.xyz/components/slider",
       "guide": "https://kumi.aethlon.xyz/m/slider.md",
-      "example": "https://kumi.aethlon.xyz/#/components/slider",
+      "example": "https://kumi.aethlon.xyz/components/slider",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -6560,9 +6560,9 @@
         "@base-ui/react"
       ],
       "registry": "https://kumi.aethlon.xyz/r/smart-recommendation.json",
-      "docs": "https://kumi.aethlon.xyz/#/components/smart-recommendation",
+      "docs": "https://kumi.aethlon.xyz/components/smart-recommendation",
       "guide": "https://kumi.aethlon.xyz/m/smart-recommendation.md",
-      "example": "https://kumi.aethlon.xyz/#/components/smart-recommendation",
+      "example": "https://kumi.aethlon.xyz/components/smart-recommendation",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -6587,9 +6587,9 @@
         "@base-ui/react"
       ],
       "registry": "https://kumi.aethlon.xyz/r/source-card.json",
-      "docs": "https://kumi.aethlon.xyz/#/components/source-card",
+      "docs": "https://kumi.aethlon.xyz/components/source-card",
       "guide": "https://kumi.aethlon.xyz/m/source-card.md",
-      "example": "https://kumi.aethlon.xyz/#/components/source-card",
+      "example": "https://kumi.aethlon.xyz/components/source-card",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -6614,9 +6614,9 @@
         "@base-ui/react"
       ],
       "registry": "https://kumi.aethlon.xyz/r/sparkles.json",
-      "docs": "https://kumi.aethlon.xyz/#/components/sparkles",
+      "docs": "https://kumi.aethlon.xyz/components/sparkles",
       "guide": "https://kumi.aethlon.xyz/m/sparkles.md",
-      "example": "https://kumi.aethlon.xyz/#/components/sparkles",
+      "example": "https://kumi.aethlon.xyz/components/sparkles",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -6641,9 +6641,9 @@
         "@base-ui/react"
       ],
       "registry": "https://kumi.aethlon.xyz/r/sparkline.json",
-      "docs": "https://kumi.aethlon.xyz/#/components/sparkline",
+      "docs": "https://kumi.aethlon.xyz/components/sparkline",
       "guide": "https://kumi.aethlon.xyz/m/sparkline.md",
-      "example": "https://kumi.aethlon.xyz/#/components/sparkline",
+      "example": "https://kumi.aethlon.xyz/components/sparkline",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -6668,9 +6668,9 @@
         "@base-ui/react"
       ],
       "registry": "https://kumi.aethlon.xyz/r/spinner.json",
-      "docs": "https://kumi.aethlon.xyz/#/components/spinner",
+      "docs": "https://kumi.aethlon.xyz/components/spinner",
       "guide": "https://kumi.aethlon.xyz/m/spinner.md",
-      "example": "https://kumi.aethlon.xyz/#/components/spinner",
+      "example": "https://kumi.aethlon.xyz/components/spinner",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -6695,9 +6695,9 @@
         "@base-ui/react"
       ],
       "registry": "https://kumi.aethlon.xyz/r/split-button.json",
-      "docs": "https://kumi.aethlon.xyz/#/components/split-button",
+      "docs": "https://kumi.aethlon.xyz/components/split-button",
       "guide": "https://kumi.aethlon.xyz/m/split-button.md",
-      "example": "https://kumi.aethlon.xyz/#/components/split-button",
+      "example": "https://kumi.aethlon.xyz/components/split-button",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -6722,9 +6722,9 @@
         "@base-ui/react"
       ],
       "registry": "https://kumi.aethlon.xyz/r/starter-prompt.json",
-      "docs": "https://kumi.aethlon.xyz/#/components/starter-prompt",
+      "docs": "https://kumi.aethlon.xyz/components/starter-prompt",
       "guide": "https://kumi.aethlon.xyz/m/starter-prompt.md",
-      "example": "https://kumi.aethlon.xyz/#/components/starter-prompt",
+      "example": "https://kumi.aethlon.xyz/components/starter-prompt",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -6749,9 +6749,9 @@
         "@base-ui/react"
       ],
       "registry": "https://kumi.aethlon.xyz/r/stat.json",
-      "docs": "https://kumi.aethlon.xyz/#/components/stat",
+      "docs": "https://kumi.aethlon.xyz/components/stat",
       "guide": "https://kumi.aethlon.xyz/m/stat.md",
-      "example": "https://kumi.aethlon.xyz/#/components/stat",
+      "example": "https://kumi.aethlon.xyz/components/stat",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -6776,9 +6776,9 @@
         "@base-ui/react"
       ],
       "registry": "https://kumi.aethlon.xyz/r/status-indicator.json",
-      "docs": "https://kumi.aethlon.xyz/#/components/status-indicator",
+      "docs": "https://kumi.aethlon.xyz/components/status-indicator",
       "guide": "https://kumi.aethlon.xyz/m/status-indicator.md",
-      "example": "https://kumi.aethlon.xyz/#/components/status-indicator",
+      "example": "https://kumi.aethlon.xyz/components/status-indicator",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -6803,9 +6803,9 @@
         "@base-ui/react"
       ],
       "registry": "https://kumi.aethlon.xyz/r/stepper.json",
-      "docs": "https://kumi.aethlon.xyz/#/components/stepper",
+      "docs": "https://kumi.aethlon.xyz/components/stepper",
       "guide": "https://kumi.aethlon.xyz/m/stepper.md",
-      "example": "https://kumi.aethlon.xyz/#/components/stepper",
+      "example": "https://kumi.aethlon.xyz/components/stepper",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -6830,9 +6830,9 @@
         "@base-ui/react"
       ],
       "registry": "https://kumi.aethlon.xyz/r/streaming-text.json",
-      "docs": "https://kumi.aethlon.xyz/#/components/streaming-text",
+      "docs": "https://kumi.aethlon.xyz/components/streaming-text",
       "guide": "https://kumi.aethlon.xyz/m/streaming-text.md",
-      "example": "https://kumi.aethlon.xyz/#/components/streaming-text",
+      "example": "https://kumi.aethlon.xyz/components/streaming-text",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -6857,9 +6857,9 @@
         "@base-ui/react"
       ],
       "registry": "https://kumi.aethlon.xyz/r/sunburst-chart.json",
-      "docs": "https://kumi.aethlon.xyz/#/components/sunburst-chart",
+      "docs": "https://kumi.aethlon.xyz/components/sunburst-chart",
       "guide": "https://kumi.aethlon.xyz/m/sunburst-chart.md",
-      "example": "https://kumi.aethlon.xyz/#/components/sunburst-chart",
+      "example": "https://kumi.aethlon.xyz/components/sunburst-chart",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -6884,9 +6884,9 @@
         "@base-ui/react"
       ],
       "registry": "https://kumi.aethlon.xyz/r/switch.json",
-      "docs": "https://kumi.aethlon.xyz/#/components/switch",
+      "docs": "https://kumi.aethlon.xyz/components/switch",
       "guide": "https://kumi.aethlon.xyz/m/switch.md",
-      "example": "https://kumi.aethlon.xyz/#/components/switch",
+      "example": "https://kumi.aethlon.xyz/components/switch",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -6911,9 +6911,9 @@
         "@base-ui/react"
       ],
       "registry": "https://kumi.aethlon.xyz/r/system-notice.json",
-      "docs": "https://kumi.aethlon.xyz/#/components/system-notice",
+      "docs": "https://kumi.aethlon.xyz/components/system-notice",
       "guide": "https://kumi.aethlon.xyz/m/system-notice.md",
-      "example": "https://kumi.aethlon.xyz/#/components/system-notice",
+      "example": "https://kumi.aethlon.xyz/components/system-notice",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -6938,9 +6938,9 @@
         "@base-ui/react"
       ],
       "registry": "https://kumi.aethlon.xyz/r/table.json",
-      "docs": "https://kumi.aethlon.xyz/#/components/table",
+      "docs": "https://kumi.aethlon.xyz/components/table",
       "guide": "https://kumi.aethlon.xyz/m/table.md",
-      "example": "https://kumi.aethlon.xyz/#/components/table",
+      "example": "https://kumi.aethlon.xyz/components/table",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -6965,9 +6965,9 @@
         "@base-ui/react"
       ],
       "registry": "https://kumi.aethlon.xyz/r/table-artifact.json",
-      "docs": "https://kumi.aethlon.xyz/#/components/table-artifact",
+      "docs": "https://kumi.aethlon.xyz/components/table-artifact",
       "guide": "https://kumi.aethlon.xyz/m/table-artifact.md",
-      "example": "https://kumi.aethlon.xyz/#/components/table-artifact",
+      "example": "https://kumi.aethlon.xyz/components/table-artifact",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -6992,9 +6992,9 @@
         "@base-ui/react"
       ],
       "registry": "https://kumi.aethlon.xyz/r/tabs.json",
-      "docs": "https://kumi.aethlon.xyz/#/components/tabs",
+      "docs": "https://kumi.aethlon.xyz/components/tabs",
       "guide": "https://kumi.aethlon.xyz/m/tabs.md",
-      "example": "https://kumi.aethlon.xyz/#/components/tabs",
+      "example": "https://kumi.aethlon.xyz/components/tabs",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -7019,9 +7019,9 @@
         "@base-ui/react"
       ],
       "registry": "https://kumi.aethlon.xyz/r/tag-input.json",
-      "docs": "https://kumi.aethlon.xyz/#/components/tag-input",
+      "docs": "https://kumi.aethlon.xyz/components/tag-input",
       "guide": "https://kumi.aethlon.xyz/m/tag-input.md",
-      "example": "https://kumi.aethlon.xyz/#/components/tag-input",
+      "example": "https://kumi.aethlon.xyz/components/tag-input",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -7046,9 +7046,9 @@
         "@base-ui/react"
       ],
       "registry": "https://kumi.aethlon.xyz/r/task-checklist.json",
-      "docs": "https://kumi.aethlon.xyz/#/components/task-checklist",
+      "docs": "https://kumi.aethlon.xyz/components/task-checklist",
       "guide": "https://kumi.aethlon.xyz/m/task-checklist.md",
-      "example": "https://kumi.aethlon.xyz/#/components/task-checklist",
+      "example": "https://kumi.aethlon.xyz/components/task-checklist",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -7073,9 +7073,9 @@
         "@base-ui/react"
       ],
       "registry": "https://kumi.aethlon.xyz/r/terminal.json",
-      "docs": "https://kumi.aethlon.xyz/#/components/terminal",
+      "docs": "https://kumi.aethlon.xyz/components/terminal",
       "guide": "https://kumi.aethlon.xyz/m/terminal.md",
-      "example": "https://kumi.aethlon.xyz/#/components/terminal",
+      "example": "https://kumi.aethlon.xyz/components/terminal",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -7100,9 +7100,9 @@
         "@base-ui/react"
       ],
       "registry": "https://kumi.aethlon.xyz/r/text-scramble.json",
-      "docs": "https://kumi.aethlon.xyz/#/components/text-scramble",
+      "docs": "https://kumi.aethlon.xyz/components/text-scramble",
       "guide": "https://kumi.aethlon.xyz/m/text-scramble.md",
-      "example": "https://kumi.aethlon.xyz/#/components/text-scramble",
+      "example": "https://kumi.aethlon.xyz/components/text-scramble",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -7127,9 +7127,9 @@
         "@base-ui/react"
       ],
       "registry": "https://kumi.aethlon.xyz/r/textarea.json",
-      "docs": "https://kumi.aethlon.xyz/#/components/textarea",
+      "docs": "https://kumi.aethlon.xyz/components/textarea",
       "guide": "https://kumi.aethlon.xyz/m/textarea.md",
-      "example": "https://kumi.aethlon.xyz/#/components/textarea",
+      "example": "https://kumi.aethlon.xyz/components/textarea",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -7154,9 +7154,9 @@
         "@base-ui/react"
       ],
       "registry": "https://kumi.aethlon.xyz/r/theme-toggle.json",
-      "docs": "https://kumi.aethlon.xyz/#/components/theme-toggle",
+      "docs": "https://kumi.aethlon.xyz/components/theme-toggle",
       "guide": "https://kumi.aethlon.xyz/m/theme-toggle.md",
-      "example": "https://kumi.aethlon.xyz/#/components/theme-toggle",
+      "example": "https://kumi.aethlon.xyz/components/theme-toggle",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -7181,9 +7181,9 @@
         "@base-ui/react"
       ],
       "registry": "https://kumi.aethlon.xyz/r/thinking-loader.json",
-      "docs": "https://kumi.aethlon.xyz/#/components/thinking-loader",
+      "docs": "https://kumi.aethlon.xyz/components/thinking-loader",
       "guide": "https://kumi.aethlon.xyz/m/thinking-loader.md",
-      "example": "https://kumi.aethlon.xyz/#/components/thinking-loader",
+      "example": "https://kumi.aethlon.xyz/components/thinking-loader",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -7208,9 +7208,9 @@
         "@base-ui/react"
       ],
       "registry": "https://kumi.aethlon.xyz/r/thread-list.json",
-      "docs": "https://kumi.aethlon.xyz/#/components/thread-list",
+      "docs": "https://kumi.aethlon.xyz/components/thread-list",
       "guide": "https://kumi.aethlon.xyz/m/thread-list.md",
-      "example": "https://kumi.aethlon.xyz/#/components/thread-list",
+      "example": "https://kumi.aethlon.xyz/components/thread-list",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -7235,9 +7235,9 @@
         "@base-ui/react"
       ],
       "registry": "https://kumi.aethlon.xyz/r/threat-model.json",
-      "docs": "https://kumi.aethlon.xyz/#/components/threat-model",
+      "docs": "https://kumi.aethlon.xyz/components/threat-model",
       "guide": "https://kumi.aethlon.xyz/m/threat-model.md",
-      "example": "https://kumi.aethlon.xyz/#/components/threat-model",
+      "example": "https://kumi.aethlon.xyz/components/threat-model",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -7262,9 +7262,9 @@
         "@base-ui/react"
       ],
       "registry": "https://kumi.aethlon.xyz/r/tilt-card.json",
-      "docs": "https://kumi.aethlon.xyz/#/components/tilt-card",
+      "docs": "https://kumi.aethlon.xyz/components/tilt-card",
       "guide": "https://kumi.aethlon.xyz/m/tilt-card.md",
-      "example": "https://kumi.aethlon.xyz/#/components/tilt-card",
+      "example": "https://kumi.aethlon.xyz/components/tilt-card",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -7289,9 +7289,9 @@
         "@base-ui/react"
       ],
       "registry": "https://kumi.aethlon.xyz/r/time-picker.json",
-      "docs": "https://kumi.aethlon.xyz/#/components/time-picker",
+      "docs": "https://kumi.aethlon.xyz/components/time-picker",
       "guide": "https://kumi.aethlon.xyz/m/time-picker.md",
-      "example": "https://kumi.aethlon.xyz/#/components/time-picker",
+      "example": "https://kumi.aethlon.xyz/components/time-picker",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -7316,9 +7316,9 @@
         "@base-ui/react"
       ],
       "registry": "https://kumi.aethlon.xyz/r/timeline.json",
-      "docs": "https://kumi.aethlon.xyz/#/components/timeline",
+      "docs": "https://kumi.aethlon.xyz/components/timeline",
       "guide": "https://kumi.aethlon.xyz/m/timeline.md",
-      "example": "https://kumi.aethlon.xyz/#/components/timeline",
+      "example": "https://kumi.aethlon.xyz/components/timeline",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -7343,9 +7343,9 @@
         "@base-ui/react"
       ],
       "registry": "https://kumi.aethlon.xyz/r/toast.json",
-      "docs": "https://kumi.aethlon.xyz/#/components/toast",
+      "docs": "https://kumi.aethlon.xyz/components/toast",
       "guide": "https://kumi.aethlon.xyz/m/toast.md",
-      "example": "https://kumi.aethlon.xyz/#/components/toast",
+      "example": "https://kumi.aethlon.xyz/components/toast",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -7370,9 +7370,9 @@
         "@base-ui/react"
       ],
       "registry": "https://kumi.aethlon.xyz/r/toggle.json",
-      "docs": "https://kumi.aethlon.xyz/#/components/toggle",
+      "docs": "https://kumi.aethlon.xyz/components/toggle",
       "guide": "https://kumi.aethlon.xyz/m/toggle.md",
-      "example": "https://kumi.aethlon.xyz/#/components/toggle",
+      "example": "https://kumi.aethlon.xyz/components/toggle",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -7397,9 +7397,9 @@
         "@base-ui/react"
       ],
       "registry": "https://kumi.aethlon.xyz/r/toggle-group.json",
-      "docs": "https://kumi.aethlon.xyz/#/components/toggle-group",
+      "docs": "https://kumi.aethlon.xyz/components/toggle-group",
       "guide": "https://kumi.aethlon.xyz/m/toggle-group.md",
-      "example": "https://kumi.aethlon.xyz/#/components/toggle-group",
+      "example": "https://kumi.aethlon.xyz/components/toggle-group",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -7424,9 +7424,9 @@
         "@base-ui/react"
       ],
       "registry": "https://kumi.aethlon.xyz/r/token-budget.json",
-      "docs": "https://kumi.aethlon.xyz/#/components/token-budget",
+      "docs": "https://kumi.aethlon.xyz/components/token-budget",
       "guide": "https://kumi.aethlon.xyz/m/token-budget.md",
-      "example": "https://kumi.aethlon.xyz/#/components/token-budget",
+      "example": "https://kumi.aethlon.xyz/components/token-budget",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -7451,9 +7451,9 @@
         "@base-ui/react"
       ],
       "registry": "https://kumi.aethlon.xyz/r/token-counter.json",
-      "docs": "https://kumi.aethlon.xyz/#/components/token-counter",
+      "docs": "https://kumi.aethlon.xyz/components/token-counter",
       "guide": "https://kumi.aethlon.xyz/m/token-counter.md",
-      "example": "https://kumi.aethlon.xyz/#/components/token-counter",
+      "example": "https://kumi.aethlon.xyz/components/token-counter",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -7478,9 +7478,9 @@
         "@base-ui/react"
       ],
       "registry": "https://kumi.aethlon.xyz/r/token-flow.json",
-      "docs": "https://kumi.aethlon.xyz/#/components/token-flow",
+      "docs": "https://kumi.aethlon.xyz/components/token-flow",
       "guide": "https://kumi.aethlon.xyz/m/token-flow.md",
-      "example": "https://kumi.aethlon.xyz/#/components/token-flow",
+      "example": "https://kumi.aethlon.xyz/components/token-flow",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -7505,9 +7505,9 @@
         "@base-ui/react"
       ],
       "registry": "https://kumi.aethlon.xyz/r/token-forecast.json",
-      "docs": "https://kumi.aethlon.xyz/#/components/token-forecast",
+      "docs": "https://kumi.aethlon.xyz/components/token-forecast",
       "guide": "https://kumi.aethlon.xyz/m/token-forecast.md",
-      "example": "https://kumi.aethlon.xyz/#/components/token-forecast",
+      "example": "https://kumi.aethlon.xyz/components/token-forecast",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -7532,9 +7532,9 @@
         "@base-ui/react"
       ],
       "registry": "https://kumi.aethlon.xyz/r/token-usage-chart.json",
-      "docs": "https://kumi.aethlon.xyz/#/components/token-usage-chart",
+      "docs": "https://kumi.aethlon.xyz/components/token-usage-chart",
       "guide": "https://kumi.aethlon.xyz/m/token-usage-chart.md",
-      "example": "https://kumi.aethlon.xyz/#/components/token-usage-chart",
+      "example": "https://kumi.aethlon.xyz/components/token-usage-chart",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -7559,9 +7559,9 @@
         "@base-ui/react"
       ],
       "registry": "https://kumi.aethlon.xyz/r/tool-access-map.json",
-      "docs": "https://kumi.aethlon.xyz/#/components/tool-access-map",
+      "docs": "https://kumi.aethlon.xyz/components/tool-access-map",
       "guide": "https://kumi.aethlon.xyz/m/tool-access-map.md",
-      "example": "https://kumi.aethlon.xyz/#/components/tool-access-map",
+      "example": "https://kumi.aethlon.xyz/components/tool-access-map",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -7586,9 +7586,9 @@
         "@base-ui/react"
       ],
       "registry": "https://kumi.aethlon.xyz/r/tool-activity.json",
-      "docs": "https://kumi.aethlon.xyz/#/components/tool-activity",
+      "docs": "https://kumi.aethlon.xyz/components/tool-activity",
       "guide": "https://kumi.aethlon.xyz/m/tool-activity.md",
-      "example": "https://kumi.aethlon.xyz/#/components/tool-activity",
+      "example": "https://kumi.aethlon.xyz/components/tool-activity",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -7613,9 +7613,9 @@
         "@base-ui/react"
       ],
       "registry": "https://kumi.aethlon.xyz/r/tool-call.json",
-      "docs": "https://kumi.aethlon.xyz/#/components/tool-call",
+      "docs": "https://kumi.aethlon.xyz/components/tool-call",
       "guide": "https://kumi.aethlon.xyz/m/tool-call.md",
-      "example": "https://kumi.aethlon.xyz/#/components/tool-call",
+      "example": "https://kumi.aethlon.xyz/components/tool-call",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -7640,9 +7640,9 @@
         "@base-ui/react"
       ],
       "registry": "https://kumi.aethlon.xyz/r/tool-result-card.json",
-      "docs": "https://kumi.aethlon.xyz/#/components/tool-result-card",
+      "docs": "https://kumi.aethlon.xyz/components/tool-result-card",
       "guide": "https://kumi.aethlon.xyz/m/tool-result-card.md",
-      "example": "https://kumi.aethlon.xyz/#/components/tool-result-card",
+      "example": "https://kumi.aethlon.xyz/components/tool-result-card",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -7667,9 +7667,9 @@
         "@base-ui/react"
       ],
       "registry": "https://kumi.aethlon.xyz/r/toolbar.json",
-      "docs": "https://kumi.aethlon.xyz/#/components/toolbar",
+      "docs": "https://kumi.aethlon.xyz/components/toolbar",
       "guide": "https://kumi.aethlon.xyz/m/toolbar.md",
-      "example": "https://kumi.aethlon.xyz/#/components/toolbar",
+      "example": "https://kumi.aethlon.xyz/components/toolbar",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -7694,9 +7694,9 @@
         "@base-ui/react"
       ],
       "registry": "https://kumi.aethlon.xyz/r/tooltip.json",
-      "docs": "https://kumi.aethlon.xyz/#/components/tooltip",
+      "docs": "https://kumi.aethlon.xyz/components/tooltip",
       "guide": "https://kumi.aethlon.xyz/m/tooltip.md",
-      "example": "https://kumi.aethlon.xyz/#/components/tooltip",
+      "example": "https://kumi.aethlon.xyz/components/tooltip",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -7721,9 +7721,9 @@
         "@base-ui/react"
       ],
       "registry": "https://kumi.aethlon.xyz/r/trace-waterfall.json",
-      "docs": "https://kumi.aethlon.xyz/#/components/trace-waterfall",
+      "docs": "https://kumi.aethlon.xyz/components/trace-waterfall",
       "guide": "https://kumi.aethlon.xyz/m/trace-waterfall.md",
-      "example": "https://kumi.aethlon.xyz/#/components/trace-waterfall",
+      "example": "https://kumi.aethlon.xyz/components/trace-waterfall",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -7748,9 +7748,9 @@
         "@base-ui/react"
       ],
       "registry": "https://kumi.aethlon.xyz/r/tree-view.json",
-      "docs": "https://kumi.aethlon.xyz/#/components/tree-view",
+      "docs": "https://kumi.aethlon.xyz/components/tree-view",
       "guide": "https://kumi.aethlon.xyz/m/tree-view.md",
-      "example": "https://kumi.aethlon.xyz/#/components/tree-view",
+      "example": "https://kumi.aethlon.xyz/components/tree-view",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -7775,9 +7775,9 @@
         "@base-ui/react"
       ],
       "registry": "https://kumi.aethlon.xyz/r/treemap.json",
-      "docs": "https://kumi.aethlon.xyz/#/components/treemap",
+      "docs": "https://kumi.aethlon.xyz/components/treemap",
       "guide": "https://kumi.aethlon.xyz/m/treemap.md",
-      "example": "https://kumi.aethlon.xyz/#/components/treemap",
+      "example": "https://kumi.aethlon.xyz/components/treemap",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -7802,9 +7802,9 @@
         "@base-ui/react"
       ],
       "registry": "https://kumi.aethlon.xyz/r/trend-chart.json",
-      "docs": "https://kumi.aethlon.xyz/#/components/trend-chart",
+      "docs": "https://kumi.aethlon.xyz/components/trend-chart",
       "guide": "https://kumi.aethlon.xyz/m/trend-chart.md",
-      "example": "https://kumi.aethlon.xyz/#/components/trend-chart",
+      "example": "https://kumi.aethlon.xyz/components/trend-chart",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -7829,9 +7829,9 @@
         "@base-ui/react"
       ],
       "registry": "https://kumi.aethlon.xyz/r/typing-indicator.json",
-      "docs": "https://kumi.aethlon.xyz/#/components/typing-indicator",
+      "docs": "https://kumi.aethlon.xyz/components/typing-indicator",
       "guide": "https://kumi.aethlon.xyz/m/typing-indicator.md",
-      "example": "https://kumi.aethlon.xyz/#/components/typing-indicator",
+      "example": "https://kumi.aethlon.xyz/components/typing-indicator",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -7856,9 +7856,9 @@
         "@base-ui/react"
       ],
       "registry": "https://kumi.aethlon.xyz/r/ui-block-renderer.json",
-      "docs": "https://kumi.aethlon.xyz/#/components/ui-block-renderer",
+      "docs": "https://kumi.aethlon.xyz/components/ui-block-renderer",
       "guide": "https://kumi.aethlon.xyz/m/ui-block-renderer.md",
-      "example": "https://kumi.aethlon.xyz/#/components/ui-block-renderer",
+      "example": "https://kumi.aethlon.xyz/components/ui-block-renderer",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -7883,9 +7883,9 @@
         "@base-ui/react"
       ],
       "registry": "https://kumi.aethlon.xyz/r/usage-meter.json",
-      "docs": "https://kumi.aethlon.xyz/#/components/usage-meter",
+      "docs": "https://kumi.aethlon.xyz/components/usage-meter",
       "guide": "https://kumi.aethlon.xyz/m/usage-meter.md",
-      "example": "https://kumi.aethlon.xyz/#/components/usage-meter",
+      "example": "https://kumi.aethlon.xyz/components/usage-meter",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -7910,9 +7910,9 @@
         "@base-ui/react"
       ],
       "registry": "https://kumi.aethlon.xyz/r/user-feedback-card.json",
-      "docs": "https://kumi.aethlon.xyz/#/components/user-feedback-card",
+      "docs": "https://kumi.aethlon.xyz/components/user-feedback-card",
       "guide": "https://kumi.aethlon.xyz/m/user-feedback-card.md",
-      "example": "https://kumi.aethlon.xyz/#/components/user-feedback-card",
+      "example": "https://kumi.aethlon.xyz/components/user-feedback-card",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -7937,9 +7937,9 @@
         "@base-ui/react"
       ],
       "registry": "https://kumi.aethlon.xyz/r/voice-input.json",
-      "docs": "https://kumi.aethlon.xyz/#/components/voice-input",
+      "docs": "https://kumi.aethlon.xyz/components/voice-input",
       "guide": "https://kumi.aethlon.xyz/m/voice-input.md",
-      "example": "https://kumi.aethlon.xyz/#/components/voice-input",
+      "example": "https://kumi.aethlon.xyz/components/voice-input",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -7964,9 +7964,9 @@
         "@base-ui/react"
       ],
       "registry": "https://kumi.aethlon.xyz/r/voice-session.json",
-      "docs": "https://kumi.aethlon.xyz/#/components/voice-session",
+      "docs": "https://kumi.aethlon.xyz/components/voice-session",
       "guide": "https://kumi.aethlon.xyz/m/voice-session.md",
-      "example": "https://kumi.aethlon.xyz/#/components/voice-session",
+      "example": "https://kumi.aethlon.xyz/components/voice-session",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -7991,9 +7991,9 @@
         "@base-ui/react"
       ],
       "registry": "https://kumi.aethlon.xyz/r/webhook-log.json",
-      "docs": "https://kumi.aethlon.xyz/#/components/webhook-log",
+      "docs": "https://kumi.aethlon.xyz/components/webhook-log",
       "guide": "https://kumi.aethlon.xyz/m/webhook-log.md",
-      "example": "https://kumi.aethlon.xyz/#/components/webhook-log",
+      "example": "https://kumi.aethlon.xyz/components/webhook-log",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -8018,9 +8018,9 @@
         "@base-ui/react"
       ],
       "registry": "https://kumi.aethlon.xyz/r/widget-card.json",
-      "docs": "https://kumi.aethlon.xyz/#/components/widget-card",
+      "docs": "https://kumi.aethlon.xyz/components/widget-card",
       "guide": "https://kumi.aethlon.xyz/m/widget-card.md",
-      "example": "https://kumi.aethlon.xyz/#/components/widget-card",
+      "example": "https://kumi.aethlon.xyz/components/widget-card",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -8045,9 +8045,9 @@
         "@base-ui/react"
       ],
       "registry": "https://kumi.aethlon.xyz/r/wizard.json",
-      "docs": "https://kumi.aethlon.xyz/#/components/wizard",
+      "docs": "https://kumi.aethlon.xyz/components/wizard",
       "guide": "https://kumi.aethlon.xyz/m/wizard.md",
-      "example": "https://kumi.aethlon.xyz/#/components/wizard",
+      "example": "https://kumi.aethlon.xyz/components/wizard",
       "capabilities": {
         "ssr": true,
         "darkMode": true,

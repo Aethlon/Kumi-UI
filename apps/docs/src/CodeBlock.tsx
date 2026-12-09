@@ -56,7 +56,7 @@ function CodeBlock({
     <div
       ref={surfaceRef}
       className={cn(
-        "group/code relative min-w-0 max-w-full overflow-hidden rounded-2xl bg-card shadow-[var(--shadow-card)]",
+        "group/code relative min-w-0 max-w-full overflow-hidden rounded-2xl border-t border-border/40 bg-card",
         className,
       )}
     >
