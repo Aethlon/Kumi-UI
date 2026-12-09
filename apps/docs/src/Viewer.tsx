@@ -428,15 +428,21 @@ function SidebarNav({
             type="button"
             onClick={() => onNavigate("")}
             className={cn(
-              "flex min-w-0 items-center rounded-lg px-1.5 py-1 text-left outline-none focus-visible:ring-3 focus-visible:ring-ring/50",
+              "flex min-w-0 items-center gap-2.5 rounded-lg px-1.5 py-1 text-left outline-none focus-visible:ring-3 focus-visible:ring-ring/50",
               inSheet && "min-h-11",
             )}
           >
+            <span
+              aria-hidden
+              className="grid size-8 shrink-0 place-items-center rounded-lg bg-foreground text-base font-semibold text-background"
+            >
+              k
+            </span>
             <span className="min-w-0">
-              <span className="block text-sm leading-none font-normal text-foreground">
-                kumi<span className="text-muted-foreground">.</span>
+              <span className="block text-base leading-none font-semibold tracking-tight text-foreground">
+                kumi<span className="text-brand">.</span>
               </span>
-              <span className="mt-1 block font-dotmatrix text-[0.6rem] tracking-widest text-muted-foreground uppercase">
+              <span className="mt-1.5 block font-dotmatrix text-[0.6rem] tracking-widest text-muted-foreground uppercase">
                 UI · MIT
               </span>
             </span>
