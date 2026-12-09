@@ -1,4 +1,5 @@
 import * as React from "react"
+import { AnimatePresence, motion } from "motion/react"
 import { ArrowClockwise, Code as CodeIcon, Copy, Eye } from "@phosphor-icons/react"
 
 import { Button } from "@kumi/ui/button"
@@ -17,6 +18,7 @@ import {
 } from "@kumi/ui/popover"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@kumi/ui/tabs"
 import { CheckIcon, MoreHorizontalIcon } from "@kumi/icons"
+import { easeSnappy, fadeUp, staggerContainer } from "@kumi/ui/motion"
 import { cn } from "@kumi/utils"
 
 import type { DemoEntry } from "./demos"
@@ -39,6 +41,12 @@ const PREVIEW_THEMES: { value: PreviewTheme; label: string; title: string }[] = 
   { value: "light", label: "Light", title: "Preview in light" },
 ]
 
+const THEME_LABELS: Record<PreviewTheme, string> = {
+  app: "App",
+  dark: "Dark",
+  light: "Light",
+}
+
 /* Escape hatch for demos whose root is designed to fill the stage width
    instead of shrink-wrapping its content:
    - chart: ChartContainer is `w-full` and its ResponsiveContainer needs a
@@ -60,6 +68,81 @@ const PREVIEW_DEVICES: { value: PreviewDevice; label: string; title: string }[] 
   { value: "tablet", label: "Tablet", title: "Tablet preview width" },
   { value: "mobile", label: "Mobile", title: "Mobile preview width" },
 ]
+
+const DEVICE_LABELS: Record<PreviewDevice, string> = {
+  desktop: "Desktop",
+  tablet: "Tablet",
+  mobile: "Mobile",
+}
+
+/* Stage choreography kept local to the frame rather than the token sheet:
+   — the Preview/Code panels crossfade with a 6px rise on the eased layout
+     curve, and the outgoing panel leaves the flow (Base UI keeps it mounted
+     for one animation) so the stage height stays content-driven;
+   — a theme switch briefly transitions every surface token instead of
+     snapping;
+   — static demos cascade their immediate children in on mount/replay.
+   The prefers-reduced-motion block at the end removes all of it; the global
+   MotionConfig handles the motion primitives. */
+const STAGE_CSS = `
+.stage-panel {
+  transition:
+    opacity var(--duration-layout) var(--ease-smooth),
+    translate var(--duration-layout) var(--ease-smooth);
+}
+.stage-panel[data-starting-style] {
+  opacity: 0;
+  translate: 0 6px;
+}
+.stage-panel[data-ending-style] {
+  position: absolute;
+  inset: 0 0 auto;
+  opacity: 0;
+  translate: 0 -6px;
+  pointer-events: none;
+}
+[data-stage-frame][data-theme-transition],
+[data-stage-frame][data-theme-transition] * {
+  transition-property: background-color, border-color, color, fill, stroke, box-shadow;
+  transition-duration: var(--duration-layout);
+  transition-timing-function: var(--ease-smooth);
+}
+@keyframes kumi-stage-child-in {
+  from { opacity: 0; transform: translate3d(0, 6px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+[data-stage-canvas] > *:not(:only-child),
+[data-stage-canvas] > *:only-child > * {
+  animation: kumi-stage-child-in var(--duration-enter) var(--ease-smooth) backwards;
+}
+[data-stage-canvas] > *:not(:only-child):nth-child(1),
+[data-stage-canvas] > *:only-child > *:nth-child(1) { animation-delay: 40ms; }
+[data-stage-canvas] > *:not(:only-child):nth-child(2),
+[data-stage-canvas] > *:only-child > *:nth-child(2) { animation-delay: 80ms; }
+[data-stage-canvas] > *:not(:only-child):nth-child(3),
+[data-stage-canvas] > *:only-child > *:nth-child(3) { animation-delay: 120ms; }
+[data-stage-canvas] > *:not(:only-child):nth-child(4),
+[data-stage-canvas] > *:only-child > *:nth-child(4) { animation-delay: 160ms; }
+[data-stage-canvas] > *:not(:only-child):nth-child(5),
+[data-stage-canvas] > *:only-child > *:nth-child(5) { animation-delay: 200ms; }
+[data-stage-canvas] > *:not(:only-child):nth-child(6),
+[data-stage-canvas] > *:only-child > *:nth-child(6) { animation-delay: 240ms; }
+[data-stage-canvas] > *:not(:only-child):nth-child(7),
+[data-stage-canvas] > *:only-child > *:nth-child(7) { animation-delay: 280ms; }
+[data-stage-canvas] > *:not(:only-child):nth-child(n + 8),
+[data-stage-canvas] > *:only-child > *:nth-child(n + 8) { animation-delay: 320ms; }
+@media (prefers-reduced-motion: reduce) {
+  .stage-panel,
+  [data-stage-frame][data-theme-transition],
+  [data-stage-frame][data-theme-transition] * {
+    transition: none !important;
+  }
+  [data-stage-canvas] > *,
+  [data-stage-canvas] > * > * {
+    animation: none !important;
+  }
+}
+`
 
 function PreviewSelect<T extends string>({
   label,
@@ -149,6 +232,73 @@ function ViewGroup<T extends string>({
   )
 }
 
+/* Entry animation for the demo itself. The page shell wraps every route in
+   `AnimatePresence initial={false}`, whose presence context suppresses the
+   `initial` prop on motion components mounted beneath it. So we start from
+   the `hidden` variant explicitly (initial={false} + animate="hidden") and
+   flip to `visible` after two frames — that re-arms the eased `fadeUp`
+   stagger on every mount, including a Replay remount. */
+function StageDemo({
+  maxWidth,
+  fullWidth,
+  values,
+  children,
+}: {
+  maxWidth: string
+  fullWidth: boolean
+  values: Record<string, unknown>
+  children: React.ReactNode
+}) {
+  const [entered, setEntered] = React.useState(false)
+
+  React.useEffect(() => {
+    let inner = 0
+    const outer = window.requestAnimationFrame(() => {
+      inner = window.requestAnimationFrame(() => setEntered(true))
+    })
+    return () => {
+      window.cancelAnimationFrame(outer)
+      window.cancelAnimationFrame(inner)
+    }
+  }, [])
+
+  return (
+    <motion.div
+      initial={false}
+      animate={entered ? "visible" : "hidden"}
+      variants={staggerContainer}
+      className="flex w-full justify-center transition-[max-width] duration-[var(--duration-layout)] ease-[var(--ease-smooth)]"
+      style={{ maxWidth }}
+    >
+      <motion.div
+        variants={fadeUp}
+        data-stage-canvas
+        className={cn(
+          "flex w-full justify-center [&>*]:mx-auto [&>*]:max-w-full",
+          fullWidth ? "[&>*]:w-full" : "[&>*]:w-fit",
+        )}
+      >
+        <DemoValuesContext.Provider value={values}>
+          {children}
+        </DemoValuesContext.Provider>
+      </motion.div>
+    </motion.div>
+  )
+}
+
+function LiveBadge() {
+  return (
+    <span
+      data-live-badge
+      title="This preview is live — use the controls, switch theme or replay it"
+      className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-brand/10 px-2.5 py-1 font-dotmatrix text-[0.6rem] tracking-widest text-brand uppercase"
+    >
+      <span aria-hidden className="s02-breathe size-1.5 rounded-full bg-brand" />
+      Live
+    </span>
+  )
+}
+
 function DemoFrame({ entry }: { entry: DemoEntry }) {
   const Demo = entry.Component
   const [resetKey, setResetKey] = React.useState(0)
@@ -157,6 +307,8 @@ function DemoFrame({ entry }: { entry: DemoEntry }) {
   const [previewTheme, setPreviewTheme] = React.useState<PreviewTheme>("app")
   const [previewWidth, setPreviewWidth] = React.useState<PreviewWidth>("full")
   const [device, setDevice] = React.useState<PreviewDevice>("desktop")
+  const [themeTransition, setThemeTransition] = React.useState(false)
+  const themeTimer = React.useRef<number | null>(null)
   /* Playground values for this slug, seeded from PLAYGROUND defaults. The
      frame stays mounted across slug navigation, so a slug change reseeds
      during render (React's adjust-state-on-prop-change pattern). */
@@ -177,6 +329,26 @@ function DemoFrame({ entry }: { entry: DemoEntry }) {
   function handlePreset(preset: PresetDef) {
     setValues({ ...getDefaults(entry.slug), ...preset.values })
   }
+
+  function changeTheme(next: PreviewTheme) {
+    if (next === previewTheme) return
+    setPreviewTheme(next)
+    /* Transition surfaces only while the token values swap, so ordinary
+       hover/active colour changes keep their micro timing. */
+    setThemeTransition(true)
+    if (themeTimer.current !== null) window.clearTimeout(themeTimer.current)
+    themeTimer.current = window.setTimeout(() => {
+      setThemeTransition(false)
+      themeTimer.current = null
+    }, 520)
+  }
+
+  React.useEffect(
+    () => () => {
+      if (themeTimer.current !== null) window.clearTimeout(themeTimer.current)
+    },
+    [],
+  )
 
   const stageMaxWidth =
     device === "mobile"
@@ -202,7 +374,9 @@ function DemoFrame({ entry }: { entry: DemoEntry }) {
     }
   }
 
-  function reset() {
+  /* Replay = remount the demo through a new key (re-runs its entry
+     animation and drops any internal demo state) plus reseed the controls. */
+  function replay() {
     setSpins((value) => value + 1)
     setResetKey((value) => value + 1)
     setValues(getDefaults(entry.slug))
@@ -210,31 +384,52 @@ function DemoFrame({ entry }: { entry: DemoEntry }) {
 
   return (
     <Tabs defaultValue="preview" className="gap-4">
+      <style>{STAGE_CSS}</style>
       <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
-        <TabsList className="h-auto w-fit rounded-full bg-muted p-1">
-          <TabsTrigger
-            value="preview"
-            className="gap-1.5 rounded-full px-3.5 py-1.5 group-data-[variant=default]/tabs-list:data-active:bg-card group-data-[variant=default]/tabs-list:data-active:shadow-[var(--shadow-surface)]"
-          >
-            <Eye size={14} weight="light" />
-            Preview
-          </TabsTrigger>
-          <TabsTrigger
-            value="code"
-            className="gap-1.5 rounded-full px-3.5 py-1.5 group-data-[variant=default]/tabs-list:data-active:bg-card group-data-[variant=default]/tabs-list:data-active:shadow-[var(--shadow-surface)]"
-          >
-            <CodeIcon size={14} weight="light" />
-            Code
-          </TabsTrigger>
-        </TabsList>
+        <div className="flex min-w-0 items-center gap-2">
+          <TabsList className="h-auto w-fit shrink-0 rounded-full bg-muted p-1">
+            <TabsTrigger
+              value="preview"
+              className="gap-1.5 rounded-full px-3.5 py-1.5 group-data-[variant=default]/tabs-list:data-active:bg-card group-data-[variant=default]/tabs-list:data-active:shadow-[var(--shadow-surface)]"
+            >
+              <Eye size={14} weight="light" />
+              Preview
+            </TabsTrigger>
+            <TabsTrigger
+              value="code"
+              className="gap-1.5 rounded-full px-3.5 py-1.5 group-data-[variant=default]/tabs-list:data-active:bg-card group-data-[variant=default]/tabs-list:data-active:shadow-[var(--shadow-surface)]"
+            >
+              <CodeIcon size={14} weight="light" />
+              Code
+            </TabsTrigger>
+          </TabsList>
+          <LiveBadge />
+        </div>
 
-        <div className="flex flex-wrap items-center gap-1.5">
+        <div className="ml-auto flex flex-wrap items-center justify-end gap-1.5">
+          <Button
+            variant="ghost"
+            size="sm"
+            onClick={replay}
+            className="gap-1.5"
+            aria-label="Replay preview"
+            title="Replay preview"
+          >
+            <span
+              aria-hidden
+              className="inline-flex transition-transform duration-500 ease-[var(--ease-smooth)]"
+              style={{ transform: `rotate(${spins * 360}deg)` }}
+            >
+              <ArrowClockwise size={14} weight="light" />
+            </span>
+            Replay
+          </Button>
           <PreviewSelect
             label="Theme"
             labelPrefix="Theme"
             options={PREVIEW_THEMES}
             value={previewTheme}
-            onChange={setPreviewTheme}
+            onChange={changeTheme}
           />
           <Popover>
             <PopoverTrigger
@@ -269,7 +464,7 @@ function DemoFrame({ entry }: { entry: DemoEntry }) {
                 variant="ghost"
                 size="sm"
                 className="w-full justify-start gap-2"
-                onClick={reset}
+                onClick={replay}
               >
                 <span
                   className="inline-flex transition-transform duration-500 ease-[var(--ease-smooth)]"
@@ -292,51 +487,70 @@ function DemoFrame({ entry }: { entry: DemoEntry }) {
         </div>
       </div>
 
-      <TabsContent value="preview">
-        {hasControls ? (
-          <DemoControls
-            slug={entry.slug}
-            values={values}
-            onChange={handleValueChange}
-            onPreset={handlePreset}
-          />
-        ) : null}
-        <div
-          data-stage-theme={previewTheme === "dark" ? "dark" : undefined}
-          className={cn(
-            "relative overflow-hidden rounded-3xl bg-card shadow-[var(--shadow-card)] transition-colors duration-[var(--duration-layout)] ease-[var(--ease-smooth)]",
-            previewTheme === "light" && "light",
-          )}
-        >
-          <div className="relative flex min-h-[18rem] items-center justify-center px-6 py-8 sm:min-h-[26rem] sm:py-10">
-            {/* True centering, independent of the demo root's own classes:
-                the stage row centers the wrapper, the wrapper row centers
-                the demo, and `[&>*]:w-fit` shrink-wraps block/grid roots
-                (e.g. avatar's `grid`) to their content so they center
-                instead of stretching full-width with left-aligned rows.
-                FULL_WIDTH slugs opt back into w-full (see allowlist above).
-                `max-w-full` keeps fit-content from overflowing the stage. */}
-            <div
-              key={`${entry.slug}-${resetKey}`}
-              className={cn(
-                "flex w-full justify-center transition-[max-width] duration-[var(--duration-layout)] ease-[var(--ease-smooth)] [&>*]:mx-auto [&>*]:max-w-full",
-                FULL_WIDTH.has(entry.slug)
-                  ? "[&>*]:w-full"
-                  : "[&>*]:w-fit",
-              )}
-              style={{ maxWidth: stageMaxWidth }}
-            >
-              <DemoValuesContext.Provider value={values}>
+      <div className="relative">
+        <TabsContent value="preview" className="stage-panel">
+          {hasControls ? (
+            <DemoControls
+              slug={entry.slug}
+              values={values}
+              onChange={handleValueChange}
+              onPreset={handlePreset}
+            />
+          ) : null}
+          <div
+            data-stage-frame
+            data-stage-theme={previewTheme === "dark" ? "dark" : undefined}
+            data-theme-transition={themeTransition ? "true" : undefined}
+            className={cn(
+              "relative overflow-hidden rounded-3xl bg-card shadow-[var(--shadow-card)] transition-colors duration-[var(--duration-layout)] ease-[var(--ease-smooth)]",
+              previewTheme === "light" && "light",
+            )}
+          >
+            <div className="relative flex min-h-44 items-center justify-center px-4 pt-11 pb-8 sm:min-h-56 sm:px-6 sm:pt-12 sm:pb-10">
+              <div className="pointer-events-none absolute inset-x-4 top-3 z-10 flex items-center justify-between gap-3 font-dotmatrix text-[0.6rem] tracking-widest text-muted-foreground uppercase sm:inset-x-6">
+                <span className="inline-flex items-center gap-1.5">
+                  <span className="size-1.5 rounded-full bg-brand" />
+                  Live preview
+                </span>
+                <AnimatePresence mode="wait" initial={false}>
+                  <motion.span
+                    key={`${previewTheme}-${device}-${previewWidth}`}
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    exit={{ opacity: 0 }}
+                    transition={easeSnappy}
+                    className="inline-block text-right"
+                  >
+                    {THEME_LABELS[previewTheme]}
+                    {" · "}
+                    {DEVICE_LABELS[device]}
+                  </motion.span>
+                </AnimatePresence>
+              </div>
+
+              {/* True centering, independent of the demo root's own classes:
+                  the stage row centers the wrapper, the wrapper row centers
+                  the demo, and `[&>*]:w-fit` shrink-wraps block/grid roots
+                  (e.g. avatar's `grid`) to their content so they center
+                  instead of stretching full-width with left-aligned rows.
+                  FULL_WIDTH slugs opt back into w-full (see allowlist above).
+                  `max-w-full` keeps fit-content from overflowing the stage. */}
+              <StageDemo
+                key={`${entry.slug}-${resetKey}`}
+                maxWidth={stageMaxWidth}
+                fullWidth={FULL_WIDTH.has(entry.slug)}
+                values={values}
+              >
                 <Demo />
-              </DemoValuesContext.Provider>
+              </StageDemo>
             </div>
           </div>
-        </div>
-      </TabsContent>
+        </TabsContent>
 
-      <TabsContent value="code">
-        <CodeBlock code={entry.code} />
-      </TabsContent>
+        <TabsContent value="code" className="stage-panel">
+          <CodeBlock code={entry.code} />
+        </TabsContent>
+      </div>
     </Tabs>
   )
 }

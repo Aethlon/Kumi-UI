@@ -1,7 +1,11 @@
 import * as React from "react"
 import { ArrowsOutSimple } from "@phosphor-icons/react"
 
+import { XIcon } from "@kumi/icons"
+import { cn } from "@kumi/utils"
+
 import { Button } from "../button/button"
+import { FileIcon } from "../file-icon/file-icon"
 import {
   Dialog,
   DialogContent,
@@ -9,9 +13,6 @@ import {
   DialogHeader,
   DialogTitle,
 } from "../dialog/dialog"
-import { FileIcon } from "../file-icon/file-icon"
-import { XIcon } from "@kumi/icons"
-import { cn } from "@kumi/utils"
 
 interface PreviewAttachment {
   name: string
@@ -22,29 +23,40 @@ interface PreviewAttachment {
 function AttachmentPreview({
   attachment,
   onRemove,
+  onOpen,
   className,
 }: {
   attachment: PreviewAttachment
   onRemove?: () => void
+  onOpen?: () => void
   className?: string
 }) {
   const [open, setOpen] = React.useState(false)
+  const [loaded, setLoaded] = React.useState(false)
   const { name, src, meta } = attachment
+
+  React.useEffect(() => {
+    setLoaded(false)
+  }, [src])
 
   return (
     <div
       data-slot="attachment-preview"
+      data-loaded={loaded || undefined}
       className={cn(
-        "inline-flex max-w-72 items-center gap-2.5 rounded-xl bg-muted px-2 py-2",
-        className,
+        "s02-reveal group/preview inline-flex w-full min-w-0 max-w-72 items-center gap-2.5 rounded-xl bg-muted/60 px-2 py-2 transition-colors duration-200 ease-[var(--ease-snappy)] hover:bg-muted",
+        className
       )}
     >
       {src ? (
-        <img
-          src={src}
-          alt=""
-          className="size-10 shrink-0 rounded-lg object-cover"
-        />
+        <span className="relative size-10 shrink-0 overflow-hidden rounded-lg bg-card">
+          <img
+            src={src}
+            alt=""
+            onLoad={() => setLoaded(true)}
+            className="size-10 object-cover"
+          />
+        </span>
       ) : (
         <span className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-card">
           <FileIcon filename={name} />
@@ -55,27 +67,33 @@ function AttachmentPreview({
           {name}
         </span>
         {meta ? (
-          <span className="block font-dotmatrix text-[0.65rem] text-muted-foreground">
+          <span className="block truncate font-dotmatrix text-[0.7rem] text-muted-foreground tabular-nums">
             {meta}
           </span>
         ) : null}
       </span>
       {src ? (
-        <Dialog open={open} onOpenChange={setOpen}>
+        <Dialog
+          open={open}
+          onOpenChange={(next) => {
+            setOpen(next)
+            if (next) onOpen?.()
+          }}
+        >
           <Button
             variant="ghost"
-            size="icon-xs"
+            size="icon-sm"
             aria-label={`Enlarge ${name}`}
             onClick={() => setOpen(true)}
-            className="shrink-0"
+            className="size-9 shrink-0 text-muted-foreground sm:size-7"
           >
-            <ArrowsOutSimple weight="light" aria-hidden />
+            <ArrowsOutSimple size={14} weight="light" aria-hidden />
           </Button>
-          <DialogContent className="sm:max-w-2xl">
+          <DialogContent className="max-w-[calc(100vw-2rem)] sm:max-w-2xl">
             <DialogHeader>
               <DialogTitle className="truncate pr-8">{name}</DialogTitle>
               {meta ? (
-                <DialogDescription className="font-dotmatrix text-[0.65rem]">
+                <DialogDescription className="font-dotmatrix text-[0.7rem]">
                   {meta}
                 </DialogDescription>
               ) : null}
@@ -91,10 +109,10 @@ function AttachmentPreview({
       {onRemove ? (
         <Button
           variant="ghost"
-          size="icon-xs"
+          size="icon-sm"
           aria-label={`Remove ${name}`}
           onClick={onRemove}
-          className="shrink-0"
+          className="size-9 shrink-0 text-muted-foreground sm:size-7"
         >
           <XIcon />
         </Button>

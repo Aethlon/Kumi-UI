@@ -3,13 +3,17 @@
   "name": "agent-mode-selector",
   "title": "Agent mode selector",
   "description": "Ask, plan, edit and agent modes in one segmented control.",
+  "dependencies": [
+    "@phosphor-icons/react"
+  ],
   "registryDependencies": [
-    "segmented-control"
+    "segmented-control",
+    "utils"
   ],
   "files": [
     {
       "path": ".kumi-registry/agent-mode-selector.tsx",
-      "content": "import { SegmentedControl } from \"@/components/ui/segmented-control\"\n\ntype AgentMode = \"ask\" | \"plan\" | \"edit\" | \"agent\"\n\nconst MODES: { value: AgentMode; label: string }[] = [\n  { value: \"ask\", label: \"Ask\" },\n  { value: \"plan\", label: \"Plan\" },\n  { value: \"edit\", label: \"Edit\" },\n  { value: \"agent\", label: \"Agent\" },\n]\n\nfunction AgentModeSelector({\n  value,\n  defaultValue = \"agent\",\n  onValueChange,\n  className,\n}: {\n  value?: AgentMode\n  defaultValue?: AgentMode\n  onValueChange?: (mode: AgentMode) => void\n  className?: string\n}) {\n  return (\n    <SegmentedControl\n      data-slot=\"agent-mode-selector\"\n      options={MODES}\n      value={value}\n      defaultValue={defaultValue}\n      onValueChange={(next) => onValueChange?.(next as AgentMode)}\n      className={className}\n      size=\"sm\"\n    />\n  )\n}\n\nexport { AgentModeSelector }\nexport type { AgentMode }\n",
+      "content": "import {\n  ChatCircle,\n  MapTrifold,\n  PencilSimple,\n  Robot,\n} from \"@phosphor-icons/react\"\nimport type { ReactNode } from \"react\"\n\nimport { cn } from \"@/lib/utils\"\n\nimport { SegmentedControl } from \"@/components/ui/segmented-control\"\n\ntype AgentMode = \"ask\" | \"plan\" | \"edit\" | \"agent\"\n\nconst MODES: {\n  value: AgentMode\n  label: string\n  description: string\n  icon: ReactNode\n}[] = [\n  {\n    value: \"ask\",\n    label: \"Ask\",\n    description: \"Answer from context, no changes\",\n    icon: <ChatCircle weight=\"light\" />,\n  },\n  {\n    value: \"plan\",\n    label: \"Plan\",\n    description: \"Outline the steps before acting\",\n    icon: <MapTrifold weight=\"light\" />,\n  },\n  {\n    value: \"edit\",\n    label: \"Edit\",\n    description: \"Change files one at a time\",\n    icon: <PencilSimple weight=\"light\" />,\n  },\n  {\n    value: \"agent\",\n    label: \"Agent\",\n    description: \"Run tools and finish the task\",\n    icon: <Robot weight=\"light\" />,\n  },\n]\n\nfunction AgentModeSelector({\n  value,\n  defaultValue = \"agent\",\n  onValueChange,\n  className,\n}: {\n  value?: AgentMode\n  defaultValue?: AgentMode\n  onValueChange?: (mode: AgentMode) => void\n  className?: string\n}) {\n  return (\n    <div\n      data-slot=\"agent-mode-selector\"\n      role=\"group\"\n      aria-label=\"Agent mode\"\n      className={cn(\"w-fit max-w-full min-w-0\", className)}\n    >\n      <SegmentedControl\n        options={MODES.map(({ value: mode, label, icon }) => ({\n          value: mode,\n          label,\n          icon,\n        }))}\n        value={value}\n        defaultValue={defaultValue}\n        onValueChange={(next) => onValueChange?.(next as AgentMode)}\n        size=\"sm\"\n      />\n    </div>\n  )\n}\n\nexport { AgentModeSelector, MODES as AGENT_MODES }\nexport type { AgentMode }\n",
       "type": "registry:ui"
     }
   ],

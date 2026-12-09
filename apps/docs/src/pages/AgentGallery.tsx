@@ -1,5 +1,4 @@
 import type { ReactNode } from "react"
-import { motion } from "motion/react"
 import { ArrowRight, ArrowUpRight } from "@phosphor-icons/react"
 
 import { AgentActivityLog } from "@kumi/ui/agent-activity-log"
@@ -29,7 +28,6 @@ import { TokenBudget } from "@kumi/ui/token-budget"
 import { ToolCall } from "@kumi/ui/tool-call"
 import { ToolResultCard } from "@kumi/ui/tool-result-card"
 import { TraceWaterfall } from "@kumi/ui/trace-waterfall"
-import { fadeUp, staggerContainer } from "@kumi/ui/motion"
 import { cn } from "@kumi/utils"
 
 import { DEMO_BY_SLUG, DEMOS } from "../demos"
@@ -37,30 +35,24 @@ import { navigate } from "../route"
 
 /*
  * Dedicated gallery for the agent / AI components. Every demo below is the
- * real component from @/components/ui, rendered live on a dotted stage —
- * no screenshots. Props mirror src/docs/demos/<slug>.tsx.
+ * real component from @kumi/ui, rendered live on a dotted stage — no
+ * screenshots. Headings follow the documentation skeleton; the demo cards are
+ * the one thing that earns a filled surface.
  */
 
 const HOVER_LIFT =
   "transition-[box-shadow,translate] duration-[var(--duration-layout)] ease-[var(--ease-smooth)] hover:-translate-y-0.5 hover:shadow-[var(--shadow-modal)]"
 
-const VIEWPORT = { once: true, margin: "-80px" } as const
-
 /*
- * Dotted field over the aurora wash: 1px dots on a 24px grid in the border
- * token, faded by a mask at the call site. Pattern only — never a surface.
+ * Dotted field over the aurora wash removed with the hero: the gallery is now
+ * an editorial index of live stages, not a landing page.
  */
-const DOTTED_GRID =
-  "[background-image:radial-gradient(circle,var(--border)_1px,transparent_1px)] [background-size:24px_24px]"
 
 /* Same dotted stage as DemoFrame (22px grid, border token at 60%). */
 const STAGE_DOTS = {
   backgroundImage: "radial-gradient(var(--border) 1px, transparent 1px)",
   backgroundSize: "22px 22px",
 } as const
-
-const CTA_ARROW =
-  "group [&_svg]:transition-transform [&_svg]:duration-[var(--duration-layout)] [&_svg]:ease-[var(--ease-smooth)] group-hover:[&_svg]:translate-x-1 hover:[&_svg]:translate-x-1"
 
 type StageSize = "compact" | "standard" | "tall"
 
@@ -581,79 +573,12 @@ const SECTIONS: AgentSectionSpec[] = [
 
 const FEATURED_COUNT = SECTIONS.reduce((total, section) => total + section.cards.length, 0)
 
-function Stat({ label, children }: { label: string; children: ReactNode }) {
-  return (
-    <div>
-      <p className="text-micro">{label}</p>
-      <p className="mt-1.5 font-dotmatrix text-2xl text-foreground">{children}</p>
-    </div>
-  )
-}
-
-function Hero() {
-  return (
-    <section className="relative overflow-hidden rounded-3xl px-6 pt-14 pb-12 sm:px-10 sm:pt-20 sm:pb-16">
-      <div aria-hidden className="absolute inset-0 -z-10 overflow-hidden">
-        <div className="aurora-bg absolute inset-0 opacity-60">
-          <div className="aurora-layer" />
-        </div>
-        <div
-          className={cn(
-            "absolute inset-0 opacity-50 [mask-image:radial-gradient(ellipse_80%_65%_at_50%_0%,black,transparent)]",
-            DOTTED_GRID,
-          )}
-        />
-      </div>
-
-      <motion.div
-        variants={staggerContainer}
-        initial="hidden"
-        animate="visible"
-      >
-        <motion.div variants={fadeUp} className="flex items-center justify-between gap-4">
-          <p className="text-micro">Agents · Free MIT</p>
-          <p className="hidden font-dotmatrix text-xs text-muted-foreground sm:block">
-            V0.1.0 · BASE UI + REACT 19
-          </p>
-        </motion.div>
-
-        <motion.h1
-          variants={fadeUp}
-          className="mt-10 max-w-3xl text-4xl leading-[0.98] font-semibold tracking-tighter text-foreground min-[420px]:text-5xl sm:text-6xl"
-        >
-          Agent interfaces, <span className="font-emphasis">free.</span>
-        </motion.h1>
-
-        <motion.p
-          variants={fadeUp}
-          className="mt-6 max-w-xl text-lg leading-relaxed font-normal text-muted-foreground"
-        >
-          The agent and AI components from the library, gathered in one place.
-          Every card below is a live demo — orchestration, approvals,
-          execution, answers and observability, free under MIT and styled
-          only with design tokens.
-        </motion.p>
-
-        <motion.div
-          variants={fadeUp}
-          className="mt-12 grid max-w-xl grid-cols-3 gap-x-6 gap-y-8"
-        >
-          <Stat label="Featured">{FEATURED_COUNT}</Stat>
-          <Stat label="License">MIT</Stat>
-          <Stat label="Styling">Tokens only</Stat>
-        </motion.div>
-      </motion.div>
-    </section>
-  )
-}
-
 function DemoCard({ card }: { card: AgentCardSpec }) {
   const title = DEMO_BY_SLUG.get(card.slug)?.title ?? card.slug
   const stage = card.stage ?? "standard"
 
   return (
-    <motion.article
-      variants={fadeUp}
+    <article
       className={cn(
         "group overflow-hidden rounded-2xl bg-card shadow-[var(--shadow-card)]",
         HOVER_LIFT,
@@ -693,107 +618,91 @@ function DemoCard({ card }: { card: AgentCardSpec }) {
           <ArrowUpRight weight="light" />
         </Button>
       </div>
-    </motion.article>
+    </article>
   )
 }
 
 function AgentSection({ section }: { section: AgentSectionSpec }) {
   return (
-    <section className="mt-16 sm:mt-20" aria-labelledby={`agents-${section.id}`}>
-      <motion.div
-        variants={fadeUp}
-        initial="hidden"
-        whileInView="visible"
-        viewport={VIEWPORT}
-      >
-        <div className="flex items-center gap-3">
-          <span className="font-dotmatrix text-xs text-brand">{section.index}</span>
-          <span aria-hidden className="font-dotmatrix text-xs text-muted-foreground">
-            —
-          </span>
-          <p className="text-micro">{section.title}</p>
-          <span aria-hidden className="h-px flex-1 bg-border/40" />
-          <span className="font-dotmatrix text-[0.65rem] text-muted-foreground">
-            {String(section.cards.length).padStart(2, "0")}
-          </span>
-        </div>
+    <section aria-labelledby={`agents-${section.id}`}>
+      <div className="flex items-baseline gap-4">
+        <span className="font-dotmatrix text-xs text-muted-foreground tabular-nums">
+          {section.index}
+        </span>
         <h2
           id={`agents-${section.id}`}
-          className="mt-4 text-2xl font-semibold tracking-tight text-foreground sm:text-3xl"
+          className="text-xl font-semibold tracking-tight text-foreground sm:text-2xl"
         >
           {section.title}
         </h2>
-        <p className="mt-2.5 max-w-2xl text-sm font-normal text-muted-foreground">
-          {section.description}
-        </p>
-      </motion.div>
+        <span aria-hidden className="hidden h-px flex-1 bg-border/40 sm:block" />
+        <span className="font-dotmatrix text-xs text-muted-foreground">
+          {String(section.cards.length).padStart(2, "0")}
+        </span>
+      </div>
+      <p className="mt-3 max-w-[62ch] text-sm leading-relaxed font-normal text-muted-foreground">
+        {section.description}
+      </p>
 
-      <motion.div
-        variants={staggerContainer}
-        initial="hidden"
-        whileInView="visible"
-        viewport={VIEWPORT}
-        className="mt-6 grid items-start gap-4 sm:grid-cols-2"
-      >
+      <div className="mt-6 grid items-start gap-4 sm:grid-cols-2">
         {section.cards.map((card) => (
           <DemoCard key={card.slug} card={card} />
         ))}
-      </motion.div>
+      </div>
     </section>
   )
 }
 
-function BottomCta() {
-  return (
-    <section className="mt-20 sm:mt-24">
-      <motion.div
-        variants={fadeUp}
-        initial="hidden"
-        whileInView="visible"
-        viewport={VIEWPORT}
-        className={cn(
-          "rounded-3xl bg-card px-6 py-12 text-center shadow-[var(--shadow-card)] sm:px-10 sm:py-16",
-          HOVER_LIFT,
-        )}
-      >
-        <p className="text-micro">Keep browsing</p>
-        <h2 className="mt-4 text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
-          Every other component, <span className="font-emphasis">one click away.</span>
-        </h2>
-        <p className="mx-auto mt-4 max-w-md text-base font-normal text-muted-foreground">
-          The full catalog runs to {DEMOS.length} live demos — foundations,
-          conversation, composer pieces and everything in between.
-        </p>
-        <div className="mt-8 flex flex-wrap items-center justify-center gap-2.5">
-          <Button
-            data-icon="inline-end"
-            className={CTA_ARROW}
-            onClick={() => navigate("components/button")}
-          >
-            Browse all components
-            <ArrowRight weight="light" />
-          </Button>
-          <Button variant="secondary" onClick={() => navigate("showcase")}>
-            Full showcase
-            <ArrowUpRight weight="light" />
-          </Button>
-        </div>
-        <p className="mt-6 font-dotmatrix text-[0.65rem] text-muted-foreground">
-          {FEATURED_COUNT} AGENT COMPONENTS · {DEMOS.length} TOTAL · MIT
-        </p>
-      </motion.div>
-    </section>
-  )
-}
+const CLOSING_LINKS = [
+  { label: "Browse all components", href: "#/components/button" },
+  { label: "Documentation index", href: "#/docs" },
+] as const
 
 export function AgentGallery() {
   return (
-    <div className="pb-10">
-      <Hero />
-      {SECTIONS.map((section) => (
-        <AgentSection key={section.id} section={section} />
-      ))}
-      <BottomCta />
-    </div>
+    <article className="pb-24">
+      <header>
+        <p className="text-micro">Agents</p>
+        <h1 className="mt-4 text-4xl leading-[1.05] font-semibold tracking-tighter text-foreground sm:text-5xl">
+          Agent interfaces, <span className="font-emphasis">free.</span>
+        </h1>
+        <p className="mt-5 max-w-[62ch] text-base leading-relaxed font-normal text-muted-foreground sm:text-lg">
+          Orchestration, approvals, execution, answers and observability — every agent component
+          rendered live, free under MIT and styled only with design tokens.
+        </p>
+        <p className="mt-6 font-dotmatrix text-xs tracking-wide text-muted-foreground">
+          {`${FEATURED_COUNT} live demos · MIT · tokens only`}
+        </p>
+        <div aria-hidden className="mt-10 h-px w-full bg-border/40" />
+      </header>
+
+      <div className="mt-20 flex flex-col gap-20 sm:mt-24 sm:gap-24">
+        {SECTIONS.map((section) => (
+          <AgentSection key={section.id} section={section} />
+        ))}
+      </div>
+
+      <section className="mt-24 flex flex-col gap-4 border-t border-border/40 pt-8 sm:flex-row sm:items-baseline sm:justify-between sm:gap-8">
+        <p className="max-w-[62ch] text-sm leading-relaxed font-normal text-muted-foreground">
+          {`The rest of the library runs to ${DEMOS.length} live demos — every foundation, core and form component included.`}
+        </p>
+        <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
+          {CLOSING_LINKS.map((link) => (
+            <a
+              key={link.href}
+              href={link.href}
+              className="group inline-flex items-center gap-2 rounded-sm text-sm font-normal text-foreground outline-none transition-colors duration-[var(--duration-micro)] ease-[var(--ease-snappy)] hover:text-muted-foreground focus-visible:ring-3 focus-visible:ring-ring/50"
+            >
+              {link.label}
+              <ArrowRight
+                weight="light"
+                aria-hidden
+                className="size-4 text-muted-foreground transition-transform duration-[var(--duration-layout)] ease-[var(--ease-smooth)] group-hover:translate-x-1"
+              />
+            </a>
+          ))}
+        </div>
+      </section>
+    </article>
   )
 }

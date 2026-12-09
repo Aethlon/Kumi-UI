@@ -95,6 +95,24 @@
     opacity: 0.7;
   }
 
+  /* --- Aurora stillness on phones -------------------------------------------
+     Three blurred layers (64px / 52px / 72px) drifting on 36s / 48s / 42s
+     curves are the single loudest "the screen is moving" signal on a phone:
+     the field never settles, and each frame re-blends a full-viewport
+     backdrop. The wash itself is the identity — keep it; the drift is not.
+     Below 640px the gradient is painted once and never re-composited.
+     Runs after the animation block above, so `none` wins the cascade.
+     Note: the aurora must never be isolated with `overflow`/`contain` here —
+     `mix-blend-mode: screen` needs the page backdrop to blend against. ------- */
+  @media (max-width: 639px) {
+    .aurora-bg::before,
+    .aurora-bg::after,
+    .aurora-bg > .aurora-layer {
+      animation: none;
+      will-change: auto;
+    }
+  }
+
   /* --- Aurora gradient text: hero accent words only, never body copy --- */
   .text-aurora {
     background-image: linear-gradient(

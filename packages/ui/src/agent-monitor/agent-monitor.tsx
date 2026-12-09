@@ -1,9 +1,16 @@
 import * as React from "react"
-import { Check, Terminal, Timer, Warning, X } from "@phosphor-icons/react"
+import { Terminal, Timer } from "@phosphor-icons/react"
 import { useReducedMotion } from "motion/react"
 
-import { Button } from "../button/button"
+import { ApprovalCard } from "../approval-card/approval-card"
+import { Avatar, AvatarFallback } from "../avatar/avatar"
+import { Card, CardContent, CardHeader } from "../card/card"
 import { Chip } from "../chip/chip"
+import { Separator } from "../separator/separator"
+import { Stat } from "../stat/stat"
+import { StatusIndicator, type Status } from "../status-indicator/status-indicator"
+import { TaskChecklist } from "../task-checklist/task-checklist"
+import { TriangleAlertIcon } from "@kumi/icons"
 import { cn } from "@kumi/utils"
 
 interface AgentMonitorFinishedStep {
@@ -12,14 +19,30 @@ interface AgentMonitorFinishedStep {
   tool?: string
 }
 
-type ApprovalDecision = "pending" | "approved" | "denied"
-
 function initials(name: string) {
   return name
     .split(/\s+/)
     .slice(0, 2)
     .map((part) => part.charAt(0).toUpperCase())
     .join("")
+}
+
+const STATUS_KEYS: Status[] = [
+  "online",
+  "busy",
+  "running",
+  "idle",
+  "offline",
+  "paused",
+  "error",
+  "complete",
+]
+
+/* The public `status` prop is a free label; map it onto the shared status
+   vocabulary so the dot never invents its own colour. */
+function toStatus(value: string): Status {
+  const key = value.toLowerCase() as Status
+  return STATUS_KEYS.includes(key) ? key : "idle"
 }
 
 function formatElapsed(totalSeconds: number): string {
@@ -72,7 +95,6 @@ function AgentMonitor({
 }) {
   const reduceMotion = useReducedMotion()
   const [elapsed, setElapsed] = React.useState(elapsedSeconds)
-  const [decision, setDecision] = React.useState<ApprovalDecision>("pending")
 
   React.useEffect(() => {
     if (!live || reduceMotion) return
@@ -90,168 +112,97 @@ function AgentMonitor({
         ? `$${costSoFar.toFixed(2)}`
         : costSoFar
 
-  function approve() {
-    setDecision("approved")
-    onApprove?.()
-  }
-
-  function deny() {
-    setDecision("denied")
-    onDeny?.()
-  }
-
   return (
-    <div
-      data-slot="agent-monitor"
-      className={cn(
-        "flex w-full max-w-md flex-col gap-4 rounded-2xl bg-card p-4 shadow-[var(--shadow-card)]",
-        className,
-      )}
-    >
-      <div className="flex items-center gap-3">
-        <span
-          aria-hidden
-          className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-muted font-dotmatrix text-sm text-foreground"
-        >
-          {initials(name)}
-        </span>
-        <div className="min-w-0 flex-1">
-          <p className="truncate text-sm font-normal text-foreground">{name}</p>
-          {role ? <p className="truncate text-xs font-normal text-muted-foreground">{role}</p> : null}
+    <Card data-slot="agent-monitor" size="sm" className={cn("w-full max-w-md", className)}>
+      <CardHeader>
+        <div className="flex items-center gap-3">
+          <Avatar size="lg">
+            <AvatarFallback className="font-dotmatrix text-xs">{initials(name)}</AvatarFallback>
+          </Avatar>
+          <div className="min-w-0 flex-1">
+            <p className="truncate text-sm font-normal text-foreground">{name}</p>
+            {role ? (
+              <p className="truncate text-xs font-normal text-muted-foreground">{role}</p>
+            ) : null}
+          </div>
+          <StatusIndicator
+            status={toStatus(status)}
+            label={status}
+            className="shrink-0 text-xs"
+          />
         </div>
-        <span className="inline-flex shrink-0 items-center gap-1.5 font-dotmatrix text-[0.65rem] text-brand">
-          <span aria-hidden className="size-1.5 rounded-full bg-brand s02-breathe" />
-          {status.toUpperCase()}
-        </span>
-      </div>
+      </CardHeader>
 
-      <div className="flex flex-col gap-1.5">
-        <div className="flex items-baseline justify-between gap-3">
-          <p className="text-micro">Current step</p>
-          <span
-            role="timer"
-            aria-label={`Elapsed ${formatElapsed(elapsed)}`}
-            className="inline-flex items-center gap-1.5 font-dotmatrix text-sm text-foreground tabular-nums"
-          >
-            <Timer weight="light" className="size-3.5 text-muted-foreground" aria-hidden />
-            {formatElapsed(elapsed)}
-          </span>
-        </div>
-        <p className="text-sm font-normal text-foreground">{currentStep}</p>
-        {currentTool ? (
-          <span>
-            <Chip variant="muted" className="font-dotmatrix text-[0.65rem]">
+      <CardContent className="flex flex-col gap-3">
+        <div className="flex flex-col gap-1.5">
+          <div className="flex items-baseline justify-between gap-3">
+            <p className="text-micro">Current step</p>
+            <span
+              role="timer"
+              aria-label={`Elapsed ${formatElapsed(elapsed)}`}
+              className="inline-flex items-center gap-1.5 font-dotmatrix text-sm text-foreground tabular-nums"
+            >
+              <Timer weight="light" className="size-3.5 text-muted-foreground" aria-hidden />
+              {formatElapsed(elapsed)}
+            </span>
+          </div>
+          <p className="text-sm font-normal text-foreground">{currentStep}</p>
+          {currentTool ? (
+            <Chip variant="muted" className="w-fit font-dotmatrix text-[0.65rem]">
               {currentTool}
             </Chip>
-          </span>
+          ) : null}
+        </div>
+
+        {finishedSteps.length > 0 ? (
+          <>
+            <Separator />
+            <TaskChecklist
+              variant="plain"
+              title="Finished"
+              steps={finishedSteps.map((step) => ({
+                label: step.label,
+                state: "done" as const,
+                detail: step.tool,
+              }))}
+            />
+          </>
         ) : null}
-      </div>
 
-      {finishedSteps.length > 0 ? (
-        <div className="flex flex-col gap-2">
-          <p className="text-micro">Finished</p>
-          <ul className="flex flex-col gap-1.5">
-            {finishedSteps.map((step, index) => (
-              <li key={`${step.label}-${index}`} className="flex items-center gap-2.5">
-                <Check weight="light" className="size-4 shrink-0 text-brand" aria-hidden />
-                <span className="min-w-0 flex-1 truncate text-sm font-normal text-muted-foreground">
-                  {step.label}
-                </span>
-                {step.tool ? (
-                  <Chip variant="muted" className="font-dotmatrix text-[0.65rem]">
-                    {step.tool}
-                  </Chip>
-                ) : null}
-              </li>
-            ))}
-          </ul>
-        </div>
-      ) : null}
-
-      {showApproval ? (
-        <div className="flex flex-col gap-3 rounded-xl bg-muted/40 p-3">
-          <div className="flex items-center gap-2">
-            <Warning weight="light" className="size-4 shrink-0 text-rx-amber" aria-hidden />
-            <p className="font-dotmatrix text-[0.65rem] tracking-widest text-rx-amber uppercase">
-              Awaiting OK
-            </p>
-          </div>
-          {decision === "pending" ? (
-            <>
-              {approvalTitle ? (
-                <p className="text-sm font-normal text-foreground">{approvalTitle}</p>
-              ) : null}
-              {approvalDescription ? (
-                <p className="text-sm font-normal text-muted-foreground">{approvalDescription}</p>
-              ) : null}
-              {command ? (
-                <pre className="flex items-start gap-2 overflow-x-auto rounded-lg bg-muted/60 p-3 font-dotmatrix text-xs text-foreground">
-                  <Terminal weight="light" className="mt-px size-3.5 shrink-0 text-muted-foreground" aria-hidden />
-                  <span className="whitespace-pre">{command}</span>
-                </pre>
-              ) : null}
-              <div className="flex items-center gap-2">
-                <Button variant="secondary" size="sm" onClick={deny} className="flex-1">
-                  <X weight="light" className="size-3.5" aria-hidden />
-                  Deny
-                </Button>
-                <Button size="sm" onClick={approve} className="flex-1">
-                  <Check weight="light" className="size-3.5" aria-hidden />
-                  Approve
-                </Button>
-              </div>
-            </>
-          ) : (
-            <div className="flex items-center gap-2.5">
-              {decision === "approved" ? (
-                <Check weight="light" className="size-4 shrink-0 text-brand" aria-hidden />
-              ) : (
-                <X weight="light" className="size-4 shrink-0 text-rx-rose" aria-hidden />
-              )}
-              <p className="min-w-0 flex-1 truncate text-sm font-normal text-muted-foreground">
-                {decision === "approved" ? "Approved" : "Denied"}
-                {approvalTitle ? ` · ${approvalTitle}` : ""}
-              </p>
-              <Button
-                variant="ghost"
-                size="sm"
-                onClick={() => setDecision("pending")}
-                className="shrink-0 text-muted-foreground"
-              >
-                Undo
-              </Button>
-            </div>
-          )}
-        </div>
-      ) : null}
-
-      {(costText !== undefined || tokensSoFar !== undefined || finishedSteps.length > 0) ? (
-        <div className="grid grid-cols-3 gap-3">
-          {costText !== undefined ? (
-            <div className="flex flex-col gap-0.5">
-              <span className="text-micro">Cost so far</span>
-              <span className="font-dotmatrix text-sm text-foreground tabular-nums">{costText}</span>
-            </div>
-          ) : (
-            <span />
-          )}
-          {tokensSoFar !== undefined ? (
-            <div className="flex flex-col gap-0.5">
-              <span className="text-micro">Tokens</span>
-              <span className="font-dotmatrix text-sm text-foreground tabular-nums">
-                {formatTokens(tokensSoFar)}
+        {showApproval ? (
+          <>
+            <Separator />
+            <div className="flex flex-col gap-2">
+              <span className="text-micro inline-flex items-center gap-1.5">
+                <TriangleAlertIcon className="size-3.5" aria-hidden />
+                Awaiting OK
               </span>
+              <ApprovalCard
+                variant="plain"
+                title={approvalTitle ?? "Approve the next action"}
+                description={approvalDescription}
+                command={command}
+                onApprove={onApprove}
+                onDeny={onDeny}
+              />
             </div>
-          ) : (
-            <span />
-          )}
-          <div className="flex flex-col gap-0.5">
-            <span className="text-micro">Steps done</span>
-            <span className="font-dotmatrix text-sm text-foreground tabular-nums">{finishedSteps.length}</span>
-          </div>
-        </div>
-      ) : null}
-    </div>
+          </>
+        ) : null}
+
+        {costText !== undefined ||
+        tokensSoFar !== undefined ||
+        finishedSteps.length > 0 ? (
+          <>
+            <Separator />
+            <div className="grid grid-cols-3 gap-x-3 gap-y-2">
+              <Stat label="Cost so far" value={costText ?? "—"} />
+              <Stat label="Tokens" value={tokensSoFar !== undefined ? formatTokens(tokensSoFar) : "—"} />
+              <Stat label="Steps done" value={finishedSteps.length} />
+            </div>
+          </>
+        ) : null}
+      </CardContent>
+    </Card>
   )
 }
 

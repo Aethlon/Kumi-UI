@@ -1,5 +1,11 @@
+import * as React from "react"
+
 import { Avatar, AvatarFallback } from "../avatar/avatar"
+import { Badge } from "../badge/badge"
+import { Card, CardContent, CardHeader } from "../card/card"
 import { Chip } from "../chip/chip"
+import { Separator } from "../separator/separator"
+import { StatusIndicator, type Status } from "../status-indicator/status-indicator"
 import { ChevronRightIcon } from "@kumi/icons"
 import { cn } from "@kumi/utils"
 
@@ -17,18 +23,12 @@ interface AgentWorkbenchOutput {
   meta?: string
 }
 
-const TOOL_DOT: Record<WorkbenchToolStatus, string> = {
-  done: "bg-brand",
-  running: "bg-rx-amber s02-breathe",
-  idle: "bg-muted-foreground/40",
-  error: "bg-rx-rose",
-}
-
-const TOOL_LABEL: Record<WorkbenchToolStatus, string> = {
-  done: "Done",
-  running: "Running",
-  idle: "Idle",
-  error: "Error",
+/* Tool state rides on the shared status vocabulary instead of a local dot map. */
+const TOOL_STATUS: Record<WorkbenchToolStatus, { status: Status; label: string }> = {
+  done: { status: "complete", label: "Done" },
+  running: { status: "running", label: "Running" },
+  idle: { status: "idle", label: "Idle" },
+  error: { status: "error", label: "Error" },
 }
 
 function initials(name: string) {
@@ -44,24 +44,34 @@ function ColumnHeader({
   label,
   count,
   active,
+  onSelect,
 }: {
   label: string
   count?: number
   active: boolean
+  onSelect: () => void
 }) {
   return (
-    <div className="flex items-center gap-2">
+    <button
+      type="button"
+      aria-pressed={active}
+      onClick={onSelect}
+      className="flex w-full items-center gap-2 rounded-lg py-0.5 text-left outline-none transition-colors duration-[var(--duration-micro)] ease-[var(--ease-snappy)] focus-visible:ring-3 focus-visible:ring-ring/50"
+    >
       <span
         aria-hidden
-        className={cn("size-1.5 shrink-0 rounded-full", active ? "bg-brand" : "bg-border")}
+        className={cn(
+          "size-1.5 shrink-0 rounded-full transition-colors duration-[var(--duration-micro)] ease-[var(--ease-snappy)]",
+          active ? "bg-brand" : "bg-border",
+        )}
       />
-      <p className={cn("text-micro", active && "text-brand")}>{label}</p>
+      <span className={cn("text-micro truncate", active && "text-brand")}>{label}</span>
       {count !== undefined ? (
-        <span className="ml-auto font-dotmatrix text-xs text-muted-foreground">
+        <Badge variant="outline" className="ml-auto font-dotmatrix text-[0.65rem] tabular-nums">
           {count}
-        </span>
+        </Badge>
       ) : null}
-    </div>
+    </button>
   )
 }
 
@@ -71,7 +81,9 @@ function AgentWorkbench({
   files = [],
   tools = [],
   output,
-  activeStep = "tools",
+  activeStep,
+  defaultActiveStep = "tools",
+  onStepChange,
   title = "Workbench",
   className,
 }: {
@@ -80,144 +92,156 @@ function AgentWorkbench({
   files?: string[]
   tools?: AgentWorkbenchTool[]
   output?: AgentWorkbenchOutput
+  /** Controlled active column; omit to let the component manage it. */
   activeStep?: WorkbenchStep
+  /** Initial column when uncontrolled. */
+  defaultActiveStep?: WorkbenchStep
+  onStepChange?: (step: WorkbenchStep) => void
   title?: string
   className?: string
 }) {
+  const [internalStep, setInternalStep] = React.useState<WorkbenchStep>(defaultActiveStep)
+  const currentStep = activeStep ?? internalStep
+
+  function selectStep(step: WorkbenchStep) {
+    if (activeStep === undefined) setInternalStep(step)
+    onStepChange?.(step)
+  }
+
   return (
-    <div
-      data-slot="agent-workbench"
-      className={cn(
-        "flex w-full flex-col gap-4 rounded-2xl bg-card p-4 shadow-[var(--shadow-card)]",
-        className,
-      )}
-    >
-      <div className="flex items-baseline justify-between gap-3">
-        <p className="text-micro">{title}</p>
-        {agent.role ? (
-          <p className="font-dotmatrix text-xs text-muted-foreground">
-            {agent.role.toUpperCase()}
-          </p>
-        ) : null}
-      </div>
-
-      <div className="flex flex-wrap items-center gap-3">
-        <div className="flex items-center gap-2.5">
-          <Avatar>
-            <AvatarFallback className="font-dotmatrix text-xs">
-              {initials(requester.name)}
-            </AvatarFallback>
-          </Avatar>
-          <div className="min-w-0">
-            <p className="truncate text-sm font-normal text-foreground">
-              {requester.name}
+    <Card data-slot="agent-workbench" size="sm" className={cn("w-full", className)}>
+      <CardHeader>
+        <div className="flex items-baseline justify-between gap-3">
+          <p className="text-micro">{title}</p>
+          {agent.role ? (
+            <p className="font-dotmatrix text-xs text-muted-foreground">
+              {agent.role.toUpperCase()}
             </p>
-            {requester.detail ? (
-              <p className="truncate font-dotmatrix text-[0.65rem] text-muted-foreground">
-                {requester.detail}
-              </p>
-            ) : null}
-          </div>
+          ) : null}
         </div>
+      </CardHeader>
 
-        <span aria-hidden className="flex min-w-8 flex-1 items-center gap-1">
-          <span className="h-px flex-1 bg-border/60" />
-          <ChevronRightIcon className="size-3.5 shrink-0 text-muted-foreground" />
-        </span>
+      <CardContent className="flex flex-col gap-4">
+        <div className="flex flex-wrap items-center gap-3">
+          <div className="flex min-w-0 items-center gap-2.5">
+            <Avatar>
+              <AvatarFallback className="font-dotmatrix text-xs">
+                {initials(requester.name)}
+              </AvatarFallback>
+            </Avatar>
+            <div className="min-w-0">
+              <p className="truncate text-sm font-normal text-foreground">{requester.name}</p>
+              {requester.detail ? (
+                <p className="truncate font-dotmatrix text-[0.65rem] text-muted-foreground">
+                  {requester.detail}
+                </p>
+              ) : null}
+            </div>
+          </div>
 
-        <div className="flex items-center gap-2.5">
-          <span
-            aria-hidden
-            className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-brand/10 font-dotmatrix text-xs text-brand"
-          >
-            {initials(agent.name)}
+          <span aria-hidden className="flex min-w-8 flex-1 items-center gap-1">
+            <Separator className="flex-1" />
+            <ChevronRightIcon className="size-3.5 shrink-0 text-muted-foreground" />
           </span>
-          <div className="min-w-0">
-            <p className="truncate text-sm font-normal text-foreground">{agent.name}</p>
-            {agent.role ? (
-              <p className="truncate text-xs font-normal text-muted-foreground">
-                {agent.role}
-              </p>
-            ) : null}
+
+          <div className="flex min-w-0 items-center gap-2.5">
+            <Avatar>
+              <AvatarFallback className="bg-brand/10 font-dotmatrix text-xs text-brand">
+                {initials(agent.name)}
+              </AvatarFallback>
+            </Avatar>
+            <div className="min-w-0">
+              <p className="truncate text-sm font-normal text-foreground">{agent.name}</p>
+              {agent.role ? (
+                <p className="truncate text-xs font-normal text-muted-foreground">{agent.role}</p>
+              ) : null}
+            </div>
           </div>
         </div>
-      </div>
 
-      <div className="grid gap-4 sm:grid-cols-3">
-        <section aria-label="Files given" className="flex flex-col gap-2.5">
-          <ColumnHeader label="Given" count={files.length} active={activeStep === "files"} />
-          {files.length ? (
-            <div className="flex flex-wrap gap-1.5">
-              {files.map((file) => (
-                <Chip
-                  key={file}
-                  variant="secondary"
-                  className="font-dotmatrix text-[0.65rem]"
-                >
-                  {file}
-                </Chip>
-              ))}
-            </div>
-          ) : (
-            <p className="text-xs font-normal text-muted-foreground">No files given</p>
-          )}
-        </section>
-
-        <section
-          aria-label="Tools"
-          className="flex flex-col gap-2.5 border-border/30 max-sm:border-t max-sm:pt-4 sm:border-l sm:pl-4"
-        >
-          <ColumnHeader label="Tools" count={tools.length} active={activeStep === "tools"} />
-          {tools.length ? (
-            <div className="flex flex-wrap gap-1.5">
-              {tools.map((tool) => {
-                const status = tool.status ?? "idle"
-                return (
-                  <Chip key={tool.name} variant="muted">
-                    <span
-                      aria-hidden
-                      className={cn("size-1.5 shrink-0 rounded-full", TOOL_DOT[status])}
-                    />
-                    <span className="font-dotmatrix text-[0.65rem]">{tool.name}</span>
-                    <span className="sr-only">({TOOL_LABEL[status]})</span>
+        <div className="flex flex-col gap-4 sm:flex-row">
+          <section aria-label="Files given" className="flex min-w-0 flex-1 flex-col gap-2.5">
+            <ColumnHeader
+              label="Given"
+              count={files.length}
+              active={currentStep === "files"}
+              onSelect={() => selectStep("files")}
+            />
+            {files.length ? (
+              <div className="flex flex-wrap gap-1.5">
+                {files.map((file) => (
+                  <Chip key={file} variant="secondary" className="font-dotmatrix text-[0.65rem]">
+                    {file}
                   </Chip>
-                )
-              })}
-            </div>
-          ) : (
-            <p className="text-xs font-normal text-muted-foreground">No tools called yet</p>
-          )}
-        </section>
+                ))}
+              </div>
+            ) : (
+              <p className="text-xs font-normal text-muted-foreground">No files given</p>
+            )}
+          </section>
 
-        <section
-          aria-label="Output"
-          className="flex flex-col gap-2.5 border-border/30 max-sm:border-t max-sm:pt-4 sm:border-l sm:pl-4"
-        >
-          <ColumnHeader label="Output" active={activeStep === "output"} />
-          {output ? (
-            <div className="rounded-xl bg-muted/50 p-3">
-              <p className="truncate text-sm font-normal text-foreground">
-                {output.title}
-              </p>
-              {output.body ? (
-                <p className="mt-1 line-clamp-3 text-xs leading-relaxed font-normal text-muted-foreground">
-                  {output.body}
-                </p>
-              ) : null}
-              {output.meta ? (
-                <p className="mt-2 font-dotmatrix text-[0.65rem] text-muted-foreground">
-                  {output.meta}
-                </p>
-              ) : null}
-            </div>
-          ) : (
-            <p className="text-xs font-normal text-muted-foreground">
-              Waiting for output
-            </p>
-          )}
-        </section>
-      </div>
-    </div>
+          <Separator className="sm:hidden" />
+          <Separator orientation="vertical" className="max-sm:hidden" />
+
+          <section aria-label="Tools" className="flex min-w-0 flex-1 flex-col gap-2.5">
+            <ColumnHeader
+              label="Tools"
+              count={tools.length}
+              active={currentStep === "tools"}
+              onSelect={() => selectStep("tools")}
+            />
+            {tools.length ? (
+              <div className="flex flex-wrap gap-1.5">
+                {tools.map((tool) => {
+                  const state = TOOL_STATUS[tool.status ?? "idle"]
+                  return (
+                    <Chip key={tool.name} variant="muted">
+                      <StatusIndicator
+                        status={state.status}
+                        label={state.label}
+                        showLabel={false}
+                        className="[&>span:first-child]:size-1.5"
+                      />
+                      <span className="font-dotmatrix text-[0.65rem]">{tool.name}</span>
+                    </Chip>
+                  )
+                })}
+              </div>
+            ) : (
+              <p className="text-xs font-normal text-muted-foreground">No tools called yet</p>
+            )}
+          </section>
+
+          <Separator className="sm:hidden" />
+          <Separator orientation="vertical" className="max-sm:hidden" />
+
+          <section aria-label="Output" className="flex min-w-0 flex-1 flex-col gap-2.5">
+            <ColumnHeader
+              label="Output"
+              active={currentStep === "output"}
+              onSelect={() => selectStep("output")}
+            />
+            {output ? (
+              <div className="rounded-xl bg-muted/50 p-3">
+                <p className="truncate text-sm font-normal text-foreground">{output.title}</p>
+                {output.body ? (
+                  <p className="mt-1 line-clamp-3 text-xs leading-relaxed font-normal text-muted-foreground">
+                    {output.body}
+                  </p>
+                ) : null}
+                {output.meta ? (
+                  <p className="mt-2 font-dotmatrix text-[0.65rem] text-muted-foreground">
+                    {output.meta}
+                  </p>
+                ) : null}
+              </div>
+            ) : (
+              <p className="text-xs font-normal text-muted-foreground">Waiting for output</p>
+            )}
+          </section>
+        </div>
+      </CardContent>
+    </Card>
   )
 }
 

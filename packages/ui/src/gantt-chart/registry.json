@@ -3,13 +3,16 @@
   "name": "gantt-chart",
   "type": "registry:ui",
   "title": "Gantt Chart",
-  "description": "Kumi Gantt Chart component.",
+  "description": "Date-scaled project schedule with task bars, progress, milestones, dependencies and a today line.",
   "category": "Data display",
   "version": "0.1.0",
   "status": "stable",
+  "tags": ["gantt", "schedule", "timeline", "project", "progress", "milestone"],
+  "dependencies": [],
+  "registryDependencies": ["@kumi/utils", "@kumi/badge", "@kumi/table", "@kumi/tooltip"],
   "files": [
     {
-      "path": "packages/ui/src/data-display/gantt-chart/gantt-chart.tsx",
+      "path": "packages/ui/src/gantt-chart/gantt-chart.tsx",
       "type": "registry:ui"
     }
   ],

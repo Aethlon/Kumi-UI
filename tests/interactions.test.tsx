@@ -306,8 +306,18 @@ describe("composite interactions", () => {
 
   it("StreamingText completes under reduced motion and fires onComplete", async () => {
     const onComplete = vi.fn()
-    render(<StreamingText text="Hello streamed world" onComplete={onComplete} />)
-    await waitFor(() => expect(screen.getByText("Hello streamed world")).toBeInTheDocument())
+    const { container } = render(
+      <StreamingText text="Hello streamed world" onComplete={onComplete} />,
+    )
+    await waitFor(() =>
+      expect(container.querySelector('[data-slot="streaming-text"]')).toHaveAttribute(
+        "data-complete",
+        "true",
+      ),
+    )
+    expect(container.querySelector('[data-slot="streaming-text"]')).toHaveTextContent(
+      "Hello streamed world",
+    )
     expect(onComplete).toHaveBeenCalled()
   })
 

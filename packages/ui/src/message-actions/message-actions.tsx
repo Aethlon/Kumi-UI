@@ -1,23 +1,37 @@
 import * as React from "react"
-import { ArrowClockwise, Copy } from "@phosphor-icons/react"
+import {
+  ArrowClockwise,
+  CopySimple,
+  ThumbsDown,
+  ThumbsUp,
+} from "@phosphor-icons/react"
 
-import { Button } from "../button/button"
 import { CheckIcon } from "@kumi/icons"
 import { cn } from "@kumi/utils"
+
+import { IconButton } from "../icon-button/icon-button"
+import { Separator } from "../separator/separator"
+
+type MessageFeedback = "good" | "bad" | null
 
 function MessageActions({
   text,
   onCopy,
   onRegenerate,
+  onFeedback,
+  revealOnHover = true,
   className,
 }: {
   text?: string
   onCopy?: () => void
   onRegenerate?: () => void
+  onFeedback?: (feedback: MessageFeedback) => void
+  /** Fade the row in when the parent `Message` is hovered or focused. */
+  revealOnHover?: boolean
   className?: string
 }) {
   const [copied, setCopied] = React.useState(false)
-  const [feedback, setFeedback] = React.useState<"good" | "bad" | null>(null)
+  const [feedback, setFeedback] = React.useState<MessageFeedback>(null)
 
   React.useEffect(() => {
     if (!copied) return
@@ -37,63 +51,83 @@ function MessageActions({
     setCopied(true)
   }
 
+  function toggleFeedback(next: Exclude<MessageFeedback, null>) {
+    const value = feedback === next ? null : next
+    setFeedback(value)
+    onFeedback?.(value)
+  }
+
   return (
     <div
       data-slot="message-actions"
-      className={cn("flex items-center gap-1", className)}
+      role="toolbar"
+      aria-label="Message actions"
+      className={cn(
+        "flex items-center gap-0.5 transition-[opacity,translate] duration-200 ease-[var(--ease-smooth)]",
+        revealOnHover &&
+          "md:translate-y-0.5 md:opacity-0 md:group-focus-within/message:translate-y-0 md:group-focus-within/message:opacity-100 md:group-hover/message:translate-y-0 md:group-hover/message:opacity-100",
+        className
+      )}
     >
-      <Button
-        variant="ghost"
-        size="sm"
+      <IconButton
+        label={copied ? "Copied" : "Copy"}
         onClick={copy}
-        aria-label={copied ? "Copied" : "Copy response"}
-        className="gap-1.5 text-muted-foreground"
-      >
-        {copied ? (
-          <CheckIcon className="text-brand" />
-        ) : (
-          <Copy size={16} weight="light" />
-        )}
-        {copied ? "Copied" : "Copy"}
-      </Button>
+        icon={
+          copied ? (
+            <CheckIcon className="s02-check-pop size-3.5 text-brand" />
+          ) : (
+            <CopySimple size={15} weight="light" />
+          )
+        }
+        className="size-10 text-muted-foreground sm:size-8"
+      />
       {onRegenerate ? (
-        <Button
-          variant="ghost"
-          size="sm"
+        <IconButton
+          label="Regenerate"
           onClick={onRegenerate}
-          className="gap-1.5 text-muted-foreground"
-        >
-          <ArrowClockwise size={16} weight="light" />
-          Retry
-        </Button>
+          icon={<ArrowClockwise size={15} weight="light" />}
+          className="size-10 text-muted-foreground sm:size-8"
+        />
       ) : null}
-      <span className="mx-1 h-4 w-px bg-border" aria-hidden />
-      <Button
-        variant="ghost"
-        size="sm"
-        aria-pressed={feedback === "good"}
-        onClick={() => setFeedback((f) => (f === "good" ? null : "good"))}
+      <Separator
+        orientation="vertical"
+        className="mx-0.5 h-4 self-center bg-border/40"
+      />
+      <IconButton
+        label="Helpful"
+        pressed={feedback === "good"}
+        onClick={() => toggleFeedback("good")}
+        icon={
+          <ThumbsUp
+            size={15}
+            weight={feedback === "good" ? "regular" : "light"}
+            className={cn(feedback === "good" && "s02-check-pop")}
+          />
+        }
         className={cn(
-          "text-muted-foreground",
-          feedback === "good" && "bg-brand/10 text-brand hover:text-brand",
+          "size-10 text-muted-foreground sm:size-8",
+          feedback === "good" && "bg-brand/10 text-brand hover:text-brand"
         )}
-      >
-        Helpful
-      </Button>
-      <Button
-        variant="ghost"
-        size="sm"
-        aria-pressed={feedback === "bad"}
-        onClick={() => setFeedback((f) => (f === "bad" ? null : "bad"))}
+      />
+      <IconButton
+        label="Not helpful"
+        pressed={feedback === "bad"}
+        onClick={() => toggleFeedback("bad")}
+        icon={
+          <ThumbsDown
+            size={15}
+            weight={feedback === "bad" ? "regular" : "light"}
+            className={cn(feedback === "bad" && "s02-check-pop")}
+          />
+        }
         className={cn(
-          "text-muted-foreground",
-          feedback === "bad" && "bg-muted text-foreground",
+          "size-10 text-muted-foreground sm:size-8",
+          feedback === "bad" && "bg-muted text-foreground"
         )}
-      >
-        Not helpful
-      </Button>
+      />
     </div>
   )
 }
 
 export { MessageActions }
+export type { MessageFeedback }

@@ -10,6 +10,12 @@
     font-weight: 400;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    /* Stable viewport unit: 100vh includes the retracted mobile browser
+       chrome, so the shell is taller than the screen and every layout that
+       depends on it jumps when the URL bar collapses. svh is the small,
+       always-true height. vh stays first as the fallback. */
+    min-height: 100vh;
+    min-height: 100svh;
   }
 
   button:not(:disabled),
@@ -19,11 +25,24 @@
 
   html {
     @apply font-sans;
-    scroll-behavior: smooth;
     /* Rem anchor: 1rem = 16px so Tailwind's rem spacing lands exactly on the
        8pt grid (p-2 = 8px, p-4 = 16px, p-6 = 24px, p-8 = 32px, p-12 = 48px).
        Type scales with the reader's font size; spacing stays measured. */
     font-size: 100%;
+    /* Always reserve the scrollbar track. Route changes swap long and short
+       pages; without this the 4px track appears/disappears and the entire
+       layout slides sideways on every navigation. */
+    scrollbar-gutter: stable;
+    /* Instant jumps on touch. A multi-thousand-pixel smooth glide after a tap
+       reads as the page sliding on its own under your thumb. Fine pointers
+       keep the tween (see the media query below). */
+    scroll-behavior: auto;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    html {
+      scroll-behavior: smooth;
+    }
   }
 
   ::selection {
@@ -51,6 +70,21 @@
   ::-webkit-scrollbar-thumb:hover {
     background: var(--s02-smoke);
   }
+
+  /* Long unbroken strings — record IDs (#A013F), hashes, URLs, paths, code —
+     must wrap instead of widening the page. Horizontal drag is the most
+     common "the screen moved" report on a phone. `anywhere` also collapses
+     the min-content size, so one wide mono string can no longer push a
+     flex/grid track past the viewport edge. `break-word` is the legacy form. */
+  code,
+  kbd,
+  samp,
+  pre,
+  .font-dotmatrix,
+  [data-slot="code"] {
+    overflow-wrap: break-word;
+    overflow-wrap: anywhere;
+  }
 }
 
 /* =============================================================================
@@ -77,7 +111,16 @@ html {
   -webkit-tap-highlight-color: transparent;
 }
 
+/* The document is the app shell. `contain` stops scroll chaining and the
+   rubber-band yank at the top/bottom of the page, where a flick otherwise
+   pulls the whole viewport (and any fixed chrome with it) off its axis.
+   Scoped to touch: desktop trackpad overscroll stays native. */
 @media (pointer: coarse) {
+  html,
+  body {
+    overscroll-behavior-y: contain;
+  }
+
   [data-slot="button"],
   [role="tab"] {
     min-height: 2.5rem;

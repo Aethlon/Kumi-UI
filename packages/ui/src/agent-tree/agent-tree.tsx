@@ -1,7 +1,11 @@
 import * as React from "react"
 
+import { Avatar, AvatarFallback } from "../avatar/avatar"
+import { Badge } from "../badge/badge"
+import { Button } from "../button/button"
+import { Card, CardContent, CardHeader, CardTitle } from "../card/card"
 import { StatusIndicator, type Status } from "../status-indicator/status-indicator"
-import { ChevronDownIcon, ChevronRightIcon } from "@kumi/icons"
+import { ChevronRightIcon } from "@kumi/icons"
 import { cn } from "@kumi/utils"
 
 interface AgentNode {
@@ -54,41 +58,48 @@ function AgentTreeRow({
 }) {
   const hasChildren = Boolean(node.children?.length)
   const open = hasChildren && !collapsed.has(node.id)
+  const panelId = `agent-tree-children-${node.id}`
 
   return (
     <div>
       <div
         data-slot="agent-tree-row"
         data-depth={depth}
-        className="flex items-center gap-2.5 rounded-lg px-2 py-1.5 transition-colors duration-[var(--duration-layout)] ease-[var(--ease-smooth)] hover:bg-muted/60"
+        className="flex items-center gap-2.5 rounded-lg px-1.5 py-1.5 transition-colors duration-[var(--duration-micro)] ease-[var(--ease-snappy)] hover:bg-muted/60"
       >
         {hasChildren ? (
-          <button
-            type="button"
+          <Button
+            variant="ghost"
+            size="icon-xs"
             aria-expanded={open}
+            aria-controls={panelId}
             aria-label={`${open ? "Collapse" : "Expand"} ${node.name}`}
             onClick={() => onToggle(node.id)}
-            className="flex size-5 shrink-0 items-center justify-center rounded-md text-muted-foreground transition-transform duration-[var(--duration-layout)] ease-[var(--ease-smooth)] hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none"
+            className="shrink-0"
           >
-            {open ? (
-              <ChevronDownIcon className="size-3.5" />
-            ) : (
+            <span
+              aria-hidden
+              className={cn(
+                "inline-flex transition-transform duration-[var(--duration-layout)] ease-[var(--ease-smooth)]",
+                open && "rotate-90",
+              )}
+            >
               <ChevronRightIcon className="size-3.5" />
-            )}
-          </button>
+            </span>
+          </Button>
         ) : (
-          <span aria-hidden className="size-5 shrink-0" />
+          <span aria-hidden className="size-6 shrink-0" />
         )}
-        <span
-          aria-hidden
-          className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-muted font-dotmatrix text-xs text-foreground"
-        >
-          {initials(node.name)}
-        </span>
+
+        <Avatar className="shrink-0">
+          <AvatarFallback className="font-dotmatrix text-xs">{initials(node.name)}</AvatarFallback>
+        </Avatar>
+
         <div className="min-w-0 flex-1">
           <p className="truncate text-sm font-normal text-foreground">{node.name}</p>
           <p className="truncate text-xs font-normal text-muted-foreground">{node.role}</p>
         </div>
+
         {node.status ? (
           <StatusIndicator status={node.status} showLabel={false} className="shrink-0" />
         ) : null}
@@ -96,8 +107,12 @@ function AgentTreeRow({
           <span className="shrink-0 font-dotmatrix text-xs text-muted-foreground">{node.cost}</span>
         ) : null}
       </div>
+
       {hasChildren && open ? (
-        <div className="ml-5 border-l border-border/40 pl-3">
+        <div
+          id={panelId}
+          className="s02-pop-in ml-6 border-l border-border/40 pl-3"
+        >
           {node.children!.map((child) => (
             <AgentTreeRow
               key={child.id}
@@ -140,24 +155,16 @@ function AgentTree({
   const total = totalCost(nodes)
 
   return (
-    <div
-      data-slot="agent-tree"
-      className={cn(
-        "flex w-full max-w-md flex-col rounded-2xl bg-card p-3 shadow-[var(--shadow-card)]",
-        className,
-      )}
-    >
-      <div className="flex items-baseline justify-between gap-3 px-2 pt-1 pb-2">
-        <p className="text-sm font-normal text-foreground">{title}</p>
-        <p className="font-dotmatrix text-xs text-muted-foreground">
-          TOTAL{" "}
-          <span className="text-foreground">
-            $
-            {total.toFixed(2)}
-          </span>
-        </p>
-      </div>
-      <div className="flex flex-col">
+    <Card data-slot="agent-tree" size="sm" className={cn("w-full max-w-md", className)}>
+      <CardHeader>
+        <div className="flex items-baseline justify-between gap-3">
+          <CardTitle className="truncate">{title}</CardTitle>
+          <Badge variant="outline" className="font-dotmatrix text-[0.65rem] tabular-nums">
+            TOTAL ${total.toFixed(2)}
+          </Badge>
+        </div>
+      </CardHeader>
+      <CardContent className="flex flex-col">
         {nodes.map((node) => (
           <AgentTreeRow
             key={node.id}
@@ -167,8 +174,8 @@ function AgentTree({
             onToggle={toggle}
           />
         ))}
-      </div>
-    </div>
+      </CardContent>
+    </Card>
   )
 }
 

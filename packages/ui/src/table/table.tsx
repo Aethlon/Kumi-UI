@@ -4,11 +4,25 @@ import * as React from "react"
 
 import { cn } from "@kumi/utils"
 
-function Table({ className, ...props }: React.ComponentProps<"table">) {
+/*
+ * Table primitives — borderless matte surface, hairline row rules only where
+ * a divider is semantically required. Rows are 40px tall (denser than a card
+ * list), data cells tabular, and the container owns horizontal scrolling so a
+ * wide table never widens the page.
+ */
+
+function Table({
+  className,
+  containerClassName,
+  ...props
+}: React.ComponentProps<"table"> & { containerClassName?: string }) {
   return (
     <div
       data-slot="table-container"
-      className="relative w-full overflow-x-auto"
+      className={cn(
+        "relative w-full max-w-full overflow-x-auto overscroll-x-contain",
+        containerClassName,
+      )}
     >
       <table
         data-slot="table"
@@ -23,7 +37,10 @@ function TableHeader({ className, ...props }: React.ComponentProps<"thead">) {
   return (
     <thead
       data-slot="table-header"
-      className={cn(className)}
+      className={cn(
+        "[&_tr]:border-b [&_tr]:border-border/40 [&_tr:hover]:bg-transparent",
+        className,
+      )}
       {...props}
     />
   )
@@ -33,7 +50,10 @@ function TableBody({ className, ...props }: React.ComponentProps<"tbody">) {
   return (
     <tbody
       data-slot="table-body"
-      className={cn("[&_tr:last-child]:border-0", className)}
+      className={cn(
+        "[&>tr]:border-b [&>tr]:border-border/30 [&>tr:last-child]:border-0",
+        className,
+      )}
       {...props}
     />
   )
@@ -43,7 +63,10 @@ function TableFooter({ className, ...props }: React.ComponentProps<"tfoot">) {
   return (
     <tfoot
       data-slot="table-footer"
-      className={cn("font-normal", className)}
+      className={cn(
+        "border-t border-border/40 font-normal [&>tr]:border-0 [&>tr:hover]:bg-transparent",
+        className,
+      )}
       {...props}
     />
   )
@@ -54,8 +77,8 @@ function TableRow({ className, ...props }: React.ComponentProps<"tr">) {
     <tr
       data-slot="table-row"
       className={cn(
-        "relative transition-colors duration-[var(--duration-micro)] ease-[var(--ease-snappy)] hover:bg-muted/30 has-aria-expanded:bg-muted/30 data-[state=selected]:bg-brand/10 data-[state=selected]:hover:bg-brand/10 before:absolute before:inset-y-0 before:left-0 before:w-0.5 before:bg-brand before:opacity-0 before:transition-opacity before:duration-[var(--duration-micro)] before:ease-[var(--ease-snappy)] hover:before:opacity-100 data-[state=selected]:before:opacity-100",
-        className
+        "group/row relative transition-colors duration-[var(--duration-micro)] ease-[var(--ease-snappy)] hover:bg-muted/30 focus-within:bg-muted/30 data-[state=selected]:bg-brand/10 data-[state=selected]:hover:bg-brand/10",
+        className,
       )}
       {...props}
     />
@@ -67,8 +90,8 @@ function TableHead({ className, ...props }: React.ComponentProps<"th">) {
     <th
       data-slot="table-head"
       className={cn(
-        "h-10 px-3 text-left align-middle font-normal whitespace-nowrap text-micro transition-colors duration-[var(--duration-micro)] ease-[var(--ease-snappy)] [&:has(button)]:hover:text-foreground [&:has([role=checkbox])]:pr-0",
-        className
+        "h-9 px-3 text-left align-middle text-micro font-normal whitespace-nowrap transition-colors duration-[var(--duration-micro)] ease-[var(--ease-snappy)] [&:has(button)]:hover:text-foreground [&:has([role=checkbox])]:w-8 [&:has([role=checkbox])]:pr-0 [&[data-align=right]]:text-right",
+        className,
       )}
       {...props}
     />
@@ -80,8 +103,8 @@ function TableCell({ className, ...props }: React.ComponentProps<"td">) {
     <td
       data-slot="table-cell"
       className={cn(
-        "p-3 align-middle whitespace-nowrap text-sm font-normal text-muted-foreground tabular-nums [font-feature-settings:\"tnum\"_1] [&:has([role=checkbox])]:pr-0",
-        className
+        "px-3 py-2.5 align-middle text-sm font-normal whitespace-nowrap text-muted-foreground tabular-nums [&[data-align=right]]:text-right [&:has([role=checkbox])]:w-8 [&:has([role=checkbox])]:pr-0",
+        className,
       )}
       {...props}
     />
@@ -95,7 +118,10 @@ function TableCaption({
   return (
     <caption
       data-slot="table-caption"
-      className={cn("mt-4 text-xs font-normal text-muted-foreground", className)}
+      className={cn(
+        "mt-3 text-xs font-normal text-muted-foreground",
+        className,
+      )}
       {...props}
     />
   )

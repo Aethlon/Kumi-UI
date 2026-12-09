@@ -1,3 +1,12 @@
+import { Avatar, AvatarFallback } from "../avatar/avatar"
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardFooter,
+  CardHeader,
+  CardTitle,
+} from "../card/card"
 import { Progress } from "../progress/progress"
 import { StatusIndicator, type Status } from "../status-indicator/status-indicator"
 import { cn } from "@kumi/utils"
@@ -28,36 +37,35 @@ function AgentCard({
   className?: string
 }) {
   return (
-    <div
-      data-slot="agent-card"
-      className={cn(
-        "flex w-full max-w-sm flex-col gap-3 rounded-2xl bg-card p-4 shadow-[var(--shadow-card)] transition-[transform,box-shadow] duration-200 ease-[var(--ease-snappy)] hover:-translate-y-0.5 hover:shadow-[var(--shadow-modal)]",
-        className,
-      )}
-    >
-      <div className="flex items-center gap-3">
-        <span
-          aria-hidden
-          className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-muted font-dotmatrix text-sm text-foreground ring-2 ring-brand/20"
-        >
-          {initials(name)}
-        </span>
-        <div className="min-w-0 flex-1">
-          <p className="truncate text-sm font-normal text-foreground">{name}</p>
-          {role ? (
-            <p className="truncate text-xs font-normal text-muted-foreground">{role}</p>
-          ) : null}
+    <Card data-slot="agent-card" size="sm" className={cn("w-full max-w-sm", className)}>
+      <CardHeader>
+        <div className="flex items-center gap-3">
+          <Avatar size="lg">
+            <AvatarFallback className="font-dotmatrix text-xs">{initials(name)}</AvatarFallback>
+          </Avatar>
+          <div className="min-w-0 flex-1">
+            <CardTitle className="truncate">{name}</CardTitle>
+            {role ? <CardDescription className="truncate text-xs">{role}</CardDescription> : null}
+          </div>
+          <StatusIndicator status={status} className="shrink-0" />
         </div>
-        <StatusIndicator status={status} />
-      </div>
-      {task ? (
-        <p className="text-sm font-normal text-muted-foreground">{task}</p>
+      </CardHeader>
+
+      {task || progress !== undefined ? (
+        <CardContent className="flex flex-col gap-2">
+          {task ? <p className="text-sm font-normal text-muted-foreground">{task}</p> : null}
+          {progress !== undefined ? (
+            <Progress value={progress} aria-label={`${name} task progress`} />
+          ) : null}
+        </CardContent>
       ) : null}
-      {progress !== undefined ? <Progress value={progress} /> : null}
+
       {meta ? (
-        <p className="font-dotmatrix text-[0.65rem] text-muted-foreground">{meta}</p>
+        <CardFooter>
+          <p className="truncate font-dotmatrix text-[0.65rem] text-muted-foreground">{meta}</p>
+        </CardFooter>
       ) : null}
-    </div>
+    </Card>
   )
 }
 

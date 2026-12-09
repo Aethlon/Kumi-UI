@@ -101,9 +101,12 @@
   animation: s02-breathe 1.8s var(--ease-smooth) infinite;
 }
 
-/* Marquee ticker — seamless loop via duplicated content, pauses on hover */
+/* Marquee ticker — seamless loop via duplicated content, pauses on hover.
+   `min-height` reserves the ticker's own line box, so a late font load or an
+   empty ticker can never change the row height and shift everything below it. */
 @utility s02-marquee {
   animation: s02-marquee 180s linear infinite;
+  min-height: 1rem;
 }
 .s02-marquee:hover {
   animation-play-state: paused;
@@ -144,11 +147,120 @@
   50% { opacity: 0; }
 }
 
-/* Reduced motion — accessibility */
+/* =============================================================================
+   MOBILE STILLNESS — ≤ 639px
+   -----------------------------------------------------------------------------
+   A phone viewport holds several of these loops at once: three aurora layers
+   in the hero, a breathing dot per live row, a shimmer per pending block. Each
+   is calm alone; together they read as a screen that never settles, and every
+   one of them keeps painting while you scroll.
+   Rule: ambient/decorative loops stop outright; state-carrying loops stay.
+   Entrances, overlays, spinners (`.animate-spin`) and carets are untouched —
+   the motion language survives, only the idle drift goes away.
+   ============================================================================= */
+@media (max-width: 639px) {
+  /* Ticker: frozen at its start position. No compositor work, no travel. */
+  .s02-marquee {
+    animation: none;
+    transform: none;
+  }
+
+  /* Breathing dots: static. Brand color still carries the live reading. */
+  .s02-breathe {
+    animation: none;
+  }
+
+  /* Shimmer: a `background-position` tween repaints the whole text box every
+     frame — the most expensive loop in the system, and the most restless.
+     Frozen to plain text (mirrors the vendor's own reduced-motion reset). */
+  .shimmer {
+    animation: none;
+    background-image: none;
+    -webkit-text-fill-color: currentColor;
+  }
+  .shimmer-surface::after {
+    animation: none;
+  }
+
+  /* Framework pulse (Tailwind `animate-pulse`): same reasoning as the dot. */
+  .animate-pulse {
+    animation: none;
+  }
+
+  /* The one exception: a *running* marker is state, not decoration, and never
+     appears more than once per viewport. Keep it, four times slower and
+     shallower, so it settles instead of flickering. */
+  [data-running] .s02-breathe,
+  [data-running].s02-breathe,
+  [class*="data-running:s02-breathe"] {
+    animation: s02-breathe-calm 4.8s var(--ease-smooth) infinite;
+  }
+}
+
+/* Calm breath for semantic live markers on phones: 30% swing, 4.8s. */
+@keyframes s02-breathe-calm {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.7; }
+}
+
+/* =============================================================================
+   OFF-SCREEN PAUSE HOOK
+   -----------------------------------------------------------------------------
+   CSS cannot observe visibility. A decorative loop keeps ticking — and keeps
+   painting — after its element scrolls out of view, and no media query knows
+   where the viewport is. This file provides the CSS half of the contract: the
+   owner toggles `data-motion-paused` on a decorative container from an
+   IntersectionObserver and every loop inside it (including pseudo-elements)
+   parks. See docs/MOBILE-STABILITY.md for the observer and the call sites.
+   Specificity is zero, so this can never fight a layout or utility rule.
+   ============================================================================= */
+:where([data-motion-paused]),
+:where([data-motion-paused])::before,
+:where([data-motion-paused])::after,
+:where([data-motion-paused]) *,
+:where([data-motion-paused]) *::before,
+:where([data-motion-paused]) *::after {
+  animation-play-state: paused !important;
+}
+
+/* Non-interactive / unrendered subtrees (closed sheets, inert menus) must not
+   keep a loop alive either. */
+:where([inert], [inert] *)::before,
+:where([inert], [inert] *)::after,
+:where([inert], [inert] *) {
+  animation-play-state: paused !important;
+}
+
+/* =============================================================================
+   Reduced motion — accessibility.
+   Decorative loops stop outright: a 0.01ms duration still restarts the
+   iteration on every tick and can still paint a fresh frame on the compositor.
+   Entrances collapse to their end state instead.
+   ============================================================================= */
 @media (prefers-reduced-motion: reduce) {
+  .aurora-bg::before,
+  .aurora-bg::after,
+  .aurora-bg > .aurora-layer,
+  .s02-marquee,
+  .s02-breathe,
+  .s02-caret-blink,
+  .animate-pulse,
+  .shimmer-surface::after {
+    animation: none !important;
+  }
+
+  .shimmer {
+    animation: none !important;
+    background-image: none;
+    -webkit-text-fill-color: currentColor;
+  }
+
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
+    /* Staggered lists carry up to 290ms of delay; without this reset the
+       items sit invisible after their entrance was already collapsed. */
+    animation-delay: 0ms !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }

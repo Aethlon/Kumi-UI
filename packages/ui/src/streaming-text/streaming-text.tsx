@@ -1,61 +1,105 @@
 import * as React from "react"
+import { useReducedMotion } from "motion/react"
 
 import { cn } from "@kumi/utils"
 
+type StreamingCursor = "bar" | "block" | "underline" | "none"
+
+const CURSOR_CLASS: Record<Exclude<StreamingCursor, "none">, string> = {
+  bar: "s02-breathe h-[1.05em] w-[2px] rounded-full bg-brand",
+  block: "s02-caret-blink h-[1.05em] w-[0.5em] rounded-[2px] bg-brand/80",
+  underline: "s02-breathe h-[2px] w-[0.6em] rounded-full bg-brand",
+}
+
+/**
+ * Reveals `text` progressively. Re-runs whenever `text`/`speed`/`chunk`
+ * change, so a demo can replay it by remounting (new keys) or by swapping
+ * the text. Completion is reported once, from an effect — never from a
+ * state updater, which React may run twice.
+ */
 function StreamingText({
   text,
-  speed = 14,
+  speed = 18,
   chunk = 2,
+  startDelay = 0,
   showCursor = true,
+  cursor = "bar",
   onComplete,
   className,
 }: {
   text: string
+  /** Milliseconds between chunks. */
   speed?: number
+  /** Characters revealed per tick. */
   chunk?: number
+  /** Delay before the first character, in milliseconds. */
+  startDelay?: number
+  /** @deprecated use `cursor` */
   showCursor?: boolean
+  cursor?: StreamingCursor
   onComplete?: () => void
   className?: string
 }) {
+  const reduceMotion = useReducedMotion()
   const [count, setCount] = React.useState(0)
+  const completed = React.useRef(false)
+  const completeCallback = React.useRef(onComplete)
+  completeCallback.current = onComplete
+
+  React.useEffect(() => {
+    completed.current = false
+    if (reduceMotion) {
+      setCount(text.length)
+      return
+    }
+    setCount(0)
+    let interval = 0
+    const delay = window.setTimeout(() => {
+      interval = window.setInterval(() => {
+        setCount((current) => Math.min(text.length, current + chunk))
+      }, Math.max(8, speed))
+    }, Math.max(0, startDelay))
+    return () => {
+      window.clearTimeout(delay)
+      window.clearInterval(interval)
+    }
+  }, [text, speed, chunk, startDelay, reduceMotion])
+
   const done = count >= text.length
 
   React.useEffect(() => {
-    setCount(0)
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      setCount(text.length)
-      onComplete?.()
-      return
-    }
-    const id = window.setInterval(() => {
-      setCount((current) => {
-        const next = Math.min(text.length, current + chunk)
-        if (next >= text.length) {
-          window.clearInterval(id)
-          onComplete?.()
-        }
-        return next
-      })
-    }, speed)
-    return () => window.clearInterval(id)
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [text, speed, chunk])
+    if (!done || completed.current) return
+    completed.current = true
+    completeCallback.current?.()
+  }, [done])
+
+  const activeCursor: StreamingCursor =
+    showCursor === false ? "none" : cursor
 
   return (
     <span
       data-slot="streaming-text"
+      data-complete={done || undefined}
+      role="status"
       aria-live="polite"
       className={cn("whitespace-pre-wrap", className)}
     >
-      {text.slice(0, count)}
-      {showCursor && !done ? (
-        <span
-          aria-hidden
-          className="s02-breathe ml-1 inline-block h-[1em] w-[2px] translate-y-[0.15em] rounded-full bg-brand select-none"
-        />
-      ) : null}
+      <span aria-hidden>
+        {text.slice(0, count)}
+        {activeCursor !== "none" && !done ? (
+          <span
+            data-slot="streaming-cursor"
+            className={cn(
+              "ml-0.5 inline-block translate-y-[0.15em] align-baseline select-none",
+              CURSOR_CLASS[activeCursor]
+            )}
+          />
+        ) : null}
+      </span>
+      <span className="sr-only">{text}</span>
     </span>
   )
 }
 
 export { StreamingText }
+export type { StreamingCursor }

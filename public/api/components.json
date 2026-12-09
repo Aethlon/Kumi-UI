@@ -3604,7 +3604,7 @@
     {
       "name": "gantt-chart",
       "title": "Gantt Chart",
-      "description": "Kumi Gantt Chart component.",
+      "description": "Dated project schedule with task bars, milestones, dependencies and a today line.",
       "category": "Data display",
       "variants": [],
       "status": "stable",

@@ -181,6 +181,8 @@
         }
       ],
       "registryDependencies": [
+        "avatar",
+        "card",
         "progress",
         "status-indicator",
         "utils"
@@ -305,6 +307,8 @@
         }
       ],
       "registryDependencies": [
+        "avatar",
+        "separator",
         "status-indicator",
         "utils"
       ]
@@ -321,8 +325,13 @@
         }
       ],
       "registryDependencies": [
+        "badge",
         "button",
+        "card",
+        "empty",
         "icons",
+        "progress",
+        "status-indicator",
         "utils"
       ]
     },
@@ -391,8 +400,12 @@
           "type": "registry:ui"
         }
       ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
       "registryDependencies": [
-        "segmented-control"
+        "segmented-control",
+        "utils"
       ]
     },
     {
@@ -411,8 +424,15 @@
         "motion"
       ],
       "registryDependencies": [
-        "button",
+        "approval-card",
+        "avatar",
+        "card",
         "chip",
+        "icons",
+        "separator",
+        "stat",
+        "status-indicator",
+        "task-checklist",
         "utils"
       ]
     },
@@ -484,6 +504,7 @@
         }
       ],
       "registryDependencies": [
+        "avatar",
         "status-indicator",
         "utils"
       ]
@@ -635,6 +656,10 @@
         }
       ],
       "registryDependencies": [
+        "avatar",
+        "badge",
+        "button",
+        "card",
         "icons",
         "status-indicator",
         "utils"
@@ -653,8 +678,12 @@
       ],
       "registryDependencies": [
         "avatar",
+        "badge",
+        "card",
         "chip",
         "icons",
+        "separator",
+        "status-indicator",
         "utils"
       ]
     },
@@ -764,6 +793,7 @@
       "registryDependencies": [
         "badge",
         "button",
+        "card",
         "icons",
         "motion",
         "utils"
@@ -853,7 +883,8 @@
         }
       ],
       "registryDependencies": [
-        "icons",
+        "chip",
+        "file-icon",
         "utils"
       ]
     },
@@ -1741,8 +1772,12 @@
         }
       ],
       "registryDependencies": [
+        "badge",
         "button",
+        "checkbox",
+        "empty",
         "icons",
+        "pagination",
         "search-input",
         "table",
         "utils"
@@ -2129,6 +2164,7 @@
         "class-variance-authority"
       ],
       "registryDependencies": [
+        "button",
         "utils"
       ]
     },
@@ -2473,7 +2509,7 @@
       "name": "gantt-chart",
       "type": "registry:ui",
       "title": "Gantt Chart",
-      "description": "Kumi Gantt Chart component.",
+      "description": "Date-scaled project schedule with task bars, progress, milestones, dependencies and a today line.",
       "files": [
         {
           "path": ".kumi-registry/gantt-chart.tsx",
@@ -2481,6 +2517,9 @@
         }
       ],
       "registryDependencies": [
+        "badge",
+        "table",
+        "tooltip",
         "utils"
       ]
     },
@@ -2801,6 +2840,11 @@
         }
       ],
       "registryDependencies": [
+        "badge",
+        "button",
+        "card",
+        "empty",
+        "icons",
         "utils"
       ]
     },
@@ -3123,6 +3167,8 @@
         }
       ],
       "registryDependencies": [
+        "avatar",
+        "tooltip",
         "utils"
       ]
     },
@@ -3141,8 +3187,9 @@
         "@phosphor-icons/react"
       ],
       "registryDependencies": [
-        "button",
+        "icon-button",
         "icons",
+        "separator",
         "utils"
       ]
     },
@@ -3195,7 +3242,10 @@
       ],
       "registryDependencies": [
         "badge",
+        "card",
         "icons",
+        "sparkline",
+        "stat",
         "utils"
       ]
     },
@@ -3634,7 +3684,9 @@
         }
       ],
       "registryDependencies": [
+        "kbd",
         "send-button",
+        "textarea",
         "utils"
       ]
     },
@@ -3738,6 +3790,7 @@
         }
       ],
       "registryDependencies": [
+        "button",
         "icons",
         "utils"
       ]
@@ -3834,6 +3887,7 @@
         }
       ],
       "registryDependencies": [
+        "tooltip",
         "utils"
       ]
     },
@@ -3852,6 +3906,8 @@
         "@phosphor-icons/react"
       ],
       "registryDependencies": [
+        "avatar",
+        "tooltip",
         "utils"
       ]
     },
@@ -3870,6 +3926,7 @@
         "@phosphor-icons/react"
       ],
       "registryDependencies": [
+        "badge",
         "collapsible",
         "icons",
         "utils"
@@ -4442,7 +4499,10 @@
         }
       ],
       "registryDependencies": [
+        "avatar",
+        "badge",
         "popover",
+        "tooltip",
         "utils"
       ]
     },
@@ -4541,6 +4601,7 @@
         }
       ],
       "registryDependencies": [
+        "count-up",
         "icons",
         "utils"
       ]
@@ -4589,6 +4650,9 @@
           "path": ".kumi-registry/streaming-text.tsx",
           "type": "registry:ui"
         }
+      ],
+      "dependencies": [
+        "motion"
       ],
       "registryDependencies": [
         "utils"
@@ -4722,8 +4786,12 @@
         }
       ],
       "registryDependencies": [
-        "icons",
+        "badge",
+        "card",
+        "checkbox",
+        "progress",
         "spinner",
+        "status-indicator",
         "utils"
       ]
     },
@@ -5222,7 +5290,11 @@
           "type": "registry:ui"
         }
       ],
+      "dependencies": [
+        "motion"
+      ],
       "registryDependencies": [
+        "motion",
         "utils"
       ]
     },

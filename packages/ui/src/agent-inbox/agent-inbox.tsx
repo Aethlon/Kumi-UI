@@ -1,6 +1,11 @@
 import * as React from "react"
 
+import { Badge } from "../badge/badge"
 import { Button } from "../button/button"
+import { Card, CardContent, CardHeader } from "../card/card"
+import { Empty, EmptyDescription, EmptyHeader, EmptyTitle } from "../empty/empty"
+import { Progress } from "../progress/progress"
+import { StatusIndicator, type Status } from "../status-indicator/status-indicator"
 import { CheckIcon, ChevronLeftIcon, OctagonXIcon } from "@kumi/icons"
 import { cn } from "@kumi/utils"
 
@@ -14,10 +19,12 @@ interface AgentInboxItem {
   kind?: AgentInboxKind
 }
 
-const KIND_DOT: Record<AgentInboxKind, string> = {
-  approval: "bg-brand",
-  question: "bg-rx-amber",
-  error: "bg-rx-rose",
+/* Kind reuses the status dots (brand / busy / error) and its label travels
+   with the dot for assistive tech. */
+const KIND_STATUS: Record<AgentInboxKind, Status> = {
+  approval: "online",
+  question: "busy",
+  error: "error",
 }
 
 const KIND_LABEL: Record<AgentInboxKind, string> = {
@@ -40,7 +47,8 @@ function AgentInbox({
   const [selectedId, setSelectedId] = React.useState<string | null>(null)
   const [decisions, setDecisions] = React.useState<Record<string, boolean>>({})
 
-  const pending = items.filter((item) => !(item.id in decisions)).length
+  const decided = items.filter((item) => item.id in decisions).length
+  const pending = items.length - decided
 
   function decide(id: string, approved: boolean) {
     setDecisions((current) => ({ ...current, [id]: approved }))
@@ -58,120 +66,128 @@ function AgentInbox({
   }
 
   return (
-    <div
-      data-slot="agent-inbox"
-      className={cn(
-        "flex w-full max-w-lg flex-col gap-3 rounded-2xl bg-card p-4 shadow-[var(--shadow-card)]",
-        className,
-      )}
-    >
-      <div className="flex items-baseline justify-between gap-3">
-        <p className="text-micro">{title}</p>
-        <p className="font-dotmatrix text-xs text-muted-foreground">{pending} PENDING</p>
-      </div>
+    <Card data-slot="agent-inbox" size="sm" className={cn("w-full max-w-lg", className)}>
+      <CardHeader>
+        <div className="flex items-baseline justify-between gap-3">
+          <p className="text-micro">{title}</p>
+          <Badge variant="outline" className="font-dotmatrix text-[0.65rem] tabular-nums">
+            {pending} PENDING
+          </Badge>
+        </div>
+      </CardHeader>
 
-      {items.length === 0 ? (
-        <p className="py-2 text-sm font-normal text-muted-foreground">
-          Inbox clear — nothing needs you right now.
-        </p>
-      ) : (
-        <ul className="grid gap-1.5">
-          {items.map((item) => {
-            const kind = item.kind ?? "approval"
-            const decided = decisions[item.id]
+      <CardContent className="flex flex-col gap-3">
+        {items.length > 0 ? (
+          <Progress
+            value={(decided / items.length) * 100}
+            aria-label={`${decided} of ${items.length} handled`}
+          />
+        ) : null}
 
-            if (decided !== undefined) {
-              const approved = decided
+        {items.length === 0 ? (
+          <Empty className="border-0 py-4">
+            <EmptyHeader>
+              <EmptyTitle>Inbox clear</EmptyTitle>
+              <EmptyDescription>Nothing needs you right now.</EmptyDescription>
+            </EmptyHeader>
+          </Empty>
+        ) : (
+          <ul className="grid gap-1.5">
+            {items.map((item) => {
+              const kind = item.kind ?? "approval"
+              const decision = decisions[item.id]
+
+              if (decision !== undefined) {
+                return (
+                  <li
+                    key={item.id}
+                    data-state={decision ? "approved" : "rejected"}
+                    className="s02-pop-in flex items-center gap-2.5 rounded-xl bg-muted/40 px-3 py-2.5"
+                  >
+                    {decision ? (
+                      <CheckIcon className="size-4 shrink-0 text-brand" />
+                    ) : (
+                      <OctagonXIcon className="size-4 shrink-0 text-rx-rose" />
+                    )}
+                    <p className="min-w-0 flex-1 truncate text-sm font-normal text-muted-foreground">
+                      {decision ? "Approved" : "Rejected"} · {item.title}
+                    </p>
+                    <Button
+                      variant="ghost"
+                      size="sm"
+                      onClick={() => undo(item.id)}
+                      className="shrink-0 gap-1 text-muted-foreground"
+                    >
+                      <ChevronLeftIcon className="size-3.5" />
+                      Undo
+                    </Button>
+                  </li>
+                )
+              }
+
+              const selected = selectedId === item.id
               return (
                 <li
                   key={item.id}
-                  data-state={approved ? "approved" : "rejected"}
-                  className="flex items-center gap-2.5 rounded-xl bg-muted/40 px-3 py-2.5"
-                >
-                  {approved ? (
-                    <CheckIcon className="size-4 shrink-0 text-brand" />
-                  ) : (
-                    <OctagonXIcon className="size-4 shrink-0 text-rx-rose" />
+                  data-state={selected ? "selected" : "pending"}
+                  className={cn(
+                    "rounded-xl transition-colors duration-[var(--duration-micro)] ease-[var(--ease-snappy)]",
+                    selected ? "bg-muted/50" : "hover:bg-muted/30",
                   )}
-                  <p className="min-w-0 flex-1 truncate text-sm font-normal text-muted-foreground">
-                    {approved ? "Approved" : "Rejected"} · {item.title}
-                  </p>
-                  <Button
-                    variant="ghost"
-                    size="sm"
-                    onClick={() => undo(item.id)}
-                    className="gap-1 text-muted-foreground"
-                  >
-                    <ChevronLeftIcon className="size-3.5" />
-                    Undo
-                  </Button>
-                </li>
-              )
-            }
-
-            const selected = selectedId === item.id
-            return (
-              <li
-                key={item.id}
-                data-state={selected ? "selected" : "pending"}
-                className={cn(
-                  "rounded-xl transition-colors duration-200 ease-[var(--ease-snappy)]",
-                  selected ? "bg-muted/50" : "hover:bg-muted/30",
-                )}
-              >
-                <button
-                  type="button"
-                  aria-expanded={selected}
-                  aria-label={`${KIND_LABEL[kind]}: ${item.title}`}
-                  onClick={() => setSelectedId(selected ? null : item.id)}
-                  className="flex w-full items-start gap-2.5 rounded-xl px-3 py-2.5 text-left outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
                 >
-                  <span
-                    aria-hidden
-                    className={cn("mt-1.5 size-2 shrink-0 rounded-full", KIND_DOT[kind])}
-                  />
-                  <span className="min-w-0 flex-1">
-                    <span className="block truncate text-sm font-normal text-foreground">
-                      {item.title}
+                  <button
+                    type="button"
+                    aria-expanded={selected}
+                    aria-label={`${KIND_LABEL[kind]}: ${item.title}`}
+                    onClick={() => setSelectedId(selected ? null : item.id)}
+                    className="flex w-full items-start gap-2.5 rounded-xl px-3 py-2.5 text-left outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
+                  >
+                    <StatusIndicator
+                      status={KIND_STATUS[kind]}
+                      label={KIND_LABEL[kind]}
+                      showLabel={false}
+                      className="mt-1.5 shrink-0 [&>span:first-child]:size-1.5"
+                    />
+                    <span className="min-w-0 flex-1">
+                      <span className="block truncate text-sm font-normal text-foreground">
+                        {item.title}
+                      </span>
+                      {item.detail ? (
+                        <span className="mt-0.5 block truncate text-xs font-normal text-muted-foreground">
+                          {item.detail}
+                        </span>
+                      ) : null}
                     </span>
-                    {item.detail ? (
-                      <span className="mt-0.5 block truncate text-xs font-normal text-muted-foreground">
-                        {item.detail}
+                    {item.time ? (
+                      <span className="shrink-0 font-dotmatrix text-xs text-muted-foreground">
+                        {item.time}
                       </span>
                     ) : null}
-                  </span>
-                  {item.time ? (
-                    <span className="shrink-0 font-dotmatrix text-xs text-muted-foreground">
-                      {item.time}
-                    </span>
+                  </button>
+
+                  {selected ? (
+                    <div className="s02-pop-in flex items-center gap-2 px-3 pb-3 pl-[2.125rem]">
+                      <Button
+                        variant="secondary"
+                        size="sm"
+                        className="flex-1"
+                        onClick={() => decide(item.id, false)}
+                      >
+                        Reject
+                      </Button>
+                      <Button size="sm" className="flex-1" onClick={() => decide(item.id, true)}>
+                        <CheckIcon />
+                        Approve
+                      </Button>
+                    </div>
                   ) : null}
-                </button>
-                {selected ? (
-                  <div className="flex items-center gap-2 px-3 pb-3 pl-[2.125rem]">
-                    <Button
-                      variant="secondary"
-                      size="sm"
-                      className="flex-1"
-                      onClick={() => decide(item.id, false)}
-                    >
-                      Reject
-                    </Button>
-                    <Button
-                      size="sm"
-                      className="flex-1"
-                      onClick={() => decide(item.id, true)}
-                    >
-                      <CheckIcon />
-                      Approve
-                    </Button>
-                  </div>
-                ) : null}
-              </li>
-            )
-          })}
-        </ul>
-      )}
-    </div>
+                </li>
+              )
+            })}
+          </ul>
+        )}
+      </CardContent>
+    </Card>
   )
 }
 

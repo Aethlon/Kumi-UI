@@ -1240,7 +1240,7 @@ Docs: https://kumi.aethlon.xyz/m/funnel-chart.md
 
 ### Gantt Chart (`gantt-chart`)
 
-Kumi Gantt Chart component.
+Dated project schedule with task bars, milestones, dependencies and a today line.
 
 Install: npx shadcn@latest add @kumi/gantt-chart
 Source: https://kumi.aethlon.xyz/r/gantt-chart.json

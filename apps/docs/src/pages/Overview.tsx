@@ -7,51 +7,39 @@ import {
   useTransform,
   type Variants,
 } from "motion/react"
-import { ArrowRight, ArrowUpRight } from "@phosphor-icons/react"
+import { ArrowRight, ArrowUpRight, Copy } from "@phosphor-icons/react"
 
 import { AgentActivityStream } from "@kumi/ui/agent-activity-stream"
 import { AgentModeSelector } from "@kumi/ui/agent-mode-selector"
 import { AttachmentTray } from "@kumi/ui/attachment-tray"
-import { Badge } from "@kumi/ui/badge"
 import { Button } from "@kumi/ui/button"
-import { CountUp } from "@kumi/ui/count-up"
 import { Gauge } from "@kumi/ui/gauge"
 import { Input } from "@kumi/ui/input"
 import { Progress, ProgressLabel, ProgressValue } from "@kumi/ui/progress"
 import { PromptComposer } from "@kumi/ui/prompt-composer"
-import { SegmentedControl } from "@kumi/ui/segmented-control"
 import { Sparkline } from "@kumi/ui/sparkline"
 import { TaskChecklist } from "@kumi/ui/task-checklist"
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@kumi/ui/tabs"
 import { easeSmooth, fadeUp, staggerContainer } from "@kumi/ui/motion"
 import { useTheme } from "@kumi/ui/theme"
+import { CheckIcon } from "@kumi/icons"
 import { cn } from "@kumi/utils"
 
-import { CodeBlock } from "../CodeBlock"
 import { DEMOS, demosByCategory } from "../demos"
 import { navigate } from "../route"
-import {
-  SpotlightCursorDot,
-  SpotlightOverlay,
-  useMagnetic,
-  useSpotlight,
-} from "../components/SpotlightGroup"
+import { SyntaxCode } from "../SyntaxCode"
 
 import { ComponentsGrid } from "./ComponentsGrid"
 
 /*
  * Landing / overview showcase surface.
- * Matte, borderless, monochrome + one brand hue. All motion is eased
- * tweens (staggerContainer / fadeUp from @kumi/ui/motion); no springs.
+ * One identity: an indexed specimen sheet. Every section is ruled off and
+ * numbered; every live object is a labelled plate. Monochrome throughout,
+ * with the single teal brand hue reserved for live state. All motion is
+ * eased tweens (staggerContainer / fadeUp / revealItem); no springs.
  */
 
 const VIEWPORT = { once: true, margin: "-80px" } as const
 
-/*
- * Section reveal: fade + 8px rise on view, 60ms stagger between siblings.
- * The hero keeps the library fadeUp/staggerContainer variants untouched.
- * Reduced motion is honored globally via MotionConfig in main.tsx.
- */
 const revealContainer: Variants = {
   hidden: { opacity: 0 },
   visible: { opacity: 1, transition: { staggerChildren: 0.06 } },
@@ -62,38 +50,24 @@ const revealItem: Variants = {
   visible: { opacity: 1, y: 0, transition: easeSmooth },
 }
 
-/*
- * Dotted field over the aurora wash: 1px dots on a 24px grid in the border
- * token, faded by a mask at the call site. Pattern only — never a surface.
- */
-const DOTTED_GRID =
-  "[background-image:radial-gradient(circle,var(--border)_1px,transparent_1px)] [background-size:24px_24px]"
-
-/*
- * Primary-CTA arrow: the icon glides right on hover via a slow eased tween
- * on the rendered <svg>. No magnetic pull — Button keeps its own press
- * physics (hover 1.015 / active 0.985) untouched.
- */
-const CTA_ARROW =
-  "group [&_svg]:transition-transform [&_svg]:duration-[var(--duration-layout)] [&_svg]:ease-[var(--ease-smooth)] group-hover:[&_svg]:translate-x-1 hover:[&_svg]:translate-x-1"
+/* Shared label treatment: mono, uppercase, quiet — the specimen voice. */
+const MICRO_LABEL =
+  "font-dotmatrix text-[0.65rem] tracking-[0.16em] uppercase text-muted-foreground"
 
 const SPARK_DATA = [4, 7, 5, 9, 6, 11, 8, 12, 10, 14, 12, 16]
 
-/*
- * Marquee strip: the first 24 demo titles alphabetically, duplicated for the
- * seamless -50% loop. The full catalog (238 items, ~40k px) over 90s read as
- * a blur; 24 items over 180s (see s02-marquee) drifts calmly. Hover pauses.
- */
+/* Marquee: 24 titles alphabetically, duplicated for the seamless loop. */
 const MARQUEE_ITEMS = [...DEMOS]
   .sort((a, b) => a.title.localeCompare(b.title))
   .slice(0, 24)
 
-const HERO_WORDS: { text: string; accent?: boolean }[] = [
-  { text: "Infrastructure" },
+const HERO_WORDS: { text: string }[] = [
+  { text: "Interfaces" },
   { text: "for" },
   { text: "the" },
-  { text: "agentic", accent: true },
-  { text: "era" },
+  { text: "age" },
+  { text: "of" },
+  { text: "agents." },
 ]
 
 type PackageManager = "npm" | "pnpm" | "bun"
@@ -103,13 +77,6 @@ const PACKAGE_MANAGERS: { value: PackageManager; label: string; command: string 
   { value: "pnpm", label: "pnpm", command: "pnpm add @kumi/ui" },
   { value: "bun", label: "bun", command: "bun add @kumi/ui" },
 ]
-
-const AGENT_ROWS = [
-  { time: "00:01", label: "Read workspace index", state: "done" },
-  { time: "00:04", label: "Searching docs · 12 hits", state: "done" },
-  { time: "00:07", label: "Drafting response", state: "running" },
-  { time: "00:09", label: "Awaiting approval", state: "pending" },
-] as const
 
 const SIGNATURE_EVENTS = [
   { time: "00:01", label: "Run started · workspace indexed", actor: "ORCHESTRATOR" },
@@ -124,34 +91,31 @@ const SIGNATURE_STEPS = [
   { label: "Await approval", state: "pending" },
 ] as const
 
-/*
- * Hero stage rotation: four live compositions, auto-advanced every 6s
- * (paused on hover/focus, off entirely under reduced motion). Manual pill
- * clicks switch immediately and restart the timer.
- */
+/* Hero stage rotation: four live compositions, auto-advanced every 6s
+   (paused on hover/focus, off entirely under reduced motion). */
 const HERO_STAGE_TABS = [
   {
     value: "agents",
     label: "Agents",
-    caption: "AGENT-ACTIVITY-STREAM + TASK-CHECKLIST",
+    caption: "agent-activity-stream + task-checklist",
     slug: "components/agent-activity-stream",
   },
   {
     value: "composer",
     label: "Composer",
-    caption: "PROMPT-COMPOSER + ATTACHMENT-TRAY + AGENT-MODE-SELECTOR",
+    caption: "prompt-composer + attachment-tray",
     slug: "components/prompt-composer",
   },
   {
     value: "data",
     label: "Data",
-    caption: "SPARKLINE + GAUGE + PROGRESS",
+    caption: "sparkline + progress + gauge",
     slug: "components/sparkline",
   },
   {
     value: "theme",
     label: "Theme",
-    caption: "BRAND HUE + BUTTON + BADGE + INPUT",
+    caption: "brand hue + input + button",
     slug: "components/input",
   },
 ] as const
@@ -164,15 +128,17 @@ const HERO_STAGE_STEPS = [
   { label: "Await approval", state: "pending" },
 ] as const
 
-const THEME_PROVIDER_CODE = `import { ThemeProvider } from "@kumi/ui"
+const THEME_PROVIDER_CODE = `<ThemeProvider defaultTheme="dark">
+  <App />
+</ThemeProvider>`
 
-export function App({ children }: { children: React.ReactNode }) {
-  return (
-    <ThemeProvider defaultTheme="dark">
-      {children}
-    </ThemeProvider>
-  )
-}`
+const TOKEN_ROWS = [
+  { token: "--background", use: "Surface", swatch: "bg-background" },
+  { token: "--card", use: "Raised", swatch: "bg-card" },
+  { token: "--foreground", use: "Text", swatch: "bg-foreground" },
+  { token: "--border", use: "Hairline", swatch: "bg-border" },
+  { token: "--brand", use: "Live", swatch: "bg-brand", live: true },
+] as const
 
 const PRINCIPLES = [
   {
@@ -189,29 +155,23 @@ const PRINCIPLES = [
   },
 ] as const
 
-function Stat({ label, children }: { label: string; children: ReactNode }) {
+function SectionIndex({ index, label }: { index: string; label: string }) {
   return (
-    <div>
-      <p className="text-micro">{label}</p>
-      <p className="mt-1.5 font-dotmatrix text-2xl text-foreground">{children}</p>
-    </div>
-  )
-}
-
-function LiveBadge({ children }: { children: ReactNode }) {
-  return (
-    <Badge className="gap-1.5 bg-brand/10 font-dotmatrix text-brand">
-      <span aria-hidden className="s02-breathe size-1.5 rounded-full bg-brand" />
-      {children}
-    </Badge>
+    <p className="flex items-center gap-3">
+      <span className="font-dotmatrix text-xs text-foreground">{index}</span>
+      <span aria-hidden className="h-px w-5 bg-border/70" />
+      <span className="text-micro">{label}</span>
+    </p>
   )
 }
 
 function SectionHeading({
+  index,
   eyebrow,
   title,
   description,
 }: {
+  index: string
   eyebrow: string
   title: string
   description?: string
@@ -223,12 +183,12 @@ function SectionHeading({
       whileInView="visible"
       viewport={VIEWPORT}
     >
-      <p className="text-micro">{eyebrow}</p>
-      <h2 className="mt-4 text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">
+      <SectionIndex index={index} label={eyebrow} />
+      <h2 className="mt-4 max-w-2xl text-[1.75rem] leading-[1.08] font-semibold tracking-tight text-foreground sm:text-4xl">
         {title}
       </h2>
       {description ? (
-        <p className="mt-2.5 max-w-2xl text-sm font-normal text-muted-foreground">
+        <p className="mt-3 max-w-xl text-sm leading-relaxed font-normal text-muted-foreground sm:text-base">
           {description}
         </p>
       ) : null}
@@ -236,15 +196,189 @@ function SectionHeading({
   )
 }
 
+function LiveLabel({ children }: { children: ReactNode }) {
+  return (
+    <span className="inline-flex shrink-0 items-center gap-1.5 font-dotmatrix text-[0.65rem] tracking-[0.16em] text-brand uppercase">
+      <span aria-hidden className="s02-breathe size-1 rounded-full bg-brand" />
+      {children}
+    </span>
+  )
+}
+
+function Plate({
+  code,
+  title,
+  live,
+  footer,
+  className,
+  children,
+}: {
+  code: string
+  title: string
+  live?: string
+  footer?: ReactNode
+  className?: string
+  children: ReactNode
+}) {
+  return (
+    <motion.div
+      variants={revealItem}
+      initial="hidden"
+      whileInView="visible"
+      viewport={VIEWPORT}
+      className={cn("min-w-0", className)}
+    >
+      <div className="flex items-center justify-between gap-3 border-b border-border/40 pb-3">
+        <p className="flex min-w-0 items-baseline gap-3">
+          <span className="font-dotmatrix text-[0.65rem] text-muted-foreground">
+            {code}
+          </span>
+          <span className="truncate font-dotmatrix text-[0.65rem] tracking-[0.16em] text-foreground uppercase">
+            {title}
+          </span>
+        </p>
+        {live ? <LiveLabel>{live}</LiveLabel> : null}
+      </div>
+      <div className="pt-5">{children}</div>
+      {footer ? <div className="mt-6">{footer}</div> : null}
+    </motion.div>
+  )
+}
+
+function SpecimenFooter({ caption, slug }: { caption: string; slug: string }) {
+  return (
+    <div className="flex items-center justify-between gap-4 border-t border-border/40 pt-3">
+      <p className={cn(MICRO_LABEL, "min-w-0 truncate")}>{caption}</p>
+      <button
+        type="button"
+        onClick={() => navigate(slug)}
+        className="flex shrink-0 items-center gap-1.5 font-dotmatrix text-[0.65rem] tracking-[0.16em] text-muted-foreground uppercase outline-none transition-colors duration-200 ease-[var(--ease-snappy)] hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50"
+      >
+        Open
+        <ArrowUpRight weight="light" className="size-3.5" />
+      </button>
+    </div>
+  )
+}
+
+function OptionRow<T extends string>({
+  value,
+  options,
+  onChange,
+  label,
+  className,
+}: {
+  value: T
+  options: readonly { value: T; label: string }[]
+  onChange: (value: T) => void
+  label: string
+  className?: string
+}) {
+  return (
+    <div
+      role="group"
+      aria-label={label}
+      className={cn("flex items-center gap-4", className)}
+    >
+      {options.map((option) => {
+        const selected = value === option.value
+        return (
+          <button
+            key={option.value}
+            type="button"
+            aria-pressed={selected}
+            onClick={() => onChange(option.value)}
+            className={cn(
+              "relative pb-1 font-dotmatrix text-xs outline-none transition-colors duration-200 ease-[var(--ease-snappy)] after:absolute after:inset-x-0 after:bottom-0 after:h-px after:transition-colors focus-visible:ring-3 focus-visible:ring-ring/50",
+              selected
+                ? "text-foreground after:bg-foreground"
+                : "text-muted-foreground after:bg-transparent hover:text-foreground",
+            )}
+          >
+            {option.label}
+          </button>
+        )
+      })}
+    </div>
+  )
+}
+
+function CopyAction({ value, label }: { value: string; label: string }) {
+  const [copied, setCopied] = useState(false)
+
+  useEffect(() => {
+    if (!copied) return
+    const timer = window.setTimeout(() => setCopied(false), 1600)
+    return () => window.clearTimeout(timer)
+  }, [copied])
+
+  async function copy() {
+    try {
+      await navigator.clipboard.writeText(value)
+      setCopied(true)
+    } catch {
+      /* clipboard unavailable */
+    }
+  }
+
+  return (
+    <button
+      type="button"
+      onClick={copy}
+      aria-label={copied ? "Copied" : label}
+      className="inline-flex size-7 shrink-0 items-center justify-center rounded-md text-muted-foreground outline-none transition-colors duration-200 ease-[var(--ease-snappy)] hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50"
+    >
+      {copied ? (
+        <CheckIcon className="size-3.5" />
+      ) : (
+        <Copy size={14} weight="light" />
+      )}
+    </button>
+  )
+}
+
+function Code({
+  code,
+  label,
+  language = "shell",
+}: {
+  code: string
+  label: string
+  language?: string
+}) {
+  return (
+    <div className="border-y border-border/40">
+      <div className="flex items-center justify-between gap-3 border-b border-border/40 py-2">
+        <span className={MICRO_LABEL}>{label}</span>
+        <CopyAction value={code} label="Copy code" />
+      </div>
+      <SyntaxCode code={code} language={language} className="py-3" />
+    </div>
+  )
+}
+
+function Stat({ label, children }: { label: string; children: ReactNode }) {
+  return (
+    <div className="border-t border-border/40 pt-3">
+      <p className="text-micro">{label}</p>
+      <p className="mt-2 font-dotmatrix text-2xl leading-none text-foreground">
+        {children}
+      </p>
+    </div>
+  )
+}
+
 function HeroStageAgentsPanel() {
   return (
     <div>
-      <div className="flex items-center justify-between gap-3">
-        <p className="text-micro">Agent run</p>
-        <LiveBadge>RUNNING</LiveBadge>
-      </div>
-      <AgentActivityStream events={[...SIGNATURE_EVENTS]} className="mt-5 max-w-none" />
-      <TaskChecklist steps={[...HERO_STAGE_STEPS]} className="mt-5 max-w-none" />
+      <AgentActivityStream
+        events={[...SIGNATURE_EVENTS]}
+        className="mt-0 max-w-none gap-3"
+      />
+      <TaskChecklist
+        steps={[...HERO_STAGE_STEPS]}
+        className="mt-6 max-w-none gap-2 rounded-none bg-transparent p-0 shadow-none"
+      />
     </div>
   )
 }
@@ -263,7 +397,7 @@ function HeroStageComposerPanel() {
       }
       leftActions={<AgentModeSelector />}
       footer="ENTER TO SEND · SHIFT+ENTER FOR NEW LINE"
-      className="mx-auto w-full max-w-lg"
+      className="mx-auto w-full max-w-lg rounded-none bg-transparent p-0 shadow-none focus-within:shadow-none [&_textarea]:px-0"
     />
   )
 }
@@ -273,11 +407,11 @@ function HeroStageDataPanel() {
     <div>
       <div className="flex items-baseline justify-between gap-3">
         <p className="text-micro">Runs / hour</p>
-        <p className="font-dotmatrix text-xs text-brand">128/HR</p>
+        <p className="font-dotmatrix text-xs text-muted-foreground">128 / HR</p>
       </div>
-      <Sparkline data={SPARK_DATA} label="Runs per hour" className="mt-3" />
-      <div className="mt-5 grid items-center gap-5 sm:grid-cols-[minmax(0,1fr)_auto]">
-        <div>
+      <Sparkline data={SPARK_DATA} label="Runs per hour" className="mt-4" />
+      <div className="mt-6 grid grid-cols-[minmax(0,1fr)_auto] items-center gap-6 border-t border-border/40 pt-5">
+        <div className="min-w-0">
           <Progress value={72} className="w-full">
             <ProgressLabel className="font-normal">Indexing</ProgressLabel>
             <ProgressValue className="font-dotmatrix">
@@ -285,69 +419,64 @@ function HeroStageDataPanel() {
             </ProgressValue>
           </Progress>
           <p className="mt-3 font-dotmatrix text-[0.65rem] text-muted-foreground">
-            ERR <span className="text-brand">00</span> · 1,284 TOKENS
+            1,284 TOKENS · ERR 00
           </p>
         </div>
-        <Gauge value={72} label="Uptime" className="mx-auto w-36 shrink-0 sm:w-40" />
+        <Gauge value={64} label="Capacity" className="w-28 shrink-0 sm:w-32" />
       </div>
     </div>
   )
 }
 
 function HeroStageThemePanel() {
+  const { theme } = useTheme()
+
   return (
     <div>
       <div className="flex items-center justify-between gap-3">
         <p className="text-micro">Brand hue</p>
-        <Badge className="bg-brand/10 font-dotmatrix text-brand">TEAL</Badge>
+        <p className={MICRO_LABEL}>{theme.toUpperCase()} THEME</p>
       </div>
 
-      <div className="mt-4 flex flex-wrap items-center gap-2.5">
+      <div className="mt-4 flex items-center gap-3">
         <span
           aria-hidden
-          className="s02-breathe size-4 shrink-0 rounded-full"
-          style={{ background: "var(--brand)" }}
+          className="s02-breathe size-4 shrink-0 rounded-full bg-brand"
         />
-        <span className="font-dotmatrix text-xs text-muted-foreground">
-          teal · --brand · live only
-        </span>
+        <p className="font-dotmatrix text-xs text-muted-foreground">
+          --brand · live state only
+        </p>
       </div>
 
-      <div className="mt-5">
+      <div className="mt-6">
         <Input
           aria-label="Component search"
           placeholder={`Search ${DEMOS.length} components…`}
         />
       </div>
 
-      <div className="mt-4 flex flex-wrap items-center gap-2">
+      <div className="mt-3 flex flex-wrap items-center gap-2">
         <Button size="sm" onClick={() => navigate("components/button")}>
           Deploy
         </Button>
-        <Button size="sm" variant="secondary">
+        <Button size="sm" variant="outline">
           Schedule
         </Button>
         <Button size="sm" variant="ghost" onClick={() => navigate("tokens")}>
           Tokens
         </Button>
-        <span className="ml-auto font-dotmatrix text-[0.65rem] text-muted-foreground">
-          --BRAND · LIVE ONLY
-        </span>
       </div>
     </div>
   )
 }
 
 function HeroStage() {
-  const spotlight = useSpotlight()
   const reduceMotion = useReducedMotion()
   const [active, setActive] = useState<HeroStageTab>("agents")
   const [hovered, setHovered] = useState(false)
   const [focused, setFocused] = useState(false)
   const paused = hovered || focused
 
-  /* Auto-rotate every 6s; the interval resets on manual switch (active is a
-     dependency) and never runs while hovered/focused or under reduced motion. */
   useEffect(() => {
     if (paused || reduceMotion) return
     const id = window.setInterval(() => {
@@ -365,7 +494,6 @@ function HeroStage() {
 
   return (
     <div
-      onMouseMove={spotlight.onMouseMove}
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
       onFocusCapture={() => setFocused(true)}
@@ -374,29 +502,18 @@ function HeroStage() {
           setFocused(false)
         }
       }}
-      className="group relative flex min-h-[20rem] flex-col overflow-hidden rounded-3xl bg-card xl:min-h-[30rem] [box-shadow:var(--shadow-card),inset_0_1px_0_0_rgb(255_255_255/0.05)]"
+      className="group relative flex flex-col border-y border-border/40"
     >
-      <div
-        aria-hidden
-        className={cn(
-          "pointer-events-none absolute inset-0 opacity-60 [mask-image:radial-gradient(ellipse_75%_65%_at_50%_35%,black,transparent)]",
-          DOTTED_GRID,
-        )}
-      />
-
-      <SpotlightOverlay />
-      <SpotlightCursorDot />
-
-      <div className="relative z-10 flex flex-wrap items-center justify-between gap-3 px-5 pt-5 sm:px-6">
-        <p className="flex items-center gap-2 font-dotmatrix text-[0.65rem] tracking-widest text-muted-foreground uppercase">
+      <div className="flex flex-col gap-3 border-b border-border/40 py-3 sm:flex-row sm:items-center sm:justify-between">
+        <p className={cn(MICRO_LABEL, "flex shrink-0 items-center gap-2")}>
           <span aria-hidden className="s02-breathe size-1.5 rounded-full bg-brand" />
-          Live preview
+          Live specimen
         </p>
 
         <div
           role="tablist"
           aria-label="Live preview"
-          className="flex flex-wrap gap-1 rounded-full bg-muted p-1"
+          className="-mx-1 flex max-w-full items-center gap-1 overflow-x-auto px-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
         >
           {HERO_STAGE_TABS.map((tab) => {
             const selected = active === tab.value
@@ -410,10 +527,10 @@ function HeroStage() {
                 aria-controls={`hero-stage-panel-${tab.value}`}
                 onClick={() => setActive(tab.value)}
                 className={cn(
-                  "rounded-full px-3 py-1.5 text-xs font-normal outline-none transition-[background-color,color,box-shadow] duration-200 ease-[var(--ease-snappy)] focus-visible:ring-3 focus-visible:ring-ring/50",
+                  "relative shrink-0 px-2.5 py-1.5 text-xs font-normal outline-none transition-colors duration-200 ease-[var(--ease-snappy)] after:absolute after:inset-x-2 after:bottom-0 after:h-px after:transition-colors focus-visible:ring-3 focus-visible:ring-ring/50",
                   selected
-                    ? "bg-card text-foreground shadow-[var(--shadow-surface)]"
-                    : "text-muted-foreground hover:text-foreground",
+                    ? "text-foreground after:bg-foreground"
+                    : "text-muted-foreground after:bg-transparent hover:text-foreground",
                 )}
               >
                 {tab.label}
@@ -423,18 +540,18 @@ function HeroStage() {
         </div>
       </div>
 
-      <div className="relative z-10 flex flex-1 items-center justify-center px-5 py-6 sm:px-6">
+      <div className="flex min-h-80 flex-1 items-center py-6 sm:py-8">
         <AnimatePresence mode="wait" initial={false}>
           <motion.div
             key={active}
             role="tabpanel"
             id={`hero-stage-panel-${active}`}
             aria-labelledby={`hero-stage-tab-${active}`}
-            initial={{ opacity: 0, y: 12 }}
+            initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -8 }}
+            exit={{ opacity: 0, y: -6 }}
             transition={easeSmooth}
-            className="w-full max-w-xl"
+            className="w-full"
           >
             {active === "agents" ? (
               <HeroStageAgentsPanel />
@@ -450,18 +567,8 @@ function HeroStage() {
       </div>
 
       {activeTab ? (
-        <div className="relative z-10 flex flex-wrap items-center justify-between gap-3 px-5 pb-5 sm:px-6">
-          <p className="min-w-0 truncate font-dotmatrix text-[0.65rem] text-muted-foreground">
-            {activeTab.caption}
-          </p>
-          <button
-            type="button"
-            onClick={() => navigate(activeTab.slug)}
-            className="flex shrink-0 items-center gap-1.5 rounded-full text-xs font-normal text-muted-foreground outline-none transition-colors duration-200 ease-[var(--ease-snappy)] hover:text-brand focus-visible:ring-3 focus-visible:ring-ring/50"
-          >
-            Open {activeTab.label.toLowerCase()}
-            <ArrowUpRight weight="light" className="size-3.5" />
-          </button>
+        <div className="py-3">
+          <SpecimenFooter caption={activeTab.caption} slug={activeTab.slug} />
         </div>
       ) : null}
     </div>
@@ -469,10 +576,11 @@ function HeroStage() {
 }
 
 function Hero() {
-  const magnetic = useMagnetic()
   const reduceMotion = useReducedMotion()
   const [heroManager, setHeroManager] = useState<PackageManager>("npm")
-  const heroCommand = PACKAGE_MANAGERS.find((option) => option.value === heroManager)?.command
+  const heroCommand =
+    PACKAGE_MANAGERS.find((option) => option.value === heroManager)?.command ??
+    PACKAGE_MANAGERS[0].command
   const heroRef = useRef<HTMLElement>(null)
   const { scrollYProgress } = useScroll({
     target: heroRef,
@@ -483,41 +591,40 @@ function Hero() {
   const auroraY = useTransform(scrollYProgress, [0, 1], [0, 72])
 
   return (
-    <section
-      ref={heroRef}
-      className="relative overflow-hidden rounded-3xl px-5 pt-8 pb-10 sm:px-10 sm:pt-24 sm:pb-16 lg:pt-28"
-    >
-      <div aria-hidden className="absolute inset-0 -z-10 overflow-hidden">
+    <section ref={heroRef} className="relative overflow-hidden pt-2 pb-10 sm:pt-6">
+      <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
         <motion.div
           style={reduceMotion ? undefined : { y: auroraY }}
           className="absolute inset-x-0 -inset-y-20"
         >
-          <div className="aurora-bg absolute inset-0 opacity-60">
+          <div className="aurora-bg absolute inset-0 opacity-50">
             <div className="aurora-layer" />
           </div>
         </motion.div>
-        <div
-          className={cn(
-            "absolute inset-0 opacity-50 [mask-image:radial-gradient(ellipse_80%_65%_at_50%_0%,black,transparent)]",
-            DOTTED_GRID,
-          )}
-        />
       </div>
 
-      <motion.div
-        variants={staggerContainer}
-        initial="hidden"
-        animate="visible"
-      >
-        <motion.div variants={fadeUp}>
-          <p className="text-micro">Kumi · Component Library</p>
+      <motion.div variants={staggerContainer} initial="hidden" animate="visible">
+        <motion.div
+          variants={fadeUp}
+          className="flex flex-wrap items-center justify-between gap-3 border-b border-border/40 pb-4"
+        >
+          <div className="flex items-center gap-3">
+            <span
+              aria-hidden
+              className="grid size-7 place-items-center rounded-md bg-foreground text-sm font-semibold text-background"
+            >
+              k
+            </span>
+            <p className={MICRO_LABEL}>Kumi UI — interfaces for agentic products</p>
+          </div>
+          <p className={cn(MICRO_LABEL, "hidden sm:block")}>V0.1.0 / MIT</p>
         </motion.div>
 
-        <div className="mt-10 grid grid-cols-1 items-center gap-10 sm:mt-12 xl:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] xl:gap-12">
+        <div className="mt-8 grid grid-cols-1 items-center gap-10 sm:mt-10 xl:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] xl:gap-12">
           <motion.div variants={fadeUp} className="max-w-[46ch]">
             <h1
-              aria-label="Infrastructure for the agentic era"
-              className="text-4xl leading-[0.98] font-semibold tracking-tighter text-foreground min-[420px]:text-5xl sm:text-6xl lg:text-7xl xl:text-6xl"
+              aria-label="Interfaces for the age of agents."
+              className="text-[2.75rem] leading-[0.92] font-semibold tracking-tighter text-foreground min-[420px]:text-5xl sm:text-6xl xl:text-[3.5rem]"
             >
               <span aria-hidden="true">
                 {HERO_WORDS.map((word, index) => (
@@ -529,7 +636,6 @@ function Hero() {
                     className={cn(
                       "inline-block",
                       index < HERO_WORDS.length - 1 && "mr-[0.26em]",
-                      word.accent && "font-emphasis",
                     )}
                   >
                     {word.text}
@@ -538,69 +644,47 @@ function Hero() {
               </span>
             </h1>
 
-            <p className="mt-6 text-lg leading-relaxed font-normal text-muted-foreground">
-              A matte, borderless component library built on Base UI. Every
-              surface is token-driven, every motion is an eased tween, and one
-              accent hue is reserved for what is live.
+            <p className="mt-5 max-w-[40ch] text-base leading-relaxed font-normal text-muted-foreground">
+              298 matte, borderless components for agentic products —
+              token-driven, built on Base UI, and tuned for live state.
             </p>
 
-            <div className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-3 border-t border-border/40 pt-5">
-              <p className="min-w-0 font-dotmatrix text-sm break-all text-muted-foreground">
-                <span className="text-brand">$</span> {heroCommand}
-              </p>
-              <div
-                role="group"
-                aria-label="Package manager"
-                className="flex shrink-0 items-center gap-4"
-              >
-                {PACKAGE_MANAGERS.map((option) => (
-                  <button
-                    key={option.value}
-                    type="button"
-                    aria-pressed={heroManager === option.value}
-                    aria-label={`Install with ${option.label}`}
-                    onClick={() => setHeroManager(option.value)}
-                    className={cn(
-                      "pb-0.5 font-dotmatrix text-xs outline-none transition-colors duration-200 ease-[var(--ease-snappy)] focus-visible:ring-3 focus-visible:ring-ring/50",
-                      heroManager === option.value
-                        ? "text-foreground underline underline-offset-4"
-                        : "text-muted-foreground hover:text-foreground",
-                    )}
-                  >
-                    {option.label}
-                  </button>
-                ))}
+            <div className="mt-8 border-t border-border/40">
+              <div className="flex items-center gap-2 py-3">
+                <span className="font-dotmatrix text-xs text-muted-foreground">$</span>
+                <code className="min-w-0 flex-1 truncate font-dotmatrix text-xs text-foreground sm:text-sm">
+                  {heroCommand}
+                </code>
+                <CopyAction value={heroCommand} label="Copy install command" />
+              </div>
+              <div className="flex items-center justify-between gap-3 border-t border-border/40 py-2">
+                <span className={cn(MICRO_LABEL, "shrink-0")}>Install with</span>
+                <OptionRow
+                  value={heroManager}
+                  onChange={setHeroManager}
+                  options={PACKAGE_MANAGERS}
+                  label="Package manager"
+                />
               </div>
             </div>
 
-            <div className="mt-8 flex flex-wrap items-center gap-2.5">
-              <span
-                ref={magnetic.ref}
-                onMouseMove={magnetic.onMouseMove}
-                onMouseLeave={magnetic.onMouseLeave}
-                className="inline-flex transition-transform duration-200 ease-[var(--ease-spring)] will-change-transform"
+            <div className="mt-6 flex flex-wrap items-center gap-2">
+              <Button
+                className="h-9 px-4"
+                data-icon="inline-end"
+                onClick={() => navigate("showcase")}
               >
-                <Button
-                  data-icon="inline-end"
-                  className={CTA_ARROW}
-                  onClick={() => navigate("components/button")}
-                >
-                  Browse components
-                  <ArrowRight weight="light" />
-                </Button>
-              </span>
-              <Button variant="secondary" onClick={() => navigate("tokens")}>
-                Design tokens
+                Browse components
+                <ArrowRight weight="light" />
               </Button>
-              <Button variant="ghost" onClick={() => navigate("showcase")}>
-                Full showcase
+              <Button
+                variant="outline"
+                className="h-9 px-4"
+                onClick={() => navigate("docs")}
+              >
+                Read the docs
               </Button>
             </div>
-
-            <p className="mt-7 font-dotmatrix text-[0.65rem] text-muted-foreground">
-              V0.1.0 · MIT · <span className="text-brand">{DEMOS.length}</span>{" "}
-              COMPONENTS · BASE UI + REACT 19
-            </p>
           </motion.div>
 
           <motion.div variants={fadeUp} className="min-w-0">
@@ -610,521 +694,245 @@ function Hero() {
 
         <motion.div
           variants={fadeUp}
-          className="mt-14 grid max-w-2xl grid-cols-2 gap-x-6 gap-y-8 border-t border-border/40 pt-8 sm:mt-16 sm:grid-cols-4"
+          className="mt-12 grid grid-cols-2 gap-x-6 gap-y-6 sm:mt-16 sm:grid-cols-4"
         >
-          <Stat label="Components">
-            <CountUp value={DEMOS.length} />
-          </Stat>
-          <Stat label="Themes">
-            0<CountUp value={3} />
-          </Stat>
-          <Stat label="Springs">
-            0<CountUp value={0} />
-          </Stat>
-          <div>
-            <p className="text-micro">Status</p>
-            <div className="mt-2">
-              <LiveBadge>LIVE</LiveBadge>
-            </div>
-          </div>
+          <Stat label="Components">{DEMOS.length}</Stat>
+          <Stat label="Themes">02</Stat>
+          <Stat label="Springs">00</Stat>
+          <Stat label="License">MIT</Stat>
         </motion.div>
       </motion.div>
     </section>
   )
 }
 
-function ComponentMarquee() {
-  const doubled = [...MARQUEE_ITEMS, ...MARQUEE_ITEMS]
-  return (
-    <div
-      aria-label={`${MARQUEE_ITEMS.length} components`}
-      className="mt-6 border-y border-border/40 py-4"
-    >
-      <div className="overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_12%,black_88%,transparent)]">
-        <div className="s02-marquee flex w-max items-center gap-8 pr-8">
-        {doubled.map((demo, index) => (
-          <span
-            key={`${demo.slug}-${index}`}
-            aria-hidden={index >= MARQUEE_ITEMS.length}
-            className="flex shrink-0 items-center gap-8"
-          >
-            <span className="font-dotmatrix text-xs tracking-widest whitespace-nowrap text-muted-foreground uppercase">
-              {demo.title}
-            </span>
-            <span aria-hidden className="size-1 rounded-full bg-brand/70" />
-          </span>
-        ))}
-        </div>
-      </div>
-    </div>
-  )
-}
-
-function ThemePlayground() {
+function Themes() {
   const { theme, setTheme } = useTheme()
 
   return (
-    <section className="border-t border-border/40 pt-16 sm:pt-24">
+    <section className="pt-16 pb-16 sm:pt-24 sm:pb-24">
       <SectionHeading
-        eyebrow="Live themes"
-        title="One token swap repaints everything"
-        description="This strip drives the real ThemeProvider — switch the theme and the whole page remaps with it, not just this demo."
+        index="01"
+        eyebrow="Themes"
+        title="One token block repaints everything."
+        description="Dark is the default. Light remaps the same semantic tokens — surface, text, hairline, brand — and not a single component branches on theme."
       />
 
-      <motion.div
-        variants={revealItem}
-        initial="hidden"
-        whileInView="visible"
-        viewport={VIEWPORT}
-        className="mt-12 grid grid-cols-1 gap-8 sm:gap-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-0 lg:divide-x lg:divide-border/40"
-      >
-        <div className="lg:pr-10">
-          <div className="flex flex-wrap">
-            <SegmentedControl
-              size="sm"
-              value={theme}
-              onValueChange={(value) =>
-                setTheme(value === "light" ? "light" : "dark")
-              }
+      <div className="mt-12 grid grid-cols-1 gap-10 sm:mt-16 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-12">
+        <motion.div
+          variants={revealItem}
+          initial="hidden"
+          whileInView="visible"
+          viewport={VIEWPORT}
+          className="min-w-0"
+        >
+          <div className="flex items-center justify-between gap-3 border-b border-border/40 pb-3">
+            <p className={MICRO_LABEL}>Theme</p>
+            <OptionRow
+              value={theme === "light" ? "light" : "dark"}
+              onChange={(value) => setTheme(value)}
               options={[
                 { value: "dark", label: "Dark" },
                 { value: "light", label: "Light" },
               ]}
+              label="Color theme"
             />
           </div>
 
-          <p className="mt-8 max-w-sm text-sm font-normal text-muted-foreground">
-            <span className="text-brand">Live systems</span> stay the loudest
-            thing on screen — one teal brand hue, reserved for what is live.
-            Everything else stays monochrome. There is no accent picker.
+          <p className="mt-5 max-w-md text-sm leading-relaxed font-normal text-muted-foreground">
+            Wrap the app once. Every surface follows the token block — no
+            accent picker, no per-component theme logic.
           </p>
-          <p className="mt-4 font-dotmatrix text-xs text-muted-foreground">
-            {theme.toUpperCase()} · TEAL · --BRAND
-          </p>
-        </div>
 
-        <div className="min-w-0 lg:pl-10">
-          <div className="flex items-center justify-between gap-3">
-            <div className="flex min-w-0 items-center gap-3">
-              <span
-                aria-hidden
-                className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-foreground font-dotmatrix text-xs text-background"
+          <div className="mt-6">
+            <Code code={THEME_PROVIDER_CODE} label="tsx · app.tsx" language="tsx" />
+          </div>
+        </motion.div>
+
+        <motion.div
+          variants={revealItem}
+          initial="hidden"
+          whileInView="visible"
+          viewport={VIEWPORT}
+          className="min-w-0"
+        >
+          <div className="flex items-center justify-between gap-3 border-b border-border/40 pb-3">
+            <p className={MICRO_LABEL}>Semantic tokens</p>
+            <p className={MICRO_LABEL}>{theme.toUpperCase()}</p>
+          </div>
+
+          <ul className="mt-2">
+            {TOKEN_ROWS.map((row) => (
+              <li
+                key={row.token}
+                className="flex items-center gap-3 border-b border-border/40 py-3 last:border-b-0"
               >
-                A
-              </span>
-              <div className="min-w-0">
-                <p className="truncate text-sm font-normal text-foreground">
-                  Agent run
-                </p>
-                <p className="truncate font-dotmatrix text-[0.65rem] text-muted-foreground">
-                  00:04:12 · 128 ONLINE
-                </p>
-              </div>
-            </div>
-            <LiveBadge>RUNNING</LiveBadge>
-          </div>
+                <span
+                  aria-hidden
+                  className={cn(
+                    "size-4 shrink-0 rounded-sm shadow-[inset_0_0_0_1px_var(--border)]",
+                    row.swatch,
+                  )}
+                />
+                <span className="min-w-0 flex-1 font-dotmatrix text-xs text-muted-foreground">
+                  {row.token}
+                </span>
+                {"live" in row && row.live ? (
+                  <LiveLabel>{row.use}</LiveLabel>
+                ) : (
+                  <span className={MICRO_LABEL}>{row.use}</span>
+                )}
+              </li>
+            ))}
+          </ul>
 
-          <div className="mt-5 flex flex-wrap items-center gap-2">
-            <Button size="sm" onClick={() => navigate("components/agent-card")}>
-              Deploy
-            </Button>
-            <Button size="sm" variant="secondary" onClick={() => navigate("components/progress")}>
-              View run
-            </Button>
-            <Button size="sm" variant="ghost" onClick={() => navigate("tokens")}>
-              Tokens
-            </Button>
-            <Badge className="ml-auto bg-brand/10 font-dotmatrix text-brand">
-              TEAL
-            </Badge>
-          </div>
-
-          <div className="mt-6">
-            <Progress value={72} className="w-full">
-              <ProgressLabel className="font-normal">Indexing</ProgressLabel>
-              <ProgressValue className="font-dotmatrix">
-                {(_, value) => `${String(value ?? 0)}%`}
-              </ProgressValue>
-            </Progress>
-          </div>
-
-          <div className="mt-6">
-            <div className="flex items-baseline justify-between gap-3">
-              <p className="text-sm font-normal text-foreground">Runs / hour</p>
-              <p className="font-dotmatrix text-xs text-brand">128/HR</p>
-            </div>
-            <Sparkline data={SPARK_DATA} label="Runs per hour" className="mt-2" />
-          </div>
-        </div>
-      </motion.div>
+          <p className="mt-4 font-dotmatrix text-[0.65rem] text-muted-foreground">
+            ONE BRAND HUE · 10% TINT MAX · NEVER A SURFACE
+          </p>
+        </motion.div>
+      </div>
     </section>
-  )
-}
-
-function SignatureThemingDemo() {
-  const { theme } = useTheme()
-
-  return (
-    <div className="min-w-0">
-      <div className="flex items-center justify-end gap-3">
-        <Badge className="bg-brand/10 font-dotmatrix text-brand">TEAL</Badge>
-      </div>
-
-      <div className="mt-5 grid grid-cols-1 gap-8 sm:grid-cols-2 sm:gap-0 sm:divide-x sm:divide-border/40">
-        <div className="min-w-0 sm:pr-8">
-          <div className="flex items-center gap-2.5">
-            <span
-              aria-hidden
-              className="size-6 shrink-0 rounded-full"
-              style={{ background: "var(--brand)" }}
-            />
-            <div className="min-w-0">
-              <p className="truncate text-sm font-normal text-foreground">Teal</p>
-              <p className="font-dotmatrix text-[0.65rem] text-muted-foreground">
-                LIVE ONLY · 10% TINT MAX
-              </p>
-            </div>
-          </div>
-          <div className="mt-4">
-            <LiveBadge>RUNNING</LiveBadge>
-          </div>
-        </div>
-
-        <div className="min-w-0 sm:pl-8">
-          <div className="flex items-baseline justify-between gap-3">
-            <p className="text-sm font-normal text-foreground">Progress</p>
-            <p className="font-dotmatrix text-xs text-brand">72%</p>
-          </div>
-          <Progress value={72} className="mt-3 w-full">
-            <ProgressLabel className="sr-only font-normal">Indexing</ProgressLabel>
-            <ProgressValue className="sr-only font-dotmatrix">
-              {(_, value) => `${String(value ?? 0)}%`}
-            </ProgressValue>
-          </Progress>
-          <Sparkline data={SPARK_DATA} label="Runs per hour" className="mt-4" />
-        </div>
-      </div>
-
-      <p className="mt-4 font-dotmatrix text-[0.65rem] text-muted-foreground">
-        SAME TOKENS · {theme.toUpperCase()} · TEAL
-      </p>
-
-      <div className="mt-5">
-        <CodeBlock label="tsx" code={THEME_PROVIDER_CODE} />
-      </div>
-    </div>
   )
 }
 
 function Signature() {
   return (
-    <section className="border-t border-border/40 pt-16 sm:pt-24">
+    <section className="border-t border-border/40 pt-16 pb-16 sm:pt-24 sm:pb-24">
       <SectionHeading
+        index="02"
         eyebrow="Signature"
-        title="Built for agents, themed in one swap"
-        description="Two compositions the library exists for: live agent state on a quiet rail, and a single brand token reserved for what is live."
+        title="Two compositions the library exists for."
+        description="The agent run and the composer — the two surfaces every agentic product is built around."
       />
 
-      <div className="mt-12 sm:mt-16">
-        <div className="grid grid-cols-1 items-center gap-8 pb-16 sm:pb-24 lg:grid-cols-2 lg:gap-12">
-          <motion.div
-            variants={revealItem}
-            initial="hidden"
-            whileInView="visible"
-            viewport={VIEWPORT}
-            className="min-w-0"
-          >
-            <h3 className="text-2xl font-semibold tracking-tight text-foreground">
-              Agent orchestration, composed live
-            </h3>
-            <p className="mt-3 max-w-md text-base leading-relaxed font-normal text-muted-foreground">
-              An activity rail over an execution plan — the stream narrates,
-              the checklist keeps score. Both are real primitives, wired to
-              the same run state.
-            </p>
-            <ul className="mt-6 max-w-md space-y-2.5">
-              {[
-                "Events land on a hairline rail; the live one breathes in --brand.",
-                "Done steps strike through, running spins, pending waits quietly.",
-                "Reduced motion collapses the stagger to a plain, instant list.",
-              ].map((line) => (
-                <li
-                  key={line}
-                  className="flex items-start gap-2.5 text-sm font-normal text-muted-foreground"
-                >
-                  <span
-                    aria-hidden
-                    className="mt-[7px] size-1.5 shrink-0 rounded-full bg-brand"
-                  />
-                  {line}
-                </li>
-              ))}
-            </ul>
-            <div className="mt-7 flex flex-wrap items-center gap-2.5">
-              <Button
-                size="sm"
-                variant="secondary"
-                onClick={() => navigate("components/agent-activity-stream")}
-              >
-                Activity stream
-                <ArrowUpRight weight="light" />
-              </Button>
-              <Button
-                size="sm"
-                variant="ghost"
-                onClick={() => navigate("components/task-checklist")}
-              >
-                Task checklist
-              </Button>
-            </div>
-          </motion.div>
-
-          <motion.div
-            variants={revealItem}
-            initial="hidden"
-            whileInView="visible"
-            viewport={VIEWPORT}
-            className="min-w-0"
-          >
-            <div className="flex items-center justify-end">
-              <LiveBadge>RUNNING</LiveBadge>
-            </div>
-            <AgentActivityStream
-              events={[...SIGNATURE_EVENTS]}
-              className="mt-5 max-w-none"
+      <motion.div
+        variants={revealContainer}
+        initial="hidden"
+        whileInView="visible"
+        viewport={VIEWPORT}
+        className="mt-12 grid gap-12 sm:mt-16 sm:gap-16"
+      >
+        <Plate
+          code="02.1"
+          title="Agent run"
+          live="RUNNING"
+          footer={
+            <SpecimenFooter
+              caption="agent-activity-stream + task-checklist"
+              slug="components/agent-activity-stream"
             />
-            <TaskChecklist
-              steps={[...SIGNATURE_STEPS]}
-              className="mt-6 max-w-none"
+          }
+        >
+          <AgentActivityStream
+            events={[...SIGNATURE_EVENTS]}
+            className="max-w-none"
+          />
+          <TaskChecklist
+            steps={[...SIGNATURE_STEPS]}
+            className="mt-6 max-w-none rounded-none bg-transparent p-0 shadow-none"
+          />
+          <p className="mt-6 max-w-xl text-sm leading-relaxed font-normal text-muted-foreground">
+            Events land on a hairline rail; done steps strike through, running
+            spins, pending waits quietly.
+          </p>
+        </Plate>
+
+        <Plate
+          code="02.2"
+          title="Prompt composer"
+          footer={
+            <SpecimenFooter
+              caption="prompt-composer + attachment-tray + agent-mode-selector"
+              slug="components/prompt-composer"
             />
-            <p className="mt-4 font-dotmatrix text-[0.65rem] text-muted-foreground">
-              AGENT-ACTIVITY-STREAM + TASK-CHECKLIST · ONE RUN STATE
-            </p>
-          </motion.div>
-        </div>
-
-        <div className="grid grid-cols-1 items-center gap-8 border-t border-border/40 pt-16 sm:pt-24 lg:grid-cols-2 lg:gap-12">
-          <motion.div
-            variants={revealItem}
-            initial="hidden"
-            whileInView="visible"
-            viewport={VIEWPORT}
-            className="min-w-0 lg:order-2"
-          >
-            <h3 className="text-2xl font-semibold tracking-tight text-foreground">
-              One provider, every surface
-            </h3>
-            <p className="mt-3 max-w-md text-base leading-relaxed font-normal text-muted-foreground">
-              Wrap the app once. The theme cascades through tokens, so
-              components never branch on theme — and the one teal brand hue
-              is already driving this cluster.
-            </p>
-            <ul className="mt-6 max-w-md space-y-2.5">
-              {[
-                "Dark by default; light is a token remap, not a fork.",
-                "One brand hue — teal — reserved for what is live; there is no accent picker.",
-                "Flush the tokens once and every demo and page follows.",
-              ].map((line) => (
-                <li
-                  key={line}
-                  className="flex items-start gap-2.5 text-sm font-normal text-muted-foreground"
-                >
-                  <span
-                    aria-hidden
-                    className="mt-[7px] size-1.5 shrink-0 rounded-full bg-brand"
-                  />
-                  {line}
-                </li>
-              ))}
-            </ul>
-            <div className="mt-7 flex flex-wrap items-center gap-2.5">
-              <Button
-                size="sm"
-                variant="secondary"
-                onClick={() => navigate("theming")}
-              >
-                Theming docs
-                <ArrowUpRight weight="light" />
-              </Button>
-              <Button
-                size="sm"
-                variant="ghost"
-                onClick={() => navigate("create")}
-              >
-                Theme generator
-              </Button>
-            </div>
-          </motion.div>
-
-          <motion.div
-            variants={revealItem}
-            initial="hidden"
-            whileInView="visible"
-            viewport={VIEWPORT}
-            className="lg:order-1"
-          >
-            <SignatureThemingDemo />
-          </motion.div>
-        </div>
-      </div>
+          }
+        >
+          <PromptComposer
+            placeholder="Make this interface more minimal using our design system."
+            attachments={
+              <AttachmentTray
+                attachments={[
+                  { id: "1", name: "reference.png" },
+                  { id: "2", name: "tokens.css", meta: "2 KB" },
+                ]}
+              />
+            }
+            leftActions={<AgentModeSelector />}
+            footer="ENTER TO SEND · SHIFT+ENTER FOR NEW LINE"
+            className="max-w-2xl rounded-none bg-transparent p-0 shadow-none focus-within:shadow-none [&_textarea]:px-0"
+          />
+        </Plate>
+      </motion.div>
     </section>
   )
 }
 
-function BentoGrid() {
+function LivePieces() {
   return (
-    <section className="border-t border-border/40 pt-16 sm:pt-24">
+    <section className="border-t border-border/40 pt-16 pb-16 sm:pt-24 sm:pb-24">
       <SectionHeading
+        index="03"
         eyebrow="Live pieces"
-        title="Live components, not screenshots"
-        description="Real primitives from the library, rendered in place — depth through brightness, separated by hairlines, never boxed."
+        title="Rendered live, not screenshotted."
+        description="A few primitives at real values. Every plate is the shipped component."
       />
 
-      <div className="mt-12 grid grid-cols-1 gap-8 sm:gap-12 md:grid-cols-2 lg:grid-cols-3">
-        <motion.div
-          variants={revealItem}
-          initial="hidden"
-          whileInView="visible"
-          viewport={VIEWPORT}
-          className="border-t border-border/40 pt-8"
-        >
-          <h3 className="text-base font-normal text-foreground">Button</h3>
-          <p className="mt-1 text-sm font-normal text-muted-foreground">
-            Six variants, eased press physics. No springs.
-          </p>
-          <div className="mt-5 flex flex-wrap items-center gap-2">
+      <motion.div
+        variants={revealContainer}
+        initial="hidden"
+        whileInView="visible"
+        viewport={VIEWPORT}
+        className="mt-12 grid gap-10 border-t border-border/40 pt-8 sm:mt-16 md:grid-cols-3 md:gap-8"
+      >
+        <Plate code="03.1" title="Controls">
+          <div className="flex flex-wrap items-center gap-2">
             <Button size="sm" onClick={() => navigate("components/button")}>
               Deploy
             </Button>
-            <Button size="sm" variant="secondary">
-              Schedule
-            </Button>
             <Button size="sm" variant="outline">
-              Export
-            </Button>
-            <Button size="sm" variant="ghost">
-              Dismiss
+              Schedule
             </Button>
             <Button size="sm" variant="destructive">
               Stop run
             </Button>
+            <Button size="sm" variant="ghost">
+              Dismiss
+            </Button>
           </div>
-          <p className="mt-5 font-dotmatrix text-[0.65rem] text-muted-foreground">
-            HOVER 1.015 · PRESS 0.985
-          </p>
-        </motion.div>
+          <p className={cn(MICRO_LABEL, "mt-5")}>HOVER 1.015 · PRESS 0.985</p>
+        </Plate>
 
-        <motion.div
-          variants={revealItem}
-          initial="hidden"
-          whileInView="visible"
-          viewport={VIEWPORT}
-          className="border-t border-border/40 pt-8"
-        >
-          <div className="flex items-center justify-between gap-3">
-            <h3 className="text-base font-normal text-foreground">Sparkline</h3>
-            <LiveBadge>LIVE</LiveBadge>
+        <Plate code="03.2" title="Meters">
+          <div className="flex items-start gap-6">
+            <Gauge value={68} label="Capacity" className="w-28 shrink-0" />
+            <div className="min-w-0 flex-1">
+              <Progress value={42} className="w-full">
+                <ProgressLabel className="font-normal">Queue</ProgressLabel>
+                <ProgressValue className="font-dotmatrix">
+                  {(_, value) => `${String(value ?? 0)}%`}
+                </ProgressValue>
+              </Progress>
+              <p className={cn(MICRO_LABEL, "mt-4")}>128 RUNS / HR</p>
+            </div>
           </div>
-          <p className="mt-1 text-sm font-normal text-muted-foreground">
-            The brand hue draws the line that matters.
-          </p>
-          <Sparkline data={SPARK_DATA} label="Runs per hour" className="mt-5" />
-          <div className="mt-4 flex items-baseline justify-between gap-3 font-dotmatrix text-xs text-muted-foreground">
+        </Plate>
+
+        <Plate code="03.3" title="Telemetry">
+          <Sparkline data={SPARK_DATA} label="Runs per hour" />
+          <div className="mt-4 flex flex-wrap items-baseline justify-between gap-2 font-dotmatrix text-xs text-muted-foreground">
             <span>
-              RUNS <span className="text-foreground"><CountUp value={128} /></span>
+              RUNS <span className="text-foreground">128</span>
             </span>
-            <span>
-              ERR <span className="text-brand">00</span>
-            </span>
+            <span>ERR 00</span>
+            <span>1,284 TOKENS</span>
           </div>
-        </motion.div>
-
-        <motion.div
-          variants={revealItem}
-          initial="hidden"
-          whileInView="visible"
-          viewport={VIEWPORT}
-          className="border-t border-border/40 pt-8 md:col-span-2 lg:col-span-1"
-        >
-          <h3 className="text-base font-normal text-foreground">Gauge</h3>
-          <p className="mt-1 text-sm font-normal text-muted-foreground">
-            A quiet meter for capacity and confidence.
-          </p>
-          <div className="mt-4 flex justify-center">
-            <Gauge value={72} label="Uptime" />
-          </div>
-        </motion.div>
-
-        <motion.div
-          variants={revealItem}
-          initial="hidden"
-          whileInView="visible"
-          viewport={VIEWPORT}
-          className="border-t border-border/40 pt-8 md:col-span-2 lg:col-span-3"
-        >
-          <div className="flex flex-wrap items-baseline justify-between gap-2">
-            <h3 className="text-base font-normal text-foreground">Agent activity</h3>
-            <p className="font-dotmatrix text-[0.65rem] text-muted-foreground">
-              RUN #A013F · 00:09 ELAPSED
-            </p>
-          </div>
-
-          <div className="mt-5 grid gap-x-8 gap-y-3 sm:grid-cols-2 lg:grid-cols-4">
-            {AGENT_ROWS.map((row) => (
-              <div key={row.label} className="flex items-center gap-2.5">
-                {row.state === "running" ? (
-                  <span
-                    aria-hidden
-                    className="s02-breathe size-1.5 shrink-0 rounded-full bg-brand"
-                  />
-                ) : row.state === "done" ? (
-                  <span
-                    aria-hidden
-                    className="size-1.5 shrink-0 rounded-full bg-foreground"
-                  />
-                ) : (
-                  <span
-                    aria-hidden
-                    className="size-1.5 shrink-0 rounded-full bg-muted-foreground/40"
-                  />
-                )}
-                <span className="font-dotmatrix text-xs text-muted-foreground">
-                  {row.time}
-                </span>
-                <span
-                  className={cn(
-                    "truncate text-sm font-normal",
-                    row.state === "pending"
-                      ? "text-muted-foreground"
-                      : "text-foreground",
-                  )}
-                >
-                  {row.label}
-                </span>
-              </div>
-            ))}
-          </div>
-
-          <div
-            aria-hidden
-            className="mt-6 flex items-center gap-3 border-t border-border/40 pt-4"
-          >
-            <span className="s02-breathe size-1.5 shrink-0 rounded-full bg-brand" />
-            <p className="min-w-0 truncate font-dotmatrix text-xs text-muted-foreground">
-              agent · drafting with 12 sources
-            </p>
-            <span className="s02-caret-blink h-3.5 w-px shrink-0 bg-brand" />
-            <span className="ml-auto hidden font-dotmatrix text-[0.65rem] text-muted-foreground sm:block">
-              1,284 TOKENS
-            </span>
-          </div>
-        </motion.div>
-      </div>
+        </Plate>
+      </motion.div>
     </section>
   )
 }
 
-function ComponentsIndex() {
+function CatalogIndex() {
   const groups = demosByCategory()
   const perColumn = Math.ceil(groups.length / 3)
   const columns = [0, 1, 2]
@@ -1132,11 +940,12 @@ function ComponentsIndex() {
     .filter((column) => column.length > 0)
 
   return (
-    <section className="border-t border-border/40 pt-16 sm:pt-24">
+    <section className="border-t border-border/40 pt-16 pb-16 sm:pt-24 sm:pb-24">
       <SectionHeading
-        eyebrow="Components index"
-        title="Every surface, by category"
-        description="The full catalog grouped the way the library is built — foundations first, domain pieces last. Pick a category to open its first component."
+        index="04"
+        eyebrow="Catalog"
+        title="Every surface, by category."
+        description="The full catalog grouped the way the library is built — foundations first, domain pieces last."
       />
 
       <motion.div
@@ -1144,14 +953,13 @@ function ComponentsIndex() {
         initial="hidden"
         whileInView="visible"
         viewport={VIEWPORT}
-        className="mt-8 flex flex-wrap items-end gap-x-5 gap-y-2"
+        className="mt-8 flex flex-wrap items-end gap-x-5 gap-y-2 border-b border-border/40 pb-6 sm:mt-10"
       >
         <p className="font-dotmatrix text-4xl leading-none text-foreground sm:text-5xl">
-          <CountUp value={DEMOS.length} />
+          {DEMOS.length}
         </p>
-        <p className="pb-1.5 text-sm font-normal text-muted-foreground">
-          components across {groups.length} categories — every one rendered
-          live in this viewer.
+        <p className="pb-1 text-sm font-normal text-muted-foreground">
+          components across {groups.length} categories, every one rendered live.
         </p>
       </motion.div>
 
@@ -1160,14 +968,14 @@ function ComponentsIndex() {
         initial="hidden"
         whileInView="visible"
         viewport={VIEWPORT}
-        className="mt-12 grid grid-cols-1 gap-8 sm:gap-12 lg:grid-cols-3"
+        className="mt-8 grid grid-cols-1 gap-8 sm:gap-12 lg:grid-cols-3"
       >
         {columns.map((column, columnIndex) => (
           <div key={columnIndex} className="divide-y divide-border/40">
             {column.map((group) => {
               const first = group.demos[0]
               if (!first) return null
-              const visible = group.demos.slice(0, 6)
+              const visible = group.demos.slice(0, 5)
               const extra = group.demos.length - visible.length
 
               return (
@@ -1177,7 +985,7 @@ function ComponentsIndex() {
                   variants={revealItem}
                   onClick={() => navigate(`components/${first.slug}`)}
                   aria-label={`Browse ${group.category} — start with ${first.title}`}
-                  className="group block w-full cursor-pointer py-6 text-left outline-none first:pt-0 last:pb-0 focus-visible:ring-3 focus-visible:ring-ring/50"
+                  className="group block w-full cursor-pointer py-5 text-left outline-none first:pt-0 last:pb-0 focus-visible:ring-3 focus-visible:ring-ring/50"
                 >
                   <span className="flex items-center justify-between gap-3">
                     <span className="flex items-center gap-1.5 text-sm font-semibold text-foreground">
@@ -1193,7 +1001,7 @@ function ComponentsIndex() {
                       {group.demos.length}
                     </span>
                   </span>
-                  <span className="mt-3 block space-y-1.5">
+                  <span className="mt-2 block space-y-1">
                     {visible.map((demo) => (
                       <span
                         key={demo.slug}
@@ -1220,7 +1028,7 @@ function ComponentsIndex() {
         initial="hidden"
         whileInView="visible"
         viewport={VIEWPORT}
-        className="mt-10"
+        className="mt-8"
       >
         <button
           type="button"
@@ -1243,201 +1051,141 @@ function ComponentsIndex() {
 
 function Install() {
   const [manager, setManager] = useState<PackageManager>("npm")
+  const command =
+    PACKAGE_MANAGERS.find((option) => option.value === manager)?.command ??
+    PACKAGE_MANAGERS[0].command
 
   return (
-    <section className="border-t border-border/40 pt-16 sm:pt-24">
+    <section className="border-t border-border/40 pt-16 pb-16 sm:pt-24 sm:pb-24">
       <SectionHeading
+        index="05"
         eyebrow="Install"
-        title="Own the source, or take the bundle"
-        description="Two ways in: copy the component source through the shadcn registry, or install the compiled package."
+        title="Two ways in."
+        description="Copy the component source through the registry, or install the compiled bundle."
       />
 
-      <Tabs
-        value={manager}
-        onValueChange={(value) =>
-          setManager(value === "pnpm" || value === "bun" ? value : "npm")
-        }
-        className="mt-10 gap-0"
-      >
+      <div className="mt-12 grid grid-cols-1 gap-12 sm:mt-16 md:grid-cols-2 md:gap-0 md:divide-x md:divide-border/40">
         <motion.div
           variants={revealItem}
           initial="hidden"
           whileInView="visible"
           viewport={VIEWPORT}
+          className="min-w-0 md:pr-10"
         >
-          <TabsList variant="line" aria-label="Package manager">
-            {PACKAGE_MANAGERS.map((option) => (
-              <TabsTrigger key={option.value} value={option.value}>
-                {option.label}
-              </TabsTrigger>
-            ))}
-          </TabsList>
+          <p className="font-dotmatrix text-xs text-muted-foreground">01 / Registry</p>
+          <h3 className="mt-3 text-lg font-normal text-foreground">Own the source</h3>
+          <p className="mt-2 max-w-sm text-sm leading-relaxed font-normal text-muted-foreground">
+            Component source lands in your repo. You own it and can restyle it.
+          </p>
+          <div className="mt-6">
+            <Code code="npx shadcn@latest add @kumi/button" label="shell" />
+          </div>
         </motion.div>
 
-        <div className="mt-8 grid grid-cols-1 gap-8 sm:gap-12 md:grid-cols-2">
-          <motion.div
-            variants={revealItem}
-            initial="hidden"
-            whileInView="visible"
-            viewport={VIEWPORT}
-            className="border-t border-border/40 pt-8"
-          >
-            <h3 className="text-base font-normal text-foreground">
-              shadcn registry
-            </h3>
-            <p className="mt-2 text-sm font-normal text-muted-foreground">
-              Copies the component source into your project. You own it and
-              can restyle it.
-            </p>
-            <div className="mt-5">
-              <CodeBlock
-                label="shell"
-                code="npx shadcn@latest add @kumi/button"
-              />
+        <motion.div
+          variants={revealItem}
+          initial="hidden"
+          whileInView="visible"
+          viewport={VIEWPORT}
+          className="min-w-0 md:pl-10"
+        >
+          <p className="font-dotmatrix text-xs text-muted-foreground">02 / Package</p>
+          <h3 className="mt-3 text-lg font-normal text-foreground">Take the bundle</h3>
+          <p className="mt-2 max-w-sm text-sm leading-relaxed font-normal text-muted-foreground">
+            Every component, type and the token stylesheet in one install.
+          </p>
+          <div className="mt-6">
+            <OptionRow
+              value={manager}
+              onChange={setManager}
+              options={PACKAGE_MANAGERS}
+              label="Package manager"
+              className="border-b border-border/40 pb-3"
+            />
+            <div className="mt-4">
+              <Code code={command} label="shell" />
             </div>
-          </motion.div>
-
-          {PACKAGE_MANAGERS.map((option) => (
-            <TabsContent key={option.value} value={option.value} className="mt-0">
-              <motion.div
-                variants={revealItem}
-                initial="hidden"
-                whileInView="visible"
-                viewport={VIEWPORT}
-                className="border-t border-border/40 pt-8"
-              >
-                <h3 className="text-base font-normal text-foreground">
-                  npm package
-                </h3>
-                <p className="mt-2 text-sm font-normal text-muted-foreground">
-                  The compiled bundle with every component, type and the token
-                  stylesheet.
-                </p>
-                <div className="mt-5 grid gap-3">
-                  <CodeBlock label="shell" code={option.command} />
-                  <CodeBlock
-                    label="tsx"
-                    code={`import "@kumi/ui/styles.css"\nimport { Button } from "@kumi/ui"`}
-                  />
-                </div>
-              </motion.div>
-            </TabsContent>
-          ))}
-        </div>
-      </Tabs>
+          </div>
+        </motion.div>
+      </div>
     </section>
   )
 }
 
 function Principles() {
   return (
-    <section className="border-t border-border/40 pt-16 sm:pt-24">
-      <SectionHeading eyebrow="Principles" title="Quiet by design" />
+    <section className="border-t border-border/40 pt-16 pb-16 sm:pt-24 sm:pb-24">
+      <SectionHeading index="06" eyebrow="Principles" title="Quiet by design." />
 
-      <div className="mt-12 grid grid-cols-1 gap-8 border-t border-border/40 pt-8 sm:grid-cols-3 sm:gap-12">
-        {PRINCIPLES.map((item, index) => (
-          <motion.div
-            key={item.title}
-            variants={revealItem}
-            initial="hidden"
-            whileInView="visible"
-            viewport={VIEWPORT}
-          >
-            <span className="font-dotmatrix text-xs text-muted-foreground">
-              {String(index + 1).padStart(2, "0")}
-            </span>
-            <p className="mt-4 text-base font-normal text-foreground">
-              {item.title}
-            </p>
-            <p className="mt-2 text-sm font-normal text-muted-foreground">
-              {item.body}
-            </p>
-          </motion.div>
-        ))}
-      </div>
-    </section>
-  )
-}
-
-function BigCta() {
-  const spotlight = useSpotlight()
-
-  return (
-    <section className="border-t border-border/40 pt-16 sm:pt-24">
       <motion.div
         variants={revealContainer}
         initial="hidden"
         whileInView="visible"
         viewport={VIEWPORT}
-        onMouseMove={spotlight.onMouseMove}
-        className="group relative overflow-hidden rounded-3xl px-6 py-16 sm:px-12 sm:py-24"
+        className="mt-10 grid grid-cols-1 gap-8 sm:mt-12 sm:grid-cols-3 sm:gap-10"
       >
-        <div aria-hidden className="absolute inset-0 -z-10 overflow-hidden">
-          <div className="aurora-bg absolute inset-0 opacity-70">
-            <div className="aurora-layer" />
-          </div>
-          <div
-            className={cn(
-              "absolute inset-0 opacity-40 [mask-image:radial-gradient(ellipse_70%_70%_at_50%_50%,black,transparent)]",
-              DOTTED_GRID,
-            )}
-          />
-        </div>
-
-        <SpotlightOverlay />
-
-        <div className="mx-auto max-w-2xl text-center">
-          <motion.p variants={revealItem} className="text-micro">
-            Ship it
-          </motion.p>
-
-          <motion.h2
-            variants={revealItem}
-            className="mt-5 text-4xl leading-[1.05] font-semibold tracking-tight text-foreground sm:text-5xl"
-          >
-            Free. MIT.{" "}
-            <span className="font-emphasis">Yours to ship.</span>
-          </motion.h2>
-
-          <motion.p
-            variants={revealItem}
-            className="mx-auto mt-4 max-w-xl text-lg leading-relaxed font-normal text-muted-foreground"
-          >
-            Every component, token and type in one matte system. Copy the
-            source, keep the license, ship the product.
-          </motion.p>
-
-          <motion.div variants={revealItem} className="mx-auto mt-8 max-w-xl text-left">
-            <CodeBlock label="shell" code="npm i @kumi/ui" />
-          </motion.div>
-
+        {PRINCIPLES.map((item, index) => (
           <motion.div
+            key={item.title}
             variants={revealItem}
-            className="mt-8 flex flex-wrap items-center justify-center gap-2.5"
+            className="border-t border-border/40 pt-4"
           >
-            <Button
-              data-icon="inline-end"
-              className={CTA_ARROW}
-              onClick={() => navigate("components/button")}
-            >
-              Browse components
-              <ArrowRight weight="light" />
-            </Button>
-            <Button variant="secondary" onClick={() => navigate("create")}>
-              Theme generator
-            </Button>
-            <Button variant="ghost" onClick={() => navigate("tokens")}>
-              Design tokens
-            </Button>
+            <span className="font-dotmatrix text-xs text-muted-foreground">
+              {String(index + 1).padStart(2, "0")}
+            </span>
+            <p className="mt-3 text-base font-normal text-foreground">{item.title}</p>
+            <p className="mt-2 text-sm leading-relaxed font-normal text-muted-foreground">
+              {item.body}
+            </p>
           </motion.div>
+        ))}
+      </motion.div>
+    </section>
+  )
+}
 
-          <motion.p
-            variants={revealItem}
-            className="mt-6 font-dotmatrix text-[0.65rem] text-muted-foreground"
+function Ship() {
+  return (
+    <section className="border-t border-border/40 pt-16 pb-16 sm:pt-24 sm:pb-24">
+      <motion.div
+        variants={revealItem}
+        initial="hidden"
+        whileInView="visible"
+        viewport={VIEWPORT}
+        className="min-w-0"
+      >
+        <SectionIndex index="07" label="Licence" />
+        <h2 className="mt-6 text-4xl leading-[0.98] font-semibold tracking-tighter text-foreground sm:text-6xl">
+          Free. MIT.
+          <br />
+          Yours to ship.
+        </h2>
+        <p className="mt-5 max-w-lg text-sm leading-relaxed font-normal text-muted-foreground sm:text-base">
+          Every component, token and type in one matte system. Copy the source,
+          keep the license, ship the product.
+        </p>
+
+        <div className="mt-8 flex flex-wrap items-center gap-2">
+          <Button
+            className="h-9 px-4"
+            data-icon="inline-end"
+            onClick={() => navigate("installation")}
           >
-            {DEMOS.length} COMPONENTS · MIT · NO SPRINGS
-          </motion.p>
+            Install the library
+            <ArrowRight weight="light" />
+          </Button>
+          <Button
+            variant="outline"
+            className="h-9 px-4"
+            onClick={() => navigate("showcase")}
+          >
+            Browse components
+          </Button>
         </div>
+
+        <p className={cn(MICRO_LABEL, "mt-6")}>
+          npm i @kumi/ui · {DEMOS.length} components · no springs
+        </p>
       </motion.div>
     </section>
   )
@@ -1447,7 +1195,12 @@ const FOOTER_DOCS = [
   { label: "Installation", path: "installation" },
   { label: "Theming", path: "theming" },
   { label: "Design tokens", path: "tokens" },
-  { label: "Create", path: "create" },
+] as const
+
+const FOOTER_LIBRARY = [
+  { label: `All ${DEMOS.length} components`, path: "showcase" },
+  { label: "Agent gallery", path: "agents" },
+  { label: "Theme generator", path: "create" },
 ] as const
 
 function SiteFooter() {
@@ -1457,23 +1210,21 @@ function SiteFooter() {
       initial="hidden"
       whileInView="visible"
       viewport={VIEWPORT}
-      className="border-t border-border/40 pt-16 pb-12"
+      className="border-t border-border/40 pt-10 pb-4"
     >
-      <div className="grid grid-cols-1 gap-8 sm:grid-cols-3 sm:gap-8">
+      <div className="grid grid-cols-1 gap-10 sm:grid-cols-[1.6fr_1fr_1fr]">
         <div>
           <p className="font-dotmatrix text-sm text-foreground">Kumi</p>
           <p className="mt-3 max-w-xs text-sm leading-relaxed font-normal text-muted-foreground">
-            Matte, borderless components for the agentic era — token-driven,
-            tween-only, and free under MIT.
+            Interfaces for the age of agents — matte, borderless, token-driven,
+            and free under MIT.
           </p>
-          <p className="mt-4 font-dotmatrix text-[0.65rem] text-muted-foreground">
-            V0.1.0 · BASE UI + REACT 19
-          </p>
+          <p className={cn(MICRO_LABEL, "mt-4")}>V0.1.0 · BASE UI + REACT 19</p>
         </div>
 
         <nav aria-label="Docs">
-          <p className="text-sm font-normal text-foreground">Docs</p>
-          <ul className="mt-4 space-y-2.5">
+          <p className={MICRO_LABEL}>Docs</p>
+          <ul className="mt-4 space-y-2">
             {FOOTER_DOCS.map((link) => (
               <li key={link.path}>
                 <button
@@ -1488,33 +1239,27 @@ function SiteFooter() {
           </ul>
         </nav>
 
-        <div>
-          <p className="text-sm font-normal text-foreground">Components</p>
-          <p className="mt-4 font-dotmatrix text-3xl leading-none text-foreground">
-            <CountUp value={DEMOS.length} />
-          </p>
-          <p className="mt-2 text-sm font-normal text-muted-foreground">
-            {DEMOS.length} live demos in the catalog.
-          </p>
-          <Button
-            size="sm"
-            variant="secondary"
-            className="mt-5"
-            onClick={() => navigate("showcase")}
-          >
-            Browse all
-            <ArrowUpRight weight="light" />
-          </Button>
-        </div>
+        <nav aria-label="Library">
+          <p className={MICRO_LABEL}>Library</p>
+          <ul className="mt-4 space-y-2">
+            {FOOTER_LIBRARY.map((link) => (
+              <li key={link.path}>
+                <button
+                  type="button"
+                  onClick={() => navigate(link.path)}
+                  className="rounded-md text-left text-sm font-normal text-muted-foreground outline-none transition-colors duration-200 ease-[var(--ease-snappy)] hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50"
+                >
+                  {link.label}
+                </button>
+              </li>
+            ))}
+          </ul>
+        </nav>
       </div>
 
-      <div className="mt-12 flex flex-col items-start justify-between gap-2 sm:flex-row sm:items-center">
-        <p className="font-dotmatrix text-[0.65rem] text-muted-foreground">
-          Kumi · MIT · Built on Base UI
-        </p>
-        <p className="font-dotmatrix text-[0.65rem] text-muted-foreground">
-          {DEMOS.length} COMPONENTS · V0.1.0 · NO SPRINGS
-        </p>
+      <div className="mt-10 flex flex-col items-start justify-between gap-2 border-t border-border/40 pt-4 sm:flex-row sm:items-center">
+        <p className={MICRO_LABEL}>Kumi · MIT · Built on Base UI</p>
+        <p className={MICRO_LABEL}>No springs · one brand hue</p>
       </div>
     </motion.footer>
   )
@@ -1522,15 +1267,16 @@ function SiteFooter() {
 
 const LANDING_TABS = [
   { value: "overview", label: "Overview" },
-  { value: "components", label: "Components" },
+  { value: "components", label: "All components" },
 ] as const
 
 type LandingTab = (typeof LANDING_TABS)[number]["value"]
 
 /*
- * Landing sub-nav: sticky directly under the hero (top-14 clears the viewer's
- * h-14 header), solid bg-background with a hairline bottom — no backdrop blur.
- * Internal state only; the URL never changes.
+ * Landing lab bar: sticky directly under the hero (top-14 clears the viewer's
+ * h-14 header). One ruled strip holds the view toggle, the catalog ticker and
+ * the count — solid bg-background, hairline bottom. Internal state only; the
+ * URL never changes.
  */
 function LandingTabBar({
   active,
@@ -1539,35 +1285,62 @@ function LandingTabBar({
   active: LandingTab
   onChange: (tab: LandingTab) => void
 }) {
+  const doubled = [...MARQUEE_ITEMS, ...MARQUEE_ITEMS]
+
   return (
-    <div className="sticky top-14 z-10 -mx-5 mt-6 border-b border-border/40 bg-background px-5 py-3 sm:-mx-10 sm:px-10 lg:-mx-14 lg:px-14">
-      <div
-        role="tablist"
-        aria-label="Landing"
-        className="mx-auto flex w-fit items-center gap-6"
-      >
-        {LANDING_TABS.map((tab) => {
-          const selected = active === tab.value
-          return (
-            <button
-              key={tab.value}
-              type="button"
-              role="tab"
-              id={`landing-tab-${tab.value}`}
-              aria-selected={selected}
-              aria-controls={`landing-panel-${tab.value}`}
-              onClick={() => onChange(tab.value)}
-              className={cn(
-                "pb-0.5 text-sm font-normal outline-none transition-colors duration-200 ease-[var(--ease-snappy)] focus-visible:ring-3 focus-visible:ring-ring/50",
-                selected
-                  ? "text-foreground underline underline-offset-[6px]"
-                  : "text-muted-foreground hover:text-foreground",
-              )}
-            >
-              {tab.label}
-            </button>
-          )
-        })}
+    <div className="sticky top-14 z-10 -mx-5 border-b border-border/40 bg-background px-5 py-2 sm:-mx-10 sm:px-10 lg:-mx-14 lg:px-14">
+      <div className="flex items-center gap-6">
+        <div
+          role="tablist"
+          aria-label="Landing"
+          className="flex shrink-0 items-center gap-5"
+        >
+          {LANDING_TABS.map((tab) => {
+            const selected = active === tab.value
+            return (
+              <button
+                key={tab.value}
+                type="button"
+                role="tab"
+                id={`landing-tab-${tab.value}`}
+                aria-selected={selected}
+                aria-controls={`landing-panel-${tab.value}`}
+                onClick={() => onChange(tab.value)}
+                className={cn(
+                  "relative pb-1 text-sm font-normal outline-none transition-colors duration-200 ease-[var(--ease-snappy)] after:absolute after:inset-x-0 after:bottom-0 after:h-px after:transition-colors focus-visible:ring-3 focus-visible:ring-ring/50",
+                  selected
+                    ? "text-foreground after:bg-foreground"
+                    : "text-muted-foreground after:bg-transparent hover:text-foreground",
+                )}
+              >
+                {tab.label}
+              </button>
+            )
+          })}
+        </div>
+
+        <div
+          aria-hidden
+          className="hidden min-w-0 flex-1 overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_12%,black_88%,transparent)] md:block"
+        >
+          <div className="s02-marquee flex w-max items-center gap-5 pr-5">
+            {doubled.map((demo, index) => (
+              <span
+                key={`${demo.slug}-${index}`}
+                className="flex shrink-0 items-center gap-5"
+              >
+                <span className="font-dotmatrix text-[0.6rem] tracking-[0.14em] whitespace-nowrap text-muted-foreground uppercase">
+                  {demo.title}
+                </span>
+                <span aria-hidden className="h-2 w-px bg-border" />
+              </span>
+            ))}
+          </div>
+        </div>
+
+        <p className={cn(MICRO_LABEL, "ml-auto shrink-0 md:ml-0")}>
+          {DEMOS.length} components
+        </p>
       </div>
     </div>
   )
@@ -1577,7 +1350,7 @@ export function Overview() {
   const [landingTab, setLandingTab] = useState<LandingTab>("overview")
 
   return (
-    <div className="pb-10">
+    <div>
       <Hero />
       <LandingTabBar active={landingTab} onChange={setLandingTab} />
       {landingTab === "overview" ? (
@@ -1586,14 +1359,13 @@ export function Overview() {
           id="landing-panel-overview"
           aria-labelledby="landing-tab-overview"
         >
-          <ComponentMarquee />
-          <ThemePlayground />
+          <Themes />
           <Signature />
-          <BentoGrid />
-          <ComponentsIndex />
+          <LivePieces />
+          <CatalogIndex />
           <Install />
           <Principles />
-          <BigCta />
+          <Ship />
           <SiteFooter />
         </div>
       ) : (
@@ -1601,6 +1373,7 @@ export function Overview() {
           role="tabpanel"
           id="landing-panel-components"
           aria-labelledby="landing-tab-components"
+          className="pt-16"
         >
           <ComponentsGrid />
         </div>

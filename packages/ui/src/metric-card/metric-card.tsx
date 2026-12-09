@@ -1,52 +1,114 @@
 import * as React from "react"
 
 import { Badge } from "../badge/badge"
+import {
+  Card,
+  CardAction,
+  CardContent,
+  CardFooter,
+  CardHeader,
+} from "../card/card"
+import { Sparkline } from "../sparkline/sparkline"
+import { Stat } from "../stat/stat"
 import { ChevronDownIcon, ChevronUpIcon } from "@kumi/icons"
 import { cn } from "@kumi/utils"
+
+/*
+ * MetricCard — KPI surface assembled from Card (surface), Stat + CountUp
+ * (value), Sparkline (trend) and Badge (delta / live). No bespoke surface.
+ */
+
+interface MetricCardProps {
+  className?: string
+  label: string
+  /** Numbers animate through Stat's CountUp; strings render as-is. */
+  value: number | string
+  suffix?: string
+  prefix?: string
+  decimals?: number
+  delta?: string
+  trend?: "up" | "down" | "flat"
+  live?: boolean
+  /** Point series for the Sparkline. Omit to hide the chart. */
+  trendData?: number[]
+  /** Footer slot — target, window, caption. */
+  footer?: React.ReactNode
+  children?: React.ReactNode
+}
 
 function MetricCard({
   className,
   label,
   value,
+  suffix,
+  prefix,
+  decimals,
   delta,
   trend = "flat",
   live = false,
+  trendData,
+  footer,
   children,
-}: {
-  className?: string
-  label: string
-  value: string
-  delta?: string
-  trend?: "up" | "down" | "flat"
-  live?: boolean
-  children?: React.ReactNode
-}) {
+}: MetricCardProps) {
   return (
-    <div
+    <Card
       data-slot="metric-card"
-      className={cn(
-        "flex flex-col gap-3 rounded-2xl bg-card p-5 shadow-[var(--shadow-card)]",
-        className,
-      )}
+      className={cn("w-full min-w-0 gap-0", className)}
     >
-      <div className="flex items-center justify-between gap-3">
-        <p className="text-micro">{label}</p>
-        {live ? (
-          <Badge className="bg-brand/10 font-dotmatrix text-brand">LIVE</Badge>
-        ) : delta ? (
-          <Badge
-            variant="secondary"
-            className="gap-1 font-dotmatrix [&_svg]:size-3"
-          >
-            {trend === "up" ? <ChevronUpIcon /> : trend === "down" ? <ChevronDownIcon /> : null}
-            {delta}
-          </Badge>
-        ) : null}
-      </div>
-      <p className="font-dotmatrix text-3xl text-foreground">{value}</p>
-      {children}
-    </div>
+      <CardHeader className="items-start gap-3">
+        <Stat
+          label={label}
+          value={value}
+          suffix={suffix}
+          prefix={prefix}
+          decimals={decimals}
+          live={live}
+          size="lg"
+        />
+        <CardAction>
+          {live ? (
+            <Badge
+              variant="secondary"
+              className="bg-brand/10 font-dotmatrix text-[0.65rem] tracking-widest text-brand shadow-none"
+            >
+              LIVE
+            </Badge>
+          ) : delta ? (
+            <Badge
+              variant="secondary"
+              className="gap-0.5 font-dotmatrix text-[0.65rem] tabular-nums"
+            >
+              {trend === "up" ? (
+                <ChevronUpIcon className="size-3" />
+              ) : trend === "down" ? (
+                <ChevronDownIcon className="size-3" />
+              ) : null}
+              {delta}
+            </Badge>
+          ) : null}
+        </CardAction>
+      </CardHeader>
+
+      {trendData && trendData.length > 1 ? (
+        <CardContent className="mt-3">
+          <Sparkline
+            data={trendData}
+            label={`${label} trend`}
+            className="h-8"
+          />
+        </CardContent>
+      ) : null}
+
+      {children ? <CardContent className="mt-3">{children}</CardContent> : null}
+
+      {footer ? (
+        <CardFooter className="mt-4 justify-between gap-3">
+          {footer}
+        </CardFooter>
+      ) : null}
+    </Card>
   )
 }
 
 export { MetricCard }
+export type { MetricCardProps }

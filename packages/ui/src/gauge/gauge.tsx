@@ -11,7 +11,6 @@ function Gauge({
 }) {
   const clamped = Math.min(100, Math.max(0, value))
   const arcLength = Math.PI * 90
-  const angle = -90 + clamped * 1.8
 
   return (
     <div
@@ -23,7 +22,7 @@ function Gauge({
       aria-label={label ?? "Gauge"}
       className={cn("relative w-full max-w-52", className)}
     >
-      <svg viewBox="0 0 200 110" className="w-full">
+      <svg viewBox="0 0 200 104" className="w-full" aria-hidden>
         <path
           d="M 10 100 A 90 90 0 0 1 190 100"
           fill="none"
@@ -41,25 +40,12 @@ function Gauge({
           strokeDashoffset={arcLength * (1 - clamped / 100)}
           style={{ transition: "stroke-dashoffset var(--duration-layout) var(--ease-smooth)" }}
         />
-        <line
-          x1={100}
-          y1={100}
-          x2={62}
-          y2={100}
-          stroke="var(--foreground)"
-          strokeWidth={2.5}
-          strokeLinecap="round"
-          transform={`rotate(${angle + 90} 100 100)`}
-          style={{ transition: "transform var(--duration-layout) var(--ease-smooth)" }}
-        />
-        <circle cx={100} cy={100} r={5} fill="var(--foreground)" />
       </svg>
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 text-center">
+      {/* Readout sits in the open bottom of the arc: no needle, no overlap. */}
+      <div className="pointer-events-none -mt-9 text-center leading-none">
         <p className="font-dotmatrix text-2xl text-foreground">{Math.round(clamped)}%</p>
-        {label ? (
-          <p className="text-micro">{label}</p>
-        ) : null}
       </div>
+      {label ? <p className="mt-1.5 text-center text-micro">{label}</p> : null}
     </div>
   )
 }

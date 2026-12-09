@@ -20,6 +20,7 @@ export default function DataTableDemo() {
       ]}
       rows={ROWS}
       pageSize={4}
+      onRowAction={() => {}}
     />
   )
 }

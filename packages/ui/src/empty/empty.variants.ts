@@ -1,4 +1,3 @@
-/* No cva variant map: empty styles itself with static token classes in
-   ./empty.tsx. This module keeps the folder contract uniform; add a cva
-   export here (and in the component) when the component grows variants. */
-export {}
+/* Variant contract for empty. Re-exported from the component so docs,
+   tests and consumers can import variants without re-deriving them. */
+export { emptyVariants } from "./empty"

@@ -6,6 +6,14 @@ import {
   PopoverTitle,
   PopoverTrigger,
 } from "../popover/popover"
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipProvider,
+  TooltipTrigger,
+} from "../tooltip/tooltip"
+import { Avatar, AvatarFallback } from "../avatar/avatar"
+import { badgeVariants } from "../badge/badge"
 import { cn } from "@kumi/utils"
 
 function hostLabel(url: string) {
@@ -17,14 +25,13 @@ function hostLabel(url: string) {
 }
 
 function SourceMark({ url }: { url: string }) {
-  const letter = hostLabel(url).charAt(0).toUpperCase() || "•"
+  const letter = hostLabel(url).charAt(0).toUpperCase() || "#"
   return (
-    <span
-      aria-hidden
-      className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-muted font-dotmatrix text-xs text-foreground"
-    >
-      {letter}
-    </span>
+    <Avatar size="sm" className="size-8 rounded-lg">
+      <AvatarFallback className="rounded-lg bg-muted font-dotmatrix text-xs text-foreground">
+        {letter}
+      </AvatarFallback>
+    </Avatar>
   )
 }
 
@@ -32,39 +39,58 @@ function SourceCard({
   title,
   url,
   snippet,
+  index,
   className,
 }: {
   title: string
   url: string
   snippet?: string
+  /** Optional source number, rendered as a dot-matrix marker. */
+  index?: number
   className?: string
 }) {
   return (
-    <a
-      href={url}
-      target="_blank"
-      rel="noreferrer"
-      data-slot="source-card"
-      className={cn(
-        "flex w-full max-w-sm items-start gap-3 rounded-xl bg-muted/40 p-3 outline-none transition-colors duration-200 ease-[var(--ease-snappy)] hover:bg-muted/70 focus-visible:ring-3 focus-visible:ring-ring/50",
-        className,
-      )}
-    >
-      <SourceMark url={url} />
-      <span className="min-w-0">
-        <span className="block truncate text-sm font-normal text-foreground">
-          {title}
-        </span>
-        <span className="block truncate font-dotmatrix text-[0.65rem] text-muted-foreground">
-          {hostLabel(url)}
-        </span>
-        {snippet ? (
-          <span className="mt-1 line-clamp-2 block text-xs font-normal text-muted-foreground">
-            {snippet}
+    <TooltipProvider delay={400}>
+      <Tooltip>
+        <TooltipTrigger
+          render={
+            <a
+              href={url}
+              target="_blank"
+              rel="noreferrer"
+              data-slot="source-card"
+              className={cn(
+                "group/source flex w-full min-w-0 max-w-sm items-start gap-3 rounded-xl bg-muted/40 p-3 outline-none transition-[background-color,transform] duration-200 ease-[var(--ease-snappy)] hover:bg-muted/70 focus-visible:ring-3 focus-visible:ring-ring/50",
+                className
+              )}
+            />
+          }
+        >
+          <SourceMark url={url} />
+          <span className="min-w-0 flex-1">
+            <span className="block truncate text-sm font-normal text-foreground">
+              {title}
+            </span>
+            <span className="block truncate font-dotmatrix text-[0.7rem] text-muted-foreground">
+              {hostLabel(url)}
+            </span>
+            {snippet ? (
+              <span className="mt-1 line-clamp-2 block text-xs font-normal text-muted-foreground">
+                {snippet}
+              </span>
+            ) : null}
           </span>
-        ) : null}
-      </span>
-    </a>
+          {typeof index === "number" ? (
+            <span className="shrink-0 font-dotmatrix text-[0.7rem] text-muted-foreground tabular-nums">
+              {String(index).padStart(2, "0")}
+            </span>
+          ) : null}
+        </TooltipTrigger>
+        <TooltipContent side="bottom" className="max-w-72">
+          {url}
+        </TooltipContent>
+      </Tooltip>
+    </TooltipProvider>
   )
 }
 
@@ -87,16 +113,21 @@ function InlineCitation({
             type="button"
             data-slot="inline-citation"
             aria-label={`Source ${index}: ${title}`}
-            className="mx-0.5 inline-flex translate-y-[-1px] items-center rounded-md bg-brand/10 px-1.5 py-0.5 align-baseline font-dotmatrix text-[0.65rem] text-brand outline-none transition-colors duration-200 ease-[var(--ease-snappy)] hover:bg-brand/20 focus-visible:ring-2 focus-visible:ring-ring/60"
+            className={cn(
+              badgeVariants({ variant: "outline" }),
+              "mx-0.5 h-5 translate-y-[-1px] cursor-pointer rounded-md bg-brand/10 px-1.5 align-baseline text-brand tabular-nums transition-[background-color,transform] duration-200 ease-[var(--ease-snappy)] hover:-translate-y-0.5 hover:bg-brand/20 focus-visible:ring-3 focus-visible:ring-ring/50"
+            )}
           />
         }
       >
         {index}
       </PopoverTrigger>
-      <PopoverContent className="w-72">
+      <PopoverContent className="w-72 max-w-[calc(100vw-2rem)]">
         <PopoverHeader>
           <PopoverTitle>{title}</PopoverTitle>
-          <PopoverDescription>{hostLabel(url)}</PopoverDescription>
+          <PopoverDescription className="font-dotmatrix text-xs">
+            {hostLabel(url)}
+          </PopoverDescription>
         </PopoverHeader>
         {snippet ? (
           <p className="text-sm font-normal text-muted-foreground">{snippet}</p>
@@ -105,7 +136,7 @@ function InlineCitation({
           href={url}
           target="_blank"
           rel="noreferrer"
-          className="font-dotmatrix text-xs text-brand underline-offset-4 hover:underline"
+          className="w-fit font-dotmatrix text-xs text-brand underline-offset-4 outline-none hover:underline focus-visible:ring-3 focus-visible:ring-ring/50"
         >
           OPEN SOURCE
         </a>

@@ -1,4 +1,5 @@
 import { useEffect, useState, type MouseEvent, type ReactNode } from "react"
+import { createPortal } from "react-dom"
 import { ArrowDown, Copy } from "@phosphor-icons/react"
 
 import { Button } from "@kumi/ui/button"
@@ -12,9 +13,10 @@ import { DemoFrame } from "./DemoFrame"
 
 /* Editorial page: a header (category, title, description, install),
    the stage, then the docs — with a borderless rail beside them on xl.
-   On smaller screens the rail stacks directly under the stage
-   (header and stage come first in the grid) and the install command
-   rides in the header instead of the rail, so it never shows twice. */
+   Reading order is linear on small screens: header → stage → guidance →
+   meta → prev/next, so nothing repeats and nothing is buried under chrome.
+   The install command lives once per breakpoint: in the header below xl,
+   in the rail above it. */
 interface ComponentViewProps {
   entry: DemoEntry
   previous?: DemoEntry
@@ -23,8 +25,9 @@ interface ComponentViewProps {
   onNavigate: (slug: string) => void
 }
 
-/* Copyable install bar — same treatment as the Viewer's former
-   InstallCommand, shared by the header (below xl) and the rail (xl). */
+/* Copyable install bar. The command may be longer than the viewport at
+   390px, so it breaks anywhere on phones and ellipsises on wider rails —
+   it never pushes the page sideways. */
 function InstallBar({ command, className }: { command: string; className?: string }) {
   const [copied, setCopied] = useState(false)
 
@@ -44,15 +47,25 @@ function InstallBar({ command, className }: { command: string; className?: strin
   }
 
   return (
-    <div className={cn("flex items-center gap-2 rounded-lg bg-muted/50 px-2.5 py-1.5", className)}>
-      <span className="font-dotmatrix text-xs text-muted-foreground">$</span>
-      <code className="min-w-0 flex-1 overflow-x-auto font-dotmatrix text-xs break-all text-foreground sm:whitespace-nowrap">
+    <div
+      className={cn(
+        "flex min-w-0 items-center gap-2 rounded-lg bg-muted/40 py-1.5 pr-1.5 pl-2.5",
+        className,
+      )}
+    >
+      <span aria-hidden className="shrink-0 font-dotmatrix text-xs text-muted-foreground">
+        $
+      </span>
+      <code
+        title={command}
+        className="min-w-0 flex-1 overflow-hidden font-dotmatrix text-xs break-all text-foreground sm:whitespace-nowrap sm:text-ellipsis"
+      >
         {command}
       </code>
       <Button
         variant="ghost"
         size="icon-xs"
-        className="ml-auto shrink-0"
+        className="relative size-8 shrink-0 after:absolute after:-inset-1.5 after:content-['']"
         onClick={copy}
         aria-label={copied ? "Copied" : "Copy install command"}
       >
@@ -88,6 +101,54 @@ function RailSection({
   )
 }
 
+/* One compact arrow + title cell used by both the in-flow footer nav and
+   the sticky mobile bar, so the two never drift apart. */
+function PageStep({
+  entry,
+  direction,
+  onNavigate,
+  className,
+}: {
+  entry: DemoEntry
+  direction: "previous" | "next"
+  onNavigate: (slug: string) => void
+  className?: string
+}) {
+  const label = direction === "previous" ? "Previous" : "Next"
+
+  return (
+    <button
+      type="button"
+      onClick={() => onNavigate(entry.slug)}
+      aria-label={`${label}: ${entry.title}`}
+      className={cn(
+        "group flex min-h-14 min-w-0 flex-1 items-center gap-2 px-4 py-2.5 outline-none transition-colors duration-[var(--duration-micro)] ease-[var(--ease-snappy)] hover:bg-muted focus-visible:ring-3 focus-visible:ring-ring/50",
+        direction === "next" ? "justify-end text-right" : "text-left",
+        className,
+      )}
+    >
+      {direction === "previous" ? (
+        <ChevronLeftIcon
+          aria-hidden
+          className="size-4 shrink-0 text-muted-foreground transition-transform duration-[var(--duration-micro)] ease-[var(--ease-snappy)] group-hover:-translate-x-0.5"
+        />
+      ) : null}
+      <span className="min-w-0">
+        <span className="text-micro block leading-none">{label}</span>
+        <span className="mt-1 block truncate text-sm font-normal text-foreground">
+          {entry.title}
+        </span>
+      </span>
+      {direction === "next" ? (
+        <ChevronRightIcon
+          aria-hidden
+          className="size-4 shrink-0 text-muted-foreground transition-transform duration-[var(--duration-micro)] ease-[var(--ease-snappy)] group-hover:translate-x-0.5"
+        />
+      ) : null}
+    </button>
+  )
+}
+
 function ComponentView({ entry, previous, next, installCommand, onNavigate }: ComponentViewProps) {
   /* The hash is the router's state, so the Docs jump scrolls in-page
      instead of assigning location.hash (which would re-route). */
@@ -103,9 +164,17 @@ function ComponentView({ entry, previous, next, installCommand, onNavigate }: Co
     <article className="w-full pb-6">
       {/* Component pages are dedicated stages: the viewer <main> goes full
           width for this route, so the stage and rail (16rem) fill it. */}
-      <div className="grid grid-cols-[minmax(0,1fr)] xl:grid-cols-[minmax(0,1fr)_16rem] xl:gap-x-10">
+      <div className="grid grid-cols-[minmax(0,1fr)] xl:grid-cols-[minmax(0,1fr)_16rem] xl:gap-x-12">
         <header className="min-w-0 xl:col-start-1 xl:row-start-1">
-          <p className="text-sm font-normal text-muted-foreground">{entry.category}</p>
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+            <span className="text-micro">{entry.category}</span>
+            <span aria-hidden className="text-muted-foreground/40">
+              /
+            </span>
+            <span className="font-dotmatrix text-[0.7rem] text-muted-foreground">
+              {entry.slug}.tsx
+            </span>
+          </div>
           <h1 className="mt-2 text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
             {entry.title}
           </h1>
@@ -115,36 +184,48 @@ function ComponentView({ entry, previous, next, installCommand, onNavigate }: Co
 
           {/* Below xl the rail stacks under the stage, so the install
               command lives here — first thing after the description. */}
-          <InstallBar command={installCommand} className="mt-5 max-w-lg xl:hidden" />
+          <InstallBar
+            command={installCommand}
+            className="mt-6 w-full max-w-xl xl:hidden"
+          />
         </header>
 
-        <div className="mt-6 min-w-0 border-t border-border/40 pt-5 xl:col-start-1 xl:row-start-2">
+        <div className="mt-8 min-w-0 border-t border-border/40 pt-6 xl:col-start-1 xl:row-start-2">
           <DemoFrame entry={entry} />
 
-          <p className="mt-4 flex items-baseline justify-between gap-4 border-t border-border/40 pt-3 text-[0.7rem] text-muted-foreground">
-            <span className="font-dotmatrix">{entry.slug}</span>
-            <span>Preview</span>
+          <p className="mt-4 flex items-baseline justify-between gap-4 border-t border-border/40 pt-3">
+            <span className="font-dotmatrix text-[0.7rem] text-muted-foreground">
+              {entry.slug}
+            </span>
+            <span className="text-micro">Interactive</span>
           </p>
         </div>
 
+        {/* Guidance comes directly after the stage on phones: the rail's
+            meta chrome no longer sits between the reader and the docs. */}
+        <div
+          id="component-docs"
+          className="min-w-0 scroll-mt-24 xl:col-start-1 xl:row-start-3"
+        >
+          <ComponentDocs
+            slug={entry.slug}
+            entry={entry}
+            doc={getComponentDoc(entry.slug, entry.category)}
+            onNavigate={onNavigate}
+          />
+        </div>
+
+        {/* Desktop rail — install, meta, in-page jump. Sticky beside the
+            stage + docs, and hidden entirely below xl. */}
         <aside
           aria-label="Component guidance"
-          className="mt-8 flex min-w-0 flex-col gap-6 xl:col-start-2 xl:row-span-3 xl:row-start-1 xl:mt-0 xl:self-start xl:sticky xl:top-24 xl:gap-8"
+          className="hidden min-w-0 flex-col gap-8 self-start xl:col-start-2 xl:row-span-3 xl:row-start-1 xl:sticky xl:top-24 xl:flex"
         >
-          <RailSection title="Install" className="hidden xl:block">
+          <RailSection title="Install">
             <InstallBar command={installCommand} />
             <p className="mt-3 text-sm font-normal leading-relaxed text-muted-foreground">
               From the @kumi registry — copies the component source into
               your project, styled entirely with design tokens.
-            </p>
-          </RailSection>
-
-          <RailSection
-            srTitle="About"
-            className="border-t border-border/40 pt-5"
-          >
-            <p className="text-sm font-normal leading-relaxed text-muted-foreground">
-              {entry.description}
             </p>
           </RailSection>
 
@@ -167,7 +248,7 @@ function ComponentView({ entry, previous, next, installCommand, onNavigate }: Co
                 <dd className="mt-1 font-dotmatrix text-sm text-foreground">
                   @kumi/ui
                 </dd>
-                <p className="mt-1 text-xs font-normal leading-relaxed text-muted-foreground">
+                <p className="mt-1 max-w-[62ch] text-xs font-normal leading-relaxed text-muted-foreground">
                   Token-driven, no extra runtime deps beyond React.
                 </p>
               </div>
@@ -178,50 +259,83 @@ function ComponentView({ entry, previous, next, installCommand, onNavigate }: Co
             <a
               href="#component-docs"
               onClick={jumpToDocs}
-              className="inline-flex items-center gap-1.5 text-sm font-normal text-muted-foreground transition-colors duration-[var(--duration-micro)] ease-[var(--ease-snappy)] hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none"
+              className="inline-flex min-h-11 items-center gap-1.5 text-sm font-normal text-muted-foreground transition-colors duration-[var(--duration-micro)] ease-[var(--ease-snappy)] hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none"
             >
-              Docs
+              Guidance
               <ArrowDown size={14} weight="light" aria-hidden />
             </a>
           </RailSection>
         </aside>
 
-        <div id="component-docs" className="min-w-0 scroll-mt-24 xl:col-start-1 xl:row-start-3">
-          <ComponentDocs
-            slug={entry.slug}
-            entry={entry}
-            doc={getComponentDoc(entry.slug, entry.category)}
-            onNavigate={onNavigate}
-          />
+        {/* Colophon after the docs on small screens; the rail carries the
+            same facts on xl. Plain definition list, no card. */}
+        <div className="mt-12 border-t border-border/40 pt-6 xl:hidden">
+          <dl className="grid grid-cols-2 gap-x-6 gap-y-5">
+            <div>
+              <dt className="text-xs font-normal text-muted-foreground">Category</dt>
+              <dd className="mt-1 font-dotmatrix text-sm text-foreground">
+                {entry.category}
+              </dd>
+            </div>
+            <div>
+              <dt className="text-xs font-normal text-muted-foreground">File</dt>
+              <dd className="mt-1 font-dotmatrix text-sm text-foreground">
+                {entry.slug}.tsx
+              </dd>
+            </div>
+            <div className="col-span-2">
+              <dt className="text-xs font-normal text-muted-foreground">Package</dt>
+              <dd className="mt-1 font-dotmatrix text-sm text-foreground">
+                @kumi/ui
+              </dd>
+            </div>
+          </dl>
         </div>
       </div>
 
-      <nav className="mt-12 flex justify-between gap-4 border-t border-border/40 pt-5">
+      {/* End-of-page pagination for large screens. Phones get the sticky bar
+          below instead, so the footer never has to be scrolled into view. */}
+      <nav
+        aria-label="Component pages"
+        className="mt-12 hidden grid-cols-2 gap-3 border-t border-border/40 pt-6 lg:grid"
+      >
         {previous ? (
-          <Button
-            variant="ghost"
-            size="sm"
-            onClick={() => onNavigate(previous.slug)}
-          >
-            <ChevronLeftIcon />
-            {previous.title}
-          </Button>
+          <PageStep entry={previous} direction="previous" onNavigate={onNavigate} />
         ) : (
-          <span />
+          <span aria-hidden />
         )}
         {next ? (
-          <Button
-            variant="ghost"
-            size="sm"
-            onClick={() => onNavigate(next.slug)}
-          >
-            {next.title}
-            <ChevronRightIcon />
-          </Button>
-        ) : (
-          <span />
-        )}
+          <PageStep
+            entry={next}
+            direction="next"
+            onNavigate={onNavigate}
+            className="col-start-2"
+          />
+        ) : null}
       </nav>
+
+      {/* Fixed nav is portalled to <body> so the page-transition transform
+          on the surrounding motion div cannot become its containing block. */}
+      {createPortal(
+        <nav
+          aria-label="Component pagination"
+          className="fixed inset-x-0 bottom-0 z-30 border-t border-border/40 bg-background pb-[env(safe-area-inset-bottom)] lg:hidden"
+        >
+          <div className="grid grid-cols-2 divide-x divide-border/40">
+            {previous ? (
+              <PageStep entry={previous} direction="previous" onNavigate={onNavigate} />
+            ) : (
+              <span aria-hidden />
+            )}
+            {next ? (
+              <PageStep entry={next} direction="next" onNavigate={onNavigate} />
+            ) : (
+              <span aria-hidden />
+            )}
+          </div>
+        </nav>,
+        document.body,
+      )}
     </article>
   )
 }

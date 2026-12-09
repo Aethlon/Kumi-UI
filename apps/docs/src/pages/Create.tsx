@@ -187,28 +187,30 @@ function formatRem(value: number): string {
   return `${value.toFixed(3).replace(/\.?0+$/, "")}rem`
 }
 
-function ControlCard({
-  eyebrow,
+function Control({
+  index,
   title,
   description,
   children,
 }: {
-  eyebrow: string
+  index: string
   title: string
   description?: string
   children: ReactNode
 }) {
   return (
-    <section className="rounded-2xl bg-card p-5 shadow-[var(--shadow-card)]">
-      <p className="text-micro">{eyebrow}</p>
-      <h2 className="mt-2 text-base font-semibold tracking-tight text-foreground">
-        {title}
-      </h2>
+    <div className="border-t border-border/40 pt-6 first:border-t-0 first:pt-0">
+      <div className="flex items-baseline gap-3">
+        <span className="font-dotmatrix text-xs text-muted-foreground tabular-nums">{index}</span>
+        <h3 className="text-sm font-normal text-foreground">{title}</h3>
+      </div>
       {description ? (
-        <p className="mt-2 font-normal text-sm text-muted-foreground">{description}</p>
+        <p className="mt-2 max-w-[62ch] text-sm leading-relaxed font-normal text-muted-foreground">
+          {description}
+        </p>
       ) : null}
       <div className="mt-4">{children}</div>
-    </section>
+    </div>
   )
 }
 
@@ -303,23 +305,27 @@ export function Create() {
   })()
 
   return (
-    <div className="pb-16">
-      <p className="text-micro">Foundations</p>
-      <h1 className="mt-4 text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
-        Theme generator
-      </h1>
-      <p className="mt-4 max-w-2xl text-base font-normal text-muted-foreground">
-        Pick a base ramp, a radius and a type scale — the preview
-        remaps live from the same tokens your app reads. The single teal
-        brand hue is fixed; there is no accent picker. Copy the generated
-        CSS into your project and the whole system follows.
-      </p>
+    <article className="pb-24">
+      <header>
+        <p className="text-micro">Foundations</p>
+        <h1 className="mt-4 text-4xl leading-[1.05] font-semibold tracking-tighter text-foreground sm:text-5xl">
+          Theme generator
+        </h1>
+        <p className="mt-5 max-w-[62ch] text-base leading-relaxed font-normal text-muted-foreground sm:text-lg">
+          Pick a base ramp, a radius and a type scale. The preview remaps from the same tokens
+          your app reads; copy the generated CSS when it looks right.
+        </p>
+        <p className="mt-6 font-dotmatrix text-xs tracking-wide text-muted-foreground">
+          scoped preview · generated CSS · one brand hue
+        </p>
+        <div aria-hidden className="mt-10 h-px w-full bg-border/40" />
+      </header>
 
-      <div className="mt-10 grid items-start gap-6 lg:grid-cols-2">
+      <div className="mt-16 grid items-start gap-10 lg:grid-cols-2 lg:gap-14">
         {/* ------------------------------------------------ controls */}
-        <div className="flex min-w-0 flex-col gap-4">
-          <ControlCard
-            eyebrow="01 · Base palette"
+        <div className="flex min-w-0 flex-col gap-8">
+          <Control
+            index="01"
             title="Neutral ramp"
             description="Scoped to the preview stage only — the app theme is untouched. Paste the same block into :root to re-theme everywhere."
           >
@@ -364,9 +370,9 @@ export function Create() {
                 ))}
               </div>
             </fieldset>
-          </ControlCard>
+          </Control>
 
-          <ControlCard eyebrow="02 · Radius" title="Corner radius">
+          <Control index="02" title="Corner radius">
             <div className="flex items-center gap-4">
               <input
                 type="range"
@@ -377,16 +383,16 @@ export function Create() {
                 aria-label="Base radius in rem"
                 onChange={(e) => setRadius(Number(e.target.value))}
                 className="min-w-0 flex-1 cursor-pointer"
-                style={{ accentColor: "var(--brand)" }}
+                style={{ accentColor: "var(--foreground)" }}
               />
               <span className="shrink-0 font-dotmatrix text-xs text-foreground">
                 {formatRem(radius)}
               </span>
             </div>
-          </ControlCard>
+          </Control>
 
-          <ControlCard
-            eyebrow="03 · Type scale"
+          <Control
+            index="03"
             title="Base font size (live, site-wide)"
             description="rem utilities resolve against the root element, so this slider scales the whole page — like the Gallery type toggle. Reset restores the 112.5% anchor."
           >
@@ -400,7 +406,7 @@ export function Create() {
                 aria-label="Base font size percent, site-wide"
                 onChange={(e) => applyFontPercent(Number(e.target.value))}
                 className="min-w-0 flex-1 cursor-pointer"
-                style={{ accentColor: "var(--brand)" }}
+                style={{ accentColor: "var(--foreground)" }}
               />
               <span className="shrink-0 font-dotmatrix text-xs text-foreground">
                 {fontPercent}%
@@ -409,10 +415,10 @@ export function Create() {
                 Reset
               </Button>
             </div>
-          </ControlCard>
+          </Control>
 
-          <ControlCard
-            eyebrow="04 · Palette generator"
+          <Control
+            index="04"
             title="One hex, eleven steps"
             description="Hue held, lightness on a fixed 50–950 ramp, saturation eased down at both extremes. Click a swatch to copy its hex."
           >
@@ -478,7 +484,7 @@ export function Create() {
                 )
               })}
             </div>
-          </ControlCard>
+          </Control>
         </div>
 
         {/* ------------------------------------------------ preview */}
@@ -493,7 +499,7 @@ export function Create() {
           <div
             data-basecolor={base === "neutral" ? undefined : base}
             style={previewStyle}
-            className="mt-3 rounded-2xl bg-background p-5 text-foreground shadow-[var(--shadow-card)]"
+            className="mt-3 rounded-2xl bg-background p-5 text-foreground shadow-[var(--shadow-card)] ring-1 ring-border/40"
           >
             <div className="flex items-center justify-between gap-3">
               <p className="text-sm font-normal">Acme workspace</p>
@@ -577,25 +583,24 @@ export function Create() {
       </div>
 
       {/* ------------------------------------------------ export */}
-      <section className="mt-14">
-        <p className="text-micro">05 · Export</p>
-        <h2 className="mt-3 text-2xl font-semibold tracking-tight text-foreground">
-          Generated CSS
-        </h2>
-        <p className="mt-3 max-w-2xl font-normal text-sm text-muted-foreground">
-          Computed from the controls above — radius, base font size and the
-          full chosen ramp. Paste it after{" "}
-          <code className="font-dotmatrix text-xs">system02.css</code> in your
-          own stylesheet.
+      <section className="mt-24">
+        <div className="flex items-baseline gap-4">
+          <span className="font-dotmatrix text-xs text-muted-foreground tabular-nums">05</span>
+          <h2 className="text-xl font-semibold tracking-tight text-foreground sm:text-2xl">
+            Generated CSS
+          </h2>
+          <span aria-hidden className="hidden h-px flex-1 bg-border/40 sm:block" />
+        </div>
+        <p className="mt-3 max-w-[62ch] text-sm leading-relaxed font-normal text-muted-foreground">
+          Computed from the controls above — radius, base font size and the full chosen ramp.
+          Paste it after{" "}
+          <code className="font-dotmatrix text-xs text-foreground">system02.css</code> in your own
+          stylesheet.
         </p>
-        <div className="mt-6 grid gap-4">
+        <div className="mt-8">
           <CodeBlock label="css" code={generatedCss} />
-          <CodeBlock
-            label="shell — registry"
-            code="npx shadcn@latest add @kumi/system02  # token layer this theme builds on"
-          />
         </div>
       </section>
-    </div>
+    </article>
   )
 }

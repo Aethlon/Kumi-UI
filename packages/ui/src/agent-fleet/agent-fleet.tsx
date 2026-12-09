@@ -1,5 +1,7 @@
 import * as React from "react"
 
+import { Avatar, AvatarFallback } from "../avatar/avatar"
+import { Separator } from "../separator/separator"
 import { StatusIndicator, type Status } from "../status-indicator/status-indicator"
 import { cn } from "@kumi/utils"
 
@@ -77,6 +79,7 @@ function AgentFleet({
       <div className="flex gap-3 overflow-x-auto pb-2">
         {agents.map((agent, index) => {
           const isSelected = index === selected
+          const panelId = `fleet-summary-${index}`
           const steps: AgentFleetStep[] =
             agent.steps ??
             (agent.subagents
@@ -89,33 +92,37 @@ function AgentFleet({
           return (
             <div
               key={`${agent.name}-${index}`}
-              className="min-w-44"
+              className="min-w-44 transition-[flex,min-width] duration-[var(--duration-layout)] ease-[var(--ease-smooth)] motion-reduce:transition-none"
               style={{
                 flex: isSelected ? "2 1 0%" : "1 1 0%",
                 minWidth: isSelected ? 264 : 176,
-                transition: "flex 450ms var(--ease-smooth)",
               }}
             >
               <button
                 type="button"
                 aria-pressed={isSelected}
                 aria-expanded={isSelected}
+                aria-controls={isSelected ? panelId : undefined}
                 aria-label={`${agent.name}, ${agent.role}${isSelected ? ", expanded" : ""}`}
                 onClick={() => toggle(index)}
                 className="h-full w-full rounded-2xl bg-card p-3.5 text-left shadow-[var(--shadow-card)] transition-[background-color,transform] duration-[var(--duration-micro)] ease-[var(--ease-snappy)] outline-none hover:scale-[1.01] focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-[0.99]"
               >
                 <span className="flex items-start gap-2.5">
-                  <span
-                    aria-hidden
+                  <Avatar
                     className={cn(
-                      "flex size-9 shrink-0 items-center justify-center rounded-xl font-dotmatrix text-xs",
-                      isSelected
-                        ? "bg-brand/10 text-brand"
-                        : "bg-muted text-muted-foreground",
+                      "size-9 shrink-0",
+                      isSelected && "ring-1 ring-brand/30",
                     )}
                   >
-                    {initials(agent.name)}
-                  </span>
+                    <AvatarFallback
+                      className={cn(
+                        "font-dotmatrix text-xs",
+                        isSelected && "bg-brand/10 text-brand",
+                      )}
+                    >
+                      {initials(agent.name)}
+                    </AvatarFallback>
+                  </Avatar>
                   <span className="min-w-0 flex-1">
                     <span className="block truncate text-sm font-normal text-foreground">
                       {agent.name}
@@ -124,7 +131,11 @@ function AgentFleet({
                       {agent.role}
                     </span>
                   </span>
-                  <StatusIndicator status={agent.status} showLabel={false} className="mt-1 shrink-0" />
+                  <StatusIndicator
+                    status={agent.status}
+                    showLabel={false}
+                    className="mt-1 shrink-0"
+                  />
                 </span>
 
                 {meta ? (
@@ -134,14 +145,12 @@ function AgentFleet({
                 ) : null}
 
                 {isSelected ? (
-                  <span className="s02-pop-in mt-3 block border-t border-border/30 pt-3">
+                  <span id={panelId} className="s02-pop-in mt-3 block">
+                    <Separator className="mb-3" />
                     <span className="text-micro">Tree summary</span>
                     <span className="mt-2 flex flex-col gap-1.5">
                       {steps.map((step, stepIndex) => (
-                        <span
-                          key={`${step.label}-${stepIndex}`}
-                          className="flex items-center gap-2"
-                        >
+                        <span key={`${step.label}-${stepIndex}`} className="flex items-center gap-2">
                           {step.status ? (
                             <StatusIndicator
                               status={step.status}

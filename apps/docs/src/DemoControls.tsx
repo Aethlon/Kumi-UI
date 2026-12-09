@@ -152,13 +152,13 @@ function DemoControls({
   return (
     <div
       data-slot="demo-controls"
-      className="flex flex-wrap items-center gap-x-3 gap-y-2 overflow-x-auto px-1 pb-3 max-sm:flex-nowrap max-sm:[mask-image:linear-gradient(to_right,black_88%,transparent)]"
+      className="flex max-w-full min-w-0 flex-wrap items-center gap-x-3 gap-y-2 overflow-x-auto overscroll-x-contain px-1 pb-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden max-sm:flex-nowrap max-sm:pr-6 max-sm:[mask-image:linear-gradient(to_right,black_90%,transparent)]"
     >
       {presets.length > 0 ? (
         <span
           role="group"
           aria-label="Presets"
-          className="flex min-w-0 flex-wrap items-center gap-1 max-sm:shrink-0"
+          className="flex min-w-0 flex-wrap items-center gap-1 max-sm:shrink-0 max-sm:flex-nowrap"
         >
           {presets.map((preset) => {
             const active = isPresetActive(slug, preset, values)

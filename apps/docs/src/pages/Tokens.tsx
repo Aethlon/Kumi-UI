@@ -1,320 +1,480 @@
-import type { ReactNode } from "react"
+import { useEffect, useState, type CSSProperties } from "react"
 
 import { SegmentedControl } from "@kumi/ui/segmented-control"
 import { useTheme } from "@kumi/ui/theme"
 
-const SURFACE_TOKENS = [
-  ["--background", "Background"],
-  ["--card", "Card"],
-  ["--popover", "Popover"],
-  ["--muted", "Muted"],
-  ["--accent", "Accent"],
-  ["--secondary", "Secondary"],
-  ["--primary", "Primary"],
+/*
+ * Design tokens — a reference, not a wall of rows. Three layers, in the same
+ * skeleton as every documentation page: primitives as visual ramps, the
+ * semantic contract as grouped swatches whose values are read from the live
+ * CSSOM (so they change with the theme), system tokens as small instruments.
+ */
+
+const THEME_OPTIONS = [
+  { value: "dark", label: "Dark" },
+  { value: "light", label: "Light" },
 ] as const
 
-const TEXT_TOKENS = [
-  ["--foreground", "Foreground"],
-  ["--muted-foreground", "Muted foreground"],
-  ["--destructive", "Destructive"],
-  ["--brand", "Brand"],
+const SEMANTIC_GROUPS = [
+  {
+    title: "Surfaces",
+    note: "Backgrounds and fills. Depth is brightness, never a border.",
+    tokens: [
+      "--background",
+      "--card",
+      "--popover",
+      "--muted",
+      "--accent",
+      "--secondary",
+      "--primary",
+      "--overlay",
+    ],
+  },
+  {
+    title: "Content",
+    note: "Text and emphasis drawn on those surfaces.",
+    tokens: [
+      "--foreground",
+      "--muted-foreground",
+      "--destructive",
+      "--primary-foreground",
+      "--secondary-foreground",
+      "--accent-foreground",
+      "--card-foreground",
+      "--popover-foreground",
+      "--brand",
+      "--brand-foreground",
+    ],
+  },
+  {
+    title: "Structure",
+    note: "Hairlines and focus only — a border must be doing semantic work.",
+    tokens: ["--border", "--input", "--ring"],
+    structure: true,
+  },
+  {
+    title: "Data",
+    note: "Chart series. Series two is the brand hue.",
+    tokens: ["--chart-1", "--chart-2", "--chart-3", "--chart-4", "--chart-5"],
+  },
 ] as const
 
-const STRUCTURE_TOKENS = [
-  ["--border", "Border"],
-  ["--input", "Input"],
-  ["--ring", "Ring"],
+const NEUTRAL_RAMP = [
+  ["abyss", "--s02-abyss", "#09090b"],
+  ["ash", "--s02-ash", "#141416"],
+  ["charcoal", "--s02-charcoal", "#1d1d22"],
+  ["graphite", "--s02-graphite", "#2f2f37"],
+  ["smoke", "--s02-smoke", "#a1a1aa"],
+  ["ghost", "--s02-ghost", "#f4f4f5"],
+  ["paper", "--s02-paper", "#f6f6f7"],
+  ["white", "--s02-white", "#ffffff"],
+  ["haze", "--s02-haze", "#efeff2"],
+  ["mist", "--s02-mist", "#e3e3e8"],
+  ["slate", "--s02-slate", "#3f3f46"],
+  ["ink", "--s02-ink", "#0a0a0c"],
 ] as const
 
-const RX_TOKENS = [
-  ["--rx-teal", "Teal"],
-  ["--rx-sky", "Sky"],
-  ["--rx-emerald", "Emerald"],
-  ["--rx-lime", "Lime"],
-  ["--rx-amber", "Amber"],
-  ["--rx-orange", "Orange"],
-  ["--rx-rose", "Rose"],
-  ["--rx-cyan", "Cyan"],
+const BRAND_HUES = [
+  ["teal", "--s02-teal", "#2dd4bf"],
+  ["teal deep", "--s02-teal-deep", "#0d9488"],
+  ["teal ink", "--s02-teal-ink", "#08312c"],
+] as const
+
+const AURORA_HUES = [
+  ["sky", "--s02-sky", "#7dd3fc"],
+  ["flamingo", "--s02-flamingo", "#f472b6"],
+  ["blush", "--s02-blush", "#fbcfe8"],
+  ["sage", "--s02-sage", "#9fd0b2"],
+] as const
+
+const RX_HUES = [
+  ["teal", "--s02-rx-teal", "#2dd4bf"],
+  ["sky", "--s02-rx-sky", "#38bdf8"],
+  ["emerald", "--s02-rx-emerald", "#34d399"],
+  ["lime", "--s02-rx-lime", "#a3e635"],
+  ["amber", "--s02-rx-amber", "#fbbf24"],
+  ["orange", "--s02-rx-orange", "#fb923c"],
+  ["rose", "--s02-rx-rose", "#fb7185"],
+  ["cyan", "--s02-rx-cyan", "#22d3ee"],
+  ["violet", "--s02-rx-violet", "#a78bfa"],
+] as const
+
+const RADIUS_STEPS = [
+  ["sm", "0.6×", "rounded-sm"],
+  ["md", "0.8×", "rounded-md"],
+  ["lg", "1×", "rounded-lg"],
+  ["xl", "1.4×", "rounded-xl"],
+  ["2xl", "1.8×", "rounded-2xl"],
+  ["3xl", "2.2×", "rounded-3xl"],
 ] as const
 
 const EASES = [
-  {
-    name: "Snappy",
-    token: "--ease-snappy",
-    curve: "cubic-bezier(0.25, 1, 0.5, 1)",
-    duration: "250ms",
-    use: "Micro-interactions",
-  },
-  {
-    name: "Smooth",
-    token: "--ease-smooth",
-    curve: "cubic-bezier(0.22, 1, 0.36, 1)",
-    duration: "550ms",
-    use: "Entrances",
-  },
-  {
-    name: "Spring",
-    token: "--ease-spring",
-    curve: "cubic-bezier(0.34, 1.4, 0.64, 1)",
-    duration: "320ms",
-    use: "Menus & popovers",
-  },
-  {
-    name: "Exit",
-    token: "--ease-exit",
-    curve: "cubic-bezier(0.55, 0, 1, 0.45)",
-    duration: "320ms",
-    use: "Exits",
-  },
+  { name: "Snappy", token: "--ease-snappy", duration: "250ms", use: "Micro-interactions" },
+  { name: "Smooth", token: "--ease-smooth", duration: "550ms", use: "Entrances" },
+  { name: "Spring", token: "--ease-spring", duration: "320ms", use: "Menus and popovers" },
+  { name: "Exit", token: "--ease-exit", duration: "320ms", use: "Exits" },
 ] as const
 
-function TokenSection({
+const ALL_SEMANTIC = SEMANTIC_GROUPS.flatMap((group) => [...group.tokens])
+const SEMANTIC_KEY = ALL_SEMANTIC.join(",")
+
+function useResolvedTokens() {
+  const { theme } = useTheme()
+  const [values, setValues] = useState<Record<string, string>>({})
+
+  useEffect(() => {
+    let frame = 0
+    const read = () => {
+      const style = getComputedStyle(document.documentElement)
+      const next: Record<string, string> = {}
+      for (const token of SEMANTIC_KEY.split(",")) {
+        next[token] = style.getPropertyValue(token).trim()
+      }
+      setValues(next)
+    }
+    read()
+    frame = window.requestAnimationFrame(read)
+    return () => window.cancelAnimationFrame(frame)
+  }, [theme])
+
+  return values
+}
+
+function DocHeader({
+  eyebrow,
+  title,
+  description,
+  meta,
+}: {
+  eyebrow: string
+  title: string
+  description: string
+  meta: string
+}) {
+  return (
+    <header>
+      <p className="text-micro">{eyebrow}</p>
+      <h1 className="mt-4 text-4xl leading-[1.05] font-semibold tracking-tighter text-foreground sm:text-5xl">
+        {title}
+      </h1>
+      <p className="mt-5 max-w-[62ch] text-base leading-relaxed font-normal text-muted-foreground sm:text-lg">
+        {description}
+      </p>
+      <p className="mt-6 font-dotmatrix text-xs tracking-wide text-muted-foreground">{meta}</p>
+      <div aria-hidden className="mt-10 h-px w-full bg-border/40" />
+    </header>
+  )
+}
+
+function DocSection({
+  index,
   title,
   description,
   children,
 }: {
+  index: string
   title: string
-  description?: string
-  children: ReactNode
+  description: string
+  children: React.ReactNode
 }) {
   return (
-    <section className="mt-14">
-      <h2 className="text-2xl font-semibold tracking-tight text-foreground">
-        {title}
-      </h2>
-      {description ? (
-        <p className="mt-3 max-w-2xl font-normal text-sm text-muted-foreground">
-          {description}
-        </p>
-      ) : null}
-      <div className="mt-6">{children}</div>
+    <section>
+      <div className="flex items-baseline gap-4">
+        <span className="font-dotmatrix text-xs text-muted-foreground tabular-nums">{index}</span>
+        <h2 className="text-xl font-semibold tracking-tight text-foreground sm:text-2xl">{title}</h2>
+        <span aria-hidden className="hidden h-px flex-1 bg-border/40 sm:block" />
+      </div>
+      <p className="mt-3 max-w-[62ch] text-sm leading-relaxed font-normal text-muted-foreground">
+        {description}
+      </p>
+      <div className="mt-8">{children}</div>
     </section>
   )
 }
 
-function ColorSwatch({ token, label }: { token: string; label: string }) {
+function SubHeading({ children, note }: { children: React.ReactNode; note?: string }) {
   return (
-    <div className="grid min-w-0 gap-2">
-      <span
-        className="h-14 rounded-xl ring-1 ring-border/30"
-        style={{ background: `var(${token})` }}
-      />
-      <div className="min-w-0">
-        <p className="truncate text-xs font-normal text-foreground">{label}</p>
-        <p className="truncate font-dotmatrix text-[0.6rem] text-muted-foreground">
-          {token}
-        </p>
-      </div>
+    <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+      <h3 className="text-sm font-normal text-foreground">{children}</h3>
+      {note ? <p className="text-xs text-muted-foreground">{note}</p> : null}
     </div>
   )
 }
 
-function StructureSwatch({ token, label }: { token: string; label: string }) {
+function HueTile({ token, hex, label }: { token: string; hex: string; label: string }) {
   return (
-    <div className="grid min-w-0 gap-2">
+    <div className="min-w-0">
       <span
-        className="h-14 rounded-xl bg-card"
-        style={{ boxShadow: `inset 0 0 0 1px var(${token})` }}
+        aria-hidden
+        className="block h-11 rounded-md"
+        style={{ backgroundColor: hex }}
+        title={token}
       />
-      <div className="min-w-0">
-        <p className="truncate text-xs font-normal text-foreground">{label}</p>
-        <p className="truncate font-dotmatrix text-[0.6rem] text-muted-foreground">
-          {token}
-        </p>
-      </div>
+      <p className="mt-2 truncate text-xs font-normal text-foreground">{label}</p>
+      <p className="truncate font-dotmatrix text-[0.6rem] text-muted-foreground">{hex}</p>
+    </div>
+  )
+}
+
+function SemanticTile({
+  token,
+  value,
+  structure,
+}: {
+  token: string
+  value: string
+  structure?: boolean
+}) {
+  return (
+    <div className="min-w-0">
+      <span
+        aria-hidden
+        className="block h-11 rounded-md bg-card"
+        style={
+          structure
+            ? ({ boxShadow: `inset 0 0 0 1px var(${token})` } as CSSProperties)
+            : { backgroundColor: `var(${token})` }
+        }
+      />
+      <p className="mt-2 truncate font-dotmatrix text-[0.7rem] text-foreground" title={token}>
+        {token}
+      </p>
+      <p
+        className="truncate font-dotmatrix text-[0.6rem] text-muted-foreground"
+        title={value || undefined}
+      >
+        {value || "—"}
+      </p>
     </div>
   )
 }
 
 export function Tokens() {
   const { theme, setTheme } = useTheme()
+  const values = useResolvedTokens()
 
   return (
-    <div className="pb-16">
-      <p className="text-micro">Foundations</p>
-      <h1 className="mt-4 text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
-        Design tokens
-      </h1>
-      <p className="mt-4 max-w-2xl text-base font-normal text-muted-foreground">
-        Three layers: primitives (<code className="font-dotmatrix text-sm">--s02-*</code>),
-        the theme-aware semantic contract, and system tokens for shape,
-        elevation and motion. Toggle the theme to watch the semantic
-        layer remap.
-      </p>
+    <article className="pb-24">
+      <DocHeader
+        eyebrow="Foundations"
+        title="Design tokens"
+        description="Three layers: fixed primitives, the semantic contract components read, and system tokens for shape, elevation and motion."
+        meta="primitives → semantics → system · live values"
+      />
 
-      <TokenSection
-        title="Theme"
-        description="Dark and light remap semantics only. One teal brand hue stays reserved for live, agentic and data — everything else stays monochrome."
-      >
-        <div className="grid gap-5 rounded-2xl bg-card p-6 shadow-[var(--shadow-card)]">
-          <div className="flex flex-wrap items-center gap-4">
+      <div className="mt-20 flex flex-col gap-20 sm:mt-24 sm:gap-24">
+        <DocSection
+          index="01"
+          title="Theme"
+          description="Dark and light remap semantics only — primitives never change. Every value on this page is read from the live CSSOM, so it updates with the toggle."
+        >
+          <div className="flex flex-wrap items-center justify-between gap-x-8 gap-y-4 border-y border-border/40 py-5">
             <SegmentedControl
               size="sm"
               value={theme}
-              onValueChange={(value) =>
-                setTheme(value === "light" ? value : "dark")
-              }
-              options={[
-                { value: "dark", label: "Dark" },
-                { value: "light", label: "Light" },
-              ]}
+              onValueChange={(value) => setTheme(value === "light" ? value : "dark")}
+              options={[...THEME_OPTIONS]}
             />
-            <span
-              aria-hidden
-              className="size-6 shrink-0 rounded-full"
-              style={{ background: "var(--brand)" }}
-            />
-            <span className="font-dotmatrix text-xs text-muted-foreground">
-              teal · --brand · the only brand hue
-            </span>
-          </div>
-          <p className="text-sm font-normal text-muted-foreground">
-            <span className="text-brand">Live systems</span> stay the loudest
-            thing on screen — one accent hue is reserved for what is live.
-          </p>
-        </div>
-      </TokenSection>
-
-      <TokenSection
-        title="Surfaces"
-        description="The quiet end of the system. Cards lift off the page through brightness, never borders."
-      >
-        <div className="grid grid-cols-3 gap-5 sm:grid-cols-4 md:grid-cols-7">
-          {SURFACE_TOKENS.map(([token, label]) => (
-            <ColorSwatch key={token} token={token} label={label} />
-          ))}
-        </div>
-      </TokenSection>
-
-      <TokenSection
-        title="Text & brand"
-        description="One brand hue, reserved for live, agentic and data emphasis. Everything else is monochrome."
-      >
-        <div className="grid grid-cols-2 gap-5 sm:grid-cols-4">
-          {TEXT_TOKENS.map(([token, label]) => (
-            <ColorSwatch key={token} token={token} label={label} />
-          ))}
-        </div>
-      </TokenSection>
-
-      <TokenSection
-        title="Structure"
-        description="Hairlines only. A border must be doing semantic work."
-      >
-        <div className="grid grid-cols-3 gap-5 sm:max-w-md">
-          {STRUCTURE_TOKENS.map(([token, label]) => (
-            <StructureSwatch key={token} token={token} label={label} />
-          ))}
-        </div>
-      </TokenSection>
-
-      <TokenSection
-        title="Reactive hues"
-        description="One hue per reactive action family. Brand-adjacent, never decorative."
-      >
-        <div className="grid grid-cols-4 gap-5 sm:grid-cols-8">
-          {RX_TOKENS.map(([token, label]) => (
-            <ColorSwatch key={token} token={token} label={label} />
-          ))}
-        </div>
-      </TokenSection>
-
-      <TokenSection
-        title="Aurora"
-        description="The only gradient in the system. Backgrounds and hero accent words only."
-      >
-        <div className="grid gap-5 sm:grid-cols-2">
-          <div className="h-20 rounded-xl bg-[linear-gradient(100deg,var(--aurora-sky),var(--aurora-flamingo)_42%,var(--aurora-blush)_68%,var(--aurora-sage))]" />
-          <div className="flex items-center rounded-xl bg-card px-6 shadow-[var(--shadow-card)]">
-            <p className="text-2xl font-semibold tracking-tight">
-              <span className="font-emphasis text-aurora">Agentic</span>{" "}
-              gradients
-            </p>
-          </div>
-        </div>
-      </TokenSection>
-
-      <TokenSection
-        title="Elevation"
-        description="Depth via shadow, never blur on a surface."
-      >
-        <div className="grid gap-5 sm:grid-cols-3">
-          {[
-            ["Surface", "shadow-[var(--shadow-surface)]"],
-            ["Card", "shadow-[var(--shadow-card)]"],
-            ["Modal", "shadow-[var(--shadow-modal)]"],
-          ].map(([label, shadow]) => (
-            <div
-              key={label}
-              className={`flex h-24 items-center justify-center rounded-2xl bg-card font-dotmatrix text-xs text-muted-foreground ${shadow}`}
-            >
-              {label}
+            <div className="flex items-center gap-2.5">
+              <span
+                aria-hidden
+                className="size-3.5 rounded-full"
+                style={{ backgroundColor: "var(--brand)" }}
+              />
+              <span className="font-dotmatrix text-xs text-muted-foreground">
+                --brand · the only accent hue
+              </span>
             </div>
-          ))}
-        </div>
-      </TokenSection>
+          </div>
+        </DocSection>
 
-      <TokenSection
-        title="Typography"
-        description="One sans face for language (Inter), OpenMono for data — IDs, timestamps and counters always set in mono."
-      >
-        <div className="grid gap-5 rounded-2xl bg-card p-6 shadow-[var(--shadow-card)]">
-          <p className="text-5xl font-semibold tracking-tighter">
-            Display · semibold
-          </p>
-          <p className="text-3xl font-semibold tracking-tight">
-            Heading 1 · semibold
-          </p>
-          <p className="text-2xl font-semibold">Heading 2 · semibold</p>
-          <p className="text-lg font-normal">Body lead · light</p>
-          <p className="text-sm font-normal">Body · normal</p>
-          <p className="text-micro">Micro · label</p>
-          <p className="font-dotmatrix text-sm">
-            00:04:12 · 128 online · 37.77° N
-          </p>
-          <p className="font-emphasis text-2xl">Italic emphasis</p>
-        </div>
-      </TokenSection>
-
-      <TokenSection
-        title="Motion"
-        description="Eased tweens only. Hover a track to feel the curve."
-      >
-        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {EASES.map((ease) => (
-            <div
-              key={ease.token}
-              className="group grid gap-3 rounded-2xl bg-card p-5 shadow-[var(--shadow-surface)]"
-            >
-              <div className="flex items-baseline justify-between gap-3">
-                <p className="text-sm font-normal text-foreground">
-                  {ease.name}
-                </p>
-                <p className="font-dotmatrix text-[0.6rem] text-muted-foreground">
-                  {ease.duration}
-                </p>
+        <DocSection
+          index="02"
+          title="Layer 1 · primitives"
+          description="Raw values with no theme awareness. They define the neutral ends, the single brand hue, the aurora wash and the reactive families — and never reach a component."
+        >
+          <div className="grid gap-10">
+            <div>
+              <SubHeading note="Dark end to light end">Neutral ramp</SubHeading>
+              <div
+                className="mt-4 flex h-10 overflow-hidden rounded-md"
+                role="img"
+                aria-label="Neutral ramp from abyss to ink"
+              >
+                {NEUTRAL_RAMP.map(([name, , hex]) => (
+                  <span key={name} className="flex-1" style={{ backgroundColor: hex }} />
+                ))}
               </div>
-              <div className="relative h-5 overflow-hidden rounded-full bg-muted">
-                <span
-                  className="absolute top-1/2 left-0 size-2.5 -translate-y-1/2 rounded-full bg-brand transition-[left] group-hover:left-[calc(100%-0.625rem)]"
-                  style={{
-                    transitionTimingFunction: `var(${ease.token})`,
-                    transitionDuration: ease.duration,
-                  }}
-                />
+              <ul className="mt-3 flex flex-wrap gap-x-5 gap-y-2">
+                {NEUTRAL_RAMP.map(([name, token, hex]) => (
+                  <li key={name} className="font-dotmatrix text-[0.65rem] whitespace-nowrap">
+                    <span className="text-foreground">{name}</span>{" "}
+                    <span className="text-muted-foreground">{hex}</span>
+                    <span className="sr-only">{token}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div className="grid gap-8 sm:grid-cols-2">
+              <div>
+                <SubHeading note="Fixed in both themes">Brand</SubHeading>
+                <div className="mt-4 grid grid-cols-3 gap-3">
+                  {BRAND_HUES.map(([label, token, hex]) => (
+                    <HueTile key={token} token={token} hex={hex} label={label} />
+                  ))}
+                </div>
               </div>
               <div>
-                <p className="font-dotmatrix text-[0.6rem] text-muted-foreground">
-                  {ease.token}
-                </p>
-                <p className="mt-1 font-normal text-xs text-muted-foreground">
-                  {ease.use}
-                </p>
+                <SubHeading note="The only gradient">Aurora</SubHeading>
+                <div className="mt-4 grid grid-cols-4 gap-3">
+                  {AURORA_HUES.map(([label, token, hex]) => (
+                    <HueTile key={token} token={token} hex={hex} label={label} />
+                  ))}
+                </div>
               </div>
             </div>
-          ))}
-        </div>
-      </TokenSection>
-    </div>
+
+            <div>
+              <SubHeading note="One hue per action family">Reactive</SubHeading>
+              <div className="mt-4 grid grid-cols-3 gap-3 sm:grid-cols-5 lg:grid-cols-9">
+                {RX_HUES.map(([label, token, hex]) => (
+                  <HueTile key={token} token={token} hex={hex} label={label} />
+                ))}
+              </div>
+            </div>
+          </div>
+        </DocSection>
+
+        <DocSection
+          index="03"
+          title="Layer 2 · semantics"
+          description="The contract components are written against. A surface token names the fill; its -foreground partner names the content on it."
+        >
+          <div className="grid gap-12">
+            {SEMANTIC_GROUPS.map((group) => (
+              <div key={group.title}>
+                <SubHeading note={group.note}>{group.title}</SubHeading>
+                <div className="mt-4 grid grid-cols-2 gap-x-3 gap-y-6 sm:grid-cols-3 lg:grid-cols-5">
+                  {group.tokens.map((token) => (
+                    <SemanticTile
+                      key={token}
+                      token={token}
+                      value={values[token] ?? ""}
+                      structure={"structure" in group && group.structure}
+                    />
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
+        </DocSection>
+
+        <DocSection
+          index="04"
+          title="Layer 3 · system"
+          description="Shape, depth and motion. Every corner and shadow derives from one token, so a single change moves the whole scale."
+        >
+          <div className="grid gap-12">
+            <div>
+              <SubHeading note="Derived from --radius">Radius</SubHeading>
+              <div className="mt-4 grid grid-cols-3 gap-x-3 gap-y-5 sm:grid-cols-6">
+                {RADIUS_STEPS.map(([step, multiplier, radiusClass]) => (
+                  <div key={step} className="min-w-0">
+                    <span aria-hidden className={`block size-12 bg-muted ${radiusClass}`} />
+                    <p className="mt-2 font-dotmatrix text-[0.7rem] text-foreground">
+                      --radius-{step}
+                    </p>
+                    <p className="font-dotmatrix text-[0.6rem] text-muted-foreground">
+                      {multiplier}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <div>
+              <SubHeading note="Shadows, never blur on a surface">Elevation</SubHeading>
+              <div className="mt-4 grid gap-3 sm:grid-cols-3">
+                {(
+                  [
+                    ["--shadow-surface", "shadow-[var(--shadow-surface)]"],
+                    ["--shadow-card", "shadow-[var(--shadow-card)]"],
+                    ["--shadow-modal", "shadow-[var(--shadow-modal)]"],
+                  ] as const
+                ).map(([token, shadow]) => (
+                  <div key={token} className="min-w-0">
+                    <div
+                      className={`flex h-20 items-center justify-center rounded-lg bg-card ${shadow}`}
+                    >
+                      <span className="font-dotmatrix text-[0.6rem] text-muted-foreground">
+                        {token.replace("--shadow-", "")}
+                      </span>
+                    </div>
+                    <p className="mt-2 truncate font-dotmatrix text-[0.65rem] text-muted-foreground">
+                      {token}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <div>
+              <SubHeading note="Eased tweens only · hover a track">Motion</SubHeading>
+              <div className="mt-4 grid gap-x-8 gap-y-6 sm:grid-cols-2">
+                {EASES.map((ease) => (
+                  <div key={ease.token} className="group min-w-0">
+                    <div className="flex items-baseline justify-between gap-3">
+                      <p className="text-sm font-normal text-foreground">{ease.name}</p>
+                      <p className="font-dotmatrix text-[0.6rem] text-muted-foreground">
+                        {ease.duration}
+                      </p>
+                    </div>
+                    <div className="relative mt-3 h-1 overflow-hidden rounded-full bg-muted">
+                      <span
+                        className="absolute top-1/2 left-0 size-2.5 -translate-y-1/2 rounded-full bg-foreground transition-[left] group-hover:left-[calc(100%-0.625rem)]"
+                        style={{
+                          transitionTimingFunction: `var(${ease.token})`,
+                          transitionDuration: ease.duration,
+                        }}
+                      />
+                    </div>
+                    <p className="mt-2 font-dotmatrix text-[0.6rem] text-muted-foreground">
+                      {ease.token} · {ease.use}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <div>
+              <SubHeading note="One sans face, one data face">Typography</SubHeading>
+              <div className="mt-4 divide-y divide-border/40 border-t border-border/40">
+                <div className="grid gap-1 py-4 sm:grid-cols-[13rem_minmax(0,1fr)] sm:items-baseline sm:gap-6">
+                  <code className="font-dotmatrix text-xs text-muted-foreground">--font-sans</code>
+                  <p className="text-lg leading-snug text-foreground">
+                    Inter carries language — body, labels and headings.
+                  </p>
+                </div>
+                <div className="grid gap-1 py-4 sm:grid-cols-[13rem_minmax(0,1fr)] sm:items-baseline sm:gap-6">
+                  <code className="font-dotmatrix text-xs text-muted-foreground">
+                    --font-dotmatrix
+                  </code>
+                  <p className="font-dotmatrix text-sm text-foreground">
+                    00:04:12 · 128 online · 37.77° N · #A013F
+                  </p>
+                </div>
+                <div className="grid gap-1 py-4 sm:grid-cols-[13rem_minmax(0,1fr)] sm:items-baseline sm:gap-6">
+                  <code className="font-dotmatrix text-xs text-muted-foreground">font-emphasis</code>
+                  <p className="text-lg text-foreground">
+                    One or two <span className="font-emphasis">italic</span> words, never body copy.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </DocSection>
+      </div>
+    </article>
   )
 }

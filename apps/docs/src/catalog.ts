@@ -142,7 +142,7 @@ export const CATALOG: Partial<Record<string, CatalogEntry>> = {
   "event-calendar": { title: "Event Calendar", description: "Kumi Event Calendar component.", category: "Data display" },
   "filter-menu": { title: "Filter menu", description: "Grouped filter popover with collapsible checkbox groups, applied chips and clear all.", category: "Data display" },
   "funnel-chart": { title: "Funnel Chart", description: "Kumi Funnel Chart component.", category: "Data display" },
-  "gantt-chart": { title: "Gantt Chart", description: "Kumi Gantt Chart component.", category: "Data display" },
+  "gantt-chart": { title: "Gantt Chart", description: "Dated project schedule with task bars, milestones, dependencies and a today line.", category: "Data display" },
   gauge: { title: "Gauge", description: "Kumi Gauge component.", category: "Data display" },
   list: { title: "List", description: "Structured item collection with interactive rows.", category: "Data display" },
   marker: { title: "Marker", description: "Compact status marker in default, separator and border variants.", category: "Data display" },

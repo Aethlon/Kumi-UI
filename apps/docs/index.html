@@ -10,6 +10,45 @@
     />
     <meta name="theme-color" content="#09090b" />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <!-- Paint the correct theme before the first frame. Mirrors
+         packages/ui/src/theme.tsx exactly: same storage key, same
+         prefers-color-scheme fallback, same .light / data-theme contract.
+         Keep this inline and synchronous — a module import would run too late. -->
+    <style>
+      html {
+        background-color: var(--background, #09090b);
+        color-scheme: dark;
+      }
+      html.light {
+        background-color: var(--background, #f6f6f7);
+        color-scheme: light;
+      }
+    </style>
+    <script>
+      ;(function () {
+        try {
+          var stored = window.localStorage.getItem("kumi-theme")
+          var theme =
+            stored === "light" || stored === "dark"
+              ? stored
+              : window.matchMedia("(prefers-color-scheme: light)").matches
+                ? "light"
+                : "dark"
+          var root = document.documentElement
+          root.classList.toggle("light", theme === "light")
+          root.dataset.theme = theme
+          var meta = document.querySelector('meta[name="theme-color"]')
+          if (meta) {
+            meta.setAttribute(
+              "content",
+              theme === "light" ? "#f6f6f7" : "#09090b",
+            )
+          }
+        } catch (error) {
+          /* private mode / blocked storage: stay on the dark default */
+        }
+      })()
+    </script>
     <meta property="og:type" content="website" />
     <meta property="og:title" content="Kumi — Component Library" />
     <meta

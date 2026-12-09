@@ -1,7 +1,8 @@
 import { ArrowUp } from "@phosphor-icons/react"
 
-import { Button } from "../button/button"
 import { cn } from "@kumi/utils"
+
+import { Button } from "../button/button"
 
 function SendButton({
   state = "send",
@@ -17,19 +18,44 @@ function SendButton({
   className?: string
 }) {
   const streaming = state === "stop"
+  const isDisabled = Boolean(disabled) && !streaming
+
   return (
     <Button
       size="icon"
+      data-slot="send-button"
+      data-state={state}
       aria-label={streaming ? "Stop generating" : "Send message"}
-      disabled={disabled && !streaming}
+      aria-disabled={isDisabled || undefined}
+      disabled={isDisabled}
       onClick={streaming ? onStop : onSend}
-      className={cn("shrink-0", className)}
-    >
-      {streaming ? (
-        <span aria-hidden className="size-2.5 rounded-[2px] bg-current" />
-      ) : (
-        <ArrowUp size={16} weight="light" />
+      className={cn(
+        "relative size-10 shrink-0 overflow-hidden rounded-full transition-[transform,background-color,color,opacity] duration-200 ease-[var(--ease-snappy)] sm:size-9",
+        className
       )}
+    >
+      <span
+        aria-hidden
+        className={cn(
+          "absolute inset-0 flex items-center justify-center transition-[opacity,transform] duration-200 ease-[var(--ease-smooth)]",
+          streaming
+            ? "translate-y-2 scale-75 opacity-0"
+            : "translate-y-0 scale-100 opacity-100"
+        )}
+      >
+        <ArrowUp size={16} weight="light" />
+      </span>
+      <span
+        aria-hidden
+        className={cn(
+          "absolute inset-0 flex items-center justify-center transition-[opacity,transform] duration-200 ease-[var(--ease-smooth)]",
+          streaming
+            ? "translate-y-0 scale-100 opacity-100"
+            : "-translate-y-2 scale-75 opacity-0"
+        )}
+      >
+        <span className="size-2.5 rounded-[2px] bg-current" />
+      </span>
     </Button>
   )
 }

@@ -12,3 +12,41 @@
 @import "shadcn/tailwind.css";
 @import "../../../packages/tokens/src/index.css";
 @import "./styles/code.css";
+
+/* =============================================================================
+   DOCS APP SHELL — mobile stability
+   -----------------------------------------------------------------------------
+   The token layer owns everything generic (base.css: scrollbar gutter, svh,
+   overscroll, long-string wrapping; utilities.css: aurora stillness;
+   motion/choreography.css: marquee / breathe / shimmer / reduced motion).
+   What stays here is shell-specific: anchor offset, page-level horizontal
+   clipping and the document's stable viewport height.
+   Rationale and the full checklist: docs/MOBILE-STABILITY.md.
+   ============================================================================= */
+
+/* Sticky header is h-14 (3.5rem). Anchor links scroll to 4rem so the target
+   clears it instead of landing underneath and re-correcting (a visible jump). */
+html {
+  scroll-padding-top: 4rem;
+}
+
+/* Decorative full-bleed layers (aurora, grain, marquee overshoot) must never
+   create page-level horizontal scroll. `clip` — unlike `hidden` — does not
+   create a scroll container, so the sticky header and sticky sidebar keep
+   working. Vertical document scrolling is untouched (clip + visible is a
+   legal pair; only the x axis is clipped). */
+body {
+  overflow-x: clip;
+}
+
+/* Viewport height: svh, never vh. vh includes the retracted mobile browser
+   chrome, so the shell is taller than the screen and everything inside it
+   jumps the first time the URL bar collapses. vh is kept as the fallback. */
+body {
+  min-height: 100vh;
+  min-height: 100svh;
+}
+
+/* Overscroll containment lives in the token layer (base.css, `pointer:
+   coarse`): the document scroller is the app shell and must not rubber-band
+   past its ends. */

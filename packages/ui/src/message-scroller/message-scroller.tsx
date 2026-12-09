@@ -55,7 +55,10 @@ function MessageScrollerContent({
   return (
     <MessageScrollerPrimitive.Content
       data-slot="message-scroller-content"
-      className={cn("flex h-max min-h-full flex-col gap-6", className)}
+      className={cn(
+        "flex h-max min-h-full w-full min-w-0 flex-col gap-3 px-4 py-4",
+        className
+      )}
       {...props}
     />
   )
@@ -97,16 +100,23 @@ function MessageScrollerButton({
       data-size={size}
       direction={direction}
       className={cn(
-        "absolute inset-s-1/2 -translate-x-1/2 bg-background text-foreground shadow-[var(--shadow-surface)] transition-[translate,scale,opacity] duration-200 hover:bg-muted hover:text-foreground data-[active=false]:pointer-events-none data-[active=false]:scale-95 data-[active=false]:opacity-0 data-[active=false]:duration-400 data-[active=false]:ease-[var(--ease-exit)] data-[active=true]:translate-y-0 data-[active=true]:scale-100 data-[active=true]:opacity-100 data-[active=true]:ease-[var(--ease-spring)] data-[direction=end]:bottom-4 data-[direction=end]:data-[active=false]:translate-y-full data-[direction=start]:top-4 data-[direction=start]:data-[active=false]:-translate-y-full rtl:translate-x-1/2 data-[direction=start]:[&_svg]:rotate-180",
+        "absolute start-1/2 -translate-x-1/2 bg-background text-foreground shadow-[var(--shadow-surface)] transition-[translate,scale,opacity] duration-[var(--duration-micro)] ease-[var(--ease-smooth)] hover:bg-muted hover:text-foreground data-[active=false]:pointer-events-none data-[active=false]:scale-95 data-[active=false]:opacity-0 data-[active=false]:duration-[var(--duration-exit)] data-[active=false]:ease-[var(--ease-exit)] data-[active=true]:translate-y-0 data-[active=true]:scale-100 data-[active=true]:opacity-100 data-[active=true]:ease-[var(--ease-spring)] data-[direction=end]:bottom-4 data-[direction=end]:data-[active=false]:translate-y-2 data-[direction=start]:top-4 data-[direction=start]:data-[active=false]:-translate-y-2 data-[direction=start]:[&_svg]:rotate-180",
         className
       )}
-      render={render ?? <Button variant={variant} size={size} />}
+      render={
+        render ?? (
+          <Button
+            variant={variant}
+            size={size}
+            className="size-10 sm:size-8"
+          />
+        )
+      }
       {...props}
     >
       {children ?? (
         <>
-          <ChevronDownIcon
-          />
+          <ChevronDownIcon />
           <span className="sr-only">
             {direction === "end" ? "Scroll to end" : "Scroll to start"}
           </span>
