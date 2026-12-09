@@ -1,7 +1,15 @@
 import * as React from "react"
-import { Trophy } from "@phosphor-icons/react"
+import { ArrowCounterClockwise, Play, Trophy } from "@phosphor-icons/react"
 
+import {
+  AgentMark,
+  AgentStatusPill,
+  AgentSurface,
+  AgentSurfaceHeader,
+  AgentTelemetryStrip,
+} from "../agent-ui"
 import { Badge } from "../badge/badge"
+import { Button } from "../button/button"
 import { cn } from "@kumi/utils"
 
 interface ParallelAttempt {
@@ -10,43 +18,98 @@ interface ParallelAttempt {
   progress: number
   score?: number
   latency?: string
+  cost?: string
   winner?: boolean
   summary?: string
 }
 
 function ParallelAttempts({
-  attempts,
+  attempts: initialAttempts,
   title = "Parallel attempts",
+  subtitle,
+  showTelemetry = true,
   onSelectWinner,
   className,
 }: {
   attempts: ParallelAttempt[]
   title?: string
+  subtitle?: string
+  showTelemetry?: boolean
   onSelectWinner?: (id: string) => void
   className?: string
 }) {
+  const [attempts, setAttempts] = React.useState(initialAttempts)
   const [winnerId, setWinnerId] = React.useState<string | null>(
     () =>
-      attempts.find((a) => a.winner)?.id ??
-      [...attempts].sort((a, b) => (b.score ?? 0) - (a.score ?? 0))[0]?.id ??
+      initialAttempts.find((a) => a.winner)?.id ??
+      [...initialAttempts].sort((a, b) => (b.score ?? 0) - (a.score ?? 0))[0]?.id ??
       null,
   )
+  const [racing, setRacing] = React.useState(false)
+
+  React.useEffect(() => {
+    if (!racing) return
+    const timer = window.setInterval(() => {
+      setAttempts((prev) => {
+        const next = prev.map((a, i) => ({
+          ...a,
+          progress: Math.min(100, a.progress + (i === 0 ? 18 : i === 1 ? 15 : 22)),
+        }))
+        if (next.every((a) => a.progress >= 100)) setRacing(false)
+        return next
+      })
+    }, 350)
+    return () => window.clearInterval(timer)
+  }, [racing])
+
+  const picked = attempts.find((a) => a.id === winnerId)
+  const settledCount = attempts.filter((a) => a.progress >= 100).length
 
   return (
-    <section
+    <AgentSurface
       data-slot="parallel-attempts"
       aria-label={title}
-      className={cn(
-        "flex w-full max-w-lg flex-col gap-3 rounded-2xl bg-card p-4 shadow-[var(--shadow-card)]",
-        className,
-      )}
+      className={cn("max-w-xl", className)}
     >
-      <div className="flex items-baseline justify-between gap-2">
-        <p className="text-micro">{title}</p>
-        <span className="font-dotmatrix text-xs text-muted-foreground tabular-nums">
-          {attempts.length} CANDIDATES
-        </span>
-      </div>
+      <AgentSurfaceHeader
+        icon={<AgentMark name={title} active={racing} size="sm" />}
+        title={title}
+        subtitle={subtitle}
+        right={
+          <div className="flex items-center gap-1.5">
+            <AgentStatusPill
+              status={racing ? "running" : "done"}
+              label={racing ? "Racing" : `${settledCount}/${attempts.length} scored`}
+            />
+            <Button
+              size="xs"
+              variant="secondary"
+              onClick={() => {
+                setAttempts((prev) => prev.map((a) => ({ ...a, progress: 12 })))
+                setRacing(true)
+              }}
+              className="gap-1"
+            >
+              {racing ? (
+                <ArrowCounterClockwise size={11} weight="light" className="animate-spin" />
+              ) : (
+                <Play size={11} weight="fill" />
+              )}
+              Race
+            </Button>
+          </div>
+        }
+      />
+
+      {showTelemetry ? (
+        <AgentTelemetryStrip
+          cells={[
+            { label: "Candidates", value: attempts.length },
+            { label: "Picked", value: picked?.model ?? "—" },
+            { label: "Top score", value: picked?.score?.toFixed(2) ?? "—" },
+          ]}
+        />
+      ) : null}
 
       <ul className="grid gap-2">
         {attempts.map((attempt) => {
@@ -64,49 +127,50 @@ function ParallelAttempts({
                 className={cn(
                   "flex w-full flex-col gap-2 rounded-xl p-3 text-left transition-all duration-200 outline-none focus-visible:ring-3 focus-visible:ring-ring/50",
                   isWinner
-                    ? "bg-muted/75 shadow-[0_0_0_1px_color-mix(in_srgb,var(--foreground)_30%,transparent)]"
+                    ? "bg-muted/75 shadow-[0_0_0_1px_color-mix(in_srgb,var(--foreground)_32%,transparent)]"
                     : "bg-muted/35 hover:bg-muted/55",
                 )}
               >
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="flex min-w-0 items-center gap-2">
+                    <AgentMark name={attempt.model} size="sm" active={pct < 100} />
                     <span className="truncate font-dotmatrix text-xs text-foreground">
                       {attempt.model}
                     </span>
                     {isWinner ? (
                       <Badge variant="default" className="gap-1 font-dotmatrix text-[0.6rem]">
                         <Trophy size={10} weight="light" aria-hidden />
-                        PICKED
+                        BEST
                       </Badge>
                     ) : null}
                   </div>
                   <div className="flex items-center gap-2.5 font-dotmatrix text-xs text-muted-foreground tabular-nums">
+                    {attempt.cost ? <span>{attempt.cost}</span> : null}
                     {attempt.latency ? <span>{attempt.latency}</span> : null}
-                    {attempt.score !== undefined ? (
-                      <span className="text-foreground">{attempt.score.toFixed(2)}</span>
-                    ) : (
-                      <span>{pct}%</span>
-                    )}
+                    <span className="text-foreground">
+                      {pct >= 100 && attempt.score !== undefined ? attempt.score.toFixed(2) : `${pct}%`}
+                    </span>
                   </div>
                 </div>
                 <div className="h-1.5 w-full overflow-hidden rounded-full bg-background/80">
                   <div
                     className={cn(
-                      "h-full rounded-full transition-[width] duration-500 ease-[var(--ease-smooth)]",
+                      "h-full rounded-full transition-[width] duration-400 ease-[var(--ease-smooth)]",
                       isWinner ? "bg-foreground" : "bg-foreground/45",
+                      pct < 100 && "shimmer-surface",
                     )}
                     style={{ width: `${pct}%` }}
                   />
                 </div>
                 {attempt.summary ? (
-                  <p className="text-xs text-muted-foreground">{attempt.summary}</p>
+                  <p className="truncate text-xs text-muted-foreground">{attempt.summary}</p>
                 ) : null}
               </button>
             </li>
           )
         })}
       </ul>
-    </section>
+    </AgentSurface>
   )
 }
 

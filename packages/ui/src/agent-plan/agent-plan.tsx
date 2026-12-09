@@ -1,8 +1,27 @@
 import * as React from "react"
-import { ArrowClockwise, ArrowDown, ArrowUp, Play, Plus, Trash } from "@phosphor-icons/react"
+import {
+  ArrowClockwise,
+  ArrowDown,
+  ArrowUp,
+  Check,
+  DotsSixVertical,
+  ListChecks,
+  Pause,
+  Play,
+  Plus,
+  Trash,
+  Warning,
+} from "@phosphor-icons/react"
 
+import {
+  AgentStatusPill,
+  AgentSurface,
+  AgentSurfaceHeader,
+  AgentTelemetryStrip,
+} from "../agent-ui"
 import { Button } from "../button/button"
 import { Input } from "../input/input"
+import { Progress } from "../progress/progress"
 import { cn } from "@kumi/utils"
 
 type AgentPlanStepStatus = "pending" | "running" | "done" | "failed"
@@ -12,28 +31,46 @@ interface AgentPlanStep {
   title: string
   status: AgentPlanStepStatus
   elapsed?: string
+  tool?: string
+  error?: string
 }
 
 function AgentPlan({
   steps: initialSteps,
-  title = "Agent plan",
+  title = "Execution plan",
+  subtitle,
+  showTelemetry = true,
   onRun,
+  onStepsChange,
   className,
 }: {
   steps: AgentPlanStep[]
   title?: string
+  subtitle?: string
+  showTelemetry?: boolean
   onRun?: (steps: AgentPlanStep[]) => void
+  onStepsChange?: (steps: AgentPlanStep[]) => void
   className?: string
 }) {
   const [steps, setSteps] = React.useState(initialSteps)
   const [newStep, setNewStep] = React.useState("")
   const [editingId, setEditingId] = React.useState<string | null>(null)
   const [running, setRunning] = React.useState(false)
+  const [elapsedTenths, setElapsedTenths] = React.useState(0)
+
+  const commit = (updater: (prev: AgentPlanStep[]) => AgentPlanStep[]) => {
+    setSteps((prev) => {
+      const next = updater(prev)
+      onStepsChange?.(next)
+      return next
+    })
+  }
 
   React.useEffect(() => {
     if (!running) return
-    const timer = window.setInterval(() => {
-      setSteps((current) => {
+    const tick = window.setInterval(() => setElapsedTenths((t) => t + 2), 200)
+    const stepTimer = window.setInterval(() => {
+      commit((current) => {
         const runningIdx = current.findIndex((s) => s.status === "running")
         if (runningIdx >= 0) {
           const next = current.map((s, i) =>
@@ -59,13 +96,17 @@ function AgentPlan({
         )
       })
     }, 650)
-    return () => window.clearInterval(timer)
+    return () => {
+      window.clearInterval(tick)
+      window.clearInterval(stepTimer)
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [running])
 
   function move(idx: number, delta: number) {
     const target = idx + delta
     if (target < 0 || target >= steps.length) return
-    setSteps((prev) => {
+    commit((prev) => {
       const next = [...prev]
       const [item] = next.splice(idx, 1)
       next.splice(target, 0, item)
@@ -77,7 +118,7 @@ function AgentPlan({
     event.preventDefault()
     const clean = newStep.trim()
     if (!clean) return
-    setSteps((prev) => [
+    commit((prev) => [
       ...prev,
       { id: `step-${Date.now()}`, title: clean, status: "pending" },
     ])
@@ -85,143 +126,205 @@ function AgentPlan({
   }
 
   function retryFrom(idx: number) {
-    setSteps((prev) =>
-      prev.map((s, i) => (i >= idx ? { ...s, status: "pending", elapsed: undefined } : s)),
+    commit((prev) =>
+      prev.map((s, i) =>
+        i >= idx ? { ...s, status: "pending", elapsed: undefined, error: undefined } : s,
+      ),
     )
     setRunning(true)
   }
 
+  const doneCount = steps.filter((s) => s.status === "done").length
+  const failedCount = steps.filter((s) => s.status === "failed").length
+  const modeStatus = running
+    ? "running"
+    : failedCount > 0
+      ? "failed"
+      : doneCount === steps.length && steps.length > 0
+        ? "done"
+        : "idle"
+
   return (
-    <section
+    <AgentSurface
       data-slot="agent-plan"
       aria-label={title}
-      className={cn(
-        "flex w-full max-w-lg flex-col gap-3 rounded-2xl bg-card p-4 shadow-[var(--shadow-card)]",
-        className,
-      )}
+      className={cn("max-w-xl", className)}
     >
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <p className="text-micro">{title}</p>
-        <div className="flex items-center gap-1.5">
-          <Button
-            size="xs"
-            variant="secondary"
-            onClick={() => {
-              setSteps(initialSteps)
-              setRunning(false)
-            }}
-          >
-            Reset
-          </Button>
-          <Button
-            size="xs"
-            onClick={() => {
-              setRunning((v) => !v)
-              onRun?.(steps)
-            }}
-            className="gap-1"
-          >
-            <Play size={12} weight="light" aria-hidden />
-            {running ? "Pause" : "Run plan"}
-          </Button>
-        </div>
-      </div>
+      <AgentSurfaceHeader
+        icon={
+          <span className="grid size-7 place-items-center rounded-md bg-muted/80 text-foreground shadow-[var(--shadow-surface)]">
+            <ListChecks size={15} weight="light" aria-hidden />
+          </span>
+        }
+        title={title}
+        subtitle={subtitle}
+        right={
+          <div className="flex items-center gap-1.5">
+            <AgentStatusPill status={modeStatus} />
+            <Button
+              size="xs"
+              variant="ghost"
+              onClick={() => {
+                setRunning(false)
+                setElapsedTenths(0)
+                setSteps(initialSteps)
+              }}
+            >
+              Reset
+            </Button>
+            <Button
+              size="xs"
+              onClick={() => {
+                setRunning((v) => !v)
+                onRun?.(steps)
+              }}
+              className="gap-1"
+            >
+              {running ? (
+                <Pause size={11} weight="fill" aria-hidden />
+              ) : (
+                <Play size={11} weight="fill" aria-hidden />
+              )}
+              {running ? "Pause" : "Run plan"}
+            </Button>
+          </div>
+        }
+      />
+
+      {showTelemetry ? (
+        <AgentTelemetryStrip
+          cells={[
+            { label: "Completed", value: `${doneCount}/${steps.length}` },
+            { label: "Elapsed", value: `${(elapsedTenths / 10).toFixed(1)}s` },
+            { label: "Errors", value: failedCount },
+          ]}
+        />
+      ) : null}
+
+      <Progress
+        value={steps.length > 0 ? (doneCount / steps.length) * 100 : 0}
+        aria-label={`${doneCount} of ${steps.length} steps complete`}
+      />
 
       <ol className="grid gap-1.5">
         {steps.map((step, idx) => (
           <li
             key={step.id}
             className={cn(
-              "flex flex-wrap items-center gap-2 rounded-lg px-2.5 py-2 transition-colors duration-200",
+              "flex flex-col gap-1.5 rounded-xl px-2.5 py-2 transition-colors duration-200",
               step.status === "running"
-                ? "bg-muted/75 shadow-[0_0_0_1px_color-mix(in_srgb,var(--foreground)_24%,transparent)]"
-                : "bg-muted/35",
+                ? "bg-muted/75 shadow-[0_0_0_1px_color-mix(in_srgb,var(--foreground)_26%,transparent)]"
+                : step.status === "failed"
+                  ? "bg-muted/60 shadow-[0_0_0_1px_color-mix(in_srgb,var(--foreground)_36%,transparent)]"
+                  : "bg-muted/35",
             )}
           >
-            <span className="w-5 shrink-0 font-dotmatrix text-xs text-muted-foreground tabular-nums">
-              0{idx + 1}
-            </span>
-            {editingId === step.id ? (
-              <Input
-                value={step.title}
-                onChange={(e) =>
-                  setSteps((prev) =>
-                    prev.map((s) =>
-                      s.id === step.id ? { ...s, title: e.target.value } : s,
-                    ),
-                  )
-                }
-                onBlur={() => setEditingId(null)}
-                onKeyDown={(e) => e.key === "Enter" && setEditingId(null)}
-                autoFocus
-                className="h-7 min-h-7 flex-1 text-xs"
-              />
-            ) : (
-              <button
-                type="button"
-                onClick={() => setEditingId(step.id)}
-                className={cn(
-                  "min-w-0 flex-1 truncate text-left text-sm font-normal outline-none focus-visible:underline",
-                  step.status === "done"
-                    ? "text-muted-foreground"
-                    : "text-foreground",
+            <div className="flex flex-wrap items-center gap-2">
+              <DotsSixVertical size={13} weight="light" className="hidden shrink-0 text-muted-foreground/50 sm:block" aria-hidden />
+              <span className="grid size-5 shrink-0 place-items-center rounded font-dotmatrix text-[0.65rem] text-muted-foreground tabular-nums bg-card">
+                {step.status === "done" ? (
+                  <Check size={11} weight="bold" className="text-foreground" />
+                ) : step.status === "failed" ? (
+                  <Warning size={11} weight="bold" className="text-foreground" />
+                ) : (
+                  idx + 1
                 )}
-              >
-                {step.title}
-              </button>
-            )}
+              </span>
+              {editingId === step.id ? (
+                <Input
+                  value={step.title}
+                  onChange={(e) =>
+                    commit((prev) =>
+                      prev.map((s) =>
+                        s.id === step.id ? { ...s, title: e.target.value } : s,
+                      ),
+                    )
+                  }
+                  onBlur={() => setEditingId(null)}
+                  onKeyDown={(e) => e.key === "Enter" && setEditingId(null)}
+                  autoFocus
+                  className="h-7 min-h-7 flex-1 text-xs"
+                />
+              ) : (
+                <button
+                  type="button"
+                  onClick={() => setEditingId(step.id)}
+                  className={cn(
+                    "min-w-0 flex-1 truncate text-left text-sm font-normal outline-none focus-visible:underline",
+                    step.status === "done"
+                      ? "text-muted-foreground"
+                      : "text-foreground",
+                  )}
+                >
+                  {step.title}
+                </button>
+              )}
 
-            <span className="font-dotmatrix text-[0.65rem] text-muted-foreground uppercase tabular-nums">
-              {step.elapsed ?? step.status}
-            </span>
+              {step.tool ? (
+                <span className="hidden rounded bg-card px-1.5 py-0.5 font-dotmatrix text-[0.6rem] text-muted-foreground sm:inline">
+                  {step.tool}
+                </span>
+              ) : null}
 
-            <div className="flex items-center gap-0.5">
-              {step.status === "failed" ? (
+              <span className="font-dotmatrix text-[0.65rem] text-muted-foreground uppercase tabular-nums">
+                {step.elapsed ?? step.status}
+              </span>
+
+              <div className="flex items-center gap-0.5">
+                {step.status === "failed" ? (
+                  <Button
+                    size="xs"
+                    variant="secondary"
+                    aria-label={`Retry from ${step.title}`}
+                    onClick={() => retryFrom(idx)}
+                    className="gap-1 font-dotmatrix text-[0.6rem]"
+                  >
+                    <ArrowClockwise size={11} weight="light" />
+                    Retry here
+                  </Button>
+                ) : null}
                 <Button
                   size="icon-xs"
-                  variant="secondary"
-                  aria-label={`Retry from ${step.title}`}
-                  onClick={() => retryFrom(idx)}
+                  variant="ghost"
+                  disabled={idx === 0}
+                  aria-label={`Move ${step.title} up`}
+                  onClick={() => move(idx, -1)}
                 >
-                  <ArrowClockwise size={12} weight="light" />
+                  <ArrowUp size={12} weight="light" />
                 </Button>
-              ) : null}
-              <Button
-                size="icon-xs"
-                variant="ghost"
-                disabled={idx === 0}
-                aria-label={`Move ${step.title} up`}
-                onClick={() => move(idx, -1)}
-              >
-                <ArrowUp size={12} weight="light" />
-              </Button>
-              <Button
-                size="icon-xs"
-                variant="ghost"
-                disabled={idx === steps.length - 1}
-                aria-label={`Move ${step.title} down`}
-                onClick={() => move(idx, 1)}
-              >
-                <ArrowDown size={12} weight="light" />
-              </Button>
-              <Button
-                size="icon-xs"
-                variant="ghost"
-                aria-label={`Remove ${step.title}`}
-                onClick={() => setSteps((prev) => prev.filter((s) => s.id !== step.id))}
-              >
-                <Trash size={12} weight="light" />
-              </Button>
+                <Button
+                  size="icon-xs"
+                  variant="ghost"
+                  disabled={idx === steps.length - 1}
+                  aria-label={`Move ${step.title} down`}
+                  onClick={() => move(idx, 1)}
+                >
+                  <ArrowDown size={12} weight="light" />
+                </Button>
+                <Button
+                  size="icon-xs"
+                  variant="ghost"
+                  aria-label={`Remove ${step.title}`}
+                  onClick={() => commit((prev) => prev.filter((s) => s.id !== step.id))}
+                >
+                  <Trash size={12} weight="light" />
+                </Button>
+              </div>
             </div>
+            {step.error ? (
+              <p className="pl-7 font-dotmatrix text-[0.65rem] text-muted-foreground">
+                {step.error}
+              </p>
+            ) : null}
           </li>
         ))}
       </ol>
 
-      <form onSubmit={addStep} className="flex items-center gap-2">
+      <form onSubmit={addStep} className="flex items-center gap-2 pt-0.5">
         <Input
           value={newStep}
           onChange={(e) => setNewStep(e.target.value)}
-          placeholder="Add step…"
+          placeholder="Add step (click any step to rename)…"
           aria-label="Add plan step"
           className="flex-1"
         />
@@ -230,7 +333,7 @@ function AgentPlan({
           Add
         </Button>
       </form>
-    </section>
+    </AgentSurface>
   )
 }
 

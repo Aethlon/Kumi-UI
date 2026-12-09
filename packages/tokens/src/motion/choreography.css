@@ -101,6 +101,14 @@
   animation: s02-breathe 1.8s var(--ease-smooth) infinite;
 }
 
+@keyframes s02-twinkle {
+  0%, 100% { opacity: 0.95; }
+  50% { opacity: 0.25; }
+}
+.s02-twinkle {
+  animation: s02-twinkle 1.6s var(--ease-smooth) infinite;
+}
+
 /* Marquee ticker — seamless loop via duplicated content, pauses on hover.
    `min-height` reserves the ticker's own line box, so a late font load or an
    empty ticker can never change the row height and shift everything below it. */
@@ -243,6 +251,7 @@
   .aurora-bg > .aurora-layer,
   .s02-marquee,
   .s02-breathe,
+  .s02-twinkle,
   .s02-caret-blink,
   .animate-pulse,
   .shimmer-surface::after {

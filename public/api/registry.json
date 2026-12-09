@@ -184,7 +184,12 @@
           "type": "registry:ui"
         }
       ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
       "registryDependencies": [
+        "agent-ui",
+        "button",
         "utils"
       ]
     },
@@ -343,7 +348,11 @@
           "type": "registry:ui"
         }
       ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
       "registryDependencies": [
+        "agent-ui",
         "utils"
       ]
     },
@@ -381,13 +390,12 @@
         "@phosphor-icons/react"
       ],
       "registryDependencies": [
+        "agent-ui",
         "badge",
         "button",
-        "card",
         "empty",
         "icons",
         "progress",
-        "status-indicator",
         "utils"
       ]
     },
@@ -457,7 +465,12 @@
           "type": "registry:ui"
         }
       ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
       "registryDependencies": [
+        "agent-ui",
+        "button",
         "utils"
       ]
     },
@@ -580,8 +593,10 @@
         "@phosphor-icons/react"
       ],
       "registryDependencies": [
+        "agent-ui",
         "button",
         "input",
+        "progress",
         "utils"
       ]
     },
@@ -780,7 +795,11 @@
           "type": "registry:ui"
         }
       ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
       "registryDependencies": [
+        "agent-ui",
         "utils"
       ]
     },
@@ -974,6 +993,7 @@
         "@phosphor-icons/react"
       ],
       "registryDependencies": [
+        "agent-ui",
         "badge",
         "button",
         "textarea",
@@ -1866,6 +1886,7 @@
         "@phosphor-icons/react"
       ],
       "registryDependencies": [
+        "agent-ui",
         "button",
         "utils"
       ]
@@ -2312,7 +2333,11 @@
           "type": "registry:ui"
         }
       ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
       "registryDependencies": [
+        "agent-ui",
         "utils"
       ]
     },
@@ -3151,7 +3176,7 @@
         "@phosphor-icons/react"
       ],
       "registryDependencies": [
-        "button",
+        "agent-ui",
         "utils"
       ]
     },
@@ -4155,7 +4180,9 @@
         "@phosphor-icons/react"
       ],
       "registryDependencies": [
+        "agent-ui",
         "badge",
+        "button",
         "utils"
       ]
     },
@@ -4950,6 +4977,7 @@
         "@phosphor-icons/react"
       ],
       "registryDependencies": [
+        "agent-ui",
         "button",
         "utils"
       ]
@@ -6145,7 +6173,12 @@
           "type": "registry:ui"
         }
       ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
       "registryDependencies": [
+        "agent-ui",
+        "button",
         "utils"
       ]
     },

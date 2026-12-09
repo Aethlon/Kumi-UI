@@ -24,7 +24,8 @@
   - Dependencies: @phosphor-icons/react
   - Registry dependencies: button, utils
 - [Agent branches](https://kumi.aethlon.xyz/r/agent-branches.json): Fork and join lanes for parallel sub-agents. — install: npx shadcn@latest add @kumi/agent-branches
-  - Registry dependencies: utils
+  - Dependencies: @phosphor-icons/react
+  - Registry dependencies: agent-ui, button, utils
 - [Agent card](https://kumi.aethlon.xyz/r/agent-card.json): Agent identity, status, current task and progress. — install: npx shadcn@latest add @kumi/agent-card
   - Registry dependencies: avatar, card, progress, status-indicator, utils
 - [Agent checkpoints](https://kumi.aethlon.xyz/r/agent-checkpoints.json): Git-like checkpoint rail with rewind to any point. — install: npx shadcn@latest add @kumi/agent-checkpoints
@@ -45,13 +46,14 @@
 - [Agent fleet](https://kumi.aethlon.xyz/r/agent-fleet.json): Several agents side by side — select a card to expand its tree summary inline. — install: npx shadcn@latest add @kumi/agent-fleet
   - Registry dependencies: avatar, separator, status-indicator, utils
 - [Agent graph](https://kumi.aethlon.xyz/r/agent-graph.json): Network of agents and tool calls with live pulse state. — install: npx shadcn@latest add @kumi/agent-graph
-  - Registry dependencies: utils
+  - Dependencies: @phosphor-icons/react
+  - Registry dependencies: agent-ui, utils
 - [Agent handoff](https://kumi.aethlon.xyz/r/agent-handoff.json): Relay view of context kept and trimmed at each handoff. — install: npx shadcn@latest add @kumi/agent-handoff
   - Dependencies: @phosphor-icons/react
   - Registry dependencies: badge, utils
 - [Agent inbox](https://kumi.aethlon.xyz/r/agent-inbox.json): Operator inbox for approvals, questions and errors, decided in place. — install: npx shadcn@latest add @kumi/agent-inbox
   - Dependencies: @phosphor-icons/react
-  - Registry dependencies: badge, button, card, empty, icons, progress, status-indicator, utils
+  - Registry dependencies: agent-ui, badge, button, empty, icons, progress, utils
 - [Agent issue stack](https://kumi.aethlon.xyz/r/agent-issue-stack.json): Interactive stack of findings surfaced by agents. — install: npx shadcn@latest add @kumi/agent-issue-stack
   - Dependencies: @phosphor-icons/react
   - Registry dependencies: badge, button, utils
@@ -61,7 +63,8 @@
 - [Agent ledger](https://kumi.aethlon.xyz/r/agent-ledger.json): Everything the agent changed, with per-row undo and a change count. — install: npx shadcn@latest add @kumi/agent-ledger
   - Registry dependencies: badge, button, utils
 - [Agent loop](https://kumi.aethlon.xyz/r/agent-loop.json): Multi-stage execution pipeline with counted loopback arcs. — install: npx shadcn@latest add @kumi/agent-loop
-  - Registry dependencies: utils
+  - Dependencies: @phosphor-icons/react
+  - Registry dependencies: agent-ui, button, utils
 - [Agent metro map](https://kumi.aethlon.xyz/r/agent-metro-map.json): Agent lines with stations, shared interchanges and a travelling train per line. — install: npx shadcn@latest add @kumi/agent-metro-map
   - Dependencies: @phosphor-icons/react, motion
   - Registry dependencies: utils
@@ -79,7 +82,7 @@
   - Registry dependencies: badge, utils
 - [Agent plan](https://kumi.aethlon.xyz/r/agent-plan.json): Editable step plan with live playback and retry. — install: npx shadcn@latest add @kumi/agent-plan
   - Dependencies: @phosphor-icons/react
-  - Registry dependencies: button, input, utils
+  - Registry dependencies: agent-ui, button, input, progress, utils
 - [Agent queue](https://kumi.aethlon.xyz/r/agent-queue.json): Worker slots and a priority queue, with a depth chart over time. — install: npx shadcn@latest add @kumi/agent-queue
   - Dependencies: motion
   - Registry dependencies: motion, utils
@@ -106,7 +109,8 @@
 - [Agent time split](https://kumi.aethlon.xyz/r/agent-time-split.json): Tick breakdown of working, tool, wait, and idle durations. — install: npx shadcn@latest add @kumi/agent-time-split
   - Registry dependencies: utils
 - [Agent timing](https://kumi.aethlon.xyz/r/agent-timing.json): Digital signal timing waveform across cooperating agents. — install: npx shadcn@latest add @kumi/agent-timing
-  - Registry dependencies: utils
+  - Dependencies: @phosphor-icons/react
+  - Registry dependencies: agent-ui, utils
 - [Agent trail](https://kumi.aethlon.xyz/r/agent-trail.json): Quiet dotted rail of run steps with a live expanded step and an approval pause. — install: npx shadcn@latest add @kumi/agent-trail
   - Dependencies: @phosphor-icons/react, motion
   - Registry dependencies: motion, utils
@@ -131,7 +135,7 @@
   - Registry dependencies: badge, button, card, icons, motion, utils
 - [Approval gates](https://kumi.aethlon.xyz/r/approval-gates.json): Stacked tool approval queue with inline argument edits. — install: npx shadcn@latest add @kumi/approval-gates
   - Dependencies: @phosphor-icons/react
-  - Registry dependencies: badge, button, textarea, utils
+  - Registry dependencies: agent-ui, badge, button, textarea, utils
 - [Approval queue](https://kumi.aethlon.xyz/r/approval-queue.json): Pending approvals decided one at a time. — install: npx shadcn@latest add @kumi/approval-queue
   - Registry dependencies: badge, button, empty, icons, utils
 - [Artifact](https://kumi.aethlon.xyz/r/artifact.json): Container for generated content with version and actions. — install: npx shadcn@latest add @kumi/artifact
@@ -258,7 +262,7 @@
   - Registry dependencies: utils
 - [Conflict radar](https://kumi.aethlon.xyz/r/conflict-radar.json): Concurrent branch conflict resolver with merge gate. — install: npx shadcn@latest add @kumi/conflict-radar
   - Dependencies: @phosphor-icons/react
-  - Registry dependencies: button, utils
+  - Registry dependencies: agent-ui, button, utils
 - [Connection status](https://kumi.aethlon.xyz/r/connection-status-card.json): Provider or integration health with latency and reconnect. — install: npx shadcn@latest add @kumi/connection-status-card
   - Dependencies: @phosphor-icons/react
   - Registry dependencies: button, status-indicator, utils
@@ -317,7 +321,8 @@
   - Dependencies: @phosphor-icons/react
   - Registry dependencies: badge, button, input, utils
 - [Deep research progress](https://kumi.aethlon.xyz/r/deep-research-progress.json): Linked discovered sources mapped to synthesizing report sections. — install: npx shadcn@latest add @kumi/deep-research-progress
-  - Registry dependencies: utils
+  - Dependencies: @phosphor-icons/react
+  - Registry dependencies: agent-ui, utils
 - [Delegate board](https://kumi.aethlon.xyz/r/delegate-board.json): Task delegation board with projected agent load and auto-route. — install: npx shadcn@latest add @kumi/delegate-board
   - Registry dependencies: button, switch, utils
 - [Description list](https://kumi.aethlon.xyz/r/description-list.json): Key-value rows for detail panels. — install: npx shadcn@latest add @kumi/description-list
@@ -433,7 +438,7 @@
   - Registry dependencies: button, utils
 - [Handoff swimlanes](https://kumi.aethlon.xyz/r/handoff-swimlanes.json): Horizontal swimlanes with handoffs and inline approval gates. — install: npx shadcn@latest add @kumi/handoff-swimlanes
   - Dependencies: @phosphor-icons/react
-  - Registry dependencies: button, utils
+  - Registry dependencies: agent-ui, utils
 - [Hover card](https://kumi.aethlon.xyz/r/hover-card.json): A preview surface revealed on hover. — install: npx shadcn@latest add @kumi/hover-card
   - Dependencies: @base-ui/react
   - Registry dependencies: utils
@@ -572,7 +577,7 @@
   - Registry dependencies: button, icons, utils
 - [Parallel attempts](https://kumi.aethlon.xyz/r/parallel-attempts.json): Live race across candidate models with scores and selection. — install: npx shadcn@latest add @kumi/parallel-attempts
   - Dependencies: @phosphor-icons/react
-  - Registry dependencies: badge, utils
+  - Registry dependencies: agent-ui, badge, button, utils
 - [Password input](https://kumi.aethlon.xyz/r/password-input.json): Secure field with a visibility toggle. — install: npx shadcn@latest add @kumi/password-input
   - Dependencies: @phosphor-icons/react
   - Registry dependencies: input-group, utils
@@ -682,7 +687,7 @@
   - Registry dependencies: button, utils
 - [Running now](https://kumi.aethlon.xyz/r/running-now.json): Compact live run pill expanding into pausable background tasks. — install: npx shadcn@latest add @kumi/running-now
   - Dependencies: @phosphor-icons/react
-  - Registry dependencies: button, utils
+  - Registry dependencies: agent-ui, button, utils
 - [Sandbox status](https://kumi.aethlon.xyz/r/sandbox-status.json): Environment health: CPU, memory and disk meters with restart. — install: npx shadcn@latest add @kumi/sandbox-status
   - Dependencies: @phosphor-icons/react
   - Registry dependencies: button, progress, status-indicator, utils
@@ -852,7 +857,8 @@
   - Dependencies: @phosphor-icons/react
   - Registry dependencies: button, spinner, utils
 - [Tool calls network](https://kumi.aethlon.xyz/r/tool-calls-network.json): DevTools-style waterfall inspector for LLM and tool calls. — install: npx shadcn@latest add @kumi/tool-calls-network
-  - Registry dependencies: utils
+  - Dependencies: @phosphor-icons/react
+  - Registry dependencies: agent-ui, button, utils
 - [Tool result card](https://kumi.aethlon.xyz/r/tool-result-card.json): Structured tool output with copy and status. — install: npx shadcn@latest add @kumi/tool-result-card
   - Dependencies: @phosphor-icons/react
   - Registry dependencies: badge, button, icons, utils

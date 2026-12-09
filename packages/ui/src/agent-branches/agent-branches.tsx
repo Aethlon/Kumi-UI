@@ -1,4 +1,14 @@
 import * as React from "react"
+import { ArrowCounterClockwise, GitBranch, Play } from "@phosphor-icons/react"
+
+import {
+  AgentMark,
+  AgentStatusPill,
+  AgentSurface,
+  AgentSurfaceHeader,
+  AgentTelemetryStrip,
+} from "../agent-ui"
+import { Button } from "../button/button"
 import { cn } from "@kumi/utils"
 
 type AgentBranchStatus = "done" | "running" | "waiting"
@@ -9,6 +19,7 @@ interface AgentBranchNode {
   status: AgentBranchStatus
   duration?: string
   detail?: string
+  contextKept?: string
 }
 
 interface AgentBranchLane {
@@ -19,82 +30,183 @@ interface AgentBranchLane {
   nodes: AgentBranchNode[]
 }
 
-const LANE_OPACITY = [1, 0.72, 0.52, 0.36]
+const LANE_ALPHA = [1, 0.72, 0.52, 0.36]
 
 function AgentBranches({
   lanes,
   title = "Execution branches",
+  subtitle,
+  showTelemetry = true,
   className,
 }: {
   lanes: AgentBranchLane[]
   title?: string
+  subtitle?: string
+  showTelemetry?: boolean
   className?: string
 }) {
   const [selectedId, setSelectedId] = React.useState<string | null>(
-    () => lanes.flatMap((l) => l.nodes).find((n) => n.status === "running")?.id ?? lanes[0]?.nodes[0]?.id ?? null,
+    () =>
+      lanes.flatMap((l) => l.nodes).find((n) => n.status === "running")?.id ??
+      lanes[0]?.nodes[0]?.id ??
+      null,
   )
-
-  const selectedNode = React.useMemo(
-    () => lanes.flatMap((l) => l.nodes.map((n) => ({ ...n, agent: l.agent }))).find((n) => n.id === selectedId),
-    [lanes, selectedId],
-  )
+  const [replaying, setReplaying] = React.useState(false)
+  const [cursorStep, setCursorStep] = React.useState<number>(99)
 
   const maxSteps = Math.max(
     1,
     ...lanes.map((lane) => (lane.forkAfter ?? 0) + lane.nodes.length + 1),
   )
-  const lanePitch = 48
-  const stepWidth = 104
-  const padX = 28
-  const width = Math.max(420, padX * 2 + (maxSteps - 1) * stepWidth)
-  const height = Math.max(88, lanes.length * lanePitch + 24)
+
+  React.useEffect(() => {
+    if (!replaying) return
+    const timer = window.setInterval(() => {
+      setCursorStep((prev) => {
+        if (prev >= maxSteps) {
+          setReplaying(false)
+          return maxSteps
+        }
+        return prev + 1
+      })
+    }, 450)
+    return () => window.clearInterval(timer)
+  }, [replaying, maxSteps])
+
+  const selectedNode = React.useMemo(
+    () =>
+      lanes
+        .flatMap((l) => l.nodes.map((n) => ({ ...n, agent: l.agent })))
+        .find((n) => n.id === selectedId),
+    [lanes, selectedId],
+  )
+
+  const lanePitch = 52
+  const stepWidth = 112
+  const padX = 34
+  const topRuler = 26
+  const width = Math.max(460, padX * 2 + (maxSteps - 1) * stepWidth)
+  const height = Math.max(108, topRuler + lanes.length * lanePitch + 18)
+  const activeStepCap = Math.min(maxSteps, cursorStep)
+  const elapsedSec = Math.round((activeStepCap / maxSteps) * 64)
+  const runningBranches = lanes.filter((l) =>
+    l.nodes.some((n) => n.status === "running"),
+  ).length
 
   return (
-    <section
+    <AgentSurface
       data-slot="agent-branches"
       aria-label={title}
-      className={cn(
-        "flex w-full max-w-2xl flex-col gap-3 rounded-2xl bg-card p-4 shadow-[var(--shadow-card)]",
-        className,
-      )}
+      className={cn("max-w-2xl", className)}
     >
-      <div className="flex flex-wrap items-baseline justify-between gap-2">
-        <p className="text-micro">{title}</p>
-        <p className="font-dotmatrix text-xs text-muted-foreground tabular-nums">
-          {lanes.length} LANES · FORK / JOIN
-        </p>
-      </div>
+      <AgentSurfaceHeader
+        icon={
+          <span className="grid size-7 place-items-center rounded-md bg-muted/80 text-foreground shadow-[var(--shadow-surface)]">
+            <GitBranch size={15} weight="light" aria-hidden />
+          </span>
+        }
+        title={title}
+        subtitle={subtitle}
+        right={
+          <div className="flex items-center gap-1.5">
+            <span className="font-dotmatrix text-xs text-muted-foreground tabular-nums">
+              0:{String(elapsedSec).padStart(2, "0")} / 1:04
+            </span>
+            <Button
+              size="xs"
+              variant="secondary"
+              onClick={() => {
+                setCursorStep(1)
+                setReplaying(true)
+              }}
+              className="gap-1"
+            >
+              {replaying ? (
+                <ArrowCounterClockwise size={12} weight="light" className="animate-spin" />
+              ) : (
+                <Play size={11} weight="fill" />
+              )}
+              Replay
+            </Button>
+          </div>
+        }
+      />
+
+      {showTelemetry ? (
+        <AgentTelemetryStrip
+          cells={[
+            { label: "Lanes", value: `${lanes.length} parallel` },
+            { label: "Active branches", value: runningBranches },
+            {
+              label: "Join gate",
+              value: runningBranches > 0 ? "Lead holding" : "All rejoined",
+            },
+          ]}
+        />
+      ) : null}
 
       <div className="overflow-x-auto pb-1">
-        <div className="min-w-[420px]">
+        <div className="min-w-[460px]">
           <svg
             viewBox={`0 0 ${width} ${height}`}
             className="w-full"
             role="img"
-            aria-label={`${title} graph with ${lanes.length} branches`}
+            aria-label={`${title} fork/join graph`}
           >
+            {/* Top time ruler */}
+            {["-45s", "-30s", "-15s", "now"].map((tick, idx) => {
+              const x = padX + (idx / 3) * (width - padX * 2)
+              const isNow = tick === "now"
+              return (
+                <g key={tick}>
+                  <line
+                    x1={x}
+                    y1={topRuler - 4}
+                    x2={x}
+                    y2={height - 6}
+                    stroke="var(--foreground)"
+                    strokeOpacity={isNow ? 0.28 : 0.08}
+                    strokeDasharray={isNow ? undefined : "2 3"}
+                  />
+                  <text
+                    x={x}
+                    y={14}
+                    textAnchor="middle"
+                    fill={isNow ? "var(--foreground)" : "var(--muted-foreground)"}
+                    className="font-dotmatrix text-[8.5px]"
+                  >
+                    {tick}
+                  </text>
+                </g>
+              )
+            })}
+
             {lanes.map((lane, laneIndex) => {
-              const y = 24 + laneIndex * lanePitch
+              const y = topRuler + 26 + laneIndex * lanePitch
+              const leadY = topRuler + 26
               const startStep = lane.forkAfter ?? 0
               const startX = padX + startStep * stepWidth
               const endStep = startStep + Math.max(0, lane.nodes.length - 1)
               const endX = padX + endStep * stepWidth
-              const alpha = LANE_OPACITY[laneIndex % LANE_OPACITY.length]
+              const alpha = LANE_ALPHA[laneIndex % LANE_ALPHA.length]
+              const laneVisible = startStep <= activeStepCap
 
               return (
-                <g key={lane.id}>
-                  {/* Fork curve from lead lane (0) */}
+                <g
+                  key={lane.id}
+                  style={{ opacity: laneVisible ? 1 : 0.2 }}
+                  className="transition-opacity duration-300"
+                >
                   {laneIndex > 0 && lane.forkAfter !== undefined ? (
                     <path
-                      d={`M ${padX + lane.forkAfter * stepWidth - stepWidth * 0.65} 24 C ${startX - 36} 24, ${startX - 36} ${y}, ${startX} ${y}`}
+                      d={`M ${Math.max(padX, startX - stepWidth * 0.72)} ${leadY} C ${startX - 30} ${leadY}, ${startX - 30} ${y}, ${startX} ${y}`}
                       fill="none"
                       stroke="var(--foreground)"
-                      strokeOpacity={0.35}
-                      strokeWidth={1.5}
+                      strokeOpacity={0.38}
+                      strokeWidth={1.6}
                     />
                   ) : null}
 
-                  {/* Main lane rail */}
                   <line
                     x1={startX}
                     y1={y}
@@ -106,15 +218,14 @@ function AgentBranches({
                     strokeLinecap="round"
                   />
 
-                  {/* Join curve back to lead lane */}
                   {laneIndex > 0 && lane.rejoinsAt !== undefined ? (
                     <path
-                      d={`M ${endX} ${y} C ${endX + 36} ${y}, ${padX + lane.rejoinsAt * stepWidth - 36} 24, ${padX + lane.rejoinsAt * stepWidth} 24`}
+                      d={`M ${endX} ${y} C ${endX + 34} ${y}, ${padX + lane.rejoinsAt * stepWidth - 34} ${leadY}, ${padX + lane.rejoinsAt * stepWidth} ${leadY}`}
                       fill="none"
                       stroke="var(--foreground)"
                       strokeOpacity={0.35}
                       strokeDasharray={
-                        lane.nodes.some((n) => n.status === "running" || n.status === "waiting")
+                        lane.nodes.some((n) => n.status !== "done")
                           ? "4 4"
                           : undefined
                       }
@@ -132,10 +243,12 @@ function AgentBranches({
                   </text>
 
                   {lane.nodes.map((node, idx) => {
-                    const cx = padX + (startStep + idx) * stepWidth
+                    const stepAt = startStep + idx
+                    const cx = padX + stepAt * stepWidth
                     const isSelected = node.id === selectedId
-                    const isRunning = node.status === "running"
-                    const isDone = node.status === "done"
+                    const reached = stepAt <= activeStepCap
+                    const isRunning = reached && node.status === "running"
+                    const isDone = reached && node.status === "done"
                     return (
                       <g
                         key={node.id}
@@ -156,7 +269,7 @@ function AgentBranches({
                           <circle
                             cx={cx}
                             cy={y}
-                            r={11}
+                            r={11.5}
                             fill="none"
                             stroke="var(--foreground)"
                             strokeOpacity={0.35}
@@ -169,17 +282,17 @@ function AgentBranches({
                           cy={y}
                           r={isSelected ? 7.5 : 6}
                           fill={isDone || isRunning ? "var(--foreground)" : "var(--card)"}
-                          fillOpacity={isDone ? 0.85 : 1}
+                          fillOpacity={isDone ? 0.88 : 1}
                           stroke="var(--foreground)"
                           strokeWidth={isSelected ? 2 : 1.5}
-                          strokeOpacity={node.status === "waiting" ? 0.45 : 1}
+                          strokeOpacity={!reached || node.status === "waiting" ? 0.45 : 1}
                         />
                         <text
                           x={cx}
                           y={y + 18}
                           textAnchor="middle"
                           fill={isSelected ? "var(--foreground)" : "var(--muted-foreground)"}
-                          className="font-dotmatrix text-[9.5px]"
+                          className="font-dotmatrix text-[9px]"
                         >
                           {node.label}
                         </text>
@@ -194,25 +307,51 @@ function AgentBranches({
       </div>
 
       {selectedNode ? (
-        <div className="s02-pop-in flex flex-wrap items-center justify-between gap-2 rounded-lg bg-muted/45 px-3 py-2.5">
-          <div className="min-w-0 flex-1">
-            <p className="text-xs font-normal text-foreground">
-              <span className="font-dotmatrix uppercase text-muted-foreground">
-                {selectedNode.agent} ·{" "}
-              </span>
-              {selectedNode.label}
-            </p>
-            {selectedNode.detail ? (
-              <p className="mt-0.5 text-xs text-muted-foreground">{selectedNode.detail}</p>
-            ) : null}
+        <div className="s02-pop-in flex flex-wrap items-center justify-between gap-2.5 rounded-xl bg-muted/45 px-3 py-2.5">
+          <div className="flex min-w-0 flex-1 items-start gap-2.5">
+            <AgentMark
+              name={selectedNode.agent}
+              size="sm"
+              active={selectedNode.status === "running"}
+            />
+            <div className="min-w-0">
+              <p className="text-xs font-normal text-foreground">
+                <span className="font-dotmatrix uppercase text-muted-foreground">
+                  {selectedNode.agent} ·{" "}
+                </span>
+                {selectedNode.label}
+              </p>
+              {selectedNode.detail ? (
+                <p className="mt-0.5 text-xs text-muted-foreground">
+                  {selectedNode.detail}
+                </p>
+              ) : null}
+            </div>
           </div>
-          <span className="font-dotmatrix text-[0.65rem] text-muted-foreground uppercase tabular-nums">
-            {selectedNode.status}
-            {selectedNode.duration ? ` · ${selectedNode.duration}` : ""}
-          </span>
+          <div className="flex items-center gap-2">
+            {selectedNode.contextKept ? (
+              <span className="rounded bg-card px-2 py-0.5 font-dotmatrix text-[0.65rem] text-muted-foreground">
+                {selectedNode.contextKept}
+              </span>
+            ) : null}
+            <AgentStatusPill
+              status={
+                selectedNode.status === "done"
+                  ? "done"
+                  : selectedNode.status === "running"
+                    ? "running"
+                    : "waiting"
+              }
+              label={
+                selectedNode.duration
+                  ? `${selectedNode.status} · ${selectedNode.duration}`
+                  : selectedNode.status
+              }
+            />
+          </div>
         </div>
       ) : null}
-    </section>
+    </AgentSurface>
   )
 }
 

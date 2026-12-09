@@ -3,17 +3,19 @@ import { AgentTiming } from "@kumi/ui/agent-timing"
 export default function AgentTimingDemo() {
   return (
     <AgentTiming
-      totalDuration={100}
+      title="Multi-agent signal timing"
+      subtitle="Hover waveform to scrub"
+      totalDuration={120}
       lanes={[
         {
           id: "orch",
           agent: "Orchestrator",
           segments: [
             { at: 0, state: "think" },
-            { at: 18, state: "tool" },
-            { at: 32, state: "idle" },
-            { at: 78, state: "think" },
-            { at: 92, state: "idle" },
+            { at: 20, state: "tool" },
+            { at: 40, state: "idle" },
+            { at: 90, state: "think" },
+            { at: 112, state: "idle" },
           ],
         },
         {
@@ -21,13 +23,16 @@ export default function AgentTimingDemo() {
           agent: "Patcher",
           segments: [
             { at: 0, state: "idle" },
-            { at: 32, state: "think" },
-            { at: 46, state: "tool" },
-            { at: 78, state: "idle" },
+            { at: 40, state: "think" },
+            { at: 58, state: "tool" },
+            { at: 90, state: "idle" },
           ],
         },
       ]}
-      handoffs={[{ at: 32, from: "orch", to: "patch" }, { at: 78, from: "patch", to: "orch" }]}
+      handoffs={[
+        { at: 40, from: "orch", to: "patch" },
+        { at: 90, from: "patch", to: "orch" },
+      ]}
     />
   )
 }
