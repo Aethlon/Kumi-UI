@@ -1,14 +1,20 @@
 import * as React from "react"
 
 import { Button } from "@kumi/ui/button"
-import { EmbedBlock } from "@kumi/ui/embed-block"
-import type { EmbedBlockAspect } from "@kumi/ui/embed-block"
+import { EmbedBlock, type EmbedBlockAspect } from "@kumi/ui/embed-block"
+import { useDemoValues } from "@kumi/ui/playground"
 
 const ASPECTS: EmbedBlockAspect[] = ["16/9", "4/3", "21/9"]
 
 export function EmbedBlockExample() {
-  const [aspect, setAspect] = React.useState<EmbedBlockAspect>("16/9")
-  const [readout, setReadout] = React.useState("READY · 16:9")
+  const v = useDemoValues<{ aspect: EmbedBlockAspect; variant: "default" | "quiet" }>("embed-block")
+  const [aspect, setAspect] = React.useState<EmbedBlockAspect>(v.aspect)
+  const [readout, setReadout] = React.useState(`READY · ${v.aspect.replace("/", ":")}`)
+
+  React.useEffect(() => {
+    setAspect(v.aspect)
+    setReadout(`READY · ${v.aspect.replace("/", ":")}`)
+  }, [v.aspect])
 
   return (
     <div className="flex w-full min-w-0 flex-1 flex-col gap-3">
@@ -36,6 +42,7 @@ export function EmbedBlockExample() {
       </div>
 
       <EmbedBlock
+        variant={v.variant}
         aspect={aspect}
         title="Agent run walkthrough — embeds at section scale"
         host="youtube.com"

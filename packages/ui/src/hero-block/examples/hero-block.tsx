@@ -1,12 +1,22 @@
-import { useState } from "react"
+import { useEffect, useState } from "react"
 
 import { Button } from "@kumi/ui/button"
 import { HeroBlock, type HeroBlockAlign } from "@kumi/ui/hero-block"
+import { useDemoValues } from "@kumi/ui/playground"
 
 export function HeroBlockExample() {
-  const [align, setAlign] = useState<HeroBlockAlign>("center")
-  const [emphasizeAccent, setEmphasizeAccent] = useState(true)
+  const v = useDemoValues<{ align: HeroBlockAlign; accent: boolean }>("hero-block")
+  const [align, setAlign] = useState<HeroBlockAlign>(v.align)
+  const [emphasizeAccent, setEmphasizeAccent] = useState(v.accent)
   const [lastAction, setLastAction] = useState<string | null>(null)
+
+  useEffect(() => {
+    setAlign(v.align)
+  }, [v.align])
+
+  useEffect(() => {
+    setEmphasizeAccent(v.accent)
+  }, [v.accent])
 
   return (
     <div className="flex w-full max-w-3xl flex-col gap-4">

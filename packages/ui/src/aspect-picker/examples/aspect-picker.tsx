@@ -1,8 +1,15 @@
 import * as React from "react"
 
 import { AspectPicker } from "@kumi/ui/aspect-picker"
+import { useDemoValues } from "@kumi/ui/playground"
+
+type Values = {
+  size: "md" | "sm"
+  disabled: boolean
+}
 
 function AspectPickerExample() {
+  const v = useDemoValues<Values>("aspect-picker")
   const [aspect, setAspect] = React.useState("16:9")
   const [ratio, setRatio] = React.useState<[number, number]>([16, 9])
 
@@ -14,7 +21,12 @@ function AspectPickerExample() {
 
   return (
     <div className="flex w-full min-w-0 flex-col gap-3">
-      <AspectPicker value={aspect} onValueChange={handle} />
+      <AspectPicker
+        value={aspect}
+        onValueChange={handle}
+        size={v.size}
+        disabled={v.disabled}
+      />
       <div className="flex items-center gap-3">
         <div
           aria-hidden="true"

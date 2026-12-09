@@ -205,7 +205,11 @@ writeFileSync(
     " */",
     'export * from "./foundations"',
     "",
-    ...entries.map((entry) => `export * from "./${entry}"`),
+    ...entries.map((entry) =>
+      entry === "toaster"
+        ? 'export { Toaster as StackedToaster, type StackToast } from "./toaster"'
+        : `export * from "./${entry}"`,
+    ),
     "",
   ].join("\n"),
 )

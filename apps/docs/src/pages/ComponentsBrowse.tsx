@@ -6,6 +6,7 @@ import { Input } from "@kumi/ui/input"
 import { XIcon } from "@kumi/icons"
 import { cn } from "@kumi/utils"
 
+import { NEW_COMPONENT_SLUGS } from "../catalog"
 import { DEMOS, demosByCategory } from "../demos"
 import { navigate } from "../route"
 
@@ -15,8 +16,11 @@ import { navigate } from "../route"
  * preview at /components/<slug>.
  */
 
+const NEW_TAB = `New (${NEW_COMPONENT_SLUGS.size})`
+
 const CATEGORIES: string[] = [
   "All",
+  NEW_TAB,
   ...demosByCategory().map((group) => group.category),
 ]
 
@@ -27,7 +31,11 @@ export function ComponentsBrowse() {
   const filtered = useMemo(() => {
     const needle = query.trim().toLowerCase()
     return DEMOS.filter((demo) => {
-      if (category !== "All" && demo.category !== category) return false
+      if (category === NEW_TAB) {
+        if (!NEW_COMPONENT_SLUGS.has(demo.slug)) return false
+      } else if (category !== "All" && demo.category !== category) {
+        return false
+      }
       if (!needle) return true
       return (
         demo.title.toLowerCase().includes(needle) ||
@@ -135,8 +143,15 @@ export function ComponentsBrowse() {
                 }}
                 className="group block min-h-11 rounded-sm py-4 outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
               >
-                <span className="text-micro block truncate">
-                  {demo.category}
+                <span className="flex items-center justify-between gap-2">
+                  <span className="text-micro block truncate">
+                    {demo.category}
+                  </span>
+                  {NEW_COMPONENT_SLUGS.has(demo.slug) ? (
+                    <span className="shrink-0 font-dotmatrix text-[0.6rem] tracking-widest text-rx-sky uppercase">
+                      New
+                    </span>
+                  ) : null}
                 </span>
                 <span className="mt-1.5 flex items-baseline justify-between gap-3">
                   <span className="min-w-0 truncate text-base font-normal text-foreground group-hover:underline group-hover:decoration-border group-hover:underline-offset-4">

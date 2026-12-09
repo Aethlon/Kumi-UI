@@ -2,6 +2,7 @@ import * as React from "react"
 import { ArrowsClockwise, Sparkle } from "@phosphor-icons/react"
 
 import { Button } from "@kumi/ui/button"
+import { useDemoValues } from "@kumi/ui/playground"
 import { TemplateCard } from "@kumi/ui/template-card"
 
 const VARIABLE_SETS = [
@@ -11,6 +12,7 @@ const VARIABLE_SETS = [
 ]
 
 export default function TemplateCardDemo() {
+  const v = useDemoValues<{ variant: "default" | "quiet"; disabled: boolean }>("template-card")
   const [setIndex, setSetIndex] = React.useState(0)
   const values = VARIABLE_SETS[setIndex % VARIABLE_SETS.length]
 
@@ -32,6 +34,8 @@ export default function TemplateCardDemo() {
       </div>
 
       <TemplateCard
+        variant={v.variant}
+        disabled={v.disabled}
         title="Incident explainer"
         category="Support"
         icon={<Sparkle weight="light" />}

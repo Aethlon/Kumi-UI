@@ -1,13 +1,16 @@
 import * as React from "react"
 
+import { useDemoValues } from "@kumi/ui/playground"
 import { VideoPreview } from "@kumi/ui/video-preview"
 
 export function VideoPreviewExample() {
+  const v = useDemoValues<{ variant: "default" | "quiet" }>("video-preview")
   const [readout, setReadout] = React.useState("READY · 00:12")
 
   return (
     <div className="flex w-full min-w-0 max-w-md flex-1 flex-col gap-3">
       <VideoPreview
+        variant={v.variant}
         title="Agent run replay — takeoff"
         meta="MP4 · 1280×720"
         posterLabel="Scene 04 · 1280×720"

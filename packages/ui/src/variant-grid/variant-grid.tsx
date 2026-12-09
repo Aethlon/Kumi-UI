@@ -66,8 +66,17 @@ function VariantGrid({
                     selected ? "border-brand ring-2 ring-brand/50" : "border-border/35 hover:border-border",
                   )}
                 >
-                  <span aria-hidden className="absolute inset-1.5 rounded-md border border-border/25 bg-muted/50" />
-                  <ImageSquare size={16} weight="light" aria-hidden className="relative" />
+                  <span aria-hidden className="absolute inset-1.5 overflow-hidden rounded-md border border-border/25 bg-muted/50">
+                    <svg viewBox="0 0 80 80" className="size-full opacity-80">
+                      <circle cx={24 + colIndex * 14} cy={22 + rowIndex * 10} r={10 + colIndex * 2} fill="currentColor" fillOpacity="0.24" />
+                      <path
+                        d={`M0 ${58 - rowIndex * 4} Q36 ${38 + colIndex * 4} 80 ${50 + rowIndex * 3} L80 80 L0 80 Z`}
+                        fill="currentColor"
+                        fillOpacity="0.2"
+                      />
+                    </svg>
+                  </span>
+                  <ImageSquare size={15} weight="light" aria-hidden className="relative opacity-70" />
                   {selected ? (
                     <span className="absolute top-1 right-1 flex size-4 items-center justify-center rounded-full bg-brand text-brand-foreground">
                       <Check size={12} weight="light" aria-hidden />

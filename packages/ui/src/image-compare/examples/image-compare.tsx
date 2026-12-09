@@ -2,32 +2,36 @@ import { useState } from "react"
 
 import { ImageCompare } from "@kumi/ui/image-compare"
 import { Button } from "@kumi/ui/button"
-import { Switch } from "@kumi/ui/switch"
+import { useDemoValues } from "@kumi/ui/playground"
 
-const SRC = "https://picsum.photos/seed/kumi-compare/960/540"
+const PLATE_SVG = `data:image/svg+xml;utf8,${encodeURIComponent(
+  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540"><defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#09090b"/><stop offset="50%" stop-color="#1d243a"/><stop offset="100%" stop-color="#059669"/></linearGradient></defs><rect width="960" height="540" fill="url(#bg)"/><circle cx="280" cy="180" r="88" fill="#34d399" opacity=".75"/><circle cx="670" cy="145" r="46" fill="#38bdf8" opacity=".65"/><path d="M0 370 L310 240 L560 355 L760 220 L960 330 L960 540 L0 540 Z" fill="#141416"/><path d="M0 440 L420 340 L740 420 L960 365 L960 540 L0 540 Z" fill="#09090b"/></svg>`,
+)}`
+
+type Values = { showLabels: boolean }
 
 export default function ImageCompareDemo() {
+  const v = useDemoValues<Values>("image-compare")
   const [position, setPosition] = useState(50)
-  const [showLabels, setShowLabels] = useState(true)
 
   return (
     <div className="grid w-full max-w-xl min-w-0 gap-3">
       <ImageCompare
         before={{
-          src: SRC,
+          src: PLATE_SVG,
           alt: "Original generated frame before colour pass",
           label: "Original",
-          filter: "grayscale(0.85) brightness(0.9)",
+          filter: "grayscale(0.9) brightness(0.85)",
         }}
         after={{
-          src: SRC,
+          src: PLATE_SVG,
           alt: "Generated frame after colour pass",
           label: "Colour pass",
-          filter: "saturate(1.35) contrast(1.08)",
+          filter: "saturate(1.35) contrast(1.12)",
         }}
         position={position}
         onPositionChange={setPosition}
-        showLabels={showLabels}
+        showLabels={v.showLabels}
       />
       <div className="flex flex-wrap items-center gap-2">
         {[15, 50, 85].map((preset) => (
@@ -41,10 +45,9 @@ export default function ImageCompareDemo() {
             <span className="font-dotmatrix">{preset}%</span>
           </Button>
         ))}
-        <label className="ml-auto inline-flex items-center gap-2 text-sm font-normal text-foreground">
-          <Switch checked={showLabels} onCheckedChange={setShowLabels} aria-label="Show side labels" />
-          Labels
-        </label>
+        <span className="ml-auto font-dotmatrix text-xs text-muted-foreground tabular-nums">
+          COMPARE {Math.round(position)}%
+        </span>
       </div>
     </div>
   )

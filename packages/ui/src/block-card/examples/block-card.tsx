@@ -88,3 +88,5 @@ export function BlockCardExample() {
     </div>
   )
 }
+
+export default BlockCardExample

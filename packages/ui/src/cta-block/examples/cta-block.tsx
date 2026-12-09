@@ -1,18 +1,27 @@
-import { useState } from "react"
+import { useEffect, useState } from "react"
 
 import { Button } from "@kumi/ui/button"
-
 import { CtaBlock } from "@kumi/ui/cta-block"
+import { useDemoValues } from "@kumi/ui/playground"
 
 type Surface = "flat" | "tonal"
 
 const SURFACES: Surface[] = ["flat", "tonal"]
 
 export function CtaBlockExample() {
-  const [surface, setSurface] = useState<Surface>("tonal")
-  const [disabled, setDisabled] = useState(false)
+  const v = useDemoValues<{ surface: Surface; disabled: boolean }>("cta-block")
+  const [surface, setSurface] = useState<Surface>(v.surface)
+  const [disabled, setDisabled] = useState(v.disabled)
   const [primaryClicks, setPrimaryClicks] = useState(0)
   const [secondaryClicks, setSecondaryClicks] = useState(0)
+
+  useEffect(() => {
+    setSurface(v.surface)
+  }, [v.surface])
+
+  useEffect(() => {
+    setDisabled(v.disabled)
+  }, [v.disabled])
 
   return (
     <div className="flex w-full flex-col gap-4">
@@ -54,3 +63,5 @@ export function CtaBlockExample() {
     </div>
   )
 }
+
+export default CtaBlockExample

@@ -1,5 +1,6 @@
 import * as React from "react"
 
+import { useDemoValues } from "@kumi/ui/playground"
 import { WaveformEditor, type WaveformEditorAction } from "@kumi/ui/waveform-editor"
 
 /* Stable module-level clip so the editor's working copy is not reset on
@@ -15,12 +16,17 @@ const CLIP_DATA: number[] = Array.from({ length: 56 }, (_, index) => {
 const QUIET_DATA = [0.05, 0.08, 0.3, 0.55, 0.4, 0.06]
 
 export function WaveformEditorExample() {
+  const v = useDemoValues<{ variant: "default" | "plain"; disabled: boolean }>(
+    "waveform-editor",
+  )
   const [lastAction, setLastAction] = React.useState<WaveformEditorAction | null>(null)
   const [barsLeft, setBarsLeft] = React.useState<number | null>(null)
 
   return (
     <div className="grid w-full min-w-0 gap-4">
       <WaveformEditor
+        variant={v.variant}
+        disabled={v.disabled}
         data={CLIP_DATA}
         duration={14}
         title="Take 01 — voice memo"

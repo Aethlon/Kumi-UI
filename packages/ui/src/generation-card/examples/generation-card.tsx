@@ -3,8 +3,15 @@ import * as React from "react"
 import { GenerationCard } from "@kumi/ui/generation-card"
 import { Button } from "@kumi/ui/button"
 import { Progress } from "@kumi/ui/progress"
+import { useDemoValues } from "@kumi/ui/playground"
+
+type Values = {
+  variant: "default" | "quiet"
+  tone: "sky" | "emerald" | "violet" | "amber" | "rose"
+}
 
 function GenerationCardExample() {
+  const v = useDemoValues<Values>("generation-card")
   const [status, setStatus] = React.useState<"ready" | "loading" | "failed">("ready")
   const [selected, setSelected] = React.useState(false)
   const [progress, setProgress] = React.useState(0)
@@ -38,7 +45,8 @@ function GenerationCardExample() {
         seed={42107}
         model="Illustrious XL"
         styleLabel="Photographic"
-        tone="emerald"
+        variant={v.variant}
+        tone={v.tone}
         status={status}
         progress={progress}
         selected={selected}

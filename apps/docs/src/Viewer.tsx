@@ -6,7 +6,16 @@ import {
   type TouchEvent as ReactTouchEvent,
 } from "react"
 import { AnimatePresence, motion } from "motion/react"
-import { GithubLogo, List, MagnifyingGlass, Moon, Star, Sun } from "@phosphor-icons/react"
+import {
+  ArrowsInLineVertical,
+  ArrowsOutLineVertical,
+  GithubLogo,
+  List,
+  MagnifyingGlass,
+  Moon,
+  Star,
+  Sun,
+} from "@phosphor-icons/react"
 
 import { Button } from "@kumi/ui/button"
 import { Input } from "@kumi/ui/input"
@@ -30,6 +39,7 @@ import {
 import { useTheme } from "@kumi/ui/theme"
 import { cn } from "@kumi/utils"
 
+import { NEW_COMPONENT_GROUPS, NEW_COMPONENT_SLUGS } from "./catalog"
 import { DEMO_BY_SLUG, DEMOS, demosByCategory } from "./demos"
 import { navigate, parseHash, useRoute } from "./route"
 import { ComponentView } from "./ComponentView"
@@ -47,6 +57,7 @@ import { LandingNavbar } from "./pages/landing/LandingNavbar"
 interface NavItem {
   id: string
   label: string
+  isNew?: boolean
 }
 
 const PAGES: NavItem[] = [
@@ -60,7 +71,7 @@ const PAGES: NavItem[] = [
   { id: "agents", label: "Agent gallery" },
 ]
 
-const NAV_COLLAPSED_KEY = "kumi-nav-collapsed"
+const NAV_COLLAPSED_KEY = "kumi-nav-collapsed-v2"
 const NAV_FAVORITES_KEY = "kumi-favorites"
 
 /* Edge-drawer gesture. The strip is 24px wide, opened by a mostly
@@ -91,13 +102,13 @@ function sheetWidthPx(): number {
   return Math.min(20 * remPx, window.innerWidth * 0.88)
 }
 
-function loadCollapsed(): Record<string, boolean> {
+function loadCollapsed(): Record<string, boolean> | null {
   try {
     const raw = localStorage.getItem(NAV_COLLAPSED_KEY)
-    if (!raw) return {}
+    if (!raw) return null
     const parsed = JSON.parse(raw) as unknown
     if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) {
-      return {}
+      return null
     }
     return Object.fromEntries(
       Object.entries(parsed as Record<string, unknown>).filter(
@@ -105,7 +116,7 @@ function loadCollapsed(): Record<string, boolean> {
       ),
     )
   } catch {
-    return {}
+    return null
   }
 }
 
@@ -149,6 +160,7 @@ function NavGroup({
   idPrefix: string
 }) {
   const bodyId = `${idPrefix}-nav-group-${label.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`
+  const newCount = items.reduce((sum, item) => sum + (item.isNew ? 1 : 0), 0)
 
   return (
     <div>
@@ -158,8 +170,8 @@ function NavGroup({
         aria-expanded={expanded}
         aria-controls={bodyId}
         className={cn(
-          "flex w-full items-center gap-1.5 rounded-md px-2 outline-none transition-colors duration-[var(--duration-micro)] ease-[var(--ease-snappy)] hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50",
-          touch ? "min-h-11" : "pb-1.5",
+          "flex w-full items-center gap-1.5 rounded-md px-2 py-1 outline-none transition-colors duration-[var(--duration-micro)] ease-[var(--ease-snappy)] hover:bg-muted/50 hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50",
+          touch ? "min-h-11" : "mb-1",
         )}
       >
         <ChevronDownIcon
@@ -169,8 +181,13 @@ function NavGroup({
             expanded ? "rotate-0" : "-rotate-90",
           )}
         />
-        <span className="text-micro flex-1 text-left">{label}</span>
-        <span className="font-dotmatrix text-[0.65rem] text-muted-foreground">
+        <span className="text-micro flex-1 truncate text-left">{label}</span>
+        {newCount > 0 && newCount < items.length ? (
+          <span className="font-dotmatrix text-[0.58rem] tracking-wider text-rx-sky tabular-nums">
+            +{newCount}
+          </span>
+        ) : null}
+        <span className="font-dotmatrix text-[0.65rem] text-muted-foreground tabular-nums">
           {items.length}
         </span>
       </button>
@@ -183,7 +200,7 @@ function NavGroup({
         )}
       >
         <div className="overflow-hidden">
-          <ul className="flex flex-col gap-0.5">
+          <ul className="flex flex-col gap-0.5 pl-0.5">
             {items.map((item) => {
               const active =
                 route === item.id ||
@@ -196,21 +213,28 @@ function NavGroup({
                     onClick={() => onNavigate(item.id)}
                     aria-current={active ? "page" : undefined}
                     className={cn(
-                      "group relative w-full rounded-lg py-1.5 pr-8 pl-3 text-left text-sm outline-none transition-all duration-[var(--duration-layout)] ease-[var(--ease-smooth)] hover:translate-x-0.5 focus-visible:ring-3 focus-visible:ring-ring/50",
+                      "group relative flex w-full items-center gap-2 rounded-lg py-1.5 pr-8 pl-3 text-left text-sm outline-none transition-all duration-[var(--duration-layout)] ease-[var(--ease-smooth)] hover:translate-x-0.5 focus-visible:ring-3 focus-visible:ring-ring/50",
                       touch && "min-h-11 py-2.5",
                       active
-                        ? "bg-muted font-normal text-foreground"
-                        : "font-normal text-muted-foreground hover:bg-muted hover:text-foreground",
+                        ? "bg-muted font-normal text-foreground shadow-[var(--shadow-surface)]"
+                        : "font-normal text-muted-foreground hover:bg-muted/70 hover:text-foreground",
                     )}
                   >
                     <span
                       aria-hidden
                       className={cn(
-                        "absolute top-1/2 left-0 h-4 w-[2px] -translate-y-1/2 rounded-full bg-foreground opacity-0 transition-all duration-[var(--duration-layout)] ease-[var(--ease-smooth)] group-hover:scale-y-100 group-hover:opacity-60",
+                        "absolute top-1/2 left-0 h-4 w-[2px] -translate-y-1/2 rounded-full bg-brand opacity-0 transition-all duration-[var(--duration-layout)] ease-[var(--ease-smooth)] group-hover:scale-y-100 group-hover:opacity-60",
                         active ? "scale-y-100 opacity-100" : "scale-y-50",
                       )}
                     />
-                    <span className="block truncate">{item.label}</span>
+                    <span className="min-w-0 flex-1 truncate">{item.label}</span>
+                    {item.isNew ? (
+                      <span
+                        title="New component"
+                        className="size-1.5 shrink-0 rounded-full bg-rx-sky/90"
+                        aria-hidden
+                      />
+                    ) : null}
                   </button>
                   <button
                     type="button"
@@ -228,7 +252,7 @@ function NavGroup({
                       "absolute top-1/2 right-1.5 flex size-6 -translate-y-1/2 items-center justify-center rounded-md outline-none transition-opacity duration-[var(--duration-micro)] ease-[var(--ease-snappy)] focus-visible:ring-3 focus-visible:ring-ring/50",
                       touch && "right-0 size-11",
                       favorite
-                        ? "text-foreground opacity-100"
+                        ? "text-rx-amber opacity-100"
                         : "text-muted-foreground opacity-0 group-focus-within/navitem:opacity-100 group-hover/navitem:opacity-100 hover:text-foreground",
                     )}
                   >
@@ -268,9 +292,7 @@ function SidebarNav({
   const inSheet = variant === "sheet"
   const groups = demosByCategory()
   const [query, setQuery] = useState("")
-  const [collapsed, setCollapsed] = useState<Record<string, boolean>>(
-    loadCollapsed,
-  )
+  const [scope, setScope] = useState<"all" | "new">("all")
   const [favorites, setFavorites] = useState<string[]>(loadFavorites)
   const searchRef = useRef<HTMLInputElement | null>(null)
   const scrollRef = useRef<HTMLDivElement | null>(null)
@@ -282,35 +304,83 @@ function SidebarNav({
       items: group.demos.map((demo) => ({
         id: `components/${demo.slug}`,
         label: demo.title,
+        isNew: NEW_COMPONENT_SLUGS.has(demo.slug),
       })),
     })),
   ]
 
+  const newGroups: { label: string; items: NavItem[] }[] =
+    NEW_COMPONENT_GROUPS.map((group) => ({
+      label: group.label,
+      items: group.slugs
+        .map((slug) => {
+          const demo = DEMO_BY_SLUG.get(slug)
+          return demo
+            ? {
+                id: `components/${demo.slug}`,
+                label: demo.title,
+                isNew: true,
+              }
+            : null
+        })
+        .filter((item): item is NonNullable<typeof item> => item !== null)
+        .sort((a, b) => a.label.localeCompare(b.label)),
+    }))
+
+  const [collapsed, setCollapsed] = useState<Record<string, boolean>>(() => {
+    const saved = loadCollapsed()
+    if (saved) return saved
+    // First-visit layout: keep Getting started + the active route's category
+    // open so the sidebar renders a clean scannable overview of all domains
+    // instead of dumping 400+ rows expanded at once.
+    const initial: Record<string, boolean> = {}
+    for (const group of baseGroups) {
+      if (group.label === "Getting started") continue
+      const containsRoute = group.items.some((item) => item.id === route)
+      if (!containsRoute) initial[group.label] = true
+    }
+    return initial
+  })
+
   const labelById = new Map(
-    baseGroups.flatMap((group) => group.items).map((item) => [item.id, item.label]),
+    baseGroups.flatMap((group) => group.items).map((item) => [item.id, item]),
   )
   const favoriteItems: NavItem[] = favorites.flatMap((id) => {
-    const label = labelById.get(id)
-    return label ? [{ id, label }] : []
+    const item = labelById.get(id)
+    return item ? [item] : []
   })
-  const allGroups: { label: string; items: NavItem[] }[] = [
-    ...(favoriteItems.length > 0
-      ? [{ label: "Favorites", items: favoriteItems }]
-      : []),
-    ...baseGroups,
-  ]
+  const allGroups: { label: string; items: NavItem[] }[] =
+    scope === "new"
+      ? newGroups
+      : [
+          ...(favoriteItems.length > 0
+            ? [{ label: "Favorites", items: favoriteItems }]
+            : []),
+          ...baseGroups,
+        ]
 
   const searching = query.trim().length > 0
   const normalizedQuery = query.trim().toLowerCase()
   const matches = (item: NavItem) =>
     item.label.toLowerCase().includes(normalizedQuery) ||
     item.id.toLowerCase().includes(normalizedQuery)
-  const visibleGroups = allGroups
+  const sourceGroups = searching
+    ? [
+        ...(favoriteItems.length > 0
+          ? [{ label: "Favorites", items: favoriteItems }]
+          : []),
+        ...baseGroups,
+      ]
+    : allGroups
+  const visibleGroups = sourceGroups
     .map((group) => ({
       ...group,
       items: searching ? group.items.filter(matches) : group.items,
     }))
     .filter((group) => group.items.length > 0)
+  const anyExpanded = visibleGroups.some(
+    (group) => scope === "new" || !collapsed[group.label],
+  )
   const resultCount = searching
     ? new Set(
         baseGroups
@@ -395,6 +465,18 @@ function SidebarNav({
     return () => window.removeEventListener("keydown", onKeyDown)
   }, [active])
 
+  function toggleAllGroups() {
+    if (scope === "new") setScope("all")
+    setCollapsed(() => {
+      if (anyExpanded) {
+        const next: Record<string, boolean> = {}
+        for (const group of baseGroups) next[group.label] = true
+        return next
+      }
+      return {}
+    })
+  }
+
   function toggleGroup(label: string) {
     setCollapsed((prev) => {
       const next = { ...prev }
@@ -424,41 +506,57 @@ function SidebarNav({
         )}
       >
         <div className="flex items-center justify-between gap-2">
-            <button
+          <button
             type="button"
             onClick={() => onNavigate("")}
             className={cn(
-              "flex min-w-0 items-center gap-2.5 rounded-lg px-1.5 py-1 text-left outline-none focus-visible:ring-3 focus-visible:ring-ring/50",
+              "flex min-w-0 items-center rounded-lg px-1.5 py-1 text-left outline-none focus-visible:ring-3 focus-visible:ring-ring/50",
               inSheet && "min-h-11",
             )}
           >
-            <span
-              aria-hidden
-              className="grid size-8 shrink-0 place-items-center rounded-lg bg-foreground text-base font-semibold text-background"
-            >
-              k
-            </span>
             <span className="min-w-0">
               <span className="block text-base leading-none font-semibold tracking-tight text-foreground">
                 kumi<span className="text-brand">.</span>
               </span>
               <span className="mt-1.5 block font-dotmatrix text-[0.6rem] tracking-widest text-muted-foreground uppercase">
-                UI · MIT
+                {DEMOS.length} COMPONENTS · MIT
               </span>
             </span>
           </button>
-          {inSheet && onClose ? (
-            <Button
-              variant="ghost"
-              size="icon"
-              className="-mr-2 size-11 shrink-0"
-              onClick={onClose}
-              aria-label="Close navigation"
-              data-autofocus
-            >
-              <XIcon />
-            </Button>
-          ) : null}
+          <div className="flex shrink-0 items-center gap-1">
+            {!searching ? (
+              <Button
+                type="button"
+                variant="ghost"
+                size="icon"
+                className={cn(
+                  "text-muted-foreground hover:text-foreground",
+                  inSheet ? "size-11" : "size-7",
+                )}
+                onClick={toggleAllGroups}
+                aria-label={anyExpanded ? "Collapse all categories" : "Expand all categories"}
+                title={anyExpanded ? "Collapse all categories" : "Expand all categories"}
+              >
+                {anyExpanded ? (
+                  <ArrowsInLineVertical size={15} weight="light" aria-hidden />
+                ) : (
+                  <ArrowsOutLineVertical size={15} weight="light" aria-hidden />
+                )}
+              </Button>
+            ) : null}
+            {inSheet && onClose ? (
+              <Button
+                variant="ghost"
+                size="icon"
+                className="-mr-2 size-11 shrink-0"
+                onClick={onClose}
+                aria-label="Close navigation"
+                data-autofocus
+              >
+                <XIcon />
+              </Button>
+            ) : null}
+          </div>
         </div>
 
         <div className="flex flex-col gap-2">
@@ -524,6 +622,47 @@ function SidebarNav({
             <Kbd>⌘K</Kbd>
           </Button>
         ) : null}
+        {!searching ? (
+          <div
+            role="tablist"
+            aria-label="Component scope"
+            className="grid grid-cols-2 gap-1 rounded-lg border border-border/35 bg-muted/40 p-0.5"
+          >
+            <button
+              type="button"
+              role="tab"
+              aria-selected={scope === "all"}
+              onClick={() => setScope("all")}
+              className={cn(
+                "flex items-center justify-center gap-1.5 rounded-md px-2 py-1 font-dotmatrix text-[0.65rem] uppercase transition-colors duration-[var(--duration-micro)] ease-[var(--ease-snappy)] outline-none focus-visible:ring-3 focus-visible:ring-ring/50",
+                inSheet && "min-h-9",
+                scope === "all"
+                  ? "bg-card text-foreground shadow-[var(--shadow-surface)]"
+                  : "text-muted-foreground hover:text-foreground",
+              )}
+            >
+              <span>All</span>
+              <span className="text-muted-foreground tabular-nums">{DEMOS.length}</span>
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected={scope === "new"}
+              onClick={() => setScope("new")}
+              className={cn(
+                "flex items-center justify-center gap-1.5 rounded-md px-2 py-1 font-dotmatrix text-[0.65rem] uppercase transition-colors duration-[var(--duration-micro)] ease-[var(--ease-snappy)] outline-none focus-visible:ring-3 focus-visible:ring-ring/50",
+                inSheet && "min-h-9",
+                scope === "new"
+                  ? "bg-card text-foreground shadow-[var(--shadow-surface)]"
+                  : "text-muted-foreground hover:text-foreground",
+              )}
+            >
+              <span className="size-1.5 rounded-full bg-rx-sky" aria-hidden />
+              <span>New</span>
+              <span className="text-rx-sky tabular-nums">{NEW_COMPONENT_SLUGS.size}</span>
+            </button>
+          </div>
+        ) : null}
         </div>
       </div>
 
@@ -534,7 +673,7 @@ function SidebarNav({
           inSheet ? "px-4" : "px-3",
         )}
       >
-        <nav className="flex flex-col gap-5">
+        <nav className="flex flex-col gap-3.5">
           {visibleGroups.map((group) => (
             <NavGroup
               key={group.label}
@@ -542,7 +681,7 @@ function SidebarNav({
               items={group.items}
               route={route}
               onNavigate={onNavigate}
-              expanded={searching || !collapsed[group.label]}
+              expanded={searching || scope === "new" || !collapsed[group.label]}
               onToggle={() => toggleGroup(group.label)}
               favorites={favoriteSet}
               onToggleFavorite={toggleFavorite}
@@ -570,12 +709,12 @@ function SidebarNav({
               {"[ open · Esc close · swipe ← to close"}
             </p>
             <p className="px-1.5 pt-1.5 font-dotmatrix text-[0.65rem] text-muted-foreground">
-              {`${DEMOS.length} COMPONENTS · V0.1.0`}
+              {`${DEMOS.length} COMPONENTS · ${NEW_COMPONENT_SLUGS.size} NEW · V0.1.0`}
             </p>
           </>
         ) : (
-          <p className="px-1.5 pt-3 font-dotmatrix text-[0.65rem] text-muted-foreground">
-            {`${DEMOS.length} COMPONENTS · V0.1.0`}
+          <p className="border-t border-border/30 px-1.5 pt-3 font-dotmatrix text-[0.65rem] text-muted-foreground">
+            {`${DEMOS.length} COMPONENTS · ${NEW_COMPONENT_SLUGS.size} NEW · V0.1.0`}
           </p>
         )}
       </div>
@@ -857,8 +996,15 @@ function CommandPalette({
                 <CommandItem
                   key={demo.slug}
                   onSelect={() => go(`components/${demo.slug}`)}
+                  className="justify-between gap-2"
                 >
-                  {demo.title}
+                  <span className="truncate">{demo.title}</span>
+                  <span className="flex shrink-0 items-center gap-2 font-dotmatrix text-[0.65rem] text-muted-foreground">
+                    {NEW_COMPONENT_SLUGS.has(demo.slug) ? (
+                      <span className="text-rx-sky uppercase">New</span>
+                    ) : null}
+                    <span>{demo.slug}</span>
+                  </span>
                 </CommandItem>
               ))}
             </CommandGroup>
@@ -1490,7 +1636,7 @@ export default function Viewer() {
         </div>
       ) : (
         <div className="mx-auto flex w-full max-w-[1440px]">
-          <aside className="sticky top-0 hidden h-svh w-64 shrink-0 md:block">
+          <aside className="sticky top-0 hidden h-svh w-64 shrink-0 border-r border-border/30 md:block">
             <SidebarNav
               route={route}
               onNavigate={go}

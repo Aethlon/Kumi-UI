@@ -42,6 +42,8 @@ function GeneratedTextCard({
   onCopy,
   onRegenerate,
   onComplete,
+  loop = false,
+  loopDelayMs = 2400,
   ...props
 }: GeneratedTextCardProps & GeneratedTextCardVariantProps) {
   const [cycle, setCycle] = React.useState(0)
@@ -129,6 +131,8 @@ function GeneratedTextCard({
               chunk={chunk}
               startDelay={startDelay}
               cursor={cursor}
+              loop={loop}
+              loopDelayMs={loopDelayMs}
               onComplete={onComplete}
             />
           </p>

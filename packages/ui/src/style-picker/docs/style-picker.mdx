@@ -1,6 +1,6 @@
 # Style picker
 
-Single-select style preset cards with tone swatches and descriptions. Generative components render agent-returned interfaces and artifacts inside chat.
+Single-select visual style preset grid with semantic tone swatch dots, short style descriptions, and crisp active focus hairlines.
 
 ## Installation
 
@@ -11,41 +11,38 @@ npx shadcn@latest add @kumi/style-picker
 ## Usage
 
 ```tsx
-import { StylePicker } from "@/components/ui/style-picker"
+import { StylePicker, DEFAULT_STYLE_OPTIONS } from "@kumi/ui/style-picker"
 
-export default StylePickerExample
+export default function Demo() {
+  return (
+    <StylePicker
+      options={DEFAULT_STYLE_OPTIONS}
+      defaultValue="photographic"
+      onValueChange={(id) => console.log("Style:", id)}
+    />
+  )
+}
 ```
 
 ## API
 
-- `className` — string. Additional classes merged onto the root element.
-- `children` — ReactNode. Content rendered inside the component, where it accepts children.
-- Native props — standard HTML attributes for the underlying element (such as `id`, `aria-label`, and event handlers) are forwarded where the component renders a native element.
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `options` | `StylePickerOption[]` | `DEFAULT_STYLE_OPTIONS` | Presets (`id`, `label`, `description?`, `tone?`) |
+| `value` | `string` | — | Controlled active style id |
+| `defaultValue` | `string` | `"photographic"` | Initial selected style id |
+| `onValueChange` | `(id: string) => void` | — | Fires when another style tile is chosen |
+| `disabled` | `boolean` | `false` | Disables selection across tiles |
+| `variant` | `"default" \| "quiet"` | `"default"` | Tile surface styling |
+| `size` | `"sm" \| "md"` | `"md"` | Text size |
+| `className` | `string` | — | Additional classes on radiogroup grid |
 
 ## Accessibility
 
-- Generated content keeps a labelled container; interactive results announce their state in text.
-- Version labels are real text, so a revision is never identified by position alone.
-- Interactive elements keep a visible focus-visible ring — it is never removed.
-- Icon-only controls carry an aria-label, and state is never conveyed by color alone.
-- Keyboard: `Tab` — Reach the artifact's controls.
-
-## Motion
-
-- Artifacts enter once with ease-smooth; interactive widgets keep state changes to opacity and color.
-- Playing / breathing states are slow alive cues, disabled under reduced-motion.
-- Transitions are eased tweens only — never spring physics.
-
-## When to use
-
-- Agent-returned interfaces inside chat.
-- Artifacts are versioned: label the revision.
-
-## When not to use
-
-- When a plain answer is clearer — generated UI is for interactive results.
+- Implements `role="radiogroup"` with `role="radio"` items and `aria-checked`.
+- Each swatch maps to semantic `--rx-*` telemetry tokens (`sky`, `rose`, `violet`, `emerald`, `cyan`, `amber`, `orange`) rather than hardcoded palettes.
 
 ## Related
 
-- [`table-artifact`](#/docs/table-artifact) — Table artifact
-- [`ui-block-renderer`](#/docs/ui-block-renderer) — UI block renderer
+- `style-card` for full preset inspection with prompt snippets.
+- `variant-grid` for previewing seed × style combinations in a matrix.

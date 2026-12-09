@@ -1,4 +1,6 @@
-import { VideoTimeline, type VideoTimelineTrack } from "@kumi/ui/video-timeline"
+import * as React from "react"
+import { VideoTimeline, type VideoTimelineClip, type VideoTimelineTrack } from "@kumi/ui/video-timeline"
+import { useDemoValues } from "@kumi/ui/playground"
 
 const TRACKS: VideoTimelineTrack[] = [
   {
@@ -32,10 +34,30 @@ const TRACKS: VideoTimelineTrack[] = [
   },
 ]
 
+type Values = {
+  size: "sm" | "md" | "lg"
+  disabled: boolean
+}
+
 export function VideoTimelineExample() {
+  const v = useDemoValues<Values>("video-timeline")
+  const [playhead, setPlayhead] = React.useState(4)
+  const [selected, setSelected] = React.useState<VideoTimelineClip | null>(null)
+
   return (
-    <div className="w-full max-w-full">
-      <VideoTimeline title="Launch cut — draft 3" tracks={TRACKS} defaultPlayheadTime={4} />
+    <div className="flex w-full max-w-full flex-col gap-3">
+      <VideoTimeline
+        title="Launch cut — draft 3"
+        tracks={TRACKS}
+        size={v.size}
+        disabled={v.disabled}
+        playheadTime={playhead}
+        onPlayheadChange={setPlayhead}
+        onClipSelect={setSelected}
+      />
+      <p aria-live="polite" className="font-dotmatrix text-xs text-muted-foreground uppercase">
+        PLAYHEAD {playhead.toFixed(1)}S · {selected ? `CLIP "${selected.label}" (${selected.start}S–${selected.end}S)` : "SELECT A CLIP OR PRESS PLAY"}
+      </p>
     </div>
   )
 }

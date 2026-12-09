@@ -5,6 +5,12 @@ import { Button } from "@kumi/ui/button"
 import { GalleryBlock, type GalleryBlockItem, type GalleryBlockLayout } from "@kumi/ui/gallery-block"
 import { cn } from "@kumi/utils"
 
+function plate(c1: string, c2: string, orb: string, w = 800, h = 600) {
+  return `data:image/svg+xml;utf8,${encodeURIComponent(
+    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="${c1}"/><stop offset="100%" stop-color="${c2}"/></linearGradient></defs><rect width="${w}" height="${h}" fill="url(#g)"/><circle cx="${Math.round(w * 0.72)}" cy="${Math.round(h * 0.28)}" r="${Math.round(Math.min(w, h) * 0.14)}" fill="${orb}" opacity=".85"/><path d="M0 ${Math.round(h * 0.72)} Q${Math.round(w * 0.35)} ${Math.round(h * 0.56)} ${w} ${Math.round(h * 0.68)} L${w} ${h} L0 ${h} Z" fill="#141416"/><path d="M0 ${Math.round(h * 0.85)} Q${Math.round(w * 0.65)} ${Math.round(h * 0.74)} ${w} ${Math.round(h * 0.84)} L${w} ${h} L0 ${h} Z" fill="#09090b"/></svg>`,
+  )}`
+}
+
 const ITEMS: readonly GalleryBlockItem[] = [
   {
     id: "ridge",
@@ -13,7 +19,7 @@ const ITEMS: readonly GalleryBlockItem[] = [
     meta: "SEED 11",
     kind: "Photo",
     aspect: "wide",
-    src: "https://picsum.photos/seed/kumi-gallery-ridge/960/540",
+    src: plate("#0f172a", "#3b82f6", "#fbbf24", 960, 540),
   },
   {
     id: "harbour",
@@ -22,7 +28,7 @@ const ITEMS: readonly GalleryBlockItem[] = [
     meta: "SEED 23",
     kind: "Study",
     aspect: "portrait",
-    src: "https://picsum.photos/seed/kumi-gallery-harbour/600/800",
+    src: plate("#09090b", "#0ea5e9", "#34d399", 600, 800),
   },
   {
     id: "dunes",
@@ -31,7 +37,7 @@ const ITEMS: readonly GalleryBlockItem[] = [
     meta: "SEED 07",
     kind: "Photo",
     aspect: "tall",
-    src: "https://picsum.photos/seed/kumi-gallery-dunes/600/1000",
+    src: plate("#18181b", "#f59e0b", "#fb7185", 600, 1000),
   },
   {
     id: "studio",
@@ -40,7 +46,7 @@ const ITEMS: readonly GalleryBlockItem[] = [
     meta: "SEED 31",
     kind: "Plate",
     aspect: "square",
-    src: "https://picsum.photos/seed/kumi-gallery-studio/640/640",
+    src: plate("#1e1b4b", "#8b5cf6", "#38bdf8", 640, 640),
   },
   {
     id: "coast",
@@ -49,7 +55,7 @@ const ITEMS: readonly GalleryBlockItem[] = [
     meta: "SEED 41",
     kind: "Photo",
     aspect: "landscape",
-    src: "https://picsum.photos/seed/kumi-gallery-coast/800/600",
+    src: plate("#064e3b", "#10b981", "#fef08a", 800, 600),
   },
   {
     id: "forest",
@@ -58,7 +64,7 @@ const ITEMS: readonly GalleryBlockItem[] = [
     meta: "SEED 53",
     kind: "Study",
     aspect: "portrait",
-    src: "https://picsum.photos/seed/kumi-gallery-forest/600/800",
+    src: plate("#141416", "#22d3ee", "#a78bfa", 600, 800),
   },
   {
     id: "peak",
@@ -67,7 +73,7 @@ const ITEMS: readonly GalleryBlockItem[] = [
     meta: "SEED 67",
     kind: "Plate",
     aspect: "wide",
-    src: "https://picsum.photos/seed/kumi-gallery-peak/960/540",
+    src: plate("#31102f", "#fb7185", "#fbbf24", 960, 540),
   },
   {
     id: "pending",

@@ -1,4 +1,5 @@
 import { AudioCard } from "@kumi/ui/audio-card"
+import { useDemoValues } from "@kumi/ui/playground"
 
 const voiceWaveform = Array.from({ length: 48 }, (_, i) => {
   const swell = 0.45 + 0.35 * Math.abs(Math.sin(i * 0.55))
@@ -13,12 +14,19 @@ const musicWaveform = Array.from({ length: 40 }, (_, i) => {
 })
 
 export function AudioCardExample() {
+  const v = useDemoValues<{
+    variant: "default" | "muted" | "quiet"
+    disabled: boolean
+  }>("audio-card")
+
   return (
     <div className="flex w-full max-w-md flex-col gap-4">
       <AudioCard
         title="Standup recap — Tuesday"
         subtitle="Recorded in the product sync"
         kind="Voice note"
+        variant={v.variant}
+        disabled={v.disabled}
         waveform={voiceWaveform}
         duration={96}
       />

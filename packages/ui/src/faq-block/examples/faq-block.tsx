@@ -2,6 +2,7 @@ import * as React from "react"
 
 import { Button } from "@kumi/ui/button"
 import { FaqBlock, type FaqBlockItem, type FaqBlockMode } from "@kumi/ui/faq-block"
+import { useDemoValues } from "@kumi/ui/playground"
 
 const ITEMS: FaqBlockItem[] = [
   {
@@ -31,17 +32,22 @@ const ITEMS: FaqBlockItem[] = [
 ]
 
 export default function FaqBlockDemo() {
+  const v = useDemoValues<{ mode: FaqBlockMode; variant: "default" | "card" }>("faq-block")
   const firstId = ITEMS[0].id
-  const [mode, setMode] = React.useState<FaqBlockMode>("single")
+  const [mode, setMode] = React.useState<FaqBlockMode>(v.mode)
   const [openFirst, setOpenFirst] = React.useState(true)
   const [openIds, setOpenIds] = React.useState<string[]>([firstId])
 
-  function changeMode(next: FaqBlockMode) {
+  const changeMode = React.useCallback((next: FaqBlockMode) => {
     setMode(next)
     if (next === "single") {
       setOpenIds((current) => (current.length > 0 ? current.slice(0, 1) : current))
     }
-  }
+  }, [])
+
+  React.useEffect(() => {
+    changeMode(v.mode)
+  }, [changeMode, v.mode])
 
   function changeOpenFirst(next: boolean) {
     setOpenFirst(next)
@@ -92,7 +98,7 @@ export default function FaqBlockDemo() {
       </div>
 
       <FaqBlock
-        variant="card"
+        variant={v.variant}
         eyebrow="Support"
         title="Frequently asked questions"
         description="Shipping, returns, warranty — answered before you need to ask twice."

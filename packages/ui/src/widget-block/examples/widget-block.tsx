@@ -2,8 +2,7 @@ import * as React from "react"
 import { Gauge } from "@phosphor-icons/react"
 
 import { Button } from "@kumi/ui/button"
-import { WidgetBlock } from "../widget-block"
-import type { WidgetBlockStatus } from "../widget-block.types"
+import { WidgetBlock, type WidgetBlockStatus } from "@kumi/ui/widget-block"
 
 type WidgetSize = "compact" | "default" | "wide"
 
@@ -125,3 +124,5 @@ export function WidgetBlockExample() {
     </div>
   )
 }
+
+export default WidgetBlockExample

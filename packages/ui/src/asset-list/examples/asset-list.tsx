@@ -3,9 +3,15 @@ import * as React from "react"
 import type { AssetItem } from "@kumi/ui/asset-card"
 import { AssetList } from "@kumi/ui/asset-list"
 
+function iconThumb(c1: string, c2: string, accent: string) {
+  return `data:image/svg+xml;utf8,${encodeURIComponent(
+    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="${c1}"/><stop offset="100%" stop-color="${c2}"/></linearGradient></defs><rect width="160" height="160" fill="url(#g)"/><circle cx="112" cy="48" r="22" fill="${accent}" opacity=".85"/><path d="M0 116 L54 78 L104 112 L160 88 L160 160 L0 160 Z" fill="#141416"/></svg>`,
+  )}`
+}
+
 const INITIAL: AssetItem[] = [
-  { id: "l1", name: "relay-hero.png", kind: "image", src: "https://picsum.photos/seed/kumi-list-1/160/160", size: "2.4 MB", dimensions: "1920×1080", modified: "08:42" },
-  { id: "l2", name: "launch-cut.mp4", kind: "video", src: "https://picsum.photos/seed/kumi-list-2/160/160", size: "48.1 MB", dimensions: "1280×720", modified: "YESTERDAY" },
+  { id: "l1", name: "relay-hero.png", kind: "image", src: iconThumb("#0f172a", "#3b82f6", "#fbbf24"), size: "2.4 MB", dimensions: "1920×1080", modified: "08:42" },
+  { id: "l2", name: "launch-cut.mp4", kind: "video", src: iconThumb("#064e3b", "#10b981", "#38bdf8"), size: "48.1 MB", dimensions: "1280×720", modified: "YESTERDAY" },
   { id: "l3", name: "voice-note.aac", kind: "audio", size: "860 KB", duration: "00:42", modified: "MON 09:15" },
   { id: "l4", name: "spec-sheet.pdf", kind: "file", size: "312 KB", modified: "MON 08:03" },
 ]

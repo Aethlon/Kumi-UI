@@ -1,6 +1,6 @@
 # Upscale button
 
-Upscale button with a 2x and 4x scale popover and a loading progress state. Generative components render agent-returned interfaces and artifacts inside chat.
+Action button paired with a `2x` / `4x` scale selector popover showing computed output pixel dimensions from `sourceSize` and transitioning smoothly through an inline progress state while upscaling.
 
 ## Installation
 
@@ -11,41 +11,37 @@ npx shadcn@latest add @kumi/upscale-button
 ## Usage
 
 ```tsx
-import { UpscaleButton } from "@/components/ui/upscale-button"
+import { UpscaleButton } from "@kumi/ui/upscale-button"
 
-export default UpscaleButtonExample
+export default function Demo() {
+  return (
+    <UpscaleButton
+      sourceSize={1024}
+      onUpscale={(scale) => console.log(`Upscaling ${scale}x -> ${1024 * scale}px`)}
+    />
+  )
+}
 ```
 
 ## API
 
-- `className` — string. Additional classes merged onto the root element.
-- `children` — ReactNode. Content rendered inside the component, where it accepts children.
-- Native props — standard HTML attributes for the underlying element (such as `id`, `aria-label`, and event handlers) are forwarded where the component renders a native element.
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `sourceSize` | `number` | `1024` | Input pixel dimension used to calculate `2x` and `4x` target readouts |
+| `loading` | `boolean` | — | Controlled loading/progress state; omit for internal simulated progress |
+| `disabled` | `boolean` | `false` | Disables button and popover scale picker |
+| `onUpscale` | `(scale: 2 \| 4) => void` | — | Fires with chosen multiplier (`2` or `4`) |
+| `label` | `string` | `"Upscale"` | Primary trigger button label |
+| `variant` | `"default" \| "quiet"` | `"default"` | Trigger button styling |
+| `size` | `"sm" \| "md"` | `"md"` | Base size |
+| `className` | `string` | — | Additional classes on wrapper |
 
 ## Accessibility
 
-- Generated content keeps a labelled container; interactive results announce their state in text.
-- Version labels are real text, so a revision is never identified by position alone.
-- Interactive elements keep a visible focus-visible ring — it is never removed.
-- Icon-only controls carry an aria-label, and state is never conveyed by color alone.
-- Keyboard: `Tab` — Reach the artifact's controls.
-
-## Motion
-
-- Artifacts enter once with ease-smooth; interactive widgets keep state changes to opacity and color.
-- Playing / breathing states are slow alive cues, disabled under reduced-motion.
-- Transitions are eased tweens only — never spring physics.
-
-## When to use
-
-- Agent-returned interfaces inside chat.
-- Artifacts are versioned: label the revision.
-
-## When not to use
-
-- When a plain answer is clearer — generated UI is for interactive results.
+- Uses Base UI `Popover` semantics (`Escape` dismisses scale chooser, focus restores cleanly to trigger).
+- Output dimensions compute live (`2048px`, `4096px`) in `font-dotmatrix` inside the menu options.
 
 ## Related
 
-- [`variant-grid`](#/docs/variant-grid) — Variant grid
-- [`video-card`](#/docs/video-card) — Video card
+- `generation-card` and `generation-grid` where per-asset upscale triggers live.
+- `image-preview` for inspecting high-resolution output at full zoom.

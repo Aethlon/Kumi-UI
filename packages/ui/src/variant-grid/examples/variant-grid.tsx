@@ -2,8 +2,12 @@ import * as React from "react"
 
 import { VariantGrid } from "@kumi/ui/variant-grid"
 import { Button } from "@kumi/ui/button"
+import { useDemoValues } from "@kumi/ui/playground"
+
+type Values = { size: "md" | "sm" }
 
 function VariantGridExample() {
+  const v = useDemoValues<Values>("variant-grid")
   const [selected, setSelected] = React.useState("42107::Photo")
   const [prompt, setPrompt] = React.useState("origami fox on a sunlit desk")
 
@@ -11,6 +15,7 @@ function VariantGridExample() {
     <div className="flex w-full max-w-md min-w-0 flex-col gap-3">
       <VariantGrid
         prompt={prompt}
+        size={v.size}
         selectedId={selected}
         onSelect={(cell) => setSelected(cell.id)}
       />

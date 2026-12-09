@@ -48,4 +48,8 @@ export interface GeneratedTextCardProps extends Omit<
   onRegenerate?: (index: number, text: string) => void
   /** Fired once when the current stream finishes revealing. */
   onComplete?: () => void
+  /** Continuously loop the streaming text cycle. */
+  loop?: boolean
+  /** Pause in milliseconds before looping. */
+  loopDelayMs?: number
 }

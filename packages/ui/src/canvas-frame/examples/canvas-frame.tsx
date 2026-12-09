@@ -1,14 +1,20 @@
-import { useState } from "react"
+import { useEffect, useState } from "react"
 
 import { Button } from "@kumi/ui/button"
 import { CanvasFrame, type CanvasFrameAspect } from "@kumi/ui/canvas-frame"
+import { useDemoValues } from "@kumi/ui/playground"
 
 const ASPECTS: CanvasFrameAspect[] = ["16/9", "4/3", "1/1", "9/16"]
 
 export default function CanvasFrameDemo() {
-  const [aspect, setAspect] = useState<CanvasFrameAspect>("16/9")
+  const v = useDemoValues<{ aspect: CanvasFrameAspect; disabled: boolean }>("canvas-frame")
+  const [aspect, setAspect] = useState<CanvasFrameAspect>(v.aspect)
   const [guides, setGuides] = useState(true)
   const [zoom, setZoom] = useState(100)
+
+  useEffect(() => {
+    setAspect(v.aspect)
+  }, [v.aspect])
 
   return (
     <div className="grid w-full min-w-0 gap-3">
@@ -17,6 +23,7 @@ export default function CanvasFrameDemo() {
         aspect={aspect}
         guides={guides}
         zoom={zoom}
+        disabled={v.disabled}
         onGuidesChange={setGuides}
         onZoomChange={setZoom}
       >

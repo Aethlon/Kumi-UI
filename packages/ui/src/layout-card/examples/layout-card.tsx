@@ -2,6 +2,7 @@ import * as React from "react"
 
 import { Button } from "@kumi/ui/button"
 import { LayoutCard, type LayoutPattern } from "@kumi/ui/layout-card"
+import { useDemoValues } from "@kumi/ui/playground"
 
 const PATTERNS: { value: LayoutPattern; label: string; name: string; description: string }[] = [
   {
@@ -34,6 +35,7 @@ const PATTERNS: { value: LayoutPattern; label: string; name: string; description
    name, description and breakpoint meta all switch together. Selecting
    the card is tracked separately and resets when the pattern changes. */
 export default function LayoutCardExample() {
+  const v = useDemoValues<{ variant: "default" | "quiet"; disabled: boolean }>("layout-card")
   const [pattern, setPattern] = React.useState<LayoutPattern>("hero-left")
   const [selected, setSelected] = React.useState(false)
   const active = PATTERNS.find((item) => item.value === pattern) ?? PATTERNS[0]
@@ -59,6 +61,8 @@ export default function LayoutCardExample() {
         ))}
       </div>
       <LayoutCard
+        variant={v.variant}
+        disabled={v.disabled}
         name={active.name}
         description={active.description}
         pattern={pattern}

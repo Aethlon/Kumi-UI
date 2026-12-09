@@ -250,6 +250,143 @@ export const PLAYGROUND: Record<string, ControlDef[]> = {
     chips("shape", "Shape", ["rounded", "circle", "square"], "rounded"),
     chips("speed", "Speed", ["slow", "normal", "fast"], "normal"),
   ],
+  "ai-form-builder": [
+    chips("variant", "Surface", ["default", "quiet"], "default"),
+    toggle("disabled", "Disabled"),
+  ],
+  artboard: [
+    chips("size", "Density", ["default", "sm"], "default"),
+    toggle("rulers", "Show rulers", true),
+    toggle("disabled", "Disabled"),
+  ],
+  "aspect-picker": [
+    chips("size", "Size", ["md", "sm"], "md"),
+    toggle("disabled", "Disabled"),
+  ],
+  "audio-card": [
+    chips("variant", "Variant", ["default", "muted", "quiet"], "default"),
+    toggle("disabled", "Disabled"),
+  ],
+  "audio-player-card": [
+    toggle("queueOpen", "Show queue", false),
+    toggle("disabled", "Disabled"),
+  ],
+  "before-after-slider": [
+    toggle("showLabels", "Show labels", true),
+  ],
+  "block-builder": [
+    chips("variant", "Variant", ["default", "plain"], "default"),
+    chips("size", "Size", ["default", "sm"], "default"),
+  ],
+  "canvas-frame": [
+    chips("aspect", "Aspect", ["16/9", "4/3", "1/1", "9/16"], "16/9"),
+    toggle("disabled", "Disabled"),
+  ],
+  "cta-block": [
+    chips("surface", "Surface", ["tonal", "flat"], "tonal"),
+    toggle("disabled", "Disabled"),
+  ],
+  "embed-block": [
+    chips("aspect", "Aspect", ["16/9", "4/3", "21/9"], "16/9"),
+    chips("variant", "Variant", ["default", "quiet"], "default"),
+  ],
+  "faq-block": [
+    chips("mode", "Expand mode", ["single", "multiple"], "single"),
+    chips("variant", "Surface", ["default", "card"], "card"),
+  ],
+  "form-block": [
+    chips("surface", "Surface", ["card", "tonal", "flat"], "card"),
+    toggle("showNameField", "Show name field", false),
+    toggle("disabled", "Disabled"),
+  ],
+  "generated-text-card": [
+    chips("variant", "Variant", ["default", "quiet"], "default"),
+    chips("size", "Size", ["md", "sm"], "md"),
+    toggle("disabled", "Disabled"),
+  ],
+  "generation-card": [
+    chips("variant", "Variant", ["default", "quiet"], "default"),
+    chips("tone", "Tone wash", ["sky", "emerald", "violet", "amber", "rose"], "sky"),
+  ],
+  "generation-grid": [
+    toggle("loading", "Loading slots", false),
+  ],
+  "guidance-slider": [
+    chips("size", "Size", ["md", "sm"], "md"),
+    toggle("disabled", "Disabled"),
+  ],
+  "hero-block": [
+    chips("align", "Alignment", ["left", "center"], "center"),
+    toggle("accent", "Emphasis word", true),
+  ],
+  "image-carousel": [
+    chips("aspect", "Aspect", ["video", "standard", "wide"], "video"),
+    toggle("autoplay", "Auto rotate", true),
+  ],
+  "image-compare": [
+    toggle("showLabels", "Side labels", true),
+  ],
+  "image-grid": [
+    chips("columns", "Columns", ["2", "3", "4"], "3"),
+    chips("aspect", "Aspect", ["square", "standard", "video"], "square"),
+    toggle("multiple", "Multi-select", true),
+  ],
+  "image-preview": [
+    toggle("showCaption", "Show caption", true),
+  ],
+  "image-tools": [
+    toggle("showReadout", "Filter readout", true),
+  ],
+  "layout-card": [
+    chips("variant", "Variant", ["default", "quiet"], "default"),
+    toggle("disabled", "Disabled"),
+  ],
+  "mask-editor": [
+    chips("mode", "View mode", ["overlay", "mask", "original"], "overlay"),
+    toggle("inverted", "Invert mask", false),
+  ],
+  "model-picker-gen": [
+    slider("vramBudgetGb", "VRAM budget (GB)", 24, 6, 48, 2),
+    toggle("disabled", "Disabled"),
+  ],
+  "sampler-picker": [
+    chips("variant", "Variant", ["default", "quiet"], "default"),
+    toggle("disabled", "Disabled"),
+  ],
+  "seed-control": [
+    toggle("locked", "Lock seed", false),
+    toggle("disabled", "Disabled"),
+  ],
+  "steps-slider": [
+    chips("size", "Size", ["md", "sm"], "md"),
+    toggle("disabled", "Disabled"),
+  ],
+  "style-picker": [
+    chips("variant", "Variant", ["default", "quiet"], "default"),
+    toggle("disabled", "Disabled"),
+  ],
+  "template-card": [
+    chips("variant", "Variant", ["default", "quiet"], "default"),
+    toggle("disabled", "Disabled"),
+  ],
+  "upscale-button": [
+    chips("sourceSize", "Source px", ["512", "1024", "2048"], "1024"),
+    toggle("disabled", "Disabled"),
+  ],
+  "variant-grid": [
+    chips("size", "Size", ["md", "sm"], "md"),
+  ],
+  "video-preview": [
+    chips("variant", "Variant", ["default", "quiet"], "default"),
+  ],
+  "video-timeline": [
+    chips("size", "Track density", ["sm", "md", "lg"], "md"),
+    toggle("disabled", "Disabled"),
+  ],
+  "waveform-editor": [
+    chips("variant", "Variant", ["default", "plain"], "default"),
+    toggle("disabled", "Disabled"),
+  ],
 }
 
 const PRESETS: Record<string, PresetDef[]> = {
@@ -439,6 +576,40 @@ const PRESETS: Record<string, PresetDef[]> = {
     { label: "Spiral Emerald", values: { pattern: "spiral", tone: "emerald", shape: "circle", speed: "normal" } },
     { label: "Ripple Spectrum", values: { pattern: "ripple", tone: "spectrum", shape: "rounded", speed: "fast" } },
     { label: "Pulse Amber", values: { pattern: "pulse", tone: "amber", shape: "square", speed: "slow" } },
+  ],
+  "audio-card": [
+    { label: "Default", values: { variant: "default", disabled: false } },
+    { label: "Muted", values: { variant: "muted", disabled: false } },
+    { label: "Quiet", values: { variant: "quiet", disabled: false } },
+    { label: "Disabled", values: { disabled: true } },
+  ],
+  "generated-text-card": [
+    { label: "Default", values: { variant: "default", size: "md", disabled: false } },
+    { label: "Quiet draft", values: { variant: "quiet", size: "sm" } },
+    { label: "Disabled", values: { disabled: true } },
+  ],
+  "model-picker-gen": [
+    { label: "24 GB workstation", values: { vramBudgetGb: 24, disabled: false } },
+    { label: "8 GB laptop (tight)", values: { vramBudgetGb: 8, disabled: false } },
+    { label: "48 GB cloud GPU", values: { vramBudgetGb: 48, disabled: false } },
+  ],
+  "upscale-button": [
+    { label: "1K source", values: { sourceSize: "1024", disabled: false } },
+    { label: "512px draft", values: { sourceSize: "512", disabled: false } },
+    { label: "2K master", values: { sourceSize: "2048", disabled: false } },
+    { label: "Disabled", values: { disabled: true } },
+  ],
+  "mask-editor": [
+    { label: "Overlay", values: { mode: "overlay", inverted: false } },
+    { label: "Mask", values: { mode: "mask", inverted: false } },
+    { label: "Mask inverted", values: { mode: "mask", inverted: true } },
+    { label: "Original", values: { mode: "original", inverted: false } },
+  ],
+  "video-timeline": [
+    { label: "Standard", values: { size: "md", disabled: false } },
+    { label: "Compact", values: { size: "sm", disabled: false } },
+    { label: "Tall tracks", values: { size: "lg", disabled: false } },
+    { label: "Locked", values: { disabled: true } },
   ],
 }
 

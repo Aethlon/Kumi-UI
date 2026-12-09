@@ -1,6 +1,6 @@
 # Generation grid
 
-Grid of generation cards with loading placeholders and a result count. Generative components render agent-returned interfaces and artifacts inside chat.
+Responsive multi-column grid of `GenerationCard` results with optional skeleton loading placeholders, selection state tracking, and delegated Upscale, Vary, and Download callbacks.
 
 ## Installation
 
@@ -11,41 +11,42 @@ npx shadcn@latest add @kumi/generation-grid
 ## Usage
 
 ```tsx
-import { GenerationGrid } from "@/components/ui/generation-grid"
+import { GenerationGrid, DEFAULT_GENERATION_GRID_ITEMS } from "@kumi/ui/generation-grid"
 
-export default GenerationGridExample
+export default function Demo() {
+  return (
+    <GenerationGrid
+      items={DEFAULT_GENERATION_GRID_ITEMS}
+      loadingCount={1}
+      onSelect={(id) => console.log("Selected:", id)}
+      onUpscale={(id) => console.log("Upscale:", id)}
+    />
+  )
+}
 ```
 
 ## API
 
-- `className` — string. Additional classes merged onto the root element.
-- `children` — ReactNode. Content rendered inside the component, where it accepts children.
-- Native props — standard HTML attributes for the underlying element (such as `id`, `aria-label`, and event handlers) are forwarded where the component renders a native element.
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `items` | `GenerationGridItem[]` | `DEFAULT_GENERATION_GRID_ITEMS` | Items rendered as `GenerationCard` cells |
+| `loadingCount` | `number` | `0` | Appends animated skeleton placeholder slots matching queued runs |
+| `selectedId` | `string \| null` | `null` | Id of the currently selected item |
+| `onSelect` | `(id: string) => void` | — | Fires when a generation card is clicked |
+| `onUpscale` | `(id: string) => void` | — | Fires from a card's Upscale action with item id |
+| `onVary` | `(id: string) => void` | — | Fires from a card's Vary action with item id |
+| `onDownload` | `(id: string) => void` | — | Fires from a card's Download action with item id |
+| `emptyLabel` | `string` | `"No generations yet"` | Fallback message when both `items` and `loadingCount` are empty |
+| `variant` | `"default" \| "quiet"` | `"default"` | Forwarded to child cards |
+| `size` | `"sm" \| "md"` | `"md"` | Typography scale |
+| `className` | `string` | — | Additional classes merged on the grid container |
 
 ## Accessibility
 
-- Generated content keeps a labelled container; interactive results announce their state in text.
-- Version labels are real text, so a revision is never identified by position alone.
-- Interactive elements keep a visible focus-visible ring — it is never removed.
-- Icon-only controls carry an aria-label, and state is never conveyed by color alone.
-- Keyboard: `Tab` — Reach the artifact's controls.
-
-## Motion
-
-- Artifacts enter once with ease-smooth; interactive widgets keep state changes to opacity and color.
-- Playing / breathing states are slow alive cues, disabled under reduced-motion.
-- Transitions are eased tweens only — never spring physics.
-
-## When to use
-
-- Agent-returned interfaces inside chat.
-- Artifacts are versioned: label the revision.
-
-## When not to use
-
-- When a plain answer is clearer — generated UI is for interactive results.
+- Header result count updates in `font-dotmatrix` (`aria-live="polite"`).
+- Empty and skeleton states collapse motion cleanly under `prefers-reduced-motion`.
 
 ## Related
 
-- [`generation-history`](#/docs/generation-history) — Generation history
-- [`generative-form`](#/docs/generative-form) — Generative form
+- `generation-card` for standalone single-item presentation.
+- `generation-history` for chronological log filtering.

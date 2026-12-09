@@ -169,3 +169,5 @@ export function PresetCardExample() {
     </div>
   )
 }
+
+export default PresetCardExample

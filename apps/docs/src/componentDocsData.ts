@@ -1,3 +1,5 @@
+import { GENERATIVE_DOCS } from "./generativeDocsData"
+
 /*
  * Per-component documentation content for the viewer pages.
  * Generic guidance is derived by category (mirrors the WHEN_TO_USE /
@@ -755,6 +757,7 @@ const CURATED_DOCS: Record<string, Partial<ComponentDoc>> = {
     ],
     related: ["spinner", "thinking-state", "status-indicator", "agent-ui"],
   },
+  ...GENERATIVE_DOCS,
 }
 
 const FALLBACK: ComponentDoc = {

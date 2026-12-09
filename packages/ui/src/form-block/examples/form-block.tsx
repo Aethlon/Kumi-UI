@@ -1,18 +1,35 @@
-import { useState } from "react"
+import { useEffect, useState } from "react"
 
 import { Button } from "@kumi/ui/button"
-
 import { FormBlock, type FormBlockValues } from "@kumi/ui/form-block"
+import { useDemoValues } from "@kumi/ui/playground"
 
 type Surface = "card" | "flat" | "tonal"
 
 const SURFACES: Surface[] = ["card", "tonal", "flat"]
 
 export function FormBlockExample() {
-  const [surface, setSurface] = useState<Surface>("card")
-  const [showNameField, setShowNameField] = useState(false)
-  const [disabled, setDisabled] = useState(false)
+  const v = useDemoValues<{
+    surface: Surface
+    showNameField: boolean
+    disabled: boolean
+  }>("form-block")
+  const [surface, setSurface] = useState<Surface>(v.surface)
+  const [showNameField, setShowNameField] = useState(v.showNameField)
+  const [disabled, setDisabled] = useState(v.disabled)
   const [submissions, setSubmissions] = useState<FormBlockValues[]>([])
+
+  useEffect(() => {
+    setSurface(v.surface)
+  }, [v.surface])
+
+  useEffect(() => {
+    setShowNameField(v.showNameField)
+  }, [v.showNameField])
+
+  useEffect(() => {
+    setDisabled(v.disabled)
+  }, [v.disabled])
 
   const last = submissions[submissions.length - 1]
 
@@ -69,3 +86,5 @@ export function FormBlockExample() {
     </div>
   )
 }
+
+export default FormBlockExample

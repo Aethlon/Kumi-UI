@@ -1,6 +1,6 @@
 # Generation card
 
-Single generated result with prompt, seed and upscale, vary and download actions. Generative components render agent-returned interfaces and artifacts inside chat.
+Single generated output card showing an SVG silhouette artwork well (or live determinate progress / retry state), prompt preview, seed & model telemetry metadata in `font-dotmatrix`, and quick Upscale, Vary, and Download actions.
 
 ## Installation
 
@@ -11,41 +11,52 @@ npx shadcn@latest add @kumi/generation-card
 ## Usage
 
 ```tsx
-import { GenerationCard } from "@/components/ui/generation-card"
+import { GenerationCard } from "@kumi/ui/generation-card"
 
-export default GenerationCardExample
+export default function Demo() {
+  return (
+    <GenerationCard
+      prompt="origami fox on a sunlit cedar workbench, shallow depth of field"
+      model="Illustrious XL"
+      styleLabel="Editorial"
+      seed={42107}
+      tone="emerald"
+      status="ready"
+      onUpscale={() => console.log("Upscale")}
+      onVary={() => console.log("Vary")}
+      onDownload={() => console.log("Download")}
+    />
+  )
+}
 ```
 
 ## API
 
-- `className` — string. Additional classes merged onto the root element.
-- `children` — ReactNode. Content rendered inside the component, where it accepts children.
-- Native props — standard HTML attributes for the underlying element (such as `id`, `aria-label`, and event handlers) are forwarded where the component renders a native element.
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `prompt` | `string` | required | Generation prompt text shown under the media well |
+| `seed` | `number \| string` | — | Seed value rendered in `font-dotmatrix` |
+| `model` | `string` | — | Model checkpoint label rendered in footer metadata |
+| `styleLabel` | `string` | — | Optional style badge shown in the top-left of the frame |
+| `status` | `"ready" \| "loading" \| "failed"` | `"ready"` | Controls whether ready artwork, live progress, or failed banner displays |
+| `progress` | `number` | — | Determinate progress (`0–100`) shown while `status="loading"` |
+| `tone` | `"sky" \| "emerald" \| "amber" \| "violet" \| "cyan" \| "rose" \| "orange"` | `"sky"` | Semantic telemetry tint for the art wash and accents |
+| `imageLabel` | `string` | — | Accessible label / caption tag inside the preview well |
+| `selected` | `boolean` | `false` | Highlights the card ring with `--brand` |
+| `onSelect` | `() => void` | — | Makes the card selectable on click or keyboard activation |
+| `onUpscale` | `() => void` | — | Upscale action button callback |
+| `onVary` | `() => void` | — | Vary action button callback |
+| `onDownload` | `() => void` | — | Download action button callback |
+| `variant` | `"default" \| "quiet"` | `"default"` | Surface prominence (`bg-card` vs recessed `bg-muted/40`) |
+| `size` | `"sm" \| "md"` | `"md"` | Base text scale |
+| `className` | `string` | — | Additional classes merged on the root element |
 
 ## Accessibility
 
-- Generated content keeps a labelled container; interactive results announce their state in text.
-- Version labels are real text, so a revision is never identified by position alone.
-- Interactive elements keep a visible focus-visible ring — it is never removed.
-- Icon-only controls carry an aria-label, and state is never conveyed by color alone.
-- Keyboard: `Tab` — Reach the artifact's controls.
-
-## Motion
-
-- Artifacts enter once with ease-smooth; interactive widgets keep state changes to opacity and color.
-- Playing / breathing states are slow alive cues, disabled under reduced-motion.
-- Transitions are eased tweens only — never spring physics.
-
-## When to use
-
-- Agent-returned interfaces inside chat.
-- Artifacts are versioned: label the revision.
-
-## When not to use
-
-- When a plain answer is clearer — generated UI is for interactive results.
+- Uses semantic button controls for select, Upscale, Vary, and Download actions with clear tooltips/labels and `focus-visible:ring-3`.
+- Loading state drives real `Progress` semantics (`aria-valuenow`) rather than silent animation.
 
 ## Related
 
-- [`generation-grid`](#/docs/generation-grid) — Generation grid
-- [`generation-history`](#/docs/generation-history) — Generation history
+- `generation-grid` for arranging multiple generations with loading skeleton placeholders.
+- `upscale-button` and `variant-grid` for multi-seed follow-up exploration.

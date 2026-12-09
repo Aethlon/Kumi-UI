@@ -3,11 +3,17 @@ import * as React from "react"
 import { Button } from "@kumi/ui/button"
 import { VideoCard, type VideoItem } from "@kumi/ui/video-card"
 
+function frameThumb(c1: string, c2: string, orb: string) {
+  return `data:image/svg+xml;utf8,${encodeURIComponent(
+    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="${c1}"/><stop offset="100%" stop-color="${c2}"/></linearGradient></defs><rect width="640" height="360" fill="url(#g)"/><circle cx="475" cy="108" r="50" fill="${orb}" opacity=".85"/><path d="M0 265 Q200 185 410 250 T640 215 L640 360 L0 360 Z" fill="#141416"/><path d="M0 308 Q300 245 640 295 L640 360 L0 360 Z" fill="#09090b"/></svg>`,
+  )}`
+}
+
 const INITIAL: VideoItem[] = [
   {
     id: "v1",
     title: "Relay topology walkthrough",
-    src: "https://picsum.photos/seed/kumi-video-1/640/360",
+    src: frameThumb("#0f172a", "#3b82f6", "#fbbf24"),
     duration: "12:34",
     durationSeconds: 754,
     meta: "18K · 2D",
@@ -17,7 +23,7 @@ const INITIAL: VideoItem[] = [
   {
     id: "v2",
     title: "Matte surfaces, quiet signals",
-    src: "https://picsum.photos/seed/kumi-video-2/640/360",
+    src: frameThumb("#064e3b", "#10b981", "#38bdf8"),
     duration: "04:07",
     durationSeconds: 247,
     meta: "6.2K · 5D",

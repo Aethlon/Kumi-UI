@@ -50,10 +50,29 @@ function GenerationCard({
           !onSelect && "cursor-default",
         )}
       >
-        {/* matte image area: tone wash + centered glyph + frame ticks */}
-        <span aria-hidden className="absolute inset-3 rounded-xl border border-border/35 bg-muted/60" />
-        <span aria-hidden className="absolute inset-3 rounded-xl bg-[radial-gradient(circle_at_30%_25%,color-mix(in_oklab,var(--foreground)_10%,transparent),transparent_55%)]" />
-        <ImageSquare size={28} weight="light" aria-hidden className="relative" />
+        {/* generative scene plate: layered gradient ridges + subtle reticle */}
+        <span aria-hidden className="absolute inset-2.5 overflow-hidden rounded-xl border border-border/35 bg-muted/70">
+          <svg
+            viewBox="0 0 320 240"
+            preserveAspectRatio="xMidYMid slice"
+            className="size-full opacity-75"
+          >
+            <circle cx="242" cy="58" r="34" fill="currentColor" fillOpacity="0.22" />
+            <circle cx="242" cy="58" r="18" fill="currentColor" fillOpacity="0.35" />
+            <path
+              d="M0 172 Q90 118 175 156 T320 132 L320 240 L0 240 Z"
+              fill="currentColor"
+              fillOpacity="0.16"
+            />
+            <path
+              d="M0 202 Q130 162 240 195 T320 178 L320 240 L0 240 Z"
+              fill="currentColor"
+              fillOpacity="0.24"
+            />
+          </svg>
+        </span>
+        <span aria-hidden className="pointer-events-none absolute inset-4 rounded-lg border border-border/20 border-dashed" />
+        <ImageSquare size={22} weight="light" aria-hidden className="relative opacity-65" />
         {status === "loading" ? (
           <span className="absolute right-3 bottom-3 left-3">
             <Progress value={clamped} aria-label={`Generation progress ${clamped}%`} />

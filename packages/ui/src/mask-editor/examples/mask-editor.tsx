@@ -1,11 +1,21 @@
-import { useState } from "react"
+import { useEffect, useState } from "react"
 
 import { MaskEditor, type MaskViewMode } from "@kumi/ui/mask-editor"
+import { useDemoValues } from "@kumi/ui/playground"
+
+type Values = {
+  mode: MaskViewMode
+  inverted: boolean
+}
 
 export default function MaskEditorDemo() {
-  const [mode, setMode] = useState<MaskViewMode>("overlay")
+  const v = useDemoValues<Values>("mask-editor")
+  const [mode, setMode] = useState<MaskViewMode>(v.mode)
   const [opacity, setOpacity] = useState(65)
-  const [inverted, setInverted] = useState(false)
+  const [inverted, setInverted] = useState(v.inverted)
+
+  useEffect(() => setMode(v.mode), [v.mode])
+  useEffect(() => setInverted(v.inverted), [v.inverted])
 
   return (
     <div className="w-full min-w-0">

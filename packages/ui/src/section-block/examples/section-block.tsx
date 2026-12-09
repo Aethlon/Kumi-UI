@@ -89,3 +89,5 @@ export function SectionBlockExample() {
     </div>
   )
 }
+
+export default SectionBlockExample
