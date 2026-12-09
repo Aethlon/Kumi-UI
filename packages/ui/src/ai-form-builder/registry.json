@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "ai-form-builder",
+  "type": "registry:ui",
+  "title": "AI form builder",
+  "description": "Two-pane form builder with a field palette and a live preview that renders fields from state.",
+  "category": "Generative",
+  "version": "0.1.0",
+  "status": "stable",
+  "tags": ["ai", "form", "builder", "generative", "palette"],
+  "files": [
+    {
+      "path": "packages/ui/src/ai-form-builder/ai-form-builder.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "dependencies": ["@phosphor-icons/react", "class-variance-authority"],
+  "registryDependencies": ["badge", "button", "input", "select", "switch"],
+  "variants": {
+    "variant": ["default", "quiet"],
+    "size": ["sm", "md"]
+  }
+}

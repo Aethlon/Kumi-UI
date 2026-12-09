@@ -1,0 +1,14 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "steps-slider",
+  "type": "registry:ui",
+  "title": "Steps Slider",
+  "description": "Inference steps slider from 1 to 100 with a dotmatrix readout.",
+  "category": "Generative",
+  "version": "0.1.0",
+  "status": "stable",
+  "files": [{ "path": "packages/ui/src/steps-slider/steps-slider.tsx", "type": "registry:ui" }],
+  "capabilities": { "ssr": true, "darkMode": true, "keyboardNavigation": true, "responsive": true, "reducedMotion": true },
+  "registryDependencies": ["slider"],
+  "variants": { "variant": ["default", "quiet"], "size": ["sm", "md"] }
+}

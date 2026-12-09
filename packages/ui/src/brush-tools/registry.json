@@ -1,0 +1,38 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "brush-tools",
+  "type": "registry:ui",
+  "title": "Brush tools",
+  "description": "Brush size and hardness sliders, eraser switch and undo/redo for a canvas editor.",
+  "category": "Generative",
+  "version": "0.1.0",
+  "status": "stable",
+  "tags": [
+    "brush-tools",
+    "canvas",
+    "generative"
+  ],
+  "files": [
+    {
+      "path": "packages/ui/src/brush-tools/brush-tools.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "dependencies": [
+    "@phosphor-icons/react",
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "button",
+    "slider",
+    "switch",
+    "separator"
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "aspect-picker",
+  "type": "registry:ui",
+  "title": "Aspect Picker",
+  "description": "Aspect ratio selector with proportional visual boxes.",
+  "category": "Generative",
+  "version": "0.1.0",
+  "status": "stable",
+  "files": [{ "path": "packages/ui/src/aspect-picker/aspect-picker.tsx", "type": "registry:ui" }],
+  "capabilities": { "ssr": true, "darkMode": true, "keyboardNavigation": true, "responsive": true, "reducedMotion": true },
+  "registryDependencies": [],
+  "variants": { "variant": ["default", "quiet"], "size": ["sm", "md"] }
+}

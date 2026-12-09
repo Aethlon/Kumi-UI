@@ -1,0 +1,44 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "canvas-frame",
+  "type": "registry:ui",
+  "title": "Canvas Frame",
+  "description": "Aspect-ratio artboard frame with a safe-area guides overlay and live zoom readout.",
+  "category": "Generative",
+  "version": "0.1.0",
+  "status": "stable",
+  "tags": [
+    "canvas",
+    "canvas-frame",
+    "generative",
+    "guides",
+    "zoom"
+  ],
+  "files": [
+    {
+      "path": "packages/ui/src/canvas-frame/canvas-frame.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "dependencies": [
+    "@phosphor-icons/react",
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "badge",
+    "button",
+    "switch"
+  ],
+  "variants": {
+    "variant": ["default", "plain"],
+    "size": ["default", "sm"],
+    "aspect": ["16/9", "4/3", "1/1", "9/16"]
+  }
+}

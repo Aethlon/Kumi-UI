@@ -1,0 +1,38 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "scene-card",
+  "type": "registry:ui",
+  "title": "Scene card",
+  "description": "Scene summary card with location, mono timecode, character avatars and progress.",
+  "category": "Generative",
+  "version": "0.1.0",
+  "status": "stable",
+  "tags": [
+    "scene-card",
+    "canvas",
+    "generative"
+  ],
+  "files": [
+    {
+      "path": "packages/ui/src/scene-card/scene-card.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "dependencies": [
+    "@phosphor-icons/react",
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "avatar",
+    "button",
+    "progress",
+    "separator"
+  ]
+}

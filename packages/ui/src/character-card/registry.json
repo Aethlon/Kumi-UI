@@ -1,0 +1,38 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "character-card",
+  "type": "registry:ui",
+  "title": "Character Card",
+  "description": "Character profile card for stories and games with portrait sigil, role badge, trait chips, mood dot and inline name editing.",
+  "category": "Generative",
+  "version": "0.1.0",
+  "status": "stable",
+  "files": [
+    {
+      "path": "packages/ui/src/character-card/character-card.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "dependencies": [
+    "@phosphor-icons/react",
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "avatar",
+    "badge",
+    "button",
+    "card",
+    "utils"
+  ],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "variants": {
+    "layout": ["default", "compact"],
+    "mood": ["cheerful", "calm", "focused", "weary", "mischievous"]
+  }
+}

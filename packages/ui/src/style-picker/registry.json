@@ -1,0 +1,15 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "style-picker",
+  "type": "registry:ui",
+  "title": "Style Picker",
+  "description": "Single-select style preset cards with tone swatches and descriptions.",
+  "category": "Generative",
+  "version": "0.1.0",
+  "status": "stable",
+  "files": [{ "path": "packages/ui/src/style-picker/style-picker.tsx", "type": "registry:ui" }],
+  "capabilities": { "ssr": true, "darkMode": true, "keyboardNavigation": true, "responsive": true, "reducedMotion": true },
+  "dependencies": ["@phosphor-icons/react"],
+  "registryDependencies": [],
+  "variants": { "variant": ["default", "quiet"], "size": ["sm", "md"] }
+}

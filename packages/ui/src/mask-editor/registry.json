@@ -1,0 +1,39 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "mask-editor",
+  "type": "registry:ui",
+  "title": "Mask editor",
+  "description": "Preview a mask as original, mask or overlay with opacity, invert and coverage controls.",
+  "category": "Generative",
+  "version": "0.1.0",
+  "status": "stable",
+  "tags": [
+    "mask-editor",
+    "canvas",
+    "generative"
+  ],
+  "files": [
+    {
+      "path": "packages/ui/src/mask-editor/mask-editor.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "dependencies": [
+    "@phosphor-icons/react",
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "badge",
+    "slider",
+    "switch",
+    "progress",
+    "toggle-group"
+  ]
+}

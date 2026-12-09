@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "video-preview",
+  "type": "registry:ui",
+  "title": "Video Preview",
+  "description": "16:9 video preview panel with simulated playback, seekable progress, time readouts, mute and fullscreen controls.",
+  "category": "Generative",
+  "version": "0.1.0",
+  "status": "stable",
+  "tags": ["video", "preview", "media", "playback", "generative"],
+  "files": [
+    {
+      "path": "packages/ui/src/video-preview/video-preview.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "dependencies": ["@phosphor-icons/react", "class-variance-authority"],
+  "registryDependencies": ["button", "badge", "progress"],
+  "variants": {
+    "variant": ["default", "quiet"],
+    "size": ["sm", "md", "lg"]
+  }
+}

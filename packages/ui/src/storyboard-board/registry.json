@@ -1,0 +1,35 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "storyboard-board",
+  "type": "registry:ui",
+  "title": "Storyboard board",
+  "description": "Horizontal board of numbered shot frames with an add-shot cell.",
+  "category": "Generative",
+  "version": "0.1.0",
+  "status": "stable",
+  "tags": [
+    "storyboard-board",
+    "canvas",
+    "generative"
+  ],
+  "files": [
+    {
+      "path": "packages/ui/src/storyboard-board/storyboard-board.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "dependencies": [
+    "@phosphor-icons/react",
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "badge"
+  ]
+}

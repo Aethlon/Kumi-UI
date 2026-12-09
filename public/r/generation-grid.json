@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "generation-grid",
+  "title": "Generation Grid",
+  "description": "Grid of generation cards with loading placeholders and a result count.",
+  "registryDependencies": [
+    "generation-card",
+    "utils"
+  ],
+  "files": [
+    {
+      "path": ".kumi-registry/generation-grid.tsx",
+      "content": "import { cn } from \"@/lib/utils\"\nimport { GenerationCard } from \"@/components/ui/generation-card\"\nimport { generationGridVariants, type GenerationGridVariantProps } from \"./generation-grid.variants\"\nimport { DEFAULT_GENERATION_GRID_ITEMS, type GenerationGridProps } from \"./generation-grid.types\"\n\nfunction GenerationGrid({\n  className,\n  variant,\n  size,\n  items = DEFAULT_GENERATION_GRID_ITEMS,\n  loadingCount = 0,\n  selectedId = null,\n  onSelect,\n  onUpscale,\n  onVary,\n  onDownload,\n  emptyLabel = \"No generations yet. Run a prompt to fill this grid.\",\n  ...props\n}: GenerationGridProps & GenerationGridVariantProps) {\n  const total = items.length + loadingCount\n\n  return (\n    <div data-slot=\"generation-grid\" className={cn(generationGridVariants({ variant, size }), className)} {...props}>\n      <div className=\"flex flex-wrap items-center justify-between gap-2\">\n        <p className=\"font-dotmatrix text-xs text-muted-foreground tabular-nums\" aria-live=\"polite\">\n          {String(total).padStart(2, \"0\")} RESULTS\n          {loadingCount > 0 ? ` · ${loadingCount} QUEUED` : \"\"}\n          {selectedId ? ` · SELECTED ${selectedId.toUpperCase()}` : \"\"}\n        </p>\n      </div>\n\n      {total === 0 ? (\n        <p className=\"rounded-2xl border border-border/35 bg-card px-4 py-10 text-center text-sm font-normal text-muted-foreground\">\n          {emptyLabel}\n        </p>\n      ) : (\n        <div className=\"grid min-w-0 grid-cols-2 gap-3 lg:grid-cols-3\" aria-busy={loadingCount > 0 || undefined}>\n          {items.map((item) => (\n            <GenerationCard\n              key={item.id}\n              prompt={item.prompt}\n              seed={item.seed}\n              model={item.model}\n              styleLabel={item.styleLabel}\n              status={item.status}\n              progress={item.progress}\n              tone={item.tone}\n              imageLabel={item.imageLabel}\n              selected={selectedId === item.id}\n              onSelect={onSelect ? () => onSelect(item.id) : undefined}\n              onUpscale={onUpscale ? () => onUpscale(item.id) : undefined}\n              onVary={onVary ? () => onVary(item.id) : undefined}\n              onDownload={onDownload ? () => onDownload(item.id) : undefined}\n            />\n          ))}\n          {Array.from({ length: loadingCount }, (_, i) => (\n            <div\n              key={`loading-${i}`}\n              data-slot=\"generation-grid-placeholder\"\n              aria-hidden=\"true\"\n              className=\"flex aspect-[4/5] min-w-0 flex-col gap-3 rounded-2xl border border-border/35 bg-card p-3 motion-safe:animate-pulse\"\n            >\n              <div className=\"min-h-0 flex-1 rounded-xl bg-muted/70\" />\n              <div className=\"h-3 w-3/4 rounded bg-muted\" />\n              <div className=\"h-3 w-1/2 rounded bg-muted\" />\n              <span className=\"font-dotmatrix text-[0.65rem] text-muted-foreground\">QUEUED</span>\n            </div>\n          ))}\n        </div>\n      )}\n    </div>\n  )\n}\n\nexport { GenerationGrid }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

@@ -1,0 +1,48 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "embed-card",
+  "type": "registry:ui",
+  "title": "Embed Card",
+  "description": "External link preview card with tonal provider tile, dotmatrix host and path, clamped description, copy and open-external actions.",
+  "category": "Generative",
+  "version": "0.1.0",
+  "status": "stable",
+  "files": [
+    {
+      "path": "packages/ui/src/embed-card/embed-card.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "dependencies": [
+    "@phosphor-icons/react",
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "badge",
+    "button"
+  ],
+  "tags": [
+    "embed",
+    "link-preview",
+    "external-link",
+    "provider",
+    "generative"
+  ],
+  "variants": {
+    "variant": [
+      "default",
+      "quiet"
+    ],
+    "size": [
+      "sm",
+      "default"
+    ]
+  }
+}

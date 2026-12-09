@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "seed-control",
+  "title": "Seed Control",
+  "description": "Numeric seed input with dice randomize and a lock toggle.",
+  "dependencies": [
+    "@phosphor-icons/react"
+  ],
+  "registryDependencies": [
+    "button",
+    "input",
+    "switch",
+    "utils"
+  ],
+  "files": [
+    {
+      "path": ".kumi-registry/seed-control.tsx",
+      "content": "import * as React from \"react\"\nimport { DiceSix, LockSimple, LockSimpleOpen } from \"@phosphor-icons/react\"\n\nimport { cn } from \"@/lib/utils\"\nimport { Button } from \"@/components/ui/button\"\nimport { Input } from \"@/components/ui/input\"\nimport { Switch } from \"@/components/ui/switch\"\nimport { seedControlVariants, type SeedControlVariantProps } from \"./seed-control.variants\"\nimport type { SeedControlProps } from \"./seed-control.types\"\n\nfunction randomSeed(): number {\n  return Math.floor(Math.random() * 1_000_000_000)\n}\n\nfunction SeedControl({\n  className,\n  variant,\n  size,\n  value,\n  defaultValue = 42107,\n  onValueChange,\n  locked,\n  defaultLocked = false,\n  onLockedChange,\n  disabled = false,\n  label = \"Seed\",\n  id,\n  ...props\n}: SeedControlProps & SeedControlVariantProps) {\n  const generatedId = React.useId()\n  const inputId = id ?? generatedId\n  const [internalValue, setInternalValue] = React.useState(defaultValue)\n  const [internalLocked, setInternalLocked] = React.useState(defaultLocked)\n  const seed = value ?? internalValue\n  const isLocked = locked ?? internalLocked\n  const controlsDisabled = disabled || isLocked\n\n  function commit(next: number) {\n    if (value === undefined) setInternalValue(next)\n    onValueChange?.(next)\n  }\n\n  function toggleLocked(next: boolean) {\n    if (locked === undefined) setInternalLocked(next)\n    onLockedChange?.(next)\n  }\n\n  function handleInput(event: React.ChangeEvent<HTMLInputElement>) {\n    const digits = event.target.value.replace(/[^0-9]/g, \"\")\n    if (digits === \"\") {\n      commit(0)\n      return\n    }\n    const parsed = Number.parseInt(digits, 10)\n    if (Number.isFinite(parsed)) commit(Math.min(parsed, 999_999_999))\n  }\n\n  return (\n    <div data-slot=\"seed-control\" className={cn(seedControlVariants({ variant, size }), className)} {...props}>\n      <div className=\"flex items-center justify-between gap-2\">\n        <label htmlFor={inputId} className=\"text-sm font-normal text-foreground\">{label}</label>\n        <span aria-live=\"polite\" className=\"font-dotmatrix text-[0.65rem] text-muted-foreground tabular-nums\">\n          {isLocked ? \"LOCKED\" : \"FREE\"}\n        </span>\n      </div>\n      <div className=\"flex min-w-0 items-center gap-1.5\">\n        <Input\n          id={inputId}\n          type=\"text\"\n          inputMode=\"numeric\"\n          aria-describedby={`${inputId}-hint`}\n          value={String(seed)}\n          onChange={handleInput}\n          disabled={controlsDisabled}\n          className=\"min-w-0 flex-1 font-dotmatrix tabular-nums\"\n        />\n        <Button\n          type=\"button\"\n          size=\"icon\"\n          variant=\"secondary\"\n          aria-label=\"Randomize seed\"\n          title=\"Randomize seed\"\n          disabled={controlsDisabled}\n          onClick={() => commit(randomSeed())}\n        >\n          <DiceSix size={16} weight=\"light\" aria-hidden />\n        </Button>\n      </div>\n      <div className=\"flex flex-wrap items-center gap-2\">\n        <Switch checked={isLocked} onCheckedChange={toggleLocked} disabled={disabled} aria-label=\"Lock seed\" />\n        <span className=\"flex items-center gap-1 text-sm font-normal text-muted-foreground\">\n          {isLocked ? <LockSimple size={16} weight=\"light\" aria-hidden /> : <LockSimpleOpen size={16} weight=\"light\" aria-hidden />}\n          {isLocked ? \"Seed locked for reproducibility\" : \"Lock to reproduce this exact result\"}\n        </span>\n      </div>\n      <p id={`${inputId}-hint`} className=\"font-dotmatrix text-[0.65rem] text-muted-foreground\">\n        0–999,999,999 · DICE ROLLS A NEW SEED\n      </p>\n    </div>\n  )\n}\n\nexport { SeedControl }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

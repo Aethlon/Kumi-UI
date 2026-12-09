@@ -1,0 +1,15 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "model-picker-gen",
+  "type": "registry:ui",
+  "title": "Model Picker Gen",
+  "description": "Generation model list with dotmatrix size and VRAM meta and a VRAM budget flag.",
+  "category": "Generative",
+  "version": "0.1.0",
+  "status": "stable",
+  "files": [{ "path": "packages/ui/src/model-picker-gen/model-picker-gen.tsx", "type": "registry:ui" }],
+  "capabilities": { "ssr": true, "darkMode": true, "keyboardNavigation": true, "responsive": true, "reducedMotion": true },
+  "dependencies": ["@phosphor-icons/react"],
+  "registryDependencies": ["badge"],
+  "variants": { "variant": ["default", "quiet"], "size": ["sm", "md"] }
+}

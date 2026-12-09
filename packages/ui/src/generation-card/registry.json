@@ -1,0 +1,15 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "generation-card",
+  "type": "registry:ui",
+  "title": "Generation Card",
+  "description": "Single generated result with prompt, seed and upscale, vary and download actions.",
+  "category": "Generative",
+  "version": "0.1.0",
+  "status": "stable",
+  "files": [{ "path": "packages/ui/src/generation-card/generation-card.tsx", "type": "registry:ui" }],
+  "capabilities": { "ssr": true, "darkMode": true, "keyboardNavigation": true, "responsive": true, "reducedMotion": true },
+  "dependencies": ["@phosphor-icons/react"],
+  "registryDependencies": ["badge", "button", "progress"],
+  "variants": { "variant": ["default", "quiet"], "size": ["sm", "md"], "tone": ["sky", "emerald", "amber", "violet", "cyan", "rose", "orange"] }
+}

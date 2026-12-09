@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "media-grid",
+  "title": "Media Grid",
+  "description": "Responsive grid of media cards with single-item playback.",
+  "dependencies": [
+    "@phosphor-icons/react"
+  ],
+  "registryDependencies": [
+    "badge",
+    "media-card",
+    "media-card.types",
+    "utils"
+  ],
+  "files": [
+    {
+      "path": ".kumi-registry/media-grid.tsx",
+      "content": "import * as React from \"react\"\nimport { VideoCamera } from \"@phosphor-icons/react\"\n\nimport { cn } from \"@/lib/utils\"\n\nimport { Badge } from \"@/components/ui/badge\"\nimport { MediaCard } from \"@/components/ui/media-card\"\nimport type { MediaItem } from \"@/components/ui/media-card.types\"\nimport {\n  mediaGridColumnsVariants,\n  mediaGridVariants,\n  type MediaGridVariantProps,\n} from \"./media-grid.variants\"\nimport type { MediaGridProps } from \"./media-grid.types\"\n\nfunction MediaGrid({\n  items,\n  playingId,\n  defaultPlayingId = null,\n  onPlayingChange,\n  title,\n  emptyTitle = \"No media yet\",\n  emptyDescription = \"Videos you generate or upload will appear here.\",\n  variant,\n  size = \"default\",\n  className,\n  ...props\n}: MediaGridProps & MediaGridVariantProps) {\n  const [internal, setInternal] = React.useState<string | null>(defaultPlayingId)\n  const activeId = playingId !== undefined ? playingId : internal\n\n  function handleToggle(media: MediaItem, next: boolean) {\n    const id = next ? media.id : null\n    if (playingId === undefined) setInternal(id)\n    onPlayingChange?.(id, media, next)\n  }\n\n  return (\n    <div\n      data-slot=\"media-grid\"\n      data-size={size}\n      className={cn(mediaGridVariants({ variant, size }), className)}\n      {...props}\n    >\n      {title || items.length > 0 ? (\n        <div className=\"flex min-w-0 flex-wrap items-center gap-2\">\n          {title ? (\n            <h3 className=\"min-w-0 flex-1 truncate text-sm font-normal text-foreground\">{title}</h3>\n          ) : (\n            <span className=\"min-w-0 flex-1\" />\n          )}\n          <Badge\n            variant=\"outline\"\n            aria-live=\"polite\"\n            className=\"font-dotmatrix text-[0.7rem] tracking-wide text-muted-foreground uppercase tabular-nums\"\n          >\n            {activeId ? \"1 playing\" : `${items.length} videos`}\n          </Badge>\n        </div>\n      ) : null}\n\n      {items.length === 0 ? (\n        <div\n          data-slot=\"media-grid-empty\"\n          className=\"flex flex-col items-center gap-2 rounded-2xl border border-border/35 bg-muted/30 px-4 py-10 text-center\"\n        >\n          <span className=\"flex size-10 items-center justify-center rounded-xl bg-muted text-muted-foreground\">\n            <VideoCamera size={20} weight=\"light\" aria-hidden />\n          </span>\n          <p className=\"text-sm font-normal text-foreground\">{emptyTitle}</p>\n          <p className=\"max-w-xs text-sm font-normal text-muted-foreground\">{emptyDescription}</p>\n        </div>\n      ) : (\n        <div className={cn(mediaGridColumnsVariants({ size }))}>\n          {items.map((item) => (\n            <MediaCard\n              key={item.id}\n              media={item}\n              playing={activeId === item.id}\n              onPlayToggle={handleToggle}\n            />\n          ))}\n        </div>\n      )}\n    </div>\n  )\n}\n\nexport { MediaGrid }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

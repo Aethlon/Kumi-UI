@@ -1,0 +1,36 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "inpaint-canvas",
+  "type": "registry:ui",
+  "title": "Inpaint canvas",
+  "description": "Paint a mask over an image, then clear or apply it for regeneration.",
+  "category": "Generative",
+  "version": "0.1.0",
+  "status": "stable",
+  "tags": [
+    "inpaint-canvas",
+    "canvas",
+    "generative"
+  ],
+  "files": [
+    {
+      "path": "packages/ui/src/inpaint-canvas/inpaint-canvas.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "dependencies": [
+    "@phosphor-icons/react",
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "button",
+    "badge"
+  ]
+}

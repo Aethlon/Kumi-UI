@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "gallery-block",
+  "type": "registry:ui",
+  "title": "Gallery Block",
+  "description": "Gallery section with heading and a masonry or grid of selectable pieces with hover caption bars.",
+  "category": "Generative",
+  "version": "0.1.0",
+  "status": "stable",
+  "tags": ["gallery", "section", "masonry", "grid", "media", "selection"],
+  "dependencies": ["@phosphor-icons/react", "class-variance-authority"],
+  "registryDependencies": ["@kumi/utils", "@kumi/badge"],
+  "files": [
+    {
+      "path": "packages/ui/src/gallery-block/gallery-block.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "variants": {
+    "layout": ["masonry", "grid"],
+    "columns": ["2", "3", "4"]
+  }
+}

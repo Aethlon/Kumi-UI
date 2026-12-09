@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "page-builder-bar",
+  "type": "registry:ui",
+  "title": "Page builder bar",
+  "description": "Builder top toolbar: device toggle, zoom, undo/redo, preview switch, save status and publish action.",
+  "category": "Generative",
+  "version": "0.1.0",
+  "status": "stable",
+  "tags": ["page-builder-bar", "builder", "toolbar", "generative"],
+  "files": [
+    {
+      "path": "packages/ui/src/page-builder-bar/page-builder-bar.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "dependencies": ["@phosphor-icons/react", "class-variance-authority"],
+  "registryDependencies": ["badge", "button", "select", "separator", "switch", "toggle-group"],
+  "variants": {
+    "variant": ["default", "plain"],
+    "size": ["default", "sm"]
+  }
+}

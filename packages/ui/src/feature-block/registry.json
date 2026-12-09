@@ -1,0 +1,29 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "feature-block",
+  "type": "registry:ui",
+  "title": "Feature Block",
+  "description": "Section heading with a responsive grid of icon feature cells.",
+  "category": "Generative",
+  "version": "0.1.0",
+  "status": "stable",
+  "tags": ["feature", "section", "grid", "marketing"],
+  "dependencies": ["class-variance-authority"],
+  "registryDependencies": ["@kumi/utils"],
+  "files": [
+    {
+      "path": "packages/ui/src/feature-block/feature-block.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "variants": {
+    "columns": ["2", "3", "4"]
+  }
+}

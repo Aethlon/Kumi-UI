@@ -1,0 +1,29 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "preset-card",
+  "type": "registry:ui",
+  "title": "Preset Card",
+  "description": "Generation preset card with dotmatrix model and guidance meta, parameter rows, apply state, and duplicate/delete actions.",
+  "category": "Generative",
+  "version": "0.1.0",
+  "status": "stable",
+  "files": [
+    {
+      "path": "packages/ui/src/preset-card/preset-card.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "dependencies": ["@phosphor-icons/react", "class-variance-authority"],
+  "registryDependencies": ["badge", "button", "switch"],
+  "variants": {
+    "variant": ["default", "muted"],
+    "size": ["sm", "md"]
+  }
+}

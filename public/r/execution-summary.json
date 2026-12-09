@@ -3,14 +3,17 @@
   "name": "execution-summary",
   "title": "Execution summary",
   "description": "Completed work, outcome and run metrics.",
+  "dependencies": [
+    "@phosphor-icons/react"
+  ],
   "registryDependencies": [
-    "badge",
+    "agent-ui",
     "utils"
   ],
   "files": [
     {
       "path": ".kumi-registry/execution-summary.tsx",
-      "content": "import { Badge } from \"@/components/ui/badge\"\nimport { cn } from \"@/lib/utils\"\n\ninterface SummaryMetric {\n  label: string\n  value: string\n}\n\nfunction ExecutionSummary({\n  title = \"Execution summary\",\n  outcome = \"complete\",\n  summary,\n  metrics = [],\n  className,\n}: {\n  title?: string\n  outcome?: string\n  summary?: string\n  metrics?: SummaryMetric[]\n  className?: string\n}) {\n  return (\n    <div\n      data-slot=\"execution-summary\"\n      className={cn(\"flex w-full max-w-md flex-col gap-3 rounded-2xl bg-card p-4 shadow-[var(--shadow-card)]\", className)}\n    >\n      <div className=\"flex items-center justify-between gap-3\">\n        <p className=\"text-sm font-normal text-foreground\">{title}</p>\n        <Badge className=\"bg-brand/10 font-dotmatrix text-[0.6rem] text-brand\">\n          {outcome.toUpperCase()}\n        </Badge>\n      </div>\n      {summary ? (\n        <p className=\"text-sm font-normal text-muted-foreground\">{summary}</p>\n      ) : null}\n      {metrics.length > 0 ? (\n        <div className=\"grid grid-cols-3 gap-3\">\n          {metrics.map((metric) => (\n            <div key={metric.label} className=\"grid gap-1\">\n              <span className=\"text-micro\">{metric.label}</span>\n              <span className=\"truncate font-dotmatrix text-base text-foreground\">\n                {metric.value}\n              </span>\n            </div>\n          ))}\n        </div>\n      ) : null}\n    </div>\n  )\n}\n\nexport { ExecutionSummary }\nexport type { SummaryMetric }\n",
+      "content": "import { CheckCircle } from \"@phosphor-icons/react\"\n\nimport {\n  AgentStatusPill,\n  AgentSurface,\n  AgentSurfaceHeader,\n  AgentTelemetryStrip,\n} from \"@/components/ui/agent-ui\"\nimport { cn } from \"@/lib/utils\"\n\ninterface SummaryMetric {\n  label: string\n  value: string\n}\n\nfunction ExecutionSummary({\n  title = \"Execution summary\",\n  outcome = \"complete\",\n  summary,\n  metrics = [],\n  className,\n}: {\n  title?: string\n  outcome?: string\n  summary?: string\n  metrics?: SummaryMetric[]\n  className?: string\n}) {\n  const pillStatus = outcome.toLowerCase().includes(\"fail\")\n    ? \"failed\"\n    : outcome.toLowerCase().includes(\"wait\")\n      ? \"waiting\"\n      : \"done\"\n\n  return (\n    <AgentSurface\n      data-slot=\"execution-summary\"\n      className={cn(\"max-w-md\", className)}\n    >\n      <AgentSurfaceHeader\n        icon={<CheckCircle size={16} weight=\"light\" className=\"text-foreground\" aria-hidden />}\n        title={title}\n        right={<AgentStatusPill status={pillStatus} label={outcome} />}\n      />\n      {summary ? (\n        <p className=\"text-xs leading-relaxed text-muted-foreground\">{summary}</p>\n      ) : null}\n      {metrics.length > 0 ? (\n        <AgentTelemetryStrip\n          cells={metrics.map((m) => ({ label: m.label, value: m.value }))}\n        />\n      ) : null}\n    </AgentSurface>\n  )\n}\n\nexport { ExecutionSummary }\nexport type { SummaryMetric }\n",
       "type": "registry:ui"
     }
   ],

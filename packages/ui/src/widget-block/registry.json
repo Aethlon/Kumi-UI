@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "widget-block",
+  "type": "registry:ui",
+  "title": "Widget Block",
+  "description": "Finished dashboard tile shell with icon-tile header, status dot and badge, overflow menu, content slot, and dotmatrix footer meta.",
+  "category": "Generative",
+  "version": "0.1.0",
+  "status": "stable",
+  "files": [
+    {
+      "path": "packages/ui/src/widget-block/widget-block.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "dependencies": ["class-variance-authority"],
+  "registryDependencies": ["badge", "button", "dropdown-menu"],
+  "tags": ["widget", "dashboard", "tile", "card"],
+  "variants": {
+    "variant": ["default", "muted"],
+    "size": ["compact", "default", "wide"]
+  }
+}

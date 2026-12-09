@@ -1,0 +1,58 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "block-builder",
+  "type": "registry:ui",
+  "title": "Block Builder",
+  "description": "Page block builder with a block palette, reorderable canvas rows, visibility toggles, and a desktop/mobile canvas preview.",
+  "category": "Generative",
+  "version": "0.1.0",
+  "status": "stable",
+  "files": [
+    {
+      "path": "packages/ui/src/block-builder/block-builder.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "dependencies": [
+    "@phosphor-icons/react",
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "badge",
+    "button",
+    "switch"
+  ],
+  "tags": [
+    "block-builder",
+    "page-builder",
+    "canvas",
+    "generative"
+  ],
+  "variants": {
+    "variant": [
+      "default",
+      "plain"
+    ],
+    "size": [
+      "default",
+      "sm"
+    ],
+    "device": [
+      "desktop",
+      "mobile"
+    ],
+    "type": [
+      "hero",
+      "cta",
+      "features",
+      "pricing"
+    ]
+  }
+}

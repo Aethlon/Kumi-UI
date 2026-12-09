@@ -1,0 +1,31 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "layout-card",
+  "type": "registry:ui",
+  "title": "Layout card",
+  "description": "Layout preset card with a token-block wireframe preview, breakpoint meta and select state.",
+  "category": "Generative",
+  "version": "0.1.0",
+  "status": "stable",
+  "tags": ["layout", "preset", "wireframe", "generative", "card"],
+  "files": [
+    {
+      "path": "packages/ui/src/layout-card/layout-card.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "dependencies": ["class-variance-authority"],
+  "registryDependencies": ["badge", "button"],
+  "variants": {
+    "variant": ["default", "quiet"],
+    "size": ["default", "sm"],
+    "pattern": ["hero-left", "hero-center", "split", "grid"]
+  }
+}

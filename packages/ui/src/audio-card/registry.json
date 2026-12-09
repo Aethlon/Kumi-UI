@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "audio-card",
+  "type": "registry:ui",
+  "title": "Audio Card",
+  "description": "Audio track card with a data-driven waveform, simulated play/pause and seek, and dotmatrix times.",
+  "category": "Generative",
+  "version": "0.1.0",
+  "status": "stable",
+  "files": [
+    {
+      "path": "packages/ui/src/audio-card/audio-card.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "tags": ["audio", "card", "waveform", "player", "generative"],
+  "dependencies": ["@phosphor-icons/react"],
+  "registryDependencies": ["button", "badge", "progress", "utils"],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "variants": {
+    "variant": ["default", "quiet", "muted"],
+    "size": ["sm", "md", "lg"]
+  }
+}

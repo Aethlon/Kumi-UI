@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "block-card",
+  "type": "registry:ui",
+  "title": "Block Card",
+  "description": "Page-builder block card with preview, type badge, drag handle, duplicate/delete actions, and a visibility toggle.",
+  "category": "Generative",
+  "version": "0.1.0",
+  "status": "stable",
+  "files": [
+    {
+      "path": "packages/ui/src/block-card/block-card.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "dependencies": ["@phosphor-icons/react", "class-variance-authority"],
+  "registryDependencies": ["badge", "button", "switch"],
+  "variants": {
+    "variant": ["default", "muted"],
+    "size": ["sm", "md"],
+    "state": ["visible", "hidden"]
+  }
+}

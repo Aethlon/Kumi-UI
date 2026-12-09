@@ -1,0 +1,15 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "seed-control",
+  "type": "registry:ui",
+  "title": "Seed Control",
+  "description": "Numeric seed input with dice randomize and a lock toggle.",
+  "category": "Generative",
+  "version": "0.1.0",
+  "status": "stable",
+  "files": [{ "path": "packages/ui/src/seed-control/seed-control.tsx", "type": "registry:ui" }],
+  "capabilities": { "ssr": true, "darkMode": true, "keyboardNavigation": true, "responsive": true, "reducedMotion": true },
+  "dependencies": ["@phosphor-icons/react"],
+  "registryDependencies": ["button", "input", "switch"],
+  "variants": { "variant": ["default", "quiet"], "size": ["sm", "md"] }
+}

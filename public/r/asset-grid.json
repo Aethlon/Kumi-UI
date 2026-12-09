@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "asset-grid",
+  "title": "Asset Grid",
+  "description": "Responsive grid of asset cards with a live selection-count header and select-all/clear.",
+  "dependencies": [
+    "@phosphor-icons/react"
+  ],
+  "registryDependencies": [
+    "asset-card",
+    "asset-card.types",
+    "badge",
+    "button",
+    "utils"
+  ],
+  "files": [
+    {
+      "path": ".kumi-registry/asset-grid.tsx",
+      "content": "import * as React from \"react\"\nimport { Image } from \"@phosphor-icons/react\"\n\nimport { cn } from \"@/lib/utils\"\n\nimport { AssetCard } from \"@/components/ui/asset-card\"\nimport type { AssetItem } from \"@/components/ui/asset-card.types\"\nimport { Badge } from \"@/components/ui/badge\"\nimport { Button } from \"@/components/ui/button\"\nimport {\n  assetGridColumnsVariants,\n  assetGridVariants,\n  type AssetGridVariantProps,\n} from \"./asset-grid.variants\"\nimport type { AssetGridProps } from \"./asset-grid.types\"\n\nfunction AssetGrid({\n  assets,\n  selectedIds,\n  defaultSelectedIds = [],\n  onSelectionChange,\n  onPreview,\n  onDownload,\n  onDelete,\n  title,\n  emptyTitle = \"No assets yet\",\n  emptyDescription = \"Assets you generate or upload will appear here.\",\n  variant,\n  size = \"default\",\n  className,\n  ...props\n}: AssetGridProps & AssetGridVariantProps) {\n  const [internal, setInternal] = React.useState<string[]>(defaultSelectedIds)\n  const selected = selectedIds ?? internal\n\n  function commit(next: string[]) {\n    if (selectedIds === undefined) setInternal(next)\n    onSelectionChange?.(next)\n  }\n\n  function toggle(asset: AssetItem, next: boolean) {\n    commit(next ? [...selected, asset.id] : selected.filter((id) => id !== asset.id))\n  }\n\n  function selectAll() {\n    commit(assets.map((asset) => asset.id))\n  }\n\n  function clear() {\n    commit([])\n  }\n\n  const showHeader = Boolean(title || assets.length > 0)\n\n  return (\n    <div\n      data-slot=\"asset-grid\"\n      data-size={size}\n      className={cn(assetGridVariants({ variant, size }), className)}\n      {...props}\n    >\n      {showHeader ? (\n        <div className=\"flex min-w-0 flex-wrap items-center gap-2\">\n          {title ? (\n            <h3 className=\"min-w-0 flex-1 truncate text-sm font-normal text-foreground\">{title}</h3>\n          ) : (\n            <span className=\"min-w-0 flex-1\" />\n          )}\n          <Badge\n            variant=\"outline\"\n            aria-live=\"polite\"\n            className=\"font-dotmatrix text-[0.7rem] tracking-wide text-muted-foreground uppercase tabular-nums\"\n          >\n            {selected.length} selected\n          </Badge>\n          <Button variant=\"ghost\" size=\"sm\" onClick={selectAll} disabled={assets.length === 0}>\n            Select all\n          </Button>\n          <Button variant=\"ghost\" size=\"sm\" onClick={clear} disabled={selected.length === 0}>\n            Clear\n          </Button>\n        </div>\n      ) : null}\n\n      {assets.length === 0 ? (\n        <div\n          data-slot=\"asset-grid-empty\"\n          className=\"flex flex-col items-center gap-2 rounded-2xl border border-border/35 bg-muted/30 px-4 py-10 text-center\"\n        >\n          <span className=\"flex size-10 items-center justify-center rounded-xl bg-muted text-muted-foreground\">\n            <Image size={20} weight=\"light\" aria-hidden />\n          </span>\n          <p className=\"text-sm font-normal text-foreground\">{emptyTitle}</p>\n          <p className=\"max-w-xs text-sm font-normal text-muted-foreground\">{emptyDescription}</p>\n        </div>\n      ) : (\n        <div className={cn(assetGridColumnsVariants({ size }))}>\n          {assets.map((asset) => (\n            <AssetCard\n              key={asset.id}\n              asset={asset}\n              selected={selected.includes(asset.id)}\n              onToggleSelect={toggle}\n              onPreview={onPreview}\n              onDownload={onDownload}\n              onDelete={onDelete}\n            />\n          ))}\n        </div>\n      )}\n    </div>\n  )\n}\n\nexport { AssetGrid }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

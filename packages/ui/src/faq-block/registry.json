@@ -1,0 +1,27 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "faq-block",
+  "type": "registry:ui",
+  "title": "FAQ Block",
+  "description": "FAQ section with heading and single- or multiple-open accordion answers.",
+  "category": "Generative",
+  "version": "0.1.0",
+  "status": "stable",
+  "tags": ["faq", "accordion", "disclosure", "support"],
+  "files": [
+    {
+      "path": "packages/ui/src/faq-block/faq-block.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "dependencies": ["class-variance-authority"],
+  "registryDependencies": ["@kumi/accordion", "@kumi/utils"],
+  "variants": { "variant": ["default", "card"] }
+}

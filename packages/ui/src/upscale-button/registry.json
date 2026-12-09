@@ -1,0 +1,15 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "upscale-button",
+  "type": "registry:ui",
+  "title": "Upscale Button",
+  "description": "Upscale button with a 2x and 4x scale popover and a loading progress state.",
+  "category": "Generative",
+  "version": "0.1.0",
+  "status": "stable",
+  "files": [{ "path": "packages/ui/src/upscale-button/upscale-button.tsx", "type": "registry:ui" }],
+  "capabilities": { "ssr": true, "darkMode": true, "keyboardNavigation": true, "responsive": true, "reducedMotion": true },
+  "dependencies": ["@phosphor-icons/react"],
+  "registryDependencies": ["button", "popover", "progress", "spinner"],
+  "variants": { "variant": ["default", "quiet"], "size": ["sm", "md"] }
+}

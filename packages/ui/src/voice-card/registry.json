@@ -1,0 +1,29 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "voice-card",
+  "type": "registry:ui",
+  "title": "Voice Card",
+  "description": "Single voice profile with avatar sigil, language and style badges, sample-rate meta, preview playback and selected state.",
+  "category": "Generative",
+  "version": "0.1.0",
+  "status": "stable",
+  "files": [
+    {
+      "path": "packages/ui/src/voice-card/voice-card.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "dependencies": ["@phosphor-icons/react", "class-variance-authority"],
+  "registryDependencies": ["avatar", "badge", "button"],
+  "variants": {
+    "variant": ["default", "quiet"],
+    "selected": [true, false]
+  }
+}

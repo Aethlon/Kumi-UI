@@ -1,0 +1,29 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "form-block",
+  "type": "registry:ui",
+  "title": "Form Block",
+  "description": "Matte signup and newsletter section composing Input and Button, with email validation, an optional name field, and a success readout.",
+  "category": "Generative",
+  "version": "0.1.0",
+  "status": "stable",
+  "files": [
+    {
+      "path": "packages/ui/src/form-block/form-block.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "dependencies": ["@phosphor-icons/react", "class-variance-authority"],
+  "registryDependencies": ["badge", "button", "input"],
+  "tags": ["form", "signup", "newsletter", "email", "validation"],
+  "variants": {
+    "surface": ["card", "flat", "tonal"]
+  }
+}

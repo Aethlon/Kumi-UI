@@ -50,6 +50,7 @@
   <url><loc>https://kumi.aethlon.xyz/components/agent-tree</loc></url>
   <url><loc>https://kumi.aethlon.xyz/components/agent-workbench</loc></url>
   <url><loc>https://kumi.aethlon.xyz/components/ai-answer</loc></url>
+  <url><loc>https://kumi.aethlon.xyz/components/ai-form-builder</loc></url>
   <url><loc>https://kumi.aethlon.xyz/components/alert</loc></url>
   <url><loc>https://kumi.aethlon.xyz/components/alert-dialog</loc></url>
   <url><loc>https://kumi.aethlon.xyz/components/api-playground</loc></url>
@@ -57,10 +58,18 @@
   <url><loc>https://kumi.aethlon.xyz/components/approval-card</loc></url>
   <url><loc>https://kumi.aethlon.xyz/components/approval-gates</loc></url>
   <url><loc>https://kumi.aethlon.xyz/components/approval-queue</loc></url>
+  <url><loc>https://kumi.aethlon.xyz/components/artboard</loc></url>
   <url><loc>https://kumi.aethlon.xyz/components/artifact</loc></url>
+  <url><loc>https://kumi.aethlon.xyz/components/aspect-picker</loc></url>
   <url><loc>https://kumi.aethlon.xyz/components/aspect-ratio</loc></url>
+  <url><loc>https://kumi.aethlon.xyz/components/asset-card</loc></url>
+  <url><loc>https://kumi.aethlon.xyz/components/asset-grid</loc></url>
+  <url><loc>https://kumi.aethlon.xyz/components/asset-list</loc></url>
+  <url><loc>https://kumi.aethlon.xyz/components/asset-picker</loc></url>
   <url><loc>https://kumi.aethlon.xyz/components/attachment-preview</loc></url>
   <url><loc>https://kumi.aethlon.xyz/components/attachment-tray</loc></url>
+  <url><loc>https://kumi.aethlon.xyz/components/audio-card</loc></url>
+  <url><loc>https://kumi.aethlon.xyz/components/audio-player-card</loc></url>
   <url><loc>https://kumi.aethlon.xyz/components/audio-waveform</loc></url>
   <url><loc>https://kumi.aethlon.xyz/components/autonomy-dial</loc></url>
   <url><loc>https://kumi.aethlon.xyz/components/avatar</loc></url>
@@ -68,20 +77,27 @@
   <url><loc>https://kumi.aethlon.xyz/components/back-to-top</loc></url>
   <url><loc>https://kumi.aethlon.xyz/components/badge</loc></url>
   <url><loc>https://kumi.aethlon.xyz/components/banner</loc></url>
+  <url><loc>https://kumi.aethlon.xyz/components/before-after-slider</loc></url>
   <url><loc>https://kumi.aethlon.xyz/components/billing-schedule</loc></url>
+  <url><loc>https://kumi.aethlon.xyz/components/block-builder</loc></url>
+  <url><loc>https://kumi.aethlon.xyz/components/block-card</loc></url>
   <url><loc>https://kumi.aethlon.xyz/components/blur-text</loc></url>
   <url><loc>https://kumi.aethlon.xyz/components/bottom-nav</loc></url>
   <url><loc>https://kumi.aethlon.xyz/components/breadcrumb</loc></url>
   <url><loc>https://kumi.aethlon.xyz/components/breakdown-chart</loc></url>
+  <url><loc>https://kumi.aethlon.xyz/components/brush-tools</loc></url>
   <url><loc>https://kumi.aethlon.xyz/components/bubble</loc></url>
   <url><loc>https://kumi.aethlon.xyz/components/button</loc></url>
   <url><loc>https://kumi.aethlon.xyz/components/button-group</loc></url>
   <url><loc>https://kumi.aethlon.xyz/components/calendar</loc></url>
   <url><loc>https://kumi.aethlon.xyz/components/canvas-artifact</loc></url>
+  <url><loc>https://kumi.aethlon.xyz/components/canvas-frame</loc></url>
+  <url><loc>https://kumi.aethlon.xyz/components/canvas-toolbar</loc></url>
   <url><loc>https://kumi.aethlon.xyz/components/card</loc></url>
   <url><loc>https://kumi.aethlon.xyz/components/carousel</loc></url>
   <url><loc>https://kumi.aethlon.xyz/components/case-model</loc></url>
   <url><loc>https://kumi.aethlon.xyz/components/change-summary</loc></url>
+  <url><loc>https://kumi.aethlon.xyz/components/character-card</loc></url>
   <url><loc>https://kumi.aethlon.xyz/components/chart</loc></url>
   <url><loc>https://kumi.aethlon.xyz/components/chart-artifact</loc></url>
   <url><loc>https://kumi.aethlon.xyz/components/chart-widget</loc></url>
@@ -119,6 +135,7 @@
   <url><loc>https://kumi.aethlon.xyz/components/cost-waterfall</loc></url>
   <url><loc>https://kumi.aethlon.xyz/components/count-up</loc></url>
   <url><loc>https://kumi.aethlon.xyz/components/critical-path</loc></url>
+  <url><loc>https://kumi.aethlon.xyz/components/cta-block</loc></url>
   <url><loc>https://kumi.aethlon.xyz/components/data-table</loc></url>
   <url><loc>https://kumi.aethlon.xyz/components/date-picker</loc></url>
   <url><loc>https://kumi.aethlon.xyz/components/date-range-picker</loc></url>
@@ -144,6 +161,8 @@
   <url><loc>https://kumi.aethlon.xyz/components/dropzone</loc></url>
   <url><loc>https://kumi.aethlon.xyz/components/editor-tabs</loc></url>
   <url><loc>https://kumi.aethlon.xyz/components/email-draft</loc></url>
+  <url><loc>https://kumi.aethlon.xyz/components/embed-block</loc></url>
+  <url><loc>https://kumi.aethlon.xyz/components/embed-card</loc></url>
   <url><loc>https://kumi.aethlon.xyz/components/emoji-picker</loc></url>
   <url><loc>https://kumi.aethlon.xyz/components/empty</loc></url>
   <url><loc>https://kumi.aethlon.xyz/components/empty-state</loc></url>
@@ -159,7 +178,10 @@
   <url><loc>https://kumi.aethlon.xyz/components/extraction-review</loc></url>
   <url><loc>https://kumi.aethlon.xyz/components/fallback-chain</loc></url>
   <url><loc>https://kumi.aethlon.xyz/components/fan-out-grid</loc></url>
+  <url><loc>https://kumi.aethlon.xyz/components/faq-block</loc></url>
+  <url><loc>https://kumi.aethlon.xyz/components/feature-block</loc></url>
   <url><loc>https://kumi.aethlon.xyz/components/field</loc></url>
+  <url><loc>https://kumi.aethlon.xyz/components/field-builder</loc></url>
   <url><loc>https://kumi.aethlon.xyz/components/file-explorer</loc></url>
   <url><loc>https://kumi.aethlon.xyz/components/file-icon</loc></url>
   <url><loc>https://kumi.aethlon.xyz/components/file-upload</loc></url>
@@ -167,22 +189,41 @@
   <url><loc>https://kumi.aethlon.xyz/components/flip-card</loc></url>
   <url><loc>https://kumi.aethlon.xyz/components/floating-action-button</loc></url>
   <url><loc>https://kumi.aethlon.xyz/components/flow-builder</loc></url>
+  <url><loc>https://kumi.aethlon.xyz/components/form-block</loc></url>
   <url><loc>https://kumi.aethlon.xyz/components/form-field</loc></url>
+  <url><loc>https://kumi.aethlon.xyz/components/form-preview</loc></url>
   <url><loc>https://kumi.aethlon.xyz/components/funnel-chart</loc></url>
+  <url><loc>https://kumi.aethlon.xyz/components/gallery-block</loc></url>
   <url><loc>https://kumi.aethlon.xyz/components/gantt-chart</loc></url>
   <url><loc>https://kumi.aethlon.xyz/components/gauge</loc></url>
+  <url><loc>https://kumi.aethlon.xyz/components/generated-chart-card</loc></url>
+  <url><loc>https://kumi.aethlon.xyz/components/generated-list-card</loc></url>
+  <url><loc>https://kumi.aethlon.xyz/components/generated-table-card</loc></url>
+  <url><loc>https://kumi.aethlon.xyz/components/generated-text-card</loc></url>
+  <url><loc>https://kumi.aethlon.xyz/components/generation-card</loc></url>
+  <url><loc>https://kumi.aethlon.xyz/components/generation-grid</loc></url>
+  <url><loc>https://kumi.aethlon.xyz/components/generation-history</loc></url>
   <url><loc>https://kumi.aethlon.xyz/components/generative-form</loc></url>
   <url><loc>https://kumi.aethlon.xyz/components/guardrail-funnel</loc></url>
   <url><loc>https://kumi.aethlon.xyz/components/guardrail-status</loc></url>
+  <url><loc>https://kumi.aethlon.xyz/components/guidance-slider</loc></url>
   <url><loc>https://kumi.aethlon.xyz/components/handoff-card</loc></url>
   <url><loc>https://kumi.aethlon.xyz/components/handoff-relay</loc></url>
   <url><loc>https://kumi.aethlon.xyz/components/handoff-swimlanes</loc></url>
+  <url><loc>https://kumi.aethlon.xyz/components/hero-block</loc></url>
   <url><loc>https://kumi.aethlon.xyz/components/hover-card</loc></url>
   <url><loc>https://kumi.aethlon.xyz/components/human-input-request</loc></url>
   <url><loc>https://kumi.aethlon.xyz/components/icon-button</loc></url>
   <url><loc>https://kumi.aethlon.xyz/components/image-artifact</loc></url>
+  <url><loc>https://kumi.aethlon.xyz/components/image-carousel</loc></url>
+  <url><loc>https://kumi.aethlon.xyz/components/image-compare</loc></url>
+  <url><loc>https://kumi.aethlon.xyz/components/image-editor-bar</loc></url>
+  <url><loc>https://kumi.aethlon.xyz/components/image-grid</loc></url>
+  <url><loc>https://kumi.aethlon.xyz/components/image-preview</loc></url>
+  <url><loc>https://kumi.aethlon.xyz/components/image-tools</loc></url>
   <url><loc>https://kumi.aethlon.xyz/components/image-viewer</loc></url>
   <url><loc>https://kumi.aethlon.xyz/components/inline-diff</loc></url>
+  <url><loc>https://kumi.aethlon.xyz/components/inpaint-canvas</loc></url>
   <url><loc>https://kumi.aethlon.xyz/components/input</loc></url>
   <url><loc>https://kumi.aethlon.xyz/components/input-group</loc></url>
   <url><loc>https://kumi.aethlon.xyz/components/input-otp</loc></url>
@@ -196,6 +237,8 @@
   <url><loc>https://kumi.aethlon.xyz/components/label</loc></url>
   <url><loc>https://kumi.aethlon.xyz/components/latency-indicator</loc></url>
   <url><loc>https://kumi.aethlon.xyz/components/latency-range</loc></url>
+  <url><loc>https://kumi.aethlon.xyz/components/lattice-loader</loc></url>
+  <url><loc>https://kumi.aethlon.xyz/components/layout-card</loc></url>
   <url><loc>https://kumi.aethlon.xyz/components/list</loc></url>
   <url><loc>https://kumi.aethlon.xyz/components/live-preview</loc></url>
   <url><loc>https://kumi.aethlon.xyz/components/log-viewer</loc></url>
@@ -203,7 +246,11 @@
   <url><loc>https://kumi.aethlon.xyz/components/markdown-renderer</loc></url>
   <url><loc>https://kumi.aethlon.xyz/components/marker</loc></url>
   <url><loc>https://kumi.aethlon.xyz/components/marquee</loc></url>
+  <url><loc>https://kumi.aethlon.xyz/components/mask-editor</loc></url>
   <url><loc>https://kumi.aethlon.xyz/components/mask-input</loc></url>
+  <url><loc>https://kumi.aethlon.xyz/components/media-card</loc></url>
+  <url><loc>https://kumi.aethlon.xyz/components/media-grid</loc></url>
+  <url><loc>https://kumi.aethlon.xyz/components/media-row</loc></url>
   <url><loc>https://kumi.aethlon.xyz/components/mega-menu</loc></url>
   <url><loc>https://kumi.aethlon.xyz/components/memory-card</loc></url>
   <url><loc>https://kumi.aethlon.xyz/components/memory-graph</loc></url>
@@ -219,6 +266,7 @@
   <url><loc>https://kumi.aethlon.xyz/components/metric-card</loc></url>
   <url><loc>https://kumi.aethlon.xyz/components/model-benchmark-card</loc></url>
   <url><loc>https://kumi.aethlon.xyz/components/model-picker</loc></url>
+  <url><loc>https://kumi.aethlon.xyz/components/model-picker-gen</loc></url>
   <url><loc>https://kumi.aethlon.xyz/components/model-router</loc></url>
   <url><loc>https://kumi.aethlon.xyz/components/model-selector</loc></url>
   <url><loc>https://kumi.aethlon.xyz/components/model-usage</loc></url>
@@ -227,11 +275,13 @@
   <url><loc>https://kumi.aethlon.xyz/components/navbar</loc></url>
   <url><loc>https://kumi.aethlon.xyz/components/navigation-menu</loc></url>
   <url><loc>https://kumi.aethlon.xyz/components/navigation-rail</loc></url>
+  <url><loc>https://kumi.aethlon.xyz/components/node-canvas</loc></url>
   <url><loc>https://kumi.aethlon.xyz/components/notification-center</loc></url>
   <url><loc>https://kumi.aethlon.xyz/components/notification-stack</loc></url>
   <url><loc>https://kumi.aethlon.xyz/components/number-input</loc></url>
   <url><loc>https://kumi.aethlon.xyz/components/option-selector-card</loc></url>
   <url><loc>https://kumi.aethlon.xyz/components/otp-input</loc></url>
+  <url><loc>https://kumi.aethlon.xyz/components/page-builder-bar</loc></url>
   <url><loc>https://kumi.aethlon.xyz/components/pagination</loc></url>
   <url><loc>https://kumi.aethlon.xyz/components/parallel-attempts</loc></url>
   <url><loc>https://kumi.aethlon.xyz/components/password-input</loc></url>
@@ -240,11 +290,14 @@
   <url><loc>https://kumi.aethlon.xyz/components/plan-viewer</loc></url>
   <url><loc>https://kumi.aethlon.xyz/components/plan-vs-actual</loc></url>
   <url><loc>https://kumi.aethlon.xyz/components/popover</loc></url>
+  <url><loc>https://kumi.aethlon.xyz/components/preset-card</loc></url>
+  <url><loc>https://kumi.aethlon.xyz/components/pricing-block</loc></url>
   <url><loc>https://kumi.aethlon.xyz/components/profile-menu</loc></url>
   <url><loc>https://kumi.aethlon.xyz/components/progress</loc></url>
   <url><loc>https://kumi.aethlon.xyz/components/progress-tracker</loc></url>
   <url><loc>https://kumi.aethlon.xyz/components/project-card</loc></url>
   <url><loc>https://kumi.aethlon.xyz/components/prompt-composer</loc></url>
+  <url><loc>https://kumi.aethlon.xyz/components/prompt-gallery</loc></url>
   <url><loc>https://kumi.aethlon.xyz/components/prompt-history</loc></url>
   <url><loc>https://kumi.aethlon.xyz/components/prompt-library</loc></url>
   <url><loc>https://kumi.aethlon.xyz/components/prompt-version-card</loc></url>
@@ -278,11 +331,17 @@
   <url><loc>https://kumi.aethlon.xyz/components/run-transit</loc></url>
   <url><loc>https://kumi.aethlon.xyz/components/run-window</loc></url>
   <url><loc>https://kumi.aethlon.xyz/components/running-now</loc></url>
+  <url><loc>https://kumi.aethlon.xyz/components/sampler-picker</loc></url>
   <url><loc>https://kumi.aethlon.xyz/components/sandbox-status</loc></url>
+  <url><loc>https://kumi.aethlon.xyz/components/scene-card</loc></url>
   <url><loc>https://kumi.aethlon.xyz/components/scheduled-runs</loc></url>
+  <url><loc>https://kumi.aethlon.xyz/components/schema-builder</loc></url>
+  <url><loc>https://kumi.aethlon.xyz/components/script-card</loc></url>
   <url><loc>https://kumi.aethlon.xyz/components/scroll-area</loc></url>
   <url><loc>https://kumi.aethlon.xyz/components/scroll-spy</loc></url>
   <url><loc>https://kumi.aethlon.xyz/components/search-input</loc></url>
+  <url><loc>https://kumi.aethlon.xyz/components/section-block</loc></url>
+  <url><loc>https://kumi.aethlon.xyz/components/seed-control</loc></url>
   <url><loc>https://kumi.aethlon.xyz/components/segmented-control</loc></url>
   <url><loc>https://kumi.aethlon.xyz/components/select</loc></url>
   <url><loc>https://kumi.aethlon.xyz/components/send-button</loc></url>
@@ -308,7 +367,11 @@
   <url><loc>https://kumi.aethlon.xyz/components/status-indicator</loc></url>
   <url><loc>https://kumi.aethlon.xyz/components/stepper</loc></url>
   <url><loc>https://kumi.aethlon.xyz/components/stepper-form</loc></url>
+  <url><loc>https://kumi.aethlon.xyz/components/steps-slider</loc></url>
+  <url><loc>https://kumi.aethlon.xyz/components/storyboard-board</loc></url>
   <url><loc>https://kumi.aethlon.xyz/components/streaming-text</loc></url>
+  <url><loc>https://kumi.aethlon.xyz/components/style-card</loc></url>
+  <url><loc>https://kumi.aethlon.xyz/components/style-picker</loc></url>
   <url><loc>https://kumi.aethlon.xyz/components/sunburst-chart</loc></url>
   <url><loc>https://kumi.aethlon.xyz/components/switch</loc></url>
   <url><loc>https://kumi.aethlon.xyz/components/system-notice</loc></url>
@@ -317,7 +380,10 @@
   <url><loc>https://kumi.aethlon.xyz/components/tabs</loc></url>
   <url><loc>https://kumi.aethlon.xyz/components/tag-input</loc></url>
   <url><loc>https://kumi.aethlon.xyz/components/task-checklist</loc></url>
+  <url><loc>https://kumi.aethlon.xyz/components/template-card</loc></url>
+  <url><loc>https://kumi.aethlon.xyz/components/template-gallery</loc></url>
   <url><loc>https://kumi.aethlon.xyz/components/terminal</loc></url>
+  <url><loc>https://kumi.aethlon.xyz/components/testimonial-block</loc></url>
   <url><loc>https://kumi.aethlon.xyz/components/text-area</loc></url>
   <url><loc>https://kumi.aethlon.xyz/components/text-field</loc></url>
   <url><loc>https://kumi.aethlon.xyz/components/text-scramble</loc></url>
@@ -354,11 +420,20 @@
   <url><loc>https://kumi.aethlon.xyz/components/trend-chart</loc></url>
   <url><loc>https://kumi.aethlon.xyz/components/typing-indicator</loc></url>
   <url><loc>https://kumi.aethlon.xyz/components/ui-block-renderer</loc></url>
+  <url><loc>https://kumi.aethlon.xyz/components/upscale-button</loc></url>
   <url><loc>https://kumi.aethlon.xyz/components/usage-meter</loc></url>
   <url><loc>https://kumi.aethlon.xyz/components/user-feedback-card</loc></url>
+  <url><loc>https://kumi.aethlon.xyz/components/variant-grid</loc></url>
+  <url><loc>https://kumi.aethlon.xyz/components/video-card</loc></url>
+  <url><loc>https://kumi.aethlon.xyz/components/video-preview</loc></url>
+  <url><loc>https://kumi.aethlon.xyz/components/video-timeline</loc></url>
+  <url><loc>https://kumi.aethlon.xyz/components/voice-card</loc></url>
   <url><loc>https://kumi.aethlon.xyz/components/voice-input</loc></url>
+  <url><loc>https://kumi.aethlon.xyz/components/voice-picker</loc></url>
   <url><loc>https://kumi.aethlon.xyz/components/voice-session</loc></url>
+  <url><loc>https://kumi.aethlon.xyz/components/waveform-editor</loc></url>
   <url><loc>https://kumi.aethlon.xyz/components/webhook-log</loc></url>
+  <url><loc>https://kumi.aethlon.xyz/components/widget-block</loc></url>
   <url><loc>https://kumi.aethlon.xyz/components/widget-card</loc></url>
   <url><loc>https://kumi.aethlon.xyz/components/wizard</loc></url>
   <url><loc>https://kumi.aethlon.xyz/components/writing-assistant</loc></url>

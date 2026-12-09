@@ -131,7 +131,11 @@
           "type": "registry:ui"
         }
       ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
       "registryDependencies": [
+        "agent-ui",
         "utils"
       ]
     },
@@ -227,6 +231,7 @@
         "@phosphor-icons/react"
       ],
       "registryDependencies": [
+        "agent-ui",
         "button",
         "utils"
       ]
@@ -242,9 +247,12 @@
           "type": "registry:ui"
         }
       ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
       "registryDependencies": [
-        "agent-card",
-        "status-indicator",
+        "agent-ui",
+        "progress",
         "utils"
       ]
     },
@@ -293,10 +301,13 @@
           "type": "registry:ui"
         }
       ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
       "registryDependencies": [
-        "icons",
+        "agent-ui",
+        "button",
         "progress",
-        "status-indicator",
         "utils"
       ]
     },
@@ -330,9 +341,12 @@
           "type": "registry:ui"
         }
       ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
       "registryDependencies": [
-        "avatar",
-        "separator",
+        "agent-ui",
+        "lattice-loader",
         "status-indicator",
         "utils"
       ]
@@ -371,6 +385,7 @@
         "@phosphor-icons/react"
       ],
       "registryDependencies": [
+        "agent-ui",
         "badge",
         "utils"
       ]
@@ -414,6 +429,7 @@
         "@phosphor-icons/react"
       ],
       "registryDependencies": [
+        "agent-ui",
         "badge",
         "button",
         "utils"
@@ -434,6 +450,7 @@
         "@phosphor-icons/react"
       ],
       "registryDependencies": [
+        "agent-ui",
         "utils"
       ]
     },
@@ -448,8 +465,11 @@
           "type": "registry:ui"
         }
       ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
       "registryDependencies": [
-        "badge",
+        "agent-ui",
         "button",
         "utils"
       ]
@@ -555,7 +575,7 @@
         "@phosphor-icons/react"
       ],
       "registryDependencies": [
-        "avatar",
+        "agent-ui",
         "utils"
       ]
     },
@@ -574,7 +594,9 @@
         "@phosphor-icons/react"
       ],
       "registryDependencies": [
+        "agent-ui",
         "badge",
+        "button",
         "utils"
       ]
     },
@@ -612,9 +634,12 @@
         }
       ],
       "dependencies": [
+        "@phosphor-icons/react",
         "motion"
       ],
       "registryDependencies": [
+        "agent-ui",
+        "button",
         "motion",
         "utils"
       ]
@@ -630,10 +655,12 @@
           "type": "registry:ui"
         }
       ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
       "registryDependencies": [
+        "agent-ui",
         "button",
-        "icons",
-        "sparkline",
         "utils"
       ]
     },
@@ -648,9 +675,11 @@
           "type": "registry:ui"
         }
       ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
       "registryDependencies": [
-        "avatar",
-        "status-indicator",
+        "agent-ui",
         "utils"
       ]
     },
@@ -666,9 +695,11 @@
         }
       ],
       "dependencies": [
-        "motion"
+        "@phosphor-icons/react"
       ],
       "registryDependencies": [
+        "agent-ui",
+        "progress",
         "utils"
       ]
     },
@@ -706,6 +737,8 @@
         "@phosphor-icons/react"
       ],
       "registryDependencies": [
+        "agent-ui",
+        "button",
         "utils"
       ]
     },
@@ -745,6 +778,7 @@
         "@phosphor-icons/react"
       ],
       "registryDependencies": [
+        "agent-ui",
         "utils"
       ]
     },
@@ -760,12 +794,12 @@
         }
       ],
       "dependencies": [
-        "motion"
+        "@phosphor-icons/react"
       ],
       "registryDependencies": [
+        "agent-ui",
         "button",
         "input",
-        "motion",
         "utils"
       ]
     },
@@ -780,7 +814,11 @@
           "type": "registry:ui"
         }
       ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
       "registryDependencies": [
+        "agent-ui",
         "utils"
       ]
     },
@@ -819,6 +857,8 @@
         "motion"
       ],
       "registryDependencies": [
+        "agent-ui",
+        "lattice-loader",
         "motion",
         "utils"
       ]
@@ -834,13 +874,11 @@
           "type": "registry:ui"
         }
       ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
       "registryDependencies": [
-        "avatar",
-        "badge",
-        "button",
-        "card",
-        "icons",
-        "status-indicator",
+        "agent-ui",
         "utils"
       ]
     },
@@ -882,6 +920,29 @@
         "reasoning-summary",
         "source-card",
         "streaming-text",
+        "utils"
+      ]
+    },
+    {
+      "name": "ai-form-builder",
+      "type": "registry:ui",
+      "title": "AI form builder",
+      "description": "Two-pane form builder with a field palette and a live preview that renders fields from state.",
+      "files": [
+        {
+          "path": ".kumi-registry/ai-form-builder.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "badge",
+        "button",
+        "input",
+        "select",
+        "switch",
         "utils"
       ]
     },
@@ -1020,6 +1081,26 @@
       ]
     },
     {
+      "name": "artboard",
+      "type": "registry:ui",
+      "title": "Artboard",
+      "description": "Framed artboard surface with rulers, a dot grid and a live zoom readout.",
+      "files": [
+        {
+          "path": ".kumi-registry/artboard.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "badge",
+        "button",
+        "utils"
+      ]
+    },
+    {
       "name": "artifact",
       "type": "registry:ui",
       "title": "Artifact",
@@ -1036,6 +1117,21 @@
       ]
     },
     {
+      "name": "aspect-picker",
+      "type": "registry:ui",
+      "title": "Aspect Picker",
+      "description": "Aspect ratio selector with proportional visual boxes.",
+      "files": [
+        {
+          "path": ".kumi-registry/aspect-picker.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "utils"
+      ]
+    },
+    {
       "name": "aspect-ratio",
       "type": "registry:ui",
       "title": "Aspect ratio",
@@ -1047,6 +1143,95 @@
         }
       ],
       "registryDependencies": [
+        "utils"
+      ]
+    },
+    {
+      "name": "asset-card",
+      "type": "registry:ui",
+      "title": "Asset Card",
+      "description": "Media asset thumb with kind badge, size/dimension meta, hover actions and a selected ring.",
+      "files": [
+        {
+          "path": ".kumi-registry/asset-card.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "badge",
+        "button",
+        "card",
+        "checkbox",
+        "utils"
+      ]
+    },
+    {
+      "name": "asset-grid",
+      "type": "registry:ui",
+      "title": "Asset Grid",
+      "description": "Responsive grid of asset cards with a live selection-count header and select-all/clear.",
+      "files": [
+        {
+          "path": ".kumi-registry/asset-grid.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "asset-card",
+        "asset-card.types",
+        "badge",
+        "button",
+        "utils"
+      ]
+    },
+    {
+      "name": "asset-list",
+      "type": "registry:ui",
+      "title": "Asset List",
+      "description": "Dense asset rows with thumbnail, kind badge, size and modified time in dotmatrix.",
+      "files": [
+        {
+          "path": ".kumi-registry/asset-list.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "asset-card.types",
+        "badge",
+        "button",
+        "checkbox",
+        "utils"
+      ]
+    },
+    {
+      "name": "asset-picker",
+      "type": "registry:ui",
+      "title": "Asset Picker",
+      "description": "Searchable multi-select asset browser with a live footer count and confirm action.",
+      "files": [
+        {
+          "path": ".kumi-registry/asset-picker.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "asset-card",
+        "asset-card.types",
+        "badge",
+        "button",
+        "search-input",
         "utils"
       ]
     },
@@ -1086,6 +1271,49 @@
       "registryDependencies": [
         "chip",
         "file-icon",
+        "utils"
+      ]
+    },
+    {
+      "name": "audio-card",
+      "type": "registry:ui",
+      "title": "Audio Card",
+      "description": "Audio track card with a data-driven waveform, simulated play/pause and seek, and dotmatrix times.",
+      "files": [
+        {
+          "path": ".kumi-registry/audio-card.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "badge",
+        "button",
+        "progress",
+        "utils"
+      ]
+    },
+    {
+      "name": "audio-player-card",
+      "type": "registry:ui",
+      "title": "Audio Player Card",
+      "description": "Fuller simulated audio player card with transport, seek, volume and an expandable queue.",
+      "files": [
+        {
+          "path": ".kumi-registry/audio-player-card.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "badge",
+        "button",
+        "slider",
+        "switch",
         "utils"
       ]
     },
@@ -1157,6 +1385,7 @@
         "@phosphor-icons/react"
       ],
       "registryDependencies": [
+        "agent-ui",
         "button",
         "utils"
       ]
@@ -1219,6 +1448,24 @@
       ]
     },
     {
+      "name": "before-after-slider",
+      "type": "registry:ui",
+      "title": "Before / after slider",
+      "description": "Range-driven before-and-after clip with a live percentage readout.",
+      "files": [
+        {
+          "path": ".kumi-registry/before-after-slider.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "badge",
+        "kbd",
+        "slider",
+        "utils"
+      ]
+    },
+    {
       "name": "billing-schedule",
       "type": "registry:ui",
       "title": "Billing schedule",
@@ -1232,6 +1479,49 @@
       "registryDependencies": [
         "button",
         "input",
+        "utils"
+      ]
+    },
+    {
+      "name": "block-builder",
+      "type": "registry:ui",
+      "title": "Block Builder",
+      "description": "Page block builder with a block palette, reorderable canvas rows, visibility toggles, and a desktop/mobile canvas preview.",
+      "files": [
+        {
+          "path": ".kumi-registry/block-builder.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "badge",
+        "button",
+        "switch",
+        "utils"
+      ]
+    },
+    {
+      "name": "block-card",
+      "type": "registry:ui",
+      "title": "Block Card",
+      "description": "Page-builder block card with preview, type badge, drag handle, duplicate/delete actions, and a visibility toggle.",
+      "files": [
+        {
+          "path": ".kumi-registry/block-card.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "badge",
+        "button",
+        "icons",
+        "switch",
         "utils"
       ]
     },
@@ -1301,6 +1591,28 @@
         }
       ],
       "registryDependencies": [
+        "utils"
+      ]
+    },
+    {
+      "name": "brush-tools",
+      "type": "registry:ui",
+      "title": "Brush tools",
+      "description": "Brush size and hardness sliders, eraser switch and undo/redo for a canvas editor.",
+      "files": [
+        {
+          "path": ".kumi-registry/brush-tools.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "button",
+        "separator",
+        "slider",
+        "switch",
         "utils"
       ]
     },
@@ -1398,6 +1710,48 @@
       ]
     },
     {
+      "name": "canvas-frame",
+      "type": "registry:ui",
+      "title": "Canvas Frame",
+      "description": "Aspect-ratio artboard frame with a safe-area guides overlay and live zoom readout.",
+      "files": [
+        {
+          "path": ".kumi-registry/canvas-frame.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "badge",
+        "button",
+        "switch",
+        "utils"
+      ]
+    },
+    {
+      "name": "canvas-toolbar",
+      "type": "registry:ui",
+      "title": "Canvas toolbar",
+      "description": "Top toolbar for a canvas editor: tools left, zoom centre, save and export right.",
+      "files": [
+        {
+          "path": ".kumi-registry/canvas-toolbar.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "button",
+        "separator",
+        "toggle-group",
+        "utils"
+      ]
+    },
+    {
       "name": "card",
       "type": "registry:ui",
       "title": "Card",
@@ -1444,6 +1798,7 @@
         "@phosphor-icons/react"
       ],
       "registryDependencies": [
+        "agent-ui",
         "badge",
         "button",
         "utils"
@@ -1464,6 +1819,29 @@
         "@phosphor-icons/react"
       ],
       "registryDependencies": [
+        "utils"
+      ]
+    },
+    {
+      "name": "character-card",
+      "type": "registry:ui",
+      "title": "Character Card",
+      "description": "Character profile card for stories and games with portrait sigil, role badge, trait chips, mood dot and inline name editing.",
+      "files": [
+        {
+          "path": ".kumi-registry/character-card.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "avatar",
+        "badge",
+        "button",
+        "card",
+        "icons",
         "utils"
       ]
     },
@@ -1539,6 +1917,7 @@
         "@phosphor-icons/react"
       ],
       "registryDependencies": [
+        "agent-ui",
         "button",
         "textarea",
         "utils"
@@ -2124,6 +2503,25 @@
       ]
     },
     {
+      "name": "cta-block",
+      "type": "registry:ui",
+      "title": "CTA Block",
+      "description": "Matte call-to-action band with a centered heading, supporting line, and primary and secondary actions.",
+      "files": [
+        {
+          "path": ".kumi-registry/cta-block.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "button",
+        "utils"
+      ]
+    },
+    {
       "name": "data-table",
       "type": "registry:ui",
       "title": "Data table",
@@ -2244,6 +2642,7 @@
         "@phosphor-icons/react"
       ],
       "registryDependencies": [
+        "agent-ui",
         "button",
         "utils"
       ]
@@ -2352,7 +2751,11 @@
           "type": "registry:ui"
         }
       ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
       "registryDependencies": [
+        "agent-ui",
         "button",
         "switch",
         "utils"
@@ -2581,8 +2984,49 @@
         "@phosphor-icons/react"
       ],
       "registryDependencies": [
+        "agent-ui",
         "button",
         "textarea",
+        "utils"
+      ]
+    },
+    {
+      "name": "embed-block",
+      "type": "registry:ui",
+      "title": "Embed Block",
+      "description": "Full-width embed section with an aspect-ratio frame, centred play affordance, provider badge and a caption row with title, host and open action.",
+      "files": [
+        {
+          "path": ".kumi-registry/embed-block.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "badge",
+        "button",
+        "utils"
+      ]
+    },
+    {
+      "name": "embed-card",
+      "type": "registry:ui",
+      "title": "Embed Card",
+      "description": "External link preview card with tonal provider tile, dotmatrix host and path, clamped description, copy and open-external actions.",
+      "files": [
+        {
+          "path": ".kumi-registry/embed-card.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "badge",
+        "button",
         "utils"
       ]
     },
@@ -2783,8 +3227,11 @@
           "type": "registry:ui"
         }
       ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
       "registryDependencies": [
-        "badge",
+        "agent-ui",
         "utils"
       ]
     },
@@ -2822,8 +3269,10 @@
         "@phosphor-icons/react"
       ],
       "registryDependencies": [
+        "agent-ui",
         "badge",
         "button",
+        "progress",
         "utils"
       ]
     },
@@ -2856,6 +3305,41 @@
           "type": "registry:ui"
         }
       ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "agent-ui",
+        "utils"
+      ]
+    },
+    {
+      "name": "faq-block",
+      "type": "registry:ui",
+      "title": "FAQ Block",
+      "description": "FAQ section with heading and single- or multiple-open accordion answers.",
+      "files": [
+        {
+          "path": ".kumi-registry/faq-block.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "accordion",
+        "utils"
+      ]
+    },
+    {
+      "name": "feature-block",
+      "type": "registry:ui",
+      "title": "Feature Block",
+      "description": "Section heading with a responsive grid of icon feature cells.",
+      "files": [
+        {
+          "path": ".kumi-registry/feature-block.tsx",
+          "type": "registry:ui"
+        }
+      ],
       "registryDependencies": [
         "utils"
       ]
@@ -2873,6 +3357,29 @@
       ],
       "registryDependencies": [
         "label",
+        "utils"
+      ]
+    },
+    {
+      "name": "field-builder",
+      "type": "registry:ui",
+      "title": "Field Builder",
+      "description": "Single-field configurator panel with type chips, options editor and a live preview of the configured field.",
+      "files": [
+        {
+          "path": ".kumi-registry/field-builder.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "badge",
+        "button",
+        "input",
+        "separator",
+        "switch",
         "utils"
       ]
     },
@@ -3006,6 +3513,25 @@
       ]
     },
     {
+      "name": "form-block",
+      "type": "registry:ui",
+      "title": "Form Block",
+      "description": "Matte signup and newsletter section composing Input and Button, with email validation, an optional name field, and a success readout.",
+      "files": [
+        {
+          "path": ".kumi-registry/form-block.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "badge",
+        "button",
+        "icons",
+        "input",
+        "utils"
+      ]
+    },
+    {
       "name": "form-field",
       "type": "registry:ui",
       "title": "Form field",
@@ -3022,6 +3548,31 @@
       ]
     },
     {
+      "name": "form-preview",
+      "type": "registry:ui",
+      "title": "Form Preview",
+      "description": "Schema-driven live form preview with labeled controls, required-field validation, and a submitted-values summary.",
+      "files": [
+        {
+          "path": ".kumi-registry/form-preview.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "badge",
+        "button",
+        "icons",
+        "input",
+        "select",
+        "switch",
+        "textarea",
+        "utils"
+      ]
+    },
+    {
       "name": "funnel-chart",
       "type": "registry:ui",
       "title": "Funnel Chart",
@@ -3033,6 +3584,25 @@
         }
       ],
       "registryDependencies": [
+        "utils"
+      ]
+    },
+    {
+      "name": "gallery-block",
+      "type": "registry:ui",
+      "title": "Gallery Block",
+      "description": "Gallery section with heading and a masonry or grid of selectable pieces with hover caption bars.",
+      "files": [
+        {
+          "path": ".kumi-registry/gallery-block.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "badge",
         "utils"
       ]
     },
@@ -3066,6 +3636,145 @@
         }
       ],
       "registryDependencies": [
+        "utils"
+      ]
+    },
+    {
+      "name": "generated-chart-card",
+      "type": "registry:ui",
+      "title": "Generated Chart Card",
+      "description": "AI chart result card with hand-rolled SVG bars, an insight line, and a regenerate action.",
+      "files": [
+        {
+          "path": ".kumi-registry/generated-chart-card.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "badge",
+        "button",
+        "utils"
+      ]
+    },
+    {
+      "name": "generated-list-card",
+      "type": "registry:ui",
+      "title": "Generated List Card",
+      "description": "AI list result card with staggered rows, per-row check toggles, copy-all, regenerate and footer token meta.",
+      "files": [
+        {
+          "path": ".kumi-registry/generated-list-card.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "badge",
+        "button",
+        "checkbox",
+        "utils"
+      ]
+    },
+    {
+      "name": "generated-table-card",
+      "type": "registry:ui",
+      "title": "Generated Table Card",
+      "description": "AI-generated table result card with source note, Copy TSV and dataset cycling.",
+      "files": [
+        {
+          "path": ".kumi-registry/generated-table-card.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "badge",
+        "button",
+        "icons",
+        "table",
+        "utils"
+      ]
+    },
+    {
+      "name": "generated-text-card",
+      "type": "registry:ui",
+      "title": "Generated Text Card",
+      "description": "AI text result card with a streaming reveal, word, reading-time and token meta, copy, and regenerate actions.",
+      "files": [
+        {
+          "path": ".kumi-registry/generated-text-card.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "badge",
+        "button",
+        "icons",
+        "streaming-text",
+        "utils"
+      ]
+    },
+    {
+      "name": "generation-card",
+      "type": "registry:ui",
+      "title": "Generation Card",
+      "description": "Single generated result with prompt, seed and upscale, vary and download actions.",
+      "files": [
+        {
+          "path": ".kumi-registry/generation-card.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "badge",
+        "button",
+        "progress",
+        "utils"
+      ]
+    },
+    {
+      "name": "generation-grid",
+      "type": "registry:ui",
+      "title": "Generation Grid",
+      "description": "Grid of generation cards with loading placeholders and a result count.",
+      "files": [
+        {
+          "path": ".kumi-registry/generation-grid.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "generation-card",
+        "utils"
+      ]
+    },
+    {
+      "name": "generation-history",
+      "type": "registry:ui",
+      "title": "Generation History",
+      "description": "Selectable vertical history of generations with dotmatrix timestamps and a status filter.",
+      "files": [
+        {
+          "path": ".kumi-registry/generation-history.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "badge",
+        "select",
         "utils"
       ]
     },
@@ -3123,6 +3832,22 @@
       ]
     },
     {
+      "name": "guidance-slider",
+      "type": "registry:ui",
+      "title": "Guidance Slider",
+      "description": "Guidance scale slider from 0 to 30 with Low and High labels and a behaviour band.",
+      "files": [
+        {
+          "path": ".kumi-registry/guidance-slider.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "slider",
+        "utils"
+      ]
+    },
+    {
       "name": "handoff-card",
       "type": "registry:ui",
       "title": "Handoff card",
@@ -3157,6 +3882,7 @@
         "@phosphor-icons/react"
       ],
       "registryDependencies": [
+        "agent-ui",
         "button",
         "utils"
       ]
@@ -3177,6 +3903,26 @@
       ],
       "registryDependencies": [
         "agent-ui",
+        "utils"
+      ]
+    },
+    {
+      "name": "hero-block",
+      "type": "registry:ui",
+      "title": "Hero Block",
+      "description": "Flat matte landing hero section with an eyebrow badge, emphasized headline accent, subcopy, dual Button CTAs and a mono meta line.",
+      "files": [
+        {
+          "path": ".kumi-registry/hero-block.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "badge",
+        "button",
         "utils"
       ]
     },
@@ -3248,6 +3994,131 @@
       ]
     },
     {
+      "name": "image-carousel",
+      "type": "registry:ui",
+      "title": "Image carousel",
+      "description": "Image slide deck with arrows, dots, keyboard navigation and optional autoplay.",
+      "files": [
+        {
+          "path": ".kumi-registry/image-carousel.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "badge",
+        "button",
+        "icons",
+        "progress",
+        "utils"
+      ]
+    },
+    {
+      "name": "image-compare",
+      "type": "registry:ui",
+      "title": "Image compare",
+      "description": "Two images with a draggable divider for before-and-after inspection.",
+      "files": [
+        {
+          "path": ".kumi-registry/image-compare.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "badge",
+        "slider",
+        "utils"
+      ]
+    },
+    {
+      "name": "image-editor-bar",
+      "type": "registry:ui",
+      "title": "Image editor bar",
+      "description": "Editing toolstrip with toggle tools, one-shot transforms, reset and apply.",
+      "files": [
+        {
+          "path": ".kumi-registry/image-editor-bar.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "button",
+        "separator",
+        "tooltip",
+        "utils"
+      ]
+    },
+    {
+      "name": "image-grid",
+      "type": "registry:ui",
+      "title": "Image grid",
+      "description": "Responsive image grid with single or multiple selection.",
+      "files": [
+        {
+          "path": ".kumi-registry/image-grid.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "badge",
+        "button",
+        "utils"
+      ]
+    },
+    {
+      "name": "image-preview",
+      "type": "registry:ui",
+      "title": "Image preview",
+      "description": "Single image with caption, zoom toggle and prev/next navigation.",
+      "files": [
+        {
+          "path": ".kumi-registry/image-preview.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "badge",
+        "button",
+        "icons",
+        "utils"
+      ]
+    },
+    {
+      "name": "image-tools",
+      "type": "registry:ui",
+      "title": "Image tools",
+      "description": "Brightness, contrast, saturation and blur sliders applied live as a CSS filter.",
+      "files": [
+        {
+          "path": ".kumi-registry/image-tools.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "badge",
+        "button",
+        "slider",
+        "utils"
+      ]
+    },
+    {
       "name": "image-viewer",
       "type": "registry:ui",
       "title": "Image viewer",
@@ -3275,6 +4146,26 @@
         }
       ],
       "registryDependencies": [
+        "utils"
+      ]
+    },
+    {
+      "name": "inpaint-canvas",
+      "type": "registry:ui",
+      "title": "Inpaint canvas",
+      "description": "Paint a mask over an image, then clear or apply it for regeneration.",
+      "files": [
+        {
+          "path": ".kumi-registry/inpaint-canvas.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "badge",
+        "button",
         "utils"
       ]
     },
@@ -3412,6 +4303,7 @@
         "@phosphor-icons/react"
       ],
       "registryDependencies": [
+        "agent-ui",
         "badge",
         "utils"
       ]
@@ -3507,7 +4399,44 @@
           "type": "registry:ui"
         }
       ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
       "registryDependencies": [
+        "agent-ui",
+        "utils"
+      ]
+    },
+    {
+      "name": "lattice-loader",
+      "type": "registry:ui",
+      "title": "Lattice loader",
+      "description": "Programmable 3x3, 4x4, and 5x5 matrix dot loader with 7 geometric animation presets, shapes, speeds, and color tones.",
+      "files": [
+        {
+          "path": ".kumi-registry/lattice-loader.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "utils"
+      ]
+    },
+    {
+      "name": "layout-card",
+      "type": "registry:ui",
+      "title": "Layout card",
+      "description": "Layout preset card with a token-block wireframe preview, breakpoint meta and select state.",
+      "files": [
+        {
+          "path": ".kumi-registry/layout-card.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "badge",
+        "button",
+        "icons",
         "utils"
       ]
     },
@@ -3627,6 +4556,29 @@
       ]
     },
     {
+      "name": "mask-editor",
+      "type": "registry:ui",
+      "title": "Mask editor",
+      "description": "Preview a mask as original, mask or overlay with opacity, invert and coverage controls.",
+      "files": [
+        {
+          "path": ".kumi-registry/mask-editor.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "badge",
+        "progress",
+        "slider",
+        "switch",
+        "toggle-group",
+        "utils"
+      ]
+    },
+    {
       "name": "mask-input",
       "type": "registry:ui",
       "title": "Mask input",
@@ -3639,6 +4591,70 @@
       ],
       "registryDependencies": [
         "input",
+        "utils"
+      ]
+    },
+    {
+      "name": "media-card",
+      "type": "registry:ui",
+      "title": "Media Card",
+      "description": "Video thumbnail with duration badge, play overlay, title, creator avatar and meta.",
+      "files": [
+        {
+          "path": ".kumi-registry/media-card.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "avatar",
+        "badge",
+        "button",
+        "card",
+        "utils"
+      ]
+    },
+    {
+      "name": "media-grid",
+      "type": "registry:ui",
+      "title": "Media Grid",
+      "description": "Responsive grid of media cards with single-item playback.",
+      "files": [
+        {
+          "path": ".kumi-registry/media-grid.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "badge",
+        "media-card",
+        "media-card.types",
+        "utils"
+      ]
+    },
+    {
+      "name": "media-row",
+      "type": "registry:ui",
+      "title": "Media Row",
+      "description": "Horizontal snap-scroll row of media cards with arrow navigation and single-item playback.",
+      "files": [
+        {
+          "path": ".kumi-registry/media-row.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "button",
+        "media-card",
+        "media-card.types",
         "utils"
       ]
     },
@@ -3920,6 +4936,25 @@
       ]
     },
     {
+      "name": "model-picker-gen",
+      "type": "registry:ui",
+      "title": "Model Picker Gen",
+      "description": "Generation model list with dotmatrix size and VRAM meta and a VRAM budget flag.",
+      "files": [
+        {
+          "path": ".kumi-registry/model-picker-gen.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "badge",
+        "utils"
+      ]
+    },
+    {
       "name": "model-router",
       "type": "registry:ui",
       "title": "Model router",
@@ -4054,6 +5089,27 @@
       ]
     },
     {
+      "name": "node-canvas",
+      "type": "registry:ui",
+      "title": "Node canvas",
+      "description": "Interactive pan/zoom workflow node canvas with draggable nodes, port wiring, topological playback, minimap, and inspector.",
+      "files": [
+        {
+          "path": ".kumi-registry/node-canvas.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "@phosphor-icons/react",
+        "motion"
+      ],
+      "registryDependencies": [
+        "agent-ui",
+        "button",
+        "utils"
+      ]
+    },
+    {
       "name": "notification-center",
       "type": "registry:ui",
       "title": "Notification center",
@@ -4145,6 +5201,30 @@
         "@phosphor-icons/react"
       ],
       "registryDependencies": [
+        "utils"
+      ]
+    },
+    {
+      "name": "page-builder-bar",
+      "type": "registry:ui",
+      "title": "Page builder bar",
+      "description": "Builder top toolbar: device toggle, zoom, undo/redo, preview switch, save status and publish action.",
+      "files": [
+        {
+          "path": ".kumi-registry/page-builder-bar.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "badge",
+        "button",
+        "select",
+        "separator",
+        "switch",
+        "toggle-group",
         "utils"
       ]
     },
@@ -4255,13 +5335,12 @@
         }
       ],
       "dependencies": [
-        "motion"
+        "@phosphor-icons/react"
       ],
       "registryDependencies": [
+        "agent-ui",
         "button",
-        "icons",
-        "motion",
-        "task-checklist",
+        "progress",
         "utils"
       ]
     },
@@ -4276,7 +5355,11 @@
           "type": "registry:ui"
         }
       ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
       "registryDependencies": [
+        "agent-ui",
         "utils"
       ]
     },
@@ -4295,6 +5378,51 @@
         "@base-ui/react"
       ],
       "registryDependencies": [
+        "utils"
+      ]
+    },
+    {
+      "name": "preset-card",
+      "type": "registry:ui",
+      "title": "Preset Card",
+      "description": "Generation preset card with dotmatrix model and guidance meta, parameter rows, apply state, and duplicate/delete actions.",
+      "files": [
+        {
+          "path": ".kumi-registry/preset-card.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "badge",
+        "button",
+        "icons",
+        "switch",
+        "utils"
+      ]
+    },
+    {
+      "name": "pricing-block",
+      "type": "registry:ui",
+      "title": "Pricing Block",
+      "description": "Pricing section with a monthly/yearly billing toggle and plan columns.",
+      "files": [
+        {
+          "path": ".kumi-registry/pricing-block.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "badge",
+        "button",
+        "icons",
+        "motion",
+        "switch",
         "utils"
       ]
     },
@@ -4353,6 +5481,7 @@
         "@phosphor-icons/react"
       ],
       "registryDependencies": [
+        "agent-ui",
         "button",
         "progress",
         "utils"
@@ -4394,6 +5523,26 @@
         "kbd",
         "send-button",
         "textarea",
+        "utils"
+      ]
+    },
+    {
+      "name": "prompt-gallery",
+      "type": "registry:ui",
+      "title": "Prompt Gallery",
+      "description": "Filterable gallery of prompt cards with copy and use actions.",
+      "files": [
+        {
+          "path": ".kumi-registry/prompt-gallery.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "badge",
+        "button",
         "utils"
       ]
     },
@@ -4462,9 +5611,13 @@
           "type": "registry:ui"
         }
       ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
       "registryDependencies": [
-        "badge",
-        "icons",
+        "agent-ui",
+        "button",
+        "spinner",
         "utils"
       ]
     },
@@ -4687,7 +5840,11 @@
           "type": "registry:ui"
         }
       ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
       "registryDependencies": [
+        "agent-ui",
         "utils"
       ]
     },
@@ -4903,6 +6060,7 @@
         "@phosphor-icons/react"
       ],
       "registryDependencies": [
+        "agent-ui",
         "button",
         "input",
         "utils"
@@ -4958,6 +6116,7 @@
         "@phosphor-icons/react"
       ],
       "registryDependencies": [
+        "agent-ui",
         "button",
         "utils"
       ]
@@ -4983,6 +6142,22 @@
       ]
     },
     {
+      "name": "sampler-picker",
+      "type": "registry:ui",
+      "title": "Sampler Picker",
+      "description": "Radio-card list of samplers with descriptions and speed badges.",
+      "files": [
+        {
+          "path": ".kumi-registry/sampler-picker.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "badge",
+        "utils"
+      ]
+    },
+    {
       "name": "sandbox-status",
       "type": "registry:ui",
       "title": "Sandbox status",
@@ -5004,6 +6179,28 @@
       ]
     },
     {
+      "name": "scene-card",
+      "type": "registry:ui",
+      "title": "Scene card",
+      "description": "Scene summary card with location, mono timecode, character avatars and progress.",
+      "files": [
+        {
+          "path": ".kumi-registry/scene-card.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "avatar",
+        "button",
+        "progress",
+        "separator",
+        "utils"
+      ]
+    },
+    {
       "name": "scheduled-runs",
       "type": "registry:ui",
       "title": "Scheduled runs",
@@ -5014,7 +6211,55 @@
           "type": "registry:ui"
         }
       ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
       "registryDependencies": [
+        "agent-ui",
+        "utils"
+      ]
+    },
+    {
+      "name": "schema-builder",
+      "type": "registry:ui",
+      "title": "Schema Builder",
+      "description": "Data schema editor with named, typed, reorderable fields and a live JSON-ish schema readout.",
+      "files": [
+        {
+          "path": ".kumi-registry/schema-builder.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "badge",
+        "button",
+        "icons",
+        "input",
+        "select",
+        "switch",
+        "utils"
+      ]
+    },
+    {
+      "name": "script-card",
+      "type": "registry:ui",
+      "title": "Script card",
+      "description": "Screenplay scene card with slugline, dialogue lines, runtime and status.",
+      "files": [
+        {
+          "path": ".kumi-registry/script-card.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "button",
+        "separator",
         "utils"
       ]
     },
@@ -5065,6 +6310,45 @@
       "registryDependencies": [
         "icons",
         "input-group",
+        "utils"
+      ]
+    },
+    {
+      "name": "section-block",
+      "type": "registry:ui",
+      "title": "Section Block",
+      "description": "Page section wrapper with eyebrow, heading, description, and a composable content area.",
+      "files": [
+        {
+          "path": ".kumi-registry/section-block.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "utils"
+      ]
+    },
+    {
+      "name": "seed-control",
+      "type": "registry:ui",
+      "title": "Seed Control",
+      "description": "Numeric seed input with dice randomize and a lock toggle.",
+      "files": [
+        {
+          "path": ".kumi-registry/seed-control.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "button",
+        "input",
+        "switch",
         "utils"
       ]
     },
@@ -5347,7 +6631,12 @@
           "type": "registry:ui"
         }
       ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
       "registryDependencies": [
+        "agent-ui",
+        "button",
         "utils"
       ]
     },
@@ -5525,6 +6814,41 @@
       ]
     },
     {
+      "name": "steps-slider",
+      "type": "registry:ui",
+      "title": "Steps Slider",
+      "description": "Inference steps slider from 1 to 100 with a dotmatrix readout.",
+      "files": [
+        {
+          "path": ".kumi-registry/steps-slider.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "slider",
+        "utils"
+      ]
+    },
+    {
+      "name": "storyboard-board",
+      "type": "registry:ui",
+      "title": "Storyboard board",
+      "description": "Horizontal board of numbered shot frames with an add-shot cell.",
+      "files": [
+        {
+          "path": ".kumi-registry/storyboard-board.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "badge",
+        "utils"
+      ]
+    },
+    {
       "name": "streaming-text",
       "type": "registry:ui",
       "title": "Streaming text",
@@ -5537,6 +6861,42 @@
       ],
       "dependencies": [
         "motion"
+      ],
+      "registryDependencies": [
+        "utils"
+      ]
+    },
+    {
+      "name": "style-card",
+      "type": "registry:ui",
+      "title": "Style Card",
+      "description": "Visual style preset card with a token swatch strip, prompt snippet and apply state.",
+      "files": [
+        {
+          "path": ".kumi-registry/style-card.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "badge",
+        "button",
+        "icons",
+        "utils"
+      ]
+    },
+    {
+      "name": "style-picker",
+      "type": "registry:ui",
+      "title": "Style Picker",
+      "description": "Single-select style preset cards with tone swatches and descriptions.",
+      "files": [
+        {
+          "path": ".kumi-registry/style-picker.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
       ],
       "registryDependencies": [
         "utils"
@@ -5680,6 +7040,45 @@
       ]
     },
     {
+      "name": "template-card",
+      "type": "registry:ui",
+      "title": "Template Card",
+      "description": "Prompt template with brand-highlighted placeholders, a dotmatrix use count, and an applied-state Use button.",
+      "files": [
+        {
+          "path": ".kumi-registry/template-card.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "badge",
+        "button",
+        "utils"
+      ]
+    },
+    {
+      "name": "template-gallery",
+      "type": "registry:ui",
+      "title": "Template Gallery",
+      "description": "Searchable, category-filtered grid of selectable template cards with an empty state.",
+      "files": [
+        {
+          "path": ".kumi-registry/template-gallery.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "badge",
+        "button",
+        "icons",
+        "input",
+        "utils"
+      ]
+    },
+    {
       "name": "terminal",
       "type": "registry:ui",
       "title": "Terminal",
@@ -5694,6 +7093,26 @@
         "@phosphor-icons/react"
       ],
       "registryDependencies": [
+        "utils"
+      ]
+    },
+    {
+      "name": "testimonial-block",
+      "type": "registry:ui",
+      "title": "Testimonial Block",
+      "description": "Static testimonial section with quote cards, star ratings, and avatar author rows.",
+      "files": [
+        {
+          "path": ".kumi-registry/testimonial-block.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "avatar",
+        "badge",
         "utils"
       ]
     },
@@ -5823,6 +7242,7 @@
         "@phosphor-icons/react"
       ],
       "registryDependencies": [
+        "agent-ui",
         "spinner",
         "utils"
       ]
@@ -6157,6 +7577,7 @@
         "@phosphor-icons/react"
       ],
       "registryDependencies": [
+        "agent-ui",
         "button",
         "spinner",
         "utils"
@@ -6197,7 +7618,7 @@
         "@phosphor-icons/react"
       ],
       "registryDependencies": [
-        "badge",
+        "agent-ui",
         "button",
         "icons",
         "utils"
@@ -6248,7 +7669,11 @@
           "type": "registry:ui"
         }
       ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
       "registryDependencies": [
+        "agent-ui",
         "utils"
       ]
     },
@@ -6339,6 +7764,28 @@
       ]
     },
     {
+      "name": "upscale-button",
+      "type": "registry:ui",
+      "title": "Upscale Button",
+      "description": "Upscale button with a 2x and 4x scale popover and a loading progress state.",
+      "files": [
+        {
+          "path": ".kumi-registry/upscale-button.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "button",
+        "popover",
+        "progress",
+        "spinner",
+        "utils"
+      ]
+    },
+    {
       "name": "usage-meter",
       "type": "registry:ui",
       "title": "Usage meter",
@@ -6381,6 +7828,110 @@
       ]
     },
     {
+      "name": "variant-grid",
+      "type": "registry:ui",
+      "title": "Variant Grid",
+      "description": "Seed by style matrix of variants from one prompt with a selected cell.",
+      "files": [
+        {
+          "path": ".kumi-registry/variant-grid.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "utils"
+      ]
+    },
+    {
+      "name": "video-card",
+      "type": "registry:ui",
+      "title": "Video Card",
+      "description": "Video thumbnail with duration, watched-progress bar composed from Progress, and a play button.",
+      "files": [
+        {
+          "path": ".kumi-registry/video-card.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "avatar",
+        "badge",
+        "button",
+        "card",
+        "progress",
+        "utils"
+      ]
+    },
+    {
+      "name": "video-preview",
+      "type": "registry:ui",
+      "title": "Video Preview",
+      "description": "16:9 video preview panel with simulated playback, seekable progress, time readouts, mute and fullscreen controls.",
+      "files": [
+        {
+          "path": ".kumi-registry/video-preview.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "badge",
+        "button",
+        "progress",
+        "utils"
+      ]
+    },
+    {
+      "name": "video-timeline",
+      "type": "registry:ui",
+      "title": "Video Timeline",
+      "description": "Edit timeline with a time ruler, stacked clip tracks, a scrubbable playhead, clip in/out trimming and zoom.",
+      "files": [
+        {
+          "path": ".kumi-registry/video-timeline.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "badge",
+        "button",
+        "slider",
+        "utils"
+      ]
+    },
+    {
+      "name": "voice-card",
+      "type": "registry:ui",
+      "title": "Voice Card",
+      "description": "Single voice profile with avatar sigil, language and style badges, sample-rate meta, preview playback and selected state.",
+      "files": [
+        {
+          "path": ".kumi-registry/voice-card.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "avatar",
+        "badge",
+        "button",
+        "utils"
+      ]
+    },
+    {
       "name": "voice-input",
       "type": "registry:ui",
       "title": "Voice input",
@@ -6398,6 +7949,28 @@
         "audio-waveform",
         "button",
         "icon-button",
+        "utils"
+      ]
+    },
+    {
+      "name": "voice-picker",
+      "type": "registry:ui",
+      "title": "Voice picker",
+      "description": "TTS voice selector with search filter, capability badges, and per-voice preview playback.",
+      "files": [
+        {
+          "path": ".kumi-registry/voice-picker.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "badge",
+        "button",
+        "input",
+        "radio-group",
         "utils"
       ]
     },
@@ -6422,6 +7995,28 @@
       ]
     },
     {
+      "name": "waveform-editor",
+      "type": "registry:ui",
+      "title": "Waveform Editor",
+      "description": "Waveform region editor with draggable selection, time readouts and trim, crop and delete-silence actions.",
+      "files": [
+        {
+          "path": ".kumi-registry/waveform-editor.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "badge",
+        "button",
+        "slider",
+        "switch",
+        "utils"
+      ]
+    },
+    {
       "name": "webhook-log",
       "type": "registry:ui",
       "title": "Webhook log",
@@ -6439,6 +8034,25 @@
         "button",
         "segmented-control",
         "spinner",
+        "utils"
+      ]
+    },
+    {
+      "name": "widget-block",
+      "type": "registry:ui",
+      "title": "Widget Block",
+      "description": "Finished dashboard tile shell with icon-tile header, status dot and badge, overflow menu, content slot, and dotmatrix footer meta.",
+      "files": [
+        {
+          "path": ".kumi-registry/widget-block.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "badge",
+        "button",
+        "dropdown-menu",
+        "icons",
         "utils"
       ]
     },
@@ -6489,6 +8103,7 @@
         "@phosphor-icons/react"
       ],
       "registryDependencies": [
+        "agent-ui",
         "button",
         "textarea",
         "utils"

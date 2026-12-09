@@ -1,0 +1,27 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "pricing-block",
+  "type": "registry:ui",
+  "title": "Pricing Block",
+  "description": "Pricing section with a monthly/yearly billing toggle and plan columns.",
+  "category": "Generative",
+  "version": "0.1.0",
+  "status": "stable",
+  "tags": ["pricing", "billing", "plans", "subscription"],
+  "files": [
+    {
+      "path": "packages/ui/src/pricing-block/pricing-block.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "dependencies": ["class-variance-authority", "motion"],
+  "registryDependencies": ["badge", "button", "switch"],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "variants": { "variant": ["default", "panel"] }
+}

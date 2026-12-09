@@ -1,0 +1,41 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "schema-builder",
+  "type": "registry:ui",
+  "title": "Schema Builder",
+  "description": "Data schema editor with named, typed, reorderable fields and a live JSON-ish schema readout.",
+  "category": "Generative",
+  "version": "0.1.0",
+  "status": "stable",
+  "tags": [
+    "schema-builder",
+    "schema",
+    "form",
+    "generative"
+  ],
+  "files": [
+    {
+      "path": "packages/ui/src/schema-builder/schema-builder.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "dependencies": [
+    "@phosphor-icons/react",
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "badge",
+    "button",
+    "input",
+    "select",
+    "switch"
+  ],
+  "variants": { "variant": ["default", "quiet"], "size": ["sm", "md"] }
+}

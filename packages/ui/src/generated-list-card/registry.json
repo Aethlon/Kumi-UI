@@ -1,0 +1,15 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "generated-list-card",
+  "type": "registry:ui",
+  "title": "Generated List Card",
+  "description": "AI list result card with staggered rows, per-row check toggles, copy-all, regenerate and footer token meta.",
+  "category": "Generative",
+  "version": "0.1.0",
+  "status": "stable",
+  "files": [{ "path": "packages/ui/src/generated-list-card/generated-list-card.tsx", "type": "registry:ui" }],
+  "capabilities": { "ssr": true, "darkMode": true, "keyboardNavigation": true, "responsive": true, "reducedMotion": true },
+  "dependencies": ["@phosphor-icons/react", "class-variance-authority"],
+  "registryDependencies": ["badge", "button", "checkbox"],
+  "variants": { "variant": ["default", "quiet"], "size": ["sm", "md"], "tone": ["sky", "emerald", "amber", "violet", "cyan", "rose", "orange"] }
+}
