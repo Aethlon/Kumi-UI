@@ -535,7 +535,12 @@ function SidebarNav({
         </nav>
       </div>
 
-      <div className={cn("shrink-0 pb-4", inSheet ? "px-4" : "px-3")}>
+      <div
+        className={cn(
+          "shrink-0 pb-4",
+          inSheet ? "border-t border-border/40 px-4 pt-3" : "px-3",
+        )}
+      >
         {inSheet ? (
           <div className="mb-3 flex flex-col gap-1.5 px-1.5 font-dotmatrix text-[0.65rem] text-muted-foreground">
             <span className="flex items-center justify-between gap-3">
