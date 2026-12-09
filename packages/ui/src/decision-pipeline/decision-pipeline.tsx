@@ -109,7 +109,7 @@ function DecisionPipeline({
       </div>
 
       {steps.length ? (
-        <div className="w-full overflow-x-auto pb-1">
+        <div className="w-full overflow-x-auto snap-x snap-mandatory pb-1 sm:snap-none">
           <ol className="flex items-stretch">
             {steps.map((step, index) => {
               const running = step.status === "running"
@@ -120,10 +120,10 @@ function DecisionPipeline({
                   {index > 0 ? (
                     <span
                       aria-hidden
-                      className="relative h-px w-8 shrink-0 self-center bg-border"
+                      className="relative h-px w-6 shrink-0 self-center bg-border/60 sm:w-8"
                     >
                       <span
-                        className="absolute inset-y-0 left-0 bg-brand"
+                        className="absolute inset-y-0 left-0 bg-foreground"
                         style={{
                           width: mounted && lit ? "100%" : "0%",
                           transition: reduceMotion
@@ -137,8 +137,8 @@ function DecisionPipeline({
                     data-status={step.status}
                     data-active={running || undefined}
                     className={cn(
-                      "flex w-44 shrink-0 flex-col gap-2 rounded-xl bg-muted/40 p-3 transition-shadow duration-300 ease-[var(--ease-smooth)]",
-                      running && "bg-brand/10 ring-2 ring-brand",
+                      "flex w-44 shrink-0 snap-start flex-col gap-2 rounded-xl bg-muted/40 p-3 transition-[background-color,box-shadow,opacity] duration-300 ease-[var(--ease-smooth)]",
+                      running && "bg-muted/75 shadow-[0_0_0_1px_color-mix(in_srgb,var(--foreground)_32%,transparent)]",
                       step.status === "pending" && "opacity-70",
                     )}
                   >
@@ -146,7 +146,7 @@ function DecisionPipeline({
                       <span
                         className={cn(
                           "font-dotmatrix text-xs",
-                          running ? "text-brand" : "text-muted-foreground",
+                          running ? "text-foreground" : "text-muted-foreground",
                         )}
                       >
                         #{index + 1}
@@ -156,14 +156,14 @@ function DecisionPipeline({
                           size={14}
                           weight="light"
                           aria-hidden
-                          className="shrink-0 text-brand"
+                          className="shrink-0 text-foreground"
                         />
                       ) : running ? (
                         <CircleNotch
                           size={14}
                           weight="light"
                           aria-hidden
-                          className="shrink-0 animate-spin text-brand"
+                          className="shrink-0 animate-spin text-foreground"
                         />
                       ) : (
                         <span

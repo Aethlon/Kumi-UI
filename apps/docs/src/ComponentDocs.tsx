@@ -316,7 +316,7 @@ function ComponentDocs({ slug, entry, doc, onNavigate }: ComponentDocsProps) {
 
       {hasGuide ? (
         <Section title="Guide">
-          <MdxDoc slug={slug} />
+          <MdxDoc slug={slug} showBackToTop={slug !== "back-to-top"} />
         </Section>
       ) : null}
     </div>

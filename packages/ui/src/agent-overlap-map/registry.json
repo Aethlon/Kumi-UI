@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "agent-overlap-map",
+  "type": "registry:ui",
+  "title": "Agent overlap map",
+  "description": "Collision map linking agents touching shared resources.",
+  "category": "Agents",
+  "version": "0.1.0",
+  "status": "ready",
+  "files": [
+    {
+      "path": "packages/ui/src/agent-overlap-map/agent-overlap-map.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  }
+}

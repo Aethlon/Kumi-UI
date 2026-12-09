@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "away-summary",
+  "type": "registry:ui",
+  "title": "Away summary",
+  "description": "Catch-up digest of items needing review or completed while away.",
+  "category": "Agents",
+  "version": "0.1.0",
+  "status": "ready",
+  "files": [
+    {
+      "path": "packages/ui/src/away-summary/away-summary.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  }
+}

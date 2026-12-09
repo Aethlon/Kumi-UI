@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "plan-vs-actual",
+  "type": "registry:ui",
+  "title": "Plan vs actual",
+  "description": "Actual execution bars layered over dashed planned estimates.",
+  "category": "Agents",
+  "version": "0.1.0",
+  "status": "ready",
+  "files": [
+    {
+      "path": "packages/ui/src/plan-vs-actual/plan-vs-actual.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  }
+}

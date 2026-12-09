@@ -475,7 +475,13 @@ function CopyPageAction({
   )
 }
 
-export function MdxDoc({ slug }: { slug: string }) {
+export function MdxDoc({
+  slug,
+  showBackToTop = true,
+}: {
+  slug: string
+  showBackToTop?: boolean
+}) {
   const entry = Object.entries(modules).find(([path]) =>
     path.endsWith(`/${slug}.mdx`),
   )
@@ -645,7 +651,7 @@ export function MdxDoc({ slug }: { slug: string }) {
       {createPortal(
         <>
           <ScrollProgress />
-          <BackToTop />
+          {showBackToTop ? <BackToTop /> : null}
           <ShortcutsDialog />
         </>,
         document.body,

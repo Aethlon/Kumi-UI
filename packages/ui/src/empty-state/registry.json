@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "empty-state",
+  "type": "registry:ui",
+  "title": "Empty state",
+  "description": "Matte empty state panel with icon tile and recovery action.",
+  "category": "Core",
+  "version": "0.1.0",
+  "status": "ready",
+  "files": [
+    {
+      "path": "packages/ui/src/empty-state/empty-state.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  }
+}

@@ -18,75 +18,46 @@ function AgentActivityStream({
   className?: string
 }) {
   const reduceMotion = useReducedMotion()
-  if (reduceMotion) {
-    return (
-      <ol
-        data-slot="agent-activity-stream"
-        aria-label="Agent activity"
-        className={cn("relative flex w-full max-w-md flex-col gap-4 pl-1", className)}
-      >
-        <span aria-hidden className="absolute top-2 bottom-2 left-[7px] w-px bg-border" />
-        {events.map((event, index) => (
-          <li key={index} className="relative flex items-baseline gap-3 pl-5">
-            <span
-              aria-hidden
-              className={cn(
-                "absolute top-1.5 left-0 size-[13px] rounded-full border bg-background",
-                event.live ? "border-brand bg-brand s02-breathe" : "border-muted-foreground/40",
-              )}
-            />
-            <span className="min-w-0 flex-1">
-              <span className="block truncate text-sm font-normal text-foreground">
-                {event.label}
-              </span>
-              {event.actor ? (
-                <span className="mt-0.5 block font-dotmatrix text-[0.65rem] text-muted-foreground">
-                  {event.actor}
-                </span>
-              ) : null}
-            </span>
-            <span className="shrink-0 font-dotmatrix text-xs text-muted-foreground">
-              {event.time}
-            </span>
-          </li>
-        ))}
-      </ol>
-    )
-  }
+
   return (
     <motion.ol
       data-slot="agent-activity-stream"
       aria-label="Agent activity"
-      variants={staggerContainer}
-      initial="hidden"
-      animate="visible"
-      className={cn("relative flex w-full max-w-md flex-col gap-4 pl-1", className)}
+      variants={reduceMotion ? undefined : staggerContainer}
+      initial={reduceMotion ? false : "hidden"}
+      animate={reduceMotion ? undefined : "visible"}
+      className={cn("relative flex w-full max-w-md flex-col gap-3.5 pl-1", className)}
     >
-      <span aria-hidden className="absolute top-2 bottom-2 left-[7px] w-px bg-border" />
+      <span aria-hidden className="absolute top-2.5 bottom-2.5 left-[7px] w-px bg-border/60" />
       {events.map((event, index) => (
         <motion.li
           key={index}
-          variants={fadeUp}
-          className="relative flex items-baseline gap-3 pl-5"
+          variants={reduceMotion ? undefined : fadeUp}
+          className="relative flex items-start gap-3 rounded-lg py-0.5 pl-6 pr-2 transition-colors duration-200 ease-[var(--ease-snappy)] hover:bg-muted/30"
         >
           <span
             aria-hidden
             className={cn(
-              "absolute top-1.5 left-0 size-[13px] rounded-full border bg-background",
-              event.live ? "border-brand bg-brand s02-breathe" : "border-muted-foreground/40",
+              "absolute top-2 left-0 size-[13px] rounded-full border transition-all duration-200",
+              event.live
+                ? "border-foreground bg-foreground shadow-[0_0_0_3px_color-mix(in_srgb,var(--foreground)_14%,transparent)] s02-breathe"
+                : "border-border bg-card",
             )}
           />
           <span className="min-w-0 flex-1">
-            <span className="block truncate text-sm font-normal text-foreground">
+            <span className="block text-sm leading-snug font-normal text-foreground">
               {event.label}
             </span>
             {event.actor ? (
-              <span className="mt-0.5 block font-dotmatrix text-[0.65rem] text-muted-foreground">
+              <span className="mt-1 inline-flex items-center gap-1.5 font-dotmatrix text-[0.65rem] tracking-wider text-muted-foreground uppercase">
+                {event.live ? (
+                  <span aria-hidden className="size-1 rounded-full bg-foreground" />
+                ) : null}
                 {event.actor}
               </span>
             ) : null}
           </span>
-          <span className="shrink-0 font-dotmatrix text-xs text-muted-foreground">
+          <span className="shrink-0 pt-0.5 font-dotmatrix text-xs text-muted-foreground tabular-nums">
             {event.time}
           </span>
         </motion.li>

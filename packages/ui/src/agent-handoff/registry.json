@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "agent-handoff",
+  "type": "registry:ui",
+  "title": "Agent handoff",
+  "description": "Relay view of context kept and trimmed at each handoff.",
+  "category": "Agents",
+  "version": "0.1.0",
+  "status": "ready",
+  "files": [
+    {
+      "path": "packages/ui/src/agent-handoff/agent-handoff.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  }
+}

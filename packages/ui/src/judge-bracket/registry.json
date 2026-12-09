@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "judge-bracket",
+  "type": "registry:ui",
+  "title": "Judge bracket",
+  "description": "Head-to-head LLM judge bracket with side-by-side comparison.",
+  "category": "Intelligence",
+  "version": "0.1.0",
+  "status": "ready",
+  "files": [
+    {
+      "path": "packages/ui/src/judge-bracket/judge-bracket.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  }
+}

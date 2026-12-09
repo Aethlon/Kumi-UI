@@ -76,7 +76,7 @@ function AgentFleet({
         </p>
       </div>
 
-      <div className="flex gap-3 overflow-x-auto pb-2">
+      <div className="flex flex-col gap-3 sm:flex-row sm:overflow-x-auto sm:pb-2">
         {agents.map((agent, index) => {
           const isSelected = index === selected
           const panelId = `fleet-summary-${index}`
@@ -92,11 +92,10 @@ function AgentFleet({
           return (
             <div
               key={`${agent.name}-${index}`}
-              className="min-w-44 transition-[flex,min-width] duration-[var(--duration-layout)] ease-[var(--ease-smooth)] motion-reduce:transition-none"
-              style={{
-                flex: isSelected ? "2 1 0%" : "1 1 0%",
-                minWidth: isSelected ? 264 : 176,
-              }}
+              className={cn(
+                "w-full transition-[flex,min-width] duration-[var(--duration-layout)] ease-[var(--ease-smooth)] motion-reduce:transition-none sm:min-w-44",
+                isSelected ? "sm:flex-[2_1_0%] sm:min-w-[264px]" : "sm:flex-[1_1_0%] sm:min-w-[176px]",
+              )}
             >
               <button
                 type="button"
@@ -105,19 +104,22 @@ function AgentFleet({
                 aria-controls={isSelected ? panelId : undefined}
                 aria-label={`${agent.name}, ${agent.role}${isSelected ? ", expanded" : ""}`}
                 onClick={() => toggle(index)}
-                className="h-full w-full rounded-2xl bg-card p-3.5 text-left shadow-[var(--shadow-card)] transition-[background-color,transform] duration-[var(--duration-micro)] ease-[var(--ease-snappy)] outline-none hover:scale-[1.01] focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-[0.99]"
+                className={cn(
+                  "h-full w-full rounded-xl bg-card p-3.5 text-left shadow-[var(--shadow-card)] transition-[background-color,transform,box-shadow] duration-200 ease-[var(--ease-snappy)] outline-none hover:-translate-y-0.5 focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-[0.99]",
+                  isSelected && "shadow-[var(--shadow-modal),0_0_0_1px_color-mix(in_srgb,var(--foreground)_18%,transparent)]",
+                )}
               >
                 <span className="flex items-start gap-2.5">
                   <Avatar
                     className={cn(
                       "size-9 shrink-0",
-                      isSelected && "ring-1 ring-brand/30",
+                      isSelected && "ring-1 ring-foreground/30",
                     )}
                   >
                     <AvatarFallback
                       className={cn(
-                        "font-dotmatrix text-xs",
-                        isSelected && "bg-brand/10 text-brand",
+                        "font-dotmatrix text-xs transition-colors duration-200",
+                        isSelected && "bg-foreground text-background",
                       )}
                     >
                       {initials(agent.name)}

@@ -1,0 +1,131 @@
+import * as React from "react"
+import { Paperclip, PaperPlaneTilt, X } from "@phosphor-icons/react"
+
+import { Button } from "../button/button"
+import { Textarea } from "../textarea/textarea"
+import { cn } from "@kumi/utils"
+
+function EmailDraft({
+  recipients = ["ops@aethlon.xyz", "incident-team@aethlon.xyz"],
+  subject = "Post-incident summary: RELAY-0420 backoff fix",
+  initialBody = "Hi team,\n\nWe deployed the bounded retry cap across eu-west ingress. P95 latency has returned to 210 ms with zero dropped spans.\n\nBest,\nAtlas",
+  initialAttachments = ["trace-A013F.json"],
+  onSend,
+  className,
+}: {
+  recipients?: string[]
+  subject?: string
+  initialBody?: string
+  initialAttachments?: string[]
+  onSend?: (payload: { to: string; body: string; attachments: string[] }) => void
+  className?: string
+}) {
+  const [recipientIdx, setRecipientIdx] = React.useState(0)
+  const [tone, setTone] = React.useState<"Direct" | "Warm">("Direct")
+  const [body, setBody] = React.useState(initialBody)
+  const [attachments, setAttachments] = React.useState(initialAttachments)
+  const [status, setStatus] = React.useState<"editing" | "sent" | "discarded">("editing")
+
+  const to = recipients[recipientIdx] ?? recipients[0]
+
+  if (status !== "editing") {
+    return (
+      <div
+        data-slot="email-draft"
+        className={cn(
+          "s02-pop-in flex w-full max-w-lg items-center justify-between gap-3 rounded-2xl bg-card px-4 py-3 text-sm shadow-[var(--shadow-card)]",
+          className,
+        )}
+      >
+        <span className="truncate text-muted-foreground">
+          {status === "sent" ? `Sent to ${to}` : "Draft discarded"}
+        </span>
+        <Button size="xs" variant="ghost" onClick={() => setStatus("editing")}>
+          Undo
+        </Button>
+      </div>
+    )
+  }
+
+  return (
+    <section
+      data-slot="email-draft"
+      aria-label="Email draft"
+      className={cn(
+        "flex w-full max-w-lg flex-col gap-3 rounded-2xl bg-card p-4 shadow-[var(--shadow-card)]",
+        className,
+      )}
+    >
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border/30 pb-2.5 text-xs">
+        <button
+          type="button"
+          onClick={() => setRecipientIdx((i) => (i + 1) % recipients.length)}
+          className="font-dotmatrix text-foreground underline decoration-border underline-offset-4 outline-none focus-visible:ring-2 focus-visible:ring-ring/50"
+        >
+          TO: {to}
+        </button>
+        <div className="inline-flex rounded-md bg-muted/45 p-0.5">
+          {(["Direct", "Warm"] as const).map((t) => (
+            <button
+              key={t}
+              type="button"
+              aria-pressed={tone === t}
+              onClick={() => setTone(t)}
+              className={cn(
+                "rounded px-2 py-0.5 font-dotmatrix text-[0.65rem] transition-colors",
+                tone === t ? "bg-card text-foreground" : "text-muted-foreground",
+              )}
+            >
+              {t}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <p className="text-sm font-normal text-foreground">{subject}</p>
+
+      <Textarea value={body} onChange={(e) => setBody(e.target.value)} rows={4} aria-label="Email body" />
+
+      {attachments.length > 0 ? (
+        <div className="flex flex-wrap gap-1.5">
+          {attachments.map((file) => (
+            <span
+              key={file}
+              className="inline-flex items-center gap-1.5 rounded-md bg-muted/50 py-1 pr-1.5 pl-2 font-dotmatrix text-[0.65rem] text-foreground"
+            >
+              <Paperclip size={11} weight="light" aria-hidden />
+              {file}
+              <button
+                type="button"
+                aria-label={`Remove ${file}`}
+                onClick={() => setAttachments((prev) => prev.filter((item) => item !== file))}
+                className="rounded p-0.5 text-muted-foreground hover:text-foreground"
+              >
+                <X size={11} weight="light" />
+              </button>
+            </span>
+          ))}
+        </div>
+      ) : null}
+
+      <div className="flex justify-end gap-2">
+        <Button size="sm" variant="ghost" onClick={() => setStatus("discarded")}>
+          Discard
+        </Button>
+        <Button
+          size="sm"
+          onClick={() => {
+            setStatus("sent")
+            onSend?.({ to, body, attachments })
+          }}
+          className="gap-1.5"
+        >
+          <PaperPlaneTilt size={13} weight="light" aria-hidden />
+          Send
+        </Button>
+      </div>
+    </section>
+  )
+}
+
+export { EmailDraft }

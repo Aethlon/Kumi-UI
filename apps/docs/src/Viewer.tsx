@@ -205,7 +205,7 @@ function NavGroup({
                     <span
                       aria-hidden
                       className={cn(
-                        "absolute top-1/2 left-0 h-4 w-[3px] -translate-y-1/2 rounded-full bg-brand opacity-0 transition-all duration-[var(--duration-layout)] ease-[var(--ease-smooth)] group-hover:scale-y-100 group-hover:opacity-100",
+                        "absolute top-1/2 left-0 h-4 w-[2px] -translate-y-1/2 rounded-full bg-foreground opacity-0 transition-all duration-[var(--duration-layout)] ease-[var(--ease-smooth)] group-hover:scale-y-100 group-hover:opacity-60",
                         active ? "scale-y-100 opacity-100" : "scale-y-50",
                       )}
                     />
@@ -227,7 +227,7 @@ function NavGroup({
                       "absolute top-1/2 right-1.5 flex size-6 -translate-y-1/2 items-center justify-center rounded-md outline-none transition-opacity duration-[var(--duration-micro)] ease-[var(--ease-snappy)] focus-visible:ring-3 focus-visible:ring-ring/50",
                       touch && "right-0 size-11",
                       favorite
-                        ? "text-brand opacity-100"
+                        ? "text-foreground opacity-100"
                         : "text-muted-foreground opacity-0 group-focus-within/navitem:opacity-100 group-hover/navitem:opacity-100 hover:text-foreground",
                     )}
                   >
@@ -423,20 +423,17 @@ function SidebarNav({
         )}
       >
         <div className="flex items-center justify-between gap-2">
-          <button
+            <button
             type="button"
             onClick={() => onNavigate("")}
             className={cn(
-              "flex min-w-0 items-center gap-2.5 rounded-lg px-1.5 py-1 text-left outline-none focus-visible:ring-3 focus-visible:ring-ring/50",
+              "flex min-w-0 items-center rounded-lg px-1.5 py-1 text-left outline-none focus-visible:ring-3 focus-visible:ring-ring/50",
               inSheet && "min-h-11",
             )}
           >
-            <span className="flex size-7 shrink-0 items-center justify-center rounded-lg bg-foreground font-dotmatrix text-xs text-background">
-              k
-            </span>
             <span className="min-w-0">
               <span className="block text-sm leading-none font-normal text-foreground">
-                kumi<span className="text-brand">.</span>
+                kumi<span className="text-muted-foreground">.</span>
               </span>
               <span className="mt-1 block font-dotmatrix text-[0.6rem] tracking-widest text-muted-foreground uppercase">
                 UI · MIT
@@ -905,7 +902,7 @@ function NotFoundPage({ route }: { route: string }) {
                   event.preventDefault()
                   navigate(section.target)
                 }}
-                className="rounded-lg text-sm font-normal text-brand underline underline-offset-4 outline-none transition-colors duration-[var(--duration-micro)] ease-[var(--ease-snappy)] hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50"
+                className="rounded-lg text-sm font-normal text-foreground underline underline-offset-4 outline-none transition-colors duration-[var(--duration-micro)] ease-[var(--ease-snappy)] hover:text-muted-foreground focus-visible:ring-3 focus-visible:ring-ring/50"
               >
                 {section.label}
               </a>
@@ -919,7 +916,7 @@ function NotFoundPage({ route }: { route: string }) {
                   event.preventDefault()
                   navigate(`components/${demo.slug}`)
                 }}
-                className="rounded-lg text-sm font-normal text-brand underline underline-offset-4 outline-none transition-colors duration-[var(--duration-micro)] ease-[var(--ease-snappy)] hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50"
+                className="rounded-lg text-sm font-normal text-foreground underline underline-offset-4 outline-none transition-colors duration-[var(--duration-micro)] ease-[var(--ease-snappy)] hover:text-muted-foreground focus-visible:ring-3 focus-visible:ring-ring/50"
               >
                 {demo.title}
               </a>

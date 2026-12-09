@@ -1,3 +1,4 @@
+import * as React from "react"
 import { ExecutionControls } from "../execution-controls/execution-controls"
 import { TaskChecklist, type TaskStep } from "../task-checklist/task-checklist"
 import {
@@ -49,6 +50,7 @@ function AgentRunTimeline({
   onRetry?: () => void
   className?: string
 }) {
+  const [runStatus, setRunStatus] = React.useState<"running" | "paused" | "cancelled">("running")
   const total = Math.max(0, Math.trunc(progress.total))
   const done = Math.min(total, Math.max(0, Math.trunc(progress.done)))
 
@@ -59,7 +61,7 @@ function AgentRunTimeline({
       state:
         index < done
           ? "done"
-          : index === done && done < total
+          : index === done && done < total && runStatus === "running"
             ? "running"
             : "pending",
     }),
@@ -68,6 +70,7 @@ function AgentRunTimeline({
   return (
     <div
       data-slot="agent-run-timeline"
+      data-state={runStatus}
       className={cn(
         "flex w-full min-w-0 max-w-xl flex-col gap-5 rounded-2xl bg-card p-3 shadow-[var(--shadow-card)] sm:p-4",
         className,
@@ -75,17 +78,29 @@ function AgentRunTimeline({
     >
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="grid min-w-0 gap-0.5">
-          <span className="text-micro">Run</span>
+          <span className="text-micro">Run · {runStatus}</span>
           <span className="min-w-0 truncate font-dotmatrix text-sm text-foreground">
             {runId}
           </span>
         </div>
         <ExecutionControls
           initialState="running"
-          onPause={onPause}
-          onResume={onResume}
-          onCancel={onCancel}
-          onRetry={onRetry}
+          onPause={() => {
+            setRunStatus("paused")
+            onPause?.()
+          }}
+          onResume={() => {
+            setRunStatus("running")
+            onResume?.()
+          }}
+          onCancel={() => {
+            setRunStatus("cancelled")
+            onCancel?.()
+          }}
+          onRetry={() => {
+            setRunStatus("running")
+            onRetry?.()
+          }}
         />
       </div>
 

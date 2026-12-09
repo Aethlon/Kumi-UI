@@ -151,9 +151,9 @@ function ResponseStream({
         <p
           className={cn(
             "font-dotmatrix text-[0.65rem] tracking-widest tabular-nums uppercase",
-            state === "failed" && "text-rx-rose",
-            state === "stopped" && "text-rx-amber",
-            state === "done" && "text-brand",
+            state === "failed" && "text-foreground/70 underline decoration-foreground/30 underline-offset-4",
+            state === "stopped" && "text-muted-foreground",
+            state === "done" && "text-foreground",
             state === "streaming" && "text-foreground",
           )}
         >
@@ -183,8 +183,8 @@ function ResponseStream({
           text.slice(0, charIndex)
         )}
         {state === "failed" ? (
-          <span className="mt-2 flex items-center gap-1.5 text-xs font-normal text-rx-rose">
-            <Warning size={14} weight="light" aria-hidden className="shrink-0" />
+          <span className="mt-2 flex items-center gap-1.5 text-xs font-normal text-muted-foreground">
+            <Warning size={14} weight="light" aria-hidden className="shrink-0 text-foreground" />
             Connection dropped — this answer is incomplete.
           </span>
         ) : null}
@@ -195,7 +195,7 @@ function ResponseStream({
           {notes.map((note, index) => (
             <li
               key={`${note}-${index}`}
-              className="inline-flex items-center gap-1.5 rounded-full bg-brand/10 py-1 pr-1.5 pl-2.5 text-xs font-normal text-brand"
+              className="inline-flex items-center gap-1.5 rounded-full bg-muted px-2.5 py-1 pr-1.5 text-xs font-normal text-foreground shadow-[var(--shadow-surface)]"
             >
               <span className="max-w-56 truncate">{note}</span>
               <button

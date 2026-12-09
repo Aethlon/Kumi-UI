@@ -84,11 +84,11 @@ function ApprovalCard({
           {command}
         </pre>
       ) : null}
-      <div className="flex items-center gap-2">
-        <Button variant="secondary" size="sm" onClick={deny} className="flex-1">
+      <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
+        <Button variant="secondary" size="sm" onClick={deny} className="min-h-10 flex-1 sm:min-h-8">
           Deny
         </Button>
-        <Button size="sm" onClick={approve} className="flex-1">
+        <Button size="sm" onClick={approve} className="min-h-10 flex-1 sm:min-h-8">
           Approve
         </Button>
       </div>
@@ -131,9 +131,9 @@ function ApprovalCard({
             className="flex w-full items-center gap-2.5 rounded-xl bg-muted/40 px-3 py-2.5"
           >
             {approved ? (
-              <CheckIcon className="size-4 shrink-0 text-brand" />
+              <CheckIcon className="size-4 shrink-0 text-foreground" />
             ) : (
-              <OctagonXIcon className="size-4 shrink-0 text-rx-rose" />
+              <OctagonXIcon className="size-4 shrink-0 text-muted-foreground" />
             )}
             <p className="min-w-0 flex-1 truncate text-sm font-normal text-muted-foreground">
               {approved ? "Approved" : "Denied"} · {title}

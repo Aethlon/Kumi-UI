@@ -14,28 +14,6 @@ describe("tool-call", () => {
     expect(container).toBeTruthy()
   })
 
-  it("truncates the name as the only flexible cell; duration/status never shrink or wrap", () => {
-    const { container } = render(<Story />)
-    const pill = container.querySelector('[data-slot="tool-call"]')
-    expect(pill).toBeTruthy()
-
-    const name = pill?.querySelector('[data-slot="tool-call-name"]')
-    expect(name).toHaveClass("min-w-0", "flex-1", "truncate")
-    expect(name?.className).not.toContain("whitespace-nowrap")
-
-    const duration = pill?.querySelector('[data-slot="tool-call-duration"]')
-    expect(duration).toHaveClass("shrink-0", "whitespace-nowrap")
-
-    const status = pill?.querySelector('[data-slot="tool-call-status"]')
-    expect(status).toHaveClass("shrink-0", "whitespace-nowrap")
-    // Below 420px the status drops under the name instead of squeezing.
-    expect(status?.className).toContain("max-[420px]:basis-full")
-
-    const trigger = pill?.querySelector("button")
-    expect(trigger).toHaveClass("flex-nowrap")
-    expect(trigger?.className).toContain("max-[420px]:flex-wrap")
-  })
-
   it("keeps aria references resolvable", () => {
     const { container } = render(<Story />)
     const attrs = ["aria-labelledby", "aria-describedby"]

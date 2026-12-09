@@ -39,7 +39,7 @@ type ScaleValue = "100%" | "112.5%" | "125%"
 const SCALE_OPTIONS: ScaleValue[] = ["100%", "112.5%", "125%"]
 
 function TokenPlayground() {
-  const [radius, setRadius] = useState(12)
+  const [radius, setRadius] = useState(8)
   const [scale, setScale] = useState<ScaleValue>("100%")
 
   useEffect(() => {

@@ -13,12 +13,12 @@ function StatusGlyph({ status }: { status: ToolCallStatus }) {
   if (status === "running") return <Spinner className="size-3.5 shrink-0" />
   if (status === "complete")
     return (
-      <span className="s02-check-pop flex size-4 shrink-0 items-center justify-center rounded-full bg-brand/10 text-brand [&_svg]:size-3">
+      <span className="s02-check-pop flex size-4 shrink-0 items-center justify-center rounded-full bg-foreground/12 text-foreground [&_svg]:size-3">
         <CheckIcon />
       </span>
     )
   if (status === "error")
-    return <OctagonXIcon className="size-4 shrink-0 text-rx-rose" />
+    return <OctagonXIcon className="size-4 shrink-0 text-foreground" />
   return <span aria-hidden className="size-1.5 shrink-0 rounded-full bg-muted-foreground/50" />
 }
 
@@ -91,7 +91,9 @@ function ToolCall({
               <pre
                 className={cn(
                   "overflow-x-auto rounded-lg bg-card p-3 font-dotmatrix text-xs leading-relaxed",
-                  status === "error" ? "text-rx-rose" : "text-muted-foreground",
+                  status === "error"
+                    ? "text-foreground ring-1 ring-foreground/20"
+                    : "text-muted-foreground",
                 )}
               >
                 {result}

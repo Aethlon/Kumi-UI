@@ -6,10 +6,10 @@ import { Button } from "../button/button"
 import { cn } from "@kumi/utils"
 
 function strokeColor() {
-  const brand = getComputedStyle(document.documentElement)
-    .getPropertyValue("--brand")
+  const foreground = getComputedStyle(document.documentElement)
+    .getPropertyValue("--foreground")
     .trim()
-  return brand || "#2dd4bf"
+  return foreground || "#f4f4f5"
 }
 
 function CanvasArtifact({

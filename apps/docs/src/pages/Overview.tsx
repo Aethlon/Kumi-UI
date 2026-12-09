@@ -586,15 +586,7 @@ function Hero() {
           variants={fadeUp}
           className="flex flex-wrap items-center justify-between gap-3 border-b border-border/40 pb-4"
         >
-          <div className="flex items-center gap-3">
-            <span
-              aria-hidden
-              className="grid size-7 place-items-center rounded-md bg-foreground text-sm font-semibold text-background"
-            >
-              k
-            </span>
-            <p className={MICRO_LABEL}>Kumi UI — interfaces for agentic products</p>
-          </div>
+          <p className={MICRO_LABEL}>Kumi UI — interfaces for agentic products</p>
           <p className={cn(MICRO_LABEL, "hidden sm:block")}>V0.1.0 / MIT</p>
         </motion.div>
 
@@ -623,7 +615,7 @@ function Hero() {
             </h1>
 
             <p className="mt-5 max-w-[40ch] text-base leading-relaxed font-normal text-muted-foreground">
-              298 matte, borderless components for agentic products —
+              Pure ash-black, matte, borderless components for agentic products —
               token-driven, built on Base UI, and tuned for live state.
             </p>
 

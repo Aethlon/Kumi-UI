@@ -5,6 +5,7 @@
    dist/index.css contains every component utility, even when the
    automatic content detection would miss files (gitignored, built
    outside the repo root, etc.). Paths are relative to this file. */
+@source "../packages/ui/src";
 @source "./components";
 @source "./lib";
 

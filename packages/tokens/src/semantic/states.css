@@ -2,26 +2,27 @@
 :root {
   --primary: var(--s02-ghost);
   --secondary: var(--s02-ash);
-  --destructive: #f0f0f2;
+  --destructive: #e4e4e7;
   --chart-1: var(--s02-ghost);
-  --chart-2: var(--brand);
+  --chart-2: #d4d4d8;
   --chart-3: var(--s02-smoke);
-  --chart-4: oklch(0.439 0 0);
-  --chart-5: oklch(0.269 0 0);
+  --chart-4: #71717a;
+  --chart-5: #52525b;
   --sidebar-primary: var(--s02-ghost);
   --sidebar-accent: var(--s02-charcoal);
-  --brand: var(--s02-teal);
-  --aurora-sky: var(--s02-sky);
-  --aurora-flamingo: var(--s02-flamingo);
-  --aurora-blush: var(--s02-blush);
-  --aurora-sage: var(--s02-sage);
-  --rx-teal: var(--s02-rx-teal);
-  --rx-sky: var(--s02-rx-sky);
-  --rx-emerald: var(--s02-rx-emerald);
-  --rx-lime: var(--s02-rx-lime);
-  --rx-amber: var(--s02-rx-amber);
-  --rx-orange: var(--s02-rx-orange);
-  --rx-rose: var(--s02-rx-rose);
-  --rx-cyan: var(--s02-rx-cyan);
-  --rx-violet: var(--s02-rx-violet);
+  /* Pure ash-black monochrome: no colored accent; emphasis uses silver-white luminance. */
+  --brand: var(--s02-ghost);
+  --aurora-sky: #f4f4f5;
+  --aurora-flamingo: #d4d4d8;
+  --aurora-blush: #a1a1aa;
+  --aurora-sage: #71717a;
+  --rx-teal: #f4f4f5;
+  --rx-sky: #d4d4d8;
+  --rx-emerald: #e4e4e7;
+  --rx-lime: #d4d4d8;
+  --rx-amber: #a1a1aa;
+  --rx-orange: #a1a1aa;
+  --rx-rose: #71717a;
+  --rx-cyan: #e4e4e7;
+  --rx-violet: #a1a1aa;
 }

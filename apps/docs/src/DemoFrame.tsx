@@ -56,7 +56,59 @@ const THEME_LABELS: Record<PreviewTheme, string> = {
    - table: container/table are `w-full` datasets meant to span the stage.
    Everything else (avatar grid, button row, kanban/agent boards with fixed
    shrink-0 columns capped by max-w-full, …) keeps the default w-fit. */
-const FULL_WIDTH = new Set(["chart", "code-block", "table"])
+const FULL_WIDTH = new Set([
+  "agent-branches",
+  "agent-flame-graph",
+  "agent-graph",
+  "agent-lanes",
+  "agent-loop",
+  "agent-metro-map",
+  "agent-sequence",
+  "agent-timing",
+  "api-playground",
+  "breakdown-chart",
+  "chart",
+  "chart-artifact",
+  "chart-widget",
+  "code-artifact",
+  "code-block",
+  "code-editor",
+  "conflict-radar",
+  "cost-waterfall",
+  "critical-path",
+  "data-table",
+  "deep-research-progress",
+  "delegate-board",
+  "diff-timeline",
+  "diff-viewer",
+  "flow-builder",
+  "funnel-chart",
+  "gantt-chart",
+  "guardrail-funnel",
+  "handoff-swimlanes",
+  "judge-bracket",
+  "kanban-board",
+  "kpi-chart",
+  "latency-range",
+  "live-preview",
+  "metering-chart",
+  "plan-vs-actual",
+  "repo-map",
+  "resizable",
+  "scheduled-runs",
+  "source-map",
+  "sunburst-chart",
+  "table",
+  "table-artifact",
+  "token-budget",
+  "token-flow",
+  "token-forecast",
+  "token-usage-chart",
+  "tool-calls-network",
+  "trace-waterfall",
+  "treemap",
+  "trend-chart",
+])
 
 const PREVIEW_WIDTHS: { value: PreviewWidth; label: string; title: string }[] = [
   { value: "compact", label: "Compact", title: "Compact preview width" },
@@ -279,7 +331,7 @@ function StageDemo({
         data-stage-canvas
         className={cn(
           "flex w-full justify-center [&>*]:mx-auto [&>*]:max-w-full",
-          fullWidth ? "[&>*]:w-full" : "[&>*]:w-fit",
+          fullWidth && "[&>*]:w-full",
         )}
       >
         <DemoValuesContext.Provider value={values}>

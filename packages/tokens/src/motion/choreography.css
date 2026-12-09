@@ -119,7 +119,7 @@
 .shimmer-surface {
   position: relative;
   overflow: hidden;
-  background: var(--s02-charcoal);
+  background: color-mix(in srgb, var(--foreground) 7%, var(--card));
 }
 .shimmer-surface::after {
   content: "";
@@ -129,7 +129,7 @@
   background: linear-gradient(
     90deg,
     transparent,
-    color-mix(in srgb, var(--s02-ghost) 7%, transparent),
+    color-mix(in srgb, var(--foreground) 9%, transparent),
     transparent
   );
   animation: s02-shimmer 2s var(--ease-smooth) infinite;

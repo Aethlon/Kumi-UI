@@ -216,10 +216,10 @@ function Control({
 
 export function Create() {
   const [base, setBase] = useState<BaseId>("neutral")
-  const [radius, setRadius] = useState(0.75)
+  const [radius, setRadius] = useState(0.5)
   const [fontPercent, setFontPercent] = useState(112.5)
-  const [seed, setSeed] = useState("#2dd4bf")
-  const [hexText, setHexText] = useState("#2dd4bf")
+  const [seed, setSeed] = useState("#f4f4f5")
+  const [hexText, setHexText] = useState("#f4f4f5")
   const [copiedHex, setCopiedHex] = useState<string | null>(null)
   const [workspace, setWorkspace] = useState("Kumi HQ")
   const [liveUpdates, setLiveUpdates] = useState(true)

@@ -47,6 +47,14 @@ import { SendButton } from "@/components/ui/send-button"
 import { PromptComposer } from "@/components/ui/prompt-composer"
 import { MarkdownRenderer } from "@/components/ui/markdown-renderer"
 import { ImageViewer } from "@/components/ui/image-viewer"
+import { BackToTop } from "@kumi/ui/back-to-top"
+import { AgentInbox } from "@kumi/ui/agent-inbox"
+import { RegexTester } from "@kumi/ui/regex-tester"
+import { ApprovalGates } from "@kumi/ui/approval-gates"
+import { DecisionInbox } from "@kumi/ui/decision-inbox"
+import { AgentPlan } from "@kumi/ui/agent-plan"
+import { ConflictRadar } from "@kumi/ui/conflict-radar"
+import { OtpInput } from "@kumi/ui/otp-input"
 
 describe("form controls", () => {
   it("Input accepts typed text", () => {
@@ -425,5 +433,143 @@ describe("composite interactions", () => {
     const link = screen.getByRole("link", { name: "the docs" })
     expect(link).toHaveAttribute("href", "https://example.com/docs")
     expect(screen.getByText("const x = 1")).toBeInTheDocument()
+  })
+})
+
+describe("regression & affectUI parity interactions", () => {
+  it("SearchInput Escape clears text and keeps focus on the input", () => {
+    const onValueChange = vi.fn()
+    render(<SearchInput defaultValue="relay" aria-label="Search" onValueChange={onValueChange} />)
+    const input = screen.getByLabelText("Search")
+    input.focus()
+    fireEvent.keyDown(input, { key: "Escape" })
+    expect(onValueChange).toHaveBeenCalledWith("")
+    expect(input).toHaveValue("")
+    expect(document.activeElement).toBe(input)
+  })
+
+  it("BackToTop responds to custom target scroll container", () => {
+    const ref = { current: null as HTMLDivElement | null }
+    const { container } = render(
+      <div>
+        <div
+          ref={(el) => {
+            if (!el) return
+            el.scrollTo = vi.fn()
+            ref.current = el
+          }}
+          data-testid="scroller"
+        />
+        <BackToTop target={ref} threshold={40} />
+      </div>,
+    )
+    const scroller = screen.getByTestId("scroller")
+    const btn = container.querySelector('[data-slot="back-to-top"]') as HTMLButtonElement
+    expect(btn).toBeTruthy()
+    expect(btn).toHaveAttribute("aria-hidden", "true")
+    Object.defineProperty(scroller, "scrollTop", { value: 120, configurable: true })
+    fireEvent.scroll(scroller)
+    expect(btn).toHaveAttribute("aria-hidden", "false")
+    fireEvent.click(btn)
+    expect(scroller.scrollTo).toHaveBeenCalledWith({ top: 0, behavior: "auto" })
+  })
+
+  it("AgentInbox expands full detail, approves, filters, and undoes", () => {
+    const onDecide = vi.fn()
+    render(
+      <AgentInbox
+        onDecide={onDecide}
+        items={[
+          { id: "1", title: "Deploy relay", detail: "Full un-truncated rollout details", kind: "approval", agent: "Atlas" },
+          { id: "2", title: "Pick region", detail: "eu-west or us-east", kind: "question", agent: "Scout" },
+        ]}
+      />,
+    )
+    fireEvent.click(screen.getByRole("button", { name: "Approval: Deploy relay" }))
+    expect(screen.getByText("Full un-truncated rollout details")).toBeInTheDocument()
+    fireEvent.click(screen.getByRole("button", { name: "Approve" }))
+    expect(onDecide).toHaveBeenCalledWith("1", true)
+    expect(screen.getByText(/Approved/)).toBeInTheDocument()
+    fireEvent.click(screen.getByRole("button", { name: "Undo" }))
+    expect(screen.getByText("2 PENDING")).toBeInTheDocument()
+  })
+
+  it("RegexTester toggles flags cleanly and highlights matches", () => {
+    render(<RegexTester defaultPattern="ping" defaultText="PING and ping" defaultFlags="g" />)
+    expect(screen.getByText(/1 MATCH/)).toBeInTheDocument()
+    fireEvent.click(screen.getByRole("button", { name: "Case insensitive (i)" }))
+    expect(screen.getByText(/2 MATCHES/)).toBeInTheDocument()
+  })
+
+  it("ApprovalGates supports inline modification before advancing", () => {
+    const onResolve = vi.fn()
+    render(
+      <ApprovalGates
+        onResolve={onResolve}
+        gates={[
+          { id: "g1", tool: "pg.migrate", action: "Index spans", args: '{"timeout": 500}' },
+          { id: "g2", tool: "deploy", action: "Canary shift", args: '{"pct": 10}' },
+        ]}
+      />,
+    )
+    fireEvent.click(screen.getByRole("button", { name: "Modify" }))
+    fireEvent.change(screen.getByLabelText("Edit arguments"), {
+      target: { value: '{"timeout": 1000}' },
+    })
+    fireEvent.click(screen.getByRole("button", { name: "Save & OK" }))
+    expect(onResolve).toHaveBeenCalledWith("g1", "edited", '{"timeout": 1000}')
+    expect(screen.getByText("Canary shift")).toBeInTheDocument()
+  })
+
+  it("DecisionInbox records selection and supports undo", () => {
+    render(
+      <DecisionInbox
+        items={[{ id: "d1", prompt: "Deploy canary?", optionA: "Hold", optionB: "Ship" }]}
+      />,
+    )
+    fireEvent.click(screen.getByRole("button", { name: "Ship" }))
+    expect(screen.getByText("0 OPEN")).toBeInTheDocument()
+    fireEvent.click(screen.getByRole("button", { name: "Undo" }))
+    expect(screen.getByText("1 OPEN")).toBeInTheDocument()
+  })
+
+  it("AgentPlan allows adding steps cleanly", () => {
+    render(<AgentPlan steps={[{ id: "1", title: "Scan repo", status: "done" }]} />)
+    fireEvent.change(screen.getByLabelText("Add plan step"), { target: { value: "Verify build" } })
+    fireEvent.click(screen.getByRole("button", { name: "Add" }))
+    expect(screen.getByText("Verify build")).toBeInTheDocument()
+  })
+
+  it("ConflictRadar enables Merge after resolving every conflict", () => {
+    const onMerge = vi.fn()
+    render(
+      <ConflictRadar
+        onMerge={onMerge}
+        conflicts={[
+          {
+            file: "retry.ts",
+            choices: [
+              { agent: "Patcher", summary: "Cap backoff" },
+              { agent: "Perf", summary: "Token bucket" },
+            ],
+          },
+        ]}
+      />,
+    )
+    const mergeBtn = screen.getByRole("button", { name: "Merge" })
+    expect(mergeBtn).toBeDisabled()
+    fireEvent.click(screen.getByRole("button", { name: /Patcher/ }))
+    expect(mergeBtn).not.toBeDisabled()
+    fireEvent.click(mergeBtn)
+    expect(onMerge).toHaveBeenCalledWith({ "retry.ts": "Patcher" })
+  })
+
+  it("OtpInput completes on multi-digit paste", () => {
+    const onComplete = vi.fn()
+    render(<OtpInput length={4} onComplete={onComplete} />)
+    const first = screen.getByLabelText("Digit 1")
+    fireEvent.paste(first, { clipboardData: { getData: () => "4921" } })
+    expect(onComplete).toHaveBeenCalledWith("4921")
+    expect(screen.getByText("Code verified")).toBeInTheDocument()
   })
 })

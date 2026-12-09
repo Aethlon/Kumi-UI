@@ -146,7 +146,7 @@ function AgentWorkbench({
 
           <div className="flex min-w-0 items-center gap-2.5">
             <Avatar>
-              <AvatarFallback className="bg-brand/10 font-dotmatrix text-xs text-brand">
+              <AvatarFallback className="bg-foreground font-dotmatrix text-xs text-background">
                 {initials(agent.name)}
               </AvatarFallback>
             </Avatar>

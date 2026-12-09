@@ -15,15 +15,12 @@ const TOTAL_CELLS = 216
 const CELLS_PER_ROW = 36
 
 const DEFAULT_PALETTE = [
-  "var(--brand)",
-  "var(--rx-sky)",
-  "var(--rx-emerald)",
-  "var(--rx-amber)",
-  "var(--rx-rose)",
-  "var(--rx-cyan)",
-  "var(--rx-lime)",
-  "var(--rx-orange)",
-  "var(--rx-teal)",
+  "var(--foreground)",
+  "color-mix(in srgb, var(--foreground) 72%, var(--card))",
+  "color-mix(in srgb, var(--foreground) 48%, var(--card))",
+  "color-mix(in srgb, var(--foreground) 32%, var(--card))",
+  "color-mix(in srgb, var(--foreground) 20%, var(--card))",
+  "color-mix(in srgb, var(--foreground) 12%, var(--card))",
 ]
 
 function formatTokens(value: number) {

@@ -137,13 +137,14 @@ function ReviewCenter({
           <div className="flex items-start justify-between gap-3">
             <p className="min-w-0 text-sm font-normal text-foreground">{current.title}</p>
             <Badge
-              variant="secondary"
-              className={cn(
-                "shrink-0 font-dotmatrix text-[0.65rem]",
-                current.risk === "high" && "bg-rx-rose/10 text-rx-rose",
-                current.risk === "medium" && "bg-rx-amber/10 text-rx-amber",
-                current.risk === "low" && "bg-brand/10 text-brand",
-              )}
+              variant={
+                current.risk === "high"
+                  ? "destructive"
+                  : current.risk === "medium"
+                    ? "secondary"
+                    : "outline"
+              }
+              className="shrink-0 font-dotmatrix text-[0.65rem]"
             >
               {RISK_LABEL[current.risk]}
             </Badge>
@@ -166,19 +167,19 @@ function ReviewCenter({
             {current.id}
           </p>
 
-          <div className="flex flex-wrap items-center gap-2" role="group" aria-label="Review actions">
+          <div className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap sm:items-center" role="group" aria-label="Review actions">
             {ACTIONS.map((entry) => (
               <Button
                 key={entry.action}
                 variant={entry.variant}
                 size="sm"
                 onClick={() => decide(entry.action)}
-                className="flex-1 gap-1.5"
+                className="min-h-10 flex-1 gap-1.5 sm:min-h-8"
                 aria-keyshortcuts={entry.keyHint}
               >
                 {entry.icon}
                 {entry.label}
-                <Kbd aria-hidden>{entry.keyHint}</Kbd>
+                <Kbd aria-hidden className="hidden sm:inline-flex">{entry.keyHint}</Kbd>
               </Button>
             ))}
           </div>

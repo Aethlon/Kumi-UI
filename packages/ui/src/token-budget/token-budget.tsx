@@ -68,12 +68,16 @@ function TokenBudget({
                 key={typeof run === "object" && run.id ? run.id : index}
                 title={`${formatTokens(tokens)} tokens${over ? " · over limit" : ""}`}
                 className={cn(
-                  "flex-1 rounded-t-[3px] transition-[height] duration-500 ease-[var(--ease-smooth)]",
-                  over ? "bg-rx-rose" : "bg-brand",
+                  "flex-1 rounded-t-[3px] transition-[height,opacity] duration-500 ease-[var(--ease-smooth)]",
+                  over
+                    ? "bg-foreground shadow-[0_0_0_1px_color-mix(in_srgb,var(--foreground)_35%,transparent)]"
+                    : "bg-foreground/35 hover:bg-foreground/55",
                 )}
                 style={{
                   height: `${tokens > 0 ? Math.max(3, heightPct) : 0}%`,
-                  opacity: over ? 1 : 0.65,
+                  backgroundImage: over
+                    ? "repeating-linear-gradient(-45deg, transparent, transparent 3px, color-mix(in srgb, var(--background) 32%, transparent) 3px, color-mix(in srgb, var(--background) 32%, transparent) 5px)"
+                    : undefined,
                   transitionDelay: `${index * 30}ms`,
                 }}
               />

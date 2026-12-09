@@ -33,7 +33,7 @@ function Card({
         className="pointer-events-none absolute inset-0 rounded-2xl opacity-0 transition-opacity duration-[var(--duration-layout)] ease-[var(--ease-smooth)] group-hover/card:opacity-100"
         style={{
           background:
-            "radial-gradient(240px circle at var(--card-mx, 50%) var(--card-my, 50%), color-mix(in oklab, var(--brand) 7%, transparent), transparent 70%)",
+            "radial-gradient(240px circle at var(--card-mx, 50%) var(--card-my, 50%), color-mix(in oklab, var(--foreground) 5%, transparent), transparent 70%)",
         }}
       />
     </div>

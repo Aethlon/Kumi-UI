@@ -1,0 +1,84 @@
+import * as React from "react"
+import { Microphone, Sparkle } from "@phosphor-icons/react"
+
+import { Button } from "../button/button"
+import { Textarea } from "../textarea/textarea"
+import { cn } from "@kumi/utils"
+
+const REWRITE_PRESETS: Record<string, string> = {
+  Concise: "We capped retries at 5 attempts with full jitter to stop the eu-west latency spike.",
+  Formal: "Following root-cause verification, exponential backoff jitter has been capped at five attempts across eu-west gateways.",
+  "Bullet list": "• Root cause: unbounded retry loop in checkout/retry.ts\n• Fix: capped attempts at 5 with jitter\n• Status: 42/42 checks green",
+}
+
+function WritingAssistant({
+  initialDraft = "We noticed checkout retries kept spinning without a limit so we added jitter and a 5x cap to stop the spike.",
+  suggestions = ["Concise", "Formal", "Bullet list"],
+  className,
+}: {
+  initialDraft?: string
+  suggestions?: string[]
+  className?: string
+}) {
+  const [draft, setDraft] = React.useState(initialDraft)
+  const [dictating, setDictating] = React.useState(false)
+  const [activeTone, setActiveTone] = React.useState<string | null>(null)
+
+  function applySuggestion(name: string) {
+    setActiveTone(name)
+    if (REWRITE_PRESETS[name]) setDraft(REWRITE_PRESETS[name])
+  }
+
+  return (
+    <section
+      data-slot="writing-assistant"
+      aria-label="Writing assistant"
+      className={cn(
+        "flex w-full max-w-lg flex-col gap-3 rounded-2xl bg-card p-4 shadow-[var(--shadow-card)]",
+        className,
+      )}
+    >
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <span className="inline-flex items-center gap-1.5 text-micro">
+          <Sparkle size={12} weight="light" aria-hidden />
+          Writing assistant
+        </span>
+        <Button
+          size="xs"
+          variant={dictating ? "default" : "ghost"}
+          aria-pressed={dictating}
+          onClick={() => setDictating((v) => !v)}
+          className="gap-1 font-dotmatrix text-[0.65rem]"
+        >
+          <Microphone size={12} weight="light" aria-hidden />
+          {dictating ? "Listening…" : "Dictate"}
+        </Button>
+      </div>
+
+      <Textarea
+        value={draft}
+        onChange={(e) => setDraft(e.target.value)}
+        rows={3}
+        aria-label="Draft copy"
+      />
+
+      <div className="flex flex-wrap items-center gap-1.5">
+        {suggestions.map((item) => (
+          <Button
+            key={item}
+            size="xs"
+            variant={activeTone === item ? "secondary" : "ghost"}
+            onClick={() => applySuggestion(item)}
+          >
+            {item}
+          </Button>
+        ))}
+        <span className="ml-auto font-dotmatrix text-[0.65rem] text-muted-foreground tabular-nums">
+          {draft.length} CHARS
+        </span>
+      </div>
+    </section>
+  )
+}
+
+export { WritingAssistant }

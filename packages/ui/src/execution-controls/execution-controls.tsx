@@ -39,19 +39,19 @@ function ExecutionControls({
     <div
       data-slot="execution-controls"
       className={cn(
-        "flex w-fit items-center gap-2 rounded-full bg-card p-1.5 shadow-[var(--shadow-card)]",
+        "flex w-full flex-wrap items-center gap-1.5 rounded-xl bg-card p-1.5 shadow-[var(--shadow-card)] sm:w-fit",
         className,
       )}
     >
-      <span className="pl-2">
+      <span className="pl-2 pr-1">
         <StatusIndicator status={status} />
       </span>
-      <Button size="sm" variant="secondary" onClick={toggle}>
+      <Button size="sm" variant="secondary" onClick={toggle} className="min-h-9 sm:min-h-7">
         {state === "running" ? "Pause" : "Resume"}
       </Button>
       {onRetry ? (
-        <Button size="sm" variant="ghost" onClick={onRetry} aria-label="Retry">
-          <ArrowClockwise size={16} weight="light" />
+        <Button size="sm" variant="ghost" onClick={onRetry} aria-label="Retry" className="min-h-9 gap-1 sm:min-h-7">
+          <ArrowClockwise size={15} weight="light" />
           Retry
         </Button>
       ) : null}
@@ -60,7 +60,7 @@ function ExecutionControls({
           size="sm"
           variant="ghost"
           onClick={onCancel}
-          className="gap-1.5 text-destructive hover:text-destructive"
+          className="min-h-9 gap-1.5 text-muted-foreground hover:text-foreground sm:min-h-7"
         >
           <OctagonXIcon className="size-4" />
           Cancel

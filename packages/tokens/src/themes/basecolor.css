@@ -97,7 +97,10 @@
   --destructive: var(--s02-smoke);
   --destructive-foreground: var(--s02-ghost);
   --chart-1: var(--s02-ghost);
+  --chart-2: #d4d4d8;
   --chart-3: var(--s02-smoke);
+  --brand: var(--s02-ghost);
+  --brand-foreground: var(--s02-abyss);
   --sidebar: var(--s02-abyss);
   --sidebar-foreground: var(--s02-ghost);
   --sidebar-primary: var(--s02-ghost);
@@ -128,7 +131,10 @@
   --destructive: var(--s02-slate);
   --destructive-foreground: var(--s02-white);
   --chart-1: var(--s02-ink);
+  --chart-2: #27272a;
   --chart-3: var(--s02-slate);
+  --brand: var(--s02-ink);
+  --brand-foreground: var(--s02-white);
   --sidebar: var(--s02-paper);
   --sidebar-foreground: var(--s02-ink);
   --sidebar-primary: var(--s02-ink);

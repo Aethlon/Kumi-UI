@@ -207,6 +207,7 @@ function SetupGuide({
                             <Button
                               variant="secondary"
                               size="xs"
+                              nativeButton={false}
                               render={<a href={ctaHref} />}
                               onClick={() =>
                                 handleCta(task, group, groupIndex, taskIndex)

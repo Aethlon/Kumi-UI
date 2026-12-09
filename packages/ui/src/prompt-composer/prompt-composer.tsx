@@ -59,7 +59,7 @@ function PromptComposer({
       data-state={streaming ? "streaming" : "idle"}
       aria-busy={streaming || undefined}
       className={cn(
-        "group/composer w-full min-w-0 rounded-2xl bg-card p-2 shadow-[var(--shadow-card)] outline-none transition-shadow duration-200 ease-[var(--ease-smooth)] focus-within:shadow-[var(--shadow-card),0_0_0_2px_color-mix(in_srgb,var(--brand)_22%,transparent)]",
+        "group/composer w-full min-w-0 rounded-2xl bg-card p-2 shadow-[var(--shadow-card)] outline-none transition-shadow duration-200 ease-[var(--ease-smooth)] focus-within:shadow-[var(--shadow-modal),0_0_0_1px_color-mix(in_srgb,var(--foreground)_22%,transparent)]",
         disabled && "opacity-60",
         className
       )}
@@ -85,7 +85,7 @@ function PromptComposer({
         disabled={disabled}
         maxLength={maxLength}
         rows={1}
-        className="max-h-50 min-h-0 resize-none overflow-y-auto bg-transparent px-2.5 pt-1.5 pb-2 text-sm font-normal caret-brand text-foreground shadow-none outline-none placeholder:text-muted-foreground/70 hover:bg-transparent focus-visible:bg-transparent focus-visible:text-foreground focus-visible:shadow-none focus-visible:[background-size:0%_100%] focus-visible:placeholder:text-muted-foreground/70"
+        className="max-h-50 min-h-0 resize-none overflow-y-auto bg-transparent px-2.5 pt-1.5 pb-2 text-sm font-normal caret-foreground text-foreground shadow-none outline-none placeholder:text-muted-foreground/70 hover:bg-transparent focus-visible:bg-transparent focus-visible:text-foreground focus-visible:shadow-none focus-visible:placeholder:text-muted-foreground/70"
       />
       <div className="flex flex-wrap items-center gap-x-2 gap-y-1 px-1">
         {leftActions ? <div className="min-w-0">{leftActions}</div> : null}

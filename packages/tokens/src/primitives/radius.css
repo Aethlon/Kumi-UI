@@ -1,10 +1,13 @@
 /* primitives/radius.css — layer 3 system shape: --radius plus the dark elevation shadows (originally in the SYSTEM :root block after the light theme, so this file is imported after themes/light.css to preserve that cascade). */
 :root {
-  --radius: 0.75rem;
-  /* elevation · depth via brightness + shadow, never blur on a surface */
-  --shadow-modal: 0 20px 40px rgb(0 0 0 / 80%),
-    inset 0 1px 0 0 rgb(255 255 255 / 3%);
-  --shadow-card: 0 8px 24px rgb(0 0 0 / 50%),
-    inset 0 1px 0 0 rgb(255 255 255 / 2%);
-  --shadow-surface: inset 0 1px 0 0 rgb(255 255 255 / 3%);
+  --radius: 0.5rem;
+  /* elevation · depth via luminance + machined top specular, never blur on a surface */
+  --shadow-modal: 0 24px 48px rgb(0 0 0 / 84%),
+    0 0 0 1px rgb(255 255 255 / 5%),
+    inset 0 1px 0 0 rgb(255 255 255 / 6%);
+  --shadow-card: 0 10px 28px rgb(0 0 0 / 55%),
+    0 0 0 1px rgb(255 255 255 / 4%),
+    inset 0 1px 0 0 rgb(255 255 255 / 4%);
+  --shadow-surface: 0 0 0 1px rgb(255 255 255 / 4%),
+    inset 0 1px 0 0 rgb(255 255 255 / 4%);
 }
