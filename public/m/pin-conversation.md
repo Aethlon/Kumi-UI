@@ -42,7 +42,7 @@ Slots: `pin-conversation`, `pin-conversation-badge`.
 
 ## Accessibility
 
-- The button uses `aria-pressed` and is named "Pin/Unpin conversation <name>".
+- The button uses `aria-pressed` and is named "Pin/Unpin conversation \<name>".
 - The pin glyph switches light/fill with state; the badge is decorative (`aria-hidden`).
 
 ## Do / don't

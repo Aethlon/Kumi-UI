@@ -28,9 +28,10 @@ The trigger shows a dotmatrix count of committed filters and announces it in its
 
 ## Accessibility
 
-- Each option is a real `Checkbox` (role `checkbox`, labelled by option name); rows are ≥40px tall.
-- Keyboard: `Tab` through options, `Space` toggles, `Escape` closes and discards the draft.
-- Motion is the sheet eased tween only, collapsing under `prefers-reduced-motion`.
+- Each option is a real `Checkbox` (role `checkbox`, labelled by option name); rows are ≥44px tall.
+- Keyboard: `Tab` through options, `Space` toggles, `Escape` closes and discards the draft, focus returns to the trigger.
+- Motion is the staged sheet tier (`s02-sheet-in`/`s02-sheet-out` on the bottom edge), collapsing under `prefers-reduced-motion`.
+- On 390px the sheet is full-width, scrolls internally, locks page scroll and clears `max(1rem, env(safe-area-inset-bottom))`.
 
 ## Do / Don't
 

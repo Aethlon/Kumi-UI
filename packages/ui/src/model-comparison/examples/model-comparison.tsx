@@ -48,3 +48,5 @@ export function ModelComparisonExample() {
     </div>
   )
 }
+
+export default ModelComparisonExample

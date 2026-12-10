@@ -1,4 +1,4 @@
-import { cleanup, render, screen } from "@testing-library/react"
+import { cleanup, render, screen, waitFor } from "@testing-library/react"
 import { afterEach, describe, expect, it } from "vitest"
 
 import { LoadingOverlay } from "./loading-overlay"
@@ -12,6 +12,8 @@ describe("LoadingOverlay", () => {
     )
     const status = screen.getByRole("status", { name: "Loading runs" })
     expect(status.getAttribute("aria-busy")).toBe("true")
+    expect(status.getAttribute("aria-live")).toBe("polite")
+    expect(status.getAttribute("aria-atomic")).toBe("true")
     expect(screen.getByText("Fetching the lane…")).toBeTruthy()
     expect(container.querySelector('[data-slot="spinner"]')).toBeTruthy()
     expect(container.querySelector('[data-slot="loading-overlay"]')).toBeTruthy()
@@ -34,5 +36,28 @@ describe("LoadingOverlay", () => {
   it("renders nothing when closed", () => {
     const { container } = render(<LoadingOverlay open={false} />)
     expect(container.querySelector('[data-slot="loading-overlay"]')).toBeNull()
+  })
+
+  it("runs the exit tween before unmounting", async () => {
+    const { container, rerender } = render(<LoadingOverlay label="Loading runs" />)
+    rerender(<LoadingOverlay label="Loading runs" open={false} />)
+
+    const exiting = container.querySelector('[data-slot="loading-overlay"]')
+    expect(exiting?.getAttribute("data-state")).toBe("closed")
+    expect(exiting?.className).toContain("data-[state=closed]:s02-overlay-out")
+
+    await waitFor(() => {
+      expect(container.querySelector('[data-slot="loading-overlay"]')).toBeNull()
+    })
+  })
+
+  it("uses eased s02 motion that collapses under reduced motion", () => {
+    expect(window.matchMedia("(prefers-reduced-motion: reduce)").matches).toBe(true)
+    const { container } = render(<LoadingOverlay />)
+    const root = container.querySelector('[data-slot="loading-overlay"]')
+
+    expect(root?.className).toContain("data-[state=open]:s02-overlay-in")
+    expect(root?.className).not.toContain("animate-bounce")
+    expect(root?.className).not.toContain("ease-spring")
   })
 })

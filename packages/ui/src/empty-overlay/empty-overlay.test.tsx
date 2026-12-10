@@ -1,4 +1,4 @@
-import { cleanup, fireEvent, render, screen } from "@testing-library/react"
+import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react"
 import { afterEach, describe, expect, it, vi } from "vitest"
 
 import { EmptyOverlay } from "./empty-overlay"
@@ -14,7 +14,7 @@ describe("EmptyOverlay", () => {
         actionLabel="Create run"
       />
     )
-    expect(screen.getByText("No runs yet")).toBeTruthy()
+    expect(screen.getByRole("heading", { name: "No runs yet" })).toBeTruthy()
     expect(screen.getByText("Start the first run to fill this lane.")).toBeTruthy()
     expect(screen.getByRole("button", { name: "Create run" })).toBeTruthy()
   })
@@ -42,5 +42,29 @@ describe("EmptyOverlay", () => {
   it("renders nothing when closed", () => {
     const { container } = render(<EmptyOverlay open={false} title="Hidden" />)
     expect(container.querySelector('[data-slot="empty-overlay"]')).toBeNull()
+  })
+
+  it("runs the exit tween before unmounting", async () => {
+    const { container, rerender } = render(<EmptyOverlay title="No runs yet" />)
+    rerender(<EmptyOverlay title="No runs yet" open={false} />)
+
+    const exiting = container.querySelector('[data-slot="empty-overlay"]')
+    expect(exiting?.getAttribute("data-state")).toBe("closed")
+    expect(exiting?.className).toContain("data-[state=closed]:s02-overlay-out")
+
+    await waitFor(() => {
+      expect(container.querySelector('[data-slot="empty-overlay"]')).toBeNull()
+    })
+  })
+
+  it("uses eased s02 motion that collapses under reduced motion", () => {
+    expect(window.matchMedia("(prefers-reduced-motion: reduce)").matches).toBe(true)
+    const { container } = render(<EmptyOverlay title="No runs yet" />)
+    const root = container.querySelector('[data-slot="empty-overlay"]')
+    const panel = container.querySelector('[data-slot="empty-overlay"] > div')
+
+    expect(root?.className).toContain("data-[state=open]:s02-overlay-in")
+    expect(panel?.className).toContain("s02-dialog-in")
+    expect(root?.className).not.toContain("animate-bounce")
   })
 })

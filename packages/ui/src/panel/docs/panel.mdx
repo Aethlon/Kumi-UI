@@ -1,8 +1,10 @@
 # Panel
 
-Matte surface panel with header (title, description, dotmatrix meta),
-header actions, body and a hairline-separated footer. A plain surface —
-no overlay behaviour; pair with `FloatingPanel` when anchoring is needed.
+Matte surface panel with a header (title, description, dotmatrix meta), header
+actions, a body and a hairline-separated footer.
+
+A plain surface - no overlay behaviour. Pair it with `FloatingPanel` or
+`PopoverPanel` when anchoring or dismissal is needed.
 
 ## Install
 
@@ -27,21 +29,24 @@ import { Panel } from "@kumi/ui/panel"
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `title` | ReactNode | — | Header heading |
-| `description` | ReactNode | — | Header supporting copy |
-| `meta` | string | — | Dotmatrix telemetry line |
-| `actions` | ReactNode | — | Header actions (top-right) |
-| `footer` | ReactNode | — | Footer slot |
+| `title` | ReactNode | - | Header heading; names the section via `aria-labelledby` |
+| `description` | ReactNode | - | Header supporting copy |
+| `meta` | string | - | Dotmatrix telemetry line |
+| `actions` | ReactNode | - | Header actions (top-right, wraps on narrow widths) |
+| `footer` | ReactNode | - | Footer slot |
 | `tone` | `default \| muted \| outline` | `default` | Surface tone |
 | `padding` | `sm \| default \| lg` | `default` | Inner padding |
-| `className` and HTML attributes | — | — | Spread onto the `<section>` |
+| `className` and HTML attributes | - | - | Spread onto the `<section>` |
 
 ## Accessibility
 
-A plain `<section>` landmark-free surface; interactive content inside keeps
-its own semantics and focus rings. Don't nest panels inside panels.
+- The section is named by its title (`aria-labelledby`) when one is provided.
+- Layout is `min-w-0 max-w-full` with wrapping header content, so it never
+  overflows horizontally at 390px.
+- Interactive content inside keeps its own semantics and focus rings.
 
 ## Do / don't
 
-- Do use to group a metric, its meta and its actions.
-- Don't use as a page background — `bg-background` owns the canvas.
+- Do use it to group a metric, its meta and its actions.
+- Don't use it as a page background - `bg-background` owns the canvas.
+- Don't nest panels inside panels.

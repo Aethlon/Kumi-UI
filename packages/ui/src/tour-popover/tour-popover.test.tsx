@@ -1,4 +1,4 @@
-import { cleanup, fireEvent, render, screen } from "@testing-library/react"
+import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react"
 import { afterEach, describe, expect, it, vi } from "vitest"
 
 import { TourPopover } from "./tour-popover"
@@ -90,5 +90,29 @@ describe("TourPopover", () => {
     )
     fireEvent.click(screen.getByRole("button", { name: "Skip tour" }))
     expect(onSkip).toHaveBeenCalledTimes(1)
+  })
+
+  it("closes on Escape and outside press", async () => {
+    const onOpenChange = vi.fn()
+    render(
+      <TourPopover
+        defaultOpen
+        currentStep={1}
+        totalSteps={2}
+        title="Escapable tour"
+        onOpenChange={onOpenChange}
+      />
+    )
+    expect(screen.getByText("Escapable tour")).toBeTruthy()
+
+    fireEvent.keyDown(document.activeElement ?? document.body, { key: "Escape" })
+    await waitFor(() => expect(screen.queryByText("Escapable tour")).toBeNull())
+    expect(onOpenChange).toHaveBeenCalledWith(false)
+
+    fireEvent.click(screen.getByRole("button", { name: "Take the tour" }))
+    expect(await screen.findByText("Escapable tour")).toBeTruthy()
+    fireEvent.pointerDown(document.body)
+    fireEvent.click(document.body)
+    await waitFor(() => expect(screen.queryByText("Escapable tour")).toBeNull())
   })
 })

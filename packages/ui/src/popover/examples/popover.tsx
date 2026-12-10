@@ -1,3 +1,5 @@
+import * as React from "react"
+
 import { Button } from "@kumi/ui/button"
 import {
   Popover,
@@ -16,6 +18,7 @@ type PopoverValues = {
 
 export default function PopoverDemo() {
   const v = useDemoValues<PopoverValues>("popover")
+  const [last, setLast] = React.useState("none")
 
   return (
     <Popover>
@@ -32,7 +35,12 @@ export default function PopoverDemo() {
         <div className="font-dotmatrix text-xs text-muted-foreground">
           37.42 / -122.08
         </div>
-        <Button size="sm">Copy coordinates</Button>
+        <Button size="sm" onClick={() => setLast("copied")}>
+          Copy coordinates
+        </Button>
+        <p aria-live="polite" className="font-dotmatrix text-xs text-muted-foreground">
+          LAST ACTION / {last.toUpperCase()}
+        </p>
       </PopoverContent>
     </Popover>
   )

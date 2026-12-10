@@ -38,4 +38,21 @@ describe("DetailPanel", () => {
     fireEvent.click(screen.getByRole("button", { name: "Copy Endpoint" }))
     expect(screen.getByText(/LAST ACTION \/ COPIED/)).toBeTruthy()
   })
+
+  it("keeps 44px touch targets on mobile and focusable actions", () => {
+    render(
+      <DetailPanel
+        title="Relay 0420"
+        fields={[{ id: "uptime", label: "Uptime", value: "99.98%" }]}
+        primaryActionLabel="Restart"
+        onCopy={() => {}}
+      />,
+    )
+    const copy = screen.getByRole("button", { name: "Copy Uptime" })
+    const primary = screen.getByRole("button", { name: "Restart" })
+    expect(copy.className).toContain("max-sm:size-11")
+    expect(primary.className).toContain("max-sm:h-11")
+    copy.focus()
+    expect(document.activeElement).toBe(copy)
+  })
 })

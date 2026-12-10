@@ -83,7 +83,7 @@ function SortMenu({
           <ArrowDown size={16} weight="light" aria-hidden className="shrink-0 text-muted-foreground" />
         )}
       </DropdownMenuTrigger>
-      <DropdownMenuContent align={align} className="w-56 max-w-[calc(100vw-2rem)]">
+      <DropdownMenuContent align={align} className="w-56 max-w-[calc(100vw-1.5rem)] overscroll-contain [&_[data-slot=dropdown-menu-radio-item]]:active:bg-accent [&_[data-slot=dropdown-menu-radio-item]]:active:text-foreground max-sm:[&_[data-slot=dropdown-menu-radio-item]]:min-h-11">
         <DropdownMenuLabel className="font-dotmatrix text-xs text-muted-foreground">SORT BY</DropdownMenuLabel>
         <DropdownMenuRadioGroup value={current} onValueChange={(next) => select(String(next))}>
           {opts.map((option) => (

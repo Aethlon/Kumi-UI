@@ -1,6 +1,7 @@
 # Hover Panel
 
-A hover preview card for people, links, and entities without leaving the current view.
+A hover preview card for people, links and entities without leaving the current
+view. Built on the Base UI Preview Card.
 
 ## When to use
 
@@ -17,21 +18,27 @@ import { HoverPanel } from "@kumi/ui/hover-panel"
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| triggerLabel | string | Preview | Hover target text |
-| title / description | string | - | Preview heading and subcopy |
-| avatarLabel | string | title | Avatar fallback initials source |
-| meta | HoverPanelMeta[] | - | Dotmatrix label/value rows |
-| actionLabel / onAction | string / fn | - | Footer action button |
-| children | ReactNode | - | Extra preview body |
+| `triggerLabel` | string | `Preview` | Hover target text |
+| `title` / `description` | string | - | Preview heading and subcopy |
+| `avatarLabel` | string | `title` | Avatar fallback initials source |
+| `meta` | HoverPanelMeta[] | - | Dotmatrix label/value rows |
+| `actionLabel` / `onAction` | string / fn | - | Footer action button |
+| `children` | ReactNode | - | Extra preview body |
 
 ## Accessibility
 
-- Triggers are real buttons with visible focus rings (`focus-visible:ring-3 focus-visible:ring-ring/50`) where a custom control is used.
-- Keyboard: Tab reaches interactive rows, Enter/Space activates, Escape closes overlays and returns focus (Base UI).
-- Motion is an eased pop/menu tween only (`s02-pop-in`/`s02-pop-out`) and collapses under `prefers-reduced-motion`.
-- Panels cap width at `calc(100vw - 2rem)` so they stay usable at 390px.
+- The trigger is a real button; the preview opens on hover and focus and never
+  steals focus.
+- Escape closes the preview; an outside press dismisses it.
+- Action buttons reach 44px touch targets on phones.
+- Content is capped to `--available-height` with internal scroll.
+
+## Motion
+
+Menu-tier staged motion (`s02-menu-in` / `s02-menu-out`) anchored to the trigger
+side, collapsing under `prefers-reduced-motion`.
 
 ## Do / Don't
 
-- Do use it for lightweight identity and entity previews on hover or focus.
-- Don't use it for anything the user must click through or fill in.
+- Do use it for quick identity previews.
+- Don't put required actions or forms inside it.

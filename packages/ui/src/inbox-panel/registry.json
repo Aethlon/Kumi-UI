@@ -25,6 +25,7 @@
     "@phosphor-icons/react"
   ],
   "registryDependencies": [
+    "@kumi/utils",
     "button",
     "badge",
     "avatar"

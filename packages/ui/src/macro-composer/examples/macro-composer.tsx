@@ -11,3 +11,5 @@ export function MacroComposerExample() {
     </div>
   )
 }
+
+export default MacroComposerExample

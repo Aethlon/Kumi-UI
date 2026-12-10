@@ -98,6 +98,7 @@ function PromptModal({
               value={value}
               placeholder={placeholder}
               required={required}
+              className="max-sm:min-h-11"
               onChange={(event) => setValue(event.target.value)}
             />
           </div>

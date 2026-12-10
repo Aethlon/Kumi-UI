@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from "@testing-library/react"
+import { fireEvent, render, screen, waitFor } from "@testing-library/react"
 import { describe, expect, it, vi } from "vitest"
 
 import { BottomBanner } from "./bottom-banner"
@@ -19,7 +19,7 @@ describe("BottomBanner", () => {
     expect(onAction).toHaveBeenCalledTimes(1)
   })
 
-  it("dismisses itself and calls onDismiss / onOpenChange", () => {
+  it("dismisses itself and calls onDismiss / onOpenChange", async () => {
     const onDismiss = vi.fn()
     const onOpenChange = vi.fn()
     render(
@@ -28,9 +28,13 @@ describe("BottomBanner", () => {
       </BottomBanner>,
     )
     fireEvent.click(screen.getByRole("button", { name: "Dismiss bottom banner" }))
-    expect(screen.queryByText("Changes don't save yet.")).toBeNull()
+    // Exit is staged: the banner stays mounted with data-closed until its tween ends.
+    expect(
+      document.querySelector('[data-slot="bottom-banner"]')?.hasAttribute("data-closed")
+    ).toBe(true)
     expect(onDismiss).toHaveBeenCalledTimes(1)
     expect(onOpenChange).toHaveBeenCalledWith(false)
+    await waitFor(() => expect(screen.queryByText("Changes don't save yet.")).toBeNull())
   })
 
   it("pins to the viewport bottom when fixed, and honours open=false", () => {
@@ -42,16 +46,21 @@ describe("BottomBanner", () => {
     const root = container.querySelector('[data-slot="bottom-banner"]')
     expect(root?.getAttribute("data-fixed")).toBe("true")
     expect(root?.className).toContain("fixed")
+    expect(root?.className).toContain("w-full")
+    expect((root as HTMLElement).className).toContain("safe-area-inset-bottom")
+    expect(screen.getByRole("button", { name: "Dismiss bottom banner" }).className).toContain(
+      "max-sm:size-11"
+    )
 
     const { container: hidden } = render(<BottomBanner open={false}>Never shown.</BottomBanner>)
     expect(hidden.querySelector('[data-slot="bottom-banner"]')).toBeNull()
   })
 
-  it("dismisses and restores in the example", () => {
+  it("dismisses and restores in the example", async () => {
     render(<Example />)
     expect(screen.getByText("Try lattice telemetry")).toBeTruthy()
     fireEvent.click(screen.getByRole("button", { name: "Dismiss bottom banner" }))
-    expect(screen.queryByText("Try lattice telemetry")).toBeNull()
+    await waitFor(() => expect(screen.queryByText("Try lattice telemetry")).toBeNull())
     fireEvent.click(screen.getByRole("button", { name: "Restore banner" }))
     expect(screen.getByText("Try lattice telemetry")).toBeTruthy()
   })

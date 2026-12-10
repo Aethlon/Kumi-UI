@@ -46,7 +46,7 @@ function OverflowMenu({
         onClick={() => onSelect?.(item.id, item)}
       >
         {item.icon}
-        <span className="flex-1 truncate">{item.label}</span>
+        <span className="min-w-0 flex-1 truncate">{item.label}</span>
         {item.shortcut ? <DropdownMenuShortcut>{item.shortcut}</DropdownMenuShortcut> : null}
       </DropdownMenuItem>
     )
@@ -58,7 +58,7 @@ function OverflowMenu({
         <DropdownMenuTrigger render={<Button variant="ghost" size={buttonSize} aria-label={ariaLabel} />}>
           <DotsThree weight="light" aria-hidden="true" />
         </DropdownMenuTrigger>
-        <DropdownMenuContent align={align} side={side} className="w-52 max-w-[calc(100vw-2rem)] rounded-2xl border border-border/35 bg-popover p-1.5 shadow-[var(--shadow-card)] data-open:s02-pop-in data-closed:s02-pop-out">
+        <DropdownMenuContent align={align} side={side} className="w-52 max-w-[calc(100vw-1.5rem)] overscroll-contain rounded-2xl border border-border/35 bg-popover p-1.5 shadow-[var(--shadow-card)] [&_[data-slot=dropdown-menu-item]]:active:bg-accent [&_[data-slot=dropdown-menu-item]]:active:text-foreground max-sm:[&_[data-slot=dropdown-menu-item]]:min-h-11">
           {primary.map(renderItem)}
           {destructive.length ? (
             <>

@@ -45,4 +45,19 @@ describe("Panel", () => {
     expect(panel?.className).toContain("bg-muted/60")
     expect(panel?.className).toContain("p-3")
   })
+
+  it("names the section from its title and stays responsive", () => {
+    const { container } = render(
+      <Panel title="Relay RELAY-0420" description="Live telemetry">
+        Body
+      </Panel>
+    )
+
+    const section = container.querySelector("section")
+    const heading = screen.getByRole("heading", { name: "Relay RELAY-0420" })
+    expect(section?.getAttribute("aria-labelledby")).toBe(heading.id)
+    expect(document.getElementById(heading.id)).toBe(heading)
+    expect(section?.className).toContain("min-w-0")
+    expect(section?.className).toContain("max-w-full")
+  })
 })

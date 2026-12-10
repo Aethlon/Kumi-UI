@@ -1,30 +1,47 @@
-/* Generated smoke test: renders the canonical example from ./examples in
-   jsdom and checks that its aria references resolve. Regenerate with
-   node tooling/scripts/generate-contract-modules.mjs. */
-import { render } from "@testing-library/react"
-import { describe, expect, it } from "vitest"
+import { act, fireEvent, render, screen } from "@testing-library/react"
+import { afterEach, describe, expect, it, vi } from "vitest"
 
-import Example from "./examples/toaster"
+import { Toaster } from "./toaster"
 
-const Story = () => <Example />
+afterEach(() => {
+  vi.useRealTimers()
+})
 
-describe("toaster", () => {
-  it("renders its canonical example", () => {
-    const { container } = render(<Story />)
-    expect(container).toBeTruthy()
+describe("Toaster", () => {
+  it("renders the seeded deck through a polite toast viewport", () => {
+    render(<Toaster />)
+    expect(screen.getByText("Migration verified")).toBeTruthy()
+    expect(screen.getByText("Pushing canary build #420")).toBeTruthy()
+    expect(
+      document.querySelector('[data-slot="toaster-viewport"]')?.getAttribute("aria-live"),
+    ).toBe("polite")
   })
 
-  it("keeps aria references resolvable", () => {
-    const { container } = render(<Story />)
-    const attrs = ["aria-labelledby", "aria-describedby"]
+  it("morphs the promise toast from loading to done on its timer", () => {
+    vi.useFakeTimers()
+    render(<Toaster />)
 
-    for (const element of container.querySelectorAll(attrs.map((a) => `[${a}]`).join(","))) {
-      for (const attr of attrs) {
-        for (const id of element.getAttribute(attr)?.split(/\s+/).filter(Boolean) ?? []) {
-          const target = container.querySelector(`#${id}`) ?? document.getElementById(id)
-          expect(target, `${attr}=${id} resolves`).toBeTruthy()
-        }
-      }
-    }
+    fireEvent.click(screen.getByRole("button", { name: "Trigger promise toast" }))
+    expect(screen.getByText("Syncing trace archive…")).toBeTruthy()
+
+    act(() => {
+      vi.advanceTimersByTime(900)
+    })
+    expect(screen.getByText("Trace archive synced")).toBeTruthy()
+    expect(screen.queryByText("Syncing trace archive…")).toBeNull()
+  })
+
+  it("clears the deck and keeps the action targets at 44px", () => {
+    vi.useFakeTimers()
+    render(<Toaster />)
+
+    expect(screen.getByRole("button", { name: "Trigger promise toast" }).className).toContain(
+      "min-h-11",
+    )
+    fireEvent.click(screen.getByRole("button", { name: "Clear all" }))
+    act(() => {
+      vi.advanceTimersByTime(500)
+    })
+    expect(screen.queryByText("Migration verified")).toBeNull()
   })
 })

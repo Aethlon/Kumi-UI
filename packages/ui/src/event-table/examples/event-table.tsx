@@ -34,3 +34,5 @@ export function EventTableExample() {
     </div>
   )
 }
+
+export default EventTableExample

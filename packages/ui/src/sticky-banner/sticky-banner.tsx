@@ -31,6 +31,58 @@ const TONE_TEXT: Record<NonNullable<StickyBannerVariantProps["variant"]>, string
   error: "text-rx-rose",
 }
 
+/** Reduced motion collapses the exit animation, so the banner unmounts at once. */
+function prefersReducedMotion() {
+  return (
+    typeof window === "undefined" ||
+    window.matchMedia?.("(prefers-reduced-motion: reduce)").matches === true
+  )
+}
+
+/**
+ * Keeps the banner mounted through its exit animation. The primitive-less
+ * banner owns the same lifecycle a Base UI part would: `data-open` while
+ * entering, `data-closed` while leaving, unmount only after the tween ends.
+ */
+function useBannerPresence(open: boolean) {
+  const [present, setPresent] = React.useState(open)
+  const [exiting, setExiting] = React.useState(false)
+
+  React.useEffect(() => {
+    if (open) {
+      setPresent(true)
+      setExiting(false)
+      return
+    }
+    if (!present) return
+    if (prefersReducedMotion()) {
+      setPresent(false)
+      setExiting(false)
+      return
+    }
+    setExiting(true)
+  }, [open, present])
+
+  const onAnimationEnd = React.useCallback(() => {
+    if (!exiting) return
+    setPresent(false)
+    setExiting(false)
+  }, [exiting])
+
+  // Fallback: if the exit animation never fires (interrupted, display none,
+  // reduced-motion override), still unmount after the longest exit tween.
+  React.useEffect(() => {
+    if (!exiting) return
+    const timer = window.setTimeout(() => {
+      setPresent(false)
+      setExiting(false)
+    }, 400)
+    return () => window.clearTimeout(timer)
+  }, [exiting])
+
+  return { mounted: present || open, exiting, onAnimationEnd }
+}
+
 function StickyBanner({
   title,
   icon,
@@ -49,12 +101,14 @@ function StickyBanner({
   size,
   className,
   children,
+  onAnimationEnd,
   ...props
 }: StickyBannerProps & StickyBannerVariantProps) {
   const [internalOpen, setInternalOpen] = React.useState(defaultOpen)
   const visible = open ?? internalOpen
+  const { mounted, exiting, onAnimationEnd: onExitEnd } = useBannerPresence(visible)
 
-  if (!visible) return null
+  if (!mounted) return null
 
   const tone = variant ?? "default"
   const glyph = icon === undefined ? TONE_ICONS[tone] : icon
@@ -66,13 +120,20 @@ function StickyBanner({
         <Button
           size="sm"
           variant="secondary"
+          className="min-h-11 -my-2"
           render={<a href={actionHref} />}
           onClick={() => onAction?.()}
         >
           {actionLabel}
         </Button>
       ) : (
-        <Button size="sm" variant="secondary" type="button" onClick={() => onAction?.()}>
+        <Button
+          size="sm"
+          variant="secondary"
+          type="button"
+          className="min-h-11 -my-2"
+          onClick={() => onAction?.()}
+        >
           {actionLabel}
         </Button>
       )
@@ -82,8 +143,14 @@ function StickyBanner({
     <div
       data-slot="sticky-banner"
       data-variant={tone}
+      data-open={exiting ? undefined : true}
+      data-closed={exiting ? true : undefined}
       role="region"
       className={cn(stickyBannerVariants({ variant, size }), className)}
+      onAnimationEnd={(event) => {
+        onAnimationEnd?.(event)
+        if (event.target === event.currentTarget) onExitEnd()
+      }}
       {...props}
     >
       {glyph ? (
@@ -120,7 +187,7 @@ function StickyBanner({
           size="icon-xs"
           aria-label={dismissLabel}
           data-slot="sticky-banner-dismiss"
-          className="shrink-0"
+          className="-my-2 size-11 shrink-0"
           onClick={() => {
             setInternalOpen(false)
             onOpenChange?.(false)

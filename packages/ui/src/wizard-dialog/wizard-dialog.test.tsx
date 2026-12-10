@@ -49,4 +49,51 @@ describe("WizardDialog", () => {
       (screen.getByRole("button", { name: "Back" }) as HTMLButtonElement).disabled
     ).toBe(true)
   })
+
+  it("closes on Escape and restores focus to the trigger", async () => {
+    render(<WizardDialog title="Provision relay" steps={steps} />)
+
+    const trigger = screen.getByRole("button", { name: "Start wizard" })
+    trigger.focus()
+    fireEvent.click(trigger)
+    await screen.findByRole("dialog", { name: "Provision relay" })
+
+    fireEvent.keyDown(document, { key: "Escape", code: "Escape" })
+
+    await waitFor(() => {
+      expect(screen.queryByRole("dialog", { name: "Provision relay" })).toBeNull()
+    })
+    await waitFor(() => {
+      expect(document.activeElement).toBe(trigger)
+    })
+  })
+
+  it("closes on outside press", async () => {
+    render(<WizardDialog title="Provision relay" steps={steps} />)
+
+    fireEvent.click(screen.getByRole("button", { name: "Start wizard" }))
+    await screen.findByRole("dialog", { name: "Provision relay" })
+
+    const overlay = document.querySelector('[data-slot="dialog-overlay"]')
+    fireEvent.pointerDown(overlay as Element, { pointerType: "mouse" })
+    fireEvent.mouseDown(overlay as Element)
+    fireEvent.click(overlay as Element)
+
+    await waitFor(() => {
+      expect(screen.queryByRole("dialog", { name: "Provision relay" })).toBeNull()
+    })
+  })
+
+  it("uses staged dialog motion with no springs", async () => {
+    expect(window.matchMedia("(prefers-reduced-motion: reduce)").matches).toBe(true)
+    render(
+      <WizardDialog title="Motion" steps={steps} defaultOpen triggerLabel={null} />
+    )
+
+    const dialog = await screen.findByRole("dialog", { name: "Motion" })
+    expect(dialog.className).toContain("data-open:s02-dialog-in")
+    expect(dialog.className).toContain("data-closed:s02-dialog-out")
+    expect(dialog.className).not.toContain("ease-spring")
+    expect(dialog.className).not.toContain("animate-bounce")
+  })
 })

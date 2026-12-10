@@ -1,7 +1,8 @@
-import { cleanup, fireEvent, render, screen } from "@testing-library/react"
+import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react"
 import { afterEach, describe, expect, it, vi } from "vitest"
 
 import { AnnotatedTooltip } from "./annotated-tooltip"
+import Example from "./examples/annotated-tooltip"
 
 afterEach(cleanup)
 
@@ -51,5 +52,33 @@ describe("AnnotatedTooltip", () => {
     fireEvent.focus(screen.getByRole("button", { name: "Focus annotation" }))
     expect(await screen.findByText("Revealed by keyboard focus.")).toBeTruthy()
     expect(onOpenChange.mock.calls[0]?.[0]).toBe(true)
+  })
+
+  it("opens on hover, describes its trigger and closes on Escape", async () => {
+    render(
+      <AnnotatedTooltip
+        delay={0}
+        title="Hover note"
+        description="Revealed by hover."
+        triggerLabel="Hover annotation"
+      />
+    )
+    const trigger = screen.getByRole("button", { name: "Hover annotation" })
+    fireEvent.mouseEnter(trigger)
+    const popup = (await screen.findByText("Revealed by hover.")).closest('[role="tooltip"]')
+    expect(popup?.id).toBeTruthy()
+    expect(trigger.getAttribute("aria-describedby")).toBe(popup?.id)
+
+    fireEvent.keyDown(document.body, { key: "Escape" })
+    await waitFor(() => expect(screen.queryByText("Revealed by hover.")).toBeNull())
+  })
+
+  it("pins a note from the example and unpins it with Escape", async () => {
+    render(<Example />)
+    fireEvent.click(screen.getByRole("button", { name: "Pin note 04" }))
+    expect(screen.getByText("Pinned note")).toBeTruthy()
+
+    fireEvent.keyDown(document.body, { key: "Escape" })
+    await waitFor(() => expect(screen.queryByText("Pinned note")).toBeNull())
   })
 })

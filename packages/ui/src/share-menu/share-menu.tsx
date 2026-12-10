@@ -67,7 +67,7 @@ function ShareMenu({
           )}
           <span className="max-w-32 truncate">{copied ? "Copied" : triggerLabel}</span>
         </DropdownMenuTrigger>
-        <DropdownMenuContent align={align} className="min-w-52 max-w-[calc(100vw-2rem)]">
+        <DropdownMenuContent align={align} className="min-w-52 max-w-[calc(100vw-1.5rem)] overscroll-contain [&_[data-slot=dropdown-menu-item]]:active:bg-accent [&_[data-slot=dropdown-menu-item]]:active:text-foreground max-sm:[&_[data-slot=dropdown-menu-item]]:min-h-11">
           <DropdownMenuLabel className="font-dotmatrix text-xs text-muted-foreground">SHARE</DropdownMenuLabel>
           {all.map((item) => (
             <DropdownMenuItem key={item.id} disabled={item.disabled} onClick={() => handleSelect(item)}>

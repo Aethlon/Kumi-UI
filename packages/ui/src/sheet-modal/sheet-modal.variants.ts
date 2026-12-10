@@ -1,12 +1,13 @@
 import { cva, type VariantProps } from "class-variance-authority"
 
-/* Size maps onto the sheet max height for bottom/top sheets. */
+/* Size tunes the vertical snap points (see sheet-modal.tsx) and caps the
+   width of edge drawers. Semantic tokens only. */
 export const sheetModalVariants = cva("", {
   variants: {
     size: {
-      sm: "max-h-[60dvh]",
-      default: "max-h-[85dvh]",
-      lg: "max-h-[92dvh]",
+      sm: "data-[swipe-axis=x]:max-w-xs",
+      default: "data-[swipe-axis=x]:max-w-sm",
+      lg: "data-[swipe-axis=x]:max-w-md",
     },
   },
   defaultVariants: { size: "default" },

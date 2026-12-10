@@ -11,7 +11,7 @@ Sentinel-driven loading for append feeds, with a manual fallback button that alw
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| onLoadMore | () => void \| Promise<unknown> | - | Fired when the sentinel nears the viewport, or the button is clicked |
+| onLoadMore | () => void \| Promise\<unknown> | - | Fired when the sentinel nears the viewport, or the button is clicked |
 | hasMore | boolean | true | When false, rendering stops and the end label shows |
 | loading | boolean | false | Disables triggers and shows the loading state |
 | rootMargin | string | "200px" | IntersectionObserver preload distance |

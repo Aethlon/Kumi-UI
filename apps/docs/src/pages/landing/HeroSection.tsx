@@ -227,7 +227,8 @@ export function HeroSection() {
                   defaultEdges={HERO_WORKFLOW_EDGES}
                   showInspector={true}
                   height={360}
-                  className="max-w-none"
+                  /* Flat stage: no stacked shadows in the landing hero. */
+                  className="max-w-none shadow-none [&_*]:shadow-none"
                 />
               ) : stageView === "citations" ? (
                 <div className="grid items-center gap-6 py-2 lg:grid-cols-12">

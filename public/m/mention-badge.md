@@ -23,12 +23,12 @@ npx shadcn@latest add @kumi/mention-badge
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `count` | `number` | � | Mention count |
+| `count` | `number` |  | Mention count |
 | `label` | `string` | `"Mention"` | Text when no count/children |
 | `ariaLabel` | `string` | derived | Accessible label override |
 | `showIcon` | `boolean` | `true` | Show the `@` glyph |
 | `tone` | `brand \| amber \| muted` | `"amber"` | Highlight tone |
-| `children` | `ReactNode` | � | Custom pill content |
+| `children` | `ReactNode` |  | Custom pill content |
 
 ## Accessibility
 

@@ -32,7 +32,7 @@ import { HeatmapStrip } from "@kumi/ui/heatmap-strip"
 
 ## Variants
 
-- `variant`: `default` or `quiet`. `size`: padding/cell height. Values <= 1 render as percentages in the readout.
+- `variant`: `default` or `quiet`. `size`: padding/cell height. Values \<= 1 render as percentages in the readout.
 
 ## Accessibility
 

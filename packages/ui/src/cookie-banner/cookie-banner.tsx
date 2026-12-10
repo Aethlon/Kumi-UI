@@ -1,4 +1,5 @@
 import * as React from "react"
+import { Collapsible as CollapsiblePrimitive } from "@base-ui/react/collapsible"
 
 import { Cookie } from "@phosphor-icons/react"
 
@@ -40,6 +41,57 @@ const CATEGORIES: Array<{
   },
 ]
 
+/** Reduced motion collapses the exit animation, so the card unmounts at once. */
+function prefersReducedMotion() {
+  return (
+    typeof window === "undefined" ||
+    window.matchMedia?.("(prefers-reduced-motion: reduce)").matches === true
+  )
+}
+
+/**
+ * Keeps the card mounted through its exit animation. `data-open` while
+ * entering, `data-closed` while leaving, unmount only after the tween ends.
+ */
+function useBannerPresence(open: boolean) {
+  const [present, setPresent] = React.useState(open)
+  const [exiting, setExiting] = React.useState(false)
+
+  React.useEffect(() => {
+    if (open) {
+      setPresent(true)
+      setExiting(false)
+      return
+    }
+    if (!present) return
+    if (prefersReducedMotion()) {
+      setPresent(false)
+      setExiting(false)
+      return
+    }
+    setExiting(true)
+  }, [open, present])
+
+  const onAnimationEnd = React.useCallback(() => {
+    if (!exiting) return
+    setPresent(false)
+    setExiting(false)
+  }, [exiting])
+
+  // Fallback: if the exit animation never fires (interrupted, display none),
+  // still unmount after the longest exit tween.
+  React.useEffect(() => {
+    if (!exiting) return
+    const timer = window.setTimeout(() => {
+      setPresent(false)
+      setExiting(false)
+    }, 400)
+    return () => window.clearTimeout(timer)
+  }, [exiting])
+
+  return { mounted: present || open, exiting, onAnimationEnd }
+}
+
 function CookieBanner({
   title = "We value your privacy",
   icon,
@@ -60,6 +112,7 @@ function CookieBanner({
   size,
   className,
   children,
+  onAnimationEnd,
   ...props
 }: CookieBannerProps & CookieBannerVariantProps) {
   const uid = React.useId().replace(/:/g, "")
@@ -77,7 +130,9 @@ function CookieBanner({
   })
 
   const visible = open ?? internalOpen
-  if (!visible) return null
+  const { mounted, exiting, onAnimationEnd: onExitEnd } = useBannerPresence(visible)
+
+  if (!mounted) return null
 
   const glyph =
     icon === undefined ? (
@@ -123,46 +178,52 @@ function CookieBanner({
   return (
     <div
       data-slot="cookie-banner"
+      data-open={exiting ? undefined : true}
+      data-closed={exiting ? true : undefined}
       role="region"
       aria-labelledby={titleId}
       aria-describedby={descriptionId}
       className={cn(cookieBannerVariants({ variant, size }), className)}
+      onAnimationEnd={(event) => {
+        onAnimationEnd?.(event)
+        if (event.target === event.currentTarget) onExitEnd()
+      }}
       {...props}
     >
-      <div className="flex min-w-0 items-start gap-2.5">
-        {glyph ? (
-          <span
-            data-slot="cookie-banner-icon"
-            aria-hidden
-            className="mt-px shrink-0 text-rx-amber [&>svg]:size-4"
-          >
-            {glyph}
-          </span>
-        ) : null}
-        <div className="flex min-w-0 flex-1 flex-col gap-1">
-          <p id={titleId} data-slot="cookie-banner-title" className="text-balance text-foreground">
-            {title}
-            {badgeLabel ? (
-              <Badge
-                variant="secondary"
-                className="font-dotmatrix ml-2 align-middle tracking-wide uppercase"
-              >
-                {badgeLabel}
-              </Badge>
-            ) : null}
-          </p>
-          <p id={descriptionId} data-slot="cookie-banner-description" className="text-balance text-muted-foreground">
-            {children ??
-              "We use cookies to run the workspace, remember your settings and — only with your permission — measure usage. Choose accept all, decline, or fine-tune below."}
-          </p>
+      <CollapsiblePrimitive.Root open={preferencesOpen} onOpenChange={setPreferencesOpen}>
+        <div className="flex min-w-0 items-start gap-2.5">
+          {glyph ? (
+            <span
+              data-slot="cookie-banner-icon"
+              aria-hidden
+              className="mt-px shrink-0 text-rx-amber [&>svg]:size-4"
+            >
+              {glyph}
+            </span>
+          ) : null}
+          <div className="flex min-w-0 flex-1 flex-col gap-1">
+            <p id={titleId} data-slot="cookie-banner-title" className="text-balance text-foreground">
+              {title}
+              {badgeLabel ? (
+                <Badge
+                  variant="secondary"
+                  className="font-dotmatrix ml-2 align-middle tracking-wide uppercase"
+                >
+                  {badgeLabel}
+                </Badge>
+              ) : null}
+            </p>
+            <p id={descriptionId} data-slot="cookie-banner-description" className="text-balance text-muted-foreground">
+              {children ??
+                "We use cookies to run the workspace, remember your settings and — only with your permission — measure usage. Choose accept all, decline, or fine-tune below."}
+            </p>
+          </div>
         </div>
-      </div>
 
-      {preferencesOpen ? (
-        <div
+        <CollapsiblePrimitive.Panel
           id={panelId}
           data-slot="cookie-banner-preferences"
-          className="mt-4 border-t border-border/35 pt-1"
+          className="mt-4 overflow-hidden border-t border-border/35 pt-1 data-open:s02-menu-in data-closed:s02-menu-out data-open:[animation-timing-function:var(--ease-snappy)] data-closed:[animation-timing-function:var(--ease-exit)] motion-reduce:animate-none"
         >
           {CATEGORIES.map((category) => {
             const checked = preferences[category.key]
@@ -203,31 +264,38 @@ function CookieBanner({
             )
           })}
           <div className="flex justify-end pt-2">
-            <Button type="button" size="sm" variant="secondary" onClick={savePreferences}>
+            <Button
+              type="button"
+              size="sm"
+              variant="secondary"
+              className="min-h-11"
+              onClick={savePreferences}
+            >
               {saveLabel}
             </Button>
           </div>
-        </div>
-      ) : null}
+        </CollapsiblePrimitive.Panel>
 
-      <div className="mt-4 flex flex-wrap items-center gap-2">
-        <Button type="button" size="sm" onClick={acceptAll}>
-          {acceptLabel}
-        </Button>
-        <Button type="button" size="sm" variant="outline" onClick={declineAll}>
-          {declineLabel}
-        </Button>
-        <Button
-          type="button"
-          size="sm"
-          variant="ghost"
-          aria-expanded={preferencesOpen}
-          aria-controls={panelId}
-          onClick={() => setPreferencesOpen((value) => !value)}
-        >
-          {preferencesLabel}
-        </Button>
-      </div>
+        <div className="mt-4 flex flex-wrap items-center gap-2">
+          <Button type="button" size="sm" className="min-h-11" onClick={acceptAll}>
+            {acceptLabel}
+          </Button>
+          <Button
+            type="button"
+            size="sm"
+            variant="outline"
+            className="min-h-11"
+            onClick={declineAll}
+          >
+            {declineLabel}
+          </Button>
+          <CollapsiblePrimitive.Trigger
+            render={<Button type="button" size="sm" variant="ghost" className="min-h-11" />}
+          >
+            {preferencesLabel}
+          </CollapsiblePrimitive.Trigger>
+        </div>
+      </CollapsiblePrimitive.Root>
     </div>
   )
 }

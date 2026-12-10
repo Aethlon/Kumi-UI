@@ -23,12 +23,12 @@ npx shadcn@latest add @kumi/unread-badge
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `count` | `number` | � | Unread count; `0` renders nothing |
+| `count` | `number` |  | Unread count; `0` renders nothing |
 | `maxCount` | `number` | `99` | Cap shown as `99+` |
 | `dot` / `shape="dot"` | `boolean` | `false` | Plain dot instead of a pill |
 | `tone` | `brand \| destructive \| muted` | `"brand"` | Pill tone |
 | `label` | `string` | derived | Accessible label override |
-| `children` | `ReactNode` | � | Custom pill content |
+| `children` | `ReactNode` |  | Custom pill content |
 
 ## Accessibility
 

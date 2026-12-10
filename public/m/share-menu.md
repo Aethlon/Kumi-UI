@@ -25,8 +25,10 @@ import { ShareMenu } from "@kumi/ui/share-menu"
 
 ## Accessibility
 
-- Trigger announces state via Base UI; copied feedback is visible text, not colour alone.
-- Keyboard: `Enter`/`Space` opens, arrows move, `Escape` closes. Items use `data-highlighted` styling.
+- The trigger exposes `aria-haspopup="menu"` / `aria-expanded`; copied feedback is visible text, not colour alone, and items use `data-highlighted:` (never `data-active:`).
+- Keyboard: `Enter`/`Space`/`ArrowDown` opens, arrows traverse, `Home`/`End` jump, typeahead jumps by label, `Enter`/`Space` activates, `Escape` closes and restores focus.
+- Outside press dismisses the menu; at 390px the popup caps at `calc(100vw - 1.5rem)`, rows keep 44px touch targets, and long lists scroll inside with contained overscroll.
+- Motion: `s02-menu-in` / `s02-menu-out` driven by `data-open` / `data-closed`, items stagger with `s02-list-in`; `prefers-reduced-motion` collapses to an instant state.
 
 ## Do / Don't
 

@@ -19,7 +19,7 @@ import { RunExport } from "@kumi/ui/run-export"
 | --- | --- | --- | --- |
 | runId | string | RUN-0420 | Used when generating default payloads |
 | formats | ("csv" \| "json")[] | ["csv", "json"] | Menu entries to offer |
-| payloads | Partial<Record<format, string>> | generated | Explicit CSV/JSON payloads |
+| payloads | Partial\<Record\<format, string>> | generated | Explicit CSV/JSON payloads |
 | initialCopyOnExport | boolean | true | Whether choosing a format copies to the clipboard |
 | onExport / onCopy | (format, payload) => void | — | Fires on menu choice / after a copy |
 

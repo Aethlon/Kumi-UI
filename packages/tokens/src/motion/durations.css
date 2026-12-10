@@ -6,4 +6,11 @@
   --duration-menu: 320ms;
   --duration-menu-exit: 200ms;
   --duration-layout: 450ms;
+  /* Overlay choreography tiers (enter decelerates, exit accelerates ~1.5x). */
+  --duration-overlay-in: 240ms;
+  --duration-overlay-out: 160ms;
+  --duration-sheet-in: 320ms;
+  --duration-sheet-out: 220ms;
+  --duration-tooltip-in: 120ms;
+  --duration-tooltip-out: 80ms;
 }

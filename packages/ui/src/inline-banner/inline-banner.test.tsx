@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from "@testing-library/react"
+import { fireEvent, render, screen, waitFor } from "@testing-library/react"
 import { describe, expect, it, vi } from "vitest"
 
 import { InlineBanner } from "./inline-banner"
@@ -20,7 +20,7 @@ describe("InlineBanner", () => {
     expect(screen.queryByRole("button", { name: "Dismiss inline banner" })).toBeNull()
   })
 
-  it("fires the built-in action and dismisses when dismissible", () => {
+  it("fires the built-in action and dismisses when dismissible", async () => {
     const onAction = vi.fn()
     const onDismiss = vi.fn()
     render(
@@ -31,9 +31,15 @@ describe("InlineBanner", () => {
     fireEvent.click(screen.getByRole("button", { name: "Share" }))
     expect(onAction).toHaveBeenCalledTimes(1)
 
-    fireEvent.click(screen.getByRole("button", { name: "Dismiss inline banner" }))
-    expect(screen.queryByText("Body copy here.")).toBeNull()
+    const dismiss = screen.getByRole("button", { name: "Dismiss inline banner" })
+    expect(dismiss.className).toContain("max-sm:size-11")
+    fireEvent.click(dismiss)
+    // Exit is staged: the banner stays mounted with data-closed until its tween ends.
+    expect(
+      document.querySelector('[data-slot="inline-banner"]')?.hasAttribute("data-closed")
+    ).toBe(true)
     expect(onDismiss).toHaveBeenCalledTimes(1)
+    await waitFor(() => expect(screen.queryByText("Body copy here.")).toBeNull())
   })
 
   it("honours controlled open=false and icon=null", () => {
@@ -48,11 +54,11 @@ describe("InlineBanner", () => {
     expect(container.querySelector('[data-slot="inline-banner-icon"]')).toBeNull()
   })
 
-  it("dismisses and restores in the example", () => {
+  it("dismisses and restores in the example", async () => {
     render(<Example />)
     expect(screen.getByText("Two fields need attention")).toBeTruthy()
     fireEvent.click(screen.getByRole("button", { name: "Dismiss inline banner" }))
-    expect(screen.queryByText("Two fields need attention")).toBeNull()
+    await waitFor(() => expect(screen.queryByText("Two fields need attention")).toBeNull())
     fireEvent.click(screen.getByRole("button", { name: "Restore banner" }))
     expect(screen.getByText("Two fields need attention")).toBeTruthy()
   })

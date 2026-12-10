@@ -24,7 +24,7 @@ function AnnotatedTooltip({
   side = "top",
   align = "center",
   sideOffset = 8,
-  delay = 0,
+  delay,
   open,
   defaultOpen,
   onOpenChange,
@@ -41,7 +41,7 @@ function AnnotatedTooltip({
               variant="ghost"
               size="icon-xs"
               aria-label={triggerLabel}
-              className="relative size-6 shrink-0 rounded-full"
+              className="size-6 shrink-0 rounded-full max-sm:size-11"
             />
           }
         >
@@ -58,7 +58,7 @@ function AnnotatedTooltip({
           side={side}
           align={align}
           sideOffset={sideOffset}
-          className={cn(annotatedTooltipVariants({ variant, size }), className)}
+          className={cn(annotatedTooltipVariants({ variant, size }), "break-words", className)}
         >
           <div className="flex flex-col gap-1">
             {annotation ? (

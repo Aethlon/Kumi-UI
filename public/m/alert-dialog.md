@@ -70,3 +70,9 @@ export default function AlertDialogDemo() {
 
 - [`sheet`](#/docs/sheet) — Sheet
 - [`drawer`](#/docs/drawer) — Drawer
+
+## Behavior & motion
+
+- Renders `role="alertdialog"` with `aria-modal="true"`; Base UI traps focus and restores it to the trigger, and locks page scroll.
+- `Escape` dismisses it (cancel path). Backdrop presses deliberately do **not** dismiss a destructive confirmation.
+- The backdrop uses `s02-overlay-in/out` and the panel `s02-dialog-in/out` (smooth in, faster exit) from `data-open` / `data-closed`; reduced motion collapses both. At 390px the panel is `calc(100vw - 1.5rem)` wide and scrolls internally, with 44px footer targets.

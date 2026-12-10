@@ -51,8 +51,8 @@ Slots: `group-chat`, `group-chat-stack`, `group-chat-member`, `group-chat-overfl
 
 ## Accessibility
 
-- The group label reads "<name>, N members · K online · U unread".
-- Icon buttons are labelled ("View members of <name>", "Settings for <name>") with visible focus rings.
+- The group label reads "\<name>, N members · K online · U unread".
+- Icon buttons are labelled ("View members of \<name>", "Settings for \<name>") with visible focus rings.
 
 ## Do / don't
 

@@ -44,3 +44,7 @@ title/description are wired via `aria-labelledby` / `aria-describedby`.
 
 - Do confirm irreversible actions, with copy that names the target.
 - Don't use for routine saves — those should not need a confirmation.
+
+## Behavior & motion
+
+Composed on `AlertDialog`: `role="alertdialog"`, trapped and restored focus, `Escape` cancels, and backdrop presses are blocked. The confirm action is a Base UI close part, so it dismisses through `onOpenChange` after `onConfirm`. Motion uses `s02-overlay-in/out` + `s02-dialog-in/out`, collapsing under reduced motion; at 390px the panel is `calc(100vw - 1.5rem)` with 44px footer targets.

@@ -73,15 +73,20 @@ function ThemeMenu({
             size={size === "sm" ? "sm" : size === "lg" ? "lg" : "default"}
             disabled={disabled}
             aria-label={ariaLabel}
-            className={cn(themeMenuVariants({ variant, size }), "focus-visible:ring-3 focus-visible:ring-ring/50", className)}
+            className={cn(themeMenuVariants({ variant, size }), "group focus-visible:ring-3 focus-visible:ring-ring/50", className)}
           />
         }
       >
         <CurrentIcon size={16} weight="light" aria-hidden className="shrink-0" />
         <span className="min-w-0 truncate">{currentLabel}</span>
-        <CaretDown size={16} weight="light" aria-hidden className="shrink-0 text-muted-foreground" />
+        <CaretDown
+          size={16}
+          weight="light"
+          aria-hidden
+          className="shrink-0 text-muted-foreground transition-transform duration-200 ease-[var(--ease-snappy)] group-aria-expanded:rotate-180"
+        />
       </DropdownMenuTrigger>
-      <DropdownMenuContent align={align} className="w-48 max-w-[calc(100vw-2rem)]">
+      <DropdownMenuContent align={align} className="w-48 max-w-[calc(100vw-1.5rem)] overscroll-contain [&_[data-slot=dropdown-menu-radio-item]]:active:bg-accent [&_[data-slot=dropdown-menu-radio-item]]:active:text-foreground max-sm:[&_[data-slot=dropdown-menu-radio-item]]:min-h-11">
         <DropdownMenuLabel className="font-dotmatrix text-xs text-muted-foreground">THEME</DropdownMenuLabel>
         <DropdownMenuRadioGroup value={current} onValueChange={(next) => select(next as ThemeMenuMode)}>
           {OPTIONS.map(({ value: optionValue, label, meta, Icon }) => (

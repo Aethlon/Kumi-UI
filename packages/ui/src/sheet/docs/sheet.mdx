@@ -57,10 +57,17 @@ export default function SheetDemo() {
 
 ## Motion
 
-- Popups enter with s02-pop-in (fade + 8px y-shift, no scale pop) and exit with s02-pop-out on a different curve.
-- Overlays fade with s02-overlay-in/out; exits are always shorter than entrances.
-- prefers-reduced-motion is honoured globally, so motion collapses for users who request it.
-- Transitions are eased tweens only — never spring physics.
+- Staged entrance/exit driven by `data-open` / `data-closed`: the backdrop fades with `s02-overlay-in` / `s02-overlay-out`.
+- Bottom sheets slide with `s02-sheet-in` / `s02-sheet-out` (`--duration-sheet-in` / `--duration-sheet-out`); top and side sheets translate from their own edge with the same durations and `--ease-smooth` on enter, `--ease-exit` on exit.
+- The exit always runs before unmount; `prefers-reduced-motion: reduce` collapses everything to the instant end state.
+- Eased tweens only — never spring physics.
+
+## Mobile
+
+- Bottom sheets are full-width with rounded top corners only, capped at `92dvh`; the body scrolls internally and the sheet never grows past the viewport.
+- Content clears the home indicator with `max(1rem, env(safe-area-inset-bottom))`; page scroll is locked while open.
+- The close button keeps a 44×44px hit area and every control is at least 44px on touch.
+- For drag-to-dismiss on the bottom edge, compose `drawer-bottom` (Base UI Drawer) instead of a Dialog sheet.
 
 ## When to use
 

@@ -1,8 +1,27 @@
-import { fireEvent, render, screen } from "@testing-library/react"
-import { describe, expect, it, vi } from "vitest"
+import { act, fireEvent, render, screen } from "@testing-library/react"
+import { afterEach, describe, expect, it, vi } from "vitest"
 
 import { TopBanner } from "./top-banner"
 import Example from "./examples/top-banner"
+
+/** Override the suite's reduced-motion stub for the exit-animation path. */
+function stubReducedMotion(matches: boolean) {
+  vi.stubGlobal("matchMedia", (query: string) => ({
+    matches: query.includes("prefers-reduced-motion") ? matches : false,
+    media: query,
+    onchange: null,
+    addListener: vi.fn(),
+    removeListener: vi.fn(),
+    addEventListener: vi.fn(),
+    removeEventListener: vi.fn(),
+    dispatchEvent: vi.fn(() => false),
+  }))
+}
+
+afterEach(() => {
+  vi.unstubAllGlobals()
+  vi.useRealTimers()
+})
 
 describe("TopBanner", () => {
   it("renders badge, title, body and the built-in action", () => {
@@ -22,18 +41,37 @@ describe("TopBanner", () => {
     expect(onAction).toHaveBeenCalledTimes(1)
   })
 
-  it("dismisses itself, calls onDismiss and onOpenChange, and stays gone", () => {
+  it("marks itself open and dismisses without leaving a live region behind", () => {
     const onDismiss = vi.fn()
     const onOpenChange = vi.fn()
-    render(
+    const { container } = render(
       <TopBanner title="Heads up" onDismiss={onDismiss} onOpenChange={onOpenChange}>
         Maintenance tonight.
       </TopBanner>,
     )
+    const root = container.querySelector('[data-slot="top-banner"]')
+    expect(root?.hasAttribute("data-open")).toBe(true)
+
     fireEvent.click(screen.getByRole("button", { name: "Dismiss top banner" }))
     expect(screen.queryByText("Maintenance tonight.")).toBeNull()
     expect(onDismiss).toHaveBeenCalledTimes(1)
     expect(onOpenChange).toHaveBeenCalledWith(false)
+  })
+
+  it("keeps the banner mounted through its exit tween, then unmounts", () => {
+    stubReducedMotion(false)
+    vi.useFakeTimers()
+    const { container } = render(<TopBanner title="Animated">Exit tween.</TopBanner>)
+
+    fireEvent.click(screen.getByRole("button", { name: "Dismiss top banner" }))
+    const root = container.querySelector('[data-slot="top-banner"]')
+    expect(screen.getByText("Exit tween.")).toBeTruthy()
+    expect(root?.hasAttribute("data-closed")).toBe(true)
+
+    act(() => {
+      vi.advanceTimersByTime(400)
+    })
+    expect(screen.queryByText("Exit tween.")).toBeNull()
   })
 
   it("honours controlled open=false and suppresses the glyph with icon=null", () => {
@@ -55,6 +93,12 @@ describe("TopBanner", () => {
       </TopBanner>,
     )
     expect(screen.getByRole("link", { name: "Read more" }).getAttribute("href")).toBe("#changelog")
+  })
+
+  it("grows its dismiss and action targets to 44px", () => {
+    render(<TopBanner title="Touch" actionLabel="Open" />)
+    expect(screen.getByRole("button", { name: "Dismiss top banner" }).className).toContain("size-11")
+    expect(screen.getByRole("button", { name: "Open" }).className).toContain("min-h-11")
   })
 
   it("dismisses and restores in the example", () => {

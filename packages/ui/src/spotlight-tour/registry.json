@@ -21,7 +21,7 @@
     "responsive": true,
     "reducedMotion": true
   },
-  "dependencies": ["class-variance-authority"],
-  "registryDependencies": ["button"],
+  "dependencies": ["@base-ui/react", "class-variance-authority"],
+  "registryDependencies": ["@kumi/icons", "@kumi/utils", "button"],
   "variants": { "variant": ["default", "brand"], "size": ["sm", "md"] }
 }

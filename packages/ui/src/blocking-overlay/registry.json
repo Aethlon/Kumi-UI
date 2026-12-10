@@ -21,7 +21,7 @@
     "responsive": true,
     "reducedMotion": true
   },
-  "dependencies": ["class-variance-authority"],
+  "dependencies": ["@base-ui/react", "class-variance-authority"],
   "registryDependencies": ["button"],
   "variants": { "variant": ["default", "warning", "destructive"], "size": ["sm", "md"] }
 }

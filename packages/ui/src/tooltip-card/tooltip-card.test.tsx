@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from "@testing-library/react"
+import { fireEvent, render, screen, waitFor } from "@testing-library/react"
 import { describe, expect, it, vi } from "vitest"
 
 import { Button } from "../button/button"
@@ -58,5 +58,24 @@ describe("TooltipCard", () => {
     fireEvent.click(screen.getByRole("button", { name: /Relay 0420/ }))
     fireEvent.click(screen.getByRole("button", { name: "Mute" }))
     expect(screen.getByText("LAST ACTION / MUTE")).toBeTruthy()
+  })
+
+  it("labels the popup and closes on Escape and outside press", async () => {
+    render(<TooltipCard title="Escape card" description="Dismiss me." />)
+
+    fireEvent.click(screen.getByRole("button", { name: "Escape card" }))
+    expect(await screen.findByText("Dismiss me.")).toBeTruthy()
+    expect(
+      document.querySelector('[data-slot="tooltip-card-content"]')?.getAttribute("aria-labelledby")
+    ).toBeTruthy()
+
+    fireEvent.keyDown(document.activeElement ?? document.body, { key: "Escape" })
+    await waitFor(() => expect(screen.queryByText("Dismiss me.")).toBeNull())
+
+    fireEvent.click(screen.getByRole("button", { name: "Escape card" }))
+    expect(await screen.findByText("Dismiss me.")).toBeTruthy()
+    fireEvent.pointerDown(document.body)
+    fireEvent.click(document.body)
+    await waitFor(() => expect(screen.queryByText("Dismiss me.")).toBeNull())
   })
 })

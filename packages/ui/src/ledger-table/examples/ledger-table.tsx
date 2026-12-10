@@ -32,3 +32,5 @@ export function LedgerTableExample() {
     </div>
   )
 }
+
+export default LedgerTableExample

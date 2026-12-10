@@ -2,7 +2,7 @@ import { cva, type VariantProps } from "class-variance-authority"
 
 /* Tokens only: matte backdrop, no palette utilities. */
 export const loadingOverlayVariants = cva(
-  "s02-overlay-in absolute inset-0 z-40 flex flex-col items-center justify-center p-4 text-center",
+  "absolute inset-0 z-40 flex flex-col items-center justify-center p-4 text-center",
   {
     variants: {
       variant: {

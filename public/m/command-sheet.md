@@ -28,9 +28,9 @@ Filtering matches label, group heading and `keywords`.
 
 ## Accessibility
 
-- Sheet is a labelled dialog; the palette input is labelled "Search commands".
-- Keyboard: arrows move through commands (`cmdk`), `Enter` runs, `Escape` closes the sheet.
-- Motion is the sheet/menu eased tween and collapses under `prefers-reduced-motion`.
+- Sheet is a labelled dialog; the palette input is labelled "Search commands" and is 44px tall on touch.
+- Keyboard: arrows move through commands (`cmdk`), `Enter` runs, `Escape` closes the sheet and focus returns to the trigger.
+- Motion is the staged sheet tier and collapses under `prefers-reduced-motion`; page scroll is locked while open and the command list scrolls internally.
 
 ## Do / Don't
 

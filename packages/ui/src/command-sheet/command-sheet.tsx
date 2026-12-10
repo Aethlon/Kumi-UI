@@ -63,7 +63,7 @@ function CommandSheet({
             id={id}
             variant={variant === "quiet" ? "ghost" : "outline"}
             size={size === "sm" ? "sm" : size === "lg" ? "lg" : "default"}
-            className={cn(commandSheetVariants({ variant, size }), "focus-visible:ring-3 focus-visible:ring-ring/50", className)}
+            className={cn(commandSheetVariants({ variant, size }), "max-sm:min-h-11 focus-visible:ring-3 focus-visible:ring-ring/50", className)}
           />
         }
       >
@@ -76,7 +76,7 @@ function CommandSheet({
           <SheetDescription>Search for a command to run.</SheetDescription>
         </SheetHeader>
         <Command className="rounded-none border-0 shadow-none">
-          <CommandInput placeholder={placeholder} aria-label="Search commands" />
+          <CommandInput className="h-11" placeholder={placeholder} aria-label="Search commands" />
           <CommandList>
             <CommandEmpty>No matching commands</CommandEmpty>
             {groups.map(([group, items]) => (
@@ -86,6 +86,7 @@ function CommandSheet({
                     key={command.id}
                     value={`${command.label} ${command.keywords ?? ""} ${group}`}
                     onSelect={() => handleSelect(command)}
+                    className="min-h-10 max-sm:min-h-11"
                   >
                     {command.icon}
                     <span className="min-w-0 flex-1 truncate">{command.label}</span>

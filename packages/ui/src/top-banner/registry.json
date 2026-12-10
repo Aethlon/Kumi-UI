@@ -21,7 +21,7 @@
     "responsive": true,
     "reducedMotion": true
   },
-  "dependencies": ["@base-ui/react", "class-variance-authority"],
+  "dependencies": ["class-variance-authority"],
   "registryDependencies": ["@kumi/icons", "@kumi/utils", "badge", "button"],
   "variants": {
     "variant": ["default", "brand", "success", "warning", "error"],

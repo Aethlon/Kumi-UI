@@ -3,13 +3,14 @@
   "name": "toast",
   "type": "registry:ui",
   "title": "Toast",
-  "description": "Transient notification fired through the toast manager.",
+  "description": "Transient notification parts on the Base UI toast manager, with a polite viewport and assertive error mirror.",
   "category": "Overlays",
   "version": "0.1.0",
   "status": "stable",
+  "tags": ["toast", "notification", "live-region", "overlay"],
   "files": [
     {
-      "path": "packages/ui/src/overlays/toast/toast.tsx",
+      "path": "packages/ui/src/toast/toast.tsx",
       "type": "registry:ui"
     }
   ],
@@ -20,10 +21,6 @@
     "responsive": true,
     "reducedMotion": true
   },
-  "dependencies": [
-    "@base-ui/react"
-  ],
-  "registryDependencies": [
-    "button"
-  ]
+  "dependencies": ["@base-ui/react"],
+  "registryDependencies": ["@kumi/icons", "@kumi/utils", "button"]
 }

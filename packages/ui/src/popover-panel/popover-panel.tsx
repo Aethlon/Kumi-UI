@@ -36,11 +36,25 @@ function PopoverPanel({
   return (
     <div data-slot="popover-panel" className={cn(popoverPanelVariants({ variant, size }), className)} {...props}>
       <Popover open={open} defaultOpen={defaultOpen} onOpenChange={onOpenChange}>
-        <PopoverTrigger render={<Button variant="outline" size={buttonSize} />}>{triggerLabel}</PopoverTrigger>
+        <PopoverTrigger
+          render={<Button variant="outline" size={buttonSize} className="max-sm:h-11" />}
+        >
+          {triggerLabel}
+        </PopoverTrigger>
         <PopoverContent
           align={align}
           side={side}
-          className={cn(width, "max-w-[calc(100vw-2rem)] rounded-2xl border border-border/35 bg-popover p-3 shadow-[var(--shadow-card)] data-open:s02-pop-in data-closed:s02-pop-out")}
+          aria-label={title ? undefined : triggerLabel}
+          // Non-modal: pointer opens keep focus on the trigger; keyboard opens
+          // still move focus into the popup so Tab reaches its content.
+          initialFocus={(openType) => openType === "keyboard"}
+          className={cn(
+            width,
+            "max-w-[calc(100vw-1.5rem)] rounded-2xl border border-border/35 bg-popover p-3 shadow-[var(--shadow-card)]",
+            "max-h-[var(--available-height)] overflow-y-auto overscroll-contain max-sm:pb-[max(1rem,env(safe-area-inset-bottom))]",
+            "origin-(--transform-origin) data-open:s02-menu-in data-closed:s02-menu-out motion-reduce:animate-none",
+            "max-sm:[&_button]:min-h-11"
+          )}
         >
           {title || description ? (
             <PopoverHeader>

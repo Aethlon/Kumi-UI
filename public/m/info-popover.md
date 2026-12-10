@@ -46,7 +46,9 @@ import { InfoPopover } from "@kumi/ui/info-popover"
 
 - Built on the Base UI Popover: Escape and outside press close it, focus returns to the trigger.
 - Both icon buttons carry accessible names; the meta footer is plain text and needs no interaction.
-- Entrance motion is an eased tween that collapses under `prefers-reduced-motion`.
+- The popup is labelled and described by its title/description through `aria-labelledby`/`aria-describedby`.
+- Motion is `s02-menu-in`/`s02-menu-out` on `data-open`/`data-closed` with `s02-list-in` content stagger; it collapses under `prefers-reduced-motion`.
+- The panel caps at `max-w-[calc(100vw-1.5rem)]`, scrolls inside `max-h-[min(28rem,calc(100dvh-1.5rem))]`, and its controls grow to 44px on touch.
 
 ## Do / Don't
 

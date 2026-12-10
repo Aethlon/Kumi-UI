@@ -1,6 +1,6 @@
 # Action Menu
 
-A row-actions dropdown (Edit, Duplicate, Archive, Delete by default) built on the Base UI `DropdownMenu`, for list and table rows.
+A row-actions dropdown (Edit, Duplicate, Archive, Delete by default) built on the Base UI `Menu`, for list and table rows.
 
 ## When to use
 
@@ -25,11 +25,16 @@ import { ActionMenu } from "@kumi/ui/action-menu"
 
 ## Accessibility
 
-- Trigger exposes `aria-haspopup`/`aria-expanded` via Base UI; items highlight with `data-highlighted:bg-accent` and the snappy ease.
-- Keyboard: `Enter`/`Space` opens, arrows move, `Escape` closes and returns focus.
-- Motion is an eased menu tween only and collapses under `prefers-reduced-motion`.
+- The trigger exposes `aria-haspopup="menu"` / `aria-expanded`; items style hover/focus with `data-highlighted:` (never `data-active:`), with active-state equivalents for touch.
+- Keyboard: `Enter`/`Space`/`ArrowDown` opens, arrows traverse, `Home`/`End` jump, typeahead jumps by label, `Enter`/`Space` activates, `Escape` closes and restores focus.
+- Outside press dismisses the menu; at 390px the popup caps at `calc(100vw - 1.5rem)`, rows keep 44px touch targets, and long lists scroll inside with contained overscroll.
+
+## Motion
+
+- `s02-menu-in` on open and `s02-menu-out` on close, driven by `data-open` / `data-closed`; items stagger with `s02-list-in` and the exit accelerates on `--ease-exit`.
+- Transform origin is anchored to the trigger side, and `prefers-reduced-motion` collapses everything to an instant state.
 
 ## Do / Don't
 
 - Do keep destructive actions last and separated.
-- Don't put the only copy of a critical action behind this menu on touch layouts without a visible alternative.
+- Don't hide the only copy of a critical action here on touch layouts without a visible alternative.

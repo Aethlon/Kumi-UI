@@ -17,7 +17,7 @@ function HoverCardTrigger({ ...props }: PreviewCardPrimitive.Trigger.Props) {
 function HoverCardContent({
   className,
   side = "bottom",
-  sideOffset = 4,
+  sideOffset = 6,
   align = "center",
   alignOffset = 4,
   ...props
@@ -33,12 +33,13 @@ function HoverCardContent({
         alignOffset={alignOffset}
         side={side}
         sideOffset={sideOffset}
+        collisionPadding={8}
         className="isolate z-50"
       >
         <PreviewCardPrimitive.Popup
           data-slot="hover-card-content"
           className={cn(
-            "z-50 w-64 origin-(--transform-origin) rounded-lg bg-popover p-2.5 text-sm text-popover-foreground shadow-[var(--shadow-card)] outline-hidden data-open:s02-pop-in data-open:[animation-timing-function:var(--ease-spring)] data-open:[animation-duration:var(--duration-menu)] data-closed:s02-pop-out",
+            "z-50 max-h-[calc(100dvh-1.5rem)] w-64 max-w-[calc(100vw-1.5rem)] origin-(--transform-origin) overflow-y-auto overscroll-contain rounded-lg border border-border/35 bg-popover p-2.5 text-sm break-words text-popover-foreground shadow-[var(--shadow-card)] outline-hidden data-open:s02-menu-in data-closed:s02-menu-out motion-reduce:animate-none",
             className
           )}
           {...props}

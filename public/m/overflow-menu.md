@@ -19,15 +19,15 @@ import { OverflowMenu } from "@kumi/ui/overflow-menu"
 | --- | --- | --- | --- |
 | items | OverflowMenuItem[] | Rename/Duplicate/Share/Delete | Actions; destructive items render below a separator |
 | ariaLabel | string | More actions | Icon button accessible name |
-| onSelect | (id, item) => void | - | Fires on activation |
+| onSelect | (id, item) => void | — | Fires on activation |
 | align / side | enum | end / bottom | Menu placement |
 
 ## Accessibility
 
-- Triggers are real buttons with visible focus rings (`focus-visible:ring-3 focus-visible:ring-ring/50`) where a custom control is used.
-- Keyboard: Tab reaches interactive rows, Enter/Space activates, Escape closes overlays and returns focus (Base UI).
-- Motion is an eased pop/menu tween only (`s02-pop-in`/`s02-pop-out`) and collapses under `prefers-reduced-motion`.
-- Panels cap width at `calc(100vw - 2rem)` so they stay usable at 390px.
+- The trigger is a real button exposing `aria-haspopup="menu"` / `aria-expanded`; items style hover/focus with `data-highlighted:` (never `data-active:`), with active-state equivalents for touch.
+- Keyboard: `Enter`/`Space`/`ArrowDown` opens, arrows traverse, `Home`/`End` jump, typeahead jumps by label, `Enter`/`Space` activates, `Escape` closes and restores focus.
+- Outside press dismisses the menu; at 390px the popup caps at `calc(100vw - 1.5rem)`, rows keep 44px touch targets, and long lists scroll inside with contained overscroll.
+- Motion: `s02-menu-in` / `s02-menu-out` driven by `data-open` / `data-closed`, items stagger with `s02-list-in`; `prefers-reduced-motion` collapses to an instant state.
 
 ## Do / Don't
 

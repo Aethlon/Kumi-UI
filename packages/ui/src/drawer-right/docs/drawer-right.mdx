@@ -33,8 +33,15 @@ import { DrawerRight } from "@kumi/ui/drawer-right"
 
 ## Accessibility
 
-Role `dialog` with focus trap; Esc closes. On small screens the drawer
-takes most of the width — keep the body scrollable and short.
+Role `dialog` with focus trap and focus restore; Esc, scrim tap, swipe and the
+44px close button all dismiss. On small screens the drawer takes most of the
+width — keep the body scrollable and short.
+
+## Mobile
+
+Right drawers translate from the right edge with the sheet duration tokens and
+respect `env(safe-area-inset-right)`; the footer clears
+`max(1rem, env(safe-area-inset-bottom))`. Page scroll is locked while open.
 
 ## Do / don't
 

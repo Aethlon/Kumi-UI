@@ -1,6 +1,6 @@
 # Toast
 
-Transient notification fired through the toast manager. Overlay components present a focused or contextual surface above the page.
+Transient notifications built on the Base UI toast manager. The viewport is a polite live region; errors are promoted to high priority so Base UI mirrors them into an assertive `role="alert"` region. Hovering or focusing the viewport pauses every auto-dismiss timer.
 
 ## Installation
 
@@ -11,73 +11,43 @@ npx shadcn@latest add @kumi/toast
 ## Usage
 
 ```tsx
-import { toast } from "@kumi/ui/toast"
+import { Toaster, toast } from "@kumi/ui/toast"
 
-export default function ToastDemo() {
-  return (
-    <div className="grid gap-3">
-      <div className="flex flex-wrap gap-2">
-        <Button
-          onClick={() =>
-            toast.add({
-              title: "Deploy complete",
-              description: "AETHLON-02 / REV 2.4.0 is live on the grid.",
-              type: "success",
-            })
-          }
-        >
-          Success toast
-        </Button>
-        <Button
-          variant="outline"
-          onClick={() =>
-            toast.add({
-              title: "Relay offline",
-              description: "Retry window closing.",
-            })
-          }
-        >
-          Default toast
-        </Button>
-      </div>
-      <p className="font-normal text-xs text-muted-foreground">
-        The Toaster is mounted at the app root by the viewer.
-      </p>
-    </div>
-  )
-}
+// Mount once at the app root:
+<Toaster />
+
+// Fire from anywhere:
+toast.add({
+  title: "Deploy complete",
+  description: "REV 2.4.0 is live on the grid.",
+  type: "success",
+})
 ```
 
 ## API
 
-- `className` — string. Additional classes merged onto the root element.
-- `children` — ReactNode. Content rendered inside the component, where it accepts children.
-- Native props — standard HTML attributes for the underlying element (such as `id`, `aria-label`, and event handlers) are forwarded where the component renders a native element.
+Parts: `ToastProvider`, `ToastPortal`, `ToastViewport`, `Toast`, `ToastContent`, `ToastTitle`, `ToastDescription`, `ToastAction`, `ToastClose`.
 
-## Accessibility
-
-- Focus is trapped on open and returned to the trigger on close; Esc dismisses.
-- The overlay is a solid bg-overlay surface — never blurred — and the popup is labelled by its title.
-- Icon-only controls carry an aria-label, and state is never conveyed by color alone.
-- Keyboard: `Esc` — Dismiss the overlay and return focus to the trigger; `Tab / Shift+Tab` — Cycle focus inside the popup (trap).
+| Export | Description |
+| --- | --- |
+| `Toaster` | Provider + portal + viewport + list. Props: `children`, `toastManager`, `limit` (default `2`), `timeout` |
+| `toast` | Global manager. `add({ title, description?, type?, priority?, timeout?, actionProps? })`, `update`, `close`, `promise` |
+| `createToastManager` / `useToastManager` | Create a local manager / read the nearest provider's toasts |
+| `toast.add` | `type: "error"` defaults to `priority: "high"` (assertive); an explicit `priority` always wins |
 
 ## Motion
 
-- Popups enter with s02-pop-in (fade + 8px y-shift, no scale pop) and exit with s02-pop-out on a different curve.
-- Overlays fade with s02-overlay-in/out; exits are always shorter than entrances.
-- prefers-reduced-motion is honoured globally, so motion collapses for users who request it.
-- Transitions are eased tweens only — never spring physics.
+- Toast content enters with `s02-menu-in` and exits with `s02-menu-out`, keyed off the Base UI root's `data-starting-style` / `data-ending-style`; the stack offsets and scales behind the frontmost toast.
+- Exit accelerates on `--ease-exit`. `prefers-reduced-motion: reduce` collapses both to the instant end state.
+
+## Accessibility
+
+- The viewport is `aria-live="polite"` with `aria-atomic="false"`; high-priority toasts render in a visually hidden assertive `role="alert"` region.
+- `F6` focuses the viewport; `Tab` / `Shift+Tab` move through toast controls and restore focus when leaving. Timers pause while hovered or focused.
+- The close button is a 44px target with an accessible name; actions are real buttons.
+- At 390px toasts span the width minus margins, sit above `env(safe-area-inset-bottom)`, cap at two stacked, and wrap long copy without horizontal overflow.
 
 ## When to use
 
-- Focused decisions and contextual detail.
-- Prefer popovers for quick looks; dialogs when the task blocks.
-
-## When not to use
-
-- For persistent content — overlays dismiss; put it in the layout.
-
-## Related
-
-- [`dialog`](#/docs/dialog) — Dialog
-- [`alert-dialog`](#/docs/alert-dialog) — Alert dialog
+- Short-lived confirmations and non-blocking errors that do not need a decision.
+- For a decision, use Alert Dialog; for a persistent status, use an Inline Banner.

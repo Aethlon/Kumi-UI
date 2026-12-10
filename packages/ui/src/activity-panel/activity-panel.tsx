@@ -52,6 +52,7 @@ function ActivityPanel({
             key={f.id}
             type="button"
             size="xs"
+            className="max-sm:h-11"
             variant={filter === f.id ? "secondary" : "ghost"}
             aria-pressed={filter === f.id}
             onClick={() => setFilter(f.id)}
@@ -60,14 +61,17 @@ function ActivityPanel({
           </Button>
         ))}
       </div>
+      <p role="status" aria-live="polite" className="sr-only">
+        Showing {visible.length} of {list.length} events
+      </p>
       {visible.length ? (
-        <ul className="flex flex-col gap-0.5">
+        <ul className="flex flex-col gap-0.5 overscroll-contain">
           {visible.map((item) => (
             <li key={item.id}>
               <button
                 type="button"
                 onClick={() => onItemClick?.(item)}
-                className="flex w-full items-start gap-2.5 rounded-lg px-2 py-1.5 text-left transition-[background-color,color] duration-150 ease-[var(--ease-snappy)] outline-none hover:bg-accent/80 focus-visible:ring-3 focus-visible:ring-ring/50"
+                className="flex min-h-8 w-full items-start gap-2.5 rounded-lg px-2 py-1.5 text-left transition-[background-color,color] duration-150 ease-[var(--ease-snappy)] outline-none hover:bg-accent/80 focus-visible:ring-3 focus-visible:ring-ring/50 max-sm:min-h-11"
               >
                 <span aria-hidden="true" className={cn("mt-1.5 size-2 shrink-0 rounded-full", DOT[item.kind])} />
                 <span className="min-w-0 flex-1">

@@ -1,62 +1,38 @@
 # Export Menu
 
-A dropdown choosing an export format (CSV, JSON, PDF, image) for the current view. Overlay components present a focused or contextual surface above the page.
+A dropdown choosing an export format (CSV, JSON, PDF, image) for the current view.
 
-## Installation
+## When to use
 
-```bash
-npx shadcn@latest add @kumi/export-menu
-```
+- Use it when the current view has more than one export format.
+- Do not use it for sharing links (use `share-menu`).
 
-## Usage
+## Install
 
 ```tsx
-import { ExportMenu } from "@/components/ui/export-menu"
-
-export default function ExportMenuDemo() {
-  const [format, setFormat] = React.useState("none")
-
-  return (
-    <div className="flex w-full min-w-0 flex-wrap items-center gap-3">
-      <ExportMenu onSelect={(id) => setFormat(id)} />
-      <p aria-live="polite" className="font-dotmatrix text-xs text-muted-foreground">
-        FORMAT / {format.toUpperCase()}
-      </p>
-    </div>
-  )
-}
+import { ExportMenu } from "@kumi/ui/export-menu"
 ```
 
 ## API
 
-- `className` — string. Additional classes merged onto the root element.
-- `children` — ReactNode. Content rendered inside the component, where it accepts children.
-- Native props — standard HTML attributes for the underlying element (such as `id`, `aria-label`, and event handlers) are forwarded where the component renders a native element.
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| items | ExportMenuItem[] | CSV/JSON/PDF/image | Formats: `id`, `label`, optional `icon`, `meta`, `disabled` |
+| triggerLabel | string | Export | Visible trigger text |
+| ariaLabel | string | Open export menu | Accessible name of the trigger |
+| align | start \| center \| end | end | Menu alignment |
+| onSelect | (id, item) => void | — | Fires on format activation |
+
+An empty `items` list disables the trigger and keeps the menu closed.
 
 ## Accessibility
 
-- Focus is trapped on open and returned to the trigger on close; Esc dismisses.
-- The overlay is a solid bg-overlay surface — never blurred — and the popup is labelled by its title.
-- Icon-only controls carry an aria-label, and state is never conveyed by color alone.
-- Keyboard: `Esc` — Dismiss the overlay and return focus to the trigger; `Tab / Shift+Tab` — Cycle focus inside the popup (trap).
+- The trigger exposes `aria-haspopup="menu"` / `aria-expanded`; items style hover/focus with `data-highlighted:` (never `data-active:`).
+- Keyboard: `Enter`/`Space`/`ArrowDown` opens, arrows traverse, `Home`/`End` jump, typeahead jumps by label, `Enter`/`Space` activates, `Escape` closes and restores focus.
+- Outside press dismisses the menu; at 390px the popup caps at `calc(100vw - 1.5rem)`, rows keep 44px touch targets, and long lists scroll inside with contained overscroll.
+- Motion: `s02-menu-in` / `s02-menu-out` driven by `data-open` / `data-closed`, items stagger with `s02-list-in`; `prefers-reduced-motion` collapses to an instant state.
 
-## Motion
+## Do / Don't
 
-- Popups enter with s02-pop-in (fade + 8px y-shift, no scale pop) and exit with s02-pop-out on a different curve.
-- Overlays fade with s02-overlay-in/out; exits are always shorter than entrances.
-- prefers-reduced-motion is honoured globally, so motion collapses for users who request it.
-- Transitions are eased tweens only — never spring physics.
-
-## When to use
-
-- Focused decisions and contextual detail.
-- Prefer popovers for quick looks; dialogs when the task blocks.
-
-## When not to use
-
-- For persistent content — overlays dismiss; put it in the layout.
-
-## Related
-
-- [`filter-sheet`](#/docs/filter-sheet) — Filter Sheet
-- [`floating-panel`](#/docs/floating-panel) — Floating panel
+- Do name the exact format in each row ("Export as CSV"), not just the extension.
+- Don't start a long export without feedback; disable rows while it runs.

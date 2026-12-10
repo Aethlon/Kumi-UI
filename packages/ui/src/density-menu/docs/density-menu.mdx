@@ -1,71 +1,37 @@
 # Density Menu
 
-A radio dropdown choosing comfortable, compact or spacious row density for tables and lists. Overlay components present a focused or contextual surface above the page.
+A radio dropdown choosing comfortable, compact or spacious row density for tables and lists.
 
-## Installation
+## When to use
 
-```bash
-npx shadcn@latest add @kumi/density-menu
-```
+- Use it above dense tables, lists and logs that can change row height.
+- Do not use it for page zoom or font size; it only changes row density.
 
-## Usage
+## Install
 
 ```tsx
-import { DensityMenu, type DensityMode } from "@/components/ui/density-menu"
-
-export default function DensityMenuDemo() {
-  const [density, setDensity] = React.useState<DensityMode>("comfortable")
-
-  return (
-    <div className="grid w-full min-w-0 gap-3">
-      <div className="flex flex-wrap items-center gap-3">
-        <DensityMenu value={density} onValueChange={(value) => setDensity(value)} />
-        <p aria-live="polite" className="font-dotmatrix text-xs text-muted-foreground">
-          DENSITY / {density.toUpperCase()}
-        </p>
-      </div>
-      <div className="grid gap-1" aria-hidden>
-        {["RELAY-0420", "RELAY-0421"].map((id) => (
-          <div key={id} className={`flex items-center rounded-lg border border-border/35 bg-card ${ROW_CLASS[density]}`}>
-            <span className="truncate font-dotmatrix text-xs text-muted-foreground">{id}</span>
-          </div>
-        ))}
-      </div>
-    </div>
-  )
-}
+import { DensityMenu } from "@kumi/ui/density-menu"
 ```
 
 ## API
 
-- `className` — string. Additional classes merged onto the root element.
-- `children` — ReactNode. Content rendered inside the component, where it accepts children.
-- Native props — standard HTML attributes for the underlying element (such as `id`, `aria-label`, and event handlers) are forwarded where the component renders a native element.
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| options | DensityMenuOption[] | comfortable/compact/spacious | Modes with optional dotmatrix `meta` hint |
+| value / defaultValue | DensityMode | comfortable | Controlled / initial density |
+| onValueChange | (value, option) => void | — | Fires on density choice |
+| triggerLabel | string | Density | Visible trigger prefix |
+| align | start \| center \| end | start | Menu alignment |
+| disabled / id / className | — | — | Trigger passthrough |
 
 ## Accessibility
 
-- Focus is trapped on open and returned to the trigger on close; Esc dismisses.
-- The overlay is a solid bg-overlay surface — never blurred — and the popup is labelled by its title.
-- Icon-only controls carry an aria-label, and state is never conveyed by color alone.
-- Keyboard: `Esc` — Dismiss the overlay and return focus to the trigger; `Tab / Shift+Tab` — Cycle focus inside the popup (trap).
+- The trigger announces the current density and exposes `aria-haspopup="menu"` / `aria-expanded`; radio items expose `menuitemradio` with checked state and style with `data-highlighted:` (never `data-active:`).
+- Keyboard: `Enter`/`Space`/`ArrowDown` opens, arrows traverse, `Home`/`End` jump, typeahead jumps by label, `Enter`/`Space` selects, `Escape` closes and restores focus.
+- Outside press dismisses the menu; at 390px the popup caps at `calc(100vw - 1.5rem)`, rows keep 44px touch targets, and long lists scroll inside with contained overscroll.
+- Motion: `s02-menu-in` / `s02-menu-out` driven by `data-open` / `data-closed`, items stagger with `s02-list-in`; `prefers-reduced-motion` collapses to an instant state.
 
-## Motion
+## Do / Don't
 
-- Popups enter with s02-pop-in (fade + 8px y-shift, no scale pop) and exit with s02-pop-out on a different curve.
-- Overlays fade with s02-overlay-in/out; exits are always shorter than entrances.
-- prefers-reduced-motion is honoured globally, so motion collapses for users who request it.
-- Transitions are eased tweens only — never spring physics.
-
-## When to use
-
-- Focused decisions and contextual detail.
-- Prefer popovers for quick looks; dialogs when the task blocks.
-
-## When not to use
-
-- For persistent content — overlays dismiss; put it in the layout.
-
-## Related
-
-- [`detail-panel`](#/docs/detail-panel) — Detail Panel
-- [`drawer-bottom`](#/docs/drawer-bottom) — Drawer bottom
+- Do keep the current density visible in the trigger.
+- Don't apply density changes to only part of a table; rows must stay uniform.

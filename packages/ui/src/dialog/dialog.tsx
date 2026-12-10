@@ -7,8 +7,16 @@ import { cn } from "@kumi/utils"
 import { Button } from "../button/button"
 import { XIcon } from "@kumi/icons"
 
-function Dialog({ ...props }: DialogPrimitive.Root.Props) {
-  return <DialogPrimitive.Root data-slot="dialog" {...props} />
+// Base UI traps focus for modal dialogs but does not emit `aria-modal` itself.
+// The root records its modality so the popup can expose it to assistive tech.
+const DialogModalContext = React.createContext(true)
+
+function Dialog({ modal = true, ...props }: DialogPrimitive.Root.Props) {
+  return (
+    <DialogModalContext.Provider value={modal !== false}>
+      <DialogPrimitive.Root data-slot="dialog" modal={modal} {...props} />
+    </DialogModalContext.Provider>
+  )
 }
 
 function DialogTrigger({ ...props }: DialogPrimitive.Trigger.Props) {
@@ -31,7 +39,7 @@ function DialogOverlay({
     <DialogPrimitive.Backdrop
       data-slot="dialog-overlay"
       className={cn(
-        "fixed inset-0 isolate z-50 bg-overlay data-open:s02-overlay-in data-open:[animation-duration:var(--duration-exit)] data-closed:s02-overlay-out",
+        "fixed inset-0 isolate z-50 bg-overlay data-open:s02-overlay-in data-closed:s02-overlay-out",
         className
       )}
       {...props}
@@ -47,13 +55,15 @@ function DialogContent({
 }: DialogPrimitive.Popup.Props & {
   showCloseButton?: boolean
 }) {
+  const isModal = React.useContext(DialogModalContext)
   return (
     <DialogPortal>
       <DialogOverlay />
       <DialogPrimitive.Popup
         data-slot="dialog-content"
+        aria-modal={isModal ? "true" : undefined}
         className={cn(
-          "fixed top-1/2 left-1/2 z-50 grid w-full max-w-[calc(100%-2rem)] -translate-x-1/2 -translate-y-1/2 gap-4 rounded-2xl bg-card p-4 text-sm text-foreground shadow-[var(--shadow-modal)] origin-center outline-none sm:max-w-sm data-open:s02-pop-in data-open:[animation-timing-function:var(--ease-spring)] data-closed:s02-pop-out",
+          "fixed top-1/2 left-1/2 z-50 grid max-h-[calc(100dvh-1.5rem)] w-full max-w-[calc(100vw-1.5rem)] -translate-x-1/2 -translate-y-1/2 gap-4 overflow-y-auto overscroll-contain rounded-2xl bg-card p-4 text-sm text-foreground shadow-[var(--shadow-modal)] outline-none focus-visible:ring-3 focus-visible:ring-ring/50 sm:max-w-sm data-open:s02-dialog-in data-closed:s02-dialog-out",
           className
         )}
         {...props}
@@ -65,7 +75,7 @@ function DialogContent({
             render={
               <Button
                 variant="ghost"
-                className="absolute top-2 right-2"
+                className="absolute top-2 right-2 max-sm:size-11"
                 size="icon-sm"
               />
             }
@@ -102,7 +112,7 @@ function DialogFooter({
     <div
       data-slot="dialog-footer"
       className={cn(
-        "-mx-4 -mb-4 flex flex-col-reverse gap-2 rounded-b-2xl bg-muted/40 p-4 sm:flex-row sm:justify-end",
+        "-mx-4 -mb-4 flex flex-col-reverse gap-2 rounded-b-2xl bg-muted/40 p-4 max-sm:[&_[data-slot=button]]:min-h-11 sm:flex-row sm:justify-end",
         className
       )}
       {...props}

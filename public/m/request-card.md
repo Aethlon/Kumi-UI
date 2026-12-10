@@ -19,8 +19,8 @@ import { RequestCard } from "@kumi/ui/request-card"
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | method / url | string / string | — | Method badge (toned) and break-all URL |
-| headers | Header[] | Record<string,string> | — | Collapsed/expanded header rows |
-| queryParams | Record<string,string> | — | Rendered as dotmatrix chips |
+| headers | Header[] | Record\<string,string> | - | Collapsed/expanded header rows |
+| queryParams | Record\<string,string> | - | Rendered as dotmatrix chips |
 | body | string | — | Optional mono body preview |
 | onCopy | (url)=>void | — | Fired after copying the URL |
 | className | string | — | Merged after the component classes |

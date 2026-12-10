@@ -22,14 +22,32 @@ export default function ToastDemo() {
             toast.add({
               title: "Relay offline",
               description: "Retry window closing.",
+              type: "error",
             })
           }
         >
-          Default toast
+          Error toast
+        </Button>
+        <Button
+          variant="outline"
+          onClick={() =>
+            toast.add({
+              title: "Index rebuilt",
+              description: "1,204 vectors refreshed.",
+              type: "info",
+              actionProps: {
+                children: "Undo",
+                onClick: () => toast.add({ title: "Rebuild undone", type: "info" }),
+              },
+            })
+          }
+        >
+          Action toast
         </Button>
       </div>
       <p className="font-normal text-xs text-muted-foreground">
-        The Toaster is mounted at the app root by the viewer.
+        The Toaster is mounted at the app root by the viewer. Hover or focus a toast to pause its
+        timer; errors announce assertively.
       </p>
     </div>
   )

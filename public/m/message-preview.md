@@ -23,11 +23,11 @@ npx shadcn@latest add @kumi/message-preview
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `sender` / `preview` / `time` | `string` / `ReactNode` | � | Compact message summary |
-| `readState` | `"sent" \| "delivered" \| "read"` | � | Receipt icon + sr-only label |
+| `sender` / `preview` / `time` | `string` / `ReactNode` |  | Compact message summary |
+| `readState` | `"sent" \| "delivered" \| "read"` |  | Receipt icon + sr-only label |
 | `hasAttachment` | `boolean` | `false` | Paperclip marker |
-| `unreadCount` | `number` | � | Unread badge |
-| `onSelect` | `() => void` | � | Renders a real button when set |
+| `unreadCount` | `number` |  | Unread badge |
+| `onSelect` | `() => void` |  | Renders a real button when set |
 
 ## Accessibility
 

@@ -26,9 +26,9 @@ import { SearchSheet } from "@kumi/ui/search-sheet"
 
 ## Accessibility
 
-- Labelled dialog with a labelled search input; results are a `listbox` of `option` buttons.
+- Labelled dialog with a labelled search input (44px tall); results are a `listbox` of `option` buttons, each ≥44px tall.
 - The input is focused on open; `Escape` closes and returns focus to the trigger.
-- Motion is the sheet eased tween only, collapsing under `prefers-reduced-motion`.
+- Motion is the staged sheet tier (`s02-sheet-in`/`s02-sheet-out`), collapsing under `prefers-reduced-motion`; page scroll is locked while open and the result list scrolls internally.
 
 ## Do / Don't
 

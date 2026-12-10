@@ -29,9 +29,10 @@ import { TooltipCard } from "@kumi/ui/tooltip-card"
 
 ## Accessibility
 
-- Trigger is a real button with the card title as its name; the card is a labelled popover.
-- Keyboard: `Enter`/`Space` opens, `Tab` reaches actions, `Escape` closes and returns focus.
-- Motion is the popover eased tween only, collapsing under `prefers-reduced-motion`.
+- Trigger is a real button with the card title as its name; the card is a labelled popover (`aria-labelledby` from its title, `aria-describedby` from its description).
+- Keyboard: `Enter`/`Space` opens, `Tab` reaches actions, `Escape` closes and returns focus, outside press closes.
+- Motion is `s02-menu-in`/`s02-menu-out` on `data-open`/`data-closed` with `s02-list-in` content stagger; it collapses under `prefers-reduced-motion`.
+- The panel caps at `max-w-[calc(100vw-1.5rem)]`, scrolls inside `max-h-[min(28rem,calc(100dvh-1.5rem))]`, and its actions grow to 44px on touch.
 
 ## Do / Don't
 

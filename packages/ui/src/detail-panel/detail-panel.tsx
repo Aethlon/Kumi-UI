@@ -46,7 +46,7 @@ function DetailPanel({
                   {field.meta ? <span className="block font-dotmatrix text-xs text-muted-foreground">{field.meta}</span> : null}
                 </span>
                 {onCopy ? (
-                  <Button type="button" variant="ghost" size="icon-xs" aria-label={"Copy " + field.label} onClick={() => onCopy(field.value, field)}>
+                  <Button type="button" variant="ghost" size="icon-xs" className="max-sm:size-11" aria-label={"Copy " + field.label} onClick={() => onCopy(field.value, field)}>
                     <Copy weight="light" aria-hidden="true" />
                   </Button>
                 ) : null}
@@ -59,8 +59,8 @@ function DetailPanel({
       )}
       {primaryActionLabel || secondaryActionLabel ? (
         <div className="flex flex-wrap justify-end gap-1.5 border-t border-border/35 pt-3">
-          {secondaryActionLabel ? <Button type="button" size="sm" variant="ghost" onClick={onSecondary}>{secondaryActionLabel}</Button> : null}
-          {primaryActionLabel ? <Button type="button" size="sm" onClick={onPrimary}>{primaryActionLabel}</Button> : null}
+          {secondaryActionLabel ? <Button type="button" size="sm" variant="ghost" className="max-sm:h-11" onClick={onSecondary}>{secondaryActionLabel}</Button> : null}
+          {primaryActionLabel ? <Button type="button" size="sm" className="max-sm:h-11" onClick={onPrimary}>{primaryActionLabel}</Button> : null}
         </div>
       ) : null}
     </section>

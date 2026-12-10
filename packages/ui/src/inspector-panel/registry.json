@@ -24,6 +24,8 @@
     "class-variance-authority"
   ],
   "registryDependencies": [
+    "@kumi/icons",
+    "@kumi/utils",
     "button"
   ],
   "variants": {

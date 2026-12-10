@@ -39,7 +39,12 @@ import { FloatingPanel } from "@kumi/ui/floating-panel"
 ## Accessibility
 
 Non-modal (`role="dialog"`, `aria-modal="false"` semantics from Popover):
-Esc closes, focus is not trapped, and the title wires the accessible name.
+Esc and outside press close, focus is not trapped or stolen, and the title
+wires the accessible name. The panel is capped at
+`max-w-[calc(100vw-1.5rem)]`, scrolls internally when long, and its close
+control keeps a 44px hit area. Motion is the Popover's shipped eased
+entrance/exit driven by `data-open`/`data-closed`, collapsing under
+`prefers-reduced-motion`.
 
 ## Do / don't
 

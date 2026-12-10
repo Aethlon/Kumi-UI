@@ -19,7 +19,7 @@ import { ResponseCard } from "@kumi/ui/response-card"
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | status / statusText | number / string | — | Badge shows `404 Not Found` when both are given |
-| headers | Header[] | Record<string,string> | — | Shown on the Headers view |
+| headers | Header[] | Record\<string,string> | - | Shown on the Headers view |
 | body | string | — | Mono preview on the Body view; copied verbatim |
 | durationMs / sizeBytes | number | — | Dotmatrix meta in the header |
 | onCopy | (text)=>void | — | Fired after copying body (or headers when no body) |

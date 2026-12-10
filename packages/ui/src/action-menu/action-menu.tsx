@@ -45,12 +45,12 @@ function ActionMenu({
           <DotsThree size={16} weight="light" aria-hidden />
           <span className="max-w-32 truncate">{triggerLabel}</span>
         </DropdownMenuTrigger>
-        <DropdownMenuContent align={align} className="min-w-48 max-w-[calc(100vw-2rem)]">
+        <DropdownMenuContent align={align} className="min-w-48 max-w-[calc(100vw-1.5rem)] overscroll-contain [&_[data-slot=dropdown-menu-item]]:active:bg-accent [&_[data-slot=dropdown-menu-item]]:active:text-foreground max-sm:[&_[data-slot=dropdown-menu-item]]:min-h-11">
           <DropdownMenuLabel className="font-dotmatrix text-xs text-muted-foreground">ROW ACTIONS</DropdownMenuLabel>
           {regular.map((item) => (
             <DropdownMenuItem key={item.id} disabled={item.disabled} onClick={() => onSelect?.(item.id, item)}>
               {item.icon}
-              <span className="truncate">{item.label}</span>
+              <span className="min-w-0 flex-1 truncate">{item.label}</span>
               {item.shortcut ? <DropdownMenuShortcut>{item.shortcut}</DropdownMenuShortcut> : null}
             </DropdownMenuItem>
           ))}
@@ -65,7 +65,7 @@ function ActionMenu({
                   onClick={() => onSelect?.(item.id, item)}
                 >
                   {item.icon}
-                  <span className="truncate">{item.label}</span>
+                  <span className="min-w-0 flex-1 truncate">{item.label}</span>
                   {item.shortcut ? <DropdownMenuShortcut>{item.shortcut}</DropdownMenuShortcut> : null}
                 </DropdownMenuItem>
               ))}

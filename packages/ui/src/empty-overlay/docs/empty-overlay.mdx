@@ -40,9 +40,11 @@ import { EmptyOverlay } from "@kumi/ui/empty-overlay"
 
 ## Accessibility
 
-- The message is plain text and the action is a real button with a visible focus ring.
+- The message is a heading followed by plain text, and the action is a real button with a visible focus ring and a 44px touch target on mobile.
+- It is a non-modal panel overlay: it does not trap focus or handle `Escape`; the action (or the caller swapping `open`) is the way out.
 - The backdrop is opaque matte (no blur) so underlying placeholder content stays muted but legible.
-- The panel pops in with an eased tween that collapses under `prefers-reduced-motion`.
+- The scrim fades with `s02-overlay-in` and the panel pops with `s02-dialog-in`; closing runs the faster `s02-overlay-out` / `s02-dialog-out` pair before unmount. `prefers-reduced-motion` collapses both.
+- At 390px the panel stays within the viewport and scrolls internally when the copy is long.
 
 ## Do / Don't
 

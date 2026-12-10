@@ -33,8 +33,16 @@ import { DrawerBottom } from "@kumi/ui/drawer-bottom"
 
 ## Accessibility
 
-Role `dialog` with focus trap; Esc closes. Verify at 390px wide: the
-drawer spans the viewport width and the body scrolls internally.
+Role `dialog` with focus trap and focus restore to the trigger; Esc closes, as
+do scrim tap, swipe down and the 44px close button. The grabber is a labelled
+separator and the page behind is inert while open.
+
+## Mobile
+
+- 390px first: full-width bottom sheet, rounded top corners, `max-h` 50/70/92dvh
+  by `size`, body scrolls internally with `overscroll-behavior: contain`.
+- Footer clears the home indicator with `max(1rem, env(safe-area-inset-bottom))`.
+- Drag tracks 1:1, then settles with `--ease-smooth`; dismissal uses `--ease-exit`.
 
 ## Do / don't
 

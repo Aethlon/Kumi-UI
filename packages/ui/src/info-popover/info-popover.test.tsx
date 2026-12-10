@@ -1,4 +1,4 @@
-import { cleanup, fireEvent, render, screen } from "@testing-library/react"
+import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react"
 import { afterEach, describe, expect, it, vi } from "vitest"
 
 import { InfoPopover } from "./info-popover"
@@ -60,5 +60,20 @@ describe("InfoPopover", () => {
     expect(await screen.findByText("Close this panel with the X.")).toBeTruthy()
     fireEvent.click(screen.getByRole("button", { name: "Close information" }))
     expect(screen.queryByText("Close this panel with the X.")).toBeNull()
+  })
+
+  it("closes on Escape and on outside press", async () => {
+    render(<InfoPopover title="Escape info" description="Dismiss me." />)
+    fireEvent.click(screen.getByRole("button", { name: "More information" }))
+    expect(await screen.findByText("Dismiss me.")).toBeTruthy()
+
+    fireEvent.keyDown(document.activeElement ?? document.body, { key: "Escape" })
+    await waitFor(() => expect(screen.queryByText("Dismiss me.")).toBeNull())
+
+    fireEvent.click(screen.getByRole("button", { name: "More information" }))
+    expect(await screen.findByText("Dismiss me.")).toBeTruthy()
+    fireEvent.pointerDown(document.body)
+    fireEvent.click(document.body)
+    await waitFor(() => expect(screen.queryByText("Dismiss me.")).toBeNull())
   })
 })

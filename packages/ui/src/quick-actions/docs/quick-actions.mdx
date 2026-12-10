@@ -19,16 +19,16 @@ import { QuickActions } from "@kumi/ui/quick-actions"
 | --- | --- | --- | --- |
 | triggerLabel / title | string | Quick actions | Plus trigger and panel heading |
 | actions | QuickAction[] | 4 defaults | Grid actions with icon, label, description, disabled |
-| onAction | (id, action) => void | - | Fires on tile activation |
+| onAction | (id, action) => void | — | Fires on tile activation |
 | align / side | enum | center / bottom | Anchor placement |
-| open / defaultOpen / onOpenChange | boolean / fn | - | Controlled open state |
+| open / defaultOpen / onOpenChange | boolean / fn | — | Controlled open state |
 
 ## Accessibility
 
-- Triggers are real buttons with visible focus rings (`focus-visible:ring-3 focus-visible:ring-ring/50`) where a custom control is used.
-- Keyboard: Tab reaches interactive rows, Enter/Space activates, Escape closes overlays and returns focus (Base UI).
-- Motion is an eased pop/menu tween only (`s02-pop-in`/`s02-pop-out`) and collapses under `prefers-reduced-motion`.
-- Panels cap width at `calc(100vw - 2rem)` so they stay usable at 390px.
+- The trigger is a real button exposing `aria-haspopup="dialog"` / `aria-expanded`; the panel is a labelled dialog that does not steal focus, and action tiles keep a visible focus ring.
+- Keyboard: `Enter`/`Space`/click opens, the tiles are native buttons reachable with `Tab`, `Enter`/`Space` activates, `Escape` closes and returns focus to the trigger.
+- Outside press dismisses the panel; at 390px it caps at `calc(100vw - 1.5rem)`, tiles keep 44px touch targets, and the panel scrolls inside with contained overscroll.
+- Motion: `s02-menu-in` / `s02-menu-out` driven by `data-open` / `data-closed`, with the transform origin anchored to the trigger; `prefers-reduced-motion` collapses to an instant state.
 
 ## Do / Don't
 

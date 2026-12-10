@@ -48,3 +48,7 @@ open and the input receives focus from the Base UI focus trap.
 
 - Do keep prompts to a single field; multi-field forms belong in `Modal`.
 - Don't validate beyond non-empty here — surface field errors in the form.
+
+## Behavior & motion
+
+Composed on `Dialog`: the field receives initial focus, focus is trapped and restored to the trigger, `Enter` submits, and `Escape` / backdrop presses cancel. The backdrop and panel stage with `s02-overlay-in` / `s02-dialog-in` and exit faster via the `s02-*` pair, collapsing under `prefers-reduced-motion`. At 390px the panel is `calc(100vw - 1.5rem)` and the input keeps its 40px touch height.

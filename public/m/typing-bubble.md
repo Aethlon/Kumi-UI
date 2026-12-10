@@ -23,11 +23,11 @@ npx shadcn@latest add @kumi/typing-bubble
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `sender` / `time` / `avatarLabel` | `string` | � | Header row; time is dotmatrix |
+| `sender` / `time` / `avatarLabel` | `string` |  | Header row; time is dotmatrix |
 | `label` | `string` | `"Typing"` | Status text |
 | `showLabel` | `boolean` | viewer-dependent | Visible vs sr-only label |
 | `align` | `"start" \| "end"` | `"start"` | Bubble side |
-| `children` | `ReactNode` | � | Custom bubble content (replaces dots/label) |
+| `children` | `ReactNode` |  | Custom bubble content (replaces dots/label) |
 
 ## Accessibility
 

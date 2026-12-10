@@ -1,3 +1,5 @@
+/* oxlint-disable react/only-export-components -- this module intentionally
+   exports the toast parts together with the toast manager helpers. */
 import * as React from "react"
 import { Toast as ToastPrimitive } from "@base-ui/react/toast"
 
@@ -5,7 +7,22 @@ import { cn } from "@kumi/utils"
 import { Button } from "../button/button"
 import { XIcon, CircleCheckIcon, InfoIcon, TriangleAlertIcon, OctagonXIcon, Loader2Icon } from "@kumi/icons"
 
-const toast = ToastPrimitive.createToastManager()
+const toastManager = ToastPrimitive.createToastManager()
+
+/**
+ * The viewport announces politely by default; errors are promoted to
+ * `priority: "high"` so Base UI mirrors them into its assertive alert region.
+ * Explicit priorities from the caller always win.
+ */
+const toast: typeof toastManager = {
+  ...toastManager,
+  add: ((options: Parameters<typeof toastManager.add>[0]) =>
+    toastManager.add(
+      options.type === "error" && options.priority === undefined
+        ? { ...options, priority: "high" }
+        : options
+    )) as typeof toastManager.add,
+}
 
 function ToastProvider({ ...props }: ToastPrimitive.Provider.Props) {
   return <ToastPrimitive.Provider {...props} />
@@ -20,7 +37,7 @@ function ToastViewport({ className, ...props }: ToastPrimitive.Viewport.Props) {
     <ToastPrimitive.Viewport
       data-slot="toast-viewport"
       className={cn(
-        "pointer-events-none fixed inset-x-4 bottom-4 z-50 mx-auto w-auto max-w-sm outline-none sm:right-4 sm:left-auto sm:mx-0 sm:w-full",
+        "pointer-events-none fixed inset-x-4 bottom-[max(1rem,env(safe-area-inset-bottom))] z-50 mx-auto w-auto max-w-sm outline-none max-sm:inset-x-3 sm:right-4 sm:left-auto sm:mx-0 sm:w-full",
         className
       )}
       {...props}
@@ -60,7 +77,8 @@ function ToastContent({ className, ...props }: ToastPrimitive.Content.Props) {
     <ToastPrimitive.Content
       data-slot="toast-content"
       className={cn(
-        "flex h-full items-center gap-3 overflow-hidden p-4 transition-opacity duration-250 ease-[var(--ease-smooth)] data-behind:opacity-0 data-expanded:opacity-100",
+        "flex h-full min-w-0 items-center gap-3 overflow-hidden p-4 transition-opacity duration-250 ease-[var(--ease-smooth)] data-behind:opacity-0 data-expanded:opacity-100",
+        "group-data-[starting-style]/toast:s02-menu-in group-data-[ending-style]/toast:s02-menu-out group-data-[starting-style]/toast:[animation-timing-function:var(--ease-spring)] group-data-[ending-style]/toast:[animation-timing-function:var(--ease-exit)] motion-reduce:animate-none",
         className
       )}
       {...props}
@@ -72,7 +90,7 @@ function ToastTitle({ className, ...props }: ToastPrimitive.Title.Props) {
   return (
     <ToastPrimitive.Title
       data-slot="toast-title"
-      className={cn("text-sm font-normal", className)}
+      className={cn("text-sm font-normal wrap-break-word", className)}
       {...props}
     />
   )
@@ -85,7 +103,7 @@ function ToastDescription({
   return (
     <ToastPrimitive.Description
       data-slot="toast-description"
-      className={cn("text-sm font-normal text-muted-foreground", className)}
+      className={cn("text-sm font-normal wrap-break-word text-muted-foreground", className)}
       {...props}
     />
   )
@@ -93,7 +111,7 @@ function ToastDescription({
 
 function ToastAction({
   className,
-  render = <Button variant="outline" size="sm" />,
+  render = <Button variant="outline" size="sm" className="min-h-11" />,
   ...props
 }: ToastPrimitive.Action.Props) {
   return (
@@ -109,7 +127,7 @@ function ToastAction({
 function ToastClose({
   className,
   children,
-  render = <Button variant="ghost" size="icon-sm" />,
+  render = <Button variant="ghost" size="icon-xs" className="-my-2 size-11" />,
   ...props
 }: ToastPrimitive.Close.Props) {
   return (
@@ -118,7 +136,7 @@ function ToastClose({
       aria-label="Close toast"
       render={render}
       className={cn(
-        "relative shrink-0 text-muted-foreground after:absolute after:-inset-2 after:content-[''] hover:text-foreground",
+        "relative shrink-0 text-muted-foreground hover:text-foreground",
         className
       )}
       {...props}
@@ -197,11 +215,12 @@ function ToastList() {
 
 function Toaster({
   children,
-  toastManager = toast,
+  toastManager: manager = toast,
+  limit = 2,
   ...props
 }: ToastPrimitive.Provider.Props) {
   return (
-    <ToastProvider toastManager={toastManager} {...props}>
+    <ToastProvider toastManager={manager} limit={limit} {...props}>
       {children}
       <ToastPortal>
         <ToastViewport>

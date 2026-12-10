@@ -50,3 +50,7 @@ until a selection exists.
 
 - Do keep option lists short (2–5); long lists belong in a select.
 - Don't pre-select a destructive option.
+
+## Behavior & motion
+
+Composed on `Dialog` + `RadioGroup`: focus enters the option list, stays trapped, and returns to the trigger on close; `Escape` and backdrop presses dismiss. Options are 44px tall with `Space` selecting the focused radio. Motion uses staged `s02-overlay-in` / `s02-dialog-in` enter and the faster exit pair, collapsing under `prefers-reduced-motion`; the panel is `calc(100vw - 1.5rem)` at 390px.

@@ -47,3 +47,5 @@ export function SpecTableExample() {
     </div>
   )
 }
+
+export default SpecTableExample

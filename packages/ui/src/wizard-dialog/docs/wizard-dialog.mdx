@@ -50,3 +50,7 @@ UI) and Esc cancels.
 
 - Do keep each step to one decision; validate before advancing.
 - Don't put the wizard's only save path outside `onComplete`.
+
+## Behavior & motion
+
+Composed on `Dialog`: focus is trapped and restored, `Escape` and backdrop presses cancel, and `Tab` reaches the footer actions in order. Back/Next move `aria-current="step"` and the progress bar updates; motion stages `s02-overlay-in` / `s02-dialog-in` on enter and the faster pair on exit, collapsing under `prefers-reduced-motion`. At 390px the panel is `calc(100vw - 1.5rem)`, the step strip wraps and the body scrolls inside.

@@ -65,7 +65,7 @@ function DensityMenu({
         <span className="shrink-0">{triggerLabel}</span>
         <span className="min-w-0 truncate text-muted-foreground">{currentOption?.label}</span>
       </DropdownMenuTrigger>
-      <DropdownMenuContent align={align} className="w-52 max-w-[calc(100vw-2rem)]">
+      <DropdownMenuContent align={align} className="w-52 max-w-[calc(100vw-1.5rem)] overscroll-contain [&_[data-slot=dropdown-menu-radio-item]]:active:bg-accent [&_[data-slot=dropdown-menu-radio-item]]:active:text-foreground max-sm:[&_[data-slot=dropdown-menu-radio-item]]:min-h-11">
         <DropdownMenuLabel className="font-dotmatrix text-xs text-muted-foreground">ROW DENSITY</DropdownMenuLabel>
         <DropdownMenuRadioGroup value={current} onValueChange={(next) => select(next as DensityMode)}>
           {opts.map((option) => (

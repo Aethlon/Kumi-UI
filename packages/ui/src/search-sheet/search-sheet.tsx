@@ -66,7 +66,7 @@ function SearchSheet({
             id={id}
             variant={variant === "quiet" ? "ghost" : "outline"}
             size={size === "sm" ? "sm" : size === "lg" ? "lg" : "default"}
-            className={cn(searchSheetVariants({ variant, size }), "focus-visible:ring-3 focus-visible:ring-ring/50", className)}
+            className={cn(searchSheetVariants({ variant, size }), "max-sm:min-h-11 focus-visible:ring-3 focus-visible:ring-ring/50", className)}
           />
         }
       >
@@ -95,10 +95,10 @@ function SearchSheet({
               }}
               placeholder={placeholder}
               aria-label="Search query"
-              className="pl-9"
+              className="h-11 pl-9"
             />
           </div>
-          <div className="min-h-0 overflow-y-auto" role="listbox" aria-label="Search results">
+          <div className="min-h-0 overflow-y-auto overscroll-contain" role="listbox" aria-label="Search results">
             {filtered.length === 0 ? (
               <p className="px-1 py-6 text-center text-sm font-normal text-muted-foreground">
                 No results for <span className="font-dotmatrix text-xs text-foreground">{query}</span>

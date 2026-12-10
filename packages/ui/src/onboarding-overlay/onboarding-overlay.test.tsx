@@ -1,4 +1,4 @@
-import { cleanup, fireEvent, render, screen } from "@testing-library/react"
+import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react"
 import { afterEach, describe, expect, it, vi } from "vitest"
 
 import { OnboardingOverlay } from "./onboarding-overlay"
@@ -24,14 +24,9 @@ describe("OnboardingOverlay", () => {
   })
 
   it("applies the brand edge to the card", () => {
-    const { container } = render(
-      <OnboardingOverlay variant="brand" title="Branded welcome" />
-    )
-    expect(
-      container.querySelector('[data-slot="onboarding-overlay"]')?.querySelector(
-        ".border-brand\\/45"
-      ) ?? container.querySelector('[data-slot="onboarding-overlay"] .border-brand\\/45')
-    ).toBeTruthy()
+    render(<OnboardingOverlay variant="brand" title="Branded welcome" />)
+    const panel = document.querySelector('[data-slot="onboarding-overlay-panel"]')
+    expect(panel?.className).toContain("border-brand/45")
   })
 
   it("runs the primary action, dismisses and reports it", () => {
@@ -76,5 +71,34 @@ describe("OnboardingOverlay", () => {
   it("renders nothing when closed", () => {
     const { container } = render(<OnboardingOverlay open={false} title="Hidden" />)
     expect(container.querySelector('[data-slot="onboarding-overlay"]')).toBeNull()
+  })
+
+  it("closes on Escape through the dialog and reports the dismissal", () => {
+    const onDismiss = vi.fn()
+    render(<OnboardingOverlay title="Escapable" onDismiss={onDismiss} />)
+    fireEvent.keyDown(document, { key: "Escape" })
+    expect(onDismiss).toHaveBeenCalledTimes(1)
+  })
+
+  it("dismisses on a backdrop press", () => {
+    const onDismiss = vi.fn()
+    render(<OnboardingOverlay title="Tap out" onDismiss={onDismiss} />)
+    const backdrop = document.querySelector('[data-slot="onboarding-overlay"]') as Element
+    fireEvent.pointerDown(backdrop)
+    fireEvent.click(backdrop)
+    expect(onDismiss).toHaveBeenCalledTimes(1)
+  })
+
+  it("is a labelled modal dialog that takes focus and stages its motion", async () => {
+    render(<OnboardingOverlay title="Focused welcome" description="Staged." />)
+    const dialog = await screen.findByRole("dialog", { name: "Focused welcome" })
+    await waitFor(() => {
+      expect(document.activeElement).not.toBe(document.body)
+      expect(dialog.contains(document.activeElement)).toBe(true)
+    })
+    expect(dialog.className).toContain("motion-reduce:animate-none")
+    expect(document.querySelector('[data-slot="onboarding-overlay"]')?.className).toContain(
+      "motion-reduce:animate-none",
+    )
   })
 })

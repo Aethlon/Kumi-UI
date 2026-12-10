@@ -45,7 +45,7 @@ Slots: `mute-toggle`. Also exports `MUTE_DURATIONS` (the ordered duration list).
 ## Accessibility
 
 - Buttons are named with the conversation ("Mute Design crit") and expose `aria-pressed`.
-- The duration select is labelled "Mute duration <conversation>".
+- The duration select is labelled "Mute duration \<conversation>".
 
 ## Do / don't
 

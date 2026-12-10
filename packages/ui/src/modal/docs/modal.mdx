@@ -45,3 +45,7 @@ title/description wire `aria-labelledby` / `aria-describedby` via Base UI.
 
 - Do use for short, focused tasks with a clear exit.
 - Don't nest forms that need the full page — use a routed view instead.
+
+## Behavior & motion
+
+Composed on `Dialog`: focus is trapped and restored to the trigger, `Escape` and backdrop presses close it, and the panel stages in with `s02-dialog-in` over the `s02-overlay-in` backdrop (faster `s02-*` exit). `prefers-reduced-motion` collapses the motion. At 390px the surface is capped to `calc(100vw - 1.5rem)` with internal scrolling and 44px touch targets.

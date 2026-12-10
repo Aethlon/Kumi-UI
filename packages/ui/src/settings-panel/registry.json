@@ -26,6 +26,8 @@
     "@phosphor-icons/react"
   ],
   "registryDependencies": [
+    "@kumi/icons",
+    "@kumi/utils",
     "popover",
     "button",
     "switch"

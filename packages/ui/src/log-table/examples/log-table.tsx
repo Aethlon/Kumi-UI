@@ -45,3 +45,5 @@ export function LogTableExample() {
     </div>
   )
 }
+
+export default LogTableExample

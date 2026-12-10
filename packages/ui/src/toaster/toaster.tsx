@@ -1,14 +1,67 @@
+"use client"
+
 import * as React from "react"
-import { Check, CircleNotch, X } from "@phosphor-icons/react"
+import { Toast as ToastPrimitive } from "@base-ui/react/toast"
+import { Check, CircleNotch, Info } from "@phosphor-icons/react"
 
-import { Button } from "../button/button"
 import { cn } from "@kumi/utils"
+import { Button } from "../button/button"
+import {
+  Toast,
+  ToastClose,
+  ToastContent,
+  ToastDescription,
+  ToastProvider,
+  ToastTitle,
+  createToastManager,
+} from "../toast/toast"
 
+/** One seeded notification in the deck. */
 interface StackToast {
   id: string
   title: string
   status: "loading" | "done" | "info"
   detail?: string
+}
+
+const STATUS_TYPE: Record<StackToast["status"], string> = {
+  loading: "loading",
+  done: "success",
+  info: "info",
+}
+
+function ToastIcon({ type }: { type: string | undefined }) {
+  if (type === "loading") {
+    return (
+      <CircleNotch
+        size={15}
+        weight="light"
+        className="shrink-0 animate-spin text-foreground motion-reduce:animate-none"
+        aria-hidden
+      />
+    )
+  }
+  if (type === "info") {
+    return <Info size={15} weight="light" className="shrink-0 text-brand" aria-hidden />
+  }
+  return <Check size={15} weight="light" className="shrink-0 text-rx-emerald" aria-hidden />
+}
+
+function ToastList() {
+  const { toasts } = ToastPrimitive.useToastManager()
+
+  return toasts.map((item) => (
+    <Toast key={item.id} toast={item}>
+      <ToastContent>
+        <ToastIcon type={item.type} />
+        <div className="flex min-w-0 flex-1 flex-col gap-0.5">
+          <ToastTitle className="truncate text-xs" />
+          <ToastDescription className="truncate font-dotmatrix text-[0.65rem]" />
+        </div>
+        <ToastClose />
+      </ToastContent>
+    </Toast>
+  ))
 }
 
 function Toaster({
@@ -21,88 +74,66 @@ function Toaster({
   initialToasts?: StackToast[]
   className?: string
 }) {
-  const [items, setItems] = React.useState<StackToast[]>(initialToasts)
-  const [fanned, setFanned] = React.useState(false)
+  const [manager] = React.useState(() => createToastManager())
+  const initialRef = React.useRef(initialToasts)
+  const seededRef = React.useRef(false)
+  const timerRef = React.useRef<number | undefined>(undefined)
+
+  React.useEffect(() => {
+    const instance = manager
+    if (!seededRef.current) {
+      seededRef.current = true
+      for (const item of initialRef.current) {
+        instance.add({
+          id: item.id,
+          title: item.title,
+          description: item.detail,
+          type: STATUS_TYPE[item.status],
+          timeout: 0,
+        })
+      }
+    }
+    return () => {
+      if (timerRef.current !== undefined) window.clearTimeout(timerRef.current)
+      instance.close()
+    }
+  }, [manager])
 
   function pushPromiseToast() {
-    const id = `toast-${Date.now()}`
-    setItems((prev) => [
-      { id, title: "Syncing trace archive…", status: "loading", detail: "1.2 MB payload" },
-      ...prev.slice(0, 3),
-    ])
-    window.setTimeout(() => {
-      setItems((prev) =>
-        prev.map((item) =>
-          item.id === id
-            ? { ...item, status: "done", title: "Trace archive synced", detail: "Committed" }
-            : item,
-        ),
-      )
+    const id = manager.add({
+      title: "Syncing trace archive…",
+      description: "1.2 MB payload",
+      type: "loading",
+      timeout: 0,
+    })
+    timerRef.current = window.setTimeout(() => {
+      manager.update(id, {
+        title: "Trace archive synced",
+        description: "Committed",
+        type: "success",
+        timeout: 4000,
+      })
     }, 900)
   }
 
   return (
-    <div
-      data-slot="toaster"
-      className={cn("flex w-full max-w-sm flex-col gap-3", className)}
-    >
+    <div data-slot="toaster" className={cn("flex w-full max-w-sm flex-col gap-3", className)}>
       <div className="flex items-center justify-between gap-2">
-        <Button size="xs" variant="secondary" onClick={pushPromiseToast}>
+        <Button size="xs" variant="secondary" className="min-h-11" onClick={pushPromiseToast}>
           Trigger promise toast
         </Button>
-        <Button size="xs" variant="ghost" onClick={() => setFanned((f) => !f)}>
-          {fanned ? "Stack" : "Fan out"}
+        <Button size="xs" variant="ghost" className="min-h-11" onClick={() => manager.close()}>
+          Clear all
         </Button>
       </div>
-
-      <div
-        onMouseEnter={() => setFanned(true)}
-        onMouseLeave={() => setFanned(false)}
-        className="relative flex flex-col gap-2"
-      >
-        {items.length === 0 ? (
-          <p className="rounded-xl bg-muted/35 px-3 py-4 text-center text-xs text-muted-foreground">
-            All notifications dismissed
-          </p>
-        ) : (
-          items.map((item, idx) => (
-            <div
-              key={item.id}
-              role="status"
-              style={{
-                transform:
-                  !fanned && idx > 0
-                    ? `translateY(${-idx * 6}px) scale(${1 - idx * 0.03})`
-                    : undefined,
-                opacity: !fanned && idx > 1 ? 0.65 : 1,
-              }}
-              className="s02-pop-in flex items-center gap-2.5 rounded-xl bg-card px-3.5 py-2.5 shadow-[var(--shadow-modal)] transition-transform duration-300 ease-[var(--ease-smooth)]"
-            >
-              {item.status === "loading" ? (
-                <CircleNotch size={15} weight="light" className="shrink-0 animate-spin text-foreground" aria-hidden />
-              ) : (
-                <Check size={15} weight="light" className="shrink-0 text-foreground" aria-hidden />
-              )}
-              <div className="min-w-0 flex-1">
-                <p className="truncate text-xs font-normal text-foreground">{item.title}</p>
-                {item.detail ? (
-                  <p className="truncate font-dotmatrix text-[0.65rem] text-muted-foreground">
-                    {item.detail}
-                  </p>
-                ) : null}
-              </div>
-              <Button
-                size="icon-xs"
-                variant="ghost"
-                aria-label={`Dismiss ${item.title}`}
-                onClick={() => setItems((prev) => prev.filter((x) => x.id !== item.id))}
-              >
-                <X size={12} weight="light" />
-              </Button>
-            </div>
-          ))
-        )}
-      </div>
+      <ToastProvider toastManager={manager} limit={2} timeout={5000}>
+        <ToastPrimitive.Viewport
+          data-slot="toaster-viewport"
+          className="relative flex min-h-32 w-full flex-col justify-end overflow-hidden outline-none"
+        >
+          <ToastList />
+        </ToastPrimitive.Viewport>
+      </ToastProvider>
     </div>
   )
 }

@@ -1634,6 +1634,7 @@
         "badge",
         "button",
         "icons",
+        "presence",
         "utils"
       ]
     },
@@ -2801,6 +2802,9 @@
           "type": "registry:ui"
         }
       ],
+      "dependencies": [
+        "@base-ui/react"
+      ],
       "registryDependencies": [
         "button",
         "icons",
@@ -2880,6 +2884,7 @@
         "badge",
         "button",
         "icons",
+        "presence",
         "utils"
       ]
     },
@@ -4387,6 +4392,9 @@
           "type": "registry:ui"
         }
       ],
+      "dependencies": [
+        "@base-ui/react"
+      ],
       "registryDependencies": [
         "button",
         "icons",
@@ -5783,6 +5791,7 @@
         }
       ],
       "dependencies": [
+        "@base-ui/react",
         "@phosphor-icons/react"
       ],
       "registryDependencies": [
@@ -9951,12 +9960,12 @@
         }
       ],
       "dependencies": [
+        "@base-ui/react",
         "@phosphor-icons/react"
       ],
       "registryDependencies": [
         "button",
         "icons",
-        "popover",
         "utils"
       ]
     },
@@ -10079,12 +10088,12 @@
         }
       ],
       "dependencies": [
+        "@base-ui/react",
         "@phosphor-icons/react"
       ],
       "registryDependencies": [
         "button",
         "icons",
-        "popover",
         "utils"
       ]
     },
@@ -10547,10 +10556,12 @@
           "type": "registry:ui"
         }
       ],
+      "dependencies": [
+        "@base-ui/react"
+      ],
       "registryDependencies": [
         "button",
         "icons",
-        "popover",
         "utils"
       ]
     },
@@ -10569,6 +10580,7 @@
         "badge",
         "button",
         "icons",
+        "presence",
         "utils"
       ]
     },
@@ -14148,6 +14160,7 @@
         }
       ],
       "dependencies": [
+        "@base-ui/react",
         "@phosphor-icons/react"
       ],
       "registryDependencies": [
@@ -18609,7 +18622,7 @@
       "name": "sheet-modal",
       "type": "registry:ui",
       "title": "Sheet modal",
-      "description": "Bottom sheet modal with header, scrollable body and footer actions.",
+      "description": "Bottom sheet modal with snap points, drag-to-dismiss, grabber, scrollable body and footer actions.",
       "files": [
         {
           "path": ".kumi-registry/sheet-modal.tsx",
@@ -18618,7 +18631,8 @@
       ],
       "registryDependencies": [
         "button",
-        "sheet",
+        "drawer",
+        "icons",
         "utils"
       ]
     },
@@ -19666,6 +19680,9 @@
           "path": ".kumi-registry/spotlight-tour.tsx",
           "type": "registry:ui"
         }
+      ],
+      "dependencies": [
+        "@base-ui/react"
       ],
       "registryDependencies": [
         "button",
@@ -21812,7 +21829,7 @@
       "name": "toast",
       "type": "registry:ui",
       "title": "Toast",
-      "description": "Transient notification fired through the toast manager.",
+      "description": "Transient notification parts on the Base UI toast manager, with a polite viewport and assertive error mirror.",
       "files": [
         {
           "path": ".kumi-registry/toast.tsx",
@@ -21832,7 +21849,7 @@
       "name": "toaster",
       "type": "registry:ui",
       "title": "Toaster",
-      "description": "Stacked notification deck supporting promise morphing and dismissal.",
+      "description": "Stacked notification deck on the Base UI toast manager, supporting promise morphing and dismissal.",
       "files": [
         {
           "path": ".kumi-registry/toaster.tsx",
@@ -21840,10 +21857,12 @@
         }
       ],
       "dependencies": [
+        "@base-ui/react",
         "@phosphor-icons/react"
       ],
       "registryDependencies": [
         "button",
+        "toast",
         "utils"
       ]
     },
@@ -22409,11 +22428,11 @@
         }
       ],
       "dependencies": [
+        "@base-ui/react",
         "@phosphor-icons/react"
       ],
       "registryDependencies": [
         "button",
-        "popover",
         "utils"
       ]
     },
@@ -22498,10 +22517,12 @@
           "type": "registry:ui"
         }
       ],
+      "dependencies": [
+        "@base-ui/react"
+      ],
       "registryDependencies": [
         "button",
         "icons",
-        "popover",
         "utils"
       ]
     },

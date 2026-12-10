@@ -48,7 +48,7 @@ function QuickActions({
         <PopoverContent
           align={align}
           side={side}
-          className={cn(width, "max-w-[calc(100vw-2rem)] rounded-2xl border border-border/35 bg-popover p-3 shadow-[var(--shadow-card)] data-open:s02-pop-in data-closed:s02-pop-out")}
+          className={cn(width, "max-h-(--available-height) max-w-[calc(100vw-1.5rem)] overflow-y-auto overscroll-contain rounded-2xl border border-border/35 bg-popover p-3 shadow-[var(--shadow-card)]")}
         >
           <PopoverHeader>
             <PopoverTitle>{title}</PopoverTitle>
@@ -61,10 +61,10 @@ function QuickActions({
                 variant="secondary"
                 disabled={action.disabled}
                 onClick={() => onAction?.(action.id, action)}
-                className="h-auto flex-col items-start justify-start gap-1 whitespace-normal px-3 py-2.5 text-left hover:scale-100 active:scale-100"
+                className="h-auto min-h-11 flex-col items-start justify-start gap-1 whitespace-normal px-3 py-2.5 text-left hover:scale-100 active:scale-100 active:bg-accent"
               >
                 {action.icon ? <span className="text-muted-foreground">{action.icon}</span> : null}
-                <span className="truncate text-sm font-normal">{action.label}</span>
+                <span className="min-w-0 truncate text-sm font-normal">{action.label}</span>
                 {action.description ? <span className="text-xs font-normal whitespace-normal text-muted-foreground">{action.description}</span> : null}
               </Button>
             ))}

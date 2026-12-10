@@ -20,7 +20,7 @@ import { SandboxPanel } from "@kumi/ui/sandbox-panel"
 | name / environment | string | "Sandbox" / "ephemeral" | Header title and environment line |
 | status | AgentPillStatus | running | Lifecycle pill |
 | cpuLimit / memoryLimit / diskLimit | string | "2 CPU" / "4 GiB" / "10 GiB" | Telemetry cells |
-| timeoutMinutes | number | 30 | Rendered as "<n> min" |
+| timeoutMinutes | number | 30 | Rendered as "\<n> min" |
 | network | "isolated" \| "restricted" \| "open" | isolated | Network profile badge (emerald / amber / rose) |
 | allowedTools | string[] | [] | Dotmatrix tool badges; empty shows a note |
 | onNetworkChange | (network) => void | — | When set, profile buttons render |

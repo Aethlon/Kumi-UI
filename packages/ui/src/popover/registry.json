@@ -9,7 +9,7 @@
   "status": "stable",
   "files": [
     {
-      "path": "packages/ui/src/overlays/popover/popover.tsx",
+      "path": "packages/ui/src/popover/popover.tsx",
       "type": "registry:ui"
     }
   ],
@@ -22,5 +22,8 @@
   },
   "dependencies": [
     "@base-ui/react"
+  ],
+  "registryDependencies": [
+    "@kumi/utils"
   ]
 }

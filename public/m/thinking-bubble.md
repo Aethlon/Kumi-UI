@@ -23,12 +23,12 @@ npx shadcn@latest add @kumi/thinking-bubble
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `sender` / `time` / `avatarLabel` | `string` | � | Header row; time is dotmatrix |
+| `sender` / `time` / `avatarLabel` | `string` |  | Header row; time is dotmatrix |
 | `label` | `string` | `"Thinking"` | Status text |
 | `showLabel` | `boolean` | viewer-dependent | Visible vs sr-only label |
 | `align` | `"start" \| "end"` | `"start"` | Bubble side |
-| `elapsedLabel` | `string` | � | Dotmatrix elapsed time, e.g. `00:03` |
-| `children` | `ReactNode` | � | Custom bubble content (replaces dots/label) |
+| `elapsedLabel` | `string` |  | Dotmatrix elapsed time, e.g. `00:03` |
+| `children` | `ReactNode` |  | Custom bubble content (replaces dots/label) |
 
 ## Accessibility
 

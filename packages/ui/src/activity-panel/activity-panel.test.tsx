@@ -37,4 +37,11 @@ describe("ActivityPanel", () => {
     fireEvent.click(screen.getByRole("button", { name: /Deploy bot/ }))
     expect(screen.getByText("LAST OPENED / 2")).toBeTruthy()
   })
+
+  it("announces the filtered result count", () => {
+    render(<ActivityPanel items={ITEMS} />)
+    expect(screen.getByRole("status").textContent).toContain("Showing 3 of 3 events")
+    fireEvent.click(screen.getByRole("button", { name: "Mentions" }))
+    expect(screen.getByRole("status").textContent).toContain("Showing 1 of 3 events")
+  })
 })

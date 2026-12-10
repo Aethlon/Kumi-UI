@@ -44,11 +44,11 @@ function MenuPanel({
   return (
     <div data-slot="menu-panel" className={cn(menuPanelVariants({ variant, size }), className)} {...props}>
       <DropdownMenu>
-        <DropdownMenuTrigger render={<Button variant="secondary" size={size === "sm" ? "sm" : size === "lg" ? "lg" : "default"} />}>
+        <DropdownMenuTrigger render={<Button variant="secondary" className="max-sm:min-h-11" size={size === "sm" ? "sm" : size === "lg" ? "lg" : "default"} />}>
           <span className="max-w-36 truncate">{triggerLabel}</span>
           <ChevronDownIcon aria-hidden="true" className="text-muted-foreground" />
         </DropdownMenuTrigger>
-        <DropdownMenuContent align={align} side={side} className="w-64 max-w-[calc(100vw-2rem)] rounded-2xl border border-border/35 bg-popover p-1.5 shadow-[var(--shadow-card)] data-open:s02-pop-in data-closed:s02-pop-out">
+        <DropdownMenuContent align={align} side={side} className="w-64 max-w-[calc(100vw-1.5rem)] overscroll-contain rounded-2xl border border-border/35 bg-popover p-1.5 shadow-[var(--shadow-card)]">
           {list.map((group, gi) => (
             <div key={group.id}>
               {gi > 0 ? <DropdownMenuSeparator /> : null}
@@ -59,6 +59,7 @@ function MenuPanel({
                     key={item.id}
                     variant={item.destructive ? "destructive" : "default"}
                     disabled={item.disabled}
+                    className="max-sm:min-h-11"
                     onClick={() => onSelect?.(item.id, item)}
                   >
                     {item.icon}

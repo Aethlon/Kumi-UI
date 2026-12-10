@@ -21,7 +21,7 @@
     "responsive": true,
     "reducedMotion": true
   },
-  "dependencies": ["@base-ui/react", "@phosphor-icons/react", "class-variance-authority"],
+  "dependencies": ["@phosphor-icons/react", "class-variance-authority"],
   "registryDependencies": ["@kumi/utils", "badge", "button", "switch"],
   "variants": {
     "variant": ["default", "brand"],

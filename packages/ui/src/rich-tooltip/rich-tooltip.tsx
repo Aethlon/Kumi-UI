@@ -26,7 +26,7 @@ function RichTooltip({
   side = "top",
   align = "center",
   sideOffset = 6,
-  delay = 0,
+  delay,
   open,
   defaultOpen,
   onOpenChange,
@@ -43,6 +43,7 @@ function RichTooltip({
               variant="ghost"
               size="sm"
               aria-label={triggerLabel ?? (children ? undefined : "More information")}
+              className="max-sm:h-11"
             />
           }
         >
@@ -53,7 +54,7 @@ function RichTooltip({
           side={side}
           align={align}
           sideOffset={sideOffset}
-          className={cn(richTooltipVariants({ variant, size }), className)}
+          className={cn(richTooltipVariants({ variant, size }), "break-words", className)}
         >
           <div className="flex flex-col gap-1">
             {title ? (

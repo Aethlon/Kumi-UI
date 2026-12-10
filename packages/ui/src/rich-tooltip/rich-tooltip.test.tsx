@@ -59,4 +59,39 @@ describe("RichTooltip", () => {
     fireEvent.blur(screen.getByRole("button", { name: "Focus hint trigger" }))
     await waitFor(() => expect(screen.queryByText("Shown while focused.")).toBeNull())
   })
+
+  it("opens on hover and closes on Escape", async () => {
+    render(
+      <RichTooltip
+        delay={0}
+        title="Hover hint"
+        description="Shown while hovered."
+        triggerLabel="Hover hint trigger"
+      />
+    )
+    fireEvent.mouseEnter(screen.getByRole("button", { name: "Hover hint trigger" }))
+    expect(await screen.findByText("Shown while hovered.")).toBeTruthy()
+
+    fireEvent.keyDown(document.body, { key: "Escape" })
+    await waitFor(() => expect(screen.queryByText("Shown while hovered.")).toBeNull())
+  })
+
+  it("describes its trigger with the mounted popup id", async () => {
+    render(
+      <RichTooltip
+        title="Described hint"
+        description="Description target."
+        triggerLabel="Described trigger"
+      />
+    )
+    const trigger = screen.getByRole("button", { name: "Described trigger" })
+    expect(trigger.getAttribute("aria-describedby")).toBeNull()
+
+    fireEvent.focus(trigger)
+    const popup = (await screen.findByText("Description target.")).closest(
+      '[role="tooltip"]'
+    )
+    expect(popup?.id).toBeTruthy()
+    expect(trigger.getAttribute("aria-describedby")).toBe(popup?.id)
+  })
 })

@@ -1,6 +1,6 @@
 # Tooltip
 
-Short contextual label on hover or focus. Overlay components present a focused or contextual surface above the page.
+Short contextual label on hover or focus. Opens on hover after the provider delay and immediately on keyboard focus; Escape dismisses it.
 
 ## Installation
 
@@ -11,17 +11,18 @@ npx shadcn@latest add @kumi/tooltip
 ## Usage
 
 ```tsx
-import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@kumi/ui/tooltip"
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipProvider,
+  TooltipTrigger,
+} from "@kumi/ui/tooltip"
 
 export default function TooltipDemo() {
   return (
     <TooltipProvider>
       <Tooltip>
-        <TooltipTrigger
-          render={
-            <Button variant="ghost" size="icon" aria-label="More options" />
-          }
-        >
+        <TooltipTrigger render={<Button variant="ghost" size="icon" aria-label="More options" />}>
           <MoreHorizontalIcon />
         </TooltipTrigger>
         <TooltipContent>
@@ -36,34 +37,37 @@ export default function TooltipDemo() {
 
 ## API
 
-- `className` — string. Additional classes merged onto the root element.
-- `children` — ReactNode. Content rendered inside the component, where it accepts children.
-- Native props — standard HTML attributes for the underlying element (such as `id`, `aria-label`, and event handlers) are forwarded where the component renders a native element.
+- `TooltipProvider` — `delay` (default `300`ms), `closeDelay`, `timeout`. One provider wraps any number of tooltips.
+- `Tooltip` — `open`, `defaultOpen`, `onOpenChange`; controlled and uncontrolled use share the same API.
+- `TooltipTrigger` — renders a `button` by default; pass `render` to attach the tooltip to your own focusable element.
+- `TooltipContent` — `side`, `align`, `sideOffset`, `alignOffset`, `className`, plus native popup props.
+- `className` on the content merges after the built-in classes.
 
 ## Accessibility
 
-- Focus is trapped on open and returned to the trigger on close; Esc dismisses.
-- The overlay is a solid bg-overlay surface — never blurred — and the popup is labelled by its title.
-- Icon-only controls carry an aria-label, and state is never conveyed by color alone.
-- Keyboard: `Esc` — Dismiss the overlay and return focus to the trigger; `Tab / Shift+Tab` — Cycle focus inside the popup (trap).
+- The trigger is described by the popup through `aria-describedby`, and only while the popup is mounted. The tooltip itself carries `role="tooltip"`.
+- Keyboard: `Tab` into the trigger opens it, `Escape` dismisses it. The tooltip never traps focus.
+- Icon-only triggers keep their own `aria-label` for their name; the tooltip is the description, not a replacement for it.
+- The popup wraps and stays inside the viewport at 390px (`max-w-[calc(100vw-1.5rem)]`, `sm:max-w-xs`).
 
 ## Motion
 
-- Popups enter with s02-pop-in (fade + 8px y-shift, no scale pop) and exit with s02-pop-out on a different curve.
-- Overlays fade with s02-overlay-in/out; exits are always shorter than entrances.
-- prefers-reduced-motion is honoured globally, so motion collapses for users who request it.
-- Transitions are eased tweens only — never spring physics.
+- Enter `s02-tooltip-in` (fade + 2px, 120ms, `--ease-smooth`), exit `s02-tooltip-out` (80ms, `--ease-exit`), driven by the primitive's `data-open` / `data-closed` state so the exit runs before unmount.
+- The open delay comes from the provider (`delay`, default 300ms).
+- `prefers-reduced-motion: reduce` collapses both to an instant state (token-layer guard).
+- Eased tweens only — no spring physics.
 
 ## When to use
 
-- Focused decisions and contextual detail.
-- Prefer popovers for quick looks; dialogs when the task blocks.
+- A short hint for an icon or an unfamiliar control.
+- Prefer a popover when the content is interactive or longer than a phrase.
 
 ## When not to use
 
-- For persistent content — overlays dismiss; put it in the layout.
+- Never put buttons, links or form fields in a tooltip; use `tooltip-card` or a popover.
+- Not for critical information: it is not reachable on touch.
 
 ## Related
 
+- [`rich-tooltip`](#/docs/rich-tooltip) — titled tooltip with meta and shortcut
 - [`hover-card`](#/docs/hover-card) — Hover card
-- [`toast`](#/docs/toast) — Toast

@@ -74,7 +74,7 @@ function DrawerBottom({
         </DrawerHeader>
         <div
           data-slot="drawer-bottom-body"
-          className="min-h-0 flex-1 overflow-y-auto px-4 pb-4 text-sm font-normal"
+          className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-4 pb-4 text-sm font-normal"
         >
           {children}
         </div>
@@ -82,7 +82,9 @@ function DrawerBottom({
           <DrawerFooter>{footer}</DrawerFooter>
         ) : (
           <DrawerFooter>
-            <DrawerClose render={<Button variant="outline" />}>
+            <DrawerClose
+              render={<Button variant="outline" className="max-sm:min-h-11" />}
+            >
               Close
             </DrawerClose>
           </DrawerFooter>

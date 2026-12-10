@@ -46,7 +46,9 @@ export const DEMOS: DemoEntry[] = Object.entries(modules)
   .flatMap(([path, mod]) => {
     const slug = demoSlug(path)
     const meta = CATALOG[slug]
-    if (!meta) return []
+    // A registered example without a default export would render as
+    // `undefined` and crash the page with React error #130.
+    if (!meta || typeof mod.default !== "function") return []
     return [
       {
         slug,

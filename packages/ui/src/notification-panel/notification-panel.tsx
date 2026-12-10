@@ -52,7 +52,7 @@ function NotificationPanel({
   return (
     <div data-slot="notification-panel" className={cn(notificationPanelVariants({ variant, size }), className)} {...props}>
       <Popover open={open} defaultOpen={defaultOpen} onOpenChange={onOpenChange}>
-        <PopoverTrigger render={<Button variant="secondary" size={size === "sm" ? "sm" : size === "lg" ? "lg" : "default"} aria-label={unreadCount ? triggerLabel + ", " + unreadCount + " unread" : triggerLabel} />}>
+        <PopoverTrigger render={<Button variant="secondary" size={size === "sm" ? "sm" : size === "lg" ? "lg" : "default"} className="max-sm:h-11" aria-label={unreadCount ? triggerLabel + ", " + unreadCount + " unread" : triggerLabel} />}>
           <Bell weight="light" aria-hidden="true" data-icon="inline-start" />
           <span className="max-w-32 truncate">{triggerLabel}</span>
           {unreadCount ? <Badge variant="default" className="font-dotmatrix text-xs">{unreadCount}</Badge> : null}
@@ -60,20 +60,29 @@ function NotificationPanel({
         <PopoverContent
           align={align}
           side={side}
-          className={cn(width, "max-w-[calc(100vw-2rem)] rounded-2xl border border-border/35 bg-popover p-3 shadow-[var(--shadow-card)] data-open:s02-pop-in data-closed:s02-pop-out")}
+          // Non-modal: pointer opens keep focus on the trigger; keyboard opens
+          // move focus into the list so its rows are reachable.
+          initialFocus={(openType) => openType === "keyboard"}
+          className={cn(
+            width,
+            "max-w-[calc(100vw-1.5rem)] rounded-2xl border border-border/35 bg-popover p-3 shadow-[var(--shadow-card)]",
+            "max-h-[var(--available-height)] overflow-y-auto overscroll-contain max-sm:pb-[max(1rem,env(safe-area-inset-bottom))]",
+            "origin-(--transform-origin) data-open:s02-menu-in data-closed:s02-menu-out motion-reduce:animate-none",
+            "max-sm:[&_button]:min-h-11"
+          )}
         >
           <div className="flex items-center justify-between gap-2">
             <PopoverHeader>
               <PopoverTitle>{title}</PopoverTitle>
             </PopoverHeader>
-            <Button type="button" size="xs" variant="ghost" disabled={unreadCount === 0} onClick={markAll}>
+            <Button type="button" size="xs" variant="ghost" className="max-sm:h-11" disabled={unreadCount === 0} onClick={markAll}>
               Mark all read
             </Button>
           </div>
           {state.length ? (
-            <ul className="flex flex-col gap-0.5">
+            <ul className="s02-list-in flex flex-col gap-0.5">
               {state.map((item) => (
-                <li key={item.id} className="flex items-start gap-2 rounded-lg px-2 py-1.5 transition-colors duration-150 ease-[var(--ease-snappy)] hover:bg-accent/80">
+                <li key={item.id} className="flex items-start gap-2 rounded-lg px-2 py-1.5 transition-colors duration-150 ease-[var(--ease-snappy)] hover:bg-accent/80 focus-within:bg-accent/80">
                   {item.unread ? <span aria-hidden="true" className="mt-1.5 size-2 shrink-0 rounded-full bg-brand" /> : <span aria-hidden="true" className="mt-1.5 size-2 shrink-0" />}
                   <button
                     type="button"
@@ -85,7 +94,7 @@ function NotificationPanel({
                     <span className="block font-dotmatrix text-xs text-muted-foreground">{item.time}</span>
                   </button>
                   {item.unread ? (
-                    <Button type="button" variant="ghost" size="icon-xs" aria-label={"Mark " + item.title + " as read"} onClick={() => markRead(item)}>
+                    <Button type="button" variant="ghost" size="icon-xs" className="max-sm:size-11" aria-label={"Mark " + item.title + " as read"} onClick={() => markRead(item)}>
                       <Checks weight="light" aria-hidden="true" />
                     </Button>
                   ) : null}

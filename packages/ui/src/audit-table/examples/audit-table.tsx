@@ -43,3 +43,5 @@ export function AuditTableExample() {
     </div>
   )
 }
+
+export default AuditTableExample

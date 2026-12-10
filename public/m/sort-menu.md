@@ -25,8 +25,10 @@ import { SortMenu } from "@kumi/ui/sort-menu"
 
 ## Accessibility
 
-- Radio items expose `menuitemradio` with checked state; the trigger announces the full sort in its accessible name.
-- Keyboard: `Enter`/`Space` opens, arrows move, `Escape` closes. Items use `data-highlighted` styling.
+- Radio items expose `menuitemradio` with checked state; the trigger announces the full sort in its accessible name and exposes `aria-haspopup="menu"` / `aria-expanded`.
+- Keyboard: `Enter`/`Space`/`ArrowDown` opens, arrows traverse, `Home`/`End` jump, typeahead jumps by label, `Enter`/`Space` selects, `Escape` closes and restores focus.
+- Outside press dismisses the menu; at 390px the popup caps at `calc(100vw - 1.5rem)`, rows keep 44px touch targets, and long lists scroll inside with contained overscroll.
+- Motion: `s02-menu-in` / `s02-menu-out` driven by `data-open` / `data-closed`, items stagger with `s02-list-in`; `prefers-reduced-motion` collapses to an instant state.
 
 ## Do / Don't
 

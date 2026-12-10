@@ -11,3 +11,5 @@ export function LinkComposerExample() {
     </div>
   )
 }
+
+export default LinkComposerExample

@@ -1,9 +1,28 @@
-import { fireEvent, render, screen } from "@testing-library/react"
-import { describe, expect, it, vi } from "vitest"
+import { act, fireEvent, render, screen } from "@testing-library/react"
+import { afterEach, describe, expect, it, vi } from "vitest"
 
 import { ConsentBanner } from "./consent-banner"
 import type { ConsentCategory } from "./consent-banner.types"
 import Example from "./examples/consent-banner"
+
+/** Override the suite's reduced-motion stub for the exit-animation path. */
+function stubReducedMotion(matches: boolean) {
+  vi.stubGlobal("matchMedia", (query: string) => ({
+    matches: query.includes("prefers-reduced-motion") ? matches : false,
+    media: query,
+    onchange: null,
+    addListener: vi.fn(),
+    removeListener: vi.fn(),
+    addEventListener: vi.fn(),
+    removeEventListener: vi.fn(),
+    dispatchEvent: vi.fn(() => false),
+  }))
+}
+
+afterEach(() => {
+  vi.unstubAllGlobals()
+  vi.useRealTimers()
+})
 
 describe("ConsentBanner", () => {
   it("renders granular toggles with Essential locked on", () => {
@@ -80,6 +99,28 @@ describe("ConsentBanner", () => {
   it("honours controlled open=false", () => {
     const { container } = render(<ConsentBanner open={false} />)
     expect(container.querySelector('[data-slot="consent-banner"]')).toBeNull()
+  })
+
+  it("keeps the card mounted through its exit tween, then unmounts", () => {
+    stubReducedMotion(false)
+    vi.useFakeTimers()
+    const onOpenChange = vi.fn()
+    const { container } = render(<ConsentBanner onOpenChange={onOpenChange} />)
+
+    fireEvent.click(screen.getByRole("button", { name: "Accept all" }))
+    expect(onOpenChange).toHaveBeenCalledWith(false)
+    expect(container.querySelector('[data-slot="consent-banner"]')?.hasAttribute("data-closed")).toBe(true)
+
+    act(() => {
+      vi.advanceTimersByTime(400)
+    })
+    expect(container.querySelector('[data-slot="consent-banner"]')).toBeNull()
+  })
+
+  it("grows its choice targets to 44px", () => {
+    render(<ConsentBanner />)
+    expect(screen.getByRole("button", { name: "Accept all" }).className).toContain("min-h-11")
+    expect(screen.getByRole("button", { name: "Save preferences" }).className).toContain("min-h-11")
   })
 
   it("records toggled choices and resets in the example", () => {

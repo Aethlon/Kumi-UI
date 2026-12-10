@@ -21,7 +21,7 @@
     "reducedMotion": true
   },
   "dependencies": ["class-variance-authority"],
-  "registryDependencies": [],
+  "registryDependencies": ["@kumi/utils"],
   "tags": ["panel", "surface", "card", "container"],
   "variants": {
     "tone": ["default", "muted", "outline"],

@@ -61,3 +61,5 @@ export function SummaryTableExample() {
     />
   )
 }
+
+export default SummaryTableExample

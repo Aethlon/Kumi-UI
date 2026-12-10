@@ -36,7 +36,7 @@ import { AnnotatedTooltip } from "@kumi/ui/annotated-tooltip"
 | `triggerLabel` | `string` | `"Show annotation"` | Accessible label for the dot button |
 | `side` / `align` | `"top" \| "right" \| "bottom" \| "left"` / `"start" \| "center" \| "end"` | `"top"` / `"center"` | Placement |
 | `sideOffset` | `number` | `8` | Gap from the dot |
-| `delay` | `number` | `0` | Open delay in ms |
+| `delay` | `number` | `300` | Hover/focus delay in ms before the callout opens (provider default) |
 | `open` / `defaultOpen` / `onOpenChange` | `boolean` / `boolean` / `(open) => void` | — | Controlled or uncontrolled visibility |
 | `variant` / `size` | `"default" \| "accent"` / `"sm" \| "md"` | `"default"` / `"md"` | Dot hue, callout edge and width |
 | `className` | `string` | — | Merged after the variant classes |
@@ -49,7 +49,9 @@ import { AnnotatedTooltip } from "@kumi/ui/annotated-tooltip"
 ## Accessibility
 
 - The dot is a real button: it opens on hover and keyboard focus, closes on blur/Escape, and carries `triggerLabel` as its accessible name.
-- The breathing dot animation stops under `prefers-reduced-motion` (handled by the motion tokens).
+- The trigger is described by the callout via `aria-describedby` while it is open, so the content is reachable on touch through the focusable trigger, never hover-only.
+- The breathing dot animation stops under `prefers-reduced-motion` (handled by the motion tokens); the callout uses `s02-tooltip-in/out`.
+- At 390px the dot grows to a 44px touch target and the callout caps at `max-w-[calc(100vw-1.5rem)]`.
 
 ## Do / Don't
 

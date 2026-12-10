@@ -3,7 +3,7 @@
   "name": "sheet-modal",
   "type": "registry:ui",
   "title": "Sheet modal",
-  "description": "Bottom sheet modal with header, scrollable body and footer actions.",
+  "description": "Bottom sheet modal with snap points, drag-to-dismiss, grabber, scrollable body and footer actions.",
   "category": "Overlays",
   "version": "0.1.0",
   "status": "stable",
@@ -21,7 +21,7 @@
     "reducedMotion": true
   },
   "dependencies": ["class-variance-authority"],
-  "registryDependencies": ["button", "sheet"],
-  "tags": ["sheet", "modal", "bottom-sheet", "overlay"],
+  "registryDependencies": ["button", "drawer"],
+  "tags": ["sheet", "modal", "bottom-sheet", "snap-points", "drag-to-dismiss", "overlay"],
   "variants": { "size": ["sm", "default", "lg"] }
 }

@@ -3,10 +3,11 @@
   "name": "toaster",
   "type": "registry:ui",
   "title": "Toaster",
-  "description": "Stacked notification deck supporting promise morphing and dismissal.",
+  "description": "Stacked notification deck on the Base UI toast manager, supporting promise morphing and dismissal.",
   "category": "Overlays",
   "version": "0.1.0",
-  "status": "ready",
+  "status": "stable",
+  "tags": ["toaster", "toast", "notification", "stack", "promise"],
   "files": [
     {
       "path": "packages/ui/src/toaster/toaster.tsx",
@@ -19,5 +20,7 @@
     "keyboardNavigation": true,
     "responsive": true,
     "reducedMotion": true
-  }
+  },
+  "dependencies": ["@base-ui/react", "@phosphor-icons/react"],
+  "registryDependencies": ["@kumi/utils", "button", "toast"]
 }

@@ -47,10 +47,11 @@ export default function Demo() {
 
 ## Accessibility
 
-- Rendered with `role="region"`. Pass an `aria-label` when more than one region landmark is on the page.
+- Rendered with `role="region"` and `aria-live="polite"` (atomic), so copy changes are announced once without interrupting.
+- Pass an `aria-label` when more than one region landmark is on the page.
 - The glyph is decorative (`aria-hidden`); the copy and link carry the meaning.
-- The link and dismiss button are real `Button`s with accessible names and visible focus rings. The strip wraps to full width at 390px so nothing is clipped or overlapped.
-- Motion is an eased colour tween that collapses under `prefers-reduced-motion`.
+- The link and dismiss button are real controls with accessible names and visible focus rings; the dismiss target grows to 44px on touch. The strip wraps to full width at 390px so nothing is clipped or overlapped.
+- Motion: `s02-pop-in` on mount and `s02-pop-out` before unmount (via Presence), collapsing under `prefers-reduced-motion`.
 
 ## When to use
 

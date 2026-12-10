@@ -34,7 +34,10 @@ import { SlideOver } from "@kumi/ui/slide-over"
 ## Accessibility
 
 Role `dialog` with focus trap (Sheet/Base UI); Esc and overlay click close
-it. At 390px the panel takes three quarters of the viewport width.
+it. At 390px the panel takes three quarters of the viewport width, scrolls
+internally and locks page scroll. The footer clears
+`max(1rem, env(safe-area-inset-bottom))` and the close button keeps a 44px
+hit area.
 
 ## Do / don't
 

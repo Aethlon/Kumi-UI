@@ -44,12 +44,17 @@ export default function Demo() {
 | `open` / `defaultOpen` / `onOpenChange` | boolean / boolean / (open: boolean) => void | `true` (uncontrolled) | Controlled or initial visibility |
 | `children` | ReactNode | Privacy notice copy | Consent copy under the title (`aria-describedby` target) |
 
+## Motion
+
+- Enters with `s02-pop-in`, leaves with the faster `s02-pop-out`, driven by `data-open` / `data-closed`; the card unmounts only after the exit tween.
+- `prefers-reduced-motion: reduce` collapses both to the instant end state.
+
 ## Accessibility
 
 - Rendered with `role="region"`, `aria-labelledby` on the title and `aria-describedby` on the copy, both resolved by generated ids.
 - Each toggle is a real `Switch` labelled by its row title; locked rows render disabled-checked with an "Always on" note so the lock is announced, not just coloured.
-- Keyboard users tab through the toggles in reading order and activate Save / Accept all with Enter/Space; focus rings come from the shared primitives.
-- Motion is an eased colour tween that collapses under `prefers-reduced-motion`.
+- Save and Accept all are real buttons with visible focus rings and 44px touch targets; keyboard users tab through the toggles in reading order and activate the actions with Enter/Space.
+- At 390px the card is full-width, the purpose list scrolls inside (`max-h-72`, contained overscroll) and the footer actions wrap. Bottom padding honours `env(safe-area-inset-bottom)` when docked.
 
 ## When to use
 

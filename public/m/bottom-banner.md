@@ -48,10 +48,11 @@ export default function Demo() {
 
 ## Accessibility
 
-- Rendered with `role="region"`. Pass an `aria-label` when more than one region landmark is on the page.
+- Rendered with `role="region"` and `aria-live="polite"` (atomic). Pass an `aria-label` when more than one region landmark is on the page.
 - The glyph is decorative (`aria-hidden`); tone is never carried by colour alone — the badge and words differ per variant.
-- Dismiss and action are real `Button`s with accessible names and visible focus rings.
-- Motion is an eased colour tween that collapses under `prefers-reduced-motion`. When `fixed`, keep keyboard focus visible above the bar by reserving space at the page bottom.
+- Dismiss and action are real controls with accessible names and visible focus rings; they grow to 44px on touch.
+- When `fixed`, the bar reserves `env(safe-area-inset-bottom)` padding so it clears the home indicator, and wraps without horizontal overflow at 390px.
+- Motion: `s02-pop-in` on mount and `s02-pop-out` before unmount (via Presence), collapsing under `prefers-reduced-motion`. Keep keyboard focus visible above the bar by reserving space at the page bottom.
 
 ## When to use
 

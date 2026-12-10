@@ -39,4 +39,10 @@ describe("InboxPanel", () => {
     fireEvent.click(screen.getByRole("button", { name: "Archive EU shard capacity" }))
     expect(screen.getByText("LAST ACTION / ARCHIVED T2")).toBeTruthy()
   })
+
+  it("announces the thread summary and keeps 44px mobile targets", () => {
+    render(<InboxPanel items={ITEMS} />)
+    expect(screen.getByRole("status").textContent).toContain("2 threads, 1 unread")
+    expect(screen.getByRole("button", { name: "Reply to Maya Chen" }).className).toContain("max-sm:size-11")
+  })
 })

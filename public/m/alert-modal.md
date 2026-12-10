@@ -47,3 +47,7 @@ between two outcomes.
 
 - Do use for notices the user must acknowledge before continuing.
 - Don't stack alert modals — one blocking notice at a time.
+
+## Behavior & motion
+
+Composed on `Dialog`: focus is trapped and restored, `Escape` and backdrop presses close it, and the acknowledgement action closes through `onOpenChange`. Motion stages the `s02-overlay-in` backdrop under the `s02-dialog-in` panel, exits with the faster `s02-*` pair, and collapses under `prefers-reduced-motion`. At 390px the panel is `calc(100vw - 1.5rem)` with internal scrolling and 44px footer targets.

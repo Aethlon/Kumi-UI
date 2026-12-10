@@ -1,67 +1,35 @@
 # Kebab Menu
 
-An icon-only vertical-overflow dropdown for compact row and card actions. Overlay components present a focused or contextual surface above the page.
+An icon-only vertical-overflow dropdown for compact row and card actions, built on the Base UI `Menu` primitive.
 
-## Installation
+## When to use
 
-```bash
-npx shadcn@latest add @kumi/kebab-menu
-```
+- Use it for secondary row/card actions behind a single ellipsis.
+- Do not use it for primary actions or navigation destinations.
 
-## Usage
+## Install
 
 ```tsx
-import { KebabMenu } from "@/components/ui/kebab-menu"
-
-export default function KebabMenuDemo() {
-  const [last, setLast] = React.useState("none")
-
-  return (
-    <div className="grid w-full min-w-0 gap-3">
-      <div className="flex items-center justify-between gap-3 rounded-lg border border-border/35 bg-card px-3 py-2">
-        <span className="min-w-0 truncate text-sm font-normal text-foreground">
-          Relay <span className="font-dotmatrix text-xs text-muted-foreground">RELAY-0420</span>
-        </span>
-        <KebabMenu onSelect={(id) => setLast(id)} />
-      </div>
-      <p aria-live="polite" className="font-dotmatrix text-xs text-muted-foreground">
-        LAST ACTION / {last.toUpperCase()}
-      </p>
-    </div>
-  )
-}
+import { KebabMenu } from "@kumi/ui/kebab-menu"
 ```
 
 ## API
 
-- `className` — string. Additional classes merged onto the root element.
-- `children` — ReactNode. Content rendered inside the component, where it accepts children.
-- Native props — standard HTML attributes for the underlying element (such as `id`, `aria-label`, and event handlers) are forwarded where the component renders a native element.
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| items | KebabMenuItem[] | Edit/Share/Archive/Delete | Entries: `id`, `label`, optional `icon`, `shortcut`, `destructive`, `disabled` |
+| ariaLabel | string | Open item menu | Accessible name of the icon trigger |
+| align | start \| center \| end | end | Menu alignment |
+| onSelect | (id, item) => void | — | Fires on item activation; destructive items follow a separator |
 
 ## Accessibility
 
-- Focus is trapped on open and returned to the trigger on close; Esc dismisses.
-- The overlay is a solid bg-overlay surface — never blurred — and the popup is labelled by its title.
-- Icon-only controls carry an aria-label, and state is never conveyed by color alone.
-- Keyboard: `Esc` — Dismiss the overlay and return focus to the trigger; `Tab / Shift+Tab` — Cycle focus inside the popup (trap).
+- The trigger is a real button exposing `aria-haspopup="menu"` and `aria-expanded`; items style hover/focus with `data-highlighted:` (never `data-active:`).
+- Keyboard: `Enter`/`Space`/`ArrowDown` opens, arrows traverse, `Home`/`End` jump, typeahead jumps by label, `Enter`/`Space` activates, `Escape` closes and restores focus.
+- Outside press dismisses the menu; at 390px the popup caps at `calc(100vw - 1.5rem)`, rows keep 44px touch targets, and long lists scroll inside with contained overscroll.
+- Motion: `s02-menu-in` on open, `s02-menu-out` on close (eased tweens, exit accelerates), items stagger with `s02-list-in`. `prefers-reduced-motion` collapses everything to an instant state.
 
-## Motion
+## Do / Don't
 
-- Popups enter with s02-pop-in (fade + 8px y-shift, no scale pop) and exit with s02-pop-out on a different curve.
-- Overlays fade with s02-overlay-in/out; exits are always shorter than entrances.
-- prefers-reduced-motion is honoured globally, so motion collapses for users who request it.
-- Transitions are eased tweens only — never spring physics.
-
-## When to use
-
-- Focused decisions and contextual detail.
-- Prefer popovers for quick looks; dialogs when the task blocks.
-
-## When not to use
-
-- For persistent content — overlays dismiss; put it in the layout.
-
-## Related
-
-- [`loading-overlay`](#/docs/loading-overlay) — Loading Overlay
-- [`menu-panel`](#/docs/menu-panel) — Menu Panel
+- Do put the most likely action first and destructive actions last, after a separator.
+- Don't hide the only path to a critical action here on touch layouts.

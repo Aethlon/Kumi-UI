@@ -34,7 +34,9 @@ import { LoadingOverlay } from "@kumi/ui/loading-overlay"
 
 ## Accessibility
 
-- `role="status"` with `aria-live="polite"` and `aria-busy="true"`; the spinner glyph itself is `aria-hidden` so the label is announced once.
+- `role="status"` with `aria-live="polite"`, `aria-busy="true"` and `aria-atomic="true"`; the spinner glyph itself is `aria-hidden` so the label is announced once.
+- It is a non-modal status surface: it does not trap focus or take `Escape` (there is nothing to dismiss) and should never be the only carrier of the loading state.
+- Enter fades with `s02-overlay-in`; closing keeps the surface mounted for the `s02-overlay-out` exit tween before unmounting. `prefers-reduced-motion` collapses both to the end state.
 - The spin collapses to a static glyph under `prefers-reduced-motion` (handled by the motion tokens).
 - The backdrop blocks pointer interaction over the panel while open.
 

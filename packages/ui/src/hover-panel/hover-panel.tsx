@@ -37,7 +37,17 @@ function HoverPanel({
         <HoverCardContent
           align={align}
           side={side}
-          className={cn(width, "max-w-[calc(100vw-2rem)] rounded-2xl border border-border/35 bg-popover p-3 shadow-[var(--shadow-card)] data-open:s02-pop-in data-closed:s02-pop-out")}
+          className={cn(
+            width,
+            "max-w-[calc(100vw-1.5rem)] rounded-2xl border border-border/35 bg-popover p-3 shadow-[var(--shadow-card)]",
+            "max-h-[var(--available-height)] overflow-y-auto overscroll-contain max-sm:pb-[max(1rem,env(safe-area-inset-bottom))]",
+            "origin-(--transform-origin) motion-reduce:animate-none",
+            // HoverCard ships pop-tier motion; retarget it to the menu tier
+            // (docs/OVERLAY-INTERACTION.md §6) with plain longhands - no
+            // !important, so the global reduced-motion collapse still wins.
+            "data-open:[animation-name:s02-menu-in] data-closed:[animation-name:s02-menu-out] data-closed:[animation-duration:var(--duration-menu-exit)]",
+            "max-sm:[&_button]:min-h-11"
+          )}
         >
           <div className="flex items-start gap-2.5">
             <Avatar size="sm" aria-hidden="true">

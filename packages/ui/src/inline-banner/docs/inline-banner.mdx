@@ -47,10 +47,10 @@ export default function Demo() {
 
 ## Accessibility
 
-- Rendered with `role="note"`: it informs without interrupting. Reach for an alert pattern only when the message must be announced immediately.
+- Rendered with `role="note"` and `aria-live="polite"` (atomic): it informs without interrupting, and updates are announced once.
 - The glyph is decorative (`aria-hidden`); tone is never carried by colour alone — the badge and words differ per variant.
-- Dismiss and action are real `Button`s with accessible names and visible focus rings.
-- Motion is an eased colour tween that collapses under `prefers-reduced-motion`.
+- Dismiss and action are real controls with accessible names and visible focus rings; they grow to 44px on touch.
+- Motion: `s02-pop-in` on mount and `s02-pop-out` before unmount (via Presence), collapsing under `prefers-reduced-motion`.
 
 ## When to use
 

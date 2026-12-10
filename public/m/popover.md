@@ -1,6 +1,7 @@
 # Popover
 
-Anchored floating surface with a header and description. Overlay components present a focused or contextual surface above the page.
+Anchored floating surface with a header and description. Built on the Base UI
+Popover, so focus, Escape, outside press and positioning come from the primitive.
 
 ## Installation
 
@@ -22,13 +23,8 @@ export default function PopoverDemo() {
       <PopoverContent>
         <PopoverHeader>
           <PopoverTitle>Coordinate buffer</PopoverTitle>
-          <PopoverDescription>
-            Copy grid coordinates to the relay operator.
-          </PopoverDescription>
+          <PopoverDescription>Copy grid coordinates.</PopoverDescription>
         </PopoverHeader>
-        <div className="font-dotmatrix text-xs text-muted-foreground">
-          37.42 / -122.08
-        </div>
         <Button size="sm">Copy coordinates</Button>
       </PopoverContent>
     </Popover>
@@ -38,23 +34,31 @@ export default function PopoverDemo() {
 
 ## API
 
-- `className` — string. Additional classes merged onto the root element.
-- `children` — ReactNode. Content rendered inside the component, where it accepts children.
-- Native props — standard HTML attributes for the underlying element (such as `id`, `aria-label`, and event handlers) are forwarded where the component renders a native element.
+- `Popover` - root; forwards `open`, `defaultOpen`, `onOpenChange`, `modal`.
+- `PopoverTrigger` - trigger button; renders `aria-haspopup="dialog"` and
+  `aria-expanded`.
+- `PopoverContent` - portal + positioner + popup; accepts `align`, `side`,
+  `alignOffset`, `sideOffset`, `initialFocus`, `finalFocus`.
+- `PopoverClose` - primitive close button (also required for Base UI's modal
+  focus trap).
+- `PopoverHeader`, `PopoverTitle`, `PopoverDescription` - labelled content.
 
 ## Accessibility
 
-- Focus is trapped on open and returned to the trigger on close; Esc dismisses.
-- The overlay is a solid bg-overlay surface — never blurred — and the popup is labelled by its title.
-- Icon-only controls carry an aria-label, and state is never conveyed by color alone.
-- Keyboard: `Esc` — Dismiss the overlay and return focus to the trigger; `Tab / Shift+Tab` — Cycle focus inside the popup (trap).
+- The popup is a `dialog` labelled by `PopoverTitle` and described by
+  `PopoverDescription`.
+- `Escape` closes and returns focus to the trigger; outside press dismisses a
+  non-modal popover.
+- Focus enters the popup on open and returns to the trigger on close; pass
+  `initialFocus={false}` or a function to change the policy.
+- The popup is capped at `calc(100vw - 2rem)` and `--available-height`, with
+  internal scroll at 390px.
 
 ## Motion
 
-- Popups enter with s02-pop-in (fade + 8px y-shift, no scale pop) and exit with s02-pop-out on a different curve.
-- Overlays fade with s02-overlay-in/out; exits are always shorter than entrances.
-- prefers-reduced-motion is honoured globally, so motion collapses for users who request it.
-- Transitions are eased tweens only — never spring physics.
+Menu-tier staged motion (`s02-menu-in` / `s02-menu-out`) driven by
+`data-open` / `data-closed`, anchored with `--transform-origin`, and collapsed
+to an instant end state under `prefers-reduced-motion`.
 
 ## When to use
 
@@ -63,9 +67,9 @@ export default function PopoverDemo() {
 
 ## When not to use
 
-- For persistent content — overlays dismiss; put it in the layout.
+- For persistent content - overlays dismiss; put it in the layout.
 
 ## Related
 
-- [`tooltip`](#/docs/tooltip) — Tooltip
-- [`hover-card`](#/docs/hover-card) — Hover card
+- [`tooltip`](#/docs/tooltip) - Tooltip
+- [`hover-card`](#/docs/hover-card) - Hover card

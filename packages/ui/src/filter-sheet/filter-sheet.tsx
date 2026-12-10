@@ -98,7 +98,7 @@ function FilterSheet({
           </span>
         ) : null}
       </SheetTrigger>
-      <SheetContent side={side} className="data-[side=bottom]:max-h-[85vh] data-[side=top]:max-h-[85vh]">
+      <SheetContent side={side}>
         <SheetHeader>
           <SheetTitle>{title}</SheetTitle>
           <SheetDescription>
@@ -108,7 +108,7 @@ function FilterSheet({
             </span>
           </SheetDescription>
         </SheetHeader>
-        <div className="grid min-h-0 flex-1 gap-5 overflow-y-auto px-4 pb-2">
+        <div className="grid min-h-0 flex-1 gap-5 overflow-y-auto overscroll-contain px-4 pb-2">
           {all.map((group) => (
             <fieldset key={group.id} className="grid gap-1.5">
               <legend className="mb-1 font-dotmatrix text-xs text-muted-foreground">{group.label.toUpperCase()}</legend>
@@ -117,7 +117,7 @@ function FilterSheet({
                 return (
                   <div
                     key={option.id}
-                    className="flex min-h-10 cursor-pointer items-center gap-2.5 rounded-lg px-2 transition-colors duration-150 ease-[var(--ease-snappy)] hover:bg-accent/60"
+                    className="flex min-h-11 cursor-pointer items-center gap-2.5 rounded-lg px-2 transition-colors duration-150 ease-[var(--ease-snappy)] hover:bg-accent/60 focus-within:ring-3 focus-within:ring-ring/50"
                     onClick={() => toggle(option.id, !checked)}
                   >
                     <Checkbox
@@ -139,10 +139,10 @@ function FilterSheet({
           ))}
         </div>
         <SheetFooter className="flex-row items-center justify-between gap-2 border-t border-border/35">
-          <Button type="button" variant="ghost" size="sm" disabled={draft.length === 0} onClick={clear}>
+          <Button type="button" variant="ghost" size="sm" disabled={draft.length === 0} onClick={clear} className="max-sm:min-h-11">
             {clearLabel}
           </Button>
-          <Button type="button" size="sm" onClick={apply}>
+          <Button type="button" size="sm" onClick={apply} className="max-sm:min-h-11">
             {applyLabel}
             {draft.length > 0 ? <span className="font-dotmatrix text-xs">({draft.length})</span> : null}
           </Button>

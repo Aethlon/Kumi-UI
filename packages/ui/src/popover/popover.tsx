@@ -35,7 +35,18 @@ function PopoverContent({
         <PopoverPrimitive.Popup
           data-slot="popover-content"
           className={cn(
-            "z-50 flex w-72 origin-(--transform-origin) flex-col gap-2.5 rounded-lg bg-popover p-2.5 text-sm text-foreground shadow-[var(--shadow-surface)] outline-hidden data-open:s02-menu-in data-closed:s02-menu-out",
+            // Matte obsidian popup: hairline ring, no glass, no stacked shadow.
+            "z-50 flex w-72 max-w-[calc(100vw-1.5rem)] origin-(--transform-origin) flex-col gap-2.5 overflow-y-auto overscroll-contain rounded-lg bg-popover p-2.5 text-sm text-foreground shadow-[var(--shadow-surface)] outline-hidden",
+            // Never taller than the space the positioner measured; long content
+            // scrolls inside instead of pushing the page at 390px.
+            "max-h-[var(--available-height)] max-sm:pb-[max(1rem,env(safe-area-inset-bottom))]",
+            // Staged eased tween enter/exit driven by Base UI's
+            // data-open/data-closed so the exit runs before unmount
+            // (docs/OVERLAY-INTERACTION.md §6: popover surfaces use the menu
+            // tier; --ease-spring is reserved for menus/popovers).
+            "data-open:s02-menu-in data-closed:s02-menu-out motion-reduce:animate-none",
+            // Menus and rows reach a 44px touch target inside the popup on phones.
+            "max-sm:[&_button]:min-h-11 max-sm:[&_button]:min-w-11",
             className
           )}
           {...props}
@@ -43,6 +54,10 @@ function PopoverContent({
       </PopoverPrimitive.Positioner>
     </PopoverPrimitive.Portal>
   )
+}
+
+function PopoverClose({ ...props }: PopoverPrimitive.Close.Props) {
+  return <PopoverPrimitive.Close data-slot="popover-close" {...props} />
 }
 
 function PopoverHeader({ className, ...props }: React.ComponentProps<"div">) {
@@ -80,6 +95,7 @@ function PopoverDescription({
 
 export {
   Popover,
+  PopoverClose,
   PopoverContent,
   PopoverDescription,
   PopoverHeader,

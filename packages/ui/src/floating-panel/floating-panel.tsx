@@ -68,7 +68,7 @@ function FloatingPanel({
         side={placement.side}
         align={placement.align}
         className={cn(
-          "relative max-w-[calc(100vw-2rem)] gap-0 p-0",
+          "relative max-h-(--available-height) max-w-[calc(100vw-1.5rem)] gap-0 overflow-y-auto overscroll-contain p-0",
           floatingPanelVariants({ size }),
           className
         )}
@@ -90,7 +90,7 @@ function FloatingPanel({
             variant="ghost"
             size="icon-sm"
             aria-label="Close panel"
-            className="absolute top-2 right-2"
+            className="absolute top-2 right-2 after:absolute after:-inset-2 after:content-['']"
             onClick={() => handleOpenChange(false)}
           >
             <XIcon aria-hidden />

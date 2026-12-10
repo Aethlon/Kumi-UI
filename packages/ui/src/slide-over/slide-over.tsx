@@ -49,7 +49,7 @@ function SlideOver({
       onOpenChange={(next) => handleOpenChange(next)}
     >
       {triggerLabel !== null ? (
-        <SheetTrigger render={<Button variant="outline" />}>
+        <SheetTrigger render={<Button variant="outline" className="max-sm:min-h-11" />}>
           {triggerLabel}
         </SheetTrigger>
       ) : null}
@@ -72,7 +72,7 @@ function SlideOver({
         </SheetHeader>
         <div
           data-slot="slide-over-body"
-          className="min-h-0 flex-1 overflow-y-auto px-4 text-sm font-normal"
+          className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-4 text-sm font-normal"
         >
           {children}
         </div>
@@ -80,7 +80,7 @@ function SlideOver({
           <SheetFooter>{footer}</SheetFooter>
         ) : (
           <SheetFooter>
-            <SheetClose render={<Button variant="outline" />}>
+            <SheetClose render={<Button variant="outline" className="max-sm:min-h-11" />}>
               Close
             </SheetClose>
           </SheetFooter>

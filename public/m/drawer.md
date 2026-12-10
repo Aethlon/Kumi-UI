@@ -56,10 +56,17 @@ export default function DrawerDemo() {
 
 ## Motion
 
-- Popups enter with s02-pop-in (fade + 8px y-shift, no scale pop) and exit with s02-pop-out on a different curve.
-- Overlays fade with s02-overlay-in/out; exits are always shorter than entrances.
-- prefers-reduced-motion is honoured globally, so motion collapses for users who request it.
-- Transitions are eased tweens only — never spring physics.
+- Staged, driven by the primitive's `data-open` / `data-closed` state: the backdrop fades with `s02-overlay-in` / `s02-overlay-out` before the panel unmounts.
+- The panel slides from its edge with `--duration-sheet-in` on enter and `--duration-sheet-out` on exit. While a finger drags, position tracks 1:1 with no transition; the release settles back with `--ease-smooth`, and a dismiss accelerates with `--ease-exit`.
+- `prefers-reduced-motion: reduce` collapses every animation to an instant, static end state (enforced globally in `choreography.css`).
+- Eased tweens only — never spring physics.
+
+## Mobile
+
+- The bottom drawer is full-width with rounded top corners only, capped at half (`70dvh`) or full (`92dvh`) height; long content scrolls inside while the drawer never grows past the viewport.
+- The grabber is a 40×4px pill centred in a 44px drag strip with 16px margins and the accessible name "Drag to resize or dismiss".
+- Drag to dismiss (30–40% drag or a downward fling) or use the always-present 44px close button; scrim tap and `Escape` also dismiss.
+- Footer padding is `max(1rem, env(safe-area-inset-bottom))`; page scroll is locked while open and the body uses `overscroll-behavior: contain`.
 
 ## When to use
 

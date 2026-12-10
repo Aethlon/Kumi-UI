@@ -33,8 +33,14 @@ import { DrawerTop } from "@kumi/ui/drawer-top"
 
 ## Accessibility
 
-Role `dialog` with focus trap; Esc closes. Keep height modest so the page
-context behind the drawer stays visible.
+Role `dialog` with focus trap and focus restore; Esc, scrim tap, swipe and the
+44px close button all dismiss. The grabber is a labelled separator.
+
+## Mobile
+
+Top drawers translate from the top edge with the sheet duration tokens,
+respect `env(safe-area-inset-top)` and keep the footer above
+`max(1rem, env(safe-area-inset-bottom))`. Page scroll is locked while open.
 
 ## Do / don't
 

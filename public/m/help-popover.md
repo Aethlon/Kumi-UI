@@ -48,8 +48,9 @@ import { HelpPopover } from "@kumi/ui/help-popover"
 ## Accessibility
 
 - Built on the Base UI Popover: Escape and outside press close it, focus returns to the trigger.
-- Link rows are real buttons with visible focus rings and hover slide affordance; both icon buttons carry accessible names.
-- Entrance motion is an eased tween that collapses under `prefers-reduced-motion`.
+- Link rows are real buttons with visible focus rings plus hover, focus and active backgrounds; both icon buttons carry accessible names.
+- Motion is `s02-menu-in`/`s02-menu-out` on `data-open`/`data-closed`, with the link rows staggering in (`s02-list-in`); everything collapses under `prefers-reduced-motion`.
+- The panel caps at `max-w-[calc(100vw-1.5rem)]`, scrolls inside `max-h-[min(28rem,calc(100dvh-1.5rem))]`, and its controls grow to 44px on touch.
 
 ## Do / Don't
 

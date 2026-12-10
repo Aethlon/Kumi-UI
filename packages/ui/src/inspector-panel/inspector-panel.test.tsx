@@ -37,4 +37,33 @@ describe("InspectorPanel", () => {
     expect(screen.getByText("EU West")).toBeTruthy()
     expect(inspectorPanelVariants({ variant: "panel" })).toContain("bg-popover")
   })
+
+  it("wires aria-controls from each section trigger to its region", () => {
+    render(<InspectorPanel title="Relay 0420" sections={SECTIONS} />)
+    const trigger = screen.getByRole("button", { name: "Properties" })
+    const region = document.getElementById(trigger.getAttribute("aria-controls") ?? "")
+    expect(region).toBeTruthy()
+    expect(region?.tagName).toBe("DL")
+    expect(region?.getAttribute("aria-labelledby")).toBe(trigger.id)
+  })
+
+  it("closes on Escape when dismissible and ignores it otherwise", () => {
+    const onClose = vi.fn()
+    const { unmount } = render(<InspectorPanel title="Relay 0420" sections={SECTIONS} onClose={onClose} />)
+    const trigger = screen.getByRole("button", { name: "Properties" })
+    trigger.focus()
+    fireEvent.keyDown(trigger, { key: "Escape", code: "Escape" })
+    expect(onClose).toHaveBeenCalledTimes(1)
+
+    unmount()
+    render(<InspectorPanel title="Relay 0420" sections={SECTIONS} />)
+    fireEvent.keyDown(screen.getByRole("button", { name: "Properties" }), { key: "Escape", code: "Escape" })
+    expect(screen.getByText("EU West")).toBeTruthy()
+  })
+
+  it("keeps 44px touch targets on mobile", () => {
+    render(<InspectorPanel title="Relay 0420" sections={SECTIONS} onClose={() => {}} />)
+    expect(screen.getByRole("button", { name: "Properties" }).className).toContain("max-sm:min-h-11")
+    expect(screen.getByRole("button", { name: "Close inspector" }).className).toContain("max-sm:size-11")
+  })
 })

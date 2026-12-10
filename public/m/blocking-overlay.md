@@ -45,9 +45,11 @@ import { BlockingOverlay } from "@kumi/ui/blocking-overlay"
 
 ## Accessibility
 
-- `role="alertdialog"` with `aria-modal="true"`, labelled by the title and described by the description.
-- Actions are real buttons with visible focus rings; the X (when enabled) carries an accessible name.
-- Backdrop and card enter with eased tweens that collapse under `prefers-reduced-motion`.
+- Base UI modal `alertdialog`: `aria-modal="true"`, labelled by the title and described by the description, with focus trapped while open and restored when it closes.
+- Actions are real buttons with visible focus rings; the close button (when `dismissible`) has an accessible name and a 44px touch target on mobile.
+- `Escape` is ignored while the blocker is non-dismissible, and backdrop presses never dismiss it. Enable `dismissible` to allow the X and `Escape` to close it.
+- The backdrop fades with `s02-overlay-in/out` and the panel stages with `s02-dialog-in/out` from `data-open` / `data-closed`; `prefers-reduced-motion` collapses both to the end state.
+- At 390px the card is capped to the panel width, scrolls internally and never overflows horizontally.
 
 ## Do / Don't
 

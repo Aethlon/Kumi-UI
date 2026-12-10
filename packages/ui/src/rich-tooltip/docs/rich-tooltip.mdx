@@ -33,7 +33,7 @@ import { RichTooltip } from "@kumi/ui/rich-tooltip"
 | `triggerLabel` | `string` | — | Accessible label for an icon-only trigger |
 | `side` / `align` | `"top" \| "right" \| "bottom" \| "left"` / `"start" \| "center" \| "end"` | `"top"` / `"center"` | Placement |
 | `sideOffset` | `number` | `6` | Gap from the trigger |
-| `delay` | `number` | `0` | Open delay in ms |
+| `delay` | `number` | `300` | Hover/focus delay in ms before the tooltip opens (provider default) |
 | `open` / `defaultOpen` / `onOpenChange` | `boolean` / `boolean` / `(open) => void` | — | Controlled or uncontrolled visibility |
 | `variant` / `size` | `"default" \| "accent"` / `"sm" \| "md"` | `"default"` / `"md"` | Panel edge and width |
 | `className` | `string` | — | Merged after the variant classes |
@@ -45,9 +45,10 @@ import { RichTooltip } from "@kumi/ui/rich-tooltip"
 
 ## Accessibility
 
-- Built on the Base UI Tooltip: opens on hover and keyboard focus, closes on blur/Escape, and is wired to the trigger with `aria-describedby`.
+- Built on the Base UI Tooltip: opens on hover and keyboard focus, closes on blur/Escape, and is wired to the trigger with `aria-describedby` while open.
 - Icon-only triggers get an accessible name from `triggerLabel` (defaults to "More information").
-- Entrance motion is an eased tween that collapses under `prefers-reduced-motion`.
+- Entrance/exit motion is `s02-tooltip-in`/`s02-tooltip-out` (120ms/80ms), driven by `data-open`/`data-closed` and collapsing under `prefers-reduced-motion`.
+- The panel caps at `max-w-[calc(100vw-1.5rem)]` so it never overflows at 390px, and wraps long words.
 
 ## Do / Don't
 

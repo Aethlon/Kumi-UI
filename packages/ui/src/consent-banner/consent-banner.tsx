@@ -48,6 +48,57 @@ function initialPreferences(categories: ConsentCategory[]): ConsentPreferences {
   return next
 }
 
+/** Reduced motion collapses the exit animation, so the card unmounts at once. */
+function prefersReducedMotion() {
+  return (
+    typeof window === "undefined" ||
+    window.matchMedia?.("(prefers-reduced-motion: reduce)").matches === true
+  )
+}
+
+/**
+ * Keeps the card mounted through its exit animation. `data-open` while
+ * entering, `data-closed` while leaving, unmount only after the tween ends.
+ */
+function useBannerPresence(open: boolean) {
+  const [present, setPresent] = React.useState(open)
+  const [exiting, setExiting] = React.useState(false)
+
+  React.useEffect(() => {
+    if (open) {
+      setPresent(true)
+      setExiting(false)
+      return
+    }
+    if (!present) return
+    if (prefersReducedMotion()) {
+      setPresent(false)
+      setExiting(false)
+      return
+    }
+    setExiting(true)
+  }, [open, present])
+
+  const onAnimationEnd = React.useCallback(() => {
+    if (!exiting) return
+    setPresent(false)
+    setExiting(false)
+  }, [exiting])
+
+  // Fallback: if the exit animation never fires (interrupted, display none),
+  // still unmount after the longest exit tween.
+  React.useEffect(() => {
+    if (!exiting) return
+    const timer = window.setTimeout(() => {
+      setPresent(false)
+      setExiting(false)
+    }, 400)
+    return () => window.clearTimeout(timer)
+  }, [exiting])
+
+  return { mounted: present || open, exiting, onAnimationEnd }
+}
+
 function ConsentBanner({
   title = "Your privacy choices",
   icon,
@@ -64,6 +115,7 @@ function ConsentBanner({
   size,
   className,
   children,
+  onAnimationEnd,
   ...props
 }: ConsentBannerProps & ConsentBannerVariantProps) {
   const uid = React.useId().replace(/:/g, "")
@@ -76,7 +128,9 @@ function ConsentBanner({
   )
 
   const visible = open ?? internalOpen
-  if (!visible) return null
+  const { mounted, exiting, onAnimationEnd: onExitEnd } = useBannerPresence(visible)
+
+  if (!mounted) return null
 
   const glyph =
     icon === undefined ? (
@@ -117,10 +171,16 @@ function ConsentBanner({
   return (
     <div
       data-slot="consent-banner"
+      data-open={exiting ? undefined : true}
+      data-closed={exiting ? true : undefined}
       role="region"
       aria-labelledby={titleId}
       aria-describedby={descriptionId}
       className={cn(consentBannerVariants({ variant, size }), className)}
+      onAnimationEnd={(event) => {
+        onAnimationEnd?.(event)
+        if (event.target === event.currentTarget) onExitEnd()
+      }}
       {...props}
     >
       <div className="flex min-w-0 items-start gap-2.5">
@@ -152,7 +212,10 @@ function ConsentBanner({
         </div>
       </div>
 
-      <div data-slot="consent-banner-categories" className="mt-3 border-t border-border/35">
+      <div
+        data-slot="consent-banner-categories"
+        className="mt-3 max-h-72 overflow-y-auto overscroll-contain border-t border-border/35"
+      >
         {categories.map((category) => {
           const labelId = `${uid}-${category.id}-label`
           const checked = category.locked
@@ -195,10 +258,16 @@ function ConsentBanner({
       </div>
 
       <div className="mt-4 flex flex-wrap items-center justify-end gap-2">
-        <Button type="button" size="sm" variant="outline" onClick={acceptAll}>
+        <Button
+          type="button"
+          size="sm"
+          variant="outline"
+          className="min-h-11"
+          onClick={acceptAll}
+        >
           {acceptAllLabel}
         </Button>
-        <Button type="button" size="sm" onClick={savePreferences}>
+        <Button type="button" size="sm" className="min-h-11" onClick={savePreferences}>
           {saveLabel}
         </Button>
       </div>

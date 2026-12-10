@@ -20,6 +20,9 @@ const external = [
   "clsx",
   "tailwind-merge",
   "class-variance-authority",
+  // recharts' react-redux → use-sync-external-store CJS shim calls
+  // require("react"), which throws in an ESM environment when bundled.
+  "recharts",
 ]
 
 export default defineConfig({

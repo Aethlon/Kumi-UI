@@ -51,7 +51,6 @@ function ConfirmDialog({
 
   const handleConfirm = () => {
     onConfirm?.()
-    handleOpenChange(false)
   }
 
   return (

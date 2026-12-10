@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from "@testing-library/react"
+import { fireEvent, render, screen, waitFor } from "@testing-library/react"
 import { describe, expect, it, vi } from "vitest"
 
 import { AnnouncementBar } from "./announcement-bar"
@@ -30,7 +30,7 @@ describe("AnnouncementBar", () => {
     expect(onLinkPress).toHaveBeenCalledTimes(1)
   })
 
-  it("dismisses itself and calls onDismiss / onOpenChange", () => {
+  it("dismisses itself and calls onDismiss / onOpenChange", async () => {
     const onDismiss = vi.fn()
     const onOpenChange = vi.fn()
     render(
@@ -39,9 +39,13 @@ describe("AnnouncementBar", () => {
       </AnnouncementBar>,
     )
     fireEvent.click(screen.getByRole("button", { name: "Dismiss announcement" }))
-    expect(screen.queryByText("Support replies resume Monday.")).toBeNull()
+    // Exit is staged: the strip stays mounted with data-closed until its tween ends.
+    const exiting = document.querySelector('[data-slot="announcement-bar"]')
+    expect(exiting?.hasAttribute("data-closed")).toBe(true)
+    expect(exiting?.className).toContain("s02-pop-out")
     expect(onDismiss).toHaveBeenCalledTimes(1)
     expect(onOpenChange).toHaveBeenCalledWith(false)
+    await waitFor(() => expect(screen.queryByText("Support replies resume Monday.")).toBeNull())
   })
 
   it("hides the dismiss button when dismissible=false and honours open=false", () => {
@@ -65,12 +69,23 @@ describe("AnnouncementBar", () => {
     expect(container.querySelector('[data-slot="announcement-bar-icon"]')).toBeNull()
   })
 
-  it("dismisses and restores in the example", () => {
+  it("dismisses and restores in the example", async () => {
     render(<Example />)
     expect(screen.getByText("Kumi 0.4 is here")).toBeTruthy()
     fireEvent.click(screen.getByRole("button", { name: "Dismiss announcement" }))
-    expect(screen.queryByText("Kumi 0.4 is here")).toBeNull()
+    await waitFor(() => expect(screen.queryByText("Kumi 0.4 is here")).toBeNull())
     fireEvent.click(screen.getByRole("button", { name: "Restore announcement" }))
     expect(screen.getByText("Kumi 0.4 is here")).toBeTruthy()
+  })
+
+  it("announces through a polite live region", () => {
+    render(<AnnouncementBar title="Maintenance tonight">Search pauses at 02:00.</AnnouncementBar>)
+    const region = document.querySelector('[data-slot="announcement-bar"]')
+    expect(region?.getAttribute("aria-live")).toBe("polite")
+    expect(region?.getAttribute("aria-atomic")).toBe("true")
+    expect(region?.className).toContain("w-full")
+    expect(screen.getByRole("button", { name: "Dismiss announcement" }).className).toContain(
+      "max-sm:size-11"
+    )
   })
 })

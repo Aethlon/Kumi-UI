@@ -6,6 +6,7 @@ import {
   DialogContent,
   DialogDescription,
   DialogTitle,
+  DialogTrigger,
 } from "./dialog"
 
 // The dialog only uses XIcon from the icons barrel; stub it so the test does
@@ -70,6 +71,18 @@ function renderOpenDialog() {
   )
 }
 
+function renderTriggeredDialog() {
+  return render(
+    <Dialog>
+      <DialogTrigger>Open settings</DialogTrigger>
+      <DialogContent>
+        <DialogTitle>Account settings</DialogTitle>
+        <DialogDescription>Manage your profile.</DialogDescription>
+      </DialogContent>
+    </Dialog>
+  )
+}
+
 describe("Dialog", () => {
   it("renders an open dialog with its accessible name", async () => {
     renderOpenDialog()
@@ -77,6 +90,7 @@ describe("Dialog", () => {
     const dialog = await screen.findByRole("dialog", { name: "Account settings" })
 
     expect(dialog.getAttribute("role")).toBe("dialog")
+    expect(dialog.getAttribute("aria-modal")).toBe("true")
     expect(dialog.textContent).toContain("Manage your profile.")
   })
 
@@ -98,6 +112,76 @@ describe("Dialog", () => {
 
     fireEvent.keyDown(document, { key: "Escape", code: "Escape" })
 
+    await waitFor(() => {
+      expect(screen.queryByRole("dialog", { name: "Account settings" })).toBeNull()
+    })
+  })
+
+  it("closes on outside press against the backdrop", async () => {
+    renderOpenDialog()
+
+    await screen.findByRole("dialog", { name: "Account settings" })
+    const overlay = document.querySelector('[data-slot="dialog-overlay"]')
+    expect(overlay).toBeTruthy()
+
+    fireEvent.pointerDown(overlay as Element, { pointerType: "mouse" })
+    fireEvent.mouseDown(overlay as Element)
+    fireEvent.click(overlay as Element)
+
+    await waitFor(() => {
+      expect(screen.queryByRole("dialog", { name: "Account settings" })).toBeNull()
+    })
+  })
+
+  it("restores focus to the trigger after closing", async () => {
+    renderTriggeredDialog()
+
+    const trigger = screen.getByRole("button", { name: "Open settings" })
+    trigger.focus()
+    fireEvent.click(trigger)
+
+    await screen.findByRole("dialog", { name: "Account settings" })
+    fireEvent.keyDown(document, { key: "Escape", code: "Escape" })
+
+    await waitFor(() => {
+      expect(screen.queryByRole("dialog", { name: "Account settings" })).toBeNull()
+    })
+    await waitFor(() => {
+      expect(document.activeElement).toBe(trigger)
+    })
+  })
+
+  it("omits aria-modal when the dialog is non-modal", async () => {
+    render(
+      <Dialog modal={false} defaultOpen>
+        <DialogContent>
+          <DialogTitle>Non modal</DialogTitle>
+        </DialogContent>
+      </Dialog>
+    )
+
+    const dialog = await screen.findByRole("dialog", { name: "Non modal" })
+    expect(dialog.getAttribute("aria-modal")).toBeNull()
+  })
+
+  it("drives motion from data-state with shipped s02 tweens and no springs", async () => {
+    // The jsdom setup stub reports reduced motion: the shipped @kumi/tokens
+    // guard collapses every s02-* animation, so the dialog must still open,
+    // expose content and close without relying on the animation.
+    expect(window.matchMedia("(prefers-reduced-motion: reduce)").matches).toBe(true)
+
+    renderOpenDialog()
+    const dialog = await screen.findByRole("dialog", { name: "Account settings" })
+    const overlay = document.querySelector('[data-slot="dialog-overlay"]')
+
+    expect(dialog.className).toContain("data-open:s02-dialog-in")
+    expect(dialog.className).toContain("data-closed:s02-dialog-out")
+    expect(overlay?.className).toContain("data-open:s02-overlay-in")
+    expect(overlay?.className).toContain("data-closed:s02-overlay-out")
+    expect(dialog.className).not.toContain("ease-spring")
+    expect(dialog.className).not.toContain("animate-bounce")
+
+    fireEvent.keyDown(document, { key: "Escape", code: "Escape" })
     await waitFor(() => {
       expect(screen.queryByRole("dialog", { name: "Account settings" })).toBeNull()
     })

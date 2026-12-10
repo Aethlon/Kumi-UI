@@ -1,9 +1,18 @@
-import { fireEvent, render, screen } from "@testing-library/react"
+import { fireEvent, render, screen, waitFor } from "@testing-library/react"
 import { describe, expect, it, vi } from "vitest"
 
 import { PreviewPanel } from "./preview-panel"
 import { previewPanelVariants } from "./preview-panel.variants"
 import Example from "./examples/preview-panel"
+
+function Harness() {
+  return (
+    <div>
+      <PreviewPanel kind="file" title="relay-report.pdf" url="files.kumi.example/report.pdf" />
+      <button type="button">Outside target</button>
+    </div>
+  )
+}
 
 describe("PreviewPanel", () => {
   it("shows link/file meta and fires open and download", () => {
@@ -27,5 +36,49 @@ describe("PreviewPanel", () => {
   it("example renders its file trigger", () => {
     render(<Example />)
     expect(screen.getByRole("button", { name: /relay-report\.pdf/ })).toBeTruthy()
+  })
+
+  it("closes on Escape", async () => {
+    render(<PreviewPanel defaultOpen title="relay-report.pdf" url="files.kumi.example/report.pdf" />)
+    expect(screen.getByText("files.kumi.example/report.pdf")).toBeTruthy()
+    fireEvent.keyDown(document, { key: "Escape", code: "Escape" })
+    await waitFor(() => {
+      expect(screen.queryByText("files.kumi.example/report.pdf")).toBeNull()
+    })
+  })
+
+  it("closes on outside press", async () => {
+    render(<Harness />)
+    fireEvent.focus(screen.getByRole("button", { name: /relay-report\.pdf/ }))
+    await screen.findByText("files.kumi.example/report.pdf")
+
+    fireEvent.pointerDown(screen.getByRole("button", { name: "Outside target" }))
+
+    await waitFor(() => {
+      expect(screen.queryByText("files.kumi.example/report.pdf")).toBeNull()
+    })
+  })
+
+  it("does not steal focus from its trigger", async () => {
+    render(<Harness />)
+    const trigger = screen.getByRole("button", { name: /relay-report\.pdf/ })
+    trigger.focus()
+    fireEvent.focus(trigger)
+    await screen.findByText("files.kumi.example/report.pdf")
+    expect(document.activeElement).toBe(trigger)
+  })
+
+  it("keeps staged menu motion, reduced-motion safe", async () => {
+    expect(window.matchMedia("(prefers-reduced-motion: reduce)").matches).toBe(true)
+    render(<Harness />)
+    fireEvent.focus(screen.getByRole("button", { name: /relay-report\.pdf/ }))
+
+    const content = (await screen.findByText("files.kumi.example/report.pdf")).closest("[data-slot='hover-card-content']")
+    expect(content?.className).toContain("[animation-name:s02-menu-in]")
+    expect(content?.className).toContain("[animation-name:s02-menu-out]")
+    expect(content?.className).toContain("motion-reduce:animate-none")
+    expect(content?.className).toContain("origin-(--transform-origin)")
+    expect(content?.className).toContain("max-w-[calc(100vw-1.5rem)]")
+    expect(content?.className).toContain("overscroll-contain")
   })
 })

@@ -9,7 +9,7 @@
   "status": "stable",
   "files": [
     {
-      "path": "packages/ui/src/overlays/alert-dialog/alert-dialog.tsx",
+      "path": "packages/ui/src/alert-dialog/alert-dialog.tsx",
       "type": "registry:ui"
     }
   ],
@@ -25,5 +25,6 @@
   ],
   "registryDependencies": [
     "button"
-  ]
+  ],
+  "tags": ["alert-dialog", "confirm", "destructive", "overlay", "focus-trap"]
 }

@@ -32,3 +32,5 @@ export function DataGridExample() {
     </div>
   )
 }
+
+export default DataGridExample

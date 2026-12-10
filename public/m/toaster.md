@@ -1,6 +1,6 @@
 # Toaster
 
-Stacked notification deck supporting promise morphing and dismissal. Overlay components present a focused or contextual surface above the page.
+An inline notification deck on the Base UI toast manager: it seeds a stack from `initialToasts`, exposes the polite live region, and supports promise morphing (a loading toast updates itself into a success) and dismissal. Use it when you want the toast stack inside a panel or preview; mount `Toaster` from `toast` for the app-level viewport.
 
 ## Installation
 
@@ -11,7 +11,7 @@ npx shadcn@latest add @kumi/toaster
 ## Usage
 
 ```tsx
-import { Toaster } from "@/components/ui/toaster"
+import { Toaster } from "@kumi/ui/toaster"
 
 export default function ToasterDemo() {
   return <Toaster />
@@ -20,34 +20,24 @@ export default function ToasterDemo() {
 
 ## API
 
-- `className` — string. Additional classes merged onto the root element.
-- `children` — ReactNode. Content rendered inside the component, where it accepts children.
-- Native props — standard HTML attributes for the underlying element (such as `id`, `aria-label`, and event handlers) are forwarded where the component renders a native element.
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `initialToasts` | `StackToast[]` | A done + loading pair | Seeded notifications: `{ id, title, status: "loading" \| "done" \| "info", detail? }` |
+| `className` | `string` | — | Merged onto the deck wrapper |
 
-## Accessibility
-
-- Focus is trapped on open and returned to the trigger on close; Esc dismisses.
-- The overlay is a solid bg-overlay surface — never blurred — and the popup is labelled by its title.
-- Icon-only controls carry an aria-label, and state is never conveyed by color alone.
-- Keyboard: `Esc` — Dismiss the overlay and return focus to the trigger; `Tab / Shift+Tab` — Cycle focus inside the popup (trap).
+The deck's own controls add a promise toast (`loading` → `done` after 900ms) and clear the stack. Each toast has a close button.
 
 ## Motion
 
-- Popups enter with s02-pop-in (fade + 8px y-shift, no scale pop) and exit with s02-pop-out on a different curve.
-- Overlays fade with s02-overlay-in/out; exits are always shorter than entrances.
-- prefers-reduced-motion is honoured globally, so motion collapses for users who request it.
-- Transitions are eased tweens only — never spring physics.
+- Items enter with `s02-menu-in` and exit with `s02-menu-out` through the Base UI toast root; the stack offsets and scales behind the frontmost item.
+- `prefers-reduced-motion: reduce` collapses the motion to the instant end state.
+
+## Accessibility
+
+- The viewport is a polite live region; the loading icon is decorative and status is carried by the title text too.
+- Close and deck controls are real buttons with accessible names, visible focus rings and 44px targets; the timer pauses while the stack is hovered or focused.
+- At 390px the deck is full-width, the stack caps at two, and long titles truncate instead of overflowing.
 
 ## When to use
 
-- Focused decisions and contextual detail.
-- Prefer popovers for quick looks; dialogs when the task blocks.
-
-## When not to use
-
-- For persistent content — overlays dismiss; put it in the layout.
-
-## Related
-
-- [`alert-dialog`](#/docs/alert-dialog) — Alert dialog
-- [`dialog`](#/docs/dialog) — Dialog
+- Embedding a live notification stack in a panel, docs preview or product surface while keeping Base UI's announcement and timer behavior.

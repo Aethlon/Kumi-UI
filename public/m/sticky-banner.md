@@ -47,12 +47,17 @@ export default function Demo() {
 
 Placement is the caller's job: the sticky positioning is relative to the nearest scrolling ancestor, so render the banner as the first child of that scroll container.
 
+## Motion
+
+- Enters with `s02-pop-in` and leaves with `s02-pop-out` (a faster `--ease-exit` tween), driven by `data-open` / `data-closed`; the bar unmounts only after the exit tween.
+- `prefers-reduced-motion: reduce` collapses both to the instant end state.
+
 ## Accessibility
 
 - Rendered with `role="region"`. Pass an `aria-label` when more than one region landmark is on the page.
 - The glyph is decorative (`aria-hidden`); tone is never carried by colour alone — the badge and words differ per variant.
-- Dismiss and action are real `Button`s with accessible names and visible focus rings. Keyboard scrolling keeps the banner reachable; focus is never trapped by it.
-- Motion is an eased colour tween that collapses under `prefers-reduced-motion`.
+- Dismiss and action are real `Button`s with accessible names, visible focus rings and 44px touch targets. Keyboard scrolling keeps the banner reachable; focus is never trapped by it.
+- Full-width and wrapping at 390px: the copy wraps, the action row wraps, and nothing overflows horizontally.
 
 ## When to use
 

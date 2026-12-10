@@ -23,11 +23,11 @@ npx shadcn@latest add @kumi/conversation-preview
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `title` / `preview` / `time` | `string` / `ReactNode` | � | Conversation summary |
-| `lastSender` | `string` | � | Sender prefix in preview |
-| `participantCount` | `number` | � | Dotmatrix participant count with icon |
-| `unreadCount` | `number` | � | Unread badge |
-| `onSelect` | `() => void` | � | Renders a real button when set |
+| `title` / `preview` / `time` | `string` / `ReactNode` |  | Conversation summary |
+| `lastSender` | `string` |  | Sender prefix in preview |
+| `participantCount` | `number` |  | Dotmatrix participant count with icon |
+| `unreadCount` | `number` |  | Unread badge |
+| `onSelect` | `() => void` |  | Renders a real button when set |
 
 ## Accessibility
 

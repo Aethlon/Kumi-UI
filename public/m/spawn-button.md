@@ -19,7 +19,7 @@ import { SpawnButton } from "@kumi/ui/spawn-button"
 | --- | --- | --- | --- |
 | state | "idle" \| "spawning" \| "spawned" | internal | Omit to let the button manage its own click flow |
 | label / spawningLabel / spawnedLabel | string | "Spawn subagent" / "Spawning…" / "Spawned" | Text per state |
-| onSpawn | () => void \| Promise<void> | — | In internal mode, a returned promise resolves to the spawned state |
+| onSpawn | () => void \| Promise\<void> | — | In internal mode, a returned promise resolves to the spawned state |
 | variant / size | cva | default / md | Maps onto the Button primitive (`default` \| `outline` \| `ghost`) |
 
 ## Accessibility

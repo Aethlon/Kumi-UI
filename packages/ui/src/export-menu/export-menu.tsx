@@ -44,7 +44,7 @@ function ExportMenu({
           <DownloadSimple size={16} weight="light" aria-hidden />
           <span className="max-w-32 truncate">{triggerLabel}</span>
         </DropdownMenuTrigger>
-        <DropdownMenuContent align={align} className="min-w-52 max-w-[calc(100vw-2rem)]">
+        <DropdownMenuContent align={align} className="min-w-52 max-w-[calc(100vw-1.5rem)] overscroll-contain [&_[data-slot=dropdown-menu-item]]:active:bg-accent [&_[data-slot=dropdown-menu-item]]:active:text-foreground max-sm:[&_[data-slot=dropdown-menu-item]]:min-h-11">
           <DropdownMenuLabel className="font-dotmatrix text-xs text-muted-foreground">EXPORT</DropdownMenuLabel>
           {all.length === 0 ? (
             <p className="px-2 py-1.5 text-sm font-normal text-muted-foreground">No formats available</p>

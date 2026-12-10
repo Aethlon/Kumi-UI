@@ -50,7 +50,7 @@ function SettingsPanel({
   return (
     <div data-slot="settings-panel" className={cn(settingsPanelVariants({ variant, size }), className)} {...props}>
       <Popover open={open} defaultOpen={defaultOpen} onOpenChange={onOpenChange}>
-        <PopoverTrigger render={<Button variant="secondary" size={size === "sm" ? "sm" : size === "lg" ? "lg" : "default"} />}>
+        <PopoverTrigger render={<Button variant="secondary" size={size === "sm" ? "sm" : size === "lg" ? "lg" : "default"} className="max-sm:h-11" />}>
           <Gear weight="light" aria-hidden="true" data-icon="inline-start" />
           <span className="max-w-36 truncate">{triggerLabel}</span>
           <ChevronDownIcon aria-hidden="true" className="text-muted-foreground" />
@@ -58,13 +58,23 @@ function SettingsPanel({
         <PopoverContent
           align={align}
           side={side}
-          className={cn(width, "max-w-[calc(100vw-2rem)] rounded-2xl border border-border/35 bg-popover p-3 shadow-[var(--shadow-card)] data-open:s02-pop-in data-closed:s02-pop-out")}
+          // Non-modal: pointer opens keep focus on the trigger; keyboard opens
+          // move focus to the first switch so the rows are reachable.
+          initialFocus={(openType) => openType === "keyboard"}
+          className={cn(
+            width,
+            "max-w-[calc(100vw-1.5rem)] rounded-2xl border border-border/35 bg-popover p-3 shadow-[var(--shadow-card)]",
+            "max-h-[var(--available-height)] overflow-y-auto overscroll-contain max-sm:pb-[max(1rem,env(safe-area-inset-bottom))]",
+            "origin-(--transform-origin) data-open:s02-menu-in data-closed:s02-menu-out motion-reduce:animate-none",
+            // 44px touch target on phones without resizing the switch track.
+            "max-sm:[&_[data-slot=switch]]:after:-inset-y-3"
+          )}
         >
           <PopoverHeader>
             <PopoverTitle>{title}</PopoverTitle>
             <PopoverDescription>{description}</PopoverDescription>
           </PopoverHeader>
-          <div className="flex flex-col gap-1.5">
+          <div className="s02-list-in flex flex-col gap-1.5">
             {state.map((item) => (
               <div key={item.id} className="flex items-center justify-between gap-3 rounded-lg border border-border/35 bg-muted/50 px-3 py-2">
                 <div className="min-w-0">
