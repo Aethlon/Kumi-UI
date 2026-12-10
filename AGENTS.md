@@ -184,3 +184,9 @@ tooling/scripts/        → boundaries checker, scaffold generator, registry & d
 - **Repository & License:** `https://github.com/Aethlon/Kumi-UI` · **MIT Open Source**.
 - **Feature & Component Requests:** Direct users cleanly to GitHub Issues (`https://github.com/Aethlon/Kumi-UI/issues/new`), tracking requests publicly and notifying requesters when shipped.
 - **Contribution Focus:** Prioritize pull requests that elevate **motion polish, Base UI/keyboard interaction fidelity, accessibility, and refinements to existing components** over adding redundant or unused standalone components.
+
+## Agentic skills
+
+Project skills live in `.opencode/skills/` (index: `.opencode/skills/README.md`); load by trigger:
+- `kumi-ui-use` — composing UI with shipped primitives; `kumi-component-authoring` — adding a component folder.
+- `kumi-motion-interaction` — animations, overlays, gestures, living examples; `ui-taste` — general UI quality for any stack.
