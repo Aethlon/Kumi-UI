@@ -49,6 +49,26 @@ describe("MessageReactions", () => {
     expect(messageReactionChipVariants({ active: false })).not.toContain("font-bold")
   })
 
+  it("chips carry press polish and 44px touch height", () => {
+    const classes = messageReactionChipVariants({ active: false })
+    expect(classes).toContain("active:scale-[0.98]")
+    expect(classes).toContain("duration-[120ms]")
+    expect(classes).toContain("min-h-11")
+    expect(classes).not.toContain("active:scale-95")
+  })
+
+  it("animates the count when it changes and pops the glyph on activate", () => {
+    render(<MessageReactions reactions={REACTIONS} />)
+    const like = screen.getByRole("button", { name: /thumbs up, 3 reactions/ })
+    expect(like.querySelector("span")?.className).not.toContain("s02-check-pop")
+    fireEvent.click(like)
+    const active = screen.getByRole("button", { name: /thumbs up, 4 reactions, you reacted/ })
+    expect(active.querySelector("span")?.className).toContain("s02-check-pop")
+    const count = active.querySelector('[data-slot="message-reaction-count"]')
+    expect(count?.textContent).toBe("4")
+    expect(count?.className).toContain("s02-check-pop")
+  })
+
   it("example toggle updates the count", () => {
     render(<Example />)
     fireEvent.click(screen.getByRole("button", { name: /celebrate, 2 reactions/ }))

@@ -31,3 +31,5 @@ export function CitationCardExample() {
     </div>
   )
 }
+
+export default CitationCardExample

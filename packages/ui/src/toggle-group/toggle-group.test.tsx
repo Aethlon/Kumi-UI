@@ -1,12 +1,13 @@
-/* Generated smoke test: renders the canonical example from ./examples in
-   jsdom and checks that its aria references resolve. Regenerate with
-   node tooling/scripts/generate-contract-modules.mjs. */
-import { render } from "@testing-library/react"
-import { describe, expect, it } from "vitest"
+/* Smoke test plus micro-interaction coverage (state assertions only). */
+import { cleanup, fireEvent, render, screen } from "@testing-library/react"
+import { afterEach, describe, expect, it, vi } from "vitest"
 
+import { ToggleGroup, ToggleGroupItem } from "./toggle-group"
 import Example from "./examples/toggle-group"
 
 const Story = () => <Example />
+
+afterEach(cleanup)
 
 describe("toggle-group", () => {
   it("renders its canonical example", () => {
@@ -26,5 +27,42 @@ describe("toggle-group", () => {
         }
       }
     }
+  })
+})
+
+describe("ToggleGroup micro-interactions", () => {
+  it("toggles pressed state on pointer press with 120ms press polish classes", () => {
+    const onValueChange = vi.fn()
+    render(
+      <ToggleGroup defaultValue={["center"]} variant="outline" onValueChange={onValueChange}>
+        <ToggleGroupItem value="left">Left</ToggleGroupItem>
+        <ToggleGroupItem value="center">Center</ToggleGroupItem>
+        <ToggleGroupItem value="right">Right</ToggleGroupItem>
+      </ToggleGroup>,
+    )
+    const right = screen.getByRole("button", { name: "Right" })
+    expect(right.className).toContain("active:scale-[0.98]")
+    expect(right.className).toContain("duration-[120ms]")
+    expect(right.className).toContain("min-h-11")
+    expect(right.getAttribute("aria-pressed")).toBe("false")
+
+    fireEvent.pointerDown(right, { button: 0 })
+    fireEvent.pointerUp(right)
+    fireEvent.click(right)
+    expect(right.getAttribute("aria-pressed")).toBe("true")
+    expect(onValueChange).toHaveBeenCalled()
+  })
+
+  it("supports multi-select toggling independently", () => {
+    render(
+      <ToggleGroup defaultValue={["bold"]} multiple>
+        <ToggleGroupItem value="bold">Bold</ToggleGroupItem>
+        <ToggleGroupItem value="italic">Italic</ToggleGroupItem>
+      </ToggleGroup>,
+    )
+    const italic = screen.getByRole("button", { name: "Italic" })
+    fireEvent.click(italic)
+    expect(italic.getAttribute("aria-pressed")).toBe("true")
+    expect(screen.getByRole("button", { name: "Bold" }).getAttribute("aria-pressed")).toBe("true")
   })
 })

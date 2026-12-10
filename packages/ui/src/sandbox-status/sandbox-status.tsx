@@ -8,18 +8,45 @@ import { cn } from "@kumi/utils"
 
 type SandboxStatusValue = "running" | "paused" | "error"
 
+/* A value that remounts on change so the short eased entrance replays:
+   numbers roll, they never snap to the next reading. */
+function RollValue({ value }: { value: string | number }) {
+  return (
+    <span
+      key={String(value)}
+      data-motion="roll"
+      className="inline-block tabular-nums [animation:s02-item-in_240ms_var(--ease-snappy)]"
+    >
+      {value}
+    </span>
+  )
+}
+
 function MeterRow({ label, value }: { label: string; value: number }) {
   const clamped = Math.min(100, Math.max(0, value))
+  const rounded = Math.round(clamped)
 
   return (
     <div className="grid gap-1.5">
       <div className="flex items-baseline justify-between gap-3">
         <span className="text-sm font-normal text-muted-foreground">{label}</span>
         <span className="font-dotmatrix text-xs text-muted-foreground">
-          {Math.round(clamped)}%
+          <RollValue value={`${rounded}%`} />
         </span>
       </div>
-      <Progress value={clamped} aria-label={`${label} usage`} />
+      <Progress
+        value={clamped}
+        data-tone={clamped >= 85 ? "rose" : clamped >= 65 ? "amber" : "brand"}
+        aria-label={`${label} usage`}
+        className={cn(
+          "[&_[data-slot=progress-indicator]]:ease-[var(--ease-smooth)]",
+          clamped >= 85
+            ? "[&_[data-slot=progress-indicator]]:bg-rx-rose"
+            : clamped >= 65
+              ? "[&_[data-slot=progress-indicator]]:bg-rx-amber"
+              : "[&_[data-slot=progress-indicator]]:bg-brand",
+        )}
+      />
     </div>
   )
 }
@@ -55,8 +82,7 @@ function SandboxStatus({
     return () => window.clearTimeout(timer)
   }, [restarting])
 
-  const effectiveStatus: Status =
-    restarting || restarted ? "running" : status
+  const effectiveStatus: Status = restarting || restarted ? "running" : status
 
   function restart() {
     if (restarting) return
@@ -71,7 +97,7 @@ function SandboxStatus({
       data-status={effectiveStatus}
       data-restarting={restarting || undefined}
       className={cn(
-        "flex w-full max-w-md flex-col gap-4 rounded-2xl bg-card p-4 shadow-[var(--shadow-card)]",
+        "flex w-full max-w-md flex-col gap-4 rounded-2xl bg-card p-4 shadow-[var(--shadow-card)] transition-[box-shadow,background-color] duration-200 ease-[var(--ease-snappy)] data-[restarting]:shadow-[var(--shadow-modal)]",
         className,
       )}
     >
@@ -79,10 +105,16 @@ function SandboxStatus({
         <p className="min-w-0 flex-1 truncate text-sm font-normal text-foreground">
           {name}
         </p>
-        <StatusIndicator status={effectiveStatus} />
+        <span
+          key={effectiveStatus}
+          data-motion="status"
+          className="inline-flex shrink-0 [animation:s02-item-in_200ms_var(--ease-snappy)]"
+        >
+          <StatusIndicator status={effectiveStatus} />
+        </span>
       </div>
 
-      <div className="grid gap-3">
+      <div className="s02-list-in grid gap-3">
         <MeterRow label="CPU" value={cpu} />
         <MeterRow label="Memory" value={memory} />
         <MeterRow label="Disk" value={disk} />
@@ -101,14 +133,20 @@ function SandboxStatus({
           size="sm"
           onClick={restart}
           disabled={restarting}
+          className="min-h-11 active:scale-[0.98] motion-reduce:transition-none sm:min-h-7"
         >
           <span
             aria-hidden
-            className={cn("inline-flex", restarting && "animate-spin")}
+            className={cn(
+              "inline-flex transition-transform duration-200 ease-[var(--ease-snappy)]",
+              restarting && "animate-spin",
+            )}
           >
             <ArrowClockwise size={16} weight="light" />
           </span>
-          {restarting ? "Restarting" : "Restart"}
+          <span key={restarting ? "restarting" : "restart"} className="[animation:s02-item-in_200ms_var(--ease-snappy)]">
+            {restarting ? "Restarting" : "Restart"}
+          </span>
         </Button>
       </div>
     </div>

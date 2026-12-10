@@ -59,10 +59,9 @@ export default function AgentRecapDemo() {
 
 ## Motion
 
-- State morphs (pending → approved, running → complete) fade and shift a few pixels with ease-smooth.
-- Spinners and breathing dots are the only continuous motion, and they stop when the state settles.
-- prefers-reduced-motion is honoured globally, so motion collapses for users who request it.
-- Transitions are eased tweens only — never spring physics.
+- The background-cadence bars grow from zero once on mount with a 300ms `--ease-smooth` height tween and a capped 30ms-per-bar stagger (≤300ms total). They never loop.
+- Section counts pop on change (`s02-pop-in`); an item's action check pops in (`s02-check-pop`) while the row fades to half opacity.
+- `prefers-reduced-motion` short-circuits the mount gate: bars render at their final height instantly and every transition carries `motion-reduce:transition-none`.
 
 ## When to use
 

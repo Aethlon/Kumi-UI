@@ -33,4 +33,17 @@ describe("SourceList", () => {
     fireEvent.click(screen.getByRole("button", { name: /Pin source: Base UI releases/ }))
     expect(screen.getByText(/LAST ACTION \/ PINNED S2/)).toBeTruthy()
   })
+
+  it("carries press feedback, staggered mount and a pin state tween", () => {
+    const { container } = render(<SourceList sources={SOURCES} />)
+    const pin = screen.getByRole("button", { name: /Pin source: Older but relevant/ })
+    expect(pin.className).toContain("min-h-11")
+    expect(pin.className).toContain("active:scale-90")
+    expect(container.querySelector("ul.s02-list-in")).toBeTruthy()
+    expect(container.querySelectorAll('[data-motion="roll"]').length).toBe(1)
+    fireEvent.click(pin)
+    expect(pin.getAttribute("aria-pressed")).toBe("true")
+    expect(pin.parentElement?.className).toContain("ring-2")
+    expect(pin.querySelector('[data-motion]')).toBeTruthy()
+  })
 })

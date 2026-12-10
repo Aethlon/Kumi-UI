@@ -77,3 +77,10 @@ export default function FilterMenuDemo() {
 
 - [`trend-chart`](#/docs/trend-chart) — Trend chart
 - [`activity-heatmap`](#/docs/activity-heatmap) — Activity Heatmap
+
+## Micro-interactions
+
+- Group headers and option rows press at scale(0.98) over 120ms with 44px touch height; the group caret rotates over 150ms.
+- Collapsing a group animates `grid-template-rows` and opacity over 200ms (`aria-expanded`, `data-expanded`) instead of snapping unmount.
+- The active-filter count in the trigger and footer re-keys and pops over 250ms when it changes.
+- Applied filter chips pop in and inherit the Chip long-press confirm for removal (visible x button remains).

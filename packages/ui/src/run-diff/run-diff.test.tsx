@@ -34,6 +34,24 @@ describe("RunDiff", () => {
     expect(screen.getByText("No changes in this run.")).toBeTruthy()
   })
 
+  it("stages rows and the selected-file summary", () => {
+    const { container } = render(<RunDiff files={FILES} runsChanged={3} />)
+    const rows = container.querySelectorAll("ol > li")
+    expect(rows).toHaveLength(3)
+    expect(rows[0]?.className).toContain("s02-reveal")
+    expect(rows[0]?.className).toContain("motion-reduce:animate-none")
+    expect((rows[1] as HTMLElement).style.animationDelay).toBe("30ms")
+
+    const button = screen.getByRole("button", { name: /src\/a\.ts/ })
+    expect(button.className).toContain("min-h-11")
+    expect(button.className).toContain("active:scale-[0.995]")
+
+    fireEvent.click(screen.getByRole("button", { name: /src\/b\.ts/ }))
+    expect(container.querySelector('[data-slot="run-diff"]')?.getAttribute("data-selected-file")).toBe("src/b.ts")
+    expect(screen.getByText(/src\/b\.ts · ADDED/).className).toContain("s02-reveal")
+    expect(container.querySelector(".s02-pop-in")).toBeTruthy()
+  })
+
   it("supports the inset variant and example appends a file", () => {
     expect(runDiffVariants({ variant: "inset" })).toContain("bg-muted/35")
     render(<Example />)

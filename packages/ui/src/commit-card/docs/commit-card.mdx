@@ -40,6 +40,12 @@ import { CommitCard } from "@kumi/ui/commit-card"
 - SHA and meta are real text (dotmatrix face), not icon-only identifiers.
 - Author initials are `aria-hidden`; the author name is spelled out in the meta line.
 
+## Motion
+
+- Interactive cards tween background, colour and shadow (`200ms`, `--ease-snappy`) with a 1px hover lift and `active:scale-[0.99]` press feedback; the verified seal pops in.
+- Non-interactive cards carry no hover state.
+- The example cycles the selected commit every 2.6s, pauses on hover/focus, hands over on the first select, and never loops under `prefers-reduced-motion`.
+
 ## Do / Don't
 
 - Do use short SHAs (7–8 chars) in lists; full SHAs belong in detail views.

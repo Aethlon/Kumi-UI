@@ -47,3 +47,5 @@ export function MergeRequestCardExample() {
     </div>
   )
 }
+
+export default MergeRequestCardExample

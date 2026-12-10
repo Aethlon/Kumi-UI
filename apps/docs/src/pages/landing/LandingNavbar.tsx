@@ -11,6 +11,7 @@ import { GITHUB_REPO_URL } from "./landingData"
 
 const TOP_LINKS = [
   { label: "Components", route: "components", href: "/components" },
+  { label: "Pages", route: "pages", href: "/pages" },
   { label: "Canvas", route: "components/node-canvas", href: "/components/node-canvas" },
   { label: "Agents", route: "agents", href: "/agents" },
   { label: "Tokens", route: "tokens", href: "/tokens" },

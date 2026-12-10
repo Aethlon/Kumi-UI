@@ -45,4 +45,39 @@ describe("DelegationChain", () => {
     fireEvent.click(screen.getByRole("button", { name: /Scribe/ }))
     expect(screen.getByText(/SELECTED \/ SCRIBE/)).toBeTruthy()
   })
+
+  it("runs the connector through the agent-mark centers", () => {
+    const { container } = render(<DelegationChain chain={CHAIN} />)
+    const rails = container.querySelectorAll("[data-rail]")
+    expect(rails).toHaveLength(CHAIN.length - 1)
+    const mark = container.querySelector('[data-slot="agent-mark"]')
+    const button = screen.getByRole("button", { name: /Orchestrator/ })
+    // Class math only (jsdom has no layout): mark size-5 (20px) inside px-2.5 (10px) centers at 20px;
+    // items-center on the min-h-11 row with a 32px two-line text block + py-2 puts the center at 24px.
+    const markSize = Number(mark?.className.match(/size-(\d+(?:\.\d+)?)/)?.[1]) * 4
+    const insetX = Number(button.className.match(/px-(\d+(?:\.\d+)?)/)?.[1]) * 4
+    expect(Number(rails[0]?.className.match(/left-\[(\d+(?:\.\d+)?)px\]/)?.[1]) + 0.5).toBe(
+      insetX + markSize / 2,
+    )
+    expect(Number(rails[0]?.className.match(/top-(\d+(?:\.\d+)?)/)?.[1]) * 4).toBe(24)
+    // Rows stack with no gap, so h-full ends on the next mark center.
+    expect(rails[0]?.className).toContain("h-full")
+  })
+
+  it("tweens selection: connector tone, row press state and detail pop", () => {
+    const { container } = render(<DelegationChain chain={CHAIN} />)
+    expect(container.querySelector("ol.s02-list-in")).toBeTruthy()
+    expect(container.querySelector(".bg-brand\\/50")).toBeTruthy()
+
+    const leaf = screen.getByRole("button", { name: /Builder/ })
+    expect(leaf.className).toContain("active:scale-[0.99]")
+    expect(leaf.className).toContain("motion-reduce:transition-none")
+
+    fireEvent.click(leaf)
+    expect(leaf.getAttribute("aria-pressed")).toBe("true")
+    const detail = container.querySelector('[aria-live="polite"] .s02-item-in, [aria-live="polite"] [class*="s02-item-in"]')
+    expect(detail).toBeTruthy()
+    const pillWrap = leaf.querySelector("[class*='s02-item-in']")
+    expect(pillWrap).toBeTruthy()
+  })
 })

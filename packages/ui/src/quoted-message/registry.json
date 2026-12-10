@@ -21,7 +21,8 @@
     "utils",
     "bubble",
     "button",
-    "message"
+    "message",
+    "@kumi/hooks"
   ],
   "capabilities": {
     "ssr": true,

@@ -15,3 +15,5 @@ export function MetricCorrelationExample() {
     </div>
   )
 }
+
+export default MetricCorrelationExample

@@ -39,3 +39,5 @@ export function LighthouseCardExample() {
     </div>
   )
 }
+
+export default LighthouseCardExample

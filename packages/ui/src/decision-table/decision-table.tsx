@@ -26,7 +26,7 @@ function DecisionTable({
     <div
       data-slot="decision-table"
       className={cn(
-        "w-full max-w-xl overflow-x-auto rounded-2xl bg-card p-4 shadow-[var(--shadow-card)]",
+        "w-full max-w-xl overflow-x-auto overscroll-x-contain rounded-2xl bg-card p-4 shadow-[var(--shadow-card)]",
         className,
       )}
     >
@@ -36,8 +36,14 @@ function DecisionTable({
             <span className="font-sans text-sm font-normal tracking-normal text-foreground normal-case">
               {title}
             </span>
-            <span className="font-dotmatrix text-xs tracking-normal whitespace-nowrap text-muted-foreground uppercase">
-              RULES / {rules.length}
+            <span className="font-dotmatrix text-xs tracking-normal whitespace-nowrap text-muted-foreground uppercase tabular-nums">
+              RULES /{" "}
+              <span
+                key={rules.length}
+                className="inline-block motion-safe:[animation:s02-item-in_240ms_var(--ease-snappy)_both]"
+              >
+                {rules.length}
+              </span>
             </span>
           </span>
         </caption>
@@ -60,7 +66,7 @@ function DecisionTable({
             </th>
           </tr>
         </thead>
-        <tbody>
+        <tbody className="s02-list-in">
           {rules.length > 0 ? (
             rules.map((rule, ruleIndex) => {
               const matched = ruleIndex === matchedIndex
@@ -70,8 +76,10 @@ function DecisionTable({
                   data-matched={matched || undefined}
                   aria-current={matched || undefined}
                   className={cn(
-                    "transition-colors duration-200 ease-[var(--ease-snappy)]",
-                    matched ? "bg-brand/10" : "hover:bg-muted/40",
+                    "transition-[background-color,box-shadow] duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none",
+                    matched
+                      ? "bg-brand/10 shadow-[inset_2px_0_0_var(--brand)]"
+                      : "shadow-[inset_0_0_0_transparent] hover:bg-muted/40",
                   )}
                 >
                   {inputs.map((input, inputIndex) => (
@@ -85,6 +93,7 @@ function DecisionTable({
                     </td>
                   ))}
                   <td className="border-b border-border/30 px-3 py-2.5 text-sm font-normal whitespace-nowrap text-foreground">
+                    {matched ? <span className="sr-only">Matched rule: </span> : null}
                     {rule.output}
                   </td>
                 </tr>

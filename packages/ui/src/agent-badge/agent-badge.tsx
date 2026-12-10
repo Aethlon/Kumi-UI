@@ -42,13 +42,24 @@ function AgentBadge({
 }: AgentBadgeProps & AgentBadgeVariantProps) {
   if (status && !label && !model) {
     return (
-      <span data-slot="agent-badge" data-status={status} className={cn("inline-flex shrink-0", className)} {...props}>
-        <AgentStatusPill status={toPillStatus(status)} label={STATUS_LABEL[status]} />
+      <span
+        key={status}
+        data-slot="agent-badge"
+        data-status={status}
+        className={cn("s02-check-pop inline-flex shrink-0", className)}
+        {...props}
+      >
+        <AgentStatusPill
+          status={toPillStatus(status)}
+          label={STATUS_LABEL[status]}
+          className="transition-[background-color,color,box-shadow] duration-200 ease-[var(--ease-snappy)]"
+        />
       </span>
     )
   }
 
   const text = label ?? model ?? children
+  const textKey = typeof text === "string" || typeof text === "number" ? String(text) : undefined
 
   return (
     <Badge
@@ -56,11 +67,13 @@ function AgentBadge({
       data-slot="agent-badge"
       data-tone={tone ?? "neutral"}
       data-status={status}
-      className={cn("border-transparent", agentBadgeVariants({ tone, size }), className)}
+      className={cn("border-transparent tabular-nums", agentBadgeVariants({ tone, size }), className)}
       {...props}
     >
       {icon}
-      {text}
+      <span key={textKey} className="s02-pop-in inline-block">
+        {text}
+      </span>
     </Badge>
   )
 }

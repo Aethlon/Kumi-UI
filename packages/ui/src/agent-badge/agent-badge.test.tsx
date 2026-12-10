@@ -28,11 +28,25 @@ describe("AgentBadge", () => {
     expect(agentBadgeVariants({ tone: "brand" })).toContain("text-brand")
     expect(agentBadgeVariants({ size: "sm" })).toContain("text-[0.6rem]")
   })
+
+  it("replays the status entrance when the status changes", () => {
+    const { container, rerender } = render(<AgentBadge status="running" />)
+    const first = container.querySelector('[data-slot="agent-badge"]')
+    expect(first?.className).toContain("s02-check-pop")
+    rerender(<AgentBadge status="error" />)
+    const second = container.querySelector('[data-slot="agent-badge"]')
+    expect(second?.getAttribute("data-status")).toBe("error")
+    expect(second).not.toBe(first)
+    expect(second?.querySelector('[data-slot="agent-status-pill"]')?.className).toContain(
+      "duration-200",
+    )
+  })
 })
 
 describe("AgentBadgeExample", () => {
   it("cycles status and model tone", () => {
-    render(<Example />)
+    const { container } = render(<Example />)
+    expect(container.querySelector('[data-autoplay="static"]')).toBeTruthy()
     expect(screen.getByText("Running")).toBeTruthy()
     fireEvent.click(screen.getByRole("button", { name: "Cycle status" }))
     expect(screen.getByText("Online")).toBeTruthy()

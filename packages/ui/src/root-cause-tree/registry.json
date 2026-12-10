@@ -9,7 +9,7 @@
   "status": "stable",
   "files": [
     {
-      "path": "packages/ui/src/agents/root-cause-tree/root-cause-tree.tsx",
+      "path": "packages/ui/src/root-cause-tree/root-cause-tree.tsx",
       "type": "registry:ui"
     }
   ],

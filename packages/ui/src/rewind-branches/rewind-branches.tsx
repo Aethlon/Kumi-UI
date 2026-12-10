@@ -1,5 +1,6 @@
 import * as React from "react"
 import { ArrowCounterClockwise } from "@phosphor-icons/react"
+import { motion, useReducedMotion } from "motion/react"
 
 import { cn } from "@kumi/utils"
 
@@ -40,6 +41,7 @@ function RewindBranches({
 }) {
   const flaggedId = checkpoints.find((checkpoint) => checkpoint.active)?.id
   const lastId = checkpoints[checkpoints.length - 1]?.id
+  const reduceMotion = useReducedMotion()
   const [internalId, setInternalId] = React.useState<string | undefined>(
     defaultActiveId ?? flaggedId,
   )
@@ -120,24 +122,36 @@ function RewindBranches({
           {/* fork + new attempt lane */}
           {forked && branchYs.length > 0 ? (
             <>
-              <path
+              <motion.path
+                key={`fork-${active}`}
                 d={`M ${MAIN_X} ${centerY(activeIndex)} C ${MAIN_X + 84} ${centerY(activeIndex)}, ${BRANCH_X - 84} ${branchYs[0]}, ${BRANCH_X} ${branchYs[0]}`}
                 fill="none"
                 stroke="var(--brand)"
                 strokeWidth="2"
+                initial={reduceMotion ? false : { pathLength: 0, opacity: 0 }}
+                animate={{ pathLength: 1, opacity: 1 }}
+                transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
               />
               {branchYs.length > 1 ? (
-                <line
+                <motion.line
+                  key={`lane-${active}`}
                   x1={BRANCH_X}
                   y1={branchYs[0]}
                   x2={BRANCH_X}
                   y2={branchYs[branchYs.length - 1]}
                   stroke="var(--brand)"
                   strokeWidth="2"
+                  initial={reduceMotion ? false : { pathLength: 0 }}
+                  animate={{ pathLength: 1 }}
+                  transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1], delay: reduceMotion ? 0 : 0.15 }}
                 />
               ) : null}
               {branchYs.map((y, offset) => (
-                <g key={`${newAttempt[offset]}-${offset}`}>
+                <g
+                  key={`${newAttempt[offset]}-${offset}`}
+                  style={{ animationDelay: `${offset * 40}ms` }}
+                  className="s02-reveal motion-reduce:animate-none"
+                >
                   <circle cx={BRANCH_X} cy={y} r="10" fill="var(--card)" stroke="var(--brand)" strokeWidth="2" />
                   <circle cx={BRANCH_X} cy={y} r="3.5" fill="var(--brand)" />
                   <text
@@ -185,8 +199,10 @@ function RewindBranches({
                     select(checkpoint.id)
                   }
                 }}
-                className="cursor-pointer outline-none"
-                opacity={isFuture ? 0.45 : 1}
+                className={cn(
+                  "group cursor-pointer outline-none transition-opacity duration-150 ease-[var(--ease-snappy)] hover:opacity-100 focus-visible:opacity-100 active:opacity-70 [&:focus-visible>circle:first-of-type]:stroke-2 [&:focus-visible>circle:first-of-type]:stroke-ring motion-reduce:transition-none",
+                  isFuture && "opacity-[0.45]",
+                )}
               >
                 <circle cx={MAIN_X} cy={y} r="17" fill="transparent" />
                 {isActive ? (
@@ -200,11 +216,13 @@ function RewindBranches({
                   stroke={isFuture ? "var(--muted-foreground)" : "none"}
                   strokeDasharray={isFuture ? "3 2" : undefined}
                   strokeWidth="1.5"
+                  className="transition-[fill,stroke] duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none"
                 />
                 <text
                   x={MAIN_X + 20}
                   y={y + 1}
                   fontSize="13"
+                  className="transition-[fill] duration-200 ease-[var(--ease-snappy)]"
                   style={{
                     fill: isActive ? "var(--foreground)" : isFuture ? "var(--muted-foreground)" : "var(--foreground)",
                     fontFamily: "var(--font-sans)",
@@ -243,7 +261,13 @@ function RewindBranches({
       {checkpoints.length > 0 ? (
         <p className="font-dotmatrix text-[0.65rem] tracking-widest tabular-nums uppercase">
           <span className="text-muted-foreground">{forked ? "REWOUND TO / " : "HEAD / "}</span>
-          <span className={forked ? "text-brand" : "text-foreground"}>
+          <span
+            key={active}
+            className={cn(
+              "s02-pop-in inline-block transition-colors duration-200 ease-[var(--ease-snappy)] motion-reduce:animate-none",
+              forked ? "text-brand" : "text-foreground",
+            )}
+          >
             {forked ? checkpoints[activeIndex]?.label : checkpoints[checkpoints.length - 1]?.label}
           </span>
         </p>

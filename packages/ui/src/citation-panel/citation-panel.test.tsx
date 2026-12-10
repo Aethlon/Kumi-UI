@@ -38,4 +38,37 @@ describe("CitationPanel", () => {
     fireEvent.click(screen.getByRole("button", { name: "Jump to claim" }))
     expect(screen.getByText(/JUMPED TO \/ C1/)).toBeTruthy()
   })
+
+  it("toggles the citation body through the open-state reveal", () => {
+    const { container } = render(<CitationPanel citations={CITATIONS} />)
+    const body = container.querySelector('[data-slot="citation-body"]') as HTMLElement
+    expect(body.dataset.state).toBe("open")
+    expect(body.className).toContain("[grid-template-rows:1fr]")
+    expect(body.className).toContain("motion-reduce:transition-none")
+
+    fireEvent.click(screen.getByRole("button", { name: /Citation 1:/ }))
+
+    expect(body.dataset.state).toBe("closed")
+    expect(body.className).toContain("[grid-template-rows:0fr]")
+    expect(body.getAttribute("aria-hidden")).toBe("true")
+    expect(screen.queryByRole("button", { name: "Jump to claim" })).toBeNull()
+  })
+
+  it("wires aria-controls to the body and staggers row entrances", () => {
+    const two = [
+      ...CITATIONS,
+      { ...CITATIONS[0], id: "c2", index: 2, title: "Motion contract" },
+    ]
+    const { container } = render(<CitationPanel citations={two} />)
+    const trigger = screen.getByRole("button", { name: /Citation 1:/ })
+    const bodyId = trigger.getAttribute("aria-controls")
+    expect(bodyId).toBeTruthy()
+    expect(container.querySelector(`#${bodyId}`)).toBeTruthy()
+
+    const rows = Array.from(container.querySelectorAll("ol > li")) as HTMLElement[]
+    expect(rows[0]?.style.animationDelay).toBe("0ms")
+    expect(rows[1]?.style.animationDelay).toBe("40ms")
+    expect(trigger.className).toContain("min-h-11")
+    expect(trigger.className).toContain("active:scale-[0.99]")
+  })
 })

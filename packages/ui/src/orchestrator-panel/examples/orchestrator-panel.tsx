@@ -11,34 +11,83 @@ const INITIAL: OrchestratorDelegation[] = [
 ]
 
 const SEQUENCE: OrchestratorDelegation["status"][] = ["idle", "running", "waiting", "done"]
+const LOOP_MS = 2700
 
 function nextStatus(status: OrchestratorDelegation["status"]): OrchestratorDelegation["status"] {
   const index = SEQUENCE.indexOf(status)
   return SEQUENCE[(index + 1) % SEQUENCE.length] ?? "idle"
 }
 
+/* Living demo loop: advances one delegation every 2.7s, round-robin. Hover or
+   focus pauses it, any manual advance hands over, reduced motion never starts. */
+function useLivingLoop(tick: () => void, intervalMs = LOOP_MS) {
+  const tickRef = React.useRef(tick)
+  tickRef.current = tick
+  const [engaged, setEngaged] = React.useState(false)
+  const [paused, setPaused] = React.useState(false)
+  const [reduced, setReduced] = React.useState(false)
+
+  React.useEffect(() => {
+    const query = window.matchMedia?.("(prefers-reduced-motion: reduce)")
+    if (!query) return
+    const sync = () => setReduced(query.matches)
+    sync()
+    query.addEventListener?.("change", sync)
+    return () => query.removeEventListener?.("change", sync)
+  }, [])
+
+  React.useEffect(() => {
+    if (engaged || paused || reduced) return
+    const timer = window.setInterval(() => tickRef.current(), intervalMs)
+    return () => window.clearInterval(timer)
+  }, [engaged, paused, reduced, intervalMs])
+
+  return {
+    handOver: () => setEngaged(true),
+    pauseProps: {
+      onPointerEnter: () => setPaused(true),
+      onPointerLeave: () => setPaused(false),
+      onFocusCapture: () => setPaused(true),
+      onBlurCapture: () => setPaused(false),
+    },
+  }
+}
+
 export function OrchestratorPanelExample() {
   const [delegations, setDelegations] = React.useState(INITIAL)
+  const [phase, setPhase] = React.useState(0)
 
   const advance = (id: string) =>
     setDelegations((prev) =>
       prev.map((d) => (d.id === id ? { ...d, status: nextStatus(d.status) } : d)),
     )
 
+  const { handOver, pauseProps } = useLivingLoop(() => {
+    const target = INITIAL[phase % INITIAL.length]
+    if (target) advance(target.id)
+    setPhase((value) => value + 1)
+  })
+
   return (
-    <div className="flex w-full max-w-xl flex-col gap-2">
+    <div className="flex w-full max-w-xl flex-col gap-2" {...pauseProps}>
       <OrchestratorPanel
         title="Orchestrator"
         subtitle="Delegations for the morning release — advance a row to move it along"
         delegations={delegations}
-        onAdvanceDelegation={advance}
+        onAdvanceDelegation={(id) => {
+          handOver()
+          advance(id)
+        }}
       />
       <div className="flex gap-2">
         <Button
           type="button"
           size="sm"
           variant="secondary"
-          onClick={() => setDelegations(INITIAL)}
+          onClick={() => {
+            handOver()
+            setDelegations(INITIAL)
+          }}
         >
           Reset delegations
         </Button>
@@ -46,3 +95,5 @@ export function OrchestratorPanelExample() {
     </div>
   )
 }
+
+export default OrchestratorPanelExample

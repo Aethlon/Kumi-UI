@@ -19,7 +19,7 @@ export default function WorkerStatusExample() {
             variant={status === value ? "default" : "secondary"}
             aria-pressed={status === value}
             onClick={() => setStatus(value)}
-            className="min-h-9 sm:min-h-7"
+            className="min-h-11 sm:min-h-7"
           >
             {value}
           </Button>

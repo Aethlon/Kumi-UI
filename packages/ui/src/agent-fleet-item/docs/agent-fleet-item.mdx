@@ -52,6 +52,8 @@ export default function AgentFleetItemDemo() {
 
 ## Motion
 
+- The load meter fills from zero to its value; the row arrow reveals on hover and keyboard focus, and rows press to 0.99.
+
 - State morphs (pending → approved, running → complete) fade and shift a few pixels with ease-smooth.
 - Spinners and breathing dots are the only continuous motion, and they stop when the state settles.
 - prefers-reduced-motion is honoured globally, so motion collapses for users who request it.

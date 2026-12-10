@@ -26,8 +26,10 @@ import { AgentActions } from "@kumi/ui/agent-actions"
 
 ## Accessibility
 
-- Exposed as `role="toolbar"` with arrow-key friendly native buttons in DOM order.
-- Visible focus rings come from Button; motion is an eased scale/color tween only.
+- Exposed as `role="toolbar"` with `aria-orientation` matching `orientation`.
+- Arrow keys traverse the actions (`ArrowRight`/`ArrowLeft`, `ArrowUp`/`ArrowDown` when stacked), `Home`/`End` jump to the ends.
+- Visible focus rings come from Button; targets are 44px tall on touch screens.
+- Actions enter with a short staggered reveal. Motion is an eased scale/color tween only and collapses under `prefers-reduced-motion`.
 
 ## Do / Don't
 

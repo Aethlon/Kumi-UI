@@ -2,6 +2,12 @@
 
 Interactive n8n-style pan/zoom workflow node canvas with draggable nodes, typed port wiring, topological execution simulation, minimap HUD, and parameter inspector.
 
+## Motion
+
+- Nodes and edges enter on a staggered reveal; the add-node menu and pending-connection banner run staged `s02-menu-in` / `s02-menu-out` before unmounting.
+- The inspector fades out before it leaves the layout, the zoom readout pops on change, and edge highlights tween stroke width and opacity.
+- Port handles keep a 44px touch hit area around their 12px dot; every transition collapses under `prefers-reduced-motion`.
+
 ## When to use
 
 - Visual orchestration editors, agentic runbook builders, or multi-branch automation pipelines.

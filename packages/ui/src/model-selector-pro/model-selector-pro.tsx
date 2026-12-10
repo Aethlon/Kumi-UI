@@ -1,6 +1,6 @@
 import * as React from "react"
 import { cva, type VariantProps } from "class-variance-authority"
-import { Cpu, MagnifyingGlass } from "@phosphor-icons/react"
+import { Check, Cpu, MagnifyingGlass, X } from "@phosphor-icons/react"
 
 import { cn } from "@kumi/utils"
 
@@ -129,8 +129,18 @@ function ModelSelectorPro({
           placeholder={searchPlaceholder}
           aria-label="Search models"
           disabled={disabled}
-          className="pl-9"
+          className="pr-10 pl-9"
         />
+        {query ? (
+          <button
+            type="button"
+            aria-label="Clear search"
+            onClick={() => setQuery("")}
+            className="absolute top-1/2 right-1 grid size-8 -translate-y-1/2 place-items-center rounded-md text-muted-foreground transition-[background-color,color,transform] duration-150 ease-[var(--ease-snappy)] outline-none hover:bg-accent hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-95 max-sm:size-11 motion-reduce:transition-none motion-reduce:active:scale-100"
+          >
+            <X size={14} weight="light" aria-hidden />
+          </button>
+        ) : null}
       </div>
 
       <Select value={selectedValue} disabled={disabled} onValueChange={handleChange}>
@@ -163,10 +173,15 @@ function ModelSelectorPro({
 
       {showMeta && selected ? (
         <div
+          key={selected.value}
           aria-live="polite"
-          className="flex flex-wrap items-center gap-x-3 gap-y-1.5 border-t border-border/35 pt-2.5 text-xs font-normal text-muted-foreground"
+          data-selected-model={selected.value}
+          className="s02-list-in flex flex-wrap items-center gap-x-3 gap-y-1.5 border-t border-border/35 pt-2.5 text-xs font-normal text-muted-foreground"
         >
-          <span className="text-foreground">{selected.label}</span>
+          <span className="inline-flex items-center gap-1 text-foreground">
+            <Check size={12} weight="light" aria-hidden className="s02-check-pop text-rx-emerald" />
+            {selected.label}
+          </span>
           {selected.provider ? <span>{selected.provider}</span> : null}
           {selected.tier ? (
             <Badge variant="outline">

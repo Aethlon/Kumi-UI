@@ -1,4 +1,4 @@
-import { cleanup, fireEvent, render, screen } from "@testing-library/react"
+import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react"
 import { afterEach, describe, expect, it, vi } from "vitest"
 
 import { DeployCard } from "./deploy-card"
@@ -87,5 +87,38 @@ describe("DeployCard", () => {
       <DeployCard title="api-gateway" environment="Production" status="live" disabled onRollback={vi.fn()} />,
     )
     expect(screen.queryByRole("button", { name: /Roll back/ })).toBeNull()
+  })
+
+  it("stages the confirm surface in and out before unmounting", async () => {
+    const { container } = render(
+      <DeployCard title="api-gateway" environment="Production" status="live" onRollback={vi.fn()} />,
+    )
+    const rollback = screen.getByRole("button", { name: /Roll back/ })
+    expect(rollback.className).toContain("min-h-11")
+
+    fireEvent.click(rollback)
+    const surface = () => container.querySelector('[data-slot="deploy-card-confirm"]') as HTMLElement
+    expect(surface().getAttribute("data-open")).toBe("true")
+    expect(surface().className).toContain("transition-[grid-template-rows,opacity]")
+    expect(surface().className).toContain("motion-reduce:transition-none")
+
+    fireEvent.click(screen.getByRole("button", { name: /Cancel/ }))
+    expect(surface().getAttribute("data-open")).toBe("false")
+    expect(surface().className).toContain("grid-rows-[0fr]")
+    await waitFor(() => expect(surface()).toBeNull())
+  })
+
+  it("keeps status tone and progress motion reduced-motion safe", () => {
+    const { container, rerender } = render(
+      <DeployCard title="api-gateway" environment="Production" status="deploying" progress={20} />,
+    )
+    const badge = container.querySelector("[data-status] [class*='transition-colors']") as HTMLElement
+    expect(badge).toBeTruthy()
+    const fill = container.querySelector('[role="progressbar"] span') as HTMLElement
+    expect(fill.className).toContain("motion-reduce:transition-none")
+    expect(container.querySelector('[data-slot="deploy-card"]')?.getAttribute("aria-busy")).toBe("true")
+
+    rerender(<DeployCard title="api-gateway" environment="Production" status="live" />)
+    expect(container.querySelector('[data-slot="deploy-card"]')?.getAttribute("aria-busy")).toBeNull()
   })
 })

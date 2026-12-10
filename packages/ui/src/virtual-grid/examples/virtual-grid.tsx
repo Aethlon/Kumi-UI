@@ -54,3 +54,5 @@ export function VirtualGridExample() {
     </div>
   )
 }
+
+export default VirtualGridExample

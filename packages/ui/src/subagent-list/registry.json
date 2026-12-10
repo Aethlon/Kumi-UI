@@ -24,7 +24,7 @@
     "class-variance-authority",
     "@phosphor-icons/react"
   ],
-  "registryDependencies": ["badge"],
+  "registryDependencies": ["agent-ui", "badge"],
   "variants": {
     "variant": ["default", "quiet"],
     "size": ["sm", "md", "lg"]

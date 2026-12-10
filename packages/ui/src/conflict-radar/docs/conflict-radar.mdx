@@ -53,9 +53,9 @@ export default function ConflictRadarDemo() {
 
 ## Motion
 
-- State morphs (pending → approved, running → complete) fade and shift a few pixels with ease-smooth.
-- Spinners and breathing dots are the only continuous motion, and they stop when the state settles.
-- prefers-reduced-motion is honoured globally, so motion collapses for users who request it.
+- Choice cards tween background, text and shadow (`200ms`, `--ease-snappy`) with `active:scale-[0.98]`; the selected card pops a check and the resolution bar grows on mount.
+- Conflict groups cascade in at 50ms intervals (capped at 250ms).
+- The example resolves one conflict every 2.6s and clears the board, pauses on hover/focus, hands over on the first pick, and never loops under `prefers-reduced-motion`.
 - Transitions are eased tweens only — never spring physics.
 
 ## When to use

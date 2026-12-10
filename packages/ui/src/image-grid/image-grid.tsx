@@ -1,12 +1,87 @@
 import * as React from "react"
 import { Check } from "@phosphor-icons/react"
 
+import { useLongPress } from "@kumi/hooks"
 import { cn } from "@kumi/utils"
 
 import { Badge } from "../badge/badge"
 import { Button } from "../button/button"
 import { imageGridVariants } from "./image-grid.variants"
 import type { ImageGridItem, ImageGridProps } from "./image-grid.types"
+
+interface ImageGridTileProps {
+  image: ImageGridItem
+  isSelected: boolean
+  onToggle: (image: ImageGridItem) => void
+  onLongPress?: (image: ImageGridItem) => void
+}
+
+function ImageGridTile({ image, isSelected, onToggle, onLongPress }: ImageGridTileProps) {
+  const longPress = useLongPress({
+    onLongPress: onLongPress ? () => onLongPress(image) : undefined,
+    disabled: !onLongPress,
+  })
+
+  function handleKeyDown(event: React.KeyboardEvent<HTMLButtonElement>) {
+    longPress.handlers.onKeyDown(event)
+    if ((event.shiftKey && event.key === "F10") || event.key === "ContextMenu") {
+      longPress.handlers.onClickCapture({
+        preventDefault() {},
+        stopPropagation() {},
+      } as unknown as React.MouseEvent)
+    }
+  }
+  return (
+    <button
+      type="button"
+      data-slot="image-grid-tile"
+      data-holding={longPress.pressing || undefined}
+      aria-pressed={isSelected}
+      aria-label={`${image.alt}${isSelected ? ", selected" : ""}`}
+      onClick={() => onToggle(image)}
+      {...longPress.handlers}
+      onKeyDown={handleKeyDown}
+      className={cn(
+        "group relative min-w-0 overflow-hidden rounded-lg border bg-muted text-left outline-none transition-[border-color,box-shadow,transform] duration-[120ms] ease-[var(--ease-snappy)] focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-[0.98] motion-reduce:transition-none motion-reduce:active:scale-100",
+        isSelected
+          ? "border-border bg-card ring-3 ring-ring/50"
+          : "border-border/35 hover:border-border hover:bg-accent/60",
+      )}
+    >
+      <span data-slot="image-grid-tile-media" className="block w-full overflow-hidden bg-muted">
+        <img
+          src={image.src}
+          alt=""
+          loading="lazy"
+          className="size-full object-cover transition-transform duration-[var(--duration-layout)] ease-[var(--ease-smooth)] group-hover:scale-[1.03] group-focus-visible:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover:scale-100 motion-reduce:group-focus-visible:scale-100"
+        />
+      </span>
+      {isSelected ? (
+        <span
+          aria-hidden="true"
+          className="s02-check-pop absolute top-2 right-2 inline-flex size-5 items-center justify-center rounded-full bg-foreground text-background shadow-[var(--shadow-surface)] motion-reduce:animate-none"
+        >
+          <Check size={12} weight="bold" />
+        </span>
+      ) : null}
+      {image.caption ? (
+        <span className="block truncate px-2 py-1.5 text-xs font-normal text-foreground">
+          {image.caption}
+        </span>
+      ) : null}
+      {image.meta ? <span className="sr-only">{image.meta}</span> : null}
+      <span
+        aria-hidden
+        data-slot="image-grid-hold"
+        className="absolute bottom-0 left-2 h-0.5 rounded-full bg-brand transition-[width] ease-linear motion-reduce:transition-none"
+        style={{
+          width: longPress.pressing ? "calc(100% - 1rem)" : "0%",
+          transitionDuration: longPress.pressing ? `${longPress.threshold}ms` : "120ms",
+        }}
+      />
+    </button>
+  )
+}
 
 function ImageGrid({
   images = [],
@@ -17,6 +92,7 @@ function ImageGrid({
   selectedIds,
   defaultSelectedIds = [],
   onSelectionChange,
+  onLongPress,
   showSelectionBadge = true,
   className,
   ...props
@@ -49,12 +125,25 @@ function ImageGrid({
         <span className="min-w-0 truncate text-sm font-normal text-muted-foreground">{label}</span>
         <div className="flex shrink-0 items-center gap-2">
           {showSelectionBadge ? (
-            <Badge variant="outline" aria-live="polite" className="font-dotmatrix">
-              {selectedImages.length} selected
+            <Badge variant="outline" aria-live="polite" className="font-dotmatrix tabular-nums">
+              <span key={selectedImages.length} className="sr-only">
+                {selectedImages.length} selected
+              </span>
+              <span aria-hidden="true" className="inline-flex items-baseline gap-1">
+                <span key={`n-${selectedImages.length}`} className="s02-pop-in inline-block motion-reduce:animate-none">
+                  {selectedImages.length}
+                </span>
+                selected
+              </span>
             </Badge>
           ) : null}
           {selectedImages.length > 0 ? (
-            <Button variant="ghost" size="sm" onClick={clear}>
+            <Button
+              variant="ghost"
+              size="sm"
+              onClick={clear}
+              className="min-h-11 transition-[transform,background-color,color] duration-[120ms] ease-[var(--ease-snappy)] active:scale-[0.98] motion-reduce:active:scale-100 sm:min-h-8"
+            >
               Clear
             </Button>
           ) : null}
@@ -71,53 +160,15 @@ function ImageGrid({
           aria-label={label}
           className={cn(imageGridVariants({ columns, aspect }))}
         >
-          {images.map((image) => {
-            const isSelected = selected.includes(image.id)
-            return (
-              <button
-                key={image.id}
-                type="button"
-                data-slot="image-grid-tile"
-                aria-pressed={isSelected}
-                aria-label={`${image.alt}${isSelected ? ", selected" : ""}`}
-                onClick={() => toggle(image)}
-                className={cn(
-                  "group relative min-w-0 overflow-hidden rounded-lg border bg-muted text-left transition-[border-color,box-shadow,transform] duration-200 ease-[var(--ease-snappy)] outline-none focus-visible:ring-3 focus-visible:ring-ring/50",
-                  isSelected
-                    ? "border-border bg-card ring-3 ring-ring/50"
-                    : "border-border/35 hover:border-border hover:bg-accent/60",
-                )}
-              >
-                <span
-                  data-slot="image-grid-tile-media"
-                  className="block w-full overflow-hidden bg-muted"
-                >
-                  <img
-                    src={image.src}
-                    alt=""
-                    loading="lazy"
-                    className="size-full object-cover transition-transform duration-[var(--duration-layout)] ease-[var(--ease-smooth)] group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
-                  />
-                </span>
-                {isSelected ? (
-                  <span
-                    aria-hidden="true"
-                    className="absolute top-2 right-2 inline-flex size-5 items-center justify-center rounded-full bg-foreground text-background shadow-[var(--shadow-surface)]"
-                  >
-                    <Check size={12} weight="bold" />
-                  </span>
-                ) : null}
-                {image.caption ? (
-                  <span className="block truncate px-2 py-1.5 text-xs font-normal text-foreground">
-                    {image.caption}
-                  </span>
-                ) : null}
-                {image.meta ? (
-                  <span className="sr-only">{image.meta}</span>
-                ) : null}
-              </button>
-            )
-          })}
+          {images.map((image) => (
+            <ImageGridTile
+              key={image.id}
+              image={image}
+              isSelected={selected.includes(image.id)}
+              onToggle={toggle}
+              onLongPress={onLongPress}
+            />
+          ))}
         </div>
       )}
     </div>

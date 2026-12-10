@@ -68,14 +68,27 @@ function MultiSelect({
           render={
             <Button
               variant="outline"
-              className="h-9 w-full justify-between font-normal"
+              className="min-h-11 w-full touch-manipulation justify-between font-normal duration-[120ms] active:scale-[0.98] sm:min-h-9"
             />
           }
         >
           <span className="truncate">
-            {selected.length > 0
-              ? `${selected.length} selected`
-              : placeholder}
+            {selected.length > 0 ? (
+              <>
+                <span
+                  key={selected.length}
+                  data-slot="multi-select-count"
+                  data-count={selected.length}
+                  className="s02-pop-in inline-block tabular-nums"
+                  style={{ animationDuration: "250ms" }}
+                >
+                  {selected.length}
+                </span>{" "}
+                selected
+              </>
+            ) : (
+              placeholder
+            )}
           </span>
           <ChevronDownIcon />
         </PopoverTrigger>
@@ -91,6 +104,7 @@ function MultiSelect({
                     <CommandItem
                       key={option.value}
                       value={option.label}
+                      className="min-h-11 touch-manipulation transition-[background-color,color,transform] duration-[120ms] ease-[var(--ease-snappy)] motion-reduce:transition-none data-highlighted:translate-x-0.5 active:scale-[0.98]"
                       onSelect={() => toggle(option.value)}
                     >
                       <Checkbox
@@ -114,6 +128,8 @@ function MultiSelect({
             <Chip
               key={option.value}
               variant="secondary"
+              className="s02-pop-in"
+              style={{ animationDuration: "200ms" }}
               onRemove={() => remove(option.value)}
               removeLabel={`Remove ${option.label}`}
             >

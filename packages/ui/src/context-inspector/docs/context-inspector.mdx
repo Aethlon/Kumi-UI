@@ -24,6 +24,12 @@ Context segment breakdown with switches that include or exclude each segment fro
 - Each row has a `Switch` labelled "Include {segment}", so toggling works by keyboard and screen reader.
 - The header total is `aria-live="polite"`; the free-token footer restates the math in text.
 
+## Motion
+
+- The stacked bar grows from zero on mount with a 40ms-per-segment stagger (capped at 240ms); the percent readout re-reveals on change and the warning tone tweens to `--rx-amber`.
+- Rows cascade in and the switch carries an expanded 44px hit area on touch.
+- The example adds a conversation turn every 2.4s then wraps, pauses on hover/focus, hands over on the first button press, and never loops under `prefers-reduced-motion`.
+
 ## Do / Don't
 
 - Do reflect toggles into the next request payload via `onSegmentToggle` — the visual state alone sends nothing.

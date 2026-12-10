@@ -26,3 +26,5 @@ export function SlaMeterExample() {
     </div>
   )
 }
+
+export default SlaMeterExample

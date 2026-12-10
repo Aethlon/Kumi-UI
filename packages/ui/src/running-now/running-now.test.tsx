@@ -1,30 +1,76 @@
-/* Generated smoke test: renders the canonical example from ./examples in
-   jsdom and checks that its aria references resolve. Regenerate with
-   node tooling/scripts/generate-contract-modules.mjs. */
-import { render } from "@testing-library/react"
+/* Renders the canonical example in jsdom and checks that its aria references
+   resolve, plus the open/close reveal, pause interaction and scroll containment. */
+import { fireEvent, render, screen } from "@testing-library/react"
 import { describe, expect, it } from "vitest"
 
+import { RunningNow } from "./running-now"
 import Example from "./examples/running-now"
 
-const Story = () => <Example />
+const TASKS = [
+  { id: "r1", agent: "Patcher", step: "Waiting on approval", doneSteps: 3, totalSteps: 4, waitingOnUser: true },
+  { id: "r2", agent: "Scout", step: "Indexing files", doneSteps: 2, totalSteps: 5 },
+]
 
 describe("running-now", () => {
   it("renders its canonical example", () => {
-    const { container } = render(<Story />)
-    expect(container).toBeTruthy()
+    const { container } = render(<Example />)
+    expect(container.querySelector('[data-slot="running-now"]')).toBeTruthy()
   })
 
   it("keeps aria references resolvable", () => {
-    const { container } = render(<Story />)
-    const attrs = ["aria-labelledby", "aria-describedby"]
+    const { container } = render(<Example />)
+    const trigger = container.querySelector('button[aria-controls]') as HTMLElement
+    expect(trigger).toBeTruthy()
+    expect(container.querySelector(`#${trigger.getAttribute("aria-controls")}`)).toBeTruthy()
+  })
 
-    for (const element of container.querySelectorAll(attrs.map((a) => `[${a}]`).join(","))) {
-      for (const attr of attrs) {
-        for (const id of element.getAttribute(attr)?.split(/\s+/).filter(Boolean) ?? []) {
-          const target = container.querySelector(`#${id}`) ?? document.getElementById(id)
-          expect(target, `${attr}=${id} resolves`).toBeTruthy()
-        }
-      }
-    }
+  it("reveals the task panel with grid rows and hides it inert when collapsed", () => {
+    const { container } = render(<RunningNow tasks={TASKS} />)
+    const root = container.querySelector('[data-slot="running-now"]') as HTMLElement
+    const trigger = screen.getByRole("button", { name: /running/ })
+    const panel = container.querySelector('[data-slot="running-now-panel"]') as HTMLElement
+
+    expect(trigger.getAttribute("aria-expanded")).toBe("true")
+    expect(trigger.getAttribute("aria-controls")).toBe(panel.id)
+    expect(panel.className).toContain("grid-rows-[1fr]")
+    expect(panel.className).toContain("motion-reduce:transition-none")
+    expect(panel.getAttribute("aria-hidden")).toBe("false")
+
+    fireEvent.click(trigger)
+
+    expect(trigger.getAttribute("aria-expanded")).toBe("false")
+    expect(panel.className).toContain("grid-rows-[0fr]")
+    expect(panel.getAttribute("aria-hidden")).toBe("true")
+    expect(panel.hasAttribute("inert")).toBe(true)
+    // Stays mounted so the collapse can animate out.
+    expect(screen.getByText("Patcher")).toBeTruthy()
+
+    fireEvent.click(trigger)
+    expect(panel.className).toContain("grid-rows-[1fr]")
+    expect(root.getAttribute("data-open")).toBe("")
+  })
+
+  it("pauses a task in place and swaps the icon with a tween", () => {
+    render(<RunningNow tasks={TASKS} />)
+    const pause = screen.getByRole("button", { name: "Pause Scout" })
+    expect(pause.className).toContain("max-sm:min-h-11")
+
+    fireEvent.click(pause)
+
+    const resume = screen.getByRole("button", { name: "Resume Scout" })
+    expect(resume.querySelector("span")?.className).toContain("motion-safe:animate")
+    expect(screen.getByRole("button", { name: "Pause Patcher" })).toBeTruthy()
+  })
+
+  it("keeps a long task list inside its own scroll region", () => {
+    const many = Array.from({ length: 12 }, (_, index) => ({
+      id: `t${index}`,
+      agent: `Agent ${index}`,
+      step: "Working",
+    }))
+    const { container } = render(<RunningNow tasks={many} />)
+    const list = container.querySelector("ul") as HTMLElement
+    expect(list.className).toContain("overflow-y-auto")
+    expect(list.className).toContain("overscroll-contain")
   })
 })

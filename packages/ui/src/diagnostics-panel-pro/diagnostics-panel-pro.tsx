@@ -72,6 +72,7 @@ function DiagnosticsPanelPro({
 }: DiagnosticsPanelProProps & DiagnosticsPanelProVariantProps) {
   const [running, setRunning] = React.useState(false)
   const [hasRun, setHasRun] = React.useState(false)
+  const [runId, setRunId] = React.useState(0)
   const timerRef = React.useRef<ReturnType<typeof setTimeout> | null>(null)
   const checksRef = React.useRef(checks)
   checksRef.current = checks
@@ -94,6 +95,7 @@ function DiagnosticsPanelPro({
       timerRef.current = null
       setRunning(false)
       setHasRun(true)
+      setRunId((id) => id + 1)
       onRunCompleteRef.current?.(checksRef.current)
     }, Math.max(0, runDurationMs))
   }, [disabled, runDurationMs, running])
@@ -117,11 +119,16 @@ function DiagnosticsPanelPro({
       className={cn(diagnosticsPanelProVariants({ variant, size }), className)}
       {...props}
     >
-      <div className="flex items-start justify-between gap-3">
+      <div className="flex flex-wrap items-start justify-between gap-3">
         <div className="flex min-w-0 flex-col gap-0.5">
           <span className="truncate text-sm text-foreground">{title}</span>
           <span aria-live="polite" className="flex flex-wrap items-center gap-x-1.5 font-dotmatrix text-xs text-muted-foreground tabular-nums">
-            <span>{summary}</span>
+            <span
+              key={summary}
+              className="inline-block motion-safe:[animation:s02-item-in_240ms_var(--ease-snappy)_both]"
+            >
+              {summary}
+            </span>
             {showLastRun ? (
               <span className="flex items-center gap-1.5">
                 <span aria-hidden>·</span>
@@ -132,12 +139,20 @@ function DiagnosticsPanelPro({
         </div>
         <span className="flex shrink-0 flex-wrap items-center justify-end gap-1.5">
           {counts.fail > 0 ? (
-            <Badge variant="outline" className="bg-rx-rose/10 font-dotmatrix text-[0.65rem] text-rx-rose">
+            <Badge
+              key={`fail-${counts.fail}`}
+              variant="outline"
+              className="bg-rx-rose/10 font-dotmatrix text-[0.65rem] text-rx-rose motion-safe:[animation:s02-item-in_240ms_var(--ease-snappy)_both]"
+            >
               {`${counts.fail} FAIL`}
             </Badge>
           ) : null}
           {counts.warn > 0 ? (
-            <Badge variant="outline" className="bg-rx-amber/10 font-dotmatrix text-[0.65rem] text-rx-amber">
+            <Badge
+              key={`warn-${counts.warn}`}
+              variant="outline"
+              className="bg-rx-amber/10 font-dotmatrix text-[0.65rem] text-rx-amber motion-safe:[animation:s02-item-in_240ms_var(--ease-snappy)_both]"
+            >
               {`${counts.warn} WARN`}
             </Badge>
           ) : null}
@@ -147,7 +162,7 @@ function DiagnosticsPanelPro({
             size="sm"
             disabled={disabled || running || checks.length === 0}
             onClick={run}
-            className="shrink-0 gap-1.5"
+            className="min-h-11 shrink-0 gap-1.5 active:scale-[0.98] sm:min-h-7"
           >
             <CircleNotch
               size={14}
@@ -174,7 +189,7 @@ function DiagnosticsPanelPro({
                   {group.name}
                 </p>
               ) : null}
-              <ul className="flex flex-col">
+              <ul key={runId} className="s02-list-in flex flex-col">
                 {group.checks.map((check) => {
                   const status: DiagnosticsProStatus = running ? "pending" : check.status
                   const Icon = STATUS_ICON[status]
@@ -183,19 +198,26 @@ function DiagnosticsPanelPro({
                       key={check.id}
                       data-diagnostic-check={check.id}
                       data-status={status}
-                      className="flex items-center justify-between gap-3 border-b border-border/35 py-2 last:border-b-0"
+                      className="flex items-center justify-between gap-3 border-b border-border/35 py-2 transition-colors duration-200 ease-[var(--ease-snappy)] last:border-b-0 motion-reduce:transition-none"
                     >
                       <span className="flex min-w-0 items-center gap-2">
-                        <Icon
-                          size={16}
-                          weight="light"
-                          aria-hidden="true"
+                        <span
+                          key={status}
                           className={cn(
-                            "shrink-0",
+                            "inline-flex shrink-0 transition-colors duration-200 ease-[var(--ease-snappy)]",
                             STATUS_CLASS[status],
-                            running && status === "pending" && "animate-spin motion-reduce:animate-none",
+                            "motion-safe:[animation:s02-item-in_240ms_var(--ease-snappy)_both]",
                           )}
-                        />
+                        >
+                          <Icon
+                            size={16}
+                            weight="light"
+                            aria-hidden="true"
+                            className={cn(
+                              running && status === "pending" && "animate-spin motion-reduce:animate-none",
+                            )}
+                          />
+                        </span>
                         <span className="min-w-0">
                           <span className="block truncate text-sm text-foreground">{check.label}</span>
                           {check.detail ? (
@@ -209,7 +231,7 @@ function DiagnosticsPanelPro({
                             {check.duration}
                           </span>
                         ) : null}
-                        <span className={cn("text-xs", STATUS_CLASS[status])}>
+                        <span className={cn("text-xs transition-colors duration-200 ease-[var(--ease-snappy)]", STATUS_CLASS[status])}>
                           {STATUS_WORD[status]}
                           {status === "pending" && !running ? "…" : ""}
                         </span>

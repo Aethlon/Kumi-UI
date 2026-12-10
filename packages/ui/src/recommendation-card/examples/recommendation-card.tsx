@@ -43,3 +43,5 @@ export function RecommendationCardExample() {
     </div>
   )
 }
+
+export default RecommendationCardExample

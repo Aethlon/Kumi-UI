@@ -1,4 +1,4 @@
-import { useState } from "react"
+import * as React from "react"
 
 import { ImageGrid } from "@kumi/ui/image-grid"
 import { useDemoValues } from "@kumi/ui/playground"
@@ -24,13 +24,45 @@ type Values = {
   multiple: boolean
 }
 
+function prefersReducedMotion() {
+  return (
+    typeof window !== "undefined" &&
+    typeof window.matchMedia === "function" &&
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches
+  )
+}
+
 export default function ImageGridDemo() {
   const v = useDemoValues<Values>("image-grid")
-  const [selected, setSelected] = useState<string[]>(["dunes"])
+  const [selected, setSelected] = React.useState<string[]>(["dunes"])
+  const [paused, setPaused] = React.useState(false)
+  const [stopped, setStopped] = React.useState(false)
   const cols = Number(v.columns || "3") as 2 | 3 | 4
 
+  React.useEffect(() => {
+    if (paused || stopped || prefersReducedMotion()) return
+    const timer = window.setInterval(() => {
+      setSelected((current) => {
+        const index = IMAGES.findIndex((image) => image.id === current[0])
+        const next = IMAGES[(index + 1) % IMAGES.length]
+        return next ? [next.id] : current
+      })
+    }, 2600)
+    return () => window.clearInterval(timer)
+  }, [paused, stopped])
+
   return (
-    <div className="grid w-full max-w-2xl min-w-0 gap-3">
+    <div
+      className="grid w-full max-w-2xl min-w-0 gap-3"
+      onMouseEnter={() => setPaused(true)}
+      onMouseLeave={() => setPaused(false)}
+      onFocus={() => setPaused(true)}
+      onBlur={(event) => {
+        if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setPaused(false)
+      }}
+      onPointerDownCapture={() => setStopped(true)}
+      onKeyDownCapture={() => setStopped(true)}
+    >
       <ImageGrid
         images={IMAGES}
         label="Generated candidates"
@@ -39,6 +71,7 @@ export default function ImageGridDemo() {
         multiple={v.multiple}
         selectedIds={selected}
         onSelectionChange={(ids) => setSelected(ids)}
+        onLongPress={(image) => setSelected([image.id])}
       />
     </div>
   )

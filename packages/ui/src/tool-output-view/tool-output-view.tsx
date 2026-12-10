@@ -36,7 +36,7 @@ export interface ToolOutputViewProps extends React.HTMLAttributes<HTMLDivElement
 const TONE_CLASS: Record<ToolOutputTone, string> = {
   default: "text-foreground",
   success: "text-foreground",
-  error: "text-rx-rose ring-1 ring-rx-rose/35",
+  error: "text-foreground ring-1 ring-rx-rose/35",
   muted: "text-muted-foreground",
 }
 
@@ -60,21 +60,37 @@ function ToolOutputView({
             <FileText size={16} weight="light" aria-hidden className="shrink-0 text-muted-foreground" />
             <span className="truncate">{title}</span>
           </p>
-          <span className="shrink-0 font-dotmatrix text-xs whitespace-nowrap text-muted-foreground tabular-nums">{output.length} CHARS</span>
+          <span className="shrink-0 font-dotmatrix text-xs whitespace-nowrap text-muted-foreground tabular-nums">
+            <span
+              key={output.length}
+              data-motion="roll"
+              className="inline-block animate-[s02-item-in_0.24s_var(--ease-snappy)_both] motion-reduce:animate-none"
+            >
+              {output.length}
+            </span>{" "}
+            CHARS
+          </span>
         </div>
       )}
       {output ? (
         <pre
+          key={output}
+          data-motion="output-swap"
           style={{ maxHeight: `${maxHeightRem}rem` }}
           className={cn(
-            "overflow-auto rounded-lg bg-muted/40 p-3 font-dotmatrix text-xs leading-relaxed whitespace-pre-wrap break-words transition-colors duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none",
+            "animate-[s02-item-in_0.24s_var(--ease-snappy)_both] overscroll-contain overflow-auto rounded-lg bg-muted/40 p-3 font-dotmatrix text-xs leading-relaxed whitespace-pre-wrap break-words transition-colors duration-200 ease-[var(--ease-snappy)] motion-reduce:animate-none motion-reduce:transition-none",
             TONE_CLASS[tone],
           )}
         >
           {output}
         </pre>
       ) : (
-        <p className="rounded-lg bg-muted/40 px-3 py-2 text-sm font-normal text-muted-foreground">{emptyLabel}</p>
+        <p
+          data-motion="empty"
+          className="animate-[s02-item-in_0.24s_var(--ease-snappy)_both] rounded-lg bg-muted/40 px-3 py-2 text-sm font-normal text-muted-foreground motion-reduce:animate-none"
+        >
+          {emptyLabel}
+        </p>
       )}
     </div>
   )

@@ -9,7 +9,7 @@
   "status": "stable",
   "files": [{ "path": "packages/ui/src/run-clone/run-clone.tsx", "type": "registry:ui" }],
   "capabilities": { "ssr": true, "darkMode": true, "keyboardNavigation": true, "responsive": true, "reducedMotion": true },
-  "dependencies": ["@phosphor-icons/react", "class-variance-authority"],
+  "dependencies": ["@phosphor-icons/react", "class-variance-authority", "motion"],
   "registryDependencies": ["button", "badge", "input"],
   "variants": { "variant": ["default", "quiet", "inset"], "size": ["sm", "md", "lg"] },
   "tags": ["run-clone", "agents", "duplicate", "confirm"]

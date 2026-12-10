@@ -9,7 +9,7 @@
   "status": "stable",
   "files": [
     {
-      "path": "packages/ui/src/agents/agent-crew/agent-crew.tsx",
+      "path": "packages/ui/src/agent-crew/agent-crew.tsx",
       "type": "registry:ui"
     }
   ],
@@ -20,8 +20,8 @@
     "responsive": true,
     "reducedMotion": true
   },
+  "dependencies": ["@phosphor-icons/react"],
   "registryDependencies": [
-    "agent-card",
-    "status-indicator"
+    "progress"
   ]
 }

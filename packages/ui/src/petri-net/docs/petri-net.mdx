@@ -49,10 +49,8 @@ export default function PetriNetDemo() {
 
 ## Motion
 
-- State morphs (pending → approved, running → complete) fade and shift a few pixels with ease-smooth.
-- Spinners and breathing dots are the only continuous motion, and they stop when the state settles.
-- prefers-reduced-motion is honoured globally, so motion collapses for users who request it.
-- Transitions are eased tweens only — never spring physics.
+- Token dots pop in as they are produced, transition bars retone when they enable, and arc groups stagger in once on mount.
+- Firing animates one token along its arc; the flight is skipped under reduced motion, where the token counts update instantly.
 
 ## When to use
 

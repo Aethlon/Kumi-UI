@@ -11,3 +11,5 @@ export function ListComposerExample() {
     </div>
   )
 }
+
+export default ListComposerExample

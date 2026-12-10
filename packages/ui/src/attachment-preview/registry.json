@@ -9,7 +9,7 @@
   "status": "stable",
   "files": [
     {
-      "path": "packages/ui/src/composer/attachment-preview/attachment-preview.tsx",
+      "path": "packages/ui/src/attachment-preview/attachment-preview.tsx",
       "type": "registry:ui"
     }
   ],

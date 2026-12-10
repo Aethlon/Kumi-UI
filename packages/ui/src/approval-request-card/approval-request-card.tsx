@@ -33,7 +33,11 @@ function ApprovalRequestCard({
     <AgentSurface
       data-slot="approval-request-card"
       aria-label={`Approval requested: ${title}`}
-      className={cn(approvalRequestCardVariants({ density }), className)}
+      className={cn(
+        approvalRequestCardVariants({ density }),
+        "transition-[border-color,background-color] duration-300 ease-[var(--ease-smooth)] has-[[data-state=approved]]:border-rx-emerald/40 has-[[data-state=denied]]:border-rx-rose/40",
+        className,
+      )}
     >
       <AgentSurfaceHeader
         icon={<Hand size={16} weight="light" aria-hidden className="text-foreground" />}
@@ -41,14 +45,15 @@ function ApprovalRequestCard({
         subtitle={agent ? `From ${agent}` : undefined}
         right={
           expiresLabel ? (
-            <Badge variant="outline" className="font-dotmatrix text-[0.6rem]">
+            <Badge key={expiresLabel} variant="outline" className="s02-pop-in gap-1 font-dotmatrix text-[0.6rem]">
+              <span aria-hidden className="s02-breathe size-1.5 rounded-full bg-rx-amber" />
               {expiresLabel.toUpperCase()}
             </Badge>
           ) : undefined
         }
       />
-      <div className="flex items-center gap-2.5">
-        <Avatar size="sm" className="shrink-0">
+      <div className="flex min-w-0 items-center gap-2.5">
+        <Avatar size="sm" className="shrink-0 ring-1 ring-border/40 transition-shadow duration-200 ease-[var(--ease-snappy)]">
           <AvatarFallback>{initials(requester)}</AvatarFallback>
         </Avatar>
         <div className="min-w-0 flex-1">

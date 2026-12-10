@@ -60,3 +60,5 @@ export function FormRowExample() {
     </div>
   )
 }
+
+export default FormRowExample

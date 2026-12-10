@@ -57,7 +57,7 @@ function AgentGalleryGrid({
       ) : null}
       {children ?? (
         agents && agents.length > 0 ? (
-          <ul className={agentGalleryGridVariants({ variant })} aria-label={listLabel}>
+          <ul className={cn(agentGalleryGridVariants({ variant }), "s02-list-in")} aria-label={listLabel}>
             {agents.map((agent) => {
               const status = agent.status ?? "idle"
               const plateTone = resolveAgentTone(agent.name, agent.tone ?? "auto")
@@ -75,9 +75,12 @@ function AgentGalleryGrid({
                         tone={agent.tone ?? "auto"}
                         size="lg"
                         active={status === "running"}
-                        className="size-14 p-2.5"
+                        className="size-14 p-2.5 transition-transform duration-300 ease-[var(--ease-smooth)] group-hover/gallery-card:scale-105 motion-reduce:transition-none"
                       />
-                      <span className="absolute top-2.5 right-2.5">
+                      <span
+                        key={status}
+                        className="s02-pop-in absolute top-2.5 right-2.5 motion-reduce:animate-none"
+                      >
                         <AgentStatusPill status={toPillStatus(status)} label={STATUS_LABEL[status]} />
                       </span>
                     </div>
@@ -99,7 +102,7 @@ function AgentGalleryGrid({
                           type="button"
                           size="xs"
                           variant="ghost"
-                          className="min-h-9 shrink-0 sm:min-h-6"
+                          className="min-h-9 shrink-0 active:bg-accent sm:min-h-6"
                           aria-label={`Open ${agent.name}`}
                           onClick={() => onOpen(agent)}
                         >
@@ -113,7 +116,7 @@ function AgentGalleryGrid({
             })}
           </ul>
         ) : (
-          <p data-slot="agent-gallery-empty" className="rounded-2xl border border-border/35 bg-card px-3.5 py-4 text-sm text-muted-foreground">
+          <p data-slot="agent-gallery-empty" className="s02-pop-in rounded-2xl border border-border/35 bg-card px-3.5 py-4 text-sm text-muted-foreground motion-reduce:animate-none">
             {emptyLabel}
           </p>
         )

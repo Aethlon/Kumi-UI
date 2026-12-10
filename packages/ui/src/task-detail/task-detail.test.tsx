@@ -46,8 +46,29 @@ describe("task-detail", () => {
     expect(onPrimaryAction).toHaveBeenCalledTimes(1)
   })
 
+  it("tweens the status pill instead of snapping", () => {
+    const { container } = render(<TaskDetail title="Task" status="doing" />)
+    const pill = container.querySelector("[data-status]")
+    expect(pill?.getAttribute("data-status")).toBe("doing")
+    expect(pill?.className).toContain("motion-safe:animate-")
+    expect(pill?.className).toContain("motion-reduce:animate-none")
+    expect(container.querySelector('[aria-live="polite"]')).toBeTruthy()
+  })
+
+  it("reveals meta and actions by open state, not by mount", () => {
+    const { container, rerender } = render(<TaskDetail title="Task" />)
+    expect(container.querySelector('[data-reveal="open"]')).toBeNull()
+    rerender(<TaskDetail title="Task" meta={<span>meta</span>} primaryActionLabel="Go" onPrimaryAction={() => {}} />)
+    const reveals = container.querySelectorAll("[data-reveal]")
+    expect([...reveals].map((node) => node.getAttribute("data-reveal"))).toEqual(["open", "open"])
+    const primary = screen.getByRole("button", { name: "Go" })
+    expect(primary.className).toContain("min-h-11")
+    expect(primary.className).toContain("active:scale-[0.98]")
+  })
+
   it("example: marking done flips the status pill and action label", () => {
-    render(<Example />)
+    const { container } = render(<Example />)
+    expect(container.querySelector('[data-autoplay="reduced"]')).toBeTruthy()
     expect(screen.getByText("Doing")).toBeTruthy()
     fireEvent.click(screen.getByRole("button", { name: "Mark done" }))
     expect(screen.getByText("Done")).toBeTruthy()

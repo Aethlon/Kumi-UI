@@ -20,5 +20,8 @@ export interface ImageGridProps extends Omit<
   selectedIds?: string[]
   defaultSelectedIds?: string[]
   onSelectionChange?: (selectedIds: string[], selectedImages: ImageGridItem[]) => void
+  /** Shortcut fired by holding a tile (500ms) or Shift+F10 / ContextMenu on the focused tile.
+   *  The tile button itself (Enter/Space/click) remains the visible equivalent toggle. */
+  onLongPress?: (image: ImageGridItem) => void
   showSelectionBadge?: boolean
 }

@@ -14,13 +14,13 @@ export const inlineEditVariants = cva("flex w-full min-w-0 flex-col gap-1.5", {
 export type InlineEditVariantProps = VariantProps<typeof inlineEditVariants>
 
 export const inlineEditTriggerVariants = cva(
-  "inline-flex min-h-9 w-full min-w-0 items-center justify-between gap-2 rounded-lg border border-border/35 bg-card px-3 text-left text-sm font-normal text-foreground transition-[background-color,border-color,color] duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none outline-none hover:bg-muted/50 hover:border-border/60 focus-visible:ring-3 focus-visible:ring-ring/50 disabled:cursor-not-allowed disabled:opacity-50",
+  "relative inline-flex w-full min-w-0 touch-manipulation items-center justify-between gap-2 rounded-lg border border-border/35 bg-card px-3 text-left text-sm font-normal text-foreground transition-[background-color,border-color,color,transform] duration-[120ms] ease-[var(--ease-snappy)] motion-reduce:transition-none outline-none hover:bg-muted/50 hover:border-border/60 active:scale-[0.98] focus-visible:ring-3 focus-visible:ring-ring/50 disabled:cursor-not-allowed disabled:opacity-50",
   {
     variants: {
       size: {
-        sm: "min-h-8 text-xs",
-        default: "min-h-9 text-sm",
-        lg: "min-h-10 text-base",
+        sm: "min-h-11 text-xs sm:min-h-8",
+        default: "min-h-11 text-sm sm:min-h-9",
+        lg: "min-h-11 text-base sm:min-h-10",
       },
     },
     defaultVariants: { size: "default" },

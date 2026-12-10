@@ -32,8 +32,34 @@ describe("AgentMenu", () => {
     expect(agentMenuVariants({ variant: "panel" })).toContain("border-border/35")
   })
 
+  it("stages menu motion and rotates the trigger chevron when open", () => {
+    render(<AgentMenu agentName="Researcher" />)
+    const trigger = screen.getByRole("button", { name: /Open actions/ })
+    const chevron = trigger.querySelector("svg[class*='rotate-180']")
+    expect(chevron?.getAttribute("class")).toContain("group-data-popup-open:rotate-180")
+    expect(chevron?.getAttribute("class")).toContain("motion-reduce:transition-none")
+
+    fireEvent.click(trigger)
+    const popup = document.querySelector('[data-slot="dropdown-menu-content"]')
+    // Enter/exit tiers come from the shared menu primitive; the folder owns
+    // the touch sizing and the trigger affordance.
+    expect(popup?.className).toContain("data-open:s02-menu-in")
+    expect(popup?.className).toContain("data-closed:s02-menu-out")
+    expect(popup?.className).toContain("s02-list-in")
+    expect(popup?.className).toContain("pointer-coarse:")
+  })
+
+  it("closes the menu on Escape", () => {
+    render(<AgentMenu agentName="Researcher" />)
+    fireEvent.click(screen.getByRole("button", { name: /Open actions/ }))
+    expect(screen.getByRole("menuitem", { name: /Pause run/ })).toBeTruthy()
+    fireEvent.keyDown(document.activeElement ?? document.body, { key: "Escape" })
+    expect(screen.queryByRole("menuitem", { name: /Pause run/ })).toBeNull()
+  })
+
   it("example readout follows selection", () => {
-    render(<Example />)
+    const { container } = render(<Example />)
+    expect(container.querySelector("[data-living]")?.getAttribute("data-living")).toBe("static")
     fireEvent.click(screen.getByRole("button", { name: "Open actions for Researcher" }))
     fireEvent.click(screen.getByRole("menuitem", { name: /Pause run/ }))
     expect(screen.getByText(/LAST ACTION \/ PAUSE/)).toBeTruthy()

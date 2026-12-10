@@ -27,7 +27,8 @@ import { EnvironmentView } from "@kumi/ui/environment-view"
 
 - Masked secrets expose `aria-label="<KEY> value masked"`; reveal toggles use `aria-pressed` and per-key labels.
 - Copy feedback is announced via a visually-hidden `aria-live` region and swaps to a check icon.
-- Motion is a snappy eased colour tween only, reduced-motion safe.
+- Rows and actions ease hover/press states (`--ease-snappy`); the list staggers once on mount, the masked value swaps with a short reveal tween, and the copy/reveal glyphs pop. Icon buttons keep a 44px touch target on phones. Reduced motion is honoured globally.
+- The example autoplays a calm preset switch every ~2.8s, pauses on hover/focus, hands over on interaction, and parks under `prefers-reduced-motion`.
 
 ## Do / Don't
 

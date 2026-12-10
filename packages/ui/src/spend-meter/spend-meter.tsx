@@ -47,6 +47,19 @@ function defaultFormat(value: number) {
   return `$${value.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`
 }
 
+/* Remounts on change so the short eased entrance replays: readings roll. */
+function RollValue({ value }: { value: string | number }) {
+  return (
+    <span
+      key={String(value)}
+      data-motion="roll"
+      className="inline-block tabular-nums [animation:s02-item-in_240ms_var(--ease-snappy)]"
+    >
+      {value}
+    </span>
+  )
+}
+
 function SpendMeter({
   todaySpend,
   dailyLimit,
@@ -82,13 +95,13 @@ function SpendMeter({
       className={cn(spendMeterVariants({ variant, size }), className)}
       {...props}
     >
-      <div className="flex min-w-0 items-start justify-between gap-3">
+      <div className="flex min-w-0 flex-wrap items-start justify-between gap-3">
         <p className="flex min-w-0 items-center gap-1.5 text-sm font-normal text-foreground">
           <Coins size={16} weight="light" aria-hidden className="shrink-0 text-muted-foreground" />
           <span className="truncate">{label}</span>
         </p>
         {delta !== undefined ? (
-          <Badge variant="outline" className="shrink-0">
+          <Badge key={Math.round(delta)} variant="outline" className="max-w-full shrink-0 [animation:s02-item-in_240ms_var(--ease-snappy)]">
             {delta >= 0 ? (
               <TrendUp size={12} weight="light" aria-hidden className={delta > 20 ? "text-rx-amber" : undefined} />
             ) : (
@@ -98,16 +111,18 @@ function SpendMeter({
               {delta >= 0 ? "+" : ""}
               {Math.round(delta)}%
             </span>
-            <span className="text-muted-foreground">vs yesterday</span>
+            <span className="hidden text-muted-foreground min-[420px]:inline">vs yesterday</span>
           </Badge>
         ) : null}
       </div>
 
       <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-        <p className="font-dotmatrix text-2xl tabular-nums text-foreground">{format(safeToday)}</p>
+        <p className="font-dotmatrix text-2xl text-foreground">
+          <RollValue value={format(safeToday)} />
+        </p>
         {safeLimit !== undefined ? (
           <p className="font-dotmatrix text-xs text-muted-foreground tabular-nums">
-            of {format(safeLimit)} daily · {percent}%
+            of {format(safeLimit)} daily · <RollValue value={`${percent}%`} />
           </p>
         ) : null}
         {over ? (
@@ -131,7 +146,7 @@ function SpendMeter({
             <ProgressIndicator
               className={cn(
                 tone === "rose" ? "bg-rx-rose" : tone === "amber" ? "bg-rx-amber" : "bg-brand",
-                "motion-reduce:transition-none [&>span]:hidden",
+                "duration-500 ease-[var(--ease-smooth)] transition-[width,background-color] motion-reduce:transition-none [&>span]:hidden",
               )}
             />
           </ProgressTrack>
@@ -143,7 +158,7 @@ function SpendMeter({
           <div
             role="img"
             aria-label={`Hourly spend bars, peak ${format(peak)}`}
-            className="flex h-12 items-end gap-1"
+            className="s02-list-in flex h-12 items-end gap-1"
           >
             {buckets.map((value, index) => {
               const isMax = value === maxBucket && maxBucket > 0
@@ -152,7 +167,7 @@ function SpendMeter({
                   key={index}
                   title={format(value)}
                   className={cn(
-                    "min-w-0 flex-1 rounded-sm transition-[height] duration-300 ease-[var(--ease-smooth)] motion-reduce:transition-none",
+                    "min-w-0 flex-1 origin-bottom rounded-sm transition-[height,background-color] duration-300 ease-[var(--ease-smooth)] motion-reduce:transition-none",
                     isMax ? "bg-rx-amber" : "bg-brand/70",
                   )}
                   style={{ height: `${maxBucket > 0 ? Math.max(8, (value / maxBucket) * 100) : 8}%` }}

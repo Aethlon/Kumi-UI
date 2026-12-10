@@ -49,10 +49,10 @@ export default function AgentOrgChartDemo() {
 
 ## Motion
 
-- State morphs (pending → approved, running → complete) fade and shift a few pixels with ease-smooth.
-- Spinners and breathing dots are the only continuous motion, and they stop when the state settles.
-- prefers-reduced-motion is honoured globally, so motion collapses for users who request it.
-- Transitions are eased tweens only — never spring physics.
+- Nodes reveal once on mount with `s02-pop-in`, delayed 45ms per depth level and capped at 280ms so the whole tree settles inside 300ms. Nothing loops.
+- Node cards tween border/background on hover/focus/selection and press with `active:scale-[0.98]`; connectors tween their hue when an escalation route goes hot.
+- The escalation banner pops in with the same eased tween.
+- `prefers-reduced-motion` collapses every tween to its end state (`motion-reduce:animate-none` / `motion-reduce:transition-none`), and the tree still renders fully.
 
 ## When to use
 

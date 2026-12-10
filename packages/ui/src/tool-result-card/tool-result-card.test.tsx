@@ -1,30 +1,37 @@
-/* Generated smoke test: renders the canonical example from ./examples in
-   jsdom and checks that its aria references resolve. Regenerate with
-   node tooling/scripts/generate-contract-modules.mjs. */
-import { render } from "@testing-library/react"
-import { describe, expect, it } from "vitest"
+import { fireEvent, render, screen } from "@testing-library/react"
+import { describe, expect, it, vi } from "vitest"
 
-import Example from "./examples/tool-result-card"
+import { ToolResultCard } from "./tool-result-card"
 
-const Story = () => <Example />
-
-describe("tool-result-card", () => {
-  it("renders its canonical example", () => {
-    const { container } = render(<Story />)
-    expect(container).toBeTruthy()
+describe("ToolResultCard", () => {
+  it("renders the header, status pill and output", () => {
+    const { container } = render(<ToolResultCard title="fetch_telemetry" duration="0.4s" output="uptime: 99.2%" />)
+    expect(screen.getByText("fetch_telemetry")).toBeTruthy()
+    expect(screen.getByText("Duration · 0.4s")).toBeTruthy()
+    expect(screen.getByText("uptime: 99.2%")).toBeTruthy()
+    expect(screen.getByText("success")).toBeTruthy()
+    expect(container.querySelector('[data-slot="tool-result-card"]')?.className).toContain("s02-list-in")
   })
 
-  it("keeps aria references resolvable", () => {
-    const { container } = render(<Story />)
-    const attrs = ["aria-labelledby", "aria-describedby"]
+  it("copies the output and pops the confirmation icon", async () => {
+    const writeText = vi.spyOn(navigator.clipboard, "writeText")
+    const { container } = render(<ToolResultCard output="payload" />)
+    expect(container.querySelector(".s02-check-pop")).toBeTruthy()
+    fireEvent.click(screen.getByRole("button", { name: "Copy result" }))
+    expect(writeText).toHaveBeenCalledWith("payload")
+    expect(await screen.findByRole("button", { name: "Copied" })).toBeTruthy()
+  })
 
-    for (const element of container.querySelectorAll(attrs.map((a) => `[${a}]`).join(","))) {
-      for (const attr of attrs) {
-        for (const id of element.getAttribute(attr)?.split(/\s+/).filter(Boolean) ?? []) {
-          const target = container.querySelector(`#${id}`) ?? document.getElementById(id)
-          expect(target, `${attr}=${id} resolves`).toBeTruthy()
-        }
-      }
-    }
+  it("tweens the error treatment when status flips", () => {
+    const { container, rerender } = render(<ToolResultCard output="ok" />)
+    expect(container.querySelector('[data-slot="tool-result-card"]')?.getAttribute("data-status")).toBe("success")
+
+    rerender(<ToolResultCard output="boom" status="error" />)
+
+    expect(container.querySelector('[data-slot="tool-result-card"]')?.getAttribute("data-status")).toBe("error")
+    const pre = container.querySelector("pre")
+    expect(pre?.className).toContain("shadow-[inset_2px_0_0_var(--rx-rose)]")
+    expect(pre?.className).toContain("overscroll-contain")
+    expect(pre?.className).toContain("motion-reduce:transition-none")
   })
 })

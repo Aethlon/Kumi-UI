@@ -135,11 +135,11 @@ function ModelComparison({
       </div>
 
       {models.length < 2 ? (
-        <p className="py-2 text-sm font-normal text-muted-foreground">
+        <p className="s02-pop-in py-2 text-sm font-normal text-muted-foreground [animation-duration:var(--duration-menu)]">
           Add at least two models to compare.
         </p>
       ) : (
-        <div className="-mx-1 overflow-x-auto px-1">
+        <div className="-mx-1 overflow-x-auto overscroll-contain px-1">
           <table className="w-full min-w-[26.25rem] border-collapse text-left">
             <caption className="sr-only">{title}</caption>
             <thead>
@@ -159,11 +159,14 @@ function ModelComparison({
                 ))}
               </tr>
             </thead>
-            <tbody>
+            <tbody className="s02-list-in">
               {ROWS.map((row) => {
                 const bestId = row.best(models)
                 return (
-                  <tr key={row.label} className="border-b border-border/25 last:border-0">
+                  <tr
+                    key={row.label}
+                    className="border-b border-border/25 transition-colors duration-150 ease-[var(--ease-snappy)] last:border-0 hover:bg-muted/25 motion-reduce:transition-none"
+                  >
                     <th scope="row" className="py-2 pr-3 text-xs font-normal whitespace-nowrap text-muted-foreground">
                       {row.label}
                     </th>
@@ -173,11 +176,13 @@ function ModelComparison({
                         <td key={model.id} className="py-2 pr-3 last:pr-0">
                           <span
                             className={cn(
-                              "inline-flex items-center gap-1 font-dotmatrix text-xs whitespace-nowrap tabular-nums",
+                              "inline-flex items-center gap-1 font-dotmatrix text-xs whitespace-nowrap tabular-nums transition-colors duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none",
                               isBest ? "text-rx-emerald" : "text-foreground",
                             )}
                           >
-                            {isBest ? <Check size={12} weight="light" aria-hidden /> : null}
+                            {isBest ? (
+                              <Check size={12} weight="light" aria-hidden className="s02-check-pop" />
+                            ) : null}
                             {row.value(model)}
                             {isBest ? <span className="sr-only">best</span> : null}
                           </span>
@@ -193,9 +198,9 @@ function ModelComparison({
       )}
 
       {models.length >= 2 ? (
-        <div className="flex flex-wrap gap-1.5" aria-label="Models compared">
+        <div className="s02-list-in flex flex-wrap gap-1.5" aria-label="Models compared" aria-live="polite">
           {models.map((model) => (
-            <Badge key={model.id} variant="outline">
+            <Badge key={model.id} variant="outline" className="transition-colors duration-150 ease-[var(--ease-snappy)] motion-reduce:transition-none">
               {model.label}
             </Badge>
           ))}

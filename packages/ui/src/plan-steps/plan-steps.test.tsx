@@ -43,4 +43,56 @@ describe("plan-steps", () => {
     fireEvent.click(screen.getByRole("checkbox", { name: "Implement changes" }))
     expect(screen.getByText("3/5 · 60%")).toBeTruthy()
   })
+
+  it("runs each connector through its glyph center", () => {
+    // Without a toggle handler the glyph is a bare 16px checkbox at the row corner: center 8px.
+    const first = render(<PlanSteps steps={steps} />)
+    const plainRails = first.container.querySelectorAll("[data-rail]")
+    expect(plainRails).toHaveLength(steps.length - 1)
+    expect(plainRails[0]?.className).toContain("top-2")
+    expect(plainRails[0]?.className).toContain("left-[7.5px]")
+    expect(plainRails[0]?.className).toContain("h-[calc(100%+0.75rem)]")
+    expect(first.container.querySelector("ol")?.className).toContain("gap-3")
+    first.unmount()
+
+    // With a handler the -m-3 size-11 toggle wrapper centers its box at -12 + 44/2 = 10px.
+    const onStepToggle = vi.fn()
+    const second = render(<PlanSteps steps={steps} onStepToggle={onStepToggle} />)
+    const toggle = screen.getByRole("checkbox", { name: "Write code" })
+    const toggleCenter =
+      -Number(toggle.className.match(/-m-(\d+(?:\.\d+)?)/)?.[1]) * 4 +
+      (Number(toggle.className.match(/size-(\d+(?:\.\d+)?)/)?.[1]) * 4) / 2
+    const toggleRail = second.container.querySelectorAll("[data-rail]")[1]
+    expect(Number(toggleRail?.className.match(/left-\[(\d+(?:\.\d+)?)px\]/)?.[1]) + 0.5).toBe(
+      toggleCenter,
+    )
+    expect(Number(toggleRail?.className.match(/top-\[(\d+(?:\.\d+)?)px\]/)?.[1])).toBe(toggleCenter)
+    second.unmount()
+
+    // Running steps keep the 16px spinner glyph (center 8px) even with a handler.
+    const third = render(
+      <PlanSteps
+        steps={[
+          { id: "r", label: "Run", state: "running" as const },
+          { id: "d", label: "Done", state: "done" as const },
+        ]}
+        onStepToggle={onStepToggle}
+      />,
+    )
+    const runningRail = third.container.querySelector("[data-rail]")
+    expect(runningRail?.className).toContain("top-2")
+    expect(runningRail?.className).toContain("left-[7.5px]")
+  })
+
+  it("keeps a 44px toggle target and animates state changes", () => {
+    const onStepToggle = vi.fn()
+    const { container } = render(<PlanSteps steps={steps} onStepToggle={onStepToggle} />)
+    expect(container.querySelector("ol")?.className).toContain("s02-list-in")
+    const toggle = screen.getByRole("checkbox", { name: "Write code" })
+    expect(toggle.className).toContain("size-11")
+    expect(toggle.className).toContain("active:scale-90")
+    expect(container.querySelector(".bg-rx-emerald")).toBeTruthy()
+    fireEvent.click(toggle)
+    expect(onStepToggle).toHaveBeenCalledWith("b", true)
+  })
 })

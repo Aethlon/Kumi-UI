@@ -1,5 +1,7 @@
+import * as React from "react"
 import { ArrowBendUpLeft, CopySimple, DotsThree, PencilSimple, PushPin, Trash } from "@phosphor-icons/react"
 
+import { useLongPress } from "@kumi/hooks"
 import { cn } from "@kumi/utils"
 
 import { Button } from "../button/button"
@@ -26,6 +28,13 @@ function MessageMenu({
   className,
   variant,
   size = "md",
+  onPointerDown,
+  onPointerMove,
+  onPointerUp,
+  onPointerCancel,
+  onPointerLeave,
+  onKeyDown,
+  onClickCapture,
   ...props
 }: MessageMenuProps & MessageMenuVariantProps) {
   const hasHandlers =
@@ -39,23 +48,61 @@ function MessageMenu({
   const showDelete = hasHandlers ? onDelete !== undefined : true
 
   async function copy() {
-    if (copyText) {
+    if (copyText && typeof navigator !== "undefined" && navigator.clipboard?.writeText) {
       try {
         await navigator.clipboard.writeText(copyText)
       } catch {
-        /* clipboard unavailable */
+        /* clipboard unavailable — the callback still reports the attempt */
       }
     }
     onCopy?.()
   }
 
+  const [open, setOpen] = React.useState(false)
+  // Long-press shortcut: holding the trigger (or Shift+F10 / ContextMenu
+  // while it is focused) opens the same menu a click opens. The click that
+  // follows a committed hold is swallowed so the menu does not toggle shut.
+  // Delete still requires choosing the item — never a direct gesture.
+  const { pressing, threshold, handlers } = useLongPress({
+    onLongPress: () => setOpen(true),
+  })
+
   return (
     <span
       data-slot="message-menu"
-      className={cn(messageMenuVariants({ variant, size }), className)}
+      data-pressing={pressing || undefined}
+      className={cn(messageMenuVariants({ variant, size }), "relative", className)}
+      onPointerDown={(event) => {
+        handlers.onPointerDown(event)
+        onPointerDown?.(event)
+      }}
+      onPointerMove={(event) => {
+        handlers.onPointerMove(event)
+        onPointerMove?.(event)
+      }}
+      onPointerUp={(event) => {
+        handlers.onPointerUp(event)
+        onPointerUp?.(event)
+      }}
+      onPointerCancel={(event) => {
+        handlers.onPointerCancel(event)
+        onPointerCancel?.(event)
+      }}
+      onPointerLeave={(event) => {
+        handlers.onPointerLeave(event)
+        onPointerLeave?.(event)
+      }}
+      onKeyDown={(event) => {
+        handlers.onKeyDown(event)
+        onKeyDown?.(event)
+      }}
+      onClickCapture={(event) => {
+        handlers.onClickCapture(event)
+        onClickCapture?.(event)
+      }}
       {...props}
     >
-      <DropdownMenu>
+      <DropdownMenu open={open} onOpenChange={setOpen}>
         <DropdownMenuTrigger
           render={
             <Button
@@ -63,7 +110,7 @@ function MessageMenu({
               variant="ghost"
               size={size === "sm" ? "icon-sm" : "icon"}
               aria-label={label}
-              className="text-muted-foreground hover:text-foreground"
+              className="min-h-11 min-w-11 text-muted-foreground transition-[transform,background-color,color] duration-[120ms] ease-[var(--ease-snappy)] hover:text-foreground active:scale-[0.98] sm:min-h-8 sm:min-w-8"
             />
           }
         >
@@ -103,6 +150,17 @@ function MessageMenu({
           ) : null}
         </DropdownMenuContent>
       </DropdownMenu>
+      <span
+        aria-hidden
+        data-slot="message-menu-hold-progress"
+        className="pointer-events-none absolute inset-x-0 -bottom-0.5 h-0.5 origin-left bg-brand/70"
+        style={{
+          transform: `scaleX(${pressing ? 1 : 0})`,
+          transition: pressing
+            ? `transform ${threshold}ms linear`
+            : "transform 120ms var(--ease-snappy)",
+        }}
+      />
     </span>
   )
 }

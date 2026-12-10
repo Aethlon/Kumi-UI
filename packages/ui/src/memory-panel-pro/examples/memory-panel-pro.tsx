@@ -3,6 +3,33 @@ import * as React from "react"
 import { MemoryPanelPro } from "@kumi/ui/memory-panel-pro"
 import type { MemoryPanelProItem } from "@kumi/ui/memory-panel-pro"
 
+/* Living example: autoplay the primary state change, pause on hover/focus,
+   hand over permanently on interaction, and stay static under reduced motion. */
+function useLivingLoop(step: () => void, intervalMs = 2600) {
+  const [engaged, setEngaged] = React.useState(false)
+  const [paused, setPaused] = React.useState(false)
+  const stepRef = React.useRef(step)
+  stepRef.current = step
+
+  React.useEffect(() => {
+    if (engaged || paused || typeof window === "undefined") return
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return
+    const timer = window.setInterval(() => stepRef.current(), intervalMs)
+    return () => window.clearInterval(timer)
+  }, [engaged, paused, intervalMs])
+
+  return {
+    engaged,
+    engage: () => setEngaged(true),
+    pauseProps: {
+      onMouseEnter: () => setPaused(true),
+      onMouseLeave: () => setPaused(false),
+      onFocus: () => setPaused(true),
+      onBlur: () => setPaused(false),
+    },
+  }
+}
+
 const ITEMS: MemoryPanelProItem[] = [
   {
     id: "m1",
@@ -43,10 +70,32 @@ const ITEMS: MemoryPanelProItem[] = [
 ]
 
 export default function MemoryPanelProDemo() {
+  const hostRef = React.useRef<HTMLDivElement>(null)
+  const programmatic = React.useRef(false)
   const [last, setLast] = React.useState("none")
+  const loop = useLivingLoop(() => {
+    const host = hostRef.current
+    if (!host) return
+    programmatic.current = true
+    const undo = host.querySelector<HTMLButtonElement>('button[aria-label^="Undo forgetting"]')
+    if (undo) {
+      undo.click()
+    } else {
+      host.querySelector<HTMLButtonElement>('button[aria-label="Forget memory"]')?.click()
+    }
+    programmatic.current = false
+  })
 
   return (
-    <div className="grid w-full max-w-md gap-3">
+    <div
+      ref={hostRef}
+      className="grid w-full max-w-md gap-3"
+      {...loop.pauseProps}
+      onClick={() => {
+        if (!programmatic.current) loop.engage()
+      }}
+      onKeyDown={loop.engage}
+    >
       <MemoryPanelPro
         items={ITEMS}
         onSelect={(item) => setLast(`selected ${item.id}`)}

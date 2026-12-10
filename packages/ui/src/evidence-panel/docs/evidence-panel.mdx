@@ -44,7 +44,9 @@ import { EvidencePanel } from "@kumi/ui/evidence-panel"
 
 ## Motion
 
-- Hover, ring, and meter transitions use eased tweens; reduced-motion is honoured globally.
+- Selecting a card expands its detail with a `grid-template-rows` 0fr→1fr + opacity tween; the collapsed detail stays mounted but `inert`. The filtered list staggers in (`s02-list-in`), the item count pops on change, and chips carry press feedback (`active:scale-[0.98]`).
+- Stance and confidence keep their `--rx-*` hue on the badge and meter while the stance word and percent stay printed.
+- The example autoplays a calm selection cycle every ~2.6s, pauses on hover/focus, hands over on interaction, and parks under `prefers-reduced-motion`.
 
 ## When to use
 

@@ -32,18 +32,67 @@ const STEPS: ChainOfThoughtStep[] = [
   },
 ]
 
+const LOOP_MS = 2600
+
+/* Living demo loop: opens one more thought step per 2.6s, then collapses.
+   Hover/focus pauses it, any toggle hands over for good, and reduced motion
+   never starts it. */
+function useLivingLoop(tick: () => void, intervalMs = LOOP_MS) {
+  const tickRef = React.useRef(tick)
+  tickRef.current = tick
+  const [engaged, setEngaged] = React.useState(false)
+  const [paused, setPaused] = React.useState(false)
+  const [reduced, setReduced] = React.useState(false)
+
+  React.useEffect(() => {
+    const query = window.matchMedia?.("(prefers-reduced-motion: reduce)")
+    if (!query) return
+    const sync = () => setReduced(query.matches)
+    sync()
+    query.addEventListener?.("change", sync)
+    return () => query.removeEventListener?.("change", sync)
+  }, [])
+
+  React.useEffect(() => {
+    if (engaged || paused || reduced) return
+    const timer = window.setInterval(() => tickRef.current(), intervalMs)
+    return () => window.clearInterval(timer)
+  }, [engaged, paused, reduced, intervalMs])
+
+  return {
+    handOver: () => setEngaged(true),
+    pauseProps: {
+      onPointerEnter: () => setPaused(true),
+      onPointerLeave: () => setPaused(false),
+      onFocusCapture: () => setPaused(true),
+      onBlurCapture: () => setPaused(false),
+    },
+  }
+}
+
 export default function ChainOfThoughtViewDemo() {
+  const [openIds, setOpenIds] = React.useState<string[]>(["t1"])
   const [last, setLast] = React.useState("none")
+  const { handOver, pauseProps } = useLivingLoop(() =>
+    setOpenIds((prev) => {
+      const next = (prev.length + 1) % (STEPS.length + 1)
+      return STEPS.slice(0, next).map((step) => step.id)
+    }),
+  )
 
   return (
-    <div className="grid w-full max-w-md gap-3">
+    <div className="grid w-full max-w-md gap-3" {...pauseProps}>
       <ChainOfThoughtView
         steps={STEPS}
         summary="Grounded on the token guide and Base UI notes"
-        defaultOpenIds={["t1"]}
-        onToggleStep={(step, open) =>
+        openIds={openIds}
+        onToggleStep={(step, open) => {
+          handOver()
+          setOpenIds((prev) =>
+            open ? [...new Set([...prev, step.id])] : prev.filter((id) => id !== step.id),
+          )
           setLast(`${open ? "opened" : "closed"} ${step.id}`)
-        }
+        }}
       />
       <p aria-live="polite" className="font-dotmatrix text-xs text-muted-foreground">
         LAST TOGGLE / {last.toUpperCase()}

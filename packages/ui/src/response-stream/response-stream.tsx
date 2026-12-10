@@ -1,4 +1,5 @@
 import * as React from "react"
+import { AnimatePresence, motion, useReducedMotion } from "motion/react"
 import {
   ArrowClockwise,
   ArrowCounterClockwise,
@@ -11,6 +12,7 @@ import {
 
 import { Button } from "../button/button"
 import { Input } from "../input/input"
+import { easeSnappy } from "../motion"
 import { StreamingText } from "../streaming-text/streaming-text"
 import { cn } from "@kumi/utils"
 
@@ -21,6 +23,14 @@ const STATE_LABEL: Record<ResponseStreamState, string> = {
   stopped: "STOPPED",
   failed: "FAILED",
   done: "DONE",
+}
+
+/* State hue rides the indicator dot; the word is always printed next to it. */
+const STATE_TONE: Record<ResponseStreamState, string> = {
+  streaming: "bg-rx-sky",
+  stopped: "bg-rx-amber",
+  failed: "bg-rx-rose",
+  done: "bg-rx-emerald",
 }
 
 /* ResponseStream — one answer, four states. StreamingText renders the live
@@ -45,6 +55,7 @@ function ResponseStream({
   onSteer?: (note: string) => void
   className?: string
 }) {
+  const reduceMotion = useReducedMotion()
   const [state, setState] = React.useState<ResponseStreamState>(initialState)
   const [charIndex, setCharIndex] = React.useState(() =>
     initialState === "done" ? text.length : 0,
@@ -134,6 +145,12 @@ function ResponseStream({
   }
 
   const counter = state === "streaming" ? liveCount : charIndex
+  const presence = {
+    initial: reduceMotion ? false : { opacity: 0, y: 4, scale: 0.98 },
+    animate: { opacity: 1, y: 0, scale: 1 },
+    exit: reduceMotion ? undefined : { opacity: 0, y: -4, scale: 0.98 },
+    transition: easeSnappy,
+  }
 
   return (
     <section
@@ -148,16 +165,20 @@ function ResponseStream({
         <p className="font-dotmatrix text-[0.65rem] tracking-widest text-muted-foreground uppercase">
           Response
         </p>
-        <p
-          className={cn(
-            "font-dotmatrix text-[0.65rem] tracking-widest tabular-nums uppercase",
-            state === "failed" && "text-foreground/70 underline decoration-foreground/30 underline-offset-4",
-            state === "stopped" && "text-muted-foreground",
-            state === "done" && "text-foreground",
-            state === "streaming" && "text-foreground",
-          )}
-        >
-          {STATE_LABEL[state]} · {counter} / {text.length}
+        <p className="flex items-center gap-1.5 font-dotmatrix text-[0.65rem] tracking-widest text-muted-foreground tabular-nums uppercase">
+          <span
+            aria-hidden
+            data-slot="response-state-dot"
+            className={cn(
+              "size-1.5 shrink-0 rounded-full transition-colors duration-200 ease-[var(--ease-snappy)]",
+              STATE_TONE[state],
+              state === "streaming" && "s02-breathe",
+            )}
+          />
+          <span key={state} className="[animation:s02-item-in_240ms_var(--ease-snappy)_both]">
+            {STATE_LABEL[state]}
+          </span>
+          · {counter} / {text.length}
         </p>
       </div>
 
@@ -166,7 +187,7 @@ function ResponseStream({
         role="log"
         aria-live="polite"
         aria-label={`Response, ${STATE_LABEL[state].toLowerCase()}`}
-        className="min-h-16 text-sm leading-relaxed font-normal whitespace-pre-wrap text-foreground"
+        className="min-h-16 max-h-96 overflow-y-auto overscroll-contain pr-1 text-sm leading-relaxed font-normal whitespace-pre-wrap text-foreground"
       >
         {state === "streaming" ? (
           <>
@@ -182,65 +203,89 @@ function ResponseStream({
         ) : (
           text.slice(0, charIndex)
         )}
-        {state === "failed" ? (
-          <span className="mt-2 flex items-center gap-1.5 text-xs font-normal text-muted-foreground">
-            <Warning size={14} weight="light" aria-hidden className="shrink-0 text-foreground" />
-            Connection dropped — this answer is incomplete.
-          </span>
-        ) : null}
+        <AnimatePresence initial={false}>
+          {state === "failed" ? (
+            <motion.span
+              {...presence}
+              className="mt-2 flex items-center gap-1.5 text-xs font-normal text-muted-foreground"
+            >
+              <Warning size={14} weight="light" aria-hidden className="shrink-0 text-rx-rose" />
+              Connection dropped — this answer is incomplete.
+            </motion.span>
+          ) : null}
+        </AnimatePresence>
       </div>
 
-      {notes.length > 0 ? (
-        <ul className="flex flex-wrap gap-1.5" aria-label="Queued steering notes">
-          {notes.map((note, index) => (
-            <li
-              key={`${note}-${index}`}
-              className="inline-flex items-center gap-1.5 rounded-full bg-muted px-2.5 py-1 pr-1.5 text-xs font-normal text-foreground shadow-[var(--shadow-surface)]"
-            >
-              <span className="max-w-56 truncate">{note}</span>
-              <button
-                type="button"
-                aria-label={`Remove steering note ${note}`}
-                onClick={() => setNotes((current) => current.filter((_, i) => i !== index))}
-                className="shrink-0 rounded-full p-0.5 transition-colors duration-[var(--duration-micro)] ease-[var(--ease-snappy)] hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none"
-              >
-                <X size={11} weight="light" aria-hidden />
-              </button>
-            </li>
-          ))}
-        </ul>
-      ) : null}
+      <AnimatePresence initial={false}>
+        {notes.length > 0 ? (
+          <motion.ul
+            key="notes"
+            {...presence}
+            className="flex flex-wrap gap-1.5"
+            aria-label="Queued steering notes"
+          >
+            <AnimatePresence initial={false}>
+              {notes.map((note, index) => (
+                <motion.li
+                  key={`${note}-${index}`}
+                  layout={!reduceMotion}
+                  initial={reduceMotion ? false : { opacity: 0, scale: 0.94 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  exit={reduceMotion ? undefined : { opacity: 0, scale: 0.94 }}
+                  transition={easeSnappy}
+                  className="inline-flex items-center gap-1.5 rounded-full bg-muted px-2.5 py-1 pr-1.5 text-xs font-normal text-foreground shadow-[var(--shadow-surface)]"
+                >
+                  <span className="max-w-56 truncate">{note}</span>
+                  <button
+                    type="button"
+                    aria-label={`Remove steering note ${note}`}
+                    onClick={() => setNotes((current) => current.filter((_, i) => i !== index))}
+                    className="relative shrink-0 rounded-full p-0.5 transition-[color,background-color,transform] duration-200 ease-[var(--ease-snappy)] after:absolute after:-inset-4 after:content-[''] hover:bg-accent hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none active:scale-90"
+                  >
+                    <X size={11} weight="light" aria-hidden />
+                  </button>
+                </motion.li>
+              ))}
+            </AnimatePresence>
+          </motion.ul>
+        ) : null}
+      </AnimatePresence>
 
-      <div className="flex flex-wrap items-center gap-2">
-        {state === "streaming" ? (
-          <>
-            <Button variant="secondary" size="sm" onClick={stop} className="gap-1.5">
-              <Square size={13} weight="light" aria-hidden />
-              Stop
-            </Button>
-            <Button variant="ghost" size="sm" onClick={simulateDrop} className="gap-1.5">
-              Simulate drop
-            </Button>
-          </>
-        ) : null}
-        {state === "stopped" ? (
-          <Button size="sm" onClick={resume} className="gap-1.5">
-            <Play size={13} weight="light" aria-hidden />
-            Resume
-          </Button>
-        ) : null}
-        {state === "failed" ? (
-          <Button size="sm" onClick={retry} className="gap-1.5">
-            <ArrowClockwise size={14} weight="light" aria-hidden />
-            Retry
-          </Button>
-        ) : null}
-        {state === "done" ? (
-          <Button variant="secondary" size="sm" onClick={retry} className="gap-1.5">
-            <ArrowCounterClockwise size={14} weight="light" aria-hidden />
-            Replay
-          </Button>
-        ) : null}
+      <div className="flex min-h-8 flex-wrap items-center gap-2">
+        <AnimatePresence mode="wait" initial={false}>
+          {state === "streaming" ? (
+            <motion.div key="streaming" {...presence} className="flex flex-wrap items-center gap-2">
+              <Button variant="secondary" size="sm" onClick={stop} className="max-sm:min-h-11 gap-1.5">
+                <Square size={13} weight="light" aria-hidden />
+                Stop
+              </Button>
+              <Button variant="ghost" size="sm" onClick={simulateDrop} className="max-sm:min-h-11 gap-1.5">
+                Simulate drop
+              </Button>
+            </motion.div>
+          ) : state === "stopped" ? (
+            <motion.div key="stopped" {...presence}>
+              <Button size="sm" onClick={resume} className="max-sm:min-h-11 gap-1.5">
+                <Play size={13} weight="light" aria-hidden />
+                Resume
+              </Button>
+            </motion.div>
+          ) : state === "failed" ? (
+            <motion.div key="failed" {...presence}>
+              <Button size="sm" onClick={retry} className="max-sm:min-h-11 gap-1.5">
+                <ArrowClockwise size={14} weight="light" aria-hidden />
+                Retry
+              </Button>
+            </motion.div>
+          ) : (
+            <motion.div key="done" {...presence}>
+              <Button variant="secondary" size="sm" onClick={retry} className="max-sm:min-h-11 gap-1.5">
+                <ArrowCounterClockwise size={14} weight="light" aria-hidden />
+                Replay
+              </Button>
+            </motion.div>
+          )}
+        </AnimatePresence>
       </div>
 
       <form onSubmit={submitSteer} className="flex items-center gap-2">
@@ -249,9 +294,14 @@ function ResponseStream({
           onChange={(event) => setSteer(event.target.value)}
           placeholder={steerPlaceholder}
           aria-label="Steer the answer"
-          className="flex-1"
+          className="min-w-0 flex-1"
         />
-        <Button type="submit" size="sm" disabled={steer.trim().length === 0} className="gap-1.5">
+        <Button
+          type="submit"
+          size="sm"
+          disabled={steer.trim().length === 0}
+          className="max-sm:min-h-11 shrink-0 gap-1.5"
+        >
           <PaperPlaneTilt size={14} weight="light" aria-hidden />
           Queue note
         </Button>

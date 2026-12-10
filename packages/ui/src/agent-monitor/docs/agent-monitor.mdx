@@ -52,10 +52,14 @@ export default function AgentMonitorDemo() {
 
 ## Motion
 
-- State morphs (pending → approved, running → complete) fade and shift a few pixels with ease-smooth.
-- Spinners and breathing dots are the only continuous motion, and they stop when the state settles.
-- prefers-reduced-motion is honoured globally, so motion collapses for users who request it.
-- Transitions are eased tweens only — never spring physics.
+- The elapsed timer re-keys its digits every second and rolls them with a 250ms snappy tween (motion's `easeSnappy`, no spring physics); the live dot is the only continuous motion and only renders when `live` is true.
+- The approval block is an inline reveal: `grid-template-rows: 0fr → 1fr` plus opacity driven by `data-open`, kept mounted for the exit tween and made `inert`/`aria-hidden` when closed.
+- `prefers-reduced-motion` freezes the timer digits, drops the live dot and collapses the reveal to its end state.
+
+## Color
+
+- The awaiting-approval indicator is `--rx-amber` (attention) on the alert icon and the inset rail, always paired with the printed "Awaiting OK" and the approval title.
+- Run status uses the shared status vocabulary (sky running, emerald done, rose failed) with its printed label.
 
 ## When to use
 

@@ -1,12 +1,24 @@
-/* Generated smoke test: renders the canonical example from ./examples in
-   jsdom and checks that its aria references resolve. Regenerate with
-   node tooling/scripts/generate-contract-modules.mjs. */
-import { render } from "@testing-library/react"
-import { describe, expect, it } from "vitest"
+/* Smoke test plus micro-interaction coverage (state assertions only). */
+import { cleanup, fireEvent, render, screen } from "@testing-library/react"
+import { afterEach, describe, expect, it, vi } from "vitest"
 
+import { FilterMenu } from "./filter-menu"
 import Example from "./examples/filter-menu"
 
 const Story = () => <Example />
+
+afterEach(cleanup)
+
+const GROUPS = [
+  {
+    id: "status",
+    label: "Status",
+    options: [
+      { value: "failed", label: "Failed", count: 12 },
+      { value: "running", label: "Running", count: 4 },
+    ],
+  },
+]
 
 describe("filter-menu", () => {
   it("renders its canonical example", () => {
@@ -26,5 +38,49 @@ describe("filter-menu", () => {
         }
       }
     }
+  })
+})
+
+describe("FilterMenu micro-interactions", () => {
+  it("pops the animated active count when the selection changes", () => {
+    const onChange = vi.fn()
+    const { container, rerender } = render(
+      <FilterMenu groups={GROUPS} value={["failed"]} onChange={onChange} />,
+    )
+    const count = () => container.querySelector('[data-slot="filter-menu-count"]')
+    expect(count()?.textContent).toBe("1")
+    expect(count()?.className).toContain("s02-pop-in")
+    expect((count() as HTMLElement).style.animationDuration).toBe("250ms")
+
+    rerender(<FilterMenu groups={GROUPS} value={["failed", "running"]} onChange={onChange} />)
+    expect(count()?.textContent).toBe("2")
+    expect(count()?.getAttribute("data-count")).toBe("2")
+  })
+
+  it("removes an applied filter chip through its visible x button", () => {
+    const onChange = vi.fn()
+    render(<FilterMenu groups={GROUPS} value={["failed"]} onChange={onChange} />)
+    fireEvent.click(screen.getByRole("button", { name: "Remove filter Failed" }))
+    expect(onChange).toHaveBeenCalledWith([])
+  })
+
+  it("collapses a group with an animated grid wrapper and aria-expanded", () => {
+    const { container } = render(<FilterMenu groups={GROUPS} defaultValue={[]} />)
+    fireEvent.click(screen.getByRole("button", { name: "Filter filters" }))
+    const header = screen.getByRole("button", { name: /Status/ })
+    expect(header.getAttribute("aria-expanded")).toBe("true")
+    expect(header.className).toContain("active:scale-[0.98]")
+    expect(header.className).toContain("min-h-11")
+
+    fireEvent.click(header)
+    expect(header.getAttribute("aria-expanded")).toBe("false")
+    const options = container.ownerDocument.querySelector('[data-slot="filter-menu-group-options"]')
+    expect(options?.getAttribute("data-expanded")).toBeNull()
+    expect(options?.className).toContain("grid-rows-[0fr]")
+    expect(options?.className).toContain("transition-[grid-template-rows,opacity]")
+
+    fireEvent.click(header)
+    expect(header.getAttribute("aria-expanded")).toBe("true")
+    expect(options?.getAttribute("data-expanded")).toBe("true")
   })
 })

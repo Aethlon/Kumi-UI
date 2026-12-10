@@ -52,6 +52,32 @@ describe("RunHeader", () => {
     expect(runHeaderVariants({ variant: "plain" })).toContain("border-b")
     expect(runHeaderVariants({ variant: "quiet" })).toContain("border-transparent")
   })
+
+  it("publishes paused state and tweens the pause icon swap", () => {
+    const { container } = render(<RunHeader title="Run" status="running" />)
+    const header = container.querySelector('[data-slot="run-header"]') as HTMLElement
+    expect(header.getAttribute("data-paused")).toBeNull()
+
+    const pause = screen.getByRole("button", { name: "Pause" })
+    expect(pause.className).toContain("max-sm:min-h-11")
+    expect(pause.querySelector('[data-icon="inline-start"]')?.className).toContain("motion-safe:animate")
+
+    fireEvent.click(pause)
+    expect(header.getAttribute("data-paused")).toBe("")
+    const resume = screen.getByRole("button", { name: "Resume" })
+    expect(resume.getAttribute("aria-pressed")).toBe("true")
+    expect(resume.querySelector('[data-icon="inline-start"]')?.className).toContain("motion-safe:animate")
+  })
+
+  it("staggers its controls in on mount without hover-only affordances", () => {
+    const { container } = render(<RunHeader title="Run" onRetry={() => {}} onCancel={() => {}} />)
+    const controls = screen.getByRole("button", { name: "Pause" }).parentElement as HTMLElement
+    expect(controls.className).toContain("s02-list-in")
+    for (const name of ["Pause", "Retry", "Cancel run"]) {
+      expect(screen.getByRole("button", { name }).className).toContain("focus-visible:ring-3")
+    }
+    expect(container.querySelector('[data-slot="run-header"]')).toBeTruthy()
+  })
 })
 
 describe("RunHeaderExample", () => {

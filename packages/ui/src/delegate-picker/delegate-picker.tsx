@@ -46,7 +46,19 @@ function DelegatePicker({
       <AgentSurfaceHeader
         icon={<Robot size={16} weight="light" className="text-foreground" aria-hidden />}
         title={label}
-        subtitle={filtered.length > 0 ? `${filtered.length} available to delegate` : undefined}
+        subtitle={
+          filtered.length > 0 ? (
+            <span aria-live="polite">
+              <span
+                key={filtered.length}
+                className="inline-block motion-safe:[animation:s02-item-in_240ms_var(--ease-snappy)_both]"
+              >
+                {filtered.length}
+              </span>{" "}
+              available to delegate
+            </span>
+          ) : undefined
+        }
       />
 
       <div className="relative">
@@ -54,7 +66,7 @@ function DelegatePicker({
           size={16}
           weight="light"
           aria-hidden
-          className="pointer-events-none absolute top-1/2 left-3 -translate-y-1/2 text-muted-foreground"
+          className="pointer-events-none absolute top-1/2 left-3 -translate-y-1/2 text-muted-foreground transition-colors duration-200 ease-[var(--ease-snappy)]"
         />
         <Input
           type="search"
@@ -62,14 +74,23 @@ function DelegatePicker({
           onChange={(event) => setQuery(event.target.value)}
           placeholder={searchPlaceholder}
           aria-label="Search agents"
-          className="pl-9"
+          className="min-h-11 pl-9 sm:min-h-9"
         />
       </div>
 
       {filtered.length === 0 ? (
-        <p className="rounded-lg bg-muted/35 px-3 py-4 text-sm font-normal text-muted-foreground">{emptyLabel}</p>
+        <p
+          role="status"
+          className="rounded-lg bg-muted/35 px-3 py-4 text-sm font-normal text-muted-foreground motion-safe:[animation:s02-item-in_240ms_var(--ease-snappy)_both]"
+        >
+          {emptyLabel}
+        </p>
       ) : (
-        <ul role="radiogroup" aria-label={label} className="flex max-h-72 flex-col gap-1 overflow-y-auto pr-0.5">
+        <ul
+          role="radiogroup"
+          aria-label={label}
+          className="s02-list-in flex max-h-72 flex-col gap-1 overflow-y-auto overscroll-contain pr-0.5"
+        >
           {filtered.map((agent) => {
             const selected = agent.id === current
             const unavailable = agent.available === false
@@ -85,7 +106,7 @@ function DelegatePicker({
                     onChange?.(agent)
                   }}
                   className={cn(
-                    "flex min-h-11 w-full items-center gap-2.5 rounded-lg px-2.5 py-2 text-left transition-[background-color,transform] duration-200 ease-[var(--ease-snappy)] outline-none focus-visible:ring-3 focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-45",
+                    "flex min-h-11 w-full items-center gap-2.5 rounded-lg px-2.5 py-2 text-left transition-[background-color,transform,box-shadow] duration-200 ease-[var(--ease-snappy)] outline-none focus-visible:translate-x-0.5 focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-[0.99] disabled:pointer-events-none disabled:opacity-45 motion-reduce:transition-none",
                     selected ? "bg-muted/80 shadow-[var(--shadow-surface)]" : "hover:bg-muted/45 hover:translate-x-0.5",
                   )}
                 >
@@ -108,7 +129,7 @@ function DelegatePicker({
                     </Badge>
                   ) : null}
                   {selected ? (
-                    <Check size={16} weight="light" className="shrink-0 text-rx-emerald" aria-label="Selected" />
+                    <Check size={16} weight="light" className="s02-check-pop shrink-0 text-rx-emerald" aria-label="Selected" />
                   ) : null}
                 </button>
               </li>

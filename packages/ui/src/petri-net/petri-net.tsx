@@ -1,5 +1,5 @@
 import * as React from "react"
-import { motion } from "motion/react"
+import { motion, useReducedMotion } from "motion/react"
 import { Graph, Play } from "@phosphor-icons/react"
 
 import { Button } from "../button/button"
@@ -65,6 +65,7 @@ function PetriNet({
 }) {
   const rawId = React.useId().replace(/[^a-zA-Z0-9]/g, "")
   const markerId = (kind: string) => `petri-net-${rawId}-${kind}`
+  const reduceMotion = useReducedMotion()
 
   const signature = places.map((place) => `${place.id}:${place.tokens}`).join("|")
   const [tokens, setTokens] = React.useState<Record<string, number>>(() =>
@@ -157,6 +158,12 @@ function PetriNet({
         </p>
       </div>
 
+      <p className="sr-only" aria-live="polite">
+        {lastFiredId
+          ? `Fired ${transitions.find((transition) => transition.id === lastFiredId)?.label ?? lastFiredId}`
+          : ""}
+      </p>
+
       {places.length === 0 || transitions.length === 0 ? (
         <p className="text-sm font-normal text-muted-foreground">
           A Petri net needs at least one place and one transition.
@@ -189,7 +196,7 @@ function PetriNet({
             const ty = transitionY(transitionIndex)
             const midX = (PLACE_X + PLACE_R + BAR_X) / 2
             return (
-              <g key={transition.id}>
+              <g key={transition.id} className="s02-list-in">
                 {transition.inputs.map((inputId) => {
                   const index = placeIndex.get(inputId)
                   if (index === undefined) return null
@@ -235,14 +242,28 @@ function PetriNet({
                   cx={PLACE_X}
                   cy={y}
                   r={PLACE_R}
-                  fill={count > 0 ? "var(--muted)" : "none"}
-                  stroke={count > 0 ? "none" : "var(--muted-foreground)"}
-                  strokeOpacity={count > 0 ? undefined : 0.5}
                   strokeDasharray={count > 0 ? undefined : "5 4"}
                   strokeWidth="1.5"
+                  className="transition-[fill,stroke] duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none"
+                  style={{
+                    fill: count > 0 ? "var(--muted)" : "none",
+                    stroke: count > 0 ? "none" : "var(--muted-foreground)",
+                    strokeOpacity: count > 0 ? undefined : 0.5,
+                  }}
                 />
                 {DOT_OFFSETS.slice(0, Math.min(count, DOT_OFFSETS.length)).map(([dx, dy], dot) => (
-                  <circle key={dot} cx={PLACE_X + dx} cy={y + dy} r="3.5" fill="var(--foreground)" />
+                  <motion.circle
+                    key={dot}
+                    cx={PLACE_X + dx}
+                    cy={y + dy}
+                    fill="var(--foreground)"
+                    initial={reduceMotion ? false : { r: 0, opacity: 0 }}
+                    animate={{ r: 3.5, opacity: 1 }}
+                    transition={{
+                      duration: reduceMotion ? 0 : 0.2,
+                      ease: [0.25, 1, 0.5, 1],
+                    }}
+                  />
                 ))}
                 {count > DOT_OFFSETS.length ? (
                   <text x={PLACE_X} y={y + PLACE_R + 16} textAnchor="middle" fontSize="10" style={{ fill: "var(--muted-foreground)", fontFamily: "var(--font-dotmatrix)" }}>
@@ -281,7 +302,7 @@ function PetriNet({
                       }
                     : undefined
                 }
-                className={enabled ? "cursor-pointer outline-none" : undefined}
+                className={enabled ? "cursor-pointer rounded-lg outline-none transition-opacity duration-150 ease-[var(--ease-snappy)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring active:opacity-80 motion-reduce:transition-none" : undefined}
               >
                 <rect x={BAR_X - 8} y={y - BAR_H / 2 - 8} width={BAR_W + 16} height={BAR_H + 16} fill="transparent" />
                 <text x={barCenterX} y={y - BAR_H / 2 - 12} textAnchor="middle" fontSize="13" style={{ fill: enabled ? "var(--foreground)" : "var(--muted-foreground)", fontFamily: "var(--font-sans)" }}>
@@ -293,7 +314,8 @@ function PetriNet({
                   width={BAR_W}
                   height={BAR_H}
                   rx="7"
-                  fill={enabled ? "var(--brand)" : "var(--muted)"}
+                  className="transition-[fill] duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none"
+                  style={{ fill: enabled ? "var(--brand)" : "var(--muted)" }}
                 />
                 <text
                   x={barCenterX}
@@ -339,7 +361,7 @@ function PetriNet({
               variant={enabled ? "default" : "secondary"}
               disabled={!enabled}
               onClick={() => fire(transition)}
-              className="gap-1.5"
+              className="gap-1.5 max-sm:min-h-11"
             >
               <Play size={12} weight="light" aria-hidden />
               Fire {transition.label}

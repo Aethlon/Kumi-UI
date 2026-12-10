@@ -1,3 +1,4 @@
+import * as React from "react"
 import { Train } from "@phosphor-icons/react"
 import { useReducedMotion } from "motion/react"
 
@@ -48,13 +49,19 @@ const TRAIN_KEYFRAMES = `@keyframes agent-metro-train-travel { from { transform:
 function AgentMetroMap({
   lines,
   title = "Agent metro map",
+  live = false,
   className,
 }: {
   lines: AgentMetroLine[]
   title?: string
+  /** Keep the train travelling forever when the data is live. */
+  live?: boolean
   className?: string
 }) {
   const reduceMotion = useReducedMotion()
+  const [mounted, setMounted] = React.useState(false)
+  React.useEffect(() => setMounted(true), [])
+  const drawn = mounted || Boolean(reduceMotion)
 
   const labelLines = new Map<string, Set<number>>()
   lines.forEach((line, lineIndex) => {
@@ -71,18 +78,19 @@ function AgentMetroMap({
   return (
     <div
       data-slot="agent-metro-map"
+      aria-label={title}
       className={cn(
         "flex w-full max-w-2xl flex-col gap-4 rounded-2xl bg-card p-4 shadow-[var(--shadow-card)]",
         className,
       )}
     >
       <style>{TRAIN_KEYFRAMES}</style>
-      <div className="flex items-center justify-between gap-3">
-        <div className="flex items-center gap-2">
+      <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
+        <div className="flex min-w-0 items-center gap-2">
           <Train weight="light" className="size-4 shrink-0 text-brand" aria-hidden />
-          <p className="text-sm font-normal text-foreground">{title}</p>
+          <p className="truncate text-sm font-normal text-foreground">{title}</p>
         </div>
-        <p className="font-dotmatrix text-xs text-muted-foreground">
+        <p className="font-dotmatrix text-xs text-muted-foreground tabular-nums">
           {lines.length} LINES · {interchanges.size}{" "}
           {interchanges.size === 1 ? "INTERCHANGE" : "INTERCHANGES"}
         </p>
@@ -123,10 +131,16 @@ function AgentMetroMap({
                       y1="1.5"
                       x2="100"
                       y2="1.5"
+                      pathLength={1}
                       stroke={color}
                       strokeWidth={3}
                       strokeLinecap="round"
                       vectorEffect="non-scaling-stroke"
+                      strokeDasharray={1}
+                      strokeDashoffset={drawn ? 0 : 1}
+                      style={{
+                        transition: "stroke-dashoffset 600ms var(--ease-smooth)",
+                      }}
                     />
                   </svg>
                 ) : null}
@@ -134,6 +148,7 @@ function AgentMetroMap({
                 <div
                   aria-hidden
                   data-slot="agent-metro-train"
+                  data-live={live || undefined}
                   className="pointer-events-none absolute h-3 -translate-y-1/2"
                   style={{ left: inset, right: inset, top: "0.375rem" }}
                 >
@@ -142,10 +157,15 @@ function AgentMetroMap({
                     style={
                       reduceMotion
                         ? { transform: "translateX(38%)" }
-                        : {
-                            animation: `agent-metro-train-travel ${duration}s var(--ease-smooth) infinite alternate`,
-                            animationDelay: `-${lineIndex * 2.75}s`,
-                          }
+                        : live
+                          ? {
+                              animation: `agent-metro-train-travel ${duration}s var(--ease-smooth) infinite alternate`,
+                              animationDelay: `-${lineIndex * 2.75}s`,
+                            }
+                          : {
+                              animation: "agent-metro-train-travel 1.6s var(--ease-smooth) both",
+                              animationDelay: `${Math.min(lineIndex * 120, 280)}ms`,
+                            }
                     }
                   >
                     <span
@@ -167,20 +187,25 @@ function AgentMetroMap({
                         }
                         className="flex min-w-0 flex-1 flex-col items-center gap-1"
                       >
-                        {isInterchange ? (
-                          <span
-                            aria-hidden
-                            className="flex size-3 items-center justify-center rounded-full bg-background ring-2 ring-foreground"
-                          >
-                            <span className="size-1.5 rounded-full bg-foreground" />
-                          </span>
-                        ) : (
-                          <span
-                            aria-hidden
-                            className="size-3 shrink-0 rounded-full ring-2 ring-background"
-                            style={{ backgroundColor: color }}
-                          />
-                        )}
+                        <span
+                          className="s02-pop-in flex h-3 items-center motion-reduce:animate-none"
+                          style={{ animationDelay: `${Math.min(stationIndex * 40, 280)}ms` }}
+                        >
+                          {isInterchange ? (
+                            <span
+                              aria-hidden
+                              className="flex size-3 items-center justify-center rounded-full bg-background ring-2 ring-foreground"
+                            >
+                              <span className="size-1.5 rounded-full bg-foreground" />
+                            </span>
+                          ) : (
+                            <span
+                              aria-hidden
+                              className="size-3 shrink-0 rounded-full ring-2 ring-background"
+                              style={{ backgroundColor: color }}
+                            />
+                          )}
+                        </span>
                         <span className="w-full truncate text-center text-xs font-normal text-foreground">
                           {station.label}
                         </span>

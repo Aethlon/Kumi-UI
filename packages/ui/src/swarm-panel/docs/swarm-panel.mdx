@@ -21,6 +21,13 @@ Full roster panel for a swarm of agents: member marks, roles, current tasks, tel
 
 Each member row is a list item with a text status pill (never color alone) and an optional native advance button with an accessible name (`Advance <name>`). The panel exposes an `aria-label` from `title`, and the progress meter announces done/total counts. Eased color transitions collapse under `prefers-reduced-motion`.
 
+## Motion
+
+- Member rows stagger once on mount; each row's status pill replays a short entrance when its status changes.
+- The completion meter's fill tweens with `--ease-smooth` and takes its tone from the aggregate status (brand running, amber waiting, emerald done, rose failed), with the status pill printing the same meaning.
+- Advance buttons keep a 44px touch target on small screens with `active:scale-90` press feedback.
+- `prefers-reduced-motion` collapses every tween to its end state.
+
 ## Do / Don't
 
 - Do keep `task` short — it truncates after the role on narrow (390px) screens.

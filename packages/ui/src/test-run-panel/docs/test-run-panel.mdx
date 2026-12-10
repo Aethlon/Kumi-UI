@@ -41,6 +41,13 @@ import { TestRunPanel } from "@kumi/ui/test-run-panel"
 - The spinner is `motion-safe:animate-spin` only; progress transitions follow the global reduced-motion collapse.
 - Re-run is a real `Button`; while `running` it is disabled with "Running…" text.
 
+## Motion
+
+- Suite rows stage in on mount (`s02-list-in`, ≤290ms total) with a per-suite progress fill that tweens on `--ease-smooth`.
+- State hues live on indicators only: a status dot (emerald passing, rose failing, sky running, muted pending) with an accessible state name, and a matching bar-segment tone; every state also has a printed count or badge word.
+- The overall percentage rolls in on change (keyed 240ms tween) and the badge dot eases between tones; long runs scroll inside `max-h-72` with `overscroll-contain`.
+- `prefers-reduced-motion` collapses every tween to its final state.
+
 ## Do / Don't
 
 - Do pass `total` for suites still in flight so progress is honest.

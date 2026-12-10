@@ -40,6 +40,27 @@ const FILL_TONE = {
   rose: "bg-rx-rose",
 } as const
 
+/* A changed value re-mounts its span (keyed) and plays the eased item-in tween,
+   so the eye follows the delta. The final value is always the rendered text. */
+const ROLL_CLASS =
+  "inline-block animate-[s02-item-in_0.24s_var(--ease-snappy)_both] motion-reduce:animate-none"
+
+function RollValue({
+  value,
+  children,
+  className,
+}: {
+  value: number | string
+  children: React.ReactNode
+  className?: string
+}) {
+  return (
+    <span key={String(value)} data-motion="roll" className={cn(ROLL_CLASS, className)}>
+      {children}
+    </span>
+  )
+}
+
 function formatCompact(value: number) {
   if (value >= 1_000_000) return `${(value / 1_000_000).toFixed(1).replace(/\.0$/, "")}M`
   if (value >= 1000) return `${(value / 1000).toFixed(1).replace(/\.0$/, "")}K`
@@ -75,7 +96,9 @@ function ToolBudgetBar({
           <span className="truncate">{label}</span>
         </p>
         <p className="shrink-0 font-dotmatrix text-xs whitespace-nowrap text-muted-foreground tabular-nums">
-          {format(used)}<span className="text-muted-foreground/60"> / </span>{format(safeLimit)}
+          <RollValue value={used}>{format(used)}</RollValue>
+          <span className="text-muted-foreground/60"> / </span>
+          {format(safeLimit)}
         </p>
       </div>
       <ProgressPrimitive.Root
@@ -87,22 +110,44 @@ function ToolBudgetBar({
         aria-valuetext={`${format(used)} of ${format(safeLimit)} budget (${percent}%)`}
         className="w-full"
       >
-        <ProgressTrack className="h-2">
-          <ProgressIndicator className={cn(FILL_TONE[tone], "motion-reduce:transition-none [&>span]:hidden")} />
-          <span aria-hidden className="absolute inset-y-0 z-10 w-px -translate-x-1/2 bg-foreground/70" style={{ left: `${tickPercent}%` }} />
+        <ProgressTrack className="s02-list-in h-2">
+          <ProgressIndicator
+            className={cn(
+              FILL_TONE[tone],
+              "transition-[width,background-color] duration-500 ease-[var(--ease-smooth)] motion-reduce:transition-none [&>span]:hidden",
+            )}
+          />
+          <span
+            aria-hidden
+            className="absolute inset-y-0 z-10 w-px -translate-x-1/2 bg-foreground/70 transition-[left,background-color] duration-500 ease-[var(--ease-smooth)] motion-reduce:transition-none"
+            style={{ left: `${tickPercent}%` }}
+          />
         </ProgressTrack>
       </ProgressPrimitive.Root>
       <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-0.5">
-        <p className="font-dotmatrix text-xs tabular-nums text-foreground">{percent}% SPENT</p>
+        <p className="font-dotmatrix text-xs tabular-nums text-foreground">
+          <RollValue value={percent}>{percent}%</RollValue> SPENT
+        </p>
         {over ? (
-          <p className="font-dotmatrix text-xs whitespace-nowrap text-rx-rose tabular-nums">OVER BY {format(Math.abs(remaining))}{unitLabel ? ` ${unitLabel.toUpperCase()}` : ""}</p>
+          <p key="over" data-motion="tone-swap" className="flex animate-[s02-item-in_0.24s_var(--ease-snappy)_both] items-center gap-1.5 text-xs font-normal whitespace-nowrap text-foreground motion-reduce:animate-none">
+            <span aria-hidden className="size-1.5 shrink-0 rounded-full bg-rx-rose" />
+            OVER BY <span className="font-dotmatrix tabular-nums">{format(Math.abs(remaining))}{unitLabel ? ` ${unitLabel.toUpperCase()}` : ""}</span>
+          </p>
         ) : percent >= warningAt ? (
-          <p className="text-xs font-normal whitespace-nowrap text-rx-amber">Near limit <span className="font-dotmatrix tabular-nums">{format(Math.max(0, remaining))} left</span></p>
+          <p key="near" data-motion="tone-swap" className="flex animate-[s02-item-in_0.24s_var(--ease-snappy)_both] items-center gap-1.5 text-xs font-normal whitespace-nowrap text-foreground motion-reduce:animate-none">
+            <span aria-hidden className="size-1.5 shrink-0 rounded-full bg-rx-amber" />
+            Near limit <span className="font-dotmatrix tabular-nums">{format(Math.max(0, remaining))} left</span>
+          </p>
         ) : (
-          <p className="font-dotmatrix text-xs whitespace-nowrap text-muted-foreground tabular-nums">WITHIN BUDGET · {format(Math.max(0, remaining))} LEFT</p>
+          <p key="within" data-motion="tone-swap" className="flex animate-[s02-item-in_0.24s_var(--ease-snappy)_both] items-center gap-1.5 font-dotmatrix text-xs whitespace-nowrap text-muted-foreground tabular-nums motion-reduce:animate-none">
+            <span aria-hidden className="size-1.5 shrink-0 rounded-full bg-brand" />
+            WITHIN BUDGET · {format(Math.max(0, remaining))} LEFT
+          </p>
         )}
       </div>
-      <p className="font-dotmatrix text-[0.65rem] tracking-widest whitespace-nowrap text-muted-foreground/70 uppercase">Warning at {tickPercent}%</p>
+      <p className="font-dotmatrix text-[0.65rem] tracking-widest whitespace-nowrap text-muted-foreground/70 uppercase">
+        Warning at {tickPercent}%
+      </p>
     </div>
   )
 }

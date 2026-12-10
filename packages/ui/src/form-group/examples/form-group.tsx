@@ -50,3 +50,5 @@ export function FormGroupExample() {
     </div>
   )
 }
+
+export default FormGroupExample

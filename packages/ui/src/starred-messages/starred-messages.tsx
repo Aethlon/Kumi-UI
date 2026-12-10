@@ -1,11 +1,114 @@
+import * as React from "react"
 import { Star, X } from "@phosphor-icons/react"
 
+import { useLongPress } from "@kumi/hooks"
 import { cn } from "@kumi/utils"
 
 import { Badge } from "../badge/badge"
 import { Button } from "../button/button"
 import { starredMessagesVariants, type StarredMessagesVariantProps } from "./starred-messages.variants"
-import type { StarredMessagesProps } from "./starred-messages.types"
+import type { StarredMessageItem, StarredMessagesProps } from "./starred-messages.types"
+
+function StarredRow({
+  message,
+  variant,
+  size,
+  onJump,
+  onUnstar,
+}: {
+  message: StarredMessageItem
+  variant?: StarredMessagesVariantProps["variant"]
+  size?: StarredMessagesVariantProps["size"]
+  onJump?: (message: StarredMessageItem) => void
+  onUnstar?: (message: StarredMessageItem) => void
+}) {
+  const [confirming, setConfirming] = React.useState(false)
+  // Long-press shortcut: holding the row arms a confirm-unstar state on the
+  // visible remove button — it never unstars directly. The X button
+  // (Tab + Enter) is the visible equivalent; Shift+F10 on the focused row
+  // arms the same confirm; Escape disarms it. The click after a committed
+  // hold is swallowed so the row does not also jump.
+  const { pressing, threshold, handlers } = useLongPress({
+    onLongPress: () => setConfirming(true),
+    disabled: !onUnstar,
+  })
+
+  return (
+    <li data-slot="starred-message-row" data-confirming={confirming || undefined} className="flex min-w-0 items-stretch gap-1.5">
+      <button
+        type="button"
+        data-slot="starred-message-jump"
+        data-pressing={pressing || undefined}
+        aria-label={`Jump to starred message: ${message.text}`}
+        onClick={() => onJump?.(message)}
+        onKeyDown={(event) => {
+          handlers.onKeyDown(event)
+          if (event.key === "Escape") setConfirming(false)
+        }}
+        onPointerDown={handlers.onPointerDown}
+        onPointerMove={handlers.onPointerMove}
+        onPointerUp={handlers.onPointerUp}
+        onPointerCancel={handlers.onPointerCancel}
+        onPointerLeave={handlers.onPointerLeave}
+        onClickCapture={handlers.onClickCapture}
+        className={cn(starredMessagesVariants({ variant, size }), "relative min-w-0 flex-1 overflow-hidden")}
+      >
+        <Star size={14} weight="fill" aria-hidden className="mt-0.5 shrink-0 text-rx-amber" />
+        <span className="flex min-w-0 flex-1 flex-col gap-0.5">
+          {message.author ? (
+            <span className="truncate text-xs font-normal text-muted-foreground">{message.author}</span>
+          ) : null}
+          <span data-slot="starred-message-text" className="line-clamp-2 text-sm font-normal text-foreground">
+            {message.text}
+          </span>
+        </span>
+        {confirming ? (
+          <span className="shrink-0 font-dotmatrix text-[0.65rem] tracking-wide text-destructive uppercase">
+            Confirm unstar
+          </span>
+        ) : message.meta ? (
+          <span className="shrink-0 font-dotmatrix text-[0.65rem] text-muted-foreground tabular-nums">
+            {message.meta}
+          </span>
+        ) : null}
+        {onUnstar ? (
+          <span
+            aria-hidden
+            data-slot="starred-message-hold-progress"
+            className="pointer-events-none absolute inset-x-0 bottom-0 h-0.5 origin-left bg-brand/70"
+            style={{
+              transform: `scaleX(${pressing ? 1 : 0})`,
+              transition: pressing
+                ? `transform ${threshold}ms linear`
+                : "transform 120ms var(--ease-snappy)",
+            }}
+          />
+        ) : null}
+      </button>
+
+      {onUnstar ? (
+        <Button
+          type="button"
+          variant="ghost"
+          size="icon-sm"
+          data-slot="starred-message-unstar"
+          aria-label={
+            confirming
+              ? `Confirm unstar message: ${message.text}`
+              : `Unstar message: ${message.text}`
+          }
+          onClick={() => onUnstar(message)}
+          className={cn(
+            "min-h-11 shrink-0 self-center text-muted-foreground transition-[transform,background-color,color] duration-[120ms] ease-[var(--ease-snappy)] hover:text-foreground active:scale-[0.98] sm:min-h-7",
+            confirming && "bg-destructive/10 text-destructive hover:text-destructive"
+          )}
+        >
+          <X size={14} weight="light" aria-hidden />
+        </Button>
+      ) : null}
+    </li>
+  )
+}
 
 function StarredMessages({
   messages = [],
@@ -27,7 +130,10 @@ function StarredMessages({
           {label}
         </p>
         <Badge variant="outline" className="font-dotmatrix text-[0.65rem] tabular-nums">
-          {messages.length} STARRED
+          {/* Keyed by count: a changed total re-pops so the delta reads. */}
+          <span key={messages.length} className="s02-check-pop inline-block">
+            {messages.length} STARRED
+          </span>
         </Badge>
       </div>
 
@@ -41,44 +147,14 @@ function StarredMessages({
       ) : (
         <ul className="flex flex-col gap-1.5">
           {messages.map((message) => (
-            <li key={message.id} data-slot="starred-message-row" className="flex min-w-0 items-stretch gap-1.5">
-              <button
-                type="button"
-                data-slot="starred-message-jump"
-                aria-label={`Jump to starred message: ${message.text}`}
-                onClick={() => onJump?.(message)}
-                className={cn(starredMessagesVariants({ variant, size }), "min-w-0 flex-1")}
-              >
-                <Star size={14} weight="fill" aria-hidden className="mt-0.5 shrink-0 text-rx-amber" />
-                <span className="flex min-w-0 flex-1 flex-col gap-0.5">
-                  {message.author ? (
-                    <span className="truncate text-xs font-normal text-muted-foreground">{message.author}</span>
-                  ) : null}
-                  <span data-slot="starred-message-text" className="line-clamp-2 text-sm font-normal text-foreground">
-                    {message.text}
-                  </span>
-                </span>
-                {message.meta ? (
-                  <span className="shrink-0 font-dotmatrix text-[0.65rem] text-muted-foreground tabular-nums">
-                    {message.meta}
-                  </span>
-                ) : null}
-              </button>
-
-              {onUnstar ? (
-                <Button
-                  type="button"
-                  variant="ghost"
-                  size="icon-sm"
-                  data-slot="starred-message-unstar"
-                  aria-label={`Unstar message: ${message.text}`}
-                  onClick={() => onUnstar(message)}
-                  className="min-h-11 shrink-0 self-center text-muted-foreground hover:text-foreground sm:min-h-7"
-                >
-                  <X size={14} weight="light" aria-hidden />
-                </Button>
-              ) : null}
-            </li>
+            <StarredRow
+              key={message.id}
+              message={message}
+              variant={variant}
+              size={size}
+              onJump={onJump}
+              onUnstar={onUnstar}
+            />
           ))}
         </ul>
       )}

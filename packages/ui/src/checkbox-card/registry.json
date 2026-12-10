@@ -19,7 +19,8 @@
   "registryDependencies": [
     "utils",
     "checkbox",
-    "icons"
+    "icons",
+    "@kumi/hooks"
   ],
   "capabilities": {
     "ssr": true,

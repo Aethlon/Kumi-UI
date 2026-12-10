@@ -16,7 +16,7 @@ export const messageReactionsVariants = cva("flex flex-wrap items-center gap-1.5
 })
 
 export const messageReactionChipVariants = cva(
-  "inline-flex h-7 shrink-0 items-center gap-1.5 rounded-lg border px-2 text-sm font-normal transition-[background-color,color,border-color,transform] duration-150 ease-[var(--ease-snappy)] outline-none select-none focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-95 disabled:pointer-events-none disabled:opacity-50 [&_svg]:size-3.5",
+  "inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-lg border px-2 text-sm font-normal transition-[background-color,color,border-color,transform] duration-[120ms] ease-[var(--ease-snappy)] outline-none select-none focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-[0.98] motion-reduce:transition-none disabled:pointer-events-none disabled:opacity-50 sm:min-h-7 [&_svg]:size-3.5",
   {
     variants: {
       active: {
@@ -24,7 +24,7 @@ export const messageReactionChipVariants = cva(
         false: "border-border/35 bg-muted/50 text-muted-foreground hover:bg-accent hover:text-foreground",
       },
       size: {
-        sm: "h-6 px-1.5 text-xs",
+        sm: "h-6 min-h-10 px-1.5 text-xs sm:min-h-6",
         md: "",
       },
     },

@@ -29,3 +29,5 @@ export function ThresholdCardExample() {
     </div>
   )
 }
+
+export default ThresholdCardExample

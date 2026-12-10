@@ -26,6 +26,16 @@ function SubagentCard({
   ...props
 }: SubagentCardProps & SubagentCardVariantProps) {
   const clamped = progress === undefined ? undefined : Math.min(100, Math.max(0, progress))
+  const progressTone =
+    status === "failed"
+      ? "rose"
+      : status === "waiting"
+        ? "amber"
+        : status === "done"
+          ? "emerald"
+          : status === "paused" || status === "idle"
+            ? "muted"
+            : "brand"
 
   return (
     <section
@@ -39,7 +49,13 @@ function SubagentCard({
         <div className="min-w-0 flex-1">
           <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
             <h3 className="truncate text-sm font-normal text-foreground">{name}</h3>
-            <AgentStatusPill status={status} />
+            <span
+              key={status}
+              data-motion="status"
+              className="inline-flex [animation:s02-item-in_200ms_var(--ease-snappy)]"
+            >
+              <AgentStatusPill status={status} />
+            </span>
           </div>
           {parentName ? (
             <p className="mt-0.5 truncate font-dotmatrix text-[0.65rem] text-muted-foreground">
@@ -54,7 +70,7 @@ function SubagentCard({
             size="icon-sm"
             aria-label={`Stop ${name}`}
             onClick={onStop}
-            className="shrink-0 text-muted-foreground hover:text-foreground"
+            className="min-h-11 min-w-11 shrink-0 text-muted-foreground hover:text-foreground active:scale-90 motion-reduce:transition-none sm:min-h-7 sm:min-w-7"
           >
             <Stop weight="light" aria-hidden />
           </Button>
@@ -65,8 +81,32 @@ function SubagentCard({
 
       {clamped !== undefined ? (
         <div className="flex flex-col gap-1">
-          <Progress value={clamped} aria-label={`${name} task progress`} />
-          <span className="font-dotmatrix text-[0.65rem] text-muted-foreground tabular-nums">{clamped}%</span>
+          <Progress
+            value={clamped}
+            data-tone={progressTone}
+            aria-label={`${name} task progress`}
+            className={cn(
+              "[&_[data-slot=progress-indicator]]:ease-[var(--ease-smooth)]",
+              progressTone === "rose"
+                ? "[&_[data-slot=progress-indicator]]:bg-rx-rose"
+                : progressTone === "amber"
+                  ? "[&_[data-slot=progress-indicator]]:bg-rx-amber"
+                  : progressTone === "emerald"
+                    ? "[&_[data-slot=progress-indicator]]:bg-rx-emerald"
+                    : progressTone === "muted"
+                      ? "[&_[data-slot=progress-indicator]]:bg-muted-foreground"
+                      : "[&_[data-slot=progress-indicator]]:bg-brand",
+            )}
+          />
+          <span className="font-dotmatrix text-[0.65rem] text-muted-foreground">
+            <span
+              key={clamped}
+              data-motion="roll"
+              className="inline-block tabular-nums [animation:s02-item-in_240ms_var(--ease-snappy)]"
+            >
+              {clamped}%
+            </span>
+          </span>
         </div>
       ) : null}
 
@@ -81,7 +121,7 @@ function SubagentCard({
             <span className="font-dotmatrix text-[0.65rem] text-muted-foreground tabular-nums">{elapsed}</span>
           ) : null}
           {onOpen ? (
-            <Button type="button" variant="secondary" size="sm" onClick={onOpen} className="ml-auto">
+            <Button type="button" variant="secondary" size="sm" onClick={onOpen} className="ml-auto min-h-11 sm:min-h-7">
               Open run
               <ArrowUpRight weight="light" aria-hidden data-icon="inline-end" />
             </Button>

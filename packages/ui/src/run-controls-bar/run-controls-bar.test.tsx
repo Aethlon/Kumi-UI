@@ -36,6 +36,23 @@ describe("RunControlsBar", () => {
     expect(screen.getByRole("button", { name: /Pause/ })).toBeTruthy()
   })
 
+  it("stages state changes and keeps touch-safe transport controls", () => {
+    const { container } = render(<RunControlsBar />)
+    const root = () => container.querySelector('[data-slot="run-controls-bar"]')
+    expect(root()?.getAttribute("data-state")).toBe("running")
+    expect(container.querySelector(".s02-pop-in")?.textContent).toContain("RUNNING")
+
+    fireEvent.click(screen.getByRole("button", { name: /Pause/ }))
+    expect(root()?.getAttribute("data-state")).toBe("paused")
+    expect(screen.getByText("HELD").className).toContain("text-rx-amber")
+    expect(container.querySelector(".s02-pop-in")?.textContent).toContain("PAUSED")
+    expect(container.querySelector(".s02-pop-in")?.className).toContain("motion-reduce:animate-none")
+
+    for (const button of screen.getAllByRole("button")) {
+      expect(button.className).toContain("min-h-11")
+    }
+  })
+
   it("example readout follows transport state", () => {
     render(<Example />)
     fireEvent.click(screen.getByRole("button", { name: /Pause/ }))

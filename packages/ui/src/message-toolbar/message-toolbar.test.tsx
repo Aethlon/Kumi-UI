@@ -1,5 +1,5 @@
-import { fireEvent, render, screen, waitFor } from "@testing-library/react"
-import { describe, expect, it, vi } from "vitest"
+import { act, fireEvent, render, screen, waitFor } from "@testing-library/react"
+import { afterEach, describe, expect, it, vi } from "vitest"
 
 import { MessageToolbar } from "./message-toolbar"
 import { messageToolbarVariants } from "./message-toolbar.variants"
@@ -56,5 +56,50 @@ describe("MessageToolbar", () => {
     render(<Example />)
     fireEvent.click(screen.getByRole("button", { name: "React" }))
     expect(screen.getByText(/React opened for the run note/)).toBeTruthy()
+  })
+
+  it("draws the copied check on success", async () => {
+    const { container } = render(<MessageToolbar copyText="Hello" onCopy={() => undefined} />)
+    fireEvent.click(screen.getByRole("button", { name: "Copy" }))
+    await waitFor(() => expect(screen.getByRole("button", { name: "Copied" })).toBeTruthy())
+    const check = container.querySelector('[data-slot="message-toolbar-check"]')
+    expect(check).toBeTruthy()
+    expect(check?.querySelector("path")?.getAttribute("pathLength")).toBe("1")
+  })
+
+  it("actions carry press polish and 44px touch height", () => {
+    render(<MessageToolbar onReply={() => undefined} />)
+    const reply = screen.getByRole("button", { name: "Reply" })
+    expect(reply.className).toContain("active:scale-[0.98]")
+    expect(reply.className).toContain("min-h-11")
+  })
+})
+
+describe("MessageToolbar copy failure", () => {
+  afterEach(() => {
+    vi.useRealTimers()
+    vi.restoreAllMocks()
+    delete (navigator as { clipboard?: unknown }).clipboard
+  })
+
+  it("reports Copy failed once when the write is rejected, then clears", async () => {
+    vi.useFakeTimers()
+    Object.defineProperty(navigator, "clipboard", {
+      value: { writeText: vi.fn().mockRejectedValue(new Error("denied")) },
+      configurable: true,
+    })
+    const onCopy = vi.fn()
+    const { container } = render(<MessageToolbar copyText="Hello" onCopy={onCopy} />)
+    fireEvent.click(screen.getByRole("button", { name: "Copy" }))
+    await act(async () => {})
+    expect(onCopy).not.toHaveBeenCalled()
+    expect(screen.getByRole("button", { name: "Copy failed" })).toBeTruthy()
+    expect(
+      container.querySelector('[data-slot="message-toolbar"]')?.getAttribute("data-copy-error")
+    ).toBe("true")
+    act(() => {
+      vi.advanceTimersByTime(2000)
+    })
+    expect(screen.getByRole("button", { name: "Copy" })).toBeTruthy()
   })
 })

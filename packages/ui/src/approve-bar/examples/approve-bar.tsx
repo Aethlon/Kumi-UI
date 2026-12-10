@@ -36,3 +36,5 @@ export function ApproveBarExample() {
     </div>
   )
 }
+
+export default ApproveBarExample

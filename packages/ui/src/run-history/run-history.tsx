@@ -37,18 +37,26 @@ function RunHistory({
     <div
       data-slot="run-history"
       className={cn(
-        "flex w-full max-w-md flex-col gap-1 rounded-2xl bg-card p-3 shadow-[var(--shadow-card)]",
+        "flex w-full max-w-md min-w-0 flex-col gap-1 rounded-2xl bg-card p-3 shadow-[var(--shadow-card)]",
         className,
       )}
     >
       <div className="flex items-baseline justify-between gap-3 px-2 pt-1 pb-2">
         <p className="text-micro">Run history</p>
-        <p className="font-dotmatrix text-xs text-muted-foreground">
-          {runs.length} {runs.length === 1 ? "run" : "runs"}
+        <p className="font-dotmatrix text-xs text-muted-foreground tabular-nums">
+          <span
+            key={runs.length}
+            className="inline-block motion-safe:animate-[s02-item-in_200ms_var(--ease-snappy)_both] motion-reduce:animate-none"
+          >
+            {runs.length} {runs.length === 1 ? "run" : "runs"}
+          </span>
         </p>
       </div>
       {runs.length > 0 ? (
-        <ul className="grid gap-1" aria-label="Past runs">
+        <ul
+          className="s02-list-in grid max-h-[min(60dvh,26rem)] gap-1 overflow-y-auto overscroll-contain pr-0.5 [scrollbar-width:thin]"
+          aria-label="Past runs"
+        >
           {runs.map((run) => {
             const active = run.id === activeId
             return (
@@ -59,11 +67,18 @@ function RunHistory({
                   aria-current={active || undefined}
                   onClick={() => select(run)}
                   className={cn(
-                    "flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left outline-none transition-colors duration-200 ease-[var(--ease-snappy)] focus-visible:ring-3 focus-visible:ring-ring/50",
+                    "relative flex min-h-11 w-full min-w-0 items-center gap-3 overflow-hidden rounded-xl px-3 py-2.5 text-left outline-none transition-[background-color,color,transform] duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-[0.995] active:bg-muted/80",
                     active ? "bg-muted" : "hover:bg-muted/60",
                   )}
                 >
-                  <StatusIndicator status={run.status} showLabel={false} />
+                  <span
+                    aria-hidden
+                    className={cn(
+                      "absolute inset-y-2 left-0 w-0.5 origin-center rounded-full bg-brand transition-transform duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none",
+                      active ? "scale-y-100" : "scale-y-0",
+                    )}
+                  />
+                  <StatusIndicator status={run.status} showLabel={false} className="ml-1" />
                   <span className="min-w-0 flex-1">
                     <span className="block truncate text-sm font-normal text-foreground">
                       {run.title}
@@ -74,7 +89,7 @@ function RunHistory({
                       </span>
                     ) : null}
                   </span>
-                  <span className="shrink-0 text-right font-dotmatrix text-xs whitespace-nowrap text-muted-foreground">
+                  <span className="shrink-0 text-right font-dotmatrix text-xs whitespace-nowrap text-muted-foreground tabular-nums">
                     <span className="block">{run.duration}</span>
                     <span className="block">
                       {[
@@ -93,7 +108,7 @@ function RunHistory({
           })}
         </ul>
       ) : (
-        <p className="px-2 py-3 text-sm font-normal text-muted-foreground">
+        <p className="px-2 py-3 text-sm font-normal text-muted-foreground motion-safe:animate-[s02-item-in_200ms_var(--ease-snappy)_both] motion-reduce:animate-none">
           No runs yet.
         </p>
       )}

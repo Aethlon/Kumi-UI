@@ -26,3 +26,5 @@ export function UtilizationBarExample() {
     </div>
   )
 }
+
+export default UtilizationBarExample

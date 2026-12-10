@@ -30,4 +30,15 @@ describe("ModelMetrics", () => {
     expect(after).not.toBe(before)
     expect(after).toContain("Flash")
   })
+
+  it("animates quality changes and progress fills without gating data", () => {
+    const { container } = render(<ModelMetrics entries={entries} />)
+    expect(container.querySelector("ul")?.className).toContain("s02-list-in")
+    const meter = screen.getAllByRole("meter")[0]
+    expect(meter?.className).toContain("[&_[data-slot=progress-indicator]]:ease-[var(--ease-smooth)]")
+    expect(meter?.className).toContain("motion-reduce:[&_[data-slot=progress-indicator]]:transition-none")
+    const roll = container.querySelector(".s02-pop-in")
+    expect(roll?.textContent).toBe("78")
+    expect(screen.getByText("TOP QUALITY").closest(".s02-check-pop")).toBeTruthy()
+  })
 })

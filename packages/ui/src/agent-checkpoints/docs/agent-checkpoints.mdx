@@ -43,9 +43,9 @@ export default function AgentCheckpointsDemo() {
 
 ## Motion
 
-- State morphs (pending → approved, running → complete) fade and shift a few pixels with ease-smooth.
-- Spinners and breathing dots are the only continuous motion, and they stop when the state settles.
-- prefers-reduced-motion is honoured globally, so motion collapses for users who request it.
+- Selecting a checkpoint tweens the rail dot and re-pops the detail panel; the "Inspecting" readout pops per step.
+- Rewinding pops the RESTORED stamp and the header status pill swaps with an entrance instead of snapping.
+- Rows are 44px tall with an eased press state; prefers-reduced-motion is honoured globally.
 - Transitions are eased tweens only — never spring physics.
 
 ## When to use

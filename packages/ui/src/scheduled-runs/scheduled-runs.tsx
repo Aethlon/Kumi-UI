@@ -15,6 +15,19 @@ interface ScheduledRunSession {
   tasks: { id: string; title: string; units: number; split?: boolean }[]
 }
 
+/* Remounts on change so the short eased entrance replays: readings roll. */
+function RollValue({ value }: { value: React.ReactNode }) {
+  return (
+    <span
+      key={String(value)}
+      data-motion="roll"
+      className="inline-block tabular-nums [animation:s02-item-in_240ms_var(--ease-snappy)]"
+    >
+      {value}
+    </span>
+  )
+}
+
 function ScheduledRuns({
   sessions,
   title = "Scheduled sessions",
@@ -43,16 +56,20 @@ function ScheduledRuns({
         icon={<CalendarBlank size={16} weight="light" className="text-foreground" aria-hidden />}
         title={title}
         subtitle={subtitle}
-        right={<AgentStatusPill status="done" label={`${sessions.length} Sessions`} />}
+        right={
+          <span key={sessions.length} data-motion="status" className="inline-flex [animation:s02-item-in_200ms_var(--ease-snappy)]">
+            <AgentStatusPill status="done" label={`${sessions.length} Sessions`} />
+          </span>
+        }
       />
 
       {showTelemetry ? (
         <AgentTelemetryStrip
           cells={[
-            { label: "Day", value: active?.day ?? "—" },
-            { label: "Tasks", value: active?.tasks.length ?? 0 },
-            { label: "Units", value: `${activeUsed}/${active?.limit ?? 0}` },
-            { label: "Load", value: `${activePct}%` },
+            { label: "Day", value: <RollValue value={active?.day ?? "—"} /> },
+            { label: "Tasks", value: <RollValue value={active?.tasks.length ?? 0} /> },
+            { label: "Units", value: <RollValue value={`${activeUsed}/${active?.limit ?? 0}`} /> },
+            { label: "Load", value: <RollValue value={`${activePct}%`} /> },
           ]}
         />
       ) : null}
@@ -61,39 +78,49 @@ function ScheduledRuns({
         {sessions.map((session) => {
           const used = session.tasks.reduce((sum, t) => sum + t.units, 0)
           const pct = Math.min(100, Math.round((used / Math.max(1, session.limit)) * 100))
+          const loadTone = pct >= 100 ? "over" : pct >= 80 ? "high" : "normal"
           const isSelected = session.day === active?.day
           return (
             <button
               key={session.day}
               type="button"
               aria-pressed={isSelected}
+              data-load={loadTone}
               onClick={() => setSelectedDay(session.day)}
               className={cn(
-                "flex flex-col gap-2 rounded-xl p-2.5 text-left transition-all outline-none focus-visible:ring-3 focus-visible:ring-ring/50",
+                "flex min-w-0 flex-col gap-2 rounded-xl p-2.5 text-left outline-none transition-[background-color,box-shadow,transform] duration-200 ease-[var(--ease-snappy)] focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-[0.98] motion-reduce:transition-none",
                 isSelected
                   ? "bg-muted/85 shadow-[var(--shadow-surface)]"
                   : "bg-muted/35 hover:bg-muted/55",
               )}
             >
-              <span className="font-dotmatrix text-[0.65rem] text-muted-foreground uppercase">
+              <span className="truncate font-dotmatrix text-[0.65rem] text-muted-foreground uppercase">
                 {session.day}
               </span>
-              <div className="flex h-14 flex-col justify-end gap-0.5">
+              <div className="s02-list-in flex h-14 flex-col justify-end gap-0.5">
                 {session.tasks.map((task) => (
                   <span
                     key={task.id}
+                    data-tone={task.split ? "split" : loadTone}
+                    title={`${task.title} · ${task.units}U${task.split ? " · split" : ""}`}
                     className={cn(
-                      "block rounded-[2px]",
+                      "block rounded-[2px] transition-[height,background-color] duration-300 ease-[var(--ease-smooth)] motion-reduce:transition-none",
                       task.split
-                        ? "border border-dashed border-foreground/50 bg-foreground/25"
-                        : "bg-foreground/80",
+                        ? loadTone === "over"
+                          ? "border border-dashed border-rx-rose/60 bg-rx-rose/25"
+                          : "border border-dashed border-rx-violet/60 bg-rx-violet/25"
+                        : loadTone === "over"
+                          ? "bg-rx-rose/80"
+                          : loadTone === "high"
+                            ? "bg-rx-amber/80"
+                            : "bg-brand/80",
                     )}
                     style={{ height: `${Math.max(20, (task.units / session.limit) * 100)}%` }}
                   />
                 ))}
               </div>
               <span className="font-dotmatrix text-[0.65rem] text-foreground tabular-nums">
-                {pct}%
+                <RollValue value={`${pct}%`} />
               </span>
             </button>
           )
@@ -101,9 +128,13 @@ function ScheduledRuns({
       </div>
 
       {active ? (
-        <ul className="grid gap-1.5 rounded-xl bg-muted/40 p-2.5">
+        <ul
+          key={active.day}
+          className="s02-list-in grid gap-1.5 rounded-xl bg-muted/40 p-2.5"
+          aria-label={`${active.day} tasks`}
+        >
           {active.tasks.map((task) => (
-            <li key={task.id} className="flex items-center justify-between gap-2 text-xs">
+            <li key={task.id} className="flex min-w-0 items-center justify-between gap-2 text-xs">
               <span className="truncate text-foreground">{task.title}</span>
               <span className="shrink-0 font-dotmatrix text-muted-foreground tabular-nums">
                 {task.units}U{task.split ? " · SPLIT" : ""}

@@ -25,15 +25,45 @@ const AGENTS = [
   { name: "Reviewer", role: "Validation", meta: "TOOLS / 3 · CONTEXT / 18.4K" },
 ]
 
+/* Living preview: a calm autoplay of the primary state change. It pauses on
+   hover/focus, hands over permanently on the first user interaction, and stays
+   static under prefers-reduced-motion. */
+function useLivingLoop(step: () => void, intervalMs = 2600) {
+  const [paused, setPaused] = React.useState(false)
+  const [handedOver, setHandedOver] = React.useState(false)
+  const stepRef = React.useRef(step)
+  stepRef.current = step
+  const reduceMotion =
+    typeof window !== "undefined" &&
+    !!window.matchMedia?.("(prefers-reduced-motion: reduce)").matches
+
+  React.useEffect(() => {
+    if (paused || handedOver || reduceMotion) return
+    const timer = window.setInterval(() => stepRef.current(), intervalMs)
+    return () => window.clearInterval(timer)
+  }, [paused, handedOver, reduceMotion, intervalMs])
+
+  return {
+    "data-autoplay": handedOver ? "handed-over" : reduceMotion ? "static" : paused ? "paused" : "on",
+    onMouseEnter: () => setPaused(true),
+    onMouseLeave: () => setPaused(false),
+    onFocus: () => setPaused(true),
+    onBlur: () => setPaused(false),
+    onPointerDown: () => setHandedOver(true),
+    onKeyDown: () => setHandedOver(true),
+  }
+}
+
 /* The status/progress controls stay live; switching agents crossfades the
    card so the shared surface, status dot and progress tween read as one. */
 export default function AgentCardDemo() {
   const v = useDemoValues<AgentCardValues>("agent-card")
   const [index, setIndex] = React.useState(0)
   const agent = AGENTS[index] ?? AGENTS[0]
+  const loop = useLivingLoop(() => setIndex((current) => (current + 1) % AGENTS.length))
 
   return (
-    <div className="flex w-full max-w-sm flex-col items-stretch gap-3">
+    <div {...loop} className="flex w-full max-w-sm flex-col items-stretch gap-3">
       <AnimatePresence mode="wait" initial={false}>
         <motion.div
           key={agent.name}

@@ -24,6 +24,12 @@ import { AgentMenu } from "@kumi/ui/agent-menu"
 | align | start \| center \| end | end | Menu alignment |
 | onSelect | (id, item) => void | — | Fires on item choice |
 
+## Motion
+
+- The menu panel uses the overlay contract's menu tier: `s02-menu-in` on open, a faster `s02-menu-out` on close (the exit finishes before unmount), and `s02-list-in` stagger for the items.
+- The trigger chevron rotates 180° with a 200ms `--ease-snappy` tween driven by Base UI's `data-popup-open`; `motion-reduce:transition-none` keeps it static when motion is reduced.
+- Items keep `data-highlighted` (never `data-active`) highlights and grow to a 44px touch target under coarse pointers.
+
 ## Accessibility
 
 - Trigger exposes `aria-haspopup`/`aria-expanded` via Base UI; items highlight with `data-highlighted` plus `:hover` (never `data-active`) using the snappy ease.

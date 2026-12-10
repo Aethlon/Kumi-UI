@@ -1,6 +1,6 @@
 # Swarm Grid
 
-Responsive tiled board of swarm agents with status pills and dotmatrix metrics. Agent components make execution visible: plans, tool calls, approvals, and handoffs.
+Responsive tiled board of swarm agents with status pills and dotmatrix metrics. Tiles are selectable when `onSelect` is provided.
 
 ## Installation
 
@@ -11,53 +11,47 @@ npx shadcn@latest add @kumi/swarm-grid
 ## Usage
 
 ```tsx
-import { SwarmGrid } from "@/components/ui/swarm-grid"
+import * as React from "react"
+import { SwarmGrid } from "@kumi/ui/swarm-grid"
 
-export default function SwarmGridDemo() {
+export function SwarmGridDemo() {
   const [selected, setSelected] = React.useState("Researcher")
-
   return (
-    <div className="flex w-full max-w-lg flex-col gap-3">
-      <SwarmGrid selectedName={selected} onSelect={(agent) => setSelected(agent.name)} />
-      <p aria-live="polite" className="font-dotmatrix text-xs text-muted-foreground">
-        SELECTED / {selected.toUpperCase()}
-      </p>
-    </div>
+    <SwarmGrid
+      selectedName={selected}
+      onSelect={(agent) => setSelected(agent.name)}
+    />
   )
 }
 ```
 
 ## API
 
-- `className` — string. Additional classes merged onto the root element.
-- `children` — ReactNode. Content rendered inside the component, where it accepts children.
-- Native props — standard HTML attributes for the underlying element (such as `id`, `aria-label`, and event handlers) are forwarded where the component renders a native element.
-
-## Accessibility
-
-- Run state is written out in text (running, paused, blocked, done) — never color alone.
-- Approve / deny actions are real buttons reachable with Tab and operable with Enter or Space.
-- Interactive elements keep a visible focus-visible ring — it is never removed.
-- Icon-only controls carry an aria-label, and state is never conveyed by color alone.
-- Keyboard: `Tab` — Reach decision actions (approve, deny, undo).
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `agents` | `SwarmGridAgent[]` | four demo agents | `{ name, role?, task?, status?, metric? }` per tile. |
+| `selectedName` | `string` | — | Name of the highlighted tile. |
+| `onSelect` | `(agent) => void` | — | When provided, each tile becomes a pressed-state button. |
+| `label` | `string` | `"Swarm grid"` | Accessible list name. |
+| `variant` / `size` | `"default" \| "single" \| "wide"` / `"sm" \| "md" \| "lg"` | `default` / `md` | Column layout and type scale. |
+| `className` | `string` | — | Merged onto the list. |
 
 ## Motion
 
-- State morphs (pending → approved, running → complete) fade and shift a few pixels with ease-smooth.
-- Spinners and breathing dots are the only continuous motion, and they stop when the state settles.
-- prefers-reduced-motion is honoured globally, so motion collapses for users who request it.
-- Transitions are eased tweens only — never spring physics.
+- The board staggers in once on mount (`s02-list-in`, ≤ 290ms); it never loops.
+- Tiles tween background, border, shadow and transform over 200ms (`--ease-snappy`) with `active:scale-[0.99]` press feedback.
+- The trailing arrow eases in on hover, keyboard focus or selection; the status pill replays a short entrance when a status changes.
+- `prefers-reduced-motion` collapses every tween to its end state.
+
+## Accessibility
+
+- Tiles are buttons only when selectable, with `aria-pressed` and a visible focus-visible ring; otherwise they are plain list content.
+- Status is printed as text in the pill (Running, Paused, Needs you, Done) and metrics are text, never color alone.
 
 ## When to use
 
-- Execution visibility: plans, tool calls, approvals and handoffs.
-- Every run state should be honest — running, paused, blocked, done.
+- A quick visual scan of a swarm where each agent is a tile.
 
 ## When not to use
 
-- For decorative status — if nothing is executing, show a badge instead.
-
-## Related
-
-- [`swarm-panel`](#/docs/swarm-panel) — Swarm Panel
-- [`swarm-status`](#/docs/swarm-status) — Swarm Status
+- For a ranked detail roster use `swarm-panel`; for aggregate counts use `swarm-status`.

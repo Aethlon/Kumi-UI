@@ -56,7 +56,9 @@ All controls are real buttons with visible `focus-visible` rings and `aria-label
 
 ## Motion
 
-Width, colour, and height changes use eased tweens (`--ease-snappy` / `--ease-smooth`, 150–300ms) and collapse under `prefers-reduced-motion`. No spring physics, no looping animation.
+- The note editor reveals inline with `grid-template-rows: 0fr → 1fr` plus opacity (`--duration-layout`, `--ease-smooth`), driven by the editing state; it stays mounted and is `inert` while closed, so focus and height animate instead of snapping.
+- The status dot and badge tween their tone on every transition (`200ms`, `--ease-snappy`); the dot breathes calmly only while running, and the step label replays a short pop when it changes.
+- Buttons keep 44px targets on touch and compress from `sm:` up. All motion collapses under `prefers-reduced-motion`; no spring physics, no looping decoration.
 
 ## Do / Don't
 

@@ -14,6 +14,21 @@ describe("timeline", () => {
     expect(container).toBeTruthy()
   })
 
+  it("centers the rail on the timeline markers", () => {
+    const { container } = render(<Story />)
+    const list = container.querySelector('[data-slot="timeline"]')
+    const marker = container.querySelector('[data-slot="timeline-marker"]')
+    // Class math only (jsdom has no layout): marker center = pl-6 (24px) + half of size-3.5 (7px) = 31px.
+    const markerCenterX =
+      Number(list?.className.match(/pl-(\d+(?:\.\d+)?)/)?.[1]) * 4 +
+      (Number(marker?.className.match(/size-(\d+(?:\.\d+)?)/)?.[1]) * 4) / 2
+    const railCenterX = Number(list?.className.match(/after:left-\[(\d+(?:\.\d+)?)px\]/)?.[1]) + 0.5
+    expect(railCenterX).toBe(markerCenterX)
+    // Markers paint above the positioned rail.
+    expect(marker?.className).toContain("relative")
+    expect(marker?.className).toContain("z-10")
+  })
+
   it("keeps aria references resolvable", () => {
     const { container } = render(<Story />)
     const attrs = ["aria-labelledby", "aria-describedby"]

@@ -41,6 +41,18 @@ describe("LintResultCard", () => {
     expect(onFindingSelect).toHaveBeenCalledWith(expect.objectContaining({ id: "f1" }))
   })
 
+  it("marks the selected row pressed and staggers the list entrance", () => {
+    const { container } = render(<LintResultCard findings={FINDINGS} onFindingSelect={() => undefined} />)
+    expect(container.querySelector("ul")?.className).toContain("s02-list-in")
+    const row = screen.getByRole("button", { name: /'theme' is defined/ })
+    expect(row.getAttribute("aria-pressed")).toBe("false")
+    fireEvent.click(row)
+    expect(row.getAttribute("aria-pressed")).toBe("true")
+    expect(row.className).toContain("bg-accent/70")
+    expect(row.className).toContain("min-h-11")
+    expect(container.innerHTML).toContain("motion-reduce:transition-none")
+  })
+
   it("renders an empty state", () => {
     render(<LintResultCard findings={[]} />)
     expect(screen.getByText("No lint findings.")).toBeTruthy()

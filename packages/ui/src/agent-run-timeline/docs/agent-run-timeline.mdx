@@ -65,10 +65,9 @@ export default function AgentRunTimelineDemo() {
 
 ## Motion
 
-- State morphs (pending → approved, running → complete) fade and shift a few pixels with ease-smooth.
-- Spinners and breathing dots are the only continuous motion, and they stop when the state settles.
-- prefers-reduced-motion is honoured globally, so motion collapses for users who request it.
-- Transitions are eased tweens only — never spring physics.
+- Timeline rows stagger in once on mount (`s02-list-in`, ≤300ms) and the run-state readout cross-fades on pause, resume and cancel.
+- Step progress and its `done / total` counter tween through `TaskChecklist` (progress fill 300–500ms, counter 240ms).
+- Running markers breathe; completed markers settle. `prefers-reduced-motion` collapses every entrance and transition to the end state.
 
 ## When to use
 

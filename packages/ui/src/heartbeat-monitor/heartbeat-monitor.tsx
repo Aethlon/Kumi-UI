@@ -90,18 +90,28 @@ function HeartbeatMonitor({
           </span>
         </div>
         <span className="flex shrink-0 items-center gap-1.5 text-xs text-muted-foreground">
-          <span aria-hidden className={cn("size-1.5 rounded-full", STATUS_DOT_CLASS[status])} />
-          <span>{STATUS_WORD[status]}</span>
+          <span
+            aria-hidden
+            className={cn(
+              "size-1.5 rounded-full transition-colors duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none",
+              STATUS_DOT_CLASS[status],
+              status === "live" && "s02-breathe",
+            )}
+          />
+          <span key={status} className="s02-pop-in motion-reduce:animate-none">
+            {STATUS_WORD[status]}
+          </span>
         </span>
       </div>
 
       <div className="h-14 w-full overflow-hidden rounded-lg border border-border/35 bg-muted/30">
         <svg
+          key={count}
           role="img"
           aria-label={label}
           viewBox={`0 0 ${WIDTH} ${HEIGHT}`}
           preserveAspectRatio="none"
-          className="h-full w-full"
+          className="s02-reveal h-full w-full motion-reduce:animate-none"
         >
           <path
             d={pulsePath(count)}
@@ -111,6 +121,7 @@ function HeartbeatMonitor({
             strokeLinejoin="round"
             strokeLinecap="round"
             vectorEffect="non-scaling-stroke"
+            className="transition-[stroke] duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none"
           />
         </svg>
       </div>
@@ -118,7 +129,12 @@ function HeartbeatMonitor({
       {lastBeat ? (
         <p aria-live="polite" className="flex flex-wrap items-center gap-x-2 text-xs text-muted-foreground">
           <span>LAST BEAT</span>
-          <span className="font-dotmatrix text-sm text-foreground tabular-nums">{lastBeat}</span>
+          <span
+            key={lastBeat}
+            className="s02-pop-in font-dotmatrix text-sm text-foreground tabular-nums motion-reduce:animate-none"
+          >
+            {lastBeat}
+          </span>
         </p>
       ) : null}
 

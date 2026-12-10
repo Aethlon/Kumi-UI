@@ -1,6 +1,6 @@
 # Quality gate
 
-Validation checks with an overall pass, fail or pending verdict. Agent components make execution visible: plans, tool calls, approvals, and handoffs.
+Validation checks with an overall pass, fail or pending verdict, a telemetry strip and an optional re-run action.
 
 ## Installation
 
@@ -13,50 +13,40 @@ npx shadcn@latest add @kumi/quality-gate
 ```tsx
 import { QualityGate } from "@kumi/ui/quality-gate"
 
-export default function QualityGateDemo() {
-  return (
-    <QualityGate
-      checks={[
-        { label: "Type checking", status: "pass", detail: "0 ERRORS" },
-        { label: "Lint", status: "pass" },
-        { label: "Tests", status: "pending", detail: "42/48" },
-      ]}
-    />
-  )
-}
+<QualityGate
+  checks={[
+    { label: "Type checking", status: "pass", detail: "0 ERRORS" },
+    { label: "Lint", status: "pass" },
+    { label: "Tests", status: "pending", detail: "42/48" },
+  ]}
+  onRerun={() => rerunChecks()}
+/>
 ```
 
 ## API
 
-- `className` — string. Additional classes merged onto the root element.
-- `children` — ReactNode. Content rendered inside the component, where it accepts children.
-- Native props — standard HTML attributes for the underlying element (such as `id`, `aria-label`, and event handlers) are forwarded where the component renders a native element.
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `checks` | `QualityCheck[]` | — | `{ label, status: "pass" \| "fail" \| "pending", detail? }` |
+| `title` / `subtitle` | `string` | `"Quality gate"` | Surface heading and secondary line |
+| `showTelemetry` | `boolean` | `true` | Passing / failed / pending strip |
+| `labels` | `QualityGateLabels` | — | Override the title and re-run label |
+| `onRerun` | `() => void` | — | Shows the re-run icon action |
+| `className` | `string` | — | Merged onto the root |
 
 ## Accessibility
 
-- Run state is written out in text (running, paused, blocked, done) — never color alone.
-- Approve / deny actions are real buttons reachable with Tab and operable with Enter or Space.
-- Interactive elements keep a visible focus-visible ring — it is never removed.
-- Icon-only controls carry an aria-label, and state is never conveyed by color alone.
-- Keyboard: `Tab` — Reach decision actions (approve, deny, undo).
+- Every check prints its status pill (`pass`, `fail`, `pending`) beside an icon, so state is never colour alone.
+- The verdict pill is announced in a polite live region; the re-run button is icon-only with an `aria-label` and a 44px touch target.
+- Failures keep the foreground inset accent plus the printed status.
 
 ## Motion
 
-- State morphs (pending → approved, running → complete) fade and shift a few pixels with ease-smooth.
-- Spinners and breathing dots are the only continuous motion, and they stop when the state settles.
-- prefers-reduced-motion is honoured globally, so motion collapses for users who request it.
-- Transitions are eased tweens only — never spring physics.
+- Check rows cascade in once on mount (`s02-list-in`, ≤ 290ms) and tint in with `--ease-snappy` on change.
+- Status icons re-enter with a short eased rise when a check changes; the re-run glyph rotates on hover.
+- The pending spinner is the only continuous motion and stops when the check settles. Everything collapses under `prefers-reduced-motion`.
 
-## When to use
+## Do / Don't
 
-- Execution visibility: plans, tool calls, approvals and handoffs.
-- Every run state should be honest — running, paused, blocked, done.
-
-## When not to use
-
-- For decorative status — if nothing is executing, show a badge instead.
-
-## Related
-
-- [`stepper`](#/docs/stepper) — Stepper
-- [`agent-activity-stream`](#/docs/agent-activity-stream) — Agent activity stream
+- Do drive `checks` from the real gate output so the verdict is honest.
+- Don't render `onRerun` when there is nothing to re-run.

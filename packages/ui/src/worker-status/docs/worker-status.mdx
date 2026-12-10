@@ -34,10 +34,17 @@ export default function Demo() {
 | `children` | `ReactNode` | — | Custom label content, wins over `label` |
 | `className` | `string` | — | Merged onto the root span |
 
+## Motion
+
+- A status change tweens the indicator: the dot pops in (240ms) and the label fades up (200ms), both `--ease-snappy`. Colour, ring and background transition over 200ms.
+- Running and waiting dots breathe with the calm token keyframe (paused on phones and stopped entirely under `prefers-reduced-motion`).
+- Re-toggling mid-tween remounts the indicator by status, so the entrance restarts cleanly instead of flashing the end state.
+
 ## Accessibility
 
 - State is written out in text; the dot is `aria-hidden` decoration.
-- Running and waiting dots breathe via the token keyframes, which collapse under `prefers-reduced-motion`.
+- Long labels truncate inside `max-w-full`, so the pill never pushes a row wider than its container.
+- Every transition is `motion-reduce:transition-none` and every entrance is gated behind `motion-safe`, so the final state always renders with animations off.
 - No interaction of its own — wrap it in a real button when the row is selectable.
 
 ## When to use

@@ -36,6 +36,17 @@ describe("SubagentList", () => {
     expect(subagentListVariants({ variant: "quiet" })).toContain("bg-transparent")
   })
 
+  it("highlights the selected row, staggers the roster and tweens status", () => {
+    const { container } = render(<SubagentList items={ITEMS} />)
+    expect(container.querySelector("ul.s02-list-in")).toBeTruthy()
+    const selected = screen.getByRole("button", { name: /Builder/ })
+    expect(selected.getAttribute("aria-pressed")).toBe("true")
+    expect(selected.className).toContain("ring-1")
+    expect(selected.className).toContain("active:scale-[0.99]")
+    expect(container.querySelectorAll('[data-motion="status"]')).toHaveLength(2)
+    expect(container.querySelector('[data-motion="roll"]')).toBeTruthy()
+  })
+
   it("example toggles the empty state", () => {
     render(<Example />)
     fireEvent.click(screen.getByRole("button", { name: "Show empty state" }))

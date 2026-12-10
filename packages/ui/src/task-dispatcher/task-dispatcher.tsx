@@ -15,6 +15,11 @@ function clampCapacity(value: number) {
   return Math.max(1, Math.min(16, Math.round(value)))
 }
 
+/* Keyed readouts remount on change so the delta settles in with a 240ms eased
+   tween; reduced motion keeps the final number without the animation. */
+const ROLL =
+  "inline-block tabular-nums motion-safe:animate-[s02-item-in_240ms_var(--ease-snappy)_both] motion-reduce:animate-none"
+
 function TaskDispatcher({
   title = "Dispatcher",
   queueDepth: queueDepthProp,
@@ -67,6 +72,7 @@ function TaskDispatcher({
       data-slot="task-dispatcher"
       aria-label={title}
       data-paused={paused || undefined}
+      data-depth={depth}
       className={cn(taskDispatcherVariants({ variant }), className)}
       {...props}
     >
@@ -74,7 +80,7 @@ function TaskDispatcher({
         <div className="flex min-w-0 items-center gap-2.5">
           <span
             aria-hidden
-            className="grid size-8 shrink-0 place-items-center rounded-lg border border-border/35 bg-muted/45 text-brand"
+            className="grid size-8 shrink-0 place-items-center rounded-lg border border-border/35 bg-muted/45 text-brand transition-colors duration-200"
           >
             <PaperPlaneTilt size={16} weight="light" />
           </span>
@@ -88,28 +94,47 @@ function TaskDispatcher({
         <AgentStatusPill
           status={paused ? "paused" : runningCount > 0 ? "running" : "idle"}
           label={paused ? "Paused" : runningCount > 0 ? `${runningCount} active` : "Idle"}
+          className="transition-colors duration-200 motion-reduce:transition-none"
         />
       </div>
 
-      <div className="flex flex-col gap-2 rounded-xl border border-border/25 bg-muted/25 p-3">
+      <div
+        className={cn(
+          "flex flex-col gap-2 rounded-xl border border-border/25 bg-muted/25 p-3 transition-opacity duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none",
+          paused && "opacity-70",
+        )}
+      >
         <div className="flex items-baseline justify-between gap-2">
           <span className="text-micro">Queue depth</span>
           <span className="font-dotmatrix text-[0.68rem] text-muted-foreground tabular-nums">
             capacity {capacity}
-            {overCapacity ? <span className="text-rx-amber"> · above capacity</span> : null}
+            {overCapacity ? (
+              <span className="s02-pop-in text-rx-amber motion-reduce:animate-none">
+                {" "}
+                · above capacity
+              </span>
+            ) : null}
           </span>
         </div>
         <div className="flex items-center gap-3">
           <span
             data-slot="task-dispatcher-depth"
+            aria-live="polite"
             className="shrink-0 font-dotmatrix text-2xl text-foreground tabular-nums"
           >
-            {depth}
+            <span key={depth} className={ROLL}>
+              {depth}
+            </span>
           </span>
           <Progress
             value={depthPct}
             aria-label={`Queue depth ${depth}, capacity ${capacity}`}
-            className="min-w-0 flex-1 gap-0"
+            className={cn(
+              "min-w-0 flex-1 gap-0",
+              overCapacity
+                ? "[&_[data-slot=progress-indicator]]:bg-rx-amber"
+                : "[&_[data-slot=progress-indicator]]:bg-brand",
+            )}
           />
         </div>
       </div>
@@ -120,7 +145,7 @@ function TaskDispatcher({
           size="sm"
           disabled={paused || depth === 0}
           onClick={dispatch}
-          className="min-h-9 gap-1.5 sm:min-h-7"
+          className="min-h-11 gap-1.5 sm:min-h-7"
         >
           <PaperPlaneTilt size={14} weight="light" aria-hidden data-icon="inline-start" />
           {dispatchLabel}
@@ -131,13 +156,15 @@ function TaskDispatcher({
           variant="secondary"
           aria-pressed={paused}
           onClick={togglePaused}
-          className="min-h-9 gap-1.5 sm:min-h-7"
+          className="min-h-11 gap-1.5 sm:min-h-7"
         >
-          {paused ? (
-            <Play size={14} weight="light" aria-hidden data-icon="inline-start" />
-          ) : (
-            <Pause size={14} weight="light" aria-hidden data-icon="inline-start" />
-          )}
+          <span key={paused ? "play" : "pause"} className="s02-check-pop motion-reduce:animate-none">
+            {paused ? (
+              <Play size={14} weight="light" aria-hidden data-icon="inline-start" />
+            ) : (
+              <Pause size={14} weight="light" aria-hidden data-icon="inline-start" />
+            )}
+          </span>
           {paused ? "Resume" : "Pause"}
         </Button>
         <div className="inline-flex items-center rounded-lg border border-border/35 bg-muted/35 px-1">
@@ -146,7 +173,7 @@ function TaskDispatcher({
             aria-label="Decrease capacity"
             disabled={capacity <= 1}
             onClick={() => changeCapacity(capacity - 1)}
-            className="grid size-9 place-items-center rounded-md text-muted-foreground outline-none transition-colors duration-150 ease-[var(--ease-snappy)] motion-reduce:transition-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-40 sm:size-6"
+            className="grid size-11 place-items-center rounded-md text-muted-foreground outline-none transition-[color,background-color,transform] duration-150 ease-[var(--ease-snappy)] motion-reduce:transition-none hover:bg-muted/60 hover:text-foreground active:scale-90 focus-visible:ring-3 focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-40 sm:size-6"
           >
             <Minus size={14} weight="light" aria-hidden />
           </button>
@@ -154,14 +181,16 @@ function TaskDispatcher({
             aria-label={`Capacity ${capacity}`}
             className="min-w-6 text-center font-dotmatrix text-xs text-foreground tabular-nums"
           >
-            {capacity}
+            <span key={capacity} className={ROLL}>
+              {capacity}
+            </span>
           </span>
           <button
             type="button"
             aria-label="Increase capacity"
             disabled={capacity >= 16}
             onClick={() => changeCapacity(capacity + 1)}
-            className="grid size-9 place-items-center rounded-md text-muted-foreground outline-none transition-colors duration-150 ease-[var(--ease-snappy)] motion-reduce:transition-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-40 sm:size-6"
+            className="grid size-11 place-items-center rounded-md text-muted-foreground outline-none transition-[color,background-color,transform] duration-150 ease-[var(--ease-snappy)] motion-reduce:transition-none hover:bg-muted/60 hover:text-foreground active:scale-90 focus-visible:ring-3 focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-40 sm:size-6"
           >
             <Plus size={14} weight="light" aria-hidden />
           </button>

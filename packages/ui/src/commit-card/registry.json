@@ -25,5 +25,6 @@
   "variants": {
     "variant": ["card", "plain"],
     "density": ["default", "compact"]
-  }
+  },
+  "tags": ["commit-card", "agents", "git", "commit", "diff"]
 }

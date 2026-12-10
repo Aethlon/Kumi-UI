@@ -3,10 +3,10 @@
   "name": "progress-tracker",
   "type": "registry:ui",
   "title": "Progress tracker",
-  "description": "Onboarding checklist with progress bar and auto-play.",
+  "description": "Onboarding checklist with a completion meter, per-step toggles and auto-play.",
   "category": "Agents",
   "version": "0.1.0",
-  "status": "ready",
+  "status": "stable",
   "files": [
     {
       "path": "packages/ui/src/progress-tracker/progress-tracker.tsx",
@@ -19,5 +19,8 @@
     "keyboardNavigation": true,
     "responsive": true,
     "reducedMotion": true
-  }
+  },
+  "dependencies": ["@phosphor-icons/react"],
+  "registryDependencies": ["button", "progress"],
+  "tags": ["progress-tracker", "agents", "checklist", "onboarding"]
 }

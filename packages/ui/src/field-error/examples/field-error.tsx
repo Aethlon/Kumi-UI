@@ -57,3 +57,5 @@ export function FieldErrorExample() {
     </div>
   )
 }
+
+export default FieldErrorExample

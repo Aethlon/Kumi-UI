@@ -6,7 +6,7 @@
   "description": "Task delegation board with projected agent load and auto-route.",
   "category": "Agents",
   "version": "0.1.0",
-  "status": "ready",
+  "status": "stable",
   "files": [
     {
       "path": "packages/ui/src/delegate-board/delegate-board.tsx",

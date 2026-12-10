@@ -52,4 +52,15 @@ describe("RepoPanel", () => {
     fireEvent.click(screen.getByRole("button", { name: /feat\/delegate-picker/ }))
     expect(screen.getByText(/BRANCH \/ FEAT\/DELEGATE-PICKER/)).toBeTruthy()
   })
+
+  it("staggers branches, keeps touch-sized rows and re-enters the branch readout", () => {
+    const { container } = render(<RepoPanel name="Kumi-UI" branches={BRANCHES} />)
+    expect(container.querySelector("ul")?.className).toContain("s02-list-in")
+    const row = screen.getByRole("button", { name: /main/ })
+    expect(row.className).toContain("min-h-11")
+    expect(row.className).toContain("active:scale-[0.995]")
+    expect(
+      container.querySelector("span[class*='[animation:s02-item-in']"),
+    ).toBeTruthy()
+  })
 })

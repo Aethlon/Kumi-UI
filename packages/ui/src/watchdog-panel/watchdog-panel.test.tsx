@@ -3,6 +3,7 @@ import { afterEach, describe, expect, it, vi } from "vitest"
 
 import { WatchdogPanel } from "./watchdog-panel"
 import type { WatchdogCheck } from "./watchdog-panel.types"
+import { WatchdogPanelExample } from "./examples/watchdog-panel"
 
 const CHECKS: WatchdogCheck[] = [
   { id: "api", label: "API health", status: "healthy", lastRun: "08:42", interval: "every 30s" },
@@ -49,5 +50,22 @@ describe("WatchdogPanel", () => {
       />,
     )
     expect(screen.getByText("ALL HEALTHY")).toBeTruthy()
+  })
+
+  it("disables per-row actions when asked", () => {
+    render(<WatchdogPanel checks={CHECKS} onCheckNow={() => {}} disabled />)
+    expect(screen.getByRole("button", { name: "Check now: Database" })).toHaveProperty("disabled", true)
+  })
+
+  it("re-runs a check from the example and tweens the status change", () => {
+    const { container } = render(<WatchdogPanelExample />)
+    expect(container.querySelector("ul")?.className).toContain("s02-list-in")
+    expect(container.querySelector('[data-watchdog-check="db"]')?.getAttribute("data-status")).toBe("degraded")
+
+    fireEvent.click(screen.getByRole("button", { name: "Check now: Database" }))
+
+    expect(container.querySelector('[data-watchdog-check="db"]')?.getAttribute("data-status")).toBe("healthy")
+    expect(screen.getByText("ALL CHECKS HEALTHY AFTER RE-RUN")).toBeTruthy()
+    expect(container.querySelector('[data-watchdog-check="db"] [class*="s02-item-in"]')).toBeTruthy()
   })
 })

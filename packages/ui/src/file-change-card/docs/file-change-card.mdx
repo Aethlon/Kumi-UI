@@ -36,8 +36,9 @@ import { FileChangeCard } from "@kumi/ui/file-change-card"
 
 ## Accessibility
 
-- Interactive cards are native `<button>` elements with `aria-pressed` and a visible focus ring; `Tab` + `Enter`/`Space` select a file.
-- Status is spelled out in a Badge, not carried by colour alone; add/delete counts are text.
+- Interactive cards are native `<button>` elements with `aria-pressed` and a visible focus ring; `Tab` + `Enter`/`Space` select a file. Pressing scales the card slightly and count changes pop.
+- Status is spelled out in a Badge whose hue matches the meaning (emerald added, sky modified, rose deleted, amber renamed); add/delete counts keep their emerald/rose hue and print the numbers.
+- The example autoplays a calm selection cycle every ~2.6s, pauses on hover/focus, hands over on interaction, and parks under `prefers-reduced-motion`.
 
 ## Do / Don't
 

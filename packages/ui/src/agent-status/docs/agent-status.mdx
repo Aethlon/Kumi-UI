@@ -42,6 +42,12 @@ Slots: `agent-status` (with `data-status`, `data-display`), inner `agent-status-
 - Dot mode keeps a screen-reader-only label via the shared indicator.
 - The breathing dot collapses under `prefers-reduced-motion` (token choreography).
 
+## Motion
+
+- The indicator is re-keyed on every status change, so the pill/dot swaps with a 200ms `--ease-snappy` fade rather than an instant text swap.
+- Hues come from the shared status vocabulary (emerald done, amber live/warning, rose failed, sky paused, brand online/complete) and are always paired with the printed label.
+- `prefers-reduced-motion` renders the new state immediately.
+
 ## Do / don't
 
 - Do keep one density per surface.

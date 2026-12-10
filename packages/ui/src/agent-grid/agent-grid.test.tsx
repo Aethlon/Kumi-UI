@@ -42,4 +42,15 @@ describe("AgentGridExample", () => {
     fireEvent.click(screen.getByRole("button", { name: "Cycle columns" }))
     expect(screen.getByText(/4 cols/)).toBeTruthy()
   })
+
+  it("staggers the tile entrance and keeps selection as a motion state", () => {
+    const { container } = render(<Example />)
+    expect(container.querySelector("ul")?.className).toContain("s02-list-in")
+    fireEvent.click(screen.getByRole("button", { name: "Beacon" }))
+    const selected = container.querySelector('[data-slot="agent-grid-item"][data-selected]')
+    expect(selected).toBeTruthy()
+    const tile = selected?.querySelector('[data-slot="agent-grid-tile"]')
+    expect(tile?.getAttribute("aria-current")).toBe("true")
+    expect(tile?.className).toContain("active:scale-[0.98]")
+  })
 })

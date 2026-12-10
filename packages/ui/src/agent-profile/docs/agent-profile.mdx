@@ -56,10 +56,9 @@ export default function AgentProfileDemo() {
 
 ## Motion
 
-- State morphs (pending → approved, running → complete) fade and shift a few pixels with ease-smooth.
-- Spinners and breathing dots are the only continuous motion, and they stop when the state settles.
-- prefers-reduced-motion is honoured globally, so motion collapses for users who request it.
-- Transitions are eased tweens only — never spring physics.
+- The card enters with a single `s02-pop-in` (eased overshoot bezier, never spring physics) and collapses instantly under `prefers-reduced-motion` via `motion-reduce:animate-none`.
+- A status change re-keys the pill and replays that pop; the pill's breathing dot is the only continuous motion and stops when the state settles.
+- Header wrapping is motion-free: actions wrap below the identity at narrow widths instead of overflowing.
 
 ## When to use
 

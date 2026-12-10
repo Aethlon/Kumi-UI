@@ -60,10 +60,10 @@ export default function AgentOverlapMapDemo() {
 
 ## Motion
 
-- State morphs (pending → approved, running → complete) fade and shift a few pixels with ease-smooth.
-- Spinners and breathing dots are the only continuous motion, and they stop when the state settles.
-- prefers-reduced-motion is honoured globally, so motion collapses for users who request it.
-- Transitions are eased tweens only — never spring physics.
+- Conflict rows stagger in once with `s02-list-in`; rows tween their background on selection and press with `active:scale-[0.995]`, never hover-only.
+- Agent chips pop (`s02-check-pop`) when the active conflict starts contending them.
+- The arbitrate footer is an inline reveal: `grid-template-rows: 0fr → 1fr` plus opacity, driven by open state, kept mounted for the exit tween and made `inert`/`aria-hidden` when closed.
+- `prefers-reduced-motion` collapses every tween to its end state.
 
 ## When to use
 

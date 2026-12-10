@@ -1,6 +1,7 @@
 import * as React from "react"
 import { CaretRight, Folder, FolderOpen } from "@phosphor-icons/react"
 
+import { useLongPress } from "@kumi/hooks"
 import { cn } from "@kumi/utils"
 import { folderTreeVariants, type FolderTreeVariantProps } from "./folder-tree.variants"
 import type { FolderTreeNode, FolderTreeProps } from "./folder-tree.types"
@@ -28,6 +29,92 @@ function flatten(nodes: FolderTreeNode[], expandedSet: Set<string>, depth = 0): 
   return rows
 }
 
+interface FolderTreeRowProps {
+  row: FlatRow
+  isSelected: boolean
+  tabIndex: number
+  disabled: boolean
+  onActivate: (node: FolderTreeNode) => void
+  onFocusRow: (id: string) => void
+  onLongPress?: (node: FolderTreeNode) => void
+}
+
+function FolderTreeRow({ row, isSelected, tabIndex, disabled, onActivate, onFocusRow, onLongPress }: FolderTreeRowProps) {
+  const { node, depth, hasChildren, expanded } = row
+  const FolderIcon = expanded ? FolderOpen : Folder
+  const longPress = useLongPress({
+    onLongPress: onLongPress ? () => onLongPress(node) : undefined,
+    disabled: !onLongPress || disabled || node.disabled,
+  })
+
+  function handleKeyDown(event: React.KeyboardEvent<HTMLButtonElement>) {
+    longPress.handlers.onKeyDown(event)
+    if ((event.shiftKey && event.key === "F10") || event.key === "ContextMenu") {
+      longPress.handlers.onClickCapture({
+        preventDefault() {},
+        stopPropagation() {},
+      } as unknown as React.MouseEvent)
+    }
+  }
+  return (
+    <button
+      type="button"
+      role="treeitem"
+      data-tree-item=""
+      data-tree-id={node.id}
+      data-depth={depth}
+      data-holding={longPress.pressing || undefined}
+      aria-expanded={hasChildren ? expanded : undefined}
+      aria-selected={isSelected}
+      aria-disabled={node.disabled || undefined}
+      disabled={disabled || node.disabled}
+      tabIndex={tabIndex}
+      onClick={() => onActivate(node)}
+      onFocus={() => onFocusRow(node.id)}
+      {...longPress.handlers}
+      onKeyDown={handleKeyDown}
+      style={{ paddingLeft: `${depth * 16 + 8}px` }}
+      className={cn(
+        "relative flex min-h-11 w-full min-w-0 items-center gap-1.5 overflow-hidden rounded-lg py-1.5 pr-2 text-left font-normal text-muted-foreground transition-[background-color,color,transform] duration-[120ms] ease-[var(--ease-snappy)] hover:bg-accent/80 hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-[0.98] active:bg-accent disabled:pointer-events-none disabled:opacity-50 motion-reduce:transition-none motion-reduce:active:scale-100",
+        isSelected && "bg-accent text-foreground",
+      )}
+    >
+      {hasChildren ? (
+        <CaretRight
+          size={16}
+          weight="light"
+          aria-hidden
+          className="shrink-0 transition-transform duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none"
+          style={{ transform: expanded ? "rotate(90deg)" : "rotate(0deg)" }}
+        />
+      ) : (
+        <span aria-hidden className="w-4 shrink-0" />
+      )}
+      <FolderIcon
+        size={16}
+        weight="light"
+        aria-hidden
+        className={cn("shrink-0 transition-colors duration-150 ease-[var(--ease-snappy)]", isSelected ? "text-brand" : "text-muted-foreground")}
+      />
+      <span className="min-w-0 flex-1 truncate">{node.label}</span>
+      {node.count !== undefined ? (
+        <span key={node.count} aria-hidden className="s02-pop-in shrink-0 font-dotmatrix text-xs text-muted-foreground tabular-nums motion-reduce:animate-none">
+          {node.count}
+        </span>
+      ) : null}
+      <span
+        aria-hidden
+        data-slot="folder-tree-hold"
+        className="absolute bottom-0 left-2 h-0.5 rounded-full bg-brand transition-[width] ease-linear motion-reduce:transition-none"
+        style={{
+          width: longPress.pressing ? "calc(100% - 1rem)" : "0%",
+          transitionDuration: longPress.pressing ? `${longPress.threshold}ms` : "120ms",
+        }}
+      />
+    </button>
+  )
+}
+
 /* Folder-only tree: folder glyphs (open/closed), dotmatrix item
    counts, and basic tree keyboard support (↑/↓ move, → expand/step
    in, ← collapse/step to parent, Home/End jump) with roving tabindex.
@@ -40,6 +127,7 @@ function FolderTree({
   selectedId,
   defaultSelectedId = null,
   onSelect,
+  onLongPress,
   label = "Folders",
   disabled = false,
   variant,
@@ -131,54 +219,17 @@ function FolderTree({
   }
 
   function renderRow(row: FlatRow) {
-    const { node, depth, hasChildren, expanded } = row
-    const isSelected = selected === node.id
-    const FolderIcon = expanded ? FolderOpen : Folder
     return (
-      <button
-        key={node.id}
-        type="button"
-        role="treeitem"
-        data-tree-item=""
-        data-tree-id={node.id}
-        data-depth={depth}
-        aria-expanded={hasChildren ? expanded : undefined}
-        aria-selected={isSelected}
-        aria-disabled={node.disabled || undefined}
-        disabled={disabled || node.disabled}
-        tabIndex={focusTargetId === node.id ? 0 : -1}
-        onClick={() => activate(node)}
-        onFocus={() => setFocusedId(node.id)}
-        style={{ paddingLeft: `${depth * 16 + 8}px` }}
-        className={cn(
-          "flex w-full min-w-0 items-center gap-1.5 rounded-lg py-1.5 pr-2 text-left font-normal text-muted-foreground transition-[background-color,color] duration-150 ease-[var(--ease-snappy)] hover:bg-accent/80 hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50 motion-reduce:transition-none",
-          isSelected && "bg-accent text-foreground",
-        )}
-      >
-        {hasChildren ? (
-          <CaretRight
-            size={16}
-            weight="light"
-            aria-hidden
-            className="shrink-0 transition-transform duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none"
-            style={{ transform: expanded ? "rotate(90deg)" : "rotate(0deg)" }}
-          />
-        ) : (
-          <span aria-hidden className="w-4 shrink-0" />
-        )}
-        <FolderIcon
-          size={16}
-          weight="light"
-          aria-hidden
-          className={cn("shrink-0", isSelected ? "text-brand" : "text-muted-foreground")}
-        />
-        <span className="min-w-0 flex-1 truncate">{node.label}</span>
-        {node.count !== undefined ? (
-          <span aria-hidden className="shrink-0 font-dotmatrix text-xs text-muted-foreground">
-            {node.count}
-          </span>
-        ) : null}
-      </button>
+      <FolderTreeRow
+        key={row.node.id}
+        row={row}
+        isSelected={selected === row.node.id}
+        tabIndex={focusTargetId === row.node.id ? 0 : -1}
+        disabled={disabled}
+        onActivate={activate}
+        onFocusRow={setFocusedId}
+        onLongPress={onLongPress}
+      />
     )
   }
 
@@ -188,7 +239,11 @@ function FolderTree({
       if (!row || row.depth !== depth) return []
       const rows: React.ReactNode[] = [renderRow(row)]
       if (row.expanded && node.children?.length) {
-        rows.push(...renderNodes(node.children, depth + 1))
+        rows.push(
+          <div key={`${node.id}-group`} role="group" className="s02-list-in">
+            {renderNodes(node.children, depth + 1)}
+          </div>,
+        )
       }
       return rows
     })
@@ -203,7 +258,7 @@ function FolderTree({
       data-slot="folder-tree"
       id={id}
       onKeyDown={handleKeyDown}
-      className={cn(folderTreeVariants({ variant, size }), className)}
+      className={cn(folderTreeVariants({ variant, size }), "max-w-full overflow-x-auto overscroll-contain", className)}
     >
       {nodes.length ? (
         renderNodes(nodes, 0)

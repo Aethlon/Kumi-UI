@@ -9,7 +9,7 @@
   "status": "stable",
   "files": [
     {
-      "path": "packages/ui/src/navigation/tree-view/tree-view.tsx",
+      "path": "packages/ui/src/tree-view/tree-view.tsx",
       "type": "registry:ui"
     }
   ],

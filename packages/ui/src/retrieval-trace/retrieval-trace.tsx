@@ -37,6 +37,11 @@ function clamp01(value: number) {
   return Math.min(1, Math.max(0, value))
 }
 
+/* Stagger the first rows in on mount; capped so the whole cascade is <= 300ms. */
+function revealDelay(index: number) {
+  return { animationDelay: `${Math.min(index, 9) * 30}ms` }
+}
+
 /*
  * RetrievalTrace — the query→chunks path made inspectable. A header prints
  * the query and the stage funnel (embedded → reranked → kept); each chunk
@@ -61,7 +66,13 @@ function RetrievalTrace({
     defaultSelectedId ?? null,
   )
   const [keptOnly, setKeptOnly] = React.useState(false)
+  const [mounted, setMounted] = React.useState(false)
+  const detailId = React.useId()
   const activeId = selectedId ?? internalId
+
+  React.useEffect(() => {
+    setMounted(true)
+  }, [])
 
   const visible = keptOnly
     ? chunks.filter((chunk) => (chunk.stage ?? "kept") !== "dropped")
@@ -101,7 +112,7 @@ function RetrievalTrace({
           aria-pressed={keptOnly}
           onClick={() => setKeptOnly((value) => !value)}
           className={cn(
-            "rounded-lg px-2 py-1 text-xs font-normal outline-none transition-[background-color,color,transform] duration-150 ease-[var(--ease-snappy)] focus-visible:ring-3 focus-visible:ring-ring/50",
+            "min-h-11 rounded-lg px-3 py-1 text-xs font-normal outline-none transition-[background-color,color,transform] duration-150 ease-[var(--ease-snappy)] active:scale-[0.98] focus-visible:ring-3 focus-visible:ring-ring/50 sm:min-h-7 sm:px-2 motion-reduce:transition-none",
             keptOnly
               ? "bg-primary text-primary-foreground"
               : "bg-muted text-muted-foreground hover:text-foreground",
@@ -126,7 +137,7 @@ function RetrievalTrace({
       </div>
 
       {visible.length === 0 ? (
-        <p className="pt-3 text-sm font-normal text-muted-foreground">
+        <p className="s02-reveal pt-3 text-sm font-normal text-muted-foreground motion-reduce:animate-none">
           No chunks survived this filter.
         </p>
       ) : (
@@ -139,17 +150,20 @@ function RetrievalTrace({
             return (
               <li
                 key={chunk.id}
+                data-stage={stage}
+                style={revealDelay(index)}
                 className={cn(
-                  "min-w-0 rounded-lg transition-colors duration-200 ease-[var(--ease-snappy)]",
+                  "s02-reveal min-w-0 rounded-lg transition-colors duration-200 ease-[var(--ease-snappy)] motion-reduce:animate-none",
                   expanded ? "bg-muted/70" : "hover:bg-muted/50",
                 )}
               >
                 <button
                   type="button"
                   aria-expanded={expanded}
+                  aria-controls={detailId}
                   aria-label={`Chunk ${index + 1}: ${chunk.text}`}
                   onClick={() => toggle(chunk)}
-                  className="flex w-full min-w-0 items-start gap-2.5 rounded-lg px-2.5 py-2 text-left outline-none transition-[background-color,transform] duration-150 ease-[var(--ease-snappy)] focus-visible:ring-3 focus-visible:ring-ring/50"
+                  className="flex min-h-11 w-full min-w-0 items-start gap-2.5 rounded-lg px-2.5 py-2 text-left outline-none transition-[background-color,transform] duration-150 ease-[var(--ease-snappy)] active:scale-[0.995] focus-visible:ring-3 focus-visible:ring-ring/50 motion-reduce:transition-none"
                 >
                   <span
                     aria-hidden
@@ -177,10 +191,10 @@ function RetrievalTrace({
                       >
                         <span
                           className={cn(
-                            "block h-full transition-[width] duration-[var(--duration-layout)] ease-[var(--ease-smooth)]",
+                            "block h-full transition-[width] duration-[var(--duration-layout)] ease-[var(--ease-smooth)] motion-reduce:transition-none",
                             scoreTone(score),
                           )}
-                          style={{ width: `${pct}%` }}
+                          style={{ width: mounted ? `${pct}%` : "0%" }}
                         />
                       </span>
                       <span className="font-dotmatrix text-xs text-foreground tabular-nums">
@@ -188,7 +202,7 @@ function RetrievalTrace({
                       </span>
                       <span
                         className={cn(
-                          "rounded-lg px-1.5 py-0.5 font-dotmatrix text-[0.6rem] tracking-widest",
+                          "rounded-lg px-1.5 py-0.5 font-dotmatrix text-[0.6rem] tracking-widest transition-colors duration-200 ease-[var(--ease-snappy)]",
                           STAGE_TONE[stage],
                         )}
                       >
@@ -202,21 +216,33 @@ function RetrievalTrace({
                     </span>
                   </span>
                 </button>
-                {expanded ? (
-                  <p className="s02-reveal px-2.5 pb-2.5 pl-[3.25rem] font-dotmatrix text-[0.65rem] text-muted-foreground tabular-nums">
-                    {[
-                      chunk.vectorScore !== undefined
-                        ? `VECTOR ${clamp01(chunk.vectorScore).toFixed(2)}`
-                        : null,
-                      chunk.keywordScore !== undefined
-                        ? `KEYWORD ${clamp01(chunk.keywordScore).toFixed(2)}`
-                        : null,
-                      `SCORE ${score.toFixed(2)}`,
-                    ]
-                      .filter(Boolean)
-                      .join(" · ")}
-                  </p>
-                ) : null}
+                <div
+                  id={detailId}
+                  data-state={expanded ? "open" : "closed"}
+                  aria-hidden={!expanded}
+                  className={cn(
+                    "grid transition-[grid-template-rows,opacity] duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none",
+                    expanded
+                      ? "grid-rows-[1fr] opacity-100"
+                      : "grid-rows-[0fr] opacity-0",
+                  )}
+                >
+                  <div className="min-h-0 overflow-hidden">
+                    <p className="px-2.5 pb-2.5 pl-[3.25rem] font-dotmatrix text-[0.65rem] text-muted-foreground tabular-nums">
+                      {[
+                        chunk.vectorScore !== undefined
+                          ? `VECTOR ${clamp01(chunk.vectorScore).toFixed(2)}`
+                          : null,
+                        chunk.keywordScore !== undefined
+                          ? `KEYWORD ${clamp01(chunk.keywordScore).toFixed(2)}`
+                          : null,
+                        `SCORE ${score.toFixed(2)}`,
+                      ]
+                        .filter(Boolean)
+                        .join(" · ")}
+                    </p>
+                  </div>
+                </div>
               </li>
             )
           })}

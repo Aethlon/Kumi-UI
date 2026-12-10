@@ -35,4 +35,18 @@ describe("RunShare", () => {
     fireEvent.click(screen.getByRole("button", { name: "Copy link" }))
     expect(screen.getByText(/COPIES \/ 1/)).toBeTruthy()
   })
+
+  it("marks the copied state for a tweened footnote and icon swap", async () => {
+    const { container } = render(<RunShare url="https://example.test/r/3" />)
+    const section = container.querySelector('[data-slot="run-share"]') as HTMLElement
+    expect(section.getAttribute("data-copied")).toBe("false")
+
+    fireEvent.click(screen.getByRole("button", { name: "Copy link" }))
+
+    expect(section.getAttribute("data-copied")).toBe("true")
+    expect(section.className).toContain("data-[copied=true]:border-rx-emerald/35")
+    const copied = await screen.findByRole("button", { name: "Copied" })
+    expect(copied.querySelector("svg")?.getAttribute("class")).toContain("motion-safe:animate")
+    expect(screen.getByText("LINK COPIED TO CLIPBOARD").className).toContain("motion-safe:animate")
+  })
 })

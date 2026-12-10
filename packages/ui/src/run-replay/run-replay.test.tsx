@@ -38,4 +38,24 @@ describe("RunReplay", () => {
     fireEvent.change(screen.getByRole("slider", { name: "Replay position" }), { target: { value: "48" } })
     expect(screen.getByText(/POSITION \/ 48S/)).toBeTruthy()
   })
+
+  it("publishes position, valuetext and motion-safe control icons", () => {
+    const { container } = render(
+      <RunReplay durationSeconds={90} initialPosition={15} markers={[{ at: 30, label: "PLAN" }]} />,
+    )
+    const section = container.querySelector('[data-slot="run-replay"]') as HTMLElement
+    expect(section.getAttribute("data-position")).toBe("15")
+
+    const slider = screen.getByRole("slider", { name: "Replay position" }) as HTMLInputElement
+    expect(slider.getAttribute("aria-valuetext")).toBe("00:15 of 01:30")
+    expect(slider.className).toContain("max-sm:min-h-11")
+
+    fireEvent.change(slider, { target: { value: "45" } })
+    expect(section.getAttribute("data-position")).toBe("45")
+    expect(slider.getAttribute("aria-valuetext")).toBe("00:45 of 01:30")
+
+    const play = screen.getByRole("button", { name: "Play replay" })
+    expect(play.querySelector("span")?.className).toContain("motion-safe:animate")
+    expect(screen.getByRole("group", { name: "Replay markers" }).className).toContain("s02-list-in")
+  })
 })

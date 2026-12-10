@@ -23,3 +23,5 @@ export function ConversationSearchExample() {
     </div>
   )
 }
+
+export default ConversationSearchExample

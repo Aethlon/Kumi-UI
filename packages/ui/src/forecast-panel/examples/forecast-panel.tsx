@@ -49,3 +49,5 @@ export function ForecastPanelExample() {
     </div>
   )
 }
+
+export default ForecastPanelExample

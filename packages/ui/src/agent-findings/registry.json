@@ -9,7 +9,7 @@
   "status": "stable",
   "files": [
     {
-      "path": "packages/ui/src/agents/agent-findings/agent-findings.tsx",
+      "path": "packages/ui/src/agent-findings/agent-findings.tsx",
       "type": "registry:ui"
     }
   ],

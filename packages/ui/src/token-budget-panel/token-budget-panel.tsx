@@ -1,22 +1,13 @@
-import type * as React from "react"
-import { cva, type VariantProps } from "class-variance-authority"
+import * as React from "react"
 import { Coins } from "@phosphor-icons/react"
 
 import { cn } from "@kumi/utils"
 
 import { Badge } from "../badge/badge"
-
-export const tokenBudgetPanelVariants = cva(
-  "flex w-full max-w-md flex-col gap-3 rounded-2xl border border-border/35 bg-card p-4 font-normal text-foreground shadow-[var(--shadow-card)]",
-  {
-    variants: {
-      variant: { default: "", plain: "border-transparent bg-transparent p-0 shadow-none" },
-      size: { sm: "gap-2 p-3 text-xs", default: "", lg: "gap-4 p-5" },
-    },
-    defaultVariants: { variant: "default", size: "default" },
-  },
-)
-export type TokenBudgetPanelVariantProps = VariantProps<typeof tokenBudgetPanelVariants>
+import {
+  tokenBudgetPanelVariants,
+  type TokenBudgetPanelVariantProps,
+} from "./token-budget-panel.variants"
 
 export interface TokenBudgetSegment {
   label: string
@@ -38,6 +29,36 @@ export interface TokenBudgetPanelProps extends React.HTMLAttributes<HTMLDivEleme
 
 const SEGMENT_FALLBACKS = ["var(--brand)", "var(--rx-sky)", "var(--rx-violet)", "var(--rx-emerald)", "var(--rx-amber)", "var(--rx-cyan)"] as const
 
+const STATUS_DOT: Record<"within" | "near" | "over", string> = {
+  within: "bg-rx-emerald",
+  near: "bg-rx-amber",
+  over: "bg-rx-rose",
+}
+
+/* Keyed values remount on change so the new reading settles in with a 240ms
+   eased tween; reduced motion swaps it in place. */
+const ROLL =
+  "inline-block tabular-nums motion-safe:animate-[s02-item-in_240ms_var(--ease-snappy)_both] motion-reduce:animate-none"
+
+/* Data-viz entrance: segments grow from zero once on mount, staggered by 40ms
+   (≤240ms total). Reduced motion renders the final widths immediately. */
+function useMountedBar() {
+  const [mounted, setMounted] = React.useState(false)
+  React.useEffect(() => {
+    if (typeof window === "undefined") return undefined
+    const reduced =
+      typeof window.matchMedia === "function" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    if (reduced || typeof window.requestAnimationFrame !== "function") {
+      setMounted(true)
+      return undefined
+    }
+    const frame = window.requestAnimationFrame(() => setMounted(true))
+    return () => window.cancelAnimationFrame(frame)
+  }, [])
+  return mounted
+}
+
 function formatTokens(value: number) {
   if (value >= 1_000_000) return `${(value / 1_000_000).toFixed(1).replace(/\.0$/, "")}M`
   if (value >= 1000) return `${(value / 1000).toFixed(1).replace(/\.0$/, "")}K`
@@ -54,6 +75,7 @@ function TokenBudgetPanel({
   className,
   ...props
 }: TokenBudgetPanelProps & TokenBudgetPanelVariantProps) {
+  const mounted = useMountedBar()
   const safeLimit = Math.max(0, limit)
   const used = segments.reduce((sum, segment) => sum + Math.max(0, segment.tokens), 0)
   const percent = safeLimit > 0 ? Math.round((used / safeLimit) * 100) : 0
@@ -75,8 +97,16 @@ function TokenBudgetPanel({
           <Coins size={16} weight="light" aria-hidden className="shrink-0 text-muted-foreground" />
           <span className="truncate">{title}</span>
         </p>
-        <Badge variant="outline" className={cn("shrink-0 font-dotmatrix text-[0.65rem] tracking-widest uppercase", status === "over" && "text-rx-rose", status === "near" && "text-rx-amber")}>
-          {statusLabel}
+        <Badge
+          variant="outline"
+          className={cn(
+            "shrink-0 gap-1.5 font-dotmatrix text-[0.65rem] tracking-widest uppercase transition-colors duration-200 motion-reduce:transition-none",
+            status === "over" && "text-rx-rose",
+            status === "near" && "text-rx-amber",
+          )}
+        >
+          <span aria-hidden className={cn("size-1.5 shrink-0 rounded-full transition-colors duration-200", STATUS_DOT[status])} />
+          <span>{statusLabel}</span>
         </Badge>
       </div>
 
@@ -89,30 +119,38 @@ function TokenBudgetPanel({
         aria-valuetext={`${formatTokens(used)} of ${formatTokens(safeLimit)} tokens used (${percent}%)`}
         className="flex h-2.5 w-full overflow-hidden rounded-full bg-muted"
       >
-        {segments.map((segment, index) => (
-          <span
-            key={`${segment.label}-${index}`}
-            title={`${segment.label}: ${formatTokens(segment.tokens)}`}
-            className="h-full transition-[width] duration-500 ease-[var(--ease-smooth)] motion-reduce:transition-none"
-            style={{
-              width: `${safeLimit > 0 ? (Math.max(0, segment.tokens) / safeLimit) * 100 : 0}%`,
-              background: segment.color ?? SEGMENT_FALLBACKS[index % SEGMENT_FALLBACKS.length],
-            }}
-          />
-        ))}
+        {segments.map((segment, index) => {
+          const share = safeLimit > 0 ? (Math.max(0, segment.tokens) / safeLimit) * 100 : 0
+          return (
+            <span
+              key={`${segment.label}-${index}`}
+              title={`${segment.label}: ${formatTokens(segment.tokens)}`}
+              className="h-full transition-[width] duration-500 ease-[var(--ease-smooth)] motion-reduce:transition-none"
+              style={{
+                width: `${mounted ? share : 0}%`,
+                transitionDelay: mounted ? `${Math.min(index, 6) * 40}ms` : undefined,
+                background: segment.color ?? SEGMENT_FALLBACKS[index % SEGMENT_FALLBACKS.length],
+              }}
+            />
+          )
+        })}
       </div>
 
-      <div className="grid grid-cols-4 gap-2">
+      <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
         {stats.map((stat) => (
           <div key={stat.label} className="min-w-0 rounded-lg border border-border/35 bg-muted/40 px-2 py-1.5">
             <p className="font-dotmatrix text-[0.6rem] tracking-widest whitespace-nowrap text-muted-foreground uppercase">{stat.label}</p>
-            <p className={cn("truncate font-dotmatrix text-sm tabular-nums", stat.tone)}>{stat.value}</p>
+            <p className={cn("truncate font-dotmatrix text-sm tabular-nums", stat.tone)}>
+              <span key={stat.value} className={ROLL}>
+                {stat.value}
+              </span>
+            </p>
           </div>
         ))}
       </div>
 
       {segments.length > 0 ? (
-        <ul className="grid gap-1">
+        <ul className="s02-list-in grid gap-1">
           {segments.map((segment, index) => {
             const share = used > 0 ? Math.round((Math.max(0, segment.tokens) / used) * 100) : 0
             return (
@@ -126,7 +164,9 @@ function TokenBudgetPanel({
           })}
         </ul>
       ) : (
-        <p className="text-sm font-normal text-muted-foreground">No segments recorded yet.</p>
+        <p className="motion-safe:animate-[s02-item-in_240ms_var(--ease-snappy)_both] motion-reduce:animate-none text-sm font-normal text-muted-foreground">
+          No segments recorded yet.
+        </p>
       )}
     </div>
   )

@@ -24,9 +24,11 @@ describe("ToolCallDetail", () => {
   })
 
   it("copies the call summary and confirms", () => {
-    render(<ToolCallDetail name="fetch_telemetry" result="ok" />)
+    const { container } = render(<ToolCallDetail name="fetch_telemetry" result="ok" />)
+    expect(container.querySelector(".s02-list-in")).toBeTruthy()
     fireEvent.click(screen.getByRole("button", { name: /Copy call summary/ }))
     expect(screen.getByRole("button", { name: "Copied" })).toBeTruthy()
+    expect(container.querySelector(".s02-check-pop")).toBeTruthy()
   })
 
   it("switches status from the interactive example", () => {

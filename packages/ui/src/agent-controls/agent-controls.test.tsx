@@ -37,8 +37,34 @@ describe("AgentControls", () => {
     expect(agentControlsVariants({ variant: "panel" })).toContain("border-border/35")
   })
 
+  it("animates the pause-to-resume swap without remounting the button", () => {
+    const { container } = render(<AgentControls agentName="Researcher" />)
+    const pause = screen.getByRole("button", { name: "Pause Researcher" })
+    fireEvent.click(pause)
+    const resume = screen.getByRole("button", { name: "Resume Researcher" })
+    expect(resume).toBeTruthy()
+    expect(container.querySelector('[data-slot="agent-controls"]')?.getAttribute("data-paused")).toBe(
+      "true",
+    )
+    expect(container.querySelector('[data-slot="agent-controls-status"]')?.className).toContain(
+      "s02-check-pop",
+    )
+    expect(container.querySelector('[data-icon="inline-start"]')?.className).toContain(
+      "s02-check-pop",
+    )
+    expect(screen.getByText("Agent status: paused")).toBeTruthy()
+  })
+
+  it("keeps 44px touch targets on the control buttons", () => {
+    const { container } = render(<AgentControls />)
+    expect(container.querySelector('[data-slot="agent-controls"]')?.className).toContain(
+      "[&_[data-slot=button]]:min-h-11",
+    )
+  })
+
   it("example readout follows controlled status", () => {
-    render(<Example />)
+    const { container } = render(<Example />)
+    expect(container.querySelector('[data-autoplay="static"]')).toBeTruthy()
     fireEvent.click(screen.getByRole("button", { name: "Pause Researcher" }))
     expect(screen.getByText(/STATUS \/ PAUSED/)).toBeTruthy()
   })

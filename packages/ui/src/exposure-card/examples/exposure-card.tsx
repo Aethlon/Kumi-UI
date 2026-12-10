@@ -30,3 +30,5 @@ export function ExposureCardExample() {
     </div>
   )
 }
+
+export default ExposureCardExample

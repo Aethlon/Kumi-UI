@@ -60,14 +60,18 @@ function EnvironmentView({
       />
 
       {variables.length === 0 ? (
-        <p className="rounded-lg bg-muted/35 px-3 py-4 text-sm font-normal text-muted-foreground">{emptyLabel}</p>
+        <p className="s02-reveal rounded-lg bg-muted/35 px-3 py-4 text-sm font-normal text-muted-foreground">{emptyLabel}</p>
       ) : (
-        <ul className="flex flex-col divide-y divide-border/25">
+        <ul className="s02-list-in flex flex-col divide-y divide-border/25 motion-reduce:[&>*]:animate-none motion-reduce:[&>*]:opacity-100">
           {variables.map((variable) => {
             const isRevealed = !variable.secret || revealed.has(variable.key)
             const copied = copiedKey === variable.key
             return (
-              <li key={variable.key} className="flex min-h-11 items-center gap-2 py-2">
+              <li
+                key={variable.key}
+                data-secret={variable.secret ? "true" : undefined}
+                className="flex min-h-11 items-center gap-2 rounded-md py-2 transition-colors duration-150 ease-[var(--ease-snappy)] hover:bg-muted/25"
+              >
                 <span className="min-w-0 flex-1">
                   <span className="flex flex-wrap items-center gap-1.5">
                     <span className="truncate font-dotmatrix text-xs text-foreground">{variable.key}</span>
@@ -79,7 +83,9 @@ function EnvironmentView({
                     ) : null}
                   </span>
                   <span
-                    className="block truncate font-dotmatrix text-[0.7rem] text-muted-foreground"
+                    key={isRevealed ? "revealed" : "masked"}
+                    data-state={isRevealed ? "revealed" : "masked"}
+                    className="s02-reveal block truncate font-dotmatrix text-[0.7rem] text-muted-foreground motion-reduce:animate-none"
                     aria-label={variable.secret && !isRevealed ? `${variable.key} value masked` : undefined}
                   >
                     = {isRevealed ? variable.value : MASK}
@@ -96,9 +102,11 @@ function EnvironmentView({
                     aria-label={isRevealed ? `Hide ${variable.key}` : `Reveal ${variable.key}`}
                     aria-pressed={isRevealed}
                     onClick={() => toggleReveal(variable.key)}
-                    className="shrink-0 text-muted-foreground hover:text-foreground"
+                    className="min-h-11 min-w-11 shrink-0 text-muted-foreground hover:text-foreground sm:min-h-7 sm:min-w-7"
                   >
-                    {isRevealed ? <EyeSlash weight="light" aria-hidden /> : <Eye weight="light" aria-hidden />}
+                    <span key={isRevealed ? "hide" : "reveal"} className="s02-check-pop inline-flex motion-reduce:animate-none">
+                      {isRevealed ? <EyeSlash weight="light" aria-hidden /> : <Eye weight="light" aria-hidden />}
+                    </span>
                   </Button>
                 ) : null}
                 <Button
@@ -107,9 +115,14 @@ function EnvironmentView({
                   size="icon-sm"
                   aria-label={copied ? `${variable.key} copied` : `Copy ${variable.key}`}
                   onClick={() => copyValue(variable.key, variable.value)}
-                  className={cn("shrink-0 text-muted-foreground hover:text-foreground", copied && "text-rx-emerald")}
+                  className={cn(
+                    "min-h-11 min-w-11 shrink-0 text-muted-foreground hover:text-foreground sm:min-h-7 sm:min-w-7",
+                    copied && "text-rx-emerald",
+                  )}
                 >
-                  {copied ? <Check weight="light" aria-hidden /> : <Copy weight="light" aria-hidden />}
+                  <span key={copied ? "copied" : "copy"} className="s02-check-pop inline-flex motion-reduce:animate-none">
+                    {copied ? <Check weight="light" aria-hidden /> : <Copy weight="light" aria-hidden />}
+                  </span>
                 </Button>
               </li>
             )

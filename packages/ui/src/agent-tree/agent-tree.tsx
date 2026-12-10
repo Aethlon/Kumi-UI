@@ -1,5 +1,5 @@
 import * as React from "react"
-import { CaretDown, CaretRight, TreeStructure } from "@phosphor-icons/react"
+import { CaretDown, TreeStructure } from "@phosphor-icons/react"
 
 import {
   AgentMark,
@@ -97,8 +97,9 @@ function TreeBranchNode({
   return (
     <div className="flex flex-col items-center">
       <div
+        data-state={pillStatus}
         className={cn(
-          "relative flex w-52 flex-col gap-2 rounded-xl border p-3 transition-colors",
+          "relative flex w-52 flex-col gap-2 rounded-xl border p-3 transition-[border-color,background-color,box-shadow] duration-200 ease-[var(--ease-snappy)] hover:border-border/60",
           isFailed
             ? "border-rx-rose/40 bg-rx-rose/[0.04]"
             : isRunning
@@ -118,25 +119,29 @@ function TreeBranchNode({
               ) : null}
             </div>
           </div>
-          <AgentStatusPill status={pillStatus} />
+          <AgentStatusPill key={pillStatus} status={pillStatus} className="s02-pop-in" />
         </div>
 
         <div className="flex items-center justify-between gap-2 border-t border-border/20 pt-2 font-dotmatrix text-[0.62rem] text-muted-foreground tabular-nums">
-          <span>{node.cost ?? "$0.00"}</span>
+          <span key={node.cost ?? "$0.00"} className="s02-pop-in">{node.cost ?? "$0.00"}</span>
           {hasChildren ? (
             <button
               type="button"
               aria-expanded={!isCollapsed}
               aria-label={isCollapsed ? `Expand ${node.name}` : `Collapse ${node.name}`}
               onClick={() => onToggle(node.id)}
-              className="inline-flex items-center gap-1 rounded px-1.5 py-0.5 text-muted-foreground hover:bg-muted hover:text-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring/50"
+              className="inline-flex min-h-11 min-w-11 items-center justify-center gap-1 rounded-md px-1.5 py-0.5 text-muted-foreground outline-none transition-[background-color,color,transform] duration-150 ease-[var(--ease-snappy)] hover:bg-muted hover:text-foreground active:scale-95 focus-visible:ring-3 focus-visible:ring-ring/50 sm:min-h-6 sm:min-w-6"
             >
               <span>{children.length}</span>
-              {isCollapsed ? (
-                <CaretRight size={10} weight="light" />
-              ) : (
-                <CaretDown size={10} weight="light" />
-              )}
+              <CaretDown
+                size={10}
+                weight="light"
+                aria-hidden
+                className={cn(
+                  "transition-transform duration-200 ease-[var(--ease-snappy)]",
+                  isCollapsed && "-rotate-90",
+                )}
+              />
             </button>
           ) : (
             <span>leaf</span>
@@ -144,52 +149,69 @@ function TreeBranchNode({
         </div>
       </div>
 
-      {hasChildren && !isCollapsed ? (
-        <>
-          <span aria-hidden className={cn("h-5 w-[1.5px]", railColor)} />
-          <div className="relative flex items-start">
-            {children.map((child, idx) => {
-              const childLine =
-                child.status === "error"
-                  ? "bg-rx-rose/65"
-                  : child.status === "running" || child.status === "busy"
-                    ? "bg-rx-sky/65"
-                    : "bg-border/50"
-              return (
-                <div
-                  key={child.id}
-                  className="relative flex flex-col items-center px-2 pt-5"
-                >
-                  <span
-                    aria-hidden
-                    className={cn(
-                      "absolute top-0 left-1/2 h-5 w-[1.5px] -translate-x-1/2",
-                      childLine,
-                    )}
-                  />
-                  {children.length > 1 ? (
-                    <span
-                      aria-hidden
-                      className={cn(
-                        "absolute top-0 h-[1.5px]",
-                        railColor,
-                        idx === 0 && "left-1/2 right-0",
-                        idx === children.length - 1 && "left-0 right-1/2",
-                        idx > 0 && idx < children.length - 1 && "left-0 right-0",
-                      )}
-                    />
-                  ) : null}
-                  <TreeBranchNode
-                    node={child}
-                    collapsed={collapsed}
-                    onToggle={onToggle}
-                    visited={nextVisited}
-                  />
-                </div>
-              )
-            })}
+      {hasChildren ? (
+        <div
+          data-slot="agent-tree-children"
+          data-state={isCollapsed ? "closed" : "open"}
+          inert={isCollapsed}
+          className={cn(
+            "grid w-max transition-[grid-template-rows,opacity] duration-[var(--duration-layout)] ease-[var(--ease-smooth)] motion-reduce:transition-none",
+            isCollapsed
+              ? "[grid-template-rows:0fr] opacity-0"
+              : "[grid-template-rows:1fr] opacity-100",
+          )}
+        >
+          <div className="min-h-0 overflow-hidden">
+            <div className="flex flex-col items-center">
+              <span
+                aria-hidden
+                className={cn("h-5 w-[1.5px] transition-colors duration-200", railColor)}
+              />
+              <div className="s02-list-in relative flex items-start">
+                {children.map((child, idx) => {
+                  const childLine =
+                    child.status === "error"
+                      ? "bg-rx-rose/65"
+                      : child.status === "running" || child.status === "busy"
+                        ? "bg-rx-sky/65"
+                        : "bg-border/50"
+                  return (
+                    <div
+                      key={child.id}
+                      className="relative flex flex-col items-center px-2 pt-5"
+                    >
+                      <span
+                        aria-hidden
+                        className={cn(
+                          "absolute top-0 left-1/2 h-5 w-[1.5px] -translate-x-1/2 transition-colors duration-200",
+                          childLine,
+                        )}
+                      />
+                      {children.length > 1 ? (
+                        <span
+                          aria-hidden
+                          className={cn(
+                            "absolute top-0 h-[1.5px] transition-colors duration-200",
+                            railColor,
+                            idx === 0 && "left-1/2 right-0",
+                            idx === children.length - 1 && "left-0 right-1/2",
+                            idx > 0 && idx < children.length - 1 && "left-0 right-0",
+                          )}
+                        />
+                      ) : null}
+                      <TreeBranchNode
+                        node={child}
+                        collapsed={collapsed}
+                        onToggle={onToggle}
+                        visited={nextVisited}
+                      />
+                    </div>
+                  )
+                })}
+              </div>
+            </div>
           </div>
-        </>
+        </div>
       ) : null}
     </div>
   )
@@ -235,21 +257,21 @@ function AgentTree({
         subtitle={subtitle}
         right={
           <div className="flex flex-wrap items-center gap-3 font-dotmatrix text-[0.65rem] text-muted-foreground tabular-nums">
-            <span>{stats.count} agents</span>
+            <span key={`count-${stats.count}`} className="s02-pop-in">{stats.count} agents</span>
             {stats.running > 0 ? (
-              <span className="text-rx-sky">{stats.running} running</span>
+              <span key={`running-${stats.running}`} className="s02-pop-in text-rx-sky">{stats.running} running</span>
             ) : null}
             {stats.failed > 0 ? (
-              <span className="rounded bg-rx-rose/15 px-1.5 py-0.5 text-rx-rose">
+              <span key={`failed-${stats.failed}`} className="s02-pop-in rounded bg-rx-rose/15 px-1.5 py-0.5 text-rx-rose">
                 {stats.failed} failed
               </span>
             ) : null}
-            <span className="text-foreground">${stats.cost.toFixed(2)}</span>
+            <span key={`cost-${stats.cost.toFixed(2)}`} className="s02-pop-in text-foreground">${stats.cost.toFixed(2)}</span>
           </div>
         }
       />
 
-      <div className="overflow-x-auto pb-2">
+      <div className="overflow-x-auto overscroll-contain pb-2">
         <div className="flex w-max min-w-full items-start justify-center gap-4 px-2 py-2">
           {nodes.map((node) => (
             <TreeBranchNode

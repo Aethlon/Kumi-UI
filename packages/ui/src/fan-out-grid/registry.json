@@ -6,13 +6,15 @@
   "description": "Parallel worker cell grid showing completion, retries, and failures.",
   "category": "Agents",
   "version": "0.1.0",
-  "status": "ready",
+  "status": "stable",
   "files": [
     {
       "path": "packages/ui/src/fan-out-grid/fan-out-grid.tsx",
       "type": "registry:ui"
     }
   ],
+  "dependencies": ["@phosphor-icons/react"],
+  "registryDependencies": [],
   "capabilities": {
     "ssr": true,
     "darkMode": true,

@@ -9,7 +9,7 @@
   "status": "stable",
   "files": [
     {
-      "path": "packages/ui/src/developer/file-icon/file-icon.tsx",
+      "path": "packages/ui/src/file-icon/file-icon.tsx",
       "type": "registry:ui"
     }
   ],

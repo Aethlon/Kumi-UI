@@ -9,7 +9,7 @@
   "status": "stable",
   "files": [
     {
-      "path": "packages/ui/src/agents/agent-activity-log/agent-activity-log.tsx",
+      "path": "packages/ui/src/agent-activity-log/agent-activity-log.tsx",
       "type": "registry:ui"
     }
   ],
@@ -19,5 +19,6 @@
     "keyboardNavigation": true,
     "responsive": true,
     "reducedMotion": true
-  }
+  },
+  "dependencies": ["@phosphor-icons/react"]
 }

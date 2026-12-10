@@ -6,7 +6,7 @@
   "description": "Interactive stack of findings surfaced by agents.",
   "category": "Agents",
   "version": "0.1.0",
-  "status": "ready",
+  "status": "stable",
   "files": [
     {
       "path": "packages/ui/src/agent-issue-stack/agent-issue-stack.tsx",

@@ -49,11 +49,22 @@ function RunShare({
       data-slot="run-share"
       data-copied={copied}
       aria-label={title}
-      className={cn(runShareVariants({ variant, size }), className)}
+      className={cn(
+        runShareVariants({ variant, size }),
+        "transition-[border-color,background-color] duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none data-[copied=true]:border-rx-emerald/35",
+        className,
+      )}
       {...props}
     >
       <AgentSurfaceHeader
-        icon={<LinkSimple size={16} weight="light" className="text-foreground" aria-hidden />}
+        icon={
+          <LinkSimple
+            size={16}
+            weight="light"
+            className="text-foreground transition-transform duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none"
+            aria-hidden
+          />
+        }
         title={title}
         subtitle={subtitle}
         right={
@@ -69,7 +80,7 @@ function RunShare({
           value={url}
           aria-label="Shareable run link"
           onFocus={(event) => event.currentTarget.select()}
-          className="min-w-0 flex-1 font-dotmatrix text-[0.72rem]"
+          className="min-w-0 flex-1 font-dotmatrix text-[0.72rem] transition-[border-color,box-shadow] duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none max-sm:h-11"
         />
         <Button
           type="button"
@@ -77,10 +88,15 @@ function RunShare({
           variant={copied ? "secondary" : "default"}
           aria-label={copied ? copiedLabel : label}
           onClick={handleCopy}
-          className="min-h-9 shrink-0 gap-1.5 transition-[background-color,color] duration-200 ease-[var(--ease-snappy)] sm:min-h-7"
+          className="min-h-9 shrink-0 gap-1.5 transition-[background-color,color] duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none max-sm:min-h-11 sm:min-h-7"
         >
           {copied ? (
-            <Check size={14} weight="light" aria-hidden className="text-rx-emerald" />
+            <Check
+              size={14}
+              weight="light"
+              aria-hidden
+              className="text-rx-emerald motion-safe:animate-[s02-check-pop_280ms_var(--ease-snappy)_both] motion-reduce:animate-none"
+            />
           ) : (
             <Copy size={14} weight="light" aria-hidden />
           )}
@@ -89,7 +105,12 @@ function RunShare({
       </div>
 
       <p className="font-dotmatrix text-[0.65rem] text-muted-foreground">
-        {copied ? "LINK COPIED TO CLIPBOARD" : "ANYONE WITH THE LINK CAN VIEW THIS RUN"}
+        <span
+          key={copied ? "copied" : "idle"}
+          className="inline-block motion-safe:animate-[s02-item-in_200ms_var(--ease-snappy)_both] motion-reduce:animate-none"
+        >
+          {copied ? "LINK COPIED TO CLIPBOARD" : "ANYONE WITH THE LINK CAN VIEW THIS RUN"}
+        </span>
       </p>
     </section>
   )

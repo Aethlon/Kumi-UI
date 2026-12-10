@@ -1,6 +1,6 @@
 # Scheduled runs
 
-Weekly session load planner with capacity bars and splits. Agent components make execution visible: plans, tool calls, approvals, and handoffs.
+Weekly session load planner: one tile per day with stacked capacity bars, a telemetry strip for the selected day, and the day's task list.
 
 ## Installation
 
@@ -11,17 +11,14 @@ npx shadcn@latest add @kumi/scheduled-runs
 ## Usage
 
 ```tsx
-import { ScheduledRuns } from "@/components/ui/scheduled-runs"
+import { ScheduledRuns } from "@kumi/ui/scheduled-runs"
 
-export default function ScheduledRunsDemo() {
+export function ScheduledRunsDemo() {
   return (
     <ScheduledRuns
       sessions={[
-        { day: "Mon", limit: 10, tasks: [{ id: "1", title: "Dependency audit", units: 4 }, { id: "2", title: "Schema lint", units: 3 }] },
-        { day: "Tue", limit: 10, tasks: [{ id: "3", title: "Full backfill batch", units: 9, split: true }] },
-        { day: "Wed", limit: 10, tasks: [{ id: "4", title: "Backfill part 2", units: 5, split: true }] },
-        { day: "Thu", limit: 10, tasks: [{ id: "5", title: "Canary trace sweep", units: 6 }] },
-        { day: "Fri", limit: 10, tasks: [{ id: "6", title: "Weekly release notes", units: 3 }] },
+        { day: "Mon", limit: 10, tasks: [{ id: "1", title: "Dependency audit", units: 4 }] },
+        { day: "Tue", limit: 10, tasks: [{ id: "2", title: "Full backfill", units: 9, split: true }] },
       ]}
     />
   )
@@ -30,35 +27,31 @@ export default function ScheduledRunsDemo() {
 
 ## API
 
-- `className` — string. Additional classes merged onto the root element.
-- `children` — ReactNode. Content rendered inside the component, where it accepts children.
-- Native props — standard HTML attributes for the underlying element (such as `id`, `aria-label`, and event handlers) are forwarded where the component renders a native element.
-
-## Accessibility
-
-- Run state is written out in text (running, paused, blocked, done) — never color alone.
-- Approve / deny actions are real buttons reachable with Tab and operable with Enter or Space.
-- Interactive elements keep a visible focus-visible ring — it is never removed.
-- Icon-only controls carry an aria-label, and state is never conveyed by color alone.
-- Keyboard: `Tab` — Reach decision actions (approve, deny, undo).
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `sessions` | `ScheduledRunSession[]` | — | `{ day, limit, tasks: { id, title, units, split? }[] }`. The first day starts selected. |
+| `title` | `string` | `"Scheduled sessions"` | Panel heading and accessible name. |
+| `subtitle` | `string` | — | Secondary header copy. |
+| `showTelemetry` | `boolean` | `true` | Renders the day/tasks/units/load strip. |
+| `className` | `string` | — | Merged onto the panel. |
 
 ## Motion
 
-- State morphs (pending → approved, running → complete) fade and shift a few pixels with ease-smooth.
-- Spinners and breathing dots are the only continuous motion, and they stop when the state settles.
-- prefers-reduced-motion is honoured globally, so motion collapses for users who request it.
-- Transitions are eased tweens only — never spring physics.
+- Day tiles are pressed-state buttons: eased background/shadow tween (200ms, `--ease-snappy`) plus `active:scale-[0.98]`.
+- Capacity bars stagger in once on mount (`s02-list-in`, ≤ 290ms) and tween their height on data changes.
+- Selecting a day restages the task list (keyed reveal) and rolls the telemetry readings instead of snapping.
+- No looping motion; `prefers-reduced-motion` collapses every tween to its end state.
+
+## Accessibility
+
+- Day tiles are real buttons with `aria-pressed`, Tab reachable, Enter/Space operable, and a visible focus-visible ring.
+- The selected day's task list is labelled (`aria-label="<day> tasks"`).
+- Percentages and unit counts are printed as text, never color alone.
 
 ## When to use
 
-- Execution visibility: plans, tool calls, approvals and handoffs.
-- Every run state should be honest — running, paused, blocked, done.
+- Planning weekly agent capacity, or inspecting a day's load and splits.
 
 ## When not to use
 
-- For decorative status — if nothing is executing, show a badge instead.
-
-## Related
-
-- [`tool-call-card`](#/docs/tool-call-card) — Tool call card
-- [`agent-activity-log`](#/docs/agent-activity-log) — Agent activity log
+- For live per-agent state, use `swarm-status` or `swarm-panel`.

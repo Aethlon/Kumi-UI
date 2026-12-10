@@ -48,6 +48,13 @@ export default function Demo() {
 - Progress uses the shared `Progress` track with an accessible label naming the worker.
 - `prefers-reduced-motion` collapses transitions via token choreography.
 
+## Motion
+
+- The panel's blocks stagger in once on mount; task ↔ empty swaps crossfade with a 240ms item-in tween.
+- The progress fill tweens its width over 500ms with `--ease-smooth`, and the percent rolls on change.
+- Pause/Resume pops its icon and swaps the label with a live-region announcement; buttons keep 44px touch targets below `sm`.
+- Nothing loops except the running AgentMark twinkle, which parks under `prefers-reduced-motion`.
+
 ## When to use
 
 - One selected worker's detail view next to a roster or queue.

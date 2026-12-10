@@ -6,7 +6,9 @@
   "description": "Collision map linking agents touching shared resources.",
   "category": "Agents",
   "version": "0.1.0",
-  "status": "ready",
+  "status": "stable",
+  "dependencies": ["@phosphor-icons/react", "motion"],
+  "registryDependencies": ["badge", "button"],
   "files": [
     {
       "path": "packages/ui/src/agent-overlap-map/agent-overlap-map.tsx",

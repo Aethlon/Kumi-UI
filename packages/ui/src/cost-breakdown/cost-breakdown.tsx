@@ -1,4 +1,4 @@
-import type * as React from "react"
+import * as React from "react"
 import { cva, type VariantProps } from "class-variance-authority"
 import { ChartBar } from "@phosphor-icons/react"
 
@@ -69,6 +69,9 @@ function CostBreakdown({
   className,
   ...props
 }: CostBreakdownProps & CostBreakdownVariantProps) {
+  const [mounted, setMounted] = React.useState(false)
+  React.useEffect(() => setMounted(true), [])
+
   const format = formatValue ?? ((value: number) => `$${value.toFixed(2)}`)
   const total = items.reduce((sum, item) => sum + Math.max(0, item.cost), 0)
   const max = items.reduce((best, item) => Math.max(best, item.cost), 0)
@@ -80,20 +83,27 @@ function CostBreakdown({
           <ChartBar size={16} weight="light" aria-hidden className="shrink-0 text-muted-foreground" />
           <span className="truncate">{title}</span>
         </p>
-        <p className="shrink-0 font-dotmatrix text-xs whitespace-nowrap text-muted-foreground tabular-nums">{format(total)} TOTAL</p>
+        <p className="shrink-0 font-dotmatrix text-xs whitespace-nowrap text-muted-foreground tabular-nums">
+          <span key={total} className="s02-reveal inline-block">{format(total)} TOTAL</span>
+        </p>
       </div>
 
       {items.length === 0 ? (
-        <p className="rounded-lg border border-border/35 bg-muted/40 px-3 py-2 text-sm font-normal text-muted-foreground">{emptyLabel}</p>
+        <p className="s02-reveal rounded-lg border border-border/35 bg-muted/40 px-3 py-2 text-sm font-normal text-muted-foreground">{emptyLabel}</p>
       ) : (
         <>
-          <ul className="grid gap-3">
+          <ul className="grid gap-3 overscroll-contain">
             {items.map((item, index) => {
               const share = total > 0 ? Math.round((Math.max(0, item.cost) / total) * 100) : 0
               const width = max > 0 ? Math.max(2, (Math.max(0, item.cost) / max) * 100) : 0
               const tone = item.tone ?? TONE_ROTATION[index % TONE_ROTATION.length]
               return (
-                <li key={`${item.label}-${index}`} data-label={item.label} className="grid gap-1">
+                <li
+                  key={`${item.label}-${index}`}
+                  data-label={item.label}
+                  style={{ animationDelay: `${Math.min(index * 40, 240)}ms` }}
+                  className="s02-reveal grid gap-1"
+                >
                   <div className="flex min-w-0 items-baseline justify-between gap-3">
                     <span title={item.label} className="min-w-0 truncate text-sm font-normal text-foreground">{item.label}</span>
                     <span className="shrink-0 font-dotmatrix text-xs whitespace-nowrap text-foreground tabular-nums">{format(item.cost)}</span>
@@ -107,7 +117,15 @@ function CostBreakdown({
                     aria-valuetext={`${format(item.cost)}, ${share}% of total`}
                     className="h-1.5 w-full overflow-hidden rounded-full bg-muted"
                   >
-                    <span className={cn("block h-full rounded-full transition-[width] duration-500 ease-[var(--ease-smooth)] motion-reduce:transition-none", TONE_CLASS[tone])} style={{ width: `${width}%` }} />
+                    <span
+                      data-slot="cost-bar-fill"
+                      data-ready={mounted ? "true" : "false"}
+                      className={cn("block h-full rounded-full transition-[width] duration-500 ease-[var(--ease-smooth)] motion-reduce:transition-none", TONE_CLASS[tone])}
+                      style={{
+                        width: `${mounted ? width : 0}%`,
+                        transitionDelay: `${Math.min(index * 40, 240)}ms`,
+                      }}
+                    />
                   </div>
                   <p className="font-dotmatrix text-[0.65rem] tracking-widest whitespace-nowrap text-muted-foreground tabular-nums uppercase">
                     {share}%{item.calls !== undefined ? ` · ${formatCompact(item.calls)} calls` : ""}{item.tokens !== undefined ? ` · ${formatCompact(item.tokens)} tok` : ""}
@@ -116,7 +134,7 @@ function CostBreakdown({
               )
             })}
           </ul>
-          <div className="flex min-w-0 items-baseline justify-between gap-3 border-t border-border/35 pt-2.5">
+          <div className="flex min-w-0 items-baseline justify-between gap-3 border-t border-border/35 pt-2.5 transition-colors duration-200 ease-[var(--ease-snappy)]">
             <span className="text-sm font-normal text-foreground">Total</span>
             <span className="shrink-0 font-dotmatrix text-sm whitespace-nowrap text-foreground tabular-nums">{format(total)}</span>
           </div>

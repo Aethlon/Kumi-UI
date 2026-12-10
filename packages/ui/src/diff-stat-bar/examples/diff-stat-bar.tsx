@@ -11,10 +11,26 @@ const PRESETS = [
 
 export default function DiffStatBarDemo() {
   const [index, setIndex] = React.useState(0)
-  const preset = PRESETS[index]
+  const [handoff, setHandoff] = React.useState(false)
+  const [paused, setPaused] = React.useState(false)
+  const preset = PRESETS[index] ?? PRESETS[0]
+
+  React.useEffect(() => {
+    if (handoff || paused) return
+    if (typeof window === "undefined" || !window.matchMedia) return
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return
+    const timer = window.setInterval(() => setIndex((value) => (value + 1) % PRESETS.length), 2600)
+    return () => window.clearInterval(timer)
+  }, [handoff, paused])
 
   return (
-    <div className="flex w-full max-w-md flex-col gap-3">
+    <div
+      className="flex w-full max-w-md flex-col gap-3"
+      onMouseEnter={() => setPaused(true)}
+      onMouseLeave={() => setPaused(false)}
+      onFocus={() => setPaused(true)}
+      onBlur={() => setPaused(false)}
+    >
       <div className="flex flex-wrap items-center gap-2">
         {PRESETS.map((p, i) => (
           <Button
@@ -22,7 +38,11 @@ export default function DiffStatBarDemo() {
             size="sm"
             variant={i === index ? "default" : "secondary"}
             aria-pressed={i === index}
-            onClick={() => setIndex(i)}
+            onClick={() => {
+              setHandoff(true)
+              setIndex(i)
+            }}
+            className="min-h-11 active:scale-[0.98] sm:min-h-7"
           >
             {p.label}
           </Button>

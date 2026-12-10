@@ -33,3 +33,5 @@ export function CapacityBarExample() {
     </div>
   )
 }
+
+export default CapacityBarExample

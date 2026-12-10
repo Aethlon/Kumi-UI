@@ -9,7 +9,7 @@
   "status": "stable",
   "tags": ["agent", "task", "routing", "rules", "dispatch"],
   "dependencies": ["@phosphor-icons/react", "class-variance-authority"],
-  "registryDependencies": ["@kumi/utils", "badge"],
+  "registryDependencies": ["@kumi/utils", "badge", "switch"],
   "files": [
     {
       "path": "packages/ui/src/task-router/task-router.tsx",

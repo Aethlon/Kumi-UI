@@ -19,7 +19,13 @@ npx shadcn@latest add @kumi/run-fork
 
 ## Accessibility
 
-Interactive rows and actions are real buttons with visible text labels and the standard `focus-visible:ring-3 focus-visible:ring-ring/50` ring, so the full flow is keyboard reachable without a custom key handler. Status is always written out in text (never colour-only) and times and IDs use `font-dotmatrix`. A status line uses `aria-live="polite"` where the component reports an outcome. Motion is limited to short eased colour/opacity transitions (`--ease-snappy`); there is no auto-playing animation to disable, and the global reduced-motion rules collapse what remains.
+Interactive rows and actions are real buttons with visible text labels and the standard `focus-visible:ring-3 focus-visible:ring-ring/50` ring, so the full flow is keyboard reachable without a custom key handler. Status is always written out in text (never colour-only) and times and IDs use `font-dotmatrix`. A status line uses `aria-live="polite"` where the component reports an outcome.
+
+## Motion
+
+- The forked outcome sits in a grid-rows reveal (`0fr → 1fr` + opacity, 200ms `--ease-snappy`) and is `inert` while collapsed, so it eases in and out instead of snapping and never traps focus.
+- The status badge and check icon tween between idle → forking → forked; the spinner is the only continuous motion and stops when the fork settles.
+- Hues stay on the indicator: sky while forking, emerald once forked, muted when idle. The input and action grow to 44px on touch, and `prefers-reduced-motion` collapses every tween to the end state.
 
 ## When to use
 

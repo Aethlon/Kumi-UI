@@ -30,3 +30,9 @@ Interactive rows and actions are real buttons with visible text labels and the s
 
 - Do not use it to replace a real confirmation dialog for destructive, account-level actions.
 - Do not nest it inside another card with heavier chrome; keep one hairline surface per unit of meaning.
+
+## Motion
+
+- Branch rows cascade in on mount (30ms stagger, capped at 300ms); the selected detail line reveals on every selection change.
+- Selection highlights, status pills and the branch counter tween at 150–200ms with `--ease-snappy`; rows keep hover, focus and press states.
+- Row and fork controls keep 44px touch targets on phones; reduced motion collapses every reveal to its end state.

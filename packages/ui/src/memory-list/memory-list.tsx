@@ -76,7 +76,7 @@ function MemoryList({
               aria-pressed={sort === mode}
               onClick={() => setSort(mode)}
               className={cn(
-                "rounded-lg px-2 py-1 text-xs font-normal outline-none transition-[background-color,color,transform] duration-150 ease-[var(--ease-snappy)] focus-visible:ring-3 focus-visible:ring-ring/50",
+                "min-h-11 rounded-lg px-2 py-1 text-xs font-normal outline-none transition-[background-color,color,transform] duration-150 ease-[var(--ease-snappy)] focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-[0.98] motion-reduce:transition-none sm:min-h-6",
                 sort === mode
                   ? "bg-primary text-primary-foreground"
                   : "bg-muted text-muted-foreground hover:text-foreground",
@@ -89,11 +89,11 @@ function MemoryList({
       </div>
 
       {rows.length === 0 ? (
-        <p className="pt-3 text-sm font-normal text-muted-foreground">
+        <p className="s02-pop-in pt-3 text-sm font-normal text-muted-foreground motion-reduce:animate-none">
           No memories stored yet.
         </p>
       ) : (
-        <ul className="mt-3 grid gap-1" aria-label="Memory rows">
+        <ul className="s02-list-in mt-3 grid gap-1" aria-label="Memory rows">
           {rows.map((item) => {
             const importance = clampImportance(item.importance)
             const expanded = activeId === item.id
@@ -101,7 +101,7 @@ function MemoryList({
               <li
                 key={item.id}
                 className={cn(
-                  "min-w-0 rounded-lg transition-colors duration-200 ease-[var(--ease-snappy)]",
+                  "min-w-0 rounded-lg transition-colors duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none",
                   expanded ? "bg-muted/70" : "hover:bg-muted/50",
                 )}
               >
@@ -110,7 +110,7 @@ function MemoryList({
                   aria-expanded={expanded}
                   aria-label={`Memory: ${item.text}`}
                   onClick={() => toggle(item)}
-                  className="flex w-full min-w-0 items-center gap-3 rounded-lg px-2.5 py-2 text-left outline-none transition-[background-color,transform] duration-150 ease-[var(--ease-snappy)] focus-visible:ring-3 focus-visible:ring-ring/50"
+                  className="flex min-h-11 w-full min-w-0 items-center gap-3 rounded-lg px-2.5 py-2 text-left outline-none transition-[background-color,transform] duration-150 ease-[var(--ease-snappy)] focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-[0.995] motion-reduce:transition-none sm:min-h-0"
                 >
                   <span
                     role="meter"
@@ -122,7 +122,7 @@ function MemoryList({
                   >
                     <span
                       className={cn(
-                        "block h-full transition-[width] duration-[var(--duration-layout)] ease-[var(--ease-smooth)]",
+                        "block h-full transition-[width] duration-[var(--duration-layout)] ease-[var(--ease-smooth)] motion-reduce:transition-none",
                         importanceTone(importance),
                       )}
                       style={{ width: `${importance}%` }}
@@ -144,24 +144,35 @@ function MemoryList({
                   </span>
                   <ChevronDownIcon
                     className={cn(
-                      "size-4 shrink-0 text-muted-foreground transition-transform duration-[var(--duration-layout)] ease-[var(--ease-smooth)]",
+                      "size-4 shrink-0 text-muted-foreground transition-transform duration-[var(--duration-layout)] ease-[var(--ease-smooth)] motion-reduce:transition-none",
                       expanded && "rotate-180",
                     )}
                     aria-hidden
                   />
                 </button>
-                {expanded ? (
-                  <div className="s02-reveal grid gap-1 px-2.5 pb-2.5 pl-[4.75rem]">
-                    <p className="text-sm font-normal wrap-break-word text-muted-foreground">
-                      {item.text}
-                    </p>
-                    <p className="font-dotmatrix text-[0.65rem] text-muted-foreground">
-                      {[item.source && `SOURCE ${item.source}`, item.updated && `UPDATED ${item.updated}`]
-                        .filter(Boolean)
-                        .join(" · ") || "NO SOURCE RECORDED"}
-                    </p>
+                <div
+                  data-slot="memory-list-detail"
+                  data-open={expanded || undefined}
+                  aria-hidden={!expanded}
+                  inert={!expanded}
+                  className={cn(
+                    "grid transition-[grid-template-rows,opacity] duration-[var(--duration-layout)] ease-[var(--ease-smooth)] motion-reduce:transition-none",
+                    expanded ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0",
+                  )}
+                >
+                  <div className="min-h-0 overflow-hidden">
+                    <div className="grid gap-1 px-2.5 pb-2.5 pl-[4.75rem]">
+                      <p className="text-sm font-normal wrap-break-word text-muted-foreground">
+                        {item.text}
+                      </p>
+                      <p className="font-dotmatrix text-[0.65rem] text-muted-foreground">
+                        {[item.source && `SOURCE ${item.source}`, item.updated && `UPDATED ${item.updated}`]
+                          .filter(Boolean)
+                          .join(" · ") || "NO SOURCE RECORDED"}
+                      </p>
+                    </div>
                   </div>
-                ) : null}
+                </div>
               </li>
             )
           })}

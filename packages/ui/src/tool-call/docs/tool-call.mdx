@@ -57,7 +57,7 @@ The row is built on the Collapsible primitive, so the trigger is a real button w
 
 ## Motion
 
-Expanding animates the body height over the layout duration with the smooth ease, and the chevron rotates a half turn over 300ms with the same curve. The trigger background answers hover with a 200ms snappy transition. A running call shows the Spinner, a completed call pops its check in once, and both honour the global reduced-motion rules. Nothing bounces: a transcript should grow steadily, not playfully.
+The body reveals with a `grid-template-rows` 0fr → 1fr tween plus opacity over the layout duration (`--ease-smooth`), driven by the open state, and the content items stagger in as it opens. The chevron rotates a half turn over 300ms, the trigger answers hover/press with a 200ms snappy background shift, and the status word rolls on change. A running call shows the Spinner, a completed call pops its check in once. Everything collapses to the end state under `prefers-reduced-motion`; nothing bounces.
 
 ## When to use
 

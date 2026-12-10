@@ -18,6 +18,13 @@ import type {
 
 const ALL = "all"
 
+/* Kind hues: sky = semantic, violet = episodic, emerald = procedural. */
+const TYPE_DOT: Record<string, string> = {
+  semantic: "bg-rx-sky",
+  episodic: "bg-rx-violet",
+  procedural: "bg-rx-emerald",
+}
+
 /*
  * MemoryPanelPro — searchable memory browser. Type chips filter the list,
  * the search field narrows by text/source/tag, and each entry renders the
@@ -85,7 +92,9 @@ function MemoryPanelPro({
           {title}
         </p>
         <p className="shrink-0 font-dotmatrix text-[0.65rem] whitespace-nowrap text-muted-foreground tabular-nums">
-          {visible.length} / {items.length} MEMORIES
+          <span key={`${visible.length}-${items.length}`} className="s02-pop-in inline-block motion-reduce:animate-none">
+            {visible.length} / {items.length} MEMORIES
+          </span>
         </p>
       </div>
 
@@ -96,7 +105,7 @@ function MemoryPanelPro({
           value={query}
           aria-label="Search memories"
           placeholder={searchPlaceholder}
-          className="h-9 pl-8"
+          className="h-11 pl-8 sm:h-9"
           onChange={(event) => setQuery(event.target.value)}
         />
       </div>
@@ -115,12 +124,16 @@ function MemoryPanelPro({
               aria-pressed={active}
               onClick={() => setTypeFilter(type)}
               className={cn(
-                "inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1 text-xs font-normal outline-none transition-[background-color,color,transform] duration-150 ease-[var(--ease-snappy)] focus-visible:ring-3 focus-visible:ring-ring/50",
+                "inline-flex min-h-11 items-center gap-1.5 rounded-lg px-2.5 py-1 text-xs font-normal outline-none transition-[background-color,color,transform] duration-150 ease-[var(--ease-snappy)] focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-[0.98] motion-reduce:transition-none sm:min-h-6",
                 active
                   ? "bg-primary text-primary-foreground"
                   : "bg-muted text-muted-foreground hover:text-foreground",
               )}
             >
+              <span
+                aria-hidden
+                className={cn("size-1.5 rounded-full", type === ALL ? "bg-brand" : TYPE_DOT[type] ?? "bg-muted-foreground")}
+              />
               {type === ALL ? "All" : type}
               <span className="font-dotmatrix text-[0.65rem] tabular-nums">{count}</span>
             </button>
@@ -129,11 +142,11 @@ function MemoryPanelPro({
       </div>
 
       {visible.length === 0 ? (
-        <p className="pt-4 pb-1 text-sm font-normal text-muted-foreground">
+        <p className="s02-pop-in pt-4 pb-1 text-sm font-normal text-muted-foreground motion-reduce:animate-none">
           No memories match this search.
         </p>
       ) : (
-        <ul className="mt-3 grid max-h-96 gap-3 overflow-y-auto pr-0.5" aria-label="Memories">
+        <ul className="s02-list-in mt-3 grid max-h-96 gap-3 overflow-y-auto overscroll-contain pr-0.5" aria-label="Memories">
           {visible.map((item) => {
             const importance =
               item.importance === undefined
@@ -151,7 +164,7 @@ function MemoryPanelPro({
                       setSelectedId(isSelected ? null : item.id)
                       onSelect?.(item)
                     }}
-                    className="min-w-0 flex-1 truncate text-left text-xs font-normal text-muted-foreground outline-none transition-colors duration-200 ease-[var(--ease-snappy)] hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50"
+                    className="min-h-11 min-w-0 flex-1 truncate text-left text-xs font-normal text-muted-foreground outline-none transition-colors duration-200 ease-[var(--ease-snappy)] hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-[0.995] motion-reduce:transition-none sm:min-h-0"
                   >
                     {item.tags?.length ? item.tags.join(" · ") : item.source ?? "Memory"}
                   </button>
@@ -167,7 +180,7 @@ function MemoryPanelPro({
                   source={item.source}
                   updated={item.updated}
                   className={cn(
-                    "max-w-none shadow-none ring-1 ring-border/35",
+                    "max-w-none shadow-none ring-1 ring-border/35 transition-[box-shadow,border-color] duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none",
                     isSelected && "ring-2 ring-brand/60",
                   )}
                   onEdit={onEdit ? () => onEdit(item) : undefined}
@@ -180,13 +193,13 @@ function MemoryPanelPro({
       )}
 
       {removed.length > 0 ? (
-        <div className="mt-3 grid gap-1.5 rounded-lg bg-muted/70 p-2.5">
+        <div className="s02-pop-in mt-3 grid gap-1.5 rounded-lg bg-muted/70 p-2.5 motion-reduce:animate-none">
           <p className="font-dotmatrix text-[0.65rem] tracking-widest text-muted-foreground uppercase">
             Forgotten · {removed.length}
           </p>
           <ul className="grid gap-1">
             {removed.map((entry) => (
-              <li key={entry.id} className="flex min-w-0 items-center gap-2">
+              <li key={entry.id} className="s02-pop-in flex min-w-0 items-center gap-2 motion-reduce:animate-none">
                 <span className="min-w-0 flex-1 truncate text-xs font-normal text-muted-foreground">
                   {entry.text}
                 </span>
@@ -195,6 +208,7 @@ function MemoryPanelPro({
                   size="xs"
                   aria-label={`Undo forgetting: ${entry.text}`}
                   onClick={() => undo(entry)}
+                  className="min-h-11 sm:min-h-6"
                 >
                   <ArrowCounterClockwise size={12} weight="light" aria-hidden data-icon="inline-start" />
                   Undo

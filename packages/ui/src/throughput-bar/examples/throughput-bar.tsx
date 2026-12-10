@@ -26,3 +26,5 @@ export function ThroughputBarExample() {
     </div>
   )
 }
+
+export default ThroughputBarExample

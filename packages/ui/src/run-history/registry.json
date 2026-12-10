@@ -9,7 +9,7 @@
   "status": "stable",
   "files": [
     {
-      "path": "packages/ui/src/agents/run-history/run-history.tsx",
+      "path": "packages/ui/src/run-history/run-history.tsx",
       "type": "registry:ui"
     }
   ],
@@ -21,6 +21,7 @@
     "reducedMotion": true
   },
   "registryDependencies": [
+    "@kumi/utils",
     "status-indicator"
   ]
 }

@@ -59,6 +59,7 @@ export default function DecisionTreeDemo() {
 - State morphs (pending → approved, running → complete) fade and shift a few pixels with ease-smooth.
 - Spinners and breathing dots are the only continuous motion, and they stop when the state settles.
 - prefers-reduced-motion is honoured globally, so motion collapses for users who request it.
+- Branches stagger in; choosing a path tweens the ring and opens the selection line with a grid-rows reveal.
 - Transitions are eased tweens only — never spring physics.
 
 ## When to use

@@ -6,7 +6,7 @@
   "description": "Fork and join lanes for parallel sub-agents.",
   "category": "Agents",
   "version": "0.1.0",
-  "status": "ready",
+  "status": "stable",
   "files": [
     {
       "path": "packages/ui/src/agent-branches/agent-branches.tsx",
@@ -19,5 +19,6 @@
     "keyboardNavigation": true,
     "responsive": true,
     "reducedMotion": true
-  }
+  },
+  "dependencies": ["@phosphor-icons/react"]
 }

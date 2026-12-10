@@ -42,9 +42,13 @@ export default function RunDiffDemo() {
 
 ## API
 
-- `className` — string. Additional classes merged onto the root element.
-- `children` — ReactNode. Content rendered inside the component, where it accepts children.
-- Native props — standard HTML attributes for the underlying element (such as `id`, `aria-label`, and event handlers) are forwarded where the component renders a native element.
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `files` | `RunDiffFile[]` | `[]` | Changed files: `path`, `status` (`added` / `modified` / `deleted` / `renamed`), optional `additions` / `deletions` / `id` |
+| `runsChanged` | `number` | — | Runs touched, shown in the summary strip when provided |
+| `title` / `subtitle` | `string` | `"Run diff"` | Heading and secondary line |
+| `onSelect` | `(file, index) => void` | — | Fires when a file row is selected |
+| `variant` / `size` | cva variants | `default` | Surface chrome and density |
 
 ## Accessibility
 
@@ -74,3 +78,9 @@ export default function RunDiffDemo() {
 
 - [`run-export`](#/docs/run-export) — Run Export
 - [`run-fork`](#/docs/run-fork) — Run fork
+
+## Motion
+
+- File rows cascade in on mount (30ms stagger) and the selected-file summary reveals on every selection change.
+- Counters pop when the diff totals change; status badges tween their tone.
+- Rows keep press feedback and 44px touch targets on phones; reduced motion collapses every reveal to its end state.

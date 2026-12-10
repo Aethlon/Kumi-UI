@@ -52,3 +52,8 @@ All native `<div>` attributes are forwarded.
 
 - Do wire `value` to real byte counts when you have them.
 - Don't show a cancel button you cannot honour — abort the request in `onCancel`.
+
+## Micro-interactions
+
+- The fill transitions through the shared Progress indicator; the status badge pops on change and Cancel is a 44px press-polished target. On completion the badge tick draws itself (stroke-dashoffset, 250ms `--ease-smooth`); entering the error state shakes the card exactly once (≤4px, ~200ms, never loops). Both end states are identical and instant under reduced motion.
+- The example drives value 0→100 in 140ms ticks, pausing on hover/focus, stopping on Cancel, and rendering a static mid-upload state under reduced motion.

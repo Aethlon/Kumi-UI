@@ -52,10 +52,10 @@ export default function AgentRosterItemDemo() {
 
 ## Motion
 
-- State morphs (pending → approved, running → complete) fade and shift a few pixels with ease-smooth.
-- Spinners and breathing dots are the only continuous motion, and they stop when the state settles.
-- prefers-reduced-motion is honoured globally, so motion collapses for users who request it.
-- Transitions are eased tweens only — never spring physics.
+- Selection tweens the muted well, the status pill and the trailing arrow (200ms `--ease-snappy`); the arrow slides 2px into place instead of popping.
+- Pressable rows dip to `scale(0.99)` on press and keep a 44px touch target on small screens.
+- Running sigils carry the only continuous motion (a slow twinkle); everything else settles.
+- `prefers-reduced-motion` collapses every transition to the instant end state, and the selected state still renders.
 
 ## When to use
 

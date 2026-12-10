@@ -9,7 +9,7 @@
   "status": "stable",
   "files": [
     {
-      "path": "packages/ui/src/agents/agent-inbox/agent-inbox.tsx",
+      "path": "packages/ui/src/agent-inbox/agent-inbox.tsx",
       "type": "registry:ui"
     }
   ],

@@ -49,7 +49,7 @@ function ApprovalHistory({ decisions, title = "Approval history", subtitle, onSe
         title={title}
         subtitle={subtitle}
         right={
-          <Badge variant="outline" className="font-dotmatrix text-[0.65rem]">
+          <Badge key={decisions.length} variant="outline" className="s02-pop-in font-dotmatrix text-[0.65rem]">
             {decisions.length} DECISIONS
           </Badge>
         }
@@ -60,9 +60,10 @@ function ApprovalHistory({ decisions, title = "Approval history", subtitle, onSe
             key={f.value}
             type="button"
             aria-pressed={filter === f.value}
+            data-active={filter === f.value || undefined}
             onClick={() => setFilter(f.value)}
             className={cn(
-              "min-h-10 rounded-lg px-2.5 text-xs font-normal outline-none transition-colors duration-150 ease-[var(--ease-snappy)] focus-visible:ring-3 focus-visible:ring-ring/50 sm:min-h-8",
+              "min-h-11 rounded-lg px-2.5 text-xs font-normal outline-none transition-[background-color,color,transform] duration-200 ease-[var(--ease-snappy)] active:scale-[0.97] focus-visible:ring-3 focus-visible:ring-ring/50 sm:min-h-8",
               filter === f.value ? "bg-foreground text-background" : "bg-muted/50 text-muted-foreground hover:bg-accent hover:text-foreground",
             )}
           >
@@ -70,17 +71,22 @@ function ApprovalHistory({ decisions, title = "Approval history", subtitle, onSe
           </button>
         ))}
       </div>
+      <p className="sr-only" aria-live="polite">
+        {filtered.length} decisions shown
+      </p>
       {filtered.length === 0 ? (
-        <p className="rounded-lg bg-muted/40 px-3 py-6 text-center text-sm font-normal text-muted-foreground">
+        <p className="s02-pop-in rounded-lg bg-muted/40 px-3 py-6 text-center text-sm font-normal text-muted-foreground">
           No {filter === "all" ? "" : `${filter} `}decisions to show.
         </p>
       ) : (
-        <ol className="flex flex-col gap-1.5">
+        <ol key={filter} className="s02-list-in flex flex-col gap-1.5">
           {filtered.map((d) => {
             const badge = DECISION_BADGE[d.decision]
             const row = (
               <>
-                <DecisionIcon kind={d.decision} />
+                <span key={d.decision} className="s02-check-pop grid shrink-0 place-items-center">
+                  <DecisionIcon kind={d.decision} />
+                </span>
                 <span className="min-w-0 flex-1">
                   <span className="block truncate text-sm font-normal text-foreground">{d.title}</span>
                   {d.detail ? <span className="block truncate text-xs font-normal text-muted-foreground">{d.detail}</span> : null}
@@ -104,12 +110,12 @@ function ApprovalHistory({ decisions, title = "Approval history", subtitle, onSe
                     type="button"
                     onClick={() => onSelect(d)}
                     aria-label={`${d.title}, ${d.decision} by ${d.actor}`}
-                    className="flex w-full items-center gap-2.5 rounded-lg px-2.5 py-2 text-left transition-colors duration-150 ease-[var(--ease-snappy)] outline-none hover:bg-muted/40 focus-visible:ring-3 focus-visible:ring-ring/50"
+                    className="flex min-h-11 w-full items-center gap-2.5 rounded-lg px-2.5 py-2 text-left outline-none transition-[background-color,transform] duration-150 ease-[var(--ease-snappy)] hover:bg-muted/40 active:scale-[0.995] focus-visible:ring-3 focus-visible:ring-ring/50"
                   >
                     {row}
                   </button>
                 ) : (
-                  <div className="flex items-center gap-2.5 rounded-lg px-2.5 py-2">{row}</div>
+                  <div className="flex min-h-11 items-center gap-2.5 rounded-lg px-2.5 py-2">{row}</div>
                 )}
               </li>
             )

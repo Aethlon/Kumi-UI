@@ -31,3 +31,5 @@ export function SizeMeterExample() {
     </div>
   )
 }
+
+export default SizeMeterExample

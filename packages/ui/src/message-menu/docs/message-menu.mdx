@@ -31,6 +31,12 @@ import { MessageMenu } from "@kumi/ui/message-menu"
 
 Built on Base UI menu semantics: the trigger exposes `aria-haspopup="menu"`, arrow keys move through items (highlighted with `data-highlighted`, per the library contract), and `Escape` closes. Delete is the only destructive-styled item.
 
+## Micro-interactions
+
+- Holding the trigger for 500ms opens the same menu a click opens (progress hairline under the trigger while pressing, `data-pressing` on the host); the click after a committed hold is swallowed so the menu does not toggle shut. Drift past 8px or Escape cancels the hold.
+- Keyboard paths: the trigger is a real button (Enter/Space opens), and `Shift+F10` / ContextMenu while it is focused open the menu via the same hold commitment.
+- The trigger is a 44px target on touch with 120ms press polish. Delete is only ever the menu item — no gesture deletes directly.
+
 ## When to use
 
 - Per-message overflow actions in a thread row or bubble corner.

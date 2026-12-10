@@ -9,7 +9,7 @@
   "status": "stable",
   "files": [
     {
-      "path": "packages/ui/src/agents/human-input-request/human-input-request.tsx",
+      "path": "packages/ui/src/human-input-request/human-input-request.tsx",
       "type": "registry:ui"
     }
   ],
@@ -20,7 +20,10 @@
     "responsive": true,
     "reducedMotion": true
   },
+  "tags": ["human", "input", "request", "approval", "form"],
   "registryDependencies": [
+    "@kumi/icons",
+    "@kumi/utils",
     "button",
     "input"
   ]

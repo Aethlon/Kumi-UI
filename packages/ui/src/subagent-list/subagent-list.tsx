@@ -37,15 +37,21 @@ function SubagentList({
         subtitle={subtitle ?? (items.length > 0 ? `${running} running · ${items.length} total` : undefined)}
         right={
           <Badge variant="secondary" className="font-dotmatrix text-[0.65rem]">
-            {items.length}
+            <span
+              key={items.length}
+              data-motion="roll"
+              className="inline-block tabular-nums [animation:s02-item-in_240ms_var(--ease-snappy)]"
+            >
+              {items.length}
+            </span>
           </Badge>
         }
       />
 
       {items.length === 0 ? (
-        <p className="rounded-lg bg-muted/35 px-3 py-4 text-sm font-normal text-muted-foreground">{emptyLabel}</p>
+        <p className="s02-pop-in rounded-lg bg-muted/35 px-3 py-4 text-sm font-normal text-muted-foreground">{emptyLabel}</p>
       ) : (
-        <ul className="flex flex-col gap-1">
+        <ul className="s02-list-in flex flex-col gap-1">
           {items.map((item) => {
             const isSelected = item.id === selected
             return (
@@ -58,8 +64,10 @@ function SubagentList({
                     onSelect?.(item)
                   }}
                   className={cn(
-                    "flex min-h-11 w-full items-center gap-2.5 rounded-lg px-2.5 py-2 text-left transition-[background-color,transform] duration-200 ease-[var(--ease-snappy)] outline-none focus-visible:ring-3 focus-visible:ring-ring/50",
-                    isSelected ? "bg-muted/80 shadow-[var(--shadow-surface)]" : "hover:bg-muted/45 hover:translate-x-0.5",
+                    "flex min-h-11 w-full items-center gap-2.5 rounded-lg px-2.5 py-2 text-left outline-none transition-[background-color,box-shadow,transform] duration-200 ease-[var(--ease-snappy)] focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-[0.99] active:bg-muted/70 motion-reduce:transition-none",
+                    isSelected
+                      ? "bg-muted/80 shadow-[var(--shadow-surface)] ring-1 ring-border/40"
+                      : "hover:translate-x-0.5 hover:bg-muted/45",
                   )}
                 >
                   <AgentMark name={item.name} size="sm" active={item.status === "running"} />
@@ -77,8 +85,22 @@ function SubagentList({
                       {Math.min(100, Math.max(0, item.progress))}%
                     </span>
                   ) : null}
-                  <AgentStatusPill status={item.status} />
-                  <CaretRight size={14} weight="light" className="shrink-0 text-muted-foreground" aria-hidden />
+                  <span
+                    key={item.status}
+                    data-motion="status"
+                    className="inline-flex shrink-0 [animation:s02-item-in_200ms_var(--ease-snappy)]"
+                  >
+                    <AgentStatusPill status={item.status} />
+                  </span>
+                  <CaretRight
+                    size={14}
+                    weight="light"
+                    className={cn(
+                      "shrink-0 transition-colors duration-200 ease-[var(--ease-snappy)]",
+                      isSelected ? "text-brand" : "text-muted-foreground",
+                    )}
+                    aria-hidden
+                  />
                 </button>
               </li>
             )

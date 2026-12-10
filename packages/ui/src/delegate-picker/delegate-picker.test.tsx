@@ -50,4 +50,26 @@ describe("DelegatePicker", () => {
     fireEvent.click(screen.getByRole("radio", { name: /Reviewer/ }))
     expect(screen.getByText(/DELEGATE \/ REVIEWER/)).toBeTruthy()
   })
+
+  it("stages the list in, pops the selection check and contains its scroll", () => {
+    const { container } = render(<DelegatePicker agents={AGENTS} />)
+    const list = screen.getByRole("radiogroup")
+    expect(list.className).toContain("s02-list-in")
+    expect(list.className).toContain("overscroll-contain")
+    fireEvent.click(screen.getByRole("radio", { name: /Scribe/ }))
+    const check = container.querySelector(".s02-check-pop")
+    expect(check).toBeTruthy()
+    const row = screen.getByRole("radio", { name: /Scribe/ })
+    expect(row.className).toContain("min-h-11")
+    expect(row.className).toContain("active:scale-[0.99]")
+    expect(row.className).toContain("motion-reduce:transition-none")
+  })
+
+  it("announces the empty search result as a status", () => {
+    render(<DelegatePicker agents={AGENTS} />)
+    fireEvent.change(screen.getByLabelText("Search agents"), { target: { value: "zzz" } })
+    const status = screen.getByRole("status")
+    expect(status.textContent).toBe("No agents match your search.")
+    expect(status.className).toContain("s02-item-in")
+  })
 })

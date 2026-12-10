@@ -21,3 +21,5 @@ export function ScatterInsightExample() {
     </div>
   )
 }
+
+export default ScatterInsightExample

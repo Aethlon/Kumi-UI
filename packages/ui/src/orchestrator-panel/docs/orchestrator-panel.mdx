@@ -2,6 +2,12 @@
 
 Delegation summary for an orchestrator agent: each delegated task with its assignee, dispatch telemetry, status and a "next up" line.
 
+## Motion
+
+- Delegation rows stagger in; telemetry counts roll and status pills retone over 200ms when a delegation advances.
+- The progress bar fills with a smooth tween instead of snapping.
+- Reduced motion renders final counts and the settled bar.
+
 ## When to use
 
 - Use it to show what an orchestrator has handed out, to whom, and what is blocked or queued.

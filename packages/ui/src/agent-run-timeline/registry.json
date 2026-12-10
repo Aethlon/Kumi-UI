@@ -7,9 +7,18 @@
   "category": "Agents",
   "version": "0.1.0",
   "status": "stable",
+  "tags": ["agent", "run", "timeline", "events", "progress"],
+  "dependencies": [],
+  "registryDependencies": [
+    "@kumi/utils",
+    "execution-controls",
+    "task-checklist",
+    "timeline",
+    "tool-call"
+  ],
   "files": [
     {
-      "path": "packages/ui/src/agents/agent-run-timeline/agent-run-timeline.tsx",
+      "path": "packages/ui/src/agent-run-timeline/agent-run-timeline.tsx",
       "type": "registry:ui"
     }
   ],
@@ -19,11 +28,5 @@
     "keyboardNavigation": true,
     "responsive": true,
     "reducedMotion": true
-  },
-  "registryDependencies": [
-    "execution-controls",
-    "task-checklist",
-    "timeline",
-    "tool-call"
-  ]
+  }
 }

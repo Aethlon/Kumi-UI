@@ -47,11 +47,16 @@ function ParentRunLink({
           {elapsed}
         </span>
       ) : null}
-      {parentStatus ? <AgentStatusPill status={parentStatus} /> : null}
+      {parentStatus ? (
+        <AgentStatusPill
+          status={parentStatus}
+          className="transition-colors duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none"
+        />
+      ) : null}
       <ArrowUpRight
         size={14}
         weight="light"
-        className="shrink-0 text-muted-foreground transition-transform duration-200 ease-[var(--ease-snappy)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+        className="shrink-0 text-muted-foreground transition-transform duration-200 ease-[var(--ease-snappy)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-focus-visible:translate-x-0.5 group-focus-visible:-translate-y-0.5 motion-reduce:transition-none motion-reduce:group-hover:translate-x-0 motion-reduce:group-hover:translate-y-0"
         aria-hidden
       />
     </>

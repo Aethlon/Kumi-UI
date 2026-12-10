@@ -10,7 +10,7 @@
   "files": [{ "path": "packages/ui/src/model-card/model-card.tsx", "type": "registry:ui" }],
   "tags": ["model-card", "model", "context-window", "pricing", "latency"],
   "dependencies": ["@base-ui/react", "@phosphor-icons/react", "class-variance-authority"],
-  "registryDependencies": ["progress", "badge", "button"],
+  "registryDependencies": ["@kumi/utils", "progress", "badge", "button"],
   "capabilities": {
     "ssr": true,
     "darkMode": true,

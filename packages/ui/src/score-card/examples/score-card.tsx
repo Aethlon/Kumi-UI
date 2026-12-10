@@ -22,3 +22,5 @@ export function ScoreCardExample() {
     </div>
   )
 }
+
+export default ScoreCardExample

@@ -38,4 +38,28 @@ describe("ResearcherPanel", () => {
     fireEvent.click(screen.getByRole("button", { name: "Advance source Legacy invoice archive sample" }))
     expect(screen.getAllByText("Reading")).toHaveLength(2)
   })
+
+  it("staggers sources, tones confidence and sizes the advance target for touch", () => {
+    const { container } = render(
+      <ResearcherPanel
+        sources={[
+          {
+            id: "src1",
+            title: "Pricing specification",
+            source: "Internal handbook",
+            status: "done",
+            confidence: "high",
+          },
+        ]}
+        onAdvanceSource={() => {}}
+      />,
+    )
+    expect(container.querySelector("ul")?.className).toContain("s02-list-in")
+    expect(screen.getByText("High").className).toContain("text-rx-emerald")
+    expect(screen.getByRole("button", { name: /Advance source/ }).className).toContain(
+      "max-sm:size-11",
+    )
+    const pill = container.querySelector('li [data-slot="agent-status-pill"]')?.parentElement as HTMLElement
+    expect(pill.className).toContain("[animation:s02-item-in_200ms_var(--ease-snappy)_both]")
+  })
 })

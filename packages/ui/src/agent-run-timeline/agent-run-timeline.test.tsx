@@ -1,21 +1,31 @@
-/* Generated smoke test: renders the canonical example from ./examples in
-   jsdom and checks that its aria references resolve. Regenerate with
-   node tooling/scripts/generate-contract-modules.mjs. */
-import { render } from "@testing-library/react"
-import { describe, expect, it } from "vitest"
+import { fireEvent, render, screen } from "@testing-library/react"
+import { describe, expect, it, vi } from "vitest"
 
+import { AgentRunTimeline } from "./agent-run-timeline"
 import Example from "./examples/agent-run-timeline"
 
-const Story = () => <Example />
+const EVENTS = [
+  { time: "00:00:04", title: "Plan approved" },
+  {
+    time: "00:00:31",
+    title: "Searched the repository",
+    tool: { name: "search_files", status: "complete" as const, duration: "0.8s" },
+  },
+  {
+    time: "00:01:12",
+    title: "Running the test suite",
+    tool: { name: "run_tests", status: "running" as const, duration: "12s" },
+  },
+]
 
 describe("agent-run-timeline", () => {
   it("renders its canonical example", () => {
-    const { container } = render(<Story />)
+    const { container } = render(<Example />)
     expect(container).toBeTruthy()
   })
 
   it("keeps aria references resolvable", () => {
-    const { container } = render(<Story />)
+    const { container } = render(<Example />)
     const attrs = ["aria-labelledby", "aria-describedby"]
 
     for (const element of container.querySelectorAll(attrs.map((a) => `[${a}]`).join(","))) {
@@ -26,5 +36,50 @@ describe("agent-run-timeline", () => {
         }
       }
     }
+  })
+
+  it("pauses, resumes and cancels the run through the stage state", () => {
+    const onPause = vi.fn()
+    const onCancel = vi.fn()
+    const { container } = render(
+      <AgentRunTimeline
+        runId="RUN-8F31K2"
+        progress={{ done: 1, total: 3 }}
+        events={EVENTS}
+        onPause={onPause}
+        onCancel={onCancel}
+      />,
+    )
+    const root = container.querySelector('[data-slot="agent-run-timeline"]')
+    expect(root?.getAttribute("data-state")).toBe("running")
+
+    fireEvent.click(screen.getByRole("button", { name: "Pause" }))
+    expect(onPause).toHaveBeenCalledTimes(1)
+    expect(root?.getAttribute("data-state")).toBe("paused")
+    expect(screen.getByText("paused")).toBeTruthy()
+
+    fireEvent.click(screen.getByRole("button", { name: "Resume" }))
+    expect(root?.getAttribute("data-state")).toBe("running")
+
+    fireEvent.click(screen.getByRole("button", { name: "Cancel" }))
+    expect(onCancel).toHaveBeenCalledTimes(1)
+    expect(root?.getAttribute("data-state")).toBe("cancelled")
+  })
+
+  it("staggers timeline rows once on mount and marks running markers", () => {
+    const { container } = render(
+      <AgentRunTimeline runId="RUN-1" progress={{ done: 0, total: 2 }} events={EVENTS} />,
+    )
+    expect(container.querySelector(".s02-list-in")).toBeTruthy()
+    expect(container.querySelectorAll("[data-running]").length).toBeGreaterThanOrEqual(1)
+    expect(container.querySelectorAll("[data-complete]").length).toBeGreaterThanOrEqual(1)
+  })
+
+  it("animates the empty state instead of snapping it in", () => {
+    const { container } = render(
+      <AgentRunTimeline runId="RUN-0" progress={{ done: 0, total: 0 }} events={[]} />,
+    )
+    expect(screen.getByText("No events yet.").className).toContain("s02-pop-in")
+    expect(container.querySelector(".s02-list-in")).toBeNull()
   })
 })

@@ -87,10 +87,18 @@ function AgentAvatar({
       </Avatar>
       {showStatus ? (
         <span
+          key={status}
           aria-hidden
-          className="absolute right-0 bottom-0 flex size-3 items-center justify-center rounded-full ring-2 ring-background"
+          data-slot="agent-avatar-status"
+          data-status={status}
+          className="s02-check-pop absolute right-0 bottom-0 flex size-3 items-center justify-center rounded-full ring-2 ring-background"
         >
-          <span className={cn(statusDotVariants({ status }), "size-2")} />
+          <span
+            className={cn(
+              statusDotVariants({ status }),
+              "size-2 transition-[background-color,transform] duration-200 ease-[var(--ease-snappy)]",
+            )}
+          />
         </span>
       ) : null}
     </span>

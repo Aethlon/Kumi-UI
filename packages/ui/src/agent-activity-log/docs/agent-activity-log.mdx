@@ -45,8 +45,9 @@ export default function AgentActivityLogDemo() {
 
 ## Motion
 
-- State morphs (pending → approved, running → complete) fade and shift a few pixels with ease-smooth.
-- Spinners and breathing dots are the only continuous motion, and they stop when the state settles.
+- Filtering re-enters the timeline with a short staggered list reveal (≤ 290ms) so the new subset is easy to follow.
+- Payload details expand inline with a `grid-template-rows: 0fr → 1fr` + opacity tween driven by the open state; the content stays mounted so the collapse animates too.
+- Event counts pop once when they change, and the payload toggle has an eased press state.
 - prefers-reduced-motion is honoured globally, so motion collapses for users who request it.
 - Transitions are eased tweens only — never spring physics.
 

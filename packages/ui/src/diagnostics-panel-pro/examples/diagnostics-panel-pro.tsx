@@ -10,15 +10,46 @@ const CHECKS: DiagnosticsProCheck[] = [
   { id: "index", label: "Search index", status: "fail", detail: "Replica down", duration: "12 ms", group: "Storage" },
 ]
 
+const VARIANTS: DiagnosticsProCheck[][] = [
+  CHECKS,
+  CHECKS.map((check) =>
+    check.id === "db" ? { ...check, status: "pass" as const, detail: "lag 0s" } : check,
+  ),
+  CHECKS.map((check) =>
+    check.id === "index" ? { ...check, status: "warn" as const, detail: "Replica lagging" } : check,
+  ),
+]
+
 export function DiagnosticsPanelProExample() {
+  const [step, setStep] = React.useState(0)
+  const [handoff, setHandoff] = React.useState(false)
+  const [paused, setPaused] = React.useState(false)
   const [lastRun, setLastRun] = React.useState("Not run yet")
 
+  React.useEffect(() => {
+    if (handoff || paused) return
+    if (typeof window === "undefined" || !window.matchMedia) return
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return
+    const timer = window.setInterval(() => setStep((value) => (value + 1) % VARIANTS.length), 2600)
+    return () => window.clearInterval(timer)
+  }, [handoff, paused])
+
+  const checks = VARIANTS[step] ?? CHECKS
+
   return (
-    <div className="grid w-full max-w-md gap-3">
+    <div
+      className="grid w-full max-w-md gap-3"
+      onPointerDown={() => setHandoff(true)}
+      onKeyDown={() => setHandoff(true)}
+      onMouseEnter={() => setPaused(true)}
+      onMouseLeave={() => setPaused(false)}
+      onFocus={() => setPaused(true)}
+      onBlur={() => setPaused(false)}
+    >
       <DiagnosticsPanelPro
-        checks={CHECKS}
-        onRunComplete={(checks) => {
-          const failed = checks.filter((check) => check.status === "fail").length
+        checks={checks}
+        onRunComplete={(runChecks) => {
+          const failed = runChecks.filter((check) => check.status === "fail").length
           setLastRun(failed > 0 ? `Finished · ${failed} failing` : "Finished · all passing")
         }}
       />
@@ -28,3 +59,5 @@ export function DiagnosticsPanelProExample() {
     </div>
   )
 }
+
+export default DiagnosticsPanelProExample

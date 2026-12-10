@@ -65,10 +65,12 @@ function AgentRouter({
         title={title}
         subtitle={subtitle}
         right={
-          <AgentStatusPill
-            status={belowThreshold ? "waiting" : "done"}
-            label={belowThreshold ? "Human fallback" : `→ ${current?.name ?? "None"}`}
-          />
+          <span aria-live="polite" className="inline-flex">
+            <AgentStatusPill
+              status={belowThreshold ? "waiting" : "done"}
+              label={belowThreshold ? "Human fallback" : `→ ${current?.name ?? "None"}`}
+            />
+          </span>
         }
       />
 
@@ -90,7 +92,7 @@ function AgentRouter({
 
       {agents.length > 0 ? (
         <>
-          <div className="grid gap-2 sm:grid-cols-2">
+          <div className="s02-list-in grid gap-2 sm:grid-cols-2">
             {agents.map((agent, index) => {
               const pct = Math.round(clamp01(agent.confidence) * 100)
               const isSelected = index === selected
@@ -100,9 +102,10 @@ function AgentRouter({
                   type="button"
                   aria-pressed={isSelected}
                   aria-label={`Route to ${agent.name}, ${pct}% confidence`}
+                  data-selected={isSelected || undefined}
                   onClick={() => setSelected(index)}
                   className={cn(
-                    "flex flex-col gap-2 rounded-xl p-3 text-left transition-all duration-200 ease-[var(--ease-snappy)] outline-none focus-visible:ring-3 focus-visible:ring-ring/50",
+                    "flex min-h-11 flex-col gap-2 rounded-xl p-3 text-left outline-none transition-[background-color,color,box-shadow,transform] duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-[0.99]",
                     isSelected
                       ? "bg-muted/80 shadow-[var(--shadow-surface)]"
                       : "bg-muted/30 hover:bg-muted/50",
@@ -118,7 +121,10 @@ function AgentRouter({
                         ) : null}
                       </div>
                     </div>
-                    <span className="shrink-0 font-dotmatrix text-xs text-foreground tabular-nums">
+                    <span
+                      key={pct}
+                      className="inline-block shrink-0 animate-[s02-fade-in_180ms_var(--ease-snappy)] font-dotmatrix text-xs text-foreground tabular-nums motion-reduce:animate-none"
+                    >
                       {pct}%
                     </span>
                   </div>
@@ -128,18 +134,30 @@ function AgentRouter({
             })}
           </div>
 
-          {belowThreshold && current ? (
-            <div className="flex flex-wrap items-center gap-2 rounded-lg bg-muted/65 px-3 py-2.5 shadow-[inset_2px_0_0_var(--foreground)]">
-              <User size={14} weight="light" className="shrink-0 text-foreground" aria-hidden />
-              <p className="min-w-0 flex-1 text-xs text-foreground">
-                Escalating to person — top match{" "}
-                <span className="font-dotmatrix">
-                  {current.name.toUpperCase()} ({currentPct}%)
-                </span>{" "}
-                is below {Math.round(fallbackThreshold * 100)}% confidence gate.
-              </p>
+          <div
+            data-slot="agent-router-fallback"
+            data-state={belowThreshold && current ? "open" : "closed"}
+            inert={!(belowThreshold && current)}
+            className={cn(
+              "grid transition-[grid-template-rows,opacity] duration-300 ease-[var(--ease-smooth)] motion-reduce:transition-none",
+              belowThreshold && current
+                ? "[grid-template-rows:1fr] opacity-100"
+                : "[grid-template-rows:0fr] opacity-0",
+            )}
+          >
+            <div className="min-h-0 overflow-hidden">
+              <div className="flex flex-wrap items-center gap-2 rounded-lg bg-muted/65 px-3 py-2.5 shadow-[inset_2px_0_0_var(--foreground)]">
+                <User size={14} weight="light" className="shrink-0 text-foreground" aria-hidden />
+                <p className="min-w-0 flex-1 text-xs text-foreground">
+                  Escalating to person — top match{" "}
+                  <span className="font-dotmatrix">
+                    {current?.name.toUpperCase()} ({currentPct}%)
+                  </span>{" "}
+                  is below {Math.round(fallbackThreshold * 100)}% confidence gate.
+                </p>
+              </div>
             </div>
-          ) : null}
+          </div>
         </>
       ) : (
         <p className="py-3 text-center text-xs text-muted-foreground">

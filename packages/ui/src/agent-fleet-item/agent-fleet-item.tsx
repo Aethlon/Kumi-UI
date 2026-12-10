@@ -1,3 +1,4 @@
+import * as React from "react"
 import { ArrowRight } from "@phosphor-icons/react"
 
 import { cn } from "@kumi/utils"
@@ -22,9 +23,18 @@ function AgentFleetItem({
   const clickable = Boolean(onSelect)
   const load = agent.load === undefined ? undefined : clampLoad(agent.load)
   const meta = [agent.host, agent.version, agent.uptime].filter(Boolean).join(" · ")
+
+  // Load meters fill once on mount (300ms eased tween). Reduced motion keeps
+  // the same end state because the global guard collapses the transition.
+  const [mounted, setMounted] = React.useState(false)
+  React.useEffect(() => setMounted(true), [])
+  const shownLoad = mounted ? load : 0
+
   const classes = cn(
     agentFleetItemVariants({ variant, size, selected }),
-    clickable && "cursor-pointer focus-visible:ring-3 focus-visible:ring-ring/50",
+    "group",
+    clickable &&
+      "cursor-pointer active:scale-[0.99] max-sm:min-h-11 focus-visible:ring-3 focus-visible:ring-ring/50",
     className,
   )
 
@@ -48,17 +58,24 @@ function AgentFleetItem({
                 aria-valuenow={load}
                 aria-valuemin={0}
                 aria-valuemax={100}
+                data-slot="agent-fleet-load-meter"
                 className="h-1 w-20 overflow-hidden rounded-full bg-muted"
               >
                 <span
+                  data-slot="agent-fleet-load-fill"
                   className={cn(
                     "block h-full rounded-full transition-[width] duration-300 ease-[var(--ease-smooth)]",
                     load >= 85 ? "bg-rx-rose" : load >= 60 ? "bg-rx-amber" : "bg-rx-emerald",
                   )}
-                  style={{ width: `${load}%` }}
+                  style={{ width: `${shownLoad}%` }}
                 />
               </span>
-              <span className="font-dotmatrix text-[0.65rem] text-muted-foreground tabular-nums">{load}%</span>
+              <span
+                key={load}
+                className="s02-pop-in font-dotmatrix text-[0.65rem] text-muted-foreground tabular-nums"
+              >
+                {load}%
+              </span>
             </div>
           ) : null}
         </div>
@@ -72,7 +89,7 @@ function AgentFleetItem({
             aria-hidden="true"
             className={cn(
               "text-muted-foreground transition-opacity duration-150 ease-[var(--ease-snappy)]",
-              selected ? "opacity-100" : "opacity-0",
+              selected ? "opacity-100" : "opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100",
             )}
           />
         ) : null}
@@ -81,7 +98,7 @@ function AgentFleetItem({
   )
 
   return (
-    <li data-slot="agent-fleet-item" {...props}>
+    <li data-slot="agent-fleet-item" data-selected={selected || undefined} {...props}>
       {clickable ? (
         <button
           type="button"

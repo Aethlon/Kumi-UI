@@ -31,6 +31,14 @@ interface AgentBranchLane {
 }
 
 const LANE_ALPHA = [1, 0.72, 0.52, 0.36]
+const LANE_HUE = ["var(--brand)", "var(--rx-violet)", "var(--rx-cyan)", "var(--rx-orange)"]
+
+/* Status hues mirror AgentStatusPill: done=emerald, running=sky, waiting=amber. */
+function nodeHue(status: AgentBranchStatus) {
+  if (status === "done") return "var(--rx-emerald)"
+  if (status === "running") return "var(--rx-sky)"
+  return "var(--rx-amber)"
+}
 
 function AgentBranches({
   lanes,
@@ -119,7 +127,9 @@ function AgentBranches({
                 setCursorStep(1)
                 setReplaying(true)
               }}
-              className="gap-1"
+              data-replaying={replaying || undefined}
+              aria-label="Replay branch execution"
+              className="gap-1 max-sm:min-h-11"
             >
               {replaying ? (
                 <ArrowCounterClockwise size={12} weight="light" className="animate-spin" />
@@ -139,13 +149,17 @@ function AgentBranches({
             { label: "Active branches", value: runningBranches },
             {
               label: "Join gate",
-              value: runningBranches > 0 ? "Lead holding" : "All rejoined",
+              value: (
+                <span key={runningBranches > 0 ? "holding" : "joined"} className="s02-pop-in inline-block">
+                  {runningBranches > 0 ? "Lead holding" : "All rejoined"}
+                </span>
+              ),
             },
           ]}
         />
       ) : null}
 
-      <div className="overflow-x-auto pb-1">
+      <div className="overflow-x-auto overscroll-contain pb-1">
         <div className="min-w-[460px]">
           <svg
             viewBox={`0 0 ${width} ${height}`}
@@ -189,20 +203,25 @@ function AgentBranches({
               const endStep = startStep + Math.max(0, lane.nodes.length - 1)
               const endX = padX + endStep * stepWidth
               const alpha = LANE_ALPHA[laneIndex % LANE_ALPHA.length]
+              const laneHue = LANE_HUE[laneIndex % LANE_HUE.length]
               const laneVisible = startStep <= activeStepCap
 
               return (
                 <g
                   key={lane.id}
-                  style={{ opacity: laneVisible ? 1 : 0.2 }}
-                  className="transition-opacity duration-300"
+                  data-lane={lane.id}
+                  style={{
+                    opacity: laneVisible ? 1 : 0.2,
+                    animationDelay: `${Math.min(laneIndex * 90, 270)}ms`,
+                  }}
+                  className="transition-opacity duration-300 motion-safe:s02-reveal"
                 >
                   {laneIndex > 0 && lane.forkAfter !== undefined ? (
                     <path
                       d={`M ${Math.max(padX, startX - stepWidth * 0.72)} ${leadY} C ${startX - 30} ${leadY}, ${startX - 30} ${y}, ${startX} ${y}`}
                       fill="none"
-                      stroke="var(--foreground)"
-                      strokeOpacity={0.38}
+                      stroke={laneHue}
+                      strokeOpacity={0.55}
                       strokeWidth={1.6}
                     />
                   ) : null}
@@ -212,8 +231,8 @@ function AgentBranches({
                     y1={y}
                     x2={endX}
                     y2={y}
-                    stroke="var(--foreground)"
-                    strokeOpacity={alpha * 0.45}
+                    stroke={laneHue}
+                    strokeOpacity={alpha * 0.55}
                     strokeWidth={2}
                     strokeLinecap="round"
                   />
@@ -222,8 +241,8 @@ function AgentBranches({
                     <path
                       d={`M ${endX} ${y} C ${endX + 34} ${y}, ${padX + lane.rejoinsAt * stepWidth - 34} ${leadY}, ${padX + lane.rejoinsAt * stepWidth} ${leadY}`}
                       fill="none"
-                      stroke="var(--foreground)"
-                      strokeOpacity={0.35}
+                      stroke={laneHue}
+                      strokeOpacity={0.45}
                       strokeDasharray={
                         lane.nodes.some((n) => n.status !== "done")
                           ? "4 4"
@@ -249,9 +268,11 @@ function AgentBranches({
                     const reached = stepAt <= activeStepCap
                     const isRunning = reached && node.status === "running"
                     const isDone = reached && node.status === "done"
+                    const hue = nodeHue(node.status)
                     return (
                       <g
                         key={node.id}
+                        data-node={node.id}
                         role="button"
                         tabIndex={0}
                         aria-label={`${lane.agent}: ${node.label} (${node.status})`}
@@ -263,16 +284,17 @@ function AgentBranches({
                             setSelectedId(node.id)
                           }
                         }}
-                        className="cursor-pointer outline-none"
+                        className="cursor-pointer rounded-full outline-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
                       >
+                        <circle cx={cx} cy={y} r={22} fill="transparent" aria-hidden />
                         {isRunning ? (
                           <circle
                             cx={cx}
                             cy={y}
                             r={11.5}
                             fill="none"
-                            stroke="var(--foreground)"
-                            strokeOpacity={0.35}
+                            stroke={hue}
+                            strokeOpacity={0.45}
                             strokeWidth={1.5}
                             className="s02-breathe"
                           />
@@ -281,11 +303,12 @@ function AgentBranches({
                           cx={cx}
                           cy={y}
                           r={isSelected ? 7.5 : 6}
-                          fill={isDone || isRunning ? "var(--foreground)" : "var(--card)"}
+                          fill={isDone || isRunning ? hue : "var(--card)"}
                           fillOpacity={isDone ? 0.88 : 1}
-                          stroke="var(--foreground)"
+                          stroke={hue}
                           strokeWidth={isSelected ? 2 : 1.5}
                           strokeOpacity={!reached || node.status === "waiting" ? 0.45 : 1}
+                          className="transition-[r,stroke-width,fill,stroke-opacity] duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none"
                         />
                         <text
                           x={cx}
@@ -307,7 +330,11 @@ function AgentBranches({
       </div>
 
       {selectedNode ? (
-        <div className="s02-pop-in flex flex-wrap items-center justify-between gap-2.5 rounded-xl bg-muted/45 px-3 py-2.5">
+        <div
+          key={selectedNode.id}
+          data-node={selectedNode.id}
+          className="s02-pop-in flex flex-wrap items-center justify-between gap-2.5 rounded-xl bg-muted/45 px-3 py-2.5"
+        >
           <div className="flex min-w-0 flex-1 items-start gap-2.5">
             <AgentMark
               name={selectedNode.agent}

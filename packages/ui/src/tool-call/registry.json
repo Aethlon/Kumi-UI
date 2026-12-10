@@ -9,7 +9,7 @@
   "status": "stable",
   "files": [
     {
-      "path": "packages/ui/src/agents/tool-call/tool-call.tsx",
+      "path": "packages/ui/src/tool-call/tool-call.tsx",
       "type": "registry:ui"
     }
   ],
@@ -20,7 +20,11 @@
     "responsive": true,
     "reducedMotion": true
   },
+  "tags": ["tool-call", "agents", "trace", "collapsible"],
+  "dependencies": ["@base-ui/react", "@phosphor-icons/react"],
   "registryDependencies": [
+    "@kumi/icons",
+    "@kumi/utils",
     "collapsible",
     "spinner"
   ]

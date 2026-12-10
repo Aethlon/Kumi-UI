@@ -63,6 +63,8 @@ function ContextInspector({
   const [disabledIds, setDisabledIds] = React.useState<ReadonlySet<string>>(
     () => new Set(segments.filter((segment) => segment.enabled === false).map((segment) => segment.id)),
   )
+  const [mounted, setMounted] = React.useState(false)
+  React.useEffect(() => setMounted(true), [])
 
   const activeSegments = segments.filter((segment) => !disabledIds.has(segment.id))
   const used = activeSegments.reduce((sum, segment) => sum + Math.max(0, segment.tokens), 0)
@@ -90,7 +92,15 @@ function ContextInspector({
           {formatTokens(used)}
           <span className="text-muted-foreground/60"> / </span>
           {formatTokens(total)}
-          <span className={warning ? "text-rx-amber" : undefined}> · {percent}%</span>
+          <span
+            key={percent}
+            className={cn(
+              "s02-reveal inline-block transition-colors duration-200 ease-[var(--ease-snappy)]",
+              warning ? "text-rx-amber" : undefined,
+            )}
+          >
+            {" "}· {percent}%
+          </span>
         </p>
       </div>
 
@@ -103,13 +113,16 @@ function ContextInspector({
         aria-valuetext={`${formatTokens(used)} of ${formatTokens(total)} tokens included (${percent}%)`}
         className="flex h-2.5 w-full overflow-hidden rounded-full bg-muted"
       >
-        {activeSegments.map((segment) => (
+        {activeSegments.map((segment, index) => (
           <span
             key={segment.id}
+            data-slot="context-inspector-fill"
+            data-ready={mounted ? "true" : "false"}
             title={`${segment.label}: ${formatTokens(segment.tokens)}`}
             className="h-full transition-[width] duration-300 ease-[var(--ease-smooth)] motion-reduce:transition-none"
             style={{
-              width: `${total > 0 ? (segment.tokens / total) * 100 : 0}%`,
+              width: mounted ? `${total > 0 ? (segment.tokens / total) * 100 : 0}%` : 0,
+              transitionDelay: `${Math.min(index * 40, 240)}ms`,
               background: segment.color ?? "var(--brand)",
             }}
           />
@@ -119,21 +132,23 @@ function ContextInspector({
       {segments.length === 0 ? (
         <p className="py-2 text-sm font-normal text-muted-foreground">No context segments.</p>
       ) : (
-        <ul className="grid gap-1">
-          {segments.map((segment) => {
+        <ul className="grid gap-1 overscroll-contain">
+          {segments.map((segment, index) => {
             const enabled = !disabledIds.has(segment.id)
             const share = total > 0 ? Math.round((segment.tokens / total) * 100) : 0
             return (
               <li
                 key={segment.id}
+                data-enabled={enabled ? "true" : "false"}
+                style={{ animationDelay: `${Math.min(index * 40, 240)}ms` }}
                 className={cn(
-                  "flex items-center gap-3 rounded-lg border border-transparent px-2 py-2 transition-[background-color,opacity] duration-150 ease-[var(--ease-snappy)] hover:bg-accent/60",
+                  "s02-reveal flex min-h-11 items-center gap-3 rounded-lg border border-transparent px-2 py-2 transition-[background-color,opacity] duration-200 ease-[var(--ease-snappy)] hover:bg-accent/60 sm:min-h-9",
                   !enabled && "opacity-55",
                 )}
               >
                 <span
                   aria-hidden
-                  className="size-2 shrink-0 rounded-full"
+                  className="size-2 shrink-0 rounded-full transition-colors duration-200 ease-[var(--ease-snappy)]"
                   style={{ background: segment.color ?? "var(--brand)" }}
                 />
                 <span className="min-w-0 flex-1">
@@ -157,6 +172,7 @@ function ContextInspector({
                   checked={enabled}
                   onCheckedChange={(next) => toggle(segment, next)}
                   aria-label={`Include ${segment.label}`}
+                  className="after:-inset-y-4"
                 />
               </li>
             )

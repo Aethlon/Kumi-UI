@@ -9,7 +9,7 @@
   "status": "stable",
   "files": [
     {
-      "path": "packages/ui/src/agents/tool-result-card/tool-result-card.tsx",
+      "path": "packages/ui/src/tool-result-card/tool-result-card.tsx",
       "type": "registry:ui"
     }
   ],

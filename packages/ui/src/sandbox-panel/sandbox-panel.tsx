@@ -40,18 +40,34 @@ function SandboxPanel({
   return (
     <section
       data-slot="sandbox-panel"
+      data-network={network}
       aria-label={`${name} sandbox panel`}
       className={cn(sandboxPanelVariants({ variant, size }), className)}
       {...props}
     >
       <AgentSurfaceHeader
-        icon={<ShieldCheck size={16} weight="light" className="text-foreground" aria-hidden />}
+        icon={
+          <ShieldCheck
+            size={16}
+            weight="light"
+            className="text-foreground transition-colors duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none"
+            aria-hidden
+          />
+        }
         title={name}
         subtitle={environment}
-        right={<AgentStatusPill status={status} />}
+        right={
+          <span
+            key={status}
+            className="inline-flex motion-safe:animate-[s02-item-in_200ms_var(--ease-snappy)_both] motion-reduce:animate-none"
+          >
+            <AgentStatusPill status={status} />
+          </span>
+        }
       />
 
       <AgentTelemetryStrip
+        className="s02-list-in"
         cells={[
           { label: "CPU limit", value: cpuLimit },
           { label: "Memory", value: memoryLimit },
@@ -63,8 +79,19 @@ function SandboxPanel({
       <div className="flex flex-col gap-2">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <span className="font-dotmatrix text-[0.65rem] tracking-wide text-muted-foreground uppercase">Network</span>
-          <Badge variant="outline" className={cn("font-dotmatrix text-[0.65rem] ring-1", NETWORK_TONE[network])}>
-            {NETWORK_LABEL[network]}
+          <Badge
+            variant="outline"
+            className={cn(
+              "font-dotmatrix text-[0.65rem] ring-1 transition-[color,background-color,box-shadow] duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none",
+              NETWORK_TONE[network],
+            )}
+          >
+            <span
+              key={network}
+              className="inline-block motion-safe:animate-[s02-item-in_200ms_var(--ease-snappy)_both] motion-reduce:animate-none"
+            >
+              {NETWORK_LABEL[network]}
+            </span>
           </Badge>
         </div>
         {onNetworkChange ? (
@@ -78,7 +105,7 @@ function SandboxPanel({
                   aria-pressed={selected}
                   onClick={() => onNetworkChange(profile)}
                   className={cn(
-                    "min-h-8 rounded-lg px-2.5 py-1 font-dotmatrix text-[0.65rem] tracking-wide uppercase transition-[background-color,transform] duration-200 ease-[var(--ease-snappy)] outline-none focus-visible:ring-3 focus-visible:ring-ring/50",
+                    "min-h-8 rounded-lg px-2.5 py-1 font-dotmatrix text-[0.65rem] tracking-wide uppercase transition-[background-color,color,transform,box-shadow] duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none outline-none focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-[0.97] max-sm:min-h-11",
                     selected ? "bg-muted text-foreground shadow-[var(--shadow-surface)]" : "bg-muted/40 text-muted-foreground hover:bg-muted/70 hover:text-foreground",
                   )}
                 >
@@ -95,15 +122,22 @@ function SandboxPanel({
           Allowed tools ({allowedTools.length})
         </span>
         {allowedTools.length > 0 ? (
-          <div className="flex flex-wrap gap-1">
+          <div className="s02-list-in flex flex-wrap gap-1">
             {allowedTools.map((tool) => (
               <Badge key={tool} variant="secondary" className="font-dotmatrix text-[0.65rem]">
-                {tool}
+                <span
+                  key={tool}
+                  className="inline-block motion-safe:animate-[s02-item-in_200ms_var(--ease-snappy)_both] motion-reduce:animate-none"
+                >
+                  {tool}
+                </span>
               </Badge>
             ))}
           </div>
         ) : (
-          <p className="text-xs font-normal text-muted-foreground">No tools granted — compute only.</p>
+          <p className="text-xs font-normal text-muted-foreground motion-safe:animate-[s02-item-in_200ms_var(--ease-snappy)_both] motion-reduce:animate-none">
+            No tools granted — compute only.
+          </p>
         )}
       </div>
     </section>

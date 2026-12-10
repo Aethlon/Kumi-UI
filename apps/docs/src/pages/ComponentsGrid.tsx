@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react"
+import { Suspense, useMemo, useState } from "react"
 import { motion } from "motion/react"
 import { ArrowUpRight, MagnifyingGlass } from "@phosphor-icons/react"
 
@@ -7,7 +7,7 @@ import { Input } from "@kumi/ui/input"
 import { fadeUp } from "@kumi/ui/motion"
 import { cn } from "@kumi/utils"
 
-import { DEMOS, type DemoEntry } from "../demos"
+import { DEMOS, loadDemoComponent, type DemoEntry } from "../demos"
 import { navigate } from "../route"
 
 /*
@@ -39,7 +39,7 @@ const CATEGORIES: string[] = [
 ]
 
 function ComponentCard({ demo }: { demo: DemoEntry }) {
-  const Demo = demo.Component
+  const Demo = loadDemoComponent(demo.slug)
 
   return (
     <motion.article
@@ -60,7 +60,20 @@ function ComponentCard({ demo }: { demo: DemoEntry }) {
         />
         <div className="relative flex min-h-40 items-start justify-center px-4 pt-6 pb-4">
           <div className="max-h-40 w-full origin-top scale-[0.85] overflow-hidden">
-            <Demo />
+            {Demo ? (
+              <Suspense
+                fallback={
+                  <div
+                    aria-hidden
+                    className="h-40 w-full animate-pulse rounded-lg bg-muted motion-reduce:animate-none"
+                  />
+                }
+              >
+                <Demo />
+              </Suspense>
+            ) : (
+              <span className="sr-only">{demo.title} preview unavailable</span>
+            )}
           </div>
         </div>
       </div>

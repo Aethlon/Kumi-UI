@@ -35,6 +35,7 @@ function AgentSettings({
   size,
   ...props
 }: AgentSettingsProps & AgentSettingsVariantProps) {
+  const temperatureId = React.useId()
   const [internal, setInternal] = React.useState<AgentSettingsValues>({
     ...DEFAULT_VALUES,
     ...defaultValue,
@@ -56,7 +57,10 @@ function AgentSettings({
     >
       <div className="flex items-baseline justify-between gap-3">
         <h3 className="text-sm font-normal text-foreground">Agent settings</h3>
-        <span className="font-dotmatrix text-[0.65rem] text-muted-foreground tabular-nums">
+        <span
+          key={`${current.model}-${current.maxSteps}`}
+          className="inline-block animate-[s02-fade-in_180ms_var(--ease-snappy)] font-dotmatrix text-[0.65rem] text-muted-foreground tabular-nums motion-reduce:animate-none"
+        >
           {current.model.toUpperCase()} · {current.maxSteps} STEPS
         </span>
       </div>
@@ -74,7 +78,7 @@ function AgentSettings({
                 aria-pressed={selected}
                 onClick={() => update({ model })}
                 className={cn(
-                  "rounded-md px-2.5 py-1 font-dotmatrix text-[0.7rem] transition-colors duration-150 ease-[var(--ease-snappy)] outline-none focus-visible:ring-3 focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50",
+                  "inline-flex min-h-11 items-center rounded-md px-3 py-1 font-dotmatrix text-[0.7rem] outline-none transition-[background-color,color,box-shadow,transform] duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-[0.97] disabled:pointer-events-none disabled:opacity-50 sm:min-h-7",
                   selected
                     ? "bg-primary text-primary-foreground shadow-[var(--shadow-surface)]"
                     : "bg-muted/60 text-muted-foreground hover:bg-accent hover:text-foreground",
@@ -89,15 +93,18 @@ function AgentSettings({
 
       <div className="flex flex-col gap-2">
         <div className="flex items-baseline justify-between gap-3">
-          <label htmlFor="agent-settings-temperature" className="text-xs font-normal text-muted-foreground">
+          <label htmlFor={temperatureId} className="text-xs font-normal text-muted-foreground">
             Temperature
           </label>
-          <span className="font-dotmatrix text-xs text-foreground tabular-nums">
+          <span
+            key={current.temperature.toFixed(1)}
+            className="inline-block animate-[s02-fade-in_180ms_var(--ease-snappy)] font-dotmatrix text-xs text-foreground tabular-nums motion-reduce:animate-none"
+          >
             {current.temperature.toFixed(1)}
           </span>
         </div>
         <Slider
-          id="agent-settings-temperature"
+          id={temperatureId}
           value={[current.temperature]}
           min={0}
           max={2}
@@ -127,7 +134,12 @@ function AgentSettings({
             <Minus weight="light" aria-hidden="true" />
           </Button>
           <span aria-live="polite" className="w-10 text-center font-dotmatrix text-sm text-foreground tabular-nums">
-            {current.maxSteps}
+            <span
+              key={current.maxSteps}
+              className="inline-block animate-[s02-fade-in_180ms_var(--ease-snappy)] motion-reduce:animate-none"
+            >
+              {current.maxSteps}
+            </span>
           </span>
           <Button
             type="button"

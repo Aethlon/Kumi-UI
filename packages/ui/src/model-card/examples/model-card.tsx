@@ -1,6 +1,33 @@
-import { useState } from "react"
+import * as React from "react"
 
 import { ModelCard, type ModelCardModel } from "@kumi/ui/model-card"
+
+/* Living example: autoplay the primary state change, pause on hover/focus,
+   hand over permanently on interaction, and stay static under reduced motion. */
+function useLivingLoop(step: () => void, intervalMs = 2600) {
+  const [engaged, setEngaged] = React.useState(false)
+  const [paused, setPaused] = React.useState(false)
+  const stepRef = React.useRef(step)
+  stepRef.current = step
+
+  React.useEffect(() => {
+    if (engaged || paused || typeof window === "undefined") return
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return
+    const timer = window.setInterval(() => stepRef.current(), intervalMs)
+    return () => window.clearInterval(timer)
+  }, [engaged, paused, intervalMs])
+
+  return {
+    engaged,
+    engage: () => setEngaged(true),
+    pauseProps: {
+      onMouseEnter: () => setPaused(true),
+      onMouseLeave: () => setPaused(false),
+      onFocus: () => setPaused(true),
+      onBlur: () => setPaused(false),
+    },
+  }
+}
 
 const MODELS: ModelCardModel[] = [
   {
@@ -34,17 +61,26 @@ const MODELS: ModelCardModel[] = [
 ]
 
 export function ModelCardExample() {
-  const [selected, setSelected] = useState("flash")
+  const [tick, setTick] = React.useState(0)
+  const [selected, setSelected] = React.useState<string | null>(null)
+  const loop = useLivingLoop(() => setTick((value) => value + 1))
+  const active = selected ?? MODELS[tick % MODELS.length]!.value
+
   return (
-    <div className="grid w-full gap-3 sm:grid-cols-2">
+    <div className="grid w-full gap-3 sm:grid-cols-2" {...loop.pauseProps}>
       {MODELS.map((model) => (
         <ModelCard
           key={model.value}
           model={model}
-          selected={selected === model.value}
-          onSelect={(next) => setSelected(next.value ?? "")}
+          selected={active === model.value}
+          onSelect={(next) => {
+            loop.engage()
+            setSelected(next.value ?? "")
+          }}
         />
       ))}
     </div>
   )
 }
+
+export default ModelCardExample

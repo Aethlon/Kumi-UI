@@ -36,4 +36,16 @@ describe("ParentRunLink", () => {
     fireEvent.click(screen.getByRole("button", { name: /Spawned by Orchestrator/ }))
     expect(screen.getByText(/NAVIGATED TO RUN #A100 × 1/)).toBeTruthy()
   })
+
+  it("carries press, focus and reduced-motion feedback", () => {
+    render(<ParentRunLink parentName="Orchestrator" onOpen={() => undefined} parentStatus="running" />)
+    const trigger = screen.getByRole("button", { name: /Spawned by Orchestrator/ })
+    expect(trigger.className).toContain("active:scale-[0.99]")
+    expect(trigger.className).toContain("motion-reduce:transition-none")
+    expect(trigger.className).toContain("focus-visible:ring-3")
+    expect(trigger.className).toContain("min-h-11")
+    expect(
+      trigger.querySelector('[data-slot="agent-status-pill"]')?.className,
+    ).toContain("transition-colors")
+  })
 })

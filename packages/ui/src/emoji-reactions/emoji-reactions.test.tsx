@@ -1,6 +1,6 @@
-import { fireEvent, render, screen } from "@testing-library/react"
+import { act, fireEvent, render, screen } from "@testing-library/react"
 
-import { describe, expect, it, vi } from "vitest"
+import { afterEach, describe, expect, it, vi } from "vitest"
 
 import { EmojiReactions } from "./emoji-reactions"
 import { emojiReactionsVariants } from "./emoji-reactions.variants"
@@ -57,5 +57,77 @@ describe("EmojiReactions", () => {
     fireEvent.click(screen.getByRole("button", { name: "Add reaction" }))
     fireEvent.click(screen.getByRole("menuitem", { name: "React with celebrate" }))
     expect(screen.getByRole("button", { name: /celebrate, 1 reaction, you reacted/ })).toBeTruthy()
+  })
+
+  it("picker entries carry press polish and 44px touch size", () => {
+    render(<EmojiReactions defaultReactions={[]} />)
+    fireEvent.click(screen.getByRole("button", { name: "Add reaction" }))
+    const entry = screen.getByRole("menuitem", { name: "React with heart" })
+    expect(entry.className).toContain("size-11")
+    expect(entry.className).toContain("active:scale-[0.98]")
+  })
+
+  it("Escape closes the picker", () => {
+    const { container } = render(<EmojiReactions defaultReactions={[]} />)
+    fireEvent.click(screen.getByRole("button", { name: "Add reaction" }))
+    const picker = container.querySelector("[data-emoji-picker]") as HTMLElement
+    expect(picker).toBeTruthy()
+    fireEvent.keyDown(picker, { key: "Escape" })
+    expect(container.querySelector("[data-emoji-picker]")).toBeNull()
+  })
+})
+
+describe("EmojiReactions long press", () => {
+  afterEach(() => {
+    vi.useRealTimers()
+    vi.clearAllMocks()
+  })
+
+  it("opens the picker at the threshold without toggling, swallowing the click", async () => {
+    vi.useFakeTimers()
+    const onChange = vi.fn()
+    const { container } = render(
+      <EmojiReactions
+        defaultReactions={[{ id: "like", emoji: THUMBS, label: "thumbs up", count: 2 }]}
+        onChange={onChange}
+      />
+    )
+    const chip = screen.getByRole("button", { name: /thumbs up, 2 reactions/ })
+    const host = container.querySelector('[data-slot="emoji-reactions-chips"]') as HTMLElement
+    fireEvent.pointerDown(chip, { clientX: 0, clientY: 0, button: 0 })
+    expect(host.getAttribute("data-pressing")).toBe("true")
+    act(() => {
+      vi.advanceTimersByTime(500)
+    })
+    vi.useRealTimers()
+    expect(await screen.findByRole("menuitem", { name: "React with heart" })).toBeTruthy()
+    expect(onChange).not.toHaveBeenCalled()
+    fireEvent.pointerUp(chip)
+    fireEvent.click(chip)
+    expect(chip.getAttribute("aria-pressed")).toBe("false")
+    expect(onChange).not.toHaveBeenCalled()
+  })
+
+  it("cancels on a 10px move and on Escape, picker stays closed", () => {
+    vi.useFakeTimers()
+    const { container } = render(
+      <EmojiReactions defaultReactions={[{ id: "like", emoji: THUMBS, label: "thumbs up", count: 2 }]} />
+    )
+    const chip = screen.getByRole("button", { name: /thumbs up, 2 reactions/ })
+
+    fireEvent.pointerDown(chip, { clientX: 0, clientY: 0, button: 0 })
+    fireEvent.pointerMove(chip, { clientX: 10, clientY: 0 })
+    act(() => {
+      vi.advanceTimersByTime(1000)
+    })
+    expect(screen.queryByRole("menuitem")).toBeNull()
+
+    fireEvent.pointerDown(chip, { clientX: 0, clientY: 0, button: 0 })
+    fireEvent.keyDown(chip, { key: "Escape" })
+    act(() => {
+      vi.advanceTimersByTime(1000)
+    })
+    expect(screen.queryByRole("menuitem")).toBeNull()
+    expect(container.querySelector('[data-slot="emoji-reactions-chips"]')?.getAttribute("data-pressing")).toBeNull()
   })
 })

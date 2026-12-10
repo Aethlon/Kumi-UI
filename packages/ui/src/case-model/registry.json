@@ -6,7 +6,7 @@
   "description": "Adaptive case plan with guarded stages and milestones.",
   "category": "Agents",
   "version": "0.1.0",
-  "status": "ready",
+  "status": "stable",
   "files": [
     {
       "path": "packages/ui/src/case-model/case-model.tsx",
@@ -19,5 +19,8 @@
     "keyboardNavigation": true,
     "responsive": true,
     "reducedMotion": true
-  }
+  },
+  "dependencies": ["@phosphor-icons/react"],
+  "registryDependencies": ["badge", "button"],
+  "tags": ["case-model", "agents", "plan", "tasks", "cmmn"]
 }

@@ -1,11 +1,71 @@
+import { useEffect, useRef, useState } from "react"
+
+import { Button } from "@kumi/ui/button"
 import { ToolResultCard } from "@kumi/ui/tool-result-card"
 
+const OK_OUTPUT = `{
+  "relay": "RELAY-0420",
+  "uptime": "99.2%",
+  "throttle": 62,
+  "frames": 128
+}`
+
+const ERROR_OUTPUT = `{
+  "error": "relay_unreachable",
+  "relay": "RELAY-B77C",
+  "retries": 3
+}`
+
+/* Living example: alternates success and error results every 2.6s, pauses on
+   hover/focus, hands over on interaction, and parks under reduced motion. */
+function useLivingLoop(advance: () => void, intervalMs = 2600) {
+  const [hovered, setHovered] = useState(false)
+  const [focused, setFocused] = useState(false)
+  const [handedOver, setHandedOver] = useState(false)
+  const advanceRef = useRef(advance)
+
+  useEffect(() => {
+    advanceRef.current = advance
+  })
+
+  useEffect(() => {
+    if (handedOver || hovered || focused || typeof window === "undefined") return
+    if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return
+    const timer = window.setInterval(() => advanceRef.current(), intervalMs)
+    return () => window.clearInterval(timer)
+  }, [handedOver, hovered, focused, intervalMs])
+
+  return {
+    bind: {
+      onPointerEnter: () => setHovered(true),
+      onPointerLeave: () => setHovered(false),
+      onFocusCapture: () => setFocused(true),
+      onBlurCapture: () => setFocused(false),
+      onClickCapture: () => setHandedOver(true),
+    },
+  }
+}
+
 export default function ToolResultCardDemo() {
+  const [failed, setFailed] = useState(false)
+  const loop = useLivingLoop(() => setFailed((value) => !value))
+
   return (
-    <ToolResultCard
-      title="fetch_telemetry"
-      duration="0.4s"
-      output={'{\n  "relay": "RELAY-0420",\n  "uptime": "99.2%",\n  "throttle": 62,\n  "frames": 128\n}'}
-    />
+    <div className="grid w-full max-w-md gap-3" {...loop.bind}>
+      <ToolResultCard
+        title="fetch_telemetry"
+        status={failed ? "error" : "success"}
+        duration={failed ? "0.8s" : "0.4s"}
+        output={failed ? ERROR_OUTPUT : OK_OUTPUT}
+      />
+      <div className="flex gap-2">
+        <Button type="button" size="sm" className="min-h-11 sm:min-h-7" variant={failed ? "ghost" : "secondary"} onClick={() => setFailed(false)}>
+          Success
+        </Button>
+        <Button type="button" size="sm" className="min-h-11 sm:min-h-7" variant={failed ? "secondary" : "ghost"} onClick={() => setFailed(true)}>
+          Error
+        </Button>
+      </div>
+    </div>
   )
 }

@@ -56,4 +56,40 @@ describe("AgentFleetItem", () => {
     fireEvent.click(screen.getByRole("button", { name: /Scout/ }))
     expect(screen.getByText("SELECTED / SCOUT")).toBeTruthy()
   })
+
+  it("animates the load meter to its final width", () => {
+    render(
+      <ul>
+        <AgentFleetItem agent={AGENT} />
+      </ul>,
+    )
+    const fill = document.querySelector('[data-slot="agent-fleet-load-fill"]')
+    expect(fill?.className).toContain("transition-[width]")
+    expect((fill as HTMLElement).style.width).toBe("72%")
+  })
+
+  it("keeps the row-action arrow focusable, not hover-only", () => {
+    render(
+      <ul>
+        <AgentFleetItem agent={AGENT} onSelect={() => {}} />
+      </ul>,
+    )
+    const arrow = document.querySelector("svg")
+    expect(arrow?.getAttribute("class")).toContain("group-hover:opacity-100")
+    expect(arrow?.getAttribute("class")).toContain("group-focus-visible:opacity-100")
+  })
+
+  it("marks the selected row and exposes press feedback", () => {
+    const onSelect = vi.fn()
+    render(
+      <ul>
+        <AgentFleetItem agent={AGENT} selected onSelect={onSelect} />
+      </ul>,
+    )
+    const button = screen.getByRole("button", { name: /Researcher/ })
+    expect(button.getAttribute("aria-pressed")).toBe("true")
+    expect(button.className).toContain("active:scale-[0.99]")
+    expect(button.className).toContain("max-sm:min-h-11")
+    expect(document.querySelector('[data-slot="agent-fleet-item"]')?.getAttribute("data-selected")).toBe("true")
+  })
 })

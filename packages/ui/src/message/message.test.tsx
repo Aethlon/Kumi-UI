@@ -1,9 +1,10 @@
 /* Generated smoke test: renders the canonical example from ./examples in
    jsdom and checks that its aria references resolve. Regenerate with
    node tooling/scripts/generate-contract-modules.mjs. */
-import { render } from "@testing-library/react"
-import { describe, expect, it } from "vitest"
+import { act, fireEvent, render } from "@testing-library/react"
+import { afterEach, describe, expect, it, vi } from "vitest"
 
+import { Message } from "./message"
 import Example from "./examples/message"
 
 const Story = () => <Example />
@@ -26,5 +27,66 @@ describe("message", () => {
         }
       }
     }
+  })
+})
+
+describe("message long press", () => {
+  afterEach(() => {
+    vi.useRealTimers()
+    vi.clearAllMocks()
+  })
+
+  it("fires at the threshold, shows pressing progress, and swallows the click", () => {
+    vi.useFakeTimers()
+    const onLongPress = vi.fn()
+    const onClick = vi.fn()
+    const { container } = render(
+      <Message onLongPress={onLongPress} onClick={onClick}>
+        Body
+      </Message>
+    )
+    const el = container.querySelector('[data-slot="message"]') as HTMLElement
+    fireEvent.pointerDown(el, { clientX: 0, clientY: 0, button: 0 })
+    expect(el.getAttribute("data-pressing")).toBe("true")
+    act(() => {
+      vi.advanceTimersByTime(500)
+    })
+    expect(onLongPress).toHaveBeenCalledTimes(1)
+    fireEvent.pointerUp(el)
+    fireEvent.click(el)
+    expect(onClick).not.toHaveBeenCalled()
+  })
+
+  it("cancels when the pointer moves 10px before the threshold", () => {
+    vi.useFakeTimers()
+    const onLongPress = vi.fn()
+    const { container } = render(<Message onLongPress={onLongPress}>Body</Message>)
+    const el = container.querySelector('[data-slot="message"]') as HTMLElement
+    fireEvent.pointerDown(el, { clientX: 0, clientY: 0, button: 0 })
+    fireEvent.pointerMove(el, { clientX: 10, clientY: 0 })
+    expect(el.getAttribute("data-pressing")).toBeNull()
+    act(() => {
+      vi.advanceTimersByTime(1000)
+    })
+    expect(onLongPress).not.toHaveBeenCalled()
+  })
+
+  it("cancels on Escape and fires on Shift+F10", () => {
+    vi.useFakeTimers()
+    const onLongPress = vi.fn()
+    const { container, unmount } = render(<Message onLongPress={onLongPress}>Body</Message>)
+    const el = container.querySelector('[data-slot="message"]') as HTMLElement
+    fireEvent.pointerDown(el, { clientX: 0, clientY: 0, button: 0 })
+    fireEvent.keyDown(el, { key: "Escape" })
+    act(() => {
+      vi.advanceTimersByTime(1000)
+    })
+    expect(onLongPress).not.toHaveBeenCalled()
+
+    unmount()
+    const second = render(<Message onLongPress={onLongPress}>Body</Message>)
+    const el2 = second.container.querySelector('[data-slot="message"]') as HTMLElement
+    fireEvent.keyDown(el2, { key: "F10", shiftKey: true })
+    expect(onLongPress).toHaveBeenCalledTimes(1)
   })
 })

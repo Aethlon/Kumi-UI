@@ -33,19 +33,78 @@ function SelectTrigger({
   className,
   size = "default",
   children,
+  "aria-invalid": ariaInvalid,
+  ref: refProp,
   ...props
 }: SelectPrimitive.Trigger.Props & {
   size?: "sm" | "default"
 }) {
+  const invalid = ariaInvalid === true || ariaInvalid === "true"
+  const [shaking, setShaking] = React.useState(false)
+  const nodeRef = React.useRef<HTMLButtonElement | null>(null)
+  const prevInvalidRef = React.useRef(invalid)
+
+  const setTriggerRef = React.useCallback(
+    (node: HTMLButtonElement | null) => {
+      nodeRef.current = node
+      if (typeof refProp === "function") {
+        refProp(node)
+      } else if (refProp && typeof refProp === "object") {
+        ;(refProp as React.MutableRefObject<HTMLButtonElement | null>).current = node
+      }
+    },
+    [refProp],
+  )
+
+  // Error feedback: shake once (<=200ms, WAAPI) on the rising edge of
+  // aria-invalid - never on mount, never looping, and skipped entirely
+  // under prefers-reduced-motion. The data-shaking state still toggles
+  // so the feedback contract is observable without animation playback.
+  React.useEffect(() => {
+    const wasInvalid = prevInvalidRef.current
+    prevInvalidRef.current = invalid
+    if (!invalid) {
+      setShaking(false)
+      return
+    }
+    if (wasInvalid) return
+    setShaking(true)
+    const el = nodeRef.current
+    if (
+      el &&
+      typeof el.animate === "function" &&
+      !window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
+      try {
+        el.animate(
+          [
+            { transform: "translateX(0)" },
+            { transform: "translateX(-3px)" },
+            { transform: "translateX(3px)" },
+            { transform: "translateX(-2px)" },
+            { transform: "translateX(0)" },
+          ],
+          { duration: 200, iterations: 1 },
+        )
+      } catch {
+        // Element.animate unavailable in some environments; state set above.
+      }
+    }
+    const timer = window.setTimeout(() => setShaking(false), 200)
+    return () => window.clearTimeout(timer)
+  }, [invalid])
+
   return (
     <SelectPrimitive.Trigger
       data-slot="select-trigger"
       data-size={size}
       className={cn(
-        "flex w-fit items-center justify-between gap-1.5 rounded-lg bg-muted/40 py-1 pr-2 pl-3 text-sm font-normal text-foreground whitespace-nowrap transition-[background-color,box-shadow] duration-200 ease-[var(--ease-snappy)] outline-none select-none hover:bg-muted/60 data-open:bg-muted focus-visible:bg-muted focus-visible:ring-2 focus-visible:ring-ring/50 disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:ring-2 aria-invalid:ring-destructive/30 data-placeholder:text-muted-foreground data-[size=default]:h-9 data-[size=sm]:h-8 data-[size=sm]:rounded-[min(var(--radius-md),10px)] *:data-[slot=select-value]:line-clamp-1 *:data-[slot=select-value]:flex *:data-[slot=select-value]:items-center *:data-[slot=select-value]:gap-1.5 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 [&>svg]:transition-transform [&>svg]:duration-200 [&>svg]:ease-[var(--ease-snappy)] [&[data-open]>svg]:rotate-180",
+        "flex min-h-11 w-fit touch-manipulation items-center justify-between gap-1.5 rounded-lg bg-muted/40 py-1 pr-2 pl-3 text-sm font-normal text-foreground whitespace-nowrap transition-[background-color,box-shadow,transform] duration-[120ms] ease-[var(--ease-snappy)] outline-none select-none hover:bg-muted/60 active:scale-[0.98] motion-reduce:transition-none data-open:bg-muted focus-visible:bg-muted focus-visible:ring-2 focus-visible:ring-ring/50 disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:ring-2 aria-invalid:ring-destructive/30 data-placeholder:text-muted-foreground data-[size=default]:h-9 data-[size=sm]:h-8 data-[size=sm]:rounded-[min(var(--radius-md),10px)] *:data-[slot=select-value]:line-clamp-1 *:data-[slot=select-value]:flex *:data-[slot=select-value]:items-center *:data-[slot=select-value]:gap-1.5 sm:min-h-0 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 [&>svg]:transition-transform [&>svg]:duration-200 [&>svg]:ease-[var(--ease-snappy)] [&[data-open]>svg]:rotate-180",
         className
       )}
       {...props}
+      ref={setTriggerRef}
+      data-shaking={shaking || undefined}
     >
       {children}
       <SelectPrimitive.Icon
@@ -159,7 +218,7 @@ function SelectItem({
     <SelectPrimitive.Item
       data-slot="select-item"
       className={cn(
-        "relative flex w-full cursor-pointer items-center gap-1.5 rounded-md py-1.5 pr-8 pl-2 text-sm font-normal text-muted-foreground outline-hidden select-none transition-[background-color,color,transform] duration-150 ease-[var(--ease-snappy)] hover:bg-accent/80 hover:text-foreground data-highlighted:translate-x-0.5 data-highlighted:bg-accent data-highlighted:text-foreground data-selected:text-foreground data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 *:[span]:last:flex *:[span]:last:items-center *:[span]:last:gap-2",
+        "relative flex min-h-11 w-full cursor-pointer touch-manipulation items-center gap-1.5 rounded-md py-1.5 pr-8 pl-2 text-sm font-normal text-muted-foreground outline-hidden select-none transition-[background-color,color,transform] duration-150 ease-[var(--ease-snappy)] motion-reduce:transition-none hover:bg-accent/80 hover:text-foreground active:scale-[0.98] data-highlighted:translate-x-0.5 data-highlighted:bg-accent data-highlighted:text-foreground data-selected:text-foreground data-disabled:pointer-events-none data-disabled:opacity-50 sm:min-h-9 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 *:[span]:last:flex *:[span]:last:items-center *:[span]:last:gap-2",
         className
       )}
       {...props}
@@ -169,7 +228,10 @@ function SelectItem({
       </SelectPrimitive.ItemText>
       <SelectPrimitive.ItemIndicator
         render={
-          <span className="s02-check-pop pointer-events-none absolute right-2 flex size-4 items-center justify-center" />
+          <span
+            className="s02-check-pop pointer-events-none absolute right-2 flex size-4 items-center justify-center"
+            style={{ animationDuration: "250ms" }}
+          />
         }
       >
         <CheckIcon className="pointer-events-none" />

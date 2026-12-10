@@ -1,9 +1,11 @@
 import { cva, type VariantProps } from "class-variance-authority"
 
 /* Tokens only: one status vocabulary (dot + label) shared by the worker and
-   run surfaces. Colour is always paired with written text, never colour alone. */
+   run surfaces. Colour is always paired with written text, never colour alone.
+   State changes tween colour and the indicator (200-240ms, --ease-snappy);
+   every transition collapses under prefers-reduced-motion. */
 export const workerStatusVariants = cva(
-  "inline-flex shrink-0 items-center gap-1.5 font-dotmatrix whitespace-nowrap transition-colors duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none",
+  "inline-flex max-w-full min-w-0 shrink-0 items-center gap-1.5 font-dotmatrix whitespace-nowrap transition-[color,background-color,box-shadow,opacity,transform] duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none",
   {
     variants: {
       status: {
@@ -51,21 +53,24 @@ export const workerStatusVariants = cva(
   },
 )
 
-export const workerStatusDotVariants = cva("size-1.5 shrink-0 rounded-full", {
-  variants: {
-    status: {
-      running: "bg-rx-sky s02-breathe",
-      waiting: "bg-rx-amber s02-breathe",
-      queued: "bg-muted-foreground/70",
-      done: "bg-rx-emerald",
-      failed: "bg-rx-rose",
-      paused: "bg-muted-foreground/70",
-      idle: "bg-muted-foreground/60",
-      offline: "bg-muted-foreground/40",
+export const workerStatusDotVariants = cva(
+  "size-1.5 shrink-0 rounded-full transition-[background-color,opacity,transform] duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none",
+  {
+    variants: {
+      status: {
+        running: "bg-rx-sky s02-breathe",
+        waiting: "bg-rx-amber s02-breathe",
+        queued: "bg-muted-foreground/70",
+        done: "bg-rx-emerald",
+        failed: "bg-rx-rose",
+        paused: "bg-muted-foreground/70",
+        idle: "bg-muted-foreground/60",
+        offline: "bg-muted-foreground/40",
+      },
     },
+    defaultVariants: { status: "idle" },
   },
-  defaultVariants: { status: "idle" },
-})
+)
 
 export type WorkerStatusVariantProps = VariantProps<typeof workerStatusVariants>
 export type WorkerStatusValue = NonNullable<WorkerStatusVariantProps["status"]>

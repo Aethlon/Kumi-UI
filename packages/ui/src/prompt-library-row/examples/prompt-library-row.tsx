@@ -26,3 +26,5 @@ export function PromptLibraryRowExample() {
     </div>
   )
 }
+
+export default PromptLibraryRowExample

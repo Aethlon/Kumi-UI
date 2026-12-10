@@ -43,4 +43,38 @@ describe("RunProgress", () => {
     fireEvent.click(screen.getByRole("button", { name: /Advance/ }))
     expect(screen.getByText(/VALUE \/ 50%/)).toBeTruthy()
   })
+
+  it("exposes status and rolls the numeric readout to the new value", () => {
+    const { container, rerender } = render(<RunProgress value={40} />)
+    const section = container.querySelector('[data-slot="run-progress"]') as HTMLElement
+    expect(section.getAttribute("data-status")).toBe("running")
+    expect(screen.getByText("40")).toBeTruthy()
+
+    rerender(<RunProgress value={100} />)
+    expect(section.getAttribute("data-status")).toBe("done")
+    expect(screen.getByText("100")).toBeTruthy()
+
+    rerender(<RunProgress value={0} />)
+    expect(section.getAttribute("data-status")).toBe("idle")
+  })
+
+  it("drives the fill with the smooth progress tween and animates phase states", () => {
+    const { container } = render(
+      <RunProgress
+        value={50}
+        phases={[
+          { label: "Plan", state: "done" },
+          { label: "Draft", state: "active" },
+        ]}
+      />,
+    )
+    const progress = container.querySelector('[data-slot="progress"]') as HTMLElement
+    expect(progress.className).toContain("[&_[data-slot=progress-indicator]]:ease-[var(--ease-smooth)]")
+    expect(progress.className).toContain("motion-reduce:[&_[data-slot=progress-indicator]]:transition-none")
+
+    const active = container.querySelector('[data-phase-state="active"]') as HTMLElement
+    expect(active.querySelector(".s02-breathe")).toBeTruthy()
+    const done = container.querySelector('[data-phase-state="done"]') as HTMLElement
+    expect(done.querySelector("svg")?.getAttribute("class")).toContain("motion-safe:animate")
+  })
 })

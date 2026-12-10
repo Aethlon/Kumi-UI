@@ -3,6 +3,10 @@ import * as React from "react"
 import { cn } from "@kumi/utils"
 
 const FADE_MS = 300
+/** Horizontal drag distance (px) that commits a swipe-dismiss. */
+const SWIPE_THRESHOLD = 80
+/** Direction-lock distance (px): past this the gesture is horizontal or a scroll. */
+const SWIPE_LOCK_PX = 8
 
 function EphemeralMessage({
   children,
@@ -21,6 +25,9 @@ function EphemeralMessage({
   const [fading, setFading] = React.useState(false)
   const [progress, setProgress] = React.useState(100)
   const [transitionMs, setTransitionMs] = React.useState(durationMs)
+  const [dragX, setDragX] = React.useState(0)
+  const [dragging, setDragging] = React.useState(false)
+  const [held, setHeld] = React.useState(false)
 
   const trackRef = React.useRef<HTMLSpanElement>(null)
   const barRef = React.useRef<HTMLSpanElement>(null)
@@ -30,6 +37,16 @@ function EphemeralMessage({
   const remainingRef = React.useRef(durationMs)
   const segmentStartRef = React.useRef(0)
   const pausedRef = React.useRef(false)
+  const hoverRef = React.useRef(false)
+  const holdRef = React.useRef(false)
+  const dragRef = React.useRef<{
+    id: number
+    x: number
+    y: number
+    dx: number
+    locked: boolean
+    cancelled: boolean
+  } | null>(null)
   const expiredRef = React.useRef(false)
   const reducedRef = React.useRef(false)
   const onExpireRef = React.useRef(onExpire)
@@ -113,6 +130,7 @@ function EphemeralMessage({
   function pause() {
     if (pausedRef.current || expiredRef.current) return
     pausedRef.current = true
+    setHeld(true)
     cancelFrame()
     const elapsed = Date.now() - segmentStartRef.current
     remainingRef.current = Math.max(0, remainingRef.current - elapsed)
@@ -130,6 +148,7 @@ function EphemeralMessage({
   function resume() {
     if (!pausedRef.current || expiredRef.current) return
     pausedRef.current = false
+    setHeld(false)
     if (reducedRef.current || remainingRef.current <= 0) {
       schedule(remainingRef.current)
       return
@@ -140,23 +159,100 @@ function EphemeralMessage({
     schedule(remainingRef.current)
   }
 
+  /* Swipe-to-dismiss + hold-to-pause (touch has no hover to pause with).
+     Holding pauses the countdown; dragging follows the finger 1:1 with no
+     transition, locks direction after 8px (a vertical drift is a scroll and
+     cancels), commits at 80px, snaps back fast below threshold. Pointer
+     capture keeps move/up aimed at the root; every path cleans up. */
+  function onPointerDown(event: React.PointerEvent<HTMLDivElement>) {
+    if (expiredRef.current) return
+    if (event.pointerType === "mouse" && event.button !== 0) return
+    dragRef.current = {
+      id: event.pointerId,
+      x: event.clientX,
+      y: event.clientY,
+      dx: 0,
+      locked: false,
+      cancelled: false,
+    }
+    holdRef.current = true
+    try {
+      event.currentTarget.setPointerCapture(event.pointerId)
+    } catch {
+      /* capture is best-effort (e.g. synthetic pointer ids in tests) */
+    }
+    pause()
+  }
+
+  function onPointerMove(event: React.PointerEvent<HTMLDivElement>) {
+    const drag = dragRef.current
+    if (!drag || drag.id !== event.pointerId) return
+    const dx = event.clientX - drag.x
+    const dy = event.clientY - drag.y
+    if (!drag.locked) {
+      if (Math.hypot(dx, dy) <= SWIPE_LOCK_PX) return
+      drag.locked = true
+      if (Math.abs(dy) > Math.abs(dx)) drag.cancelled = true
+    }
+    if (drag.locked && !drag.cancelled) {
+      drag.dx = dx
+      setDragging(true)
+      setDragX(dx)
+    }
+  }
+
+  function endDrag(commit: boolean) {
+    const drag = dragRef.current
+    if (!drag) return
+    dragRef.current = null
+    holdRef.current = false
+    setDragging(false)
+    if (!drag.cancelled && commit && Math.abs(drag.dx) >= SWIPE_THRESHOLD) {
+      // Committed: keep the finger position while the fade-out runs.
+      expire()
+      return
+    }
+    // Below threshold, cancelled, or pointer cancelled: snap back.
+    setDragX(0)
+    if (!hoverRef.current) resume()
+  }
+
   if (gone) return null
 
   return (
     <div
       data-slot="ephemeral-message"
+      data-swiping={dragging || undefined}
+      data-held={held || undefined}
       role="status"
-      onMouseEnter={pause}
-      onMouseLeave={resume}
+      onMouseEnter={() => {
+        hoverRef.current = true
+        pause()
+      }}
+      onMouseLeave={() => {
+        hoverRef.current = false
+        if (!holdRef.current) resume()
+      }}
       onFocus={pause}
       onBlur={resume}
+      onPointerDown={onPointerDown}
+      onPointerMove={onPointerMove}
+      onPointerUp={() => endDrag(true)}
+      onPointerCancel={() => endDrag(false)}
+      style={{
+        transform: `translateX(${dragX}px)`,
+        transition: dragging
+          ? "opacity 300ms var(--ease-snappy)"
+          : "transform 180ms var(--ease-snappy), opacity 300ms var(--ease-snappy)",
+      }}
       className={cn(
-        "relative overflow-hidden rounded-lg bg-secondary px-3 py-2.5 text-sm font-normal text-foreground shadow-[var(--shadow-surface)] transition-opacity duration-300 ease-[var(--ease-snappy)]",
+        "relative overflow-hidden rounded-lg bg-secondary px-3 py-2.5 text-sm font-normal text-foreground shadow-[var(--shadow-surface)] [touch-action:pan-y]",
         fading ? "opacity-0" : "opacity-100",
         className,
       )}
     >
       <span className="block">{children ?? text}</span>
+      <span className="sr-only">{held && !fading ? "Paused while held. " : ""}</span>
       <span
         aria-hidden
         ref={trackRef}

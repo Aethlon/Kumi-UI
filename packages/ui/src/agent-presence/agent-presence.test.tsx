@@ -26,11 +26,26 @@ describe("AgentPresence", () => {
     expect(agentPresenceVariants({ presence: "online" })).toContain("text-foreground")
     expect(agentPresenceVariants({ presence: "idle" })).toContain("text-muted-foreground")
   })
+
+  it("animates the dot on state change without gating the label", () => {
+    const { container, rerender } = render(<AgentPresence presence="online" />)
+    const dot = container.querySelector('[data-slot="agent-presence-dot"]')
+    // Motion-state evidence: the pop tween is shipped and the hue tween is
+    // reduced-motion guarded, never a playback timing assertion.
+    expect(dot?.className).toContain("s02-check-pop")
+    expect(dot?.className).toContain("transition-[background-color]")
+    expect(dot?.className).toContain("motion-reduce:transition-none")
+
+    rerender(<AgentPresence presence="busy" />)
+    expect(container.querySelector('[data-slot="agent-presence"]')?.getAttribute("data-presence")).toBe("busy")
+    expect(screen.getByText("Busy")).toBeTruthy()
+  })
 })
 
 describe("AgentPresenceExample", () => {
-  it("cycles connectivity", () => {
-    render(<Example />)
+  it("cycles connectivity and stays static under reduced motion", () => {
+    const { container } = render(<Example />)
+    expect(container.querySelector("[data-living]")?.getAttribute("data-living")).toBe("static")
     fireEvent.click(screen.getByRole("button", { name: "Cycle presence" }))
     expect(screen.getAllByText("Busy").length).toBeGreaterThanOrEqual(1)
   })

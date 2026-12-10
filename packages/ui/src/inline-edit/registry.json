@@ -20,7 +20,8 @@
   "registryDependencies": [
     "button",
     "input",
-    "label"
+    "label",
+    "@kumi/hooks"
   ],
   "capabilities": {
     "ssr": true,

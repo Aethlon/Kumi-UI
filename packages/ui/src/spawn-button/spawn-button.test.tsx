@@ -38,6 +38,17 @@ describe("SpawnButton", () => {
     expect(spawnButtonVariants({ variant: "ghost", size: "sm" })).toContain("font-normal")
   })
 
+  it("replays the state entrance and keeps a 44px touch target", () => {
+    const { container } = render(<SpawnButton />)
+    const before = container.querySelector('[data-motion="state"]')
+    fireEvent.click(screen.getByRole("button", { name: /Spawn subagent/ }))
+    expect(container.querySelector('[data-motion="state"]')).not.toBe(before)
+    const button = screen.getByRole("button", { name: /Spawning/ })
+    expect(button.className).toContain("min-h-11")
+    expect(button.className).toContain("active:scale-[0.98]")
+    expect(button.getAttribute("data-state")).toBe("spawning")
+  })
+
   it("example spawns through the controlled flow", async () => {
     render(<Example />)
     fireEvent.click(screen.getByRole("button", { name: /Spawn Builder/ }))

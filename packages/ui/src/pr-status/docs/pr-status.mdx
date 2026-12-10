@@ -38,7 +38,12 @@ import { PrStatus } from "@kumi/ui/pr-status"
 
 - Each state is an icon plus spelled-out text (`passed`, `failed`, `running`…); colour/background tints are never the only signal.
 - The running spinner uses `motion-safe:animate-spin`, so it collapses under `prefers-reduced-motion`.
-- The re-run control is a real `Button` with a visible focus ring.
+- The header summary is a polite live region, and the re-run control is a real `Button` with a visible focus ring, 44px tall on touch.
+
+## Motion
+
+- Rows cascade in once on mount (`s02-list-in`, ≤ 290ms).
+- When a check changes state, its icon re-enters with a short eased rise and the row tints in with `--ease-snappy`; nothing loops except the running spinner while a check is actually running.
 
 ## Do / Don't
 

@@ -54,6 +54,27 @@ function formatCompact(value: number) {
   return value.toLocaleString("en-US")
 }
 
+/* Keyed value cells re-mount on change and play one eased tween; the final
+   value is always the rendered text (reduced motion collapses the tween). */
+const ROLL_CLASS =
+  "inline-block animate-[s02-item-in_0.24s_var(--ease-snappy)_both] motion-reduce:animate-none"
+
+function RollValue({
+  value,
+  children,
+  className,
+}: {
+  value: number | string
+  children: React.ReactNode
+  className?: string
+}) {
+  return (
+    <span key={String(value)} data-motion="roll" className={cn(ROLL_CLASS, className)}>
+      {children}
+    </span>
+  )
+}
+
 function UsageQuota({
   quotas,
   title = "Usage quota",
@@ -76,17 +97,19 @@ function UsageQuota({
           <span className="truncate">{title}</span>
         </p>
         {quotas.length > 0 ? (
-          <Badge variant="outline" className="shrink-0">
-            <span className="font-dotmatrix tabular-nums">{highest}%</span>
+          <Badge variant="outline" className="shrink-0 transition-colors duration-200 ease-[var(--ease-snappy)]">
+            <span className="font-dotmatrix tabular-nums">
+              <RollValue value={highest}>{highest}%</RollValue>
+            </span>
             <span className="text-muted-foreground">peak</span>
           </Badge>
         ) : null}
       </div>
 
       {quotas.length === 0 ? (
-        <p className="py-2 text-sm font-normal text-muted-foreground">No quotas configured.</p>
+        <p className="animate-[s02-item-in_0.24s_var(--ease-snappy)_both] py-2 text-sm font-normal text-muted-foreground motion-reduce:animate-none">No quotas configured.</p>
       ) : (
-        <ul className="grid gap-3.5">
+        <ul className="s02-list-in grid gap-3.5">
           {quotas.map((quota, index) => {
             const safeLimit = Math.max(0, quota.limit)
             const clamped = Math.min(Math.max(0, quota.used), Math.max(safeLimit, 1))
@@ -100,7 +123,7 @@ function UsageQuota({
                 <div className="flex min-w-0 items-baseline justify-between gap-3">
                   <span className="truncate text-sm font-normal text-foreground">{quota.label}</span>
                   <span className="shrink-0 font-dotmatrix text-xs text-muted-foreground tabular-nums">
-                    {format(quotas[index]?.used ?? 0)}
+                    <RollValue value={quota.used}>{format(quotas[index]?.used ?? 0)}</RollValue>
                     <span className="text-muted-foreground/60"> / </span>
                     {format(safeLimit)}
                     {unit}
@@ -119,7 +142,7 @@ function UsageQuota({
                     <ProgressIndicator
                       className={cn(
                         tone === "rose" ? "bg-rx-rose" : tone === "amber" ? "bg-rx-amber" : "bg-brand",
-                        "motion-reduce:transition-none [&>span]:hidden",
+                        "transition-[width,background-color] duration-500 ease-[var(--ease-smooth)] motion-reduce:transition-none [&>span]:hidden",
                       )}
                     />
                   </ProgressTrack>
@@ -127,10 +150,17 @@ function UsageQuota({
                 <div className="flex flex-wrap items-baseline justify-between gap-x-3">
                   <span
                     className={cn(
-                      "font-dotmatrix text-[0.7rem] tabular-nums",
-                      over ? "text-rx-rose" : percent >= warningAt ? "text-rx-amber" : "text-muted-foreground",
+                      "flex items-center gap-1.5 font-dotmatrix text-[0.7rem] tabular-nums transition-colors duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none",
+                      over ? "text-foreground" : "text-muted-foreground",
                     )}
                   >
+                    <span
+                      aria-hidden
+                      className={cn(
+                        "size-1.5 shrink-0 rounded-full transition-colors duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none",
+                        over ? "bg-rx-rose" : percent >= warningAt ? "bg-rx-amber" : "bg-brand",
+                      )}
+                    />
                     {over
                       ? `OVER BY ${format(quota.used - safeLimit)}${unit}`
                       : `${format(remaining)} LEFT · ${percent}%`}

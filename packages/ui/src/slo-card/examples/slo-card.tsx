@@ -36,3 +36,5 @@ export function SloCardExample() {
     </div>
   )
 }
+
+export default SloCardExample

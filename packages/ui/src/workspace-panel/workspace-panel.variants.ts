@@ -1,8 +1,9 @@
 import { cva, type VariantProps } from "class-variance-authority"
 
-/* Tokens only: no palette utilities, no hex, no bold. */
+/* Tokens only: no palette utilities, no hex, no bold. Surface changes tween
+   (200ms, --ease-snappy) and collapse under prefers-reduced-motion. */
 export const workspacePanelVariants = cva(
-  "flex w-full max-w-2xl flex-col gap-3.5 font-normal text-foreground transition-colors duration-200 ease-[var(--ease-snappy)]",
+  "flex w-full min-w-0 max-w-2xl flex-col gap-3.5 font-normal text-foreground transition-[background-color,border-color,box-shadow,color] duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none",
   {
     variants: {
       variant: {

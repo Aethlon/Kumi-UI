@@ -36,6 +36,28 @@ describe("SubagentCard", () => {
     expect(subagentCardVariants({ variant: "quiet" })).toContain("bg-transparent")
   })
 
+  it("re-keys the status pill and rolls progress", () => {
+    const { container, rerender } = render(
+      <SubagentCard name="Builder" status="running" progress={40} />,
+    )
+    const statusBefore = container.querySelector('[data-motion="status"]')
+    const rollBefore = container.querySelector('[data-motion="roll"]')
+    rerender(<SubagentCard name="Builder" status="done" progress={100} />)
+    expect(container.querySelector('[data-motion="status"]')).not.toBe(statusBefore)
+    expect(container.querySelector('[data-motion="roll"]')).not.toBe(rollBefore)
+    expect(container.querySelector('[data-slot="progress"]')?.className).toContain(
+      "[&_[data-slot=progress-indicator]]:ease-[var(--ease-smooth)]",
+    )
+  })
+
+  it("keeps actions at touch size with press feedback", () => {
+    render(<SubagentCard name="Builder" onOpen={() => {}} onStop={() => {}} />)
+    const stop = screen.getByRole("button", { name: "Stop Builder" })
+    expect(stop.className).toContain("min-h-11")
+    expect(stop.className).toContain("active:scale-90")
+    expect(screen.getByRole("button", { name: "Open run" }).className).toContain("min-h-11")
+  })
+
   it("example advances progress and pauses on stop", () => {
     render(<Example />)
     fireEvent.click(screen.getByRole("button", { name: "Advance task" }))

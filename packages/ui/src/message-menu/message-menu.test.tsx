@@ -1,5 +1,5 @@
-import { fireEvent, render, screen, waitFor } from "@testing-library/react"
-import { describe, expect, it, vi } from "vitest"
+import { act, fireEvent, render, screen, waitFor } from "@testing-library/react"
+import { afterEach, describe, expect, it, vi } from "vitest"
 
 import { MessageMenu } from "./message-menu"
 import { messageMenuVariants } from "./message-menu.variants"
@@ -49,5 +49,57 @@ describe("MessageMenu", () => {
     fireEvent.click(screen.getByRole("button", { name: "Message actions menu" }))
     fireEvent.click(await screen.findByRole("menuitem", { name: /Unpin/ }))
     await waitFor(() => expect(container.textContent).not.toContain("Pinned"))
+  })
+})
+
+describe("MessageMenu long press", () => {
+  afterEach(() => {
+    vi.useRealTimers()
+    vi.clearAllMocks()
+  })
+
+  it("opens the menu at the threshold and swallows the following click", async () => {
+    vi.useFakeTimers()
+    const { container } = render(<MessageMenu copyText="Hello" onCopy={() => undefined} />)
+    const host = container.querySelector('[data-slot="message-menu"]') as HTMLElement
+    fireEvent.pointerDown(host, { clientX: 0, clientY: 0, button: 0 })
+    expect(host.getAttribute("data-pressing")).toBe("true")
+    act(() => {
+      vi.advanceTimersByTime(500)
+    })
+    vi.useRealTimers()
+    expect(await screen.findByRole("menuitem", { name: /Copy/ })).toBeTruthy()
+    // The click that follows the held pointer must not toggle the menu shut.
+    fireEvent.pointerUp(host)
+    fireEvent.click(screen.getByRole("button", { name: "Message actions menu" }))
+    expect(screen.queryByRole("menuitem", { name: /Copy/ })).toBeTruthy()
+  })
+
+  it("cancels on a 10px move and on Escape", async () => {
+    vi.useFakeTimers()
+    const { container } = render(<MessageMenu copyText="Hello" onCopy={() => undefined} />)
+    const host = container.querySelector('[data-slot="message-menu"]') as HTMLElement
+
+    fireEvent.pointerDown(host, { clientX: 0, clientY: 0, button: 0 })
+    fireEvent.pointerMove(host, { clientX: 10, clientY: 0 })
+    expect(host.getAttribute("data-pressing")).toBeNull()
+    act(() => {
+      vi.advanceTimersByTime(1000)
+    })
+
+    fireEvent.pointerDown(host, { clientX: 0, clientY: 0, button: 0 })
+    fireEvent.keyDown(host, { key: "Escape" })
+    act(() => {
+      vi.advanceTimersByTime(1000)
+    })
+    vi.useRealTimers()
+    expect(screen.queryByRole("menuitem")).toBeNull()
+  })
+
+  it("trigger carries press polish and a 44px touch target", () => {
+    render(<MessageMenu />)
+    const trigger = screen.getByRole("button", { name: "Message actions menu" })
+    expect(trigger.className).toContain("active:scale-[0.98]")
+    expect(trigger.className).toContain("min-h-11")
   })
 })

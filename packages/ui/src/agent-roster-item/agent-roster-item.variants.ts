@@ -2,7 +2,7 @@ import { cva, type VariantProps } from "class-variance-authority"
 
 /* Tokens only: no palette utilities, no hex, no bold. */
 export const agentRosterItemVariants = cva(
-  "flex w-full items-center justify-between gap-3 rounded-lg px-2.5 py-2 text-left font-normal transition-colors duration-150 ease-[var(--ease-snappy)] outline-none",
+  "flex w-full min-w-0 items-center justify-between gap-3 rounded-lg px-2.5 py-2 text-left font-normal outline-none transition-[background-color,color,box-shadow,transform] duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none",
   {
     variants: {
       variant: {

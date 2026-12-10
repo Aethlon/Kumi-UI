@@ -61,4 +61,34 @@ describe("BuildStatusCard", () => {
     expect(screen.getByText("Queued")).toBeTruthy()
     expect(screen.queryByRole("progressbar")).toBeNull()
   })
+
+  it("grows the progress fill to its final width with a reduced-motion-safe transition", () => {
+    const { container } = render(<BuildStatusCard status="running" steps={STEPS} />)
+    const fill = container.querySelector('[data-slot="build-progress-fill"]') as HTMLElement
+    expect(fill.dataset.ready).toBe("true")
+    expect(fill.style.width).toBe("33%")
+    expect(fill.className).toContain("transition-[width]")
+    expect(fill.className).toContain("motion-reduce:transition-none")
+  })
+
+  it("staggers step entrances within the 300ms budget", () => {
+    const many: BuildStep[] = Array.from({ length: 9 }, (_, index) => ({
+      id: `s${index}`,
+      label: `Step ${index}`,
+      status: "passed" as const,
+    }))
+    const { container } = render(<BuildStatusCard status="passed" steps={many} />)
+    const rows = Array.from(container.querySelectorAll("[data-build-step]")) as HTMLElement[]
+    expect(rows[0]?.style.animationDelay).toBe("0ms")
+    expect(rows[1]?.style.animationDelay).toBe("40ms")
+    expect(rows.at(-1)?.style.animationDelay).toBe("280ms")
+    for (const row of rows) expect(row.className).toContain("s02-reveal")
+  })
+
+  it("stages the retry action and keeps it a 44px touch target", () => {
+    const { container } = render(<BuildStatusCard status="failed" steps={STEPS} onRetry={() => {}} />)
+    expect(container.querySelector('[data-slot="build-retry"]')?.className).toContain("s02-reveal")
+    const retry = screen.getByRole("button", { name: /Retry build/ })
+    expect(retry.className).toContain("min-h-11")
+  })
 })

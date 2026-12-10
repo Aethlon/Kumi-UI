@@ -33,3 +33,9 @@ import { DelegationChain } from "@kumi/ui/delegation-chain"
 
 - Do keep the chain ordered parent first and one task per node.
 - Don't duplicate statuses here when a summary pill elsewhere already reports them.
+
+## Motion
+
+- Nodes stagger in once; selecting a node tweens its surface, the connector tone and the live detail line.
+- Status pills re-enter when their status changes, and rows carry eased hover/press states with `active:scale-[0.99]`.
+- All motion collapses under `prefers-reduced-motion`.

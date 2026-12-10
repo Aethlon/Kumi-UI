@@ -34,6 +34,28 @@ describe("AgentRow", () => {
     expect(agentRowVariants({ state: "selected" })).toContain("bg-accent/70")
     expect(agentRowMainVariants({ interactive: true })).toContain("focus-visible:ring-3")
   })
+
+  it("marks selection and tweens the status pill between states", () => {
+    const { container, rerender } = render(<AgentRow name="Atlas" status="running" selected />)
+    const row = container.querySelector('[data-slot="agent-row"]')
+    expect(row?.getAttribute("data-status")).toBe("running")
+    expect(row?.getAttribute("data-selected")).toBe("true")
+
+    const pill = () => container.querySelector('[data-slot="agent-status-pill"]')?.parentElement
+    expect(pill()?.className).toContain("animate-[s02-fade-in_200ms_var(--ease-snappy)]")
+
+    rerender(<AgentRow name="Atlas" status="complete" selected />)
+    expect(row?.getAttribute("data-status")).toBe("complete")
+    expect(screen.getByText("Done")).toBeTruthy()
+  })
+
+  it("keeps eased press feedback and a 44px touch target on the row body", () => {
+    render(<AgentRow name="Atlas" onSelect={() => undefined} />)
+    const button = screen.getByRole("button", { name: "Atlas" })
+    expect(button.className).toContain("active:scale-[0.995]")
+    expect(button.className).toContain("min-h-11")
+    expect(button.className).toContain("duration-200")
+  })
 })
 
 describe("AgentRowExample", () => {

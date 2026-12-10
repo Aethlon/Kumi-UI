@@ -42,8 +42,26 @@ describe("HeartbeatMonitor", () => {
 
   it("has no looping animation on the trace", () => {
     const { container } = render(<HeartbeatMonitor status="live" />)
-    expect(container.querySelector('[data-slot="heartbeat-monitor"] · svg') !== null || container.querySelector("svg")).toBeTruthy()
-    expect(container.innerHTML).not.toContain("animate-")
+    expect(container.querySelector("svg")).toBeTruthy()
+    expect(container.innerHTML).not.toMatch(/animate-(?!none)/)
     expect(container.innerHTML).not.toContain("<style")
+  })
+
+  it("breathes only the live dot and stages the trace entrance", () => {
+    const { container, rerender } = render(<HeartbeatMonitor status="live" beats={3} />)
+    expect(container.querySelector(".s02-breathe")?.className).toContain("bg-rx-emerald")
+    const svg = () => container.querySelector('svg[role="img"]')
+    expect(svg()?.getAttribute("class")).toContain("s02-reveal")
+    expect(svg()?.getAttribute("class")).toContain("motion-reduce:animate-none")
+
+    rerender(<HeartbeatMonitor status="down" beats={3} />)
+    expect(container.querySelector(".s02-breathe")).toBeNull()
+  })
+
+  it("replays the last-beat pop when the timestamp changes", () => {
+    const { rerender } = render(<HeartbeatMonitor lastBeat="08:42:17" />)
+    expect(screen.getByText("08:42:17").className).toContain("s02-pop-in")
+    rerender(<HeartbeatMonitor lastBeat="08:42:19" />)
+    expect(screen.getByText("08:42:19").className).toContain("s02-pop-in")
   })
 })

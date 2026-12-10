@@ -1,5 +1,5 @@
 import "@testing-library/jest-dom/vitest"
-import { fireEvent, render, screen } from "@testing-library/react"
+import { fireEvent, render, screen, waitFor } from "@testing-library/react"
 import { describe, expect, it, vi } from "vitest"
 
 import { NodeCanvas } from "./node-canvas"
@@ -53,5 +53,41 @@ describe("NodeCanvas", () => {
         expect.objectContaining({ source: "trg", target: expect.stringMatching(/^n-/) }),
       ]),
     )
+  })
+
+  it("stages floating controls: menu and inspector exits finish before unmount", async () => {
+    render(<NodeCanvas defaultNodes={SAMPLE_NODES} defaultEdges={SAMPLE_EDGES} />)
+
+    fireEvent.click(screen.getByRole("button", { name: /Add node/ }))
+    const menu = screen.getByRole("menu", { name: "Add node kind" })
+    expect(menu.className).toContain("s02-menu-in")
+    expect(screen.getByRole("menuitem", { name: /Tool/ }).className).toContain("max-sm:min-h-11")
+
+    fireEvent.click(screen.getByRole("menuitem", { name: /Tool/ }))
+    const closing = screen.getByRole("menu", { name: "Add node kind" })
+    expect(closing.getAttribute("data-closed")).toBe("")
+    expect(closing.className).toContain("s02-menu-out")
+    await waitFor(() => expect(screen.queryByRole("menu", { name: "Add node kind" })).toBeNull())
+
+    fireEvent.click(screen.getByRole("button", { name: "Hide inspector" }))
+    const aside = document.querySelector('[aria-label="Node inspector"]')
+    expect(aside?.getAttribute("data-closed")).toBe("")
+    expect(aside?.className).toContain("s02-pop-out")
+    await waitFor(() => expect(document.querySelector('[aria-label="Node inspector"]')).toBeNull())
+
+    fireEvent.click(screen.getByRole("button", { name: "Show inspector" }))
+    expect(document.querySelector('[aria-label="Node inspector"]')?.className).toContain("s02-pop-in")
+  })
+
+  it("animates the graph once on mount and keeps ports touch-sized", () => {
+    const { container } = render(
+      <NodeCanvas defaultNodes={SAMPLE_NODES} defaultEdges={SAMPLE_EDGES} />,
+    )
+    const world = container.querySelector(".s02-list-in.contents")
+    expect(world?.children.length).toBe(SAMPLE_NODES.length)
+    const port = screen.getByRole("button", { name: "Connect from Webhook ingest Out" })
+    expect(port.className).toContain("before:-inset-4")
+    expect(port.className).toContain("motion-reduce:transition-none")
+    expect(container.querySelector(".s02-menu-in")).toBeTruthy()
   })
 })

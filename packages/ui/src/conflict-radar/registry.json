@@ -2,11 +2,11 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "conflict-radar",
   "type": "registry:ui",
-  "title": "Conflict radar",
-  "description": "Concurrent branch conflict resolver with merge gate.",
+  "title": "Conflict Radar",
+  "description": "Per-file merge conflicts with one resolution pick per branch and a merge action.",
   "category": "Agents",
   "version": "0.1.0",
-  "status": "ready",
+  "status": "stable",
   "files": [
     {
       "path": "packages/ui/src/conflict-radar/conflict-radar.tsx",
@@ -19,5 +19,8 @@
     "keyboardNavigation": true,
     "responsive": true,
     "reducedMotion": true
-  }
+  },
+  "dependencies": ["@phosphor-icons/react"],
+  "registryDependencies": ["button"],
+  "tags": ["conflict-radar", "agents", "merge", "conflicts", "worktree"]
 }

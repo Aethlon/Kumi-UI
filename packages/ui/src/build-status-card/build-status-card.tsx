@@ -1,3 +1,4 @@
+import * as React from "react"
 import { CheckCircle, CircleNotch, Clock, Hammer, Minus, XCircle } from "@phosphor-icons/react"
 
 import { Badge } from "../badge/badge"
@@ -55,6 +56,13 @@ const STEP_WORD: Record<BuildStepStatus, string> = {
   skipped: "Skipped",
 }
 
+/* Staggered entrance for the step list: 40ms per row, capped at 280ms so the
+   whole cascade settles well inside the 300ms budget. Reduced motion resets
+   the delay globally in choreography.css. */
+function staggerDelay(index: number) {
+  return `${Math.min(index * 40, 280)}ms`
+}
+
 function BuildStatusCard({
   className,
   variant = "default",
@@ -70,6 +78,9 @@ function BuildStatusCard({
   children,
   ...props
 }: BuildStatusCardProps & BuildStatusCardVariantProps) {
+  const [mounted, setMounted] = React.useState(false)
+  React.useEffect(() => setMounted(true), [])
+
   const completed = steps.filter(
     (step) => step.status === "passed" || step.status === "failed" || step.status === "skipped",
   ).length
@@ -80,6 +91,7 @@ function BuildStatusCard({
     <div
       data-slot="build-status-card"
       data-status={status}
+      data-mounted={mounted ? "true" : "false"}
       className={cn(buildStatusCardVariants({ variant, size }), className)}
       {...props}
     >
@@ -87,7 +99,7 @@ function BuildStatusCard({
         <div className="flex min-w-0 items-center gap-2.5">
           <span
             aria-hidden
-            className="inline-flex size-8 shrink-0 items-center justify-center rounded-lg border border-border/35 bg-muted/50 text-muted-foreground"
+            className="inline-flex size-8 shrink-0 items-center justify-center rounded-lg border border-border/35 bg-muted/50 text-muted-foreground transition-colors duration-200 ease-[var(--ease-snappy)]"
           >
             <Hammer size={16} weight="light" aria-hidden="true" />
           </span>
@@ -104,7 +116,14 @@ function BuildStatusCard({
             ) : null}
           </span>
         </div>
-        <Badge variant="outline" className={cn("shrink-0 font-dotmatrix text-[0.65rem]", STATUS_BADGE_CLASS[status])}>
+        <Badge
+          variant="outline"
+          data-build-status={status}
+          className={cn(
+            "shrink-0 font-dotmatrix text-[0.65rem] transition-colors duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none",
+            STATUS_BADGE_CLASS[status],
+          )}
+        >
           {STATUS_WORD[status]}
         </Badge>
       </div>
@@ -113,7 +132,9 @@ function BuildStatusCard({
         <p aria-live="polite" className="flex flex-wrap items-center gap-x-2 font-dotmatrix text-xs text-muted-foreground tabular-nums">
           {duration ? <span>{duration}</span> : null}
           {duration && steps.length > 0 ? <span aria-hidden>·</span> : null}
-          {steps.length > 0 ? <span>{`${completed}/${steps.length} STEPS`}</span> : null}
+          {steps.length > 0 ? (
+            <span key={completed} className="s02-reveal inline-block">{`${completed}/${steps.length} STEPS`}</span>
+          ) : null}
         </p>
       ) : null}
 
@@ -129,25 +150,28 @@ function BuildStatusCard({
         >
           <span
             aria-hidden
+            data-slot="build-progress-fill"
+            data-ready={mounted ? "true" : "false"}
             className={cn(
-              "block h-full transition-[width] duration-500 ease-[var(--ease-smooth)] motion-reduce:transition-none",
+              "block h-full rounded-full transition-[width] duration-500 ease-[var(--ease-smooth)] motion-reduce:transition-none",
               STATUS_BAR_CLASS[status],
             )}
-            style={{ width: `${percent}%` }}
+            style={{ width: `${mounted ? percent : 0}%` }}
           />
         </div>
       ) : null}
 
       {steps.length > 0 ? (
         <ul className="flex flex-col">
-          {steps.map((step) => {
+          {steps.map((step, index) => {
             const Icon = STEP_ICON[step.status]
             return (
               <li
                 key={step.id}
                 data-build-step={step.id}
                 data-status={step.status}
-                className="flex items-center justify-between gap-3 border-b border-border/35 py-2 last:border-b-0"
+                style={{ animationDelay: staggerDelay(index) }}
+                className="s02-reveal flex items-center justify-between gap-3 border-b border-border/35 py-2 last:border-b-0"
               >
                 <span className="flex min-w-0 items-center gap-2">
                   <Icon
@@ -155,6 +179,7 @@ function BuildStatusCard({
                     weight="light"
                     aria-hidden="true"
                     className={cn(
+                      "transition-colors duration-200 ease-[var(--ease-snappy)]",
                       STEP_CLASS[step.status],
                       step.status === "running" && "animate-spin motion-reduce:animate-none",
                     )}
@@ -165,7 +190,14 @@ function BuildStatusCard({
                   {step.duration ? (
                     <span className="font-dotmatrix text-xs text-muted-foreground tabular-nums">{step.duration}</span>
                   ) : null}
-                  <span className={cn("text-xs", STEP_CLASS[step.status])}>{STEP_WORD[step.status]}</span>
+                  <span
+                    className={cn(
+                      "text-xs transition-colors duration-200 ease-[var(--ease-snappy)]",
+                      STEP_CLASS[step.status],
+                    )}
+                  >
+                    {STEP_WORD[step.status]}
+                  </span>
                 </span>
               </li>
             )
@@ -174,14 +206,14 @@ function BuildStatusCard({
       ) : null}
 
       {showRetry ? (
-        <div className="flex">
+        <div data-slot="build-retry" className="s02-reveal flex">
           <Button
             type="button"
             variant="secondary"
             size="sm"
             disabled={disabled}
             onClick={onRetry}
-            className="shrink-0"
+            className="min-h-11 shrink-0 sm:min-h-7"
           >
             Retry build
           </Button>

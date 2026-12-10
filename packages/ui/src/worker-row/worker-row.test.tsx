@@ -37,6 +37,19 @@ describe("WorkerRow", () => {
     expect(workerRowVariants({ variant: "boxed" })).toContain("border-border/35")
     expect(workerRowVariants({ size: "compact" })).toContain("min-h-10")
   })
+
+  it("tweens selection and progress with motion-safe classes", () => {
+    render(<WorkerRow name="Builder" status="running" progress={62} selected onSelect={() => {}} />)
+    const button = screen.getByRole("button", { name: "Builder" })
+    expect(button.getAttribute("data-selected")).toBe("true")
+    expect(button.hasAttribute("data-interactive")).toBe(true)
+    expect(button.className).toContain("active:scale-[0.995]")
+    expect(button.className).toContain("focus-visible:ring-3")
+
+    const bar = button.querySelector('[role="progressbar"] > span')
+    expect(bar?.className).toContain("duration-500")
+    expect(bar?.className).toContain("motion-reduce:transition-none")
+  })
 })
 
 describe("WorkerRowExample", () => {

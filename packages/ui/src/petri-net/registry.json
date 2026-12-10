@@ -9,7 +9,7 @@
   "status": "stable",
   "files": [
     {
-      "path": "packages/ui/src/agents/petri-net/petri-net.tsx",
+      "path": "packages/ui/src/petri-net/petri-net.tsx",
       "type": "registry:ui"
     }
   ],

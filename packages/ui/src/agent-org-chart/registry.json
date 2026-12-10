@@ -9,7 +9,7 @@
   "status": "stable",
   "files": [
     {
-      "path": "packages/ui/src/agents/agent-org-chart/agent-org-chart.tsx",
+      "path": "packages/ui/src/agent-org-chart/agent-org-chart.tsx",
       "type": "registry:ui"
     }
   ],

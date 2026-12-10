@@ -24,3 +24,5 @@ export function MessageSearchExample() {
     </div>
   )
 }
+
+export default MessageSearchExample

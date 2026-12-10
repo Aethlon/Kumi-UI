@@ -32,3 +32,9 @@ A responsive grid of `MediaCard`s where starting one item pauses any other.
 
 - Do control `playingId` when playback must sync with an external player.
 - Don't use a grid for a long rail — use `media-row` for horizontal browsing.
+
+## Micro-interactions
+
+- Tiles press with `active:scale-[0.98]` (120ms) while their play button is pressed, and the header badge pops between "N videos" and "1 playing" as playback changes.
+- Optional `onLongPress` (500ms hold with a filling brand bar) fires instead of toggling playback; each card's play button is the visible equivalent control, and Shift+F10 / ContextMenu on the focused play button fires the same callback.
+- The example cycles playback every 3s, pausing on hover/focus and stopping permanently on first play/pause interaction; no loop under reduced motion.

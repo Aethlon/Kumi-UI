@@ -120,6 +120,7 @@ function AgentSequence({
                   size="icon-xs"
                   variant="ghost"
                   aria-label="Reset sequence"
+                  className="min-h-11 min-w-11 active:scale-95 sm:min-h-0 sm:min-w-0"
                   onClick={() => {
                     setPlaying(false)
                     setActiveStep(0)
@@ -134,10 +135,10 @@ function AgentSequence({
                     if (!playing && activeStep >= messages.length - 1) setActiveStep(0)
                     setPlaying((p) => !p)
                   }}
-                  className="gap-1"
+                  className="min-h-11 gap-1 active:scale-[0.98] sm:min-h-0"
                 >
                   {playing ? <Pause size={11} weight="light" /> : <Play size={11} weight="light" />}
-                  {playing ? "Pause" : "Replay"}
+                  {playing ? "Pause" : "Play"}
                 </Button>
               </>
             ) : null}
@@ -156,7 +157,7 @@ function AgentSequence({
         />
       ) : null}
 
-      <div className="overflow-x-auto pb-1">
+      <div className="overflow-x-auto overscroll-contain pb-1">
         <svg
           viewBox={`0 0 ${VIEW_WIDTH} ${height}`}
           role="img"
@@ -176,7 +177,14 @@ function AgentSequence({
               >
                 <path
                   d="M0,0 L8,4 L0,8 z"
-                  style={{ fill: kind === "reply" ? "var(--muted-foreground)" : "var(--foreground)" }}
+                  style={{
+                    fill:
+                      kind === "reply"
+                        ? "var(--rx-sky)"
+                        : kind === "retry"
+                          ? "var(--rx-amber)"
+                          : "var(--brand)",
+                  }}
                 />
               </marker>
             ))}
@@ -200,8 +208,8 @@ function AgentSequence({
                   rx="8"
                   fill="var(--muted)"
                   fillOpacity="0.22"
-                  stroke="var(--foreground)"
-                  strokeOpacity="0.35"
+                  stroke="var(--rx-amber)"
+                  strokeOpacity="0.5"
                   strokeDasharray="4 4"
                 />
                 <rect x={rectX + 8} y={rectY - 9} width={tagW} height="18" rx="5" fill="var(--foreground)" />
@@ -238,7 +246,8 @@ function AgentSequence({
                   width={boxW}
                   height={BOX_H}
                   rx="8"
-                  fill={highlighted ? "var(--foreground)" : "var(--muted)"}
+                  fill={highlighted ? "var(--brand)" : "var(--muted)"}
+                  className="transition-[fill] duration-200 ease-[var(--ease-snappy)]"
                 />
                 <text
                   x={x}
@@ -246,7 +255,7 @@ function AgentSequence({
                   textAnchor="middle"
                   fontSize="12"
                   style={{
-                    fill: highlighted ? "var(--background)" : "var(--foreground)",
+                    fill: highlighted ? "var(--brand-foreground)" : "var(--foreground)",
                     fontFamily: "var(--font-sans)",
                   }}
                 >
@@ -256,6 +265,7 @@ function AgentSequence({
             )
           })}
 
+          <g className="s02-list-in">
           {messages.map((msg, idx) => {
             const fromIndex = indexById.get(msg.from)
             const toIndex = indexById.get(msg.to)
@@ -267,69 +277,95 @@ function AgentSequence({
             const isSelf = fromIndex === toIndex
             const isSelected = activeStep === idx
             const dimmed = playing && idx > activeStep
-            const stroke = kind === "reply" ? "var(--muted-foreground)" : "var(--foreground)"
+            const stroke =
+              kind === "reply"
+                ? "var(--rx-sky)"
+                : kind === "retry"
+                  ? "var(--rx-amber)"
+                  : "var(--brand)"
             const chipW = Math.min(260, msg.label.length * 6.3 + 18)
             const rawChipX = isSelf ? x1 + 44 : (x1 + x2) / 2
             const chipX = Math.min(VIEW_WIDTH - chipW / 2 - 8, Math.max(chipW / 2 + 8, rawChipX))
 
             return (
-              <g
-                key={idx}
-                opacity={dimmed ? 0.25 : 1}
-                style={{ cursor: "pointer" }}
-                onClick={() => {
-                  setPlaying(false)
-                  setActiveStep(idx)
-                }}
-              >
-                {isSelf ? (
-                  <path
-                    d={`M ${x1} ${y - 8} C ${x1 + 52} ${y - 8}, ${x1 + 52} ${y + 16}, ${x1 + 2} ${y + 16}`}
-                    fill="none"
-                    stroke={stroke}
-                    strokeWidth={isSelected ? 2 : 1.35}
-                    strokeDasharray={kind === "reply" ? "5 4" : undefined}
-                    markerEnd={`url(#${markerId(kind)})`}
-                  />
-                ) : (
-                  <line
-                    x1={x1}
-                    x2={x2}
-                    y1={y}
-                    y2={y}
-                    stroke={stroke}
-                    strokeWidth={isSelected ? 2 : 1.35}
-                    strokeDasharray={kind === "reply" ? "5 4" : undefined}
-                    markerEnd={`url(#${markerId(kind)})`}
-                  />
-                )}
-                <rect
-                  x={chipX - chipW / 2}
-                  y={y - 25}
-                  width={chipW}
-                  height="18"
-                  rx="6"
-                  fill={isSelected ? "var(--foreground)" : "var(--muted)"}
-                />
-                <text
-                  x={chipX}
-                  y={y - 12.5}
-                  textAnchor="middle"
-                  fontSize="10"
-                  style={{
-                    fill: isSelected ? "var(--background)" : "var(--foreground)",
-                    fontFamily: "var(--font-dotmatrix)",
+              <g key={idx}>
+                <g
+                  opacity={dimmed ? 0.25 : 1}
+                  role="button"
+                  tabIndex={0}
+                  aria-label={`Hop ${idx + 1}: ${msg.from} to ${msg.to} — ${msg.label}`}
+                  aria-pressed={isSelected}
+                  className="cursor-pointer outline-none transition-opacity duration-200 ease-[var(--ease-snappy)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+                  onKeyDown={(event) => {
+                    if (event.key === "Enter" || event.key === " ") {
+                      event.preventDefault()
+                      setPlaying(false)
+                      setActiveStep(idx)
+                    }
+                  }}
+                  onClick={() => {
+                    setPlaying(false)
+                    setActiveStep(idx)
                   }}
                 >
-                  {msg.label}
-                </text>
+                  {/* 44px row hit area: the visible line is 1–2px thin. */}
+                  <rect x={0} y={y - 32} width={VIEW_WIDTH} height={ROW_H} fill="transparent" />
+                  {isSelf ? (
+                    <path
+                      d={`M ${x1} ${y - 8} C ${x1 + 52} ${y - 8}, ${x1 + 52} ${y + 16}, ${x1 + 2} ${y + 16}`}
+                      fill="none"
+                      stroke={stroke}
+                      strokeWidth={isSelected ? 2 : 1.35}
+                      strokeDasharray={kind === "reply" ? "5 4" : undefined}
+                      markerEnd={`url(#${markerId(kind)})`}
+                      className="transition-[stroke,stroke-width] duration-200 ease-[var(--ease-snappy)]"
+                    />
+                  ) : (
+                    <line
+                      x1={x1}
+                      x2={x2}
+                      y1={y}
+                      y2={y}
+                      stroke={stroke}
+                      strokeWidth={isSelected ? 2 : 1.35}
+                      strokeDasharray={kind === "reply" ? "5 4" : undefined}
+                      markerEnd={`url(#${markerId(kind)})`}
+                      className="transition-[stroke,stroke-width] duration-200 ease-[var(--ease-snappy)]"
+                    />
+                  )}
+                  <rect
+                    x={chipX - chipW / 2}
+                    y={y - 25}
+                    width={chipW}
+                    height="18"
+                    rx="6"
+                    fill={isSelected ? "var(--brand)" : "var(--muted)"}
+                    className="transition-[fill] duration-200 ease-[var(--ease-snappy)]"
+                  />
+                  <text
+                    x={chipX}
+                    y={y - 12.5}
+                    textAnchor="middle"
+                    fontSize="10"
+                    style={{
+                      fill: isSelected ? "var(--brand-foreground)" : "var(--foreground)",
+                      fontFamily: "var(--font-dotmatrix)",
+                    }}
+                  >
+                    {msg.label}
+                  </text>
+                </g>
               </g>
             )
           })}
+          </g>
         </svg>
       </div>
 
-      <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg bg-muted/40 px-3 py-2 text-xs">
+      <div
+        aria-live="polite"
+        className="flex flex-wrap items-center justify-between gap-2 rounded-lg bg-muted/40 px-3 py-2 text-xs"
+      >
         {selectedMsg ? (
           <>
             <span className="font-dotmatrix text-foreground">

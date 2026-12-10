@@ -21,7 +21,7 @@
     "reducedMotion": true
   },
   "dependencies": ["@phosphor-icons/react", "class-variance-authority"],
-  "registryDependencies": ["source-card"],
+  "registryDependencies": ["@kumi/utils", "source-card"],
   "variants": {
     "variant": ["default", "quiet"],
     "size": ["sm", "md"]

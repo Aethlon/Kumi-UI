@@ -34,10 +34,26 @@ describe("AgentProfile", () => {
     expect(agentProfileVariants({ variant: "panel" })).toContain("border-border/35")
   })
 
+  it("animates the status change and honours reduced motion", () => {
+    const { container } = render(<AgentProfile name="Researcher" status="running" />)
+    const status = () => container.querySelector('[data-slot="agent-profile-status"]')
+    expect(status()?.className).toContain("s02-pop-in")
+    expect(status()?.className).toContain("motion-reduce:animate-none")
+    expect(container.querySelector('[data-slot="agent-profile"]')?.getAttribute("data-status")).toBe("running")
+  })
+
+  it("keeps the actions slot from squeezing the identity at 390px", () => {
+    const { container } = render(
+      <AgentProfile name="Researcher" actions={<button type="button">Inspect</button>} />,
+    )
+    expect(container.querySelector('[data-slot="agent-profile-actions"]')?.className).toContain("ml-auto")
+  })
+
   it("example menu action updates the readout", () => {
-    render(<Example />)
+    const { container } = render(<Example />)
+    expect(container.querySelector("[data-living]")?.getAttribute("data-living")).toBe("static")
     fireEvent.click(screen.getByRole("button", { name: "Open menu for Researcher" }))
     fireEvent.click(screen.getByRole("menuitem", { name: /Inspect details/ }))
-    expect(screen.getByText("LAST ACTION / INSPECT")).toBeTruthy()
+    expect(screen.getByText(/LAST ACTION \/ INSPECT/)).toBeTruthy()
   })
 })

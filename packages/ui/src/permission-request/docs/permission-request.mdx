@@ -39,10 +39,9 @@ export default function PermissionRequestDemo() {
 
 ## Motion
 
-- State morphs (pending → approved, running → complete) fade and shift a few pixels with ease-smooth.
-- Spinners and breathing dots are the only continuous motion, and they stop when the state settles.
-- prefers-reduced-motion is honoured globally, so motion collapses for users who request it.
-- Transitions are eased tweens only — never spring physics.
+- The prompt collapses (`grid-template-rows: 1fr -> 0fr`) while the decision summary expands, both with `--ease-smooth`.
+- Focus moves to Revoke on a decision and back to Deny when it is revoked.
+- Reduced motion swaps both rows instantly while keeping the same focus order.
 
 ## When to use
 

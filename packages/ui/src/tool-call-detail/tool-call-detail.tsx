@@ -107,20 +107,18 @@ function ToolCallDetail({
       />
       {argsEntries ? <ToolArgumentsView args={argsEntries} title="Argument rows" variant="plain" /> : null}
       <div className="flex flex-wrap items-center justify-between gap-2">
-          <div className="flex min-w-0 flex-wrap gap-1.5">
+          <div className="s02-list-in flex min-w-0 flex-wrap gap-1.5">
             {meta.map((item) => (
-              <span key={item.label} className="inline-flex items-center gap-1.5 rounded-lg border border-border/35 bg-muted/40 px-2 py-1 font-dotmatrix text-[0.65rem] tracking-widest whitespace-nowrap text-muted-foreground uppercase">
+              <span key={item.label} className="inline-flex items-center gap-1.5 rounded-lg border border-border/35 bg-muted/40 px-2 py-1 font-dotmatrix text-[0.65rem] tracking-widest whitespace-nowrap text-muted-foreground uppercase transition-colors duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none">
                 {item.label} <span className="text-foreground normal-case tabular-nums">{item.value}</span>
               </span>
             ))}
           </div>
-          <Button type="button" size="xs" variant="ghost" onClick={handleCopy} aria-label={copied ? "Copied" : "Copy call summary"}>
-            {copied ? (
-              <Check size={14} weight="light" aria-hidden data-icon="inline-start" />
-            ) : (
-              <Copy size={14} weight="light" aria-hidden data-icon="inline-start" />
-            )}
-            {copied ? "Copied" : "Copy summary"}
+          <Button type="button" size="xs" variant="ghost" onClick={handleCopy} aria-label={copied ? "Copied" : "Copy call summary"} className="max-sm:min-h-11">
+            <span key={copied ? "check" : "copy"} className="s02-check-pop inline-flex" aria-hidden>
+              {copied ? <Check size={14} weight="light" /> : <Copy size={14} weight="light" />}
+            </span>
+            <span aria-live="polite">{copied ? "Copied" : "Copy summary"}</span>
           </Button>
       </div>
     </div>

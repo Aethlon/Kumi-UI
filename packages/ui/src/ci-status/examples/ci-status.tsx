@@ -38,3 +38,5 @@ export function CiStatusExample() {
     </div>
   )
 }
+
+export default CiStatusExample

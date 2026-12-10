@@ -50,6 +50,12 @@ function AgentSteering({
   const trimmed = draft.trim()
   const queuedCount = notes.filter((n) => n.state === "queued").length
   const appliedCount = notes.filter((n) => n.state === "applied").length
+  const normalizedStatus = status.toLowerCase()
+  const pillStatus = normalizedStatus.includes("pause")
+    ? "paused"
+    : /wait|approv|block/.test(normalizedStatus)
+      ? "waiting"
+      : "running"
 
   function applyNote(target: AgentSteeringNote) {
     setNotes((curr) => curr.map((n) => (n.id === target.id ? { ...n, state: "applied" } : n)))
@@ -89,10 +95,7 @@ function AgentSteering({
         title={title}
         subtitle={subtitle}
         right={
-          <AgentStatusPill
-            status={status.toLowerCase().includes("pause") ? "paused" : "running"}
-            label={status}
-          />
+          <AgentStatusPill status={pillStatus} label={status} />
         }
       />
 
@@ -137,26 +140,33 @@ function AgentSteering({
         <div className="flex min-w-0 flex-col gap-2">
           <div className="flex items-baseline justify-between gap-2">
             <p className="text-micro">Steering notes</p>
-            <span className="font-dotmatrix text-[0.65rem] text-muted-foreground tabular-nums">
-              {queuedCount} QUEUED
+            <span aria-live="polite" className="font-dotmatrix text-[0.65rem] text-muted-foreground tabular-nums">
+              <span
+                key={queuedCount}
+                className="inline-block animate-[s02-fade-in_180ms_var(--ease-snappy)] motion-reduce:animate-none"
+              >
+                {queuedCount} QUEUED
+              </span>
             </span>
           </div>
-          <ul className="grid gap-1.5">
+          <ul className="s02-list-in grid gap-1.5">
             {notes.map((note) => (
               <li
                 key={note.id}
-                className="flex items-center justify-between gap-2 rounded-lg bg-card px-2.5 py-2 shadow-[var(--shadow-surface)]"
+                data-state={note.state}
+                className="flex min-h-11 items-center justify-between gap-2 rounded-lg bg-card px-2.5 py-2 shadow-[var(--shadow-surface)] transition-colors duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none sm:min-h-0"
               >
                 <span className="min-w-0 flex-1 text-xs break-words text-foreground">
                   {note.text}
                 </span>
                 <div className="flex shrink-0 items-center gap-1.5">
                   <span
+                    key={note.state}
                     className={cn(
-                      "rounded px-1.5 py-0.5 font-dotmatrix text-[0.58rem] uppercase",
+                      "animate-[s02-fade-in_180ms_var(--ease-snappy)] rounded px-1.5 py-0.5 font-dotmatrix text-[0.58rem] uppercase motion-reduce:animate-none",
                       note.state === "applied"
-                        ? "bg-foreground text-background"
-                        : "bg-muted text-muted-foreground",
+                        ? "bg-rx-emerald/12 text-rx-emerald"
+                        : "bg-rx-amber/12 text-rx-amber",
                     )}
                   >
                     {note.state}
@@ -166,6 +176,7 @@ function AgentSteering({
                       type="button"
                       size="xs"
                       variant="ghost"
+                      className="min-h-11 sm:min-h-0"
                       onClick={() => applyNote(note)}
                     >
                       Apply
@@ -187,11 +198,11 @@ function AgentSteering({
               {plan.length} STEPS
             </span>
           </div>
-          <ol className="grid gap-1">
+          <ol className="s02-list-in grid gap-1">
             {plan.map((step, index) => (
               <li
                 key={step.id}
-                className="flex items-baseline gap-2 rounded-lg bg-muted/40 px-2.5 py-1.5 text-xs"
+                className="flex min-h-11 items-baseline gap-2 rounded-lg bg-muted/40 px-2.5 py-1.5 text-xs transition-colors duration-200 ease-[var(--ease-snappy)] hover:bg-muted/60 motion-reduce:transition-none sm:min-h-0"
               >
                 <span className="w-5 shrink-0 font-dotmatrix text-[0.65rem] text-muted-foreground tabular-nums">
                   {String(index + 1).padStart(2, "0")}

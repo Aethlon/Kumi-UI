@@ -32,3 +32,5 @@ export function ConfidencePanelExample() {
     </div>
   )
 }
+
+export default ConfidencePanelExample

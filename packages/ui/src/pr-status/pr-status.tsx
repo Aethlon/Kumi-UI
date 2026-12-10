@@ -32,7 +32,7 @@ function StateIcon({ state }: { state: PrStatusCheckState }) {
       )
     case "running":
       return (
-        <span className="grid size-6 shrink-0 place-items-center rounded-full bg-muted">
+        <span className="grid size-6 shrink-0 place-items-center rounded-full bg-rx-sky/15 text-rx-sky">
           <CircleNotch size={16} weight="light" aria-hidden className={cn(common, "motion-safe:animate-spin")} />
         </span>
       )
@@ -44,7 +44,7 @@ function StateIcon({ state }: { state: PrStatusCheckState }) {
       )
     default:
       return (
-        <span className="grid size-6 shrink-0 place-items-center rounded-full bg-muted text-muted-foreground">
+        <span className="grid size-6 shrink-0 place-items-center rounded-full bg-rx-amber/10 text-rx-amber">
           <Clock size={16} weight="light" aria-hidden className={common} />
         </span>
       )
@@ -66,12 +66,12 @@ function PrStatus({
   const overall = failed > 0 ? "failing" : running > 0 ? "running" : passed === checks.length && checks.length > 0 ? "passing" : "pending"
 
   return (
-    <div data-slot="pr-status" className={cn(prStatusVariants({ variant, density }), className)} {...props}>
-      <div className="flex items-center gap-2">
+    <div data-slot="pr-status" data-overall={overall} className={cn(prStatusVariants({ variant, density }), className)} {...props}>
+      <div className="flex items-center gap-2" aria-live="polite">
         <h3 className="min-w-0 flex-1 truncate text-sm font-normal text-foreground">{title}</h3>
         <Badge
           variant={overall === "passing" ? "default" : overall === "failing" ? "destructive" : "outline"}
-          className="shrink-0 font-dotmatrix text-[0.65rem]"
+          className="shrink-0 font-dotmatrix text-[0.65rem] transition-colors duration-200 ease-[var(--ease-snappy)]"
         >
           {overall}
         </Badge>
@@ -83,10 +83,20 @@ function PrStatus({
       {checks.length === 0 ? (
         <p className="mt-3 text-sm font-normal text-muted-foreground">No checks reported yet.</p>
       ) : (
-        <ul className="mt-3 flex flex-col divide-y divide-border/35" aria-label={title}>
+        <ul className="s02-list-in mt-3 flex flex-col divide-y divide-border/35" aria-label={title}>
           {checks.map((check: PrStatusCheck) => (
-            <li key={check.id} data-state={check.state} className="flex min-w-0 items-center gap-2.5 py-2">
-              <StateIcon state={check.state} />
+            <li
+              key={check.id}
+              data-state={check.state}
+              className="flex min-h-11 min-w-0 items-center gap-2.5 rounded-lg px-1 transition-colors duration-150 ease-[var(--ease-snappy)] hover:bg-muted/30"
+            >
+              <span
+                key={check.state}
+                data-state={check.state}
+                className="shrink-0 [animation:s02-item-in_200ms_var(--ease-snappy)_both]"
+              >
+                <StateIcon state={check.state} />
+              </span>
               <span className="min-w-0 flex-1">
                 <span className="block truncate text-sm font-normal text-foreground">{check.name}</span>
                 {check.detail ? (
@@ -104,7 +114,7 @@ function PrStatus({
 
       {onRerun ? (
         <div className="mt-3 flex justify-end">
-          <Button type="button" size="sm" variant="secondary" onClick={onRerun}>
+          <Button type="button" size="sm" variant="secondary" onClick={onRerun} className="max-sm:min-h-11">
             Re-run checks
           </Button>
         </div>

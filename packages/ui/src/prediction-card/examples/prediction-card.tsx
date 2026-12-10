@@ -51,3 +51,5 @@ export function PredictionCardExample() {
     </div>
   )
 }
+
+export default PredictionCardExample

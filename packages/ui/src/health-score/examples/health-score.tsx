@@ -33,3 +33,5 @@ export function HealthScoreExample() {
     </div>
   )
 }
+
+export default HealthScoreExample

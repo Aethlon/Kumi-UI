@@ -24,4 +24,24 @@ describe("human-in-the-loop", () => {
     fireEvent.click(screen.getByRole("button", { name: "Approve Confirm production restart" }))
     expect(screen.getByText("All caught up")).toBeTruthy()
   })
+
+  it("stages the list entrance and 44px touch actions", () => {
+    render(<Example />)
+    expect(screen.getByRole("list").className).toContain("s02-list-in")
+    expect(screen.getByRole("button", { name: "Approve Publish release notes?" }).className).toContain("min-h-11")
+  })
+
+  it("keeps a resolved task mounted for its exit tween when motion is allowed", () => {
+    const original = window.matchMedia
+    window.matchMedia = ((query: string) => ({ ...original(query), matches: false })) as typeof window.matchMedia
+    try {
+      render(<Example />)
+      fireEvent.click(screen.getByRole("button", { name: "Approve Publish release notes?" }))
+      const row = screen.getByText("Publish release notes?").closest("li")
+      expect(row?.getAttribute("data-leaving")).toBe("true")
+      expect(row?.className).toContain("s02-pop-out")
+    } finally {
+      window.matchMedia = original
+    }
+  })
 })

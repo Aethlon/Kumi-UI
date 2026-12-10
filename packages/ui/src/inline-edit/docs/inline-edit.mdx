@@ -32,3 +32,9 @@ The display value is a real button, so keyboard users activate it with Enter/Spa
 
 - Do wire `onSave` to persist immediately; there is no surrounding form submit.
 - Don't put long multi-line copy here — use EditableText with `multiline`.
+
+## Micro-interactions
+
+- The trigger presses at scale(0.98) over 120ms and is 44px tall on touch widths. The pencil affordance is always visible (60% opacity, full on hover/focus-within) - never hover-only.
+- Long press: holding the trigger for 500ms (progress bar, `data-pressing`) enters edit mode to rename. Click, Enter/Space, or Shift+F10 from the keyboard do the same; Escape or moving beyond tolerance cancels the hold.
+- Saving swaps the pencil for an emerald check that pops in over 250ms (`data-saved`) before settling back. Activating a read-only value shakes once (\<=200ms, `data-shaking`) instead of silently doing nothing.

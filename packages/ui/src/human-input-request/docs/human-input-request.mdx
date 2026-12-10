@@ -39,10 +39,9 @@ export default function HumanInputRequestDemo() {
 
 ## Motion
 
-- State morphs (pending → approved, running → complete) fade and shift a few pixels with ease-smooth.
-- Spinners and breathing dots are the only continuous motion, and they stop when the state settles.
-- prefers-reduced-motion is honoured globally, so motion collapses for users who request it.
-- Transitions are eased tweens only — never spring physics.
+- The request card reveals once on mount (`s02-reveal`); submitting swaps to the sent chip with a staged `s02-pop-in` and a `s02-check-pop` on the check, and Undo pops the form back.
+- Controls ease hover/press/focus over `150–250ms` (`--ease-snappy`), keep 44px targets on touch and compress from `sm:` up.
+- prefers-reduced-motion is honoured globally, so every entrance collapses to its end state.
 
 ## When to use
 

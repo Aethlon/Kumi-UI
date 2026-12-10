@@ -49,4 +49,31 @@ describe("ChildRunRow", () => {
     fireEvent.click(screen.getByRole("button", { name: "Open migrator run" }))
     expect(screen.getByText(/OPENED \/ MIGRATOR/)).toBeTruthy()
   })
+
+  it("grows the progress meter and staggers by depth", () => {
+    const { container } = render(
+      <ul>
+        <ChildRunRow name="Builder" status="running" depth={2} progress={62} />
+      </ul>,
+    )
+    const meter = container.querySelector('[data-slot="child-run-progress"]') as HTMLElement
+    expect(meter.dataset.ready).toBe("true")
+    const fill = meter.firstElementChild as HTMLElement
+    expect(fill.style.width).toBe("62%")
+    expect(fill.className).toContain("transition-[width]")
+    expect(fill.className).toContain("motion-reduce:transition-none")
+
+    const row = container.querySelector('[data-slot="child-run-row"]') as HTMLElement
+    expect(row.style.animationDelay).toBe("80ms")
+    expect(row.className).toContain("s02-reveal")
+  })
+
+  it("keeps the open control a 44px touch target", () => {
+    render(
+      <ul>
+        <ChildRunRow name="Builder" status="running" onOpen={() => {}} />
+      </ul>,
+    )
+    expect(screen.getByRole("button", { name: "Open Builder run" }).className).toContain("size-11")
+  })
 })

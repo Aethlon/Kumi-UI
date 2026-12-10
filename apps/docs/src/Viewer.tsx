@@ -9,12 +9,29 @@ import { AnimatePresence, motion } from "motion/react"
 import {
   ArrowsInLineVertical,
   ArrowsOutLineVertical,
+  BookOpen,
+  Brain,
+  ChatsCircle,
+  Code,
+  Compass,
+  Cube,
   GithubLogo,
+  House,
   List,
   MagnifyingGlass,
   Moon,
+  Package,
+  Palette,
+  PaperPlaneTilt,
+  Robot,
+  SidebarSimple,
+  SlidersHorizontal,
+  Sparkle,
+  SquaresFour,
+  Stack,
   Star,
   Sun,
+  Table,
 } from "@phosphor-icons/react"
 
 import { Button } from "@kumi/ui/button"
@@ -27,8 +44,15 @@ import {
   CommandInput,
   CommandItem,
   CommandList,
+  CommandShortcut,
 } from "@kumi/ui/command"
 import { Kbd } from "@kumi/ui/kbd"
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@kumi/ui/dropdown-menu"
 import { Toaster } from "@kumi/ui/toast"
 import {
   ChevronDownIcon,
@@ -52,6 +76,9 @@ import { Tokens } from "./pages/Tokens"
 import { DocsIndex } from "./pages/DocsIndex"
 import { MdxDoc } from "./pages/MdxDoc"
 import { ComponentsBrowse } from "./pages/ComponentsBrowse"
+import { PagesBrowse } from "./pages/PagesBrowse"
+import { PageView } from "./pages/PageView"
+import { PAGES_CATALOG, PAGE_FAMILIES } from "./pagesCatalog"
 import { LandingNavbar } from "./pages/landing/LandingNavbar"
 
 interface NavItem {
@@ -63,12 +90,25 @@ interface NavItem {
 const PAGES: NavItem[] = [
   { id: "", label: "Overview" },
   { id: "components", label: "Components" },
+  { id: "pages", label: "Pages" },
   { id: "tokens", label: "Design tokens" },
   { id: "installation", label: "Installation" },
   { id: "theming", label: "Theming" },
   { id: "docs", label: "Docs" },
   { id: "create", label: "Theme generator" },
   { id: "agents", label: "Agent gallery" },
+]
+
+/* Destinations for the header's section switcher. */
+const SECTIONS: NavItem[] = [
+  { id: "components", label: "Components" },
+  { id: "pages", label: "Pages" },
+  { id: "tokens", label: "Design tokens" },
+  { id: "theming", label: "Theming" },
+  { id: "create", label: "Theme generator" },
+  { id: "agents", label: "Agent gallery" },
+  { id: "docs", label: "Docs" },
+  { id: "installation", label: "Installation" },
 ]
 
 const NAV_COLLAPSED_KEY = "kumi-nav-collapsed-v2"
@@ -204,7 +244,8 @@ function NavGroup({
             {items.map((item) => {
               const active =
                 route === item.id ||
-                (item.id === "docs" && route.startsWith("docs/"))
+                (item.id === "docs" && route.startsWith("docs/")) ||
+                (item.id === "pages" && route.startsWith("pages/"))
               const favorite = favorites.has(item.id)
               return (
                 <li key={item.id} className="group/navitem relative">
@@ -291,6 +332,8 @@ function SidebarNav({
 }) {
   const inSheet = variant === "sheet"
   const groups = demosByCategory()
+  /* On a Pages route the sidebar shows pages, not the component catalog. */
+  const onPagesRoute = route === "pages" || route.startsWith("pages/")
   const [query, setQuery] = useState("")
   const [scope, setScope] = useState<"all" | "new">("all")
   const [favorites, setFavorites] = useState<string[]>(loadFavorites)
@@ -299,6 +342,14 @@ function SidebarNav({
 
   const baseGroups: { label: string; items: NavItem[] }[] = [
     { label: "Getting started", items: PAGES },
+    { label: "Pages", items: [{ id: "pages", label: "Overview" }] },
+    ...PAGE_FAMILIES.map((family) => ({
+      label: family,
+      items: PAGES_CATALOG.filter((page) => page.family === family).map((page) => ({
+        id: `pages/${page.slug}`,
+        label: page.title,
+      })),
+    })),
     ...groups.map((group) => ({
       label: group.category,
       items: group.demos.map((demo) => ({
@@ -309,7 +360,11 @@ function SidebarNav({
     })),
   ]
 
-  const newGroups: { label: string; items: NavItem[] }[] = demosByNewGroup().map(
+  const pageScopeGroups = onPagesRoute
+    ? baseGroups.filter((group) => !groups.some((entry) => entry.category === group.label))
+    : baseGroups
+
+  const newGroups: { label: string; items: NavItem[] }[] = (onPagesRoute ? [] : demosByNewGroup()).map(
     (group) => ({
       label: group.label,
       items: group.demos.map((demo) => ({
@@ -349,7 +404,7 @@ function SidebarNav({
           ...(favoriteItems.length > 0
             ? [{ label: "Favorites", items: favoriteItems }]
             : []),
-          ...baseGroups,
+          ...pageScopeGroups,
         ]
 
   const searching = query.trim().length > 0
@@ -362,7 +417,7 @@ function SidebarNav({
         ...(favoriteItems.length > 0
           ? [{ label: "Favorites", items: favoriteItems }]
           : []),
-        ...baseGroups,
+        ...pageScopeGroups,
       ]
     : allGroups
   const visibleGroups = sourceGroups
@@ -744,6 +799,10 @@ function routeTitle(route: string) {
     const slug = (segments[1] ?? "").replace(/-/g, " ")
     return slug ? `${slug.charAt(0).toUpperCase()}${slug.slice(1)} guide` : "Docs"
   }
+  if (segments[0] === "pages") {
+    if (!segments[1]) return "Pages"
+    return PAGES_CATALOG.find((page) => page.slug === segments[1])?.title ?? "Page not found"
+  }
   switch (path) {
     case "tokens":
       return "Design tokens"
@@ -806,18 +865,31 @@ function pageContext(route: string): PageContext {
         }
       : { title: "Docs", section: "Getting started" }
   }
+  if (segments[0] === "pages") {
+    return segments[1]
+      ? {
+          title: routeTitle(route),
+          section: "Pages",
+          parent: { label: "Pages", route: "pages" },
+        }
+      : { title: "Pages", section: "Pages" }
+  }
   return { title: routeTitle(route), section: "Getting started" }
 }
 
 function Header({
   route,
   navOpen,
+  navCollapsed,
+  onToggleNav,
   onOpenNav,
   onOpenSearch,
   onNavigate,
 }: {
   route: string
   navOpen: boolean
+  navCollapsed: boolean
+  onToggleNav: () => void
   onOpenNav: () => void
   onOpenSearch: () => void
   onNavigate: (id: string) => void
@@ -837,8 +909,12 @@ function Header({
             ? ["Docs", context.title]
             : [context.title]
 
+  const activeSection = SECTIONS.find(
+    (section) => route === section.id || route.startsWith(`${section.id}/`),
+  )?.id
+
   return (
-    <header className="sticky top-0 z-20 bg-background">
+    <header className="sticky top-0 z-20 bg-card">
       <div className="flex h-14 items-center gap-1 px-2 sm:px-4 md:gap-2 md:px-8">
         <Button
           id="nav-trigger"
@@ -851,6 +927,17 @@ function Header({
           aria-controls="mobile-navigation"
         >
           <List size={18} weight="light" aria-hidden />
+        </Button>
+        <Button
+          variant="ghost"
+          size="icon"
+          className="hidden size-7 shrink-0 md:inline-flex"
+          onClick={onToggleNav}
+          aria-label={navCollapsed ? "Expand sidebar" : "Collapse sidebar"}
+          aria-expanded={!navCollapsed}
+          aria-controls="desktop-navigation"
+        >
+          <SidebarSimple size={16} weight="light" aria-hidden />
         </Button>
 
         {/* Mobile: current page, with its section above it. Depth routes get a
@@ -900,7 +987,32 @@ function Header({
             return (
               <span key={crumb} className="flex min-w-0 items-center gap-1.5">
                 {index > 0 && <span className="text-muted-foreground/50">/</span>}
-                {parentRoute !== null ? (
+                {index === 0 ? (
+                  <DropdownMenu>
+                    <DropdownMenuTrigger
+                      render={
+                        <button
+                          type="button"
+                          aria-label={`Switch section (currently ${crumb})`}
+                          className="flex min-w-0 items-center gap-1 rounded-md px-1 py-0.5 text-foreground outline-none transition-colors hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring/50"
+                        />
+                      }
+                    >
+                      <span className="truncate">{crumb}</span>
+                      <ChevronDownIcon className="size-3 shrink-0 text-muted-foreground" aria-hidden />
+                    </DropdownMenuTrigger>
+                    <DropdownMenuContent align="start" className="min-w-44">
+                      {SECTIONS.filter((section) => section.id !== activeSection).map((section) => (
+                        <DropdownMenuItem
+                          key={section.id}
+                          onClick={() => onNavigate(section.id)}
+                        >
+                          {section.label}
+                        </DropdownMenuItem>
+                      ))}
+                    </DropdownMenuContent>
+                  </DropdownMenu>
+                ) : parentRoute !== null ? (
                   <button
                     type="button"
                     onClick={() => onNavigate(parentRoute)}
@@ -947,11 +1059,25 @@ function Header({
             href="https://github.com/Aethlon/Kumi-UI"
             target="_blank"
             rel="noopener noreferrer"
-            aria-label="Kumi UI on GitHub"
-            title="View Kumi UI on GitHub (MIT)"
-            className="inline-flex size-11 items-center justify-center rounded-lg text-muted-foreground transition-colors duration-[var(--duration-micro)] ease-[var(--ease-snappy)] hover:bg-accent hover:text-foreground outline-none focus-visible:ring-3 focus-visible:ring-ring/50 md:size-7"
+            aria-label="Give Kumi UI a star on GitHub"
+            title="Give Kumi UI a star on GitHub (MIT)"
+            className="group inline-flex h-11 items-center gap-1.5 rounded-lg border border-border/40 px-2.5 text-xs font-normal text-muted-foreground transition-colors duration-[var(--duration-micro)] ease-[var(--ease-snappy)] outline-none hover:bg-accent hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 md:h-7"
           >
-            <GithubLogo size={16} weight="light" aria-hidden />
+            <span className="relative grid size-3.5 shrink-0 place-items-center">
+              <GithubLogo
+                size={14}
+                weight="light"
+                aria-hidden
+                className="transition-[opacity,transform] duration-150 ease-[var(--ease-snappy)] group-hover:scale-75 group-hover:opacity-0"
+              />
+              <Star
+                size={14}
+                weight="fill"
+                aria-hidden
+                className="absolute scale-50 text-rx-amber opacity-0 transition-[opacity,transform] duration-150 ease-[var(--ease-snappy)] group-hover:scale-100 group-hover:opacity-100"
+              />
+            </span>
+            <span className="max-sm:hidden">Star</span>
           </a>
           <Button
             variant="ghost"
@@ -968,6 +1094,53 @@ function Header({
   )
 }
 
+/* Per-category glyph for component rows — one quiet light icon per family,
+   so a scanned list reads by shape before it reads by name. */
+function categoryIcon(category: string) {
+  const props = { size: 16, weight: "light" as const, "aria-hidden": true }
+  switch (category) {
+    case "Forms":
+      return <SlidersHorizontal {...props} />
+    case "Navigation":
+      return <Compass {...props} />
+    case "Overlays":
+      return <Stack {...props} />
+    case "Data display":
+      return <Table {...props} />
+    case "Conversation":
+      return <ChatsCircle {...props} />
+    case "Composer":
+      return <PaperPlaneTilt {...props} />
+    case "Agents":
+      return <Robot {...props} />
+    case "Developer":
+      return <Code {...props} />
+    case "Intelligence":
+      return <Brain {...props} />
+    case "Generative":
+      return <Sparkle {...props} />
+    default:
+      return <Cube {...props} />
+  }
+}
+
+function ShortcutHint({ keys }: { keys: string[] }) {
+  return (
+    <CommandShortcut className="flex items-center gap-1" aria-hidden>
+      {keys.map((key, index) => (
+        <span key={`${key}-${index}`} className="flex items-center gap-1">
+          {index > 0 ? (
+            <span className="font-dotmatrix text-[0.6rem] text-muted-foreground uppercase">
+              then
+            </span>
+          ) : null}
+          <Kbd>{key}</Kbd>
+        </span>
+      ))}
+    </CommandShortcut>
+  )
+}
+
 function CommandPalette({
   open,
   onOpenChange,
@@ -975,7 +1148,8 @@ function CommandPalette({
   open: boolean
   onOpenChange: (open: boolean) => void
 }) {
-  const groups = demosByCategory()
+  const { theme, toggleTheme } = useTheme()
+  const isDark = theme === "dark"
 
   function go(path: string) {
     navigate(path)
@@ -985,42 +1159,103 @@ function CommandPalette({
   return (
     <CommandDialog open={open} onOpenChange={onOpenChange}>
       <Command>
-        <CommandInput placeholder="Search components…" />
-        <CommandList>
-          <CommandEmpty>No results found.</CommandEmpty>
-          <CommandGroup heading="Pages">
-            <CommandItem onSelect={() => go("")}>Home / Overview</CommandItem>
-            <CommandItem onSelect={() => go("components")}>
-              Components catalog
+        {/* Leading search glyph sits inside the input row; the primitive's
+            trailing glyph is hidden so only the leading one reads. */}
+        <div className="relative [&_[data-slot=command-input-wrapper]>div>svg]:hidden">
+          <MagnifyingGlass
+            aria-hidden
+            size={16}
+            weight="light"
+            className="pointer-events-none absolute top-1/2 left-3.5 z-10 -translate-y-1/2 text-muted-foreground"
+          />
+          <CommandInput placeholder="Search components…" className="pl-9" />
+        </div>
+        <CommandList className="max-h-[min(52vh,26rem)]">
+          <CommandEmpty className="py-8 font-dotmatrix text-[0.65rem] tracking-widest text-muted-foreground uppercase">
+            No matches · try a component name
+          </CommandEmpty>
+          <CommandGroup heading="Navigation">
+            <CommandItem value="Home Overview" onSelect={() => go("")}>
+              <House aria-hidden size={16} weight="light" />
+              <span className="truncate">Home / Overview</span>
+              <ShortcutHint keys={["G", "O"]} />
             </CommandItem>
-            <CommandItem onSelect={() => go("components/node-canvas")}>
-              Node canvas
+            <CommandItem value="Components catalog" onSelect={() => go("components")}>
+              <SquaresFour aria-hidden size={16} weight="light" />
+              <span className="truncate">Components catalog</span>
+              <ShortcutHint keys={["G", "C"]} />
             </CommandItem>
-            <CommandItem onSelect={() => go("tokens")}>
-              Design tokens
+            <CommandItem
+              value="Node canvas"
+              onSelect={() => go("components/node-canvas")}
+            >
+              <Cube aria-hidden size={16} weight="light" />
+              <span className="truncate">Node canvas</span>
+              <ShortcutHint keys={["G", "N"]} />
             </CommandItem>
-            <CommandItem onSelect={() => go("docs")}>Docs</CommandItem>
+            <CommandItem value="Design tokens" onSelect={() => go("tokens")}>
+              <Palette aria-hidden size={16} weight="light" />
+              <span className="truncate">Design tokens</span>
+              <ShortcutHint keys={["G", "T"]} />
+            </CommandItem>
+            <CommandItem value="Docs" onSelect={() => go("docs")}>
+              <BookOpen aria-hidden size={16} weight="light" />
+              <span className="truncate">Docs</span>
+              <ShortcutHint keys={["G", "D"]} />
+            </CommandItem>
           </CommandGroup>
-          {groups.map((group) => (
-            <CommandGroup key={group.category} heading={group.category}>
-              {group.demos.map((demo) => (
-                <CommandItem
-                  key={demo.slug}
-                  onSelect={() => go(`components/${demo.slug}`)}
-                  className="justify-between gap-2"
-                >
-                  <span className="truncate">{demo.title}</span>
-                  <span className="flex shrink-0 items-center gap-2 font-dotmatrix text-[0.65rem] text-muted-foreground">
-                    {NEW_COMPONENT_SLUGS.has(demo.slug) ? (
-                      <span className="text-rx-sky uppercase">New</span>
-                    ) : null}
-                    <span>{demo.slug}</span>
-                  </span>
-                </CommandItem>
-              ))}
-            </CommandGroup>
-          ))}
+          <CommandGroup heading="Components">
+            {DEMOS.map((demo) => (
+              <CommandItem
+                key={demo.slug}
+                value={`${demo.title} ${demo.slug} ${demo.category}`}
+                onSelect={() => go(`components/${demo.slug}`)}
+                className="justify-between gap-2"
+              >
+                {categoryIcon(demo.category)}
+                <span className="min-w-0 flex-1 truncate">{demo.title}</span>
+                <span className="flex shrink-0 items-center gap-2 font-dotmatrix text-[0.65rem] text-muted-foreground">
+                  {NEW_COMPONENT_SLUGS.has(demo.slug) ? (
+                    <span className="text-rx-sky uppercase">New</span>
+                  ) : null}
+                  <span>{demo.slug}</span>
+                </span>
+              </CommandItem>
+            ))}
+          </CommandGroup>
+          <CommandGroup heading="Actions">
+            <CommandItem
+              value="Toggle theme"
+              onSelect={() => {
+                toggleTheme()
+                onOpenChange(false)
+              }}
+            >
+              {isDark ? (
+                <Sun aria-hidden size={16} weight="light" />
+              ) : (
+                <Moon aria-hidden size={16} weight="light" />
+              )}
+              <span className="truncate">Toggle theme</span>
+              <CommandShortcut className="font-dotmatrix text-[0.65rem] uppercase">
+                {isDark ? "Light" : "Dark"}
+              </CommandShortcut>
+            </CommandItem>
+            <CommandItem value="Agent gallery" onSelect={() => go("agents")}>
+              <Robot aria-hidden size={16} weight="light" />
+              <span className="truncate">Agent gallery</span>
+              <ShortcutHint keys={["G", "A"]} />
+            </CommandItem>
+            <CommandItem value="Installation" onSelect={() => go("installation")}>
+              <Package aria-hidden size={16} weight="light" />
+              <span className="truncate">Installation</span>
+              <ShortcutHint keys={["G", "I"]} />
+            </CommandItem>
+          </CommandGroup>
         </CommandList>
+        <p className="border-t border-border/35 px-3 py-2 font-dotmatrix text-[0.6rem] tracking-widest text-muted-foreground uppercase">
+          ↑↓ navigate · ↵ open · esc close
+        </p>
       </Command>
     </CommandDialog>
   )
@@ -1133,6 +1368,20 @@ export default function Viewer() {
 
   const [commandOpen, setCommandOpen] = useState(false)
   const [navOpen, setNavOpen] = useState(false)
+  const [navCollapsed, setNavCollapsed] = useState(() => {
+    try {
+      return localStorage.getItem("kumi-nav-collapsed-rail") === "1"
+    } catch {
+      return false
+    }
+  })
+  useEffect(() => {
+    try {
+      localStorage.setItem("kumi-nav-collapsed-rail", navCollapsed ? "1" : "0")
+    } catch {
+      /* storage unavailable */
+    }
+  }, [navCollapsed])
   /* Transient sheet phases. `dragOffset` (px; 0 = fully open) is the only
      inline transform while a finger owns the sheet; `navSettling` tweens
      it back to identity on release; `navClosing` tweens to -100% then
@@ -1541,6 +1790,10 @@ export default function Viewer() {
       <DocsIndex />
     ) : route.startsWith("docs/") ? (
       <MdxDoc slug={route.replace("docs/", "")} />
+    ) : route === "pages" ? (
+      <PagesBrowse />
+    ) : route.startsWith("pages/") ? (
+      <PageView slug={route.replace("pages/", "")} />
     ) : route === "tokens" ? (
       <Tokens />
     ) : route === "installation" ? (
@@ -1647,7 +1900,15 @@ export default function Viewer() {
         </div>
       ) : (
         <div className="mx-auto flex w-full max-w-[1440px]">
-          <aside className="sticky top-0 hidden h-svh w-64 shrink-0 border-r border-border/30 md:block">
+          <aside
+            id="desktop-navigation"
+            className={cn(
+              "sticky top-0 hidden h-svh shrink-0 bg-background transition-[width] duration-[var(--duration-layout)] ease-[var(--ease-smooth)] md:block",
+              navCollapsed ? "w-0 overflow-hidden" : "w-64",
+            )}
+            aria-hidden={navCollapsed}
+            inert={navCollapsed}
+          >
             <SidebarNav
               route={route}
               onNavigate={go}
@@ -1655,10 +1916,12 @@ export default function Viewer() {
             />
           </aside>
 
-          <div className="min-w-0 flex-1">
+          <div className="min-w-0 flex-1 overflow-clip rounded-2xl bg-card">
             <Header
               route={route}
               navOpen={navOpen}
+              navCollapsed={navCollapsed}
+              onToggleNav={() => setNavCollapsed((value) => !value)}
               onOpenNav={openNav}
               onOpenSearch={() => setCommandOpen(true)}
               onNavigate={go}
@@ -1667,12 +1930,14 @@ export default function Viewer() {
               ref={mainRef}
               tabIndex={-1}
               className={cn(
-                "mx-auto w-full px-5 pt-10 pb-24 outline-none sm:px-10 lg:px-14",
-                route === "components" ||
-                route === "showcase" ||
-                route.startsWith("components/")
-                  ? "max-w-none"
-                  : "max-w-4xl",
+                "mx-auto w-full outline-none",
+                route.startsWith("pages/")
+                  ? "max-w-none px-0 pt-0 pb-0"
+                  : "max-w-4xl px-5 pt-10 pb-24 sm:px-10 lg:px-14",
+                (route === "components" ||
+                  route === "showcase" ||
+                  route.startsWith("components/")) &&
+                  "max-w-none",
               )}
             >
               <AnimatePresence mode="wait" initial={false}>

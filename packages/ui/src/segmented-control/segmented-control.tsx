@@ -1,7 +1,7 @@
 import * as React from "react"
 import { motion, useReducedMotion } from "motion/react"
 
-import { easeSpring } from "@kumi/ui/motion"
+import { easeSnappy } from "@kumi/ui/motion"
 import { cn } from "@kumi/utils"
 
 interface SegmentedOption {
@@ -41,6 +41,7 @@ function SegmentedControl({
       role="group"
       aria-label="Segmented control"
       data-slot="segmented-control"
+      data-value={current}
       onFocus={() => setFocused(true)}
       onBlur={() => setFocused(false)}
       className={cn(
@@ -58,8 +59,10 @@ function SegmentedControl({
             aria-pressed={active}
             onClick={() => select(option.value)}
             className={cn(
-              "relative inline-flex items-center justify-center gap-1.5 rounded-full outline-none transition-[color,background-color,transform] duration-[var(--duration-micro)] ease-[var(--ease-snappy)] select-none active:scale-[0.98] focus-visible:ring-3 focus-visible:ring-ring/50",
-              size === "sm" ? "px-2.5 py-1 text-xs" : "px-3.5 py-1.5 text-sm",
+              "relative inline-flex touch-manipulation items-center justify-center gap-1.5 rounded-full outline-none transition-[color,background-color,transform] duration-[120ms] ease-[var(--ease-snappy)] motion-reduce:transition-none select-none active:scale-[0.98] focus-visible:ring-3 focus-visible:ring-ring/50",
+              size === "sm"
+                ? "min-h-11 px-2.5 py-1 text-xs sm:min-h-9"
+                : "min-h-11 px-3.5 py-1.5 text-sm sm:min-h-9",
               active
                 ? "font-normal text-foreground"
                 : "font-normal text-muted-foreground hover:bg-card/60 hover:text-foreground",
@@ -72,7 +75,7 @@ function SegmentedControl({
               ) : (
                 <motion.span
                   layoutId={indicatorId}
-                  transition={easeSpring}
+                  transition={easeSnappy}
                   className="absolute inset-0 rounded-full bg-card shadow-[var(--shadow-surface)]"
                 />
               )

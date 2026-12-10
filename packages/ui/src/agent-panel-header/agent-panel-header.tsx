@@ -66,10 +66,22 @@ function AgentPanelHeader({
           <div className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1">
             <h3 className="truncate text-sm font-normal text-foreground">{title}</h3>
             {count !== undefined ? (
-              <span className="shrink-0 font-dotmatrix text-xs text-muted-foreground tabular-nums">{count}</span>
+              <span
+                key={count}
+                data-slot="agent-panel-header-count"
+                className="s02-pop-in shrink-0 font-dotmatrix text-xs text-muted-foreground tabular-nums motion-reduce:animate-none"
+              >
+                {count}
+              </span>
             ) : null}
             {status ? (
-              <AgentStatusPill status={toPillStatus(status)} label={STATUS_LABEL[status]} className="shrink-0" />
+              <span
+                key={status}
+                data-slot="agent-panel-header-status"
+                className="s02-pop-in shrink-0 motion-reduce:animate-none"
+              >
+                <AgentStatusPill status={toPillStatus(status)} label={STATUS_LABEL[status]} />
+              </span>
             ) : null}
           </div>
           {subtitle ? <p className="mt-0.5 truncate text-xs text-muted-foreground">{subtitle}</p> : null}

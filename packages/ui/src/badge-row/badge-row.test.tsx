@@ -45,6 +45,38 @@ describe("BadgeRow", () => {
   })
 })
 
+describe("BadgeRow micro-interactions", () => {
+  it("animates the overflow count with a keyed pop when the count changes", () => {
+    const items = [
+      { label: "one" },
+      { label: "two" },
+      { label: "three" },
+      { label: "four" },
+    ]
+    const { container, rerender } = render(<BadgeRow items={items} max={3} />)
+    const count = () => container.querySelector('[data-slot="badge-row-count"]')
+    expect(count()?.textContent).toBe("+1")
+    expect(count()?.className).toContain("s02-pop-in")
+    expect((count() as HTMLElement).style.animationDuration).toBe("250ms")
+
+    rerender(<BadgeRow items={items} max={2} />)
+    expect(count()?.textContent).toBe("+2")
+    expect(
+      container.querySelector('[data-slot="badge-row-overflow"]')?.getAttribute("data-count"),
+    ).toBe("2")
+
+    rerender(<BadgeRow items={items} max={4} />)
+    expect(container.querySelector('[data-slot="badge-row-overflow"]')).toBeNull()
+  })
+
+  it("pops badges in on mount", () => {
+    const { container } = render(<BadgeRow items={[{ label: "one" }]} />)
+    const item = container.querySelector('[data-slot="badge-row-item"]') as HTMLElement
+    expect(item.className).toContain("s02-pop-in")
+    expect(item.style.animationDuration).toBe("200ms")
+  })
+})
+
 describe("BadgeRowExample", () => {
   it("adds tags into the overflow chip and changes max", () => {
     render(<Example />)

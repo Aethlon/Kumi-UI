@@ -17,6 +17,19 @@ describe("AuditTrail", () => {
     expect(screen.getByText(/exported dataset/)).toBeTruthy()
   })
 
+  it("centers a per-entry connector on each dot", () => {
+    const { container } = render(<AuditTrail entries={entries} />)
+    const rails = container.querySelectorAll("[data-rail]")
+    expect(rails).toHaveLength(entries.length - 1)
+    const dot = container.querySelector("li > span[class*='size-[11px]']")
+    // Class math only (jsdom has no layout): dot mt-4 (16px) + half of 11px = 21.5px center.
+    const dotCenterY = Number(dot?.className.match(/mt-(\d+(?:\.\d+)?)/)?.[1]) * 4 + 11 / 2
+    expect(Number(rails[0]?.className.match(/top-\[(\d+(?:\.\d+)?)px\]/)?.[1])).toBe(dotCenterY)
+    expect(Number(rails[0]?.className.match(/left-\[(\d+(?:\.\d+)?)px\]/)?.[1]) + 0.5).toBe(11 / 2)
+    expect(rails[0]?.className).toContain("h-[calc(100%+0.75rem)]")
+    expect(container.querySelector("ol")?.className).toContain("gap-3")
+  })
+
   it("filters entries by kind", () => {
     render(<AuditTrail entries={entries} />)
     fireEvent.click(screen.getByRole("button", { name: "EXPORTED" }))

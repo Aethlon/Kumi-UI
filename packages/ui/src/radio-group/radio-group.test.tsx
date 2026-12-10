@@ -1,12 +1,13 @@
-/* Generated smoke test: renders the canonical example from ./examples in
-   jsdom and checks that its aria references resolve. Regenerate with
-   node tooling/scripts/generate-contract-modules.mjs. */
-import { render } from "@testing-library/react"
-import { describe, expect, it } from "vitest"
+/* Smoke test plus micro-interaction coverage (state assertions only). */
+import { cleanup, fireEvent, render, screen } from "@testing-library/react"
+import { afterEach, describe, expect, it, vi } from "vitest"
 
+import { RadioGroup, RadioGroupItem } from "./radio-group"
 import Example from "./examples/radio-group"
 
 const Story = () => <Example />
+
+afterEach(cleanup)
 
 describe("radio-group", () => {
   it("renders its canonical example", () => {
@@ -26,5 +27,32 @@ describe("radio-group", () => {
         }
       }
     }
+  })
+})
+
+describe("RadioGroup micro-interactions", () => {
+  it("checks on click with press scale, 44px hit area and 250ms indicator", () => {
+    const onValueChange = vi.fn()
+    render(
+      <RadioGroup defaultValue="primary" onValueChange={onValueChange}>
+        <RadioGroupItem value="primary" aria-label="Primary" />
+        <RadioGroupItem value="mirror" aria-label="Mirror" />
+      </RadioGroup>,
+    )
+    const mirror = screen.getByRole("radio", { name: "Mirror" })
+    expect(mirror.className).toContain("active:scale-[0.98]")
+    expect(mirror.className).toContain("after:-inset-y-3.5")
+    expect(mirror.className).toContain("duration-[120ms]")
+    expect(mirror.getAttribute("aria-checked")).toBe("false")
+
+    fireEvent.pointerDown(mirror, { button: 0 })
+    fireEvent.pointerUp(mirror)
+    fireEvent.click(mirror)
+    expect(mirror.getAttribute("aria-checked")).toBe("true")
+
+    const indicatorDot = mirror.querySelector("span.rounded-full") as HTMLElement | null
+    expect(indicatorDot).toBeTruthy()
+    expect(indicatorDot?.style.animationDuration).toBe("250ms")
+    expect(screen.getByRole("radio", { name: "Primary" }).getAttribute("aria-checked")).toBe("false")
   })
 })

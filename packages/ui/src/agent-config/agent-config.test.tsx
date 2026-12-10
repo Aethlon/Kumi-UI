@@ -27,10 +27,25 @@ describe("AgentConfig", () => {
   })
 
   it("example presets swap the summary values", () => {
-    render(<Example />)
+    const { container } = render(<Example />)
+    expect(container.querySelector('[data-autoplay="static"]')).toBeTruthy()
     expect(screen.getByText("auto")).toBeTruthy()
     fireEvent.click(screen.getByRole("button", { name: "DEEP" }))
     expect(screen.getByText("terra-2")).toBeTruthy()
     expect(screen.getByText("40")).toBeTruthy()
+  })
+
+  it("animates value and tool changes with the staggered row entrance", () => {
+    const { container, rerender } = render(<AgentConfig model="auto" tools={["Shell"]} />)
+    expect(container.querySelector("dl")?.className).toContain("s02-list-in")
+    const firstValue = screen.getByText("auto")
+    expect(firstValue.className).toContain("s02-pop-in")
+    expect(container.querySelector('[data-slot="badge"]')?.parentElement?.className).toContain(
+      "s02-pop-in",
+    )
+
+    rerender(<AgentConfig model="terra-2" tools={["Shell", "Browser"]} />)
+    expect(screen.getByText("terra-2")).not.toBe(firstValue)
+    expect(screen.getAllByText(/Shell|Browser/)).toHaveLength(2)
   })
 })

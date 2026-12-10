@@ -1,5 +1,5 @@
 import * as React from "react"
-import { motion } from "motion/react"
+import { AnimatePresence, motion, useReducedMotion } from "motion/react"
 import { Check, Minus, Pause, Play, Plus, Queue, Warning } from "@phosphor-icons/react"
 
 import {
@@ -61,6 +61,7 @@ function AgentQueue({
   className?: string
 }) {
   const uid = React.useId().replace(/:/g, "")
+  const reduceMotion = useReducedMotion()
   const [paused, setPaused] = React.useState(false)
   const [concurrency, setConcurrency] = React.useState(() => Math.max(1, workers.length))
 
@@ -110,18 +111,18 @@ function AgentQueue({
                 type="button"
                 aria-label="Decrease concurrency"
                 onClick={() => setConcurrency((c) => Math.max(1, c - 1))}
-                className="grid size-6 place-items-center text-muted-foreground hover:text-foreground"
+                className="grid size-6 place-items-center rounded-md text-muted-foreground transition-[background-color,color,transform] duration-150 ease-[var(--ease-snappy)] outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-90 pointer-coarse:min-h-11 pointer-coarse:min-w-11 motion-reduce:transition-none"
               >
                 <Minus size={11} weight="light" />
               </button>
-              <span className="min-w-6 text-center font-dotmatrix text-xs text-foreground tabular-nums">
+              <span data-slot="agent-queue-concurrency" className="min-w-6 text-center font-dotmatrix text-xs text-foreground tabular-nums">
                 {concurrency}
               </span>
               <button
                 type="button"
                 aria-label="Increase concurrency"
                 onClick={() => setConcurrency((c) => Math.min(16, c + 1))}
-                className="grid size-6 place-items-center text-muted-foreground hover:text-foreground"
+                className="grid size-6 place-items-center rounded-md text-muted-foreground transition-[background-color,color,transform] duration-150 ease-[var(--ease-snappy)] outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-90 pointer-coarse:min-h-11 pointer-coarse:min-w-11 motion-reduce:transition-none"
               >
                 <Plus size={11} weight="light" />
               </button>
@@ -146,38 +147,41 @@ function AgentQueue({
         <div className="flex min-w-0 flex-col gap-2 rounded-xl border border-border/25 bg-muted/20 p-3">
           <p className="text-micro">Queue {queue.length}</p>
           {queue.length > 0 ? (
-            <ol className="grid gap-1.5">
-              {queue.map((job, idx) => (
-                <motion.li
-                  key={job.id}
-                  layout
-                  layoutId={`agent-queue-job-${job.label}`}
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                  transition={easeSnappy}
-                  className="flex items-center gap-2 rounded-lg border border-border/20 bg-card/80 px-2.5 py-2"
-                >
-                  <span className="w-4 shrink-0 font-dotmatrix text-[0.62rem] text-muted-foreground tabular-nums">
-                    {String(idx + 1).padStart(2, "0")}
-                  </span>
-                  <span className="min-w-0 flex-1 truncate text-xs text-foreground">
-                    {job.label}
-                  </span>
-                  {job.priority ? (
-                    <span
-                      className={cn(
-                        "shrink-0 rounded px-1.5 py-0.5 font-dotmatrix text-[0.58rem] uppercase",
-                        PRIORITY_STYLE[job.priority],
-                      )}
-                    >
-                      {job.priority}
+            <ol className="grid max-h-72 gap-1.5 overflow-y-auto overscroll-contain pr-0.5">
+              <AnimatePresence initial={false}>
+                {queue.map((job, idx) => (
+                  <motion.li
+                    key={job.id}
+                    layout={!reduceMotion}
+                    layoutId={`agent-queue-job-${job.label}`}
+                    initial={reduceMotion ? false : { opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    exit={reduceMotion ? undefined : { opacity: 0, x: -6 }}
+                    transition={easeSnappy}
+                    className="flex items-center gap-2 rounded-lg border border-border/20 bg-card/80 px-2.5 py-2"
+                  >
+                    <span className="w-4 shrink-0 font-dotmatrix text-[0.62rem] text-muted-foreground tabular-nums">
+                      {String(idx + 1).padStart(2, "0")}
                     </span>
-                  ) : null}
-                </motion.li>
-              ))}
+                    <span className="min-w-0 flex-1 truncate text-xs text-foreground">
+                      {job.label}
+                    </span>
+                    {job.priority ? (
+                      <span
+                        className={cn(
+                          "shrink-0 rounded px-1.5 py-0.5 font-dotmatrix text-[0.58rem] uppercase",
+                          PRIORITY_STYLE[job.priority],
+                        )}
+                      >
+                        {job.priority}
+                      </span>
+                    ) : null}
+                  </motion.li>
+                ))}
+              </AnimatePresence>
             </ol>
           ) : (
-            <div className="flex flex-1 items-center justify-center py-8 text-xs text-muted-foreground">
+            <div className="s02-pop-in flex flex-1 items-center justify-center py-8 text-xs text-muted-foreground motion-reduce:animate-none">
               Nothing waiting
             </div>
           )}
@@ -195,8 +199,9 @@ function AgentQueue({
               return (
                 <div
                   key={worker.id}
+                  data-busy={busy || undefined}
                   className={cn(
-                    "flex flex-wrap items-center justify-between gap-2 rounded-lg border px-2.5 py-2",
+                    "flex flex-wrap items-center justify-between gap-2 rounded-lg border px-2.5 py-2 transition-[background-color,border-color] duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none",
                     busy
                       ? "border-border/40 bg-card/90"
                       : "border-border/20 bg-muted/20",
@@ -221,6 +226,22 @@ function AgentQueue({
                       {paused ? "Paused" : busy ? `${Math.round(progress)}%` : "Idle"}
                     </span>
                   </div>
+
+                  {busy ? (
+                    <span
+                      aria-hidden
+                      data-slot="agent-queue-worker-progress"
+                      className="block h-0.5 w-full overflow-hidden rounded-full bg-muted"
+                    >
+                      <span
+                        className={cn(
+                          "block h-full rounded-full transition-[width,background-color] duration-500 ease-[var(--ease-smooth)] motion-reduce:transition-none",
+                          paused ? "bg-rx-amber" : "bg-rx-sky",
+                        )}
+                        style={{ width: `${progress}%` }}
+                      />
+                    </span>
+                  ) : null}
                 </div>
               )
             })}
@@ -236,7 +257,7 @@ function AgentQueue({
               </span>
               Done
             </span>
-            <p className="mt-2 font-dotmatrix text-xl text-foreground tabular-nums">
+            <p key={doneCount} className="s02-pop-in mt-2 font-dotmatrix text-xl text-foreground tabular-nums motion-reduce:animate-none">
               {doneCount}
             </p>
           </div>
@@ -248,7 +269,7 @@ function AgentQueue({
               </span>
               Failed
             </span>
-            <p className="mt-2 font-dotmatrix text-xl text-rx-rose tabular-nums">
+            <p key={failedCount} className="s02-pop-in mt-2 font-dotmatrix text-xl text-rx-rose tabular-nums motion-reduce:animate-none">
               {failedCount}
             </p>
           </div>
@@ -268,16 +289,26 @@ function AgentQueue({
               <stop offset="100%" stopColor="var(--rx-violet)" stopOpacity="0.02" />
             </linearGradient>
           </defs>
-          <path d={areaPath} fill={`url(#${uid}-area)`} />
-          <path
+          <motion.path
+            d={areaPath}
+            fill={`url(#${uid}-area)`}
+            initial={reduceMotion ? false : { opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+          />
+          <motion.path
+            data-slot="agent-queue-depth-line"
             d={linePath}
             fill="none"
             stroke="var(--rx-violet)"
             strokeWidth="1.6"
             strokeLinejoin="round"
+            initial={reduceMotion ? false : { pathLength: 0 }}
+            animate={{ pathLength: 1 }}
+            transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
           />
           {lastPt ? (
-            <circle cx={lastPt.x} cy={lastPt.y} r="3" fill="var(--rx-violet)" />
+            <circle cx={lastPt.x} cy={lastPt.y} r="3" fill="var(--rx-violet)" className="s02-pop-in motion-reduce:animate-none" />
           ) : null}
         </svg>
       </div>

@@ -46,7 +46,7 @@ The copy control is a real button; its accessible name switches from "Copy resul
 
 ## Motion
 
-Width, colour, and height changes use eased tweens (`--ease-snappy` / `--ease-smooth`, 150–300ms) and collapse under `prefers-reduced-motion`. No spring physics, no looping animation.
+The status badge and duration roll with a 240ms eased tween on change, the copy icon pops between copy and check, and the composed output swaps with its own item-in tween. The output body scrolls with `overscroll-contain`. Everything collapses to its end state under `prefers-reduced-motion`; nothing loops.
 
 ## Do / Don't
 

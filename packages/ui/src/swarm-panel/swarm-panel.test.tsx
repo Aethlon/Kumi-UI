@@ -25,6 +25,23 @@ describe("SwarmPanel", () => {
     expect(screen.getByText("No swarm members yet.")).toBeTruthy()
   })
 
+  it("staggers the roster, tweens status and keeps advance at touch size", () => {
+    const { container } = render(
+      <SwarmPanel
+        members={[{ id: "a", name: "Scout", role: "RESEARCH", status: "running" }]}
+        onAdvanceMember={() => {}}
+      />,
+    )
+    expect(container.querySelector("ul.s02-list-in")).toBeTruthy()
+    expect(container.querySelectorAll('[data-motion="status"]').length).toBeGreaterThanOrEqual(2)
+    const advance = screen.getByRole("button", { name: "Advance Scout" })
+    expect(advance.className).toContain("min-h-11")
+    expect(advance.className).toContain("active:scale-90")
+    expect(container.querySelector('[data-slot="progress"]')?.className).toContain(
+      "[&_[data-slot=progress-indicator]]:ease-[var(--ease-smooth)]",
+    )
+  })
+
   it("advances a member status from the interactive example", () => {
     const { container } = render(<SwarmPanelExample />)
     fireEvent.click(screen.getByRole("button", { name: "Advance Scout" }))

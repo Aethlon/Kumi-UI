@@ -42,4 +42,23 @@ describe("OrchestratorStatus", () => {
     fireEvent.click(screen.getByRole("button", { name: "Advance run" }))
     expect(screen.getByText("57%")).toBeTruthy()
   })
+
+  it("rolls changed numbers and smooths the progress fill", () => {
+    const { container } = render(
+      <OrchestratorStatus
+        name="Orchestrator"
+        status="running"
+        activeDelegations={2}
+        completedDelegations={3}
+        queuedDelegations={2}
+      />,
+    )
+    expect(screen.getByText("43%").className).toContain("s02-pop-in")
+    const progress = container.querySelector('[data-slot="progress"]')
+    expect(progress?.className).toContain("[&_[data-slot=progress-indicator]]:ease-[var(--ease-smooth)]")
+    expect(progress?.className).toContain("motion-reduce:[&_[data-slot=progress-indicator]]:transition-none")
+    expect(
+      container.querySelector('[data-slot="agent-status-pill"]')?.className,
+    ).toContain("transition-colors")
+  })
 })

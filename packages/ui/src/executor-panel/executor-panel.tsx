@@ -21,6 +21,13 @@ const PILL_MAP: Record<ExecutorRunStatus, { pill: AgentPillStatus; label: string
   failed: { pill: "failed", label: "Failed" },
 }
 
+const STATUS_DOT: Record<ExecutorRunStatus, string> = {
+  pending: "bg-muted-foreground/50",
+  running: "bg-rx-sky s02-breathe",
+  done: "bg-rx-emerald",
+  failed: "bg-rx-rose",
+}
+
 function averageDuration(runs: ExecutorPanelProps["runs"]): string {
   const values = runs
     .map((r) => Number.parseFloat(r.duration ?? ""))
@@ -71,26 +78,42 @@ function ExecutorPanel({
       <AgentTelemetryStrip
         cells={[
           { label: "Runs", value: runs.length },
-          { label: "Succeeded", value: done },
-          { label: "Failed", value: failed },
+          {
+            label: "Succeeded",
+            value: <span key={`done-${done}`} className="s02-check-pop inline-block motion-reduce:animate-none">{done}</span>,
+          },
+          {
+            label: "Failed",
+            value: <span key={`failed-${failed}`} className="s02-check-pop inline-block motion-reduce:animate-none">{failed}</span>,
+          },
           { label: "Avg duration", value: averageDuration(runs) },
         ]}
       />
 
+      <div className="flex items-center justify-between gap-3">
+        <span className="font-dotmatrix text-[0.6rem] tracking-[0.14em] text-muted-foreground uppercase">
+          Executions
+        </span>
+        <span key={percent} className="s02-check-pop font-dotmatrix text-[0.65rem] text-foreground tabular-nums motion-reduce:animate-none">
+          {percent}%
+        </span>
+      </div>
       <Progress value={percent} aria-label={`${done} of ${runs.length} executions succeeded`} />
 
       {runs.length === 0 ? (
-        <p className="text-xs font-normal text-muted-foreground">No tool executions yet.</p>
+        <p className="s02-reveal text-xs font-normal text-muted-foreground">No tool executions yet.</p>
       ) : (
-        <ul className="grid gap-1.5">
+        <ul key={runs.length} className="s02-list-in grid gap-1.5 motion-reduce:[&>*]:animate-none motion-reduce:[&>*]:opacity-100">
           {runs.map((run) => {
             const mapped = PILL_MAP[run.status]
             return (
               <li
                 key={run.id}
-                className="flex flex-col gap-1 rounded-lg border border-border/25 bg-muted/30 px-2.5 py-2 transition-colors duration-150 ease-[var(--ease-snappy)] hover:bg-muted/50 motion-reduce:transition-none"
+                data-status={run.status}
+                className="flex flex-col gap-1 rounded-lg border border-border/25 bg-muted/30 px-2.5 py-2 transition-colors duration-150 ease-[var(--ease-snappy)] hover:bg-muted/50 focus-within:ring-1 focus-within:ring-border/50 motion-reduce:transition-none"
               >
-                <div className="flex items-center gap-2">
+                <div className="flex min-w-0 flex-wrap items-center gap-2">
+                  <span aria-hidden className={cn("size-1.5 shrink-0 rounded-full transition-colors duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none", STATUS_DOT[run.status])} />
                   <TerminalWindow
                     size={14}
                     weight="light"
@@ -111,11 +134,13 @@ function ExecutorPanel({
                     </span>
                   ) : null}
                   {run.exitCode !== undefined ? (
-                    <span className="shrink-0 font-dotmatrix text-[0.65rem] text-rx-rose tabular-nums">
+                    <span className="shrink-0 rounded bg-rx-rose/12 px-1.5 py-0.5 font-dotmatrix text-[0.65rem] text-rx-rose tabular-nums">
                       EXIT {run.exitCode}
                     </span>
                   ) : null}
-                  <AgentStatusPill status={mapped.pill} label={mapped.label} />
+                  <span key={run.status} className="s02-check-pop inline-flex motion-reduce:animate-none">
+                    <AgentStatusPill status={mapped.pill} label={mapped.label} />
+                  </span>
                   {onAdvanceRun ? (
                     <Button
                       type="button"
@@ -123,6 +148,7 @@ function ExecutorPanel({
                       variant="ghost"
                       aria-label={`Advance run ${run.tool}`}
                       onClick={() => onAdvanceRun(run.id)}
+                      className="min-h-11 min-w-11 active:scale-95 sm:min-h-6 sm:min-w-6"
                     >
                       <ArrowRight size={12} weight="light" aria-hidden />
                     </Button>

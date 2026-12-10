@@ -66,7 +66,13 @@ function SourceList({
           {title}
         </p>
         <p className="font-dotmatrix text-[0.65rem] whitespace-nowrap text-muted-foreground tabular-nums">
-          {sources.length} SOURCES · {pinned.length} PINNED
+          <span
+            key={`${sources.length}-${pinned.length}`}
+            data-motion="roll"
+            className="inline-block [animation:s02-item-in_240ms_var(--ease-snappy)]"
+          >
+            {sources.length} SOURCES · {pinned.length} PINNED
+          </span>
         </p>
         <div className="flex gap-1.5" aria-label="Sort sources">
           {(["relevance", "recent"] as const).map((mode) => (
@@ -76,7 +82,7 @@ function SourceList({
               aria-pressed={sort === mode}
               onClick={() => setSort(mode)}
               className={cn(
-                "rounded-lg px-2 py-1 text-xs font-normal outline-none transition-[background-color,color,transform] duration-150 ease-[var(--ease-snappy)] focus-visible:ring-3 focus-visible:ring-ring/50",
+                "min-h-11 rounded-lg px-2 py-1 text-xs font-normal outline-none transition-[background-color,color,transform] duration-200 ease-[var(--ease-snappy)] focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-[0.95] motion-reduce:transition-none sm:min-h-6",
                 sort === mode
                   ? "bg-primary text-primary-foreground"
                   : "bg-muted text-muted-foreground hover:text-foreground",
@@ -89,11 +95,11 @@ function SourceList({
       </div>
 
       {rows.length === 0 ? (
-        <p className="pt-3 text-sm font-normal text-muted-foreground">
+        <p className="s02-pop-in pt-3 text-sm font-normal text-muted-foreground">
           No sources yet.
         </p>
       ) : (
-        <ul className="mt-3 grid gap-2" aria-label="Source rows">
+        <ul className="s02-list-in mt-3 grid gap-2" aria-label="Source rows">
           {rows.map((source, index) => {
             const isPinned = pinned.includes(source.id)
             const relevance =
@@ -104,8 +110,9 @@ function SourceList({
               <li key={source.id} className="min-w-0">
                 <div
                   className={cn(
-                    "flex min-w-0 items-start gap-1.5",
+                    "flex min-w-0 items-start gap-1.5 transition-[box-shadow,background-color] duration-200 ease-[var(--ease-snappy)]",
                     isPinned && "rounded-lg ring-2 ring-brand/50 ring-offset-0",
+                    onSelect && "cursor-pointer",
                   )}
                   onClick={() => onSelect?.(source)}
                 >
@@ -127,13 +134,19 @@ function SourceList({
                       togglePin(source.id)
                     }}
                     className={cn(
-                      "mt-1.5 shrink-0 rounded-lg p-1.5 outline-none transition-[background-color,color,transform] duration-150 ease-[var(--ease-snappy)] focus-visible:ring-3 focus-visible:ring-ring/50",
+                      "mt-1.5 inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center rounded-lg outline-none transition-[background-color,color,transform] duration-200 ease-[var(--ease-snappy)] focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-90 motion-reduce:transition-none sm:min-h-7 sm:min-w-7",
                       isPinned
                         ? "bg-brand/10 text-brand"
                         : "text-muted-foreground hover:bg-accent hover:text-foreground",
                     )}
                   >
-                    <PushPin size={14} weight={isPinned ? "fill" : "light"} aria-hidden />
+                    <span
+                      key={isPinned ? "pinned" : "unpinned"}
+                      data-motion="state"
+                      className="inline-flex [animation:s02-item-in_200ms_var(--ease-snappy)]"
+                    >
+                      <PushPin size={14} weight={isPinned ? "fill" : "light"} aria-hidden />
+                    </span>
                   </button>
                 </div>
                 <p className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 px-1 font-dotmatrix text-[0.65rem] text-muted-foreground tabular-nums">

@@ -1,6 +1,6 @@
 # Swarm View
 
-Full swarm canvas list with status filter chips built on roster rows. Agent components make execution visible: plans, tool calls, approvals, and handoffs.
+Full swarm roster with status filter chips, built on `AgentRosterItem`. Filtering restages the visible rows instead of swapping them silently.
 
 ## Installation
 
@@ -11,57 +11,50 @@ npx shadcn@latest add @kumi/swarm-view
 ## Usage
 
 ```tsx
-import { SwarmView } from "@/components/ui/swarm-view"
+import * as React from "react"
+import { SwarmView } from "@kumi/ui/swarm-view"
 
-export default function SwarmViewDemo() {
+export function SwarmViewDemo() {
   const [selected, setSelected] = React.useState("Researcher")
-
   return (
-    <div className="flex w-full max-w-md flex-col gap-3">
-      <SwarmView
-        title="Launch swarm"
-        selectedName={selected}
-        onSelect={(member) => setSelected(member.name)}
-      />
-      <p aria-live="polite" className="font-dotmatrix text-xs text-muted-foreground">
-        SELECTED / {selected.toUpperCase()}
-      </p>
-    </div>
+    <SwarmView
+      title="Launch swarm"
+      selectedName={selected}
+      onSelect={(member) => setSelected(member.name)}
+    />
   )
 }
 ```
 
 ## API
 
-- `className` — string. Additional classes merged onto the root element.
-- `children` — ReactNode. Content rendered inside the component, where it accepts children.
-- Native props — standard HTML attributes for the underlying element (such as `id`, `aria-label`, and event handlers) are forwarded where the component renders a native element.
-
-## Accessibility
-
-- Run state is written out in text (running, paused, blocked, done) — never color alone.
-- Approve / deny actions are real buttons reachable with Tab and operable with Enter or Space.
-- Interactive elements keep a visible focus-visible ring — it is never removed.
-- Icon-only controls carry an aria-label, and state is never conveyed by color alone.
-- Keyboard: `Tab` — Reach decision actions (approve, deny, undo).
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `title` | `string` | `"Swarm"` | Heading and accessible roster name. |
+| `members` | `AgentRosterItemData[]` | four demo members | Roster rows. |
+| `selectedName` | `string` | — | Highlighted row. |
+| `filter` / `defaultFilter` | `"all" \| "active" \| "waiting" \| "done"` | `"all"` | Controlled or initial filter. |
+| `showFilter` | `boolean` | `true` | Hides the chip row when false. |
+| `onFilterChange` / `onSelect` | `(filter) => void` / `(member) => void` | — | Change callbacks. |
+| `variant` / `size` | `"default" \| "panel" \| "quiet"` / `"sm" \| "md" \| "lg"` | `default` / `md` | Surface and density. |
 
 ## Motion
 
-- State morphs (pending → approved, running → complete) fade and shift a few pixels with ease-smooth.
-- Spinners and breathing dots are the only continuous motion, and they stop when the state settles.
-- prefers-reduced-motion is honoured globally, so motion collapses for users who request it.
-- Transitions are eased tweens only — never spring physics.
+- The roster staggers in (`s02-list-in`, ≤ 290ms) and restages when the filter changes (the list is keyed by the active filter).
+- Filter chips tween background, color and shadow over 200ms with `active:scale-[0.96]` press feedback.
+- The active/total counter rolls on change; the empty note pops in.
+- `prefers-reduced-motion` collapses every tween to its end state.
+
+## Accessibility
+
+- Filter chips are pressed-state buttons in a labelled group, reachable with Tab and operable with Enter/Space.
+- Rows come from `AgentRosterItem` (buttons with visible focus); status is carried by text.
+- The roster is a labelled list and remains readable at 390px (chips wrap, rows truncate).
 
 ## When to use
 
-- Execution visibility: plans, tool calls, approvals and handoffs.
-- Every run state should be honest — running, paused, blocked, done.
+- Browsing a swarm with a filter when you need the full roster, not just aggregates.
 
 ## When not to use
 
-- For decorative status — if nothing is executing, show a badge instead.
-
-## Related
-
-- [`task-assignment`](#/docs/task-assignment) — Task assignment
-- [`task-board`](#/docs/task-board) — Task Board
+- For a compact summary use `swarm-status`; for a tile board use `swarm-grid`.

@@ -11,9 +11,21 @@ import type { PlannerCardProps, PlannerCardStepStatus } from "./planner-card.typ
 const DOT_TONE: Record<PlannerCardStepStatus, string> = {
   pending: "bg-muted-foreground/30",
   running: "bg-rx-sky",
-  done: "bg-foreground",
+  done: "bg-rx-emerald",
   failed: "bg-rx-rose",
   blocked: "bg-rx-amber",
+}
+
+/* Keyed value: remounting on a new reading replays a short eased rise. */
+function LiveValue({ value }: { value: string }) {
+  return (
+    <span
+      key={value}
+      className="inline-block [animation:s02-item-in_240ms_var(--ease-snappy)_both]"
+    >
+      {value}
+    </span>
+  )
 }
 
 function PlannerCard({
@@ -42,6 +54,7 @@ function PlannerCard({
   return (
     <div
       data-slot="planner-card"
+      data-status={aggregate}
       aria-label={title}
       className={cn(
         plannerCardVariants({ variant, size }),
@@ -66,17 +79,22 @@ function PlannerCard({
           className="min-w-0 flex-1"
         />
         <span className="shrink-0 font-dotmatrix text-xs text-muted-foreground tabular-nums">
-          {done}/{steps.length}
+          <LiveValue value={`${done}/${steps.length}`} />
         </span>
       </div>
 
       <div className="flex items-center justify-between gap-2" aria-label="Step progress">
-        <span className="flex flex-wrap items-center gap-1" aria-hidden>
+        <span className="s02-list-in flex flex-wrap items-center gap-1" aria-hidden>
           {steps.map((step) => (
             <span
               key={step.id}
+              data-status={step.status}
               title={`${step.title}: ${step.status}`}
-              className={cn("size-2 rounded-[2px]", DOT_TONE[step.status])}
+              className={cn(
+                "size-2 rounded-[2px] transition-[background-color,transform,opacity] duration-200 ease-[var(--ease-snappy)]",
+                DOT_TONE[step.status],
+                step.status === "running" && "motion-safe:scale-125",
+              )}
             />
           ))}
         </span>
@@ -90,7 +108,7 @@ function PlannerCard({
             variant="ghost"
             aria-label="Advance next step"
             onClick={onAdvanceStep}
-            className="shrink-0 gap-1"
+            className="max-sm:min-h-11 shrink-0 gap-1"
           >
             Advance
             <ArrowRight size={12} weight="light" aria-hidden />
@@ -98,12 +116,17 @@ function PlannerCard({
         ) : null}
       </div>
 
-      <p className="truncate font-dotmatrix text-[0.65rem] text-muted-foreground">
-        {steps.length === 0
-          ? "NO STEPS YET"
-          : nextStep
-            ? `NEXT · ${nextStep.title.toUpperCase()}`
-            : "ALL STEPS COMPLETE"}
+      <p
+        aria-live="polite"
+        className="truncate font-dotmatrix text-[0.65rem] text-muted-foreground"
+      >
+        {steps.length === 0 ? (
+          "NO STEPS YET"
+        ) : nextStep ? (
+          <LiveValue value={`NEXT · ${nextStep.title.toUpperCase()}`} />
+        ) : (
+          <LiveValue value="ALL STEPS COMPLETE" />
+        )}
       </p>
     </div>
   )

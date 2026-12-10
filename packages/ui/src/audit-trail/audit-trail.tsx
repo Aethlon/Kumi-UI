@@ -88,9 +88,12 @@ function AuditTrail({
 
       {visible.length > 0 ? (
         <ol className="relative flex flex-col gap-3">
-          <span aria-hidden className="absolute top-2 bottom-2 left-[5px] w-px bg-border/50" />
-          {visible.map((entry: AuditTrailEntry) => (
+          {visible.map((entry: AuditTrailEntry, index: number) => (
             <li key={entry.id} className="relative flex min-w-0 gap-3 pl-0">
+              {/* Center-to-center connector: dot is mt-4 size-[11px], so its center is 21.5px down / 5.5px right of the row edge; +0.75rem crosses the gap-3 row gap. */}
+              {index < visible.length - 1 ? (
+                <span aria-hidden data-rail className="absolute top-[21.5px] left-[5px] h-[calc(100%+0.75rem)] w-px bg-border/50" />
+              ) : null}
               <span
                 aria-hidden
                 className={cn(

@@ -54,3 +54,5 @@ export function InputPrefixExample() {
     </div>
   )
 }
+
+export default InputPrefixExample

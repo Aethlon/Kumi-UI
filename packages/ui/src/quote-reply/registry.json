@@ -7,6 +7,7 @@
   "category": "Conversation",
   "version": "0.1.0",
   "status": "stable",
+  "registryDependencies": ["@kumi/hooks"],
   "files": [
     {
       "path": "packages/ui/src/conversation/quote-reply/quote-reply.tsx",

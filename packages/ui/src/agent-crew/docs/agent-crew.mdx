@@ -59,8 +59,9 @@ export default function AgentCrewDemo() {
 
 ## Motion
 
-- State morphs (pending → approved, running → complete) fade and shift a few pixels with ease-smooth.
-- Spinners and breathing dots are the only continuous motion, and they stop when the state settles.
+- Subagent cards enter with a staggered reveal; selecting a lead or member tweens the surface and re-pops the summary strip.
+- Status pills re-pop on change and progress fills tween their width on the smooth easing.
+- Selection is never hover-only: pressed state, focus ring and `data-selected` all move together.
 - prefers-reduced-motion is honoured globally, so motion collapses for users who request it.
 - Transitions are eased tweens only — never spring physics.
 

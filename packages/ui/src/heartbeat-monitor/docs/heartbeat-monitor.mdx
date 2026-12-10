@@ -1,6 +1,6 @@
 # Heartbeat Monitor
 
-A liveness card for one worker or service: a static pulse trace, a status dot and word, and the last beat time in dotmatrix. The trace never animates, so it is reduced-motion safe by construction; scheduling (intervals, timers) belongs to the caller/example, not the component.
+A liveness card for one worker or service: a pulse trace, a status dot and word, and the last beat time in dotmatrix. Scheduling (intervals, timers) belongs to the caller/example, not the component.
 
 ## Installation
 
@@ -43,7 +43,9 @@ return (
 
 ## Motion
 
-- None by design: the pulse line and status dot are static, satisfying `prefers-reduced-motion` without media queries.
+- The trace plays a one-shot `s02-reveal` entrance and replays it when the beat count changes; it never loops.
+- The status dot carries a calm `s02-breathe` only while `live` (state, not decoration); status word and last-beat stamp replay a short pop on change, and the trace stroke tweens its tone (`200ms`, `--ease-snappy`).
+- Every animation collapses to its end state under `prefers-reduced-motion`.
 
 ## When to use
 

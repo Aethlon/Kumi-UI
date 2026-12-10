@@ -77,3 +77,5 @@ export function FormSummaryExample() {
     </form>
   )
 }
+
+export default FormSummaryExample

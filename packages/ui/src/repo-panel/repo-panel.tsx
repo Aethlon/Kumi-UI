@@ -9,6 +9,18 @@ import { cn } from "@kumi/utils"
 import type { RepoPanelProps } from "./repo-panel.types"
 import { repoPanelVariants, type RepoPanelVariantProps } from "./repo-panel.variants"
 
+/* Keyed value: remounting on a new reading replays a short eased rise. */
+function LiveValue({ value }: { value: React.ReactNode }) {
+  return (
+    <span
+      key={String(value)}
+      className="inline-block [animation:s02-item-in_240ms_var(--ease-snappy)_both]"
+    >
+      {value}
+    </span>
+  )
+}
+
 function RepoPanel({
   name,
   owner,
@@ -72,7 +84,7 @@ function RepoPanel({
 
       <AgentTelemetryStrip
         cells={[
-          { label: "Branch", value: current },
+          { label: "Branch", value: <LiveValue value={current} /> },
           ...(filesCount !== undefined ? [{ label: "Files", value: filesCount }] : []),
           ...(commits !== undefined ? [{ label: "Commits", value: commits }] : []),
           ...(language ? [{ label: "Language", value: language }] : []),
@@ -84,7 +96,7 @@ function RepoPanel({
           <span className="font-dotmatrix text-[0.65rem] tracking-wide text-muted-foreground uppercase">
             Branches ({branches.length})
           </span>
-          <ul className="flex flex-col gap-1">
+          <ul className="s02-list-in flex flex-col gap-1">
             {visibleBranches.map((entry) => {
               const selected = entry.name === current
               return (
@@ -97,11 +109,21 @@ function RepoPanel({
                       onBranchChange?.(entry.name)
                     }}
                     className={cn(
-                      "flex min-h-10 w-full items-center gap-2 rounded-lg px-2.5 py-1.5 text-left transition-[background-color,transform] duration-200 ease-[var(--ease-snappy)] outline-none focus-visible:ring-3 focus-visible:ring-ring/50",
-                      selected ? "bg-muted/80 shadow-[var(--shadow-surface)]" : "bg-muted/30 hover:bg-muted/50 hover:translate-x-0.5",
+                      "flex min-h-11 w-full items-center gap-2 rounded-lg px-2.5 py-1.5 text-left transition-[background-color,transform] duration-200 ease-[var(--ease-snappy)] outline-none focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-[0.995]",
+                      selected
+                        ? "bg-muted/80 shadow-[var(--shadow-surface)]"
+                        : "bg-muted/30 hover:bg-muted/50 hover:translate-x-0.5 active:bg-muted/60",
                     )}
                   >
-                    <GitBranch size={14} weight="light" className="shrink-0 text-muted-foreground" aria-hidden />
+                    <GitBranch
+                      size={14}
+                      weight="light"
+                      className={cn(
+                        "shrink-0 transition-colors duration-200 ease-[var(--ease-snappy)]",
+                        selected ? "text-brand" : "text-muted-foreground",
+                      )}
+                      aria-hidden
+                    />
                     <span className="min-w-0 flex-1 truncate font-dotmatrix text-xs text-foreground">{entry.name}</span>
                     {entry.name === defaultBranch ? (
                       <Badge variant="secondary" className="font-dotmatrix text-[0.6rem]">

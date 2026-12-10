@@ -37,3 +37,5 @@ export function ReviewCardExample() {
     </div>
   )
 }
+
+export default ReviewCardExample

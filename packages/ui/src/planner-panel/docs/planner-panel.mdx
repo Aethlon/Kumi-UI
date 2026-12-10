@@ -19,7 +19,13 @@ Full plan view for a planner agent: numbered steps with owners, per-step state p
 
 ## Accessibility
 
-Steps render as an ordered list; state is always a text pill (never color alone), the running row is distinguished by surface tone plus pill text, and advance buttons are native buttons named `Advance step <title>`. The meter announces completed/total steps. Eased transitions collapse under `prefers-reduced-motion`.
+Steps render as an ordered list; state is always a text pill (never color alone), the running row is distinguished by surface tone plus pill text, and advance buttons are native buttons named `Advance step <title>` that grow to 44px on touch widths. The meter announces completed/total steps.
+
+## Motion
+
+- Rows cascade in once on mount (`s02-list-in`, ≤ 290ms).
+- A step's pill and the telemetry counts re-enter with a short eased rise when their value changes; row surfaces tween tone with `--ease-snappy`.
+- The meter fill transitions with the shared eased tween; all of it collapses under `prefers-reduced-motion`.
 
 ## Do / Don't
 

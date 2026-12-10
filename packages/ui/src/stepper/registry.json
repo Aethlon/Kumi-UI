@@ -9,10 +9,12 @@
   "status": "stable",
   "files": [
     {
-      "path": "packages/ui/src/agents/stepper/stepper.tsx",
+      "path": "packages/ui/src/stepper/stepper.tsx",
       "type": "registry:ui"
     }
   ],
+  "dependencies": [],
+  "registryDependencies": ["@kumi/icons", "@kumi/utils"],
   "capabilities": {
     "ssr": true,
     "darkMode": true,

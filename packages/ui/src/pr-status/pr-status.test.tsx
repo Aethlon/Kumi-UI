@@ -19,6 +19,7 @@ describe("PrStatus", () => {
     expect(screen.getByText("failing")).toBeTruthy()
     expect(screen.getByText("1/3 passed")).toBeTruthy()
     expect(container.querySelector('[data-slot="pr-status"]')).toBeTruthy()
+    expect(container.querySelector('[data-overall="failing"]')).toBeTruthy()
   })
 
   it("calls onRerun when Re-run checks is clicked", () => {
@@ -31,5 +32,15 @@ describe("PrStatus", () => {
   it("renders an empty state", () => {
     render(<PrStatus checks={[]} />)
     expect(screen.getByText("No checks reported yet.")).toBeTruthy()
+  })
+
+  it("staggers rows, tweens state icons and sizes the rerun target for touch", () => {
+    const { container } = render(<PrStatus checks={CHECKS} onRerun={() => {}} />)
+    expect(container.querySelector("ul")?.className).toContain("s02-list-in")
+    const icon = container.querySelector("span[data-state]") as HTMLElement
+    expect(icon.className).toContain("[animation:s02-item-in_200ms_var(--ease-snappy)_both]")
+    expect(screen.getByRole("button", { name: /Re-run checks/ }).className).toContain(
+      "max-sm:min-h-11",
+    )
   })
 })

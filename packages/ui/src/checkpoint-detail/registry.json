@@ -34,5 +34,6 @@
       "comfortable",
       "compact"
     ]
-  }
+  },
+  "tags": ["checkpoint-detail", "agents", "checkpoint", "restore", "snapshot"]
 }

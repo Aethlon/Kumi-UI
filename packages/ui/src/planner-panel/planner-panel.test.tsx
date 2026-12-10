@@ -25,6 +25,23 @@ describe("PlannerPanel", () => {
     expect(screen.getByText("No plan steps yet.")).toBeTruthy()
   })
 
+  it("staggers the step list and keeps a touch-sized advance target", () => {
+    const { container } = render(
+      <PlannerPanel
+        steps={[{ id: "s1", title: "Patch rounding", status: "pending" }]}
+        onAdvanceStep={() => {}}
+      />,
+    )
+    expect(container.querySelector("ol")?.className).toContain("s02-list-in")
+    const row = container.querySelector("li[data-status]") as HTMLElement
+    expect(row.className).toContain("min-h-11")
+    const pill = row.querySelector('[data-slot="agent-status-pill"]')?.parentElement as HTMLElement
+    expect(pill.className).toContain("[animation:s02-item-in_200ms_var(--ease-snappy)_both]")
+    expect(screen.getByRole("button", { name: /Advance step/ }).className).toContain(
+      "max-sm:size-11",
+    )
+  })
+
   it("advances a step status from the interactive example", () => {
     render(<PlannerPanelExample />)
     fireEvent.click(screen.getByRole("button", { name: "Advance step Draft the release note" }))

@@ -26,3 +26,5 @@ export function LatencyBarExample() {
     </div>
   )
 }
+
+export default LatencyBarExample

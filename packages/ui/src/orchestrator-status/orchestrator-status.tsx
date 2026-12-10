@@ -13,6 +13,19 @@ import {
 } from "./orchestrator-status.variants"
 import type { OrchestratorStatusProps } from "./orchestrator-status.types"
 
+/* Count/percent changes roll instead of swapping silently (contract §3). */
+function RollValue({ value, suffix }: { value: number; suffix?: string }) {
+  return (
+    <span
+      key={value}
+      className="s02-pop-in inline-block [animation-duration:var(--duration-micro)] motion-reduce:animate-none"
+    >
+      {value}
+      {suffix}
+    </span>
+  )
+}
+
 function OrchestratorStatus({
   name = "Orchestrator",
   role = "Delegation coordinator",
@@ -44,14 +57,17 @@ function OrchestratorStatus({
             <p className="truncate font-dotmatrix text-[0.65rem] text-muted-foreground">{role}</p>
           </div>
         </div>
-        <AgentStatusPill status={status} />
+        <AgentStatusPill
+          status={status}
+          className="transition-colors duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none"
+        />
       </div>
 
       <AgentTelemetryStrip
         cells={[
-          { label: "Active", value: activeDelegations },
-          { label: "Completed", value: completedDelegations },
-          { label: "Queued", value: queuedDelegations },
+          { label: "Active", value: <RollValue value={activeDelegations} /> },
+          { label: "Completed", value: <RollValue value={completedDelegations} /> },
+          { label: "Queued", value: <RollValue value={queuedDelegations} /> },
         ]}
       />
 
@@ -59,10 +75,10 @@ function OrchestratorStatus({
         <Progress
           value={percent}
           aria-label={`${completedDelegations} of ${total} delegations completed`}
-          className="min-w-0 flex-1"
+          className="min-w-0 flex-1 [&_[data-slot=progress-indicator]]:ease-[var(--ease-smooth)] motion-reduce:[&_[data-slot=progress-indicator]]:transition-none"
         />
         <span className="shrink-0 font-dotmatrix text-xs text-muted-foreground tabular-nums">
-          {percent}%
+          <RollValue value={percent} suffix="%" />
         </span>
       </div>
 

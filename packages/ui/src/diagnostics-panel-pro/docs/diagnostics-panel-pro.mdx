@@ -44,6 +44,7 @@ return (
 ## Motion
 
 - Pending spinners use `animate-spin` with `motion-reduce:animate-none`; the run timer always cleans up on unmount.
+- Results re-stagger after each run, the summary and badges pop on change, and status icons tween between pending and settled.
 
 ## When to use
 

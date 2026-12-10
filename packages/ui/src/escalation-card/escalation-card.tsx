@@ -47,49 +47,77 @@ function EscalationCard({
   function undo() { setPhase("pending"); onUndo?.() }
 
   return (
-    <AgentSurface data-slot="escalation-card" aria-label={`Escalation: ${title}`} className={cn(escalationCardVariants({ density }), className)}>
+    <AgentSurface
+      data-slot="escalation-card"
+      data-phase={phase}
+      aria-label={`Escalation: ${title}`}
+      className={cn(escalationCardVariants({ density }), className)}
+    >
       <AgentSurfaceHeader
         icon={
-          <span className={cn("grid size-7 shrink-0 place-items-center rounded-md", style.tile)}>
+          <span className={cn("grid size-7 shrink-0 place-items-center rounded-md transition-colors duration-200 ease-[var(--ease-snappy)]", style.tile)}>
             {severity === "critical" ? <Siren size={16} weight="light" aria-hidden /> : <Warning size={16} weight="light" aria-hidden />}
           </span>
         }
         title={title}
         subtitle={reason}
         right={
-          <span className={cn("inline-flex shrink-0 items-center rounded-full px-2.5 py-0.5 font-dotmatrix text-[0.65rem] tracking-wide ring-1", style.pill)}>
+          <span className={cn("inline-flex shrink-0 items-center rounded-full px-2.5 py-0.5 font-dotmatrix text-[0.65rem] tracking-wide ring-1 transition-colors duration-200 ease-[var(--ease-snappy)]", style.pill)}>
             {style.label}
           </span>
         }
       />
-      {phase === "pending" ? (
-        <>
-          {detail ? <p className="text-sm font-normal text-muted-foreground">{detail}</p> : null}
-          {cells.length > 0 ? <AgentTelemetryStrip cells={cells} /> : null}
-          <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
-            <Button variant="secondary" size="sm" onClick={escalate} className="min-h-10 flex-1 gap-1 sm:min-h-8">
-              <ArrowUpRight size={12} weight="light" aria-hidden />Escalate further
-            </Button>
-            <Button size="sm" onClick={acknowledge} className="min-h-10 flex-1 sm:min-h-8">
-              Acknowledge
-            </Button>
-          </div>
-        </>
-      ) : (
-        <div role="status" className="flex flex-wrap items-center gap-2.5 rounded-lg bg-muted/40 px-3 py-2.5">
-          {phase === "acknowledged" ? (
-            <Check size={16} weight="light" aria-hidden className="shrink-0 text-rx-emerald" />
-          ) : (
-            <ArrowUpRight size={16} weight="light" aria-hidden className="shrink-0 text-rx-rose" />
+      <div className="grid">
+        <div
+          data-open={phase === "pending"}
+          aria-hidden={phase !== "pending"}
+          inert={phase !== "pending"}
+          className={cn(
+            "grid grid-rows-[1fr] opacity-100 transition-[grid-template-rows,opacity] duration-[var(--duration-layout)] ease-[var(--ease-smooth)] motion-reduce:transition-none",
+            phase !== "pending" && "grid-rows-[0fr] opacity-0",
           )}
-          <p aria-live="polite" className="min-w-0 flex-1 truncate text-sm font-normal text-muted-foreground">
-            {phase === "acknowledged" ? `Acknowledged · ${title}` : `Escalated · ${title}`}
-          </p>
-          <Button variant="ghost" size="sm" onClick={undo} className="shrink-0 gap-1 text-muted-foreground">
-            <CaretLeft size={12} weight="light" aria-hidden />Undo
-          </Button>
+        >
+          <div className="flex min-h-0 flex-col gap-3.5 overflow-hidden">
+            {detail ? <p className="text-sm font-normal text-muted-foreground">{detail}</p> : null}
+            {cells.length > 0 ? <AgentTelemetryStrip cells={cells} /> : null}
+            <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
+              <Button variant="secondary" size="sm" onClick={escalate} className="min-h-11 flex-1 gap-1 active:scale-[0.98] sm:min-h-8">
+                <ArrowUpRight size={12} weight="light" aria-hidden />Escalate further
+              </Button>
+              <Button size="sm" onClick={acknowledge} className="min-h-11 flex-1 active:scale-[0.98] sm:min-h-8">
+                Acknowledge
+              </Button>
+            </div>
+          </div>
         </div>
-      )}
+        <div
+          data-open={phase !== "pending"}
+          aria-hidden={phase === "pending"}
+          inert={phase === "pending"}
+          className={cn(
+            "grid grid-rows-[0fr] opacity-0 transition-[grid-template-rows,opacity] duration-[var(--duration-layout)] ease-[var(--ease-smooth)] motion-reduce:transition-none",
+            phase !== "pending" && "grid-rows-[1fr] opacity-100",
+          )}
+        >
+          <div className="min-h-0 overflow-hidden">
+            <div role="status" className="flex flex-wrap items-center gap-2.5 rounded-lg bg-muted/40 px-3 py-2.5">
+              <span key={phase} className="s02-check-pop inline-flex shrink-0 motion-reduce:animate-none">
+                {phase === "acknowledged" ? (
+                  <Check size={16} weight="light" aria-hidden className="text-rx-emerald" />
+                ) : (
+                  <ArrowUpRight size={16} weight="light" aria-hidden className="text-rx-rose" />
+                )}
+              </span>
+              <p aria-live="polite" className="min-w-0 flex-1 truncate text-sm font-normal text-muted-foreground">
+                {phase === "acknowledged" ? `Acknowledged · ${title}` : `Escalated · ${title}`}
+              </p>
+              <Button variant="ghost" size="sm" onClick={undo} className="min-h-11 shrink-0 gap-1 text-muted-foreground sm:min-h-7">
+                <CaretLeft size={12} weight="light" aria-hidden />Undo
+              </Button>
+            </div>
+          </div>
+        </div>
+      </div>
     </AgentSurface>
   )
 }

@@ -36,3 +36,5 @@ export function ReviewThreadsExample() {
     </div>
   )
 }
+
+export default ReviewThreadsExample

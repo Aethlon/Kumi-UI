@@ -58,10 +58,14 @@ export default function AgentStateMachineDemo() {
 
 ## Motion
 
-- State morphs (pending → approved, running → complete) fade and shift a few pixels with ease-smooth.
-- Spinners and breathing dots are the only continuous motion, and they stop when the state settles.
-- prefers-reduced-motion is honoured globally, so motion collapses for users who request it.
-- Transitions are eased tweens only — never spring physics.
+- Nodes and transitions stage in once on mount (`s02-list-in`, ≤300ms); selecting a node tweens the edge weight, node stroke and count badges in 200ms `--ease-snappy`.
+- The current state carries a slow breathing ring; it is the only continuous motion.
+- `prefers-reduced-motion` collapses every entrance and transition to the final frame.
+
+## Color
+
+- Each node keeps a 2.5px state indicator: emerald for done, sky for current, muted for pending. The state word is printed in the node, so hue is never the only signal.
+- The active path (edges touching the selected state) uses `--brand`; idle edges stay muted.
 
 ## When to use
 

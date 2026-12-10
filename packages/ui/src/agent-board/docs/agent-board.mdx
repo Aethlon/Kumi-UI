@@ -45,8 +45,9 @@ export default function AgentBoardDemo() {
 
 ## Motion
 
-- State morphs (pending → approved, running → complete) fade and shift a few pixels with ease-smooth.
-- Spinners and breathing dots are the only continuous motion, and they stop when the state settles.
+- Cards pop in when a lane receives them, and lane drop targets ease their tint and ring while a drag hovers over them.
+- Lane counts pop once when they change; the mobile column switcher has an eased press state.
+- Moves are announced politely to assistive tech, and every hover affordance has a focus equivalent.
 - prefers-reduced-motion is honoured globally, so motion collapses for users who request it.
 - Transitions are eased tweens only — never spring physics.
 

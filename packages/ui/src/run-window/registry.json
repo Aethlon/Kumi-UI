@@ -6,12 +6,19 @@
   "description": "Interactive UTC execution window slider on a 24h ruler.",
   "category": "Agents",
   "version": "0.1.0",
-  "status": "ready",
+  "status": "stable",
   "files": [
     {
       "path": "packages/ui/src/run-window/run-window.tsx",
       "type": "registry:ui"
     }
+  ],
+  "dependencies": [
+    "@phosphor-icons/react"
+  ],
+  "registryDependencies": [
+    "@kumi/utils",
+    "button"
   ],
   "capabilities": {
     "ssr": true,

@@ -1,6 +1,7 @@
 import * as React from "react"
 import { Pause, Play } from "@phosphor-icons/react"
 
+import { useLongPress } from "@kumi/hooks"
 import { ChevronLeftIcon, ChevronRightIcon } from "@kumi/icons"
 import { cn } from "@kumi/utils"
 
@@ -45,7 +46,17 @@ function ImageCarousel({
       ? Math.min(Math.max((index ?? internalIndex) % images.length, 0), images.length - 1)
       : 0
   const current: ImageCarouselItem | undefined = images[safeIndex]
-  const isAutoplaying = playing && !paused && !reducedMotion && autoplayMs > 0
+  const [dragX, setDragX] = React.useState<number | null>(null)
+  const [dragging, setDragging] = React.useState(false)
+  const dragStart = React.useRef<{ x: number; y: number; locked: boolean } | null>(null)
+  const isAutoplaying = playing && !paused && !reducedMotion && autoplayMs > 0 && !dragging
+
+  // Hold the slide to pause/resume autoplay — a shortcut only. The visible
+  // play/pause button and Shift+F10 on the region do the same thing.
+  const longPress = useLongPress({
+    onLongPress: () => setPlaying((value) => !value),
+    disabled: autoplayMs <= 0,
+  })
 
   const go = React.useCallback(
     (next: number) => {
@@ -70,6 +81,57 @@ function ImageCarousel({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [isAutoplaying, autoplayMs, images.length, safeIndex])
 
+  function handlePointerDown(event: React.PointerEvent<HTMLDivElement>) {
+    longPress.handlers.onPointerDown(event)
+    if (event.button !== 0 || images.length < 2) return
+    dragStart.current = { x: event.clientX, y: event.clientY, locked: false }
+    try {
+      event.currentTarget.setPointerCapture(event.pointerId)
+    } catch {
+      // Pointer capture is best-effort; jsdom and some engines may refuse it.
+    }
+  }
+
+  function handlePointerMove(event: React.PointerEvent<HTMLDivElement>) {
+    longPress.handlers.onPointerMove(event)
+    const start = dragStart.current
+    if (!start) return
+    const dx = event.clientX - start.x
+    const dy = event.clientY - start.y
+    if (!start.locked) {
+      if (Math.hypot(dx, dy) <= 8) return
+      if (Math.abs(dx) <= Math.abs(dy)) {
+        dragStart.current = null
+        setDragging(false)
+        return
+      }
+      start.locked = true
+      setDragging(true)
+    }
+    setDragX(dx)
+  }
+
+  function handlePointerUp(event: React.PointerEvent<HTMLDivElement>) {
+    longPress.handlers.onPointerUp(event)
+    // Threshold is 35% of the viewport when measurable, else a 84px floor.
+    const width = event.currentTarget.clientWidth
+    const start = dragStart.current
+    const dx = dragX ?? 0
+    dragStart.current = null
+    setDragging(false)
+    if (start?.locked && images.length > 1 && Math.abs(dx) > (width > 0 ? width * 0.35 : 84)) {
+      go(safeIndex + (dx < 0 ? 1 : -1))
+    }
+    setDragX(null)
+  }
+
+  function handlePointerCancel(event: React.PointerEvent<HTMLDivElement>) {
+    longPress.handlers.onPointerCancel(event)
+    dragStart.current = null
+    setDragging(false)
+    setDragX(null)
+  }
+
   const progressValue = images.length > 0 ? ((safeIndex + 1) / images.length) * 100 : 0
 
   return (
@@ -80,6 +142,13 @@ function ImageCarousel({
       aria-label={label}
       tabIndex={0}
       onKeyDown={(event) => {
+        longPress.handlers.onKeyDown(event)
+        if ((event.shiftKey && event.key === "F10") || event.key === "ContextMenu") {
+          longPress.handlers.onClickCapture({
+            preventDefault() {},
+            stopPropagation() {},
+          } as unknown as React.MouseEvent)
+        }
         if (event.key === "ArrowRight") {
           event.preventDefault()
           go(safeIndex + 1)
@@ -109,14 +178,27 @@ function ImageCarousel({
         </div>
       ) : (
         <>
-          <div className="relative w-full min-w-0 overflow-hidden">
+          <div
+            data-slot="image-carousel-viewport"
+            data-dragging={dragging || undefined}
+            data-drag-x={dragX ?? undefined}
+            data-holding={longPress.pressing || undefined}
+            onPointerDown={handlePointerDown}
+            onPointerMove={handlePointerMove}
+            onPointerUp={handlePointerUp}
+            onPointerCancel={handlePointerCancel}
+            onPointerLeave={longPress.handlers.onPointerLeave}
+            onClickCapture={longPress.handlers.onClickCapture}
+            className="relative w-full min-w-0 touch-pan-y overflow-hidden"
+          >
             <div
               className={cn(
                 "flex",
                 !reducedMotion &&
+                  dragX === null &&
                   "transition-transform duration-[var(--duration-layout)] ease-[var(--ease-smooth)] motion-reduce:transition-none",
               )}
-              style={{ transform: `translateX(-${safeIndex * 100}%)` }}
+              style={{ transform: `translateX(calc(-${safeIndex * 100}% + ${dragX ?? 0}px))` }}
             >
               {images.map((image, slideIndex) => (
                 <div
@@ -134,6 +216,15 @@ function ImageCarousel({
                 </div>
               ))}
             </div>
+            <span
+              aria-hidden
+              data-slot="image-carousel-hold"
+              className="absolute bottom-0 left-2 z-10 h-0.5 rounded-full bg-brand transition-[width] ease-linear motion-reduce:transition-none"
+              style={{
+                width: longPress.pressing ? "calc(100% - 1rem)" : "0%",
+                transitionDuration: longPress.pressing ? `${longPress.threshold}ms` : "120ms",
+              }}
+            />
             {images.length > 1 ? (
               <>
                 <Button
@@ -141,7 +232,7 @@ function ImageCarousel({
                   size="icon-sm"
                   aria-label="Previous slide"
                   onClick={() => go(safeIndex - 1)}
-                  className="absolute top-1/2 left-2 -translate-y-1/2 bg-card"
+                  className="absolute top-1/2 left-2 min-h-11 min-w-11 -translate-y-1/2 bg-card transition-[transform,background-color] duration-[120ms] ease-[var(--ease-snappy)] active:scale-[0.98] motion-reduce:active:scale-100 sm:min-h-0 sm:min-w-0"
                 >
                   <ChevronLeftIcon />
                 </Button>
@@ -150,7 +241,7 @@ function ImageCarousel({
                   size="icon-sm"
                   aria-label="Next slide"
                   onClick={() => go(safeIndex + 1)}
-                  className="absolute top-1/2 right-2 -translate-y-1/2 bg-card"
+                  className="absolute top-1/2 right-2 min-h-11 min-w-11 -translate-y-1/2 bg-card transition-[transform,background-color] duration-[120ms] ease-[var(--ease-snappy)] active:scale-[0.98] motion-reduce:active:scale-100 sm:min-h-0 sm:min-w-0"
                 >
                   <ChevronRightIcon />
                 </Button>
@@ -162,9 +253,17 @@ function ImageCarousel({
             <div className="flex min-w-0 items-start justify-between gap-3">
               <div className="min-w-0">
                 {showCaption && current?.caption ? (
-                  <p className="truncate text-sm font-normal text-foreground">{current.caption}</p>
+                  <p
+                    key={current.id ?? safeIndex}
+                    className="s02-overlay-in truncate text-sm font-normal text-foreground motion-reduce:animate-none"
+                  >
+                    {current.caption}
+                  </p>
                 ) : null}
-                <span className="font-dotmatrix text-xs text-muted-foreground tabular-nums">
+                <span
+                  key={safeIndex}
+                  className="s02-pop-in inline-block font-dotmatrix text-xs text-muted-foreground tabular-nums motion-reduce:animate-none"
+                >
                   {safeIndex + 1} / {images.length}
                 </span>
               </div>
@@ -181,6 +280,7 @@ function ImageCarousel({
                     aria-pressed={playing}
                     aria-label={playing ? "Pause autoplay" : "Play autoplay"}
                     onClick={() => setPlaying((value) => !value)}
+                    className="min-h-11 min-w-11 transition-[transform,background-color] duration-[120ms] ease-[var(--ease-snappy)] active:scale-[0.98] motion-reduce:active:scale-100 sm:min-h-0 sm:min-w-0"
                   >
                     {playing ? (
                       <Pause size={16} weight="light" />
@@ -203,7 +303,10 @@ function ImageCarousel({
                     aria-selected={dotIndex === safeIndex}
                     aria-label={`Go to slide ${dotIndex + 1}`}
                     onClick={() => go(dotIndex)}
-                    className={cn("shrink-0", dotIndex === safeIndex && "bg-accent")}
+                    className={cn(
+                      "min-h-11 min-w-11 shrink-0 transition-[transform,background-color] duration-[120ms] ease-[var(--ease-snappy)] active:scale-[0.98] motion-reduce:active:scale-100 sm:min-h-0 sm:min-w-0",
+                      dotIndex === safeIndex && "bg-accent",
+                    )}
                   >
                     <span
                       aria-hidden="true"

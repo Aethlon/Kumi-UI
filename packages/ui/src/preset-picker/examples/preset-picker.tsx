@@ -22,3 +22,5 @@ export function PresetPickerExample() {
     </div>
   )
 }
+
+export default PresetPickerExample

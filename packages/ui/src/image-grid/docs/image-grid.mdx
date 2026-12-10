@@ -39,3 +39,9 @@ import { ImageGrid } from "@kumi/ui/image-grid"
 - Each tile is a real button with `aria-pressed`; selection is announced in text and by the check mark, never colour alone.
 - The selected count is a polite live region.
 - Tiles are reachable in visual order with `Tab`; focus rings stay visible.
+
+## Micro-interactions
+
+- Tiles press with `active:scale-[0.98]` (120ms snappy); the selection check draws in with `s02-check-pop`, the selected-count badge pops when the count changes, and Clear is a 44px target. Image zoom answers keyboard focus as well as hover.
+- Optional `onLongPress` (500ms hold with filling brand bar) fires instead of toggling; the tile button itself is the visible equivalent toggle, and Shift+F10 / ContextMenu on the focused tile fires the same callback.
+- The example cycles the single selection every 2.6s, pausing on hover/focus and stopping on first interaction; no loop under reduced motion.

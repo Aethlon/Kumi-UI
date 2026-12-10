@@ -58,9 +58,9 @@ export default function CaseModelDemo() {
 
 ## Motion
 
-- State morphs (pending → approved, running → complete) fade and shift a few pixels with ease-smooth.
-- Spinners and breathing dots are the only continuous motion, and they stop when the state settles.
-- prefers-reduced-motion is honoured globally, so motion collapses for users who request it.
+- Task toggles tween background, icon tone and badge state (`200ms`, `--ease-snappy`); the done check pops in and the active dot carries `--brand`.
+- Stage cards cascade in at 60ms intervals (capped at 240ms).
+- The example autoplays one task change every 2.8s, pauses on hover/focus, hands over on the first click, and never loops under `prefers-reduced-motion`.
 - Transitions are eased tweens only — never spring physics.
 
 ## When to use

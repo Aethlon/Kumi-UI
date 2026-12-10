@@ -31,23 +31,53 @@ function ExecutionSummary({
     : outcome.toLowerCase().includes("wait")
       ? "waiting"
       : "done"
+  const outcomeTone =
+    pillStatus === "failed"
+      ? "bg-rx-rose/12 text-rx-rose"
+      : pillStatus === "waiting"
+        ? "bg-rx-amber/12 text-rx-amber"
+        : "bg-rx-emerald/12 text-rx-emerald"
 
   return (
     <AgentSurface
       data-slot="execution-summary"
-      className={cn("max-w-md", className)}
+      data-outcome={outcome}
+      className={cn("s02-reveal max-w-md motion-reduce:animate-none", className)}
     >
       <AgentSurfaceHeader
-        icon={<CheckCircle size={16} weight="light" className="text-foreground" aria-hidden />}
+        icon={
+          <span
+            data-tone={pillStatus}
+            className={cn(
+              "grid size-7 shrink-0 place-items-center rounded-md transition-colors duration-200 ease-[var(--ease-snappy)]",
+              outcomeTone,
+            )}
+          >
+            <CheckCircle size={16} weight="light" aria-hidden />
+          </span>
+        }
         title={title}
-        right={<AgentStatusPill status={pillStatus} label={outcome} />}
+        right={
+          <span key={outcome} className="s02-check-pop inline-flex motion-reduce:animate-none">
+            <AgentStatusPill status={pillStatus} label={outcome} />
+          </span>
+        }
       />
       {summary ? (
-        <p className="text-xs leading-relaxed text-muted-foreground">{summary}</p>
+        <p key={summary} className="s02-reveal text-xs leading-relaxed text-muted-foreground motion-reduce:animate-none">
+          {summary}
+        </p>
       ) : null}
       {metrics.length > 0 ? (
         <AgentTelemetryStrip
-          cells={metrics.map((m) => ({ label: m.label, value: m.value }))}
+          cells={metrics.map((m) => ({
+            label: m.label,
+            value: (
+              <span key={m.value} className="s02-check-pop inline-block motion-reduce:animate-none">
+                {m.value}
+              </span>
+            ),
+          }))}
         />
       ) : null}
     </AgentSurface>

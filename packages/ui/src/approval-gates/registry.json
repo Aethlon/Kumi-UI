@@ -6,12 +6,16 @@
   "description": "Stacked tool approval queue with inline argument edits.",
   "category": "Agents",
   "version": "0.1.0",
-  "status": "ready",
+  "status": "stable",
   "files": [
     {
       "path": "packages/ui/src/approval-gates/approval-gates.tsx",
       "type": "registry:ui"
     }
+  ],
+  "dependencies": [
+    "@phosphor-icons/react",
+    "motion"
   ],
   "capabilities": {
     "ssr": true,
@@ -19,5 +23,10 @@
     "keyboardNavigation": true,
     "responsive": true,
     "reducedMotion": true
-  }
+  },
+  "registryDependencies": [
+    "badge",
+    "button",
+    "textarea"
+  ]
 }

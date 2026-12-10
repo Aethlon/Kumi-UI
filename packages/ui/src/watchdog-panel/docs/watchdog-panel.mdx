@@ -41,7 +41,8 @@ return (
 
 ## Motion
 
-- Hover/focus transitions use `--ease-snappy` only; no looping animation.
+- Check rows stagger in once on mount; status changes pop the icon and tween its colour, and the counts summary rolls in with a 240ms tween.
+- Hover/press transitions use `--ease-snappy` only; the running state is the only loop, and it parks under `prefers-reduced-motion`.
 
 ## When to use
 

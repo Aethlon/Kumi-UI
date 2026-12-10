@@ -35,11 +35,16 @@ function AgentProfile({
   return (
     <section
       data-slot="agent-profile"
+      data-status={status}
       aria-label={`${name} profile`}
-      className={cn(agentProfileVariants({ variant, size }), className)}
+      className={cn(
+        agentProfileVariants({ variant, size }),
+        "s02-pop-in motion-reduce:animate-none",
+        className,
+      )}
       {...props}
     >
-      <div className="flex items-start gap-3">
+      <div className="flex flex-wrap items-start gap-3">
         {avatarSrc ? (
           <Avatar size={avatarSize} className="mt-0.5">
             <AvatarImage src={avatarSrc} alt="" />
@@ -53,7 +58,15 @@ function AgentProfile({
         <div className="min-w-0 flex-1">
           <div className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
             <h3 className="truncate text-sm font-normal text-foreground">{name}</h3>
-            {status ? <AgentStatusPill status={status} /> : null}
+            {status ? (
+              <span
+                key={status}
+                data-slot="agent-profile-status"
+                className="s02-pop-in motion-reduce:animate-none"
+              >
+                <AgentStatusPill status={status} />
+              </span>
+            ) : null}
           </div>
           <p className="mt-0.5 flex flex-wrap items-baseline gap-x-2">
             {role ? <span className="truncate text-xs text-muted-foreground">{role}</span> : null}
@@ -63,9 +76,17 @@ function AgentProfile({
           </p>
           {description ? <p className="mt-1.5 text-sm font-normal text-muted-foreground">{description}</p> : null}
         </div>
-        {actions ? <div className="flex shrink-0 items-center gap-1.5">{actions}</div> : null}
+        {actions ? (
+          <div data-slot="agent-profile-actions" className="ml-auto flex shrink-0 items-center gap-1.5">
+            {actions}
+          </div>
+        ) : null}
       </div>
-      {meta && meta.length > 0 ? <AgentTelemetryStrip cells={meta} /> : null}
+      {meta && meta.length > 0 ? (
+        <div data-slot="agent-profile-meta" className="min-w-0">
+          <AgentTelemetryStrip cells={meta} />
+        </div>
+      ) : null}
     </section>
   )
 }

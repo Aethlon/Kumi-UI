@@ -1,3 +1,4 @@
+import type * as React from "react"
 import { ArrowRight, MagnifyingGlass } from "@phosphor-icons/react"
 
 import {
@@ -30,6 +31,25 @@ const CONFIDENCE_LABEL: Record<ResearcherConfidence, string> = {
   high: "High confidence",
   medium: "Medium confidence",
   low: "Low confidence",
+}
+
+/* Confidence hue rides the badge, paired with its printed word. */
+const CONFIDENCE_TONE: Record<ResearcherConfidence, string> = {
+  high: "text-rx-emerald ring-1 ring-rx-emerald/25",
+  medium: "text-rx-amber ring-1 ring-rx-amber/25",
+  low: "text-rx-rose ring-1 ring-rx-rose/25",
+}
+
+/* Keyed value: remounting on a new reading replays a short eased rise. */
+function LiveValue({ value }: { value: React.ReactNode }) {
+  return (
+    <span
+      key={String(value)}
+      className="inline-block [animation:s02-item-in_240ms_var(--ease-snappy)_both]"
+    >
+      {value}
+    </span>
+  )
 }
 
 function ResearcherPanel({
@@ -71,9 +91,9 @@ function ResearcherPanel({
 
       <AgentTelemetryStrip
         cells={[
-          { label: "Sources", value: sources.length },
-          { label: "Read", value: read },
-          { label: "High confidence", value: high },
+          { label: "Sources", value: <LiveValue value={sources.length} /> },
+          { label: "Read", value: <LiveValue value={read} /> },
+          { label: "High confidence", value: <LiveValue value={high} /> },
         ]}
       />
 
@@ -82,22 +102,34 @@ function ResearcherPanel({
       {sources.length === 0 ? (
         <p className="text-xs font-normal text-muted-foreground">No sources gathered yet.</p>
       ) : (
-        <ul className="grid gap-1.5">
+        <ul className="s02-list-in grid gap-1.5">
           {sources.map((source) => {
             const mapped = PILL_MAP[source.status]
             return (
               <li
                 key={source.id}
-                className="flex flex-col gap-1.5 rounded-lg border border-border/25 bg-muted/30 px-2.5 py-2 transition-colors duration-150 ease-[var(--ease-snappy)] hover:bg-muted/50 motion-reduce:transition-none"
+                data-status={source.status}
+                className="flex flex-col gap-1.5 rounded-lg border border-border/25 bg-muted/30 px-2.5 py-2 transition-[background-color,border-color] duration-150 ease-[var(--ease-snappy)] hover:bg-muted/50 motion-reduce:transition-none"
               >
-                <div className="flex items-center gap-2">
+                <div className="flex min-w-0 items-center gap-2">
                   <p className="min-w-0 flex-1 truncate text-sm font-normal text-foreground">
                     {source.title}
                   </p>
-                  <Badge variant="outline" className="shrink-0 font-dotmatrix text-[0.6rem]">
+                  <Badge
+                    variant="outline"
+                    className={cn(
+                      "shrink-0 font-dotmatrix text-[0.6rem] transition-colors duration-200 ease-[var(--ease-snappy)]",
+                      CONFIDENCE_TONE[source.confidence],
+                    )}
+                  >
                     {CONFIDENCE_LABEL[source.confidence].split(" ")[0]}
                   </Badge>
-                  <AgentStatusPill status={mapped.pill} label={mapped.label} />
+                  <span
+                    key={source.status}
+                    className="shrink-0 [animation:s02-item-in_200ms_var(--ease-snappy)_both]"
+                  >
+                    <AgentStatusPill status={mapped.pill} label={mapped.label} />
+                  </span>
                   {onAdvanceSource ? (
                     <Button
                       type="button"
@@ -105,6 +137,7 @@ function ResearcherPanel({
                       variant="ghost"
                       aria-label={`Advance source ${source.title}`}
                       onClick={() => onAdvanceSource(source.id)}
+                      className="max-sm:size-11 shrink-0"
                     >
                       <ArrowRight size={12} weight="light" aria-hidden />
                     </Button>

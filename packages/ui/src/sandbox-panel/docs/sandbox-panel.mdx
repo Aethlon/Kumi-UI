@@ -29,7 +29,12 @@ import { SandboxPanel } from "@kumi/ui/sandbox-panel"
 
 - Profile switcher is a `role="group"` of toggle buttons with `aria-pressed` and visible focus rings.
 - Network meaning is carried by text label, not colour alone.
-- Motion is a snappy eased tween only, reduced-motion safe.
+
+## Motion
+
+- Network changes tween the badge tone (emerald isolated, amber restricted, rose open) and pop the label; profile chips give press feedback.
+- Limits and tool badges stagger in once (`s02-list-in`), and the status pill pops on lifecycle change.
+- Chips grow to 44px on touch and keep focus rings; reduced motion collapses the tweens.
 
 ## Do / Don't
 

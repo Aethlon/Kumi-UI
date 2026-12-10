@@ -1,5 +1,6 @@
 import * as React from "react"
 import { ArrowClockwise, Check, ClockCounterClockwise, Hand, Warning } from "@phosphor-icons/react"
+import { useReducedMotion } from "motion/react"
 
 import {
   AgentStatusPill,
@@ -43,6 +44,10 @@ function AgentRecap({
   className?: string
 }) {
   const [acted, setActed] = React.useState<Record<string, boolean>>({})
+  const reduceMotion = useReducedMotion()
+  const [mounted, setMounted] = React.useState(false)
+  React.useEffect(() => setMounted(true), [])
+  const barsLive = mounted || Boolean(reduceMotion)
   const bars = activity ?? []
   const maxBar = Math.max(1, ...bars)
 
@@ -102,8 +107,12 @@ function AgentRecap({
             {bars.map((val, idx) => (
               <span
                 key={`${val}-${idx}`}
-                className="min-w-0 flex-1 rounded-t-[2px] bg-foreground/55 transition-[height] duration-300"
-                style={{ height: `${Math.max(12, Math.round((val / maxBar) * 100))}%` }}
+                data-slot="agent-recap-activity-bar"
+                className="min-w-0 flex-1 rounded-t-[2px] bg-foreground/55 transition-[height] duration-300 ease-[var(--ease-smooth)] motion-reduce:transition-none"
+                style={{
+                  height: barsLive ? `${Math.max(12, Math.round((val / maxBar) * 100))}%` : "0%",
+                  transitionDelay: reduceMotion ? undefined : `${Math.min(idx * 30, 300)}ms`,
+                }}
               />
             ))}
           </div>
@@ -115,13 +124,16 @@ function AgentRecap({
           <section key={section.kind} className="flex min-w-0 flex-col gap-2 rounded-xl bg-muted/30 p-2.5">
             <div className="flex items-center justify-between gap-2 px-1">
               <p className="text-micro">{section.title}</p>
-              <span className="font-dotmatrix text-[0.65rem] text-muted-foreground tabular-nums">
+              <span
+                key={section.items.length}
+                className="s02-pop-in font-dotmatrix text-[0.65rem] text-muted-foreground tabular-nums motion-reduce:animate-none"
+              >
                 {section.items.length}
               </span>
             </div>
 
             {section.items.length > 0 ? (
-              <ul className="grid gap-1.5">
+              <ul className="s02-list-in grid gap-1.5">
                 {section.items.map((item) => {
                   const key = `${section.kind}:${item.id}`
                   const isActed = Boolean(acted[key])
@@ -130,18 +142,18 @@ function AgentRecap({
                       key={item.id}
                       data-kind={section.kind}
                       className={cn(
-                        "flex items-start justify-between gap-2 rounded-lg bg-card p-2.5 shadow-[var(--shadow-surface)] transition-opacity",
-                        section.kind === "failed" && "shadow-[inset_2px_0_0_var(--foreground)]",
+                        "flex items-start justify-between gap-2 rounded-lg bg-card p-2.5 shadow-[var(--shadow-surface)] transition-opacity duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none",
+                        section.kind === "failed" && "shadow-[inset_2px_0_0_var(--rx-rose)]",
                         isActed && "opacity-50",
                       )}
                     >
                       <div className="flex min-w-0 flex-1 items-start gap-2">
                         {section.kind === "needs" ? (
-                          <Hand size={13} weight="light" className="mt-0.5 shrink-0 text-foreground" aria-hidden />
+                          <Hand size={13} weight="light" className="mt-0.5 shrink-0 text-rx-amber" aria-hidden />
                         ) : section.kind === "failed" ? (
-                          <Warning size={13} weight="light" className="mt-0.5 shrink-0 text-foreground" aria-hidden />
+                          <Warning size={13} weight="light" className="mt-0.5 shrink-0 text-rx-rose" aria-hidden />
                         ) : (
-                          <Check size={13} weight="light" className="mt-0.5 shrink-0 text-muted-foreground" aria-hidden />
+                          <Check size={13} weight="light" className="mt-0.5 shrink-0 text-rx-emerald" aria-hidden />
                         )}
                         <div className="min-w-0 flex-1">
                           <p className="text-xs leading-snug text-foreground">{item.label}</p>
@@ -154,13 +166,13 @@ function AgentRecap({
                       </div>
 
                       {isActed ? (
-                        <Check size={13} weight="light" className="mt-0.5 shrink-0 text-foreground" aria-label="Done" />
+                        <Check size={13} weight="light" className="s02-check-pop mt-0.5 shrink-0 text-foreground" aria-label="Done" />
                       ) : (
                         <Button
                           size="xs"
                           variant={section.kind === "needs" ? "secondary" : "ghost"}
                           onClick={() => trigger(section.kind, item.id)}
-                          className="shrink-0 gap-1"
+                          className="pointer-coarse:min-h-11 shrink-0 gap-1"
                         >
                           {section.kind === "failed" ? (
                             <ArrowClockwise size={11} weight="light" aria-hidden />

@@ -35,8 +35,8 @@ function CheckpointDetail({ checkpoint, title, restoring, onRestore, density = "
 
   if (!checkpoint) {
     return (
-      <AgentSurface data-slot="checkpoint-detail" aria-label={title ?? "Checkpoint detail"} className={cn(checkpointDetailVariants({ density }), className)}>
-        <div className="flex flex-col items-center gap-2 px-3 py-8 text-center">
+      <AgentSurface data-slot="checkpoint-detail" data-state="empty" aria-label={title ?? "Checkpoint detail"} className={cn(checkpointDetailVariants({ density }), className)}>
+        <div className="s02-reveal flex flex-col items-center gap-2 px-3 py-8 text-center">
           <BookmarkSimple size={20} weight="light" aria-hidden className="text-muted-foreground" />
           <p className="text-sm font-normal text-foreground">No checkpoint selected</p>
           <p className="text-xs font-normal text-muted-foreground">Select a checkpoint to inspect its snapshot.</p>
@@ -46,13 +46,25 @@ function CheckpointDetail({ checkpoint, title, restoring, onRestore, density = "
   }
 
   return (
-    <AgentSurface data-slot="checkpoint-detail" aria-label={title ?? checkpoint.label} className={cn(checkpointDetailVariants({ density }), className)}>
+    <AgentSurface
+      data-slot="checkpoint-detail"
+      data-state={isRestored ? "restored" : isRestoring ? "restoring" : "saved"}
+      aria-label={title ?? checkpoint.label}
+      className={cn(checkpointDetailVariants({ density }), className)}
+    >
       <AgentSurfaceHeader
         icon={<BookmarkSimple size={16} weight="light" aria-hidden className="text-foreground" />}
         title={checkpoint.label}
         subtitle={checkpoint.note}
         right={
-          <Badge variant={isRestored ? "default" : "outline"} className="font-dotmatrix text-[0.65rem]">
+          <Badge
+            variant="outline"
+            data-slot="checkpoint-state-badge"
+            className={cn(
+              "font-dotmatrix text-[0.65rem] transition-colors duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none",
+              isRestored && "border-rx-emerald/30 bg-rx-emerald/12 text-rx-emerald",
+            )}
+          >
             {isRestored ? "RESTORED" : "SAVED"}
           </Badge>
         }
@@ -78,16 +90,21 @@ function CheckpointDetail({ checkpoint, title, restoring, onRestore, density = "
           </div>
         </div>
       ) : null}
-      <Button onClick={restore} disabled={isRestoring || isRestored} aria-busy={isRestoring} className="min-h-10 gap-1.5 sm:min-h-8">
+      <Button
+        onClick={restore}
+        disabled={isRestoring || isRestored}
+        aria-busy={isRestoring}
+        className="min-h-11 gap-1.5 sm:min-h-8"
+      >
         {isRestoring ? (
           <><CircleNotch size={16} weight="light" aria-hidden className="motion-safe:animate-spin" />Restoring…</>
         ) : isRestored ? (
-          <><Check size={16} weight="light" aria-hidden />Restored</>
+          <><Check size={16} weight="light" aria-hidden className="s02-check-pop" />Restored</>
         ) : (
           <><ArrowCounterClockwise size={16} weight="light" aria-hidden />Restore checkpoint</>
         )}
       </Button>
-      <p aria-live="polite" className="font-dotmatrix text-[0.65rem] tracking-widest text-muted-foreground uppercase">
+      <p aria-live="polite" className="font-dotmatrix text-[0.65rem] tracking-widest text-muted-foreground uppercase transition-colors duration-200 ease-[var(--ease-snappy)]">
         {isRestored ? `Run restored to ${checkpoint.id}` : isRestoring ? `Restoring ${checkpoint.id}…` : `Snapshot ${checkpoint.id} is recoverable`}
       </p>
     </AgentSurface>

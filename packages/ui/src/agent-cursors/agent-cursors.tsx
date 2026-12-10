@@ -20,10 +20,15 @@ interface CursorPoint {
   y: number
 }
 
-const TONE_CLASSES = [
-  "bg-foreground text-background",
-  "bg-muted text-foreground ring-1 ring-border/60",
+/* Identity hues per cursor: violet, sky, emerald. The name is always printed
+   beside the hue, so color is never the only carrier. */
+const TONE_CHIP = [
+  "bg-rx-violet/15 text-rx-violet ring-1 ring-rx-violet/30",
+  "bg-rx-sky/15 text-rx-sky ring-1 ring-rx-sky/30",
+  "bg-rx-emerald/15 text-rx-emerald ring-1 ring-rx-emerald/30",
 ] as const
+const TONE_BAR = ["bg-rx-violet", "bg-rx-sky", "bg-rx-emerald"] as const
+const TONE_TAIL = ["bg-rx-violet/60", "bg-rx-sky/60", "bg-rx-emerald/60"] as const
 
 function clamp(value: number, min: number, max: number) {
   return Math.min(max, Math.max(min, value))
@@ -57,6 +62,8 @@ function AgentCursors({
   className?: string
 }) {
   const reduceMotion = useReducedMotion()
+  const tooltipId = React.useId()
+  const [openIndex, setOpenIndex] = React.useState<number | null>(null)
   const [points, setPoints] = React.useState<CursorPoint[]>(() =>
     cursors.map((cursor, index) => basePoint(cursor, index)),
   )
@@ -76,6 +83,7 @@ function AgentCursors({
     currentRef.current = bases
     targetRef.current = bases.map((base) => wander(base))
     setPoints(bases)
+    setOpenIndex(null)
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [routeKey])
 
@@ -112,7 +120,7 @@ function AgentCursors({
     <div
       data-slot="agent-cursors"
       className={cn(
-        "flex w-full flex-col rounded-2xl bg-card p-5 shadow-[var(--shadow-card)]",
+        "flex w-full min-w-0 flex-col rounded-2xl bg-card p-5 shadow-[var(--shadow-card)]",
         className,
       )}
     >
@@ -133,61 +141,94 @@ function AgentCursors({
           </p>
         ))}
 
-        <div aria-hidden className="pointer-events-none absolute inset-0">
+        <div className="pointer-events-none absolute inset-0">
           {cursors.map((cursor, index) => {
             const point = points[index] ?? basePoint(cursor, index)
-            const toneClass = TONE_CLASSES[index % TONE_CLASSES.length]
+            const flip = point.x > 62
+            const open = openIndex === index
             const labelStyle = cursor.color
               ? { backgroundColor: cursor.color, color: "var(--background)" }
               : undefined
             const barStyle = cursor.color
               ? { backgroundColor: cursor.color }
               : undefined
-            void toneClass
+            const describedBy = cursor.comment ? `${tooltipId}-${index}` : undefined
+
             return (
               <div
                 key={`${cursor.name}-${index}`}
                 data-slot="agent-cursor"
-                className="group pointer-events-auto absolute z-10 outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
+                data-open={open || undefined}
+                className="group pointer-events-auto absolute z-10"
                 style={{ left: `${point.x}%`, top: `${point.y}%` }}
-                tabIndex={0}
-                role="note"
-                aria-label={
-                  cursor.comment
-                    ? `${cursor.name}: ${cursor.comment}`
-                    : `${cursor.name} is editing here`
-                }
               >
-                <span className="relative flex items-start">
-                  <span
-                    aria-hidden
-                    className="h-5 w-[2px] shrink-0 rounded-full bg-foreground"
-                    style={barStyle}
-                  />
-                  <span
-                    className={cn(
-                      "relative ml-0.5 -mt-1 inline-flex items-center rounded-md px-2 py-0.5 font-dotmatrix text-[0.62rem] font-normal whitespace-nowrap transition-transform duration-[var(--duration-micro)] ease-[var(--ease-snappy)] group-hover:-translate-y-px",
-                      index % 2 === 0
-                        ? "bg-foreground text-background"
-                        : "bg-muted text-foreground ring-1 ring-border/60",
-                    )}
-                    style={labelStyle}
-                  >
+                <button
+                  type="button"
+                  aria-label={
+                    cursor.comment
+                      ? `${cursor.name}: ${cursor.comment}`
+                      : `${cursor.name} is editing here`
+                  }
+                  aria-expanded={cursor.comment ? open : undefined}
+                  aria-describedby={describedBy}
+                  onClick={() =>
+                    cursor.comment
+                      ? setOpenIndex((current) => (current === index ? null : index))
+                      : undefined
+                  }
+                  onKeyDown={(event) => {
+                    if (event.key === "Escape") setOpenIndex(null)
+                  }}
+                  onBlur={(event) => {
+                    if (!event.currentTarget.parentElement?.contains(event.relatedTarget as Node)) {
+                      setOpenIndex(null)
+                    }
+                  }}
+                  className="relative -m-3 flex items-start rounded-md p-3 text-left outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
+                >
+                  <span className={cn("relative flex items-start", flip && "flex-row-reverse")}>
                     <span
                       aria-hidden
                       className={cn(
-                        "absolute -bottom-0.5 left-0.5 size-1.5 rotate-45",
-                        index % 2 === 0 ? "bg-foreground" : "bg-muted",
+                        "s02-breathe h-5 w-[2px] shrink-0 rounded-full transition-colors duration-200 ease-[var(--ease-snappy)]",
+                        !cursor.color && TONE_BAR[index % TONE_BAR.length],
                       )}
                       style={barStyle}
                     />
-                    {cursor.name}
+                    <span
+                      className={cn(
+                        "relative -mt-1 inline-flex max-w-[8rem] items-center truncate rounded-md px-2 py-0.5 font-dotmatrix text-[0.62rem] font-normal whitespace-nowrap transition-transform duration-200 ease-[var(--ease-snappy)] group-hover:-translate-y-px group-focus-within:-translate-y-px motion-reduce:transition-none",
+                        flip ? "mr-0.5" : "ml-0.5",
+                        TONE_CHIP[index % TONE_CHIP.length],
+                      )}
+                      style={labelStyle}
+                    >
+                      <span
+                        aria-hidden
+                        className={cn(
+                          "absolute -bottom-0.5 size-1.5 rotate-45",
+                          flip ? "right-0.5" : "left-0.5",
+                          TONE_TAIL[index % TONE_TAIL.length],
+                        )}
+                        style={barStyle}
+                      />
+                      {cursor.name}
+                    </span>
                   </span>
-                </span>
+                </button>
+
                 {cursor.comment ? (
                   <span
+                    id={`${tooltipId}-${index}`}
                     role="tooltip"
-                    className="invisible absolute bottom-full left-0 z-20 mb-2 w-48 rounded-xl bg-popover p-2.5 opacity-0 shadow-[var(--shadow-modal)] transition-[opacity,transform,visibility] duration-[var(--duration-micro)] ease-[var(--ease-snappy)] group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100"
+                    data-open={open || undefined}
+                    className={cn(
+                      "pointer-events-none invisible absolute bottom-full z-20 mb-2 w-48 max-w-[calc(100vw-2rem)] rounded-xl bg-popover p-2.5 text-left opacity-0 shadow-[var(--shadow-modal)] transition-[opacity,transform,visibility] duration-[var(--duration-tooltip-out)] ease-[var(--ease-exit)] scale-95",
+                      flip ? "right-0 origin-bottom-right" : "left-0 origin-bottom-left",
+                      "group-hover:visible group-hover:scale-100 group-hover:opacity-100 group-hover:duration-[var(--duration-tooltip-in)] group-hover:ease-[var(--ease-smooth)]",
+                      "group-focus-within:visible group-focus-within:scale-100 group-focus-within:opacity-100 group-focus-within:duration-[var(--duration-tooltip-in)] group-focus-within:ease-[var(--ease-smooth)]",
+                      "data-[open=true]:visible data-[open=true]:scale-100 data-[open=true]:opacity-100 data-[open=true]:duration-[var(--duration-tooltip-in)] data-[open=true]:ease-[var(--ease-smooth)]",
+                    )}
                   >
                     <span className="block text-xs font-normal text-foreground">
                       {cursor.name}

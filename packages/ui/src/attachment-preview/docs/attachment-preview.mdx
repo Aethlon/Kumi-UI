@@ -70,6 +70,11 @@ export default function AttachmentPreviewDemo() {
 
 - For plain comments between people — a simple textarea is enough.
 
+## Micro-interactions
+
+- Holding the card for 500ms (filling rose bar; drift, release, or Escape cancels) *reveals* the remove action — it never deletes. The visible Remove button (44px, press polish) commits, Shift+F10 on a focused control inside the card reveals from the keyboard, and Escape dismisses the reveal. Thumbnails fade in on load (200ms) and stay at their final state under reduced motion.
+- The example cycles a highlight across attachments every 2.8s, pausing on hover/focus and stopping on first interaction.
+
 ## Related
 
 - [`queued-message-bar`](#/docs/queued-message-bar) — Queued message bar

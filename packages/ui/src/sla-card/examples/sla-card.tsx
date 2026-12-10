@@ -29,3 +29,5 @@ export function SlaCardExample() {
     </div>
   )
 }
+
+export default SlaCardExample

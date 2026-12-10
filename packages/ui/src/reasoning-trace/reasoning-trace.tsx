@@ -39,7 +39,13 @@ function ReasoningTrace({
   const [internalId, setInternalId] = React.useState<string | null>(
     defaultSelectedId ?? steps.find((step) => step.status === "active")?.id ?? null,
   )
+  const [mounted, setMounted] = React.useState(false)
   const activeId = selectedId ?? internalId
+
+  /* Bars draw once from zero; the printed values are always final. */
+  React.useEffect(() => {
+    setMounted(true)
+  }, [])
 
   const computedTotal = steps.reduce((sum, step) => sum + step.elapsedMs, 0)
   const total = totalMs ?? computedTotal
@@ -78,31 +84,32 @@ function ReasoningTrace({
           No steps recorded yet.
         </p>
       ) : (
-        <ol className="relative mt-3 grid gap-0.5" aria-label="Reasoning steps">
-          <span
-            aria-hidden
-            className="absolute top-2 bottom-2 left-[18px] w-px bg-border/60"
-          />
-          {rows.map(({ step, cumulative: clock }) => {
+        <ol className="s02-list-in relative mt-3 grid gap-0.5" aria-label="Reasoning steps">
+          {rows.map(({ step, cumulative: clock }, index) => {
             const status = step.status ?? "done"
             const expanded = activeId === step.id
             const barPct = Math.round((step.elapsedMs / maxElapsed) * 100)
+            const delay = Math.min(index * 60, 240)
             return (
               <li key={step.id} className="relative min-w-0">
+                {/* Center-to-center connector: node is mt-0.5 size-5 inside px-2/py-2, so its center is 18px right / 20px down; +0.125rem crosses the gap-0.5 row gap. */}
+                {index < rows.length - 1 ? (
+                  <span aria-hidden data-rail className="absolute top-5 left-[17.5px] h-[calc(100%+0.125rem)] w-px bg-border/60" />
+                ) : null}
                 <button
                   type="button"
                   aria-expanded={expanded}
-                  aria-label={`Step: ${step.label}`}
+                  aria-label={`Step: ${step.label}, ${status}`}
                   onClick={() => toggle(step)}
                   className={cn(
-                    "flex w-full min-w-0 items-start gap-3 rounded-lg px-2 py-2 text-left outline-none transition-[background-color,transform] duration-150 ease-[var(--ease-snappy)] hover:bg-muted/60 focus-visible:ring-3 focus-visible:ring-ring/50",
+                    "flex min-h-11 w-full min-w-0 items-start gap-3 rounded-lg px-2 py-2 text-left outline-none transition-[background-color,transform,color] duration-150 ease-[var(--ease-snappy)] hover:bg-muted/60 focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-[0.995] active:bg-muted/70 motion-reduce:active:scale-100",
                     expanded && "bg-muted/60",
                   )}
                 >
                   <span
                     aria-hidden
                     className={cn(
-                      "relative z-10 mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-lg",
+                      "relative z-10 mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-lg transition-[background-color,color] duration-200 ease-[var(--ease-snappy)]",
                       status === "done" && "bg-rx-emerald/15 text-rx-emerald",
                       status === "active" && "bg-brand/15 text-brand",
                       status === "pending" &&
@@ -146,18 +153,33 @@ function ReasoningTrace({
                     >
                       <span
                         className={cn(
-                          "block h-full transition-[width] duration-[var(--duration-layout)] ease-[var(--ease-smooth)]",
+                          "block h-full transition-[width] duration-500 ease-[var(--ease-smooth)] motion-reduce:transition-none",
                           status === "done" && "bg-rx-emerald",
                           status === "active" && "bg-brand",
                           status === "pending" && "bg-muted-foreground/40",
                           status === "error" && "bg-rx-rose",
                         )}
-                        style={{ width: `${barPct}%` }}
+                        style={{
+                          width: mounted ? `${barPct}%` : "0%",
+                          transitionDelay: mounted ? `${delay}ms` : undefined,
+                        }}
                       />
                     </span>
-                    {expanded && step.detail ? (
-                      <span className="s02-reveal block text-xs font-normal wrap-break-word text-muted-foreground">
-                        {step.detail}
+                    {step.detail ? (
+                      <span
+                        aria-hidden={!expanded}
+                        className={cn(
+                          "grid transition-[grid-template-rows,opacity] duration-300 ease-[var(--ease-smooth)] motion-reduce:transition-none",
+                          expanded
+                            ? "grid-rows-[1fr] opacity-100"
+                            : "grid-rows-[0fr] opacity-0",
+                        )}
+                      >
+                        <span className="overflow-hidden">
+                          <span className="block pt-0.5 text-xs font-normal wrap-break-word text-muted-foreground">
+                            {step.detail}
+                          </span>
+                        </span>
                       </span>
                     ) : null}
                   </span>

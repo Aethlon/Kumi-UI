@@ -18,3 +18,5 @@ export function SnippetPickerExample() {
     </div>
   )
 }
+
+export default SnippetPickerExample

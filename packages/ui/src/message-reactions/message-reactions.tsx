@@ -75,10 +75,22 @@ function MessageReactions({
             onClick={() => toggle(rawReaction)}
             className={cn(messageReactionChipVariants({ active, size: chipSize }))}
           >
-            <span aria-hidden className="leading-none">
+            <span
+              key={active ? "on" : "off"}
+              aria-hidden
+              className={cn("leading-none", active && "s02-check-pop")}
+            >
               {reaction.emoji}
             </span>
-            <span className="font-dotmatrix text-xs">{reaction.count}</span>
+            {/* Keyed by count: a changed number re-pops so the delta is
+                never left ambiguous; reduced motion collapses it instantly. */}
+            <span
+              key={reaction.count}
+              data-slot="message-reaction-count"
+              className="s02-check-pop font-dotmatrix text-xs tabular-nums"
+            >
+              {reaction.count}
+            </span>
           </button>
         )
       })}

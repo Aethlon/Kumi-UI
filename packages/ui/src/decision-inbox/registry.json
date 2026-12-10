@@ -6,7 +6,7 @@
   "description": "Binary decision queue with one-tap answers and undo.",
   "category": "Agents",
   "version": "0.1.0",
-  "status": "ready",
+  "status": "stable",
   "files": [
     {
       "path": "packages/ui/src/decision-inbox/decision-inbox.tsx",

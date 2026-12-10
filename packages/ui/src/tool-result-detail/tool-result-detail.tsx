@@ -23,6 +23,13 @@ export type ToolResultDetailVariantProps = VariantProps<typeof toolResultDetailV
 
 export type ToolResultStatus = "complete" | "error" | "running" | "pending"
 
+const STATUS_TONE: Record<ToolResultStatus, string> = {
+  complete: "border-rx-emerald/30 bg-rx-emerald/10 text-rx-emerald",
+  error: "border-rx-rose/30 bg-rx-rose/10 text-rx-rose",
+  running: "border-rx-sky/30 bg-rx-sky/10 text-rx-sky",
+  pending: "text-muted-foreground",
+}
+
 export interface ToolResultDetailProps extends Omit<React.HTMLAttributes<HTMLDivElement>, "onCopy"> {
   /** Raw result text. */
   output: string
@@ -74,17 +81,46 @@ function ToolResultDetail({
       <div className="flex min-w-0 items-center justify-between gap-3">
         <p className="flex min-w-0 items-center gap-2">
           <span className="truncate text-sm font-normal text-foreground">{title}</span>
-          <Badge variant="outline" className="shrink-0 font-dotmatrix text-[0.65rem] tracking-widest uppercase">{status}</Badge>
-          {duration ? <span className="shrink-0 font-dotmatrix text-xs whitespace-nowrap text-muted-foreground tabular-nums">{duration}</span> : null}
+          <Badge
+            variant="outline"
+            className={cn(
+              "shrink-0 font-dotmatrix text-[0.65rem] tracking-widest uppercase transition-colors duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none",
+              STATUS_TONE[status],
+            )}
+          >
+            <span
+              key={status}
+              data-motion="roll"
+              className="inline-block animate-[s02-item-in_0.24s_var(--ease-snappy)_both] motion-reduce:animate-none"
+            >
+              {status}
+            </span>
+          </Badge>
+          {duration ? (
+            <span className="shrink-0 font-dotmatrix text-xs whitespace-nowrap text-muted-foreground tabular-nums">
+              <span
+                key={duration}
+                data-motion="roll"
+                className="inline-block animate-[s02-item-in_0.24s_var(--ease-snappy)_both] motion-reduce:animate-none"
+              >
+                {duration}
+              </span>
+            </span>
+          ) : null}
         </p>
         {copyable ? (
-          <Button type="button" size="xs" variant="ghost" onClick={handleCopy} aria-label={copied ? "Copied" : "Copy result"}>
-            {copied ? (
-              <Check size={14} weight="light" aria-hidden data-icon="inline-start" />
-            ) : (
-              <Copy size={14} weight="light" aria-hidden data-icon="inline-start" />
-            )}
-            {copied ? "Copied" : "Copy"}
+          <Button
+            type="button"
+            size="xs"
+            variant="ghost"
+            onClick={handleCopy}
+            aria-label={copied ? "Copied" : "Copy result"}
+            className="max-sm:min-h-11"
+          >
+            <span key={copied ? "check" : "copy"} className="s02-check-pop inline-flex" aria-hidden>
+              {copied ? <Check size={14} weight="light" /> : <Copy size={14} weight="light" />}
+            </span>
+            <span aria-live="polite">{copied ? "Copied" : "Copy"}</span>
           </Button>
         ) : null}
       </div>

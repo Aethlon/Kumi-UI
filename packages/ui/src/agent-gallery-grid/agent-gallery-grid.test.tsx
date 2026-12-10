@@ -48,4 +48,16 @@ describe("AgentGalleryGridExample", () => {
     fireEvent.click(screen.getByRole("button", { name: "Open Beacon" }))
     expect(screen.getByText(/Opened \/ Beacon/)).toBeTruthy()
   })
+
+  it("stages the card entrance and hover/focus polish", () => {
+    const { container } = render(<AgentGalleryGrid agents={AGENTS} onOpen={() => {}} />)
+    expect(container.querySelector("ul")?.className).toContain("s02-list-in")
+    const card = container.querySelector('[data-slot="agent-gallery-card"]')
+    expect(card?.className).toContain("motion-safe:hover:-translate-y-0.5")
+    const mark = container.querySelector('[data-slot="agent-gallery-plate"] [data-slot="agent-mark"]')
+    expect(mark?.className).toContain("group-hover/gallery-card:scale-105")
+    const open = screen.getByRole("button", { name: "Open Atlas" })
+    expect(open.className).toContain("active:bg-accent")
+    expect(container.querySelector('[data-status="running"]')).toBeTruthy()
+  })
 })

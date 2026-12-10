@@ -36,6 +36,11 @@ npx shadcn@latest add @kumi/edited-message
 - Interactive elements are real buttons with visible `focus-visible:ring-ring/50` rings and honour `prefers-reduced-motion` (`motion-reduce:transition-none` / reduced-motion motion checks).
 - Text truncates with `min-w-0` so layouts hold at 390px.
 
+## Micro-interactions
+
+- Holding the history toggle for 500ms flips it exactly like a click (the following click is swallowed after a commit, so `onShowHistoryChange` never fires twice). The button is the visible and keyboard path (Enter/Space, plus `Shift+F10` while focused); drift past 8px or Escape cancels a hold.
+- The toggle is 44px tall on touch with 120ms press polish; opening history staggers its rows in with the list entrance.
+
 ## Do / Don't
 
 - Do use semantic tokens only; keep status meaning in words, not colour alone.

@@ -32,4 +32,17 @@ describe("MemoryGraphView", () => {
     fireEvent.click(screen.getByRole("button", { name: /Matte surfaces/ }))
     expect(screen.getByText(/SELECTED NODE \/ MATTE/)).toBeTruthy()
   })
+
+  it("stages node entrances once and keeps selection transitions", () => {
+    const { container } = render(<MemoryGraphView nodes={NODES} edges={EDGES} />)
+    const nodeGroup = container.querySelector("svg g")
+    expect(nodeGroup?.getAttribute("class")).toContain("s02-pop-in")
+    expect(nodeGroup?.getAttribute("style")).toContain("animation-delay")
+    expect(container.querySelector("svg line")?.getAttribute("class")).toContain("s02-reveal")
+    expect(container.querySelector("svg line")?.getAttribute("class")).toContain("motion-reduce:animate-none")
+
+    fireEvent.click(screen.getByRole("button", { name: /Beta/ }))
+    expect(container.querySelector("svg line")?.getAttribute("stroke")).toBe("var(--brand)")
+    expect(screen.getByRole("button", { name: /Beta/ }).className).toContain("min-h-11")
+  })
 })

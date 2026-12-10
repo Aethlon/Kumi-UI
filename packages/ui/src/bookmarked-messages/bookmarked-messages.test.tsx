@@ -1,5 +1,5 @@
-import { fireEvent, render, screen } from "@testing-library/react"
-import { describe, expect, it, vi } from "vitest"
+import { act, fireEvent, render, screen } from "@testing-library/react"
+import { afterEach, describe, expect, it, vi } from "vitest"
 
 import { BookmarkedMessages } from "./bookmarked-messages"
 
@@ -37,5 +37,72 @@ describe("BookmarkedMessages", () => {
   it("exposes a data-slot for composition", () => {
     const { container } = render(<BookmarkedMessages messages={MESSAGES} />)
     expect(container.querySelector('[data-slot="bookmarked-messages"]')).toBeTruthy()
+  })
+})
+
+describe("BookmarkedMessages long press confirm", () => {
+  afterEach(() => {
+    vi.useRealTimers()
+    vi.clearAllMocks()
+  })
+
+  it("arms confirm at the threshold without removing or jumping, then the X confirms", () => {
+    vi.useFakeTimers()
+    const onJump = vi.fn()
+    const onUnbookmark = vi.fn()
+    render(<BookmarkedMessages messages={MESSAGES} onJump={onJump} onUnbookmark={onUnbookmark} />)
+    const row = screen.getByRole("button", { name: /jump to bookmarked message: the staging/i })
+    fireEvent.pointerDown(row, { clientX: 0, clientY: 0, button: 0 })
+    expect(row.getAttribute("data-pressing")).toBe("true")
+    act(() => {
+      vi.advanceTimersByTime(500)
+    })
+    expect(screen.getByText(/confirm remove/i)).toBeTruthy()
+    expect(onUnbookmark).not.toHaveBeenCalled()
+    fireEvent.pointerUp(row)
+    fireEvent.click(row)
+    expect(onJump).not.toHaveBeenCalled()
+
+    fireEvent.click(screen.getByRole("button", { name: /confirm remove bookmark: the staging/i }))
+    expect(onUnbookmark).toHaveBeenCalledWith(MESSAGES[0])
+  })
+
+  it("cancels on a 10px move; Escape disarms; Shift+F10 arms", () => {
+    vi.useFakeTimers()
+    const onUnbookmark = vi.fn()
+    const { unmount } = render(
+      <BookmarkedMessages messages={MESSAGES} onUnbookmark={onUnbookmark} />
+    )
+    const row = screen.getByRole("button", { name: /jump to bookmarked message: the staging/i })
+    fireEvent.pointerDown(row, { clientX: 0, clientY: 0, button: 0 })
+    fireEvent.pointerMove(row, { clientX: 10, clientY: 0 })
+    act(() => {
+      vi.advanceTimersByTime(1000)
+    })
+    expect(screen.queryByText(/confirm remove/i)).toBeNull()
+    expect(onUnbookmark).not.toHaveBeenCalled()
+    unmount()
+
+    render(<BookmarkedMessages messages={MESSAGES} onUnbookmark={onUnbookmark} />)
+    const row2 = screen.getByRole("button", { name: /jump to bookmarked message: the staging/i })
+    fireEvent.keyDown(row2, { key: "F10", shiftKey: true })
+    expect(screen.getByText(/confirm remove/i)).toBeTruthy()
+    fireEvent.keyDown(row2, { key: "Escape" })
+    expect(screen.queryByText(/confirm remove/i)).toBeNull()
+    expect(onUnbookmark).not.toHaveBeenCalled()
+  })
+
+  it("rows carry press polish; the count badge re-pops on change", () => {
+    const { rerender, container } = render(
+      <BookmarkedMessages messages={MESSAGES} onUnbookmark={() => undefined} />
+    )
+    const row = screen.getByRole("button", { name: /jump to bookmarked message: the staging/i })
+    expect(row.className).toContain("active:scale-[0.98]")
+    rerender(<BookmarkedMessages messages={[MESSAGES[0]]} onUnbookmark={() => undefined} />)
+    expect(container.textContent).toContain("1 BOOKMARKED")
+    const countSpan = Array.from(container.querySelectorAll("span")).find((el) =>
+      el.className.includes("s02-check-pop")
+    )
+    expect(countSpan?.textContent).toContain("1 BOOKMARKED")
   })
 })

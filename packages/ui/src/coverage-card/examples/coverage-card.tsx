@@ -29,3 +29,5 @@ export function CoverageCardExample() {
     </div>
   )
 }
+
+export default CoverageCardExample

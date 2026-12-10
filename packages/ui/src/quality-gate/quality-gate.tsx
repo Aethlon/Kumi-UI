@@ -24,6 +24,18 @@ interface QualityGateLabels {
   rerun?: string
 }
 
+/* Keyed value: remounting on a new reading replays a short eased rise. */
+function LiveValue({ value }: { value: React.ReactNode }) {
+  return (
+    <span
+      key={String(value)}
+      className="inline-block [animation:s02-item-in_240ms_var(--ease-snappy)_both]"
+    >
+      {value}
+    </span>
+  )
+}
+
 function QualityGate({
   checks,
   title = "Quality gate",
@@ -51,6 +63,7 @@ function QualityGate({
   return (
     <AgentSurface
       data-slot="quality-gate"
+      data-verdict={overallStatus}
       aria-label={labels?.title ?? title}
       className={cn("max-w-md", className)}
     >
@@ -60,13 +73,29 @@ function QualityGate({
         subtitle={subtitle}
         right={
           <div className="flex items-center gap-1.5">
-            <AgentStatusPill
-              status={overallStatus}
-              label={failCount > 0 ? `${failCount} Failed` : pendingCount > 0 ? "Verifying" : "All green"}
-            />
+            <span aria-live="polite" className="inline-flex">
+              <LiveValue
+                value={
+                  <AgentStatusPill
+                    status={overallStatus}
+                    label={failCount > 0 ? `${failCount} Failed` : pendingCount > 0 ? "Verifying" : "All green"}
+                  />
+                }
+              />
+            </span>
             {onRerun ? (
-              <Button size="icon-xs" variant="ghost" aria-label={labels?.rerun ?? "Re-run checks"} onClick={onRerun}>
-                <ArrowClockwise size={13} weight="light" />
+              <Button
+                size="icon-xs"
+                variant="ghost"
+                aria-label={labels?.rerun ?? "Re-run checks"}
+                onClick={onRerun}
+                className="max-sm:size-11"
+              >
+                <ArrowClockwise
+                  size={13}
+                  weight="light"
+                  className="transition-transform duration-300 ease-[var(--ease-snappy)] group-hover/button:rotate-45"
+                />
               </Button>
             ) : null}
           </div>
@@ -76,33 +105,39 @@ function QualityGate({
       {showTelemetry ? (
         <AgentTelemetryStrip
           cells={[
-            { label: "Passing", value: `${passCount}/${checks.length}` },
-            { label: "Failed", value: failCount },
-            { label: "Pending", value: pendingCount },
+            { label: "Passing", value: <LiveValue value={`${passCount}/${checks.length}`} /> },
+            { label: "Failed", value: <LiveValue value={failCount} /> },
+            { label: "Pending", value: <LiveValue value={pendingCount} /> },
           ]}
         />
       ) : null}
 
-      <ul className="grid gap-1.5">
+      <ul className="s02-list-in grid gap-1.5">
         {checks.map((check) => {
           return (
             <li
               key={check.label}
+              data-status={check.status}
               className={cn(
-                "flex items-center justify-between gap-3 rounded-lg px-3 py-2 text-xs",
+                "flex min-h-11 items-center justify-between gap-3 rounded-lg px-3 py-2 text-xs transition-[background-color,box-shadow] duration-200 ease-[var(--ease-snappy)]",
                 check.status === "fail"
-                  ? "bg-muted/75 shadow-[inset_2px_0_0_var(--foreground)]"
-                  : "bg-muted/35",
+                  ? "bg-muted/75 shadow-[inset_2px_0_0_var(--rx-rose)]"
+                  : "bg-muted/35 hover:bg-muted/50",
               )}
             >
               <div className="flex min-w-0 items-center gap-2.5">
-                {check.status === "pending" ? (
-                  <Spinner className="size-3.5 shrink-0" />
-                ) : check.status === "fail" ? (
-                  <Warning size={14} weight="light" className="shrink-0 text-foreground" aria-hidden />
-                ) : (
-                  <Check size={14} weight="light" className="shrink-0 text-foreground" aria-hidden />
-                )}
+                <span
+                  key={check.status}
+                  className="shrink-0 [animation:s02-item-in_200ms_var(--ease-snappy)_both]"
+                >
+                  {check.status === "pending" ? (
+                    <Spinner className="size-3.5 shrink-0 text-rx-amber" />
+                  ) : check.status === "fail" ? (
+                    <Warning size={14} weight="light" className="shrink-0 text-rx-rose" aria-hidden />
+                  ) : (
+                    <Check size={14} weight="light" className="shrink-0 text-rx-emerald" aria-hidden />
+                  )}
+                </span>
                 <span className="truncate text-sm text-foreground">{check.label}</span>
               </div>
               <div className="flex shrink-0 items-center gap-2">

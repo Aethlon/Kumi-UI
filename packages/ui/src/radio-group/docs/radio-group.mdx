@@ -77,3 +77,9 @@ export default function RadioGroupDemo() {
 
 - [`switch`](#/docs/switch) — Switch
 - [`select`](#/docs/select) — Select
+
+## Micro-interactions
+
+- Items press at scale(0.98) over 120ms snappy; the border tint transitions with it.
+- The hit area expands to 44px via an invisible `after` inset while the visible ring stays 16px.
+- The checked dot pops in over 250ms (`s02-check-pop`) and collapses to the final state under `prefers-reduced-motion`.

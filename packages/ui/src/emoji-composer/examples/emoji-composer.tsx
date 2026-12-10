@@ -11,3 +11,5 @@ export function EmojiComposerExample() {
     </div>
   )
 }
+
+export default EmojiComposerExample

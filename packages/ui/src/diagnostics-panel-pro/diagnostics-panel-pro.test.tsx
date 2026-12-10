@@ -75,4 +75,23 @@ describe("DiagnosticsPanelPro", () => {
     render(<DiagnosticsPanelPro checks={[]} />)
     expect(screen.getByText("No checks configured.")).toBeTruthy()
   })
+
+  it("tweens run state: summary pop, staggered results and reduced-motion-safe spin", () => {
+    const { container } = render(<DiagnosticsPanelPro checks={CHECKS} runDurationMs={100} />)
+    const runButton = screen.getByRole("button", { name: /Run checks/ })
+    expect(runButton.className).toContain("min-h-11")
+    expect(runButton.className).toContain("active:scale-[0.98]")
+    expect(container.querySelector('[aria-live="polite"] [class*="s02-item-in"]')).toBeTruthy()
+    expect(container.querySelector("ul.s02-list-in")).toBeTruthy()
+
+    fireEvent.click(runButton)
+    const spinner = container.querySelector(".animate-spin") as SVGElement
+    expect(spinner.getAttribute("class")).toContain("motion-reduce:animate-none")
+
+    act(() => {
+      vi.advanceTimersByTime(100)
+    })
+    const passRow = container.querySelector('[data-status="pass"]') as HTMLElement
+    expect(passRow.querySelector('[class*="s02-item-in"]')).toBeTruthy()
+  })
 })

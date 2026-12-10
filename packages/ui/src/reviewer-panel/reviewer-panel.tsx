@@ -22,6 +22,11 @@ const VERDICT_MAP: Record<ReviewerVerdict, { pill: AgentPillStatus; label: strin
   comment: { pill: "waiting", label: "Commented" },
 }
 
+/* Stagger rows in on mount, capped so the cascade tops out at 300ms. */
+function revealDelay(index: number) {
+  return { animationDelay: `${Math.min(index, 9) * 30}ms` }
+}
+
 function ReviewerPanel({
   title = "Reviews",
   subtitle,
@@ -57,24 +62,47 @@ function ReviewerPanel({
 
       <AgentTelemetryStrip
         cells={[
-          { label: "Reviewed", value: `${reviewed}/${reviews.length}` },
-          { label: "Approved", value: approved },
-          { label: "Changes requested", value: changes },
+          {
+            label: "Reviewed",
+            value: (
+              <span key={`${reviewed}/${reviews.length}`} className="s02-pop-in inline-block motion-reduce:animate-none">
+                {reviewed}/{reviews.length}
+              </span>
+            ),
+          },
+          {
+            label: "Approved",
+            value: (
+              <span key={approved} className="s02-pop-in inline-block motion-reduce:animate-none">
+                {approved}
+              </span>
+            ),
+          },
+          {
+            label: "Changes requested",
+            value: (
+              <span key={changes} className="s02-pop-in inline-block motion-reduce:animate-none">
+                {changes}
+              </span>
+            ),
+          },
         ]}
       />
 
       <Progress value={percent} aria-label={`${reviewed} of ${reviews.length} reviews complete`} />
 
       {reviews.length === 0 ? (
-        <p className="text-xs font-normal text-muted-foreground">No reviews pending.</p>
+        <p className="s02-reveal text-xs font-normal text-muted-foreground motion-reduce:animate-none">No reviews pending.</p>
       ) : (
         <ul className="grid gap-1.5">
-          {reviews.map((review) => {
+          {reviews.map((review, index) => {
             const mapped = VERDICT_MAP[review.verdict]
             return (
               <li
                 key={review.id}
-                className="flex flex-col gap-1 rounded-lg border border-border/25 bg-muted/30 px-2.5 py-2 transition-colors duration-150 ease-[var(--ease-snappy)] hover:bg-muted/50 motion-reduce:transition-none"
+                data-verdict={review.verdict}
+                style={revealDelay(index)}
+                className="s02-reveal flex min-w-0 flex-col gap-1 rounded-lg border border-border/25 bg-muted/30 px-2.5 py-2 transition-colors duration-150 ease-[var(--ease-snappy)] hover:bg-muted/50 motion-reduce:animate-none"
               >
                 <div className="flex items-center gap-2">
                   <div className="flex min-w-0 flex-1 items-center gap-1.5">
@@ -83,7 +111,11 @@ function ReviewerPanel({
                       {review.title}
                     </p>
                   </div>
-                  <AgentStatusPill status={mapped.pill} label={mapped.label} />
+                  <AgentStatusPill
+                    status={mapped.pill}
+                    label={mapped.label}
+                    className="transition-[color,background-color,box-shadow] duration-200 ease-[var(--ease-snappy)]"
+                  />
                   {onAdvanceReview ? (
                     <Button
                       type="button"
@@ -91,6 +123,7 @@ function ReviewerPanel({
                       variant="ghost"
                       aria-label={`Advance review ${review.title}`}
                       onClick={() => onAdvanceReview(review.id)}
+                      className="size-11 shrink-0 active:scale-[0.95] sm:size-6"
                     >
                       <ArrowRight size={12} weight="light" aria-hidden />
                     </Button>

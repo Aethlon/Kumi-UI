@@ -49,10 +49,13 @@ export default function AgentSwarmDemo() {
 
 ## Motion
 
-- State morphs (pending → approved, running → complete) fade and shift a few pixels with ease-smooth.
-- Spinners and breathing dots are the only continuous motion, and they stop when the state settles.
-- prefers-reduced-motion is honoured globally, so motion collapses for users who request it.
-- Transitions are eased tweens only — never spring physics.
+- Member chips stagger in once (`s02-list-in`), tween their selected well in 200ms `--ease-snappy`, and press to `scale(0.98)` with a 44px touch target.
+- The member/running counter re-keys so counts fade instead of snapping; the empty state pops in.
+- `prefers-reduced-motion` collapses every entrance and transition to the end state.
+
+## Color
+
+- Status pills and agent marks carry the semantic hues (sky running, amber waiting, muted paused); the member name always accompanies the hue.
 
 ## When to use
 

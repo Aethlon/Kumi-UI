@@ -51,7 +51,7 @@ function RunDetail({
             <span className="shrink-0 font-dotmatrix text-xs text-muted-foreground">{run.id}</span>
           ) : null}
         </div>
-        <WorkerStatus status={run.status} size="md" />
+        <WorkerStatus key={run.status} status={run.status} size="md" />
       </div>
 
       {run.summary ? (
@@ -63,19 +63,21 @@ function RunDetail({
           <div className="flex items-baseline justify-between gap-2">
             <span className="text-micro">Progress</span>
             <span className="font-dotmatrix text-xs text-muted-foreground tabular-nums">
-              {pct}%
+              <span key={pct} className="s02-pop-in inline-block motion-reduce:animate-none">
+                {pct}%
+              </span>
             </span>
           </div>
           <Progress value={pct} aria-label={`${run.title} progress`} className="gap-0" />
         </div>
       ) : null}
 
-      {cells.length > 0 ? <AgentTelemetryStrip cells={cells} /> : null}
+      {cells.length > 0 ? <AgentTelemetryStrip cells={cells} className="s02-reveal motion-reduce:animate-none" /> : null}
 
       {showError ? (
         <p
           role="alert"
-          className="flex min-w-0 items-start gap-2 rounded-xl border border-rx-rose/30 bg-rx-rose/[0.06] px-3 py-2.5 text-sm font-normal text-foreground"
+          className="s02-pop-in flex min-w-0 items-start gap-2 rounded-xl border border-rx-rose/30 bg-rx-rose/[0.06] px-3 py-2.5 text-sm font-normal text-foreground motion-reduce:animate-none"
         >
           <Warning size={16} weight="light" aria-hidden className="mt-0.5 shrink-0 text-rx-rose" />
           <span className="min-w-0">

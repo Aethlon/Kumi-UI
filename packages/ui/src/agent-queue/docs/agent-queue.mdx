@@ -62,10 +62,15 @@ export default function AgentQueueDemo() {
 
 ## Motion
 
-- State morphs (pending → approved, running → complete) fade and shift a few pixels with ease-smooth.
-- Spinners and breathing dots are the only continuous motion, and they stop when the state settles.
-- prefers-reduced-motion is honoured globally, so motion collapses for users who request it.
-- Transitions are eased tweens only — never spring physics.
+- The queue depth trace draws once on mount (`pathLength` 0 → 1 over 600ms `--ease-smooth`) with its area fading in; it never loops.
+- Queued jobs animate in and out with `AnimatePresence` + layout tweens, so a dispatched job leaves before it unmounts.
+- Worker progress fills tween width over 500ms; the concurrency stepper and pause control press with `active:scale`, keep focus rings and grow to 44px under coarse pointers.
+- KPI numbers pop on change; `prefers-reduced-motion` drops layout/draw tweens and renders final values immediately.
+
+## Color
+
+- Worker progress is `--rx-sky` while running and `--rx-amber` when paused; the printed percentage or "Paused"/"Idle" word always accompanies it.
+- Priority chips keep their telemetry hue with the priority word; Done/Failed KPIs are emerald/rose with printed labels. The depth trace stays `--rx-violet` as the queue data series.
 
 ## When to use
 

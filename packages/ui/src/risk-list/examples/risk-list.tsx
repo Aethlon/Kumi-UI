@@ -24,3 +24,5 @@ export function RiskListExample() {
     </div>
   )
 }
+
+export default RiskListExample

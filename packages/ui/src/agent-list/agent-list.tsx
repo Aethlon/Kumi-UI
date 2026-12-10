@@ -79,14 +79,18 @@ function AgentList({
       {title ? (
         <div className="flex items-center justify-between gap-2 px-2 pt-1 pb-1.5">
           <span className="truncate text-sm font-normal text-foreground">{title}</span>
-          <span className="shrink-0 font-dotmatrix text-xs text-muted-foreground tabular-nums">
+          <span
+            key={agents?.length ?? 0}
+            data-slot="agent-list-count"
+            className="s02-pop-in shrink-0 font-dotmatrix text-xs text-muted-foreground tabular-nums motion-reduce:animate-none"
+          >
             {agents?.length ?? 0}
           </span>
         </div>
       ) : null}
       {children ?? (
         agents && agents.length > 0 ? (
-          <ul className="flex flex-col gap-0.5" aria-label={listLabel}>
+          <ul className="s02-list-in flex flex-col gap-0.5" aria-label={listLabel}>
             {agents.map((agent) => {
               const selected = selectedId !== undefined && agent.id === selectedId
               const rowClass = agentListRowVariants({
@@ -100,6 +104,7 @@ function AgentList({
                     <button
                       type="button"
                       data-slot="agent-list-row"
+                      data-interactive="true"
                       aria-current={selected || undefined}
                       onClick={() => onSelect(agent)}
                       className={rowClass}
@@ -116,7 +121,10 @@ function AgentList({
             })}
           </ul>
         ) : (
-          <p data-slot="agent-list-empty" className="px-2 py-2 text-sm text-muted-foreground">
+          <p
+            data-slot="agent-list-empty"
+            className="s02-pop-in px-2 py-2 text-sm text-muted-foreground motion-reduce:animate-none"
+          >
             {emptyLabel}
           </p>
         )

@@ -1,5 +1,5 @@
-import { fireEvent, render, screen, waitFor } from "@testing-library/react"
-import { describe, expect, it, vi } from "vitest"
+import { act, fireEvent, render, screen, waitFor } from "@testing-library/react"
+import { afterEach, describe, expect, it, vi } from "vitest"
 
 import { MessageActionsBar } from "./message-actions-bar"
 import { messageActionsBarVariants } from "./message-actions-bar.variants"
@@ -55,5 +55,57 @@ describe("MessageActionsBar", () => {
     render(<Example />)
     fireEvent.click(screen.getByRole("button", { name: "Helpful" }))
     expect(screen.getByText(/Feedback: good/)).toBeTruthy()
+  })
+})
+
+describe("MessageActionsBar long press", () => {
+  afterEach(() => {
+    vi.useRealTimers()
+    vi.clearAllMocks()
+  })
+
+  it("pins the bar open at the threshold and swallows the following click", () => {
+    vi.useFakeTimers()
+    const onLongPress = vi.fn()
+    const onReply = vi.fn()
+    const { container } = render(
+      <MessageActionsBar text="Hello" onLongPress={onLongPress} onReply={onReply} />
+    )
+    const bar = container.querySelector('[data-slot="message-actions-bar"]') as HTMLElement
+    expect(bar.className).toContain("md:opacity-0")
+    fireEvent.pointerDown(bar, { clientX: 0, clientY: 0, button: 0 })
+    expect(bar.getAttribute("data-pressing")).toBe("true")
+    act(() => {
+      vi.advanceTimersByTime(500)
+    })
+    expect(onLongPress).toHaveBeenCalledTimes(1)
+    expect(bar.getAttribute("data-pinned-open")).toBe("true")
+    expect(bar.className).not.toContain("md:opacity-0")
+    fireEvent.pointerUp(bar)
+    fireEvent.click(screen.getByRole("button", { name: "Reply" }))
+    expect(onReply).not.toHaveBeenCalled()
+  })
+
+  it("cancels on a 10px move and on Escape", () => {
+    vi.useFakeTimers()
+    const onLongPress = vi.fn()
+    const { container } = render(<MessageActionsBar text="Hello" onLongPress={onLongPress} />)
+    const bar = container.querySelector('[data-slot="message-actions-bar"]') as HTMLElement
+
+    fireEvent.pointerDown(bar, { clientX: 0, clientY: 0, button: 0 })
+    fireEvent.pointerMove(bar, { clientX: 10, clientY: 0 })
+    expect(bar.getAttribute("data-pressing")).toBeNull()
+    act(() => {
+      vi.advanceTimersByTime(1000)
+    })
+    expect(onLongPress).not.toHaveBeenCalled()
+
+    fireEvent.pointerDown(bar, { clientX: 0, clientY: 0, button: 0 })
+    fireEvent.keyDown(bar, { key: "Escape" })
+    act(() => {
+      vi.advanceTimersByTime(1000)
+    })
+    expect(onLongPress).not.toHaveBeenCalled()
+    expect(bar.getAttribute("data-pinned-open")).toBeNull()
   })
 })

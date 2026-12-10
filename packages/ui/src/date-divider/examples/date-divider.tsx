@@ -13,3 +13,5 @@ export function DateDividerExample() {
     </div>
   )
 }
+
+export default DateDividerExample

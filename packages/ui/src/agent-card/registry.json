@@ -9,7 +9,7 @@
   "status": "stable",
   "files": [
     {
-      "path": "packages/ui/src/agents/agent-card/agent-card.tsx",
+      "path": "packages/ui/src/agent-card/agent-card.tsx",
       "type": "registry:ui"
     }
   ],
@@ -21,6 +21,8 @@
     "reducedMotion": true
   },
   "registryDependencies": [
+    "avatar",
+    "card",
     "progress",
     "status-indicator"
   ]

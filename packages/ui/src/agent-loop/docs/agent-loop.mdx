@@ -48,10 +48,15 @@ export default function AgentLoopDemo() {
 
 ## Motion
 
-- State morphs (pending → approved, running → complete) fade and shift a few pixels with ease-smooth.
-- Spinners and breathing dots are the only continuous motion, and they stop when the state settles.
-- prefers-reduced-motion is honoured globally, so motion collapses for users who request it.
-- Transitions are eased tweens only — never spring physics.
+- Stage cards and loop arcs stagger in once on mount (`s02-list-in`, ≤300ms); nothing loops.
+- Selecting a stage or simulating a loop re-keys the detail bar and iteration pill so they pop (`s02-pop-in`) instead of snapping.
+- Stage cards press with `active:scale-[0.98]` and keep a visible focus ring; the stage rail scrolls inside itself (`overscroll-x-contain`).
+- `prefers-reduced-motion` collapses every entrance and press state to its end state.
+
+## Color
+
+- Stage status dots carry the telemetry hues: `--rx-sky` (breathing) while running, `--rx-emerald` when done, muted when pending; each dot is paired with a screen-reader status word and the detail bar prints the pill.
+- Loopback arcs are `--rx-amber` (retry/warning) and keep their printed reason and count.
 
 ## When to use
 

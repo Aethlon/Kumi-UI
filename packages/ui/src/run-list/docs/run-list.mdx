@@ -43,6 +43,12 @@ export default function Demo() {
 - Status is dot-plus-text from `worker-status`, never colour alone; times and tokens are dotmatrix.
 - Filter chips expose `aria-pressed`; transitions stop under `prefers-reduced-motion`.
 
+## Motion
+
+- Filter changes re-key the list so rows stagger in again (`s02-list-in`, ≤290ms); the run count pops on change.
+- Selected rows tween their surface, and the trailing caret slides in (`opacity` + `translate-x`, 200ms).
+- Filter chips carry a status-hue dot (sky running, emerald done, rose failed) beside the printed label, press feedback, and a 44px touch target on phones.
+
 ## When to use
 
 - Run-history sidebars and pickers that feed a `run-detail` view.

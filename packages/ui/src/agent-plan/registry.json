@@ -6,7 +6,9 @@
   "description": "Editable step plan with live playback and retry.",
   "category": "Agents",
   "version": "0.1.0",
-  "status": "ready",
+  "status": "stable",
+  "dependencies": ["@phosphor-icons/react", "motion"],
+  "registryDependencies": ["button", "input", "progress"],
   "files": [
     {
       "path": "packages/ui/src/agent-plan/agent-plan.tsx",

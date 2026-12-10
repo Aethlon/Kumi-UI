@@ -46,3 +46,5 @@ export function QualityGateBarExample() {
     </div>
   )
 }
+
+export default QualityGateBarExample

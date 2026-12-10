@@ -55,10 +55,10 @@ export default function AgentRouterDemo() {
 
 ## Motion
 
-- State morphs (pending → approved, running → complete) fade and shift a few pixels with ease-smooth.
-- Spinners and breathing dots are the only continuous motion, and they stop when the state settles.
-- prefers-reduced-motion is honoured globally, so motion collapses for users who request it.
-- Transitions are eased tweens only — never spring physics.
+- Candidate cards stagger in once on mount (`s02-list-in`, ≤300ms) and press down to `scale(0.99)`; the selection well and confidence readout tween in 200ms `--ease-snappy`.
+- The human-fallback banner reveals and collapses with `grid-template-rows: 0fr → 1fr` plus opacity, so it never snaps in or out; it stays mounted while closed and is `inert`.
+- Confidence bars transition their fill through the shared `Progress` indicator.
+- `prefers-reduced-motion` collapses all of it to the instant end state.
 
 ## When to use
 

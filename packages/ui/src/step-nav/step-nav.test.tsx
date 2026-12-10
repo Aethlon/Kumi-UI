@@ -44,6 +44,32 @@ describe("StepNav", () => {
     expect(screen.queryByRole("button")).toBeNull()
   })
 
+  it("connects node centers in vertical orientation without end gaps", () => {
+    const { container } = render(<StepNav steps={steps} current={1} orientation="vertical" />)
+    const rails = container.querySelectorAll("[data-rail]")
+    expect(rails).toHaveLength(steps.length - 1)
+    // No vertical margins: the rail touches the node bottom and the next node top.
+    expect(rails[0]?.className).toContain("min-h-2")
+    expect(rails[0]?.className).toContain("w-px")
+    expect(rails[0]?.className).not.toContain("my-1")
+  })
+
+  it("centers the horizontal connector for every node size", () => {
+    // Class math only (jsdom has no layout): connector mt must equal half the node size (sm 24px -> 12px, lg 36px -> 18px).
+    const sizes = [
+      { size: "sm" as const, node: "size-6", mt: "mt-3" },
+      { size: "lg" as const, node: "size-9", mt: "mt-[18px]" },
+    ]
+    for (const { size, node, mt } of sizes) {
+      const { container, unmount } = render(<StepNav steps={steps} current={1} size={size} />)
+      const rail = container.querySelector("[data-rail]")
+      const nodeEl = container.querySelector(`[data-slot="step-nav-step"]`)
+      expect(nodeEl?.className).toContain(node)
+      expect(rail?.className).toContain(mt)
+      unmount()
+    }
+  })
+
   it("hides labels in compact mode", () => {
     const { container } = render(<StepNav steps={steps} current={0} showLabels={false} />)
     expect(container.querySelector('[data-slot="step-nav-label"]')).toBeNull()

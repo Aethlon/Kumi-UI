@@ -1,6 +1,7 @@
 import * as React from "react"
 import { CaretLeft, CaretRight, VideoCamera } from "@phosphor-icons/react"
 
+import { useLongPress } from "@kumi/hooks"
 import { cn } from "@kumi/utils"
 
 import { Button } from "../button/button"
@@ -14,11 +15,56 @@ import {
 } from "./media-row.variants"
 import type { MediaRowProps } from "./media-row.types"
 
+interface MediaRowTileProps {
+  item: MediaItem
+  playing: boolean
+  onPlayToggle: (media: MediaItem, next: boolean) => void
+  onLongPress?: (media: MediaItem) => void
+}
+
+function MediaRowTile({ item, playing, onPlayToggle, onLongPress }: MediaRowTileProps) {
+  const longPress = useLongPress({
+    onLongPress: onLongPress ? () => onLongPress(item) : undefined,
+    disabled: !onLongPress,
+  })
+
+  function handleKeyDown(event: React.KeyboardEvent<HTMLDivElement>) {
+    longPress.handlers.onKeyDown(event)
+    if ((event.shiftKey && event.key === "F10") || event.key === "ContextMenu") {
+      longPress.handlers.onClickCapture({
+        preventDefault() {},
+        stopPropagation() {},
+      } as unknown as React.MouseEvent)
+    }
+  }
+
+  return (
+    <div
+      data-holding={longPress.pressing || undefined}
+      {...longPress.handlers}
+      onKeyDown={handleKeyDown}
+      className="relative h-full min-w-0 transition-transform duration-[120ms] ease-[var(--ease-snappy)] active:scale-[0.98] motion-reduce:transition-none motion-reduce:active:scale-100"
+    >
+      <MediaCard media={item} playing={playing} onPlayToggle={onPlayToggle} className="h-full w-full" />
+      <span
+        aria-hidden
+        data-slot="media-row-hold"
+        className="absolute bottom-0 left-2 z-10 h-0.5 rounded-full bg-brand transition-[width] ease-linear motion-reduce:transition-none"
+        style={{
+          width: longPress.pressing ? "calc(100% - 1rem)" : "0%",
+          transitionDuration: longPress.pressing ? `${longPress.threshold}ms` : "120ms",
+        }}
+      />
+    </div>
+  )
+}
+
 function MediaRow({
   items,
   playingId,
   defaultPlayingId = null,
   onPlayingChange,
+  onLongPress,
   title,
   emptyTitle = "No media yet",
   emptyDescription = "Videos you generate or upload will appear here.",
@@ -84,6 +130,7 @@ function MediaRow({
             aria-label="Scroll media back"
             disabled={!canScrollBack}
             onClick={() => scrollByDirection(-1)}
+            className="min-h-11 min-w-11 transition-[transform,background-color] duration-[120ms] ease-[var(--ease-snappy)] active:scale-[0.98] motion-reduce:active:scale-100 sm:min-h-0 sm:min-w-0"
           >
             <CaretLeft size={15} weight="light" aria-hidden />
           </Button>
@@ -93,6 +140,7 @@ function MediaRow({
             aria-label="Scroll media forward"
             disabled={!canScrollForward}
             onClick={() => scrollByDirection(1)}
+            className="min-h-11 min-w-11 transition-[transform,background-color] duration-[120ms] ease-[var(--ease-snappy)] active:scale-[0.98] motion-reduce:active:scale-100 sm:min-h-0 sm:min-w-0"
           >
             <CaretRight size={15} weight="light" aria-hidden />
           </Button>
@@ -117,15 +165,15 @@ function MediaRow({
           aria-label={title ?? "Media row"}
           tabIndex={0}
           onScroll={updateArrows}
-          className="flex snap-x gap-3 overflow-x-auto pb-1 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none"
+          className="flex max-w-full snap-x gap-3 overflow-x-auto overscroll-contain pb-1 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none"
         >
           {items.map((item) => (
             <div key={item.id} className={cn("shrink-0 snap-start", mediaRowTrackVariants({ size: itemSize }))}>
-              <MediaCard
-                media={item}
+              <MediaRowTile
+                item={item}
                 playing={activeId === item.id}
                 onPlayToggle={handleToggle}
-                className="h-full w-full"
+                onLongPress={onLongPress}
               />
             </div>
           ))}

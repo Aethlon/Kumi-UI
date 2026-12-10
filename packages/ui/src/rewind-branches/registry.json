@@ -9,7 +9,7 @@
   "status": "stable",
   "files": [
     {
-      "path": "packages/ui/src/agents/rewind-branches/rewind-branches.tsx",
+      "path": "packages/ui/src/rewind-branches/rewind-branches.tsx",
       "type": "registry:ui"
     }
   ],
@@ -21,6 +21,7 @@
     "reducedMotion": true
   },
   "dependencies": [
-    "@phosphor-icons/react"
+    "@phosphor-icons/react",
+    "motion"
   ]
 }

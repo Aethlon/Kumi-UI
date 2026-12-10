@@ -31,6 +31,24 @@ describe("RunClone", () => {
     expect(screen.getByText("CLONED")).toBeTruthy()
   })
 
+  it("stages the phase change and animates the cloned badge", () => {
+    const { container } = render(<RunClone runId="RUN-3" />)
+    const root = () => container.querySelector('[data-slot="run-clone"]')
+
+    fireEvent.click(screen.getByRole("button", { name: /Clone run/ }))
+    expect(root()?.getAttribute("data-phase")).toBe("confirming")
+    expect(screen.getByText("NAMING")).toBeTruthy()
+    expect(screen.getByRole("button", { name: /Confirm clone/ }).className).toContain("min-h-11")
+
+    fireEvent.click(screen.getByRole("button", { name: /Confirm clone/ }))
+    expect(root()?.getAttribute("data-phase")).toBe("cloned")
+    const cloned = screen.getByText("CLONED")
+    expect(cloned.className).toContain("s02-check-pop")
+    expect(cloned.className).toContain("motion-reduce:animate-none")
+    // Reduced motion is requested in the test env: the final phase still renders.
+    expect(window.matchMedia("(prefers-reduced-motion: reduce)").matches).toBe(true)
+  })
+
   it("supports the inset variant", () => {
     expect(runCloneVariants({ variant: "inset" })).toContain("bg-muted/35")
     render(<RunClone variant="quiet" disabled />)

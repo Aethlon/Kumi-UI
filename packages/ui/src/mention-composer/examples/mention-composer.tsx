@@ -11,3 +11,5 @@ export function MentionComposerExample() {
     </div>
   )
 }
+
+export default MentionComposerExample

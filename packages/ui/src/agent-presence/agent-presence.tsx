@@ -38,9 +38,25 @@ function AgentPresence({
       className={cn(agentPresenceVariants({ presence, size }), className)}
       {...props}
     >
-      <span aria-hidden className={cn(statusDotVariants({ status: presence }), "shrink-0")} />
+      {/* Keyed by presence so a connectivity change replays the pop; the dot
+          hue itself tweens through the shared dot variants. */}
+      <span
+        key={presence}
+        aria-hidden
+        data-slot="agent-presence-dot"
+        className={cn(
+          statusDotVariants({ status: presence }),
+          "s02-check-pop shrink-0 transition-[background-color] duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none",
+        )}
+      />
       {!dotOnly ? (
-        <span className="truncate">{resolvedLabel}</span>
+        <span
+          key={resolvedLabel}
+          data-slot="agent-presence-label"
+          className="truncate transition-colors duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none"
+        >
+          {resolvedLabel}
+        </span>
       ) : (
         <span className="sr-only">{resolvedLabel}</span>
       )}

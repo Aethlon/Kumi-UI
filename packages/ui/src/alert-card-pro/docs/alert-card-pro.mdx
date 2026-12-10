@@ -49,7 +49,9 @@ return (
 
 ## Motion
 
-- Buttons use `--ease-snappy` tweens; the acknowledged card dims to 70% opacity without animation.
+- Level changes re-pop the icon and badge (`s02-pop-in`) instead of hard-swapping glyphs.
+- Acknowledging swaps the action for the acknowledged receipt with a staged pop, and the check pops in (`s02-check-pop`); the card dims to 70% over 200 ms `--ease-snappy`.
+- The acknowledge button keeps a 44px target on touch and a visible focus ring; all motion collapses under `prefers-reduced-motion`.
 
 ## When to use
 

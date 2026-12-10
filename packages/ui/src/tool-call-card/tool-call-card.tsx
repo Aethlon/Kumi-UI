@@ -62,6 +62,7 @@ function ToolCallCard({
               <AgentStatusPill
                 status={errorCount > 0 ? "failed" : runningCount > 0 ? "running" : "done"}
                 label={`${doneCount}/${calls.length} Complete`}
+                className="transition-colors duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none"
               />
             }
           />
@@ -75,29 +76,36 @@ function ToolCallCard({
         </>
       ) : null}
 
-      <div className="grid gap-2">
+      <div className="s02-list-in grid gap-2">
         {calls.map((call) => {
           const open = Boolean(openIds[call.id])
           return (
             <div
               key={call.id}
+              data-call-id={call.id}
+              data-state={open ? "open" : "closed"}
+              data-status={call.status}
               className={cn(
-                "overflow-hidden rounded-xl bg-muted/35 shadow-[var(--shadow-surface)]",
-                call.status === "error" && "shadow-[inset_2px_0_0_var(--foreground)]",
+                "overflow-hidden rounded-xl bg-muted/35 shadow-[var(--shadow-surface)] transition-shadow duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none",
+                call.status === "error" && "shadow-[inset_2px_0_0_var(--rx-rose)]",
               )}
             >
               <button
                 type="button"
                 aria-expanded={open}
                 onClick={() => setOpenIds((p) => ({ ...p, [call.id]: !p[call.id] }))}
-                className="flex min-h-11 w-full items-center gap-2.5 px-3 py-2 text-left transition-colors hover:bg-muted/55 outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
+                className="flex min-h-11 w-full items-center gap-2.5 px-3 py-2 text-left transition-[background-color,color] duration-200 ease-[var(--ease-snappy)] outline-none hover:bg-muted/55 focus-visible:ring-3 focus-visible:ring-ring/50 active:bg-muted/70 motion-reduce:transition-none"
               >
                 {call.status === "running" ? (
-                  <Spinner className="size-3.5 shrink-0" />
+                  <span className="flex size-3.5 shrink-0 items-center justify-center text-rx-sky">
+                    <Spinner className="size-3.5" />
+                  </span>
                 ) : call.status === "error" ? (
-                  <Warning size={14} weight="light" className="shrink-0 text-foreground" aria-hidden />
+                  <Warning size={14} weight="light" className="shrink-0 animate-[s02-item-in_0.24s_var(--ease-snappy)_both] text-rx-rose motion-reduce:animate-none" aria-hidden />
                 ) : (
-                  <Check size={14} weight="light" className="shrink-0 text-foreground" aria-hidden />
+                  <span className="s02-check-pop flex size-3.5 shrink-0 items-center justify-center rounded-full bg-rx-emerald/14 text-rx-emerald ring-1 ring-rx-emerald/25">
+                    <Check size={10} weight="light" aria-hidden />
+                  </span>
                 )}
                 <span className="min-w-0 flex-1 truncate font-dotmatrix text-xs text-foreground">
                   {call.name}
@@ -112,7 +120,7 @@ function ToolCallCard({
                   size={13}
                   weight="light"
                   className={cn(
-                    "shrink-0 text-muted-foreground transition-transform duration-200",
+                    "shrink-0 text-muted-foreground transition-transform duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none",
                     open && "rotate-180",
                   )}
                   aria-hidden
@@ -120,9 +128,11 @@ function ToolCallCard({
               </button>
 
               <div
+                data-slot="tool-call-reveal"
+                data-state={open ? "open" : "closed"}
                 className={cn(
-                  "grid transition-[grid-template-rows] duration-[var(--duration-layout)] ease-[var(--ease-smooth)]",
-                  open ? "[grid-template-rows:1fr]" : "[grid-template-rows:0fr]",
+                  "grid transition-[grid-template-rows,opacity] duration-[var(--duration-layout)] ease-[var(--ease-smooth)] motion-reduce:transition-none",
+                  open ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0",
                 )}
                 inert={!open}
               >
@@ -131,7 +141,7 @@ function ToolCallCard({
                     {call.args ? (
                       <div>
                         <p className="text-micro mb-1">Arguments</p>
-                        <pre className="overflow-x-auto rounded-lg bg-card p-2.5 font-dotmatrix text-xs text-muted-foreground">
+                        <pre className="overscroll-contain overflow-x-auto rounded-lg bg-card p-2.5 font-dotmatrix text-xs text-muted-foreground">
                           {call.args}
                         </pre>
                       </div>
@@ -144,13 +154,15 @@ function ToolCallCard({
                             size="xs"
                             variant="ghost"
                             onClick={() => copyPayload(call.id, call.result ?? "")}
-                            className="h-6 gap-1 px-1.5 font-dotmatrix text-[0.6rem]"
+                            className="h-6 gap-1 px-1.5 font-dotmatrix text-[0.6rem] max-sm:min-h-11"
                           >
-                            {copiedId === call.id ? <Check size={11} weight="light" /> : <Copy size={11} weight="light" />}
-                            {copiedId === call.id ? "Copied" : "Copy"}
+                            <span key={copiedId === call.id ? "copied" : "copy"} className="s02-check-pop inline-flex">
+                              {copiedId === call.id ? <Check size={11} weight="light" /> : <Copy size={11} weight="light" />}
+                            </span>
+                            <span aria-live="polite">{copiedId === call.id ? "Copied" : "Copy"}</span>
                           </Button>
                         </div>
-                        <pre className="overflow-x-auto rounded-lg bg-card p-2.5 font-dotmatrix text-xs text-foreground">
+                        <pre className="overscroll-contain overflow-x-auto rounded-lg bg-card p-2.5 font-dotmatrix text-xs text-foreground">
                           {call.result}
                         </pre>
                       </div>
@@ -161,7 +173,7 @@ function ToolCallCard({
                           size="xs"
                           variant="secondary"
                           onClick={() => onRetry(call.id)}
-                          className="gap-1"
+                          className="gap-1 max-sm:min-h-11"
                         >
                           <ArrowClockwise size={12} weight="light" />
                           Retry call

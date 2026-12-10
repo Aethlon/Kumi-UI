@@ -2,7 +2,7 @@ import { cva, type VariantProps } from "class-variance-authority"
 
 /* Tokens only: no palette utilities, no hex, no bold. */
 export const agentProfileVariants = cva(
-  "flex w-full flex-col gap-3 font-normal text-foreground",
+  "flex w-full flex-col gap-3 font-normal text-foreground transition-colors duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none",
   {
     variants: {
       variant: {

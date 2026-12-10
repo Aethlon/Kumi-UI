@@ -47,6 +47,9 @@ describe("AlertCardPro", () => {
 
     const button = screen.getByRole("button", { name: /Acknowledged/ }) as HTMLButtonElement
     expect(button.disabled).toBe(true)
+    // The state swap enters with a staged pop, and the check pops in with it.
+    expect(button.className).toContain("s02-pop-in")
+    expect(button.querySelector(".s02-check-pop")).toBeTruthy()
     fireEvent.click(button)
     expect(onAcknowledge).toHaveBeenCalledTimes(1)
   })

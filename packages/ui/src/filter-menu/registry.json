@@ -9,7 +9,7 @@
   "status": "stable",
   "files": [
     {
-      "path": "packages/ui/src/data-display/filter-menu/filter-menu.tsx",
+      "path": "packages/ui/src/filter-menu/filter-menu.tsx",
       "type": "registry:ui"
     }
   ],

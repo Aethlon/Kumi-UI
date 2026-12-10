@@ -14,7 +14,7 @@
     }
   ],
   "dependencies": ["@phosphor-icons/react", "class-variance-authority"],
-  "registryDependencies": ["badge", "button", "progress", "utils"],
+  "registryDependencies": ["badge", "button", "progress", "@kumi/utils"],
   "capabilities": {
     "ssr": true,
     "darkMode": true,

@@ -3,7 +3,7 @@
   "name": "workspace-panel",
   "type": "registry:ui",
   "title": "Workspace Panel",
-  "description": "Workspace summary with plan, telemetry, avatar group and member roster.",
+  "description": "Workspace summary with plan, animated telemetry, storage meter, avatar group and an expandable member roster.",
   "category": "Agents",
   "version": "0.1.0",
   "status": "stable",
@@ -24,10 +24,10 @@
     "class-variance-authority",
     "@phosphor-icons/react"
   ],
-  "registryDependencies": ["avatar", "badge", "button"],
+  "registryDependencies": ["@kumi/utils", "avatar", "badge", "button"],
   "variants": {
     "variant": ["default", "quiet"],
     "size": ["sm", "md", "lg"]
   },
-  "tags": ["workspace-panel", "agents", "members"]
+  "tags": ["workspace-panel", "agents", "members", "telemetry", "storage-meter"]
 }

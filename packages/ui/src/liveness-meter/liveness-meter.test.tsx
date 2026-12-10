@@ -33,4 +33,18 @@ describe("LivenessMeter", () => {
     expect(screen.getByText("100")).toBeTruthy()
     expect(screen.getByRole("meter").getAttribute("aria-valuenow")).toBe("100")
   })
+
+  it("animates value, fill and threshold tick with reduced-motion safety", () => {
+    const { container, rerender } = render(<LivenessMeter value={98} threshold={95} />)
+    expect(container.querySelector('[data-slot="progress-indicator"]')?.className).toContain("500ms")
+    expect(container.querySelector("[data-threshold-tick]")?.className).toContain("transition-[left]")
+    const pops = [...container.querySelectorAll(".s02-pop-in")].map((node) => node.textContent)
+    expect(pops).toContain("98")
+    expect(pops).toContain("Live")
+    expect(container.innerHTML).toContain("motion-reduce:transition-none")
+
+    rerender(<LivenessMeter value={40} threshold={95} />)
+    expect(screen.getByText("40")).toBeTruthy()
+    expect(container.querySelector('[data-slot="liveness-meter"]')?.getAttribute("data-tone")).toBe("rose")
+  })
 })

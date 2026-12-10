@@ -137,17 +137,19 @@ function MemoryGraphView({
                   y2={to.y}
                   stroke={highlighted ? "var(--brand)" : "var(--border)"}
                   strokeWidth={highlighted ? 2 : 1}
-                  className="transition-[stroke,stroke-width] duration-200 ease-[var(--ease-snappy)]"
+                  className="s02-reveal transition-[stroke,stroke-width] duration-200 ease-[var(--ease-snappy)] motion-reduce:animate-none motion-reduce:transition-none"
+                  style={{ animationDelay: `${Math.min(index, 8) * 30}ms` }}
                 />
               )
             })}
-            {placed.map((node) => {
+            {placed.map((node, index) => {
               const isActive = node.id === active?.id
               return (
                 <g
                   key={node.id}
                   onClick={() => select(node)}
-                  className="cursor-pointer outline-none"
+                  className="s02-pop-in cursor-pointer outline-none motion-reduce:animate-none"
+                  style={{ animationDelay: `${Math.min(index, 8) * 35}ms` }}
                 >
                   <circle
                     cx={node.x}
@@ -157,7 +159,7 @@ function MemoryGraphView({
                     fillOpacity={isActive ? 1 : 0.55}
                     stroke="var(--background)"
                     strokeWidth={isActive ? 2 : 1}
-                    className="transition-[fill-opacity] duration-200 ease-[var(--ease-snappy)]"
+                    className="transition-[fill-opacity,stroke-width] duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none"
                   >
                     <title>{`${node.label}: ${node.connections} connections`}</title>
                   </circle>
@@ -185,7 +187,7 @@ function MemoryGraphView({
                   aria-pressed={isActive}
                   onClick={() => select(node)}
                   className={cn(
-                    "inline-flex max-w-full items-center gap-1.5 rounded-lg px-2 py-1 text-xs font-normal outline-none transition-[background-color,color,transform] duration-150 ease-[var(--ease-snappy)] focus-visible:ring-3 focus-visible:ring-ring/50",
+                    "inline-flex min-h-11 max-w-full items-center gap-1.5 rounded-lg px-2 py-1 text-xs font-normal outline-none transition-[background-color,color,transform] duration-150 ease-[var(--ease-snappy)] focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-[0.98] motion-reduce:transition-none sm:min-h-0",
                     isActive
                       ? "bg-accent text-accent-foreground"
                       : "bg-muted/60 text-muted-foreground hover:text-foreground",

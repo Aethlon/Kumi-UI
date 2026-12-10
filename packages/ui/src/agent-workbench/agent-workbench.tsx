@@ -55,19 +55,31 @@ function ColumnHeader({
     <button
       type="button"
       aria-pressed={active}
+      data-active={active || undefined}
       onClick={onSelect}
-      className="flex w-full items-center gap-2 rounded-lg py-0.5 text-left outline-none transition-colors duration-[var(--duration-micro)] ease-[var(--ease-snappy)] focus-visible:ring-3 focus-visible:ring-ring/50"
+      className="flex min-h-11 w-full items-center gap-2 rounded-lg px-1 py-0.5 text-left outline-none transition-[background-color,color,transform] duration-200 ease-[var(--ease-snappy)] hover:bg-muted/40 active:scale-[0.99] focus-visible:ring-3 focus-visible:ring-ring/50 sm:min-h-8"
     >
       <span
         aria-hidden
         className={cn(
-          "size-1.5 shrink-0 rounded-full transition-colors duration-[var(--duration-micro)] ease-[var(--ease-snappy)]",
-          active ? "bg-brand" : "bg-border",
+          "size-1.5 shrink-0 rounded-full transition-[background-color,transform] duration-200 ease-[var(--ease-snappy)]",
+          active ? "scale-125 bg-brand" : "bg-border",
         )}
       />
-      <span className={cn("text-micro truncate", active && "text-brand")}>{label}</span>
+      <span
+        className={cn(
+          "text-micro truncate transition-colors duration-200 ease-[var(--ease-snappy)]",
+          active && "text-brand",
+        )}
+      >
+        {label}
+      </span>
       {count !== undefined ? (
-        <Badge variant="outline" className="ml-auto font-dotmatrix text-[0.65rem] tabular-nums">
+        <Badge
+          key={count}
+          variant="outline"
+          className="s02-pop-in ml-auto font-dotmatrix text-[0.65rem] tabular-nums"
+        >
           {count}
         </Badge>
       ) : null}
@@ -168,7 +180,7 @@ function AgentWorkbench({
               onSelect={() => selectStep("files")}
             />
             {files.length ? (
-              <div className="flex flex-wrap gap-1.5">
+              <div key={files.join("|")} className="s02-list-in flex flex-wrap gap-1.5">
                 {files.map((file) => (
                   <Chip key={file} variant="secondary" className="font-dotmatrix text-[0.65rem]">
                     {file}
@@ -191,11 +203,11 @@ function AgentWorkbench({
               onSelect={() => selectStep("tools")}
             />
             {tools.length ? (
-              <div className="flex flex-wrap gap-1.5">
+              <div key={tools.map((t) => `${t.name}:${t.status ?? "idle"}`).join("|")} className="s02-list-in flex flex-wrap gap-1.5">
                 {tools.map((tool) => {
                   const state = TOOL_STATUS[tool.status ?? "idle"]
                   return (
-                    <Chip key={tool.name} variant="muted">
+                    <Chip key={tool.name} variant="muted" className="transition-colors duration-200 ease-[var(--ease-snappy)]">
                       <StatusIndicator
                         status={state.status}
                         label={state.label}
@@ -222,7 +234,7 @@ function AgentWorkbench({
               onSelect={() => selectStep("output")}
             />
             {output ? (
-              <div className="rounded-xl bg-muted/50 p-3">
+              <div key={output.title} className="s02-pop-in rounded-xl bg-muted/50 p-3">
                 <p className="truncate text-sm font-normal text-foreground">{output.title}</p>
                 {output.body ? (
                   <p className="mt-1 line-clamp-3 text-xs leading-relaxed font-normal text-muted-foreground">

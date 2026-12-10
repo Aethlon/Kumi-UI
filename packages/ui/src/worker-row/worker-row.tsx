@@ -62,19 +62,28 @@ function WorkerRow({
             >
               <span
                 className={cn(
-                  "block h-full rounded-full transition-[width] duration-300 ease-[var(--ease-snappy)] motion-reduce:transition-none",
-                  status === "failed" ? "bg-rx-rose" : "bg-brand",
+                  "block h-full rounded-full transition-[width,background-color] duration-500 ease-[var(--ease-smooth)] motion-reduce:transition-none",
+                  status === "failed" ? "bg-rx-rose" : status === "paused" ? "bg-muted-foreground/60" : "bg-brand",
                 )}
                 style={{ width: `${pct}%` }}
               />
             </span>
             <span className="shrink-0 font-dotmatrix text-[0.65rem] text-muted-foreground tabular-nums">
-              {pct}%
+              <span
+                key={pct}
+                className="inline-block animate-[s02-item-in_0.24s_var(--ease-snappy)_both] motion-reduce:animate-none"
+              >
+                {pct}%
+              </span>
             </span>
           </span>
         ) : null}
       </span>
-      <WorkerStatus status={status} appearance="plain" />
+      <WorkerStatus
+        status={status}
+        appearance="plain"
+        className="transition-colors duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none"
+      />
     </>
   )
 
@@ -84,11 +93,12 @@ function WorkerRow({
         type="button"
         data-slot="worker-row"
         data-selected={selected || undefined}
+        data-interactive=""
         aria-current={selected || undefined}
         aria-label={name}
         disabled={disabled}
         onClick={() => onSelect?.(name)}
-        className={cn(classes, "cursor-pointer disabled:pointer-events-none disabled:opacity-50")}
+        className={cn(classes, "cursor-pointer active:scale-[0.995] disabled:pointer-events-none disabled:opacity-50")}
         {...(props as React.ButtonHTMLAttributes<HTMLButtonElement>)}
       >
         {body}

@@ -11,3 +11,5 @@ export function SlashComposerExample() {
     </div>
   )
 }
+
+export default SlashComposerExample

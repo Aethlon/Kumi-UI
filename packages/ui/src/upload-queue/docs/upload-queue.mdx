@@ -56,3 +56,9 @@ Actions render only when their handler is provided and the row's status allows t
 
 - Do update `progress` from real transfer events; keep the example timer pattern in your app state, not in a fork of this component.
 - Don't cancel without aborting the underlying request in `onCancel`.
+
+## Micro-interactions
+
+- Rows enter with a fade, the status badge pops on change, a completed row draws its check (`s02-check-pop`), and an errored row shakes exactly once (≤4px, ~200ms — never loops, skipped under reduced motion). Per-file progress fills transition via the shared Progress indicator. Row actions are 44px targets with press polish.
+- Holding a row for 500ms (filling brand bar; drift/Escape cancels) *reveals* its Remove/Cancel/Retry actions — the visible buttons stay the primary controls, and Shift+F10 on a focused row action reveals from the keyboard. The hold itself never removes or cancels.
+- The example drives progress in 180ms ticks, pausing on hover/focus and handing over permanently on first interaction (Reset restarts it); no loop under reduced motion.

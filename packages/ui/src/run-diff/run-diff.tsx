@@ -44,16 +44,17 @@ function RunDiff({
   const deletions = files.reduce((sum, file) => sum + Math.max(0, file.deletions ?? 0), 0)
 
   const cells = [
-    { id: "files", label: "Files", value: files.length },
-    { id: "added", label: "Added", value: counts.added },
-    { id: "modified", label: "Modified", value: counts.modified },
-    { id: "deleted", label: "Deleted", value: counts.deleted },
-    ...(runsChanged !== undefined ? [{ id: "runs", label: "Runs", value: runsChanged }] : []),
+    { id: "files", label: "Files", value: <span key={files.length} className="s02-pop-in inline-block motion-reduce:animate-none">{files.length}</span> },
+    { id: "added", label: "Added", value: <span key={`a-${counts.added}`} className="s02-pop-in inline-block text-rx-emerald motion-reduce:animate-none">{counts.added}</span> },
+    { id: "modified", label: "Modified", value: <span key={`m-${counts.modified}`} className="s02-pop-in inline-block text-rx-amber motion-reduce:animate-none">{counts.modified}</span> },
+    { id: "deleted", label: "Deleted", value: <span key={`d-${counts.deleted}`} className="s02-pop-in inline-block text-rx-rose motion-reduce:animate-none">{counts.deleted}</span> },
+    ...(runsChanged !== undefined ? [{ id: "runs", label: "Runs", value: <span key={`r-${runsChanged}`} className="s02-pop-in inline-block motion-reduce:animate-none">{runsChanged}</span> }] : []),
   ]
 
   return (
     <section
       data-slot="run-diff"
+      data-selected-file={selected?.id ?? selected?.path}
       aria-label={title}
       className={cn(runDiffVariants({ variant, size }), className)}
       {...props}
@@ -79,7 +80,11 @@ function RunDiff({
               const badge = statusBadge(file.status)
               const isSelected = selected === file
               return (
-                <li key={file.id ?? `${file.path}-${index}`}>
+                <li
+                  key={file.id ?? `${file.path}-${index}`}
+                  style={{ animationDelay: `${Math.min(index, 9) * 30}ms` }}
+                  className="s02-reveal min-w-0 motion-reduce:animate-none"
+                >
                   <button
                     type="button"
                     aria-pressed={isSelected}
@@ -89,7 +94,7 @@ function RunDiff({
                       onSelect?.(file, index)
                     }}
                     className={cn(
-                      "flex min-h-9 w-full min-w-0 items-center gap-2 rounded-lg px-2 py-1.5 text-left transition-colors duration-150 ease-[var(--ease-snappy)] outline-none focus-visible:ring-3 focus-visible:ring-ring/50",
+                      "flex min-h-11 w-full min-w-0 items-center gap-2 rounded-lg px-2 py-1.5 text-left transition-[background-color,transform] duration-150 ease-[var(--ease-snappy)] outline-none active:scale-[0.995] focus-visible:ring-3 focus-visible:ring-ring/50 motion-reduce:transition-none sm:min-h-9",
                       isSelected ? "bg-muted/75 shadow-[var(--shadow-surface)]" : "hover:bg-muted/40",
                     )}
                   >
@@ -97,7 +102,10 @@ function RunDiff({
                     <span className="min-w-0 flex-1 truncate font-dotmatrix text-[0.7rem] text-foreground">
                       {file.path}
                     </span>
-                    <Badge variant={badge.variant} className={cn("shrink-0 font-dotmatrix text-[0.6rem]", badge.className)}>
+                    <Badge
+                      variant={badge.variant}
+                      className={cn("shrink-0 font-dotmatrix text-[0.6rem] transition-colors duration-200 ease-[var(--ease-snappy)]", badge.className)}
+                    >
                       {file.status.toUpperCase()}
                     </Badge>
                     <span className="shrink-0 font-dotmatrix text-[0.65rem] whitespace-nowrap tabular-nums">
@@ -112,8 +120,9 @@ function RunDiff({
 
           {selected ? (
             <p
+              key={selected.id ?? selected.path}
               aria-live="polite"
-              className="truncate rounded-lg bg-muted/40 px-3 py-2 font-dotmatrix text-[0.7rem] text-muted-foreground"
+              className="s02-reveal truncate rounded-lg bg-muted/40 px-3 py-2 font-dotmatrix text-[0.7rem] text-muted-foreground motion-reduce:animate-none"
             >
               {selected.path} · {selected.status.toUpperCase()} · +{selected.additions ?? 0} -{selected.deletions ?? 0}
             </p>

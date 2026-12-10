@@ -53,4 +53,27 @@ describe("IncidentCard", () => {
     expect(screen.getByText("Resolved")).toBeTruthy()
     expect(screen.queryByText(/RESPONDER/)).toBeNull()
   })
+
+  it("breathes the siren only for an unresolved SEV-1", () => {
+    const { container, rerender } = render(
+      <IncidentCard title="Payment outage" severity="sev1" status="investigating" />,
+    )
+    expect(container.querySelector("svg")?.getAttribute("class")).toContain("s02-breathe")
+
+    rerender(<IncidentCard title="Payment outage" severity="sev1" status="resolved" />)
+    expect(container.querySelector("svg")?.getAttribute("class") ?? "").not.toContain("s02-breathe")
+  })
+
+  it("keeps status and meta changes animated and reduced-motion safe", () => {
+    const { container, rerender } = render(
+      <IncidentCard title="5xx" severity="sev2" status="investigating" startedAt="08:42" duration="24m" summary="Burning." />,
+    )
+    expect(container.innerHTML).toContain("s02-pop-in")
+    expect(container.innerHTML).toContain("motion-reduce:transition-none")
+    rerender(
+      <IncidentCard title="5xx" severity="sev2" status="monitoring" startedAt="08:42" duration="31m" summary="Burning." />,
+    )
+    expect(screen.getByText("Monitoring")).toBeTruthy()
+    expect(screen.getByText("31m")).toBeTruthy()
+  })
 })

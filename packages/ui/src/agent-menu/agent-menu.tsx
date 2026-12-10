@@ -67,17 +67,35 @@ function AgentMenu({
       <DropdownMenu>
         <DropdownMenuTrigger
           aria-label={iconOnly ? `Open menu for ${agentName ?? "agent"}` : `Open actions for ${agentName ?? "agent"}`}
-          render={<Button variant="ghost" size={iconOnly ? "icon-sm" : buttonSize} />}
+          render={<Button variant="ghost" size={iconOnly ? "icon-sm" : buttonSize} className="group" />}
         >
+          {!iconOnly && status ? (
+            <span
+              role="img"
+              aria-label={`Status ${status}`}
+              data-slot="agent-menu-status-dot"
+              className={cn(
+                "size-1.5 shrink-0 rounded-full transition-colors duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none",
+                status === "running" && "bg-rx-sky s02-breathe",
+                (status === "paused" || status === "waiting") && "bg-rx-amber",
+                status === "failed" && "bg-rx-rose",
+                status === "done" && "bg-rx-emerald",
+                status === "idle" && "bg-muted-foreground/60",
+              )}
+            />
+          ) : null}
           <DotsThree weight="light" aria-hidden="true" />
           {iconOnly ? null : (
             <>
               <span className="max-w-36 truncate">{label}</span>
-              <ChevronDownIcon className="ml-auto text-muted-foreground" />
+              <ChevronDownIcon className="ml-auto text-muted-foreground transition-transform duration-200 ease-[var(--ease-snappy)] group-data-popup-open:rotate-180 motion-reduce:transition-none" />
             </>
           )}
         </DropdownMenuTrigger>
-        <DropdownMenuContent align={align} className="min-w-52">
+        <DropdownMenuContent
+          align={align}
+          className="min-w-52 pointer-coarse:[&_[data-slot=dropdown-menu-item]]:min-h-11"
+        >
           {agentName ? <DropdownMenuLabel>{agentName}</DropdownMenuLabel> : null}
           {menuItems.map((item) => (
             <DropdownMenuItem

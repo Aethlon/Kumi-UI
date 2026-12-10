@@ -59,6 +59,7 @@ export default function DecisionPipelineDemo() {
 - State morphs (pending → approved, running → complete) fade and shift a few pixels with ease-smooth.
 - Spinners and breathing dots are the only continuous motion, and they stop when the state settles.
 - prefers-reduced-motion is honoured globally, so motion collapses for users who request it.
+- Connectors fill left-to-right, step cards stagger in, and the running/done/pending dots tween their tone while the progress rail tracks the done count.
 - Transitions are eased tweens only — never spring physics.
 
 ## When to use

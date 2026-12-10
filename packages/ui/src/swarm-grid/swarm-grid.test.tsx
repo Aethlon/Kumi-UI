@@ -30,6 +30,15 @@ describe("SwarmGrid", () => {
     expect(swarmGridVariants({ variant: "default" })).toContain("grid-cols-1")
   })
 
+  it("staggers the board and gives tiles press feedback", () => {
+    const { container } = render(<SwarmGrid onSelect={() => {}} />)
+    expect(container.querySelector("ul.s02-list-in")).toBeTruthy()
+    const tile = screen.getByRole("button", { name: /Researcher/ })
+    expect(tile.className).toContain("active:scale-[0.99]")
+    expect(tile.className).toContain("duration-200")
+    expect(container.querySelectorAll('[data-motion="status"]')).toHaveLength(4)
+  })
+
   it("example selection follows the clicked tile", () => {
     render(<Example />)
     fireEvent.click(screen.getByRole("button", { name: /Archivist/ }))

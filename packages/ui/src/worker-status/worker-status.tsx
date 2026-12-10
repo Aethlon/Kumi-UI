@@ -39,8 +39,23 @@ function WorkerStatus({
       className={cn(workerStatusVariants({ status: resolved, appearance, size }), className)}
       {...props}
     >
-      <span aria-hidden className={workerStatusDotVariants({ status: resolved })} />
-      <span>{text}</span>
+      {/* Keyed by status: a state change remounts the indicator so its
+          entrance tween restarts cleanly. The dot keeps its own breathe loop. */}
+      <span
+        key={resolved}
+        aria-hidden
+        data-slot="worker-status-dot-wrap"
+        className="inline-flex shrink-0 motion-safe:animate-[s02-check-pop_240ms_var(--ease-snappy)_both] motion-reduce:animate-none"
+      >
+        <span data-slot="worker-status-dot" className={workerStatusDotVariants({ status: resolved })} />
+      </span>
+      <span
+        key={`label-${resolved}`}
+        data-slot="worker-status-label"
+        className="min-w-0 truncate motion-safe:animate-[s02-item-in_200ms_var(--ease-snappy)_both] motion-reduce:animate-none"
+      >
+        {text}
+      </span>
     </span>
   )
 }

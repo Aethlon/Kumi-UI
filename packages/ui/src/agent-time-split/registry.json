@@ -2,11 +2,14 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "agent-time-split",
   "type": "registry:ui",
-  "title": "Agent time split",
+  "title": "Agent Time Split",
   "description": "Tick breakdown of working, tool, wait, and idle durations.",
   "category": "Agents",
   "version": "0.1.0",
-  "status": "ready",
+  "status": "stable",
+  "tags": ["agent", "time", "duration", "breakdown", "ticks"],
+  "dependencies": ["@phosphor-icons/react"],
+  "registryDependencies": ["@kumi/utils", "agent-ui"],
   "files": [
     {
       "path": "packages/ui/src/agent-time-split/agent-time-split.tsx",

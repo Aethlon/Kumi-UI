@@ -41,6 +41,34 @@ import { nodeCanvasCardVariants, nodeCanvasVariants } from "./node-canvas.varian
 const EMPTY_NODES: NodeCanvasNode[] = []
 const EMPTY_EDGES: NodeCanvasEdge[] = []
 
+/* Keeps a surface mounted through its exit tween, then unmounts it.
+   Re-toggling mid-animation flips the classes back and restarts cleanly. */
+function useStagedPresence(open: boolean, exitMs: number) {
+  const [mounted, setMounted] = React.useState(open)
+  const [exiting, setExiting] = React.useState(false)
+
+  React.useEffect(() => {
+    if (open) {
+      setMounted(true)
+      setExiting(false)
+      return
+    }
+    if (!mounted) return
+    setExiting(true)
+    const reduced =
+      typeof window !== "undefined" &&
+      typeof window.matchMedia === "function" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    const timer = window.setTimeout(() => {
+      setMounted(false)
+      setExiting(false)
+    }, reduced ? 0 : exitMs)
+    return () => window.clearTimeout(timer)
+  }, [open, mounted, exitMs])
+
+  return { mounted, exiting }
+}
+
 const KIND_META: Record<
   NodeCanvasNodeKind,
   { label: string; badge: string; iconCls: string }
@@ -114,6 +142,10 @@ function NodeCanvas({
   const [cursorWorld, setCursorWorld] = React.useState<{ x: number; y: number } | null>(
     null,
   )
+
+  const addMenuPresence = useStagedPresence(addMenuOpen, 140)
+  const bannerPresence = useStagedPresence(Boolean(pendingSource), 140)
+  const inspectorPresence = useStagedPresence(inspectorOpen, 200)
 
   const stageRef = React.useRef<HTMLDivElement | null>(null)
   const timersRef = React.useRef<number[]>([])
@@ -408,6 +440,31 @@ function NodeCanvas({
     )
   }
 
+  function onAddMenuKeyDown(event: React.KeyboardEvent<HTMLDivElement>) {
+    if (event.key === "Escape") {
+      setAddMenuOpen(false)
+      return
+    }
+    const items = Array.from(
+      event.currentTarget.querySelectorAll<HTMLElement>('[role="menuitem"]'),
+    )
+    if (items.length === 0) return
+    const index = items.indexOf(document.activeElement as HTMLElement)
+    if (event.key === "ArrowDown") {
+      event.preventDefault()
+      items[(index + 1) % items.length]?.focus()
+    } else if (event.key === "ArrowUp") {
+      event.preventDefault()
+      items[(index - 1 + items.length) % items.length]?.focus()
+    } else if (event.key === "Home") {
+      event.preventDefault()
+      items[0]?.focus()
+    } else if (event.key === "End") {
+      event.preventDefault()
+      items[items.length - 1]?.focus()
+    }
+  }
+
   const resolvedNodes = React.useMemo(
     () =>
       nodes.map((n) => ({
@@ -417,7 +474,10 @@ function NodeCanvas({
     [nodes, liveStatuses],
   )
 
-  const nodeMap = new Map(resolvedNodes.map((n) => [n.id, n]))
+  const nodeMap = React.useMemo(
+    () => new Map(resolvedNodes.map((n) => [n.id, n])),
+    [resolvedNodes],
+  )
   const selectedNode = resolvedNodes.find((n) => n.id === selectedId)
   const selectedEdge = edges.find((e) => e.id === selectedEdgeId)
 
@@ -512,17 +572,25 @@ function NodeCanvas({
                 size="xs"
                 variant="secondary"
                 aria-expanded={addMenuOpen}
+                aria-haspopup="menu"
                 onClick={() => setAddMenuOpen((o) => !o)}
-                className="gap-1"
+                className="gap-1 max-sm:min-h-11"
               >
                 <Plus size={12} weight="light" aria-hidden />
                 {labels?.addNode ?? "Add node"}
               </Button>
-              {addMenuOpen ? (
+              {addMenuPresence.mounted ? (
                 <div
                   role="menu"
                   aria-label="Add node kind"
-                  className="s02-pop-in absolute right-0 z-30 mt-1.5 flex w-44 flex-col gap-0.5 rounded-xl bg-popover p-1.5 shadow-[var(--shadow-modal)]"
+                  data-open={addMenuOpen ? "" : undefined}
+                  data-closed={addMenuOpen ? undefined : ""}
+                  inert={!addMenuOpen}
+                  onKeyDown={onAddMenuKeyDown}
+                  className={cn(
+                    "absolute right-0 z-30 mt-1.5 flex w-44 flex-col gap-0.5 rounded-xl bg-popover p-1.5 shadow-[var(--shadow-modal)]",
+                    addMenuOpen ? "s02-menu-in" : "s02-menu-out",
+                  )}
                 >
                   {(
                     ["trigger", "llm", "tool", "condition", "human", "output"] as const
@@ -532,7 +600,7 @@ function NodeCanvas({
                       type="button"
                       role="menuitem"
                       onClick={() => addNode(kind)}
-                      className="flex min-h-8 items-center justify-between rounded-lg px-2.5 text-left text-xs text-foreground transition-colors hover:bg-muted outline-none focus-visible:ring-2 focus-visible:ring-ring/50"
+                      className="flex min-h-8 items-center justify-between rounded-lg px-2.5 text-left text-xs text-foreground transition-colors duration-150 ease-[var(--ease-snappy)] outline-none hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring/50 active:bg-accent max-sm:min-h-11 motion-reduce:transition-none"
                     >
                       <span className="inline-flex items-center gap-2">
                         <NodeKindIcon kind={kind} />
@@ -552,7 +620,7 @@ function NodeCanvas({
             size="xs"
             onClick={runWorkflow}
             disabled={executing || nodes.length === 0}
-            className="gap-1.5"
+            className="gap-1.5 max-sm:min-h-11"
           >
             <Play size={11} weight="fill" aria-hidden />
             {executing ? (labels?.running ?? "Executing…") : (labels?.execute ?? "Execute")}
@@ -563,7 +631,9 @@ function NodeCanvas({
             variant={inspectorOpen ? "secondary" : "ghost"}
             aria-label={inspectorOpen ? "Hide inspector" : "Show inspector"}
             aria-pressed={inspectorOpen}
+            aria-expanded={inspectorOpen}
             onClick={() => setInspectorOpen((o) => !o)}
+            className="max-sm:size-11"
           >
             <SlidersHorizontal size={13} weight="light" />
           </Button>
@@ -574,7 +644,7 @@ function NodeCanvas({
       <div
         className={cn(
           "grid min-h-0 flex-1",
-          inspectorOpen ? "lg:grid-cols-[minmax(0,1fr)_272px]" : "grid-cols-1",
+          inspectorPresence.mounted ? "lg:grid-cols-[minmax(0,1fr)_272px]" : "grid-cols-1",
         )}
       >
         {/* Interactive pan/zoom dot-grid viewport */}
@@ -604,7 +674,7 @@ function NodeCanvas({
             backgroundPosition: `${viewport.x}px ${viewport.y}px`,
             touchAction: "none",
           }}
-          className="relative overflow-hidden cursor-grab active:cursor-grabbing"
+          className="relative cursor-grab overflow-hidden overscroll-contain active:cursor-grabbing"
         >
           {/* Scaled world layer */}
           <div
@@ -659,10 +729,14 @@ function NodeCanvas({
                     <path
                       d={d}
                       fill="none"
-                      stroke={isLit || isSelected ? "var(--rx-sky)" : "var(--foreground)"}
-                      strokeOpacity={isSelected || isLit ? 0.92 : 0.28}
-                      strokeWidth={isSelected || isLit ? 2.2 : 1.5}
                       markerEnd={`url(#${uid}-arrow)`}
+                      style={{
+                        stroke: isLit || isSelected ? "var(--rx-sky)" : "var(--foreground)",
+                        strokeOpacity: isSelected || isLit ? 0.92 : 0.28,
+                        strokeWidth: isSelected || isLit ? 2.2 : 1.5,
+                        transition:
+                          "stroke 150ms var(--ease-snappy), stroke-opacity 150ms var(--ease-snappy), stroke-width 150ms var(--ease-snappy)",
+                      }}
                     />
                     {isLit && !reduceMotion ? (
                       <circle r="3.5" fill="var(--rx-sky)">
@@ -711,7 +785,8 @@ function NodeCanvas({
             </svg>
 
             {/* Draggable nodes */}
-            {resolvedNodes.map((node) => {
+            <div className="s02-list-in contents">
+              {resolvedNodes.map((node) => {
               const inputs = resolvePorts(node, "input")
               const outputs = resolvePorts(node, "output")
               const isSelected = selectedId === node.id
@@ -753,8 +828,7 @@ function NodeCanvas({
                       status: node.status ?? "idle",
                       selected: isSelected,
                     }),
-                  )}
-                >
+                  )}                >
                   {/* Node header */}
                   <div className="flex items-center justify-between gap-2 border-b border-border/25 px-3 py-2">
                     <div className="flex min-w-0 items-center gap-2">
@@ -785,6 +859,7 @@ function NodeCanvas({
                       <AgentStatusPill
                         status={node.status === "error" ? "failed" : (node.status ?? "idle")}
                         label={node.status ?? meta.badge}
+                        className="transition-colors duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none"
                       />
                       <span className="font-dotmatrix text-[0.62rem] text-muted-foreground tabular-nums">
                         {node.durationMs !== undefined ? `${node.durationMs}ms` : meta.badge}
@@ -810,7 +885,7 @@ function NodeCanvas({
                         }}
                         style={{ top: top - 6 }}
                         className={cn(
-                          "absolute -left-1.5 size-3 rounded-full border border-foreground/75 bg-background transition-transform outline-none focus-visible:ring-2 focus-visible:ring-ring",
+                          "absolute -left-1.5 size-3 rounded-full border border-foreground/75 bg-background transition-[transform,background-color] duration-150 ease-[var(--ease-snappy)] outline-none before:absolute before:-inset-4 before:rounded-full before:content-[''] focus-visible:before:ring-2 focus-visible:before:ring-ring active:scale-90 motion-reduce:transition-none",
                           canDrop
                             ? "scale-125 bg-foreground"
                             : "hover:scale-125",
@@ -841,7 +916,7 @@ function NodeCanvas({
                         }}
                         style={{ top: top - 6 }}
                         className={cn(
-                          "absolute -right-1.5 size-3 rounded-full border border-foreground bg-card transition-transform outline-none focus-visible:ring-2 focus-visible:ring-ring",
+                          "absolute -right-1.5 size-3 rounded-full border border-foreground bg-card transition-[transform,background-color] duration-150 ease-[var(--ease-snappy)] outline-none before:absolute before:-inset-4 before:rounded-full before:content-[''] focus-visible:before:ring-2 focus-visible:before:ring-ring active:scale-90 motion-reduce:transition-none",
                           isOrigin
                             ? "scale-125 bg-foreground"
                             : "hover:scale-125 hover:bg-foreground",
@@ -852,15 +927,25 @@ function NodeCanvas({
                 </div>
               )
             })}
+            </div>
           </div>
 
           {/* Pending connection banner */}
-          {pendingSource ? (
+          {bannerPresence.mounted ? (
             <div
               data-canvas-hud
-              className="s02-pop-in absolute top-3 left-1/2 z-20 -translate-x-1/2 rounded-full bg-card px-3 py-1 font-dotmatrix text-[0.65rem] text-foreground shadow-[var(--shadow-modal)]"
+              className="pointer-events-none absolute top-3 left-1/2 z-20 -translate-x-1/2"
             >
-              SELECT ANY LEFT INPUT PORT TO CONNECT · ESC TO CANCEL
+              <div
+                data-open={pendingSource ? "" : undefined}
+                data-closed={pendingSource ? undefined : ""}
+                className={cn(
+                  "rounded-full bg-card px-3 py-1 font-dotmatrix text-[0.65rem] text-foreground shadow-[var(--shadow-modal)]",
+                  pendingSource ? "s02-menu-in" : "s02-menu-out",
+                )}
+              >
+                SELECT ANY LEFT INPUT PORT TO CONNECT · ESC TO CANCEL
+              </div>
             </div>
           ) : null}
 
@@ -868,12 +953,13 @@ function NodeCanvas({
           {showControls ? (
             <div
               data-canvas-hud
-              className="absolute bottom-3 left-3 z-20 flex items-center gap-0.5 rounded-lg bg-card p-1 shadow-[var(--shadow-modal)]"
+              className="s02-menu-in absolute bottom-3 left-3 z-20 flex max-w-[calc(100%-1.5rem)] flex-wrap items-center gap-0.5 rounded-lg bg-card p-1 shadow-[var(--shadow-modal)] [animation-duration:var(--duration-menu)] motion-reduce:animate-none"
             >
               <Button
                 size="icon-xs"
                 variant="ghost"
                 aria-label="Zoom out"
+                className="max-sm:size-11"
                 onClick={() =>
                   setViewport((v) => ({
                     ...v,
@@ -883,13 +969,17 @@ function NodeCanvas({
               >
                 <Minus size={12} weight="light" />
               </Button>
-              <span className="min-w-11 text-center font-dotmatrix text-[0.65rem] text-muted-foreground tabular-nums">
+              <span
+                key={Math.round(viewport.zoom * 100)}
+                className="s02-pop-in min-w-11 text-center font-dotmatrix text-[0.65rem] text-muted-foreground tabular-nums [animation-duration:var(--duration-micro)] motion-reduce:animate-none"
+              >
                 {Math.round(viewport.zoom * 100)}%
               </span>
               <Button
                 size="icon-xs"
                 variant="ghost"
                 aria-label="Zoom in"
+                className="max-sm:size-11"
                 onClick={() =>
                   setViewport((v) => ({
                     ...v,
@@ -904,6 +994,7 @@ function NodeCanvas({
                 size="icon-xs"
                 variant="ghost"
                 aria-label={labels?.fitView ?? "Fit workflow"}
+                className="max-sm:size-11"
                 onClick={fitToView}
               >
                 <ArrowsOutSimple size={12} weight="light" />
@@ -912,6 +1003,7 @@ function NodeCanvas({
                 size="icon-xs"
                 variant="ghost"
                 aria-label={labels?.reset ?? "Reset canvas"}
+                className="max-sm:size-11"
                 onClick={handleReset}
               >
                 <ArrowCounterClockwise size={12} weight="light" />
@@ -924,7 +1016,7 @@ function NodeCanvas({
             <div
               data-canvas-hud
               aria-hidden
-              className="absolute right-3 bottom-3 z-20 hidden w-36 overflow-hidden rounded-lg bg-card p-1.5 shadow-[var(--shadow-modal)] sm:block"
+              className="s02-menu-in absolute right-3 bottom-3 z-20 hidden w-36 overflow-hidden rounded-lg bg-card p-1.5 shadow-[var(--shadow-modal)] [animation-delay:80ms] [animation-duration:var(--duration-menu)] sm:block motion-reduce:animate-none"
             >
               <svg
                 viewBox={`${miniBounds.minX} ${miniBounds.minY} ${miniBounds.width} ${miniBounds.height}`}
@@ -969,10 +1061,18 @@ function NodeCanvas({
         </div>
 
         {/* Collapsible node & connection inspector */}
-        {inspectorOpen ? (
+        {inspectorPresence.mounted ? (
           <aside
             aria-label="Node inspector"
-            className="border-t border-border/30 bg-card lg:border-t-0 lg:border-l"
+            data-open={inspectorOpen ? "" : undefined}
+            data-closed={inspectorOpen ? undefined : ""}
+            inert={!inspectorOpen}
+            className={cn(
+              "border-t border-border/30 bg-card lg:border-t-0 lg:border-l",
+              inspectorOpen
+                ? "s02-pop-in [animation-duration:var(--duration-menu)] motion-reduce:animate-none"
+                : "s02-pop-out motion-reduce:animate-none",
+            )}
           >
             <NodeCanvasInspector
               selectedNode={selectedNode}

@@ -1,9 +1,10 @@
 /* Generated smoke test: renders the canonical example from ./examples in
    jsdom and checks that its aria references resolve. Regenerate with
    node tooling/scripts/generate-contract-modules.mjs. */
-import { render } from "@testing-library/react"
-import { describe, expect, it } from "vitest"
+import { fireEvent, render, screen } from "@testing-library/react"
+import { describe, expect, it, vi } from "vitest"
 
+import { PermissionRequest } from "./permission-request"
 import Example from "./examples/permission-request"
 
 const Story = () => <Example />
@@ -26,5 +27,28 @@ describe("permission-request", () => {
         }
       }
     }
+  })
+
+  it("stages the prompt/decision swap, moves focus, and restores it on revoke", () => {
+    const onDecision = vi.fn()
+    const { container } = render(
+      <PermissionRequest tool="write_file" description="Edit settings" onDecision={onDecision} />,
+    )
+    const root = container.querySelector('[data-slot="permission-request"]')
+    const rows = () => container.querySelectorAll('[data-slot="permission-request"] > div')
+
+    fireEvent.click(screen.getByRole("button", { name: "Deny" }))
+    expect(onDecision).toHaveBeenCalledWith("denied")
+    expect(root?.getAttribute("data-decision")).toBe("denied")
+    expect(rows()[0]?.className).toContain("[grid-template-rows:0fr]")
+    expect(rows()[0]?.className).toContain("motion-reduce:transition-none")
+    expect(rows()[1]?.className).toContain("[grid-template-rows:1fr]")
+    expect(rows()[1]?.getAttribute("aria-live")).toBe("polite")
+    expect(screen.getByText("Denied write_file")).toBeTruthy()
+    expect(document.activeElement).toBe(screen.getByRole("button", { name: "Revoke" }))
+
+    fireEvent.click(screen.getByRole("button", { name: "Revoke" }))
+    expect(root?.hasAttribute("data-decision")).toBe(false)
+    expect(document.activeElement).toBe(screen.getByRole("button", { name: "Deny" }))
   })
 })

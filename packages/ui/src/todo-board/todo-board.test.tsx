@@ -33,10 +33,26 @@ describe("todo-board", () => {
   })
 
   it("example: checking a task moves it to Done and updates counts", () => {
-    render(<Example />)
+    const { container } = render(<Example />)
+    expect(container.querySelector('[data-autoplay="reduced"]')).toBeTruthy()
     expect(screen.getByLabelText("2 tasks in To do")).toBeTruthy()
     fireEvent.click(screen.getByRole("checkbox", { name: "Draft release notes" }))
     expect(screen.getByLabelText("1 tasks in To do")).toBeTruthy()
     expect(screen.getByLabelText("2 tasks in Done")).toBeTruthy()
+  })
+
+  it("marks column state with hues and stages moved rows", () => {
+    const { container } = render(<TodoBoard tasks={tasks} onToggle={() => {}} />)
+    expect(container.querySelector('[data-column="done"]')?.getAttribute("data-done")).toBe("true")
+    expect(container.querySelector('[data-column="todo"]')?.getAttribute("data-done")).toBeNull()
+    expect(container.querySelector("ul")?.className).toContain("s02-list-in")
+
+    const doneHeader = screen.getByText("Done").closest("h3")
+    expect(doneHeader?.querySelector(".bg-rx-emerald")).toBeTruthy()
+    const doingHeader = screen.getByText("Doing").closest("h3")
+    expect(doingHeader?.querySelector(".bg-rx-sky")).toBeTruthy()
+
+    const box = screen.getByRole("checkbox", { name: "Draft notes" })
+    expect(box.className).toContain("after:-inset-3.5")
   })
 })

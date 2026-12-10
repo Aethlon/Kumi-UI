@@ -41,3 +41,5 @@ export function FieldHintExample() {
     </div>
   )
 }
+
+export default FieldHintExample

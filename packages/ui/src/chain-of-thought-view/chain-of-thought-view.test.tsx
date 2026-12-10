@@ -36,4 +36,60 @@ describe("ChainOfThoughtView", () => {
     expect(screen.getByText(/counterexample to the historical record/)).toBeTruthy()
     expect(screen.getByRole("button", { name: "Collapse all" })).toBeTruthy()
   })
+
+  it("drives the step body reveal from the open state", () => {
+    const { container } = render(<ChainOfThoughtView steps={STEPS} />)
+    const body = container.querySelector('[data-slot="thought-step-body"]') as HTMLElement
+    expect(body.dataset.state).toBe("closed")
+    expect(body.className).toContain("[grid-template-rows:0fr]")
+    expect(body.className).toContain("opacity-0")
+    expect(body.className).toContain("motion-reduce:transition-none")
+    expect(body.getAttribute("aria-hidden")).toBe("true")
+
+    fireEvent.click(screen.getByRole("button", { name: /Thought step 1:/ }))
+
+    expect(body.dataset.state).toBe("open")
+    expect(body.className).toContain("[grid-template-rows:1fr]")
+    expect(body.className).toContain("opacity-100")
+    expect(body.getAttribute("aria-hidden")).toBe("false")
+  })
+
+  it("fills the confidence meter only while its step is open", () => {
+    const { container } = render(<ChainOfThoughtView steps={STEPS} />)
+    const fill = container.querySelector('[data-slot="confidence-fill"]') as HTMLElement
+    expect(fill.style.width).toBe("0%")
+    expect(fill.className).toContain("motion-reduce:transition-none")
+    fireEvent.click(screen.getByRole("button", { name: /Thought step 1:/ }))
+    expect(fill.style.width).toBe("88%")
+  })
+
+  it("centers a per-step connector on the numbered nodes", () => {
+    const { container } = render(<ChainOfThoughtView steps={STEPS} />)
+    const rails = container.querySelectorAll("[data-rail]")
+    expect(rails).toHaveLength(STEPS.length - 1)
+    const trigger = screen.getByRole("button", { name: /Thought step 1:/ })
+    const node = trigger.querySelector("span[class*='size-6']")
+    // Class math only (jsdom has no layout): node size-6 (24px) inside px-2/py-2 (8px) centers at 20px/20px.
+    const nodeSize = Number(node?.className.match(/size-(\d+(?:\.\d+)?)/)?.[1]) * 4
+    const insetX = Number(trigger.className.match(/px-(\d+(?:\.\d+)?)/)?.[1]) * 4
+    const insetY = Number(trigger.className.match(/py-(\d+(?:\.\d+)?)/)?.[1]) * 4
+    expect(Number(rails[0]?.className.match(/left-\[(\d+(?:\.\d+)?)px\]/)?.[1]) + 0.5).toBe(
+      insetX + nodeSize / 2,
+    )
+    expect(Number(rails[0]?.className.match(/top-(\d+(?:\.\d+)?)/)?.[1]) * 4).toBe(
+      insetY + nodeSize / 2,
+    )
+    expect(rails[0]?.className).toContain("h-[calc(100%+0.25rem)]")
+    expect(container.querySelector("ol")?.className).toContain("gap-1")
+  })
+
+  it("staggers step entrances and keeps a 44px touch target", () => {
+    const { container } = render(<ChainOfThoughtView steps={STEPS} />)
+    const rows = Array.from(container.querySelectorAll("ol > li")) as HTMLElement[]
+    expect(rows[0]?.style.animationDelay).toBe("0ms")
+    expect(rows[1]?.style.animationDelay).toBe("40ms")
+    const trigger = screen.getByRole("button", { name: /Thought step 1:/ })
+    expect(trigger.className).toContain("min-h-11")
+    expect(trigger.className).toContain("active:scale-[0.99]")
+  })
 })

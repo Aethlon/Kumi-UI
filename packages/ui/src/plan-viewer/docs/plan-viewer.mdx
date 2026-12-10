@@ -1,6 +1,6 @@
 # Plan viewer
 
-Plan document with numbered steps and an approve action. Agent components make execution visible: plans, tool calls, approvals, and handoffs.
+A plan document for an agent run: goal, numbered steps with per-step state, a telemetry strip, a completion meter and an approve / undo action.
 
 ## Installation
 
@@ -13,54 +13,44 @@ npx shadcn@latest add @kumi/plan-viewer
 ```tsx
 import { PlanViewer } from "@kumi/ui/plan-viewer"
 
-export default function PlanViewerDemo() {
-  return (
-    <PlanViewer
-      title="Consolidate billing settings"
-      goal="Merge the subscription and invoicing panels into one settings surface, keeping every existing route and deep link working."
-      steps={[
-        { title: "Audit current billing routes", detail: "14 routes", state: "done" },
-        { title: "Draft the merged layout", detail: "~10 min", state: "done" },
-        { title: "Implement the combined panel", state: "running" },
-        { title: "Redirect legacy billing URLs", detail: "6 redirects", state: "pending" },
-        { title: "Verify invoices and exports", state: "pending" },
-      ]}
-    />
-  )
-}
+<PlanViewer
+  title="Consolidate billing settings"
+  goal="Merge the subscription and invoicing panels."
+  steps={[
+    { title: "Audit current billing routes", detail: "14 routes", state: "done" },
+    { title: "Implement the combined panel", state: "running" },
+    { title: "Verify invoices and exports", state: "pending" },
+  ]}
+  onApprove={() => recordSignOff()}
+/>
 ```
 
 ## API
 
-- `className` — string. Additional classes merged onto the root element.
-- `children` — ReactNode. Content rendered inside the component, where it accepts children.
-- Native props — standard HTML attributes for the underlying element (such as `id`, `aria-label`, and event handlers) are forwarded where the component renders a native element.
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `title` | `string` | `"Plan"` | Surface heading (also the accessible name) |
+| `goal` | `string` | — | Objective block above the steps |
+| `steps` | `PlanStep[]` | — | `{ title, detail?, state?: "done" \| "running" \| "pending" }` |
+| `subtitle` | `string` | — | Secondary header line |
+| `showTelemetry` | `boolean` | `true` | Steps / progress / remaining / verdict strip |
+| `labels` | `PlanViewerLabels` | — | Override `approve`, `approved`, `undo`, `goal` |
+| `onApprove` | `() => void` | — | Shows the approve action; fires after the plan is signed |
+| `className` | `string` | — | Merged onto the root |
 
 ## Accessibility
 
-- Run state is written out in text (running, paused, blocked, done) — never color alone.
-- Approve / deny actions are real buttons reachable with Tab and operable with Enter or Space.
-- Interactive elements keep a visible focus-visible ring — it is never removed.
-- Icon-only controls carry an aria-label, and state is never conveyed by color alone.
-- Keyboard: `Tab` — Reach decision actions (approve, deny, undo).
+- Step state is written out (`done`, `running`, `pending`) next to the tinted row, never colour alone.
+- The approve and undo controls are real buttons; the verdict change is mirrored in a polite live region.
+- Every control keeps `focus-visible:ring-3 focus-visible:ring-ring/50`; buttons are 44px tall on touch widths.
 
 ## Motion
 
-- State morphs (pending → approved, running → complete) fade and shift a few pixels with ease-smooth.
-- Spinners and breathing dots are the only continuous motion, and they stop when the state settles.
-- prefers-reduced-motion is honoured globally, so motion collapses for users who request it.
-- Transitions are eased tweens only — never spring physics.
+- Steps cascade in once on mount (`s02-list-in`, ≤ 290ms) and never loop.
+- Telemetry values and the status pill tween to their new reading on change (`--ease-snappy`); the approve / undo actions stage in and out through presence.
+- Progress fill transitions; `prefers-reduced-motion` collapses everything to the final state.
 
-## When to use
+## Do / Don't
 
-- Execution visibility: plans, tool calls, approvals and handoffs.
-- Every run state should be honest — running, paused, blocked, done.
-
-## When not to use
-
-- For decorative status — if nothing is executing, show a badge instead.
-
-## Related
-
-- [`sandbox-status`](#/docs/sandbox-status) — Sandbox status
-- [`retry-policy-card`](#/docs/retry-policy-card) — Retry policy
+- Do keep one step `running` at a time unless steps execute in parallel.
+- Don't render the approve action without `onApprove` — the footer only exists when the caller can react to it.

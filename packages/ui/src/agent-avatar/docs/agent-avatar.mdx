@@ -44,6 +44,11 @@ Slots: `agent-avatar` (with `data-size`, `data-status`), inner `avatar`, `agent-
 - The root is `role="img"` labelled `"Name, Status"` — the dot is never colour alone.
 - The dot is hidden from assistive tech so it is not announced twice.
 
+## Motion
+
+- A status change re-pops the corner dot with a 300ms eased tween and cross-fades its hue; `active` sigils twinkle.
+- All motion is a CSS eased tween and collapses to the end state under `prefers-reduced-motion`.
+
 ## Do / don't
 
 - Do pick one face per surface (all sigils or all initials) for a coherent roster.

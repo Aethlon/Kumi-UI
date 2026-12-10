@@ -1,14 +1,31 @@
 /* Generated smoke test: renders the canonical example from ./examples in
    jsdom and checks that its aria references resolve. Regenerate with
    node tooling/scripts/generate-contract-modules.mjs. */
-import { render } from "@testing-library/react"
-import { describe, expect, it } from "vitest"
+import { act, fireEvent, render, screen } from "@testing-library/react"
+import { afterEach, describe, expect, it, vi } from "vitest"
 
+import { TreeView, type TreeNode } from "./tree-view"
 import Example from "./examples/tree-view"
 
 const Story = () => <Example />
 
+const NODES: TreeNode[] = [
+  {
+    id: "src",
+    label: "src",
+    children: [
+      { id: "app", label: "App.tsx" },
+      { id: "lib", label: "lib", children: [{ id: "utils", label: "utils.ts" }] },
+    ],
+  },
+  { id: "pkg", label: "package.json" },
+]
+
 describe("tree-view", () => {
+  afterEach(() => {
+    vi.useRealTimers()
+  })
+
   it("renders its canonical example", () => {
     const { container } = render(<Story />)
     expect(container).toBeTruthy()
@@ -26,5 +43,52 @@ describe("tree-view", () => {
         }
       }
     }
+  })
+
+  it("applies press polish and 44px rows", () => {
+    render(<TreeView nodes={NODES} defaultExpanded={["src"]} />)
+    const row = screen.getByRole("treeitem", { name: /App\.tsx/ })
+    expect(row.className).toContain("active:scale-[0.98]")
+    expect(row.className).toContain("min-h-11")
+  })
+
+  it("fires onLongPress after a hold and swallows the following click", () => {
+    vi.useFakeTimers()
+    const onLongPress = vi.fn()
+    const onSelect = vi.fn()
+    render(<TreeView nodes={NODES} defaultExpanded={["src"]} onLongPress={onLongPress} onSelect={onSelect} />)
+    const row = screen.getByRole("treeitem", { name: /App\.tsx/ })
+    fireEvent.pointerDown(row, { button: 0, clientX: 4, clientY: 4 })
+    expect(row.getAttribute("data-holding")).toBe("true")
+    act(() => {
+      vi.advanceTimersByTime(500)
+    })
+    expect(onLongPress).toHaveBeenCalledWith("app", expect.objectContaining({ id: "app" }))
+    fireEvent.click(row)
+    expect(onSelect).not.toHaveBeenCalled()
+  })
+
+  it("cancels on release before the threshold and via Shift+F10 fires", () => {
+    vi.useFakeTimers()
+    const onLongPress = vi.fn()
+    render(<TreeView nodes={NODES} defaultExpanded={["src"]} onLongPress={onLongPress} />)
+    const row = screen.getByRole("treeitem", { name: /App\.tsx/ })
+    fireEvent.pointerDown(row, { button: 0, clientX: 4, clientY: 4 })
+    fireEvent.pointerUp(row)
+    act(() => {
+      vi.advanceTimersByTime(600)
+    })
+    expect(onLongPress).not.toHaveBeenCalled()
+
+    fireEvent.keyDown(row, { key: "F10", shiftKey: true })
+    expect(onLongPress).toHaveBeenCalledTimes(1)
+  })
+
+  it("expands a folder on click with an animated group", () => {
+    const { container } = render(<TreeView nodes={NODES} />)
+    expect(screen.queryByRole("treeitem", { name: /App\.tsx/ })).toBeNull()
+    fireEvent.click(screen.getByRole("treeitem", { name: /^src/ }))
+    expect(screen.getByRole("treeitem", { name: /App\.tsx/ })).toBeTruthy()
+    expect(container.querySelector('[data-slot="tree-view"] .s02-list-in')).toBeTruthy()
   })
 })

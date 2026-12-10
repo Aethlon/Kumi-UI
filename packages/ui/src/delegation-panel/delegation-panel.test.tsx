@@ -48,4 +48,29 @@ describe("delegation-panel", () => {
     fireEvent.click(screen.getByRole("button", { name: "Rotate API keys" }))
     expect(screen.getByText("selected: d3")).toBeTruthy()
   })
+
+  it("animates status changes: badge dot, progress enter and done count pop", () => {
+    const { container, rerender } = render(<DelegationPanel tasks={tasks} onSelectTask={() => {}} />)
+    const list = container.querySelector("ul") as HTMLElement
+    expect(list.className).toContain("s02-list-in")
+
+    const row = container.querySelector('[data-slot="delegation-row"]') as HTMLElement
+    expect(row.getAttribute("data-status")).toBe("running")
+    expect(row.className).toContain("focus-within:bg-muted/50")
+    expect(row.querySelector(".s02-breathe")).toBeTruthy()
+    expect(row.querySelector("[class*='s02-item-in']")).toBeTruthy()
+
+    const button = screen.getByRole("button", { name: "Migrate files" })
+    expect(button.className).toContain("min-h-11")
+    expect(button.className).toContain("active:scale-[0.99]")
+
+    rerender(
+      <DelegationPanel
+        tasks={[{ id: "d1", title: "Migrate files", assignee: "scout", status: "done" }]}
+        onSelectTask={() => {}}
+      />,
+    )
+    expect(container.querySelector('[data-slot="delegation-row"]')?.getAttribute("data-status")).toBe("done")
+    expect(screen.queryByRole("progressbar")).toBeNull()
+  })
 })

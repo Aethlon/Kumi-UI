@@ -31,3 +31,5 @@ export function MonitorCardExample() {
     </div>
   )
 }
+
+export default MonitorCardExample

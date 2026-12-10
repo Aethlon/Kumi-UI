@@ -19,6 +19,12 @@ npx shadcn@latest add @kumi/checkpoint-detail
 
 Interactive rows and actions are real buttons with visible text labels and the standard `focus-visible:ring-3 focus-visible:ring-ring/50` ring, so the full flow is keyboard reachable without a custom key handler. Status is always written out in text (never colour-only) and times and IDs use `font-dotmatrix`. A status line uses `aria-live="polite"` where the component reports an outcome. Motion is limited to short eased colour/opacity transitions (`--ease-snappy`); there is no auto-playing animation to disable, and the global reduced-motion rules collapse what remains.
 
+## Motion
+
+- The restore flow tweens: spinner while restoring, a popping check on success, and an emerald badge tone when restored (`200ms`, `--ease-snappy`).
+- The restore action keeps a 44px touch target on phones and the state line updates in a polite live region.
+- The example alternates checkpoints every 2.8s, pauses on hover/focus, hands over on the first click, and never loops under `prefers-reduced-motion`.
+
 ## When to use
 
 - One checkpoint in full — identity, step, branch and author — with a restore action.

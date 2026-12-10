@@ -30,10 +30,12 @@ function CommitCard({
   className,
   ...props
 }: CommitCardProps & CommitCardVariantProps) {
+  const interactive = Boolean(onSelect || onClick)
+
   const body = (
     <>
       <span className="flex min-w-0 flex-1 items-start gap-2.5">
-        <span className="mt-0.5 grid size-7 shrink-0 place-items-center rounded-lg bg-muted/70 text-muted-foreground">
+        <span className="mt-0.5 grid size-7 shrink-0 place-items-center rounded-lg bg-muted/70 text-muted-foreground transition-colors duration-200 ease-[var(--ease-snappy)]">
           <GitCommit size={16} weight="light" aria-hidden />
         </span>
         <span className="min-w-0 flex-1">
@@ -53,14 +55,14 @@ function CommitCard({
       <span className="flex shrink-0 items-center gap-1.5">
         {verified ? (
           <span className="inline-flex items-center gap-1 rounded bg-rx-emerald/15 px-1.5 py-0.5 font-dotmatrix text-[0.65rem] text-foreground">
-            <SealCheck size={12} weight="light" aria-hidden />
+            <SealCheck size={12} weight="light" aria-hidden className="s02-check-pop text-rx-emerald" />
             verified
           </span>
         ) : null}
         {author ? (
           <span
             aria-hidden
-            className="grid size-7 place-items-center rounded-full bg-muted font-dotmatrix text-[0.65rem] text-muted-foreground"
+            className="grid size-7 place-items-center rounded-full bg-muted font-dotmatrix text-[0.65rem] text-muted-foreground transition-colors duration-200 ease-[var(--ease-snappy)]"
           >
             {initials(author)}
           </span>
@@ -71,19 +73,20 @@ function CommitCard({
 
   const classes = cn(commitCardVariants({ variant, density }), className)
 
-  if (onSelect) {
+  if (interactive) {
     return (
       <button
         type="button"
         data-slot="commit-card"
+        data-interactive="true"
         {...(props as React.ButtonHTMLAttributes<HTMLButtonElement>)}
         onClick={(event) => {
           onClick?.(event as unknown as React.MouseEvent<HTMLDivElement>)
-          onSelect(sha)
+          onSelect?.(sha)
         }}
         className={cn(
           classes,
-          "flex items-start gap-3 text-left transition-[background-color,color,transform] duration-150 ease-[var(--ease-snappy)] hover:bg-accent/70 focus-visible:ring-3 focus-visible:ring-ring/50 motion-safe:hover:-translate-y-px",
+          "flex min-h-11 min-w-0 items-start gap-3 text-left transition-[background-color,color,transform,box-shadow] duration-200 ease-[var(--ease-snappy)] hover:bg-accent/70 active:scale-[0.99] focus-visible:ring-3 focus-visible:ring-ring/50 motion-safe:hover:-translate-y-px motion-reduce:transition-none",
         )}
       >
         {body}
@@ -92,7 +95,7 @@ function CommitCard({
   }
 
   return (
-    <div data-slot="commit-card" className={cn(classes, "flex items-start gap-3")} onClick={onClick} {...props}>
+    <div data-slot="commit-card" data-interactive="false" className={cn(classes, "flex min-w-0 items-start gap-3")} onClick={onClick} {...props}>
       {body}
     </div>
   )

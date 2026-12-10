@@ -37,3 +37,5 @@ export function ClaimCardExample() {
     </div>
   )
 }
+
+export default ClaimCardExample

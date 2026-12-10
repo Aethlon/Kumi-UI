@@ -9,7 +9,7 @@
   "status": "stable",
   "files": [
     {
-      "path": "packages/ui/src/agents/agent-checkpoints/agent-checkpoints.tsx",
+      "path": "packages/ui/src/agent-checkpoints/agent-checkpoints.tsx",
       "type": "registry:ui"
     }
   ],

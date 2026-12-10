@@ -43,24 +43,23 @@ export default function ToolCallCardDemo() {
 
 ## API
 
-- `className` — string. Additional classes merged onto the root element.
-- `children` — ReactNode. Content rendered inside the component, where it accepts children.
-- Native props — standard HTML attributes for the underlying element (such as `id`, `aria-label`, and event handlers) are forwarded where the component renders a native element.
+- `calls` — required. One item per invocation: `id`, `name`, `status` (`running` | `complete` | `error`), `duration`, and optional `summary`, `args`, `result`.
+- `title` — group heading, defaults to `"Tool invocations"`.
+- `onRetry` — `(id: string) => void`. Shows a Retry action on error rows.
+- `className` — string merged onto the root section.
 
 ## Accessibility
 
-- Run state is written out in text (running, paused, blocked, done) — never color alone.
-- Approve / deny actions are real buttons reachable with Tab and operable with Enter or Space.
-- Interactive elements keep a visible focus-visible ring — it is never removed.
-- Icon-only controls carry an aria-label, and state is never conveyed by color alone.
-- Keyboard: `Tab` — Reach decision actions (approve, deny, undo).
+- Each call row is a real disclosure button with `aria-expanded`; the revealed body is `inert` while closed.
+- Status is written in text and paired with its glyph; errors keep their message visible.
+- Copy and Retry are labelled buttons with a visible focus ring; the copy confirmation is announced politely.
 
 ## Motion
 
-- State morphs (pending → approved, running → complete) fade and shift a few pixels with ease-smooth.
-- Spinners and breathing dots are the only continuous motion, and they stop when the state settles.
-- prefers-reduced-motion is honoured globally, so motion collapses for users who request it.
-- Transitions are eased tweens only — never spring physics.
+- Rows stagger in once on mount (`s02-list-in`, ≤ 290ms) and never loop.
+- Expanding a row tweens `grid-template-rows` 0fr → 1fr plus opacity with `--ease-smooth`; the caret rotates 180°.
+- Row triggers answer hover and press with a 200ms snappy background shift; copy/status glyphs pop once when they change.
+- `prefers-reduced-motion` collapses every tween to its end state.
 
 ## When to use
 

@@ -50,7 +50,11 @@ import { TaskListPro } from "@kumi/ui/task-list-pro"
 
 ## Motion
 
-- Row hover and title transitions are eased tweens (`--ease-snappy`); global `prefers-reduced-motion` handling collapses them.
+- Rows stage in on mount (`s02-list-in`, ≤290ms total); hover, press and selection tint all ease over `--duration-micro` with `--ease-snappy`.
+- The selected row switches from a plain tint to a brand inset edge (`shadow-[inset_2px_0_0_var(--brand)]`) with a transition instead of snapping.
+- The `done/total` counter is a polite live region and rolls in on change (keyed 240ms tween).
+- Checkbox hit areas reach 44px on touch and title buttons are 44px tall on small screens.
+- `prefers-reduced-motion` collapses every transition and animation to its final state.
 
 ## When to use
 

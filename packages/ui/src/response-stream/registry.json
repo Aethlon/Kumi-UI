@@ -9,7 +9,7 @@
   "status": "stable",
   "files": [
     {
-      "path": "packages/ui/src/agents/response-stream/response-stream.tsx",
+      "path": "packages/ui/src/response-stream/response-stream.tsx",
       "type": "registry:ui"
     }
   ],
@@ -21,7 +21,8 @@
     "reducedMotion": true
   },
   "dependencies": [
-    "@phosphor-icons/react"
+    "@phosphor-icons/react",
+    "motion"
   ],
   "registryDependencies": [
     "button",

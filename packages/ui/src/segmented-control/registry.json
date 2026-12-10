@@ -9,7 +9,7 @@
   "status": "stable",
   "files": [
     {
-      "path": "packages/ui/src/navigation/segmented-control/segmented-control.tsx",
+      "path": "packages/ui/src/segmented-control/segmented-control.tsx",
       "type": "registry:ui"
     }
   ],

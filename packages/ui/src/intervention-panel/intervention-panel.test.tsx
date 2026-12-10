@@ -26,12 +26,36 @@ describe("InterventionPanel", () => {
     fireEvent.change(box, { target: { value: "Hold for review" } })
     fireEvent.click(screen.getByRole("button", { name: "Save note" }))
     expect(onSaveNote).toHaveBeenCalledWith("Hold for review")
-    expect(screen.getByText("Hold for review")).toBeTruthy()
+    expect(screen.getAllByText("Hold for review").length).toBeGreaterThan(0)
   })
 
   it("reports the last action in the interactive example", () => {
     render(<InterventionPanelExample />)
     fireEvent.click(screen.getByRole("button", { name: /Pause run/ }))
     expect(screen.getByText("Last action: paused")).toBeTruthy()
+  })
+
+  it("reveals the note editor inline instead of snapping it in", () => {
+    const { container } = render(<InterventionPanel />)
+    const editor = () => container.querySelector('[data-slot="intervention-note-editor"]')
+    expect(editor()?.className).toContain("grid-rows-[0fr]")
+    expect(editor()?.className).toContain("opacity-0")
+    fireEvent.click(screen.getByRole("button", { name: /Edit note/ }))
+    expect(editor()?.className).toContain("grid-rows-[1fr]")
+    expect(editor()?.className).toContain("opacity-100")
+    expect(editor()?.className).toContain("motion-reduce:transition-none")
+  })
+
+  it("tweens the state indicator and keeps touch targets", () => {
+    const { container } = render(<InterventionPanel />)
+    const panel = container.querySelector('[data-slot="intervention-panel"]')
+    const dot = () => panel?.querySelector(".rounded-full")
+    expect(dot()?.className).toContain("bg-rx-emerald")
+    expect(dot()?.className).toContain("s02-breathe")
+    fireEvent.click(screen.getByRole("button", { name: /Pause run/ }))
+    expect(panel?.getAttribute("data-state")).toBe("paused")
+    expect(dot()?.className).toContain("bg-rx-amber")
+    expect(dot()?.className).not.toContain("s02-breathe")
+    expect(screen.getByRole("button", { name: /Resume run/ }).className).toContain("min-h-11")
   })
 })

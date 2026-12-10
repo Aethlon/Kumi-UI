@@ -9,7 +9,7 @@
   "status": "stable",
   "files": [
     {
-      "path": "packages/ui/src/agents/agent-ledger/agent-ledger.tsx",
+      "path": "packages/ui/src/agent-ledger/agent-ledger.tsx",
       "type": "registry:ui"
     }
   ],

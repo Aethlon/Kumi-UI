@@ -33,5 +33,6 @@
       "comfortable",
       "compact"
     ]
-  }
+  },
+  "tags": ["checkpoint-list", "agents", "checkpoint", "timeline", "restore"]
 }

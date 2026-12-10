@@ -58,12 +58,17 @@ function AgentCardGrid({
       {title ? (
         <div className="flex items-center justify-between gap-2 px-1">
           <span className="truncate text-sm font-normal text-foreground">{title}</span>
-          <span className="shrink-0 font-dotmatrix text-xs text-muted-foreground tabular-nums">{agents?.length ?? 0}</span>
+          <span
+            key={agents?.length ?? 0}
+            className="s02-pop-in shrink-0 font-dotmatrix text-xs text-muted-foreground tabular-nums"
+          >
+            {agents?.length ?? 0}
+          </span>
         </div>
       ) : null}
       {children ?? (
         agents && agents.length > 0 ? (
-          <ul className={agentCardGridVariants({ variant })} aria-label={listLabel}>
+          <ul className={cn(agentCardGridVariants({ variant }), "s02-list-in")} aria-label={listLabel}>
             {agents.map((agent) => {
               const status = agent.status ?? "idle"
               const selected = selectedId !== undefined && agent.id === selectedId
@@ -74,7 +79,15 @@ function AgentCardGrid({
                     data-status={status}
                     data-selected={selected || undefined}
                     aria-label={agent.name}
-                    className={agentCardGridCardVariants({ state: selected ? "selected" : "default" })}
+                    className={cn(
+                      agentCardGridCardVariants({ state: selected ? "selected" : "default" }),
+                      "focus-within:ring-1 focus-within:ring-border/35",
+                      "data-[status=running]:[&_[data-slot=progress-indicator]]:bg-rx-sky",
+                      "data-[status=complete]:[&_[data-slot=progress-indicator]]:bg-rx-emerald",
+                      "data-[status=error]:[&_[data-slot=progress-indicator]]:bg-rx-rose",
+                      "data-[status=paused]:[&_[data-slot=progress-indicator]]:bg-rx-amber",
+                      selected && "s02-pop-in",
+                    )}
                   >
                     <div className="flex min-w-0 items-center gap-2.5">
                       <AgentMark
@@ -90,13 +103,28 @@ function AgentCardGrid({
                           <span className="truncate text-xs text-muted-foreground">{agent.role}</span>
                         ) : null}
                       </div>
-                      <AgentStatusPill status={toPillStatus(status)} label={STATUS_LABEL[status]} className="shrink-0" />
+                      <span
+                        key={status}
+                        data-slot="agent-card-grid-status"
+                        className="s02-check-pop shrink-0"
+                      >
+                        <AgentStatusPill status={toPillStatus(status)} label={STATUS_LABEL[status]} />
+                      </span>
                     </div>
                     {agent.task ? (
-                      <p className="line-clamp-2 text-sm font-normal text-muted-foreground">{agent.task}</p>
+                      <p
+                        key={agent.task}
+                        className="s02-pop-in line-clamp-2 text-sm font-normal text-muted-foreground"
+                      >
+                        {agent.task}
+                      </p>
                     ) : null}
                     {agent.progress !== undefined ? (
-                      <Progress value={clampProgress(agent.progress)} aria-label={`${agent.name} progress`} />
+                      <Progress
+                        value={clampProgress(agent.progress)}
+                        aria-label={`${agent.name} progress`}
+                        className="[&_[data-slot=progress-indicator]]:ease-[var(--ease-smooth)]"
+                      />
                     ) : null}
                     <div className="mt-auto flex items-center justify-between gap-2 border-t border-border/25 pt-2.5">
                       <span className="flex min-w-0 items-center gap-1.5">
@@ -119,7 +147,7 @@ function AgentCardGrid({
                           type="button"
                           size="xs"
                           variant="ghost"
-                          className="min-h-9 shrink-0 sm:min-h-6"
+                          className="min-h-11 shrink-0 active:bg-accent sm:min-h-6"
                           aria-label={`Open ${agent.name}`}
                           aria-current={selected || undefined}
                           onClick={() => onOpen(agent)}
@@ -134,7 +162,7 @@ function AgentCardGrid({
             })}
           </ul>
         ) : (
-          <p data-slot="agent-card-grid-empty" className="rounded-2xl border border-border/35 bg-card px-3.5 py-4 text-sm text-muted-foreground">
+          <p data-slot="agent-card-grid-empty" className="s02-pop-in rounded-2xl border border-border/35 bg-card px-3.5 py-4 text-sm text-muted-foreground">
             {emptyLabel}
           </p>
         )

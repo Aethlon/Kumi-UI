@@ -2,6 +2,11 @@
 
 Compact status card for a single orchestrator: identity mark, status pill, active/completed/queued delegation counts and a completion meter.
 
+## Motion
+
+- Delegation counts and the percent readout roll on change; the status pill retones and the progress bar fills with an eased tween.
+- Reduced motion shows the final values immediately.
+
 ## When to use
 
 - Use it when a run view needs one orchestrator's health at a glance, without the full delegation list.

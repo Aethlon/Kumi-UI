@@ -104,25 +104,34 @@ function ReviewCenter({
     return () => window.removeEventListener("keydown", onKeyDown)
   }, [decide])
 
+  const counter = done
+    ? total === 0
+      ? "0 / 0"
+      : `${total} / ${total}`
+    : `${index + 1} / ${total}`
+
   return (
     <section
       data-slot="review-center"
+      aria-label={title}
       data-state={done ? "complete" : "reviewing"}
       data-current-id={current?.id}
       className={cn(
-        "flex w-full max-w-xl flex-col gap-3 rounded-2xl bg-card p-4 shadow-[var(--shadow-card)]",
+        "flex w-full max-w-xl min-w-0 flex-col gap-3 rounded-2xl bg-card p-4 shadow-[var(--shadow-card)]",
         className,
       )}
     >
       <div className="flex items-center justify-between gap-3">
         <p className="text-sm font-normal text-foreground">{title}</p>
-        <p className="font-dotmatrix text-xs text-muted-foreground tabular-nums">
-          {done ? (total === 0 ? "0 / 0" : `${total} / ${total}`) : `${index + 1} / ${total}`}
+        <p aria-live="polite" className="font-dotmatrix text-xs text-muted-foreground tabular-nums">
+          <span key={counter} className="s02-pop-in inline-block motion-reduce:animate-none">
+            {counter}
+          </span>
         </p>
       </div>
 
       {done ? (
-        <div className="flex flex-col gap-1.5 py-2">
+        <div className="s02-reveal flex flex-col gap-1.5 py-2 motion-reduce:animate-none">
           <p className="text-sm font-normal text-foreground">
             {total === 0 ? "Nothing waiting for review." : "Queue clear — every item decided."}
           </p>
@@ -133,7 +142,7 @@ function ReviewCenter({
           ) : null}
         </div>
       ) : current ? (
-        <>
+        <div key={current.id} className="s02-reveal flex flex-col gap-3 motion-reduce:animate-none">
           <div className="flex items-start justify-between gap-3">
             <p className="min-w-0 text-sm font-normal text-foreground">{current.title}</p>
             <Badge
@@ -144,8 +153,14 @@ function ReviewCenter({
                     ? "secondary"
                     : "outline"
               }
-              className="shrink-0 font-dotmatrix text-[0.65rem]"
+              className={cn(
+                "shrink-0 gap-1 font-dotmatrix text-[0.65rem] transition-colors duration-200 ease-[var(--ease-snappy)]",
+                current.risk === "high" && "text-rx-rose",
+                current.risk === "medium" && "text-rx-amber",
+                current.risk === "low" && "text-rx-emerald",
+              )}
             >
+              <span aria-hidden className="size-1.5 rounded-full bg-current" />
               {RISK_LABEL[current.risk]}
             </Badge>
           </div>
@@ -157,7 +172,7 @@ function ReviewCenter({
           {current.diff ? (
             <pre
               aria-label="Proposed diff"
-              className="max-h-44 overflow-auto rounded-lg bg-muted/60 p-3 font-dotmatrix text-xs whitespace-pre text-foreground"
+              className="max-h-44 overflow-auto overscroll-contain rounded-lg bg-muted/60 p-3 font-dotmatrix text-xs whitespace-pre text-foreground"
             >
               {current.diff}
             </pre>
@@ -174,7 +189,7 @@ function ReviewCenter({
                 variant={entry.variant}
                 size="sm"
                 onClick={() => decide(entry.action)}
-                className="min-h-10 flex-1 gap-1.5 sm:min-h-8"
+                className="min-h-11 flex-1 gap-1.5 active:scale-[0.98] sm:min-h-8"
                 aria-keyshortcuts={entry.keyHint}
               >
                 {entry.icon}
@@ -183,7 +198,7 @@ function ReviewCenter({
               </Button>
             ))}
           </div>
-        </>
+        </div>
       ) : null}
     </section>
   )

@@ -66,3 +66,9 @@ import { Badge } from "@kumi/ui/badge"
 - Primary actions and form submission — that is Button territory.
 - Long sentences or instructions — Badge is one or two words.
 - The only signal for an error or deadline — pair state text with copy, not tint alone.
+
+## Micro-interactions
+
+- Interactive badges (rendered as an anchor): press scale(0.98), 150ms snappy (120ms for `link`), and a 44px minimum height on touch widths.
+- Variant changes transition background, border and color over 150ms.
+- Plain span badges stay labels - no press behaviour is invented for non-interactive content. All motion collapses under `prefers-reduced-motion`.

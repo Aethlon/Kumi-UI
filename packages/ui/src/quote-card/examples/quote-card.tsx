@@ -43,3 +43,5 @@ export function QuoteCardExample() {
     </div>
   )
 }
+
+export default QuoteCardExample

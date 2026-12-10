@@ -37,7 +37,9 @@ import { MemoryList } from "@kumi/ui/memory-list"
 
 ## Motion
 
-- Bars animate width and the chevron rotates on eased tweens; reduced-motion is honoured globally.
+- Rows cascade in with `s02-list-in` (stagger capped at ~300ms); the detail area expands with `grid-template-rows: 0fr → 1fr` plus opacity (`--duration-layout`, `--ease-smooth`) while the chevron rotates, so nothing snaps open.
+- Importance bars tween their width and the sort controls keep press feedback; rows are 44px on touch and compress from `sm:` up.
+- The expanded detail stays mounted and is `inert` when closed; everything collapses to its end state under `prefers-reduced-motion`.
 
 ## When to use
 

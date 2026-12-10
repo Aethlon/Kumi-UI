@@ -59,10 +59,10 @@ export default function RunHistoryDemo() {
 
 ## Motion
 
-- State morphs (pending → approved, running → complete) fade and shift a few pixels with ease-smooth.
-- Spinners and breathing dots are the only continuous motion, and they stop when the state settles.
-- prefers-reduced-motion is honoured globally, so motion collapses for users who request it.
-- Transitions are eased tweens only — never spring physics.
+- Rows tween their surface and the brand selection rail (`scale-y`, 200ms `--ease-snappy`), with press feedback (`active:scale-[0.995]`).
+- The list staggers in once on mount (`s02-list-in`, ≤290ms) and the run count pops on change.
+- Status dots keep their semantic hue (amber running, rose error, brand complete) beside the status text.
+- Long histories scroll inside the card (`overscroll-contain`); `prefers-reduced-motion` collapses everything to the end state.
 
 ## When to use
 

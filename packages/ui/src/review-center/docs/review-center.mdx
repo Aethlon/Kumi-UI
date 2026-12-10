@@ -45,23 +45,26 @@ export default function ReviewCenterDemo() {
 
 ## API
 
-- `className` — string. Additional classes merged onto the root element.
-- `children` — ReactNode. Content rendered inside the component, where it accepts children.
-- Native props — standard HTML attributes for the underlying element (such as `id`, `aria-label`, and event handlers) are forwarded where the component renders a native element.
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `queue` | `ReviewQueueItem[]` | — | Items to decide; sorted highest risk first |
+| `onDecision` | `(id, action) => void` | — | Fires when an item is approved, edited, rejected or skipped |
+| `defaultIndex` | `number` | `0` | Starting position in the sorted queue |
+| `title` | `string` | `"Review queue"` | Section heading and accessible name |
+| `className` | `string` | — | Additional classes merged onto the root |
 
 ## Accessibility
 
-- Run state is written out in text (running, paused, blocked, done) — never color alone.
-- Approve / deny actions are real buttons reachable with Tab and operable with Enter or Space.
+- Items are announced with a polite counter; the current item is staged in text, never color alone.
+- Decision buttons are real buttons reachable with Tab and operable with Enter or Space, and carry `aria-keyshortcuts`.
+- `A` / `E` / `R` / `S` mirror the buttons when focus is not in a typing target.
 - Interactive elements keep a visible focus-visible ring — it is never removed.
-- Icon-only controls carry an aria-label, and state is never conveyed by color alone.
-- Keyboard: `Tab` — Reach decision actions (approve, deny, undo).
 
 ## Motion
 
-- State morphs (pending → approved, running → complete) fade and shift a few pixels with ease-smooth.
-- Spinners and breathing dots are the only continuous motion, and they stop when the state settles.
-- prefers-reduced-motion is honoured globally, so motion collapses for users who request it.
+- The next queued item reveals with an eased fade/slide (`s02-reveal`) and the counter pops when it changes.
+- Risk badges tween their tone at 200ms with `--ease-snappy`; buttons keep a visible press state.
+- prefers-reduced-motion is honoured: every reveal and pop collapses to its end state.
 - Transitions are eased tweens only — never spring physics.
 
 ## When to use

@@ -33,4 +33,17 @@ describe("MemoryList", () => {
     render(<Example />)
     expect(screen.getByText(/SOURCE settings/)).toBeTruthy()
   })
+
+  it("reveals detail inline with grid rows instead of snapping", () => {
+    const { container } = render(<MemoryList items={ITEMS} />)
+    expect(container.querySelector("ul")?.className).toContain("s02-list-in")
+    const detail = () => container.querySelector('[data-slot="memory-list-detail"]')
+    expect(detail()?.className).toContain("grid-rows-[0fr]")
+    expect(detail()?.hasAttribute("inert")).toBe(true)
+
+    fireEvent.click(screen.getAllByRole("button", { name: /Memory:/ })[0]!)
+    expect(detail()?.className).toContain("grid-rows-[1fr]")
+    expect(detail()?.hasAttribute("inert")).toBe(false)
+    expect(container.innerHTML).toContain("motion-reduce:transition-none")
+  })
 })

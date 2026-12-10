@@ -3,13 +3,13 @@
   "name": "plan-viewer",
   "type": "registry:ui",
   "title": "Plan viewer",
-  "description": "Plan document with numbered steps and an approve action.",
+  "description": "Plan document with numbered steps, telemetry and an approve / undo action.",
   "category": "Agents",
   "version": "0.1.0",
   "status": "stable",
   "files": [
     {
-      "path": "packages/ui/src/agents/plan-viewer/plan-viewer.tsx",
+      "path": "packages/ui/src/plan-viewer/plan-viewer.tsx",
       "type": "registry:ui"
     }
   ],
@@ -20,11 +20,6 @@
     "responsive": true,
     "reducedMotion": true
   },
-  "dependencies": [
-    "motion"
-  ],
-  "registryDependencies": [
-    "button",
-    "task-checklist"
-  ]
+  "dependencies": ["@phosphor-icons/react", "motion"],
+  "registryDependencies": ["button", "progress"]
 }

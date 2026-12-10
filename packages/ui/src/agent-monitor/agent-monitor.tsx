@@ -1,6 +1,6 @@
 import * as React from "react"
-import { Terminal, Timer } from "@phosphor-icons/react"
-import { useReducedMotion } from "motion/react"
+import { Timer } from "@phosphor-icons/react"
+import { motion, useReducedMotion } from "motion/react"
 
 import { ApprovalCard } from "../approval-card/approval-card"
 import { Avatar, AvatarFallback } from "../avatar/avatar"
@@ -10,6 +10,7 @@ import { Separator } from "../separator/separator"
 import { Stat } from "../stat/stat"
 import { StatusIndicator, type Status } from "../status-indicator/status-indicator"
 import { TaskChecklist } from "../task-checklist/task-checklist"
+import { easeSnappy } from "@kumi/ui/motion"
 import { TriangleAlertIcon } from "@kumi/icons"
 import { cn } from "@kumi/utils"
 
@@ -142,8 +143,20 @@ function AgentMonitor({
               aria-label={`Elapsed ${formatElapsed(elapsed)}`}
               className="inline-flex items-center gap-1.5 font-dotmatrix text-sm text-foreground tabular-nums"
             >
+              {live && !reduceMotion ? (
+                <span aria-hidden className="s02-breathe size-1.5 rounded-full bg-rx-sky" />
+              ) : null}
               <Timer weight="light" className="size-3.5 text-muted-foreground" aria-hidden />
-              {formatElapsed(elapsed)}
+              <motion.span
+                key={elapsed}
+                data-slot="agent-monitor-timer"
+                initial={reduceMotion ? false : { opacity: 0.35, y: 2 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={easeSnappy}
+                className="inline-block"
+              >
+                {formatElapsed(elapsed)}
+              </motion.span>
             </span>
           </div>
           <p className="text-sm font-normal text-foreground">{currentStep}</p>
@@ -169,12 +182,21 @@ function AgentMonitor({
           </>
         ) : null}
 
-        {showApproval ? (
-          <>
+        <div
+          data-slot="agent-monitor-approval"
+          data-open={showApproval || undefined}
+          inert={!showApproval}
+          aria-hidden={!showApproval}
+          className={cn(
+            "grid transition-[grid-template-rows,opacity] duration-300 ease-[var(--ease-smooth)] motion-reduce:transition-none",
+            showApproval ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0",
+          )}
+        >
+          <div className="min-h-0 overflow-hidden">
             <Separator />
-            <div className="flex flex-col gap-2 rounded-lg bg-muted/45 p-2.5 shadow-[inset_2px_0_0_var(--foreground)]">
+            <div className="mt-3 flex flex-col gap-2 rounded-lg bg-rx-amber/[0.04] p-2.5 shadow-[inset_2px_0_0_var(--rx-amber)]">
               <span className="text-micro inline-flex items-center gap-1.5 text-foreground">
-                <TriangleAlertIcon className="size-3.5" aria-hidden />
+                <TriangleAlertIcon className="size-3.5 text-rx-amber" aria-hidden />
                 Awaiting OK
               </span>
               <ApprovalCard
@@ -186,8 +208,8 @@ function AgentMonitor({
                 onDeny={onDeny}
               />
             </div>
-          </>
-        ) : null}
+          </div>
+        </div>
 
         {costText !== undefined ||
         tokensSoFar !== undefined ||

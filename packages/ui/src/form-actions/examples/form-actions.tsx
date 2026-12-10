@@ -77,3 +77,5 @@ export function FormActionsExample() {
     </form>
   )
 }
+
+export default FormActionsExample

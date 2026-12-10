@@ -38,6 +38,33 @@ describe("RunList", () => {
   it("exposes token-only variants", () => {
     expect(runListVariants({ variant: "quiet" })).toContain("border-transparent")
   })
+
+  it("re-keys the list on filter changes so rows stagger in again", () => {
+    const { container } = render(<RunList runs={RUNS} filterable />)
+    const section = container.querySelector('[data-slot="run-list"]') as HTMLElement
+    expect(section.getAttribute("data-filter")).toBe("all")
+
+    fireEvent.click(screen.getByRole("button", { name: "Running" }))
+
+    expect(section.getAttribute("data-filter")).toBe("running")
+    expect(screen.getByText("Theme toggles wiring")).toBeTruthy()
+    expect(screen.queryByText("Preview deploy")).toBeNull()
+    const list = container.querySelector("ul") as HTMLElement
+    expect(list.className).toContain("s02-list-in")
+    expect(list.className).toContain("overscroll-contain")
+  })
+
+  it("animates selection and keeps filter chips touch sized", () => {
+    render(<RunList runs={RUNS} defaultSelectedId="r1" filterable />)
+    const selected = screen.getByRole("button", { name: "Theme toggles wiring" })
+    const other = screen.getByRole("button", { name: "Preview deploy" })
+
+    expect(selected.getAttribute("data-selected")).toBe("true")
+    expect(selected.className).toContain("shadow-[var(--shadow-surface)]")
+    expect(selected.querySelector("svg")?.getAttribute("class")).toContain("translate-x-0")
+    expect(other.querySelector("svg")?.getAttribute("class")).toContain("-translate-x-0.5")
+    expect(screen.getByRole("button", { name: "All" }).className).toContain("max-sm:min-h-11")
+  })
 })
 
 describe("RunListExample", () => {

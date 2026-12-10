@@ -34,15 +34,15 @@ function BranchPanel({
       <div className="flex items-center gap-2">
         <GitBranch size={16} weight="light" aria-hidden className="shrink-0 text-muted-foreground" />
         <h3 className="min-w-0 flex-1 truncate text-sm font-normal text-foreground">{title}</h3>
-        <span className="font-dotmatrix text-xs text-muted-foreground tabular-nums">
+        <span key={branches.length} className="s02-pop-in font-dotmatrix text-xs text-muted-foreground tabular-nums">
           {branches.length} local
         </span>
       </div>
 
       {branches.length === 0 ? (
-        <p className="mt-3 text-sm font-normal text-muted-foreground">No branches yet.</p>
+        <p className="s02-pop-in mt-3 text-sm font-normal text-muted-foreground">No branches yet.</p>
       ) : (
-        <ul className="mt-3 flex flex-col gap-1" aria-label={title}>
+        <ul className="s02-list-in mt-3 flex flex-col gap-1" aria-label={title}>
           {branches.map((branch) => {
             const isActive = branch.id === activeId
             return (
@@ -52,16 +52,18 @@ function BranchPanel({
                   onClick={() => select(branch)}
                   aria-pressed={isActive}
                   data-branch-id={branch.id}
+                  data-active={isActive || undefined}
                   className={cn(
-                    "flex w-full min-w-0 items-center gap-2 rounded-lg border border-transparent px-2.5 py-2 text-left transition-[background-color,color,transform] duration-150 ease-[var(--ease-snappy)] hover:bg-accent/80 hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50",
+                    "flex min-h-11 w-full min-w-0 items-center gap-2 rounded-lg border border-transparent px-2.5 py-2 text-left outline-none transition-[background-color,color,transform,border-color] duration-200 ease-[var(--ease-snappy)] hover:bg-accent/80 hover:text-foreground active:scale-[0.99] focus-visible:ring-3 focus-visible:ring-ring/50 sm:min-h-9",
                     isActive ? "bg-muted text-foreground" : "text-muted-foreground",
                   )}
                 >
                   <span
                     aria-hidden
                     className={cn(
-                      "size-1.5 shrink-0 rounded-full",
+                      "size-1.5 shrink-0 rounded-full transition-[background-color,transform] duration-200 ease-[var(--ease-snappy)]",
                       branch.current ? "bg-brand" : "bg-border",
+                      isActive && "scale-125",
                     )}
                   />
                   <span className="min-w-0 flex-1 truncate font-dotmatrix text-xs text-foreground">
@@ -87,7 +89,7 @@ function BranchPanel({
       )}
 
       {active ? (
-        <p aria-live="polite" className="mt-3 truncate font-dotmatrix text-[0.65rem] text-muted-foreground">
+        <p key={active.id} aria-live="polite" className="s02-pop-in mt-3 truncate font-dotmatrix text-[0.65rem] text-muted-foreground">
           {active.name}
           {active.upstream ? ` → ${active.upstream}` : ""}
           {(active.ahead ?? 0) > 0 ? ` · ahead ${active.ahead}` : ""}

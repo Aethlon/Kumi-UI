@@ -42,7 +42,8 @@ import { TaskBoard } from "@kumi/ui/task-board"
 
 ## Motion
 
-- Card hover transitions are eased tweens (`--ease-snappy`); global `prefers-reduced-motion` handling collapses them.
+- Columns and cards stage in on mount (`s02-list-in`, ≤290ms total) and card hover lifts 1px with an eased `--ease-snappy` tween.
+- Column counts and the board total roll in when their value changes (keyed 240ms tween); `prefers-reduced-motion` collapses every animation to its final state.
 
 ## When to use
 

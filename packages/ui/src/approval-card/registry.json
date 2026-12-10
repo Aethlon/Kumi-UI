@@ -9,7 +9,7 @@
   "status": "stable",
   "files": [
     {
-      "path": "packages/ui/src/agents/approval-card/approval-card.tsx",
+      "path": "packages/ui/src/approval-card/approval-card.tsx",
       "type": "registry:ui"
     }
   ],

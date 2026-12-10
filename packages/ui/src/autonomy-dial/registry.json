@@ -9,7 +9,7 @@
   "status": "stable",
   "files": [
     {
-      "path": "packages/ui/src/agents/autonomy-dial/autonomy-dial.tsx",
+      "path": "packages/ui/src/autonomy-dial/autonomy-dial.tsx",
       "type": "registry:ui"
     }
   ],

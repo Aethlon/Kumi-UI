@@ -37,6 +37,20 @@ function typeGlyph(type: string) {
   return (cleaned.slice(0, 2) || "•").toUpperCase()
 }
 
+/* Call type drives the tile hue; the type word is always in the tile's
+   accessible name (`${call.name}, ${call.type}`) and the second line. */
+const CALL_TONE: Record<string, string> = {
+  read: "bg-rx-sky/12 text-rx-sky ring-1 ring-rx-sky/25",
+  search: "bg-rx-violet/12 text-rx-violet ring-1 ring-rx-violet/25",
+  edit: "bg-rx-amber/12 text-rx-amber ring-1 ring-rx-amber/25",
+  test: "bg-rx-emerald/12 text-rx-emerald ring-1 ring-rx-emerald/25",
+  index: "bg-rx-cyan/12 text-rx-cyan ring-1 ring-rx-cyan/25",
+}
+
+function callTone(type: string) {
+  return CALL_TONE[type.toLowerCase()] ?? "bg-muted text-muted-foreground"
+}
+
 function QuickLook({ call }: { call: AgentFinderCall }) {
   const facts: { label: string; value?: string }[] = [
     { label: "Type", value: call.type },
@@ -162,7 +176,7 @@ function AgentFinder({
             aria-label="Back"
             disabled={historyIndex <= 0}
             onClick={goBack}
-            className="flex size-6 items-center justify-center rounded-md text-muted-foreground transition-colors duration-200 ease-[var(--ease-snappy)] hover:bg-muted hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none disabled:pointer-events-none disabled:opacity-40"
+            className="flex size-6 items-center justify-center rounded-md text-muted-foreground transition-[background-color,color,transform] duration-200 ease-[var(--ease-snappy)] hover:bg-muted hover:text-foreground active:scale-[0.94] focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none disabled:pointer-events-none disabled:opacity-40 max-sm:size-11"
           >
             <ChevronLeftIcon className="size-3.5" />
           </button>
@@ -171,7 +185,7 @@ function AgentFinder({
             aria-label="Forward"
             disabled={historyIndex >= history.length - 1}
             onClick={goForward}
-            className="flex size-6 items-center justify-center rounded-md text-muted-foreground transition-colors duration-200 ease-[var(--ease-snappy)] hover:bg-muted hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none disabled:pointer-events-none disabled:opacity-40"
+            className="flex size-6 items-center justify-center rounded-md text-muted-foreground transition-[background-color,color,transform] duration-200 ease-[var(--ease-snappy)] hover:bg-muted hover:text-foreground active:scale-[0.94] focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none disabled:pointer-events-none disabled:opacity-40 max-sm:size-11"
           >
             <ChevronRightIcon className="size-3.5" />
           </button>
@@ -180,54 +194,62 @@ function AgentFinder({
           {title}
           <span className="text-muted-foreground"> / {activeAgent.name}</span>
         </p>
-        <span className="shrink-0 font-dotmatrix text-xs text-muted-foreground">
+        <span
+          key={`${activeAgent.id}-${activeAgent.calls.length}`}
+          className="s02-pop-in shrink-0 font-dotmatrix text-xs text-muted-foreground tabular-nums motion-reduce:animate-none"
+        >
           {activeAgent.calls.length} CALLS
         </span>
       </div>
 
       <div className="flex min-w-0">
-        <div className="flex w-40 shrink-0 flex-col gap-1 p-2">
+        <div className="flex w-32 shrink-0 flex-col gap-1 p-2 sm:w-40">
           <p className="text-micro px-1.5 pt-1 pb-1.5">Agents</p>
-          {agents.map((agent) => {
-            const isActive = agent.id === activeAgent.id
-            return (
-              <button
-                key={agent.id}
-                type="button"
-                aria-pressed={isActive}
-                onClick={() => visitAgent(agent.id)}
-                className={cn(
-                  "flex items-center gap-2 rounded-lg px-2 py-1.5 text-left transition-colors duration-200 ease-[var(--ease-snappy)] focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none",
-                  isActive ? "bg-brand/10" : "hover:bg-muted/60",
-                )}
-              >
-                <span
-                  aria-hidden
+          <div key={activeAgent.id} className="s02-list-in flex flex-col gap-1">
+            {agents.map((agent) => {
+              const isActive = agent.id === activeAgent.id
+              return (
+                <button
+                  key={agent.id}
+                  type="button"
+                  aria-pressed={isActive}
+                  onClick={() => visitAgent(agent.id)}
                   className={cn(
-                    "flex size-7 shrink-0 items-center justify-center rounded-lg font-dotmatrix text-[0.65rem]",
-                    isActive ? "bg-brand/10 text-brand" : "bg-muted text-muted-foreground",
+                    "flex items-center gap-2 rounded-lg px-2 py-1.5 text-left transition-[background-color,color,box-shadow,transform] duration-200 ease-[var(--ease-snappy)] active:scale-[0.98] focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none max-sm:min-h-11",
+                    isActive ? "bg-brand/10 ring-1 ring-brand/25" : "hover:bg-muted/60",
                   )}
                 >
-                  {initials(agent.name)}
-                </span>
-                <span
-                  className={cn(
-                    "min-w-0 flex-1 truncate text-sm font-normal",
-                    isActive ? "text-foreground" : "text-muted-foreground",
-                  )}
-                >
-                  {agent.name}
-                </span>
-                <span className="shrink-0 font-dotmatrix text-xs text-muted-foreground">
-                  {agent.calls.length}
-                </span>
-              </button>
-            )
-          })}
+                  <span
+                    aria-hidden
+                    className={cn(
+                      "flex size-7 shrink-0 items-center justify-center rounded-lg font-dotmatrix text-[0.65rem] transition-colors duration-200 ease-[var(--ease-snappy)]",
+                      isActive ? "bg-brand/10 text-brand" : "bg-muted text-muted-foreground",
+                    )}
+                  >
+                    {initials(agent.name)}
+                  </span>
+                  <span
+                    className={cn(
+                      "min-w-0 flex-1 truncate text-sm font-normal",
+                      isActive ? "text-foreground" : "text-muted-foreground",
+                    )}
+                  >
+                    {agent.name}
+                  </span>
+                  <span className="shrink-0 font-dotmatrix text-xs text-muted-foreground tabular-nums">
+                    {agent.calls.length}
+                  </span>
+                </button>
+              )
+            })}
+          </div>
         </div>
 
         <div className="min-w-0 flex-1 p-3">
-          <div className="grid grid-cols-[repeat(auto-fill,minmax(5.5rem,1fr))] gap-1.5">
+          <div
+            key={activeAgent.id}
+            className="s02-list-in grid grid-cols-[repeat(auto-fill,minmax(5.5rem,1fr))] gap-1.5"
+          >
             {activeAgent.calls.map((call, index) => {
               const key = callKey(activeAgent.id, call, index)
               const isSelected = selectedCall === call
@@ -240,15 +262,15 @@ function AgentFinder({
                   onClick={() => selectCall(activeAgent, call, index)}
                   onDoubleClick={() => selectCall(activeAgent, call, index)}
                   className={cn(
-                    "flex flex-col items-center gap-1.5 rounded-xl p-2.5 text-center transition-colors duration-200 ease-[var(--ease-snappy)] focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none",
-                    isSelected ? "bg-brand/10" : "hover:bg-muted/60",
+                    "flex flex-col items-center gap-1.5 rounded-xl p-2.5 text-center transition-[background-color,color,box-shadow,transform] duration-200 ease-[var(--ease-snappy)] active:scale-[0.97] focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none",
+                    isSelected ? "bg-brand/10 ring-1 ring-brand/25" : "hover:bg-muted/60",
                   )}
                 >
                   <span
                     aria-hidden
                     className={cn(
-                      "flex size-9 shrink-0 items-center justify-center rounded-lg font-dotmatrix text-[0.65rem]",
-                      isSelected ? "bg-brand/10 text-brand" : "bg-muted text-muted-foreground",
+                      "flex size-9 shrink-0 items-center justify-center rounded-lg font-dotmatrix text-[0.65rem] transition-[background-color,color,box-shadow] duration-200 ease-[var(--ease-snappy)]",
+                      isSelected ? "bg-brand/10 text-brand ring-1 ring-brand/30" : callTone(call.type),
                     )}
                   >
                     {typeGlyph(call.type)}
@@ -264,19 +286,25 @@ function AgentFinder({
             })}
           </div>
           {activeAgent.calls.length === 0 ? (
-            <p className="px-2 py-6 text-center text-xs font-normal text-muted-foreground">
+            <p className="s02-pop-in px-2 py-6 text-center text-xs font-normal text-muted-foreground">
               No tool calls for {activeAgent.name} yet
             </p>
           ) : null}
           {selectedCall ? (
-            <div className="mt-3 rounded-xl bg-muted/30 p-3 sm:hidden">
+            <div
+              key={`mobile-${callKey(activeAgent.id, selectedCall, selectedIndex)}`}
+              className="s02-pop-in mt-3 rounded-xl bg-muted/30 p-3 sm:hidden"
+            >
               <QuickLook call={selectedCall} />
             </div>
           ) : null}
         </div>
 
         {selectedCall ? (
-          <aside className="hidden w-56 shrink-0 flex-col gap-3 p-3 sm:flex">
+          <aside
+            key={`aside-${callKey(activeAgent.id, selectedCall, selectedIndex)}`}
+            className="s02-pop-in hidden w-56 shrink-0 flex-col gap-3 p-3 sm:flex"
+          >
             <QuickLook call={selectedCall} />
           </aside>
         ) : null}

@@ -1,5 +1,6 @@
 import * as React from "react"
 import { ShareNetwork } from "@phosphor-icons/react"
+import { useReducedMotion } from "motion/react"
 
 import {
   AgentMark,
@@ -62,6 +63,11 @@ function AgentGraph({
   )
   const [hoveredId, setHoveredId] = React.useState<string | null>(null)
   const focusId = hoveredId ?? selectedId
+  const reduceMotion = useReducedMotion()
+
+  // Draw the mesh once on mount: edges trace in, nodes fade up, staggered <=300ms.
+  const [mounted, setMounted] = React.useState(false)
+  React.useEffect(() => setMounted(true), [])
 
   // Metro-style multi-column DAG layout using BFS layer depth so lanes read left -> right like Ship v2.4
   const positions = React.useMemo(() => {
@@ -170,11 +176,12 @@ function AgentGraph({
             <button
               key={n.id}
               type="button"
+              aria-pressed={isSelected}
               onMouseEnter={() => setHoveredId(n.id)}
               onMouseLeave={() => setHoveredId(null)}
               onClick={() => setSelectedId(n.id)}
               className={cn(
-                "inline-flex items-center gap-1.5 rounded-md border px-2 py-1 text-xs transition-colors outline-none focus-visible:ring-2 focus-visible:ring-ring/50",
+                "inline-flex items-center gap-1.5 rounded-md border px-2 py-1 text-xs transition-[background-color,color,border-color,transform] duration-200 ease-[var(--ease-snappy)] outline-none active:scale-[0.97] focus-visible:ring-2 focus-visible:ring-ring/50 max-sm:min-h-11",
                 isSelected
                   ? "border-border bg-muted/70 text-foreground"
                   : "border-border/25 bg-muted/25 text-muted-foreground hover:text-foreground",
@@ -182,7 +189,7 @@ function AgentGraph({
             >
               <span
                 aria-hidden
-                className="h-0.5 w-2.5 rounded-full"
+                className="h-0.5 w-2.5 rounded-full transition-transform duration-200 ease-[var(--ease-snappy)]"
                 style={{ backgroundColor: stroke }}
               />
               <span>{n.label}</span>
@@ -202,7 +209,7 @@ function AgentGraph({
         />
       ) : null}
 
-      <div className="overflow-x-auto rounded-xl border border-border/30 bg-background/60 p-2">
+      <div className="overflow-x-auto overscroll-x-contain rounded-xl border border-border/30 bg-background/60 p-2">
         <svg viewBox="0 0 500 260" className="h-auto w-full min-w-[440px]">
           {edges.map((edge, idx) => {
             const p1 = positions.get(edge.from)
@@ -217,12 +224,16 @@ function AgentGraph({
               <g key={`${edge.from}-${edge.to}-${idx}`} opacity={lit ? 1 : 0.2}>
                 <path
                   d={d}
+                  pathLength={1}
                   fill="none"
                   stroke={edge.active ? p2.color : "var(--muted-foreground)"}
                   strokeOpacity={edge.active ? 0.78 : 0.35}
                   strokeWidth={edge.active ? 2 : 1.3}
+                  strokeDasharray={1}
+                  style={{ strokeDashoffset: mounted ? 0 : 1 }}
+                  className="transition-[stroke-dashoffset] duration-500 ease-[var(--ease-smooth)]"
                 />
-                {edge.active ? (
+                {edge.active && !reduceMotion ? (
                   <circle r="3" fill={p2.color}>
                     <animateMotion dur="1.4s" repeatCount="indefinite" path={d} />
                   </circle>
@@ -231,7 +242,7 @@ function AgentGraph({
             )
           })}
 
-          {nodes.map((node) => {
+          {nodes.map((node, index) => {
             const pos = positions.get(node.id)
             if (!pos) return null
             const lit = !focusId || connectedSet.has(node.id)
@@ -241,13 +252,17 @@ function AgentGraph({
             return (
               <g
                 key={node.id}
-                opacity={lit ? 1 : 0.25}
-                style={{ cursor: "pointer" }}
-                onMouseEnter={() => setHoveredId(node.id)}
-                onMouseLeave={() => setHoveredId(null)}
-                onClick={() => setSelectedId(node.id)}
+                className="s02-pop-in motion-reduce:animate-none"
+                style={{ animationDelay: `${Math.min(index * 35, 300)}ms` }}
               >
-                {isSelected ? (
+                <g
+                  opacity={lit ? 1 : 0.25}
+                  className="transition-opacity duration-300 ease-[var(--ease-smooth)]"
+                  style={{ cursor: "pointer" }}
+                  onMouseEnter={() => setHoveredId(node.id)}
+                  onMouseLeave={() => setHoveredId(null)}
+                  onClick={() => setSelectedId(node.id)}
+                >
                   <circle
                     cx={pos.x}
                     cy={pos.y}
@@ -256,28 +271,32 @@ function AgentGraph({
                     stroke={pos.color}
                     strokeOpacity="0.45"
                     strokeWidth="1.5"
+                    className="transition-opacity duration-200 ease-[var(--ease-snappy)]"
+                    opacity={isSelected ? 1 : 0}
                   />
-                ) : null}
-                <circle
-                  cx={pos.x}
-                  cy={pos.y}
-                  r={r}
-                  fill="var(--background)"
-                  stroke={pos.color}
-                  strokeWidth="2.2"
-                />
-                <text
-                  x={pos.x}
-                  y={pos.y - 13}
-                  textAnchor="middle"
-                  fontSize="10.5"
-                  style={{
-                    fill: isSelected ? "var(--foreground)" : "var(--muted-foreground)",
-                    fontFamily: "var(--font-sans)",
-                  }}
-                >
-                  {node.label}
-                </text>
+                  <circle
+                    cx={pos.x}
+                    cy={pos.y}
+                    r={r}
+                    fill="var(--background)"
+                    stroke={pos.color}
+                    strokeWidth="2.2"
+                  />
+                  <text
+                    x={pos.x}
+                    y={pos.y - 13}
+                    textAnchor="middle"
+                    fontSize="10.5"
+                    className="transition-opacity duration-200 ease-[var(--ease-snappy)]"
+                    opacity={isSelected ? 1 : 0.75}
+                    style={{
+                      fill: isSelected ? "var(--foreground)" : "var(--muted-foreground)",
+                      fontFamily: "var(--font-sans)",
+                    }}
+                  >
+                    {node.label}
+                  </text>
+                </g>
               </g>
             )
           })}
@@ -285,7 +304,11 @@ function AgentGraph({
       </div>
 
       {selected ? (
-        <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-border/25 bg-muted/30 px-3 py-2 text-xs">
+        <div
+          key={selected.id}
+          data-slot="agent-graph-detail"
+          className="s02-pop-in flex flex-wrap items-center justify-between gap-2 rounded-lg border border-border/25 bg-muted/30 px-3 py-2 text-xs motion-reduce:animate-none"
+        >
           <span className="flex items-center gap-2 text-foreground">
             <AgentMark
               name={selected.label}

@@ -38,3 +38,5 @@ export function FollowUpPromptsExample() {
     </div>
   )
 }
+
+export default FollowUpPromptsExample

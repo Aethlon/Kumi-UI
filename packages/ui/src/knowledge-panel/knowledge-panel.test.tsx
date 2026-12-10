@@ -36,4 +36,21 @@ describe("KnowledgePanel", () => {
     fireEvent.click(screen.getByRole("button", { name: /Motion is eased tweens/ }))
     expect(screen.getByText(/LAST SELECTED \/ F3/)).toBeTruthy()
   })
+
+  it("stages tab swaps and the fact selection dot", () => {
+    const { container } = render(<KnowledgePanel sources={SOURCES} facts={FACTS} />)
+    const panel = () => container.querySelector(".s02-reveal")
+    expect(panel()).toBeTruthy()
+    expect(container.querySelector("ul")?.className).toContain("s02-list-in")
+
+    fireEvent.click(screen.getByRole("tab", { name: /Facts/ }))
+    const fact = screen.getByRole("button", { name: /Fact: Semantic tokens only/ })
+    expect(fact.getAttribute("aria-expanded")).toBe("false")
+    fireEvent.click(fact)
+    expect(fact.getAttribute("aria-expanded")).toBe("true")
+    expect(fact.querySelector(".s02-check-pop")).toBeTruthy()
+    expect(fact.querySelector(".s02-check-pop")?.className).toContain("bg-brand")
+    expect(fact.className).toContain("min-h-11")
+    expect(container.innerHTML).toContain("motion-reduce:transition-none")
+  })
 })

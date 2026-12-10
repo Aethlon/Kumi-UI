@@ -36,3 +36,5 @@ export function WatchlistCardExample() {
     </div>
   )
 }
+
+export default WatchlistCardExample

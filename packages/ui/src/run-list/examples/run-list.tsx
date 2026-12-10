@@ -4,6 +4,42 @@ import { Button } from "@kumi/ui/button"
 import { RunList } from "@kumi/ui/run-list"
 import type { RunListItem } from "@kumi/ui/run-list"
 
+/** Calm autoplay: pauses on hover/focus, hands over permanently on interaction. */
+function useLivingLoop(tick: () => void, intervalMs = 2600) {
+  const [reduceMotion] = React.useState(
+    () =>
+      typeof window !== "undefined" &&
+      typeof window.matchMedia === "function" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches,
+  )
+  const [paused, setPaused] = React.useState(false)
+  const [engaged, setEngaged] = React.useState(false)
+  const autoplay = !reduceMotion && !paused && !engaged
+  const tickRef = React.useRef(tick)
+
+  React.useEffect(() => {
+    tickRef.current = tick
+  }, [tick])
+
+  React.useEffect(() => {
+    if (!autoplay) return
+    const timer = window.setInterval(() => tickRef.current(), intervalMs)
+    return () => window.clearInterval(timer)
+  }, [autoplay, intervalMs])
+
+  return {
+    autoplay,
+    interactionProps: {
+      onPointerEnter: () => setPaused(true),
+      onPointerLeave: () => setPaused(false),
+      onFocusCapture: () => setPaused(true),
+      onBlurCapture: () => setPaused(false),
+      onPointerDown: () => setEngaged(true),
+      onKeyDown: () => setEngaged(true),
+    },
+  }
+}
+
 const INITIAL_RUNS: RunListItem[] = [
   { id: "r4821", title: "Theme toggles wiring", status: "running", startedAt: "08:42", duration: "03:12", tokens: 18420 },
   { id: "r4820", title: "Call graph scan", status: "done", startedAt: "08:31", duration: "01:47", tokens: 9210 },
@@ -16,6 +52,13 @@ export default function RunListExample() {
   const [selectedId, setSelectedId] = React.useState("r4821")
   const selected = runs.find((run) => run.id === selectedId)
 
+  const { autoplay, interactionProps } = useLivingLoop(() => {
+    setSelectedId((current) => {
+      const index = runs.findIndex((run) => run.id === current)
+      return runs[(index + 1) % runs.length]?.id ?? runs[0]?.id ?? current
+    })
+  })
+
   function markSelectedDone() {
     setRuns((current) =>
       current.map((run) => (run.id === selectedId ? { ...run, status: "done" as const } : run)),
@@ -23,7 +66,11 @@ export default function RunListExample() {
   }
 
   return (
-    <div className="flex w-full max-w-md flex-col gap-3">
+    <div
+      data-autoplay={autoplay}
+      className="flex w-full max-w-md flex-col gap-3"
+      {...interactionProps}
+    >
       <RunList
         runs={runs}
         filterable

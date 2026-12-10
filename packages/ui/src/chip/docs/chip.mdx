@@ -63,3 +63,10 @@ export default function ChipDemo() {
 
 - [`avatar`](#/docs/avatar) — Avatar
 - [`separator`](#/docs/separator) — Separator
+
+## Micro-interactions
+
+- Press (removable chips): scale(0.98) over 120ms snappy; variant and selected changes transition background/color over the same token. `data-pressing` / `data-selected` expose the state.
+- Long press: holding a removable chip for 500ms fills a progress bar (`data-pressing`), then arms an inline "Remove?" confirm (`data-long-press-armed`). The hold never deletes. Movement beyond 8px, pointer leave/cancel, release early, or Escape cancels.
+- Equivalents: the visible x button removes directly (expanded hit area). With the chip focused, Shift+F10 / ContextMenu arms, Delete confirms, and Escape cancels.
+- Reduced motion collapses all of the above to instant end states.

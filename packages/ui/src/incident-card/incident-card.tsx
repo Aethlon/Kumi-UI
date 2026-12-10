@@ -63,9 +63,16 @@ function IncidentCard({
         <div className="flex min-w-0 items-center gap-2.5">
           <span
             aria-hidden
-            className="inline-flex size-8 shrink-0 items-center justify-center rounded-lg border border-border/35 bg-muted/50 text-muted-foreground"
+            className="inline-flex size-8 shrink-0 items-center justify-center rounded-lg border border-border/35 bg-muted/50 text-muted-foreground transition-colors duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none"
           >
-            <Siren size={16} weight="light" aria-hidden="true" />
+            <Siren
+              size={16}
+              weight="light"
+              aria-hidden="true"
+              className={cn(
+                severity === "sev1" && status !== "resolved" && "text-rx-rose s02-breathe",
+              )}
+            />
           </span>
           <span className="min-w-0 flex-col">
             <span className="block truncate text-sm text-foreground">{title}</span>
@@ -74,7 +81,9 @@ function IncidentCard({
                 {meta.map((value, index) => (
                   <span key={`${value}-${index}`} className="flex items-center gap-1.5">
                     {index > 0 ? <span aria-hidden>·</span> : null}
-                    <span>{value}</span>
+                    <span className="inline-block s02-pop-in motion-reduce:animate-none">
+                      {value}
+                    </span>
                   </span>
                 ))}
               </span>
@@ -84,23 +93,33 @@ function IncidentCard({
         <span className="flex shrink-0 flex-wrap items-center justify-end gap-1.5">
           <Badge
             variant="outline"
-            className={cn("font-dotmatrix text-[0.65rem]", SEVERITY_BADGE_CLASS[severity])}
+            className={cn(
+              "font-dotmatrix text-[0.65rem] transition-colors duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none",
+              SEVERITY_BADGE_CLASS[severity],
+            )}
           >
             {SEVERITY_WORD[severity]}
           </Badge>
           <Badge
             variant="outline"
-            className={cn("font-dotmatrix text-[0.65rem]", STATUS_BADGE_CLASS[status])}
+            className={cn(
+              "font-dotmatrix text-[0.65rem] transition-colors duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none",
+              STATUS_BADGE_CLASS[status],
+            )}
           >
-            {STATUS_WORD[status]}
+            <span key={status} className="s02-pop-in motion-reduce:animate-none">
+              {STATUS_WORD[status]}
+            </span>
           </Badge>
         </span>
       </div>
 
-      {summary ? <p className="text-sm text-muted-foreground">{summary}</p> : null}
+      {summary ? (
+        <p className="s02-reveal text-sm text-muted-foreground motion-reduce:animate-none">{summary}</p>
+      ) : null}
 
       {responders.length > 0 ? (
-        <div className="flex min-w-0 items-center gap-2.5 border-t border-border/35 pt-3">
+        <div className="s02-reveal flex min-w-0 items-center gap-2.5 border-t border-border/35 pt-3 motion-reduce:animate-none">
           <AvatarGroup aria-label={`Responders: ${responders.map((responder) => responder.name).join(", ")}`}>
             {responders.map((responder) => (
               <Avatar key={responder.id} size="sm">

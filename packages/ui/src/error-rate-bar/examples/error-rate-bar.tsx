@@ -26,3 +26,5 @@ export function ErrorRateBarExample() {
     </div>
   )
 }
+
+export default ErrorRateBarExample

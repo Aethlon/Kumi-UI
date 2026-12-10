@@ -36,3 +36,5 @@ export function EvidenceCardExample() {
     </div>
   )
 }
+
+export default EvidenceCardExample

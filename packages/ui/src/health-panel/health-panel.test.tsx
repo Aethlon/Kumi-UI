@@ -43,4 +43,22 @@ describe("HealthPanel", () => {
     expect(screen.getByText("No services reported yet.")).toBeTruthy()
     expect(screen.getByText("0 SERVICES")).toBeTruthy()
   })
+
+  it("stages tile entrances and keeps motion reduced-safe", () => {
+    const { container } = render(<HealthPanel services={SERVICES} />)
+    const list = container.querySelector("ul")
+    expect(list?.className).toContain("s02-list-in")
+    expect(container.querySelector('[data-service="api"]')?.className).toContain("transition-")
+    expect(container.innerHTML).toContain("motion-reduce:transition-none")
+  })
+
+  it("replays the summary pop when the healthy count changes", () => {
+    const { container, rerender } = render(<HealthPanel services={SERVICES} />)
+    const before = container.querySelector('[data-slot="health-summary"]')?.textContent
+    rerender(<HealthPanel services={SERVICES.map((service) => ({ ...service, status: "healthy" as const }))} />)
+    const after = container.querySelector('[data-slot="health-summary"]')?.textContent
+    expect(before).toBe("1/4 HEALTHY")
+    expect(after).toBe("4/4 HEALTHY")
+    expect(container.querySelector('[data-slot="health-summary"]')?.className).toContain("s02-pop-in")
+  })
 })

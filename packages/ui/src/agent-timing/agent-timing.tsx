@@ -36,6 +36,13 @@ const LEVEL_Y: Record<SignalState, number> = {
   tool: 7,
 }
 
+/* Kind hues on indicators only; every hue is paired with a printed label. */
+const STATE_HUE: Record<SignalState, string> = {
+  idle: "var(--muted-foreground)",
+  think: "var(--rx-sky)",
+  tool: "var(--rx-violet)",
+}
+
 function stateAt(segments: AgentTimingSegment[], t: number): SignalState {
   const sorted = [...segments].sort((a, b) => a.at - b.at)
   let current: SignalState = "idle"
@@ -70,7 +77,10 @@ function AgentTiming({
   const svgHeight = 24 + lanes.length * rowH
 
   const laneIndex = new Map(lanes.map((l, i) => [l.id, i]))
-  const activeTime = cursor ?? Math.round(totalDuration * 0.6)
+  const safeDuration = Math.max(1, totalDuration)
+  const sampleTime = Math.round(safeDuration * 0.6)
+  const activeTime = cursor ?? sampleTime
+  const scrubStep = Math.max(1, Math.round(safeDuration / 20))
 
   return (
     <AgentSurface
@@ -87,8 +97,8 @@ function AgentTiming({
         title={title}
         subtitle={subtitle}
         right={
-          <span className="font-dotmatrix text-xs text-muted-foreground tabular-nums">
-            {cursor !== null ? `T + ${Math.round(cursor)}ms` : `WINDOW ${totalDuration}ms`}
+          <span aria-live="polite" className="font-dotmatrix text-xs text-muted-foreground tabular-nums">
+            {cursor !== null ? `T + ${Math.round(cursor)}ms` : `WINDOW ${safeDuration}ms`}
           </span>
         }
       />
@@ -103,16 +113,42 @@ function AgentTiming({
         />
       ) : null}
 
-      <div className="overflow-x-auto pb-1">
+      <div className="overflow-x-auto overscroll-contain pb-1">
         <div className="min-w-[460px]">
           <svg
             viewBox={`0 0 ${svgWidth} ${svgHeight}`}
-            className="w-full"
+            role="slider"
+            tabIndex={0}
+            aria-label="Scrub signal timing"
+            aria-valuemin={0}
+            aria-valuemax={safeDuration}
+            aria-valuenow={Math.round(activeTime)}
+            aria-valuetext={`${Math.round(activeTime)} milliseconds`}
+            className="w-full rounded-md outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
+            onFocus={() => setCursor((current) => current ?? sampleTime)}
+            onBlur={() => setCursor(null)}
+            onKeyDown={(event) => {
+              const current = cursor ?? sampleTime
+              let next: number | null = null
+              if (event.key === "ArrowRight" || event.key === "ArrowUp") {
+                next = Math.min(safeDuration, current + scrubStep)
+              } else if (event.key === "ArrowLeft" || event.key === "ArrowDown") {
+                next = Math.max(0, current - scrubStep)
+              } else if (event.key === "Home") {
+                next = 0
+              } else if (event.key === "End") {
+                next = safeDuration
+              }
+              if (next !== null) {
+                event.preventDefault()
+                setCursor(next)
+              }
+            }}
             onMouseMove={(e) => {
               const rect = e.currentTarget.getBoundingClientRect()
               const x = ((e.clientX - rect.left) / Math.max(1, rect.width)) * svgWidth
               const ratio = (x - labelW) / w
-              setCursor(Math.max(0, Math.min(totalDuration, ratio * totalDuration)))
+              setCursor(Math.max(0, Math.min(safeDuration, ratio * safeDuration)))
             }}
             onMouseLeave={() => setCursor(null)}
           >
@@ -137,7 +173,7 @@ function AgentTiming({
                     fill="var(--muted-foreground)"
                     className="font-dotmatrix text-[8px]"
                   >
-                    {Math.round(frac * totalDuration)}ms
+                    {Math.round(frac * safeDuration)}ms
                   </text>
                 </g>
               )
@@ -150,7 +186,7 @@ function AgentTiming({
               const points: string[] = []
               let prevY = topY + LEVEL_Y.idle
               sorted.forEach((seg, sIdx) => {
-                const x = labelW + (Math.min(totalDuration, Math.max(0, seg.at)) / totalDuration) * w
+                const x = labelW + (Math.min(safeDuration, Math.max(0, seg.at)) / safeDuration) * w
                 const nextY = topY + LEVEL_Y[seg.state]
                 if (sIdx === 0) points.push(`M ${labelW} ${prevY}`)
                 points.push(`L ${x} ${prevY} L ${x} ${nextY}`)
@@ -158,8 +194,13 @@ function AgentTiming({
               })
               points.push(`L ${labelW + w} ${prevY}`)
 
+              const laneState = stateAt(lane.segments, activeTime)
               return (
-                <g key={lane.id}>
+                <g
+                  key={lane.id}
+                  className="animate-[s02-fade-in_240ms_var(--ease-snappy)] motion-reduce:animate-none"
+                  style={{ animationDelay: `${80 + idx * 60}ms` }}
+                >
                   <rect
                     x={labelW}
                     y={topY + 2}
@@ -169,8 +210,15 @@ function AgentTiming({
                     fill="var(--muted)"
                     fillOpacity={0.35}
                   />
+                  <circle
+                    cx={6}
+                    cy={topY + 20.5}
+                    r={2.5}
+                    fill={STATE_HUE[laneState]}
+                    className="transition-[fill] duration-200 ease-[var(--ease-snappy)]"
+                  />
                   <text
-                    x={4}
+                    x={14}
                     y={topY + 24}
                     fill="var(--foreground)"
                     className="font-dotmatrix text-[10px]"
@@ -192,32 +240,36 @@ function AgentTiming({
               const fi = laneIndex.get(h.from)
               const ti = laneIndex.get(h.to)
               if (fi === undefined || ti === undefined) return null
-              const hx = labelW + (h.at / totalDuration) * w
+              const hx = labelW + (h.at / safeDuration) * w
               const y1 = 24 + fi * rowH + 22
               const y2 = 24 + ti * rowH + 22
               return (
-                <g key={i}>
+                <g
+                  key={i}
+                  className="animate-[s02-fade-in_240ms_var(--ease-snappy)] motion-reduce:animate-none"
+                  style={{ animationDelay: `${180 + i * 60}ms` }}
+                >
                   <line
                     x1={hx}
                     y1={y1}
                     x2={hx}
                     y2={y2}
-                    stroke="var(--foreground)"
-                    strokeOpacity={0.65}
+                    stroke="var(--brand)"
+                    strokeOpacity={0.75}
                     strokeWidth={1.3}
                     strokeDasharray="3 2"
                   />
-                  <circle cx={hx} cy={y1} r={2.5} fill="var(--foreground)" />
-                  <circle cx={hx} cy={y2} r={3} fill="var(--card)" stroke="var(--foreground)" strokeWidth={1.5} />
+                  <circle cx={hx} cy={y1} r={2.5} fill="var(--brand)" />
+                  <circle cx={hx} cy={y2} r={3} fill="var(--card)" stroke="var(--brand)" strokeWidth={1.5} />
                 </g>
               )
             })}
 
             {cursor !== null ? (
               <line
-                x1={labelW + (cursor / totalDuration) * w}
+                x1={labelW + (cursor / safeDuration) * w}
                 y1={16}
-                x2={labelW + (cursor / totalDuration) * w}
+                x2={labelW + (cursor / safeDuration) * w}
                 y2={svgHeight}
                 stroke="var(--foreground)"
                 strokeOpacity={0.55}
@@ -229,9 +281,15 @@ function AgentTiming({
 
       <div className="flex flex-wrap items-center justify-between gap-2 font-dotmatrix text-[0.65rem] text-muted-foreground uppercase">
         <div className="flex flex-wrap gap-3">
-          <span>HIGH · TOOL CALL</span>
-          <span>MID · THINK</span>
-          <span>LOW · IDLE</span>
+          <span className="flex items-center gap-1.5">
+            <span aria-hidden className="size-1.5 rounded-full bg-rx-violet" />HIGH · TOOL CALL
+          </span>
+          <span className="flex items-center gap-1.5">
+            <span aria-hidden className="size-1.5 rounded-full bg-rx-sky" />MID · THINK
+          </span>
+          <span className="flex items-center gap-1.5">
+            <span aria-hidden className="size-1.5 rounded-full bg-muted-foreground" />LOW · IDLE
+          </span>
         </div>
         <div className="flex items-center gap-1.5">
           {lanes.slice(0, 2).map((l) => (

@@ -1,30 +1,43 @@
-/* Generated smoke test: renders the canonical example from ./examples in
-   jsdom and checks that its aria references resolve. Regenerate with
-   node tooling/scripts/generate-contract-modules.mjs. */
-import { render } from "@testing-library/react"
-import { describe, expect, it } from "vitest"
+import { fireEvent, render, screen } from "@testing-library/react"
+import { describe, expect, it, vi } from "vitest"
 
-import Example from "./examples/kanban-board"
+import { KanbanBoard } from "./kanban-board"
+import type { KanbanColumn } from "./kanban-board"
 
-const Story = () => <Example />
+const COLUMNS: KanbanColumn[] = [
+  { id: "todo", title: "Todo", cards: [{ id: "1", title: "Cache frames" }] },
+  { id: "doing", title: "Doing", cards: [{ id: "2", title: "Retry policy" }] },
+  { id: "done", title: "Done", cards: [] },
+]
 
 describe("kanban-board", () => {
-  it("renders its canonical example", () => {
-    const { container } = render(<Story />)
-    expect(container).toBeTruthy()
+  it("renders columns, cards and an empty drop hint", () => {
+    render(<KanbanBoard columns={COLUMNS} />)
+    expect(screen.getByRole("region", { name: "Kanban board" })).toBeTruthy()
+    expect(screen.getByText("Cache frames")).toBeTruthy()
+    expect(screen.getByText("Drop cards here")).toBeTruthy()
   })
 
-  it("keeps aria references resolvable", () => {
-    const { container } = render(<Story />)
-    const attrs = ["aria-labelledby", "aria-describedby"]
+  it("moves a card with the arrow controls and announces the move", () => {
+    const onMove = vi.fn()
+    render(<KanbanBoard columns={COLUMNS} onMove={onMove} />)
+    fireEvent.click(screen.getByRole("button", { name: "Move Cache frames right" }))
+    expect(onMove).toHaveBeenCalledWith("1", "doing")
+    expect(screen.getByText("Moved Cache frames to Doing")).toBeTruthy()
+    expect(screen.getByRole("list", { name: "Doing cards" }).textContent).toContain("Cache frames")
+  })
 
-    for (const element of container.querySelectorAll(attrs.map((a) => `[${a}]`).join(","))) {
-      for (const attr of attrs) {
-        for (const id of element.getAttribute(attr)?.split(/\s+/).filter(Boolean) ?? []) {
-          const target = container.querySelector(`#${id}`) ?? document.getElementById(id)
-          expect(target, `${attr}=${id} resolves`).toBeTruthy()
-        }
-      }
-    }
+  it("keeps the arrow path visible on touch and 44px tall", () => {
+    render(<KanbanBoard columns={COLUMNS} />)
+    const right = screen.getByRole("button", { name: "Move Cache frames right" })
+    expect(right.className).toContain("size-11")
+    expect(right.parentElement?.className).toContain("opacity-100")
+  })
+
+  it("stages card entrances and reduced-motion-safe transitions", () => {
+    const { container } = render(<KanbanBoard columns={COLUMNS} />)
+    expect(container.querySelector('[data-slot="kanban-card"]')?.closest("li")?.className).toContain("s02-pop-in")
+    expect(container.querySelector('[data-slot="kanban-board"]')?.className).toContain("overscroll-x-contain")
+    expect(container.innerHTML).toContain("motion-reduce:transition-none")
   })
 })

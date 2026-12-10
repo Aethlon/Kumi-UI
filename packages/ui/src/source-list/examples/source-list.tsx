@@ -33,18 +33,60 @@ const SOURCES: SourceListSource[] = [
 ]
 
 export default function SourceListDemo() {
+  const [pinnedIds, setPinnedIds] = React.useState<string[]>(["s1"])
   const [last, setLast] = React.useState("none")
+  const [auto, setAuto] = React.useState(true)
+  const paused = React.useRef(false)
+
+  React.useEffect(() => {
+    if (!auto) return
+    if (typeof window === "undefined") return
+    if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return
+    const timer = window.setInterval(() => {
+      if (paused.current) return
+      setPinnedIds((current) => {
+        const index = SOURCES.findIndex((source) => source.id === current[0])
+        const next = SOURCES[(index + 1) % SOURCES.length]
+        return next ? [next.id] : []
+      })
+    }, 2600)
+    return () => window.clearInterval(timer)
+  }, [auto])
 
   return (
-    <div className="grid w-full max-w-md gap-3">
+    <div
+      className="grid w-full max-w-md gap-3"
+      onMouseEnter={() => {
+        paused.current = true
+      }}
+      onMouseLeave={() => {
+        paused.current = false
+      }}
+      onFocusCapture={() => {
+        paused.current = true
+      }}
+      onBlurCapture={() => {
+        paused.current = false
+      }}
+      onPointerDown={() => setAuto(false)}
+      onKeyDown={(event) => {
+        if (event.key === "Enter" || event.key === " ") setAuto(false)
+      }}
+    >
       <SourceList
         sources={SOURCES}
-        onPinToggle={(source, pinned) =>
+        pinnedIds={pinnedIds}
+        onPinToggle={(source, pinned) => {
+          setPinnedIds((current) =>
+            pinned
+              ? [source.id, ...current.filter((id) => id !== source.id)]
+              : current.filter((id) => id !== source.id),
+          )
           setLast(`${pinned ? "pinned" : "unpinned"} ${source.id}`)
-        }
+        }}
       />
       <p aria-live="polite" className="font-dotmatrix text-xs text-muted-foreground">
-        LAST ACTION / {last.toUpperCase()}
+        LAST ACTION / {last.toUpperCase()} · {auto ? "AUTO" : "MANUAL"}
       </p>
     </div>
   )

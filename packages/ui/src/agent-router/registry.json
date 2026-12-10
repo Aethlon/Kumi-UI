@@ -2,14 +2,17 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "agent-router",
   "type": "registry:ui",
-  "title": "Agent router",
+  "title": "Agent Router",
   "description": "A request routed across agent candidates with confidence scores — and a sent-to-a-person fallback when confidence runs low.",
   "category": "Agents",
   "version": "0.1.0",
   "status": "stable",
+  "tags": ["agent", "router", "routing", "confidence", "fallback"],
+  "dependencies": ["@phosphor-icons/react"],
+  "registryDependencies": ["@kumi/utils", "agent-ui", "progress"],
   "files": [
     {
-      "path": "packages/ui/src/agents/agent-router/agent-router.tsx",
+      "path": "packages/ui/src/agent-router/agent-router.tsx",
       "type": "registry:ui"
     }
   ],
@@ -19,8 +22,5 @@
     "keyboardNavigation": true,
     "responsive": true,
     "reducedMotion": true
-  },
-  "dependencies": [
-    "motion"
-  ]
+  }
 }

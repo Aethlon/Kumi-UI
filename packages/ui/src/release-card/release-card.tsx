@@ -58,7 +58,12 @@ function ReleaseCard({
           <span className="flex min-w-0 flex-col gap-0.5">
             <span className="truncate text-sm text-foreground">{title}</span>
             <span className="flex min-w-0 flex-wrap items-center gap-x-1.5">
-              <span className="font-dotmatrix text-sm text-foreground tabular-nums">{version}</span>
+              <span
+                key={version}
+                className="inline-block font-dotmatrix text-sm text-foreground tabular-nums [animation:s02-item-in_240ms_var(--ease-snappy)_both]"
+              >
+                {version}
+              </span>
               {releasedAt ? (
                 <span className="truncate font-dotmatrix text-xs text-muted-foreground tabular-nums">
                   · {releasedAt}
@@ -68,20 +73,37 @@ function ReleaseCard({
           </span>
         </div>
         <span className="flex shrink-0 flex-wrap items-center justify-end gap-1.5">
-          <Badge variant="outline" className="font-dotmatrix text-[0.65rem]">
+          <Badge
+            variant="outline"
+            className="font-dotmatrix text-[0.65rem] transition-colors duration-200 ease-[var(--ease-snappy)]"
+          >
             {CHANNEL_WORD[channel]}
           </Badge>
           <Badge
             variant="outline"
-            className={cn("font-dotmatrix text-[0.65rem]", STATUS_BADGE_CLASS[status])}
+            className={cn(
+              "inline-flex items-center gap-1 font-dotmatrix text-[0.65rem] transition-colors duration-200 ease-[var(--ease-snappy)]",
+              STATUS_BADGE_CLASS[status],
+            )}
           >
+            <span
+              aria-hidden
+              className={cn(
+                "size-1.5 rounded-full transition-colors duration-200 ease-[var(--ease-snappy)]",
+                status === "latest"
+                  ? "bg-rx-emerald"
+                  : status === "draft"
+                    ? "bg-rx-amber"
+                    : "bg-muted-foreground/60",
+              )}
+            />
             {STATUS_WORD[status]}
           </Badge>
         </span>
       </div>
 
       {highlights.length > 0 ? (
-        <ul className="flex flex-col gap-1.5">
+        <ul className="s02-list-in flex flex-col gap-1.5">
           {highlights.map((highlight, index) => (
             <li key={`${highlight}-${index}`} className="flex min-w-0 items-start gap-2 text-sm text-muted-foreground">
               <span aria-hidden className="mt-[0.45rem] size-1 shrink-0 rounded-full bg-muted-foreground/60" />
@@ -95,10 +117,15 @@ function ReleaseCard({
         <div className="flex">
           <a
             href={notesHref}
-            className="inline-flex shrink-0 items-center gap-1 text-sm font-normal text-foreground underline-offset-4 transition-colors duration-150 ease-[var(--ease-snappy)] hover:text-muted-foreground hover:underline focus-visible:rounded-md focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none"
+            className="group inline-flex shrink-0 items-center gap-1 text-sm font-normal text-foreground underline-offset-4 transition-[color,transform] duration-150 ease-[var(--ease-snappy)] hover:text-muted-foreground hover:underline focus-visible:rounded-md focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none active:translate-y-px max-sm:min-h-11"
           >
             {notesLabel}
-            <ArrowUpRight size={14} weight="light" aria-hidden="true" />
+            <ArrowUpRight
+              size={14}
+              weight="light"
+              aria-hidden="true"
+              className="transition-transform duration-150 ease-[var(--ease-snappy)] group-hover:translate-x-0.5"
+            />
           </a>
         </div>
       ) : null}

@@ -9,7 +9,7 @@
   "status": "stable",
   "files": [
     {
-      "path": "packages/ui/src/forms/tag-input/tag-input.tsx",
+      "path": "packages/ui/src/tag-input/tag-input.tsx",
       "type": "registry:ui"
     }
   ],

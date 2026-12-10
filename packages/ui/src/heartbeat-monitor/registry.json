@@ -3,7 +3,7 @@
   "name": "heartbeat-monitor",
   "type": "registry:ui",
   "title": "Heartbeat Monitor",
-  "description": "Liveness card with a static pulse trace, status dot and word, and last-beat time in dotmatrix.",
+  "description": "Liveness card with a pulse trace, status dot and word, and last-beat time in dotmatrix.",
   "category": "Agents",
   "version": "0.1.0",
   "status": "stable",

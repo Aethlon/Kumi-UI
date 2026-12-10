@@ -29,3 +29,5 @@ export function ChecksListExample() {
     </div>
   )
 }
+
+export default ChecksListExample

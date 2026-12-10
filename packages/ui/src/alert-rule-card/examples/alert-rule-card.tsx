@@ -33,3 +33,5 @@ export function AlertRuleCardExample() {
     </div>
   )
 }
+
+export default AlertRuleCardExample

@@ -53,6 +53,20 @@ describe("TaskAssignment", () => {
     expect(taskAssignmentVariants({ variant: "quiet" })).toContain("border-transparent")
     expect(taskAssignmentVariants({ size: "sm" })).toContain("gap-2.5")
   })
+
+  it("moves the selection with a check pop and staggers the options", () => {
+    const { container } = render(<TaskAssignment assignees={ASSIGNEES} defaultValue="builder" />)
+    expect(container.querySelector(".s02-list-in")).toBeTruthy()
+    const builder = screen.getByRole("button", { name: "Assign to Builder" })
+    expect(builder.getAttribute("aria-pressed")).toBe("true")
+    expect(builder.querySelector(".s02-check-pop")).toBeTruthy()
+    expect(builder.className).toContain("active:scale-[0.99]")
+    fireEvent.click(screen.getByRole("button", { name: "Assign to Reviewer" }))
+    expect(
+      screen.getByRole("button", { name: "Assign to Reviewer" }).querySelector(".s02-check-pop"),
+    ).toBeTruthy()
+    expect(builder.getAttribute("aria-pressed")).toBe("false")
+  })
 })
 
 describe("TaskAssignmentExample", () => {

@@ -31,3 +31,5 @@ export function CoverageBarExample() {
     </div>
   )
 }
+
+export default CoverageBarExample

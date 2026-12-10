@@ -1,7 +1,7 @@
 /* Generated smoke test: renders the canonical example from ./examples in
    jsdom and checks that its aria references resolve. Regenerate with
    node tooling/scripts/generate-contract-modules.mjs. */
-import { render } from "@testing-library/react"
+import { fireEvent, render, screen } from "@testing-library/react"
 import { describe, expect, it } from "vitest"
 
 import Example from "./examples/case-model"
@@ -26,5 +26,36 @@ describe("case-model", () => {
         }
       }
     }
+  })
+
+  it("toggles a task with press feedback and a check pop", () => {
+    render(<Story />)
+    const task = screen.getByRole("button", { name: /Draft config patch/ })
+    expect(task.getAttribute("aria-pressed")).toBe("false")
+    expect(task.className).toContain("min-h-11")
+    expect(task.className).toContain("active:scale-[0.98]")
+
+    fireEvent.click(task)
+
+    expect(task.getAttribute("aria-pressed")).toBe("true")
+    expect(task.textContent).toContain("done")
+    expect(task.querySelector(".s02-check-pop")).toBeTruthy()
+  })
+
+  it("resets the case back to its initial stages", () => {
+    render(<Story />)
+    const task = screen.getByRole("button", { name: /Draft config patch/ })
+    fireEvent.click(task)
+    expect(task.getAttribute("aria-pressed")).toBe("true")
+    fireEvent.click(screen.getByRole("button", { name: "Reset case" }))
+    expect(screen.getByRole("button", { name: /Draft config patch/ }).getAttribute("aria-pressed")).toBe("false")
+  })
+
+  it("stages stage entrances with a bounded stagger", () => {
+    const { container } = render(<Story />)
+    const stages = Array.from(container.querySelectorAll("[data-stage]")) as HTMLElement[]
+    expect(stages.length).toBeGreaterThanOrEqual(2)
+    expect(stages[0]?.style.animationDelay).toBe("0ms")
+    expect(stages[1]?.style.animationDelay).toBe("60ms")
   })
 })

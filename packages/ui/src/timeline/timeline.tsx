@@ -2,7 +2,8 @@ import * as React from "react"
 
 import { cn } from "@kumi/utils"
 
-/* Timeline — data-active/running use brand; data-complete is graphite. */
+/* Timeline — data-active/running use brand; data-complete is graphite.
+   The rail (::after) runs through the TimelineMarker centers: pl-6 (24px) + half of size-3.5 (7px) = 31px, so after:left is 30.5px for the 1px line. */
 
 function Timeline({ className, ...props }: React.ComponentProps<"ol">) {
   return (
@@ -10,7 +11,7 @@ function Timeline({ className, ...props }: React.ComponentProps<"ol">) {
       data-slot="timeline"
       className={cn(
         "relative pl-6 s02-pop-in",
-        "after:absolute after:top-2 after:bottom-2 after:left-[7px] after:w-px",
+        "after:absolute after:top-2 after:bottom-2 after:left-[30.5px] after:w-px",
         "after:bg-[linear-gradient(to_bottom,transparent,var(--border)_14%,var(--border)_86%,transparent)]",
         className
       )}
@@ -37,7 +38,7 @@ function TimelineMarker({ className, ...props }: React.ComponentProps<"span">) {
     <span
       data-slot="timeline-marker"
       className={cn(
-        "mt-1.5 flex size-3.5 shrink-0 items-center justify-center rounded-full border border-foreground/30 bg-background transition-[transform,background-color,border-color] duration-[var(--duration-micro)] ease-[var(--ease-snappy)] group-hover/item:scale-110",
+        "relative z-10 mt-1.5 flex size-3.5 shrink-0 items-center justify-center rounded-full border border-foreground/30 bg-background transition-[transform,background-color,border-color] duration-[var(--duration-micro)] ease-[var(--ease-snappy)] group-hover/item:scale-110",
         "data-active:border-brand data-active:bg-brand data-active:shadow-[0_0_0_4px_color-mix(in_oklab,var(--brand)_14%,transparent)]",
         "data-running:border-brand data-running:bg-brand data-running:s02-breathe",
         "data-complete:border-transparent data-complete:bg-foreground/20",

@@ -17,6 +17,15 @@ const FILTERS: { id: RunLogFilter; label: string }[] = [
   { id: "debug", label: "Debug" },
 ]
 
+/* Severity rail: sky info, emerald ok, amber warn, rose error, muted debug. */
+const LEVEL_RAIL: Record<RunLogLevel, string> = {
+  info: "border-l-rx-sky/60",
+  success: "border-l-rx-emerald/60",
+  warn: "border-l-rx-amber/70",
+  error: "border-l-rx-rose/70",
+  debug: "border-l-border",
+}
+
 function levelBadge(level: RunLogLevel) {
   switch (level) {
     case "error":
@@ -60,7 +69,12 @@ function RunLogPanel({
         subtitle={subtitle}
         right={
           <span aria-live="polite" className="font-dotmatrix text-[0.68rem] text-muted-foreground tabular-nums">
-            {visible.length}/{lines.length}
+            <span
+              key={`${visible.length}/${lines.length}`}
+              className="inline-block motion-safe:animate-[s02-item-in_200ms_var(--ease-snappy)_both] motion-reduce:animate-none"
+            >
+              {visible.length}/{lines.length}
+            </span>
           </span>
         }
       />
@@ -75,7 +89,7 @@ function RunLogPanel({
               variant={filter === entry.id ? "secondary" : "ghost"}
               aria-pressed={filter === entry.id}
               onClick={() => setFilter(entry.id)}
-              className="font-dotmatrix text-[0.65rem] uppercase"
+              className="font-dotmatrix text-[0.65rem] uppercase max-sm:min-h-11"
             >
               {entry.label}
             </Button>
@@ -88,16 +102,22 @@ function RunLogPanel({
           role="log"
           aria-label="Run log lines"
           tabIndex={0}
-          className="max-h-56 min-w-0 overflow-y-auto rounded-lg border border-border/35 bg-background/60 p-1.5 outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
+          className="max-h-56 min-w-0 overflow-y-auto overscroll-contain rounded-lg border border-border/35 bg-background/60 p-1.5 outline-none [scrollbar-width:thin] focus-visible:ring-3 focus-visible:ring-ring/50"
         >
           <ol className="flex flex-col">
             {visible.map((line, index) => {
               const badge = levelBadge(line.level)
+              const latest = index === visible.length - 1
               return (
                 <li
                   key={line.id ?? `${line.time}-${line.level}-${index}`}
                   data-level={line.level}
-                  className="flex min-w-0 items-start gap-2 rounded-md px-1.5 py-1.5 transition-colors duration-150 ease-[var(--ease-snappy)] hover:bg-muted/50"
+                  data-latest={latest ? "" : undefined}
+                  className={cn(
+                    "flex min-w-0 items-start gap-2 rounded-md border-l-2 px-2 py-1.5 transition-colors duration-150 ease-[var(--ease-snappy)] motion-reduce:transition-none hover:bg-muted/50 active:bg-muted/70",
+                    LEVEL_RAIL[line.level],
+                    latest && "motion-safe:animate-[s02-item-in_220ms_var(--ease-snappy)_both] motion-reduce:animate-none",
+                  )}
                 >
                   <span className="shrink-0 font-dotmatrix text-[0.65rem] text-muted-foreground tabular-nums">
                     {line.time}
@@ -117,7 +137,7 @@ function RunLogPanel({
           </ol>
         </div>
       ) : (
-        <p className="rounded-lg bg-muted/40 px-3 py-2.5 text-sm font-normal text-muted-foreground">
+        <p className="rounded-lg bg-muted/40 px-3 py-2.5 text-sm font-normal text-muted-foreground motion-safe:animate-[s02-item-in_200ms_var(--ease-snappy)_both] motion-reduce:animate-none">
           {lines.length === 0 ? "No log lines yet." : "No log lines match this filter."}
         </p>
       )}

@@ -39,4 +39,16 @@ describe("plan-view", () => {
     expect(screen.getByText("3 / 5")).toBeTruthy()
     expect(screen.getByRole("progressbar").getAttribute("aria-valuenow")).toBe("60")
   })
+
+  it("colors status indicators with intent and stages the meta line", () => {
+    const { container } = render(
+      <PlanView title="Plan" planId="#P-1" subtitle="Run" status="running" steps={steps} meta="ETA 09:41" />,
+    )
+    const section = container.querySelector('[data-slot="plan-view"]')
+    expect(section?.getAttribute("data-status")).toBe("running")
+    expect(section?.className).toContain("s02-list-in")
+    expect(section?.className).toContain("[&_[data-slot=progress-indicator]]:ease-[var(--ease-smooth)]")
+    expect(container.querySelector(".bg-rx-sky")).toBeTruthy()
+    expect(screen.getByText("ETA 09:41").className).toContain("s02-pop-in")
+  })
 })

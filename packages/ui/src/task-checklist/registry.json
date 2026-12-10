@@ -9,7 +9,7 @@
   "status": "stable",
   "files": [
     {
-      "path": "packages/ui/src/agents/task-checklist/task-checklist.tsx",
+      "path": "packages/ui/src/task-checklist/task-checklist.tsx",
       "type": "registry:ui"
     }
   ],
@@ -21,6 +21,11 @@
     "reducedMotion": true
   },
   "registryDependencies": [
-    "spinner"
+    "badge",
+    "card",
+    "checkbox",
+    "progress",
+    "spinner",
+    "status-indicator"
   ]
 }

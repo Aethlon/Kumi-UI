@@ -31,3 +31,5 @@ export function TestSummaryCardExample() {
     </div>
   )
 }
+
+export default TestSummaryCardExample

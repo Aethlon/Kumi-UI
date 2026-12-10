@@ -19,6 +19,28 @@ function nextStatus(status: SwarmPanelMember["status"]): SwarmPanelMember["statu
 
 export function SwarmPanelExample() {
   const [members, setMembers] = React.useState(INITIAL)
+  const [auto, setAuto] = React.useState(true)
+  const paused = React.useRef(false)
+
+  React.useEffect(() => {
+    if (!auto) return
+    if (typeof window === "undefined") return
+    if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return
+    const timer = window.setInterval(() => {
+      if (paused.current) return
+      setMembers((prev) => {
+        const target =
+          prev.find((member) => member.status === "running") ??
+          prev.find((member) => member.status === "waiting") ??
+          prev[0]
+        if (!target) return prev
+        return prev.map((member) =>
+          member.id === target.id ? { ...member, status: nextStatus(member.status) } : member,
+        )
+      })
+    }, 2600)
+    return () => window.clearInterval(timer)
+  }, [auto])
 
   const advance = (id: string) =>
     setMembers((prev) =>
@@ -26,22 +48,38 @@ export function SwarmPanelExample() {
     )
 
   return (
-    <div className="flex w-full max-w-xl flex-col gap-2">
+    <div
+      className="flex w-full max-w-xl flex-col gap-2"
+      onMouseEnter={() => {
+        paused.current = true
+      }}
+      onMouseLeave={() => {
+        paused.current = false
+      }}
+      onFocusCapture={() => {
+        paused.current = true
+      }}
+      onBlurCapture={() => {
+        paused.current = false
+      }}
+      onPointerDown={() => setAuto(false)}
+      onKeyDown={(event) => {
+        if (event.key === "Enter" || event.key === " ") setAuto(false)
+      }}
+    >
       <SwarmPanel
         title="Release swarm"
         subtitle="Four agents on run R-1042 — advance a member to cycle its status"
         members={members}
         onAdvanceMember={advance}
       />
-      <div className="flex gap-2">
-        <Button
-          type="button"
-          size="sm"
-          variant="secondary"
-          onClick={() => setMembers(INITIAL)}
-        >
+      <div className="flex flex-wrap items-center gap-2">
+        <Button type="button" size="sm" variant="secondary" onClick={() => setMembers(INITIAL)}>
           Reset swarm
         </Button>
+        <p aria-live="polite" className="font-dotmatrix text-xs text-muted-foreground">
+          {auto ? "AUTO" : "MANUAL"} / {members.length} MEMBERS
+        </p>
       </div>
     </div>
   )
@@ -52,3 +90,5 @@ export function SwarmPanelEmptyExample() {
     <SwarmPanel title="Release swarm" subtitle="No agents have joined this run yet" members={[]} />
   )
 }
+
+export default SwarmPanelExample

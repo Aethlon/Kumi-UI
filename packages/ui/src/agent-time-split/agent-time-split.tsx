@@ -2,18 +2,45 @@ import * as React from "react"
 import { Hourglass } from "@phosphor-icons/react"
 
 import {
-  AgentStatusPill,
   AgentSurface,
   AgentSurfaceHeader,
   AgentTelemetryStrip,
 } from "../agent-ui"
 import { cn } from "@kumi/utils"
 
+import type { AgentTimeSplitTone } from "./agent-time-split.types"
+import { agentTimeSplitToneClass } from "./agent-time-split.variants"
+
 interface AgentTimeBucket {
   id: string
   label: string
   seconds: number
   intensity?: number
+  /** Telemetry hue for this bucket. Omit to infer the canonical category
+   *  hue from `id`/`label` (working/thinking → sky, tool → violet,
+   *  waiting/blocked → amber, idle/paused → muted); unknown buckets cycle
+   *  the semantic palette by position. */
+  tone?: AgentTimeSplitTone
+}
+
+const FALLBACK_TONES: AgentTimeSplitTone[] = [
+  "sky",
+  "violet",
+  "emerald",
+  "cyan",
+  "amber",
+  "orange",
+  "rose",
+]
+
+function resolveBucketTone(bucket: AgentTimeBucket, index: number): AgentTimeSplitTone {
+  if (bucket.tone) return bucket.tone
+  const haystack = `${bucket.id} ${bucket.label}`.toLowerCase()
+  if (/wait|blocked|pending|approval|needs you/.test(haystack)) return "amber"
+  if (/tool/.test(haystack)) return "violet"
+  if (/idle|paused|pause|rest/.test(haystack)) return "muted"
+  if (/work|think|reason|generat|running|active/.test(haystack)) return "sky"
+  return FALLBACK_TONES[index % FALLBACK_TONES.length] ?? "muted"
 }
 
 function formatSeconds(sec: number) {
@@ -48,19 +75,28 @@ function AgentTimeSplit({
 
   const sortedTop = [...buckets].sort((a, b) => b.seconds - a.seconds)[0]
   const activeBucket = buckets.find((b) => b.id === activeId) ?? sortedTop
+  const readoutTone: AgentTimeSplitTone = activeBucket
+    ? resolveBucketTone(activeBucket, Math.max(0, buckets.indexOf(activeBucket)))
+    : "muted"
 
   const ticks = React.useMemo(() => {
-    const out: { bucketId: string; shade: number }[] = []
+    const out: { bucketId: string; shade: number; tone: AgentTimeSplitTone }[] = []
     buckets.forEach((bucket, index) => {
       const share = Math.max(0, bucket.seconds) / total
       const count = Math.max(1, Math.round(share * tickCount))
       const shade = bucket.intensity ?? Math.max(0.22, 1 - index * 0.24)
+      const tone = resolveBucketTone(bucket, index)
       for (let i = 0; i < count && out.length < tickCount; i += 1) {
-        out.push({ bucketId: bucket.id, shade })
+        out.push({ bucketId: bucket.id, shade, tone })
       }
     })
     while (out.length < tickCount && buckets.length > 0) {
-      out.push({ bucketId: buckets[buckets.length - 1].id, shade: 0.2 })
+      const last = buckets[buckets.length - 1]
+      out.push({
+        bucketId: last.id,
+        shade: 0.2,
+        tone: resolveBucketTone(last, buckets.length - 1),
+      })
     }
     return out
   }, [buckets, tickCount, total])
@@ -75,7 +111,23 @@ function AgentTimeSplit({
         icon={<Hourglass size={16} weight="light" className="text-foreground" aria-hidden />}
         title={title}
         subtitle={subtitle}
-        right={<AgentStatusPill status="done" label={formatSeconds(total)} />}
+        right={
+          <span
+            data-slot="agent-time-split-total"
+            data-tone={readoutTone}
+            className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-muted/60 px-2.5 py-0.5 font-dotmatrix text-[0.65rem] tracking-wide text-foreground tabular-nums ring-1 ring-border/35"
+          >
+            <span
+              aria-hidden
+              data-slot="agent-time-split-total-dot"
+              className={cn(
+                "size-1.5 shrink-0 rounded-full transition-colors duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none",
+                agentTimeSplitToneClass[readoutTone],
+              )}
+            />
+            <span>{formatSeconds(total)}</span>
+          </span>
+        }
       />
 
       {showTelemetry ? (
@@ -98,15 +150,28 @@ function AgentTimeSplit({
       >
         {ticks.map((tick, idx) => {
           const dimmed = activeId !== null && activeId !== tick.bucketId
+          const active = activeId === tick.bucketId
           return (
             <span
               key={idx}
-              className="flex-1 rounded-[2px] bg-foreground transition-[opacity,transform] duration-200 ease-[var(--ease-snappy)]"
-              style={{
-                opacity: dimmed ? 0.14 : tick.shade,
-                transform: activeId === tick.bucketId ? "scaleY(1.08)" : undefined,
-              }}
-            />
+              aria-hidden
+              className="flex flex-1 animate-[s02-fade-in_220ms_var(--ease-snappy)] motion-reduce:animate-none"
+              style={{ animationDelay: `${Math.min(idx * 6, 280)}ms` }}
+            >
+              <span
+                data-slot="agent-time-split-tick"
+                data-tone={tick.tone}
+                data-bucket-id={tick.bucketId}
+                className={cn(
+                  "h-full w-full rounded-[2px] transition-[opacity,transform,background-color] duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none",
+                  active ? "bg-brand" : agentTimeSplitToneClass[tick.tone],
+                )}
+                style={{
+                  opacity: dimmed ? 0.14 : active ? 1 : tick.shade,
+                  transform: active ? "scaleY(1.08)" : undefined,
+                }}
+              />
+            </span>
           )
         })}
       </div>
@@ -114,18 +179,23 @@ function AgentTimeSplit({
       <ul className="grid grid-cols-2 gap-1.5 sm:grid-cols-4">
         {buckets.map((bucket, index) => {
           const pct = Math.round((bucket.seconds / total) * 100)
-          const shade = bucket.intensity ?? Math.max(0.22, 1 - index * 0.24)
+          const tone = resolveBucketTone(bucket, index)
           const active = activeId === bucket.id
           return (
             <li key={bucket.id}>
               <button
                 type="button"
                 aria-pressed={active}
+                data-active={active || undefined}
+                data-tone={tone}
+                data-bucket-id={bucket.id}
                 onMouseEnter={() => setActiveId(bucket.id)}
                 onMouseLeave={() => setActiveId(null)}
+                onFocus={() => setActiveId(bucket.id)}
+                onBlur={() => setActiveId(null)}
                 onClick={() => setActiveId(active ? null : bucket.id)}
                 className={cn(
-                  "flex w-full flex-col gap-1 rounded-lg px-2.5 py-2 text-left transition-colors duration-200 outline-none focus-visible:ring-3 focus-visible:ring-ring/50",
+                  "flex min-h-11 w-full flex-col gap-1 rounded-lg px-2.5 py-2 text-left outline-none transition-[background-color,box-shadow,transform] duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-[0.99] sm:min-h-0",
                   active
                     ? "bg-muted/80 shadow-[var(--shadow-surface)]"
                     : "bg-muted/35 hover:bg-muted/55",
@@ -134,8 +204,11 @@ function AgentTimeSplit({
                 <span className="flex items-center gap-1.5 text-xs text-muted-foreground">
                   <span
                     aria-hidden
-                    className="size-1.5 shrink-0 rounded-full bg-foreground"
-                    style={{ opacity: shade }}
+                    data-slot="agent-time-split-bucket-dot"
+                    className={cn(
+                      "size-1.5 shrink-0 rounded-full transition-colors duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none",
+                      agentTimeSplitToneClass[tone],
+                    )}
                   />
                   <span className="truncate">{bucket.label}</span>
                 </span>
@@ -144,6 +217,41 @@ function AgentTimeSplit({
                   <span className="text-muted-foreground">· {pct}%</span>
                 </span>
               </button>
+            </li>
+          )
+        })}
+      </ul>
+
+      <ul
+        data-slot="agent-time-split-legend"
+        className="flex flex-wrap items-center gap-x-4 gap-y-1.5 border-t border-border/25 pt-3"
+      >
+        {buckets.map((bucket, index) => {
+          const pct = Math.round((bucket.seconds / total) * 100)
+          const tone = resolveBucketTone(bucket, index)
+          return (
+            <li
+              key={bucket.id}
+              data-slot="agent-time-split-legend-item"
+              data-tone={tone}
+              data-bucket-id={bucket.id}
+              className="flex items-center gap-1.5 text-xs"
+            >
+              <span
+                aria-hidden
+                data-slot="agent-time-split-legend-dot"
+                className={cn(
+                  "size-1.5 shrink-0 rounded-full",
+                  agentTimeSplitToneClass[tone],
+                )}
+              />
+              <span className="text-muted-foreground">{bucket.label}</span>
+              <span className="font-dotmatrix text-foreground tabular-nums">
+                {formatSeconds(bucket.seconds)}
+              </span>
+              <span className="font-dotmatrix text-muted-foreground tabular-nums">
+                · {pct}%
+              </span>
             </li>
           )
         })}

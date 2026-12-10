@@ -43,10 +43,10 @@ export default function AwaySummaryDemo() {
 
 ## Motion
 
-- State morphs (pending → approved, running → complete) fade and shift a few pixels with ease-smooth.
-- Spinners and breathing dots are the only continuous motion, and they stop when the state settles.
-- prefers-reduced-motion is honoured globally, so motion collapses for users who request it.
-- Transitions are eased tweens only — never spring physics.
+- New updates arrive with a staggered list entrance (`s02-list-in`); a handled row dims over 200 ms and its check pops (`s02-check-pop`).
+- Category dots carry amber (needs you), rose (failed) and emerald (completed); the category word is always printed beside them.
+- Filter tabs tween background and color with `--ease-snappy`, keep 44px touch targets and re-enter the list when the filter changes.
+- prefers-reduced-motion is honoured globally, so entrances collapse to their end state.
 
 ## When to use
 

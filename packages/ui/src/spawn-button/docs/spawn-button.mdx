@@ -28,6 +28,12 @@ import { SpawnButton } from "@kumi/ui/spawn-button"
 - The spinner uses `motion-safe:animate-spin`; under `prefers-reduced-motion` it is static.
 - Focus ring comes from the Button primitive (`focus-visible:ring-3`).
 
+## Motion
+
+- The icon and label replay a 200ms eased entrance on every state change; the spawned check pops in emerald, the spawning spinner is sky and motion-safe.
+- Press feedback (`active:scale-[0.98]`) and a 44px touch target on small screens.
+- `prefers-reduced-motion` collapses the entrance and spinner to their end states.
+
 ## Do / Don't
 
 - Do drive it controlled when the spawn call lives in your store.

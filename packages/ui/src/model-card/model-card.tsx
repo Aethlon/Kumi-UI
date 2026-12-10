@@ -10,7 +10,7 @@ import { Button } from "../button/button"
 import { ProgressIndicator, ProgressTrack } from "../progress/progress"
 
 export const modelCardVariants = cva(
-  "flex w-full flex-col gap-3 rounded-2xl border border-border/35 bg-card p-4 text-sm font-normal text-foreground shadow-[var(--shadow-card)]",
+  "flex w-full flex-col gap-3 rounded-2xl border border-border/35 bg-card p-4 text-sm font-normal text-foreground shadow-[var(--shadow-card)] transition-[border-color,background-color,box-shadow,transform] duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none",
   {
     variants: {
       variant: {
@@ -75,7 +75,13 @@ function ModelCard({
     <div
       data-slot="model-card"
       data-selected={selected || undefined}
-      className={cn(modelCardVariants({ variant, size }), selected && "border-brand/60", className)}
+      className={cn(
+        modelCardVariants({ variant, size }),
+        "s02-reveal motion-reduce:animate-none",
+        selected && "border-brand/60",
+        onSelect && "motion-safe:hover:border-border/60 motion-safe:hover:shadow-[var(--shadow-modal)]",
+        className,
+      )}
       {...props}
     >
       <div className="flex min-w-0 items-start justify-between gap-3">
@@ -126,21 +132,21 @@ function ModelCard({
       <dl className="grid grid-cols-3 gap-2 border-t border-border/35 pt-3">
         <div className="min-w-0">
           <dt className="font-dotmatrix text-[0.65rem] tracking-wide text-muted-foreground uppercase">Input</dt>
-          <dd className="mt-0.5 truncate font-dotmatrix text-xs tabular-nums text-foreground">
+          <dd key={`in-${model.inputPricePer1M}`} className="s02-pop-in mt-0.5 truncate font-dotmatrix text-xs tabular-nums text-foreground motion-reduce:animate-none">
             {model.inputPricePer1M !== undefined ? `$${model.inputPricePer1M.toFixed(2)}` : "—"}
           </dd>
           <dd className="font-dotmatrix text-[0.65rem] text-muted-foreground">PER 1M</dd>
         </div>
         <div className="min-w-0">
           <dt className="font-dotmatrix text-[0.65rem] tracking-wide text-muted-foreground uppercase">Output</dt>
-          <dd className="mt-0.5 truncate font-dotmatrix text-xs tabular-nums text-foreground">
+          <dd key={`out-${model.outputPricePer1M}`} className="s02-pop-in mt-0.5 truncate font-dotmatrix text-xs tabular-nums text-foreground motion-reduce:animate-none">
             {model.outputPricePer1M !== undefined ? `$${model.outputPricePer1M.toFixed(2)}` : "—"}
           </dd>
           <dd className="font-dotmatrix text-[0.65rem] text-muted-foreground">PER 1M</dd>
         </div>
         <div className="min-w-0">
           <dt className="font-dotmatrix text-[0.65rem] tracking-wide text-muted-foreground uppercase">Latency</dt>
-          <dd className="mt-0.5 inline-flex items-center gap-1 font-dotmatrix text-xs tabular-nums text-foreground">
+          <dd key={`lat-${model.latencyMs}`} className="s02-pop-in mt-0.5 inline-flex items-center gap-1 font-dotmatrix text-xs tabular-nums text-foreground motion-reduce:animate-none">
             <Lightning size={12} weight="light" aria-hidden className="text-muted-foreground" />
             {model.latencyMs !== undefined ? `${model.latencyMs.toLocaleString("en-US")}MS` : "—"}
           </dd>
@@ -151,7 +157,7 @@ function ModelCard({
       </dl>
 
       {model.tags && model.tags.length > 0 ? (
-        <ul className="flex flex-wrap gap-1.5" aria-label="Capabilities">
+        <ul className="s02-list-in flex flex-wrap gap-1.5" aria-label="Capabilities">
           {model.tags.map((tag) => (
             <li key={tag}>
               <Badge variant="outline">{tag}</Badge>
@@ -168,9 +174,11 @@ function ModelCard({
           disabled={selected}
           onClick={() => onSelect(model)}
           aria-pressed={selected}
-          className="mt-auto w-full"
+          className="mt-auto min-h-11 w-full sm:min-h-7"
         >
-          {selected ? <Check size={14} weight="light" aria-hidden /> : null}
+          {selected ? (
+            <Check size={14} weight="light" aria-hidden className="s02-check-pop motion-reduce:animate-none" />
+          ) : null}
           {selected ? "Selected" : selectLabel}
         </Button>
       ) : null}

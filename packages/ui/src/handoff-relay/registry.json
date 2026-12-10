@@ -6,13 +6,15 @@
   "description": "Replayable baton relay across agent roles with chronological log.",
   "category": "Agents",
   "version": "0.1.0",
-  "status": "ready",
+  "status": "stable",
   "files": [
     {
       "path": "packages/ui/src/handoff-relay/handoff-relay.tsx",
       "type": "registry:ui"
     }
   ],
+  "dependencies": ["@phosphor-icons/react"],
+  "registryDependencies": ["button"],
   "capabilities": {
     "ssr": true,
     "darkMode": true,

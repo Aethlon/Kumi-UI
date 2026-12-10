@@ -45,3 +45,5 @@ export function RequiredMarkExample() {
     </div>
   )
 }
+
+export default RequiredMarkExample

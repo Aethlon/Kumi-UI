@@ -38,6 +38,27 @@ const FILL_TONE = {
   rose: "bg-rx-rose",
 } as const
 
+/* Keyed value cells re-mount on change and play one eased tween; the final
+   value is always the rendered text (reduced motion collapses the tween). */
+const ROLL_CLASS =
+  "inline-block animate-[s02-item-in_0.24s_var(--ease-snappy)_both] motion-reduce:animate-none"
+
+function RollValue({
+  value,
+  children,
+  className,
+}: {
+  value: number | string
+  children: React.ReactNode
+  className?: string
+}) {
+  return (
+    <span key={String(value)} data-motion="roll" className={cn(ROLL_CLASS, className)}>
+      {children}
+    </span>
+  )
+}
+
 function ToolUsageMeter({
   label = "Tool calls",
   used,
@@ -65,7 +86,9 @@ function ToolUsageMeter({
           <span className="truncate">{label}</span>
         </p>
         <p className="shrink-0 font-dotmatrix text-xs whitespace-nowrap text-muted-foreground tabular-nums">
-          {format(used)}<span className="text-muted-foreground/60"> / </span>{format(safeLimit)}
+          <RollValue value={used}>{format(used)}</RollValue>
+          <span className="text-muted-foreground/60"> / </span>
+          {format(safeLimit)}
         </p>
       </div>
       <ProgressPrimitive.Root
@@ -77,19 +100,39 @@ function ToolUsageMeter({
         aria-valuetext={`${format(used)} of ${format(safeLimit)} calls (${percent}%)`}
         className="w-full"
       >
-        <ProgressTrack className="h-2">
-          <ProgressIndicator className={cn(FILL_TONE[tone], "motion-reduce:transition-none [&>span]:hidden")} />
-          <span aria-hidden className="absolute inset-y-0 z-10 w-px -translate-x-1/2 bg-foreground/70" style={{ left: `${Math.min(100, Math.max(0, warningAt))}%` }} />
+        <ProgressTrack className="s02-list-in h-2">
+          <ProgressIndicator
+            className={cn(
+              FILL_TONE[tone],
+              "transition-[width,background-color] duration-500 ease-[var(--ease-smooth)] motion-reduce:transition-none [&>span]:hidden",
+            )}
+          />
+          <span
+            aria-hidden
+            className="absolute inset-y-0 z-10 w-px -translate-x-1/2 bg-foreground/70 transition-[left,background-color] duration-500 ease-[var(--ease-smooth)] motion-reduce:transition-none"
+            style={{ left: `${Math.min(100, Math.max(0, warningAt))}%` }}
+          />
         </ProgressTrack>
       </ProgressPrimitive.Root>
       <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-0.5">
-        <p className="font-dotmatrix text-xs tabular-nums text-foreground">{percent}% USED</p>
+        <p className="font-dotmatrix text-xs tabular-nums text-foreground">
+          <RollValue value={percent}>{percent}%</RollValue> USED
+        </p>
         {over ? (
-          <p className="font-dotmatrix text-xs whitespace-nowrap text-rx-rose tabular-nums">OVER BY {format(Math.abs(remaining))} CALLS</p>
+          <p key="over" data-motion="tone-swap" className="flex animate-[s02-item-in_0.24s_var(--ease-snappy)_both] items-center gap-1.5 text-xs font-normal whitespace-nowrap text-foreground motion-reduce:animate-none">
+            <span aria-hidden className="size-1.5 shrink-0 rounded-full bg-rx-rose" />
+            OVER BY <span className="font-dotmatrix tabular-nums">{format(Math.abs(remaining))} CALLS</span>
+          </p>
         ) : percent >= warningAt ? (
-          <p className="text-xs font-normal whitespace-nowrap text-rx-amber">Near limit <span className="font-dotmatrix tabular-nums">{format(Math.max(0, remaining))} left</span></p>
+          <p key="near" data-motion="tone-swap" className="flex animate-[s02-item-in_0.24s_var(--ease-snappy)_both] items-center gap-1.5 text-xs font-normal whitespace-nowrap text-foreground motion-reduce:animate-none">
+            <span aria-hidden className="size-1.5 shrink-0 rounded-full bg-rx-amber" />
+            Near limit <span className="font-dotmatrix tabular-nums">{format(Math.max(0, remaining))} left</span>
+          </p>
         ) : (
-          <p className="font-dotmatrix text-xs whitespace-nowrap text-muted-foreground tabular-nums">{format(Math.max(0, remaining))} LEFT</p>
+          <p key="within" data-motion="tone-swap" className="flex animate-[s02-item-in_0.24s_var(--ease-snappy)_both] items-center gap-1.5 font-dotmatrix text-xs whitespace-nowrap text-muted-foreground tabular-nums motion-reduce:animate-none">
+            <span aria-hidden className="size-1.5 shrink-0 rounded-full bg-brand" />
+            {format(Math.max(0, remaining))} LEFT
+          </p>
         )}
       </div>
     </div>

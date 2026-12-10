@@ -6,7 +6,7 @@
   "description": "Weekly session load planner with capacity bars and splits.",
   "category": "Agents",
   "version": "0.1.0",
-  "status": "ready",
+  "status": "stable",
   "files": [
     {
       "path": "packages/ui/src/scheduled-runs/scheduled-runs.tsx",
@@ -19,5 +19,7 @@
     "keyboardNavigation": true,
     "responsive": true,
     "reducedMotion": true
-  }
+  },
+  "dependencies": ["@phosphor-icons/react"],
+  "registryDependencies": ["agent-ui"]
 }

@@ -22,3 +22,5 @@ export function TemplatePickerExample() {
     </div>
   )
 }
+
+export default TemplatePickerExample

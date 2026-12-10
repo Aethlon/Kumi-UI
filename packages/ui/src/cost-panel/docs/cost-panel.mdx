@@ -49,7 +49,7 @@ The budget bar exposes `role="progressbar"` with percent values and a human-read
 
 ## Motion
 
-Width, colour, and height changes use eased tweens (`--ease-snappy` / `--ease-smooth`, 150–300ms) and collapse under `prefers-reduced-motion`. No spring physics, no looping animation.
+Width, colour, and height changes use eased tweens (`--ease-snappy` / `--ease-smooth`, 150–300ms) and collapse under `prefers-reduced-motion`. The total, trend badge and budget percent re-enter with a short eased pop when their value changes, the stat cells stagger in once on mount (≤300ms), and the budget fill tweens its width and tone. No spring physics, no looping animation.
 
 ## Do / Don't
 

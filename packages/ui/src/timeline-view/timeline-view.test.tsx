@@ -28,6 +28,27 @@ describe("TimelineView", () => {
     expect(screen.getByRole("button", { name: /Canary healthy/ }).getAttribute("aria-pressed")).toBe("true")
   })
 
+  it("centers a per-event connector on the markers", () => {
+    const { container } = render(<TimelineView events={EVENTS} />)
+    const rails = container.querySelectorAll("[data-rail]")
+    expect(rails).toHaveLength(EVENTS.length - 1)
+    const marker = container.querySelector('[data-slot="timeline-view-marker"]')
+    const button = marker?.closest("button")
+    // Class math only (jsdom has no layout): marker mt-1.5 size-3 (12px) inside px-2/py-2 (8px).
+    const markerSize = Number(marker?.className.match(/size-(\d+(?:\.\d+)?)/)?.[1]) * 4
+    const insetX = Number(button?.className.match(/px-(\d+(?:\.\d+)?)/)?.[1]) * 4
+    const centerY =
+      Number(button?.className.match(/py-(\d+(?:\.\d+)?)/)?.[1]) * 4 +
+      Number(marker?.className.match(/mt-(\d+(?:\.\d+)?)/)?.[1]) * 4 +
+      markerSize / 2
+    expect(Number(rails[0]?.className.match(/left-\[(\d+(?:\.\d+)?)px\]/)?.[1]) + 0.5).toBe(
+      insetX + markerSize / 2,
+    )
+    expect(Number(rails[0]?.className.match(/top-(\d+(?:\.\d+)?)/)?.[1]) * 4).toBe(centerY)
+    // Rows stack with no gap and pb-5 lives inside the row, so h-full ends on the next center.
+    expect(rails[0]?.className).toContain("h-full")
+  })
+
   it("shows the empty message for no events", () => {
     render(<TimelineView events={[]} />)
     expect(screen.getByText("No events to show.")).toBeTruthy()

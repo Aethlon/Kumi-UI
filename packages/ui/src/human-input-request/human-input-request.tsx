@@ -33,13 +33,23 @@ function HumanInputRequest({
       <div
         data-slot="human-input-request"
         data-state="sent"
-        className={cn("flex w-full max-w-md items-center gap-2.5 rounded-xl bg-muted/40 px-3 py-2.5", className)}
+        role="status"
+        aria-live="polite"
+        className={cn(
+          "s02-pop-in flex w-full max-w-md items-center gap-2.5 rounded-xl bg-muted/40 px-3 py-2.5 motion-reduce:animate-none",
+          className,
+        )}
       >
-        <CheckIcon className="size-4 shrink-0 text-foreground" />
+        <CheckIcon className="s02-check-pop size-4 shrink-0 text-rx-emerald motion-reduce:animate-none" />
         <p className="min-w-0 flex-1 truncate text-sm font-normal text-muted-foreground">
           Sent · <span className="text-foreground">{sent}</span>
         </p>
-        <Button variant="ghost" size="sm" onClick={() => setSent(null)} className="min-h-9 sm:min-h-7">
+        <Button
+          variant="ghost"
+          size="sm"
+          onClick={() => setSent(null)}
+          className="min-h-11 sm:min-h-7"
+        >
           Undo
         </Button>
       </div>
@@ -49,7 +59,10 @@ function HumanInputRequest({
   return (
     <div
       data-slot="human-input-request"
-      className={cn("flex w-full max-w-md flex-col gap-3 rounded-2xl bg-card p-4 shadow-[var(--shadow-card)]", className)}
+      className={cn(
+        "s02-reveal flex w-full max-w-md flex-col gap-3 rounded-2xl bg-card p-4 shadow-[var(--shadow-card)] motion-reduce:animate-none",
+        className,
+      )}
     >
       <p className="text-sm font-normal text-foreground">{prompt}</p>
       <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
@@ -65,11 +78,15 @@ function HumanInputRequest({
         />
         <div className="flex items-center gap-2 sm:shrink-0">
           {onSkip ? (
-            <Button variant="ghost" onClick={onSkip} className="min-h-10 flex-1 sm:min-h-9 sm:flex-initial">
+            <Button variant="ghost" onClick={onSkip} className="min-h-11 flex-1 sm:min-h-9 sm:flex-initial">
               Skip
             </Button>
           ) : null}
-          <Button onClick={submit} disabled={value.trim().length === 0} className="min-h-10 flex-1 sm:min-h-9 sm:flex-initial">
+          <Button
+            onClick={submit}
+            disabled={value.trim().length === 0}
+            className="min-h-11 flex-1 transition-opacity duration-150 ease-[var(--ease-snappy)] disabled:opacity-50 motion-reduce:transition-none sm:min-h-9 sm:flex-initial"
+          >
             Send
           </Button>
         </div>

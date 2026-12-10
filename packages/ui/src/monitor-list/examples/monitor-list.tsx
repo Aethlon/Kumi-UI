@@ -14,3 +14,5 @@ export function MonitorListExample() {
     </div>
   )
 }
+
+export default MonitorListExample

@@ -45,6 +45,31 @@ describe("EnvironmentView", () => {
     expect(environmentViewVariants({ variant: "quiet" })).toContain("bg-transparent")
   })
 
+  it("animates the mask swap and the action glyphs", () => {
+    const { container } = render(<EnvironmentView variables={VARIABLES} />)
+    expect(container.querySelector('[data-state="masked"]')?.className).toContain("s02-reveal")
+    fireEvent.click(screen.getByRole("button", { name: "Reveal SANDBOX_TOKEN" }))
+    expect(container.querySelector('[data-state="revealed"]')?.className).toContain("s02-reveal")
+    fireEvent.click(screen.getByRole("button", { name: "Copy SANDBOX_TOKEN" }))
+    expect(container.querySelectorAll("span.s02-check-pop").length).toBeGreaterThan(0)
+  })
+
+  it("staggers the list and keeps 44px action targets", () => {
+    const { container } = render(<EnvironmentView variables={VARIABLES} />)
+    const list = container.querySelector("ul")
+    expect(list?.className).toContain("s02-list-in")
+    expect(list?.className).toContain("motion-reduce:[&>*]:animate-none")
+    expect(screen.getByRole("button", { name: "Copy NODE_ENV" }).className).toContain("min-h-11")
+    expect(screen.getByRole("button", { name: "Reveal SANDBOX_TOKEN" }).className).toContain("min-w-11")
+    const secretRow = container.querySelector('[data-secret="true"]')
+    expect(secretRow?.querySelector('[class*="rx-amber"]')).toBeTruthy()
+  })
+
+  it("reveals the empty state with motion", () => {
+    render(<EnvironmentView variables={[]} />)
+    expect(screen.getByText("No environment variables set.").className).toContain("s02-reveal")
+  })
+
   it("example reports the last copied key", () => {
     render(<Example />)
     fireEvent.click(screen.getByRole("button", { name: "Copy NODE_ENV" }))

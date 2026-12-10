@@ -57,3 +57,5 @@ export function VerdictCardExample() {
     </div>
   )
 }
+
+export default VerdictCardExample

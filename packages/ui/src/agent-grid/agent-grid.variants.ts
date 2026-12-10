@@ -21,7 +21,7 @@ export const agentGridTileVariants = cva(
         selected: "bg-accent/70 ring-1 ring-border/35",
       },
       interactive: {
-        true: "cursor-pointer focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none motion-safe:hover:-translate-y-px",
+        true: "cursor-pointer focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none active:scale-[0.98] motion-safe:hover:-translate-y-px",
         false: "",
       },
     },

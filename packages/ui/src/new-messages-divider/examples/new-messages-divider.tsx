@@ -22,3 +22,5 @@ export function NewMessagesDividerExample() {
     </div>
   )
 }
+
+export default NewMessagesDividerExample

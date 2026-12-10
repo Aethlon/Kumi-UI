@@ -9,8 +9,56 @@ const INITIAL: WatchdogCheck[] = [
   { id: "queue", label: "Job queue", status: "healthy", lastRun: "08:42", interval: "every 30s" },
 ]
 
+/* Living example: re-runs one check per tick (rotating), pauses on hover/focus,
+   hands over on interaction, and parks under prefers-reduced-motion. */
+function useLivingLoop(advance: () => void, intervalMs = 2600) {
+  const [hovered, setHovered] = React.useState(false)
+  const [focused, setFocused] = React.useState(false)
+  const [handedOver, setHandedOver] = React.useState(false)
+  const advanceRef = React.useRef(advance)
+
+  React.useEffect(() => {
+    advanceRef.current = advance
+  })
+
+  React.useEffect(() => {
+    if (handedOver || hovered || focused || typeof window === "undefined") return
+    if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return
+    const timer = window.setInterval(() => advanceRef.current(), intervalMs)
+    return () => window.clearInterval(timer)
+  }, [handedOver, hovered, focused, intervalMs])
+
+  return {
+    handOver: () => setHandedOver(true),
+    bind: {
+      onPointerEnter: () => setHovered(true),
+      onPointerLeave: () => setHovered(false),
+      onFocusCapture: () => setFocused(true),
+      onBlurCapture: () => setFocused(false),
+      onClickCapture: () => setHandedOver(true),
+    },
+  }
+}
+
 export function WatchdogPanelExample() {
   const [checks, setChecks] = React.useState<WatchdogCheck[]>(INITIAL)
+  const cursor = React.useRef(0)
+  const loop = useLivingLoop(() => {
+    cursor.current = (cursor.current + 1) % INITIAL.length
+    const target = cursor.current
+    setChecks((current) =>
+      current.map((check, index) =>
+        index === target
+          ? {
+              ...check,
+              status: check.status === "healthy" ? "degraded" : "healthy",
+              lastRun: "just now",
+              detail: check.status === "healthy" ? "heartbeat missed" : undefined,
+            }
+          : check,
+      ),
+    )
+  })
 
   function checkNow(id: string) {
     setChecks((current) =>
@@ -23,7 +71,7 @@ export function WatchdogPanelExample() {
   }
 
   return (
-    <div className="grid w-full max-w-md gap-3">
+    <div className="grid w-full max-w-md gap-3" {...loop.bind}>
       <WatchdogPanel checks={checks} onCheckNow={checkNow} />
       <p aria-live="polite" className="font-dotmatrix text-xs text-muted-foreground tabular-nums">
         {checks.every((check) => check.status === "healthy")
@@ -33,3 +81,5 @@ export function WatchdogPanelExample() {
     </div>
   )
 }
+
+export default WatchdogPanelExample

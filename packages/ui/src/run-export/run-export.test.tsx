@@ -35,6 +35,25 @@ describe("RunExport", () => {
     expect(onCopy).not.toHaveBeenCalled()
   })
 
+  it("stages the format menu, preview swap and copied feedback", async () => {
+    const { container } = render(<RunExport />)
+    const trigger = screen.getByRole("button", { name: "Open export format menu" })
+    expect(trigger.className).toContain("min-h-11")
+
+    fireEvent.click(trigger)
+    const menu = await screen.findByRole("menu")
+    expect(menu.className).toContain("s02-menu-in")
+    expect(menu.className).toContain("overscroll-contain")
+
+    fireEvent.click(screen.getByRole("menuitem", { name: /Export as JSON/ }))
+    expect(container.querySelector("pre")?.className).toContain("s02-reveal")
+    expect(container.querySelector("pre")?.className).toContain("overscroll-contain")
+    expect(await screen.findByText("COPIED")).toBeTruthy()
+    expect(screen.getByText("COPIED").className).toContain("s02-pop-in")
+    expect(screen.getByText("COPIED").className).toContain("text-rx-emerald")
+    expect(screen.getByText("COPIED").className).toContain("motion-reduce:animate-none")
+  })
+
   it("supports the quiet variant and example readout follows export", () => {
     expect(runExportVariants({ variant: "quiet" })).toContain("bg-transparent")
     render(<Example />)

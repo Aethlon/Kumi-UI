@@ -5,7 +5,7 @@ import { CaretRight } from "@phosphor-icons/react"
 import { cn } from "@kumi/utils"
 
 export const toolTraceRowVariants = cva(
-  "flex w-full min-w-0 items-center gap-3 rounded-lg border border-border/35 bg-card px-3 py-2.5 font-normal text-foreground transition-colors duration-150 ease-[var(--ease-snappy)]",
+  "group/row flex w-full min-w-0 items-center gap-3 rounded-lg border border-border/35 bg-card px-3 py-2.5 font-normal text-foreground [transition:background-color_200ms_var(--ease-snappy),border-color_200ms_var(--ease-snappy),box-shadow_200ms_var(--ease-snappy),color_200ms_var(--ease-snappy)] motion-reduce:transition-none",
   {
     variants: {
       variant: {
@@ -43,7 +43,7 @@ export interface ToolTraceRowProps extends Omit<React.HTMLAttributes<HTMLDivElem
 }
 
 const STATUS_DOT: Record<ToolTraceStatus, string> = {
-  running: "bg-brand animate-pulse motion-reduce:animate-none",
+  running: "bg-brand s02-breathe",
   complete: "bg-rx-emerald",
   error: "bg-rx-rose",
   pending: "bg-muted-foreground/50",
@@ -72,25 +72,41 @@ function ToolTraceRow({
   const duration = durationLabel ?? (durationMs !== undefined ? formatDuration(durationMs) : undefined)
   const classes = cn(
     toolTraceRowVariants({ variant, size }),
-    onSelect ? "cursor-pointer text-left hover:bg-accent/60 focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none" : "",
-    selected ? "ring-1 ring-brand/50" : "",
+    onSelect
+      ? "min-h-11 cursor-pointer text-left hover:bg-accent/60 focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none active:bg-accent/80"
+      : "",
+    selected ? "bg-accent/40 ring-1 ring-brand/50" : "",
     className,
   )
   const content = (
     <>
-      <span aria-hidden className={cn("size-2 shrink-0 rounded-full", STATUS_DOT[status])} />
+      <span
+        aria-hidden
+        data-status-dot={status}
+        className={cn(
+          "size-2 shrink-0 rounded-full transition-[background-color,opacity,transform] duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none motion-reduce:animate-none",
+          STATUS_DOT[status],
+        )}
+      />
       <span title={name} className="min-w-0 flex-1 truncate font-dotmatrix text-sm text-foreground">{name}</span>
       {startedAt ? (
         <span className="hidden shrink-0 font-dotmatrix text-xs whitespace-nowrap text-muted-foreground tabular-nums sm:inline">{startedAt}</span>
       ) : null}
       {tokens !== undefined ? (
-        <span className="hidden shrink-0 font-dotmatrix text-xs whitespace-nowrap text-muted-foreground tabular-nums min-[480px]:inline">{tokens} TOK</span>
+        <span key={tokens} data-motion="roll" className="hidden shrink-0 animate-[s02-item-in_0.24s_var(--ease-snappy)_both] font-dotmatrix text-xs whitespace-nowrap text-muted-foreground tabular-nums motion-reduce:animate-none min-[480px]:inline">{tokens} TOK</span>
       ) : null}
       {duration ? (
-        <span className="shrink-0 font-dotmatrix text-xs whitespace-nowrap text-muted-foreground tabular-nums">{duration}</span>
+        <span key={duration} data-motion="roll" className="shrink-0 animate-[s02-item-in_0.24s_var(--ease-snappy)_both] font-dotmatrix text-xs whitespace-nowrap text-muted-foreground tabular-nums motion-reduce:animate-none">{duration}</span>
       ) : null}
-      <span className="shrink-0 font-dotmatrix text-[0.65rem] tracking-widest whitespace-nowrap text-muted-foreground uppercase">{status}</span>
-      {onSelect ? <CaretRight size={14} weight="light" aria-hidden className="shrink-0 text-muted-foreground" /> : null}
+      <span className="shrink-0 font-dotmatrix text-[0.65rem] tracking-widest whitespace-nowrap text-muted-foreground uppercase transition-colors duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none">{status}</span>
+      {onSelect ? (
+        <CaretRight
+          size={14}
+          weight="light"
+          aria-hidden
+          className="shrink-0 text-muted-foreground transition-transform duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none group-hover/row:translate-x-0.5 group-focus-visible/row:translate-x-0.5"
+        />
+      ) : null}
     </>
   )
 

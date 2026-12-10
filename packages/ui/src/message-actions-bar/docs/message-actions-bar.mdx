@@ -25,12 +25,18 @@ import { MessageActionsBar } from "@kumi/ui/message-actions-bar"
 - `onReply` — shows the reply button when set.
 - `onCopy` / `onRegenerate` / `onFeedback` — forwarded to the shared `MessageActions` row; regenerate only renders when a handler is provided.
 - `revealOnHover` — fade in when a `group/message` ancestor is hovered or focused (desktop only; touch always shows the bar). Defaults to `true`.
+- `onLongPress` — holding the bar pins it open and fires this callback (shortcut; hover/focus and touch visibility remain the equivalents).
 - `variant` — `default | quiet`. `size` — `sm | md`.
 - Standard div props are forwarded to the root element.
 
 ## Accessibility
 
 The bar is a labelled toolbar; every action is a real button with a visible focus ring and a 40px touch target on small screens. Feedback buttons expose `aria-pressed`. Reveal is opacity-only, so keyboard focus always lands on a visible control.
+
+## Micro-interactions
+
+- Optional `onLongPress`: holding the bar for 500ms pins it open (`data-pinned-open`) and fires the callback, with a brand progress hairline under the bar while pressing. Hover/focus reveal (desktop) and always-visible touch layout remain the equivalents; `Shift+F10` / ContextMenu on the focused bar pin it too, Escape cancels a hold, and the click after a committed hold is swallowed.
+- Reply copies the shared 120ms press polish (scale 0.98) and a 44px touch target; copy/feedback polish comes from `MessageActions`.
 
 ## When to use
 

@@ -37,24 +37,21 @@ export default function RunTransitDemo() {
 
 ## API
 
-- `className` — string. Additional classes merged onto the root element.
-- `children` — ReactNode. Content rendered inside the component, where it accepts children.
-- Native props — standard HTML attributes for the underlying element (such as `id`, `aria-label`, and event handlers) are forwarded where the component renders a native element.
+- `origin` / `destination` — `{ label }` endpoints of the route.
+- `progress` — 0–1 fraction travelled.
+- `eta` / `elapsed` / `remaining` — number of minutes or a ready-made clock string.
+- `delayed` / `className`.
 
 ## Accessibility
 
-- Run state is written out in text (running, paused, blocked, done) — never color alone.
-- Approve / deny actions are real buttons reachable with Tab and operable with Enter or Space.
-- Interactive elements keep a visible focus-visible ring — it is never removed.
-- Icon-only controls carry an aria-label, and state is never conveyed by color alone.
-- Keyboard: `Tab` — Reach decision actions (approve, deny, undo).
+- The bar is a `progressbar` with `aria-valuenow` and `aria-valuetext`; elapsed, ETA and percent are printed text.
+- Delayed state is a text badge ("DELAYED") plus the amber tone, never colour alone.
 
 ## Motion
 
-- State morphs (pending → approved, running → complete) fade and shift a few pixels with ease-smooth.
-- Spinners and breathing dots are the only continuous motion, and they stop when the state settles.
-- prefers-reduced-motion is honoured globally, so motion collapses for users who request it.
-- Transitions are eased tweens only — never spring physics.
+- The route fill and riding marker ease from zero to the real progress once on mount, then tween `width`/`left` with `--ease-smooth` as progress changes.
+- The delayed badge and destination marker transition colour; ETA labels pop on change.
+- `prefers-reduced-motion` removes the tween entirely and renders the final position.
 
 ## When to use
 

@@ -33,4 +33,23 @@ describe("RunMetrics", () => {
     expect(screen.getByText(/STEPS \/ 13/)).toBeTruthy()
     expect(screen.getByText("50,050")).toBeTruthy()
   })
+
+  it("staggers the telemetry grid and re-keys values on change", () => {
+    const { container, rerender } = render(<RunMetrics steps={12} />)
+    const strip = container.querySelector('[data-slot="agent-telemetry-strip"]') as HTMLElement
+    expect(strip.className).toContain("s02-list-in")
+
+    const value = screen.getByText("12")
+    expect(value.className).toContain("motion-safe:animate")
+    expect(value.className).toContain("motion-reduce:animate-none")
+
+    rerender(<RunMetrics steps={13} />)
+    expect(screen.getByText("13")).toBeTruthy()
+    expect(value.isConnected).toBe(false)
+  })
+
+  it("keeps the empty state on the same eased entrance", () => {
+    render(<RunMetrics />)
+    expect(screen.getByText(/No metrics captured/).className).toContain("motion-safe:animate")
+  })
 })

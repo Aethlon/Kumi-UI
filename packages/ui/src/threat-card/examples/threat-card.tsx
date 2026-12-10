@@ -22,3 +22,5 @@ export function ThreatCardExample() {
     </div>
   )
 }
+
+export default ThreatCardExample

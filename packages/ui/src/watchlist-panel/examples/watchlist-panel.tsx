@@ -14,3 +14,5 @@ export function WatchlistPanelExample() {
     </div>
   )
 }
+
+export default WatchlistPanelExample

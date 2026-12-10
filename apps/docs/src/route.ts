@@ -6,6 +6,8 @@ import { useEffect, useState } from "react"
  *   ""                    → landing (overview)
  *   "components"          → component browse index
  *   "components/<slug>"   → one component preview
+ *   "pages"               → full-page screens index
+ *   "pages/<slug>"        → one full-page screen (e.g. "pages/auth")
  *   "tokens"              → design tokens
  *   "installation"        → installation guide
  *   "theming"             → theming guide

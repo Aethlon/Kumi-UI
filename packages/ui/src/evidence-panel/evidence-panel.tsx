@@ -76,7 +76,7 @@ function EvidencePanel({
         <p className="min-w-0 flex-1 truncate text-sm font-normal text-foreground">
           {title}
         </p>
-        <p className="font-dotmatrix text-[0.65rem] whitespace-nowrap text-muted-foreground tabular-nums">
+        <p key={visible.length} className="s02-check-pop font-dotmatrix text-[0.65rem] whitespace-nowrap text-muted-foreground tabular-nums motion-reduce:animate-none">
           {visible.length} / {items.length} ITEMS
         </p>
       </div>
@@ -99,7 +99,7 @@ function EvidencePanel({
               aria-pressed={active}
               onClick={() => setFilter(entry.id)}
               className={cn(
-                "inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1 text-xs font-normal capitalize outline-none transition-[background-color,color,transform] duration-150 ease-[var(--ease-snappy)] focus-visible:ring-3 focus-visible:ring-ring/50",
+                "inline-flex min-h-9 items-center gap-1.5 rounded-lg px-2.5 py-1 text-xs font-normal capitalize outline-none transition-[background-color,color,transform] duration-150 ease-[var(--ease-snappy)] focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-[0.98] motion-reduce:transition-none",
                 active
                   ? "bg-primary text-primary-foreground"
                   : "bg-muted text-muted-foreground hover:text-foreground",
@@ -124,11 +124,15 @@ function EvidencePanel({
       </div>
 
       {visible.length === 0 ? (
-        <p className="pt-3 text-sm font-normal text-muted-foreground">
+        <p className="s02-reveal pt-3 text-sm font-normal text-muted-foreground">
           No evidence with this stance.
         </p>
       ) : (
-        <ul className="mt-3 grid gap-2 sm:grid-cols-2" aria-label="Evidence items">
+        <ul
+          key={filter}
+          className="s02-list-in mt-3 grid gap-2 motion-reduce:[&>*]:animate-none motion-reduce:[&>*]:opacity-100 sm:grid-cols-2"
+          aria-label="Evidence items"
+        >
           {visible.map((item) => {
             const stance = item.stance ?? "context"
             const confidence = Math.min(
@@ -139,8 +143,9 @@ function EvidencePanel({
             return (
               <li key={item.id} className="min-w-0">
                 <div
+                  data-open={expanded}
                   className={cn(
-                    "grid w-full min-w-0 gap-2 rounded-lg border border-border/35 bg-muted/40 p-3 transition-colors duration-150 ease-[var(--ease-snappy)]",
+                    "grid w-full min-w-0 gap-2 rounded-lg border border-border/35 bg-muted/40 p-3 transition-[background-color,box-shadow] duration-200 ease-[var(--ease-snappy)] hover:bg-muted/60 motion-reduce:transition-none",
                     expanded && "bg-muted/70 ring-2 ring-brand/50",
                   )}
                 >
@@ -149,12 +154,12 @@ function EvidencePanel({
                   aria-expanded={expanded}
                   aria-label={`Evidence: ${item.title}`}
                   onClick={() => toggle(item)}
-                  className="grid w-full min-w-0 gap-2 rounded-lg text-left outline-none transition-transform duration-150 ease-[var(--ease-snappy)] focus-visible:ring-3 focus-visible:ring-ring/50"
+                  className="grid w-full min-w-0 gap-2 rounded-lg text-left outline-none transition-transform duration-150 ease-[var(--ease-snappy)] focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-[0.99] motion-reduce:transition-none"
                 >
                   <span className="flex min-w-0 flex-wrap items-center gap-2">
                     <span
                       className={cn(
-                        "rounded-lg px-1.5 py-0.5 font-dotmatrix text-[0.6rem] tracking-widest",
+                        "rounded-lg px-1.5 py-0.5 font-dotmatrix text-[0.6rem] tracking-widest transition-colors duration-200 ease-[var(--ease-snappy)]",
                         STANCE_TONE[stance],
                       )}
                     >
@@ -175,10 +180,19 @@ function EvidencePanel({
                     label="Confidence"
                     className="max-w-none"
                   />
-                  {expanded && item.detail ? (
-                    <span className="s02-reveal block text-xs font-normal wrap-break-word text-muted-foreground">
-                      {item.detail}
-                    </span>
+                  {item.detail ? (
+                    <div
+                      aria-hidden={!expanded}
+                      inert={!expanded}
+                      className={cn(
+                        "grid grid-rows-[0fr] opacity-0 transition-[grid-template-rows,opacity] duration-200 ease-[var(--ease-smooth)] motion-reduce:transition-none",
+                        expanded && "grid-rows-[1fr] opacity-100",
+                      )}
+                    >
+                      <span className="min-h-0 overflow-hidden text-xs font-normal wrap-break-word text-muted-foreground">
+                        {item.detail}
+                      </span>
+                    </div>
                   ) : null}
                 </div>
               </li>

@@ -1,4 +1,4 @@
-import type { ComponentType } from "react"
+import { lazy, type ComponentType } from "react"
 
 import {
   CATALOG,
@@ -12,6 +12,12 @@ import {
  * Examples are auto-discovered from the component folders
  * (packages/ui/src/<slug>/examples/<slug>.tsx): dropping a file there
  * registers it in the viewer, and its raw source powers the Code tab.
+ *
+ * Metadata (slug/title/category/code) stays eager via the raw glob so the
+ * sidebar, palette and browse pages render without loading any demo.
+ * The demo components themselves are lazy: each example becomes its own
+ * chunk, fetched on demand by DemoFrame / ComponentsGrid through
+ * `loadDemoComponent`, keeping the main bundle free of ~300 examples.
  */
 
 interface DemoModule {
@@ -20,9 +26,8 @@ interface DemoModule {
 
 /* Literal patterns: Vite statically analyses import.meta.glob, so the glob
    cannot live in a constant. */
-const modules = import.meta.glob<DemoModule>(
+const loaders = import.meta.glob<DemoModule>(
   "../../../packages/ui/src/*/examples/*.tsx",
-  { eager: true },
 )
 const sources = import.meta.glob<string>("../../../packages/ui/src/*/examples/*.tsx", {
   eager: true,
@@ -38,23 +43,44 @@ function demoSlug(path: string): string {
 
 export interface DemoEntry extends CatalogEntry {
   slug: string
-  Component: ComponentType
   code: string
 }
 
-export const DEMOS: DemoEntry[] = Object.entries(modules)
-  .flatMap(([path, mod]) => {
+/* First loader per slug wins; the lazy component cache below keeps the
+   React.lazy identity stable across renders and mounts. */
+const loaderBySlug = new Map<string, () => Promise<DemoModule>>()
+for (const [path, load] of Object.entries(loaders)) {
+  const slug = demoSlug(path)
+  if (!loaderBySlug.has(slug)) loaderBySlug.set(slug, load)
+}
+
+const componentCache = new Map<string, ComponentType>()
+
+/**
+ * Returns the (cached) lazy component for a demo slug, or null when no
+ * example file exists for it. Rendering it requires a <Suspense> boundary.
+ */
+export function loadDemoComponent(slug: string): ComponentType | null {
+  const loader = loaderBySlug.get(slug)
+  if (!loader) return null
+  let cached = componentCache.get(slug)
+  if (!cached) {
+    cached = lazy(loader)
+    componentCache.set(slug, cached)
+  }
+  return cached
+}
+
+export const DEMOS: DemoEntry[] = Object.entries(sources)
+  .flatMap(([path, code]) => {
     const slug = demoSlug(path)
     const meta = CATALOG[slug]
-    // A registered example without a default export would render as
-    // `undefined` and crash the page with React error #130.
-    if (!meta || typeof mod.default !== "function") return []
+    if (!meta || !loaderBySlug.has(slug)) return []
     return [
       {
         slug,
         ...meta,
-        Component: mod.default,
-        code: sources[path] ?? "",
+        code: code ?? "",
       },
     ]
   })

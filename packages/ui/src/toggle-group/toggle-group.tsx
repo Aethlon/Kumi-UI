@@ -75,6 +75,9 @@ function ToggleGroupItem({
           variant: context.variant || variant,
           size: context.size || size,
         }),
+        // Press polish after the toggle variants so the 120ms snappy
+        // transform/background transition wins over transition-all.
+        "min-h-11 touch-manipulation transition-[transform,background-color,color,border-color] duration-[120ms] ease-[var(--ease-snappy)] motion-reduce:transition-none active:scale-[0.98] sm:min-h-9",
         className
       )}
       {...props}

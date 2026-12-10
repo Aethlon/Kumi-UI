@@ -3,10 +3,10 @@
   "name": "plan-vs-actual",
   "type": "registry:ui",
   "title": "Plan vs actual",
-  "description": "Actual execution bars layered over dashed planned estimates.",
+  "description": "Actual execution bars layered over dashed planned estimates, with a variance verdict.",
   "category": "Agents",
   "version": "0.1.0",
-  "status": "ready",
+  "status": "stable",
   "files": [
     {
       "path": "packages/ui/src/plan-vs-actual/plan-vs-actual.tsx",
@@ -19,5 +19,8 @@
     "keyboardNavigation": true,
     "responsive": true,
     "reducedMotion": true
-  }
+  },
+  "dependencies": ["@phosphor-icons/react"],
+  "registryDependencies": [],
+  "tags": ["plan-vs-actual", "agents", "timing", "variance"]
 }

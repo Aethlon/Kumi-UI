@@ -38,7 +38,9 @@ import { KnowledgePanel } from "@kumi/ui/knowledge-panel"
 
 ## Motion
 
-- Background and bar transitions use eased tweens; reduced-motion is honoured globally.
+- Switching tabs replays a keyed `s02-reveal` on the panel and `s02-list-in` staggers the rows (stagger capped at ~300ms); nothing swaps instantly.
+- A fact's selection dot pops in with `s02-check-pop`, its row highlight tweens, and the confidence bar fills with a `--duration-layout` `--ease-smooth` transition.
+- Tabs and fact rows keep 44px targets on touch, carry press feedback, and collapse to compact heights from `sm:` up. All motion is disabled under `prefers-reduced-motion`.
 
 ## When to use
 

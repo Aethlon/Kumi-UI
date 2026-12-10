@@ -106,7 +106,7 @@ function ActionList({
           aria-hidden
           className={cn(
             "size-1.5 shrink-0 rounded-full",
-            autonomous ? "bg-brand" : "bg-muted-foreground/60",
+            autonomous ? "bg-brand" : "bg-rx-amber",
           )}
         />
         <p className="text-micro">{heading}</p>
@@ -205,7 +205,7 @@ function AutonomyDial({ steps = DEFAULT_STEPS, value, defaultValue, onValueChang
     >
       <div className="flex items-baseline justify-between gap-3">
         <p className="text-micro">Autonomy level</p>
-        <p className="font-dotmatrix text-xs text-muted-foreground">
+        <p key={index} className="s02-pop-in font-dotmatrix text-xs text-muted-foreground">
           STOP {steps.length ? index + 1 : 0}/{steps.length}
         </p>
       </div>
@@ -247,6 +247,7 @@ function AutonomyDial({ steps = DEFAULT_STEPS, value, defaultValue, onValueChang
                 stroke={stopIndex === index ? "var(--brand)" : "var(--muted-foreground)"}
                 strokeWidth={2}
                 strokeLinecap="round"
+                className="transition-[stroke] duration-200 ease-[var(--ease-snappy)]"
               />
             )
           })}
@@ -288,11 +289,12 @@ function AutonomyDial({ steps = DEFAULT_STEPS, value, defaultValue, onValueChang
               type="button"
               role="radio"
               aria-checked={active}
+              data-active={active || undefined}
               tabIndex={active ? 0 : -1}
               onClick={() => select(stopIndex)}
               onKeyDown={(event) => handleKeyDown(event, stopIndex)}
               className={cn(
-                "flex flex-col items-center gap-1.5 rounded-lg px-2 py-1 outline-none transition-colors duration-200 ease-[var(--ease-snappy)] focus-visible:ring-3 focus-visible:ring-ring/50",
+                "flex min-h-11 flex-col items-center gap-1.5 rounded-lg px-2 py-1.5 outline-none transition-[background-color,color,transform] duration-200 ease-[var(--ease-snappy)] hover:bg-muted/40 active:scale-[0.97] focus-visible:ring-3 focus-visible:ring-ring/50 sm:min-h-0",
                 stopIndex === 0 && "items-start text-left",
                 stopIndex === steps.length - 1 && "items-end text-right",
               )}
@@ -300,8 +302,8 @@ function AutonomyDial({ steps = DEFAULT_STEPS, value, defaultValue, onValueChang
               <span
                 aria-hidden
                 className={cn(
-                  "size-1.5 rounded-full transition-colors duration-200 ease-[var(--ease-snappy)]",
-                  active ? "bg-brand" : "bg-muted-foreground/50",
+                  "size-1.5 rounded-full transition-[background-color,transform] duration-200 ease-[var(--ease-snappy)]",
+                  active ? "scale-125 bg-brand" : "bg-muted-foreground/50",
                 )}
               />
               <span

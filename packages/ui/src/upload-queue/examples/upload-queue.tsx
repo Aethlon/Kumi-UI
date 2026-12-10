@@ -12,10 +12,21 @@ const INITIAL: UploadQueueItem[] = [
 
 let counter = 4
 
+function prefersReducedMotion() {
+  return (
+    typeof window !== "undefined" &&
+    typeof window.matchMedia === "function" &&
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches
+  )
+}
+
 export function UploadQueueExample() {
   const [items, setItems] = React.useState<UploadQueueItem[]>(INITIAL)
+  const [paused, setPaused] = React.useState(false)
+  const [stopped, setStopped] = React.useState(false)
 
   React.useEffect(() => {
+    if (paused || stopped || prefersReducedMotion()) return
     const timer = window.setInterval(() => {
       setItems((current) => {
         const activeIndex = current.findIndex((item) => item.status === "uploading")
@@ -34,7 +45,7 @@ export function UploadQueueExample() {
       })
     }, 180)
     return () => window.clearInterval(timer)
-  }, [])
+  }, [paused, stopped])
 
   function addFile() {
     const id = `a${counter}`
@@ -54,7 +65,16 @@ export function UploadQueueExample() {
   const doneCount = items.filter((item) => item.status === "complete").length
 
   return (
-    <div className="grid w-full max-w-md gap-3">
+    <div
+      className="grid w-full max-w-md gap-3"
+      onMouseEnter={() => setPaused(true)}
+      onMouseLeave={() => setPaused(false)}
+      onFocus={() => setPaused(true)}
+      onBlur={(event) => {
+        if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setPaused(false)
+      }}
+      onPointerDownCapture={() => setStopped(true)}
+    >
       <UploadQueue
         items={items}
         onRemove={(item) => setItems((current) => current.filter((entry) => entry.id !== item.id))}
@@ -76,16 +96,30 @@ export function UploadQueueExample() {
         }
       />
       <div className="flex flex-wrap items-center gap-2">
-        <Button type="button" size="sm" variant="outline" onClick={addFile}>
+        <Button type="button" size="sm" variant="outline" onClick={addFile} className="min-h-11 sm:min-h-8">
           Add a file
         </Button>
-        <Button type="button" size="sm" variant="ghost" onClick={() => setItems(INITIAL)}>
+        <Button
+          type="button"
+          size="sm"
+          variant="ghost"
+          className="min-h-11 sm:min-h-8"
+          onClick={() => {
+            setItems(INITIAL)
+            setStopped(false)
+          }}
+        >
           Reset queue
         </Button>
-        <span className="font-dotmatrix text-xs text-muted-foreground">
+        <span key={doneCount} className="s02-pop-in inline-block font-dotmatrix text-xs text-muted-foreground tabular-nums motion-reduce:animate-none">
           {doneCount}/{items.length} COMPLETE
         </span>
       </div>
+      <p className="text-xs font-normal text-muted-foreground">
+        Hold a row to reveal its actions; the buttons themselves always stay reachable.
+      </p>
     </div>
   )
 }
+
+export default UploadQueueExample

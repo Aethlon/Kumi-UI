@@ -45,11 +45,37 @@ describe("TaskRouter", () => {
   it("exposes token-only variants", () => {
     expect(taskRouterVariants({ variant: "quiet" })).toContain("border-transparent")
   })
+
+  it("tweens switches, dims disabled rules, and rolls the enabled count", () => {
+    const { container } = render(<TaskRouter rules={RULES} />)
+    expect(container.querySelector("ul")?.className).toContain("s02-list-in")
+
+    const toggle = screen.getByRole("switch", { name: "Toggle Docs to Archivist routing rule" })
+    expect(toggle.getAttribute("data-slot")).toBe("switch")
+    expect(toggle.className).toContain("after:-inset-3.5")
+    expect(toggle.hasAttribute("data-checked")).toBe(true)
+
+    fireEvent.click(toggle)
+    expect(toggle.getAttribute("aria-checked")).toBe("false")
+    expect(toggle.hasAttribute("data-checked")).toBe(false)
+
+    const count = screen.getByLabelText("0 of 2 rules enabled").querySelector("span")
+    expect(count?.className).toContain("motion-safe:animate-")
+    expect(count?.className).toContain("motion-reduce:animate-none")
+
+    const disabledRow = container.querySelector('[data-enabled]')
+    expect(disabledRow).toBeNull()
+    const dimmed = [...container.querySelectorAll("li")].find((row) =>
+      row.textContent?.includes("Deploys to Builder"),
+    )
+    expect(dimmed?.className).toContain("opacity-60")
+  })
 })
 
 describe("TaskRouterExample", () => {
   it("enables a disabled rule from the example", () => {
-    render(<Example />)
+    const { container } = render(<Example />)
+    expect(container.querySelector('[data-autoplay="reduced"]')).toBeTruthy()
     fireEvent.click(screen.getByRole("switch", { name: "Toggle Deploys to Builder routing rule" }))
     expect(screen.getByText(/Deploys to Builder · on/)).toBeTruthy()
   })

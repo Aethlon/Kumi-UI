@@ -9,7 +9,7 @@
   "status": "stable",
   "files": [
     {
-      "path": "packages/ui/src/agents/permission-request/permission-request.tsx",
+      "path": "packages/ui/src/permission-request/permission-request.tsx",
       "type": "registry:ui"
     }
   ],
@@ -21,6 +21,8 @@
     "reducedMotion": true
   },
   "registryDependencies": [
+    "@kumi/icons",
+    "@kumi/utils",
     "button"
   ]
 }

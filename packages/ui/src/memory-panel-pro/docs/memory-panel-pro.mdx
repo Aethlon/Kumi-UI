@@ -38,7 +38,9 @@ import { MemoryPanelPro } from "@kumi/ui/memory-panel-pro"
 
 ## Motion
 
-- Hover and filter transitions use `--ease-snappy` tweens; reduced-motion is honoured globally.
+- The memory list cascades in with `s02-list-in`; the undo tray and restored entries pop in with `s02-pop-in`, so forgetting never makes a card vanish silently.
+- Counts, type chips and the selection ring tween on change (`150–200ms`, `--ease-snappy`), with press feedback on chips and undo.
+- The list scrolls inside its own `overscroll-contain` well; controls are 44px on touch. Reduced motion collapses every animation to its end state.
 
 ## When to use
 

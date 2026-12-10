@@ -1,6 +1,6 @@
 # Planner Card
 
-Compact plan card: aggregate pill, completion meter with done/total count, step-status dots and a "next step" line.
+Compact plan card: aggregate status pill, completion meter with done/total count, step-status dots and a "next step" line.
 
 ## When to use
 
@@ -19,7 +19,13 @@ Compact plan card: aggregate pill, completion meter with done/total count, step-
 
 ## Accessibility
 
-The status dots are decorative (`aria-hidden`) with a visually hidden text summary of every step and state; the meter announces done/total steps, and the next-step line is plain dotmatrix text. The advance control is a native button. Motion collapses under `prefers-reduced-motion`.
+The status dots are decorative (`aria-hidden`) with a visually hidden text summary of every step and state; the meter announces done/total steps, the next-step line is a polite live region, and the advance control is a native button that is 44px tall on touch. Motion collapses under `prefers-reduced-motion`.
+
+## Motion
+
+- Dots cascade in once on mount (`s02-list-in`, ≤ 290ms) and tween their tone/scale on status change.
+- The done/total counter and the next-step line rise briefly when their reading changes (`--ease-snappy`), never looping.
+- The meter fill transitions with the shared eased tween.
 
 ## Do / Don't
 

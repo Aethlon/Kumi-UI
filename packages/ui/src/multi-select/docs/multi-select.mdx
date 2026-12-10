@@ -61,3 +61,10 @@ export default function MultiSelectDemo() {
 
 - [`combobox`](#/docs/combobox) — Combobox
 - [`native-select`](#/docs/native-select) — Native select
+
+## Micro-interactions
+
+- The trigger is 44px tall on touch widths and presses at scale(0.98) over 120ms.
+- The "N selected" count re-keys and pops over 250ms when the selection changes.
+- Option rows are 44px on touch widths, highlighted rows translate 2px with a background tint over 150ms, and rows press at scale(0.98) over 120ms; the checkbox check pops in on selection.
+- Selected-option chips pop in and inherit the Chip long-press confirm (visible x button remains).

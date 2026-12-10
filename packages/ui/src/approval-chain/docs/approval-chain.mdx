@@ -16,7 +16,14 @@ npx shadcn@latest add @kumi/approval-chain
 
 ## Accessibility
 
-Interactive rows and actions are real buttons with visible text labels and the standard `focus-visible:ring-3 focus-visible:ring-ring/50` ring, so the full flow is keyboard reachable without a custom key handler. Status is always written out in text (never colour-only) and times and IDs use `font-dotmatrix`. A status line uses `aria-live="polite"` where the component reports an outcome. Motion is limited to short eased colour/opacity transitions (`--ease-snappy`); there is no auto-playing animation to disable, and the global reduced-motion rules collapse what remains.
+Interactive rows and actions are real buttons with visible text labels and the standard `focus-visible:ring-3 focus-visible:ring-ring/50` ring, so the full flow is keyboard reachable without a custom key handler. Status is always written out in text (never colour-only) and times and IDs use `font-dotmatrix`. A status line uses `aria-live="polite"` where the component reports an outcome.
+
+## Motion
+
+- The approved count re-pops on every change and the progress fill tweens over `--duration-layout` with `--ease-smooth`.
+- Rows keep a 200 ms `--ease-snappy` hover/current transition; the waiting row's avatar gains a brand ring and its dot breathes (live state only).
+- State badges carry a colored dot - emerald approved, amber waiting, sky pending, rose denied - beside the printed state word.
+- The list enters with one stagger (`s02-list-in`, ≤ 300 ms); `prefers-reduced-motion` collapses every entrance to its end state.
 
 ## When to use
 

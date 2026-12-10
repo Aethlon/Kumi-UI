@@ -26,6 +26,21 @@ const STATUS_BADGE_CLASS: Record<DeployStatus, string> = {
   "rolled-back": "",
 }
 
+/** Keeps an element mounted until its exit tween finishes. */
+function usePresence(open: boolean, duration = 200) {
+  const [mounted, setMounted] = React.useState(open)
+  React.useEffect(() => {
+    if (open) {
+      setMounted(true)
+      return
+    }
+    if (!mounted) return
+    const timer = setTimeout(() => setMounted(false), duration)
+    return () => clearTimeout(timer)
+  }, [open, mounted, duration])
+  return mounted
+}
+
 function DeployCard({
   className,
   variant = "default",
@@ -46,6 +61,7 @@ function DeployCard({
 }: DeployCardProps & DeployCardVariantProps) {
   const [confirming, setConfirming] = React.useState(false)
   const [rollingBack, setRollingBack] = React.useState(false)
+  const confirmMounted = usePresence(confirming)
 
   const effectiveStatus: DeployStatus =
     rollingBack && status === "live" ? "rolling-back" : status
@@ -71,6 +87,7 @@ function DeployCard({
       data-slot="deploy-card"
       data-status={effectiveStatus}
       data-confirming={confirming || undefined}
+      aria-busy={effectiveStatus === "deploying" || effectiveStatus === "rolling-back" || undefined}
       className={cn(deployCardVariants({ variant, size }), className)}
       {...props}
     >
@@ -93,7 +110,11 @@ function DeployCard({
           </Badge>
           <Badge
             variant="outline"
-            className={cn("font-dotmatrix text-[0.65rem]", STATUS_BADGE_CLASS[effectiveStatus])}
+            data-status={effectiveStatus}
+            className={cn(
+              "font-dotmatrix text-[0.65rem] transition-colors duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none",
+              STATUS_BADGE_CLASS[effectiveStatus],
+            )}
           >
             {STATUS_WORD[effectiveStatus]}
           </Badge>
@@ -136,7 +157,7 @@ function DeployCard({
             variant="secondary"
             size="sm"
             onClick={() => setConfirming(true)}
-            className="shrink-0 gap-1.5"
+            className="min-h-11 shrink-0 gap-1.5 active:scale-[0.98] sm:min-h-7"
           >
             <ArrowCounterClockwise size={14} weight="light" aria-hidden="true" data-icon="inline-start" />
             {rollbackLabel}
@@ -144,31 +165,59 @@ function DeployCard({
         </div>
       ) : null}
 
-      {confirming ? (
+      {confirmMounted ? (
         <div
-          role="group"
-          aria-label="Confirm rollback"
-          className="flex flex-col gap-2 rounded-lg border border-border/35 bg-muted/40 p-3"
+          data-slot="deploy-card-confirm"
+          data-open={confirming ? "true" : "false"}
+          className={cn(
+            "grid transition-[grid-template-rows,opacity] duration-200 ease-[var(--ease-smooth)] motion-reduce:transition-none",
+            confirming ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0",
+          )}
         >
-          <p className="text-sm text-foreground">
-            Roll back {title} in {environment}?
-          </p>
-          <p className="text-xs text-muted-foreground">
-            Traffic returns to the previous release. This cannot be undone from here.
-          </p>
-          <div className="flex flex-wrap items-center gap-2">
-            <Button type="button" size="sm" onClick={confirmRollback} className="shrink-0">
-              Confirm rollback
-            </Button>
-            <Button type="button" variant="ghost" size="sm" onClick={cancelRollback} className="shrink-0">
-              Cancel
-            </Button>
+          <div className="min-h-0 overflow-hidden">
+            <div
+              role="group"
+              aria-label="Confirm rollback"
+              aria-hidden={confirming ? undefined : true}
+              className="flex flex-col gap-2 rounded-lg border border-border/35 bg-muted/40 p-3 motion-safe:[animation:s02-item-in_240ms_var(--ease-snappy)_both]"
+            >
+              <p className="text-sm text-foreground">
+                Roll back {title} in {environment}?
+              </p>
+              <p className="text-xs text-muted-foreground">
+                Traffic returns to the previous release. This cannot be undone from here.
+              </p>
+              <div className="flex flex-wrap items-center gap-2">
+                <Button
+                  type="button"
+                  size="sm"
+                  onClick={confirmRollback}
+                  disabled={!confirming}
+                  className="min-h-11 shrink-0 active:scale-[0.98] sm:min-h-7"
+                >
+                  Confirm rollback
+                </Button>
+                <Button
+                  type="button"
+                  variant="ghost"
+                  size="sm"
+                  onClick={cancelRollback}
+                  disabled={!confirming}
+                  className="min-h-11 shrink-0 active:scale-[0.98] sm:min-h-7"
+                >
+                  Cancel
+                </Button>
+              </div>
+            </div>
           </div>
         </div>
       ) : null}
 
       {effectiveStatus === "rolling-back" ? (
-        <p aria-live="polite" className="flex items-center gap-2 text-sm text-muted-foreground">
+        <p
+          aria-live="polite"
+          className="flex items-center gap-2 text-sm text-muted-foreground motion-safe:[animation:s02-item-in_240ms_var(--ease-snappy)_both]"
+        >
           <CircleNotch
             size={16}
             weight="light"

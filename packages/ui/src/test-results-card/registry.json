@@ -14,7 +14,7 @@
     }
   ],
   "dependencies": ["@phosphor-icons/react", "class-variance-authority"],
-  "registryDependencies": ["utils"],
+  "registryDependencies": ["@kumi/utils"],
   "capabilities": {
     "ssr": true,
     "darkMode": true,

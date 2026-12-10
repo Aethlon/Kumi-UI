@@ -44,12 +44,17 @@ function DelegationPanel({
           ) : null}
         </div>
         <p className="shrink-0 font-dotmatrix text-xs text-muted-foreground tabular-nums" aria-live="polite">
-          {done}/{tasks.length} done
+          <span
+            key={done}
+            className="inline-block motion-safe:[animation:s02-item-in_240ms_var(--ease-snappy)_both]"
+          >
+            {done}/{tasks.length} done
+          </span>
         </p>
       </div>
 
       {tasks.length > 0 ? (
-        <ul className="flex flex-col gap-2">
+        <ul className="s02-list-in flex flex-col gap-2">
           {tasks.map((task) => {
             const status = STATUS_TONE[task.status]
             const progress = Math.min(100, Math.max(0, task.progress ?? 0))
@@ -57,7 +62,7 @@ function DelegationPanel({
               <button
                 type="button"
                 onClick={() => onSelectTask(task.id)}
-                className="min-w-0 flex-1 truncate text-left text-sm font-normal text-foreground outline-none transition-transform duration-[var(--duration-micro)] ease-[var(--ease-snappy)] focus-visible:ring-3 focus-visible:ring-ring/50"
+                className="min-h-11 min-w-0 flex-1 truncate rounded text-left text-sm font-normal text-foreground outline-none transition-[color,opacity,transform] duration-200 ease-[var(--ease-snappy)] focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-[0.99] active:opacity-70 sm:min-h-0 motion-reduce:transition-none"
               >
                 {task.title}
               </button>
@@ -71,7 +76,8 @@ function DelegationPanel({
               <li
                 key={task.id}
                 data-slot="delegation-row"
-                className="flex flex-col gap-1.5 rounded-lg border border-border/35 bg-background/60 px-2.5 py-2 transition-colors duration-[var(--duration-micro)] ease-[var(--ease-snappy)] hover:bg-muted/50"
+                data-status={task.status}
+                className="flex flex-col gap-1.5 rounded-lg border border-border/35 bg-background/60 px-2.5 py-2 transition-[background-color,border-color] duration-200 ease-[var(--ease-snappy)] hover:bg-muted/50 focus-within:bg-muted/50 motion-reduce:transition-none"
               >
                 <div className="flex items-center gap-2">
                   {titleNode}
@@ -80,23 +86,37 @@ function DelegationPanel({
                   </span>
                   <Badge
                     variant="outline"
-                    className={cn("shrink-0 font-dotmatrix text-[0.65rem]", status.className)}
+                    className={cn(
+                      "shrink-0 gap-1 font-dotmatrix text-[0.65rem] transition-colors duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none",
+                      status.className,
+                    )}
                   >
+                    <span
+                      aria-hidden
+                      className={cn(
+                        "size-1 rounded-full bg-current",
+                        task.status === "running" && "s02-breathe",
+                      )}
+                    />
                     {status.word}
                   </Badge>
                 </div>
                 {task.status === "running" ? (
-                  <Progress
-                    value={progress}
-                    aria-label={`${task.title}: ${progress}% complete`}
-                  />
+                  <div className="motion-safe:[animation:s02-item-in_240ms_var(--ease-snappy)_both]">
+                    <Progress
+                      value={progress}
+                      aria-label={`${task.title}: ${progress}% complete`}
+                    />
+                  </div>
                 ) : null}
               </li>
             )
           })}
         </ul>
       ) : (
-        <p className="text-sm font-normal text-muted-foreground">Nothing delegated yet.</p>
+        <p className="rounded-lg bg-muted/35 px-3 py-4 text-sm font-normal text-muted-foreground motion-safe:[animation:s02-item-in_240ms_var(--ease-snappy)_both]">
+          Nothing delegated yet.
+        </p>
       )}
     </section>
   )

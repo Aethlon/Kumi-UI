@@ -1,5 +1,5 @@
-import { fireEvent, render, screen } from "@testing-library/react"
-import { describe, expect, it, vi } from "vitest"
+import { act, fireEvent, render, screen } from "@testing-library/react"
+import { afterEach, describe, expect, it, vi } from "vitest"
 
 import { FileTreeNav } from "./file-tree-nav"
 import type { FileTreeNode } from "./file-tree-nav.types"
@@ -57,5 +57,60 @@ describe("FileTreeNav", () => {
     expect(container.querySelector('[data-slot="file-tree-nav"]')).toBeTruthy()
     expect(screen.getAllByText("CODE").length).toBeGreaterThan(0)
     expect(screen.getAllByText("IMAGE").length).toBeGreaterThan(0)
+  })
+
+  describe("micro-interactions", () => {
+    afterEach(() => {
+      vi.useRealTimers()
+    })
+
+    it("applies press polish, 44px rows and animated counts", () => {
+      const { container } = render(<FileTreeNav nodes={NODES} />)
+      const row = screen.getByRole("treeitem", { name: /^src/i })
+      expect(row.className).toContain("active:scale-[0.98]")
+      expect(row.className).toContain("duration-[120ms]")
+      expect(row.className).toContain("min-h-11")
+      expect(container.querySelector('[data-slot="file-tree-nav"] .s02-list-in')).toBeTruthy()
+      expect(row.querySelector(".s02-pop-in")?.textContent).toBe("2")
+    })
+
+    it("fires onLongPress after a 500ms hold without activating the row", () => {
+      vi.useFakeTimers()
+      const onLongPress = vi.fn()
+      const onActiveChange = vi.fn()
+      render(<FileTreeNav nodes={NODES} onLongPress={onLongPress} onActiveChange={onActiveChange} />)
+      const row = screen.getByRole("treeitem", { name: /guide\.md/i })
+      fireEvent.pointerDown(row, { button: 0, clientX: 6, clientY: 6 })
+      expect(row.getAttribute("data-holding")).toBe("true")
+      act(() => {
+        vi.advanceTimersByTime(500)
+      })
+      expect(onLongPress).toHaveBeenCalledWith(expect.objectContaining({ id: "doc" }))
+      fireEvent.click(row)
+      expect(onActiveChange).not.toHaveBeenCalled()
+    })
+
+    it("cancels the hold on pointer drift and Escape, fires on Shift+F10", () => {
+      vi.useFakeTimers()
+      const onLongPress = vi.fn()
+      render(<FileTreeNav nodes={NODES} onLongPress={onLongPress} />)
+      const row = screen.getByRole("treeitem", { name: /guide\.md/i })
+      fireEvent.pointerDown(row, { button: 0, clientX: 6, clientY: 6 })
+      fireEvent.pointerMove(row, { clientX: 24, clientY: 6 })
+      act(() => {
+        vi.advanceTimersByTime(600)
+      })
+      expect(onLongPress).not.toHaveBeenCalled()
+
+      fireEvent.pointerDown(row, { button: 0, clientX: 6, clientY: 6 })
+      fireEvent.keyDown(row, { key: "Escape" })
+      act(() => {
+        vi.advanceTimersByTime(600)
+      })
+      expect(onLongPress).not.toHaveBeenCalled()
+
+      fireEvent.keyDown(row, { key: "F10", shiftKey: true })
+      expect(onLongPress).toHaveBeenCalledTimes(1)
+    })
   })
 })

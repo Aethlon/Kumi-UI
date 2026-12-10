@@ -53,17 +53,16 @@ The coder's patch caps backoff at two seconds with jitter and adds a circuit bre
 
 ## Accessibility
 
-- Run state is written out in text (running, paused, blocked, done) — never color alone.
-- Approve / deny actions are real buttons reachable with Tab and operable with Enter or Space.
-- Interactive elements keep a visible focus-visible ring — it is never removed.
-- Icon-only controls carry an aria-label, and state is never conveyed by color alone.
-- Keyboard: `Tab` — Reach decision actions (approve, deny, undo).
+- Each pointer is a real `button` labelled `"<name>: <comment>"`, with `aria-expanded` and `aria-describedby` wired to its tooltip.
+- Comments open on hover, focus, click/tap or Enter, and close again with `Escape` or a second activation.
+- Identity hues (violet, sky, emerald) always sit beside the printed agent name; color is never the only carrier.
+- The 44px hit area is padded around the pointer glyph, and the overlay is not hidden from assistive tech.
 
 ## Motion
 
-- State morphs (pending → approved, running → complete) fade and shift a few pixels with ease-smooth.
-- Spinners and breathing dots are the only continuous motion, and they stop when the state settles.
-- prefers-reduced-motion is honoured globally, so motion collapses for users who request it.
+- Pointers drift with a calm eased follow; the loop stops entirely under `prefers-reduced-motion`.
+- Tooltips stage their entrance (fade + 4px scale, `--duration-tooltip-in`) and a faster exit, and flip to the left near the right edge so nothing overflows at 390px.
+- Chips lift on hover/focus and the caret breathes only while the cursor is live.
 - Transitions are eased tweens only — never spring physics.
 
 ## When to use

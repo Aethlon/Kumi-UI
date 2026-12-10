@@ -154,9 +154,12 @@ function Combobox({
     <ComboboxPrimitive.Item
       key={item.value}
       value={item.value}
-      className="flex cursor-default items-center gap-2 rounded-md px-2 py-1.5 text-sm font-normal text-muted-foreground outline-none select-none data-highlighted:bg-muted data-highlighted:text-foreground [&_svg]:size-4"
+      className="flex min-h-11 cursor-default touch-manipulation items-center gap-2 rounded-md px-2 py-1.5 text-sm font-normal text-muted-foreground outline-none transition-[background-color,color,transform] duration-150 ease-[var(--ease-snappy)] motion-reduce:transition-none select-none hover:bg-accent/80 hover:text-foreground active:scale-[0.98] data-highlighted:translate-x-0.5 data-highlighted:bg-muted data-highlighted:text-foreground sm:min-h-9 [&_svg]:size-4"
     >
-      <ComboboxPrimitive.ItemIndicator className="inline-flex size-4 shrink-0 items-center justify-center text-foreground">
+      <ComboboxPrimitive.ItemIndicator
+        className="s02-check-pop inline-flex size-4 shrink-0 items-center justify-center text-foreground"
+        style={{ animationDuration: "250ms" }}
+      >
         <CheckIcon />
       </ComboboxPrimitive.ItemIndicator>
       <span>{item.label}</span>
@@ -183,7 +186,7 @@ function Combobox({
         aria-busy={loading || undefined}
         data-loading={loading || undefined}
         className={cn(
-          "inline-flex h-9 w-full max-w-xs items-center gap-1 rounded-lg bg-muted/40 pr-1 pl-3 transition-[background-color,box-shadow] duration-200 ease-[var(--ease-snappy)] outline-none hover:bg-muted/60 focus-within:bg-muted focus-within:ring-2 focus-within:ring-ring/50 data-disabled:opacity-50",
+          "inline-flex min-h-11 w-full max-w-xs items-center gap-1 rounded-lg bg-muted/40 pr-1 pl-3 transition-[background-color,box-shadow] duration-[120ms] ease-[var(--ease-snappy)] outline-none motion-reduce:transition-none hover:bg-muted/60 focus-within:bg-muted focus-within:ring-2 focus-within:ring-ring/50 data-disabled:opacity-50 sm:min-h-9",
           className,
         )}
       >
@@ -193,13 +196,13 @@ function Combobox({
         />
         <ComboboxPrimitive.Clear
           aria-label="Clear"
-          className="inline-flex size-6 shrink-0 items-center justify-center rounded-md text-muted-foreground outline-none transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:ring-2 focus-visible:ring-ring/60 [&_svg]:size-3.5"
+          className="inline-flex size-10 shrink-0 touch-manipulation items-center justify-center rounded-md text-muted-foreground outline-none transition-[background-color,color,transform] duration-[120ms] ease-[var(--ease-snappy)] motion-reduce:transition-none hover:bg-accent hover:text-accent-foreground active:scale-[0.98] focus-visible:ring-2 focus-visible:ring-ring/60 sm:size-6 [&_svg]:size-3.5"
         >
           <XIcon />
         </ComboboxPrimitive.Clear>
         <ComboboxPrimitive.Trigger
           aria-label="Open list"
-          className="inline-flex size-6 shrink-0 items-center justify-center rounded-md text-muted-foreground outline-none transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:ring-2 focus-visible:ring-ring/60 [&_svg]:size-4"
+          className="inline-flex size-10 shrink-0 touch-manipulation items-center justify-center rounded-md text-muted-foreground outline-none transition-[background-color,color,transform] duration-[120ms] ease-[var(--ease-snappy)] motion-reduce:transition-none hover:bg-accent hover:text-accent-foreground active:scale-[0.98] focus-visible:ring-2 focus-visible:ring-ring/60 sm:size-6 [&_svg]:size-4"
         >
           <ChevronDownIcon />
         </ComboboxPrimitive.Trigger>

@@ -1,3 +1,4 @@
+import * as React from "react"
 import { CircleNotch, Warning } from "@phosphor-icons/react"
 
 import { cn } from "@kumi/utils"
@@ -16,6 +17,11 @@ const STATUS_LABEL: Record<RootCauseStatus, string> = {
   confirmed: "CONFIRMED",
 }
 
+/* Stagger rows in on mount, capped so the cascade tops out at 300ms. */
+function revealDelay(index: number) {
+  return { animationDelay: `${Math.min(index, 9) * 30}ms` }
+}
+
 function StatusGlyph({ status }: { status: RootCauseStatus }) {
   if (status === "checking") {
     return (
@@ -23,7 +29,7 @@ function StatusGlyph({ status }: { status: RootCauseStatus }) {
         size={15}
         weight="light"
         aria-hidden
-        className="shrink-0 animate-spin text-muted-foreground"
+        className="shrink-0 animate-spin text-rx-sky motion-reduce:animate-none"
       />
     )
   }
@@ -32,7 +38,7 @@ function StatusGlyph({ status }: { status: RootCauseStatus }) {
       aria-hidden
       className={cn(
         "flex size-[15px] shrink-0 items-center justify-center font-dotmatrix text-xs",
-        status === "confirmed" ? "text-brand" : "text-muted-foreground",
+        status === "confirmed" ? "s02-check-pop text-brand motion-reduce:animate-none" : "text-muted-foreground",
       )}
     >
       {status === "confirmed" ? "✓" : "✕"}
@@ -58,13 +64,19 @@ function RootCauseTree({
   const root = failure ?? rootLabel ?? "Run failure"
   const confirmed = hypotheses.find((hypothesis) => hypothesis.status === "confirmed")
   const checking = hypotheses.filter((hypothesis) => hypothesis.status === "checking").length
+  const [mounted, setMounted] = React.useState(false)
+
+  React.useEffect(() => {
+    setMounted(true)
+  }, [])
 
   return (
     <section
       data-slot="root-cause-tree"
       data-cause={confirmed?.label}
+      aria-label={title}
       className={cn(
-        "flex w-full max-w-xl flex-col gap-4 rounded-2xl bg-card p-4 shadow-[var(--shadow-card)]",
+        "flex w-full max-w-xl min-w-0 flex-col gap-4 rounded-2xl bg-card p-4 shadow-[var(--shadow-card)]",
         className,
       )}
     >
@@ -76,9 +88,9 @@ function RootCauseTree({
       </div>
 
       <div className="flex flex-col">
-        <div className="flex items-center gap-2.5 self-start rounded-xl bg-rx-rose/10 px-3 py-2">
+        <div className="s02-reveal flex items-center gap-2.5 self-start rounded-xl bg-rx-rose/10 px-3 py-2 motion-reduce:animate-none">
           <Warning size={15} weight="light" aria-hidden className="shrink-0 text-rx-rose" />
-          <p className="text-sm font-normal text-foreground">{root}</p>
+          <p className="min-w-0 text-sm font-normal wrap-break-word text-foreground">{root}</p>
         </div>
 
         {hypotheses.length === 0 ? (
@@ -94,15 +106,16 @@ function RootCauseTree({
                 <li
                   key={`${hypothesis.label}-${index}`}
                   data-status={hypothesis.status}
+                  style={revealDelay(index)}
                   className={cn(
-                    "relative flex gap-3 py-2.5 pr-2 pl-5 transition-colors duration-[var(--duration-layout)] ease-[var(--ease-smooth)]",
+                    "s02-reveal relative flex gap-3 py-2.5 pr-2 pl-5 transition-colors duration-[var(--duration-layout)] ease-[var(--ease-smooth)] motion-reduce:animate-none motion-reduce:transition-none",
                     isConfirmed && "-ml-px rounded-r-xl bg-brand/10",
                   )}
                 >
                   <span
                     aria-hidden
                     className={cn(
-                      "absolute top-1/2 left-0 h-px w-4",
+                      "absolute top-1/2 left-0 h-px w-4 transition-colors duration-200 ease-[var(--ease-snappy)]",
                       isConfirmed ? "bg-brand" : "bg-border/60",
                       isLast && "h-[calc(50%+1px)]",
                     )}
@@ -110,7 +123,10 @@ function RootCauseTree({
                   {isConfirmed ? (
                     <span
                       aria-hidden
-                      className="absolute top-0 bottom-0 -left-px w-0.5 rounded-full bg-brand"
+                      className={cn(
+                        "absolute top-0 bottom-0 -left-px w-0.5 origin-top rounded-full bg-brand transition-transform duration-300 ease-[var(--ease-smooth)] motion-reduce:transition-none",
+                        mounted ? "scale-y-100" : "scale-y-0",
+                      )}
                     />
                   ) : null}
                   <StatusGlyph status={hypothesis.status} />
@@ -118,7 +134,7 @@ function RootCauseTree({
                     <div className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
                       <p
                         className={cn(
-                          "text-sm font-normal",
+                          "text-sm font-normal transition-colors duration-200 ease-[var(--ease-snappy)]",
                           isConfirmed
                             ? "text-brand"
                             : hypothesis.status === "ruled-out"
@@ -130,8 +146,8 @@ function RootCauseTree({
                       </p>
                       <span
                         className={cn(
-                          "font-dotmatrix text-[0.6rem] tracking-widest uppercase",
-                          isConfirmed ? "text-brand" : "text-muted-foreground",
+                          "font-dotmatrix text-[0.6rem] tracking-widest uppercase transition-colors duration-200 ease-[var(--ease-snappy)]",
+                          isConfirmed ? "text-brand" : hypothesis.status === "checking" ? "text-rx-sky" : "text-muted-foreground",
                         )}
                       >
                         {STATUS_LABEL[hypothesis.status]}
@@ -152,7 +168,13 @@ function RootCauseTree({
 
       <p className="font-dotmatrix text-[0.65rem] tracking-widest tabular-nums uppercase">
         <span className="text-muted-foreground">CAUSE / </span>
-        <span className={confirmed ? "text-brand" : "text-muted-foreground"}>
+        <span
+          key={confirmed?.label ?? "unconfirmed"}
+          className={cn(
+            "s02-pop-in inline-block motion-reduce:animate-none",
+            confirmed ? "text-brand" : "text-muted-foreground",
+          )}
+        >
           {confirmed ? confirmed.label : "UNCONFIRMED"}
         </span>
       </p>

@@ -40,4 +40,15 @@ describe("AgentIdentityExample", () => {
     expect(screen.getByText("Online")).toBeTruthy()
     expect(screen.getByText(/Status \/ online/)).toBeTruthy()
   })
+
+  it("re-plays the pill tween on every status change", () => {
+    const { container, rerender } = render(<AgentIdentity name="Atlas" status="running" />)
+    const first = container.querySelector('[data-slot="agent-identity-status"]')
+    expect(first?.className).toContain("s02-pop-in")
+    rerender(<AgentIdentity name="Atlas" status="complete" />)
+    const second = container.querySelector('[data-slot="agent-identity-status"]')
+    expect(second).not.toBe(first)
+    expect(second?.className).toContain("motion-reduce:animate-none")
+    expect(screen.getByText("Done")).toBeTruthy()
+  })
 })

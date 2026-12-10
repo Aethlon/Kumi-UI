@@ -37,6 +37,24 @@ describe("RunCompare", () => {
     expect(screen.getByText(/No comparable metrics/)).toBeTruthy()
   })
 
+  it("stages rows in and pops delta badges on highlight changes", () => {
+    const { container } = render(<RunCompare left={LEFT} right={RIGHT} />)
+    const rows = container.querySelectorAll("ol > li")
+    expect(rows.length).toBe(4)
+    expect(rows[0]?.className).toContain("s02-reveal")
+    expect(rows[0]?.className).toContain("motion-reduce:animate-none")
+    expect((rows[1] as HTMLElement).style.animationDelay).toBe("30ms")
+
+    const delta = screen.getByText("-12,000")
+    expect(delta.className).toContain("s02-pop-in")
+    expect(delta.className).toContain("motion-reduce:animate-none")
+
+    fireEvent.click(screen.getByRole("checkbox", { name: "Highlight differences" }))
+    fireEvent.click(screen.getByRole("checkbox", { name: "Highlight differences" }))
+    expect(screen.getByText("-12,000").className).toContain("s02-pop-in")
+    expect(container.querySelector("label")?.className).toContain("min-h-11")
+  })
+
   it("supports the quiet variant and example swaps candidate", () => {
     expect(runCompareVariants({ variant: "quiet" })).toContain("bg-transparent")
     render(<Example />)

@@ -46,6 +46,22 @@ describe("RunDetail", () => {
     expect(screen.getByText("Step 4 timed out after 120s")).toBeTruthy()
   })
 
+  it("stages state changes: progress pop, telemetry reveal, error notice", () => {
+    const { container, rerender } = render(<RunDetail run={RUN} />)
+    const pct = container.querySelector(".s02-pop-in")
+    expect(pct?.textContent).toBe("62%")
+    expect(pct?.className).toContain("motion-reduce:animate-none")
+    expect(container.querySelector('[data-slot="agent-telemetry-strip"]')?.className).toContain("s02-reveal")
+
+    rerender(<RunDetail run={{ ...RUN, progress: 81 }} />)
+    expect(container.querySelector(".s02-pop-in")?.textContent).toBe("81%")
+
+    rerender(<RunDetail run={{ ...RUN, status: "failed", error: "Step 4 timed out" }} />)
+    const alert = screen.getByRole("alert")
+    expect(alert.className).toContain("s02-pop-in")
+    expect(alert.className).toContain("motion-reduce:animate-none")
+  })
+
   it("exposes token-only variants", () => {
     expect(runDetailVariants({ variant: "quiet" })).toContain("border-transparent")
   })

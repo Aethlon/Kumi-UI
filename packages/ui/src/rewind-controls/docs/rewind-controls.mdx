@@ -18,7 +18,13 @@ npx shadcn@latest add @kumi/rewind-controls
 
 ## Accessibility
 
-Interactive rows and actions are real buttons with visible text labels and the standard `focus-visible:ring-3 focus-visible:ring-ring/50` ring, so the full flow is keyboard reachable without a custom key handler. Status is always written out in text (never colour-only) and times and IDs use `font-dotmatrix`. A status line uses `aria-live="polite"` where the component reports an outcome. Motion is limited to short eased colour/opacity transitions (`--ease-snappy`); there is no auto-playing animation to disable, and the global reduced-motion rules collapse what remains.
+Interactive rows and actions are real buttons with visible text labels and the standard `focus-visible:ring-3 focus-visible:ring-ring/50` ring, so the full flow is keyboard reachable without a custom key handler. Status is always written out in text (never colour-only) and times and IDs use `font-dotmatrix`. A status line uses `aria-live="polite"` where the component reports an outcome.
+
+## Motion
+
+- The inspected step label, play/pause icon and rewind readout pop in on change instead of swapping silently.
+- Step dots tween colour and scale; the progress fill eases to the new width; the scrubber and icon controls keep 44px touch targets on phones.
+- Motion is limited to short eased transitions (`--ease-snappy`); there is no auto-playing animation, and the global reduced-motion rules collapse what remains to the end state.
 
 ## When to use
 

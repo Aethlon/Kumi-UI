@@ -25,3 +25,5 @@ export function SavedPromptsExample() {
     </div>
   )
 }
+
+export default SavedPromptsExample

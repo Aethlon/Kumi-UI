@@ -39,12 +39,31 @@ describe("AgentPanelHeader", () => {
     expect(agentPanelHeaderVariants({ variant: "default" })).toContain("border-border/25")
     expect(agentPanelHeaderVariants({ sticky: true })).toContain("sticky")
     expect(agentPanelHeaderVariants({ sticky: true })).toContain("bg-card")
+    // Sticky bars respect the top safe area and keep a hairline rim.
+    expect(agentPanelHeaderVariants({ sticky: true })).toContain("env(safe-area-inset-top)")
+    expect(agentPanelHeaderVariants({ sticky: true })).toContain("shadow-[var(--shadow-surface)]")
+  })
+
+  it("re-keys the count and status so state changes animate", () => {
+    const { container, rerender } = render(
+      <AgentPanelHeader title="Atlas" count={3} status="running" />,
+    )
+    const count = () => container.querySelector('[data-slot="agent-panel-header-count"]')
+    const status = () => container.querySelector('[data-slot="agent-panel-header-status"]')
+    expect(count()?.className).toContain("s02-pop-in")
+    expect(count()?.className).toContain("motion-reduce:animate-none")
+    expect(status()?.className).toContain("s02-pop-in")
+
+    rerender(<AgentPanelHeader title="Atlas" count={4} status="complete" />)
+    expect(count()?.textContent).toBe("4")
+    expect(screen.getByText("Done")).toBeTruthy()
   })
 })
 
 describe("AgentPanelHeaderExample", () => {
   it("counts refreshes and toggles sticky", () => {
     const { container } = render(<Example />)
+    expect(container.querySelector("[data-living]")?.getAttribute("data-living")).toBe("static")
     fireEvent.click(screen.getByRole("button", { name: "Refresh" }))
     expect(screen.getByText(/Refreshes \/ 1/)).toBeTruthy()
     fireEvent.click(screen.getByRole("button", { name: "Sticky header" }))

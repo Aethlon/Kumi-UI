@@ -48,6 +48,7 @@ function RunBranchView({
   return (
     <AgentSurface
       data-slot="run-branch-view"
+      data-selected-branch={selected?.id}
       aria-label={title}
       className={cn(runBranchViewVariants({ density }), className)}
     >
@@ -56,26 +57,28 @@ function RunBranchView({
         title={title}
         subtitle={subtitle}
         right={
-          <Badge variant="outline" className="font-dotmatrix text-[0.65rem]">
+          <Badge key={branches.length} variant="outline" className="s02-pop-in font-dotmatrix text-[0.65rem] motion-reduce:animate-none">
             {branches.length} BRANCHES
           </Badge>
         }
       />
       {branches.length === 0 ? (
-        <p className="rounded-lg bg-muted/40 px-3 py-6 text-center text-sm font-normal text-muted-foreground">
+        <p className="s02-reveal rounded-lg bg-muted/40 px-3 py-6 text-center text-sm font-normal text-muted-foreground motion-reduce:animate-none">
           No branches yet. Fork the run to start a parallel branch.
         </p>
       ) : (
         <ul className="flex flex-col gap-1.5">
-          {branches.map((branch) => {
+          {branches.map((branch, index) => {
             const isCurrent = branch.id === currentId
             const isSelected = branch.id === selected?.id
             const pill = PILL[branch.status]
             return (
               <li
                 key={branch.id}
+                data-selected={isSelected || undefined}
+                style={{ animationDelay: `${Math.min(index, 9) * 30}ms` }}
                 className={cn(
-                  "flex items-center gap-1 rounded-lg px-2 transition-colors duration-150 ease-[var(--ease-snappy)]",
+                  "s02-reveal flex items-center gap-1 rounded-lg px-2 transition-colors duration-150 ease-[var(--ease-snappy)] motion-reduce:animate-none",
                   isSelected
                     ? "bg-muted/75 shadow-[var(--shadow-surface)]"
                     : "hover:bg-muted/40",
@@ -87,7 +90,7 @@ function RunBranchView({
                   aria-current={isCurrent ? "true" : undefined}
                   aria-label={`${branch.label}${isCurrent ? ", current branch" : ""}`}
                   onClick={() => select(branch.id)}
-                  className="flex min-w-0 flex-1 items-center gap-2.5 py-2 text-left outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
+                  className="flex min-h-11 min-w-0 flex-1 items-center gap-2.5 py-2 text-left outline-none transition-[transform,background-color] duration-150 ease-[var(--ease-snappy)] active:scale-[0.995] focus-visible:ring-3 focus-visible:ring-ring/50 motion-reduce:transition-none sm:min-h-0"
                 >
                   <AgentMark name={branch.agent ?? branch.label} size="sm" active={branch.status === "running" || isCurrent} />
                   <span className="flex min-w-0 flex-1 flex-col">
@@ -100,7 +103,11 @@ function RunBranchView({
                 {isCurrent ? (
                   <Badge className="shrink-0 font-dotmatrix text-[0.6rem]">CURRENT</Badge>
                 ) : pill ? (
-                  <AgentStatusPill status={pill.status} label={pill.label} className="hidden sm:inline-flex" />
+                  <AgentStatusPill
+                    status={pill.status}
+                    label={pill.label}
+                    className="hidden transition-[color,background-color,box-shadow] duration-200 ease-[var(--ease-snappy)] sm:inline-flex"
+                  />
                 ) : null}
                 {onForkBranch ? (
                   <Button
@@ -108,7 +115,7 @@ function RunBranchView({
                     size="icon-sm"
                     aria-label={`Fork ${branch.label}`}
                     onClick={() => onForkBranch(branch.id)}
-                    className="shrink-0"
+                    className="size-11 shrink-0 active:scale-[0.95] sm:size-7"
                   >
                     <GitFork size={16} weight="light" aria-hidden />
                   </Button>
@@ -119,12 +126,15 @@ function RunBranchView({
         </ul>
       )}
       {selected ? (
-        <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg bg-muted/40 px-3 py-2.5">
+        <div
+          key={selected.id}
+          className="s02-reveal flex flex-wrap items-center justify-between gap-2 rounded-lg bg-muted/40 px-3 py-2.5 motion-reduce:animate-none"
+        >
           <p className="min-w-0 flex-1 text-xs font-normal text-muted-foreground">
             {selected.detail ?? `${selected.label} · ${selected.head ?? "no head recorded"}`}
           </p>
           {onForkBranch ? (
-            <Button variant="secondary" size="xs" onClick={() => onForkBranch(selected.id)} className="shrink-0 gap-1">
+            <Button variant="secondary" size="xs" onClick={() => onForkBranch(selected.id)} className="min-h-11 shrink-0 gap-1 active:scale-[0.98] sm:min-h-6">
               <GitFork size={12} weight="light" aria-hidden />
               Fork branch
             </Button>

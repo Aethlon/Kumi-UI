@@ -40,3 +40,5 @@ export function ScrollToBottomButtonExample() {
     </div>
   )
 }
+
+export default ScrollToBottomButtonExample

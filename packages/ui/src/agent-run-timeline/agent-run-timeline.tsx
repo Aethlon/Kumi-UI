@@ -78,7 +78,24 @@ function AgentRunTimeline({
     >
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="grid min-w-0 gap-0.5">
-          <span className="text-micro">Run · {runStatus}</span>
+          <span className="text-micro flex items-center gap-1.5" aria-live="polite">
+            <span
+              aria-hidden
+              className={cn(
+                "size-1.5 shrink-0 rounded-full transition-colors duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none",
+                runStatus === "running" && "bg-rx-sky s02-breathe",
+                runStatus === "paused" && "bg-rx-amber",
+                runStatus === "cancelled" && "bg-rx-rose",
+              )}
+            />
+            Run ·{" "}
+            <span
+              key={runStatus}
+              className="inline-block motion-safe:animate-[s02-item-in_200ms_var(--ease-snappy)_both] motion-reduce:animate-none"
+            >
+              {runStatus}
+            </span>
+          </span>
           <span className="min-w-0 truncate font-dotmatrix text-sm text-foreground">
             {runId}
           </span>
@@ -108,7 +125,7 @@ function AgentRunTimeline({
         /* Tighter rail indent on small screens so the content column (and
            the tool-call pills inside it) keeps usable width at ~390px;
            the sm: classes restore the desktop rhythm. */
-        <Timeline className="pl-3 after:left-[5px] sm:pl-6 sm:after:left-[7px]">
+        <Timeline className="s02-list-in pl-3 after:left-[5px] sm:pl-6 sm:after:left-[7px]">
           {events.map((event, index) => {
             const isLast = index === events.length - 1
             const toolStatus = event.tool?.status
@@ -151,7 +168,7 @@ function AgentRunTimeline({
           })}
         </Timeline>
       ) : (
-        <p className="text-sm font-normal text-muted-foreground">
+        <p className="s02-pop-in text-sm font-normal text-muted-foreground">
           No events yet.
         </p>
       )}

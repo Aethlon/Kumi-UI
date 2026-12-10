@@ -31,4 +31,23 @@ describe("OrchestratorPanel", () => {
     const pills = container.querySelectorAll('[data-slot="agent-status-pill"]')
     expect([...pills].filter((p) => p.getAttribute("data-status") === "waiting").length).toBeGreaterThan(1)
   })
+
+  it("rolls counts, staggers rows, and smooths the progress fill", () => {
+    const { container } = render(
+      <OrchestratorPanel
+        delegations={[
+          { id: "d1", title: "Patch rounding", assignee: "Builder", status: "running" },
+          { id: "d2", title: "Review patch", assignee: "Checker", status: "done" },
+        ]}
+      />,
+    )
+    expect(container.querySelector("ul")?.className).toContain("s02-list-in")
+    expect(container.querySelectorAll(".s02-pop-in").length).toBeGreaterThanOrEqual(4)
+    const progress = container.querySelector('[data-slot="progress"]')
+    expect(progress?.className).toContain("[&_[data-slot=progress-indicator]]:ease-[var(--ease-smooth)]")
+    expect(progress?.className).toContain("motion-reduce:[&_[data-slot=progress-indicator]]:transition-none")
+    expect(
+      container.querySelector('[data-slot="agent-status-pill"]')?.className,
+    ).toContain("transition-colors")
+  })
 })

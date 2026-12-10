@@ -36,6 +36,17 @@ function SwarmPanel({
   const waiting = members.filter((m) => m.status === "waiting").length
   const done = members.filter((m) => m.status === "done").length
   const percent = members.length > 0 ? Math.round((done / members.length) * 100) : 0
+  const overall = aggregateStatus(members)
+  const progressTone =
+    overall === "failed"
+      ? "rose"
+      : overall === "waiting"
+        ? "amber"
+        : overall === "done"
+          ? "emerald"
+          : overall === "running"
+            ? "brand"
+            : "muted"
 
   return (
     <AgentSurface
@@ -51,7 +62,15 @@ function SwarmPanel({
         }
         title={title}
         subtitle={subtitle}
-        right={<AgentStatusPill status={aggregateStatus(members)} />}
+        right={
+          <span
+            key={overall}
+            data-motion="status"
+            className="inline-flex [animation:s02-item-in_200ms_var(--ease-snappy)]"
+          >
+            <AgentStatusPill status={overall} />
+          </span>
+        }
       />
 
       <AgentTelemetryStrip
@@ -63,16 +82,32 @@ function SwarmPanel({
         ]}
       />
 
-      <Progress value={percent} aria-label={`${done} of ${members.length} members done`} />
+      <Progress
+        value={percent}
+        data-tone={progressTone}
+        aria-label={`${done} of ${members.length} members done`}
+        className={cn(
+          "[&_[data-slot=progress-indicator]]:ease-[var(--ease-smooth)]",
+          progressTone === "rose"
+            ? "[&_[data-slot=progress-indicator]]:bg-rx-rose"
+            : progressTone === "amber"
+              ? "[&_[data-slot=progress-indicator]]:bg-rx-amber"
+              : progressTone === "emerald"
+                ? "[&_[data-slot=progress-indicator]]:bg-rx-emerald"
+                : progressTone === "brand"
+                  ? "[&_[data-slot=progress-indicator]]:bg-brand"
+                  : "[&_[data-slot=progress-indicator]]:bg-muted-foreground",
+        )}
+      />
 
       {members.length === 0 ? (
-        <p className="text-xs font-normal text-muted-foreground">No swarm members yet.</p>
+        <p className="s02-pop-in text-xs font-normal text-muted-foreground">No swarm members yet.</p>
       ) : (
-        <ul className="grid gap-1.5">
+        <ul className="s02-list-in grid gap-1.5">
           {members.map((member) => (
             <li
               key={member.id}
-              className="flex items-center gap-2.5 rounded-lg border border-border/25 bg-muted/30 px-2.5 py-2 transition-colors duration-150 ease-[var(--ease-snappy)] hover:bg-muted/50 motion-reduce:transition-none"
+              className="flex min-h-11 items-center gap-2.5 rounded-lg border border-border/25 bg-muted/30 px-2.5 py-2 transition-[background-color,border-color] duration-200 ease-[var(--ease-snappy)] hover:bg-muted/50 motion-reduce:transition-none"
             >
               <AgentMark name={member.name} size="md" active={member.status === "running"} />
               <div className="min-w-0 flex-1">
@@ -87,7 +122,13 @@ function SwarmPanel({
                   {member.meta}
                 </span>
               ) : null}
-              <AgentStatusPill status={member.status} />
+              <span
+                key={member.status}
+                data-motion="status"
+                className="inline-flex shrink-0 [animation:s02-item-in_200ms_var(--ease-snappy)]"
+              >
+                <AgentStatusPill status={member.status} />
+              </span>
               {onAdvanceMember ? (
                 <Button
                   type="button"
@@ -95,6 +136,7 @@ function SwarmPanel({
                   variant="ghost"
                   aria-label={`Advance ${member.name}`}
                   onClick={() => onAdvanceMember(member.id)}
+                  className="min-h-11 min-w-11 active:scale-90 sm:min-h-6 sm:min-w-6"
                 >
                   <ArrowRight size={12} weight="light" aria-hidden />
                 </Button>

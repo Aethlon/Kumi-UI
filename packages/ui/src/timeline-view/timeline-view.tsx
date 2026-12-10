@@ -62,12 +62,15 @@ function TimelineView({
           aria-labelledby={hasHeading ? headingId : undefined}
           className="relative px-4 py-4"
         >
-          <span aria-hidden className="absolute top-4 bottom-4 left-[27px] w-px bg-border/40" />
-          {events.map((event) => {
+          {events.map((event, index) => {
             const status = event.status ?? "pending"
             const selected = event.id === activeId
             return (
               <li key={event.id} data-slot="timeline-view-item" data-status={status} className="relative pb-5 last:pb-0">
+                {/* Center-to-center connector: marker is mt-1.5 size-3 inside px-2/py-2, so its center is 14px right / 20px down; rows stack with no gap, so h-full lands on the next center. */}
+                {index < events.length - 1 ? (
+                  <span aria-hidden data-rail className="absolute top-5 left-[13.5px] h-full w-px bg-border/40" />
+                ) : null}
                 <button
                   type="button"
                   onClick={() => select(event)}

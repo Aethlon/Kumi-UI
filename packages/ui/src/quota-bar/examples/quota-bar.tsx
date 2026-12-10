@@ -26,3 +26,5 @@ export function QuotaBarExample() {
     </div>
   )
 }
+
+export default QuotaBarExample

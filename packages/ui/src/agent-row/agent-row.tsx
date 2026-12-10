@@ -104,7 +104,12 @@ function AgentRow({
           {meta}
         </span>
       ) : null}
-      <AgentStatusPill status={toPillStatus(status)} label={STATUS_LABEL[status]} className="shrink-0" />
+      <span
+        key={status}
+        className="inline-flex shrink-0 animate-[s02-fade-in_200ms_var(--ease-snappy)] motion-reduce:animate-none"
+      >
+        <AgentStatusPill status={toPillStatus(status)} label={STATUS_LABEL[status]} />
+      </span>
       {actions ? <div className="flex shrink-0 items-center gap-1">{actions}</div> : null}
     </div>
   )

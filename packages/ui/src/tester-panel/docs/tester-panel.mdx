@@ -19,7 +19,14 @@ Test results for a tester agent: per-case status pills (`Pending`, `Running`, `P
 
 ## Accessibility
 
-Outcome is always a text pill (never color alone); the pass rate counts passed over passed+failed only, so pending and skipped cases do not distort it. Advance buttons are native buttons named `Advance test <name>`, the meter announces resolved/total cases, and transitions collapse under `prefers-reduced-motion`.
+Outcome is always a text pill (never color alone); the pass rate counts passed over passed+failed only, so pending and skipped cases do not distort it. Advance buttons are native buttons named `Advance test <name>` with 44px touch targets, the meter announces resolved/total cases, and transitions collapse under `prefers-reduced-motion`.
+
+## Motion
+
+- Case rows stage in on mount (`s02-list-in`, ≤290ms total) and each row exposes `data-status` so status changes are inspectable.
+- Telemetry numbers (passed, failed, skipped, pass rate) roll in on change with a keyed 240ms tween; the resolve meter fills with `--ease-smooth` and a `--brand` indicator.
+- Status pills animate their dot/icon swap; rows ease their background over 150ms.
+- `prefers-reduced-motion` collapses every tween to its final state.
 
 ## Do / Don't
 

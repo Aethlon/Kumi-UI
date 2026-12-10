@@ -55,6 +55,11 @@ export default function AttachmentTrayDemo() {
 
 - For plain comments between people — a simple textarea is enough.
 
+## Micro-interactions
+
+- Chips press at `active:scale-[0.98]` (120ms) and keep their 180ms eased exit before removal reaches the owner. Holding a chip (500ms, filling rose bar) or swiping it left past ~48px *reveals* remove — a short swipe snaps back, Escape or a right swipe dismisses, and nothing is removed by the gesture itself. The chip's visible Remove button commits (44px target on touch screens), and Shift+F10 on it reveals from the keyboard.
+- The example calmly adds/removes chips every 2.8s, pausing on hover/focus and stopping permanently on first interaction; no loop under reduced motion.
+
 ## Related
 
 - [`context-meter`](#/docs/context-meter) — Context meter

@@ -25,3 +25,5 @@ export function ConfidenceListExample() {
     </div>
   )
 }
+
+export default ConfidenceListExample

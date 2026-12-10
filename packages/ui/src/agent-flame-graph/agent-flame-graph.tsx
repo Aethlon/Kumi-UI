@@ -104,6 +104,11 @@ function AgentFlameGraph({
   const [internalMetric, setInternalMetric] = React.useState<AgentFlameMetric>(defaultMetric)
   const currentMetric = metric ?? internalMetric
 
+  // Bars grow from zero once on mount; the global motion guard collapses the
+  // tween for reduced-motion users while keeping the same end state.
+  const [mounted, setMounted] = React.useState(false)
+  React.useEffect(() => setMounted(true), [])
+
   const rows = React.useMemo<AgentFlameRow[]>(
     () => [...(rowsProp ?? []), ...(nodes ? flattenNodes(nodes) : [])],
     [rowsProp, nodes],
@@ -165,7 +170,12 @@ function AgentFlameGraph({
         <div className="flex items-baseline gap-2">
           <Flame weight="light" className="size-4 shrink-0 self-center text-brand" aria-hidden />
           <p className="text-sm font-normal text-foreground">{title}</p>
-          <p className="font-dotmatrix text-xs text-muted-foreground tabular-nums">{headerTotal}</p>
+          <p
+            key={`${currentMetric}-${headerTotal}`}
+            className="s02-pop-in font-dotmatrix text-xs text-muted-foreground tabular-nums motion-reduce:animate-none"
+          >
+            {headerTotal}
+          </p>
         </div>
         <SegmentedControl
           size="sm"
@@ -192,9 +202,11 @@ function AgentFlameGraph({
       </div>
 
       {rows.length === 0 ? (
-        <p className="text-sm font-normal text-muted-foreground">No spans recorded for this run yet.</p>
+        <p className="s02-pop-in text-sm font-normal text-muted-foreground">
+          No spans recorded for this run yet.
+        </p>
       ) : (
-        <div className="grid gap-1">
+        <div className="s02-list-in grid gap-1">
           {rows.map((row, index) => {
             const depth = row.depth ?? 0
             const pct = toPercent(row.duration)
@@ -208,7 +220,7 @@ function AgentFlameGraph({
                 className="group flex items-center gap-3 rounded-lg px-2 py-1 transition-colors duration-[var(--duration-micro)] ease-[var(--ease-snappy)] hover:bg-muted/60"
               >
                 <span
-                  className="flex w-44 shrink-0 items-center gap-1.5 truncate font-dotmatrix text-xs text-muted-foreground transition-colors duration-[var(--duration-micro)] ease-[var(--ease-snappy)] group-hover:text-foreground"
+                  className="flex w-28 shrink-0 items-center gap-1.5 truncate font-dotmatrix text-xs text-muted-foreground transition-colors duration-[var(--duration-micro)] ease-[var(--ease-snappy)] group-hover:text-foreground sm:w-44"
                   style={{ paddingLeft: `${depth * 14}px` }}
                 >
                   <span className="min-w-0 truncate">{row.label}</span>
@@ -221,19 +233,24 @@ function AgentFlameGraph({
                 <div className="relative h-5 min-w-0 flex-1 rounded-md bg-muted/40">
                   <div
                     title={`${row.label} · ${text} · ${Math.round(pct)}% of run`}
+                    data-grown={mounted || undefined}
                     className={cn(
                       "absolute top-1/2 flex h-4 -translate-y-1/2 items-center overflow-hidden rounded-md transition-[width,left,opacity] duration-500 ease-[var(--ease-smooth)]",
                       DEPTH_BARS[depth % DEPTH_BARS.length],
                       row.inline && "opacity-60",
                     )}
-                    style={{ left: `${left}%`, width: `${width}%` }}
+                    style={{
+                      left: `${left}%`,
+                      width: mounted ? `${width}%` : "0%",
+                      transitionDelay: `${Math.min(index * 30, 300)}ms`,
+                    }}
                   >
                     {width >= 16 ? (
                       <span className="truncate px-2 font-dotmatrix text-[0.65rem]">{row.label}</span>
                     ) : null}
                   </div>
                 </div>
-                <span className="w-16 shrink-0 text-right font-dotmatrix text-xs text-muted-foreground tabular-nums">
+                <span className="w-12 shrink-0 text-right font-dotmatrix text-xs text-muted-foreground tabular-nums sm:w-16">
                   {text}
                 </span>
               </div>

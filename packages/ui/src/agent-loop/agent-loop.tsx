@@ -77,10 +77,12 @@ function AgentLoop({
         subtitle={subtitle}
         right={
           <div className="flex items-center gap-1.5">
-            <AgentStatusPill
-              status={stages.some((s) => s.status === "running") ? "running" : "done"}
-              label={`Iter 0${iteration}`}
-            />
+            <span key={iteration} className="s02-pop-in motion-reduce:animate-none">
+              <AgentStatusPill
+                status={stages.some((s) => s.status === "running") ? "running" : "done"}
+                label={`Iter 0${iteration}`}
+              />
+            </span>
             <Button
               size="xs"
               variant="secondary"
@@ -102,9 +104,9 @@ function AgentLoop({
         />
       ) : null}
 
-      <div className="overflow-x-auto pb-1">
+      <div className="overflow-x-auto overscroll-x-contain pb-1">
         <div style={{ minWidth: totalWidth }}>
-          <ol className="flex items-stretch gap-3">
+          <ol className="s02-list-in flex items-stretch gap-3">
             {stages.map((stage, idx) => {
               const selected = stage.id === selectedStage
               const running = stage.status === "running"
@@ -115,9 +117,11 @@ function AgentLoop({
                   <button
                     type="button"
                     aria-pressed={selected}
+                    data-stage-id={stage.id}
+                    data-selected={selected || undefined}
                     onClick={() => setSelectedStage(stage.id)}
                     className={cn(
-                      "flex h-full w-full flex-col gap-2 rounded-xl p-2.5 text-left transition-all duration-200 ease-[var(--ease-snappy)] outline-none focus-visible:ring-3 focus-visible:ring-ring/50",
+                      "flex h-full w-full flex-col gap-2 rounded-xl p-2.5 text-left transition-[background-color,color,box-shadow,transform] duration-200 ease-[var(--ease-snappy)] outline-none focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-[0.98] motion-reduce:transition-none motion-reduce:active:scale-100",
                       selected || arcEndpoint
                         ? "bg-muted/80 shadow-[0_0_0_1px_color-mix(in_srgb,var(--foreground)_32%,transparent)]"
                         : "bg-muted/35 hover:bg-muted/55",
@@ -126,8 +130,20 @@ function AgentLoop({
                   >
                     <div className="flex items-center justify-between gap-1.5">
                       <AgentMark name={stage.agent} size="sm" active={running} />
-                      <span className="font-dotmatrix text-[0.6rem] text-muted-foreground tabular-nums">
-                        {stage.duration ?? `0${idx + 1}`}
+                      <span className="flex items-center gap-1.5">
+                        <span
+                          aria-hidden
+                          className={cn(
+                            "size-1.5 rounded-full transition-colors duration-200 motion-reduce:transition-none",
+                            running && "bg-rx-sky s02-breathe",
+                            stage.status === "done" && "bg-rx-emerald",
+                            stage.status === "pending" && "bg-muted-foreground/50",
+                          )}
+                        />
+                        <span className="sr-only">{stage.status}</span>
+                        <span className="font-dotmatrix text-[0.6rem] text-muted-foreground tabular-nums">
+                          {stage.duration ?? `0${idx + 1}`}
+                        </span>
                       </span>
                     </div>
                     <div>
@@ -145,7 +161,7 @@ function AgentLoop({
           </ol>
 
           {loops.length > 0 ? (
-            <svg viewBox={`0 0 ${totalWidth} 76`} className="mt-1 w-full">
+            <svg data-slot="agent-loop-arcs" viewBox={`0 0 ${totalWidth} 76`} aria-hidden className="s02-list-in mt-1 w-full">
               {loops.map((loop, idx) => {
                 const fromIdx = indexOf(loop.from)
                 const toIdx = indexOf(loop.to)
@@ -165,15 +181,16 @@ function AgentLoop({
                     <path
                       d={`M ${x1} 4 C ${x1} ${depth + 14}, ${x2} ${depth + 14}, ${x2} 8`}
                       fill="none"
-                      stroke="var(--foreground)"
-                      strokeOpacity={isHover ? 0.9 : 0.4}
+                      stroke="var(--rx-amber)"
+                      strokeOpacity={isHover ? 0.9 : 0.45}
                       strokeWidth={isHover ? 1.8 : 1.3}
                       strokeDasharray="3 3"
+                      className="transition-[stroke-width,stroke-opacity] duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none"
                     />
                     <polygon
                       points={`${x2 - 3.5},10 ${x2 + 3.5},10 ${x2},4`}
-                      fill="var(--foreground)"
-                      fillOpacity={isHover ? 0.9 : 0.5}
+                      fill="var(--rx-amber)"
+                      fillOpacity={isHover ? 0.9 : 0.55}
                     />
                     <rect
                       x={mx - 58}
@@ -202,7 +219,12 @@ function AgentLoop({
       </div>
 
       {activeStage ? (
-        <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-muted/40 px-3 py-2 text-xs">
+        <div
+          key={activeStage.id}
+          data-slot="agent-loop-stage-detail"
+          aria-live="polite"
+          className="s02-pop-in flex flex-wrap items-center justify-between gap-2 rounded-xl bg-muted/40 px-3 py-2 text-xs motion-reduce:animate-none"
+        >
           <div className="min-w-0 flex-1">
             <span className="text-foreground">{activeStage.label}</span>
             {activeStage.note ? (
@@ -218,15 +240,17 @@ function AgentLoop({
       {artifacts.length > 0 ? (
         <div className="flex flex-wrap items-center gap-1.5 border-t border-border/25 pt-2.5">
           <span className="text-micro mr-1">Artifacts</span>
-          {artifacts.map((item) => (
-            <span
-              key={item}
-              className="inline-flex items-center gap-1 rounded bg-muted/55 px-2 py-0.5 font-dotmatrix text-[0.65rem] text-foreground"
-            >
-              <FileCode size={11} weight="light" className="text-muted-foreground" aria-hidden />
-              {item}
-            </span>
-          ))}
+          <span className="s02-list-in flex flex-wrap items-center gap-1.5">
+            {artifacts.map((item) => (
+              <span
+                key={item}
+                className="inline-flex items-center gap-1 rounded bg-muted/55 px-2 py-0.5 font-dotmatrix text-[0.65rem] text-foreground"
+              >
+                <FileCode size={11} weight="light" className="text-muted-foreground" aria-hidden />
+                {item}
+              </span>
+            ))}
+          </span>
         </div>
       ) : null}
     </AgentSurface>

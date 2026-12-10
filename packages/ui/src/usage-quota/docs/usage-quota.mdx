@@ -42,24 +42,23 @@ export function UsageQuotaExample() {
 
 ## API
 
-- `className` — string. Additional classes merged onto the root element.
-- `children` — ReactNode. Content rendered inside the component, where it accepts children.
-- Native props — standard HTML attributes for the underlying element (such as `id`, `aria-label`, and event handlers) are forwarded where the component renders a native element.
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `quotas` | `UsageQuotaItem[]` | `[]` | Rows: `id`, `label`, `used`, `limit`, optional `unit` and `resetLabel` |
+| `title` | `string` | `"Usage quota"` | Panel heading |
+| `warningAt` | `number` | `85` | Percent where a row turns amber |
+| `formatValue` | `(value: number) => string` | compact | Count formatter |
+| `variant` | `"default" \| "plain"` | `"default"` | Card chrome or plain embedding |
+| `size` | `"sm" \| "default" \| "lg"` | `"default"` | Density only |
+| `className` | `string` | — | Merged after the component classes |
 
 ## Accessibility
 
-- Run state is written out in text (running, paused, blocked, done) — never color alone.
-- Approve / deny actions are real buttons reachable with Tab and operable with Enter or Space.
-- Interactive elements keep a visible focus-visible ring — it is never removed.
-- Icon-only controls carry an aria-label, and state is never conveyed by color alone.
-- Keyboard: `Tab` — Reach decision actions (approve, deny, undo).
+Each quota row renders `role="meter"` with `aria-valuemin/max/now`, the quota label, and a human-readable `aria-valuetext` including the unit and percent. Over/near states are restated in text (`OVER BY`, `Near limit`), never colour alone. The empty state is plain text.
 
 ## Motion
 
-- State morphs (pending → approved, running → complete) fade and shift a few pixels with ease-smooth.
-- Spinners and breathing dots are the only continuous motion, and they stop when the state settles.
-- prefers-reduced-motion is honoured globally, so motion collapses for users who request it.
-- Transitions are eased tweens only — never spring physics.
+Rows stagger in once on mount (`s02-list-in`, ≤ 290ms). Each meter fill tweens its width over 500ms with `--ease-smooth` and its tone over 200ms; changed counts and the peak badge roll with a 240ms item-in tween. `prefers-reduced-motion` collapses every tween to its end state; nothing loops.
 
 ## When to use
 

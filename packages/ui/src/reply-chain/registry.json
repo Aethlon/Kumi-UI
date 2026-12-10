@@ -18,7 +18,8 @@
   ],
   "registryDependencies": [
     "utils",
-    "avatar"
+    "avatar",
+    "@kumi/hooks"
   ],
   "capabilities": {
     "ssr": true,

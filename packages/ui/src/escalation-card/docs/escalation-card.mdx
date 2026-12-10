@@ -19,7 +19,7 @@ npx shadcn@latest add @kumi/escalation-card
 
 ## Accessibility
 
-Interactive rows and actions are real buttons with visible text labels and the standard `focus-visible:ring-3 focus-visible:ring-ring/50` ring, so the full flow is keyboard reachable without a custom key handler. Status is always written out in text (never colour-only) and times and IDs use `font-dotmatrix`. A status line uses `aria-live="polite"` where the component reports an outcome. Motion is limited to short eased colour/opacity transitions (`--ease-snappy`); there is no auto-playing animation to disable, and the global reduced-motion rules collapse what remains.
+Interactive rows and actions are real buttons with visible text labels and the standard `focus-visible:ring-3 focus-visible:ring-ring/50` ring, so the full flow is keyboard reachable without a custom key handler. Status is always written out in text (never colour-only) and times and IDs use `font-dotmatrix`. A status line uses `aria-live="polite"` where the component reports an outcome. The pending and resolved regions tween height and opacity (`grid-template-rows` 0fr→1fr, `--ease-smooth`) while the inactive region is `inert`; the resolved marker pops. Severity keeps its `--rx-*` hue on the pill and icon tile with the severity word printed. The example autoplays a calm severity cycle every ~2.8s, pauses on hover/focus, hands over on interaction, and parks under `prefers-reduced-motion`.
 
 ## When to use
 

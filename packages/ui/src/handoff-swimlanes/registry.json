@@ -6,13 +6,15 @@
   "description": "Horizontal swimlanes with handoffs and inline approval gates.",
   "category": "Agents",
   "version": "0.1.0",
-  "status": "ready",
+  "status": "stable",
   "files": [
     {
       "path": "packages/ui/src/handoff-swimlanes/handoff-swimlanes.tsx",
       "type": "registry:ui"
     }
   ],
+  "dependencies": ["@phosphor-icons/react"],
+  "registryDependencies": [],
   "capabilities": {
     "ssr": true,
     "darkMode": true,

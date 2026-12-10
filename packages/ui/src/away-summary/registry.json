@@ -6,12 +6,15 @@
   "description": "Catch-up digest of items needing review or completed while away.",
   "category": "Agents",
   "version": "0.1.0",
-  "status": "ready",
+  "status": "stable",
   "files": [
     {
       "path": "packages/ui/src/away-summary/away-summary.tsx",
       "type": "registry:ui"
     }
+  ],
+  "dependencies": [
+    "@phosphor-icons/react"
   ],
   "capabilities": {
     "ssr": true,
@@ -19,5 +22,8 @@
     "keyboardNavigation": true,
     "responsive": true,
     "reducedMotion": true
-  }
+  },
+  "registryDependencies": [
+    "button"
+  ]
 }

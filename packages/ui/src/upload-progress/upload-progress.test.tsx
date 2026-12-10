@@ -1,5 +1,5 @@
-import { fireEvent, render, screen } from "@testing-library/react"
-import { describe, expect, it, vi } from "vitest"
+import { act, fireEvent, render, screen } from "@testing-library/react"
+import { afterEach, describe, expect, it, vi } from "vitest"
 
 import { UploadProgress } from "./upload-progress"
 
@@ -33,5 +33,76 @@ describe("UploadProgress", () => {
     render(<UploadProgress value={63} status="error" />)
     expect(screen.getByText("FAILED")).toBeTruthy()
     expect(screen.getByText("63%")).toBeTruthy()
+  })
+
+  describe("micro-interactions", () => {
+    afterEach(() => {
+      vi.useRealTimers()
+      vi.restoreAllMocks()
+    })
+
+    function allowMotion() {
+      vi.spyOn(window, "matchMedia").mockImplementation(
+        (query: string) =>
+          ({
+            matches: false,
+            media: query,
+            onchange: null,
+            addListener: vi.fn(),
+            removeListener: vi.fn(),
+            addEventListener: vi.fn(),
+            removeEventListener: vi.fn(),
+            dispatchEvent: vi.fn(() => false),
+          }) as MediaQueryList,
+      )
+    }
+
+    it("draws the complete check (stroke-dashoffset) when the upload finishes", () => {
+      vi.useFakeTimers()
+      const { container } = render(<UploadProgress value={100} />)
+      const check = container.querySelector('[data-slot="upload-progress-check"]') as SVGSVGElement
+      expect(check).toBeTruthy()
+      expect(check.getAttribute("data-drawn")).toBeNull()
+      const path = check.querySelector("path") as SVGPathElement
+      expect(path.style.transition).toContain("stroke-dashoffset 250ms")
+      act(() => {
+        vi.advanceTimersByTime(16)
+      })
+      expect(check.getAttribute("data-drawn")).toBe("true")
+      expect(screen.getByText("COMPLETE")).toBeTruthy()
+    })
+
+    it("shakes exactly once when the upload enters the error state", () => {
+      allowMotion()
+      vi.useFakeTimers()
+      const { container, rerender } = render(<UploadProgress value={40} status="uploading" />)
+      const root = container.querySelector('[data-slot="upload-progress"]') as HTMLElement
+      expect(root.getAttribute("data-shaking")).toBeNull()
+
+      rerender(<UploadProgress value={63} status="error" />)
+      expect(root.getAttribute("data-shaking")).toBe("true")
+      act(() => {
+        vi.advanceTimersByTime(50)
+      })
+      expect(root.style.transform).toBe("translateX(3px)")
+      act(() => {
+        vi.advanceTimersByTime(150)
+      })
+      expect(root.getAttribute("data-shaking")).toBeNull()
+      act(() => {
+        vi.advanceTimersByTime(1000)
+      })
+      expect(root.getAttribute("data-shaking")).toBeNull()
+      expect(root.style.transform).toBe("")
+    })
+
+    it("pops the status badge on change and gives Cancel a 44px press-polished target", () => {
+      const onCancel = vi.fn()
+      const { container } = render(<UploadProgress value={10} status="paused" onCancel={onCancel} />)
+      expect(container.querySelector('[data-slot="upload-progress"] .s02-pop-in')?.textContent).toContain("PAUSED")
+      const cancel = screen.getByRole("button", { name: "Cancel upload" })
+      expect(cancel.className).toContain("min-h-11")
+      expect(cancel.className).toContain("active:scale-[0.98]")
+    })
   })
 })

@@ -45,7 +45,9 @@ import { PlanSteps } from "@kumi/ui/plan-steps"
 
 ## Motion
 
-- Row color transitions are eased tweens (`--ease-snappy`); global `prefers-reduced-motion` handling collapses them.
+- Steps stagger in; a step's status dot and word pop when its state changes and the connector retones.
+- The row-level checkbox keeps a 44px touch target and presses with an active scale.
+- Reduced motion settles every state change instantly.
 
 ## When to use
 

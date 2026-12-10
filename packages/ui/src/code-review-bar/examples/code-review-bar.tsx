@@ -18,3 +18,5 @@ export function CodeReviewBarExample() {
     </div>
   )
 }
+
+export default CodeReviewBarExample

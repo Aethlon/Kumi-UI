@@ -64,6 +64,12 @@ export default function EphemeralMessageDemo() {
 
 - For system-to-user notices that are not part of the thread — use Banner.
 
+## Micro-interactions
+
+- Hold to pause: pressing and holding the note freezes the countdown (the touch equivalent of the hover/focus pause) and announces "Paused while held"; releasing resumes from the remaining time. Hover/focus pause still applies and takes precedence while active.
+- Swipe to dismiss: dragging sideways follows the finger 1:1, locks direction after 8px (a vertical drift is treated as a scroll and cancels), commits at 80px into the normal fade-out, and snaps back fast below the threshold. Vertical scrolling stays native (`touch-action: pan-y`).
+- Under reduced motion every gesture ends in the same state instantly: the countdown is unanimated and a committed swipe dismisses without travel.
+
 ## Related
 
 - [`comment-thread`](#/docs/comment-thread) — Comment thread

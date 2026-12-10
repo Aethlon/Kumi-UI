@@ -26,3 +26,5 @@ export function BudgetBarExample() {
     </div>
   )
 }
+
+export default BudgetBarExample

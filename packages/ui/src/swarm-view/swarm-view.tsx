@@ -13,6 +13,14 @@ const FILTERS: { id: SwarmViewFilter; label: string }[] = [
   { id: "done", label: "Done" },
 ]
 
+/* Indicator hue per filter kind; the label always prints the meaning. */
+const FILTER_TONE: Record<SwarmViewFilter, string> = {
+  all: "bg-muted-foreground/60",
+  active: "bg-rx-sky",
+  waiting: "bg-rx-amber",
+  done: "bg-rx-emerald",
+}
+
 const DEFAULT_MEMBERS = [
   { name: "Researcher", role: "Web research", task: "SCAN / 24 SOURCES", status: "running" as const, model: "spark-4" },
   { name: "Scribe", role: "Drafting", task: "DRAFT / SECTION 3", status: "paused" as const, model: "terra-2" },
@@ -61,7 +69,13 @@ function SwarmView({
       <div className="flex flex-wrap items-center justify-between gap-2 px-1">
         <h3 className="text-sm font-normal text-foreground">{title}</h3>
         <span className="font-dotmatrix text-[0.65rem] text-muted-foreground tabular-nums">
-          {activeCount} ACTIVE / {members.length}
+          <span
+            key={`${activeCount}-${members.length}`}
+            data-motion="roll"
+            className="inline-block [animation:s02-item-in_240ms_var(--ease-snappy)]"
+          >
+            {activeCount} ACTIVE / {members.length}
+          </span>
         </span>
       </div>
 
@@ -76,12 +90,16 @@ function SwarmView({
                 aria-pressed={selected}
                 onClick={() => updateFilter(tab.id)}
                 className={cn(
-                  "rounded px-2 py-0.5 font-dotmatrix text-[0.6rem] uppercase transition-colors duration-150 ease-[var(--ease-snappy)] outline-none focus-visible:ring-3 focus-visible:ring-ring/50",
+                  "inline-flex min-h-11 items-center gap-1.5 rounded px-2 py-0.5 font-dotmatrix text-[0.6rem] uppercase outline-none transition-[background-color,color,box-shadow,transform] duration-200 ease-[var(--ease-snappy)] focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-[0.96] motion-reduce:transition-none sm:min-h-6",
                   selected
                     ? "bg-card text-foreground shadow-[var(--shadow-surface)]"
                     : "text-muted-foreground hover:text-foreground",
                 )}
               >
+                <span
+                  aria-hidden
+                  className={cn("size-1.5 shrink-0 rounded-full", FILTER_TONE[tab.id])}
+                />
                 {tab.label}
               </button>
             )
@@ -90,7 +108,11 @@ function SwarmView({
       ) : null}
 
       {visible.length > 0 ? (
-        <ul className="grid gap-1" aria-label={`${title} roster`}>
+        <ul
+          key={activeFilter}
+          className="s02-list-in grid gap-1"
+          aria-label={`${title} roster`}
+        >
           {visible.map((member) => (
             <AgentRosterItem
               key={member.name}
@@ -101,7 +123,7 @@ function SwarmView({
           ))}
         </ul>
       ) : (
-        <p className="rounded-lg border border-dashed border-border/35 px-3 py-3 font-dotmatrix text-[0.68rem] text-muted-foreground">
+        <p className="s02-pop-in rounded-lg border border-dashed border-border/35 px-3 py-3 font-dotmatrix text-[0.68rem] text-muted-foreground">
           NO MEMBERS MATCH THIS FILTER
         </p>
       )}

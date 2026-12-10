@@ -50,6 +50,7 @@ export default function DeepResearchProgressDemo() {
 - State morphs (pending → approved, running → complete) fade and shift a few pixels with ease-smooth.
 - Spinners and breathing dots are the only continuous motion, and they stop when the state settles.
 - prefers-reduced-motion is honoured globally, so motion collapses for users who request it.
+- Connector paths fade in staggered on mount, selecting a source dims uncited sections with an eased opacity tween, and status dots carry their semantic hue.
 - Transitions are eased tweens only — never spring physics.
 
 ## When to use

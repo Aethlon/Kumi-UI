@@ -43,7 +43,12 @@ function AgentSwarm({
           <div className="min-w-0">
             <h3 className="truncate text-sm font-normal text-foreground">{name}</h3>
             <p className="font-dotmatrix text-[0.65rem] text-muted-foreground tabular-nums">
-              {members.length} MEMBERS · {running} RUNNING
+              <span
+                key={`${members.length}-${running}`}
+                className="inline-block animate-[s02-fade-in_180ms_var(--ease-snappy)] motion-reduce:animate-none"
+              >
+                {members.length} MEMBERS · {running} RUNNING
+              </span>
             </p>
           </div>
         </div>
@@ -73,7 +78,7 @@ function AgentSwarm({
       />
 
       {members.length > 0 ? (
-        <ul className="flex flex-wrap gap-1.5" aria-label="Swarm members">
+        <ul className="s02-list-in flex flex-wrap gap-1.5" aria-label="Swarm members">
           {members.map((member) => {
             const selected = selectedName === member.name
             const chip = (
@@ -84,16 +89,23 @@ function AgentSwarm({
               </>
             )
             const chipClass = cn(
-              "inline-flex max-w-full items-center gap-2 rounded-lg border px-2 py-1.5 text-xs font-normal transition-colors duration-150 ease-[var(--ease-snappy)] outline-none",
+              "inline-flex max-w-full items-center gap-2 rounded-lg border px-2 py-1.5 text-xs font-normal outline-none transition-[background-color,color,box-shadow,transform] duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none",
               selected
                 ? "border-border/35 bg-muted/80 text-foreground shadow-[var(--shadow-surface)]"
                 : "border-border/35 bg-muted/40 text-muted-foreground hover:bg-accent hover:text-foreground",
-              onSelectMember && "cursor-pointer focus-visible:ring-3 focus-visible:ring-ring/50",
+              onSelectMember &&
+                "min-h-11 cursor-pointer active:scale-[0.98] focus-visible:ring-3 focus-visible:ring-ring/50 sm:min-h-0",
             )
             return (
               <li key={member.name} className="min-w-0">
                 {onSelectMember ? (
-                  <button type="button" aria-pressed={selected} onClick={() => onSelectMember(member)} className={chipClass}>
+                  <button
+                    type="button"
+                    aria-pressed={selected}
+                    data-selected={selected || undefined}
+                    onClick={() => onSelectMember(member)}
+                    className={chipClass}
+                  >
                     {chip}
                   </button>
                 ) : (
@@ -104,7 +116,7 @@ function AgentSwarm({
           })}
         </ul>
       ) : (
-        <p className="rounded-lg border border-dashed border-border/35 px-3 py-2 font-dotmatrix text-[0.68rem] text-muted-foreground">
+        <p className="s02-pop-in rounded-lg border border-dashed border-border/35 px-3 py-2 font-dotmatrix text-[0.68rem] text-muted-foreground">
           NO MEMBERS IN THIS SWARM
         </p>
       )}

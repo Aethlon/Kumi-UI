@@ -79,13 +79,17 @@ function ModelList({
           <Cpu size={16} weight="light" aria-hidden className="shrink-0 text-muted-foreground" />
           <span className="truncate">{title}</span>
         </p>
-        <span className="font-dotmatrix text-xs text-muted-foreground tabular-nums">{models.length} MODELS</span>
+        <span className="font-dotmatrix text-xs text-muted-foreground tabular-nums" aria-live="polite">
+          {models.length} MODELS
+        </span>
       </div>
 
       {models.length === 0 ? (
-        <p className="px-1 py-3 text-sm font-normal text-muted-foreground">No models available.</p>
+        <p className="s02-pop-in px-1 py-3 text-sm font-normal text-muted-foreground [animation-duration:var(--duration-menu)]">
+          No models available.
+        </p>
       ) : (
-        <ul className="grid gap-1.5" aria-label={title}>
+        <ul className="s02-list-in grid gap-1.5 overscroll-contain" aria-label={title}>
           {models.map((model) => {
             const selected = model.value === selectedValue
             return (
@@ -98,7 +102,7 @@ function ModelList({
                   onClick={() => select(model)}
                   data-selected={selected || undefined}
                   className={cn(
-                    "flex w-full min-w-0 items-center gap-3 rounded-lg border px-3 py-2.5 text-left transition-[background-color,border-color,transform] duration-150 ease-[var(--ease-snappy)] outline-none focus-visible:ring-3 focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50",
+                    "flex min-h-11 w-full min-w-0 items-center gap-3 rounded-lg border px-3 py-2.5 text-left transition-[background-color,border-color,transform,color] duration-150 ease-[var(--ease-snappy)] outline-none focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-[0.99] disabled:pointer-events-none disabled:opacity-50 motion-reduce:transition-none motion-reduce:active:scale-100",
                     selected
                       ? "border-brand/60 bg-accent text-foreground"
                       : "border-border/35 bg-background text-foreground hover:bg-accent/70",
@@ -111,7 +115,7 @@ function ModelList({
                       selected ? "border-brand bg-brand text-brand-foreground" : "border-border/60 text-transparent",
                     )}
                   >
-                    <Check size={12} weight="light" />
+                    <Check size={12} weight="light" className={selected ? "s02-check-pop" : undefined} />
                   </span>
                   <span className="min-w-0 flex-1">
                     <span className="flex min-w-0 items-center gap-2">

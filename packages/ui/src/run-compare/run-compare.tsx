@@ -100,7 +100,7 @@ function RunCompare({
         ))}
       </div>
 
-      <label className="flex min-h-9 cursor-pointer items-center gap-2 text-xs font-normal text-muted-foreground transition-colors duration-150 ease-[var(--ease-snappy)] hover:text-foreground sm:min-h-7">
+      <label className="flex min-h-11 cursor-pointer items-center gap-2 text-xs font-normal text-muted-foreground transition-colors duration-150 ease-[var(--ease-snappy)] hover:text-foreground sm:min-h-7">
         <Checkbox
           checked={highlight}
           onCheckedChange={(next) => {
@@ -122,8 +122,9 @@ function RunCompare({
               <li
                 key={row.id ?? `${row.label}-${index}`}
                 data-differs={differs}
+                style={{ animationDelay: `${Math.min(index, 9) * 30}ms` }}
                 className={cn(
-                  "grid grid-cols-[minmax(4.5rem,1fr)_minmax(3rem,auto)_minmax(3rem,auto)_3.4rem] items-center gap-2 rounded-lg px-2 py-2 transition-colors duration-150 ease-[var(--ease-snappy)] sm:grid-cols-[minmax(6rem,1.2fr)_1fr_1fr_4rem]",
+                  "s02-reveal grid grid-cols-[minmax(4.5rem,1fr)_minmax(3rem,auto)_minmax(3rem,auto)_3.4rem] items-center gap-2 rounded-lg px-2 py-2 transition-colors duration-150 ease-[var(--ease-snappy)] motion-reduce:animate-none sm:grid-cols-[minmax(6rem,1.2fr)_1fr_1fr_4rem]",
                   highlight && differs && "bg-muted/60",
                 )}
               >
@@ -136,9 +137,10 @@ function RunCompare({
                 </span>
                 {highlight && differs ? (
                   <Badge
+                    key={`${row.label}-${deltaText}`}
                     variant="outline"
                     className={cn(
-                      "justify-center gap-0.5 font-dotmatrix text-[0.6rem] tabular-nums",
+                      "s02-pop-in justify-center gap-0.5 font-dotmatrix text-[0.6rem] tabular-nums motion-reduce:animate-none",
                       good ? "text-rx-emerald" : "text-rx-amber",
                     )}
                   >
@@ -159,7 +161,7 @@ function RunCompare({
           })}
         </ol>
       ) : (
-        <p className="rounded-lg bg-muted/40 px-3 py-2.5 text-sm font-normal text-muted-foreground">
+        <p className="s02-reveal rounded-lg bg-muted/40 px-3 py-2.5 text-sm font-normal text-muted-foreground motion-reduce:animate-none">
           No comparable metrics between these runs.
         </p>
       )}

@@ -26,3 +26,5 @@ export function PromptHistoryListExample() {
     </div>
   )
 }
+
+export default PromptHistoryListExample

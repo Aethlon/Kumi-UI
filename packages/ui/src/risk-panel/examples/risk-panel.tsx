@@ -28,3 +28,5 @@ export function RiskPanelExample() {
     </div>
   )
 }
+
+export default RiskPanelExample

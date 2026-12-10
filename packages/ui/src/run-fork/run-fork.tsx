@@ -9,6 +9,12 @@ import { cn } from "@kumi/utils"
 import { runForkVariants } from "./run-fork.variants"
 import type { RunForkProps, RunForkStatus } from "./run-fork.types"
 
+const STATUS_TONE: Record<RunForkStatus, string> = {
+  idle: "text-muted-foreground",
+  forking: "text-rx-sky ring-1 ring-rx-sky/25",
+  forked: "text-rx-emerald ring-1 ring-rx-emerald/25",
+}
+
 function RunFork({
   sourceLabel = "This run",
   sourceBranch,
@@ -33,11 +39,13 @@ function RunFork({
   const effectiveStatus = controlled ? status : internalStatus
   const nameControlled = branchName !== undefined
   const name = (nameControlled ? branchName : internalName).trim() || "fork-1"
+  const forking = effectiveStatus === "forking"
+  const forked = effectiveStatus === "forked"
 
   React.useEffect(() => () => window.clearTimeout(timerRef.current), [])
 
   function fork() {
-    if (disabled || effectiveStatus === "forking") return
+    if (disabled || forking) return
     if (!controlled) setInternalStatus("forking")
     onFork?.(name)
     timerRef.current = window.setTimeout(() => {
@@ -51,22 +59,43 @@ function RunFork({
   }
 
   return (
-    <AgentSurface data-slot="run-fork" aria-label={title} className={cn(runForkVariants({ density }), className)}>
+    <AgentSurface
+      data-slot="run-fork"
+      data-status={effectiveStatus}
+      aria-label={title}
+      className={cn(runForkVariants({ density }), className)}
+    >
       <AgentSurfaceHeader
-        icon={<GitFork size={16} weight="light" aria-hidden className="text-foreground" />}
+        icon={
+          <GitFork
+            size={16}
+            weight="light"
+            aria-hidden
+            className="text-foreground transition-transform duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none"
+          />
+        }
         title={title}
         subtitle={description ?? `Branch ${sourceLabel} without disturbing the original run.`}
         right={
           <Badge
-            variant={effectiveStatus === "forked" ? "default" : effectiveStatus === "forking" ? "secondary" : "outline"}
-            className="font-dotmatrix text-[0.65rem]"
+            variant="outline"
+            className={cn(
+              "font-dotmatrix text-[0.65rem] transition-[color,background-color,box-shadow] duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none",
+              STATUS_TONE[effectiveStatus],
+            )}
           >
-            {effectiveStatus.toUpperCase()}
+            <span
+              key={effectiveStatus}
+              className="inline-block motion-safe:animate-[s02-item-in_200ms_var(--ease-snappy)_both] motion-reduce:animate-none"
+            >
+              {effectiveStatus.toUpperCase()}
+            </span>
           </Badge>
         }
       />
       {(sourceBranch || sourceCheckpoint) ? (
         <AgentTelemetryStrip
+          className="s02-list-in"
           cells={[
             { label: "Source", value: sourceLabel },
             ...(sourceBranch ? [{ label: "Branch", value: sourceBranch }] : []),
@@ -81,36 +110,66 @@ function RunFork({
         <input
           id={inputId}
           value={nameControlled ? branchName : internalName}
-          disabled={disabled || effectiveStatus !== "idle"}
+          disabled={disabled || forking || forked}
           onChange={(e) => { if (!nameControlled) setInternalName(e.target.value) }}
-          className="h-10 w-full rounded-lg border border-border/35 bg-background px-3 font-dotmatrix text-sm font-normal text-foreground outline-none transition-colors duration-150 ease-[var(--ease-snappy)] focus-visible:ring-3 focus-visible:ring-ring/50 disabled:opacity-60"
+          className="h-10 w-full rounded-lg border border-border/35 bg-background px-3 font-dotmatrix text-sm font-normal text-foreground outline-none transition-[border-color,box-shadow,background-color,opacity] duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none focus-visible:ring-3 focus-visible:ring-ring/50 disabled:opacity-60 max-sm:h-11"
         />
       </div>
-      {effectiveStatus === "forked" ? (
-        <div className="flex flex-wrap items-center gap-2">
-          <p role="status" className="flex min-w-0 flex-1 items-center gap-2 text-sm font-normal text-foreground">
-            <Check size={16} weight="light" aria-hidden className="shrink-0 text-rx-emerald" />
+      <Button
+        onClick={forked ? reset : fork}
+        disabled={disabled || forking}
+        aria-busy={forking}
+        variant={forked ? "ghost" : "default"}
+        className="min-h-10 gap-1.5 max-sm:min-h-11 sm:min-h-8"
+      >
+        {forking ? (
+          <>
+            <CircleNotch size={16} weight="light" aria-hidden className="motion-safe:animate-spin text-rx-sky" />
+            Forking…
+          </>
+        ) : forked ? (
+          <>
+            <GitFork size={16} weight="light" aria-hidden data-icon="inline-start" />
+            Fork again
+          </>
+        ) : (
+          <>
+            <GitFork size={16} weight="light" aria-hidden data-icon="inline-start" />
+            Fork run
+          </>
+        )}
+      </Button>
+
+      {/* Forked outcome: always mounted, revealed with grid rows so the exit is
+          a tween too, and inert while collapsed so it never traps focus. */}
+      <div
+        data-slot="run-fork-result"
+        data-open={forked ? "" : undefined}
+        aria-hidden={!forked}
+        inert={!forked}
+        className={cn(
+          "grid transition-[grid-template-rows,opacity] duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none",
+          forked ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0",
+        )}
+      >
+        <div className="min-h-0 overflow-hidden">
+          <p
+            role="status"
+            className={cn(
+              "flex min-w-0 items-center gap-2 pt-0.5 text-sm font-normal text-foreground",
+              forked && "motion-safe:animate-[s02-item-in_220ms_var(--ease-snappy)_both] motion-reduce:animate-none",
+            )}
+          >
+            <Check
+              size={16}
+              weight="light"
+              aria-hidden
+              className="shrink-0 text-rx-emerald motion-safe:animate-[s02-check-pop_280ms_var(--ease-snappy)_both] motion-reduce:animate-none"
+            />
             <span className="truncate">Forked as <span className="font-dotmatrix">{name}</span></span>
           </p>
-          <Button variant="ghost" size="sm" onClick={reset} disabled={disabled} className="shrink-0">
-            Fork again
-          </Button>
         </div>
-      ) : (
-        <Button onClick={fork} disabled={disabled || effectiveStatus === "forking"} className="min-h-10 gap-1.5 sm:min-h-8" aria-busy={effectiveStatus === "forking"}>
-          {effectiveStatus === "forking" ? (
-            <>
-              <CircleNotch size={16} weight="light" aria-hidden className="motion-safe:animate-spin" />
-              Forking…
-            </>
-          ) : (
-            <>
-              <GitFork size={16} weight="light" aria-hidden data-icon="inline-start" />
-              Fork run
-            </>
-          )}
-        </Button>
-      )}
+      </div>
     </AgentSurface>
   )
 }

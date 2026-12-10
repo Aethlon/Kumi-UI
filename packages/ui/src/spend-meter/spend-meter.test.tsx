@@ -29,4 +29,17 @@ describe("SpendMeter", () => {
     fireEvent.click(screen.getByRole("button", { name: /Add run/ }))
     expect(screen.getAllByRole("meter")[0]?.getAttribute("aria-valuetext")).toContain("$20.80")
   })
+
+  it("rolls readings and eases the fill when spend changes", () => {
+    const { container, rerender } = render(
+      <SpendMeter todaySpend={10} dailyLimit={25} buckets={[1, 2]} />,
+    )
+    const rollBefore = container.querySelector('[data-motion="roll"]')
+    rerender(<SpendMeter todaySpend={12} dailyLimit={25} buckets={[1, 2]} />)
+    expect(container.querySelector('[data-motion="roll"]')).not.toBe(rollBefore)
+    expect(container.querySelector('[data-slot="progress-indicator"]')?.className).toContain(
+      "ease-[var(--ease-smooth)]",
+    )
+    expect(container.querySelector('[role="img"]')?.className).toContain("s02-list-in")
+  })
 })

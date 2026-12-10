@@ -9,6 +9,7 @@ import {
   type AgentPillStatus,
 } from "../agent-ui"
 import { LatticeLoader } from "../lattice-loader/lattice-loader"
+import { Presence } from "../presence/presence"
 import { type Status } from "../status-indicator/status-indicator"
 import { cn } from "@kumi/utils"
 
@@ -89,18 +90,24 @@ function AgentFleet({
         title={title}
         right={
           <div className="flex flex-wrap items-center gap-3 font-dotmatrix text-[0.65rem] text-muted-foreground tabular-nums">
-            <span>
+            <span key={`agents-${agents.length}-${totalSubagents}`} className="s02-pop-in">
               <strong className="font-normal text-foreground">{agents.length}</strong> agents /{" "}
               {totalSubagents} subagents
             </span>
             {runningCount > 0 ? (
-              <span className="text-rx-sky">{runningCount} running</span>
+              <span key={`running-${runningCount}`} className="s02-pop-in text-rx-sky">
+                {runningCount} running
+              </span>
             ) : null}
             {pausedCount > 0 ? (
-              <span className="text-rx-amber">{pausedCount} needs you</span>
+              <span key={`paused-${pausedCount}`} className="s02-pop-in text-rx-amber">
+                {pausedCount} needs you
+              </span>
             ) : null}
             {totalCost > 0 ? (
-              <span className="text-foreground">${totalCost.toFixed(2)}</span>
+              <span key={`cost-${totalCost.toFixed(2)}`} className="s02-pop-in text-foreground">
+                ${totalCost.toFixed(2)}
+              </span>
             ) : null}
           </div>
         }
@@ -128,7 +135,7 @@ function AgentFleet({
                   aria-label={`${agent.name}, ${agent.role}${isSelected ? ", expanded" : ""}`}
                   onClick={() => toggle(index)}
                   className={cn(
-                    "w-full rounded-xl border p-3 text-left transition-all duration-200 ease-[var(--ease-snappy)] outline-none focus-visible:ring-3 focus-visible:ring-ring/50",
+                    "w-full rounded-xl border p-3 text-left transition-[background-color,border-color,transform,box-shadow] duration-200 ease-[var(--ease-snappy)] outline-none active:scale-[0.99] focus-visible:ring-3 focus-visible:ring-ring/50 max-sm:min-h-11",
                     isSelected
                       ? "border-rx-sky/50 bg-rx-sky/[0.04]"
                       : "border-border/30 bg-muted/25 hover:border-border/60 hover:bg-muted/45",
@@ -144,7 +151,9 @@ function AgentFleet({
                         </p>
                       </div>
                     </div>
-                    <AgentStatusPill status={toPillStatus(agent.status)} />
+                    <span key={agent.status} className="s02-pop-in motion-reduce:animate-none">
+                      <AgentStatusPill status={toPillStatus(agent.status)} />
+                    </span>
                   </div>
 
                   <p className="mt-2 truncate text-xs text-muted-foreground">{agent.role}</p>
@@ -162,7 +171,7 @@ function AgentFleet({
                 {isSelected && activeAgent ? (
                   <span
                     aria-hidden
-                    className="hidden size-2.5 -mr-1.5 shrink-0 rounded-full border-2 border-rx-sky bg-background lg:block"
+                    className="s02-pop-in hidden size-2.5 -mr-1.5 shrink-0 rounded-full border-2 border-rx-sky bg-background lg:block motion-reduce:animate-none"
                   />
                 ) : null}
               </div>
@@ -186,6 +195,7 @@ function AgentFleet({
                     stroke="var(--rx-sky)"
                     strokeOpacity="0.65"
                     strokeWidth="1.5"
+                    className="transition-opacity duration-200 ease-[var(--ease-snappy)]"
                   />
                 )
               })}
@@ -193,49 +203,55 @@ function AgentFleet({
           </div>
         ) : null}
 
-        {/* Active lead's expanded sub-agent branch cards */}
-        {activeAgent ? (
+        {/* Active lead's expanded sub-agent branch cards. Presence stages the
+            exit before unmount; the inner list re-staggers per selection. */}
+        <Presence present={Boolean(activeAgent)} duration={250} exitDuration={180}>
           <div
-            id={`fleet-summary-${activeIndex}`}
-            className="s02-pop-in grid gap-2"
+            id="fleet-summary"
+            data-slot="agent-fleet-branches"
+            className="grid gap-2"
           >
             <div className="flex items-center justify-between px-1 lg:hidden">
-              <span className="text-micro">{activeAgent.name} branches</span>
+              <span className="text-micro">{activeAgent?.name ?? "Agent"} branches</span>
               <ArrowRight size={12} weight="light" className="text-rx-sky" aria-hidden />
             </div>
 
-            {activeSteps.map((step, stepIndex) => {
-              const stepStatus = step.status ?? activeAgent.status
-              return (
-                <div
-                  key={`${step.label}-${stepIndex}`}
-                  className={cn(
-                    "flex flex-col gap-1.5 rounded-xl border border-border/30 bg-muted/30 p-3",
-                    stepStatus === "paused" && "border-rx-amber/35 bg-rx-amber/[0.04]",
-                    stepStatus === "complete" && "border-rx-emerald/25",
-                  )}
-                >
-                  <div className="flex items-center justify-between gap-2">
-                    <div className="flex min-w-0 items-center gap-2">
-                      <AgentMark
-                        name={step.label}
-                        active={stepStatus === "running" || stepStatus === "busy"}
-                        size="sm"
-                      />
-                      <span className="truncate text-sm text-foreground">{step.label}</span>
+            <div key={activeIndex} className="s02-list-in grid gap-2">
+              {activeSteps.map((step, stepIndex) => {
+                const stepStatus = step.status ?? activeAgent?.status ?? "idle"
+                return (
+                  <div
+                    key={`${step.label}-${stepIndex}`}
+                    className={cn(
+                      "flex flex-col gap-1.5 rounded-xl border border-border/30 bg-muted/30 p-3 transition-[background-color,border-color] duration-200 ease-[var(--ease-snappy)]",
+                      stepStatus === "paused" && "border-rx-amber/35 bg-rx-amber/[0.04]",
+                      stepStatus === "complete" && "border-rx-emerald/25",
+                    )}
+                  >
+                    <div className="flex items-center justify-between gap-2">
+                      <div className="flex min-w-0 items-center gap-2">
+                        <AgentMark
+                          name={step.label}
+                          active={stepStatus === "running" || stepStatus === "busy"}
+                          size="sm"
+                        />
+                        <span className="truncate text-sm text-foreground">{step.label}</span>
+                      </div>
+                      <span key={stepStatus} className="s02-pop-in motion-reduce:animate-none">
+                        <AgentStatusPill status={toPillStatus(stepStatus)} />
+                      </span>
                     </div>
-                    <AgentStatusPill status={toPillStatus(stepStatus)} />
+                    {step.detail ? (
+                      <p className="font-dotmatrix text-[0.65rem] text-muted-foreground">
+                        {step.detail}
+                      </p>
+                    ) : null}
                   </div>
-                  {step.detail ? (
-                    <p className="font-dotmatrix text-[0.65rem] text-muted-foreground">
-                      {step.detail}
-                    </p>
-                  ) : null}
-                </div>
-              )
-            })}
+                )
+              })}
+            </div>
           </div>
-        ) : null}
+        </Presence>
       </div>
     </AgentSurface>
   )

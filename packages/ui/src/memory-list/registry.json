@@ -21,7 +21,7 @@
     "reducedMotion": true
   },
   "dependencies": ["class-variance-authority"],
-  "registryDependencies": [],
+  "registryDependencies": ["@kumi/icons", "@kumi/utils"],
   "variants": {
     "variant": ["default", "quiet"],
     "size": ["sm", "md"]

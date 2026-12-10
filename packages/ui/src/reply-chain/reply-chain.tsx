@@ -1,12 +1,60 @@
+import * as React from "react"
+
+import { useLongPress } from "@kumi/hooks"
 import { cn } from "@kumi/utils"
 
 import { Avatar, AvatarFallback } from "../avatar/avatar"
 import { replyChainVariants, type ReplyChainVariantProps } from "./reply-chain.variants"
-import type { ReplyChainProps } from "./reply-chain.types"
+import type { ReplyChainItem, ReplyChainProps } from "./reply-chain.types"
 
 function initials(name: string, label?: string) {
   if (label) return label
   return name.trim().split(/\s+/).slice(0, 2).map((p) => p[0]?.toUpperCase() ?? "").join("") || "?"
+}
+
+function ReplyChainRow({
+  item,
+  isCurrent,
+  inner,
+  onSelect,
+}: {
+  item: ReplyChainItem
+  isCurrent: boolean
+  inner: React.ReactNode
+  onSelect: (id: string) => void
+}) {
+  // Long-press shortcut: holding a row selects it (enter selection) — the
+  // same outcome as a click, with the following click swallowed after a
+  // commit so onSelect never fires twice. Rows are real buttons, so
+  // Shift+F10 / ContextMenu on a focused row is the keyboard path and
+  // Escape cancels a hold in progress.
+  const { pressing, threshold, handlers } = useLongPress({
+    onLongPress: () => onSelect(item.id),
+  })
+
+  return (
+    <button
+      type="button"
+      aria-current={isCurrent ? "true" : undefined}
+      onClick={() => onSelect(item.id)}
+      data-pressing={pressing || undefined}
+      className="relative flex min-h-11 w-full min-w-0 gap-2.5 overflow-hidden rounded-lg text-left transition-[background-color,transform] duration-[120ms] ease-[var(--ease-snappy)] outline-none hover:bg-accent/60 focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-[0.98] motion-reduce:transition-none"
+      {...handlers}
+    >
+      {inner}
+      <span
+        aria-hidden
+        data-slot="reply-chain-hold-progress"
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-0.5 origin-left bg-brand/70"
+        style={{
+          transform: `scaleX(${pressing ? 1 : 0})`,
+          transition: pressing
+            ? `transform ${threshold}ms linear`
+            : "transform 120ms var(--ease-snappy)",
+        }}
+      />
+    </button>
+  )
 }
 
 function ReplyChain({
@@ -22,7 +70,7 @@ function ReplyChain({
             const isLast = index === items.length - 1
             const inner = (
               <>
-                <span aria-hidden className={cn("mt-0.5 flex size-6 shrink-0 items-center justify-center rounded-full ring-1 ring-border/35", isCurrent ? "bg-brand text-brand-foreground" : "bg-muted text-muted-foreground")}>
+                <span aria-hidden className={cn("relative z-10 mt-0.5 flex size-6 shrink-0 items-center justify-center rounded-full ring-1 ring-border/35", isCurrent ? "bg-brand text-brand-foreground" : "bg-muted text-muted-foreground")}>
                   <Avatar size="sm" className="size-6 rounded-full">
                     <AvatarFallback className={cn("rounded-full font-dotmatrix text-[0.6rem]", isCurrent && "bg-brand text-brand-foreground")}>{initials(item.author, item.avatarLabel)}</AvatarFallback>
                   </Avatar>
@@ -39,10 +87,9 @@ function ReplyChain({
             )
             return (
               <li key={item.id} data-slot="reply-chain-item" data-current={isCurrent || undefined} className="relative flex min-w-0 gap-2.5 pb-3 last:pb-0">
-                {!isLast ? <span aria-hidden className="absolute top-7 bottom-0 left-3 w-px bg-border/35" /> : null}
+                {!isLast ? <span aria-hidden data-rail className="absolute top-3.5 left-[11.5px] h-full w-px bg-border/35" /> : null}
                 {onSelect ? (
-                  <button type="button" aria-current={isCurrent ? "true" : undefined} onClick={() => onSelect(item.id)}
-                    className="flex w-full min-w-0 gap-2.5 rounded-lg text-left outline-none hover:bg-accent/60 focus-visible:ring-3 focus-visible:ring-ring/50">{inner}</button>
+                  <ReplyChainRow item={item} isCurrent={isCurrent} inner={inner} onSelect={onSelect} />
                 ) : (
                   <div className="flex w-full min-w-0 gap-2.5">{inner}</div>
                 )}

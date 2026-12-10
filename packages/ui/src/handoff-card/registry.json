@@ -9,7 +9,7 @@
   "status": "stable",
   "files": [
     {
-      "path": "packages/ui/src/agents/handoff-card/handoff-card.tsx",
+      "path": "packages/ui/src/handoff-card/handoff-card.tsx",
       "type": "registry:ui"
     }
   ],

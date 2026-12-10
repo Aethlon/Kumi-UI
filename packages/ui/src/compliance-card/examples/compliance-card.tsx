@@ -27,3 +27,5 @@ export function ComplianceCardExample() {
     </div>
   )
 }
+
+export default ComplianceCardExample

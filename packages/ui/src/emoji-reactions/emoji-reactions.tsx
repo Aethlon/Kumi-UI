@@ -1,6 +1,7 @@
 import * as React from "react"
 import { Smiley } from "@phosphor-icons/react"
 
+import { useLongPress } from "@kumi/hooks"
 import { cn } from "@kumi/utils"
 
 import { Button } from "../button/button"
@@ -65,6 +66,16 @@ function EmojiReactions({
     setPickerOpen(false)
   }
 
+  // Long-press shortcut: holding a reaction chip opens the picker instead
+  // of toggling; the click after a committed hold is swallowed. Clicking
+  // toggles (visible path), the Add reaction button opens the picker
+  // (keyboard path, plus Shift+F10 on a focused chip). Escape cancels a
+  // hold in progress and closes an open picker.
+  const { pressing, threshold, handlers } = useLongPress({
+    onLongPress: () => setPickerOpen(true),
+    disabled,
+  })
+
   return (
     <div
       data-slot="emoji-reactions"
@@ -73,13 +84,37 @@ function EmojiReactions({
     >
       <div className="flex flex-wrap items-center gap-1.5">
         {current.length > 0 ? (
-          <MessageReactions
-            reactions={current}
-            label={label}
-            disabled={disabled}
-            size={size}
-            onToggle={(reaction, nextActive) => toggleEmoji(String(reaction.emoji), reaction.label, nextActive)}
-          />
+          <div
+            data-slot="emoji-reactions-chips"
+            data-pressing={pressing || undefined}
+            className="relative"
+            onPointerDown={handlers.onPointerDown}
+            onPointerMove={handlers.onPointerMove}
+            onPointerUp={handlers.onPointerUp}
+            onPointerCancel={handlers.onPointerCancel}
+            onPointerLeave={handlers.onPointerLeave}
+            onKeyDown={handlers.onKeyDown}
+            onClickCapture={handlers.onClickCapture}
+          >
+            <MessageReactions
+              reactions={current}
+              label={label}
+              disabled={disabled}
+              size={size}
+              onToggle={(reaction, nextActive) => toggleEmoji(String(reaction.emoji), reaction.label, nextActive)}
+            />
+            <span
+              aria-hidden
+              data-slot="emoji-reactions-hold-progress"
+              className="pointer-events-none absolute inset-x-0 -bottom-1 h-0.5 origin-left bg-brand/70"
+              style={{
+                transform: `scaleX(${pressing ? 1 : 0})`,
+                transition: pressing
+                  ? `transform ${threshold}ms linear`
+                  : "transform 120ms var(--ease-snappy)",
+              }}
+            />
+          </div>
         ) : null}
         <Button
           type="button"
@@ -90,7 +125,7 @@ function EmojiReactions({
           aria-expanded={pickerOpen}
           disabled={disabled}
           onClick={() => setPickerOpen((value) => !value)}
-          className="h-7 shrink-0 text-muted-foreground hover:text-foreground"
+          className="min-h-11 shrink-0 text-muted-foreground transition-[transform,background-color,color] duration-[120ms] ease-[var(--ease-snappy)] hover:text-foreground active:scale-[0.98] sm:min-h-7"
         >
           <Smiley size={15} weight="light" aria-hidden />
           <span className="hidden sm:inline">React</span>
@@ -101,7 +136,13 @@ function EmojiReactions({
           role="menu"
           aria-label="Choose a reaction"
           data-emoji-picker
-          className="flex w-fit max-w-full flex-wrap gap-1 rounded-lg border border-border/35 bg-card p-1.5 shadow-[var(--shadow-surface)]"
+          onKeyDown={(event) => {
+            if (event.key === "Escape") {
+              event.stopPropagation()
+              setPickerOpen(false)
+            }
+          }}
+          className="s02-pop-in flex w-fit max-w-full flex-wrap gap-1 rounded-lg border border-border/35 bg-card p-1.5 shadow-[var(--shadow-surface)]"
         >
           {emojis.map((emoji) => {
             const labelText = KNOWN_LABELS[emoji] ?? "emoji"
@@ -114,7 +155,7 @@ function EmojiReactions({
                 aria-label={`React with ${labelText}`}
                 aria-pressed={existing?.active ?? false}
                 onClick={() => pick(emoji)}
-                className="inline-flex size-9 items-center justify-center rounded-lg text-lg leading-none transition-[background-color,scale] duration-150 ease-[var(--ease-snappy)] outline-none select-none hover:bg-accent focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-95"
+                className="inline-flex size-11 items-center justify-center rounded-lg text-lg leading-none transition-[background-color,transform] duration-[120ms] ease-[var(--ease-snappy)] outline-none select-none hover:bg-accent focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-[0.98] motion-reduce:transition-none sm:size-9"
               >
                 <span aria-hidden>{emoji}</span>
               </button>

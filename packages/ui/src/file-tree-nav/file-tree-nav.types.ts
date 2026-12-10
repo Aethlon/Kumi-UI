@@ -24,6 +24,9 @@ export interface FileTreeNavProps {
   defaultActiveId?: string | null
   /** Fired when a row is activated (branches also expand/collapse). */
   onActiveChange?: (node: FileTreeNode) => void
+  /** Shortcut fired by holding a row (500ms) or Shift+F10 / ContextMenu on the focused row.
+   *  The row button itself (Enter/Space) remains the visible equivalent activation. */
+  onLongPress?: (node: FileTreeNode) => void
   /** Accessible name of the tree. Defaults to `"Files"`. */
   label?: string
   disabled?: boolean

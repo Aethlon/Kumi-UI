@@ -51,3 +51,5 @@ export function EvidenceListExample() {
     </div>
   )
 }
+
+export default EvidenceListExample

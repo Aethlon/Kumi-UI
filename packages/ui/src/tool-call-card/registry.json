@@ -6,7 +6,7 @@
   "description": "Expandable tool invocation cards with group counter and copy.",
   "category": "Agents",
   "version": "0.1.0",
-  "status": "ready",
+  "status": "stable",
   "files": [
     {
       "path": "packages/ui/src/tool-call-card/tool-call-card.tsx",
@@ -19,5 +19,8 @@
     "keyboardNavigation": true,
     "responsive": true,
     "reducedMotion": true
-  }
+  },
+  "tags": ["tool-call-card", "agents", "invocations", "copy"],
+  "dependencies": ["@phosphor-icons/react"],
+  "registryDependencies": ["@kumi/icons", "@kumi/utils", "button", "spinner"]
 }

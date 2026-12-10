@@ -34,3 +34,9 @@ import { DelegatePicker } from "@kumi/ui/delegate-picker"
 
 - Do mark long-running agents `available: false` instead of removing them.
 - Don't use it for picking humans — their availability model is different.
+
+## Motion
+
+- Rows enter staggered (`s02-list-in`); hover and focus share the same eased translate, and press scales down with `active:scale-[0.99]`.
+- The selection check pops in, the available count re-enters on filter, and the empty state fades in as a `role="status"`.
+- Every transition collapses under `prefers-reduced-motion`, and the list scrolls with `overscroll-contain`.

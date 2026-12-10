@@ -26,7 +26,8 @@ interface AgentStateTransition {
 const VIEW_WIDTH = 520
 const NODE_X = 96
 const NODE_W = 244
-const NODE_H = 42
+/* 44px tall keeps every state node a full touch target. */
+const NODE_H = 44
 const PITCH = 62
 const PAD_TOP = 16
 
@@ -211,19 +212,21 @@ function AgentStateMachine({
               refY="4"
               orient="auto"
             >
-              <path d="M0,0 L8,4 L0,8 z" style={{ fill: "var(--foreground)" }} />
+              <path d="M0,0 L8,4 L0,8 z" style={{ fill: "var(--brand)" }} />
             </marker>
           </defs>
 
+          <g className="s02-list-in">
           {edges.map((edge) => (
             <g key={edge.key}>
               <path
                 d={edge.d}
                 fill="none"
-                stroke={edge.active ? "var(--foreground)" : "var(--muted-foreground)"}
+                stroke={edge.active ? "var(--brand)" : "var(--muted-foreground)"}
                 strokeWidth={edge.active ? "1.6" : "1.2"}
                 strokeOpacity={edge.active ? "0.9" : "0.45"}
                 markerEnd={`url(#${markerId(edge.active ? "active" : "muted")})`}
+                className="transition-[stroke,stroke-width,stroke-opacity] duration-200 ease-[var(--ease-snappy)]"
               />
               {edge.count > 0 ? (
                 <g>
@@ -234,6 +237,7 @@ function AgentStateMachine({
                     fill={edge.active ? "var(--foreground)" : "var(--card)"}
                     stroke="var(--border)"
                     strokeWidth="1"
+                    className="transition-[fill] duration-200 ease-[var(--ease-snappy)]"
                   />
                   <text
                     x={edge.midX}
@@ -251,7 +255,9 @@ function AgentStateMachine({
               ) : null}
             </g>
           ))}
+          </g>
 
+          <g className="s02-list-in">
           {nodes.map((node, index) => {
             const state = node.state ?? "pending"
             const y = PAD_TOP + index * PITCH
@@ -260,7 +266,19 @@ function AgentStateMachine({
             return (
               <g
                 key={node.id}
-                style={{ cursor: "pointer" }}
+                role="button"
+                tabIndex={0}
+                aria-label={`${node.label}, ${state}`}
+                aria-pressed={isSelected}
+                data-selected={isSelected || undefined}
+                data-state={state}
+                className="cursor-pointer outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+                onKeyDown={(event) => {
+                  if (event.key === "Enter" || event.key === " ") {
+                    event.preventDefault()
+                    setSelectedId(node.id)
+                  }
+                }}
                 onClick={() => setSelectedId(node.id)}
               >
                 {isCurrent ? (
@@ -271,8 +289,8 @@ function AgentStateMachine({
                     height={NODE_H + 8}
                     rx="11"
                     fill="none"
-                    stroke="var(--foreground)"
-                    strokeOpacity="0.4"
+                    stroke="var(--brand)"
+                    strokeOpacity="0.5"
                     strokeWidth="1.25"
                     className="s02-breathe"
                   />
@@ -288,6 +306,23 @@ function AgentStateMachine({
                   strokeOpacity={isSelected ? 0.85 : 0.45}
                   strokeWidth={isSelected ? 1.5 : 1}
                   strokeDasharray={state === "pending" ? "4 4" : undefined}
+                  className="transition-[fill,stroke,stroke-width,stroke-opacity] duration-200 ease-[var(--ease-snappy)]"
+                />
+                {/* State hue lives on this indicator; the word stays in the node. */}
+                <rect
+                  x={NODE_X + 7}
+                  y={y + 11}
+                  width={2.5}
+                  height={NODE_H - 22}
+                  rx={1.25}
+                  fill={
+                    state === "done"
+                      ? "var(--rx-emerald)"
+                      : state === "current"
+                        ? "var(--rx-sky)"
+                        : "var(--muted-foreground)"
+                  }
+                  className="transition-[fill] duration-200 ease-[var(--ease-snappy)]"
                 />
                 <text
                   x={NODE_X + 18}
@@ -316,6 +351,7 @@ function AgentStateMachine({
               </g>
             )
           })}
+          </g>
         </svg>
       )}
 

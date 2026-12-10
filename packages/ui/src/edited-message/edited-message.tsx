@@ -1,6 +1,7 @@
 import * as React from "react"
 import { CaretDown, CaretUp, ClockCounterClockwise } from "@phosphor-icons/react"
 
+import { useLongPress } from "@kumi/hooks"
 import { cn } from "@kumi/utils"
 
 import { Bubble, BubbleContent } from "../bubble/bubble"
@@ -20,6 +21,14 @@ function EditedMessage({
     if (showHistory === undefined) setUncontrolled(next)
     onShowHistoryChange?.(next)
   }
+  // Long-press shortcut: holding the history toggle flips it, exactly like
+  // a click (the following click is swallowed after a commit, so the
+  // callback never fires twice). The button itself is the visible +
+  // keyboard path (Enter/Space; Shift+F10 while focused); Escape cancels.
+  const { pressing, handlers } = useLongPress({
+    onLongPress: toggle,
+    disabled: history.length === 0,
+  })
   const body = children ?? message
   return (
     <div data-slot="edited-message" className={cn(editedMessageVariants({ variant, size }), className)} {...props}>
@@ -44,12 +53,14 @@ function EditedMessage({
           {history.length > 0 ? (
             <div className="flex flex-col gap-1.5 px-1 group-data-[align=end]/message:items-end">
               <Button type="button" variant="ghost" size="xs" aria-expanded={open} onClick={toggle}
-                className="border-border/35 text-muted-foreground hover:bg-accent hover:text-foreground">
+                data-pressing={pressing || undefined}
+                {...handlers}
+                className="min-h-11 border-border/35 text-muted-foreground transition-[transform,background-color,color] duration-[120ms] ease-[var(--ease-snappy)] hover:bg-accent hover:text-foreground active:scale-[0.98] data-[pressing=true]:bg-accent sm:min-h-6">
                 {open ? <CaretUp size={14} weight="light" data-icon="inline-start" aria-hidden /> : <CaretDown size={14} weight="light" data-icon="inline-start" aria-hidden />}
                 {open ? "Hide history" : `View history (${history.length})`}
               </Button>
               {open ? (
-                <ul data-slot="edited-message-history" className="flex w-full min-w-0 flex-col gap-1 rounded-lg border border-border/35 bg-muted/50 px-2.5 py-2">
+                <ul data-slot="edited-message-history" className="s02-list-in flex w-full min-w-0 flex-col gap-1 rounded-lg border border-border/35 bg-muted/50 px-2.5 py-2">
                   {history.map((item, i) => (
                     <li key={item.id ?? `${i}`} className="flex min-w-0 items-start gap-2 text-xs font-normal text-muted-foreground">
                       <ClockCounterClockwise size={14} weight="light" className="mt-0.5 shrink-0" aria-hidden />

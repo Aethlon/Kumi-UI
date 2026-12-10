@@ -29,13 +29,51 @@ describe("AgentActions", () => {
     expect((screen.getByRole("button", { name: /Stop/ }) as HTMLButtonElement).disabled).toBe(true)
   })
 
+  it("moves focus with arrow keys, Home and End (roving toolbar)", () => {
+    render(<AgentActions />)
+    const toolbar = screen.getByRole("toolbar")
+    const buttons = screen.getAllByRole("button")
+    buttons[0].focus()
+
+    fireEvent.keyDown(toolbar, { key: "ArrowRight" })
+    expect(buttons[1]).toHaveFocus()
+
+    fireEvent.keyDown(toolbar, { key: "End" })
+    expect(buttons[buttons.length - 1]).toHaveFocus()
+
+    fireEvent.keyDown(toolbar, { key: "ArrowRight" })
+    expect(buttons[0]).toHaveFocus()
+
+    fireEvent.keyDown(toolbar, { key: "ArrowLeft" })
+    expect(buttons[buttons.length - 1]).toHaveFocus()
+  })
+
+  it("uses vertical arrows when stacked and reports orientation", () => {
+    render(<AgentActions orientation="stacked" />)
+    const toolbar = screen.getByRole("toolbar")
+    expect(toolbar.getAttribute("aria-orientation")).toBe("vertical")
+    expect(toolbar.getAttribute("data-orientation")).toBe("vertical")
+    const buttons = screen.getAllByRole("button")
+    buttons[0].focus()
+    fireEvent.keyDown(toolbar, { key: "ArrowDown" })
+    expect(buttons[1]).toHaveFocus()
+  })
+
+  it("carries the staggered entrance and 44px touch-target classes", () => {
+    render(<AgentActions />)
+    const toolbar = screen.getByRole("toolbar")
+    expect(toolbar.className).toContain("s02-list-in")
+    expect(toolbar.className).toContain("[&_[data-slot=button]]:min-h-11")
+  })
+
   it("panel variant keeps the hairline border", () => {
     expect(agentActionsVariants({ variant: "panel" })).toContain("border-border/35")
     expect(agentActionsVariants({ orientation: "stacked" })).toContain("flex-col")
   })
 
   it("example pause toggles the label to Resume", () => {
-    render(<Example />)
+    const { container } = render(<Example />)
+    expect(container.querySelector('[data-autoplay="static"]')).toBeTruthy()
     fireEvent.click(screen.getByRole("button", { name: /Pause/ }))
     expect(screen.getByRole("button", { name: /Resume/ })).toBeTruthy()
     expect(screen.getByText(/LAST ACTION \/ PAUSE/)).toBeTruthy()

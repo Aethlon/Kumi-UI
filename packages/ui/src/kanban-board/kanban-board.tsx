@@ -77,7 +77,7 @@ function KanbanBoard({
       role="region"
       aria-label="Kanban board"
       className={cn(
-        "flex w-full min-w-0 snap-x snap-mandatory items-start gap-3 overflow-x-auto pb-2",
+        "flex w-full min-w-0 snap-x snap-mandatory items-start gap-3 overflow-x-auto overscroll-x-contain pb-2",
         className,
       )}
     >
@@ -98,14 +98,18 @@ function KanbanBoard({
               drop(column.id)
             }}
             className={cn(
-              "flex w-64 max-w-[85vw] shrink-0 snap-start flex-col gap-2 rounded-2xl p-2 transition-colors duration-[var(--duration-micro)] ease-[var(--ease-snappy)]",
-              isOver ? "bg-brand/10" : "bg-muted/30",
+              "flex w-64 max-w-[85vw] shrink-0 snap-start flex-col gap-2 rounded-2xl p-2 transition-[background-color,box-shadow,transform] duration-[var(--duration-micro)] ease-[var(--ease-snappy)] motion-reduce:transition-none",
+              isOver
+                ? "bg-brand/10 ring-1 ring-brand/40"
+                : "bg-muted/30",
             )}
           >
             <div className="flex items-center justify-between gap-2 px-1.5 pt-1">
               <p className="text-micro truncate">{column.title}</p>
               <Badge variant="outline" className="font-dotmatrix text-[0.65rem] tabular-nums">
-                {column.cards.length}
+                <span key={column.cards.length} className="s02-pop-in motion-reduce:animate-none">
+                  {column.cards.length}
+                </span>
               </Badge>
             </div>
 
@@ -113,7 +117,7 @@ function KanbanBoard({
               {column.cards.map((card) => {
                 const isDragging = dragging?.cardId === card.id
                 return (
-                  <li key={card.id}>
+                  <li key={card.id} className="s02-pop-in motion-reduce:animate-none">
                     <Card
                       data-slot="kanban-card"
                       size="sm"
@@ -125,7 +129,7 @@ function KanbanBoard({
                       }}
                       data-dragging={isDragging || undefined}
                       className={cn(
-                        "group/kanban-card cursor-grab transition-opacity active:cursor-grabbing",
+                        "group/kanban-card cursor-grab transition-[opacity,transform,box-shadow] duration-200 ease-[var(--ease-snappy)] active:cursor-grabbing active:scale-[0.99] motion-reduce:transition-none",
                         isDragging && "opacity-40",
                       )}
                     >
@@ -139,7 +143,7 @@ function KanbanBoard({
                             {card.meta}
                           </Badge>
                         ) : null}
-                        <div className="flex items-center justify-end gap-0.5 opacity-0 transition-opacity duration-[var(--duration-micro)] ease-[var(--ease-snappy)] group-focus-within/kanban-card:opacity-100 group-hover/kanban-card:opacity-100">
+                        <div className="flex items-center justify-end gap-0.5 opacity-100 transition-opacity duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none sm:opacity-0 sm:group-focus-within/kanban-card:opacity-100 sm:group-hover/kanban-card:opacity-100">
                           <Button
                             variant="ghost"
                             size="icon-xs"
@@ -148,6 +152,7 @@ function KanbanBoard({
                             onClick={() =>
                               move(card.id, column.id, columns[columnIndex - 1]?.id ?? column.id)
                             }
+                            className="size-11 sm:size-6"
                           >
                             <ChevronLeftIcon />
                           </Button>
@@ -159,6 +164,7 @@ function KanbanBoard({
                             onClick={() =>
                               move(card.id, column.id, columns[columnIndex + 1]?.id ?? column.id)
                             }
+                            className="size-11 sm:size-6"
                           >
                             <ChevronRightIcon />
                           </Button>
@@ -171,7 +177,7 @@ function KanbanBoard({
             </ul>
 
             {column.cards.length === 0 ? (
-              <Empty className="min-h-20 gap-1 border-0 p-2">
+              <Empty className="s02-pop-in min-h-20 gap-1 border-0 p-2 motion-reduce:animate-none">
                 <EmptyDescription className="text-xs">Drop cards here</EmptyDescription>
               </Empty>
             ) : null}

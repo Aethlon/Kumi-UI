@@ -1,3 +1,4 @@
+import * as React from "react"
 import { useReducedMotion } from "motion/react"
 
 import { Badge } from "../badge/badge"
@@ -52,9 +53,16 @@ function RunTransit({
   className?: string
 }) {
   const reduceMotion = useReducedMotion()
+  const [ready, setReady] = React.useState(false)
   const fraction = clamp01(progress)
   const pct = Math.round(fraction * 100)
   const arrived = fraction >= 1
+
+  // Fill once on mount: the route starts empty, then eases to its real value.
+  React.useEffect(() => {
+    setReady(true)
+  }, [])
+  const shownFraction = ready ? fraction : 0
 
   const etaMinutes = typeof eta === "number" ? eta : null
   const elapsedLabel =
@@ -72,8 +80,10 @@ function RunTransit({
     <div
       data-slot="run-transit"
       data-delayed={delayed || undefined}
+      data-arrived={arrived || undefined}
+      data-ready={ready ? "" : undefined}
       className={cn(
-        "flex w-full flex-col gap-4 rounded-2xl bg-card p-4 shadow-[var(--shadow-card)]",
+        "flex w-full min-w-0 flex-col gap-4 rounded-2xl bg-card p-4 shadow-[var(--shadow-card)]",
         className,
       )}
     >
@@ -82,32 +92,37 @@ function RunTransit({
         <Badge
           variant="secondary"
           className={cn(
-            "gap-1.5 font-dotmatrix text-[0.65rem]",
+            "gap-1.5 font-dotmatrix text-[0.65rem] transition-[color,background-color] duration-300 ease-[var(--ease-smooth)] motion-reduce:transition-none",
             delayed ? "bg-rx-amber/10 text-rx-amber" : "bg-brand/10 text-brand",
           )}
         >
           <span aria-hidden className="size-1.5 rounded-full bg-current" />
-          {delayed ? "DELAYED" : "ON TIME"}
+          <span
+            key={delayed ? "delayed" : "on-time"}
+            className="inline-block motion-safe:animate-[s02-item-in_200ms_var(--ease-snappy)_both] motion-reduce:animate-none"
+          >
+            {delayed ? "DELAYED" : "ON TIME"}
+          </span>
         </Badge>
       </div>
 
-      <div className="flex flex-col gap-2">
+      <div className="flex min-w-0 flex-col gap-2">
         <div aria-hidden className="flex items-center gap-2">
           <span className="size-2 shrink-0 rounded-full bg-foreground" />
           <span className="relative h-px flex-1 border-t border-dashed border-border">
             <span
               className="absolute top-0 left-0 h-px bg-brand"
-              style={{ width: `${fraction * 100}%`, transition: tween }}
+              style={{ width: `${shownFraction * 100}%`, transition: tween }}
             />
           </span>
           <span
             className={cn(
-              "size-2 shrink-0 rounded-full ring-2",
+              "size-2 shrink-0 rounded-full ring-2 transition-[background-color,box-shadow] duration-300 ease-[var(--ease-smooth)] motion-reduce:transition-none",
               arrived ? "bg-brand ring-brand" : "bg-card ring-muted-foreground",
             )}
           />
         </div>
-        <div className="flex items-baseline justify-between gap-3">
+        <div className="flex min-w-0 items-baseline justify-between gap-3">
           <p className="min-w-0 truncate text-sm font-normal text-foreground">{origin.label}</p>
           <p className="min-w-0 truncate text-sm font-normal text-muted-foreground">
             {destination.label}
@@ -127,13 +142,13 @@ function RunTransit({
         <span
           aria-hidden
           className="absolute inset-y-0 left-0 rounded-full bg-brand"
-          style={{ width: `${fraction * 100}%`, transition: tween }}
+          style={{ width: `${shownFraction * 100}%`, transition: tween }}
         />
         <span
           aria-hidden
           className="absolute -top-[7px] size-3 bg-brand"
           style={{
-            left: `${fraction * 100}%`,
+            left: `${shownFraction * 100}%`,
             transform: "translateX(-50%)",
             clipPath: "polygon(50% 100%, 0 0, 100% 0)",
             transition: tween,
@@ -141,11 +156,17 @@ function RunTransit({
         />
       </div>
 
-      <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 font-dotmatrix text-xs text-muted-foreground">
+      <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 font-dotmatrix text-xs text-muted-foreground tabular-nums">
         <span>
           {elapsedLabel ? (
             <>
-              ELAPSED <span className="text-foreground">{elapsedLabel}</span>
+              ELAPSED{" "}
+              <span
+                key={elapsedLabel}
+                className="inline-block text-foreground motion-safe:animate-[s02-item-in_200ms_var(--ease-snappy)_both] motion-reduce:animate-none"
+              >
+                {elapsedLabel}
+              </span>
             </>
           ) : (
             <>
@@ -157,11 +178,23 @@ function RunTransit({
           {remainingLabel ? (
             remaining !== undefined || typeof eta === "number" ? (
               <>
-                REMAINING <span className="text-foreground">{remainingLabel}</span>
+                REMAINING{" "}
+                <span
+                  key={remainingLabel}
+                  className="inline-block text-foreground motion-safe:animate-[s02-item-in_200ms_var(--ease-snappy)_both] motion-reduce:animate-none"
+                >
+                  {remainingLabel}
+                </span>
               </>
             ) : (
               <>
-                ETA <span className="text-foreground">{remainingLabel}</span>
+                ETA{" "}
+                <span
+                  key={remainingLabel}
+                  className="inline-block text-foreground motion-safe:animate-[s02-item-in_200ms_var(--ease-snappy)_both] motion-reduce:animate-none"
+                >
+                  {remainingLabel}
+                </span>
               </>
             )
           ) : (

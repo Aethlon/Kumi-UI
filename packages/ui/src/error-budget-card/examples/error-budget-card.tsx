@@ -29,3 +29,5 @@ export function ErrorBudgetCardExample() {
     </div>
   )
 }
+
+export default ErrorBudgetCardExample

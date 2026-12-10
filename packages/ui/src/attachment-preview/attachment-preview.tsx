@@ -1,6 +1,7 @@
 import * as React from "react"
 import { ArrowsOutSimple } from "@phosphor-icons/react"
 
+import { useLongPress } from "@kumi/hooks"
 import { XIcon } from "@kumi/icons"
 import { cn } from "@kumi/utils"
 
@@ -33,7 +34,17 @@ function AttachmentPreview({
 }) {
   const [open, setOpen] = React.useState(false)
   const [loaded, setLoaded] = React.useState(false)
+  const [revealed, setRevealed] = React.useState(false)
   const { name, src, meta } = attachment
+
+  // Hold the card to reveal the remove action — a shortcut only. The visible
+  // Remove button does the same thing, Shift+F10 on a focused control inside
+  // the card reveals it too, and Escape cancels the reveal. Nothing is
+  // deleted by the hold itself.
+  const longPress = useLongPress({
+    onLongPress: () => setRevealed(true),
+    disabled: !onRemove,
+  })
 
   React.useEffect(() => {
     setLoaded(false)
@@ -43,8 +54,23 @@ function AttachmentPreview({
     <div
       data-slot="attachment-preview"
       data-loaded={loaded || undefined}
+      data-revealed={revealed || undefined}
+      data-holding={longPress.pressing || undefined}
+      {...longPress.handlers}
+      onKeyDown={(event) => {
+        longPress.handlers.onKeyDown(event)
+        if ((event.shiftKey && event.key === "F10") || event.key === "ContextMenu") {
+          // A keyboard commit must not swallow the user's next genuine click.
+          longPress.handlers.onClickCapture({
+            preventDefault() {},
+            stopPropagation() {},
+          } as unknown as React.MouseEvent)
+        }
+        if (event.key === "Escape") setRevealed(false)
+      }}
       className={cn(
-        "s02-reveal group/preview inline-flex w-full min-w-0 max-w-72 items-center gap-2.5 rounded-xl bg-muted/60 px-2 py-2 transition-colors duration-200 ease-[var(--ease-snappy)] hover:bg-muted",
+        "s02-reveal group/preview relative inline-flex w-full min-w-0 max-w-72 items-center gap-2.5 overflow-hidden rounded-xl bg-muted/60 px-2 py-2 transition-[background-color,box-shadow] duration-200 ease-[var(--ease-snappy)] hover:bg-muted motion-reduce:transition-none",
+        revealed && "bg-rx-rose/10 ring-2 ring-rx-rose/60 hover:bg-rx-rose/10",
         className
       )}
     >
@@ -54,7 +80,11 @@ function AttachmentPreview({
             src={src}
             alt=""
             onLoad={() => setLoaded(true)}
-            className="size-10 object-cover"
+            onError={() => setLoaded(true)}
+            className={cn(
+              "size-10 object-cover transition-opacity duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none",
+              loaded ? "opacity-100" : "opacity-0",
+            )}
           />
         </span>
       ) : (
@@ -71,6 +101,15 @@ function AttachmentPreview({
             {meta}
           </span>
         ) : null}
+        {revealed ? (
+          <span
+            data-slot="attachment-preview-revealed-hint"
+            role="status"
+            className="block truncate text-xs font-normal text-rx-rose"
+          >
+            Remove ready — press Remove · Esc cancels
+          </span>
+        ) : null}
       </span>
       {src ? (
         <Dialog
@@ -85,7 +124,7 @@ function AttachmentPreview({
             size="icon-sm"
             aria-label={`Enlarge ${name}`}
             onClick={() => setOpen(true)}
-            className="size-9 shrink-0 text-muted-foreground sm:size-7"
+            className="size-11 shrink-0 text-muted-foreground transition-[transform,background-color,color] duration-[120ms] ease-[var(--ease-snappy)] active:scale-[0.98] motion-reduce:active:scale-100"
           >
             <ArrowsOutSimple size={14} weight="light" aria-hidden />
           </Button>
@@ -111,12 +150,28 @@ function AttachmentPreview({
           variant="ghost"
           size="icon-sm"
           aria-label={`Remove ${name}`}
-          onClick={onRemove}
-          className="size-9 shrink-0 text-muted-foreground sm:size-7"
+          data-revealed={revealed || undefined}
+          onClick={() => {
+            setRevealed(false)
+            onRemove()
+          }}
+          className={cn(
+            "size-11 shrink-0 text-muted-foreground transition-[transform,background-color,color] duration-[120ms] ease-[var(--ease-snappy)] active:scale-[0.98] motion-reduce:active:scale-100",
+            revealed && "bg-rx-rose/15 text-rx-rose hover:bg-rx-rose/20 hover:text-rx-rose",
+          )}
         >
           <XIcon />
         </Button>
       ) : null}
+      <span
+        aria-hidden
+        data-slot="attachment-preview-hold"
+        className="absolute bottom-0 left-2 h-0.5 rounded-full bg-rx-rose transition-[width] ease-linear motion-reduce:transition-none"
+        style={{
+          width: longPress.pressing ? "calc(100% - 1rem)" : "0%",
+          transitionDuration: longPress.pressing ? `${longPress.threshold}ms` : "120ms",
+        }}
+      />
     </div>
   )
 }

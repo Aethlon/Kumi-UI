@@ -1,6 +1,6 @@
 # Handoff swimlanes
 
-Horizontal swimlanes with handoffs and inline approval gates. Agent components make execution visible: plans, tool calls, approvals, and handoffs.
+Horizontal swimlanes with handoffs and inline approval gates. Connectors are orthogonal and scroll inside the board, so long chains never widen the page.
 
 ## Installation
 
@@ -11,55 +11,43 @@ npx shadcn@latest add @kumi/handoff-swimlanes
 ## Usage
 
 ```tsx
-import { HandoffSwimlanes } from "@/components/ui/handoff-swimlanes"
+import { HandoffSwimlanes } from "@kumi/ui/handoff-swimlanes"
 
-export default function HandoffSwimlanesDemo() {
-  return (
-    <HandoffSwimlanes
-      lanes={["Operator", "Orchestrator", "Researcher", "Shell"]}
-      steps={[
-        { id: "s1", lane: "Operator", label: "Prompt run" },
-        { id: "s2", lane: "Orchestrator", label: "Plan DAG" },
-        { id: "s3", lane: "Researcher", label: "Inspect trace" },
-        { id: "s4", lane: "Shell", label: "Apply migration" },
-        { id: "s5", lane: "Operator", label: "Prod deploy", kind: "approval" },
-      ]}
-    />
-  )
-}
+<HandoffSwimlanes
+  lanes={["Operator", "Orchestrator", "Patcher", "Shell"]}
+  steps={[
+    { id: "s1", lane: "Operator", label: "Prompt run", col: 0, nextIds: ["s2"] },
+    { id: "s2", lane: "Orchestrator", label: "Plan DAG", col: 1, nextIds: ["s3"] },
+    { id: "s3", lane: "Patcher", label: "Edit retry.ts", col: 2, nextIds: ["s4"] },
+    { id: "s4", lane: "Operator", label: "Prod gate", col: 3, kind: "approval", nextIds: ["s5"] },
+    { id: "s5", lane: "Shell", label: "Deploy canary", col: 4 },
+  ]}
+/>
 ```
 
 ## API
 
-- `className` — string. Additional classes merged onto the root element.
-- `children` — ReactNode. Content rendered inside the component, where it accepts children.
-- Native props — standard HTML attributes for the underlying element (such as `id`, `aria-label`, and event handlers) are forwarded where the component renders a native element.
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `lanes` | `string[]` | - | Lane labels, top to bottom |
+| `steps` | `SwimlaneStep[]` | - | `id`, `lane`, `label`, optional `col`, `kind` and `nextIds` |
+| `title` / `subtitle` | string | `"Handoff swimlanes"` | Header copy |
+| `showTelemetry` | boolean | `true` | Show lane/handoff/gate counts |
+| `onApprove` | `(stepId) => void` | - | Fires when a gate is approved |
+| `className` | string | - | Merged after the component classes |
 
 ## Accessibility
 
-- Run state is written out in text (running, paused, blocked, done) — never color alone.
-- Approve / deny actions are real buttons reachable with Tab and operable with Enter or Space.
-- Interactive elements keep a visible focus-visible ring — it is never removed.
-- Icon-only controls carry an aria-label, and state is never conveyed by color alone.
-- Keyboard: `Tab` — Reach decision actions (approve, deny, undo).
+- Approval gates are native buttons labelled "Approve gate: `<label>`" with `aria-pressed`; the state is also in the title ("Approved").
+- Connector and gate tints carry meaning alongside that name: amber dashed while pending, emerald solid once approved.
+- The board scrolls inside its own container (`overscroll-contain`) at 390px.
 
 ## Motion
 
-- State morphs (pending → approved, running → complete) fade and shift a few pixels with ease-smooth.
-- Spinners and breathing dots are the only continuous motion, and they stop when the state settles.
-- prefers-reduced-motion is honoured globally, so motion collapses for users who request it.
-- Transitions are eased tweens only — never spring physics.
-
-## When to use
-
-- Execution visibility: plans, tool calls, approvals and handoffs.
-- Every run state should be honest — running, paused, blocked, done.
-
-## When not to use
-
-- For decorative status — if nothing is executing, show a badge instead.
+- Nodes reveal once with a capped stagger (≤280ms); the gate check pops; connector color and opacity ease at 300ms; the gate keeps a 44px hit area around its 30px diamond.
+- The example autoplays a gate approval every ~2.6s (approve, then reset), pauses on hover/focus, hands over on interaction, and parks under `prefers-reduced-motion`.
 
 ## Related
 
-- [`plan-vs-actual`](#/docs/plan-vs-actual) — Plan vs actual
-- [`progress-tracker`](#/docs/progress-tracker) — Progress tracker
+- [`handoff-relay`](#/docs/handoff-relay) - Sequential baton relay
+- [`progress-tracker`](#/docs/progress-tracker) - Step progress without gates

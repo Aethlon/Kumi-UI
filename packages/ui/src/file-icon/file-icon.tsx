@@ -29,9 +29,10 @@ function FileIcon({
   return (
     <span
       data-slot="file-icon"
+      data-ext={ext || undefined}
       aria-hidden
       className={cn(
-        "inline-flex h-5 min-w-7 shrink-0 items-center justify-center rounded px-1 font-dotmatrix text-[0.55rem] font-medium tracking-wide",
+        "inline-flex h-5 min-w-7 shrink-0 items-center justify-center rounded px-1 font-dotmatrix text-[0.55rem] font-medium tracking-wide transition-[transform,background-color] duration-[120ms] ease-[var(--ease-snappy)] motion-reduce:transition-none",
         style.className,
         className,
       )}

@@ -55,9 +55,20 @@ function RunControlsBar({
 
       <div className="flex flex-wrap items-center gap-2">
         <p aria-live="polite" className="min-w-0 font-dotmatrix text-[0.7rem] text-muted-foreground tabular-nums">
-          {runId} · {state.toUpperCase()}
+          <span key={state} className="s02-pop-in inline-block motion-reduce:animate-none">
+            {runId} · {state.toUpperCase()}
+          </span>
         </p>
-        <Badge variant="outline" className="font-dotmatrix text-[0.65rem]">
+        <Badge
+          variant="outline"
+          className={cn(
+            "font-dotmatrix text-[0.65rem] transition-colors duration-200 ease-[var(--ease-snappy)]",
+            state === "running" && "text-rx-sky",
+            state === "paused" && "text-rx-amber",
+            state === "done" && "text-rx-emerald",
+            state === "stopped" && "text-muted-foreground",
+          )}
+        >
           {state === "running" ? "LIVE" : state === "paused" ? "HELD" : state === "done" ? "ENDED" : "STOPPED"}
         </Badge>
       </div>
@@ -72,7 +83,7 @@ function RunControlsBar({
               go("paused")
               onPause?.()
             }}
-            className="min-h-9 gap-1.5 sm:min-h-7"
+            className="min-h-11 gap-1.5 active:scale-[0.98] sm:min-h-7"
           >
             <Pause size={13} weight="light" aria-hidden />
             Pause
@@ -85,7 +96,7 @@ function RunControlsBar({
               go("running")
               onResume?.()
             }}
-            className="min-h-9 gap-1.5 sm:min-h-7"
+            className="min-h-11 gap-1.5 active:scale-[0.98] sm:min-h-7"
           >
             <Play size={13} weight="fill" aria-hidden />
             Resume
@@ -100,7 +111,7 @@ function RunControlsBar({
             go("stopped")
             onStop?.()
           }}
-          className="min-h-9 gap-1.5 sm:min-h-7"
+          className="min-h-11 gap-1.5 active:scale-[0.98] sm:min-h-7"
         >
           <Square size={11} weight="fill" aria-hidden />
           Stop
@@ -114,7 +125,7 @@ function RunControlsBar({
             go("running")
             onRestart?.()
           }}
-          className="min-h-9 gap-1.5 sm:min-h-7"
+          className="min-h-11 gap-1.5 active:scale-[0.98] sm:min-h-7"
         >
           <ArrowClockwise size={14} weight="light" aria-hidden />
           Restart

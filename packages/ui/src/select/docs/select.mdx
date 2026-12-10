@@ -100,3 +100,9 @@ Keep item labels short and parallel. Group related options with `SelectGroup` an
 **Use Select when** there is a bounded set of options, the user picks exactly one, and space is tight — form fields, filters, and settings rows.
 
 **Do not use Select when** options are searchable or number in the dozens — use Command with a combobox pattern instead. For two or three visible choices, render them directly as radio-style buttons or Tabs so the options are scannable without opening anything.
+
+## Micro-interactions
+
+- The trigger presses at scale(0.98) over 120ms, is 44px tall on touch widths, and its chevron rotates on open.
+- Items highlight with a 2px translate plus accent fill over 150ms (`data-highlighted`), press at scale(0.98), and are 44px rows on touch widths. The selected check pops in over 250ms.
+- When `aria-invalid` becomes true, the trigger shakes once (\<=200ms, `data-shaking`) - never on mount, never looping, and skipped under `prefers-reduced-motion`.

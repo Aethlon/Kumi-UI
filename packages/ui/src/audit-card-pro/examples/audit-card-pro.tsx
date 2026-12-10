@@ -32,3 +32,5 @@ export function AuditCardProExample() {
     </div>
   )
 }
+
+export default AuditCardProExample

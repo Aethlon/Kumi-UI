@@ -38,3 +38,9 @@ decorative (the label still describes the folder).
 
 - Do pass counts when you have them; they render as quiet dotmatrix meta.
 - Don't put files in a FolderTree — use FileTreeNav for mixed content.
+
+## Micro-interactions
+
+- Rows are 44px targets with press polish (`active:scale-[0.98]` + accent tint, 120ms), dotmatrix counts that pop when they change, and child groups entering with the `s02-list-in` stagger.
+- Optional `onLongPress` (500ms hold, filling brand bar, drift/Escape cancels) is a shortcut only — the row button is the visible equivalent, and Shift+F10 / ContextMenu on the focused row fires the same callback.
+- The example cycles the selected folder every 2.8s, pausing on hover/focus and stopping permanently on first interaction; no loop under reduced motion.

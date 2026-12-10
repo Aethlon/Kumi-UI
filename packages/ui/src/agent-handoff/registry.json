@@ -6,7 +6,7 @@
   "description": "Relay view of context kept and trimmed at each handoff.",
   "category": "Agents",
   "version": "0.1.0",
-  "status": "ready",
+  "status": "stable",
   "files": [
     {
       "path": "packages/ui/src/agent-handoff/agent-handoff.tsx",

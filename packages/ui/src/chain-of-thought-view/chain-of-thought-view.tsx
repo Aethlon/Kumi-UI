@@ -37,6 +37,7 @@ function ChainOfThoughtView({
   ...props
 }: ChainOfThoughtViewProps & ChainOfThoughtViewVariantProps) {
   const [internalIds, setInternalIds] = React.useState<string[]>(defaultOpenIds)
+  const baseId = React.useId()
   const open = openIds ?? internalIds
 
   const totalMs = steps.reduce((sum, step) => sum + step.durationMs, 0)
@@ -83,6 +84,7 @@ function ChainOfThoughtView({
           size="xs"
           aria-pressed={allOpen}
           onClick={toggleAll}
+          className="min-h-11 sm:min-h-6"
         >
           {allOpen ? "Collapse all" : "Expand all"}
         </Button>
@@ -93,13 +95,10 @@ function ChainOfThoughtView({
           No thought steps recorded.
         </p>
       ) : (
-        <ol className="relative mt-3 grid gap-1" aria-label="Thought steps">
-          <span
-            aria-hidden
-            className="absolute top-3 bottom-3 left-[19px] w-px bg-border/60"
-          />
+        <ol className="relative mt-3 grid gap-1 overscroll-contain" aria-label="Thought steps">
           {steps.map((step, index) => {
             const expanded = open.includes(step.id)
+            const bodyId = `${baseId}-${step.id}`
             const confidence =
               step.confidence === undefined
                 ? null
@@ -107,22 +106,29 @@ function ChainOfThoughtView({
             return (
               <li
                 key={step.id}
+                data-state={expanded ? "open" : "closed"}
+                style={{ animationDelay: `${Math.min(index * 40, 240)}ms` }}
                 className={cn(
-                  "relative min-w-0 rounded-lg transition-colors duration-200 ease-[var(--ease-snappy)]",
+                  "s02-reveal relative min-w-0 rounded-lg transition-colors duration-200 ease-[var(--ease-snappy)]",
                   expanded ? "bg-muted/60" : "hover:bg-muted/40",
                 )}
               >
+                {/* Center-to-center connector: numbered node is size-6 inside px-2/py-2, so its center is 20px right / 20px down; +0.25rem crosses the gap-1 row gap. */}
+                {index < steps.length - 1 ? (
+                  <span aria-hidden data-rail className="absolute top-5 left-[19.5px] h-[calc(100%+0.25rem)] w-px bg-border/60" />
+                ) : null}
                 <button
                   type="button"
                   aria-expanded={expanded}
+                  aria-controls={bodyId}
                   aria-label={`Thought step ${index + 1}: ${step.title}`}
                   onClick={() => toggle(step)}
-                  className="flex w-full min-w-0 items-start gap-3 rounded-lg px-2 py-2 text-left outline-none transition-[background-color,transform] duration-150 ease-[var(--ease-snappy)] focus-visible:ring-3 focus-visible:ring-ring/50"
+                  className="flex min-h-11 w-full min-w-0 items-start gap-3 rounded-lg px-2 py-2 text-left outline-none transition-[background-color,transform] duration-200 ease-[var(--ease-snappy)] active:scale-[0.99] focus-visible:ring-3 focus-visible:ring-ring/50 sm:min-h-8"
                 >
                   <span
                     aria-hidden
                     className={cn(
-                      "relative z-10 flex size-6 shrink-0 items-center justify-center rounded-lg font-dotmatrix text-[0.65rem] tabular-nums",
+                      "relative z-10 flex size-6 shrink-0 items-center justify-center rounded-lg font-dotmatrix text-[0.65rem] tabular-nums transition-colors duration-200 ease-[var(--ease-snappy)]",
                       expanded
                         ? "bg-brand text-primary-foreground"
                         : "bg-muted text-muted-foreground",
@@ -158,48 +164,64 @@ function ChainOfThoughtView({
                     </span>
                   </span>
                 </button>
-                {expanded ? (
-                  <div className="s02-reveal grid gap-2 px-2 pb-2.5 pl-[2.75rem]">
-                    <p className="text-sm font-normal wrap-break-word text-muted-foreground">
-                      {step.thought}
-                    </p>
-                    {confidence !== null ? (
-                      <span className="flex items-center gap-2">
-                        <span
-                          role="meter"
-                          aria-label={`Confidence ${confidence}`}
-                          aria-valuenow={confidence}
-                          aria-valuemin={0}
-                          aria-valuemax={100}
-                          className="h-1.5 w-24 overflow-hidden rounded-lg bg-muted"
-                        >
+                <div
+                  id={bodyId}
+                  data-slot="thought-step-body"
+                  data-state={expanded ? "open" : "closed"}
+                  aria-hidden={!expanded}
+                  inert={!expanded}
+                  className={cn(
+                    "grid transition-[grid-template-rows,opacity] duration-[var(--duration-layout)] ease-[var(--ease-smooth)] motion-reduce:transition-none",
+                    expanded
+                      ? "[grid-template-rows:1fr] opacity-100"
+                      : "[grid-template-rows:0fr] opacity-0",
+                  )}
+                >
+                  <div className="overflow-hidden">
+                    <div className="grid gap-2 px-2 pb-2.5 pl-[2.75rem]">
+                      <p className="text-sm font-normal wrap-break-word text-muted-foreground">
+                        {step.thought}
+                      </p>
+                      {confidence !== null ? (
+                        <span className="flex items-center gap-2">
                           <span
-                            className={cn(
-                              "block h-full transition-[width] duration-[var(--duration-layout)] ease-[var(--ease-smooth)]",
-                              confidence >= 70 ? "bg-brand" : "bg-rx-amber",
-                            )}
-                            style={{ width: `${confidence}%` }}
-                          />
-                        </span>
-                        <span className="font-dotmatrix text-[0.65rem] text-muted-foreground tabular-nums">
-                          {confidence}%
-                        </span>
-                      </span>
-                    ) : null}
-                    {step.toolRefs?.length ? (
-                      <span className="flex flex-wrap gap-1.5">
-                        {step.toolRefs.map((ref) => (
-                          <span
-                            key={ref}
-                            className="rounded-lg bg-muted px-1.5 py-0.5 font-dotmatrix text-[0.6rem] text-muted-foreground"
+                            role="meter"
+                            aria-label={`Confidence ${confidence}`}
+                            aria-valuenow={confidence}
+                            aria-valuemin={0}
+                            aria-valuemax={100}
+                            className="h-1.5 w-24 overflow-hidden rounded-lg bg-muted"
                           >
-                            {ref}
+                            <span
+                              data-slot="confidence-fill"
+                              className={cn(
+                                "block h-full transition-[width] duration-[var(--duration-layout)] ease-[var(--ease-smooth)] motion-reduce:transition-none",
+                                confidence >= 70 ? "bg-brand" : "bg-rx-amber",
+                              )}
+                              style={{ width: expanded ? `${confidence}%` : "0%" }}
+                            />
                           </span>
-                        ))}
-                      </span>
-                    ) : null}
+                          <span className="font-dotmatrix text-[0.65rem] text-muted-foreground tabular-nums">
+                            {confidence}%
+                          </span>
+                        </span>
+                      ) : null}
+                      {step.toolRefs?.length ? (
+                        <span className="flex flex-wrap gap-1.5">
+                          {step.toolRefs.map((ref, refIndex) => (
+                            <span
+                              key={ref}
+                              style={{ animationDelay: `${Math.min(refIndex * 30, 150)}ms` }}
+                              className="s02-reveal rounded-lg bg-muted px-1.5 py-0.5 font-dotmatrix text-[0.6rem] text-muted-foreground"
+                            >
+                              {ref}
+                            </span>
+                          ))}
+                        </span>
+                      ) : null}
+                    </div>
                   </div>
-                ) : null}
+                </div>
               </li>
             )
           })}

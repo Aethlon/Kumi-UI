@@ -55,10 +55,9 @@ export default function AgentSettingsDemo() {
 
 ## Motion
 
-- State morphs (pending → approved, running → complete) fade and shift a few pixels with ease-smooth.
-- Spinners and breathing dots are the only continuous motion, and they stop when the state settles.
-- prefers-reduced-motion is honoured globally, so motion collapses for users who request it.
-- Transitions are eased tweens only — never spring physics.
+- Model chips tween their well between selected and idle (200ms `--ease-snappy`) and press down to `scale(0.97)`; the header, temperature and step readouts re-key so each change fades in instead of snapping.
+- The temperature slider and stepper keep native value updates; only the readout animates.
+- `prefers-reduced-motion` collapses the readout fades and chip transitions to the end state.
 
 ## When to use
 

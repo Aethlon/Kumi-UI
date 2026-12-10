@@ -7,9 +7,12 @@
   "category": "Agents",
   "version": "0.1.0",
   "status": "stable",
+  "tags": ["agent", "sequence", "diagram", "handoff", "retry"],
+  "dependencies": ["@phosphor-icons/react"],
+  "registryDependencies": ["@kumi/utils", "agent-ui", "button"],
   "files": [
     {
-      "path": "packages/ui/src/agents/agent-sequence/agent-sequence.tsx",
+      "path": "packages/ui/src/agent-sequence/agent-sequence.tsx",
       "type": "registry:ui"
     }
   ],
@@ -19,8 +22,5 @@
     "keyboardNavigation": true,
     "responsive": true,
     "reducedMotion": true
-  },
-  "dependencies": [
-    "@phosphor-icons/react"
-  ]
+  }
 }

@@ -43,32 +43,34 @@ function ApprovalFlow({
         icon={<Clock size={16} weight="light" aria-hidden className="text-foreground" />}
         title={title}
         subtitle={subtitle}
-        right={<span className="font-dotmatrix text-xs text-muted-foreground tabular-nums">{percent}%</span>}
+        right={<span key={percent} className="s02-pop-in font-dotmatrix text-xs text-muted-foreground tabular-nums">{percent}%</span>}
       />
       <Progress value={percent} aria-label={`${percent}% of approval steps done`} />
       {steps.length === 0 ? (
-        <p className="rounded-lg bg-muted/40 px-3 py-6 text-center text-sm font-normal text-muted-foreground">
+        <p className="s02-pop-in rounded-lg bg-muted/40 px-3 py-6 text-center text-sm font-normal text-muted-foreground">
           No approval steps defined for this request.
         </p>
       ) : (
-        <ol className="relative flex flex-col">
+        <ol className="s02-list-in relative flex flex-col">
           {steps.map((step, i) => (
-            <li key={step.id} className="relative flex gap-3 pb-4 last:pb-0">
+            <li key={step.id} data-state={step.state} className="relative flex gap-3 pb-4 last:pb-0">
               {i < steps.length - 1 ? (
-                <span aria-hidden className={cn("absolute top-8 left-3.5 h-[calc(100%-2rem)] w-px", step.state === "done" ? "bg-foreground/40" : "bg-border/45")} />
+                <span aria-hidden data-rail className={cn("absolute top-3.5 left-[13.5px] h-full w-px transition-colors duration-300 ease-[var(--ease-smooth)]", step.state === "done" ? "bg-rx-emerald/45" : "bg-border/45")} />
               ) : null}
               <span
                 aria-hidden
                 className={cn(
-                  "z-10 grid size-7 shrink-0 place-items-center rounded-full border transition-colors duration-150 ease-[var(--ease-snappy)]",
-                  step.state === "done" && "border-foreground bg-foreground text-background",
+                  "z-10 grid size-7 shrink-0 place-items-center rounded-full border transition-[background-color,border-color,color,box-shadow] duration-200 ease-[var(--ease-snappy)]",
+                  step.state === "done" && "border-rx-emerald/50 bg-rx-emerald/12 text-rx-emerald",
                   step.state === "current" && "border-brand bg-muted text-brand ring-3 ring-brand/20",
                   step.state === "upcoming" && "border-border/60 bg-card text-muted-foreground",
                   step.state === "blocked" && "border-rx-amber/50 bg-rx-amber/12 text-rx-amber",
                   step.state === "failed" && "border-rx-rose/50 bg-rx-rose/12 text-rx-rose",
                 )}
               >
-                <StepGlyph state={step.state} />
+                <span key={step.state} className={cn("grid place-items-center", step.state === "current" ? "s02-breathe" : "s02-check-pop")}>
+                  <StepGlyph state={step.state} />
+                </span>
               </span>
               <div className="flex min-w-0 flex-1 items-start justify-between gap-2">
                 <div className="min-w-0">
@@ -88,7 +90,7 @@ function ApprovalFlow({
       )}
       {onAdvance && steps.length > 0 ? (
         <div className="flex flex-wrap items-center gap-2">
-          <Button size="sm" onClick={onAdvance} disabled={!hasCurrent} className="gap-1">
+          <Button size="sm" onClick={onAdvance} disabled={!hasCurrent} className="min-h-11 gap-1 sm:min-h-8">
             {advanceLabel}
           </Button>
           <p aria-live="polite" className="font-dotmatrix text-[0.65rem] tracking-widest text-muted-foreground uppercase">

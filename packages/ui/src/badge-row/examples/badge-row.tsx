@@ -13,14 +13,64 @@ const POOL: BadgeRowItem[] = [
   { id: "motion", label: "motion", variant: "ghost" },
 ]
 
+const STAGES = [
+  { count: 4, max: 3 },
+  { count: 5, max: 3 },
+  { count: 6, max: 5 },
+  { count: 4, max: 2 },
+  { count: 7, max: 3 },
+]
+
+/* Living preview: a calm autoplay of the primary state change. It pauses on
+   hover/focus, hands over permanently on the first user interaction, and
+   stays static under prefers-reduced-motion. */
+function useLivingLoop(step: () => void, intervalMs = 2600) {
+  const [paused, setPaused] = React.useState(false)
+  const [handedOver, setHandedOver] = React.useState(false)
+  const stepRef = React.useRef(step)
+  stepRef.current = step
+  const reduceMotion =
+    typeof window !== "undefined" &&
+    !!window.matchMedia?.("(prefers-reduced-motion: reduce)").matches
+
+  React.useEffect(() => {
+    if (paused || handedOver || reduceMotion) return
+    const timer = window.setInterval(() => stepRef.current(), intervalMs)
+    return () => window.clearInterval(timer)
+  }, [paused, handedOver, reduceMotion, intervalMs])
+
+  return {
+    "data-autoplay": handedOver
+      ? "handed-over"
+      : reduceMotion
+        ? "static"
+        : paused
+          ? "paused"
+          : "on",
+    onMouseEnter: () => setPaused(true),
+    onMouseLeave: () => setPaused(false),
+    onFocus: () => setPaused(true),
+    onBlur: () => setPaused(false),
+    onPointerDown: () => setHandedOver(true),
+    onKeyDown: () => setHandedOver(true),
+  }
+}
+
 export default function BadgeRowExample() {
   const [count, setCount] = React.useState(4)
   const [max, setMax] = React.useState(3)
+  const stageRef = React.useRef(0)
+  const loop = useLivingLoop(() => {
+    stageRef.current = (stageRef.current + 1) % STAGES.length
+    const next = STAGES[stageRef.current]
+    setCount(next.count)
+    setMax(next.max)
+  })
   const items = POOL.slice(0, count)
   const hidden = Math.max(0, items.length - max)
 
   return (
-    <div className="flex w-full max-w-md flex-col gap-3">
+    <div {...loop} className="flex w-full max-w-md flex-col gap-3">
       <div className="flex flex-wrap gap-1.5" role="group" aria-label="Visible badges">
         {[2, 3, 5].map((value) => (
           <Button
@@ -30,7 +80,7 @@ export default function BadgeRowExample() {
             variant={max === value ? "default" : "secondary"}
             aria-pressed={max === value}
             onClick={() => setMax(value)}
-            className="min-h-9 flex-1 sm:min-h-7 sm:flex-none"
+            className="min-h-11 flex-1 touch-manipulation active:scale-[0.98] sm:min-h-9 sm:flex-none"
           >
             Max {value}
           </Button>
@@ -44,7 +94,7 @@ export default function BadgeRowExample() {
           variant="secondary"
           disabled={count >= POOL.length}
           onClick={() => setCount((value) => Math.min(POOL.length, value + 1))}
-          className="min-h-9 sm:min-h-7"
+          className="min-h-11 touch-manipulation active:scale-[0.98] sm:min-h-9"
         >
           Add tag
         </Button>
@@ -54,7 +104,7 @@ export default function BadgeRowExample() {
           variant="ghost"
           disabled={count <= 1}
           onClick={() => setCount((value) => Math.max(1, value - 1))}
-          className="min-h-9 sm:min-h-7"
+          className="min-h-11 touch-manipulation active:scale-[0.98] sm:min-h-9"
         >
           Remove tag
         </Button>

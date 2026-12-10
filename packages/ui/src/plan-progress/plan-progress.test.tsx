@@ -29,4 +29,16 @@ describe("plan-progress", () => {
     fireEvent.click(screen.getByRole("button", { name: "Reset" }))
     expect(screen.getByText("0/5 · 0%")).toBeTruthy()
   })
+
+  it("carries tone on the indicator, rolls the percent, and eases the fill", () => {
+    const { container } = render(<PlanProgress title="Refactor" done={2} total={4} />)
+    const section = container.querySelector('[data-slot="plan-progress"]')
+    expect(section?.getAttribute("data-tone")).toBe("running")
+    expect(section?.className).toContain("s02-list-in")
+    expect(container.querySelector(".bg-rx-sky")).toBeTruthy()
+    expect(screen.getByText("2/4 · 50%").className).toContain("s02-pop-in")
+    const progress = container.querySelector('[data-slot="progress"]')
+    expect(progress?.className).toContain("[&_[data-slot=progress-indicator]]:ease-[var(--ease-smooth)]")
+    expect(progress?.className).toContain("motion-reduce:[&_[data-slot=progress-indicator]]:transition-none")
+  })
 })

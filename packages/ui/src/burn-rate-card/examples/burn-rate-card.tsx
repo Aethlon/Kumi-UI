@@ -29,3 +29,5 @@ export function BurnRateCardExample() {
     </div>
   )
 }
+
+export default BurnRateCardExample

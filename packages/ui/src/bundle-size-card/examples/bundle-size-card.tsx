@@ -35,3 +35,5 @@ export function BundleSizeCardExample() {
     </div>
   )
 }
+
+export default BundleSizeCardExample

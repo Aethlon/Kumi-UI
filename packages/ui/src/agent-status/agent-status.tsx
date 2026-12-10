@@ -40,6 +40,9 @@ function AgentStatus({
 }: AgentStatusProps & AgentStatusVariantProps) {
   const resolvedLabel = label ?? STATUS_LABEL[status]
   const resolvedDisplay = display ?? "pill"
+  /* Re-key the indicator on state change so the swap fades instead of snapping;
+     reduced motion collapses it to the end frame. */
+  const swap = "inline-flex animate-[s02-fade-in_200ms_var(--ease-snappy)] motion-reduce:animate-none"
 
   if (resolvedDisplay === "dot" || resolvedDisplay === "inline") {
     return (
@@ -50,12 +53,14 @@ function AgentStatus({
         className={cn("inline-flex shrink-0 items-center gap-2", className)}
         {...props}
       >
-        <StatusIndicator
-          status={status}
-          label={resolvedLabel}
-          showLabel={resolvedDisplay === "inline"}
-          className={agentStatusVariants({ display: resolvedDisplay, size })}
-        />
+        <span key={status} className={swap}>
+          <StatusIndicator
+            status={status}
+            label={resolvedLabel}
+            showLabel={resolvedDisplay === "inline"}
+            className={agentStatusVariants({ display: resolvedDisplay, size })}
+          />
+        </span>
         {children}
       </span>
     )
@@ -71,7 +76,9 @@ function AgentStatus({
       className={cn(agentStatusVariants({ display: "pill", size }), className)}
       {...props}
     >
-      <AgentStatusPill status={toPillStatus(status)} label={resolvedLabel} />
+      <span key={status} className={swap}>
+        <AgentStatusPill status={toPillStatus(status)} label={resolvedLabel} />
+      </span>
       {children}
     </span>
   )

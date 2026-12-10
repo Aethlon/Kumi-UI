@@ -289,6 +289,14 @@
   animation-play-state: paused !important;
 }
 
+/* Theme flip: the provider stamps this for two frames while it swaps the
+   theme, so hundreds of per-element color transitions don't animate at once. */
+:root[data-theme-switching] *,
+:root[data-theme-switching] *::before,
+:root[data-theme-switching] *::after {
+  transition: none !important;
+}
+
 /* =============================================================================
    Reduced motion — accessibility.
    Decorative loops stop outright: a 0.01ms duration still restarts the

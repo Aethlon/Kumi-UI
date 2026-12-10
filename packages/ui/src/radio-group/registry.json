@@ -9,7 +9,7 @@
   "status": "stable",
   "files": [
     {
-      "path": "packages/ui/src/forms/radio-group/radio-group.tsx",
+      "path": "packages/ui/src/radio-group/radio-group.tsx",
       "type": "registry:ui"
     }
   ],

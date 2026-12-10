@@ -652,7 +652,7 @@ describe("regression & affectUI parity interactions", () => {
     expect(onRerun).toHaveBeenCalledTimes(1)
   })
 
-  it("AgentFindings filters critical findings and dismisses entries", () => {
+  it("AgentFindings filters critical findings and dismisses entries", async () => {
     render(
       <AgentFindings
         agents={[{ agent: "Scout", progress: 1, status: "complete" }]}
@@ -666,7 +666,11 @@ describe("regression & affectUI parity interactions", () => {
     expect(screen.getByText("Retry loop uncapped")).toBeInTheDocument()
     expect(screen.queryByText("Tests queued")).not.toBeInTheDocument()
     fireEvent.click(screen.getByRole("button", { name: "Dismiss finding f1" }))
-    expect(screen.getByText("No findings match this filter.")).toBeInTheDocument()
+    // Dismissal stages an exit animation (unmount happens on animationend).
+    const row = screen.getByText("Retry loop uncapped").closest("li")
+    expect(row).toHaveAttribute("data-state", "exiting")
+    fireEvent.animationEnd(row!)
+    expect(await screen.findByText("No findings match this filter.")).toBeInTheDocument()
   })
 
   it("SourceMap switches active field and updates source snippet highlight", () => {

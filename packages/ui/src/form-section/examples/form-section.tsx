@@ -69,3 +69,5 @@ export function FormSectionExample() {
     </div>
   )
 }
+
+export default FormSectionExample

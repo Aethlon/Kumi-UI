@@ -22,6 +22,19 @@ describe("ToolUsageMeter", () => {
     expect(screen.getByText(/Near limit/)).toBeTruthy()
   })
 
+  it("rolls the changed values and keeps the fill on an eased tween", () => {
+    const { container, rerender } = render(<ToolUsageMeter used={18} limit={25} />)
+    expect(container.querySelectorAll('[data-motion="roll"]').length).toBeGreaterThan(0)
+    const indicator = container.querySelector('[data-slot="progress-indicator"]')
+    expect(indicator?.className).toContain("duration-500")
+    expect(indicator?.className).toContain("motion-reduce:transition-none")
+
+    rerender(<ToolUsageMeter used={23} limit={25} />)
+    expect(screen.getByText(/92%/)).toBeTruthy()
+    expect(screen.getByRole("meter").getAttribute("aria-valuenow")).toBe("23")
+    expect(container.querySelector('[data-motion="tone-swap"]')?.textContent).toContain("Near limit")
+  })
+
   it("updates the meter from the interactive example", () => {
     render(<ToolUsageMeterExample />)
     const before = screen.getAllByRole("meter")[0]?.getAttribute("aria-valuenow")

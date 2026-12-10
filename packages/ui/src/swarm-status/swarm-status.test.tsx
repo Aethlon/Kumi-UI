@@ -32,4 +32,15 @@ describe("SwarmStatus", () => {
     fireEvent.click(screen.getByRole("button", { name: "Advance Scout" }))
     expect(container.textContent).toMatch(/2\s*waiting/)
   })
+
+  it("rolls counts and eases the completion meter", () => {
+    const { container } = render(
+      <SwarmStatus members={[{ id: "a", name: "Scout", status: "running" }]} />,
+    )
+    expect(container.querySelectorAll('[data-motion="roll"]').length).toBeGreaterThanOrEqual(3)
+    expect(container.querySelector('[data-motion="status"]')).toBeTruthy()
+    expect(container.querySelector('[data-slot="progress"]')?.className).toContain(
+      "[&_[data-slot=progress-indicator]]:ease-[var(--ease-smooth)]",
+    )
+  })
 })

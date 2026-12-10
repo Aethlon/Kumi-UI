@@ -44,3 +44,5 @@ export function CompliancePanelExample() {
     </div>
   )
 }
+
+export default CompliancePanelExample

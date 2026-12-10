@@ -42,9 +42,10 @@ export default function AgentActivityStreamDemo() {
 
 ## Motion
 
-- State morphs (pending → approved, running → complete) fade and shift a few pixels with ease-smooth.
-- Spinners and breathing dots are the only continuous motion, and they stop when the state settles.
-- prefers-reduced-motion is honoured globally, so motion collapses for users who request it.
+- Events cascade in with a capped stagger (≤ 300ms total) so even a long stream settles quickly.
+- The live indicator is the only continuous motion: it breathes, and on phones it switches to a calm, slower breath instead of flickering.
+- Status dots tween their border, fill and halo over 200ms when an event goes live.
+- prefers-reduced-motion is honoured globally (and via `useReducedMotion`), so motion collapses for users who request it.
 - Transitions are eased tweens only — never spring physics.
 
 ## When to use

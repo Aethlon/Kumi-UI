@@ -65,23 +65,72 @@ const RESEARCH: ContextBreakdownSegment[] = [
   },
 ]
 
+const LOOP_MS = 2600
+
+/* Living demo loop: walks the selected segment every 2.6s. Hover/focus pauses
+   it, any select hands over for good, and reduced motion never starts it. */
+function useLivingLoop(tick: () => void, intervalMs = LOOP_MS) {
+  const tickRef = React.useRef(tick)
+  tickRef.current = tick
+  const [engaged, setEngaged] = React.useState(false)
+  const [paused, setPaused] = React.useState(false)
+  const [reduced, setReduced] = React.useState(false)
+
+  React.useEffect(() => {
+    const query = window.matchMedia?.("(prefers-reduced-motion: reduce)")
+    if (!query) return
+    const sync = () => setReduced(query.matches)
+    sync()
+    query.addEventListener?.("change", sync)
+    return () => query.removeEventListener?.("change", sync)
+  }, [])
+
+  React.useEffect(() => {
+    if (engaged || paused || reduced) return
+    const timer = window.setInterval(() => tickRef.current(), intervalMs)
+    return () => window.clearInterval(timer)
+  }, [engaged, paused, reduced, intervalMs])
+
+  return {
+    handOver: () => setEngaged(true),
+    pauseProps: {
+      onPointerEnter: () => setPaused(true),
+      onPointerLeave: () => setPaused(false),
+      onFocusCapture: () => setPaused(true),
+      onBlurCapture: () => setPaused(false),
+    },
+  }
+}
+
 export default function ContextBreakdownDemo() {
   const [dataset, setDataset] = React.useState<"chat" | "research">("chat")
+  const segments = dataset === "chat" ? CHAT : RESEARCH
+  const [selectedId, setSelectedId] = React.useState(CHAT[0]!.id)
   const [last, setLast] = React.useState("none")
+  const { handOver, pauseProps } = useLivingLoop(() => {
+    setSelectedId((prev) => {
+      const index = segments.findIndex((segment) => segment.id === prev)
+      return segments[(index + 1) % segments.length]!.id
+    })
+  })
 
   return (
-    <div className="grid w-full max-w-md gap-3">
+    <div className="grid w-full max-w-md gap-3" {...pauseProps}>
       <div className="flex flex-wrap gap-1.5" aria-label="Dataset">
         {(["chat", "research"] as const).map((name) => (
           <button
             key={name}
             type="button"
             aria-pressed={dataset === name}
-            onClick={() => setDataset(name)}
+            onClick={() => {
+              handOver()
+              setDataset(name)
+              setSelectedId((name === "chat" ? CHAT : RESEARCH)[0]!.id)
+            }}
             className={
               dataset === name
-                ? "rounded-lg bg-primary px-2.5 py-1 text-xs font-normal text-primary-foreground outline-none transition-colors duration-200 ease-[var(--ease-snappy)] focus-visible:ring-3 focus-visible:ring-ring/50"
-                : "rounded-lg bg-muted px-2.5 py-1 text-xs font-normal text-muted-foreground outline-none transition-colors duration-200 ease-[var(--ease-snappy)] hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50"
+                ? "min-h-11 rounded-lg bg-primary px-2.5 py-1 text-xs font-normal text-primary-foreground outline-none transition-[background-color,transform] duration-200 ease-[var(--ease-snappy)] focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-[0.98] sm:min-h-6"
+                : "min-h-11 rounded-lg bg-muted px-2.5 py-1 text-xs font-normal text-muted-foreground outline-none transition-[background-color,color,transform] duration-200 ease-[var(--ease-snappy)] hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-[0.98] sm:min-h-6"
             }
           >
             {name === "chat" ? "Chat run" : "Research run"}
@@ -90,9 +139,14 @@ export default function ContextBreakdownDemo() {
       </div>
       <ContextBreakdown
         key={dataset}
-        segments={dataset === "chat" ? CHAT : RESEARCH}
+        segments={segments}
         maxTokens={16384}
-        onSegmentSelect={(segment) => setLast(segment.id)}
+        selectedId={selectedId}
+        onSegmentSelect={(segment) => {
+          handOver()
+          setSelectedId(segment.id)
+          setLast(segment.id)
+        }}
       />
       <p aria-live="polite" className="font-dotmatrix text-xs text-muted-foreground">
         SELECTED SEGMENT / {last.toUpperCase()}

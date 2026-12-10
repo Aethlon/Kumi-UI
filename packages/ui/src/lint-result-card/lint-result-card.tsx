@@ -1,3 +1,4 @@
+import { useState } from "react"
 import { Info, Warning, XCircle } from "@phosphor-icons/react"
 
 import { cn } from "@kumi/utils"
@@ -14,6 +15,12 @@ const SEVERITY_BADGE: Record<LintResultCardSeverity, "destructive" | "secondary"
   error: "destructive",
   warning: "secondary",
   info: "outline",
+}
+
+const SEVERITY_TONE: Record<LintResultCardSeverity, string> = {
+  error: "bg-rx-rose/15 text-foreground",
+  warning: "bg-rx-amber/15 text-foreground",
+  info: "bg-muted",
 }
 
 function SeverityIcon({ severity }: { severity: LintResultCardSeverity }) {
@@ -38,6 +45,7 @@ function LintResultCard({
   className,
   ...props
 }: LintResultCardProps & LintResultCardVariantProps) {
+  const [selectedId, setSelectedId] = useState<string | null>(null)
   const errors = findings.filter((f) => f.severity === "error").length
   const warnings = findings.filter((f) => f.severity === "warning").length
   const infos = findings.filter((f) => f.severity === "info").length
@@ -46,25 +54,28 @@ function LintResultCard({
     <div data-slot="lint-result-card" className={cn(lintResultCardVariants({ variant, density }), className)} {...props}>
       <div className="flex items-center gap-2">
         <h3 className="min-w-0 flex-1 truncate text-sm font-normal text-foreground">{title}</h3>
-        <span className="shrink-0 font-dotmatrix text-[0.65rem] text-muted-foreground tabular-nums">
+        <span
+          key={`${errors}-${warnings}-${infos}`}
+          className="s02-pop-in shrink-0 font-dotmatrix text-[0.65rem] text-muted-foreground tabular-nums motion-reduce:animate-none"
+        >
           {errors}e · {warnings}w · {infos}i
         </span>
       </div>
 
       {findings.length === 0 ? (
-        <p className="mt-3 text-sm font-normal text-muted-foreground">No lint findings.</p>
+        <p className="s02-pop-in mt-3 text-sm font-normal text-muted-foreground motion-reduce:animate-none">No lint findings.</p>
       ) : (
-        <ul className="mt-3 flex flex-col divide-y divide-border/35" aria-label={title}>
+        <ul className="s02-list-in mt-3 flex flex-col divide-y divide-border/35" aria-label={title}>
           {findings.map((finding) => {
             const location = locationOf(finding)
+            const selected = selectedId === finding.id
             const row = (
               <>
                 <span
+                  key={finding.severity}
                   className={cn(
-                    "grid size-6 shrink-0 place-items-center rounded-full text-muted-foreground",
-                    finding.severity === "error" && "bg-rx-rose/15 text-foreground",
-                    finding.severity === "warning" && "bg-rx-amber/15 text-foreground",
-                    finding.severity === "info" && "bg-muted",
+                    "s02-pop-in grid size-6 shrink-0 place-items-center rounded-full text-muted-foreground transition-colors duration-200 ease-[var(--ease-snappy)] motion-reduce:animate-none motion-reduce:transition-none",
+                    SEVERITY_TONE[finding.severity],
                   )}
                 >
                   <SeverityIcon severity={finding.severity} />
@@ -76,19 +87,29 @@ function LintResultCard({
                     {location ? ` · ${location}` : ""}
                   </span>
                 </span>
-                <Badge variant={SEVERITY_BADGE[finding.severity]} className="shrink-0 font-dotmatrix text-[0.65rem]">
+                <Badge
+                  variant={SEVERITY_BADGE[finding.severity]}
+                  className="shrink-0 font-dotmatrix text-[0.65rem] transition-colors duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none"
+                >
                   {finding.severity}
                 </Badge>
               </>
             )
 
             return (
-              <li key={finding.id} data-severity={finding.severity}>
+              <li key={finding.id} data-severity={finding.severity} data-selected={selected || undefined}>
                 {onFindingSelect ? (
                   <button
                     type="button"
-                    onClick={() => onFindingSelect(finding)}
-                    className="flex w-full min-w-0 items-center gap-2.5 rounded-lg py-2 text-left transition-[background-color,color,transform] duration-150 ease-[var(--ease-snappy)] hover:bg-accent/70 focus-visible:ring-3 focus-visible:ring-ring/50"
+                    aria-pressed={selected}
+                    onClick={() => {
+                      setSelectedId(selected ? null : finding.id)
+                      onFindingSelect(finding)
+                    }}
+                    className={cn(
+                      "flex min-h-11 w-full min-w-0 items-center gap-2.5 rounded-lg py-2 text-left transition-[background-color,color,transform] duration-150 ease-[var(--ease-snappy)] hover:bg-accent/70 focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-[0.995] motion-reduce:transition-none sm:min-h-0",
+                      selected && "bg-accent/70",
+                    )}
                   >
                     {row}
                   </button>

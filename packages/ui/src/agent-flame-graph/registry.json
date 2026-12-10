@@ -9,7 +9,7 @@
   "status": "stable",
   "files": [
     {
-      "path": "packages/ui/src/agents/agent-flame-graph/agent-flame-graph.tsx",
+      "path": "packages/ui/src/agent-flame-graph/agent-flame-graph.tsx",
       "type": "registry:ui"
     }
   ],

@@ -19,10 +19,20 @@ const REPLY =
   "Vector search returned 128 chunks. I scored relevance, kept the top 10 and pushed them to the console — every hit is cited."
 
 export default function MessageDemo() {
-  const [phase, setPhase] = React.useState<Phase>("idle")
+  const [reduced] = React.useState(
+    () =>
+      typeof window !== "undefined" &&
+      typeof window.matchMedia === "function" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+  )
+  const [phase, setPhase] = React.useState<Phase>(() => (reduced ? "done" : "idle"))
   const [run, setRun] = React.useState(0)
+  const [paused, setPaused] = React.useState(false)
+  const [stopped, setStopped] = React.useState(false)
+  const [held, setHeld] = React.useState(false)
 
   React.useEffect(() => {
+    if (paused || stopped || reduced) return
     if (phase === "idle") {
       const timer = window.setTimeout(() => setPhase("typing"), 700)
       return () => window.clearTimeout(timer)
@@ -34,20 +44,30 @@ export default function MessageDemo() {
     if (phase === "done") {
       const timer = window.setTimeout(() => {
         setPhase("idle")
+        setHeld(false)
         setRun((value) => value + 1)
       }, 2800)
       return () => window.clearTimeout(timer)
     }
     return
-  }, [phase, run])
+  }, [phase, run, paused, stopped, reduced])
 
   function replay() {
+    setStopped(true)
+    setHeld(false)
     setPhase("idle")
     setRun((value) => value + 1)
   }
 
   return (
-    <div className="flex w-full min-w-0 max-w-md flex-1 flex-col gap-3">
+    <div
+      className="flex w-full min-w-0 max-w-md flex-1 flex-col gap-3"
+      onMouseEnter={() => setPaused(true)}
+      onMouseLeave={() => setPaused(false)}
+      onFocusCapture={() => setPaused(true)}
+      onBlurCapture={() => setPaused(false)}
+      onPointerDownCapture={() => setStopped(true)}
+    >
       <MessageGroup className="max-w-full">
         <Message>
           <MessageAvatar label="Agent">AM</MessageAvatar>
@@ -93,7 +113,11 @@ export default function MessageDemo() {
         ) : null}
 
         {phase === "streaming" || phase === "done" ? (
-          <Message key={`reply-${run}`}>
+          <Message
+            key={`reply-${run}`}
+            onLongPress={() => setHeld(true)}
+            longPressLabel="Hold reveals message actions. The copy and regenerate buttons below are the visible equivalent."
+          >
             <MessageAvatar label="Agent">AM</MessageAvatar>
             <MessageContent>
               <MessageHeader>
@@ -127,8 +151,10 @@ export default function MessageDemo() {
 
       <div className="flex items-center justify-between gap-3 px-1">
         <span className="font-dotmatrix text-[0.7rem] tracking-wide text-muted-foreground uppercase">
-          {phase === "idle"
-            ? "waiting"
+          {held
+            ? "actions revealed (hold)"
+            : phase === "idle"
+              ? "waiting"
             : phase === "typing"
               ? "agent typing"
               : phase === "streaming"

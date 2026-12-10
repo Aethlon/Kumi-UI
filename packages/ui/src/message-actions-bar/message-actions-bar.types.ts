@@ -20,4 +20,11 @@ export interface MessageActionsBarProps extends Omit<React.HTMLAttributes<HTMLDi
    * Defaults to `true`; on touch this keeps the bar visible.
    */
   revealOnHover?: boolean
+  /**
+   * Shortcut: holding the bar for 500ms pins it open (and fires this).
+   * Hover/focus reveal and touch visibility remain the visible equivalents;
+   * Shift+F10 / ContextMenu on the focused bar do the same. Escape cancels
+   * a hold in progress. The click that follows a committed hold is swallowed.
+   */
+  onLongPress?: () => void
 }

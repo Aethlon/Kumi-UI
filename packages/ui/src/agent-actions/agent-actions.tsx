@@ -1,3 +1,4 @@
+import * as React from "react"
 import { ArrowsLeftRight, Eye, Pause, Square } from "@phosphor-icons/react"
 
 import { cn } from "@kumi/utils"
@@ -20,10 +21,18 @@ function toButtonVariant(action: AgentActionItem) {
   return "secondary" as const
 }
 
+/* Roving arrow-key traversal for the toolbar (ARIA toolbar pattern). */
+function focusableActions(root: HTMLElement): HTMLElement[] {
+  return Array.from(
+    root.querySelectorAll<HTMLElement>('button:not([disabled]), [role="button"]:not([aria-disabled="true"])'),
+  ).filter((element) => element.tabIndex !== -1)
+}
+
 function AgentActions({
   actions,
   label = "Agent actions",
   onAction,
+  onKeyDown,
   className,
   variant,
   size,
@@ -34,14 +43,43 @@ function AgentActions({
 }: AgentActionsProps & AgentActionsVariantProps) {
   const items = actions ?? DEFAULT_ACTIONS
   const buttonSize = size === "lg" ? "default" : size === "sm" ? "xs" : "sm"
+  const stacked = orientation === "stacked"
+
+  function handleKeyDown(event: React.KeyboardEvent<HTMLDivElement>) {
+    onKeyDown?.(event)
+    if (event.defaultPrevented) return
+
+    const nextKey = stacked ? "ArrowDown" : "ArrowRight"
+    const prevKey = stacked ? "ArrowUp" : "ArrowLeft"
+    if (![nextKey, prevKey, "Home", "End"].includes(event.key)) return
+
+    const focusable = focusableActions(event.currentTarget)
+    if (focusable.length === 0) return
+
+    event.preventDefault()
+    const current = focusable.indexOf(document.activeElement as HTMLElement)
+    let next = current
+    if (event.key === nextKey) next = current < 0 ? 0 : (current + 1) % focusable.length
+    if (event.key === prevKey) next = current <= 0 ? focusable.length - 1 : current - 1
+    if (event.key === "Home") next = 0
+    if (event.key === "End") next = focusable.length - 1
+    focusable[next]?.focus()
+  }
 
   return (
     <div
       data-slot="agent-actions"
+      data-orientation={stacked ? "vertical" : "horizontal"}
       role="toolbar"
       aria-label={label}
-      aria-orientation={orientation === "stacked" ? "vertical" : "horizontal"}
-      className={cn(agentActionsVariants({ variant, size, align, orientation }), className)}
+      aria-orientation={stacked ? "vertical" : "horizontal"}
+      onKeyDown={handleKeyDown}
+      className={cn(
+        agentActionsVariants({ variant, size, align, orientation }),
+        /* Staggered entrance, 44px touch targets on phones, eased press. */
+        "s02-list-in [&_[data-slot=button]]:min-h-11 sm:[&_[data-slot=button]]:min-h-0 [&_[data-slot=button]]:active:scale-[0.98]",
+        className,
+      )}
       {...props}
     >
       {children ??

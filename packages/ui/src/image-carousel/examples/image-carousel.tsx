@@ -50,9 +50,14 @@ export default function ImageCarouselDemo() {
         autoplayMs={v.autoplay ? 3200 : 0}
         onIndexChange={(next) => setPosition(next)}
       />
-      <p className="font-dotmatrix text-xs text-muted-foreground tabular-nums">
-        SLIDE {String(position + 1).padStart(2, "0")} / {String(IMAGES.length).padStart(2, "0")}
-      </p>
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <p className="font-dotmatrix text-xs text-muted-foreground tabular-nums">
+          SLIDE {String(position + 1).padStart(2, "0")} / {String(IMAGES.length).padStart(2, "0")}
+        </p>
+        <p className="text-xs font-normal text-muted-foreground">
+          Drag to swipe · hold the slide to pause · Shift+F10 also pauses
+        </p>
+      </div>
     </div>
   )
 }

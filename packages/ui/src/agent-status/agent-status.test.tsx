@@ -28,6 +28,22 @@ describe("AgentStatus", () => {
     expect(agentStatusVariants({ display: "inline" })).toContain("text-muted-foreground")
     expect(agentStatusVariants({ size: "sm" })).toContain("text-xs")
   })
+
+  it("re-keys the indicator so status changes fade instead of snapping", () => {
+    const { container, rerender } = render(<AgentStatus status="running" />)
+    expect(container.querySelector('[data-slot="agent-status"]')?.getAttribute("data-status")).toBe("running")
+    expect(
+      container.querySelector('[data-slot="agent-status-pill"]')?.parentElement?.className,
+    ).toContain("animate-[s02-fade-in_200ms_var(--ease-snappy)]")
+
+    rerender(<AgentStatus status="complete" />)
+    expect(screen.getByText("Done")).toBeTruthy()
+    expect(container.querySelector('[data-slot="agent-status"]')?.getAttribute("data-status")).toBe("complete")
+
+    rerender(<AgentStatus status="error" display="inline" />)
+    expect(container.querySelector('[data-slot="status-indicator"]')?.getAttribute("data-status")).toBe("error")
+    expect(screen.getByText("Failed")).toBeTruthy()
+  })
 })
 
 describe("AgentStatusExample", () => {

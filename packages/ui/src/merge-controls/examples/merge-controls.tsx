@@ -38,3 +38,5 @@ export function MergeControlsExample() {
     </div>
   )
 }
+
+export default MergeControlsExample

@@ -20,3 +20,5 @@ export function RiskCardExample() {
     </div>
   )
 }
+
+export default RiskCardExample

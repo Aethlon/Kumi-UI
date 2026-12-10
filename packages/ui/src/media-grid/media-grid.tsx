@@ -1,6 +1,7 @@
 import * as React from "react"
 import { VideoCamera } from "@phosphor-icons/react"
 
+import { useLongPress } from "@kumi/hooks"
 import { cn } from "@kumi/utils"
 
 import { Badge } from "../badge/badge"
@@ -13,11 +14,56 @@ import {
 } from "./media-grid.variants"
 import type { MediaGridProps } from "./media-grid.types"
 
+interface MediaGridTileProps {
+  item: MediaItem
+  playing: boolean
+  onPlayToggle: (media: MediaItem, next: boolean) => void
+  onLongPress?: (media: MediaItem) => void
+}
+
+function MediaGridTile({ item, playing, onPlayToggle, onLongPress }: MediaGridTileProps) {
+  const longPress = useLongPress({
+    onLongPress: onLongPress ? () => onLongPress(item) : undefined,
+    disabled: !onLongPress,
+  })
+
+  function handleKeyDown(event: React.KeyboardEvent<HTMLDivElement>) {
+    longPress.handlers.onKeyDown(event)
+    if ((event.shiftKey && event.key === "F10") || event.key === "ContextMenu") {
+      longPress.handlers.onClickCapture({
+        preventDefault() {},
+        stopPropagation() {},
+      } as unknown as React.MouseEvent)
+    }
+  }
+
+  return (
+    <div
+      data-holding={longPress.pressing || undefined}
+      {...longPress.handlers}
+      onKeyDown={handleKeyDown}
+      className="relative min-w-0 transition-transform duration-[120ms] ease-[var(--ease-snappy)] active:scale-[0.98] motion-reduce:transition-none motion-reduce:active:scale-100"
+    >
+      <MediaCard media={item} playing={playing} onPlayToggle={onPlayToggle} className="h-full w-full" />
+      <span
+        aria-hidden
+        data-slot="media-grid-hold"
+        className="absolute bottom-0 left-2 z-10 h-0.5 rounded-full bg-brand transition-[width] ease-linear motion-reduce:transition-none"
+        style={{
+          width: longPress.pressing ? "calc(100% - 1rem)" : "0%",
+          transitionDuration: longPress.pressing ? `${longPress.threshold}ms` : "120ms",
+        }}
+      />
+    </div>
+  )
+}
+
 function MediaGrid({
   items,
   playingId,
   defaultPlayingId = null,
   onPlayingChange,
+  onLongPress,
   title,
   emptyTitle = "No media yet",
   emptyDescription = "Videos you generate or upload will appear here.",
@@ -39,7 +85,7 @@ function MediaGrid({
     <div
       data-slot="media-grid"
       data-size={size}
-      className={cn(mediaGridVariants({ variant, size }), className)}
+      className={cn(mediaGridVariants({ variant, size }), "max-w-full", className)}
       {...props}
     >
       {title || items.length > 0 ? (
@@ -54,7 +100,12 @@ function MediaGrid({
             aria-live="polite"
             className="font-dotmatrix text-[0.7rem] tracking-wide text-muted-foreground uppercase tabular-nums"
           >
-            {activeId ? "1 playing" : `${items.length} videos`}
+            <span
+              key={activeId ?? `count-${items.length}`}
+              className="s02-pop-in inline-block motion-reduce:animate-none"
+            >
+              {activeId ? "1 playing" : `${items.length} videos`}
+            </span>
           </Badge>
         </div>
       ) : null}
@@ -73,11 +124,12 @@ function MediaGrid({
       ) : (
         <div className={cn(mediaGridColumnsVariants({ size }))}>
           {items.map((item) => (
-            <MediaCard
+            <MediaGridTile
               key={item.id}
-              media={item}
+              item={item}
               playing={activeId === item.id}
               onPlayToggle={handleToggle}
+              onLongPress={onLongPress}
             />
           ))}
         </div>

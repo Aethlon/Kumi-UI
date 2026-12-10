@@ -1,6 +1,6 @@
 # Stepper
 
-Step indicator for multi-stage flows. Agent components make execution visible: plans, tool calls, approvals, and handoffs.
+Vertical step indicator for multi-stage flows: done steps collapse to a check, the active step breathes, and the rail fills as stages complete.
 
 ## Installation
 
@@ -13,50 +13,39 @@ npx shadcn@latest add @kumi/stepper
 ```tsx
 import { Stepper } from "@kumi/ui/stepper"
 
-export default function StepperDemo() {
-  return (
-    <div className="grid gap-6 sm:grid-cols-2">
-      <Stepper
-        steps={["Dispatch", "Retrieve", "Synthesize", "Respond"]}
-        current={2}
-      />
-      <Stepper steps={["Compile", "Approve", "Deploy"]} current={0} />
-    </div>
-  )
+export function StepperDemo() {
+  return <Stepper steps={["Dispatch", "Retrieve", "Synthesize", "Respond"]} current={2} />
 }
 ```
 
 ## API
 
-- `className` — string. Additional classes merged onto the root element.
-- `children` — ReactNode. Content rendered inside the component, where it accepts children.
-- Native props — standard HTML attributes for the underlying element (such as `id`, `aria-label`, and event handlers) are forwarded where the component renders a native element.
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `steps` | `string[]` | — | Step labels, in order. Each label is also its key. |
+| `current` | `number` | — | Zero-based active step. Values past the end mark every step done. |
+| `className` | `string` | — | Merged onto the ordered list. |
 
-## Accessibility
-
-- Run state is written out in text (running, paused, blocked, done) — never color alone.
-- Approve / deny actions are real buttons reachable with Tab and operable with Enter or Space.
-- Interactive elements keep a visible focus-visible ring — it is never removed.
-- Icon-only controls carry an aria-label, and state is never conveyed by color alone.
-- Keyboard: `Tab` — Reach decision actions (approve, deny, undo).
+Each item exposes `data-state="done" | "active" | "upcoming"` and the active item carries `aria-current="step"`.
 
 ## Motion
 
-- State morphs (pending → approved, running → complete) fade and shift a few pixels with ease-smooth.
-- Spinners and breathing dots are the only continuous motion, and they stop when the state settles.
-- prefers-reduced-motion is honoured globally, so motion collapses for users who request it.
-- Transitions are eased tweens only — never spring physics.
+- The connector rail fills with a height tween (500ms, `--ease-smooth`) as a step completes; unfilled rail is a hairline.
+- The done check pops in (`s02-check-pop`); the step number replays a short eased entrance when its state changes.
+- Circle background, text color and the active ring tween over 200ms with `--ease-snappy`.
+- The active halo is the only continuous motion (`s02-breathe`) and stops when the step completes.
+- `prefers-reduced-motion` collapses every tween to its end state.
+
+## Accessibility
+
+- Rendered as an `<ol>` labelled “Progress steps”; the active item is announced with `aria-current="step"`.
+- State is conveyed by the check glyph and text contrast, not color alone.
+- The component is non-interactive by itself; pair it with real buttons for navigation.
 
 ## When to use
 
-- Execution visibility: plans, tool calls, approvals and handoffs.
-- Every run state should be honest — running, paused, blocked, done.
+- Multi-stage setup, dispatch or approval flows where order matters.
 
 ## When not to use
 
-- For decorative status — if nothing is executing, show a badge instead.
-
-## Related
-
-- [`agent-activity-stream`](#/docs/agent-activity-stream) — Agent activity stream
-- [`human-input-request`](#/docs/human-input-request) — Human input request
+- A single binary state (use a status pill) or many parallel agents (use `swarm-status`).

@@ -9,7 +9,7 @@
   "status": "stable",
   "files": [
     {
-      "path": "packages/ui/src/agents/sandbox-status/sandbox-status.tsx",
+      "path": "packages/ui/src/sandbox-status/sandbox-status.tsx",
       "type": "registry:ui"
     }
   ],

@@ -22,19 +22,20 @@ function StageNode({ state }: { state: DecisionLoopStageState }) {
   return (
     <span
       aria-hidden
+      data-state={state}
       className={cn(
-        "flex size-7 shrink-0 items-center justify-center rounded-full",
-        state === "done" && "bg-brand/10 text-brand",
-        state === "current" && "bg-muted ring-1 ring-brand",
+        "flex size-7 shrink-0 items-center justify-center rounded-full transition-[background-color,color,box-shadow] duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none",
+        state === "done" && "bg-rx-emerald/10 text-rx-emerald",
+        state === "current" && "bg-brand/10 text-brand ring-1 ring-brand",
         state === "pending" && "bg-muted",
       )}
     >
       {state === "done" ? (
-        <Check size={14} weight="light" />
+        <Check key="done" size={14} weight="light" className="s02-check-pop" />
       ) : state === "current" ? (
         <span className="s02-breathe size-2 rounded-full bg-brand" />
       ) : (
-        <span className="size-1.5 rounded-full bg-muted-foreground/60" />
+        <span className="size-1.5 rounded-full bg-muted-foreground/60 transition-colors duration-200 ease-[var(--ease-snappy)]" />
       )}
     </span>
   )
@@ -70,8 +71,13 @@ function DecisionLoop({
     >
       <div className="flex items-baseline justify-between gap-3">
         <p className="text-sm font-normal text-foreground">{title}</p>
-        <p className="font-dotmatrix text-xs whitespace-nowrap text-muted-foreground">
-          {doneCount} / {stages.length} DONE
+        <p className="font-dotmatrix text-xs whitespace-nowrap text-muted-foreground tabular-nums">
+          <span
+            key={doneCount}
+            className="inline-block motion-safe:[animation:s02-item-in_240ms_var(--ease-snappy)_both]"
+          >
+            {doneCount} / {stages.length} DONE
+          </span>
         </p>
       </div>
 
@@ -95,7 +101,7 @@ function DecisionLoop({
           <polygon points="0,5 9,1 9,9" fill="var(--muted-foreground)" opacity={0.7} />
         </svg>
 
-        <ol className="grid" aria-label="Loop stages">
+        <ol className="s02-list-in grid" aria-label="Loop stages">
           {stages.map((stage, index) => (
             <li key={`${stage.label}-${index}`} className="flex gap-3">
               <div className="flex flex-col items-center">
@@ -104,7 +110,7 @@ function DecisionLoop({
                   <span
                     aria-hidden
                     className={cn(
-                      "w-px flex-1",
+                      "w-px flex-1 transition-colors duration-300 ease-[var(--ease-smooth)] motion-reduce:transition-none",
                       stage.state === "done" ? "bg-brand/40" : "bg-border",
                     )}
                   />
@@ -129,8 +135,8 @@ function DecisionLoop({
                 <Badge
                   variant="secondary"
                   className={cn(
-                    "shrink-0 font-dotmatrix text-[0.6rem]",
-                    stage.state === "done" && "bg-brand/10 text-brand",
+                    "shrink-0 font-dotmatrix text-[0.6rem] transition-colors duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none",
+                    stage.state === "done" && "bg-rx-emerald/10 text-rx-emerald",
                     stage.state === "current" && "bg-brand text-brand-foreground",
                     stage.state === "pending" && "text-muted-foreground",
                   )}
@@ -152,21 +158,23 @@ function DecisionLoop({
         <p className="text-sm font-normal text-foreground">{evaluateLabel}</p>
         <div className="ml-auto flex items-center gap-1.5">
           <span
+            data-active={outcome === "pass" || undefined}
             className={cn(
-              "inline-flex items-center gap-1 rounded-full px-2 py-0.5 font-dotmatrix text-[0.65rem] whitespace-nowrap",
+              "inline-flex items-center gap-1 rounded-full px-2 py-0.5 font-dotmatrix text-[0.65rem] whitespace-nowrap transition-colors duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none",
               outcome === "pass" ? "bg-brand/10 text-brand" : "bg-muted text-muted-foreground",
             )}
           >
-            <Check size={12} weight="light" aria-hidden />
+            <Check size={12} weight="light" aria-hidden className={outcome === "pass" ? "s02-check-pop" : undefined} />
             PASS
           </span>
           <span
+            data-active={outcome === "fail" || undefined}
             className={cn(
-              "inline-flex items-center gap-1 rounded-full px-2 py-0.5 font-dotmatrix text-[0.65rem] whitespace-nowrap",
+              "inline-flex items-center gap-1 rounded-full px-2 py-0.5 font-dotmatrix text-[0.65rem] whitespace-nowrap transition-colors duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none",
               outcome === "fail" ? "bg-rx-rose/10 text-rx-rose" : "bg-muted text-muted-foreground",
             )}
           >
-            <X size={12} weight="light" aria-hidden />
+            <X size={12} weight="light" aria-hidden className={outcome === "fail" ? "s02-check-pop" : undefined} />
             FAIL
           </span>
         </div>
@@ -174,8 +182,10 @@ function DecisionLoop({
 
       <div className="grid grid-cols-2 gap-2">
         <div
+          data-active={outcome === "pass" || undefined}
+          data-part="outcome-pass"
           className={cn(
-            "flex items-center gap-2.5 rounded-xl px-3 py-2.5",
+            "flex items-center gap-2.5 rounded-xl px-3 py-2.5 transition-[background-color,box-shadow] duration-300 ease-[var(--ease-smooth)] motion-reduce:transition-none",
             outcome === "pass" ? "bg-brand/10 ring-1 ring-brand/50" : "bg-muted/50",
           )}
         >
@@ -183,7 +193,10 @@ function DecisionLoop({
             size={16}
             weight="light"
             aria-hidden
-            className={cn("shrink-0", outcome === "pass" ? "text-brand" : "text-muted-foreground")}
+            className={cn(
+              "shrink-0 transition-colors duration-200 ease-[var(--ease-snappy)]",
+              outcome === "pass" ? "text-brand" : "text-muted-foreground",
+            )}
           />
           <span className="min-w-0">
             <span className="block font-dotmatrix text-[0.6rem] tracking-widest text-muted-foreground uppercase">
@@ -200,8 +213,10 @@ function DecisionLoop({
           </span>
         </div>
         <div
+          data-active={outcome === "fail" || undefined}
+          data-part="outcome-fail"
           className={cn(
-            "flex items-center gap-2.5 rounded-xl px-3 py-2.5",
+            "flex items-center gap-2.5 rounded-xl px-3 py-2.5 transition-[background-color,box-shadow] duration-300 ease-[var(--ease-smooth)] motion-reduce:transition-none",
             outcome === "fail" ? "bg-rx-amber/10 ring-1 ring-rx-amber/50" : "bg-muted/50",
           )}
         >
@@ -209,7 +224,10 @@ function DecisionLoop({
             size={16}
             weight="light"
             aria-hidden
-            className={cn("shrink-0", outcome === "fail" ? "text-rx-amber" : "text-muted-foreground")}
+            className={cn(
+              "shrink-0 transition-colors duration-200 ease-[var(--ease-snappy)]",
+              outcome === "fail" ? "text-rx-amber" : "text-muted-foreground",
+            )}
           />
           <span className="min-w-0">
             <span className="block font-dotmatrix text-[0.6rem] tracking-widest text-muted-foreground uppercase">

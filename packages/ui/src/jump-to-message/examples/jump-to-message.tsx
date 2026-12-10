@@ -24,3 +24,5 @@ export function JumpToMessageExample() {
     </div>
   )
 }
+
+export default JumpToMessageExample

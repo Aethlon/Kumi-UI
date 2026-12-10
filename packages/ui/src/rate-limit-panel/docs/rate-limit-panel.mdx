@@ -21,8 +21,13 @@ Rate-limit windows with used and remaining counts and live dotmatrix reset count
 ## Accessibility
 
 - Each row is a `role="meter"` whose value text includes the reset countdown.
-- Countdowns are plain text in tabular dotmatrix numerals; state is never colour alone.
+- Countdowns are plain text in tabular dotmatrix numerals; state is never colour alone (the tone also prints `AT CAP` / percent).
 - Bar transitions collapse under `prefers-reduced-motion`.
+
+## Motion
+
+- Fills scale in from the left once on mount, staggered 60ms per row (≤ 240ms) with `--ease-smooth`; later usage changes tween the width and the tone colour.
+- The at-cap counter rises briefly when it changes. Countdowns tick as plain tabular text, with no per-second animation.
 
 ## Do / Don't
 

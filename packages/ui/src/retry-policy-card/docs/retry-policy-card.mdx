@@ -30,9 +30,11 @@ export default function RetryPolicyCardDemo() {
 
 ## API
 
-- `className` — string. Additional classes merged onto the root element.
-- `children` — ReactNode. Content rendered inside the component, where it accepts children.
-- Native props — standard HTML attributes for the underlying element (such as `id`, `aria-label`, and event handlers) are forwarded where the component renders a native element.
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `defaultPolicy` | `Partial<RetryPolicy>` | — | Initial retries, strategy, base delay and jitter |
+| `onSave` | `(policy: RetryPolicy) => void` | — | Fires with the current policy when the form is submitted |
+| `className` | `string` | — | Additional classes merged onto the root form |
 
 ## Accessibility
 
@@ -44,9 +46,9 @@ export default function RetryPolicyCardDemo() {
 
 ## Motion
 
-- State morphs (pending → approved, running → complete) fade and shift a few pixels with ease-smooth.
-- Spinners and breathing dots are the only continuous motion, and they stop when the state settles.
-- prefers-reduced-motion is honoured globally, so motion collapses for users who request it.
+- The strategy readout replays a short pop when it changes; the saved check swaps in with a 150ms eased scale/fade.
+- Fields reveal together on an eased stagger; the save button keeps a visible press state.
+- prefers-reduced-motion is honoured: the check swap and pops collapse to their end state.
 - Transitions are eased tweens only — never spring physics.
 
 ## When to use

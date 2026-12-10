@@ -19,7 +19,7 @@ export const agentListVariants = cva(
 )
 
 export const agentListRowVariants = cva(
-  "flex w-full min-w-0 items-center gap-2.5 rounded-lg px-2 text-left transition-[background-color,color,transform] duration-150 ease-[var(--ease-snappy)] motion-reduce:transition-none",
+  "flex w-full min-w-0 items-center gap-2.5 rounded-lg px-2 text-left transition-[background-color,color,transform] duration-150 ease-[var(--ease-snappy)] motion-reduce:transition-none pointer-coarse:min-h-11",
   {
     variants: {
       size: {
@@ -31,7 +31,7 @@ export const agentListRowVariants = cva(
         selected: "bg-accent/70 text-foreground",
       },
       interactive: {
-        true: "cursor-pointer focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none",
+        true: "cursor-pointer focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none active:scale-[0.995] active:bg-accent motion-reduce:active:scale-100",
         false: "",
       },
     },

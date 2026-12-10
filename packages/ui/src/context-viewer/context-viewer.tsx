@@ -1,4 +1,4 @@
-import type * as React from "react"
+import * as React from "react"
 import { cva, type VariantProps } from "class-variance-authority"
 import { Database, Warning } from "@phosphor-icons/react"
 
@@ -65,6 +65,9 @@ function ContextViewer({
   className,
   ...props
 }: ContextViewerProps & ContextViewerVariantProps) {
+  const [mounted, setMounted] = React.useState(false)
+  React.useEffect(() => setMounted(true), [])
+
   const derivedUsed = segments
     ? segments.reduce((sum, segment) => sum + Math.max(0, segment.tokens), 0)
     : (usedProp ?? 0)
@@ -81,13 +84,13 @@ function ContextViewer({
           <span className="truncate">{label}</span>
         </p>
         {warning ? (
-          <Badge variant="outline" className="shrink-0">
+          <Badge variant="outline" className="s02-reveal shrink-0 transition-colors duration-200 ease-[var(--ease-snappy)]">
             <Warning size={12} weight="light" aria-hidden className="text-rx-amber" />
             <span className="font-dotmatrix">NEAR FULL</span>
           </Badge>
         ) : (
-          <Badge variant="outline" className="shrink-0">
-            <span className="font-dotmatrix tabular-nums">{percent}%</span>
+          <Badge variant="outline" className="shrink-0 transition-colors duration-200 ease-[var(--ease-snappy)]">
+            <span key={percent} className="s02-reveal inline-block font-dotmatrix tabular-nums">{percent}%</span>
           </Badge>
         )}
       </div>
@@ -99,7 +102,15 @@ function ContextViewer({
             {formatTokens(used)}
             <span className="text-muted-foreground/60"> / </span>
             {formatTokens(total)}
-            <span className={warning ? "text-rx-amber" : undefined}> · {percent}%</span>
+            <span
+              key={percent}
+              className={cn(
+                "s02-reveal inline-block transition-colors duration-200 ease-[var(--ease-snappy)]",
+                warning ? "text-rx-amber" : undefined,
+              )}
+            >
+              {" "}· {percent}%
+            </span>
           </span>
         </div>
         <div
@@ -112,24 +123,29 @@ function ContextViewer({
           className="mt-2 flex h-2.5 w-full overflow-hidden rounded-full bg-muted"
         >
           {segments && segments.length > 0 ? (
-            segments.map((segment) => (
+            segments.map((segment, index) => (
               <span
                 key={segment.id}
+                data-slot="context-viewer-fill"
+                data-ready={mounted ? "true" : "false"}
                 title={`${segment.label}: ${formatTokens(segment.tokens)}`}
-                className="h-full transition-[width] duration-300 ease-[var(--ease-smooth)] motion-reduce:transition-none"
+                className="h-full transition-[width] duration-500 ease-[var(--ease-smooth)] motion-reduce:transition-none"
                 style={{
-                  width: `${total > 0 ? (segment.tokens / total) * 100 : 0}%`,
+                  width: `${mounted && total > 0 ? (segment.tokens / total) * 100 : 0}%`,
+                  transitionDelay: `${Math.min(index * 40, 240)}ms`,
                   background: segment.color ?? "var(--brand)",
                 }}
               />
             ))
           ) : (
             <span
+              data-slot="context-viewer-fill"
+              data-ready={mounted ? "true" : "false"}
               className={cn(
-                "h-full rounded-full transition-[width] duration-300 ease-[var(--ease-smooth)] motion-reduce:transition-none",
+                "h-full rounded-full transition-[width] duration-500 ease-[var(--ease-smooth)] motion-reduce:transition-none",
                 warning ? "bg-rx-amber" : "bg-brand",
               )}
-              style={{ width: `${percent}%` }}
+              style={{ width: `${mounted ? percent : 0}%` }}
             />
           )}
         </div>
@@ -143,14 +159,18 @@ function ContextViewer({
       </p>
 
       {showLegend && segments && segments.length > 0 ? (
-        <ul className="grid gap-1.5 border-t border-border/35 pt-3" aria-label="Context segments">
-          {segments.map((segment) => {
+        <ul className="grid gap-1.5 overscroll-contain border-t border-border/35 pt-3" aria-label="Context segments">
+          {segments.map((segment, index) => {
             const share = total > 0 ? Math.round((segment.tokens / total) * 100) : 0
             return (
-              <li key={segment.id} className="flex min-w-0 items-center gap-2.5">
+              <li
+                key={segment.id}
+                style={{ animationDelay: `${Math.min(index * 40, 240)}ms` }}
+                className="s02-reveal flex min-w-0 items-center gap-2.5"
+              >
                 <span
                   aria-hidden
-                  className="size-2 shrink-0 rounded-full"
+                  className="size-2 shrink-0 rounded-full transition-colors duration-200 ease-[var(--ease-snappy)]"
                   style={{ background: segment.color ?? "var(--brand)" }}
                 />
                 <span className="min-w-0 flex-1 truncate text-xs font-normal text-muted-foreground">

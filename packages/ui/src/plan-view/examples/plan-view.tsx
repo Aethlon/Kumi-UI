@@ -10,25 +10,73 @@ const INITIAL: PlanViewStep[] = [
   { id: "s5", label: "Validate and review", state: "pending" },
 ]
 
+const LOOP_MS = 2600
+
+/* Living demo loop: completes the next open step every 2.6s and restarts once
+   all are done, so the status pill and bar advance together. Hover/focus pauses
+   it, checking a step hands over, reduced motion never starts it. */
+function useLivingLoop(tick: () => void, intervalMs = LOOP_MS) {
+  const tickRef = React.useRef(tick)
+  tickRef.current = tick
+  const [engaged, setEngaged] = React.useState(false)
+  const [paused, setPaused] = React.useState(false)
+  const [reduced, setReduced] = React.useState(false)
+
+  React.useEffect(() => {
+    const query = window.matchMedia?.("(prefers-reduced-motion: reduce)")
+    if (!query) return
+    const sync = () => setReduced(query.matches)
+    sync()
+    query.addEventListener?.("change", sync)
+    return () => query.removeEventListener?.("change", sync)
+  }, [])
+
+  React.useEffect(() => {
+    if (engaged || paused || reduced) return
+    const timer = window.setInterval(() => tickRef.current(), intervalMs)
+    return () => window.clearInterval(timer)
+  }, [engaged, paused, reduced, intervalMs])
+
+  return {
+    handOver: () => setEngaged(true),
+    pauseProps: {
+      onPointerEnter: () => setPaused(true),
+      onPointerLeave: () => setPaused(false),
+      onFocusCapture: () => setPaused(true),
+      onBlurCapture: () => setPaused(false),
+    },
+  }
+}
+
 export default function PlanViewDemo() {
   const [steps, setSteps] = React.useState(INITIAL)
+  const { handOver, pauseProps } = useLivingLoop(() =>
+    setSteps((current) => {
+      const nextIndex = current.findIndex((step) => step.state !== "done")
+      if (nextIndex < 0) return INITIAL
+      return current.map((step, index) =>
+        index === nextIndex ? { ...step, state: "done" } : step,
+      )
+    }),
+  )
 
   return (
-    <PlanView
-      title="Checkout refactor"
-      planId="#P-1042"
-      subtitle="Agent run · eu-west"
-      meta="ETA 09:41 · 2 agents"
-      steps={steps}
-      onStepToggle={(id, done) =>
-        setSteps((current) =>
-          current.map((step) =>
-            step.id === id
-              ? { ...step, state: done ? "done" : "pending" }
-              : step,
-          ),
-        )
-      }
-    />
+    <div className="w-full" {...pauseProps}>
+      <PlanView
+        title="Checkout refactor"
+        planId="#P-1042"
+        subtitle="Agent run · eu-west"
+        meta="ETA 09:41 · 2 agents"
+        steps={steps}
+        onStepToggle={(id, done) => {
+          handOver()
+          setSteps((current) =>
+            current.map((step) =>
+              step.id === id ? { ...step, state: done ? "done" : "pending" } : step,
+            ),
+          )
+        }}
+      />
+    </div>
   )
 }

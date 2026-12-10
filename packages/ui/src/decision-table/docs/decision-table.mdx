@@ -48,6 +48,7 @@ export default function DecisionTableDemo() {
 - State morphs (pending → approved, running → complete) fade and shift a few pixels with ease-smooth.
 - Spinners and breathing dots are the only continuous motion, and they stop when the state settles.
 - prefers-reduced-motion is honoured globally, so motion collapses for users who request it.
+- Rows stagger in once on mount, and the matched rule's background and brand edge tween as the match moves.
 - Transitions are eased tweens only — never spring physics.
 
 ## When to use

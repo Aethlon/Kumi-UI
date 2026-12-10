@@ -11,7 +11,7 @@ npx shadcn@latest add @kumi/run-log-panel
 ## Usage
 
 ```tsx
-import { RunLogPanel, type RunLogLine } from "@/components/ui/run-log-panel"
+import { RunLogPanel, type RunLogLine } from "@kumi/ui/run-log-panel"
 
 export default function RunLogPanelDemo() {
   const [lines, setLines] = React.useState<RunLogLine[]>(SEED)
@@ -45,24 +45,22 @@ export default function RunLogPanelDemo() {
 
 ## API
 
-- `className` — string. Additional classes merged onto the root element.
-- `children` — ReactNode. Content rendered inside the component, where it accepts children.
-- Native props — standard HTML attributes for the underlying element (such as `id`, `aria-label`, and event handlers) are forwarded where the component renders a native element.
+- `lines` — `RunLogLine[]` (`{ id?, time, level, message, source? }`); `level` is `info | success | warn | error | debug`.
+- `title` / `subtitle` — header copy; the visible/total counter is always shown.
+- `initialFilter` / `filterable` — starting level filter and whether the chip row renders.
+- `variant` (`default | quiet | inset`) / `size` (`sm | md | lg`) / `className`.
 
 ## Accessibility
 
-- Run state is written out in text (running, paused, blocked, done) — never color alone.
-- Approve / deny actions are real buttons reachable with Tab and operable with Enter or Space.
-- Interactive elements keep a visible focus-visible ring — it is never removed.
-- Icon-only controls carry an aria-label, and state is never conveyed by color alone.
-- Keyboard: `Tab` — Reach decision actions (approve, deny, undo).
+- The log is `role="log"` (a polite live region) and is focusable with a visible focus ring; lines keep the level as printed text inside their badge, never colour alone.
+- Filter chips are real buttons with `aria-pressed`.
+- The body scrolls inside the panel with `overscroll-contain`.
 
 ## Motion
 
-- State morphs (pending → approved, running → complete) fade and shift a few pixels with ease-smooth.
-- Spinners and breathing dots are the only continuous motion, and they stop when the state settles.
-- prefers-reduced-motion is honoured globally, so motion collapses for users who request it.
-- Transitions are eased tweens only — never spring physics.
+- The newest line enters once with a 220ms eased tween; the severity rail carries the hue (sky info, emerald ok, amber warn, rose error, muted debug) beside the printed level badge.
+- Filter changes swap the visible set and pop the `visible/total` counter.
+- `prefers-reduced-motion` collapses entrances to the end state.
 
 ## When to use
 

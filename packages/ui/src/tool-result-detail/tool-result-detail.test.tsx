@@ -14,10 +14,12 @@ describe("ToolResultDetail", () => {
 
   it("copies the output and confirms with Copied", () => {
     const onCopy = vi.fn()
-    render(<ToolResultDetail output="payload" onCopy={onCopy} />)
+    const { container } = render(<ToolResultDetail output="payload" onCopy={onCopy} />)
+    expect(container.querySelector('[data-motion="roll"]')).toBeTruthy()
     fireEvent.click(screen.getByRole("button", { name: /Copy result/ }))
     expect(onCopy).toHaveBeenCalledWith("payload")
     expect(screen.getByRole("button", { name: "Copied" })).toBeTruthy()
+    expect(container.querySelector(".s02-check-pop")).toBeTruthy()
   })
 
   it("switches to the error result in the interactive example", () => {

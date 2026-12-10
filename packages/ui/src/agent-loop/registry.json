@@ -6,7 +6,9 @@
   "description": "Multi-stage execution pipeline with counted loopback arcs.",
   "category": "Agents",
   "version": "0.1.0",
-  "status": "ready",
+  "status": "stable",
+  "dependencies": ["@phosphor-icons/react"],
+  "registryDependencies": ["button"],
   "files": [
     {
       "path": "packages/ui/src/agent-loop/agent-loop.tsx",

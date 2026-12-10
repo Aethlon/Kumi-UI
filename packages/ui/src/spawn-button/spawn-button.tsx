@@ -45,17 +45,34 @@ function SpawnButton({
       onClick={handleClick}
       variant={variant === "default" ? "default" : variant === "outline" ? "secondary" : "ghost"}
       size={size === "sm" ? "sm" : size === "lg" ? "lg" : "default"}
-      className={cn(spawnButtonVariants({ variant, size }), className)}
+      className={cn(
+        spawnButtonVariants({ variant, size }),
+        "min-h-11 active:scale-[0.98] motion-reduce:transition-none sm:min-h-8",
+        className,
+      )}
       {...props}
     >
-      {current === "idle" ? (
-        <Plus weight="light" aria-hidden data-icon="inline-start" />
-      ) : current === "spawning" ? (
-        <CircleNotch weight="light" aria-hidden data-icon="inline-start" className="motion-safe:animate-spin" />
-      ) : (
-        <Check weight="light" aria-hidden data-icon="inline-start" />
-      )}
-      <span>{current === "idle" ? label : current === "spawning" ? spawningLabel : spawnedLabel}</span>
+      <span
+        key={`icon-${current}`}
+        data-icon="inline-start"
+        data-motion="state"
+        aria-hidden
+        className="inline-flex [animation:s02-item-in_200ms_var(--ease-snappy)]"
+      >
+        {current === "idle" ? (
+          <Plus weight="light" className="text-foreground" />
+        ) : current === "spawning" ? (
+          <CircleNotch weight="light" className="motion-safe:animate-spin text-rx-sky" />
+        ) : (
+          <Check weight="light" className="s02-check-pop text-rx-emerald" />
+        )}
+      </span>
+      <span
+        key={`label-${current}`}
+        className="inline-block [animation:s02-item-in_200ms_var(--ease-snappy)]"
+      >
+        {current === "idle" ? label : current === "spawning" ? spawningLabel : spawnedLabel}
+      </span>
     </Button>
   )
 }

@@ -52,18 +52,26 @@ function DiffViewerPro({
         <div className="flex min-w-0 items-center gap-3 border-b border-border/35 px-4 py-3">
           <span className="min-w-0 flex-1 truncate font-dotmatrix text-xs text-foreground">{filename}</span>
           <span className="flex shrink-0 items-center gap-1.5 font-dotmatrix text-[0.65rem] tabular-nums">
-            <span className="rounded bg-rx-emerald/15 px-1.5 py-0.5 text-foreground">+{added}</span>
-            <span className="rounded bg-rx-rose/15 px-1.5 py-0.5 text-foreground">−{removed}</span>
+            <span key={`added-${added}`} className="s02-check-pop rounded bg-rx-emerald/15 px-1.5 py-0.5 text-rx-emerald">
+              +{added}
+            </span>
+            <span key={`removed-${removed}`} className="s02-check-pop rounded bg-rx-rose/15 px-1.5 py-0.5 text-rx-rose">
+              −{removed}
+            </span>
           </span>
         </div>
       ) : null}
 
       {/* Diff scrolls internally so a 390px stage never widens the page. */}
-      <div className="max-h-96 overflow-auto">
+      <div
+        role="region"
+        aria-label={filename ? `Diff for ${filename}` : "Diff"}
+        tabIndex={0}
+        className="max-h-96 overflow-auto overscroll-contain outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
+      >
         <pre
-          aria-label={filename ? `Diff for ${filename}` : "Diff"}
           className={cn(
-            "py-2 font-dotmatrix text-xs leading-relaxed",
+            "s02-reveal m-0 py-2 font-dotmatrix text-xs leading-relaxed",
             wrap ? "whitespace-pre-wrap break-all" : "whitespace-pre",
           )}
         >
@@ -80,7 +88,7 @@ function DiffViewerPro({
                 key={index}
                 data-kind={row.kind}
                 className={cn(
-                  "flex items-center gap-2 px-3",
+                  "flex items-center gap-2 px-3 transition-colors duration-150 ease-[var(--ease-snappy)] hover:bg-muted/25",
                   compact ? "py-0" : "py-px",
                   row.kind === "add" && "bg-rx-emerald/10",
                   row.kind === "del" && "bg-rx-rose/10",
@@ -112,7 +120,9 @@ function DiffViewerPro({
               </div>
             ),
           )}
-          {rows.length === 0 ? <div className="px-3 py-2 text-muted-foreground">No changes.</div> : null}
+          {rows.length === 0 ? (
+            <div className="s02-reveal px-3 py-2 text-muted-foreground">No changes.</div>
+          ) : null}
         </pre>
       </div>
     </div>

@@ -21,7 +21,7 @@
     "reducedMotion": true
   },
   "dependencies": ["@phosphor-icons/react", "class-variance-authority"],
-  "registryDependencies": ["button", "input", "memory-card"],
+  "registryDependencies": ["@kumi/icons", "@kumi/utils", "button", "input", "memory-card"],
   "variants": {
     "variant": ["default", "quiet"],
     "size": ["sm", "md"]

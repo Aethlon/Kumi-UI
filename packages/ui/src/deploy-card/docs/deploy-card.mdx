@@ -54,6 +54,7 @@ return (
 ## Motion
 
 - Deploy progress tweens with `--ease-smooth`; disabled under reduced motion.
+- The rollback confirm surface stages in and out (grid rows + opacity) before unmounting, and status tone changes tween.
 
 ## When to use
 

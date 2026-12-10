@@ -1,5 +1,6 @@
 import * as React from "react"
 
+import { useLongPress } from "@kumi/hooks"
 import { cn } from "@kumi/utils"
 
 import { Avatar, AvatarFallback } from "../avatar/avatar"
@@ -24,22 +25,97 @@ function Message({
   className,
   align = "start",
   variant = "default",
+  onLongPress,
+  longPressLabel,
+  onPointerDown,
+  onPointerMove,
+  onPointerUp,
+  onPointerCancel,
+  onPointerLeave,
+  onKeyDown,
+  onClickCapture,
+  tabIndex,
+  children,
   ...props
 }: React.ComponentProps<"div"> & {
   align?: "start" | "end"
   variant?: "default" | "ghost"
+  /**
+   * Shortcut: fired after a 500ms hold (8px tolerance, Escape cancels).
+   * Reveals actions or enters selection in the caller — never deletes.
+   * Always keep a visible equivalent (a menu/button) plus the keyboard
+   * path: this row accepts Shift+F10 / ContextMenu while focused.
+   */
+  onLongPress?: () => void
+  /** Screen-reader hint read with the row while long press is enabled. */
+  longPressLabel?: string
 }) {
+  const { pressing, threshold, handlers } = useLongPress({
+    onLongPress,
+    disabled: !onLongPress,
+  })
+
   return (
     <div
       data-slot="message"
       data-align={align}
       data-variant={variant}
+      data-pressing={onLongPress && pressing ? true : undefined}
+      tabIndex={onLongPress ? (tabIndex ?? 0) : tabIndex}
+      onPointerDown={(event) => {
+        handlers.onPointerDown(event)
+        onPointerDown?.(event)
+      }}
+      onPointerMove={(event) => {
+        handlers.onPointerMove(event)
+        onPointerMove?.(event)
+      }}
+      onPointerUp={(event) => {
+        handlers.onPointerUp(event)
+        onPointerUp?.(event)
+      }}
+      onPointerCancel={(event) => {
+        handlers.onPointerCancel(event)
+        onPointerCancel?.(event)
+      }}
+      onPointerLeave={(event) => {
+        handlers.onPointerLeave(event)
+        onPointerLeave?.(event)
+      }}
+      onKeyDown={(event) => {
+        handlers.onKeyDown(event)
+        onKeyDown?.(event)
+      }}
+      onClickCapture={(event) => {
+        handlers.onClickCapture(event)
+        onClickCapture?.(event)
+      }}
       className={cn(
         "group/message s02-reveal relative flex w-full min-w-0 items-start gap-2.5 text-sm font-normal data-[align=end]:flex-row-reverse",
+        onLongPress &&
+          "transition-[background-color] duration-[120ms] ease-[var(--ease-snappy)] motion-reduce:transition-none data-[pressing=true]:bg-accent/40",
         className
       )}
       {...props}
-    />
+    >
+      {children}
+      {onLongPress ? (
+        <>
+          <span
+            aria-hidden
+            data-slot="message-hold-progress"
+            className="pointer-events-none absolute inset-x-0 bottom-0 h-0.5 origin-left bg-brand/70"
+            style={{
+              transform: `scaleX(${pressing ? 1 : 0})`,
+              transition: pressing
+                ? `transform ${threshold}ms linear`
+                : "transform 120ms var(--ease-snappy)",
+            }}
+          />
+          {longPressLabel ? <span className="sr-only">{longPressLabel}</span> : null}
+        </>
+      ) : null}
+    </div>
   )
 }
 

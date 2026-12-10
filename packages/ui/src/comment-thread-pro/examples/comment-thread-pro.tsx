@@ -33,3 +33,5 @@ export function CommentThreadProExample() {
     </div>
   )
 }
+
+export default CommentThreadProExample

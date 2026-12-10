@@ -66,17 +66,18 @@ function AgentOrgChart({
   const escalationChain = React.useMemo(() => {
     const set = new Set<string>()
     if (!escalation) return set
+    const byId = new Map(nodes.map((n) => [n.id, n]))
     let curr: string | undefined = escalation.from
     let guard = 0
     while (curr && guard < 20) {
       set.add(curr)
       if (curr === escalation.to) break
-      curr = nodeById.get(curr)?.reportsTo
+      curr = byId.get(curr)?.reportsTo
       guard += 1
     }
     set.add(escalation.to)
     return set
-  }, [escalation, nodeById])
+  }, [escalation, nodes])
 
   const selected = nodeById.get(selectedId) ?? roots[0]
 
@@ -84,7 +85,7 @@ function AgentOrgChart({
     return nodeById.get(id)?.name ?? id
   }
 
-  function renderNode(node: AgentOrgNode, visited: Set<string>): React.ReactNode {
+  function renderNode(node: AgentOrgNode, visited: Set<string>, depth = 0): React.ReactNode {
     if (visited.has(node.id)) return null
     const nextVisited = new Set(visited)
     nextVisited.add(node.id)
@@ -98,9 +99,12 @@ function AgentOrgChart({
         <button
           type="button"
           aria-pressed={isSelected}
+          data-node-id={node.id}
+          data-selected={isSelected || undefined}
           onClick={() => setSelectedId(node.id)}
+          style={{ animationDelay: `${Math.min(depth * 45, 280)}ms` }}
           className={cn(
-            "group relative flex w-44 flex-col gap-2 rounded-xl border p-3 text-left transition-all duration-200 ease-[var(--ease-snappy)] outline-none focus-visible:ring-3 focus-visible:ring-ring/50",
+            "group relative flex w-44 flex-col gap-2 rounded-xl border p-3 text-left transition-all duration-200 ease-[var(--ease-snappy)] outline-none focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-[0.98] motion-reduce:transition-none motion-reduce:active:scale-100 s02-pop-in motion-reduce:animate-none",
             isEscalating
               ? "border-rx-amber/50 bg-rx-amber/[0.05]"
               : isSelected
@@ -155,7 +159,8 @@ function AgentOrgChart({
                 Waiting
               </span>
             ) : (
-              <span className="font-dotmatrix text-[0.58rem] text-rx-emerald">
+              <span className="inline-flex items-center gap-1 font-dotmatrix text-[0.58rem] text-muted-foreground">
+                <span aria-hidden className="size-1 rounded-full bg-rx-emerald" />
                 Active
               </span>
             )}
@@ -167,7 +172,7 @@ function AgentOrgChart({
             <span
               aria-hidden
               className={cn(
-                "h-5 w-[1.5px]",
+                "h-5 w-[1.5px] transition-colors duration-300 ease-[var(--ease-snappy)] motion-reduce:transition-none",
                 kids.some((k) => escalationChain.has(k.id))
                   ? "bg-rx-amber/70"
                   : "bg-border/55",
@@ -176,7 +181,9 @@ function AgentOrgChart({
             <div className="relative flex items-start">
               {kids.map((child, idx) => {
                 const branchHot = escalationChain.has(child.id)
-                const stemColor = branchHot ? "bg-rx-amber/70" : "bg-border/55"
+                const stemColor = branchHot
+                  ? "bg-rx-amber/70 transition-colors duration-300"
+                  : "bg-border/55 transition-colors duration-300"
                 return (
                   <div key={child.id} className="relative flex flex-col items-center px-2 pt-5">
                     <span
@@ -198,7 +205,7 @@ function AgentOrgChart({
                         )}
                       />
                     ) : null}
-                    {renderNode(child, nextVisited)}
+                    {renderNode(child, nextVisited, depth + 1)}
                   </div>
                 )
               })}
@@ -233,21 +240,23 @@ function AgentOrgChart({
         }
       />
 
-      <div className="overflow-x-auto pb-1">
+      <div className="overflow-x-auto overscroll-x-contain pb-1">
         <div className="flex w-max min-w-full items-start justify-center gap-3 px-2 py-2">
           {roots.map((root) => (
             <div key={root.id}>{renderNode(root, new Set())}</div>
           ))}
         </div>
         {nodes.length === 0 ? (
-          <p className="py-5 text-center text-xs text-muted-foreground">No nodes configured</p>
+          <p className="s02-pop-in py-5 text-center text-xs text-muted-foreground motion-reduce:animate-none">
+            No nodes configured
+          </p>
         ) : null}
       </div>
 
       {escalation ? (
         <div
           data-slot="agent-org-escalation"
-          className="flex flex-wrap items-center gap-2 rounded-xl border border-rx-amber/35 bg-rx-amber/[0.06] px-3.5 py-2.5"
+          className="s02-pop-in flex flex-wrap items-center gap-2 rounded-xl border border-rx-amber/35 bg-rx-amber/[0.06] px-3.5 py-2.5 motion-reduce:animate-none"
         >
           <ArrowUpRight size={15} weight="light" className="shrink-0 text-rx-amber" aria-hidden />
           <p className="min-w-0 flex-1 text-xs text-foreground">

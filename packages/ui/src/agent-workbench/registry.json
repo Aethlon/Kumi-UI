@@ -9,9 +9,12 @@
   "status": "stable",
   "files": [
     {
-      "path": "packages/ui/src/agents/agent-workbench/agent-workbench.tsx",
+      "path": "packages/ui/src/agent-workbench/agent-workbench.tsx",
       "type": "registry:ui"
     }
+  ],
+  "dependencies": [
+    "@kumi/icons"
   ],
   "capabilities": {
     "ssr": true,
@@ -22,6 +25,9 @@
   },
   "registryDependencies": [
     "avatar",
-    "chip"
+    "chip",
+    "card",
+    "separator",
+    "status-indicator"
   ]
 }

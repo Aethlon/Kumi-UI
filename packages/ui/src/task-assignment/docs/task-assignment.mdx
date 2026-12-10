@@ -46,6 +46,12 @@ export default function Demo() {
 - Offline workers render disabled with a text "offline" load line.
 - Focus rings stay visible; transitions ease with `--ease-snappy` and stop under reduced motion.
 
+## Motion
+
+- Options stagger once on mount; the selected check pops and the summary name/role replay a short entrance when the assignee changes.
+- The availability badge tweens its tone (emerald available, amber busy, muted offline) and always prints its word; per-option dots pair with an sr-only availability word.
+- Buttons keep 44px touch targets with `active:scale-[0.99]` press feedback; `prefers-reduced-motion` collapses all tweens.
+
 ## When to use
 
 - Routing one task to a specific worker from a detail or queue view.

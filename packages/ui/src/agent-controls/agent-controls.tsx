@@ -42,13 +42,23 @@ function AgentControls({
     <div
       data-slot="agent-controls"
       data-status={current}
-      className={cn(agentControlsVariants({ variant, size }), className)}
+      data-paused={isPaused || undefined}
+      className={cn(
+        agentControlsVariants({ variant, size }),
+        "[&_[data-slot=button]]:min-h-11 sm:[&_[data-slot=button]]:min-h-0",
+        className,
+      )}
       {...props}
     >
-      <AgentStatusPill
-        status={current === "stopped" ? "idle" : current}
-        label={current === "stopped" ? "Stopped" : undefined}
-      />
+      <span key={current} data-slot="agent-controls-status" className="s02-check-pop inline-flex">
+        <AgentStatusPill
+          status={current === "stopped" ? "idle" : current}
+          label={current === "stopped" ? "Stopped" : undefined}
+        />
+      </span>
+      <span aria-live="polite" className="sr-only">
+        Agent status: {current}
+      </span>
       <div className="min-w-0 flex-1">
         <p className="truncate text-sm font-normal text-foreground">{agentName}</p>
         {stepLabel || elapsed ? (
@@ -69,8 +79,10 @@ function AgentControls({
               onResume?.()
             }}
           >
-            <Play weight="light" data-icon="inline-start" aria-hidden="true" />
-            Resume
+            <span key="play" data-icon="inline-start" className="s02-check-pop inline-flex">
+              <Play weight="light" aria-hidden="true" />
+            </span>
+            <span key="resume" className="s02-pop-in inline-block">Resume</span>
           </Button>
         ) : (
           <Button
@@ -84,8 +96,10 @@ function AgentControls({
               onPause?.()
             }}
           >
-            <Pause weight="light" data-icon="inline-start" aria-hidden="true" />
-            Pause
+            <span key="pause" data-icon="inline-start" className="s02-check-pop inline-flex">
+              <Pause weight="light" aria-hidden="true" />
+            </span>
+            <span key="pause-label" className="s02-pop-in inline-block">Pause</span>
           </Button>
         )}
         <Button

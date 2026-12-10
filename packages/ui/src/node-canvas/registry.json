@@ -6,13 +6,15 @@
   "description": "Interactive pan/zoom workflow node canvas with draggable nodes, port wiring, topological playback, minimap, and inspector.",
   "category": "Agents",
   "version": "0.1.0",
-  "status": "draft",
+  "status": "stable",
   "files": [
     {
       "path": "packages/ui/src/node-canvas/node-canvas.tsx",
       "type": "registry:ui"
     }
   ],
+  "dependencies": ["@phosphor-icons/react", "motion"],
+  "registryDependencies": ["@kumi/utils", "button"],
   "capabilities": {
     "ssr": true,
     "darkMode": true,

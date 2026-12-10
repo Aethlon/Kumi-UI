@@ -61,3 +61,9 @@ export default function SegmentedControlDemo() {
 
 - [`dropdown-menu`](#/docs/dropdown-menu) — Dropdown menu
 - [`context-menu`](#/docs/context-menu) — Context menu
+
+## Micro-interactions
+
+- The selection indicator glides between segments with a snappy eased tween (250ms) - including under `prefers-reduced-motion`, where it renders statically instead.
+- Segments press at scale(0.98) over 120ms and are 44px tall on touch widths.
+- The current value is exposed as `data-value` on the group alongside `aria-pressed` on each segment.

@@ -2,11 +2,14 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "agent-timing",
   "type": "registry:ui",
-  "title": "Agent timing",
+  "title": "Agent Timing",
   "description": "Digital signal timing waveform across cooperating agents.",
   "category": "Agents",
   "version": "0.1.0",
-  "status": "ready",
+  "status": "stable",
+  "tags": ["agent", "timing", "waveform", "signal", "handoff"],
+  "dependencies": ["@phosphor-icons/react"],
+  "registryDependencies": ["@kumi/utils", "agent-ui"],
   "files": [
     {
       "path": "packages/ui/src/agent-timing/agent-timing.tsx",

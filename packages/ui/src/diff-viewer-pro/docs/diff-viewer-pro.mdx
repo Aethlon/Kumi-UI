@@ -38,9 +38,14 @@ import { DiffViewerPro } from "@kumi/ui/diff-viewer-pro"
 
 ## Accessibility
 
-- The diff is a labelled `<pre>`; gutter numbers are `aria-hidden` so assistive tech reads code text and +/- signs.
-- Add/delete row tones are background tints only (`bg-rx-emerald/10`, `bg-rx-rose/10`) — meaning is also carried by the `+`/`−` glyph.
-- Motion is limited to hover transitions (`--ease-snappy`); there is no animated content to reduce.
+- The diff lives in a labelled, focusable scroll region (`role="region"`, `tabIndex={0}`, visible focus ring); gutter numbers are `aria-hidden` so assistive tech reads code text and +/- signs.
+- Add/delete row tones are background tints only (`bg-rx-emerald/10`, `bg-rx-rose/10`) - meaning is also carried by the `+`/`−` glyph, and the header counts use the matching emerald/rose hue with the number printed.
+- Rows scroll inside the region (`overscroll-contain`), so a 390px stage never widens the page.
+
+## Motion
+
+- The diff body reveals once on mount (`s02-reveal`), header counts pop when they change (`s02-check-pop`), and row hover tints ease at 150ms (`--ease-snappy`).
+- The example autoplays a calm file switch every ~2.6s, pauses on hover/focus, hands over on interaction, and parks under `prefers-reduced-motion`.
 
 ## Do / Don't
 

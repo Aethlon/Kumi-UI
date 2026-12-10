@@ -47,6 +47,10 @@ Slots: `agent-grid`, `agent-grid-item`, `agent-grid-tile`, `agent-grid-empty`.
 - Tiles are a real list; selectable tiles are native buttons with focus rings and `aria-current`.
 - Status is text in every pill.
 
+## Motion
+
+- Tiles stagger in once and press to 0.98; the selected ring and status pill tween between states.
+
 ## Do / don't
 
 - Do keep names/roles to one truncated line per tile.

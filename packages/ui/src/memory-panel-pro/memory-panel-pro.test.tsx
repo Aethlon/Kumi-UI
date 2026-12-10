@@ -45,4 +45,17 @@ describe("MemoryPanelPro", () => {
     fireEvent.click(screen.getByRole("button", { name: /Select memory: Operator prefers/ }))
     expect(screen.getByText(/LAST ACTION \/ SELECTED M1/)).toBeTruthy()
   })
+
+  it("stages list and undo-tray entrances with kind-colored chips", () => {
+    const { container } = render(<MemoryPanelPro items={ITEMS} />)
+    expect(container.querySelector("ul")?.className).toContain("s02-list-in")
+    const semanticChip = screen.getByRole("button", { name: /semantic/ })
+    expect(semanticChip.querySelector(".bg-rx-sky")).toBeTruthy()
+
+    fireEvent.click(screen.getAllByRole("button", { name: "Forget memory" })[0]!)
+    expect(screen.getByText(/Forgotten · 1/).parentElement?.className).toContain("s02-pop-in")
+    const undo = screen.getByRole("button", { name: /Undo forgetting/ })
+    expect(undo.className).toContain("min-h-11")
+    expect(container.innerHTML).toContain("motion-reduce:animate-none")
+  })
 })

@@ -37,7 +37,21 @@ function AgentCard({
   className?: string
 }) {
   return (
-    <Card data-slot="agent-card" size="sm" className={cn("w-full max-w-sm", className)}>
+    <Card
+      data-slot="agent-card"
+      data-status={status}
+      data-progress={progress}
+      size="sm"
+      className={cn(
+        "s02-pop-in w-full max-w-sm",
+        "data-[status=running]:[&_[data-slot=progress-indicator]]:bg-rx-sky",
+        "data-[status=complete]:[&_[data-slot=progress-indicator]]:bg-rx-emerald",
+        "data-[status=error]:[&_[data-slot=progress-indicator]]:bg-rx-rose",
+        "data-[status=paused]:[&_[data-slot=progress-indicator]]:bg-rx-amber",
+        "data-[status=offline]:[&_[data-slot=progress-indicator]]:bg-muted-foreground",
+        className,
+      )}
+    >
       <CardHeader>
         <div className="flex items-center gap-3">
           <Avatar size="lg">
@@ -47,15 +61,30 @@ function AgentCard({
             <CardTitle className="truncate">{name}</CardTitle>
             {role ? <CardDescription className="truncate text-xs">{role}</CardDescription> : null}
           </div>
-          <StatusIndicator status={status} className="shrink-0" />
+          <span
+            key={status}
+            data-slot="agent-card-status"
+            data-status={status}
+            className="s02-check-pop shrink-0"
+          >
+            <StatusIndicator status={status} />
+          </span>
         </div>
       </CardHeader>
 
       {task || progress !== undefined ? (
         <CardContent className="flex flex-col gap-2">
-          {task ? <p className="text-sm font-normal text-muted-foreground">{task}</p> : null}
+          {task ? (
+            <p key={task} className="s02-pop-in text-sm font-normal text-muted-foreground">
+              {task}
+            </p>
+          ) : null}
           {progress !== undefined ? (
-            <Progress value={progress} aria-label={`${name} task progress`} />
+            <Progress
+              value={progress}
+              aria-label={`${name} task progress`}
+              className="[&_[data-slot=progress-indicator]]:ease-[var(--ease-smooth)]"
+            />
           ) : null}
         </CardContent>
       ) : null}

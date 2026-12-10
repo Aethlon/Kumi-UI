@@ -24,3 +24,5 @@ export function PinnedMessagesExample() {
     </div>
   )
 }
+
+export default PinnedMessagesExample

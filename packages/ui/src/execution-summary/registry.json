@@ -9,7 +9,7 @@
   "status": "stable",
   "files": [
     {
-      "path": "packages/ui/src/agents/execution-summary/execution-summary.tsx",
+      "path": "packages/ui/src/execution-summary/execution-summary.tsx",
       "type": "registry:ui"
     }
   ],
@@ -20,7 +20,5 @@
     "responsive": true,
     "reducedMotion": true
   },
-  "registryDependencies": [
-    "badge"
-  ]
+  "registryDependencies": []
 }

@@ -34,7 +34,12 @@ import { AgentPresence } from "@kumi/ui/agent-presence"
 | `children` | `ReactNode` | — | Extra content after the detail |
 | `className` | `string` | — | Merged after variant classes |
 
-Slots: `agent-presence` (with `data-presence`).
+Slots: `agent-presence` (with `data-presence`), `agent-presence-dot`, `agent-presence-label`.
+
+## Motion
+
+- A presence change replays a short `s02` pop on the dot (`s02-check-pop`) and tweens its hue with the shared dot variants.
+- Transitions are 200ms `--ease-snappy` and carry `motion-reduce:transition-none`; `prefers-reduced-motion` collapses the pop to its end state.
 
 ## Accessibility
 

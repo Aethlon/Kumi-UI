@@ -47,6 +47,12 @@ export default function Demo() {
 - Title truncates rather than overflowing; actions wrap below the title at 390px.
 - Focus rings remain visible; transitions stop under `prefers-reduced-motion`.
 
+## Motion
+
+- Status changes tween through the shared `worker-status` indicator (dot pop + label swap); the pill is keyed so running → paused → done restarts cleanly.
+- Pause/Resume swaps its icon with a 240ms eased pop, and the control row staggers in once on mount (`s02-list-in`, ≤290ms).
+- Controls keep press feedback (`active:scale`) and focus rings, and grow to 44px touch targets on phones. Reduced motion collapses all tweens to the end state.
+
 ## When to use
 
 - The top of a run detail view, above `run-detail` content.

@@ -33,7 +33,13 @@ function TileBody({ agent }: { agent: AgentGridItem }) {
       {agent.model ? (
         <span className="font-dotmatrix text-[0.6rem] tracking-wide text-muted-foreground">{agent.model}</span>
       ) : null}
-      <AgentStatusPill status={toPillStatus(status)} label={STATUS_LABEL[status]} className="mt-1" />
+      <span
+        key={status}
+        data-slot="agent-grid-status"
+        className="s02-pop-in mt-1 inline-flex motion-reduce:animate-none"
+      >
+        <AgentStatusPill status={toPillStatus(status)} label={STATUS_LABEL[status]} />
+      </span>
     </>
   )
 }
@@ -68,7 +74,7 @@ function AgentGrid({
       ) : null}
       {children ?? (
         agents && agents.length > 0 ? (
-          <ul className={agentGridVariants({ columns })} aria-label={listLabel}>
+          <ul className={cn(agentGridVariants({ columns }), "s02-list-in")} aria-label={listLabel}>
             {agents.map((agent) => {
               const selected = selectedId !== undefined && agent.id === selectedId
               const tileClass = agentGridTileVariants({
@@ -98,7 +104,7 @@ function AgentGrid({
             })}
           </ul>
         ) : (
-          <p data-slot="agent-grid-empty" className="rounded-xl border border-border/35 bg-card px-3 py-4 text-sm text-muted-foreground">
+          <p data-slot="agent-grid-empty" className="s02-pop-in rounded-xl border border-border/35 bg-card px-3 py-4 text-sm text-muted-foreground motion-reduce:animate-none">
             {emptyLabel}
           </p>
         )

@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from "@testing-library/react"
+import { fireEvent, render, screen, waitFor } from "@testing-library/react"
 import { describe, expect, it, vi } from "vitest"
 
 import { SupervisorPanel } from "./supervisor-panel"
@@ -39,11 +39,29 @@ describe("SupervisorPanel", () => {
     expect(onReject).toHaveBeenCalledWith(APPROVALS[0])
   })
 
-  it("dismisses approvals locally when no decision callbacks are given", () => {
+  it("dismisses approvals locally when no decision callbacks are given", async () => {
     render(<SupervisorPanel approvals={APPROVALS} />)
     fireEvent.click(screen.getByRole("button", { name: "Approve Deploy preview to staging" }))
-    expect(screen.queryByText("Deploy preview to staging")).toBeNull()
+    const exiting = screen.getByText("Deploy preview to staging").closest("li")
+    expect(exiting?.getAttribute("data-exiting")).toBe("true")
+    expect(exiting?.className).toContain("grid-rows-[0fr]")
+    await waitFor(() => expect(screen.queryByText("Deploy preview to staging")).toBeNull())
     expect(screen.getByText("Merge PR #214")).toBeTruthy()
+  })
+
+  it("rolls counts, tweens the pill and staggers workers", () => {
+    const { container } = render(
+      <SupervisorPanel
+        workers={[{ id: "w1", name: "Builder", status: "running" }]}
+        approvals={APPROVALS}
+      />,
+    )
+    expect(container.querySelector("ul.s02-list-in")).toBeTruthy()
+    expect(container.querySelectorAll('[data-motion="roll"]').length).toBeGreaterThanOrEqual(4)
+    expect(container.querySelector('[data-motion="status"]')).toBeTruthy()
+    expect(
+      screen.getByRole("button", { name: "Approve Merge PR #214" }).className,
+    ).toContain("min-h-11")
   })
 
   it("shows the caught-up state with an empty queue", () => {

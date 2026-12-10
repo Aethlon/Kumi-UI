@@ -22,4 +22,15 @@ describe("PatchView", () => {
     expect(await screen.findByRole("button", { name: /Copied/ })).toBeTruthy()
     expect(onCopy).toHaveBeenCalledWith(PATCH)
   })
+
+  it("stages the copy confirmation and scrolls the patch internally", async () => {
+    const { container } = render(<PatchView patch={PATCH} filename="a.patch" />)
+    expect(container.querySelector("pre")?.className).toContain("s02-list-in")
+    expect(container.querySelector(".max-h-80")?.className).toContain("overscroll-contain")
+    expect(screen.getByRole("button", { name: /Copy patch/ }).className).toContain("max-sm:min-h-11")
+    fireEvent.click(screen.getByRole("button", { name: /Copy patch/ }))
+    await screen.findByRole("button", { name: /Copied/ })
+    expect(container.querySelector('[data-slot="patch-view"]')?.hasAttribute("data-copied")).toBe(true)
+    expect(container.querySelector(".s02-check-pop")).toBeTruthy()
+  })
 })

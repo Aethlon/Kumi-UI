@@ -1,3 +1,4 @@
+import type * as React from "react"
 import { ArrowRight, Flask } from "@phosphor-icons/react"
 
 import {
@@ -20,6 +21,19 @@ const PILL_MAP: Record<TesterCaseStatus, { pill: AgentPillStatus; label: string 
   passed: { pill: "done", label: "Passed" },
   failed: { pill: "failed", label: "Failed" },
   skipped: { pill: "paused", label: "Skipped" },
+}
+
+/* Keyed readouts remount on change so the delta settles in with a 240ms eased
+   tween; reduced motion renders the final value without the animation. */
+const ROLL =
+  "inline-block tabular-nums motion-safe:animate-[s02-item-in_240ms_var(--ease-snappy)_both] motion-reduce:animate-none"
+
+function rolled(value: React.ReactNode, key: string | number) {
+  return (
+    <span key={key} className={ROLL}>
+      {value}
+    </span>
+  )
 }
 
 function TesterPanel({
@@ -65,25 +79,32 @@ function TesterPanel({
 
       <AgentTelemetryStrip
         cells={[
-          { label: "Passed", value: passed },
-          { label: "Failed", value: failed },
-          { label: "Skipped", value: skipped },
-          { label: "Pass rate", value: `${passRate}%` },
+          { label: "Passed", value: rolled(passed, passed) },
+          { label: "Failed", value: rolled(failed, failed) },
+          { label: "Skipped", value: rolled(skipped, skipped) },
+          { label: "Pass rate", value: rolled(`${passRate}%`, passRate) },
         ]}
       />
 
-      <Progress value={percent} aria-label={`${resolved} of ${cases.length} test cases resolved`} />
+      <Progress
+        value={percent}
+        aria-label={`${resolved} of ${cases.length} test cases resolved`}
+        className="[&_[data-slot=progress-indicator]]:bg-brand"
+      />
 
       {cases.length === 0 ? (
-        <p className="text-xs font-normal text-muted-foreground">No test cases yet.</p>
+        <p className="motion-safe:animate-[s02-item-in_240ms_var(--ease-snappy)_both] motion-reduce:animate-none text-xs font-normal text-muted-foreground">
+          No test cases yet.
+        </p>
       ) : (
-        <ul className="grid gap-1.5">
+        <ul className="s02-list-in grid gap-1.5">
           {cases.map((testCase) => {
             const mapped = PILL_MAP[testCase.status]
             return (
               <li
                 key={testCase.id}
-                className="flex items-center gap-2 rounded-lg border border-border/25 bg-muted/30 px-2.5 py-2 transition-colors duration-150 ease-[var(--ease-snappy)] hover:bg-muted/50 motion-reduce:transition-none"
+                data-status={testCase.status}
+                className="flex min-h-11 min-w-0 flex-wrap items-center gap-2 rounded-lg border border-border/25 bg-muted/30 px-2.5 py-2 transition-[background-color,border-color] duration-150 ease-[var(--ease-snappy)] motion-reduce:transition-none hover:bg-muted/50"
               >
                 <div className="min-w-0 flex-1">
                   <p className="truncate text-sm font-normal text-foreground">{testCase.name}</p>
@@ -106,6 +127,7 @@ function TesterPanel({
                     variant="ghost"
                     aria-label={`Advance test ${testCase.name}`}
                     onClick={() => onAdvanceCase(testCase.id)}
+                    className="min-h-11 min-w-11 sm:min-h-6 sm:min-w-6"
                   >
                     <ArrowRight size={12} weight="light" aria-hidden />
                   </Button>

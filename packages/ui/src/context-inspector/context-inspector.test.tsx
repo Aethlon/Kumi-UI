@@ -36,4 +36,29 @@ describe("ContextInspector", () => {
     fireEvent.click(screen.getByRole("button", { name: "Add a turn" }))
     expect(screen.getByText("25.1K")).toBeTruthy()
   })
+
+  it("grows the stacked bar on mount with a bounded stagger", () => {
+    const { container } = render(<ContextInspector segments={segments} total={200_000} />)
+    const fills = Array.from(container.querySelectorAll('[data-slot="context-inspector-fill"]')) as HTMLElement[]
+    expect(fills[0]?.dataset.ready).toBe("true")
+    expect(fills[0]?.style.width).toBe("2.1%")
+    expect(fills[1]?.style.width).toBe("19.2%")
+    expect(fills[0]?.style.transitionDelay).toBe("0ms")
+    expect(fills[1]?.style.transitionDelay).toBe("40ms")
+    expect(fills[0]?.className).toContain("motion-reduce:transition-none")
+  })
+
+  it("stages rows, tracks the enabled state and pads the switch hit area", () => {
+    const { container } = render(<ContextInspector segments={segments} total={200_000} />)
+    const rows = Array.from(container.querySelectorAll("ul > li")) as HTMLElement[]
+    expect(rows[0]?.className).toContain("s02-reveal")
+    expect(rows[0]?.style.animationDelay).toBe("0ms")
+    expect(rows[1]?.style.animationDelay).toBe("40ms")
+    expect(rows[1]?.dataset.enabled).toBe("true")
+
+    const toggle = screen.getByRole("switch", { name: "Include Files" })
+    expect(toggle.className).toContain("after:-inset-y-4")
+    fireEvent.click(toggle)
+    expect(rows[1]?.dataset.enabled).toBe("false")
+  })
 })

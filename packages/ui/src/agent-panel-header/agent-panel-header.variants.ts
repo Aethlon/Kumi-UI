@@ -14,7 +14,7 @@ export const agentPanelHeaderVariants = cva(
         md: "px-3.5 py-3 sm:px-4",
       },
       sticky: {
-        true: "sticky top-0 z-10 bg-card",
+        true: "sticky top-0 z-10 bg-card pt-[max(0.75rem,env(safe-area-inset-top))] shadow-[var(--shadow-surface)]",
         false: "",
       },
     },

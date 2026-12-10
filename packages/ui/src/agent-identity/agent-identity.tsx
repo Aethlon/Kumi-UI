@@ -77,7 +77,13 @@ function AgentIdentity({
         {children}
       </div>
       {showStatus ? (
-        <AgentStatusPill status={toPillStatus(status)} label={PILL_LABEL[status]} className="shrink-0" />
+        <span
+          key={status}
+          data-slot="agent-identity-status"
+          className="s02-pop-in shrink-0 motion-reduce:animate-none"
+        >
+          <AgentStatusPill status={toPillStatus(status)} label={PILL_LABEL[status]} />
+        </span>
       ) : null}
       {actions ? <div className="flex shrink-0 items-center gap-1">{actions}</div> : null}
     </div>

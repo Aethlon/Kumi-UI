@@ -32,3 +32,5 @@ export function SuccessRateExample() {
     </div>
   )
 }
+
+export default SuccessRateExample

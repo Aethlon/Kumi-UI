@@ -28,4 +28,16 @@ describe("ModelList", () => {
     expect(screen.getByRole("button", { name: /Frontier, North/ }).getAttribute("aria-pressed")).toBe("true")
     expect(screen.getByText(/SELECTED \/ FRONTIER/)).toBeTruthy()
   })
+
+  it("carries hover, press and selection motion on every row", () => {
+    const { container } = render(<ModelList models={models} defaultValue="flash" />)
+    const row = screen.getByRole("button", { name: /Flash, Aethlon/ })
+    expect(row.className).toContain("min-h-11")
+    expect(row.className).toContain("active:scale-[0.99]")
+    expect(row.className).toContain("motion-reduce:transition-none")
+    expect(row.querySelector(".s02-check-pop")).toBeTruthy()
+    expect(container.querySelector("ul")?.className).toContain("s02-list-in")
+    fireEvent.click(screen.getByRole("button", { name: /Frontier, North/ }))
+    expect(screen.getByRole("button", { name: /Frontier, North/ }).querySelector(".s02-check-pop")).toBeTruthy()
+  })
 })

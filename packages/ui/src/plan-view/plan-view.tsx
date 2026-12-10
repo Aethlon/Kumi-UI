@@ -8,11 +8,20 @@ import { planViewVariants, type PlanViewVariantProps } from "./plan-view.variant
 import type { PlanViewProps, PlanViewStatus } from "./plan-view.types"
 
 const STATUS_TONE: Record<PlanViewStatus, string> = {
-  running: "text-rx-sky",
-  done: "text-rx-emerald",
-  pending: "text-muted-foreground",
-  blocked: "text-rx-amber",
-  failed: "text-rx-rose",
+  running: "bg-rx-sky",
+  done: "bg-rx-emerald",
+  pending: "bg-muted-foreground/50",
+  blocked: "bg-rx-amber",
+  failed: "bg-rx-rose",
+}
+
+/* Hue rides the icon tile and the status dot, never the body text. */
+const STATUS_TILE: Record<PlanViewStatus, string> = {
+  running: "bg-rx-sky/12 text-rx-sky ring-1 ring-rx-sky/25",
+  done: "bg-rx-emerald/12 text-rx-emerald ring-1 ring-rx-emerald/25",
+  pending: "border border-border/35 bg-muted/60 text-muted-foreground",
+  blocked: "bg-rx-amber/12 text-rx-amber ring-1 ring-rx-amber/25",
+  failed: "bg-rx-rose/12 text-rx-rose ring-1 ring-rx-rose/25",
 }
 
 const STATUS_LABEL: Record<PlanViewStatus, string> = {
@@ -53,13 +62,23 @@ function PlanView({
   return (
     <section
       data-slot="plan-view"
+      data-status={resolvedStatus}
       aria-label={title}
-      className={cn(planViewVariants({ variant }), className)}
+      className={cn(
+        planViewVariants({ variant }),
+        "s02-list-in [&_[data-slot=progress-indicator]]:ease-[var(--ease-smooth)] motion-reduce:[&_[data-slot=progress-indicator]]:transition-none",
+        className,
+      )}
     >
       {/* The title itself is rendered by the embedded TaskChecklist below;
           this row carries the plan icon, subtitle, telemetry id, and status. */}
       <div className="flex items-center gap-2.5">
-        <span className="grid size-7 shrink-0 place-items-center rounded-lg border border-border/35 bg-muted/60 text-foreground">
+        <span
+          className={cn(
+            "grid size-7 shrink-0 place-items-center rounded-lg transition-colors duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none",
+            STATUS_TILE[resolvedStatus],
+          )}
+        >
           <ListChecks size={15} weight="light" aria-hidden />
         </span>
         <p className="min-w-0 flex-1 truncate text-xs font-normal text-muted-foreground">
@@ -71,9 +90,11 @@ function PlanView({
           </span>
         ) : null}
         <Badge
+          key={resolvedStatus}
           variant="outline"
-          className={cn("shrink-0 font-dotmatrix text-[0.65rem]", STATUS_TONE[resolvedStatus])}
+          className="s02-pop-in shrink-0 gap-1.5 font-dotmatrix text-[0.65rem] text-muted-foreground [animation-duration:var(--duration-micro)] motion-reduce:animate-none"
         >
+          <span aria-hidden className={cn("size-1.5 rounded-full", STATUS_TONE[resolvedStatus])} />
           {STATUS_LABEL[resolvedStatus]}
         </Badge>
       </div>
@@ -98,7 +119,10 @@ function PlanView({
       )}
 
       {meta ? (
-        <p className="border-t border-border/35 pt-2.5 font-dotmatrix text-xs text-muted-foreground">
+        <p
+          key={meta}
+          className="s02-pop-in border-t border-border/35 pt-2.5 font-dotmatrix text-xs text-muted-foreground [animation-duration:var(--duration-micro)] motion-reduce:animate-none"
+        >
           {meta}
         </p>
       ) : null}

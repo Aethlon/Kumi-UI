@@ -3,6 +3,42 @@ import * as React from "react"
 import { Button } from "@kumi/ui/button"
 import { RunProgress } from "@kumi/ui/run-progress"
 
+/** Calm autoplay: pauses on hover/focus, hands over permanently on interaction. */
+function useLivingLoop(tick: () => void, intervalMs = 2600) {
+  const [reduceMotion] = React.useState(
+    () =>
+      typeof window !== "undefined" &&
+      typeof window.matchMedia === "function" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches,
+  )
+  const [paused, setPaused] = React.useState(false)
+  const [engaged, setEngaged] = React.useState(false)
+  const autoplay = !reduceMotion && !paused && !engaged
+  const tickRef = React.useRef(tick)
+
+  React.useEffect(() => {
+    tickRef.current = tick
+  }, [tick])
+
+  React.useEffect(() => {
+    if (!autoplay) return
+    const timer = window.setInterval(() => tickRef.current(), intervalMs)
+    return () => window.clearInterval(timer)
+  }, [autoplay, intervalMs])
+
+  return {
+    autoplay,
+    interactionProps: {
+      onPointerEnter: () => setPaused(true),
+      onPointerLeave: () => setPaused(false),
+      onFocusCapture: () => setPaused(true),
+      onBlurCapture: () => setPaused(false),
+      onPointerDown: () => setEngaged(true),
+      onKeyDown: () => setEngaged(true),
+    },
+  }
+}
+
 const PHASES = [
   { label: "Plan", state: "done" as const },
   { label: "Retrieve sources", state: "active" as const },
@@ -12,9 +48,16 @@ const PHASES = [
 
 export default function RunProgressDemo() {
   const [value, setValue] = React.useState(35)
+  const { autoplay, interactionProps } = useLivingLoop(() => {
+    setValue((current) => (current >= 100 ? 0 : Math.min(100, current + 15)))
+  })
 
   return (
-    <div className="flex w-full min-w-0 flex-col gap-3">
+    <div
+      data-autoplay={autoplay}
+      className="flex w-full min-w-0 flex-col gap-3"
+      {...interactionProps}
+    >
       <RunProgress
         value={value}
         phase={value >= 100 ? "Complete" : "Retrieving sources"}

@@ -46,11 +46,28 @@ describe("AgentCardGrid", () => {
     expect(agentCardGridVariants()).toContain("sm:grid-cols-2")
     expect(agentCardGridCardVariants({ state: "selected" })).toContain("bg-accent/35")
   })
+
+  it("carries staggered entrance, keyed status pops and touch-sized controls", () => {
+    const { container } = render(<AgentCardGrid agents={AGENTS} selectedId="atlas" onOpen={() => {}} />)
+    expect(container.querySelector("ul")?.className).toContain("s02-list-in")
+    expect(container.querySelector('[data-slot="agent-card-grid-status"]')?.className).toContain(
+      "s02-check-pop",
+    )
+    expect(container.querySelector('[data-selected="true"]')?.className).toContain("s02-pop-in")
+    expect(screen.getByRole("button", { name: "Open Atlas" }).className).toContain("min-h-11")
+    expect(container.querySelector('[data-slot="progress"]')?.className).toContain(
+      "[&_[data-slot=progress-indicator]]:ease-[var(--ease-smooth)]",
+    )
+    expect(container.querySelector('[data-status="running"]')?.className).toContain(
+      "data-[status=running]:[&_[data-slot=progress-indicator]]:bg-rx-sky",
+    )
+  })
 })
 
 describe("AgentCardGridExample", () => {
   it("opens cards and advances progress", () => {
-    render(<Example />)
+    const { container } = render(<Example />)
+    expect(container.querySelector('[data-autoplay="static"]')).toBeTruthy()
     fireEvent.click(screen.getByRole("button", { name: "Open Beacon" }))
     expect(screen.getByText(/Open \/ beacon/)).toBeTruthy()
     fireEvent.click(screen.getByRole("button", { name: "Advance Atlas" }))

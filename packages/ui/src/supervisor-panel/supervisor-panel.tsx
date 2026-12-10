@@ -12,6 +12,19 @@ import {
   type SupervisorPanelVariantProps,
 } from "./supervisor-panel.variants"
 
+/* Remounts on change so the short eased entrance replays: counts roll. */
+function RollValue({ value }: { value: React.ReactNode }) {
+  return (
+    <span
+      key={String(value)}
+      data-motion="roll"
+      className="inline-block tabular-nums [animation:s02-item-in_240ms_var(--ease-snappy)]"
+    >
+      {value}
+    </span>
+  )
+}
+
 function SupervisorPanel({
   title = "Supervisor",
   subtitle = "Oversight · fleet",
@@ -27,6 +40,16 @@ function SupervisorPanel({
   ...props
 }: SupervisorPanelProps & SupervisorPanelVariantProps) {
   const [dismissedIds, setDismissedIds] = React.useState<ReadonlySet<string>>(new Set())
+  const [exitingIds, setExitingIds] = React.useState<ReadonlySet<string>>(new Set())
+  const exitTimers = React.useRef<number[]>([])
+
+  React.useEffect(() => {
+    const timers = exitTimers.current
+    return () => {
+      timers.forEach((timer) => window.clearTimeout(timer))
+    }
+  }, [])
+
   const uncontrolled = onApprove === undefined && onReject === undefined
   const visibleApprovals = uncontrolled
     ? approvals.filter((approval) => !dismissedIds.has(approval.id))
@@ -48,8 +71,18 @@ function SupervisorPanel({
   function decide(approval: SupervisorApproval, approved: boolean) {
     if (approved) onApprove?.(approval)
     else onReject?.(approval)
-    if (uncontrolled) {
-      setDismissedIds((current) => new Set(current).add(approval.id))
+    if (uncontrolled && !exitingIds.has(approval.id)) {
+      // Presence state: collapse the row first, remove it after the exit tween.
+      setExitingIds((current) => new Set(current).add(approval.id))
+      const timer = window.setTimeout(() => {
+        setDismissedIds((current) => new Set(current).add(approval.id))
+        setExitingIds((current) => {
+          const next = new Set(current)
+          next.delete(approval.id)
+          return next
+        })
+      }, 200)
+      exitTimers.current.push(timer)
     }
   }
 
@@ -73,15 +106,21 @@ function SupervisorPanel({
             <p className="truncate text-xs font-normal text-muted-foreground">{subtitle}</p>
           </div>
         </div>
-        <AgentStatusPill status={pillStatus} label={pillLabel} />
+        <span
+          key={`${pillStatus}-${pillLabel ?? ""}`}
+          data-motion="status"
+          className="inline-flex [animation:s02-item-in_200ms_var(--ease-snappy)]"
+        >
+          <AgentStatusPill status={pillStatus} label={pillLabel} />
+        </span>
       </div>
 
       <AgentTelemetryStrip
         cells={[
-          { label: "Workers", value: workers.length },
-          { label: "Running", value: runningCount },
-          { label: "Needs you", value: pendingCount },
-          { label: "Failed", value: failedCount },
+          { label: "Workers", value: <RollValue value={workers.length} /> },
+          { label: "Running", value: <RollValue value={runningCount} /> },
+          { label: "Needs you", value: <RollValue value={pendingCount} /> },
+          { label: "Failed", value: <RollValue value={failedCount} /> },
         ]}
       />
 
@@ -89,52 +128,67 @@ function SupervisorPanel({
         <div className="flex items-center justify-between gap-2 px-0.5">
           <p className="text-micro">Pending approvals</p>
           <Badge variant="secondary" aria-label={`${pendingCount} pending approvals`}>
-            <span className="font-dotmatrix tabular-nums">{pendingCount}</span>
+            <span className="font-dotmatrix">
+              <RollValue value={pendingCount} />
+            </span>
           </Badge>
         </div>
         {visibleApprovals.length > 0 ? (
           <ul className="flex flex-col gap-1.5">
-            {visibleApprovals.map((approval) => (
-              <li
-                key={approval.id}
-                className="flex flex-wrap items-center gap-2 rounded-xl border border-border/25 bg-muted/25 px-3 py-2.5"
-              >
-                <span className="flex min-w-0 flex-1 flex-col gap-0.5">
-                  <span className="truncate text-sm font-normal text-foreground">
-                    {approval.title}
-                  </span>
-                  {approval.detail || approval.requester ? (
-                    <span className="truncate font-dotmatrix text-[0.68rem] text-muted-foreground">
-                      {[approval.requester, approval.detail].filter(Boolean).join(" · ")}
-                    </span>
-                  ) : null}
-                </span>
-                <span className="flex shrink-0 items-center gap-1.5">
-                  <Button
-                    type="button"
-                    size="xs"
-                    onClick={() => decide(approval, true)}
-                    aria-label={`Approve ${approval.title}`}
-                    className="min-h-9 sm:min-h-6"
-                  >
-                    Approve
-                  </Button>
-                  <Button
-                    type="button"
-                    size="xs"
-                    variant="ghost"
-                    onClick={() => decide(approval, false)}
-                    aria-label={`Reject ${approval.title}`}
-                    className="min-h-9 text-rx-rose hover:text-rx-rose sm:min-h-6"
-                  >
-                    Reject
-                  </Button>
-                </span>
-              </li>
-            ))}
+            {visibleApprovals.map((approval) => {
+              const exiting = exitingIds.has(approval.id)
+              return (
+                <li
+                  key={approval.id}
+                  data-exiting={exiting || undefined}
+                  className={cn(
+                    "grid transition-[grid-template-rows,opacity] duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none",
+                    exiting ? "grid-rows-[0fr] opacity-0" : "grid-rows-[1fr] opacity-100",
+                  )}
+                >
+                  <div className="min-h-0 overflow-hidden">
+                    <div className="flex flex-wrap items-center gap-2 rounded-xl border border-border/25 bg-muted/25 px-3 py-2.5 transition-colors duration-200 ease-[var(--ease-snappy)] hover:bg-muted/40">
+                      <span className="flex min-w-0 flex-1 flex-col gap-0.5">
+                        <span className="truncate text-sm font-normal text-foreground">
+                          {approval.title}
+                        </span>
+                        {approval.detail || approval.requester ? (
+                          <span className="truncate font-dotmatrix text-[0.68rem] text-muted-foreground">
+                            {[approval.requester, approval.detail].filter(Boolean).join(" · ")}
+                          </span>
+                        ) : null}
+                      </span>
+                      <span className="flex shrink-0 items-center gap-1.5">
+                        <Button
+                          type="button"
+                          size="xs"
+                          onClick={() => decide(approval, true)}
+                          disabled={exiting}
+                          aria-label={`Approve ${approval.title}`}
+                          className="min-h-11 sm:min-h-6"
+                        >
+                          Approve
+                        </Button>
+                        <Button
+                          type="button"
+                          size="xs"
+                          variant="ghost"
+                          onClick={() => decide(approval, false)}
+                          disabled={exiting}
+                          aria-label={`Reject ${approval.title}`}
+                          className="min-h-11 text-rx-rose hover:text-rx-rose sm:min-h-6"
+                        >
+                          Reject
+                        </Button>
+                      </span>
+                    </div>
+                  </div>
+                </li>
+              )
+            })}
           </ul>
         ) : (
-          <p className="flex items-center gap-2 rounded-xl border border-border/25 bg-muted/25 px-3 py-2.5 text-sm font-normal text-muted-foreground">
+          <p className="s02-pop-in flex items-center gap-2 rounded-xl border border-border/25 bg-muted/25 px-3 py-2.5 text-sm font-normal text-muted-foreground">
             <Check size={16} weight="light" aria-hidden className="shrink-0 text-rx-emerald" />
             All caught up — no approvals waiting.
           </p>
@@ -144,7 +198,7 @@ function SupervisorPanel({
       {workers.length > 0 ? (
         <div className="flex flex-col gap-1">
           <p className="px-0.5 text-micro">Workers</p>
-          <ul className="flex flex-col gap-0.5">
+          <ul className="s02-list-in flex flex-col gap-0.5">
             {workers.map((worker) => {
               const row = (
                 <>
@@ -173,7 +227,7 @@ function SupervisorPanel({
                       type="button"
                       onClick={() => onSelectWorker(worker)}
                       aria-label={worker.name}
-                      className="flex min-h-11 w-full min-w-0 cursor-pointer items-center gap-2.5 rounded-lg px-2.5 py-1.5 text-left outline-none transition-colors duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none hover:bg-muted/50 focus-visible:ring-3 focus-visible:ring-ring/50"
+                      className="flex min-h-11 w-full min-w-0 cursor-pointer items-center gap-2.5 rounded-lg px-2.5 py-1.5 text-left outline-none transition-[background-color,transform] duration-200 ease-[var(--ease-snappy)] hover:bg-muted/50 focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-[0.99] active:bg-muted/60 motion-reduce:transition-none"
                     >
                       {row}
                     </button>
@@ -197,7 +251,7 @@ function SupervisorPanel({
             size="sm"
             variant="secondary"
             onClick={onReviewApprovals}
-            className="min-h-9 sm:min-h-7"
+            className="min-h-11 sm:min-h-7"
           >
             Review all
           </Button>

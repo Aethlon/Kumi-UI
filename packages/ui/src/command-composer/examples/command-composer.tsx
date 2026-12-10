@@ -11,3 +11,5 @@ export function CommandComposerExample() {
     </div>
   )
 }
+
+export default CommandComposerExample

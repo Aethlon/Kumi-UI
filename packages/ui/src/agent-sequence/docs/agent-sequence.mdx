@@ -54,10 +54,9 @@ export default function AgentSequenceDemo() {
 
 ## Motion
 
-- State morphs (pending → approved, running → complete) fade and shift a few pixels with ease-smooth.
-- Spinners and breathing dots are the only continuous motion, and they stop when the state settles.
-- prefers-reduced-motion is honoured globally, so motion collapses for users who request it.
-- Transitions are eased tweens only — never spring physics.
+- Message hops stage in once on mount (`s02-list-in`, ≤300ms); the selected hop's line weight and chip fill tween in 200ms `--ease-snappy` while unreached hops dim during playback.
+- Participant boxes cross-fade their fill as the active hop moves between actors.
+- `prefers-reduced-motion` collapses every entrance and transition to the final frame; hop selection still works without motion.
 
 ## When to use
 

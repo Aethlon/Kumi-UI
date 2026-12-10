@@ -22,4 +22,28 @@ describe("CommitCard", () => {
     fireEvent.click(screen.getByRole("button", { name: /feat: x/ }))
     expect(onSelect).toHaveBeenCalledWith("a013f9c")
   })
+
+  it("gives the interactive card eased press feedback and a focus ring", () => {
+    const { container } = render(<CommitCard sha="a013f9c" message="feat: x" onSelect={() => {}} />)
+    const card = container.querySelector('[data-slot="commit-card"]') as HTMLElement
+    expect(card.tagName).toBe("BUTTON")
+    expect(card.dataset.interactive).toBe("true")
+    expect(card.className).toContain("min-h-11")
+    expect(card.className).toContain("active:scale-[0.99]")
+    expect(card.className).toContain("focus-visible:ring-3")
+    expect(card.className).toContain("motion-reduce:transition-none")
+  })
+
+  it("renders a static card without hover-only affordances when not interactive", () => {
+    const { container } = render(<CommitCard sha="a013f9c" message="feat: x" />)
+    const card = container.querySelector('[data-slot="commit-card"]') as HTMLElement
+    expect(card.tagName).toBe("DIV")
+    expect(card.dataset.interactive).toBe("false")
+    expect(card.className).not.toContain("hover:bg-accent")
+  })
+
+  it("pops the verified seal in", () => {
+    const { container } = render(<CommitCard sha="a013f9c" message="feat: x" verified />)
+    expect(container.querySelector(".s02-check-pop")).toBeTruthy()
+  })
 })

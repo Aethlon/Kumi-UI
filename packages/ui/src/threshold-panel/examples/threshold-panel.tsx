@@ -14,3 +14,5 @@ export function ThresholdPanelExample() {
     </div>
   )
 }
+
+export default ThresholdPanelExample

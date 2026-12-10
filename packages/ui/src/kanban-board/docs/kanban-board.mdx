@@ -1,6 +1,6 @@
 # Kanban Board
 
-Kumi Kanban Board component. Agent components make execution visible: plans, tool calls, approvals, and handoffs.
+A horizontally scrollable board of columns and draggable cards. Cards move between columns by drag-and-drop or by the per-card arrow buttons, and every move is announced in a polite live region.
 
 ## Installation
 
@@ -17,10 +17,10 @@ export default function KanbanBoardDemo() {
   return (
     <KanbanBoard
       columns={[
-        { id: "todo", title: "Todo", cards: [{ id: "1", title: "Cache telemetry frames", meta: "P2 · 2D" }, { id: "2", title: "Retry policy for tools", meta: "P3" }] },
+        { id: "todo", title: "Todo", cards: [{ id: "1", title: "Cache telemetry frames", meta: "P2 · 2D" }] },
         { id: "doing", title: "Doing", cards: [{ id: "3", title: "Consolidate settings panels", meta: "RUNNING" }] },
-        { id: "done", title: "Done", cards: [{ id: "4", title: "Token theme tokens", meta: "SHIPPED" }] },
       ]}
+      onMove={(cardId, toColumn) => console.log(cardId, toColumn)}
     />
   )
 }
@@ -28,35 +28,28 @@ export default function KanbanBoardDemo() {
 
 ## API
 
-- `className` — string. Additional classes merged onto the root element.
-- `children` — ReactNode. Content rendered inside the component, where it accepts children.
-- Native props — standard HTML attributes for the underlying element (such as `id`, `aria-label`, and event handlers) are forwarded where the component renders a native element.
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `columns` | `KanbanColumn[]` | — | `id`, `title` and `cards[]` (`id`, `title`, `meta?`). |
+| `onMove` | `(cardId: string, toColumn: string) => void` | — | Fired after a drag-drop or arrow move lands. |
+| `className` | `string` | — | Merged onto the scrolling root. |
 
 ## Accessibility
 
-- Run state is written out in text (running, paused, blocked, done) — never color alone.
-- Approve / deny actions are real buttons reachable with Tab and operable with Enter or Space.
-- Interactive elements keep a visible focus-visible ring — it is never removed.
-- Icon-only controls carry an aria-label, and state is never conveyed by color alone.
-- Keyboard: `Tab` — Reach decision actions (approve, deny, undo).
+- The board is a labelled `region`; each column list is labelled with its title, and each card's arrow buttons carry the card title in their `aria-label`.
+- Moves are announced through `role="status" aria-live="polite"`; the arrow path is fully keyboard operable, and visible focus rings are never removed.
+- Arrow controls are 44px on touch and shrink to compact icon buttons from `sm:` up; they are always visible on touch (no hover-only affordance).
 
 ## Motion
 
-- State morphs (pending → approved, running → complete) fade and shift a few pixels with ease-smooth.
-- Spinners and breathing dots are the only continuous motion, and they stop when the state settles.
-- prefers-reduced-motion is honoured globally, so motion collapses for users who request it.
-- Transitions are eased tweens only — never spring physics.
+- Columns tween their background/ring on drag-over (`--duration-micro`, `--ease-snappy`), and the drop-target ring fades in rather than snapping.
+- Cards play a one-shot `s02-pop-in` when they mount in a column, so a moved card visibly lands in its destination; count badges replay the same pop on change.
+- No looping animation. Every transition is disabled under `prefers-reduced-motion`, and the board still renders its final state.
 
 ## When to use
 
-- Execution visibility: plans, tool calls, approvals and handoffs.
-- Every run state should be honest — running, paused, blocked, done.
+- Agent work queues, triage boards, and run pipelines where cards move between stages.
 
 ## When not to use
 
-- For decorative status — if nothing is executing, show a badge instead.
-
-## Related
-
-- [`petri-net`](#/docs/petri-net) — Petri net
-- [`agent-card`](#/docs/agent-card) — Agent card
+- For a read-only grouped list, use `data-list`; for a single run's steps, use `step-timeline`.

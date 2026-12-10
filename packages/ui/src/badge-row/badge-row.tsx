@@ -39,6 +39,8 @@ function BadgeRow({
               key={item.id ?? `${index}-${String(item.label)}`}
               variant={item.variant ?? "secondary"}
               data-slot="badge-row-item"
+              className="s02-pop-in"
+              style={{ animationDuration: "200ms" }}
             >
               {item.icon ? (
                 <span aria-hidden className="inline-flex shrink-0 [&>svg]:size-3">
@@ -53,10 +55,19 @@ function BadgeRow({
         <Badge
           variant="outline"
           data-slot="badge-row-overflow"
+          data-count={hiddenCount}
           aria-label={`${hiddenCount} more`}
           className="font-dotmatrix"
         >
-          <span aria-hidden>{overflowText}</span>
+          <span
+            key={hiddenCount}
+            aria-hidden
+            data-slot="badge-row-count"
+            className="s02-pop-in inline-block tabular-nums"
+            style={{ animationDuration: "250ms" }}
+          >
+            {overflowText}
+          </span>
           <span className="sr-only">{hiddenCount} more</span>
         </Badge>
       ) : null}

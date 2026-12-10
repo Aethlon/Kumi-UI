@@ -87,9 +87,30 @@ function AgentLedger({
       {showTelemetry ? (
         <AgentTelemetryStrip
           cells={[
-            { label: "Total", value: entries.length },
-            { label: "Applied", value: activeCount },
-            { label: "Undone", value: undoneCount },
+            {
+              label: "Total",
+              value: (
+                <span key={`total-${entries.length}`} className="s02-pop-in inline-block tabular-nums">
+                  {entries.length}
+                </span>
+              ),
+            },
+            {
+              label: "Applied",
+              value: (
+                <span key={`applied-${activeCount}`} className="s02-pop-in inline-block tabular-nums">
+                  {activeCount}
+                </span>
+              ),
+            },
+            {
+              label: "Undone",
+              value: (
+                <span key={`undone-${undoneCount}`} className="s02-pop-in inline-block tabular-nums">
+                  {undoneCount}
+                </span>
+              ),
+            },
           ]}
         />
       ) : null}
@@ -102,9 +123,10 @@ function AgentLedger({
               type="button"
               role="tab"
               aria-selected={filter === tab}
+              data-active={filter === tab || undefined}
               onClick={() => setFilter(tab)}
               className={cn(
-                "rounded px-2 py-0.5 font-dotmatrix text-[0.6rem] uppercase transition-colors outline-none focus-visible:ring-2 focus-visible:ring-ring/50",
+                "min-h-8 rounded px-2 py-0.5 font-dotmatrix text-[0.6rem] uppercase transition-[background-color,color,box-shadow,transform] duration-200 ease-[var(--ease-snappy)] outline-none active:scale-[0.96] focus-visible:ring-2 focus-visible:ring-ring/50 max-sm:min-h-11",
                 filter === tab
                   ? "bg-card text-foreground shadow-[var(--shadow-surface)]"
                   : "text-muted-foreground hover:text-foreground",
@@ -114,20 +136,24 @@ function AgentLedger({
             </button>
           ))}
         </div>
-        <span className="font-dotmatrix text-[0.65rem] text-muted-foreground tabular-nums">
+        <span
+          key={`shown-${visible.length}`}
+          className="s02-pop-in font-dotmatrix text-[0.65rem] text-muted-foreground tabular-nums"
+        >
           {visible.length} SHOWN
         </span>
       </div>
 
       {visible.length > 0 ? (
-        <ul className="grid gap-1.5">
+        <ul key={filter} className="s02-list-in grid gap-1.5">
           {visible.map((entry) => {
             const isUndone = Boolean(entry.undone)
             return (
               <li
                 key={entry.id}
+                data-state={isUndone ? "undone" : "applied"}
                 className={cn(
-                  "flex flex-wrap items-center justify-between gap-2.5 rounded-lg px-3 py-2 transition-opacity duration-200",
+                  "flex flex-wrap items-center justify-between gap-2.5 rounded-lg px-3 py-2 transition-[background-color,opacity] duration-200 ease-[var(--ease-snappy)]",
                   isUndone ? "bg-muted/20 opacity-60" : "bg-muted/35",
                 )}
               >
@@ -135,8 +161,8 @@ function AgentLedger({
                   <span
                     aria-hidden
                     className={cn(
-                      "mt-1 size-1.5 shrink-0 rounded-full",
-                      isUndone ? "bg-muted-foreground/50" : "bg-foreground",
+                      "mt-1 size-1.5 shrink-0 rounded-full transition-colors duration-200 ease-[var(--ease-snappy)]",
+                      isUndone ? "bg-rx-amber/70" : "bg-rx-emerald",
                     )}
                   />
                   <div className="min-w-0 flex-1">
@@ -146,7 +172,7 @@ function AgentLedger({
                       </span>
                       <span className="inline-flex min-w-0 items-center gap-1 truncate font-dotmatrix text-xs text-muted-foreground">
                         <FileCode size={12} weight="light" className="shrink-0" aria-hidden />
-                        <span className={cn("truncate", isUndone && "line-through")}>{entry.target}</span>
+                        <span className={cn("truncate transition-opacity duration-200", isUndone && "line-through")}>{entry.target}</span>
                       </span>
                     </div>
                     {entry.detail ? (
@@ -160,7 +186,7 @@ function AgentLedger({
                     {entry.time}
                   </span>
                   {isUndone ? (
-                    <span className="rounded bg-card px-1.5 py-0.5 font-dotmatrix text-[0.6rem] text-muted-foreground uppercase">
+                    <span className="s02-pop-in rounded bg-card px-1.5 py-0.5 font-dotmatrix text-[0.6rem] text-muted-foreground uppercase motion-reduce:animate-none">
                       {labels?.undoneBadge ?? "Undone"}
                     </span>
                   ) : null}
@@ -168,7 +194,7 @@ function AgentLedger({
                     size="xs"
                     variant="ghost"
                     onClick={() => toggleEntry(entry.id)}
-                    className="gap-1 font-dotmatrix text-[0.65rem]"
+                    className="gap-1 font-dotmatrix text-[0.65rem] active:bg-accent max-sm:min-h-11"
                   >
                     <ArrowCounterClockwise size={11} weight="light" aria-hidden />
                     {isUndone ? (labels?.restore ?? "Restore") : (labels?.undo ?? "Undo")}
@@ -179,7 +205,7 @@ function AgentLedger({
           })}
         </ul>
       ) : (
-        <p className="py-3 text-center text-xs text-muted-foreground">No changes in this filter.</p>
+        <p className="s02-pop-in py-3 text-center text-xs text-muted-foreground">No changes in this filter.</p>
       )}
     </AgentSurface>
   )

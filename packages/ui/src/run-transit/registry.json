@@ -9,7 +9,7 @@
   "status": "stable",
   "files": [
     {
-      "path": "packages/ui/src/agents/run-transit/run-transit.tsx",
+      "path": "packages/ui/src/run-transit/run-transit.tsx",
       "type": "registry:ui"
     }
   ],
@@ -24,6 +24,7 @@
     "motion"
   ],
   "registryDependencies": [
+    "@kumi/utils",
     "badge"
   ]
 }

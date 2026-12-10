@@ -39,4 +39,42 @@ describe("ContextBreakdown", () => {
     fireEvent.click(screen.getAllByRole("button", { name: /Source excerpts/ })[1]!)
     expect(screen.getByText(/SELECTED SEGMENT \/ SOURCES/)).toBeTruthy()
   })
+
+  it("grows the stacked bar on mount with a bounded stagger", () => {
+    const { container } = render(<ContextBreakdown segments={SEGMENTS} maxTokens={8000} />)
+    const fills = Array.from(container.querySelectorAll('[data-slot="context-segment-fill"]')) as HTMLElement[]
+    expect(fills[0]?.dataset.ready).toBe("true")
+    expect(fills[0]?.style.width).toBe("25%")
+    expect(fills[1]?.style.width).toBe("75%")
+    expect(fills[0]?.style.transitionDelay).toBe("0ms")
+    expect(fills[1]?.style.transitionDelay).toBe("40ms")
+    expect(fills[0]?.className).toContain("motion-reduce:transition-none")
+  })
+
+  it("keeps the segment hit area 44px tall on touch and stamps the selection", () => {
+    const { container } = render(<ContextBreakdown segments={SEGMENTS} maxTokens={8000} />)
+    const group = container.querySelector('[role="group"][aria-label="Context segments"]') as HTMLElement
+    expect(group.parentElement?.className).toContain("h-11")
+    expect(group.querySelector("button")?.className).toContain("h-full")
+
+    const legend = screen.getAllByRole("button", { name: /History/ })[1]!
+    expect(legend.className).toContain("min-h-11")
+    expect(legend.className).toContain("active:scale-[0.99]")
+    fireEvent.click(legend)
+    expect(legend.getAttribute("aria-pressed")).toBe("true")
+    expect(legend.querySelector(".s02-check-pop")).toBeTruthy()
+  })
+
+  it("re-reveals the detail line and collapses it before unmount", () => {
+    const { container } = render(<ContextBreakdown segments={SEGMENTS} />)
+    const detail = () => container.querySelector('[data-slot="context-detail"]') as HTMLElement
+    fireEvent.click(screen.getAllByRole("button", { name: /System prompt/ })[1]!)
+    expect(detail().dataset.state).toBe("open")
+    expect(detail().querySelector("p")?.textContent).toBe("Pinned instructions.")
+    fireEvent.click(screen.getAllByRole("button", { name: /History/ })[1]!)
+    expect(detail().dataset.state).toBe("closed")
+    expect(detail().className).toContain("[grid-template-rows:0fr]")
+    expect(detail().className).toContain("motion-reduce:transition-none")
+    expect(detail().getAttribute("aria-hidden")).toBe("true")
+  })
 })

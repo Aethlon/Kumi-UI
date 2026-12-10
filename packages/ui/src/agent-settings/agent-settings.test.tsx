@@ -34,6 +34,36 @@ describe("AgentSettings", () => {
     expect(agentSettingsVariants({ variant: "panel" })).toContain("border-border/35")
   })
 
+  it("keeps slider ids unique across instances", () => {
+    render(
+      <>
+        <AgentSettings />
+        <AgentSettings />
+      </>,
+    )
+    const ids = screen.getAllByLabelText("Temperature").map((element) => element.id)
+    expect(ids.length).toBeGreaterThan(0)
+    expect(ids.every(Boolean)).toBe(true)
+    expect(new Set(ids).size).toBe(ids.length)
+  })
+
+  it("gives model chips press feedback and a selected state", () => {
+    render(<AgentSettings />)
+    const chip = screen.getByRole("button", { name: "terra-2" })
+    expect(chip.getAttribute("aria-pressed")).toBe("false")
+    expect(chip.className).toContain("active:scale-[0.97]")
+    expect(chip.className).toContain("min-h-11")
+    fireEvent.click(chip)
+    expect(chip.getAttribute("aria-pressed")).toBe("true")
+    expect(chip.className).toContain("bg-primary")
+  })
+
+  it("re-keys the numeric readouts so changes tween instead of snapping", () => {
+    render(<AgentSettings />)
+    expect(screen.getByText("12").className).toContain("animate-[s02-fade-in_180ms_var(--ease-snappy)]")
+    expect(screen.getByText("0.4").className).toContain("animate-[s02-fade-in_180ms_var(--ease-snappy)]")
+  })
+
   it("example stepper changes the readout", () => {
     render(<Example />)
     fireEvent.click(screen.getByRole("button", { name: "Increase max steps" }))

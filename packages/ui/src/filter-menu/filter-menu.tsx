@@ -81,8 +81,12 @@ function FilterMenu({
           {label}
           {selected.length > 0 ? (
             <span
+              key={selected.length}
+              data-slot="filter-menu-count"
+              data-count={selected.length}
               aria-label={`${selected.length} active`}
-              className="ml-0.5 inline-flex items-center rounded-full bg-brand/10 px-1.5 py-0.5 font-dotmatrix text-[0.65rem] text-brand tabular-nums"
+              className="s02-pop-in ml-0.5 inline-flex items-center rounded-full bg-brand/10 px-1.5 py-0.5 font-dotmatrix text-[0.65rem] text-brand tabular-nums"
+              style={{ animationDuration: "250ms" }}
             >
               {selected.length}
             </span>
@@ -101,7 +105,7 @@ function FilterMenu({
                     type="button"
                     aria-expanded={expanded}
                     onClick={() => toggleGroup(group.id)}
-                    className="flex w-full items-center gap-1.5 rounded-md px-2 py-1.5 outline-none transition-colors duration-200 ease-[var(--ease-snappy)] hover:bg-muted/60 focus-visible:ring-3 focus-visible:ring-ring/50"
+                    className="flex min-h-11 w-full touch-manipulation items-center gap-1.5 rounded-md px-2 py-1.5 outline-none transition-[background-color,color,transform] duration-[120ms] ease-[var(--ease-snappy)] motion-reduce:transition-none hover:bg-muted/60 active:scale-[0.98] focus-visible:ring-3 focus-visible:ring-ring/50"
                   >
                     <span className="text-sm font-normal text-foreground">{group.label}</span>
                     {groupSelected > 0 ? (
@@ -114,13 +118,23 @@ function FilterMenu({
                       weight="light"
                       aria-hidden
                       className={cn(
-                        "ml-auto shrink-0 text-muted-foreground transition-transform duration-200 ease-[var(--ease-snappy)]",
+                        "ml-auto shrink-0 text-muted-foreground transition-transform duration-150 ease-[var(--ease-snappy)] motion-reduce:transition-none",
                         expanded ? "rotate-0" : "-rotate-90",
                       )}
                     />
                   </button>
-                  {expanded ? (
-                    <div className="flex flex-col pt-0.5">
+                  <div
+                    data-slot="filter-menu-group-options"
+                    data-expanded={expanded || undefined}
+                    aria-hidden={!expanded || undefined}
+                    className={cn(
+                      "grid transition-[grid-template-rows,opacity] duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none",
+                      expanded
+                        ? "grid-rows-[1fr] opacity-100"
+                        : "invisible grid-rows-[0fr] opacity-0",
+                    )}
+                  >
+                    <div className="flex min-h-0 flex-col overflow-hidden pt-0.5">
                       {group.options.map((option) => {
                         const checked = selected.includes(option.value)
                         return (
@@ -136,7 +150,7 @@ function FilterMenu({
                               event.preventDefault()
                               toggle(option.value, !checked)
                             }}
-                            className="flex cursor-pointer items-center gap-2.5 rounded-md px-2 py-1.5 outline-none transition-colors duration-200 ease-[var(--ease-snappy)] hover:bg-muted/60 focus-within:bg-muted/60"
+                            className="flex min-h-11 cursor-pointer touch-manipulation items-center gap-2.5 rounded-md px-2 py-1.5 outline-none transition-[background-color,color,transform] duration-[120ms] ease-[var(--ease-snappy)] motion-reduce:transition-none hover:bg-muted/60 active:scale-[0.98] focus-within:bg-muted/60"
                           >
                             <Checkbox
                               checked={checked}
@@ -157,18 +171,27 @@ function FilterMenu({
                         )
                       })}
                     </div>
-                  ) : null}
+                  </div>
                 </div>
               )
             })}
           </div>
           <div className="flex items-center justify-between px-3 py-2">
             <span className="font-dotmatrix text-[0.65rem] text-muted-foreground tabular-nums">
-              {selected.length} ACTIVE
+              <span
+                key={selected.length}
+                data-slot="filter-menu-active-count"
+                className="s02-pop-in inline-block tabular-nums"
+                style={{ animationDuration: "250ms" }}
+              >
+                {selected.length}
+              </span>{" "}
+              ACTIVE
             </span>
             <Button
               variant="ghost"
               size="xs"
+              className="min-h-11 touch-manipulation duration-[120ms] active:scale-[0.98] sm:min-h-9"
               disabled={selected.length === 0}
               onClick={() => commit([])}
             >
@@ -186,6 +209,8 @@ function FilterMenu({
               <Chip
                 key={optionValue}
                 variant="secondary"
+                className="s02-pop-in"
+                style={{ animationDuration: "200ms" }}
                 onRemove={() => toggle(optionValue, false)}
                 removeLabel={`Remove filter ${option?.label ?? optionValue}`}
               >

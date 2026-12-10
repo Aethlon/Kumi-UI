@@ -9,7 +9,7 @@
   "status": "stable",
   "files": [
     {
-      "path": "packages/ui/src/agents/agent-activity-stream/agent-activity-stream.tsx",
+      "path": "packages/ui/src/agent-activity-stream/agent-activity-stream.tsx",
       "type": "registry:ui"
     }
   ],

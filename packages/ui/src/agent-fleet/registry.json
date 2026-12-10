@@ -9,7 +9,7 @@
   "status": "stable",
   "files": [
     {
-      "path": "packages/ui/src/agents/agent-fleet/agent-fleet.tsx",
+      "path": "packages/ui/src/agent-fleet/agent-fleet.tsx",
       "type": "registry:ui"
     }
   ],
@@ -21,6 +21,8 @@
     "reducedMotion": true
   },
   "registryDependencies": [
+    "lattice-loader",
+    "presence",
     "status-indicator"
   ]
 }

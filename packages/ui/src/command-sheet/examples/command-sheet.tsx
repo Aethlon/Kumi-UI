@@ -1,5 +1,6 @@
 import * as React from "react"
 
+import { Button } from "@kumi/ui/button"
 import { CommandSheet } from "@kumi/ui/command-sheet"
 
 export default function CommandSheetDemo() {
@@ -20,6 +21,9 @@ export default function CommandSheetDemo() {
 
   return (
     <div className="flex w-full min-w-0 flex-wrap items-center gap-3">
+      <Button variant="secondary" onClick={() => setOpen(true)}>
+        Open commands
+      </Button>
       <CommandSheet
         open={open}
         onOpenChange={setOpen}

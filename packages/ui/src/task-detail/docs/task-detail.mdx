@@ -53,7 +53,10 @@ import { TaskMeta } from "@kumi/ui/task-meta"
 
 ## Motion
 
-- No motion of its own beyond the Button hover tween; global `prefers-reduced-motion` handling collapses it.
+- The status pill re-settles on change with a 240ms eased tween (`motion-safe` keyframe), and its tone transitions over 200ms.
+- The meta and action rows are inline reveals: `grid-template-rows` animates `0fr → 1fr` with opacity from the open state, so they enter and leave instead of snapping.
+- Primary action gets 44px touch height, press feedback (`active:scale-[0.98]`), and a 200ms hover tween from the Button primitive.
+- `prefers-reduced-motion` collapses every transition and animation to its final state.
 
 ## When to use
 

@@ -1,5 +1,6 @@
 import * as React from "react"
 
+import { useLongPress } from "@kumi/hooks"
 import { cn } from "@kumi/utils"
 
 import { Checkbox } from "../checkbox/checkbox"
@@ -19,13 +20,32 @@ function CheckboxCard({
     onCheckedChange?.(next)
   }
 
+  // Long press is a selection shortcut for the whole card: holding the
+  // card (with a visible progress bar) toggles exactly once, and the
+  // trailing click is suppressed by the hook. A quick click toggles on
+  // release as before, and the embedded checkbox remains the full
+  // keyboard path (Space/Enter) - the hold is never the only way.
+  const longPress = useLongPress({
+    disabled: !!disabled,
+    onLongPress: () => update(!isChecked),
+  })
+
   return (
     <div
       data-slot="checkbox-card"
+      data-selected={isChecked || undefined}
+      data-pressing={longPress.pressing || undefined}
       onClick={(e) => {
         if ((e.target as HTMLElement).closest("[data-slot=checkbox]")) return
         update(!isChecked)
       }}
+      onPointerDown={longPress.handlers.onPointerDown}
+      onPointerMove={longPress.handlers.onPointerMove}
+      onPointerUp={longPress.handlers.onPointerUp}
+      onPointerCancel={longPress.handlers.onPointerCancel}
+      onPointerLeave={longPress.handlers.onPointerLeave}
+      onKeyDown={longPress.handlers.onKeyDown}
+      onClickCapture={longPress.handlers.onClickCapture}
       className={cn(
         checkboxCardVariants({ variant, size, selected: isChecked }),
         disabled && "cursor-not-allowed opacity-50",
@@ -51,6 +71,17 @@ function CheckboxCard({
         {meta ? <span className="font-dotmatrix text-xs text-muted-foreground">{meta}</span> : null}
         {icon}
       </span>
+      <span
+        aria-hidden
+        data-slot="checkbox-card-hold-progress"
+        className="pointer-events-none absolute inset-x-3 bottom-0 h-0.5 origin-left rounded-full bg-brand"
+        style={{
+          transform: `scaleX(${longPress.pressing ? 1 : 0})`,
+          transitionProperty: "transform",
+          transitionDuration: `${longPress.pressing ? longPress.threshold : 120}ms`,
+          transitionTimingFunction: "linear",
+        }}
+      />
     </div>
   )
 }

@@ -26,7 +26,13 @@ import { RunProgress } from "@kumi/ui/run-progress"
 ## Accessibility
 
 - The progressbar carries `value` (0–100) via the underlying primitive and an `aria-label` that includes phase and percent.
-- Percent and step counts are text, not colour alone; the percent readout is `aria-live` polite.
+- Percent and step counts are text, not colour alone.
+
+## Motion
+
+- The percent readout eases to its new value (cubic tween), and the fill transitions `width` with `--ease-smooth` over `--duration-layout`.
+- Phase rows stagger in once; a done check pops in emerald, the active dot is a calm sky breathe, and the row surface tweens on state change.
+- Reduced motion renders the final state instantly (the tween checks `prefers-reduced-motion`).
 
 ## Do / Don't
 

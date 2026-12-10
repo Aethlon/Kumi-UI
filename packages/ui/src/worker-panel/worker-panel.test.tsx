@@ -45,6 +45,19 @@ describe("WorkerPanel", () => {
   it("exposes token-only variants", () => {
     expect(workerPanelVariants({ variant: "quiet" })).toContain("border-transparent")
   })
+
+  it("animates the pause state and keeps progress on an eased fill", () => {
+    const { container } = render(<WorkerPanel worker={WORKER} />)
+    expect(container.querySelector('[data-slot="worker-panel"]')?.className).toContain("s02-list-in")
+    expect(container.querySelector('[data-slot="progress"]')?.className).toContain("duration-500")
+
+    fireEvent.click(screen.getByRole("button", { name: "Pause" }))
+
+    expect(container.querySelector('[data-slot="worker-panel"]')?.getAttribute("data-status")).toBe("paused")
+    expect(container.querySelector(".s02-check-pop")).toBeTruthy()
+    expect(screen.getByRole("button", { name: "Resume" }).className).toContain("min-h-11")
+    expect(screen.getByRole("button", { name: "Resume" }).getAttribute("aria-pressed")).toBe("true")
+  })
 })
 
 describe("WorkerPanelExample", () => {

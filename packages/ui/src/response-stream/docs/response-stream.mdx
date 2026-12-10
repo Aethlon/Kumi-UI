@@ -38,10 +38,10 @@ export default function ResponseStreamDemo() {
 
 ## Motion
 
-- State morphs (pending → approved, running → complete) fade and shift a few pixels with ease-smooth.
-- Spinners and breathing dots are the only continuous motion, and they stop when the state settles.
-- prefers-reduced-motion is honoured globally, so motion collapses for users who request it.
-- Transitions are eased tweens only — never spring physics.
+- State changes morph: the indicator dot carries the state hue (sky streaming, amber stopped, rose failed, emerald done), the state word re-enters with a short eased rise, and the action row stages in/out through presence instead of snapping.
+- Steering notes pop in and animate out before they unmount; the failed notice follows the same staged presence.
+- The streaming text is the only continuous motion. Everything honours `prefers-reduced-motion`, where the stream settles instantly and exits collapse.
+- The bundled example autoplays the answer and restarts the stream after it settles, pauses on hover/focus, hands over once you interact, and stays static under `prefers-reduced-motion`.
 
 ## When to use
 

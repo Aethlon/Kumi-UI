@@ -9,7 +9,7 @@
   "status": "stable",
   "files": [
     {
-      "path": "packages/ui/src/agents/wizard/wizard.tsx",
+      "path": "packages/ui/src/wizard/wizard.tsx",
       "type": "registry:ui"
     }
   ],

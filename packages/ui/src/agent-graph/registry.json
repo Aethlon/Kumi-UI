@@ -6,7 +6,7 @@
   "description": "Network of agents and tool calls with live pulse state.",
   "category": "Agents",
   "version": "0.1.0",
-  "status": "ready",
+  "status": "stable",
   "files": [
     {
       "path": "packages/ui/src/agent-graph/agent-graph.tsx",
@@ -19,5 +19,8 @@
     "keyboardNavigation": true,
     "responsive": true,
     "reducedMotion": true
-  }
+  },
+  "dependencies": [
+    "motion"
+  ]
 }

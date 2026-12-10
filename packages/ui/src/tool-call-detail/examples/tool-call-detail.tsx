@@ -1,14 +1,50 @@
-import { useState } from "react"
+import { useEffect, useRef, useState } from "react"
 
 import { Button } from "@kumi/ui/button"
 import { ToolCallDetail } from "@kumi/ui/tool-call-detail"
 
 type Status = "complete" | "running" | "error"
 
+const STATUS_CYCLE: Status[] = ["complete", "running", "error"]
+
+/* Living example: cycles the call status every 2.6s, pauses on hover/focus,
+   hands over on interaction, and parks under reduced motion. */
+function useLivingLoop(advance: () => void, intervalMs = 2600) {
+  const [hovered, setHovered] = useState(false)
+  const [focused, setFocused] = useState(false)
+  const [handedOver, setHandedOver] = useState(false)
+  const advanceRef = useRef(advance)
+
+  useEffect(() => {
+    advanceRef.current = advance
+  })
+
+  useEffect(() => {
+    if (handedOver || hovered || focused || typeof window === "undefined") return
+    if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return
+    const timer = window.setInterval(() => advanceRef.current(), intervalMs)
+    return () => window.clearInterval(timer)
+  }, [handedOver, hovered, focused, intervalMs])
+
+  return {
+    bind: {
+      onPointerEnter: () => setHovered(true),
+      onPointerLeave: () => setHovered(false),
+      onFocusCapture: () => setFocused(true),
+      onBlurCapture: () => setFocused(false),
+      onClickCapture: () => setHandedOver(true),
+    },
+  }
+}
+
 export function ToolCallDetailExample() {
   const [status, setStatus] = useState<Status>("complete")
+  const loop = useLivingLoop(() => {
+    setStatus((current) => STATUS_CYCLE[(STATUS_CYCLE.indexOf(current) + 1) % STATUS_CYCLE.length])
+  })
+
   return (
-    <div className="grid w-full max-w-md gap-3">
+    <div className="grid w-full max-w-md gap-3" {...loop.bind}>
       <ToolCallDetail
         name="fetch_telemetry"
         status={status}
@@ -25,10 +61,12 @@ export function ToolCallDetailExample() {
         }
       />
       <div className="flex flex-wrap gap-2">
-        <Button type="button" size="sm" variant={status === "complete" ? "secondary" : "ghost"} onClick={() => setStatus("complete")}>Complete</Button>
-        <Button type="button" size="sm" variant={status === "running" ? "secondary" : "ghost"} onClick={() => setStatus("running")}>Running</Button>
-        <Button type="button" size="sm" variant={status === "error" ? "secondary" : "ghost"} onClick={() => setStatus("error")}>Error</Button>
+        <Button type="button" size="sm" className="min-h-11 sm:min-h-7" variant={status === "complete" ? "secondary" : "ghost"} onClick={() => setStatus("complete")}>Complete</Button>
+        <Button type="button" size="sm" className="min-h-11 sm:min-h-7" variant={status === "running" ? "secondary" : "ghost"} onClick={() => setStatus("running")}>Running</Button>
+        <Button type="button" size="sm" className="min-h-11 sm:min-h-7" variant={status === "error" ? "secondary" : "ghost"} onClick={() => setStatus("error")}>Error</Button>
       </div>
     </div>
   )
 }
+
+export default ToolCallDetailExample

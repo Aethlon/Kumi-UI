@@ -41,3 +41,5 @@ export function AuditTrailExample() {
     </div>
   )
 }
+
+export default AuditTrailExample

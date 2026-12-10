@@ -62,10 +62,16 @@ export default function AgentTimingDemo() {
 
 ## Motion
 
-- State morphs (pending → approved, running → complete) fade and shift a few pixels with ease-smooth.
-- Spinners and breathing dots are the only continuous motion, and they stop when the state settles.
-- prefers-reduced-motion is honoured globally, so motion collapses for users who request it.
-- Transitions are eased tweens only — never spring physics.
+- The waveform fades in once on mount with a ≤300ms stagger across lanes and handoff arrows. Scrubbing updates the cursor and telemetry immediately.
+- `prefers-reduced-motion` skips the entrance and renders the final waveform.
+
+## Accessibility
+
+- The chart is a focusable `role="slider"` (`Scrub signal timing`) with `aria-valuenow` / `aria-valuetext`: arrow keys step, `Home` / `End` jump. Pointer hover is a convenience, never the only path.
+
+## Color
+
+- Signal kinds carry hues on dots and legends only: violet for tool calls, sky for thinking, muted for idle, with the words printed alongside. Handoff connectors use `--brand` as the live path.
 
 ## When to use
 

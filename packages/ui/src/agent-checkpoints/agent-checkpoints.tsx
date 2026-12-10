@@ -47,10 +47,12 @@ function AgentCheckpoints({
         title={title}
         subtitle={subtitle}
         right={
-          <AgentStatusPill
-            status={rewoundId ? "waiting" : "done"}
-            label={rewoundId ? `Rewound` : `${checkpoints.length} Saved`}
-          />
+          <span key={rewoundId ? "rewound" : "saved"} className="s02-pop-in inline-flex">
+            <AgentStatusPill
+              status={rewoundId ? "waiting" : "done"}
+              label={rewoundId ? `Rewound` : `${checkpoints.length} Saved`}
+            />
+          </span>
         }
       />
 
@@ -58,14 +60,22 @@ function AgentCheckpoints({
         <AgentTelemetryStrip
           cells={[
             { label: "Saved", value: checkpoints.length },
-            { label: "Inspecting", value: active ? `#${activeIndex + 1}` : "—" },
+            {
+              label: "Inspecting",
+              value: (
+                <span key={activeIndex} className="s02-pop-in inline-block">
+                  {active ? `#${activeIndex + 1}` : "—"}
+                </span>
+              ),
+            },
             { label: "Timestamp", value: active?.time ?? "—" },
           ]}
         />
       ) : null}
 
       <ol className="relative grid gap-1.5 pl-4">
-        <span aria-hidden className="absolute top-3 bottom-3 left-[6px] w-px bg-border/45" />
+        {/* Rail through the dot centers: pl-4 + (-left-4) - translate-x-1/2 puts dot centers at ol x=0; first center 20px down, last 24px up on 44px rows. */}
+        <span aria-hidden data-rail className="absolute top-5 bottom-6 left-[-0.5px] w-px bg-border/45" />
         {checkpoints.map((cp, index) => {
           const isActive = index === activeIndex
           const isPast = index < activeIndex
@@ -75,11 +85,11 @@ function AgentCheckpoints({
               <span
                 aria-hidden
                 className={cn(
-                  "absolute top-3.5 -left-4 size-3 -translate-x-1/2 rounded-full border transition-all",
+                  "absolute top-3.5 -left-4 size-3 -translate-x-1/2 rounded-full border transition-all duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none",
                   isActive
-                    ? "border-foreground bg-foreground ring-3 ring-foreground/15"
+                    ? "border-brand bg-brand ring-3 ring-brand/15"
                     : isPast
-                      ? "border-foreground/50 bg-foreground/50"
+                      ? "border-rx-emerald/60 bg-rx-emerald/60"
                       : "border-border bg-card",
                 )}
               />
@@ -88,7 +98,7 @@ function AgentCheckpoints({
                 aria-pressed={isActive}
                 onClick={() => setActiveIndex(index)}
                 className={cn(
-                  "flex w-full items-center justify-between gap-2 rounded-lg px-3 py-2 text-left transition-colors outline-none focus-visible:ring-3 focus-visible:ring-ring/50",
+                  "flex min-h-11 w-full items-center justify-between gap-2 rounded-lg px-3 py-2 text-left outline-none transition-[background-color,box-shadow,transform] duration-200 ease-[var(--ease-snappy)] focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-[0.995] motion-reduce:transition-none",
                   isActive
                     ? "bg-muted/75 shadow-[var(--shadow-surface)]"
                     : "hover:bg-muted/40",
@@ -97,7 +107,7 @@ function AgentCheckpoints({
                 <span className="min-w-0 flex-1 truncate text-sm text-foreground">{cp.label}</span>
                 <span className="flex shrink-0 items-center gap-2">
                   {isRewound ? (
-                    <span className="rounded bg-foreground px-1.5 py-0.5 font-dotmatrix text-[0.58rem] text-background uppercase">
+                    <span className="s02-check-pop rounded bg-rx-amber/15 px-1.5 py-0.5 font-dotmatrix text-[0.58rem] text-rx-amber uppercase ring-1 ring-rx-amber/30">
                       RESTORED
                     </span>
                   ) : null}
@@ -112,7 +122,11 @@ function AgentCheckpoints({
       </ol>
 
       {active ? (
-        <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg bg-muted/40 px-3 py-2.5 text-xs">
+        <div
+          key={active.id}
+          data-checkpoint={active.id}
+          className="s02-pop-in flex flex-wrap items-center justify-between gap-2 rounded-lg bg-muted/40 px-3 py-2.5 text-xs"
+        >
           <p className="min-w-0 flex-1 text-muted-foreground">
             {active.note ?? `Snapshot ${active.id} at ${active.time}`}
           </p>

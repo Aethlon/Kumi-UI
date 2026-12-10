@@ -6,12 +6,19 @@
   "description": "Compact live run pill expanding into pausable background tasks.",
   "category": "Agents",
   "version": "0.1.0",
-  "status": "ready",
+  "status": "stable",
   "files": [
     {
       "path": "packages/ui/src/running-now/running-now.tsx",
       "type": "registry:ui"
     }
+  ],
+  "dependencies": [
+    "@phosphor-icons/react"
+  ],
+  "registryDependencies": [
+    "@kumi/utils",
+    "button"
   ],
   "capabilities": {
     "ssr": true,

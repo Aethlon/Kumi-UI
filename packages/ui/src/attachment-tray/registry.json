@@ -9,7 +9,7 @@
   "status": "stable",
   "files": [
     {
-      "path": "packages/ui/src/composer/attachment-tray/attachment-tray.tsx",
+      "path": "packages/ui/src/attachment-tray/attachment-tray.tsx",
       "type": "registry:ui"
     }
   ],
@@ -19,5 +19,9 @@
     "keyboardNavigation": true,
     "responsive": true,
     "reducedMotion": true
-  }
+  },
+  "registryDependencies": [
+    "chip",
+    "file-icon"
+  ]
 }

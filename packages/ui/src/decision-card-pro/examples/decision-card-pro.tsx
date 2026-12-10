@@ -40,3 +40,5 @@ export function DecisionCardProExample() {
     </div>
   )
 }
+
+export default DecisionCardProExample

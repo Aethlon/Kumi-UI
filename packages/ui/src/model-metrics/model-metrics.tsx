@@ -73,13 +73,17 @@ function ModelMetrics({
           <ChartBar size={16} weight="light" aria-hidden className="shrink-0 text-muted-foreground" />
           <span className="truncate">{title}</span>
         </p>
-        <span className="font-dotmatrix text-xs text-muted-foreground tabular-nums">{entries.length} MODELS</span>
+        <span className="font-dotmatrix text-xs text-muted-foreground tabular-nums" aria-live="polite">
+          {entries.length} MODELS
+        </span>
       </div>
 
       {entries.length === 0 ? (
-        <p className="py-2 text-sm font-normal text-muted-foreground">No model metrics yet.</p>
+        <p className="s02-pop-in py-2 text-sm font-normal text-muted-foreground [animation-duration:var(--duration-menu)]">
+          No model metrics yet.
+        </p>
       ) : (
-        <ul className="grid gap-2.5 sm:grid-cols-2">
+        <ul className="s02-list-in grid gap-2.5 sm:grid-cols-2">
           {entries.map((entry) => {
             const quality = clampPercent(entry.quality)
             const isBest = highlightBest && quality === bestQuality && bestQuality > 0
@@ -89,7 +93,7 @@ function ModelMetrics({
               <li
                 key={entry.id}
                 data-best-quality={isBest || undefined}
-                className="grid content-start gap-2 rounded-lg border border-border/35 bg-background p-3"
+                className="grid content-start gap-2 rounded-lg border border-border/35 bg-background p-3 transition-[background-color,border-color] duration-200 ease-[var(--ease-snappy)] hover:border-border/60 hover:bg-muted/20 motion-reduce:transition-none"
               >
                 <div className="flex min-w-0 items-start justify-between gap-2">
                   <div className="min-w-0">
@@ -99,7 +103,7 @@ function ModelMetrics({
                     ) : null}
                   </div>
                   {isBest ? (
-                    <Badge variant="outline" className="shrink-0">
+                    <Badge variant="outline" className="s02-check-pop shrink-0">
                       <span className="font-dotmatrix text-rx-emerald">TOP QUALITY</span>
                     </Badge>
                   ) : null}
@@ -109,7 +113,12 @@ function ModelMetrics({
                   <div className="flex items-baseline justify-between gap-2">
                     <span className="text-xs font-normal text-muted-foreground">Quality</span>
                     <span className="font-dotmatrix text-xs tabular-nums text-foreground">
-                      {Math.round(quality)}
+                      <span
+                        key={Math.round(quality)}
+                        className="s02-pop-in inline-block [animation-duration:var(--duration-micro)]"
+                      >
+                        {Math.round(quality)}
+                      </span>
                       <span className="text-muted-foreground/60">/100</span>
                     </span>
                   </div>
@@ -120,7 +129,7 @@ function ModelMetrics({
                     max={100}
                     aria-label={`${entry.label} quality`}
                     aria-valuetext={`${entry.label} quality ${Math.round(quality)} of 100`}
-                    className="mt-1 w-full"
+                    className="mt-1 w-full [&_[data-slot=progress-indicator]]:ease-[var(--ease-smooth)] motion-reduce:[&_[data-slot=progress-indicator]]:transition-none"
                   >
                     <ProgressTrack className="h-1.5">
                       <ProgressIndicator
@@ -135,7 +144,7 @@ function ModelMetrics({
                     <dt className="font-dotmatrix text-[0.65rem] tracking-wide text-muted-foreground uppercase">Latency</dt>
                     <dd
                       className={cn(
-                        "mt-0.5 inline-flex items-center gap-1 truncate font-dotmatrix text-xs tabular-nums",
+                        "mt-0.5 inline-flex items-center gap-1 truncate font-dotmatrix text-xs tabular-nums transition-colors duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none",
                         isFastest ? "text-rx-emerald" : "text-foreground",
                       )}
                     >

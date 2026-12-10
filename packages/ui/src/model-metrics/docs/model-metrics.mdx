@@ -2,6 +2,12 @@
 
 Per-model quality, latency, cost, and throughput tiles with the top-quality model marked.
 
+## Motion
+
+- Metric tiles stagger in on mount (\<=300ms), quality numbers pop when they change, and the meter fills with a 450ms `--ease-smooth` tween.
+- The top-quality badge pops in when the leader changes; fastest-latency color retones.
+- Reduced motion renders final values and fills instantly.
+
 ## When to use
 
 - Use it for an at-a-glance quality/latency/cost grid across candidates.

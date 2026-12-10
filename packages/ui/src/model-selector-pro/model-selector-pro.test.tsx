@@ -32,4 +32,17 @@ describe("ModelSelectorPro", () => {
     fireEvent.click(screen.getByRole("button", { name: "Next model" }))
     expect(screen.getByText("1M CTX")).toBeTruthy()
   })
+
+  it("clears the search and re-stages the selected meta line", () => {
+    const { container } = render(<ModelSelectorPro models={models} defaultValue="flash" />)
+    const search = screen.getByLabelText("Search models")
+    fireEvent.change(search, { target: { value: "front" } })
+    fireEvent.click(screen.getByRole("button", { name: "Clear search" }))
+    expect((search as HTMLInputElement).value).toBe("")
+    expect(screen.queryByRole("button", { name: "Clear search" })).toBeNull()
+    const meta = container.querySelector("[data-selected-model]")
+    expect(meta?.getAttribute("data-selected-model")).toBe("flash")
+    expect(meta?.className).toContain("s02-list-in")
+    expect(meta?.querySelector(".s02-check-pop")).toBeTruthy()
+  })
 })

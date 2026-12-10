@@ -28,4 +28,15 @@ describe("ModelComparison", () => {
     fireEvent.click(screen.getByRole("button", { name: "Add Balanced to compare" }))
     expect(screen.getByRole("columnheader", { name: /Balanced/ })).toBeTruthy()
   })
+
+  it("drives its motion from state: staggered rows, check pops, reduced-motion safe", () => {
+    const { container } = render(<ModelComparison models={models} />)
+    expect(container.querySelector("tbody")?.className).toContain("s02-list-in")
+    expect(container.querySelector(".s02-check-pop")).toBeTruthy()
+    const scroller = container.querySelector(".overflow-x-auto")
+    expect(scroller?.className).toContain("overscroll-contain")
+    const badgeStrip = container.querySelector('[aria-label="Models compared"]')
+    expect(badgeStrip?.getAttribute("aria-live")).toBe("polite")
+    expect(badgeStrip?.className).toContain("s02-list-in")
+  })
 })

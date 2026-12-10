@@ -50,7 +50,9 @@ return (
 
 ## Motion
 
-- The progress fill tweens with `--ease-smooth` and is disabled under reduced motion.
+- The progress fill grows from zero to its value on mount and tweens on later changes (`--ease-smooth`, 500ms); it is disabled under reduced motion.
+- Step rows cascade in at 40ms intervals (capped at 280ms) and status icons/words tween their tone. The retry action stages in with the same reveal.
+- Retry keeps a 44px touch target on coarse pointers (`min-h-11`), tightening to the compact size from `sm` up.
 
 ## When to use
 

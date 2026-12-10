@@ -26,7 +26,8 @@
   ],
   "registryDependencies": [
     "avatar",
-    "badge"
+    "badge",
+    "@kumi/utils"
   ],
   "variants": {
     "density": [

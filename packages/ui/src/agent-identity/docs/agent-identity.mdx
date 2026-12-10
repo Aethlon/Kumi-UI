@@ -45,6 +45,10 @@ Slots: `agent-identity` (with `data-status`, `data-size`), inner `agent-mark`, `
 - The status pill is text, not colour alone.
 - The sigil is decorative (`aria-hidden`); the name carries the meaning.
 
+## Motion
+
+- The status pill pops on every status change while its indicator color tween follows the mapped state.
+
 ## Do / don't
 
 - Do keep `name` short — it truncates on narrow screens.

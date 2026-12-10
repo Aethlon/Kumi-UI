@@ -1,3 +1,5 @@
+import * as React from "react"
+
 import { NodeCanvas, type NodeCanvasEdge, type NodeCanvasNode } from "@kumi/ui/node-canvas"
 
 const WORKFLOW_NODES: NodeCanvasNode[] = [
@@ -79,14 +81,68 @@ const WORKFLOW_EDGES: NodeCanvasEdge[] = [
   { id: "e6", source: "n-human", target: "n-ship" },
 ]
 
+const NODE_IDS = WORKFLOW_NODES.map((node) => node.id)
+const LOOP_MS = 2600
+
+/* Living demo loop: walks the selection across the graph every 2.6s so the
+   inspector follows. Hover/focus pauses it, any canvas action hands over for
+   good, and reduced motion never starts it. */
+function useLivingLoop(tick: () => void, intervalMs = LOOP_MS) {
+  const tickRef = React.useRef(tick)
+  tickRef.current = tick
+  const [engaged, setEngaged] = React.useState(false)
+  const [paused, setPaused] = React.useState(false)
+  const [reduced, setReduced] = React.useState(false)
+
+  React.useEffect(() => {
+    const query = window.matchMedia?.("(prefers-reduced-motion: reduce)")
+    if (!query) return
+    const sync = () => setReduced(query.matches)
+    sync()
+    query.addEventListener?.("change", sync)
+    return () => query.removeEventListener?.("change", sync)
+  }, [])
+
+  React.useEffect(() => {
+    if (engaged || paused || reduced) return
+    const timer = window.setInterval(() => tickRef.current(), intervalMs)
+    return () => window.clearInterval(timer)
+  }, [engaged, paused, reduced, intervalMs])
+
+  return {
+    handOver: () => setEngaged(true),
+    pauseProps: {
+      onPointerEnter: () => setPaused(true),
+      onPointerLeave: () => setPaused(false),
+      onFocusCapture: () => setPaused(true),
+      onBlurCapture: () => setPaused(false),
+    },
+  }
+}
+
 export default function NodeCanvasDemo() {
+  const [selected, setSelected] = React.useState<string | null>(NODE_IDS[0] ?? null)
+  const { handOver, pauseProps } = useLivingLoop(() =>
+    setSelected((current) => {
+      const index = current ? NODE_IDS.indexOf(current) : -1
+      return NODE_IDS[(index + 1) % NODE_IDS.length] ?? null
+    }),
+  )
+
   return (
-    <NodeCanvas
-      title="RELAY-0420 Autonomous Runbook"
-      subtitle="Drag nodes, pan the grid, wire output → input ports, or execute wave simulation"
-      defaultNodes={WORKFLOW_NODES}
-      defaultEdges={WORKFLOW_EDGES}
-      height={480}
-    />
+    <div className="w-full" {...pauseProps}>
+      <NodeCanvas
+        title="RELAY-0420 Autonomous Runbook"
+        subtitle="Drag nodes, pan the grid, wire output → input ports, or execute wave simulation"
+        defaultNodes={WORKFLOW_NODES}
+        defaultEdges={WORKFLOW_EDGES}
+        selectedNodeId={selected}
+        onSelectNode={(id) => {
+          handOver()
+          setSelected(id)
+        }}
+        height={480}
+      />
+    </div>
   )
 }

@@ -94,6 +94,7 @@ function AgentActivityLog({
 }) {
   const [filter, setFilter] = React.useState<ActivityFilter>("all")
   const [expandedIdx, setExpandedIdx] = React.useState<number | null>(null)
+  const idPrefix = React.useId()
 
   const questionsCount = events.filter((e) => e.kind === "question").length
   const visible = React.useMemo(
@@ -131,7 +132,13 @@ function AgentActivityLog({
       <AgentSurfaceHeader
         icon={<AgentMark name={title} active={events.length > 0} tone="sky" size="sm" />}
         title={labels?.title ?? title}
-        subtitle={subtitle ?? `${events.length} events`}
+        subtitle={
+          subtitle ?? (
+            <span key={events.length} className="s02-pop-in inline-block">
+              {events.length} events
+            </span>
+          )
+        }
         right={
           <AgentStatusPill
             status={questionsCount > 0 ? "waiting" : "running"}
@@ -158,7 +165,7 @@ function AgentActivityLog({
                 setExpandedIdx(null)
               }}
               className={cn(
-                "min-h-8 rounded-md px-2.5 font-dotmatrix text-[0.65rem] uppercase transition-colors outline-none focus-visible:ring-3 focus-visible:ring-ring/50 sm:min-h-7",
+                "inline-flex min-h-11 items-center rounded-md px-2.5 font-dotmatrix text-[0.65rem] uppercase outline-none transition-[background-color,color,transform] duration-150 ease-[var(--ease-snappy)] focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-[0.97] motion-reduce:transition-none sm:min-h-7",
                 active
                   ? "bg-foreground text-background"
                   : "bg-muted/35 text-muted-foreground hover:text-foreground",
@@ -170,12 +177,16 @@ function AgentActivityLog({
         })}
       </div>
 
+      <p aria-live="polite" className="sr-only">
+        {visible.length} events shown
+      </p>
+
       {visible.length === 0 ? (
-        <p className="py-4 text-center text-xs text-muted-foreground">
+        <p className="s02-pop-in py-4 text-center text-xs text-muted-foreground">
           {labels?.empty ?? "No matching events in this filter."}
         </p>
       ) : (
-        <ol className="relative grid gap-1">
+        <ol key={filter} className="s02-list-in relative grid gap-1">
           {visible.map((event, idx) => {
             const kind = event.kind ?? "step"
             const actor = event.actor ?? "Agent"
@@ -185,15 +196,17 @@ function AgentActivityLog({
             const dotCls = LANE_DOT[lane % LANE_DOT.length]
             const strokeVar = LANE_STROKE[lane % LANE_STROKE.length]
             const tone = resolveAgentTone(actor)
+            const detailId = `${idPrefix}-detail-${idx}`
 
             return (
               <li
                 key={`${event.time}-${actor}-${idx}`}
+                data-kind={kind}
                 className={cn(
-                  "group relative flex items-stretch gap-3 rounded-lg px-2 py-2 transition-colors",
+                  "group relative flex items-stretch gap-3 rounded-lg px-2 py-2 transition-colors duration-200 ease-[var(--ease-snappy)]",
                   kind === "question"
                     ? "bg-rx-amber/[0.06] ring-1 ring-rx-amber/25"
-                    : "hover:bg-muted/30",
+                    : "hover:bg-muted/30 focus-within:bg-muted/30",
                 )}
               >
                 {/* Left branching git/metro gutter */}
@@ -219,7 +232,10 @@ function AgentActivityLog({
                     ) : null}
                   </svg>
                   <span
-                    className={cn("absolute top-3.5 size-2 -translate-x-1/2 rounded-full", dotCls)}
+                    className={cn(
+                      "absolute top-3.5 size-2 -translate-x-1/2 rounded-full transition-[background-color,transform] duration-200 ease-[var(--ease-snappy)]",
+                      dotCls,
+                    )}
                     style={{ left: `${8 + lane * 12}px` }}
                   />
                 </div>
@@ -236,7 +252,7 @@ function AgentActivityLog({
                     </span>
                   </div>
 
-                  <p className="mt-1 text-sm leading-snug text-muted-foreground group-hover:text-foreground">
+                  <p className="mt-1 text-sm leading-snug text-muted-foreground group-hover:text-foreground group-focus-within:text-foreground">
                     {event.text}
                   </p>
 
@@ -245,16 +261,28 @@ function AgentActivityLog({
                       <button
                         type="button"
                         aria-expanded={isOpen}
+                        aria-controls={detailId}
                         onClick={() => setExpandedIdx(isOpen ? null : idx)}
-                        className="font-dotmatrix text-[0.62rem] text-rx-sky underline decoration-rx-sky/40 underline-offset-2 outline-none focus-visible:ring-2 focus-visible:ring-ring/50"
+                        className="inline-flex min-h-11 items-center font-dotmatrix text-[0.62rem] text-rx-sky underline decoration-rx-sky/40 underline-offset-2 outline-none transition-opacity duration-150 ease-[var(--ease-snappy)] focus-visible:ring-2 focus-visible:ring-ring/50 active:opacity-70 sm:min-h-6"
                       >
                         {isOpen ? "Hide detail" : "View payload"}
                       </button>
-                      {isOpen ? (
-                        <pre className="mt-1.5 overflow-x-auto rounded-md border border-border/25 bg-background/70 p-2 font-dotmatrix text-[0.68rem] text-muted-foreground">
-                          {event.detail}
-                        </pre>
-                      ) : null}
+                      <div
+                        id={detailId}
+                        data-state={isOpen ? "open" : "closed"}
+                        inert={!isOpen}
+                        aria-hidden={!isOpen}
+                        className={cn(
+                          "grid transition-[grid-template-rows,opacity] duration-[var(--duration-layout)] ease-[var(--ease-smooth)] motion-reduce:transition-none",
+                          isOpen ? "opacity-100 [grid-template-rows:1fr]" : "opacity-0 [grid-template-rows:0fr]",
+                        )}
+                      >
+                        <div className="overflow-hidden">
+                          <pre className="mt-1.5 overflow-x-auto overscroll-contain rounded-md border border-border/25 bg-background/70 p-2 font-dotmatrix text-[0.68rem] text-muted-foreground">
+                            {event.detail}
+                          </pre>
+                        </div>
+                      </div>
                     </div>
                   ) : null}
                 </div>

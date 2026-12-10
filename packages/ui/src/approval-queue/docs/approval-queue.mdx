@@ -42,10 +42,9 @@ export default function ApprovalQueueDemo() {
 
 ## Motion
 
-- State morphs (pending → approved, running → complete) fade and shift a few pixels with ease-smooth.
-- Spinners and breathing dots are the only continuous motion, and they stop when the state settles.
-- prefers-reduced-motion is honoured globally, so motion collapses for users who request it.
-- Transitions are eased tweens only — never spring physics.
+- Each pending item enters through a presence layer (fade + 8px rise, 250 ms `--ease-smooth`) and the outgoing card exits before it; `useReducedMotion` swaps instantly with no exit wait.
+- The position counter and risk badge re-pop when they change; risk is a colored dot (emerald/amber/rose) beside the printed level.
+- Actions keep 44px targets on touch with press feedback and focus-visible rings.
 
 ## When to use
 

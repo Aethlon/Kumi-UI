@@ -54,6 +54,7 @@ function HandoffRelay({
   return (
     <AgentSurface
       data-slot="handoff-relay"
+      data-playing={playing}
       aria-label={title}
       className={cn("max-w-xl", className)}
     >
@@ -63,10 +64,12 @@ function HandoffRelay({
         subtitle={subtitle}
         right={
           <div className="flex items-center gap-1.5">
-            <AgentStatusPill
-              status={playing ? "running" : "done"}
-              label={currentHop ? `Hop ${activeIndex + 1}/${hops.length}` : "Ready"}
-            />
+            <span key={`${playing}-${activeIndex}`} className="s02-check-pop inline-flex motion-reduce:animate-none">
+              <AgentStatusPill
+                status={playing ? "running" : activeIndex >= hops.length - 1 ? "done" : "paused"}
+                label={currentHop ? `Hop ${activeIndex + 1}/${hops.length}` : "Ready"}
+              />
+            </span>
             <Button
               size="icon-xs"
               variant="ghost"
@@ -74,7 +77,9 @@ function HandoffRelay({
                 setPlaying(false)
                 setActiveIndex(0)
               }}
+              disabled={activeIndex === 0 && !playing}
               aria-label="Reset relay"
+              className="min-h-11 min-w-11 active:scale-95 sm:min-h-6 sm:min-w-6"
             >
               <ArrowCounterClockwise size={13} weight="light" />
             </Button>
@@ -85,7 +90,7 @@ function HandoffRelay({
                 if (!playing && activeIndex >= hops.length - 1) setActiveIndex(0)
                 setPlaying((p) => !p)
               }}
-              className="gap-1"
+              className="min-h-11 gap-1 active:scale-[0.98] sm:min-h-6"
             >
               {playing ? <Pause size={12} weight="light" /> : <Play size={12} weight="light" />}
               {playing ? "Pause" : "Replay"}
@@ -112,13 +117,16 @@ function HandoffRelay({
             <button
               key={hop.id}
               type="button"
+              data-hop={idx}
+              data-active={current}
+              data-passed={passed}
               aria-pressed={current}
               onClick={() => {
                 setPlaying(false)
                 setActiveIndex(idx)
               }}
               className={cn(
-                "flex flex-col gap-1.5 rounded-xl p-2.5 text-left transition-all duration-200 ease-[var(--ease-snappy)] outline-none focus-visible:ring-3 focus-visible:ring-ring/50",
+                "flex min-h-11 flex-col gap-1.5 rounded-xl p-2.5 text-left transition-[background-color,opacity,transform] duration-200 ease-[var(--ease-snappy)] outline-none hover:bg-muted/60 active:scale-[0.98] focus-visible:ring-3 focus-visible:ring-ring/50 motion-reduce:transition-none",
                 current
                   ? "bg-muted/85 shadow-[var(--shadow-surface)]"
                   : passed
@@ -127,7 +135,16 @@ function HandoffRelay({
               )}
             >
               <div className="flex items-center justify-between gap-1.5">
-                <AgentMark name={hop.agent} active={current} size="sm" />
+                <span className="flex items-center gap-1.5">
+                  <AgentMark name={hop.agent} active={current} size="sm" />
+                  <span
+                    aria-hidden
+                    className={cn(
+                      "size-1.5 rounded-full transition-colors duration-200 ease-[var(--ease-snappy)]",
+                      current ? "bg-brand s02-breathe" : passed ? "bg-rx-emerald" : "bg-muted-foreground/40",
+                    )}
+                  />
+                </span>
                 <span className="font-dotmatrix text-[0.62rem] text-muted-foreground tabular-nums">
                   {hop.duration ?? `0${idx + 1}`}
                 </span>
@@ -136,16 +153,24 @@ function HandoffRelay({
               <p className="truncate font-dotmatrix text-[0.6rem] text-muted-foreground uppercase">
                 {hop.role}
               </p>
+              <span className="sr-only">{current ? "current hop" : passed ? "passed hop" : "upcoming hop"}</span>
             </button>
           )
         })}
       </div>
 
-      <ol className="grid gap-1 font-dotmatrix text-xs">
+      <div aria-hidden className="h-1 w-full overflow-hidden rounded-full bg-muted/50">
+        <div
+          className="h-full rounded-full bg-brand transition-[width] duration-300 ease-[var(--ease-smooth)] motion-reduce:transition-none"
+          style={{ width: `${hops.length > 0 ? ((activeIndex + 1) / hops.length) * 100 : 0}%` }}
+        />
+      </div>
+
+      <ol className="grid max-h-44 gap-1 overflow-y-auto overscroll-contain font-dotmatrix text-xs">
         {hops.slice(0, activeIndex + 1).map((hop, idx) => (
           <li
             key={hop.id}
-            className="s02-pop-in flex items-baseline gap-2.5 rounded-lg bg-muted/35 px-3 py-1.5 text-muted-foreground"
+            className="flex items-baseline gap-2.5 rounded-lg bg-muted/35 px-3 py-1.5 text-muted-foreground motion-safe:animate-[s02-item-in_240ms_var(--ease-snappy)_both] motion-reduce:animate-none"
           >
             <span className="text-foreground">0{idx + 1}</span>
             <span className="shrink-0 text-foreground">{hop.agent}</span>

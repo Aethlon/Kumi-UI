@@ -2,14 +2,17 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "agent-state-machine",
   "type": "registry:ui",
-  "title": "Agent state machine",
+  "title": "Agent State Machine",
   "description": "Run states as nodes with curved transitions and per-edge counts.",
   "category": "Agents",
   "version": "0.1.0",
   "status": "stable",
+  "tags": ["agent", "state-machine", "graph", "transitions", "run"],
+  "dependencies": ["@phosphor-icons/react"],
+  "registryDependencies": ["@kumi/utils", "agent-ui"],
   "files": [
     {
-      "path": "packages/ui/src/agents/agent-state-machine/agent-state-machine.tsx",
+      "path": "packages/ui/src/agent-state-machine/agent-state-machine.tsx",
       "type": "registry:ui"
     }
   ],
@@ -19,8 +22,5 @@
     "keyboardNavigation": true,
     "responsive": true,
     "reducedMotion": true
-  },
-  "dependencies": [
-    "@phosphor-icons/react"
-  ]
+  }
 }

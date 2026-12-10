@@ -39,6 +39,7 @@ describe("handoff-panel", () => {
     rerender(<HandoffPanel {...base} state="declined" onAccept={vi.fn()} />)
     expect(screen.getByText("Declined by Scout")).toBeTruthy()
     expect(screen.queryByRole("button", { name: "Accept handoff" })).toBeNull()
+    expect(screen.getByText("declined").className).toContain("text-rx-rose")
   })
 
   it("example: accepting swaps the actions for a confirmation", () => {
@@ -46,5 +47,20 @@ describe("handoff-panel", () => {
     fireEvent.click(screen.getByRole("button", { name: "Accept handoff" }))
     expect(screen.getByText("Accepted by Scout")).toBeTruthy()
     expect(screen.queryByRole("button", { name: "Accept handoff" })).toBeNull()
+  })
+
+  it("tweens the footer regions as the state changes", () => {
+    const { container, rerender } = render(<HandoffPanel {...base} onAccept={vi.fn()} />)
+    const region = (name: string) => container.querySelector(`[data-region="${name}"]`) as HTMLElement
+    expect(region("actions").getAttribute("data-open")).toBe("true")
+    expect(region("accepted").getAttribute("data-open")).toBe("false")
+
+    rerender(<HandoffPanel {...base} state="accepted" onAccept={vi.fn()} />)
+    expect(region("actions").getAttribute("data-open")).toBe("false")
+    expect(region("actions").hasAttribute("inert")).toBe(true)
+    expect(region("accepted").getAttribute("data-open")).toBe("true")
+    expect(region("accepted").className).toContain("grid-rows-[1fr]")
+    expect(region("accepted").querySelector(".s02-check-pop")).toBeTruthy()
+    expect(container.querySelector('[data-slot="handoff-panel"]')?.getAttribute("data-state")).toBe("accepted")
   })
 })

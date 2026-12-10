@@ -1,32 +1,15 @@
 import * as React from "react"
 import { Progress as ProgressPrimitive } from "@base-ui/react/progress"
-import { cva, type VariantProps } from "class-variance-authority"
 import { Clock, Timer } from "@phosphor-icons/react"
 
 import { cn } from "@kumi/utils"
 
 import { Badge } from "../badge/badge"
 import { ProgressIndicator, ProgressTrack } from "../progress/progress"
-
-export const rateLimitPanelVariants = cva(
-  "flex w-full max-w-md flex-col gap-3 rounded-2xl border border-border/35 bg-card p-4 text-sm font-normal text-foreground shadow-[var(--shadow-card)]",
-  {
-    variants: {
-      variant: {
-        default: "",
-        plain: "border-transparent bg-transparent p-0 shadow-none",
-      },
-      size: {
-        sm: "gap-2 text-xs",
-        default: "",
-        lg: "gap-4",
-      },
-    },
-    defaultVariants: { variant: "default", size: "default" },
-  },
-)
-
-export type RateLimitPanelVariantProps = VariantProps<typeof rateLimitPanelVariants>
+import {
+  rateLimitPanelVariants,
+  type RateLimitPanelVariantProps,
+} from "./rate-limit-panel.variants"
 
 export interface RateLimitItem {
   id: string
@@ -71,13 +54,27 @@ function RateLimitPanel({
   const [remainingSeconds, setRemainingSeconds] = React.useState<Record<string, number>>(() =>
     Object.fromEntries(limits.map((limit) => [limit.id, limit.resetSeconds])),
   )
+  const [mounted, setMounted] = React.useState(false)
+  const limitsRef = React.useRef(limits)
+  limitsRef.current = limits
+
+  /* Grow the meter fills from the left once on mount. */
+  React.useEffect(() => {
+    setMounted(true)
+  }, [])
+
+  /* Only the ids, limits and reset windows should restart the ticker; a fresh
+     array identity on every parent render must not churn the interval. */
+  const limitsKey = limits
+    .map((limit) => `${limit.id}:${limit.limit}:${limit.resetSeconds}`)
+    .join("|")
 
   React.useEffect(() => {
     if (!live) return
     const id = setInterval(() => {
       setRemainingSeconds((prev) => {
         const next: Record<string, number> = {}
-        for (const limit of limits) {
+        for (const limit of limitsRef.current) {
           const current = prev[limit.id] ?? limit.resetSeconds
           next[limit.id] = current <= 1 ? limit.resetSeconds : current - 1
         }
@@ -85,7 +82,7 @@ function RateLimitPanel({
       })
     }, 1000)
     return () => clearInterval(id)
-  }, [limits, live])
+  }, [limitsKey, live])
 
   const exhausted = limits.filter((l) => l.used >= l.limit).length
 
@@ -97,8 +94,11 @@ function RateLimitPanel({
           <span className="truncate">{title}</span>
         </p>
         {limits.length > 0 ? (
-          <Badge variant="outline" className="shrink-0">
-            <span className="font-dotmatrix tabular-nums">
+          <Badge variant="outline" className="shrink-0 transition-colors duration-200 ease-[var(--ease-snappy)]">
+            <span
+              key={exhausted}
+              className="inline-block font-dotmatrix tabular-nums [animation:s02-item-in_240ms_var(--ease-snappy)_both]"
+            >
               {exhausted}/{limits.length}
             </span>
             <span className="text-muted-foreground">at cap</span>
@@ -110,7 +110,7 @@ function RateLimitPanel({
         <p className="py-2 text-sm font-normal text-muted-foreground">No rate limits configured.</p>
       ) : (
         <ul className="grid gap-3.5">
-          {limits.map((limit) => {
+          {limits.map((limit, index) => {
             const safeLimit = Math.max(0, limit.limit)
             const percent = safeLimit > 0 ? Math.min(100, Math.round((limit.used / safeLimit) * 100)) : 0
             const atCap = limit.used >= safeLimit && safeLimit > 0
@@ -118,6 +118,7 @@ function RateLimitPanel({
             const left = Math.max(0, safeLimit - limit.used)
             const countdown = formatCountdown(remainingSeconds[limit.id] ?? limit.resetSeconds)
             const unit = limit.unit ? ` ${limit.unit}` : ""
+            const delay = Math.min(index * 60, 240)
             return (
               <li key={limit.id} className="grid gap-1.5" data-tone={tone}>
                 <div className="flex min-w-0 items-baseline justify-between gap-3">
@@ -140,25 +141,34 @@ function RateLimitPanel({
                 >
                   <ProgressTrack className="h-1.5">
                     <ProgressIndicator
+                      style={{
+                        transform: mounted ? "scaleX(1)" : "scaleX(0.02)",
+                        transformOrigin: "left",
+                        transitionDelay: mounted ? `${delay}ms` : "0ms",
+                      }}
                       className={cn(
+                        "transition-[width,transform,background-color] duration-500 ease-[var(--ease-smooth)] motion-reduce:transition-none [&>span]:hidden",
                         tone === "rose" ? "bg-rx-rose" : tone === "amber" ? "bg-rx-amber" : "bg-brand",
-                        "motion-reduce:transition-none [&>span]:hidden",
                       )}
                     />
                   </ProgressTrack>
                 </ProgressPrimitive.Root>
                 <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-0.5">
-                  <span
-                    className={cn(
-                      "font-dotmatrix text-[0.7rem] tabular-nums",
-                      atCap ? "text-rx-rose" : percent >= warningAt ? "text-rx-amber" : "text-muted-foreground",
-                    )}
-                  >
-                    {atCap ? "AT CAP" : `${left.toLocaleString("en-US")} LEFT · ${percent}%`}
+                  <span className="inline-flex items-center gap-1.5 font-dotmatrix text-[0.7rem] tabular-nums">
+                    <span
+                      aria-hidden
+                      className={cn(
+                        "size-1.5 shrink-0 rounded-full transition-colors duration-300 ease-[var(--ease-snappy)]",
+                        tone === "rose" ? "bg-rx-rose" : tone === "amber" ? "bg-rx-amber" : "bg-brand",
+                      )}
+                    />
+                    <span className={atCap ? "text-foreground" : "text-muted-foreground"}>
+                      {atCap ? "AT CAP" : `${left.toLocaleString("en-US")} LEFT · ${percent}%`}
+                    </span>
                   </span>
-                  <span className="inline-flex items-center gap-1 text-xs font-normal text-muted-foreground">
-                    <Clock size={12} weight="light" aria-hidden />
-                    {limit.windowLabel ? `${limit.windowLabel} · ` : "Resets in "}
+                  <span className="inline-flex min-w-0 items-center gap-1 text-xs font-normal text-muted-foreground">
+                    <Clock size={12} weight="light" aria-hidden className="shrink-0" />
+                    <span className="truncate">{limit.windowLabel ? `${limit.windowLabel} · ` : "Resets in "}</span>
                     <span className="font-dotmatrix tabular-nums text-foreground">{countdown}</span>
                   </span>
                 </div>

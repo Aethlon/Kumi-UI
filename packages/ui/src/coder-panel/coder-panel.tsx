@@ -56,7 +56,12 @@ function CoderPanel({
         }
         title={title}
         subtitle={subtitle}
-        right={<AgentStatusPill status={aggregate} />}
+        right={
+          <AgentStatusPill
+            status={aggregate}
+            className="transition-colors duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none"
+          />
+        }
       />
 
       <AgentTelemetryStrip
@@ -73,20 +78,22 @@ function CoderPanel({
       {files.length === 0 ? (
         <p className="text-xs font-normal text-muted-foreground">No file edits yet.</p>
       ) : (
-        <ul className="grid gap-1.5">
-          {files.map((file) => {
+        <ul className="grid gap-1.5 overscroll-contain">
+          {files.map((file, index) => {
             const mapped = PILL_MAP[file.status]
             return (
               <li
                 key={file.id}
-                className="flex flex-col gap-1 rounded-lg border border-border/25 bg-muted/30 px-2.5 py-2 transition-colors duration-150 ease-[var(--ease-snappy)] hover:bg-muted/50 motion-reduce:transition-none"
+                data-status={file.status}
+                style={{ animationDelay: `${Math.min(index * 40, 240)}ms` }}
+                className="s02-reveal flex min-w-0 flex-col gap-1 rounded-lg border border-border/25 bg-muted/30 px-2.5 py-2 transition-colors duration-200 ease-[var(--ease-snappy)] hover:bg-muted/50 motion-reduce:transition-none"
               >
-                <div className="flex items-center gap-2">
+                <div className="flex min-w-0 items-center gap-2">
                   <FileCode
                     size={14}
                     weight="light"
                     aria-hidden
-                    className="shrink-0 text-muted-foreground"
+                    className="shrink-0 text-muted-foreground transition-colors duration-200 ease-[var(--ease-snappy)]"
                   />
                   <p className="min-w-0 flex-1 truncate font-dotmatrix text-xs text-foreground">
                     {file.path}
@@ -95,7 +102,11 @@ function CoderPanel({
                     <span className="text-rx-emerald">+{file.additions}</span>{" "}
                     <span className="text-rx-rose">-{file.deletions}</span>
                   </span>
-                  <AgentStatusPill status={mapped.pill} label={mapped.label} />
+                  <AgentStatusPill
+                    status={mapped.pill}
+                    label={mapped.label}
+                    className="transition-colors duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none"
+                  />
                   {onAdvanceFile ? (
                     <Button
                       type="button"
@@ -103,6 +114,7 @@ function CoderPanel({
                       variant="ghost"
                       aria-label={`Advance file ${file.path}`}
                       onClick={() => onAdvanceFile(file.id)}
+                      className="size-11 shrink-0 active:scale-[0.96] sm:size-6"
                     >
                       <ArrowRight size={12} weight="light" aria-hidden />
                     </Button>

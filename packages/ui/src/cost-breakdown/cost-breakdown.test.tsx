@@ -35,4 +35,26 @@ describe("CostBreakdown", () => {
     expect(firstAfter).not.toBe(firstBefore)
     expect(firstAfter).toBe("gpt-5 · reasoning")
   })
+
+  it("grows each bar on mount with a bounded stagger", () => {
+    const { container } = render(
+      <CostBreakdown
+        items={[
+          { label: "reasoning", cost: 3 },
+          { label: "chat", cost: 1 },
+        ]}
+      />,
+    )
+    const fills = Array.from(container.querySelectorAll('[data-slot="cost-bar-fill"]')) as HTMLElement[]
+    expect(fills[0]?.dataset.ready).toBe("true")
+    expect(fills[0]?.style.width).toBe("100%")
+    expect(parseFloat(fills[1]!.style.width)).toBeCloseTo(33.33, 1)
+    expect(fills[0]?.style.transitionDelay).toBe("0ms")
+    expect(fills[1]?.style.transitionDelay).toBe("40ms")
+    expect(fills[0]?.className).toContain("motion-reduce:transition-none")
+
+    const rows = Array.from(container.querySelectorAll("ul > li")) as HTMLElement[]
+    expect(rows[0]?.className).toContain("s02-reveal")
+    expect(rows[1]?.style.animationDelay).toBe("40ms")
+  })
 })

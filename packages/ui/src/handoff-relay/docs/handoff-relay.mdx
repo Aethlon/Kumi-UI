@@ -1,6 +1,6 @@
 # Handoff relay
 
-Replayable baton relay across agent roles with chronological log. Agent components make execution visible: plans, tool calls, approvals, and handoffs.
+Replayable baton relay across agent roles. Hop cards show who holds the baton, a brand rail tracks progress, and the log lists each hop in order.
 
 ## Installation
 
@@ -11,53 +11,38 @@ npx shadcn@latest add @kumi/handoff-relay
 ## Usage
 
 ```tsx
-import { HandoffRelay } from "@/components/ui/handoff-relay"
+import { HandoffRelay } from "@kumi/ui/handoff-relay"
 
-export default function HandoffRelayDemo() {
-  return (
-    <HandoffRelay
-      hops={[
-        { id: "h1", agent: "Triage", role: "Intake", log: "Classified ticket SEV-2 and pulled trace", duration: "0.4s" },
-        { id: "h2", agent: "Scout", role: "Lookup", log: "Isolated retry spike to checkout/retry.ts", duration: "1.8s" },
-        { id: "h3", agent: "Patcher", role: "Edit", log: "Added jittered exponential backoff cap", duration: "2.3s" },
-        { id: "h4", agent: "Verifier", role: "QA", log: "Verified 42/42 regression specs", duration: "1.5s" },
-      ]}
-    />
-  )
-}
+<HandoffRelay
+  hops={[
+    { id: "h1", agent: "Triage", role: "Intake", log: "Classified ticket SEV-2", duration: "0.4s" },
+    { id: "h2", agent: "Scout", role: "Lookup", log: "Isolated retry spike", duration: "1.8s" },
+    { id: "h3", agent: "Patcher", role: "Edit", log: "Added backoff cap", duration: "2.3s" },
+  ]}
+/>
 ```
 
 ## API
 
-- `className` — string. Additional classes merged onto the root element.
-- `children` — ReactNode. Content rendered inside the component, where it accepts children.
-- Native props — standard HTML attributes for the underlying element (such as `id`, `aria-label`, and event handlers) are forwarded where the component renders a native element.
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `hops` | `RelayHop[]` | - | `id`, `agent`, `role`, `log`, optional `duration` |
+| `title` / `subtitle` | string | `"Handoff relay"` | Header copy |
+| `showTelemetry` | boolean | `true` | Show the hop/latency strip |
+| `className` | string | - | Merged after the component classes |
 
 ## Accessibility
 
-- Run state is written out in text (running, paused, blocked, done) — never color alone.
-- Approve / deny actions are real buttons reachable with Tab and operable with Enter or Space.
-- Interactive elements keep a visible focus-visible ring — it is never removed.
-- Icon-only controls carry an aria-label, and state is never conveyed by color alone.
-- Keyboard: `Tab` — Reach decision actions (approve, deny, undo).
+- Hop cards are native buttons with `aria-pressed` and a screen-reader status ("current", "passed", "upcoming"); the active hop also carries a brand dot and the hop number is printed.
+- Play/Pause and Reset are labelled buttons with visible focus rings; the log is an ordered list capped to its own scroll area (`overscroll-contain`).
 
 ## Motion
 
-- State morphs (pending → approved, running → complete) fade and shift a few pixels with ease-smooth.
-- Spinners and breathing dots are the only continuous motion, and they stop when the state settles.
-- prefers-reduced-motion is honoured globally, so motion collapses for users who request it.
-- Transitions are eased tweens only — never spring physics.
-
-## When to use
-
-- Execution visibility: plans, tool calls, approvals and handoffs.
-- Every run state should be honest — running, paused, blocked, done.
-
-## When not to use
-
-- For decorative status — if nothing is executing, show a badge instead.
+- The brand rail eases its width at 300ms (`--ease-smooth`); hop cards ease background, opacity and scale (`--ease-snappy`); new log rows settle in at 240ms.
+- Status hues carry meaning with the printed labels: brand for the active hop, emerald for passed hops, muted for upcoming.
+- The example autoplays hop by hop every ~2.6s, pauses on hover/focus, hands over on interaction, and parks under `prefers-reduced-motion`.
 
 ## Related
 
-- [`handoff-swimlanes`](#/docs/handoff-swimlanes) — Handoff swimlanes
-- [`plan-vs-actual`](#/docs/plan-vs-actual) — Plan vs actual
+- [`handoff-swimlanes`](#/docs/handoff-swimlanes) - The same handoffs laid out across lanes
+- [`handoff-timeline`](#/docs/handoff-timeline) - Chronological history

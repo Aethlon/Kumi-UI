@@ -9,7 +9,7 @@
   "status": "stable",
   "files": [
     {
-      "path": "packages/ui/src/agents/agent-lanes/agent-lanes.tsx",
+      "path": "packages/ui/src/agent-lanes/agent-lanes.tsx",
       "type": "registry:ui"
     }
   ],

@@ -30,9 +30,45 @@ describe("TokenBudgetPanel", () => {
   })
 
   it("updates used tokens from the interactive example", () => {
-    render(<TokenBudgetPanelExample />)
+    const { container } = render(<TokenBudgetPanelExample />)
+    expect(container.querySelector('[data-autoplay="reduced"]')).toBeTruthy()
     const before = screen.getByRole("progressbar").getAttribute("aria-valuenow")
     fireEvent.click(screen.getByRole("button", { name: "Increase system tokens" }))
     expect(screen.getByRole("progressbar").getAttribute("aria-valuenow")).not.toBe(before)
+  })
+
+  it("grows the segmented bar once on mount and keeps the final widths", () => {
+    const { container } = render(
+      <TokenBudgetPanel
+        limit={32000}
+        segments={[
+          { label: "System prompt", tokens: 4200 },
+          { label: "History", tokens: 18400 },
+        ]}
+      />,
+    )
+    const bar = screen.getByRole("progressbar")
+    const segments = [...bar.querySelectorAll("span")]
+    const widths = segments.map((node) => parseFloat(node.style.width))
+    expect(widths[0]).toBeCloseTo(13.125)
+    expect(widths[1]).toBeCloseTo(57.5)
+    for (const node of segments) {
+      expect(node.className).toContain("transition-[width]")
+      expect(node.className).toContain("motion-reduce:transition-none")
+    }
+    expect(container.querySelector("ul")?.className).toContain("s02-list-in")
+  })
+
+  it("colors the status indicator and rolls the stat values", () => {
+    const { container } = render(
+      <TokenBudgetPanel limit={10000} segments={[{ label: "History", tokens: 8600 }]} />,
+    )
+    const panel = container.querySelector('[data-slot="token-budget-panel"]')
+    expect(panel?.getAttribute("data-status")).toBe("near")
+    expect(panel?.querySelector(".bg-rx-amber")).toBeTruthy()
+    const used = screen.getAllByText("8.6K")[0]
+    expect(used.className).toContain("motion-safe:animate-")
+    expect(used.className).toContain("motion-reduce:animate-none")
+    expect(container.querySelector(".grid-cols-2")).toBeTruthy()
   })
 })

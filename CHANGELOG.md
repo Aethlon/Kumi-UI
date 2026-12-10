@@ -17,6 +17,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Library grown to 1,289 components in `packages/ui/src/` (11 families):
+  the 851-item roadmap plus the 9 shadcn-audit extras, all registered in
+  the generated barrel and the docs catalog; registry rebuilt to 1,289 items.
+- Overlays interaction upgrade across all 67 Overlays: Base UI behavior,
+  focus trap/restore, full keyboard paths, `data-highlighted` menus, staged
+  enter/exit motion (`s02-dialog/sheet/tooltip/menu` tiers) and a 390px-first
+  mobile contract. New `docs/OVERLAY-INTERACTION.md`.
+- `docs/INTERACTION-CONTRACT.md` (motion, color-with-intent, living examples)
+  and `docs/MICRO-INTERACTIONS.md` (press, long-press, swipe, thresholds);
+  `useLongPress` in `@kumi/hooks` with pointer/keyboard tests.
+- `Pages` section in the docs viewer with an `Auth` family of six distinct
+  screens (`Auth 01 · Centered` … `Auth 06 · Invite`) composed from shipped
+  primitives, and a section-switcher dropdown in the header breadcrumb.
 - `docs/SHADCN-COMPARISON.md` blocks changelog audit: shadcn's 27
   first-party blocks verified against live pages, the new-york-v4
   registry, and `shadcn-ui/ui` source; Kumi equivalents/gaps mapped

@@ -7,11 +7,46 @@ import { Message, MessageContent } from "@kumi/ui/message"
 const TEXT =
   "Indexing complete: 128 chunks scored, 10 kept and stored with citations."
 
+const SEQUENCE = ["Helpful", "Copy", "Not helpful", "Not helpful"]
+
 export default function MessageActionsDemo() {
   const [last, setLast] = React.useState("No interaction yet")
+  const [reduced] = React.useState(
+    () =>
+      typeof window !== "undefined" &&
+      typeof window.matchMedia === "function" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+  )
+  const [paused, setPaused] = React.useState(false)
+  const [stopped, setStopped] = React.useState(false)
+  const [step, setStep] = React.useState(0)
+  const hostRef = React.useRef<HTMLDivElement>(null)
+
+  // Calm autoplay: cycle the primary actions (feedback, drawn copy check)
+  // every 2.6s. Pauses on hover/focus, hands over permanently on the first
+  // pointer interaction, never runs under reduced motion.
+  React.useEffect(() => {
+    if (paused || stopped || reduced) return
+    const timer = window.setTimeout(() => {
+      const label = SEQUENCE[step % SEQUENCE.length]
+      hostRef.current
+        ?.querySelector<HTMLElement>(`[aria-label="${label}"]`)
+        ?.click()
+      setStep((value) => value + 1)
+    }, 2600)
+    return () => window.clearTimeout(timer)
+  }, [paused, stopped, reduced, step])
 
   return (
-    <div className="flex w-full min-w-0 max-w-md flex-1 flex-col gap-4">
+    <div
+      ref={hostRef}
+      className="flex w-full min-w-0 max-w-md flex-1 flex-col gap-4"
+      onMouseEnter={() => setPaused(true)}
+      onMouseLeave={() => setPaused(false)}
+      onFocusCapture={() => setPaused(true)}
+      onBlurCapture={() => setPaused(false)}
+      onPointerDownCapture={() => setStopped(true)}
+    >
       <Message>
         <MessageContent>
           <Bubble variant="secondary">

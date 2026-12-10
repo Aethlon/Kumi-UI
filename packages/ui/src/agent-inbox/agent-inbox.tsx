@@ -49,6 +49,13 @@ const KIND_LABEL: Record<AgentInboxKind, string> = {
   error: "Error",
 }
 
+/* Kind is carried on the indicator dot/rail; the word is always printed too. */
+const KIND_DOT: Record<AgentInboxKind, string> = {
+  approval: "bg-rx-sky",
+  question: "bg-rx-violet",
+  error: "bg-rx-rose",
+}
+
 function AgentInbox({
   items,
   title = "Needs you",
@@ -130,7 +137,7 @@ function AgentInbox({
                 aria-label="List view"
                 onClick={() => setView("list")}
                 className={cn(
-                  "grid size-7 place-items-center rounded-md transition-colors outline-none focus-visible:ring-2 focus-visible:ring-ring/50",
+                  "grid size-7 place-items-center rounded-md transition-[background-color,color,box-shadow,transform] duration-200 ease-[var(--ease-snappy)] outline-none active:scale-[0.94] focus-visible:ring-2 focus-visible:ring-ring/50 max-sm:size-11",
                   view === "list" ? "bg-card text-foreground shadow-[var(--shadow-surface)]" : "text-muted-foreground hover:text-foreground",
                 )}
               >
@@ -142,7 +149,7 @@ function AgentInbox({
                 aria-label="Board view"
                 onClick={() => setView("board")}
                 className={cn(
-                  "grid size-7 place-items-center rounded-md transition-colors outline-none focus-visible:ring-2 focus-visible:ring-ring/50",
+                  "grid size-7 place-items-center rounded-md transition-[background-color,color,box-shadow,transform] duration-200 ease-[var(--ease-snappy)] outline-none active:scale-[0.94] focus-visible:ring-2 focus-visible:ring-ring/50 max-sm:size-11",
                   view === "board" ? "bg-card text-foreground shadow-[var(--shadow-surface)]" : "text-muted-foreground hover:text-foreground",
                 )}
               >
@@ -174,40 +181,46 @@ function AgentInbox({
 
       {items.length > 0 ? (
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <div
-            role="tablist"
-            aria-label="Inbox filter"
-            className="inline-flex rounded-lg bg-muted/45 p-0.5"
-          >
-            {(
-              [
-                { id: "all", label: labels?.all ?? "All", count: items.length },
-                { id: "pending", label: labels?.pending ?? "Pending", count: pending },
-                { id: "handled", label: labels?.handled ?? "Handled", count: decided },
-              ] as const
-            ).map((tab) => {
-              const active = filter === tab.id
-              return (
-                <button
-                  key={tab.id}
-                  type="button"
-                  role="tab"
-                  aria-selected={active}
-                  onClick={() => setFilter(tab.id)}
-                  className={cn(
-                    "inline-flex min-h-8 items-center gap-1.5 rounded-md px-2.5 text-xs transition-colors duration-200 ease-[var(--ease-snappy)] outline-none focus-visible:ring-3 focus-visible:ring-ring/50 sm:min-h-7",
-                    active
-                      ? "bg-card text-foreground shadow-[var(--shadow-surface)]"
-                      : "text-muted-foreground hover:text-foreground",
-                  )}
-                >
-                  <span>{tab.label}</span>
-                  <span className="font-dotmatrix text-[0.65rem] text-muted-foreground tabular-nums">
-                    {tab.count}
-                  </span>
-                </button>
-              )
-            })}
+          <div className="max-w-full overflow-x-auto overscroll-contain">
+            <div
+              role="tablist"
+              aria-label="Inbox filter"
+              className="inline-flex rounded-lg bg-muted/45 p-0.5"
+            >
+              {(
+                [
+                  { id: "all", label: labels?.all ?? "All", count: items.length },
+                  { id: "pending", label: labels?.pending ?? "Pending", count: pending },
+                  { id: "handled", label: labels?.handled ?? "Handled", count: decided },
+                ] as const
+              ).map((tab) => {
+                const active = filter === tab.id
+                return (
+                  <button
+                    key={tab.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={active}
+                    data-active={active || undefined}
+                    onClick={() => setFilter(tab.id)}
+                    className={cn(
+                      "inline-flex min-h-8 items-center gap-1.5 rounded-md px-2.5 text-xs transition-[background-color,color,box-shadow,transform] duration-200 ease-[var(--ease-snappy)] outline-none active:scale-[0.97] focus-visible:ring-3 focus-visible:ring-ring/50 sm:min-h-7 max-sm:min-h-11",
+                      active
+                        ? "bg-card text-foreground shadow-[var(--shadow-surface)]"
+                        : "text-muted-foreground hover:text-foreground",
+                    )}
+                  >
+                    <span>{tab.label}</span>
+                    <span
+                      key={tab.count}
+                      className="s02-pop-in font-dotmatrix text-[0.65rem] text-muted-foreground tabular-nums"
+                    >
+                      {tab.count}
+                    </span>
+                  </button>
+                )
+              })}
+            </div>
           </div>
 
           {decided > 0 ? (
@@ -246,41 +259,45 @@ function AgentInbox({
           </EmptyHeader>
         </Empty>
       ) : view === "board" ? (
-        <div className="grid gap-2.5 sm:grid-cols-2">
+        <div key={filter} className="s02-list-in grid gap-2.5 sm:grid-cols-2">
           {visibleItems.map((item) => {
             const kind = item.kind ?? "approval"
             const decision = decisions[item.id]
             return (
               <div
                 key={item.id}
-                className="flex flex-col justify-between gap-3 rounded-xl bg-muted/35 p-3 shadow-[var(--shadow-surface)]"
+                data-state={decision === undefined ? "pending" : decision ? "approved" : "rejected"}
+                className="flex flex-col justify-between gap-3 rounded-xl bg-muted/35 p-3 shadow-[var(--shadow-surface)] transition-[background-color,opacity] duration-200 ease-[var(--ease-snappy)]"
               >
                 <div>
                   <div className="mb-2 flex items-center justify-between gap-2">
                     <div className="flex min-w-0 items-center gap-2">
                       <AgentMark name={item.agent ?? item.title} size="sm" active={decision === undefined} />
-                      <span className="truncate font-dotmatrix text-[0.65rem] text-muted-foreground uppercase">
-                        {item.agent ?? KIND_LABEL[kind]}
+                      <span className="inline-flex min-w-0 items-center gap-1.5 font-dotmatrix text-[0.65rem] text-muted-foreground uppercase">
+                        <span aria-hidden className={cn("size-1.5 shrink-0 rounded-full", KIND_DOT[kind])} />
+                        <span className="truncate">{item.agent ?? KIND_LABEL[kind]}</span>
                       </span>
                     </div>
-                    <AgentStatusPill
-                      status={
-                        decision !== undefined
-                          ? decision
-                            ? "done"
-                            : "failed"
-                          : kind === "error"
-                            ? "failed"
-                            : "waiting"
-                      }
-                      label={
-                        decision !== undefined
-                          ? decision
-                            ? "Approved"
-                            : "Rejected"
-                          : KIND_LABEL[kind]
-                      }
-                    />
+                    <span key={`${decision}-${kind}`} className="s02-pop-in motion-reduce:animate-none">
+                      <AgentStatusPill
+                        status={
+                          decision !== undefined
+                            ? decision
+                              ? "done"
+                              : "failed"
+                            : kind === "error"
+                              ? "failed"
+                              : "waiting"
+                        }
+                        label={
+                          decision !== undefined
+                            ? decision
+                              ? "Approved"
+                              : "Rejected"
+                            : KIND_LABEL[kind]
+                        }
+                      />
+                    </span>
                   </div>
                   <p className="text-sm font-normal text-foreground">{item.title}</p>
                   {item.detail ? (
@@ -290,15 +307,15 @@ function AgentInbox({
                   ) : null}
                 </div>
                 {decision !== undefined ? (
-                  <Button size="xs" variant="ghost" onClick={() => undo(item.id)} className="w-fit">
+                  <Button size="xs" variant="ghost" onClick={() => undo(item.id)} className="w-fit active:bg-accent max-sm:min-h-11">
                     Undo
                   </Button>
                 ) : (
                   <div className="flex gap-2">
-                    <Button size="xs" variant="secondary" className="flex-1" onClick={() => decide(item.id, false)}>
+                    <Button size="xs" variant="secondary" className="flex-1 active:bg-accent max-sm:min-h-11" onClick={() => decide(item.id, false)}>
                       {labels?.reject ?? "Reject"}
                     </Button>
-                    <Button size="xs" className="flex-1" onClick={() => decide(item.id, true)}>
+                    <Button size="xs" className="flex-1 max-sm:min-h-11" onClick={() => decide(item.id, true)}>
                       {labels?.approve ?? "Approve"}
                     </Button>
                   </div>
@@ -318,12 +335,12 @@ function AgentInbox({
                 <li
                   key={item.id}
                   data-state={decision ? "approved" : "rejected"}
-                  className="s02-pop-in flex items-center gap-2.5 rounded-lg bg-muted/35 px-3 py-2.5"
+                  className="s02-pop-in flex items-center gap-2.5 rounded-lg bg-muted/35 px-3 py-2.5 motion-reduce:animate-none"
                 >
                   {decision ? (
-                    <CheckIcon className="size-4 shrink-0 text-foreground" />
+                    <CheckIcon className="size-4 shrink-0 text-rx-emerald" aria-hidden />
                   ) : (
-                    <OctagonXIcon className="size-4 shrink-0 text-muted-foreground" />
+                    <OctagonXIcon className="size-4 shrink-0 text-rx-rose" aria-hidden />
                   )}
                   <p className="min-w-0 flex-1 truncate text-sm font-normal text-muted-foreground">
                     <span className="text-foreground">
@@ -335,7 +352,7 @@ function AgentInbox({
                     variant="ghost"
                     size="sm"
                     onClick={() => undo(item.id)}
-                    className="min-h-9 shrink-0 gap-1 text-muted-foreground hover:text-foreground sm:min-h-7"
+                    className="min-h-9 shrink-0 gap-1 text-muted-foreground hover:text-foreground active:bg-accent sm:min-h-7"
                   >
                     <ChevronLeftIcon className="size-3.5" />
                     {labels?.undo ?? "Undo"}
@@ -350,7 +367,7 @@ function AgentInbox({
                 key={item.id}
                 data-state={selected ? "selected" : "pending"}
                 className={cn(
-                  "relative overflow-hidden rounded-xl transition-colors duration-200 ease-[var(--ease-snappy)]",
+                  "relative overflow-hidden rounded-xl transition-[background-color,box-shadow] duration-200 ease-[var(--ease-snappy)]",
                   selected
                     ? "bg-muted/55 shadow-[var(--shadow-surface)]"
                     : "bg-muted/25 hover:bg-muted/40",
@@ -359,7 +376,8 @@ function AgentInbox({
                 <span
                   aria-hidden
                   className={cn(
-                    "absolute top-2.5 bottom-2.5 left-0 w-[2px] rounded-full bg-foreground transition-opacity duration-200 ease-[var(--ease-snappy)]",
+                    "absolute top-2.5 bottom-2.5 left-0 w-[2px] rounded-full transition-opacity duration-200 ease-[var(--ease-snappy)]",
+                    KIND_DOT[kind],
                     selected ? "opacity-100" : "opacity-0",
                   )}
                 />
@@ -398,57 +416,68 @@ function AgentInbox({
                   </span>
                 </button>
 
-                {selected ? (
-                  <div className="s02-pop-in flex flex-col gap-3 px-3 pb-3 pl-10">
-                    {item.detail ? (
-                      <p className="text-xs leading-relaxed font-normal text-muted-foreground">
-                        {item.detail}
-                      </p>
-                    ) : null}
-                    {item.steps?.length ? (
-                      <ol className="grid gap-1 rounded-lg bg-card/80 p-2.5">
-                        {item.steps.map((step, idx) => (
-                          <li key={step} className="flex items-baseline gap-2 text-xs text-muted-foreground">
-                            <span className="font-dotmatrix text-[0.6rem] text-foreground/65">
-                              0{idx + 1}
+                <div
+                  data-slot="agent-inbox-detail"
+                  data-open={selected || undefined}
+                  aria-hidden={!selected}
+                  inert={!selected}
+                  className={cn(
+                    "grid transition-[grid-template-rows,opacity] duration-[var(--duration-layout)] ease-[var(--ease-smooth)] motion-reduce:transition-none",
+                    selected ? "[grid-template-rows:1fr] opacity-100" : "[grid-template-rows:0fr] opacity-0",
+                  )}
+                >
+                  <div className="overflow-hidden">
+                    <div className="flex flex-col gap-3 px-3 pb-3 pl-10">
+                      {item.detail ? (
+                        <p className="text-xs leading-relaxed font-normal text-muted-foreground">
+                          {item.detail}
+                        </p>
+                      ) : null}
+                      {item.steps?.length ? (
+                        <ol className="s02-list-in grid gap-1 rounded-lg bg-card/80 p-2.5">
+                          {item.steps.map((step, idx) => (
+                            <li key={step} className="flex items-baseline gap-2 text-xs text-muted-foreground">
+                              <span className="font-dotmatrix text-[0.6rem] text-foreground/65">
+                                0{idx + 1}
+                              </span>
+                              <span>{step}</span>
+                            </li>
+                          ))}
+                        </ol>
+                      ) : null}
+                      {item.touches?.length ? (
+                        <div className="flex flex-wrap gap-1.5">
+                          {item.touches.map((file) => (
+                            <span
+                              key={file}
+                              className="rounded bg-card px-2 py-0.5 font-dotmatrix text-[0.65rem] text-foreground"
+                            >
+                              {file}
                             </span>
-                            <span>{step}</span>
-                          </li>
-                        ))}
-                      </ol>
-                    ) : null}
-                    {item.touches?.length ? (
-                      <div className="flex flex-wrap gap-1.5">
-                        {item.touches.map((file) => (
-                          <span
-                            key={file}
-                            className="rounded bg-card px-2 py-0.5 font-dotmatrix text-[0.65rem] text-foreground"
-                          >
-                            {file}
-                          </span>
-                        ))}
+                          ))}
+                        </div>
+                      ) : null}
+                      <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
+                        <Button
+                          variant="secondary"
+                          size="sm"
+                          className="min-h-10 flex-1 active:bg-accent sm:min-h-8"
+                          onClick={() => decide(item.id, false)}
+                        >
+                          {labels?.reject ?? "Reject"}
+                        </Button>
+                        <Button
+                          size="sm"
+                          className="min-h-10 flex-1 sm:min-h-8"
+                          onClick={() => decide(item.id, true)}
+                        >
+                          <CheckIcon />
+                          {labels?.approve ?? "Approve"}
+                        </Button>
                       </div>
-                    ) : null}
-                    <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
-                      <Button
-                        variant="secondary"
-                        size="sm"
-                        className="min-h-10 flex-1 sm:min-h-8"
-                        onClick={() => decide(item.id, false)}
-                      >
-                        {labels?.reject ?? "Reject"}
-                      </Button>
-                      <Button
-                        size="sm"
-                        className="min-h-10 flex-1 sm:min-h-8"
-                        onClick={() => decide(item.id, true)}
-                      >
-                        <CheckIcon />
-                        {labels?.approve ?? "Approve"}
-                      </Button>
                     </div>
                   </div>
-                ) : null}
+                </div>
               </li>
             )
           })}

@@ -46,7 +46,10 @@ import { TodoBoard } from "@kumi/ui/todo-board"
 
 ## Motion
 
-- Row hover and text color transitions are eased tweens (`--ease-snappy`); global `prefers-reduced-motion` handling collapses them.
+- Each column list stages its rows in (`s02-list-in`), so a task moving columns re-enters with a short eased reveal instead of teleporting.
+- Column count badges roll in on change (keyed 240ms tween); row hover/active tints ease over `--duration-micro`.
+- Checkbox hit areas reach 44px on touch and the checked check pops with `s02-check-pop`.
+- `prefers-reduced-motion` collapses every animation to its final state.
 
 ## When to use
 

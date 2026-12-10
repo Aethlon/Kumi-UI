@@ -1,3 +1,4 @@
+import type * as React from "react"
 import { Users } from "@phosphor-icons/react"
 
 import { AgentMark, AgentStatusPill, AgentSurface } from "../agent-ui"
@@ -15,6 +16,19 @@ const COUNT_TONE: Record<string, string> = {
   failed: "text-rx-rose",
   paused: "text-muted-foreground",
   idle: "text-muted-foreground",
+}
+
+/* Remounts on change so the short eased entrance replays: counts roll. */
+function RollValue({ value }: { value: React.ReactNode }) {
+  return (
+    <span
+      key={String(value)}
+      data-motion="roll"
+      className="inline-block tabular-nums [animation:s02-item-in_240ms_var(--ease-snappy)]"
+    >
+      {value}
+    </span>
+  )
 }
 
 function aggregateStatus(members: SwarmStatusMember[]) {
@@ -40,6 +54,17 @@ function SwarmStatus({
   const done = members.filter((m) => m.status === "done").length
   const failed = members.filter((m) => m.status === "failed").length
   const percent = members.length > 0 ? Math.round((done / members.length) * 100) : 0
+  const overall = aggregateStatus(members)
+  const progressTone =
+    overall === "failed"
+      ? "rose"
+      : overall === "waiting"
+        ? "amber"
+        : overall === "done"
+          ? "emerald"
+          : overall === "running"
+            ? "brand"
+            : "muted"
 
   const counts = [
     { status: "running" as const, value: running },
@@ -61,34 +86,55 @@ function SwarmStatus({
           </span>
           <h3 className="text-sm font-normal text-foreground">{label}</h3>
         </div>
-        <AgentStatusPill status={aggregateStatus(members)} />
+        <span
+          key={overall}
+          data-motion="status"
+          className="inline-flex [animation:s02-item-in_200ms_var(--ease-snappy)]"
+        >
+          <AgentStatusPill status={overall} />
+        </span>
       </div>
 
-      <div className="flex flex-wrap items-center gap-1.5" aria-live="polite">
+      <div className="s02-list-in flex flex-wrap items-center gap-1.5" aria-live="polite">
         <span className="rounded-md border border-border/35 bg-muted/40 px-2 py-1 font-dotmatrix text-[0.65rem] whitespace-nowrap text-muted-foreground tabular-nums">
-          {members.length} AGENTS
+          <RollValue value={`${members.length} AGENTS`} />
         </span>
         {counts.map((c) => (
           <span
             key={c.status}
-            className="rounded-md border border-border/35 bg-muted/40 px-2 py-1 font-dotmatrix text-[0.65rem] whitespace-nowrap tabular-nums"
+            className="rounded-md border border-border/35 bg-muted/40 px-2 py-1 font-dotmatrix text-[0.65rem] whitespace-nowrap tabular-nums transition-colors duration-200 ease-[var(--ease-snappy)]"
           >
-            <span className={COUNT_TONE[c.status]}>{c.value}</span>{" "}
+            <span className={COUNT_TONE[c.status]}>
+              <RollValue value={c.value} />
+            </span>{" "}
             <span className="text-muted-foreground uppercase">{c.status}</span>
           </span>
         ))}
         <span className="rounded-md border border-border/35 bg-muted/40 px-2 py-1 font-dotmatrix text-[0.65rem] whitespace-nowrap text-muted-foreground tabular-nums">
-          {percent}% DONE
+          <RollValue value={`${percent}% DONE`} />
         </span>
       </div>
 
       <Progress
         value={percent}
+        data-tone={progressTone}
         aria-label={`${done} of ${members.length} swarm members done`}
+        className={cn(
+          "[&_[data-slot=progress-indicator]]:ease-[var(--ease-smooth)]",
+          progressTone === "rose"
+            ? "[&_[data-slot=progress-indicator]]:bg-rx-rose"
+            : progressTone === "amber"
+              ? "[&_[data-slot=progress-indicator]]:bg-rx-amber"
+              : progressTone === "emerald"
+                ? "[&_[data-slot=progress-indicator]]:bg-rx-emerald"
+                : progressTone === "brand"
+                  ? "[&_[data-slot=progress-indicator]]:bg-brand"
+                  : "[&_[data-slot=progress-indicator]]:bg-muted-foreground",
+        )}
       />
 
       {members.length === 0 ? (
-        <p className="text-xs font-normal text-muted-foreground">No swarm members yet.</p>
+        <p className="s02-pop-in text-xs font-normal text-muted-foreground">No swarm members yet.</p>
       ) : null}
 
       {meta ? (
@@ -107,7 +153,7 @@ function SwarmStatus({
               variant="secondary"
               aria-label={`Advance ${member.name}`}
               onClick={() => onAdvanceMember(member.id)}
-              className="gap-1.5 transition-transform duration-150 ease-[var(--ease-snappy)] motion-reduce:transition-none"
+              className="min-h-11 gap-1.5 transition-transform duration-150 ease-[var(--ease-snappy)] active:scale-95 motion-reduce:transition-none sm:min-h-6"
             >
               <AgentMark name={member.name} size="sm" active={member.status === "running"} />
               <span className="max-w-24 truncate">{member.name}</span>

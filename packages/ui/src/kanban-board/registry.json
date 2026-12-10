@@ -3,13 +3,13 @@
   "name": "kanban-board",
   "type": "registry:ui",
   "title": "Kanban Board",
-  "description": "Kumi Kanban Board component.",
+  "description": "Horizontally scrollable columns of draggable cards, with keyboard move controls and a polite live region for every move.",
   "category": "Agents",
   "version": "0.1.0",
   "status": "stable",
   "files": [
     {
-      "path": "packages/ui/src/agents/kanban-board/kanban-board.tsx",
+      "path": "packages/ui/src/kanban-board/kanban-board.tsx",
       "type": "registry:ui"
     }
   ],
@@ -19,5 +19,8 @@
     "keyboardNavigation": true,
     "responsive": true,
     "reducedMotion": true
-  }
+  },
+  "dependencies": ["@phosphor-icons/react"],
+  "registryDependencies": ["@kumi/icons", "@kumi/utils", "badge", "button", "card", "empty"],
+  "tags": ["kanban", "board", "columns", "drag", "workflow"]
 }

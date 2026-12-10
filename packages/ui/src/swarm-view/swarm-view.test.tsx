@@ -36,6 +36,18 @@ describe("SwarmView", () => {
     expect(swarmViewVariants({ variant: "panel" })).toContain("border-border/35")
   })
 
+  it("restages the roster on filter change and keeps chips at touch size", () => {
+    render(<SwarmView />)
+    const listBefore = screen.getByRole("list", { name: "Swarm roster" })
+    expect(listBefore.className).toContain("s02-list-in")
+    const chip = screen.getByRole("button", { name: "Needs you" })
+    expect(chip.className).toContain("min-h-11")
+    expect(chip.className).toContain("active:scale-[0.96]")
+    fireEvent.click(chip)
+    expect(chip.getAttribute("aria-pressed")).toBe("true")
+    expect(screen.getByRole("list", { name: "Swarm roster" })).not.toBe(listBefore)
+  })
+
   it("example selection follows the clicked row", () => {
     render(<Example />)
     fireEvent.click(screen.getByRole("button", { name: /Scout/ }))

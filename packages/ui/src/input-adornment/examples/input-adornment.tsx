@@ -47,3 +47,5 @@ export function InputAdornmentExample() {
     </div>
   )
 }
+
+export default InputAdornmentExample

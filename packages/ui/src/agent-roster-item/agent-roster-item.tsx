@@ -18,7 +18,8 @@ function AgentRosterItem({
   const clickable = Boolean(onSelect)
   const classes = cn(
     agentRosterItemVariants({ variant, size, selected }),
-    clickable && "cursor-pointer focus-visible:ring-3 focus-visible:ring-ring/50",
+    clickable &&
+      "min-h-11 cursor-pointer active:scale-[0.99] active:bg-muted focus-visible:ring-3 focus-visible:ring-ring/50 sm:min-h-0",
     className,
   )
 
@@ -49,8 +50,8 @@ function AgentRosterItem({
             weight="light"
             aria-hidden="true"
             className={cn(
-              "text-muted-foreground transition-opacity duration-150 ease-[var(--ease-snappy)]",
-              selected ? "opacity-100" : "opacity-0",
+              "text-muted-foreground transition-[opacity,transform] duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none",
+              selected ? "translate-x-0.5 text-brand opacity-100" : "opacity-0",
             )}
           />
         ) : null}
@@ -59,7 +60,12 @@ function AgentRosterItem({
   )
 
   return (
-    <li data-slot="agent-roster-item" {...props}>
+    <li
+      data-slot="agent-roster-item"
+      data-selected={selected || undefined}
+      data-status={agent.status}
+      {...props}
+    >
       {clickable ? (
         <button
           type="button"

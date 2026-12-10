@@ -27,7 +27,7 @@ function SwarmGrid({
     return (
       <div
         data-slot="swarm-grid"
-        className="w-full rounded-2xl border border-dashed border-border/35 bg-card px-4 py-6 text-center"
+        className="s02-pop-in w-full rounded-2xl border border-dashed border-border/35 bg-card px-4 py-6 text-center"
       >
         <p className="font-dotmatrix text-[0.68rem] text-muted-foreground">NO AGENTS IN THIS SWARM</p>
       </div>
@@ -38,22 +38,30 @@ function SwarmGrid({
     <ul
       data-slot="swarm-grid"
       aria-label={label}
-      className={cn(swarmGridVariants({ variant, size }), className)}
+      className={cn(swarmGridVariants({ variant, size }), "s02-list-in", className)}
       {...props}
     >
       {agents.map((agent) => {
         const selected = selectedName === agent.name
         const clickable = Boolean(onSelect)
         const classes = cn(
-          "flex h-full w-full flex-col gap-2 rounded-2xl border border-border/35 bg-card p-3 text-left transition-colors duration-150 ease-[var(--ease-snappy)] outline-none",
+          "group/tile flex h-full w-full flex-col gap-2 rounded-2xl border border-border/35 bg-card p-3 text-left outline-none transition-[background-color,border-color,box-shadow,transform] duration-200 ease-[var(--ease-snappy)] active:scale-[0.99] motion-reduce:transition-none",
           clickable && "cursor-pointer hover:bg-muted/40 focus-visible:ring-3 focus-visible:ring-ring/50",
-          selected && "bg-muted/60 shadow-[var(--shadow-surface)]",
+          selected && "bg-muted/60 shadow-[var(--shadow-surface)] ring-1 ring-border/50",
         )
         const body = (
           <>
             <div className="flex items-start justify-between gap-2">
               <AgentMark name={agent.name} size="md" active={agent.status === "running"} />
-              {agent.status ? <AgentStatusPill status={agent.status} /> : null}
+              {agent.status ? (
+                <span
+                  key={agent.status}
+                  data-motion="status"
+                  className="inline-flex [animation:s02-item-in_200ms_var(--ease-snappy)]"
+                >
+                  <AgentStatusPill status={agent.status} />
+                </span>
+              ) : null}
             </div>
             <div className="min-w-0">
               <p className="truncate text-sm font-normal text-foreground">{agent.name}</p>
@@ -70,8 +78,8 @@ function SwarmGrid({
                   weight="light"
                   aria-hidden="true"
                   className={cn(
-                    "shrink-0 text-muted-foreground transition-opacity duration-150 ease-[var(--ease-snappy)]",
-                    selected ? "opacity-100" : "opacity-0",
+                    "shrink-0 transition-[opacity,transform,color] duration-200 ease-[var(--ease-snappy)] group-hover/tile:translate-x-0.5 group-hover/tile:opacity-100 group-focus-visible/tile:translate-x-0.5 group-focus-visible/tile:opacity-100",
+                    selected ? "text-brand opacity-100" : "text-muted-foreground opacity-0",
                   )}
                 />
               ) : null}

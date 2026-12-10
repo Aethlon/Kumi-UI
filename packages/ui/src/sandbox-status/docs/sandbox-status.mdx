@@ -1,6 +1,6 @@
 # Sandbox status
 
-Environment health: CPU, memory and disk meters with restart. Agent components make execution visible: plans, tool calls, approvals, and handoffs.
+Environment health card for one sandbox: CPU, memory and disk meters, an honest run state, and a restart action that reports its own progress.
 
 ## Installation
 
@@ -13,61 +13,51 @@ npx shadcn@latest add @kumi/sandbox-status
 ```tsx
 import { SandboxStatus } from "@kumi/ui/sandbox-status"
 
-export default function SandboxStatusDemo() {
+export function SandboxStatusDemo() {
   return (
-    <div className="grid gap-3">
-      <SandboxStatus
-        name="Relay sandbox · us-east"
-        status="running"
-        cpu={38}
-        memory={61}
-        disk={72}
-        uptime="2h 14m"
-      />
-      <SandboxStatus
-        name="Relay sandbox · staging"
-        status="paused"
-        cpu={4}
-        memory={12}
-        disk={58}
-        uptime="19h 02m"
-      />
-    </div>
+    <SandboxStatus
+      name="Relay sandbox · us-east"
+      status="running"
+      cpu={38}
+      memory={61}
+      disk={72}
+      uptime="2h 14m"
+      onRestart={() => console.log("restart requested")}
+    />
   )
 }
 ```
 
 ## API
 
-- `className` — string. Additional classes merged onto the root element.
-- `children` — ReactNode. Content rendered inside the component, where it accepts children.
-- Native props — standard HTML attributes for the underlying element (such as `id`, `aria-label`, and event handlers) are forwarded where the component renders a native element.
-
-## Accessibility
-
-- Run state is written out in text (running, paused, blocked, done) — never color alone.
-- Approve / deny actions are real buttons reachable with Tab and operable with Enter or Space.
-- Interactive elements keep a visible focus-visible ring — it is never removed.
-- Icon-only controls carry an aria-label, and state is never conveyed by color alone.
-- Keyboard: `Tab` — Reach decision actions (approve, deny, undo).
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `name` | `string` | — | Sandbox display name; truncates instead of wrapping. |
+| `status` | `"running" \| "paused" \| "error"` | `"running"` | Run state. While a restart is in flight the card reports `running`. |
+| `cpu` / `memory` / `disk` | `number` | — | Percent used, clamped to 0–100 and printed beside each meter. |
+| `uptime` | `string` | — | Dotmatrix uptime readout. |
+| `onRestart` | `() => void` | — | Called once when Restart is pressed. The button disables itself for the ~900ms restart window. |
+| `className` | `string` | — | Merged onto the root element. |
 
 ## Motion
 
-- State morphs (pending → approved, running → complete) fade and shift a few pixels with ease-smooth.
-- Spinners and breathing dots are the only continuous motion, and they stop when the state settles.
-- prefers-reduced-motion is honoured globally, so motion collapses for users who request it.
-- Transitions are eased tweens only — never spring physics.
+- Meter percentages roll with a 240ms eased entrance whenever a reading changes.
+- Meter fills tween their width (`--ease-smooth`) instead of jumping.
+- The status pill and the restart label replay a short entrance on state change; the restart glyph spins only while restarting.
+- Restart is a real pressed state: `active:scale-[0.98]` plus a 44px touch target on small screens.
+- Meters stagger once on mount (`s02-list-in`, ≤ 290ms). Nothing loops.
+- `prefers-reduced-motion: reduce` collapses every tween to its end state; readings still render.
+
+## Accessibility
+
+- Status is written out in text (Running, Paused, Error) beside the dot — never color alone.
+- Restart is a native button, reachable with Tab, operable with Enter/Space, with a visible focus-visible ring.
+- While restarting the button is disabled and the card exposes `data-restarting`; the label changes to “Restarting”.
 
 ## When to use
 
-- Execution visibility: plans, tool calls, approvals and handoffs.
-- Every run state should be honest — running, paused, blocked, done.
+- When a sandbox's resource health and run state need to be visible at a glance.
 
 ## When not to use
 
-- For decorative status — if nothing is executing, show a badge instead.
-
-## Related
-
-- [`retry-policy-card`](#/docs/retry-policy-card) — Retry policy
-- [`agent-settings-panel`](#/docs/agent-settings-panel) — Agent settings
+- For a fleet overview, compose several cards in a list or use `swarm-status`.

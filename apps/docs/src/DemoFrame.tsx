@@ -22,7 +22,7 @@ import { CheckIcon, MoreHorizontalIcon } from "@kumi/icons"
 import { easeSnappy, fadeUp, staggerContainer } from "@kumi/ui/motion"
 import { cn } from "@kumi/utils"
 
-import type { DemoEntry } from "./demos"
+import { loadDemoComponent, type DemoEntry } from "./demos"
 import { CodeBlock } from "./CodeBlock"
 import { DemoControls } from "./DemoControls"
 import {
@@ -440,8 +440,36 @@ function StageDemo({
   )
 }
 
+/* Matte skeleton shown while a lazy example chunk loads — quiet token
+   surfaces only, and still when the user prefers reduced motion. */
+function DemoSkeleton() {
+  return (
+    <div aria-hidden className="flex w-full max-w-md flex-col gap-3">
+      <div className="h-24 animate-pulse rounded-2xl bg-muted motion-reduce:animate-none" />
+      <div className="h-3 w-2/3 animate-pulse rounded bg-muted motion-reduce:animate-none" />
+      <div className="h-3 w-1/2 animate-pulse rounded bg-muted motion-reduce:animate-none" />
+      <span className="sr-only">Loading preview…</span>
+    </div>
+  )
+}
+
+function LazyDemo({ slug, title }: { slug: string; title: string }) {
+  const Demo = loadDemoComponent(slug)
+  if (!Demo) {
+    return (
+      <p className="text-sm font-normal text-muted-foreground">
+        No preview available for {title}.
+      </p>
+    )
+  }
+  return (
+    <React.Suspense fallback={<DemoSkeleton />}>
+      <Demo />
+    </React.Suspense>
+  )
+}
+
 function DemoFrame({ entry }: { entry: DemoEntry }) {
-  const Demo = entry.Component
   const [copied, setCopied] = React.useState(false)
   const [fullscreen, setFullscreen] = React.useState(false)
   const [previewTheme, setPreviewTheme] = React.useState<PreviewTheme>("app")
@@ -525,7 +553,7 @@ function DemoFrame({ entry }: { entry: DemoEntry }) {
 
   const stageDotStyle = {
     backgroundImage:
-      "radial-gradient(color-mix(in srgb, var(--foreground) 13%, transparent) 1px, transparent 1px)",
+      "radial-gradient(color-mix(in srgb, var(--foreground) 20%, transparent) 1px, transparent 1px)",
     backgroundSize: "20px 20px",
   } as const
 
@@ -657,7 +685,7 @@ function DemoFrame({ entry }: { entry: DemoEntry }) {
                   fullWidth={FULL_WIDTH.has(entry.slug)}
                   values={values}
                 >
-                  <Demo />
+                  <LazyDemo slug={entry.slug} title={entry.title} />
                 </StageDemo>
               </div>
             </div>
@@ -730,7 +758,7 @@ function DemoFrame({ entry }: { entry: DemoEntry }) {
                     fullWidth={FULL_WIDTH.has(entry.slug)}
                     values={values}
                   >
-                    <Demo />
+                    <LazyDemo slug={entry.slug} title={entry.title} />
                   </StageDemo>
                 </div>
                 {hasControls ? (

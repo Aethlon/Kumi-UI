@@ -2,6 +2,7 @@ import * as React from "react"
 import { CaretRight, File, FileCode, FileText, Folder, FolderOpen, Image } from "@phosphor-icons/react"
 import type { Icon as PhosphorIcon } from "@phosphor-icons/react"
 
+import { useLongPress } from "@kumi/hooks"
 import { cn } from "@kumi/utils"
 import { fileTreeNavVariants, type FileTreeNavVariantProps } from "./file-tree-nav.variants"
 import type { FileTreeKind, FileTreeNode, FileTreeNavProps } from "./file-tree-nav.types"
@@ -44,6 +45,100 @@ function kindIcon(kind: FileTreeKind | undefined, expanded: boolean): PhosphorIc
   }
 }
 
+interface FileTreeNavRowProps {
+  row: FlatRow
+  isActive: boolean
+  tabIndex: number
+  disabled: boolean
+  onActivate: (node: FileTreeNode) => void
+  onFocusRow: (id: string) => void
+  onLongPress?: (node: FileTreeNode) => void
+}
+
+function FileTreeNavRow({ row, isActive, tabIndex, disabled, onActivate, onFocusRow, onLongPress }: FileTreeNavRowProps) {
+  const { node, depth, hasChildren, expanded } = row
+  const kind: FileTreeKind = node.kind ?? (hasChildren ? "folder" : "file")
+  const KindIcon = kindIcon(kind, expanded)
+  const longPress = useLongPress({
+    onLongPress: onLongPress ? () => onLongPress(node) : undefined,
+    disabled: !onLongPress || disabled || node.disabled,
+  })
+
+  function handleKeyDown(event: React.KeyboardEvent<HTMLButtonElement>) {
+    longPress.handlers.onKeyDown(event)
+    if ((event.shiftKey && event.key === "F10") || event.key === "ContextMenu") {
+      longPress.handlers.onClickCapture({
+        preventDefault() {},
+        stopPropagation() {},
+      } as unknown as React.MouseEvent)
+    }
+  }
+  return (
+    <button
+      type="button"
+      role="treeitem"
+      data-tree-item=""
+      data-tree-id={node.id}
+      data-depth={depth}
+      data-kind={kind}
+      data-holding={longPress.pressing || undefined}
+      aria-expanded={hasChildren ? expanded : undefined}
+      aria-selected={isActive}
+      aria-current={isActive ? "true" : undefined}
+      aria-disabled={node.disabled || undefined}
+      disabled={disabled || node.disabled}
+      tabIndex={tabIndex}
+      onClick={() => onActivate(node)}
+      onFocus={() => onFocusRow(node.id)}
+      {...longPress.handlers}
+      onKeyDown={handleKeyDown}
+      style={{ paddingLeft: `${depth * 16 + 8}px` }}
+      className={cn(
+        "relative flex min-h-11 w-full min-w-0 items-center gap-1.5 overflow-hidden rounded-lg py-1.5 pr-2 text-left font-normal text-muted-foreground transition-[background-color,color,transform] duration-[120ms] ease-[var(--ease-snappy)] hover:bg-accent/80 hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-[0.98] active:bg-accent disabled:pointer-events-none disabled:opacity-50 motion-reduce:transition-none motion-reduce:active:scale-100",
+        isActive && "bg-accent text-foreground",
+      )}
+    >
+      {hasChildren ? (
+        <CaretRight
+          size={16}
+          weight="light"
+          aria-hidden
+          className="shrink-0 transition-transform duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none"
+          style={{ transform: expanded ? "rotate(90deg)" : "rotate(0deg)" }}
+        />
+      ) : (
+        <span aria-hidden className="w-4 shrink-0" />
+      )}
+      <KindIcon
+        size={16}
+        weight="light"
+        aria-hidden
+        className={cn("shrink-0 transition-colors duration-150 ease-[var(--ease-snappy)]", isActive ? "text-brand" : "text-muted-foreground")}
+      />
+      <span className="min-w-0 flex-1 truncate">{node.label}</span>
+      {node.count !== undefined ? (
+        <span key={node.count} aria-hidden className="s02-pop-in shrink-0 font-dotmatrix text-xs text-muted-foreground tabular-nums motion-reduce:animate-none">
+          {node.count}
+        </span>
+      ) : null}
+      {kind !== "folder" && kind !== "file" ? (
+        <span aria-hidden className="hidden shrink-0 font-dotmatrix text-xs text-muted-foreground min-[420px]:inline">
+          {kind.toUpperCase()}
+        </span>
+      ) : null}
+      <span
+        aria-hidden
+        data-slot="file-tree-nav-hold"
+        className="absolute bottom-0 left-2 h-0.5 rounded-full bg-brand transition-[width] ease-linear motion-reduce:transition-none"
+        style={{
+          width: longPress.pressing ? "calc(100% - 1rem)" : "0%",
+          transitionDuration: longPress.pressing ? `${longPress.threshold}ms` : "120ms",
+        }}
+      />
+    </button>
+  )
+}
+
 /* Mixed file/folder tree: per-kind Phosphor glyphs, an active-file
    highlight, folder counts in dotmatrix, and basic tree keyboard
    support (↑/↓ move, → expand/step in, ← collapse/step to parent,
@@ -56,6 +151,7 @@ function FileTreeNav({
   activeId,
   defaultActiveId = null,
   onActiveChange,
+  onLongPress,
   label = "Files",
   disabled = false,
   variant,
@@ -147,62 +243,17 @@ function FileTreeNav({
   }
 
   function renderRow(row: FlatRow) {
-    const { node, depth, hasChildren, expanded } = row
-    const isActive = active === node.id
-    const kind: FileTreeKind = node.kind ?? (hasChildren ? "folder" : "file")
-    const KindIcon = kindIcon(kind, expanded)
     return (
-      <button
-        key={node.id}
-        type="button"
-        role="treeitem"
-        data-tree-item=""
-        data-tree-id={node.id}
-        data-depth={depth}
-        data-kind={kind}
-        aria-expanded={hasChildren ? expanded : undefined}
-        aria-selected={isActive}
-        aria-current={isActive ? "true" : undefined}
-        aria-disabled={node.disabled || undefined}
-        disabled={disabled || node.disabled}
-        tabIndex={focusTargetId === node.id ? 0 : -1}
-        onClick={() => activate(node)}
-        onFocus={() => setFocusedId(node.id)}
-        style={{ paddingLeft: `${depth * 16 + 8}px` }}
-        className={cn(
-          "flex w-full min-w-0 items-center gap-1.5 rounded-lg py-1.5 pr-2 text-left font-normal text-muted-foreground transition-[background-color,color] duration-150 ease-[var(--ease-snappy)] hover:bg-accent/80 hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50 motion-reduce:transition-none",
-          isActive && "bg-accent text-foreground",
-        )}
-      >
-        {hasChildren ? (
-          <CaretRight
-            size={16}
-            weight="light"
-            aria-hidden
-            className="shrink-0 transition-transform duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none"
-            style={{ transform: expanded ? "rotate(90deg)" : "rotate(0deg)" }}
-          />
-        ) : (
-          <span aria-hidden className="w-4 shrink-0" />
-        )}
-        <KindIcon
-          size={16}
-          weight="light"
-          aria-hidden
-          className={cn("shrink-0", isActive ? "text-brand" : "text-muted-foreground")}
-        />
-        <span className="min-w-0 flex-1 truncate">{node.label}</span>
-        {node.count !== undefined ? (
-          <span aria-hidden className="shrink-0 font-dotmatrix text-xs text-muted-foreground">
-            {node.count}
-          </span>
-        ) : null}
-        {kind !== "folder" && kind !== "file" ? (
-          <span aria-hidden className="hidden shrink-0 font-dotmatrix text-xs text-muted-foreground min-[420px]:inline">
-            {kind.toUpperCase()}
-          </span>
-        ) : null}
-      </button>
+      <FileTreeNavRow
+        key={row.node.id}
+        row={row}
+        isActive={active === row.node.id}
+        tabIndex={focusTargetId === row.node.id ? 0 : -1}
+        disabled={disabled}
+        onActivate={activate}
+        onFocusRow={setFocusedId}
+        onLongPress={onLongPress}
+      />
     )
   }
 
@@ -212,7 +263,11 @@ function FileTreeNav({
       if (!row || row.depth !== depth) return []
       const rows: React.ReactNode[] = [renderRow(row)]
       if (row.expanded && node.children?.length) {
-        rows.push(...renderNodes(node.children, depth + 1))
+        rows.push(
+          <div key={`${node.id}-group`} role="group" className="s02-list-in">
+            {renderNodes(node.children, depth + 1)}
+          </div>,
+        )
       }
       return rows
     })
@@ -227,7 +282,7 @@ function FileTreeNav({
       data-slot="file-tree-nav"
       id={id}
       onKeyDown={handleKeyDown}
-      className={cn(fileTreeNavVariants({ variant, size }), className)}
+      className={cn(fileTreeNavVariants({ variant, size }), "max-w-full overflow-x-auto overscroll-contain", className)}
     >
       {nodes.length ? (
         renderNodes(nodes, 0)

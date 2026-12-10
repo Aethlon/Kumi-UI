@@ -25,4 +25,20 @@ describe("ToolTraceRow", () => {
     fireEvent.click(screen.getByRole("button", { name: /vector_search/ }))
     expect(screen.getByRole("button", { name: /vector_search/ }).getAttribute("aria-pressed")).toBe("true")
   })
+
+  it("breathes the running dot and tweens the selected highlight", () => {
+    const { container } = render(
+      <ToolTraceRow name="fetch_telemetry" status="running" selected onSelect={() => {}} />,
+    )
+    const dot = container.querySelector('[data-status-dot="running"]')
+    expect(dot?.className).toContain("s02-breathe")
+    expect(dot?.className).toContain("motion-reduce:animate-none")
+
+    const button = screen.getByRole("button", { name: /fetch_telemetry/ })
+    expect(button.getAttribute("aria-pressed")).toBe("true")
+    expect(button.className).toContain("min-h-11")
+    expect(button.className).toContain("active:bg-accent/80")
+    expect(button.className).toContain("bg-accent/40")
+    expect(button.className).toContain("focus-visible:ring-3")
+  })
 })

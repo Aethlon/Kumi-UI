@@ -29,6 +29,17 @@ describe("AgentSwarm", () => {
     expect(agentSwarmVariants({ variant: "panel" })).toContain("border-border/35")
   })
 
+  it("marks the selected chip and keeps eased press feedback", () => {
+    const { container } = render(<AgentSwarm selectedName="Scribe" onSelectMember={() => undefined} />)
+    const chip = screen.getByRole("button", { name: /Scribe/ })
+    expect(chip.getAttribute("aria-pressed")).toBe("true")
+    expect(chip.getAttribute("data-selected")).toBe("true")
+    expect(chip.className).toContain("active:scale-[0.98]")
+    expect(chip.className).toContain("min-h-11")
+    expect(chip.className).toContain("duration-200")
+    expect(container.querySelector("ul.s02-list-in")).toBeTruthy()
+  })
+
   it("example selection follows the clicked member", () => {
     render(<Example />)
     fireEvent.click(screen.getByRole("button", { name: /Scribe/ }))

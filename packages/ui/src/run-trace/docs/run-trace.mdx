@@ -29,24 +29,20 @@ export default function RunTraceDemo() {
 
 ## API
 
-- `className` — string. Additional classes merged onto the root element.
-- `children` — ReactNode. Content rendered inside the component, where it accepts children.
-- Native props — standard HTML attributes for the underlying element (such as `id`, `aria-label`, and event handlers) are forwarded where the component renders a native element.
+- `spans` — `RunTraceSpan[]` (`{ id?, label, start, duration, depth?, tone?, meta? }`), all percentages of the trace window.
+- `title` / `subtitle` / `onSelect(span, index)` / `variant` (`default | quiet | inset`) / `size` (`sm | md | lg`) / `className`.
 
 ## Accessibility
 
-- Run state is written out in text (running, paused, blocked, done) — never color alone.
-- Approve / deny actions are real buttons reachable with Tab and operable with Enter or Space.
-- Interactive elements keep a visible focus-visible ring — it is never removed.
-- Icon-only controls carry an aria-label, and state is never conveyed by color alone.
-- Keyboard: `Tab` — Reach decision actions (approve, deny, undo).
+- Rows are real buttons with `aria-pressed` and an `aria-label` stating start and duration; the detail readout is `aria-live="polite"`.
+- Bar hues are always paired with a printed label and meta, and the tone repeats as a dot in the detail line.
+- Rows grow to 44px on touch and keep visible focus rings.
 
 ## Motion
 
-- State morphs (pending → approved, running → complete) fade and shift a few pixels with ease-smooth.
-- Spinners and breathing dots are the only continuous motion, and they stop when the state settles.
-- prefers-reduced-motion is honoured globally, so motion collapses for users who request it.
-- Transitions are eased tweens only — never spring physics.
+- Span bars grow from zero once on mount, staggered 30ms per row (capped at 10 rows, ≤300ms total); the delay is removed under reduced motion.
+- Selecting a span tweens its row surface and detail readout; the detail row collapses via grid rows on exit while the last selection stays readable.
+- Bar hues are semantic (sky plan, violet memory, emerald draft, amber verify, rose error), never the only signal.
 
 ## When to use
 

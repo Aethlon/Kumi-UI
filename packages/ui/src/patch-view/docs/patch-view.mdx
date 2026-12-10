@@ -37,6 +37,12 @@ import { PatchView } from "@kumi/ui/patch-view"
 - The copy button is a real `Button` with a visible focus ring; the `copied` state is announced via `aria-live="polite"`.
 - Add/delete lines are tinted with background colours only; `+`/`-` prefixes remain in the text.
 
+## Motion
+
+- Diff lines stagger in once on mount (\<=300ms) and the copy confirmation pops with a check.
+- The patch body scrolls inside `overscroll-contain`, and the copied state clears after two seconds so it can replay.
+- Reduced motion renders the finished diff immediately.
+
 ## Do / Don't
 
 - Do use it when the consumer needs the literal patch (apply, share, paste).

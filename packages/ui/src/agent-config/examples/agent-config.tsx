@@ -10,15 +10,48 @@ const PRESETS = {
 } as const
 
 type PresetName = keyof typeof PRESETS
+const PRESET_ORDER = Object.keys(PRESETS) as PresetName[]
+
+/* Living preview: a calm autoplay of the primary state change. It pauses on
+   hover/focus, hands over permanently on the first user interaction, and stays
+   static under prefers-reduced-motion. */
+function useLivingLoop(step: () => void, intervalMs = 2600) {
+  const [paused, setPaused] = React.useState(false)
+  const [handedOver, setHandedOver] = React.useState(false)
+  const stepRef = React.useRef(step)
+  stepRef.current = step
+  const reduceMotion =
+    typeof window !== "undefined" &&
+    !!window.matchMedia?.("(prefers-reduced-motion: reduce)").matches
+
+  React.useEffect(() => {
+    if (paused || handedOver || reduceMotion) return
+    const timer = window.setInterval(() => stepRef.current(), intervalMs)
+    return () => window.clearInterval(timer)
+  }, [paused, handedOver, reduceMotion, intervalMs])
+
+  return {
+    "data-autoplay": handedOver ? "handed-over" : reduceMotion ? "static" : paused ? "paused" : "on",
+    onMouseEnter: () => setPaused(true),
+    onMouseLeave: () => setPaused(false),
+    onFocus: () => setPaused(true),
+    onBlur: () => setPaused(false),
+    onPointerDown: () => setHandedOver(true),
+    onKeyDown: () => setHandedOver(true),
+  }
+}
 
 export default function AgentConfigDemo() {
   const [preset, setPreset] = React.useState<PresetName>("balanced")
   const active = PRESETS[preset]
+  const loop = useLivingLoop(() =>
+    setPreset((current) => PRESET_ORDER[(PRESET_ORDER.indexOf(current) + 1) % PRESET_ORDER.length]),
+  )
 
   return (
-    <div className="flex w-full max-w-md flex-col gap-3">
+    <div {...loop} className="flex w-full max-w-md flex-col gap-3">
       <div className="flex flex-wrap gap-1.5" role="group" aria-label="Config preset">
-        {(Object.keys(PRESETS) as PresetName[]).map((name) => (
+        {PRESET_ORDER.map((name) => (
           <Button
             key={name}
             type="button"

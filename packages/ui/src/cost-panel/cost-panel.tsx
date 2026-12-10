@@ -64,6 +64,7 @@ function CostPanel({
   const safeBudget = budget !== undefined ? Math.max(0, budget) : undefined
   const budgetPercent = safeBudget && safeBudget > 0 ? Math.min(100, Math.round((Math.max(0, totalCost) / safeBudget) * 100)) : 0
   const overBudget = safeBudget !== undefined && totalCost > safeBudget
+  const formattedTotal = format(totalCost)
 
   const stats = [
     calls !== undefined ? { label: "CALLS", value: calls.toLocaleString("en-US") } : null,
@@ -82,23 +83,47 @@ function CostPanel({
           ) : null}
         </p>
         {deltaPercent !== undefined ? (
-          <Badge variant="outline" className={cn("shrink-0 font-dotmatrix text-[0.65rem] tracking-widest tabular-nums uppercase", deltaPercent > 0 ? "text-rx-rose" : deltaPercent < 0 ? "text-rx-emerald" : "text-muted-foreground")}>
+          <Badge
+            variant="outline"
+            data-direction={deltaPercent > 0 ? "up" : deltaPercent < 0 ? "down" : "flat"}
+            className={cn(
+              "shrink-0 font-dotmatrix text-[0.65rem] tracking-widest tabular-nums uppercase transition-colors duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none",
+              deltaPercent > 0 ? "text-rx-rose" : deltaPercent < 0 ? "text-rx-emerald" : "text-muted-foreground",
+            )}
+          >
             {deltaPercent > 0 ? (
-              <TrendUp size={12} weight="light" aria-hidden />
+              <TrendUp size={12} weight="light" aria-hidden className="transition-transform duration-200 ease-[var(--ease-snappy)]" />
             ) : deltaPercent < 0 ? (
-              <TrendDown size={12} weight="light" aria-hidden />
+              <TrendDown size={12} weight="light" aria-hidden className="transition-transform duration-200 ease-[var(--ease-snappy)]" />
             ) : null}
-            {deltaPercent > 0 ? "+" : ""}{deltaPercent}%
+            <span className="sr-only">
+              {deltaPercent > 0 ? "Spend up" : deltaPercent < 0 ? "Spend down" : "Spend flat"}{" "}
+            </span>
+            {deltaPercent > 0 ? "+" : ""}
+            {deltaPercent}%
           </Badge>
         ) : null}
       </div>
 
-      <p className="min-w-0 truncate font-dotmatrix text-3xl font-normal text-foreground tabular-nums">{format(totalCost)}</p>
+      <p
+        aria-live="polite"
+        className="min-w-0 truncate font-dotmatrix text-3xl font-normal text-foreground tabular-nums"
+      >
+        <span
+          key={formattedTotal}
+          className="inline-block motion-safe:[animation:s02-item-in_240ms_var(--ease-snappy)_both]"
+        >
+          {formattedTotal}
+        </span>
+      </p>
 
       {stats.length > 0 ? (
-        <div className="grid grid-cols-3 gap-2">
+        <div className="s02-list-in grid grid-cols-3 gap-2">
           {stats.map((stat) => (
-            <div key={stat.label} className="min-w-0 rounded-lg border border-border/35 bg-muted/40 px-2 py-1.5">
+            <div
+              key={stat.label}
+              className="min-w-0 rounded-lg border border-border/35 bg-muted/40 px-2 py-1.5 transition-colors duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none"
+            >
               <p className="font-dotmatrix text-[0.6rem] tracking-widest whitespace-nowrap text-muted-foreground uppercase">{stat.label}</p>
               <p className="truncate font-dotmatrix text-sm text-foreground tabular-nums">{stat.value}</p>
             </div>
@@ -115,16 +140,28 @@ function CostPanel({
             aria-valuemax={100}
             aria-label={`${title} budget`}
             aria-valuetext={`${format(totalCost)} of ${format(safeBudget)} budget (${budgetPercent}%)`}
+            data-over-budget={overBudget || undefined}
             className="flex h-2 w-full overflow-hidden rounded-full bg-muted"
           >
             <span
-              className={cn("h-full rounded-full transition-[width] duration-500 ease-[var(--ease-smooth)] motion-reduce:transition-none", overBudget ? "bg-rx-rose" : budgetPercent >= 80 ? "bg-rx-amber" : "bg-brand")}
+              data-part="budget-fill"
+              className={cn(
+                "h-full rounded-full transition-[width,background-color] duration-500 ease-[var(--ease-smooth)] motion-reduce:transition-none",
+                overBudget ? "bg-rx-rose" : budgetPercent >= 80 ? "bg-rx-amber" : "bg-brand",
+              )}
               style={{ width: `${budgetPercent}%` }}
             />
           </div>
           <p className="flex flex-wrap items-baseline justify-between gap-x-3 font-dotmatrix text-xs tabular-nums">
-            <span className="text-foreground">{budgetPercent}% OF BUDGET</span>
-            <span className={overBudget ? "text-rx-rose" : "text-muted-foreground"}>
+            <span className="text-foreground">
+              <span
+                key={budgetPercent}
+                className="inline-block motion-safe:[animation:s02-item-in_240ms_var(--ease-snappy)_both]"
+              >
+                {budgetPercent}% OF BUDGET
+              </span>
+            </span>
+            <span className={cn("transition-colors duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none", overBudget ? "text-rx-rose" : "text-muted-foreground")}>
               {overBudget ? `OVER BY ${format(totalCost - safeBudget)}` : `${format(Math.max(0, safeBudget - totalCost))} LEFT`}
             </span>
           </p>

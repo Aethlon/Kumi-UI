@@ -123,13 +123,15 @@ function StepNav({
             </span>
           )
 
+        // Vertical: no end margins so the rail touches this node and the next (min-h-2 keeps the separation).
+        // Horizontal: mt equals the node center for the size (sm size-6 -> mt-3, md size-7 -> mt-3.5, lg size-9 -> mt-[18px]).
         const connector = !isLast ? (
           <span
             aria-hidden
+            data-rail
             className={cn(
-              vertical
-                ? "my-1 min-h-2 w-px flex-1"
-                : "mx-2 mt-3.5 h-px min-w-3 flex-1",
+              vertical ? "min-h-2 w-px flex-1" : "mx-2 h-px min-w-3 flex-1",
+              !vertical && (size === "sm" ? "mt-3" : size === "lg" ? "mt-[18px]" : "mt-3.5"),
               state === "complete" ? "bg-brand/70" : "bg-border/35",
             )}
           />

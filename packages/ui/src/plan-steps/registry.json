@@ -14,7 +14,7 @@
     }
   ],
   "dependencies": ["class-variance-authority"],
-  "registryDependencies": ["checkbox", "spinner", "status-indicator"],
+  "registryDependencies": ["@kumi/icons", "checkbox", "spinner", "status-indicator"],
   "capabilities": {
     "ssr": true,
     "darkMode": true,

@@ -66,16 +66,27 @@ function AlertCardPro({
       data-slot="alert-card-pro"
       data-level={level}
       data-acknowledged={isAcked || undefined}
-      className={cn(alertCardProVariants({ variant, size }), isAcked && "opacity-70", className)}
+      className={cn(
+        alertCardProVariants({ variant, size }),
+        "transition-[opacity,border-color,background-color] duration-200 ease-[var(--ease-snappy)]",
+        isAcked && "opacity-70",
+        className,
+      )}
       {...props}
     >
       <div className="flex items-start justify-between gap-3">
         <div className="flex min-w-0 items-center gap-2.5">
           <span
             aria-hidden
-            className="inline-flex size-8 shrink-0 items-center justify-center rounded-lg border border-border/35 bg-muted/50"
+            className="inline-flex size-8 shrink-0 items-center justify-center rounded-lg border border-border/35 bg-muted/50 transition-colors duration-200 ease-[var(--ease-snappy)]"
           >
-            <Icon size={16} weight="light" aria-hidden="true" className={LEVEL_CLASS[level]} />
+            <Icon
+              key={level}
+              size={16}
+              weight="light"
+              aria-hidden="true"
+              className={cn("s02-pop-in", LEVEL_CLASS[level])}
+            />
           </span>
           <span className="flex min-w-0 flex-col gap-0.5">
             <span className="truncate text-sm text-foreground">{title}</span>
@@ -92,35 +103,61 @@ function AlertCardPro({
           </span>
         </div>
         <Badge
+          key={level}
           variant="outline"
-          className={cn("shrink-0 font-dotmatrix text-[0.65rem]", LEVEL_BADGE_CLASS[level])}
+          className={cn(
+            "s02-pop-in shrink-0 font-dotmatrix text-[0.65rem] transition-colors duration-200 ease-[var(--ease-snappy)]",
+            LEVEL_BADGE_CLASS[level],
+          )}
         >
           {LEVEL_WORD[level]}
         </Badge>
       </div>
 
-      {message ? <p className="text-sm text-muted-foreground">{message}</p> : null}
+      {message ? (
+        <p key={message} className="s02-pop-in text-sm text-muted-foreground">
+          {message}
+        </p>
+      ) : null}
 
       <div className="flex flex-wrap items-center gap-2">
         {isAcked ? (
-          <Button type="button" variant="ghost" size="sm" disabled className="shrink-0 gap-1.5 text-muted-foreground">
-            <Check size={14} weight="light" aria-hidden="true" data-icon="inline-start" />
+          <Button
+            key="acked"
+            type="button"
+            variant="ghost"
+            size="sm"
+            disabled
+            className="s02-pop-in min-h-11 shrink-0 gap-1.5 text-muted-foreground sm:min-h-8"
+          >
+            <Check
+              size={14}
+              weight="light"
+              aria-hidden="true"
+              data-icon="inline-start"
+              className="s02-check-pop text-rx-emerald"
+            />
             Acknowledged
           </Button>
         ) : (
           <Button
+            key="ack"
             type="button"
             variant="secondary"
             size="sm"
             disabled={disabled}
             onClick={acknowledge}
-            className="shrink-0"
+            className="s02-pop-in min-h-11 shrink-0 sm:min-h-8"
           >
             {acknowledgeLabel}
           </Button>
         )}
         {isAcked ? (
-          <span aria-live="polite" className="font-dotmatrix text-xs text-muted-foreground tabular-nums">
+          <span
+            key={`${acknowledgedBy}-${acknowledgedAt}`}
+            aria-live="polite"
+            className="s02-pop-in font-dotmatrix text-xs text-muted-foreground tabular-nums"
+          >
             {acknowledgedBy ? `ACKED BY ${acknowledgedBy.toUpperCase()}` : "ACKED"}
             {acknowledgedAt ? ` · ${acknowledgedAt}` : ""}
           </span>
