@@ -1,0 +1,27 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "blocking-overlay",
+  "type": "registry:ui",
+  "title": "Blocking Overlay",
+  "description": "Modal blocker message with warning and destructive tones until the caller resolves it.",
+  "category": "Overlays",
+  "version": "0.1.0",
+  "status": "stable",
+  "tags": ["overlay", "blocking", "modal", "alert"],
+  "files": [
+    {
+      "path": "packages/ui/src/blocking-overlay/blocking-overlay.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "dependencies": ["class-variance-authority"],
+  "registryDependencies": ["button"],
+  "variants": { "variant": ["default", "warning", "destructive"], "size": ["sm", "md"] }
+}

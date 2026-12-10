@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "input-prefix",
+  "title": "Input Prefix",
+  "description": "Leading icon or symbol slot inside a field, around its Input.",
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "path": ".kumi-registry/input-prefix.tsx",
+      "content": "import { cn } from \"@/lib/utils\"\n\nimport type { InputPrefixProps } from \"./input-prefix.types\"\nimport { inputPrefixVariants, type InputPrefixVariantProps } from \"./input-prefix.variants\"\n\nfunction InputPrefix({\n  className,\n  size,\n  tone,\n  prefix,\n  children,\n  ...props\n}: InputPrefixProps & InputPrefixVariantProps) {\n  return (\n    <div\n      data-slot=\"input-prefix\"\n      className={cn(inputPrefixVariants({ size, tone }), className)}\n      {...props}\n    >\n      {prefix ? (\n        <span\n          data-slot=\"input-prefix-slot\"\n          aria-hidden=\"true\"\n          className=\"pointer-events-none absolute inset-y-0 left-0 flex items-center gap-1.5 pl-3 text-sm font-normal select-none [&>svg]:size-4 [&>svg]:shrink-0\"\n        >\n          {prefix}\n        </span>\n      ) : null}\n      {children}\n    </div>\n  )\n}\n\nexport { InputPrefix }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

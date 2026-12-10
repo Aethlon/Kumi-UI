@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "expandable-rows",
+  "type": "registry:ui",
+  "title": "Expandable Rows",
+  "description": "Table rows with a chevron toggle that reveals a spanning sub-row.",
+  "category": "Data display",
+  "version": "0.1.0",
+  "status": "stable",
+  "files": [
+    { "path": "packages/ui/src/expandable-rows/expandable-rows.tsx", "type": "registry:ui" }
+  ],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "dependencies": ["class-variance-authority"],
+  "registryDependencies": ["@kumi/icons", "@kumi/utils", "badge", "table"],
+  "variants": { "variant": ["default", "quiet"], "size": ["sm", "md"] },
+  "tags": ["expandable-rows", "table", "data-display"]
+}

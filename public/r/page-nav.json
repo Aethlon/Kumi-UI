@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "page-nav",
+  "title": "Page Nav",
+  "description": "A list of primary page links with a single current page.",
+  "registryDependencies": [
+    "badge",
+    "utils"
+  ],
+  "files": [
+    {
+      "path": ".kumi-registry/page-nav.tsx",
+      "content": "import * as React from \"react\"\n\nimport { cn } from \"@/lib/utils\"\n\nimport { Badge } from \"@/components/ui/badge\"\nimport { pageNavVariants, type PageNavVariantProps } from \"./page-nav.variants\"\nimport type { PageNavProps } from \"./page-nav.types\"\n\nconst linkClass = \"inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 font-normal transition-[background-color,color,transform] duration-150 ease-[var(--ease-snappy)] hover:bg-accent/80 hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none\"\n\nfunction PageNav({\n  items,\n  activeId,\n  defaultActiveId,\n  orientation = \"horizontal\",\n  onNavigate,\n  className,\n  variant,\n  size,\n  ...props\n}: PageNavProps & PageNavVariantProps) {\n  const [internal, setInternal] = React.useState<string | undefined>(\n    () => defaultActiveId ?? items.find((item) => !item.disabled)?.id,\n  )\n  const current = activeId ?? internal\n\n  return (\n    <nav\n      data-slot=\"page-nav\"\n      aria-label={props[\"aria-label\"] ?? \"Pages\"}\n      className={cn(pageNavVariants({ variant, size }), orientation === \"vertical\" && \"items-stretch\", className)}\n      {...props}\n    >\n      <ul className={cn(\"flex max-w-full flex-wrap items-center gap-1\", orientation === \"vertical\" && \"flex-col flex-nowrap items-stretch justify-center\")}>\n        {items.map((item) => {\n          const active = item.id === current\n          return (\n            <li key={item.id} className=\"flex\">\n              <a\n                href={item.href ?? `#${item.id}`}\n                data-active={active || undefined}\n                aria-current={active ? \"page\" : undefined}\n                aria-disabled={item.disabled || undefined}\n                tabIndex={item.disabled ? -1 : undefined}\n                className={cn(linkClass, active ? \"bg-accent text-foreground\" : \"text-muted-foreground\", item.disabled && \"pointer-events-none opacity-50\")}\n                onClick={(event) => {\n                  if (item.disabled) { event.preventDefault(); return }\n                  setInternal(item.id)\n                  onNavigate?.(item, event)\n                }}\n              >\n                {item.icon}\n                <span className=\"truncate\">{item.label}</span>\n                {item.badge ? <Badge variant=\"secondary\">{item.badge}</Badge> : null}\n              </a>\n            </li>\n          )\n        })}\n      </ul>\n    </nav>\n  )\n}\n\nexport { PageNav }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

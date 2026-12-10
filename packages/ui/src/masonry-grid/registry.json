@@ -1,0 +1,16 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "masonry-grid",
+  "type": "registry:ui",
+  "title": "Masonry Grid",
+  "description": "Variable-height items in balanced CSS columns that scale from two to four columns.",
+  "category": "Core",
+  "version": "0.1.0",
+  "status": "stable",
+  "tags": ["layout", "grid", "masonry", "gallery"],
+  "dependencies": ["class-variance-authority"],
+  "registryDependencies": ["@kumi/utils"],
+  "files": [{ "path": "packages/ui/src/masonry-grid/masonry-grid.tsx", "type": "registry:ui" }],
+  "capabilities": { "ssr": true, "darkMode": true, "keyboardNavigation": true, "responsive": true, "reducedMotion": true },
+  "variants": { "columns": ["2", "3", "4"], "gap": ["sm", "md", "lg"] }
+}

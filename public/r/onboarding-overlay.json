@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "onboarding-overlay",
+  "title": "Onboarding Overlay",
+  "description": "First-run welcome overlay with a checklist and dismiss actions.",
+  "dependencies": [
+    "@phosphor-icons/react"
+  ],
+  "registryDependencies": [
+    "button",
+    "icons",
+    "utils"
+  ],
+  "files": [
+    {
+      "path": ".kumi-registry/onboarding-overlay.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\nimport { Sparkle } from \"@phosphor-icons/react\"\n\nimport { CheckIcon, XIcon } from \"@/lib/icons\"\nimport { cn } from \"@/lib/utils\"\n\nimport { Button } from \"@/components/ui/button\"\nimport type { OnboardingOverlayProps } from \"./onboarding-overlay.types\"\nimport {\n  onboardingOverlayVariants,\n  type OnboardingOverlayVariantProps,\n} from \"./onboarding-overlay.variants\"\n\nfunction OnboardingOverlay({\n  title,\n  description,\n  eyebrow,\n  highlights,\n  primaryActionLabel = \"Get started\",\n  onPrimaryAction,\n  secondaryActionLabel,\n  onSecondaryAction,\n  closeLabel = \"Dismiss welcome\",\n  onDismiss,\n  open,\n  defaultOpen = true,\n  variant = \"default\",\n  size = \"md\",\n  className,\n}: OnboardingOverlayProps & OnboardingOverlayVariantProps) {\n  const titleId = React.useId()\n  const [internalOpen, setInternalOpen] = React.useState(defaultOpen)\n  const isOpen = open ?? internalOpen\n\n  if (!isOpen) return null\n\n  const dismiss = () => {\n    if (open === undefined) setInternalOpen(false)\n    onDismiss?.()\n  }\n\n  const handlePrimary = () => {\n    onPrimaryAction?.()\n    dismiss()\n  }\n\n  const handleSecondary = () => {\n    onSecondaryAction?.()\n    dismiss()\n  }\n\n  return (\n    <div\n      data-slot=\"onboarding-overlay\"\n      role=\"dialog\"\n      aria-modal=\"false\"\n      aria-labelledby={titleId}\n      className=\"s02-overlay-in absolute inset-0 z-40 flex items-center justify-center overflow-y-auto bg-background/85 p-3 sm:p-4\"\n    >\n      <div className={cn(onboardingOverlayVariants({ variant, size }), className)}>\n        <Button\n          variant=\"ghost\"\n          size=\"icon-xs\"\n          aria-label={closeLabel}\n          className=\"absolute top-3 right-3 text-muted-foreground hover:text-foreground\"\n          onClick={dismiss}\n        >\n          <XIcon aria-hidden />\n        </Button>\n        <div className=\"flex flex-col items-start gap-3\">\n          <span\n            aria-hidden\n            className={cn(\n              \"inline-flex size-11 items-center justify-center rounded-2xl border border-border/35 bg-muted text-brand\",\n              variant === \"brand\" && \"border-brand/45\"\n            )}\n          >\n            <Sparkle size={20} weight=\"light\" />\n          </span>\n          <div className=\"flex flex-col gap-1.5\">\n            {eyebrow ? (\n              <p className=\"font-dotmatrix text-[0.6875rem] tracking-wide text-brand uppercase\">\n                {eyebrow}\n              </p>\n            ) : null}\n            <p id={titleId} className=\"text-base font-normal text-foreground\">\n              {title}\n            </p>\n            {description ? (\n              <p className=\"text-sm font-normal text-muted-foreground\">\n                {description}\n              </p>\n            ) : null}\n          </div>\n          {highlights?.length ? (\n            <ul className=\"flex flex-col gap-2\">\n              {highlights.map((highlight) => (\n                <li\n                  key={highlight}\n                  className=\"flex items-center gap-2 text-sm font-normal text-foreground\"\n                >\n                  <CheckIcon aria-hidden className=\"shrink-0 text-rx-emerald\" />\n                  <span>{highlight}</span>\n                </li>\n              ))}\n            </ul>\n          ) : null}\n          <div className=\"mt-1 flex w-full flex-col-reverse gap-2 sm:flex-row sm:justify-end\">\n            {secondaryActionLabel ? (\n              <Button variant=\"ghost\" size=\"sm\" onClick={handleSecondary}>\n                {secondaryActionLabel}\n              </Button>\n            ) : null}\n            <Button size=\"sm\" onClick={handlePrimary}>\n              {primaryActionLabel}\n            </Button>\n          </div>\n        </div>\n      </div>\n    </div>\n  )\n}\n\nexport { OnboardingOverlay }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

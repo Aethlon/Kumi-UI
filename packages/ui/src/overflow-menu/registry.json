@@ -1,0 +1,50 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "overflow-menu",
+  "type": "registry:ui",
+  "title": "Overflow Menu",
+  "description": "An ellipsis icon button opening a compact dropdown of secondary actions.",
+  "category": "Overlays",
+  "version": "0.1.0",
+  "status": "stable",
+  "files": [
+    {
+      "path": "packages/ui/src/overflow-menu/overflow-menu.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "dependencies": [
+    "@base-ui/react",
+    "class-variance-authority",
+    "@phosphor-icons/react"
+  ],
+  "registryDependencies": [
+    "dropdown-menu",
+    "button"
+  ],
+  "variants": {
+    "variant": [
+      "default",
+      "quiet",
+      "panel"
+    ],
+    "size": [
+      "sm",
+      "md",
+      "lg"
+    ]
+  },
+  "tags": [
+    "overflow-menu",
+    "overlays",
+    "menu",
+    "ellipsis"
+  ]
+}

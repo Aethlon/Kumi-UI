@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "decision-card-pro",
+  "type": "registry:ui",
+  "title": "Decision Card Pro",
+  "description": "Record of a decision already made: chosen option, rationale, alternatives considered with tradeoffs, consequences and owner.",
+  "category": "Intelligence",
+  "version": "0.1.0",
+  "status": "stable",
+  "files": [
+    {
+      "path": "packages/ui/src/decision-card-pro/decision-card-pro.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "dependencies": ["@phosphor-icons/react", "class-variance-authority"],
+  "registryDependencies": ["badge", "button", "avatar"],
+  "variants": {
+    "variant": ["default", "muted", "quiet"],
+    "size": ["sm", "default", "lg"]
+  },
+  "tags": ["decision-card-pro", "intelligence", "decision", "rationale", "adr"]
+}

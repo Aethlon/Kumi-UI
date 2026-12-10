@@ -1,0 +1,47 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "error-frame",
+  "type": "registry:ui",
+  "title": "Error Frame",
+  "description": "Bordered error frame with rose signal, heading, copy and retry action.",
+  "category": "Core",
+  "version": "0.1.0",
+  "status": "stable",
+  "tags": [
+    "error",
+    "failure",
+    "retry",
+    "frame"
+  ],
+  "files": [
+    {
+      "path": "packages/ui/src/error-frame/error-frame.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "dependencies": [
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "@kumi/icons",
+    "@kumi/utils",
+    "empty"
+  ],
+  "variants": {
+    "variant": [
+      "default",
+      "quiet"
+    ],
+    "size": [
+      "sm",
+      "default"
+    ]
+  }
+}

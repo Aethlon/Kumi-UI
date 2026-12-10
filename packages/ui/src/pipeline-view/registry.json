@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "pipeline-view",
+  "type": "registry:ui",
+  "title": "Pipeline View",
+  "description": "A CI pipeline run view with stage rows, status badges, durations and a selectable stage detail.",
+  "category": "Developer",
+  "version": "0.1.0",
+  "status": "stable",
+  "files": [
+    {
+      "path": "packages/ui/src/pipeline-view/pipeline-view.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "dependencies": ["class-variance-authority", "@phosphor-icons/react"],
+  "registryDependencies": ["@kumi/utils", "@kumi/badge"],
+  "variants": {
+    "variant": ["default", "plain"],
+    "size": ["sm", "md", "lg"]
+  },
+  "tags": ["pipeline-view", "developer", "ci", "pipeline"]
+}

@@ -1,0 +1,29 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "summary-panel",
+  "type": "registry:ui",
+  "title": "Summary panel",
+  "description": "Multi-section summary panel with accessible section tabs.",
+  "category": "Intelligence",
+  "version": "0.1.0",
+  "status": "stable",
+  "tags": ["summary", "sections", "tabs", "panel", "highlights"],
+  "dependencies": ["@phosphor-icons/react", "class-variance-authority"],
+  "registryDependencies": ["@kumi/utils", "badge"],
+  "files": [
+    {
+      "path": "packages/ui/src/summary-panel/summary-panel.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "variants": {
+    "variant": ["card", "plain"]
+  }
+}

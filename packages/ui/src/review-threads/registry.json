@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "review-threads",
+  "type": "registry:ui",
+  "title": "Review Threads",
+  "description": "Review thread list with file/line anchors and resolve toggles.",
+  "category": "Developer",
+  "version": "0.1.0",
+  "status": "stable",
+  "files": [
+    {
+      "path": "packages/ui/src/review-threads/review-threads.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "tags": ["review-threads", "review", "threads", "resolve"],
+  "dependencies": ["@phosphor-icons/react", "class-variance-authority"],
+  "registryDependencies": ["avatar", "badge"],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "variants": {
+    "variant": ["default", "plain"],
+    "size": ["sm", "default", "lg"]
+  }
+}

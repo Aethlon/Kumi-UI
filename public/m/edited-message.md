@@ -1,0 +1,42 @@
+# Edited Message
+
+EditedMessage marks a message as edited and can reveal earlier versions inline in the thread.
+
+## When to use
+
+- Use it inside a conversation surface where its role is obvious from context.
+- Do not use it as a standalone page banner, form field, or global navigation.
+
+## Installation
+
+```bash
+npx shadcn@latest add @kumi/edited-message
+```
+
+## Usage
+
+```tsx
+<EditedMessage sender="Mira" time="09:12" history={[{ text: "Draft at noon.", time: "09:02" }]}>Final at noon.</EditedMessage>
+```
+
+## API
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `message` / `children` | `ReactNode` | — | Current body; `children` wins |
+| `history` | `EditedMessageHistoryItem[]` | `[]` | Earlier versions, newest first |
+| `showHistory` / `defaultShowHistory` | `boolean` | `false` | Controlled / uncontrolled history visibility |
+| `onShowHistoryChange` | `(show: boolean) => void` | — | Fired on toggle |
+| `editedLabel` | `string` | `"(edited)"` | Edit marker |
+| `sender` / `time` / `avatarLabel` | `string` | — | Header row; time is dotmatrix |
+
+## Accessibility
+
+- The history toggle is a real button with `aria-expanded`; the `(edited)` marker is text, not colour alone.
+- Interactive elements are real buttons with visible `focus-visible:ring-ring/50` rings and honour `prefers-reduced-motion` (`motion-reduce:transition-none` / reduced-motion motion checks).
+- Text truncates with `min-w-0` so layouts hold at 390px.
+
+## Do / Don't
+
+- Do use semantic tokens only; keep status meaning in words, not colour alone.
+- Don't add `font-bold`, raw palette classes, or a second nested card shadow.

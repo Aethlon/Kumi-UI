@@ -1,0 +1,50 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "sla-card",
+  "type": "registry:ui",
+  "title": "SLA Card",
+  "description": "Contract SLA attainment: measured uptime against the contracted target tick, with breach minutes.",
+  "category": "Intelligence",
+  "version": "0.1.0",
+  "status": "stable",
+  "files": [
+    {
+      "path": "packages/ui/src/sla-card/sla-card.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "tags": [
+    "sla-card",
+    "sla",
+    "contract",
+    "uptime",
+    "meter"
+  ],
+  "dependencies": [
+    "@base-ui/react",
+    "@phosphor-icons/react",
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "badge",
+    "progress"
+  ],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "variants": {
+    "variant": [
+      "default",
+      "plain"
+    ],
+    "size": [
+      "sm",
+      "default",
+      "lg"
+    ]
+  }
+}

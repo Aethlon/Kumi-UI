@@ -1,0 +1,27 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "word-cloud",
+  "type": "registry:ui",
+  "title": "Word Cloud",
+  "description": "Weighted word layout where type size encodes frequency; words are selectable buttons.",
+  "category": "Data display",
+  "version": "0.1.0",
+  "status": "stable",
+  "files": [
+    {
+      "path": "packages/ui/src/word-cloud/word-cloud.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "dependencies": ["class-variance-authority"],
+  "registryDependencies": ["@kumi/utils"],
+  "tags": ["word-cloud", "frequency", "weighted", "text", "terms"],
+  "variants": { "variant": ["default", "mono"], "size": ["sm", "md", "lg"] }
+}

@@ -1,0 +1,29 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "size-meter",
+  "type": "registry:ui",
+  "title": "Size Meter",
+  "description": "Bundle size meter that compares a current size against a budget with warning and over-budget states.",
+  "category": "Developer",
+  "version": "0.1.0",
+  "status": "stable",
+  "files": [
+    {
+      "path": "packages/ui/src/size-meter/size-meter.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "tags": ["size-meter", "bundle", "budget", "size", "meter"],
+  "dependencies": ["@base-ui/react", "@phosphor-icons/react", "class-variance-authority"],
+  "registryDependencies": ["progress"],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "variants": {
+    "variant": ["default", "plain"]
+  }
+}

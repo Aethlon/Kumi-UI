@@ -1,0 +1,33 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "postcode-input",
+  "type": "registry:ui",
+  "title": "Postcode Input",
+  "description": "Postcode field with US ZIP, UK postcode, and IN PIN patterns, live formatting, and a dotmatrix validity readout.",
+  "category": "Forms",
+  "version": "0.1.0",
+  "status": "stable",
+  "files": [
+    {
+      "path": "packages/ui/src/postcode-input/postcode-input.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "dependencies": [
+    "@base-ui/react",
+    "@phosphor-icons/react",
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "badge",
+    "input",
+    "label"
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "online-list",
+  "type": "registry:ui",
+  "title": "Online List",
+  "description": "Who is online right now, with presence dots and a labelled switch to include offline people.",
+  "category": "Conversation",
+  "version": "0.1.0",
+  "status": "stable",
+  "tags": ["conversation", "online", "presence", "filter"],
+  "dependencies": ["@base-ui/react", "class-variance-authority"],
+  "registryDependencies": ["@kumi/utils", "avatar", "switch"],
+  "files": [
+    {
+      "path": "packages/ui/src/online-list/online-list.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "variants": {
+    "variant": ["default", "plain"],
+    "size": ["sm", "md"],
+    "tone": ["neutral", "brand", "emerald", "amber", "rose", "sky", "violet"]
+  }
+}

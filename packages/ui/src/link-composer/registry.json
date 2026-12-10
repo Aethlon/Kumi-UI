@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "link-composer",
+  "type": "registry:ui",
+  "title": "Link Composer",
+  "description": "Link text and URL fields that insert Markdown links into a controlled draft.",
+  "category": "Composer",
+  "version": "0.1.0",
+  "status": "stable",
+  "files": [
+    {
+      "path": "packages/ui/src/link-composer/link-composer.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "dependencies": ["class-variance-authority", "@phosphor-icons/react"],
+  "registryDependencies": ["button", "input", "textarea", "utils"],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "tags": ["composer", "link", "markdown", "editor"],
+  "variants": {
+    "variant": ["default", "quiet"],
+    "size": ["sm", "md"]
+  }
+}

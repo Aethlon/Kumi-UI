@@ -1,0 +1,36 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "chat-footer",
+  "type": "registry:ui",
+  "title": "Chat Footer",
+  "description": "Bottom bar hosting the composer with an optional dotmatrix hint line.",
+  "category": "Conversation",
+  "version": "0.1.0",
+  "status": "stable",
+  "files": [
+    {
+      "path": "packages/ui/src/chat-footer/chat-footer.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "variants": {
+    "variant": [
+      "default",
+      "borderless"
+    ],
+    "size": [
+      "sm",
+      "md"
+    ]
+  },
+  "dependencies": [
+    "class-variance-authority"
+  ]
+}

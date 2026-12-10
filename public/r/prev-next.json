@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "prev-next",
+  "title": "Prev Next",
+  "description": "Previous and next action pair composed from Button, with anchor or button sides.",
+  "registryDependencies": [
+    "button",
+    "icons",
+    "utils"
+  ],
+  "files": [
+    {
+      "path": ".kumi-registry/prev-next.tsx",
+      "content": "import { ChevronLeftIcon, ChevronRightIcon } from \"@/lib/icons\"\nimport { cn } from \"@/lib/utils\"\nimport { Button } from \"@/components/ui/button\"\n\nimport { prevNextVariants, type PrevNextVariantProps } from \"./prev-next.variants\"\nimport type { PrevNextLink, PrevNextProps } from \"./prev-next.types\"\n\n/*\n * PrevNext - paired previous/next actions for articles and paged views.\n * Previous is a secondary Button on the left, Next is the primary Button\n * on the right. Either side renders an anchor (Button render pattern)\n * when it carries an href. A missing side leaves a spacer so the pair\n * keeps its alignment.\n */\n\nfunction renderSide(\n  side: PrevNextLink,\n  direction: \"prev\" | \"next\",\n  buttonVariant: \"secondary\" | \"default\",\n  buttonSize: \"sm\" | \"default\",\n  onSide?: React.MouseEventHandler<HTMLElement>,\n) {\n  const label = side.label ?? (direction === \"prev\" ? \"Previous\" : \"Next\")\n  const handleClick: React.MouseEventHandler<HTMLElement> = (event) => {\n    side.onClick?.(event)\n    onSide?.(event)\n  }\n\n  const content = (\n    <>\n      {direction === \"prev\" ? <ChevronLeftIcon data-icon=\"inline-start\" aria-hidden /> : null}\n      <span className=\"max-w-40 truncate sm:max-w-none\">{label}</span>\n      {direction === \"next\" ? <ChevronRightIcon data-icon=\"inline-end\" aria-hidden /> : null}\n    </>\n  )\n\n  if (side.href) {\n    return (\n      <Button\n        variant={buttonVariant}\n        size={buttonSize}\n        nativeButton={false}\n        disabled={side.disabled}\n        aria-label={direction === \"prev\" ? \"Go to previous\" : \"Go to next\"}\n        data-slot=\"prev-next-link\"\n        data-direction={direction}\n        onClick={handleClick}\n        render={\n          <a\n            href={side.href}\n            aria-disabled={side.disabled || undefined}\n            onClick={(event) => {\n              if (side.disabled) event.preventDefault()\n            }}\n          />\n        }\n      >\n        {content}\n      </Button>\n    )\n  }\n\n  return (\n    <Button\n      type=\"button\"\n      variant={buttonVariant}\n      size={buttonSize}\n      disabled={side.disabled}\n      aria-label={direction === \"prev\" ? \"Go to previous\" : \"Go to next\"}\n      data-slot=\"prev-next-link\"\n      data-direction={direction}\n      onClick={handleClick}\n    >\n      {content}\n    </Button>\n  )\n}\n\nfunction PrevNext({\n  prev,\n  next,\n  onPrev,\n  onNext,\n  variant = \"default\",\n  size = \"md\",\n  className,\n  \"aria-label\": ariaLabel = \"Related pages\",\n  ...props\n}: PrevNextProps & PrevNextVariantProps) {\n  const buttonSize = size === \"sm\" ? \"sm\" : \"default\"\n\n  return (\n    <nav\n      data-slot=\"prev-next\"\n      aria-label={ariaLabel}\n      className={cn(prevNextVariants({ variant, size }), className)}\n      {...props}\n    >\n      {prev ? (\n        renderSide(prev, \"prev\", \"secondary\", buttonSize, onPrev)\n      ) : (\n        <span aria-hidden className=\"flex-1\" />\n      )}\n      {next ? (\n        renderSide(next, \"next\", \"default\", buttonSize, onNext)\n      ) : (\n        <span aria-hidden className=\"flex-1\" />\n      )}\n    </nav>\n  )\n}\n\nexport { PrevNext }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

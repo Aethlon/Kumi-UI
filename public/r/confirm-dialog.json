@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "confirm-dialog",
+  "title": "Confirm dialog",
+  "description": "Destructive confirmation dialog with cancel and confirm actions.",
+  "registryDependencies": [
+    "alert-dialog",
+    "button",
+    "icons",
+    "utils"
+  ],
+  "files": [
+    {
+      "path": ".kumi-registry/confirm-dialog.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\n\nimport { TriangleAlertIcon } from \"@/lib/icons\"\nimport { cn } from \"@/lib/utils\"\n\nimport { Button } from \"@/components/ui/button\"\nimport {\n  AlertDialog,\n  AlertDialogAction,\n  AlertDialogCancel,\n  AlertDialogContent,\n  AlertDialogDescription,\n  AlertDialogFooter,\n  AlertDialogHeader,\n  AlertDialogMedia,\n  AlertDialogTitle,\n  AlertDialogTrigger,\n} from \"@/components/ui/alert-dialog\"\n\nimport {\n  confirmDialogVariants,\n  type ConfirmDialogVariantProps,\n} from \"./confirm-dialog.variants\"\nimport type { ConfirmDialogProps } from \"./confirm-dialog.types\"\n\nfunction ConfirmDialog({\n  open,\n  defaultOpen = false,\n  onOpenChange,\n  triggerLabel = \"Delete relay\",\n  title,\n  description,\n  meta,\n  confirmLabel = \"Delete\",\n  cancelLabel = \"Cancel\",\n  loading = false,\n  tone,\n  onConfirm,\n  onCancel,\n}: ConfirmDialogProps & ConfirmDialogVariantProps) {\n  const [uncontrolledOpen, setUncontrolledOpen] = React.useState(defaultOpen)\n  const isControlled = open !== undefined\n  const isOpen = isControlled ? open : uncontrolledOpen\n\n  const handleOpenChange = (next: boolean) => {\n    if (!isControlled) setUncontrolledOpen(next)\n    onOpenChange?.(next)\n  }\n\n  const handleConfirm = () => {\n    onConfirm?.()\n    handleOpenChange(false)\n  }\n\n  return (\n    <AlertDialog\n      open={isOpen}\n      onOpenChange={(next) => handleOpenChange(next)}\n    >\n      {triggerLabel !== null ? (\n        <AlertDialogTrigger\n          render={<Button variant=\"outline\" />}\n        >\n          {triggerLabel}\n        </AlertDialogTrigger>\n      ) : null}\n      <AlertDialogContent data-slot=\"confirm-dialog\">\n        <AlertDialogHeader>\n          <AlertDialogMedia className={cn(confirmDialogVariants({ tone }))}>\n            <TriangleAlertIcon aria-hidden />\n          </AlertDialogMedia>\n          <AlertDialogTitle>{title}</AlertDialogTitle>\n          {description ? (\n            <AlertDialogDescription>{description}</AlertDialogDescription>\n          ) : null}\n          {meta ? (\n            <p className=\"font-dotmatrix text-[0.7rem] tracking-wide text-muted-foreground uppercase\">\n              {meta}\n            </p>\n          ) : null}\n        </AlertDialogHeader>\n        <AlertDialogFooter>\n          <AlertDialogCancel onClick={() => onCancel?.()}>\n            {cancelLabel}\n          </AlertDialogCancel>\n          <AlertDialogAction\n            variant={tone === \"default\" ? \"default\" : \"destructive\"}\n            disabled={loading}\n            onClick={handleConfirm}\n          >\n            {confirmLabel}\n          </AlertDialogAction>\n        </AlertDialogFooter>\n      </AlertDialogContent>\n    </AlertDialog>\n  )\n}\n\nexport { ConfirmDialog }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

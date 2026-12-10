@@ -1,0 +1,25 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "model-selector-pro",
+  "type": "registry:ui",
+  "title": "Model Selector Pro",
+  "description": "Searchable, provider-grouped model select with context, price, and latency meta for the selection.",
+  "category": "Agents",
+  "version": "0.1.0",
+  "status": "stable",
+  "files": [{ "path": "packages/ui/src/model-selector-pro/model-selector-pro.tsx", "type": "registry:ui" }],
+  "tags": ["model-selector-pro", "model", "select", "search", "provider"],
+  "dependencies": ["@phosphor-icons/react", "class-variance-authority"],
+  "registryDependencies": ["select", "input", "badge"],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "variants": {
+    "variant": ["default", "plain"],
+    "size": ["sm", "default", "lg"]
+  }
+}

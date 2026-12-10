@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "message-group",
+  "title": "Message Group",
+  "description": "Sender-grouped turns with an optional divider header.",
+  "registryDependencies": [
+    "avatar",
+    "message",
+    "utils"
+  ],
+  "files": [
+    {
+      "path": ".kumi-registry/message-group.tsx",
+      "content": "import { cn } from \"@/lib/utils\"\r\n\r\nimport { Avatar, AvatarFallback } from \"@/components/ui/avatar\"\r\nimport { MessageGroup as BaseMessageGroup } from \"@/components/ui/message\"\r\nimport { messageGroupVariants, type MessageGroupVariantProps } from \"./message-group.variants\"\r\nimport type { MessageGroupProps } from \"./message-group.types\"\r\n\r\nfunction MessageGroup({\r\n  label,\r\n  time,\r\n  initials,\r\n  divider = false,\r\n  variant,\r\n  align = \"start\",\r\n  className,\r\n  children,\r\n  ...props\r\n}: MessageGroupProps & MessageGroupVariantProps) {\r\n  const showDivider = divider || variant === \"divided\"\r\n\r\n  return (\r\n    <section\r\n      data-slot=\"message-group\"\r\n      data-align={align}\r\n      className={cn(messageGroupVariants({ variant, align }), className)}\r\n      {...props}\r\n    >\r\n      {showDivider ? (\r\n        <div className=\"mb-3 flex items-center gap-3 px-1\">\r\n          <span aria-hidden className=\"h-px flex-1 bg-border/35\" />\r\n          <span className=\"font-dotmatrix text-[0.7rem] tracking-wide text-muted-foreground uppercase\">\r\n            {label ?? time ?? \"Conversation\"}\r\n          </span>\r\n          <span aria-hidden className=\"h-px flex-1 bg-border/35\" />\r\n        </div>\r\n      ) : label || time ? (\r\n        <div className=\"mb-2 flex items-center gap-2 px-1\">\r\n          {initials ? (\r\n            <Avatar size=\"sm\" className=\"rounded-lg\">\r\n              <AvatarFallback className=\"rounded-lg bg-muted font-dotmatrix text-[0.65rem] text-muted-foreground\">\r\n                {initials}\r\n              </AvatarFallback>\r\n            </Avatar>\r\n          ) : null}\r\n          {label ? <span className=\"truncate text-sm font-normal text-foreground/80\">{label}</span> : null}\r\n          {time ? (\r\n            <span className=\"shrink-0 font-dotmatrix text-[0.7rem] text-muted-foreground\">{time}</span>\r\n          ) : null}\r\n        </div>\r\n      ) : null}\r\n      <BaseMessageGroup data-slot=\"message-group-inner\" className=\"gap-3\">\r\n        {children}\r\n      </BaseMessageGroup>\r\n    </section>\r\n  )\r\n}\r\n\r\nexport { MessageGroup }\r\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

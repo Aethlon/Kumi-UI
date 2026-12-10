@@ -1,0 +1,36 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "signature-pad",
+  "type": "registry:ui",
+  "title": "Signature Pad",
+  "description": "Pointer-drawn signature canvas with stroke count, undo and clear.",
+  "category": "Forms",
+  "version": "0.1.0",
+  "status": "stable",
+  "files": [
+    {
+      "path": "packages/ui/src/signature-pad/signature-pad.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "dependencies": [
+    "@phosphor-icons/react",
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "badge",
+    "button"
+  ],
+  "tags": ["signature", "canvas", "form", "draw"],
+  "variants": {
+    "variant": ["default", "quiet"],
+    "size": ["sm", "md", "lg"]
+  }
+}

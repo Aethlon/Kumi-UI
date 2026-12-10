@@ -1,0 +1,29 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "stat-band",
+  "type": "registry:ui",
+  "title": "Stat Band",
+  "description": "Flat band of headline stats with trend badges — data-driven or declarative, optionally selectable.",
+  "category": "Core",
+  "version": "0.1.0",
+  "status": "stable",
+  "files": [
+    {
+      "path": "packages/ui/src/stat-band/stat-band.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "dependencies": [
+    "@phosphor-icons/react",
+    "class-variance-authority"
+  ],
+  "registryDependencies": ["badge"],
+  "tags": ["stats", "metrics", "band", "data"]
+}

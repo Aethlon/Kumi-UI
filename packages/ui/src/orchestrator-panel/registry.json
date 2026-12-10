@@ -1,0 +1,48 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "orchestrator-panel",
+  "type": "registry:ui",
+  "title": "Orchestrator Panel",
+  "description": "Delegation summary for an orchestrator: assignees, dispatch telemetry and per-task status.",
+  "category": "Agents",
+  "version": "0.1.0",
+  "status": "stable",
+  "files": [
+    {
+      "path": "packages/ui/src/orchestrator-panel/orchestrator-panel.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "tags": [
+    "orchestrator-panel",
+    "orchestrator",
+    "agents",
+    "delegation"
+  ],
+  "dependencies": [
+    "@phosphor-icons/react",
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "button",
+    "progress"
+  ],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "variants": {
+    "variant": [
+      "default",
+      "plain"
+    ],
+    "size": [
+      "sm",
+      "default",
+      "lg"
+    ]
+  }
+}

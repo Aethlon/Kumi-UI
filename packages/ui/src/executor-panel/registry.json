@@ -1,0 +1,48 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "executor-panel",
+  "type": "registry:ui",
+  "title": "Executor Panel",
+  "description": "Tool execution runs with durations, exit codes and succeeded or failed state.",
+  "category": "Agents",
+  "version": "0.1.0",
+  "status": "stable",
+  "files": [
+    {
+      "path": "packages/ui/src/executor-panel/executor-panel.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "tags": [
+    "executor-panel",
+    "executor",
+    "agents",
+    "tools"
+  ],
+  "dependencies": [
+    "@phosphor-icons/react",
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "button",
+    "progress"
+  ],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "variants": {
+    "variant": [
+      "default",
+      "plain"
+    ],
+    "size": [
+      "sm",
+      "default",
+      "lg"
+    ]
+  }
+}

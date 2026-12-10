@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "section-header",
+  "title": "Section Header",
+  "description": "Compact section header with eyebrow, h2 title, description, meta, actions, and a filters slot.",
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "path": ".kumi-registry/section-header.tsx",
+      "content": "﻿import { cn } from \"@/lib/utils\"\n\nimport {\n  sectionHeaderContentVariants,\n  sectionHeaderVariants,\n  type SectionHeaderContentVariantProps,\n  type SectionHeaderVariantProps,\n} from \"./section-header.variants\"\nimport type { SectionHeaderProps } from \"./section-header.types\"\n\nfunction SectionHeader({\n  eyebrow,\n  title,\n  description,\n  meta,\n  actions,\n  headingLevel = 2,\n  align = \"start\",\n  surface,\n  size,\n  className,\n  children,\n  ...props\n}: SectionHeaderProps & SectionHeaderVariantProps & SectionHeaderContentVariantProps) {\n  const Heading = (`h${headingLevel}`) as \"h2\" | \"h3\" | \"h4\"\n  const titleSize =\n    size === \"lg\"\n      ? \"text-2xl sm:text-3xl\"\n      : size === \"sm\"\n        ? \"text-lg\"\n        : \"text-xl sm:text-2xl\"\n\n  return (\n    <header\n      data-slot=\"section-header\"\n      data-align={align}\n      className={cn(sectionHeaderVariants({ surface }), className)}\n      {...props}\n    >\n      <div className={sectionHeaderContentVariants({ align })}>\n        {eyebrow ? (\n          <span className=\"font-dotmatrix text-xs tracking-wider text-brand uppercase\">{eyebrow}</span>\n        ) : null}\n        {title || actions ? (\n          <div\n            className={cn(\n              \"flex w-full flex-col gap-2\",\n              align === \"start\" ? \"sm:flex-row sm:items-start sm:justify-between\" : \"items-center\",\n            )}\n          >\n            <div className={cn(\"flex min-w-0 flex-col gap-1.5\", align === \"center\" && \"items-center text-center\")}>\n              {title ? (\n                <Heading\n                  data-slot=\"section-header-title\"\n                  className={cn(\"max-w-2xl font-semibold tracking-tight text-balance text-foreground\", titleSize)}\n                >\n                  {title}\n                </Heading>\n              ) : null}\n              {description ? (\n                <p data-slot=\"section-header-description\" className=\"max-w-2xl text-sm font-normal text-muted-foreground\">\n                  {description}\n                </p>\n              ) : null}\n            </div>\n            {actions ? (\n              <div data-slot=\"section-header-actions\" className=\"flex shrink-0 flex-wrap items-center gap-2\">\n                {actions}\n              </div>\n            ) : null}\n          </div>\n        ) : null}\n        {meta ? (\n          <p data-slot=\"section-header-meta\" className=\"font-dotmatrix text-xs text-muted-foreground\">\n            {meta}\n          </p>\n        ) : null}\n      </div>\n      {children ? (\n        <div data-slot=\"section-header-content\" className=\"mt-3 w-full\">\n          {children}\n        </div>\n      ) : null}\n    </header>\n  )\n}\n\nexport { SectionHeader }\r\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

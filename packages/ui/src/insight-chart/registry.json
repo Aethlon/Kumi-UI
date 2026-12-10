@@ -1,0 +1,25 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "insight-chart",
+  "type": "registry:ui",
+  "title": "Insight chart",
+  "description": "Bar chart with amber insight markers and a hover readout.",
+  "category": "Intelligence",
+  "version": "0.1.0",
+  "status": "stable",
+  "files": [
+    {
+      "path": "packages/ui/src/insight-chart/insight-chart.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "dependencies": ["class-variance-authority"],
+  "registryDependencies": ["@kumi/utils"]
+}

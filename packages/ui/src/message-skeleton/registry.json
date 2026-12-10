@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "message-skeleton",
+  "type": "registry:ui",
+  "title": "Message Skeleton",
+  "description": "Placeholder blocks for a single loading message.",
+  "category": "Conversation",
+  "version": "0.1.0",
+  "status": "stable",
+  "files": [
+    {
+      "path": "packages/ui/src/message-skeleton/message-skeleton.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "dependencies": ["class-variance-authority"],
+  "registryDependencies": ["skeleton"],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "variants": {
+    "variant": ["default", "quiet"],
+    "align": ["start", "end"],
+    "size": ["sm", "md", "lg"]
+  }
+}

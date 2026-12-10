@@ -1,0 +1,48 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "popover-panel",
+  "type": "registry:ui",
+  "title": "Popover Panel",
+  "description": "A generic anchored popover shell with a header, body slot, and optional footer actions.",
+  "category": "Overlays",
+  "version": "0.1.0",
+  "status": "stable",
+  "files": [
+    {
+      "path": "packages/ui/src/popover-panel/popover-panel.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "dependencies": [
+    "@base-ui/react",
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "popover",
+    "button"
+  ],
+  "variants": {
+    "variant": [
+      "default",
+      "quiet",
+      "panel"
+    ],
+    "size": [
+      "sm",
+      "md",
+      "lg"
+    ]
+  },
+  "tags": [
+    "popover-panel",
+    "overlays",
+    "shell"
+  ]
+}

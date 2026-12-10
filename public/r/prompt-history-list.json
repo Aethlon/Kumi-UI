@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "prompt-history-list",
+  "title": "Prompt History List",
+  "description": "Reusable rows of previously sent prompts with optional removal.",
+  "dependencies": [
+    "@phosphor-icons/react"
+  ],
+  "registryDependencies": [
+    "button",
+    "utils"
+  ],
+  "files": [
+    {
+      "path": ".kumi-registry/prompt-history-list.tsx",
+      "content": "import * as React from \"react\"\nimport { ArrowClockwise, X } from \"@phosphor-icons/react\"\n\nimport { cn } from \"@/lib/utils\"\n\nimport { Button } from \"@/components/ui/button\"\nimport { promptHistoryListVariants, type PromptHistoryListVariantProps } from \"./prompt-history-list.variants\"\nimport type { PromptHistoryListProps } from \"./prompt-history-list.types\"\n\nfunction PromptHistoryList({\n  items = [],\n  label,\n  emptyLabel = \"No prompts yet. Anything you send will appear here.\",\n  onReuse,\n  onRemove,\n  variant,\n  size,\n  className,\n  children,\n  ...props\n}: PromptHistoryListProps & PromptHistoryListVariantProps) {\n  return (\n    <div data-slot=\"prompt-history-list\" className={cn(\"flex w-full min-w-0 flex-col gap-2\", className)} {...props}>\n      {label ? (\n        <div className=\"flex items-center justify-between gap-2\">\n          <p className=\"text-xs font-normal text-muted-foreground\">{label}</p>\n          <span className=\"font-dotmatrix text-[0.65rem] text-muted-foreground tabular-nums\">\n            {items.length} {items.length === 1 ? \"PROMPT\" : \"PROMPTS\"}\n          </span>\n        </div>\n      ) : null}\n\n      {items.length === 0 ? (\n        <p\n          data-slot=\"prompt-history-empty\"\n          className=\"rounded-2xl border border-border/35 bg-background/85 px-4 py-6 text-center text-sm font-normal text-muted-foreground\"\n        >\n          {emptyLabel}\n        </p>\n      ) : (\n        <ul className=\"flex flex-col gap-1.5\">\n          {items.map((item) => (\n            <li key={item.id} data-slot=\"prompt-history-row\" className=\"flex min-w-0 items-stretch gap-1.5\">\n              <button\n                type=\"button\"\n                data-slot=\"prompt-history-reuse\"\n                aria-label={`Reuse prompt: ${item.text}`}\n                onClick={() => onReuse?.(item)}\n                className={cn(promptHistoryListVariants({ variant, size }), \"min-w-0 flex-1\")}\n              >\n                <ArrowClockwise size={14} weight=\"light\" aria-hidden className=\"shrink-0 text-brand\" />\n                <span className=\"flex min-w-0 flex-1 flex-col\">\n                  <span data-slot=\"prompt-history-text\" className=\"truncate text-sm font-normal text-foreground\">\n                    {item.text}\n                  </span>\n                  {item.source ? (\n                    <span className=\"truncate text-xs font-normal text-muted-foreground\">{item.source}</span>\n                  ) : null}\n                </span>\n                {item.meta ? (\n                  <span className=\"shrink-0 font-dotmatrix text-[0.65rem] text-muted-foreground tabular-nums\">\n                    {item.meta}\n                  </span>\n                ) : null}\n              </button>\n\n              {onRemove ? (\n                <Button\n                  type=\"button\"\n                  variant=\"ghost\"\n                  size=\"icon-sm\"\n                  data-slot=\"prompt-history-remove\"\n                  aria-label={`Remove from history: ${item.text}`}\n                  onClick={() => onRemove(item)}\n                  className=\"min-h-11 shrink-0 self-center text-muted-foreground hover:text-foreground sm:min-h-7\"\n                >\n                  <X size={14} weight=\"light\" aria-hidden />\n                </Button>\n              ) : null}\n            </li>\n          ))}\n        </ul>\n      )}\n\n      {children}\n    </div>\n  )\n}\n\nexport { PromptHistoryList }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

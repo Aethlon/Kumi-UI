@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "cohort-table",
+  "type": "registry:ui",
+  "title": "Cohort Table",
+  "description": "Cohort retention grid with opacity-step shading, cohort sizes, a legend and selectable cells.",
+  "category": "Data display",
+  "version": "0.1.0",
+  "status": "stable",
+  "tags": ["cohort", "retention", "heatmap", "table"],
+  "dependencies": ["@phosphor-icons/react", "class-variance-authority"],
+  "registryDependencies": ["@kumi/utils", "@kumi/table"],
+  "files": [
+    {
+      "path": "packages/ui/src/cohort-table/cohort-table.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "variants": {
+    "variant": ["default", "quiet"],
+    "size": ["sm", "md", "lg"]
+  }
+}

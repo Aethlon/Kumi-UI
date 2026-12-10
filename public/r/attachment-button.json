@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "attachment-button",
+  "title": "Attachment Button",
+  "description": "Composer attach button with a dotmatrix attachment count badge and capacity disabling.",
+  "dependencies": [
+    "@phosphor-icons/react"
+  ],
+  "registryDependencies": [
+    "badge",
+    "button",
+    "utils"
+  ],
+  "files": [
+    {
+      "path": ".kumi-registry/attachment-button.tsx",
+      "content": "import { Paperclip } from \"@phosphor-icons/react\"\n\nimport { cn } from \"@/lib/utils\"\n\nimport { Badge } from \"@/components/ui/badge\"\nimport { Button } from \"@/components/ui/button\"\nimport { attachmentButtonVariants, type AttachmentButtonVariantProps } from \"./attachment-button.variants\"\nimport type { AttachmentButtonProps } from \"./attachment-button.types\"\n\n/*\n * AttachmentButton — the composer's attach affordance. Shows the running\n * attachment count as a dotmatrix badge and disables itself at capacity.\n */\nfunction AttachmentButton({\n  label = \"Attach\",\n  count = 0,\n  maxCount,\n  disabled = false,\n  onAttach,\n  variant,\n  size,\n  className,\n  type = \"button\",\n  \"aria-label\": ariaLabel,\n  ...props\n}: AttachmentButtonProps & AttachmentButtonVariantProps) {\n  const atCapacity = maxCount !== undefined && count >= maxCount\n  const isDisabled = disabled || atCapacity\n  const countLabel =\n    maxCount !== undefined ? `${count} of ${maxCount} attachments` : `${count} attachment${count === 1 ? \"\" : \"s\"}`\n\n  return (\n    <span data-slot=\"attachment-button\" className={cn(\"relative inline-flex\", attachmentButtonVariants({ variant, size }))}>\n      <Button\n        type={type}\n        variant={variant === \"quiet\" ? \"ghost\" : \"outline\"}\n        size={size === \"sm\" ? \"sm\" : \"default\"}\n        disabled={isDisabled}\n        aria-disabled={isDisabled || undefined}\n        aria-label={ariaLabel ?? (count > 0 ? `${label} file, ${countLabel}` : `Attach file`)}\n        data-count={count}\n        onClick={onAttach}\n        className={cn(\"rounded-lg border-border/35\", className)}\n        {...props}\n      >\n        <Paperclip data-icon=\"inline-start\" aria-hidden />\n        {label}\n        {count > 0 ? (\n          <Badge\n            variant=\"secondary\"\n            aria-label={countLabel}\n            className=\"ml-1 h-5 min-w-5 px-1 font-dotmatrix text-brand tabular-nums\"\n          >\n            {count}\n          </Badge>\n        ) : null}\n      </Button>\n      {atCapacity ? <span className=\"sr-only\">Attachment limit reached</span> : null}\n    </span>\n  )\n}\n\nexport { AttachmentButton }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

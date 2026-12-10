@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "gauge-card",
+  "title": "Gauge Card",
+  "description": "Card wrapping the shared Gauge arc with a raw-value header and hairline meta rows.",
+  "registryDependencies": [
+    "gauge",
+    "utils"
+  ],
+  "files": [
+    {
+      "path": ".kumi-registry/gauge-card.tsx",
+      "content": "import { cn } from \"@/lib/utils\"\n\nimport { Gauge } from \"@/components/ui/gauge\"\nimport { gaugeCardVariants, type GaugeCardVariantProps } from \"./gauge-card.variants\"\nimport type { GaugeCardProps } from \"./gauge-card.types\"\n\nfunction formatValue(value: number) {\n  return Number.isInteger(value) ? String(value) : String(Math.round(value * 10) / 10)\n}\n\nfunction GaugeCard({\n  label,\n  value,\n  min = 0,\n  max = 100,\n  unit,\n  rows,\n  footer,\n  className,\n  variant,\n  size,\n  ...props\n}: GaugeCardProps & GaugeCardVariantProps) {\n  const range = max - min\n  const clampedValue = Math.min(max, Math.max(min, value))\n  const percent = range > 0 ? ((clampedValue - min) / range) * 100 : 0\n\n  return (\n    <div\n      data-slot=\"gauge-card\"\n      className={cn(gaugeCardVariants({ variant, size }), className)}\n      {...props}\n    >\n      <div className=\"flex items-baseline justify-between gap-3\">\n        <p className=\"text-micro text-muted-foreground\">{label}</p>\n        <p className=\"font-dotmatrix text-sm text-foreground tabular-nums\">\n          {formatValue(clampedValue)}\n          {unit ? <span className=\"text-xs text-muted-foreground\">{unit}</span> : null}\n        </p>\n      </div>\n      <div className=\"flex justify-center\">\n        <Gauge value={percent} label={label} />\n      </div>\n      {rows && rows.length > 0 ? (\n        <dl className=\"divide-y divide-border/35 border-t border-border/35\">\n          {rows.map((row) => (\n            <div key={row.label} className=\"flex items-baseline justify-between gap-3 py-1.5 first:pt-2.5\">\n              <dt className=\"text-xs font-normal text-muted-foreground\">{row.label}</dt>\n              <dd className=\"font-dotmatrix text-xs text-foreground tabular-nums\">{row.value}</dd>\n            </div>\n          ))}\n        </dl>\n      ) : null}\n      {footer ? <div className=\"border-t border-border/35 pt-2\">{footer}</div> : null}\n    </div>\n  )\n}\n\nexport { GaugeCard }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

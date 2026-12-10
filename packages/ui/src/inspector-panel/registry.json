@@ -1,0 +1,47 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "inspector-panel",
+  "type": "registry:ui",
+  "title": "Inspector Panel",
+  "description": "A right-rail inspector with collapsible sections of label/value rows.",
+  "category": "Overlays",
+  "version": "0.1.0",
+  "status": "stable",
+  "files": [
+    {
+      "path": "packages/ui/src/inspector-panel/inspector-panel.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "dependencies": [
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "button"
+  ],
+  "variants": {
+    "variant": [
+      "default",
+      "quiet",
+      "panel"
+    ],
+    "size": [
+      "sm",
+      "md",
+      "lg"
+    ]
+  },
+  "tags": [
+    "inspector-panel",
+    "overlays",
+    "inspector",
+    "sections"
+  ]
+}

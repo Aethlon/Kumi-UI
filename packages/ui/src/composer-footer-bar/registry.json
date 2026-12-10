@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "composer-footer-bar",
+  "type": "registry:ui",
+  "title": "Composer footer bar",
+  "description": "Keyboard-hint, counter, and actions strip that sits under a composer field.",
+  "category": "Composer",
+  "version": "0.1.0",
+  "status": "stable",
+  "files": [
+    {
+      "path": "packages/ui/src/composer-footer-bar/composer-footer-bar.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "tags": ["composer", "footer", "hints", "counter"],
+  "dependencies": [],
+  "registryDependencies": ["kbd"],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "variants": {
+    "variant": ["default", "flush", "compact"],
+    "size": ["sm", "md"]
+  }
+}

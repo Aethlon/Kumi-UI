@@ -1,0 +1,49 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "dev-console",
+  "type": "registry:ui",
+  "title": "Dev Console",
+  "description": "Terminal-style developer console with command input and streamed output lines.",
+  "category": "Developer",
+  "version": "0.1.0",
+  "status": "stable",
+  "files": [
+    {
+      "path": "packages/ui/src/dev-console/dev-console.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "dependencies": [
+    "class-variance-authority",
+    "@phosphor-icons/react"
+  ],
+  "registryDependencies": [
+    "button",
+    "input"
+  ],
+  "variants": {
+    "variant": [
+      "default",
+      "quiet",
+      "panel"
+    ],
+    "size": [
+      "sm",
+      "md",
+      "lg"
+    ]
+  },
+  "tags": [
+    "dev-console",
+    "developer",
+    "console",
+    "terminal"
+  ]
+}

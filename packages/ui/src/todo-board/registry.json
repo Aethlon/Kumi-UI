@@ -1,0 +1,28 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "todo-board",
+  "type": "registry:ui",
+  "title": "Todo Board",
+  "description": "Mini to-do/doing/done board where checking a task moves it.",
+  "category": "Agents",
+  "version": "0.1.0",
+  "status": "stable",
+  "files": [
+    {
+      "path": "packages/ui/src/todo-board/todo-board.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "dependencies": ["class-variance-authority"],
+  "registryDependencies": ["badge", "checkbox"],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "variants": {
+    "variant": ["card", "plain"]
+  }
+}

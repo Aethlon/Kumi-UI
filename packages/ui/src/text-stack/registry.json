@@ -1,0 +1,48 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "text-stack",
+  "type": "registry:ui",
+  "title": "Text stack",
+  "description": "Title, subtitle and dotmatrix meta stacked in one min-width-safe column.",
+  "category": "Core",
+  "version": "0.1.0",
+  "status": "stable",
+  "tags": [
+    "text",
+    "title",
+    "subtitle",
+    "meta",
+    "stack"
+  ],
+  "dependencies": [
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "@kumi/utils"
+  ],
+  "files": [
+    {
+      "path": "packages/ui/src/text-stack/text-stack.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "variants": {
+    "align": [
+      "start",
+      "center",
+      "end"
+    ],
+    "size": [
+      "sm",
+      "default",
+      "lg"
+    ]
+  }
+}

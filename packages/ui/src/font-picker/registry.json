@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "font-picker",
+  "type": "registry:ui",
+  "title": "Font picker",
+  "description": "Pick a system font family from previews rendered in each face.",
+  "category": "Forms",
+  "version": "0.1.0",
+  "status": "stable",
+  "files": [
+    {
+      "path": "packages/ui/src/font-picker/font-picker.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "dependencies": [],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  }
+}

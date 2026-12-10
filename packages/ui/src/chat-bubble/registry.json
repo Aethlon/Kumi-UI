@@ -1,0 +1,37 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "chat-bubble",
+  "type": "registry:ui",
+  "title": "Chat Bubble",
+  "description": "Role-toned chat bubble composing the Bubble primitive.",
+  "category": "Conversation",
+  "version": "0.1.0",
+  "status": "stable",
+  "files": [
+    {
+      "path": "packages/ui/src/chat-bubble/chat-bubble.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "variants": {
+    "tone": [
+      "user",
+      "assistant",
+      "system",
+      "tool"
+    ]
+  },
+  "dependencies": [
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "bubble"
+  ]
+}

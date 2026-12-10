@@ -1,0 +1,47 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "chart-header",
+  "type": "registry:ui",
+  "title": "Chart Header",
+  "description": "Chart title with a one-line insight, telemetry meta, badge and action slot.",
+  "category": "Data display",
+  "version": "0.1.0",
+  "status": "stable",
+  "files": [
+    {
+      "path": "packages/ui/src/chart-header/chart-header.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "dependencies": [
+    "class-variance-authority",
+    "@phosphor-icons/react"
+  ],
+  "registryDependencies": [
+    "badge"
+  ],
+  "variants": {
+    "variant": [
+      "default",
+      "quiet",
+      "panel"
+    ],
+    "size": [
+      "sm",
+      "md",
+      "lg"
+    ]
+  },
+  "tags": [
+    "chart",
+    "header",
+    "data-display"
+  ]
+}

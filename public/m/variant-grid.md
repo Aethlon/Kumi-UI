@@ -1,6 +1,6 @@
 # Variant grid
 
-Seed by style matrix of variants from one prompt with a selected cell. Generative components render agent-returned interfaces and artifacts inside chat.
+Seed × style exploration matrix rendering unique SVG horizon variations for each `(seed, style)` intersection from one shared prompt, with active cell selection (`selectedId` / `onSelect`).
 
 ## Installation
 
@@ -11,41 +11,44 @@ npx shadcn@latest add @kumi/variant-grid
 ## Usage
 
 ```tsx
-import { VariantGrid } from "@/components/ui/variant-grid"
+import {
+  VariantGrid,
+  DEFAULT_VARIANT_SEEDS,
+  DEFAULT_VARIANT_STYLES,
+} from "@kumi/ui/variant-grid"
 
-export default VariantGridExample
+export default function Demo() {
+  return (
+    <VariantGrid
+      prompt="solstice tower above calm obsidian sea"
+      seeds={DEFAULT_VARIANT_SEEDS}
+      styles={DEFAULT_VARIANT_STYLES}
+      onSelect={(cell) => console.log("Chosen cell:", cell.seed, cell.style)}
+    />
+  )
+}
 ```
 
 ## API
 
-- `className` — string. Additional classes merged onto the root element.
-- `children` — ReactNode. Content rendered inside the component, where it accepts children.
-- Native props — standard HTML attributes for the underlying element (such as `id`, `aria-label`, and event handlers) are forwarded where the component renders a native element.
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `seeds` | `(number \| string)[]` | `[42107, 90210, 137]` | Row axis seeds |
+| `styles` | `string[]` | `["Photo", "Anime", "3D"]` | Column axis style names |
+| `prompt` | `string` | — | Shared prompt caption shown above the matrix |
+| `selectedId` | `string \| null` | — | Controlled selected cell id (`"${seed}::${style}"`) |
+| `defaultSelectedId` | `string \| null` | `null` | Initial uncontrolled cell id |
+| `onSelect` | `(cell: VariantGridCell) => void` | — | Fires with `{ id, seed, style }` when a matrix cell is clicked |
+| `variant` | `"default" \| "quiet"` | `"default"` | Cell background prominence |
+| `size` | `"sm" \| "md"` | `"md"` | Base text and cell proportions |
+| `className` | `string` | — | Additional classes on root container |
 
 ## Accessibility
 
-- Generated content keeps a labelled container; interactive results announce their state in text.
-- Version labels are real text, so a revision is never identified by position alone.
-- Interactive elements keep a visible focus-visible ring — it is never removed.
-- Icon-only controls carry an aria-label, and state is never conveyed by color alone.
-- Keyboard: `Tab` — Reach the artifact's controls.
-
-## Motion
-
-- Artifacts enter once with ease-smooth; interactive widgets keep state changes to opacity and color.
-- Playing / breathing states are slow alive cues, disabled under reduced-motion.
-- Transitions are eased tweens only — never spring physics.
-
-## When to use
-
-- Agent-returned interfaces inside chat.
-- Artifacts are versioned: label the revision.
-
-## When not to use
-
-- When a plain answer is clearer — generated UI is for interactive results.
+- Exposes structured grid cells with explicit accessible labels naming both seed and style (`aria-pressed` / active `--brand` hairline).
+- Zero hardcoded colors or external images — cells generate crisp token-driven SVG compositions deterministically from `(seed, style)`.
 
 ## Related
 
-- [`video-card`](#/docs/video-card) — Video card
-- [`widget-card`](#/docs/widget-card) — Widget card
+- `seed-control` and `style-picker` for adjusting the matrix axes before generation.
+- `generation-card` for promoting a selected cell into final post-processing.

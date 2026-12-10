@@ -1,0 +1,25 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "two-column-layout",
+  "type": "registry:ui",
+  "title": "Two Column Layout",
+  "description": "Two-column composition with ratio variants, a chromed trail column and stacking below the md breakpoint.",
+  "category": "Core",
+  "version": "0.1.0",
+  "status": "stable",
+  "files": [
+    {
+      "path": "packages/ui/src/two-column-layout/two-column-layout.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "dependencies": ["class-variance-authority"],
+  "tags": ["two-column", "layout", "responsive", "split"]
+}

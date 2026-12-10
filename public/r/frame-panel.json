@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "frame-panel",
+  "title": "Frame panel",
+  "description": "Single bordered instrument panel with header/footer strips, for nesting inside a frame layout.",
+  "registryDependencies": [
+    "frame-footer",
+    "frame-header",
+    "utils"
+  ],
+  "files": [
+    {
+      "path": ".kumi-registry/frame-panel.tsx",
+      "content": "import { cn } from \"@/lib/utils\"\n\nimport { FrameFooter } from \"@/components/ui/frame-footer\"\nimport { FrameHeader } from \"@/components/ui/frame-header\"\nimport type { FramePanelProps } from \"./frame-panel.types\"\nimport {\n  framePanelBodyVariants,\n  framePanelVariants,\n  type FramePanelBodyVariantProps,\n  type FramePanelVariantProps,\n} from \"./frame-panel.variants\"\n\nfunction FramePanel({\n  title,\n  description,\n  meta,\n  actions,\n  footer,\n  footerMeta,\n  variant,\n  size,\n  className,\n  children,\n  ...props\n}: FramePanelProps & FramePanelVariantProps & FramePanelBodyVariantProps) {\n  const hasHeader = Boolean(title || description || meta || actions)\n  const hasFooter = Boolean(footer || footerMeta)\n\n  return (\n    <section\n      data-slot=\"frame-panel\"\n      className={cn(framePanelVariants({ variant }), className)}\n      {...props}\n    >\n      {hasHeader ? (\n        <FrameHeader\n          title={title}\n          description={description}\n          meta={meta}\n          actions={actions}\n          size={size === \"lg\" ? \"lg\" : size === \"sm\" ? \"sm\" : \"default\"}\n        />\n      ) : null}\n      <div\n        data-slot=\"frame-panel-body\"\n        className={framePanelBodyVariants({ size })}\n      >\n        {children}\n      </div>\n      {hasFooter ? (\n        <FrameFooter meta={footerMeta} size={size === \"lg\" ? \"lg\" : size === \"sm\" ? \"sm\" : \"default\"}>\n          {footer}\n        </FrameFooter>\n      ) : null}\n    </section>\n  )\n}\n\nexport { FramePanel }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

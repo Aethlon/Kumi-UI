@@ -1,0 +1,51 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "settings-panel",
+  "type": "registry:ui",
+  "title": "Settings Panel",
+  "description": "A popover of settings rows with switches for alerts, telemetry, and display options.",
+  "category": "Overlays",
+  "version": "0.1.0",
+  "status": "stable",
+  "files": [
+    {
+      "path": "packages/ui/src/settings-panel/settings-panel.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "dependencies": [
+    "@base-ui/react",
+    "class-variance-authority",
+    "@phosphor-icons/react"
+  ],
+  "registryDependencies": [
+    "popover",
+    "button",
+    "switch"
+  ],
+  "variants": {
+    "variant": [
+      "default",
+      "quiet",
+      "panel"
+    ],
+    "size": [
+      "sm",
+      "md",
+      "lg"
+    ]
+  },
+  "tags": [
+    "settings-panel",
+    "overlays",
+    "settings",
+    "switch"
+  ]
+}

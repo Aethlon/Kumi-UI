@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "form-section",
+  "title": "Form Section",
+  "description": "Titled block of a form with heading, description and fields.",
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "path": ".kumi-registry/form-section.tsx",
+      "content": "import { cn } from \"@/lib/utils\"\n\nimport type { FormSectionProps } from \"./form-section.types\"\nimport { formSectionVariants, type FormSectionVariantProps } from \"./form-section.variants\"\n\nfunction FormSection({\n  className,\n  variant,\n  size,\n  title,\n  description,\n  meta,\n  children,\n  ...props\n}: FormSectionProps & FormSectionVariantProps) {\n  const hasHeader = title !== undefined || description !== undefined || meta !== undefined\n\n  return (\n    <section data-slot=\"form-section\" className={cn(formSectionVariants({ variant, size }), className)} {...props}>\n      {hasHeader ? (\n        <div className=\"flex min-w-0 flex-col gap-2 sm:flex-row sm:items-start sm:justify-between\">\n          <div className=\"grid min-w-0 gap-1\">\n            {title ? (\n              <h2 className=\"text-base font-semibold text-foreground\">{title}</h2>\n            ) : null}\n            {description ? (\n              <p className=\"text-sm font-normal text-muted-foreground\">{description}</p>\n            ) : null}\n          </div>\n          {meta ? <div className=\"shrink-0\">{meta}</div> : null}\n        </div>\n      ) : null}\n      {children}\n    </section>\n  )\n}\n\nexport { FormSection }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

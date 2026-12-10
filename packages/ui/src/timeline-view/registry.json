@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "timeline-view",
+  "type": "registry:ui",
+  "title": "Timeline View",
+  "description": "A vertical event list with status markers and selectable summaries.",
+  "category": "Data display",
+  "version": "0.1.0",
+  "status": "stable",
+  "files": [
+    { "path": "packages/ui/src/timeline-view/timeline-view.tsx", "type": "registry:ui" }
+  ],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "dependencies": ["class-variance-authority"],
+  "registryDependencies": ["@kumi/utils", "badge"],
+  "variants": { "variant": ["default", "quiet"], "size": ["sm", "md"] },
+  "tags": ["timeline-view", "timeline", "events", "data-display"]
+}

@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "report-table",
+  "type": "registry:ui",
+  "title": "Report Table",
+  "description": "A titled report sheet with header, summary, table, and footer.",
+  "category": "Data display",
+  "version": "0.1.0",
+  "status": "stable",
+  "files": [
+    { "path": "packages/ui/src/report-table/report-table.tsx", "type": "registry:ui" }
+  ],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "dependencies": ["class-variance-authority"],
+  "registryDependencies": ["@kumi/utils", "badge", "table"],
+  "variants": { "variant": ["default", "quiet"], "size": ["sm", "md"] },
+  "tags": ["report-table", "table", "report", "data-display"]
+}

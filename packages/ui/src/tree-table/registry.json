@@ -1,0 +1,38 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "tree-table",
+  "type": "registry:ui",
+  "title": "Tree Table",
+  "description": "Hierarchical expandable rows with depth indent and expand-all controls.",
+  "category": "Data display",
+  "version": "0.1.0",
+  "status": "stable",
+  "files": [
+    {
+      "path": "packages/ui/src/tree-table/tree-table.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "dependencies": [
+    "@phosphor-icons/react",
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "table",
+    "badge",
+    "utils"
+  ],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "variants": {
+    "variant": [
+      "default",
+      "quiet"
+    ]
+  }
+}

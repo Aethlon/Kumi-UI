@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "send-button-group",
+  "type": "registry:ui",
+  "title": "Send Button Group",
+  "description": "Split send button with a chevron menu for send now and schedule later, with loading state.",
+  "category": "Composer",
+  "version": "0.1.0",
+  "status": "stable",
+  "files": [
+    {
+      "path": "packages/ui/src/send-button-group/send-button-group.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "dependencies": ["@phosphor-icons/react", "class-variance-authority"],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "registryDependencies": ["button", "spinner"],
+  "tags": ["composer", "send", "schedule", "split-button"],
+  "variants": {
+    "variant": ["default", "quiet"],
+    "size": ["sm", "md"]
+  }
+}

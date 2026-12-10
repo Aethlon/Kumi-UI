@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "pin-conversation",
+  "title": "Pin Conversation",
+  "description": "Pin or unpin a conversation with a pressed-state button and an amber pinned badge.",
+  "dependencies": [
+    "@phosphor-icons/react"
+  ],
+  "registryDependencies": [
+    "badge",
+    "button",
+    "utils"
+  ],
+  "files": [
+    {
+      "path": ".kumi-registry/pin-conversation.tsx",
+      "content": "import * as React from \"react\"\n\nimport { PushPin } from \"@phosphor-icons/react\"\nimport { cn } from \"@/lib/utils\"\n\nimport { Badge } from \"@/components/ui/badge\"\nimport { Button } from \"@/components/ui/button\"\nimport {\n  pinConversationVariants,\n  type PinConversationVariantProps,\n} from \"./pin-conversation.variants\"\nimport type { PinConversationProps } from \"./pin-conversation.types\"\n\nfunction PinConversation({\n  pinned,\n  defaultPinned = false,\n  onPinnedChange,\n  conversationName,\n  pinLabel = \"Pin\",\n  pinnedLabel = \"Pinned\",\n  showBadge = true,\n  variant,\n  size,\n  className,\n  children,\n  ...props\n}: PinConversationProps & PinConversationVariantProps) {\n  const [internal, setInternal] = React.useState(defaultPinned)\n  const pinnedValue = pinned ?? internal\n  const scope = conversationName ? ` ${conversationName}` : \"\"\n\n  function toggle() {\n    const next = !pinnedValue\n    if (pinned === undefined) setInternal(next)\n    onPinnedChange?.(next)\n  }\n\n  return (\n    <span\n      data-slot=\"pin-conversation\"\n      data-pinned={pinnedValue || undefined}\n      className={cn(pinConversationVariants({ variant, size }), className)}\n      {...props}\n    >\n      <Button\n        type=\"button\"\n        size={size === \"sm\" ? \"sm\" : \"default\"}\n        variant={pinnedValue ? \"secondary\" : \"outline\"}\n        aria-pressed={pinnedValue}\n        aria-label={`${pinnedValue ? \"Unpin\" : \"Pin\"} conversation${scope}`}\n        onClick={toggle}\n      >\n        <PushPin\n          size={16}\n          weight={pinnedValue ? \"fill\" : \"light\"}\n          aria-hidden\n          className={pinnedValue ? \"text-rx-amber\" : undefined}\n        />\n        {children ?? (pinnedValue ? pinnedLabel : pinLabel)}\n      </Button>\n      {pinnedValue && showBadge ? (\n        <Badge\n          variant=\"outline\"\n          data-slot=\"pin-conversation-badge\"\n          className=\"border-transparent bg-rx-amber/15 font-dotmatrix text-rx-amber\"\n          aria-hidden\n        >\n          PINNED\n        </Badge>\n      ) : null}\n    </span>\n  )\n}\n\nexport { PinConversation }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

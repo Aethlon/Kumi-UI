@@ -1,0 +1,31 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "top-bar",
+  "type": "registry:ui",
+  "title": "Top Bar",
+  "description": "Sticky, fixed, or static top header bar with safe-area padding and leading/trailing slots.",
+  "category": "Navigation",
+  "version": "0.1.0",
+  "status": "stable",
+  "tags": ["navigation", "bar", "header", "top"],
+  "files": [
+    {
+      "path": "packages/ui/src/top-bar/top-bar.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "dependencies": ["class-variance-authority"],
+  "registryDependencies": ["@kumi/utils"],
+  "variants": {
+    "variant": ["default", "muted", "quiet"],
+    "position": ["fixed", "sticky", "static"],
+    "size": ["sm", "md", "lg"]
+  }
+}

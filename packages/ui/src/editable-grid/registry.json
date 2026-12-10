@@ -1,0 +1,39 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "editable-grid",
+  "type": "registry:ui",
+  "title": "Editable Grid",
+  "description": "Row-level inline editing with explicit save, cancel and async save state.",
+  "category": "Data display",
+  "version": "0.1.0",
+  "status": "stable",
+  "files": [
+    {
+      "path": "packages/ui/src/editable-grid/editable-grid.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "dependencies": [
+    "@phosphor-icons/react",
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "table",
+    "input",
+    "badge",
+    "utils"
+  ],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "variants": {
+    "variant": [
+      "default",
+      "quiet"
+    ]
+  }
+}

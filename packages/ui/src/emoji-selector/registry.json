@@ -1,0 +1,26 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "emoji-selector",
+  "type": "registry:ui",
+  "title": "Emoji selector",
+  "description": "Searchable unicode emoji grid panel with a live selection readout.",
+  "category": "Forms",
+  "version": "0.1.0",
+  "status": "stable",
+  "files": [
+    {
+      "path": "packages/ui/src/emoji-selector/emoji-selector.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "registryDependencies": [
+    "input"
+  ],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  }
+}

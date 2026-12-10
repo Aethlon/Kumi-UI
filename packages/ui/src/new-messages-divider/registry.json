@@ -1,0 +1,46 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "new-messages-divider",
+  "type": "registry:ui",
+  "title": "New Messages Divider",
+  "description": "Centered divider marking where unread messages begin in a thread.",
+  "category": "Conversation",
+  "version": "0.1.0",
+  "status": "stable",
+  "files": [
+    {
+      "path": "packages/ui/src/new-messages-divider/new-messages-divider.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "tags": [
+    "conversation",
+    "divider",
+    "unread",
+    "separator"
+  ],
+  "dependencies": [
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "@kumi/utils",
+    "badge"
+  ],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "variants": {
+    "variant": [
+      "default",
+      "quiet"
+    ],
+    "size": [
+      "sm",
+      "md"
+    ]
+  }
+}

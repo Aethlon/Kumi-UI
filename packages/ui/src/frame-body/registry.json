@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "frame-body",
+  "type": "registry:ui",
+  "title": "Frame body",
+  "description": "Scroll-aware body region for bordered instrument frames, between header and footer strips.",
+  "category": "Core",
+  "version": "0.1.0",
+  "status": "stable",
+  "tags": ["frame", "body", "instrument", "layout", "scroll"],
+  "dependencies": ["class-variance-authority"],
+  "registryDependencies": ["@kumi/utils"],
+  "files": [
+    {
+      "path": "packages/ui/src/frame-body/frame-body.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "variants": {
+    "variant": ["default", "muted", "card"],
+    "density": ["flush", "compact", "comfortable"]
+  }
+}

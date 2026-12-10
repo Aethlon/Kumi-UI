@@ -1,0 +1,25 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "context-viewer",
+  "type": "registry:ui",
+  "title": "Context Viewer",
+  "description": "Read-only context usage bar with used and free totals, a warning state, and a segment legend.",
+  "category": "Agents",
+  "version": "0.1.0",
+  "status": "stable",
+  "files": [{ "path": "packages/ui/src/context-viewer/context-viewer.tsx", "type": "registry:ui" }],
+  "tags": ["context-viewer", "context", "tokens", "usage", "legend"],
+  "dependencies": ["@phosphor-icons/react", "class-variance-authority"],
+  "registryDependencies": ["badge"],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "variants": {
+    "variant": ["default", "plain"],
+    "size": ["sm", "default", "lg"]
+  }
+}

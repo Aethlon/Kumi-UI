@@ -1,0 +1,26 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "rating-stars",
+  "type": "registry:ui",
+  "title": "Rating stars",
+  "description": "Star radiogroup rating with hover preview and optional clear-on-reclick.",
+  "category": "Forms",
+  "version": "0.1.0",
+  "status": "stable",
+  "files": [
+    {
+      "path": "packages/ui/src/rating-stars/rating-stars.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "dependencies": [
+    "@phosphor-icons/react"
+  ],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  }
+}

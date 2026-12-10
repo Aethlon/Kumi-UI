@@ -1,0 +1,31 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "agent-grid",
+  "type": "registry:ui",
+  "title": "Agent Grid",
+  "description": "Uniform centered tiles for a fleet of agents in a responsive grid.",
+  "category": "Agents",
+  "version": "0.1.0",
+  "status": "stable",
+  "tags": ["agent", "grid", "tiles", "fleet", "selectable"],
+  "dependencies": ["class-variance-authority"],
+  "registryDependencies": ["@kumi/utils"],
+  "files": [
+    {
+      "path": "packages/ui/src/agent-grid/agent-grid.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "variants": {
+    "columns": ["2", "3", "4"],
+    "state": ["default", "selected"],
+    "interactive": ["true", "false"]
+  }
+}

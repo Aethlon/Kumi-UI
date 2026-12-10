@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "visually-hidden",
+  "title": "Visually Hidden",
+  "description": "Sr-only utility that hides content visually while exposing it to assistive technology.",
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "path": ".kumi-registry/visually-hidden.tsx",
+      "content": "﻿import { createElement } from \"react\"\n\nimport { cn } from \"@/lib/utils\"\n\nimport { visuallyHiddenVariants, type VisuallyHiddenVariantProps } from \"./visually-hidden.variants\"\nimport type { VisuallyHiddenProps } from \"./visually-hidden.types\"\n\nfunction VisuallyHidden({\n  className,\n  variant,\n  as = \"span\",\n  children,\n  ...props\n}: VisuallyHiddenProps & VisuallyHiddenVariantProps) {\n  return createElement(\n    as,\n    {\n      \"data-slot\": \"visually-hidden\",\n      className: cn(visuallyHiddenVariants({ variant }), className),\n      ...props,\n    },\n    children,\n  )\n}\n\nexport { VisuallyHidden }\r\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

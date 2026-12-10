@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "task-assignment",
+  "type": "registry:ui",
+  "title": "Task assignment",
+  "description": "Assignee picker row with avatar, availability and load, for routing a task to a worker.",
+  "category": "Agents",
+  "version": "0.1.0",
+  "status": "stable",
+  "tags": ["agent", "task", "assignment", "assignee", "avatar"],
+  "dependencies": ["@phosphor-icons/react", "class-variance-authority"],
+  "registryDependencies": ["@kumi/utils", "avatar", "badge", "button"],
+  "files": [
+    {
+      "path": "packages/ui/src/task-assignment/task-assignment.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "variants": {
+    "variant": ["default", "quiet"],
+    "size": ["sm", "default"]
+  }
+}

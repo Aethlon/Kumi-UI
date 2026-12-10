@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "citation-panel",
+  "type": "registry:ui",
+  "title": "Citation panel",
+  "description": "Claim-to-source citation list with expandable snippets, open-source links, and jump-to-claim actions.",
+  "category": "Agents",
+  "version": "0.1.0",
+  "status": "stable",
+  "files": [
+    {
+      "path": "packages/ui/src/citation-panel/citation-panel.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "dependencies": ["@phosphor-icons/react", "@base-ui/react", "class-variance-authority"],
+  "registryDependencies": ["button"],
+  "variants": {
+    "variant": ["default", "quiet"],
+    "size": ["sm", "md"]
+  },
+  "tags": ["citation-panel", "agents", "citations", "grounding"]
+}

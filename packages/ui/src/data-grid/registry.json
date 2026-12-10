@@ -1,0 +1,39 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "data-grid",
+  "type": "registry:ui",
+  "title": "Data Grid",
+  "description": "Spreadsheet-style grid with click-to-edit cells and optional row selection.",
+  "category": "Data display",
+  "version": "0.1.0",
+  "status": "stable",
+  "files": [
+    {
+      "path": "packages/ui/src/data-grid/data-grid.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "dependencies": [
+    "@phosphor-icons/react",
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "table",
+    "input",
+    "checkbox",
+    "utils"
+  ],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "variants": {
+    "variant": [
+      "default",
+      "quiet"
+    ]
+  }
+}

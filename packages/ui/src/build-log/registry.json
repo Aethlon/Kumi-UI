@@ -1,0 +1,46 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "build-log",
+  "type": "registry:ui",
+  "title": "Build Log",
+  "description": "CI-style build step list with statuses, durations and a progress summary.",
+  "category": "Developer",
+  "version": "0.1.0",
+  "status": "stable",
+  "tags": [
+    "build",
+    "ci",
+    "steps",
+    "log"
+  ],
+  "dependencies": [
+    "@phosphor-icons/react",
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "@kumi/utils"
+  ],
+  "files": [
+    {
+      "path": "packages/ui/src/build-log/build-log.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "variants": {
+    "variant": [
+      "default",
+      "flush"
+    ],
+    "size": [
+      "sm",
+      "md"
+    ]
+  }
+}

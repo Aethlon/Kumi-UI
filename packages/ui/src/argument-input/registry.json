@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "argument-input",
+  "type": "registry:ui",
+  "title": "Argument Input",
+  "description": "Ordered positional argument fields for commands and tool calls, with add and remove rows.",
+  "category": "Composer",
+  "version": "0.1.0",
+  "status": "stable",
+  "files": [
+    {
+      "path": "packages/ui/src/argument-input/argument-input.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "dependencies": ["@phosphor-icons/react", "class-variance-authority"],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "registryDependencies": ["button", "input"],
+  "tags": ["composer", "arguments", "command", "tool-call"],
+  "variants": {
+    "variant": ["default", "quiet"],
+    "size": ["sm", "md"]
+  }
+}

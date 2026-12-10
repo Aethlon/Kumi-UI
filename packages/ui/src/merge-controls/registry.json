@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "merge-controls",
+  "type": "registry:ui",
+  "title": "Merge Controls",
+  "description": "Merge button with a simple strategy options menu and blocked-state reason.",
+  "category": "Developer",
+  "version": "0.1.0",
+  "status": "stable",
+  "files": [
+    {
+      "path": "packages/ui/src/merge-controls/merge-controls.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "tags": ["merge-controls", "merge", "pull-request", "strategy"],
+  "dependencies": ["@phosphor-icons/react", "class-variance-authority"],
+  "registryDependencies": ["button"],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "variants": {
+    "variant": ["default", "plain"],
+    "size": ["sm", "default", "lg"]
+  }
+}

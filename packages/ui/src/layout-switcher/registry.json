@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "layout-switcher",
+  "type": "registry:ui",
+  "title": "Layout Switcher",
+  "description": "Segmented single/split/stacked layout switcher that emits the active layout.",
+  "category": "Navigation",
+  "version": "0.1.0",
+  "status": "stable",
+  "files": [
+    {
+      "path": "packages/ui/src/layout-switcher/layout-switcher.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "dependencies": ["@phosphor-icons/react", "class-variance-authority"],
+  "registryDependencies": ["toggle-group"],
+  "variants": {
+    "variant": ["default", "quiet"],
+    "size": ["sm", "default"]
+  },
+  "tags": ["layout-switcher", "navigation", "segmented", "toggle-group"]
+}

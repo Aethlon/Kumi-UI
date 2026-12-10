@@ -1,0 +1,48 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "log-row",
+  "type": "registry:ui",
+  "title": "Log Row",
+  "description": "A single timestamped log line with level dot, wrap and search highlighting.",
+  "category": "Developer",
+  "version": "0.1.0",
+  "status": "stable",
+  "tags": [
+    "log",
+    "row",
+    "stream",
+    "telemetry"
+  ],
+  "dependencies": [
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "@kumi/utils"
+  ],
+  "files": [
+    {
+      "path": "packages/ui/src/log-row/log-row.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "variants": {
+    "variant": [
+      "default",
+      "quiet"
+    ],
+    "level": [
+      "debug",
+      "info",
+      "success",
+      "warn",
+      "error"
+    ]
+  }
+}

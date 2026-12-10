@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "frame-header",
+  "type": "registry:ui",
+  "title": "Frame header",
+  "description": "Bordered instrument header strip with title, dotmatrix meta and right-aligned actions.",
+  "category": "Core",
+  "version": "0.1.0",
+  "status": "stable",
+  "tags": ["frame", "header", "instrument", "layout", "strip"],
+  "dependencies": ["class-variance-authority"],
+  "registryDependencies": ["@kumi/utils"],
+  "files": [
+    {
+      "path": "packages/ui/src/frame-header/frame-header.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "variants": {
+    "variant": ["default", "quiet", "card"],
+    "size": ["sm", "default", "lg"]
+  }
+}

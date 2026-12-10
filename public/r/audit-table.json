@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "audit-table",
+  "title": "Audit Table",
+  "description": "Actor, action and time audit records with outcome badges.",
+  "registryDependencies": [
+    "badge",
+    "table",
+    "utils"
+  ],
+  "files": [
+    {
+      "path": ".kumi-registry/audit-table.tsx",
+      "content": "\"use client\"\n\nimport { cn } from \"@/lib/utils\"\n\nimport { Badge } from \"@/components/ui/badge\"\nimport { Table, TableBody, TableCaption, TableCell, TableHead, TableHeader, TableRow } from \"@/components/ui/table\"\nimport { auditTableVariants, type AuditTableVariantProps } from \"./audit-table.variants\"\nimport type { AuditResult, AuditTableProps } from \"./audit-table.types\"\n\nconst RESULT_TONE: Record<AuditResult, string> = {\n  success: \"bg-rx-emerald/12 text-rx-emerald\",\n  failure: \"bg-rx-rose/12 text-rx-rose\",\n  denied: \"bg-rx-amber/12 text-rx-amber\",\n}\n\nconst RESULT_FALLBACK: Record<AuditResult, string> = { success: \"Success\", failure: \"Failure\", denied: \"Denied\" }\n\n/**\n * AuditTable — actor/action/time records with an outcome badge. Result tones\n * use reactive telemetry tokens on the shared Badge primitive; timestamps\n * render in dotmatrix so scans stay aligned.\n */\nfunction AuditTable({\n  className,\n  variant,\n  entries = [],\n  caption,\n  labels,\n  emptyMessage,\n  ...props\n}: AuditTableProps & AuditTableVariantProps) {\n  const resultLabel = (result: AuditResult) =>\n    result === \"success\" ? (labels?.success ?? RESULT_FALLBACK.success)\n    : result === \"failure\" ? (labels?.failure ?? RESULT_FALLBACK.failure)\n    : (labels?.denied ?? RESULT_FALLBACK.denied)\n\n  return (\n    <div data-slot=\"audit-table\" className={cn(auditTableVariants({ variant }), className)} {...props}>\n      <Table>\n        {caption ? <TableCaption>{caption}</TableCaption> : null}\n        <TableHeader>\n          <TableRow>\n            <TableHead>{labels?.time ?? \"Time\"}</TableHead>\n            <TableHead>{labels?.actor ?? \"Actor\"}</TableHead>\n            <TableHead>{labels?.action ?? \"Action\"}</TableHead>\n            <TableHead>{labels?.target ?? \"Target\"}</TableHead>\n            <TableHead data-align=\"right\">{labels?.result ?? \"Result\"}</TableHead>\n          </TableRow>\n        </TableHeader>\n        <TableBody>\n          {entries.length === 0 ? (\n            <TableRow>\n              <TableCell colSpan={5}>{emptyMessage ?? \"No audit records.\"}</TableCell>\n            </TableRow>\n          ) : (\n            entries.map((entry) => (\n              <TableRow key={entry.id}>\n                <TableCell className=\"font-dotmatrix\">{entry.time}</TableCell>\n                <TableCell className=\"text-foreground\">{entry.actor}</TableCell>\n                <TableCell className=\"whitespace-normal\">{entry.action}</TableCell>\n                <TableCell className=\"whitespace-normal\">{entry.target ?? \"\\u2014\"}</TableCell>\n                <TableCell data-align=\"right\">\n                  {entry.result ? (\n                    <Badge variant=\"outline\" className={cn(\"border-transparent font-dotmatrix uppercase\", RESULT_TONE[entry.result])}>\n                      {resultLabel(entry.result)}\n                    </Badge>\n                  ) : (\n                    \"\\u2014\"\n                  )}\n                </TableCell>\n              </TableRow>\n            ))\n          )}\n        </TableBody>\n      </Table>\n    </div>\n  )\n}\n\nexport { AuditTable }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

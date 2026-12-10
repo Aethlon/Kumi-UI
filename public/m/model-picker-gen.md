@@ -1,6 +1,6 @@
 # Model picker gen
 
-Generation model list with dotmatrix size and VRAM meta and a VRAM budget flag. Generative components render agent-returned interfaces and artifacts inside chat.
+Checkpoint selector for generative pipelines displaying checkpoint file size (`sizeGb`) and required VRAM (`vramGb`) in `font-dotmatrix`, with automatic `EXCEEDS BUDGET` telemetry flagging when `vramBudgetGb` is set.
 
 ## Installation
 
@@ -11,41 +11,40 @@ npx shadcn@latest add @kumi/model-picker-gen
 ## Usage
 
 ```tsx
-import { ModelPickerGen } from "@/components/ui/model-picker-gen"
+import { ModelPickerGen, DEFAULT_MODEL_OPTIONS } from "@kumi/ui/model-picker-gen"
 
-export default ModelPickerGenExample
+export default function Demo() {
+  return (
+    <ModelPickerGen
+      options={DEFAULT_MODEL_OPTIONS}
+      defaultValue="illustrious-xl"
+      vramBudgetGb={12}
+      onValueChange={(id) => console.log("Checkpoint:", id)}
+    />
+  )
+}
 ```
 
 ## API
 
-- `className` — string. Additional classes merged onto the root element.
-- `children` — ReactNode. Content rendered inside the component, where it accepts children.
-- Native props — standard HTML attributes for the underlying element (such as `id`, `aria-label`, and event handlers) are forwarded where the component renders a native element.
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `options` | `ModelPickerGenOption[]` | `DEFAULT_MODEL_OPTIONS` | Model list (`id`, `label`, `provider?`, `sizeGb`, `vramGb`) |
+| `value` | `string` | — | Controlled selected checkpoint id |
+| `defaultValue` | `string` | first option id | Initial uncontrolled checkpoint id |
+| `onValueChange` | `(id: string) => void` | — | Fires when another model card is chosen |
+| `vramBudgetGb` | `number` | — | Flags options where `option.vramGb > vramBudgetGb` with `EXCEEDS BUDGET` |
+| `disabled` | `boolean` | `false` | Disables all checkpoint choices |
+| `variant` | `"default" \| "quiet"` | `"default"` | Surface styling of option rows |
+| `size` | `"sm" \| "md"` | `"md"` | Text scale |
+| `className` | `string` | — | Additional classes on root radiogroup |
 
 ## Accessibility
 
-- Generated content keeps a labelled container; interactive results announce their state in text.
-- Version labels are real text, so a revision is never identified by position alone.
-- Interactive elements keep a visible focus-visible ring — it is never removed.
-- Icon-only controls carry an aria-label, and state is never conveyed by color alone.
-- Keyboard: `Tab` — Reach the artifact's controls.
-
-## Motion
-
-- Artifacts enter once with ease-smooth; interactive widgets keep state changes to opacity and color.
-- Playing / breathing states are slow alive cues, disabled under reduced-motion.
-- Transitions are eased tweens only — never spring physics.
-
-## When to use
-
-- Agent-returned interfaces inside chat.
-- Artifacts are versioned: label the revision.
-
-## When not to use
-
-- When a plain answer is clearer — generated UI is for interactive results.
+- Renders semantic `role="radiogroup"` with `role="radio"` options and visible `--brand` active ring.
+- VRAM warnings combine text badges (`EXCEEDS BUDGET`) with `--rx-amber` / `--rx-rose` telemetry cues so state never relies on color alone.
 
 ## Related
 
-- [`option-selector-card`](#/docs/option-selector-card) — Option selector card
-- [`prompt-gallery`](#/docs/prompt-gallery) — Prompt gallery
+- `sampler-picker` and `style-picker` for paired pipeline configuration.
+- `upscale-button` for post-generation resolution workflows.

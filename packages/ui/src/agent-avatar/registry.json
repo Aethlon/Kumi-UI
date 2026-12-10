@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "agent-avatar",
+  "type": "registry:ui",
+  "title": "Agent Avatar",
+  "description": "Sigil, initials or photo avatar for an agent with an optional status dot.",
+  "category": "Agents",
+  "version": "0.1.0",
+  "status": "stable",
+  "tags": ["agent", "avatar", "sigil", "status", "identity"],
+  "dependencies": ["@base-ui/react", "class-variance-authority"],
+  "registryDependencies": ["@kumi/utils", "avatar", "status-indicator"],
+  "files": [
+    {
+      "path": "packages/ui/src/agent-avatar/agent-avatar.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "variants": {
+    "size": ["xs", "sm", "md", "lg", "xl"],
+    "tone": ["auto", "mono", "sky", "emerald", "amber", "rose", "violet", "cyan", "orange"]
+  }
+}

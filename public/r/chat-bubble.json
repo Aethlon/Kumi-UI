@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "chat-bubble",
+  "title": "Chat Bubble",
+  "description": "Role-toned chat bubble composing the Bubble primitive.",
+  "registryDependencies": [
+    "bubble",
+    "utils"
+  ],
+  "files": [
+    {
+      "path": ".kumi-registry/chat-bubble.tsx",
+      "content": "import { cn } from \"@/lib/utils\"\r\n\r\nimport { Bubble, BubbleContent } from \"@/components/ui/bubble\"\r\nimport { chatBubbleVariants, type ChatBubbleVariantProps } from \"./chat-bubble.variants\"\r\nimport type { ChatBubbleProps } from \"./chat-bubble.types\"\r\n\r\nconst toneBubble = {\r\n  user: { variant: \"default\", align: \"end\" },\r\n  assistant: { variant: \"secondary\", align: \"start\" },\r\n  system: { variant: \"outline\", align: \"start\" },\r\n  tool: { variant: \"tinted\", align: \"start\" },\r\n} as const\r\n\r\nfunction ChatBubble({\r\n  tone = \"assistant\",\r\n  className,\r\n  children,\r\n  ...props\r\n}: ChatBubbleProps & ChatBubbleVariantProps) {\r\n  const resolvedTone = tone ?? \"assistant\"\r\n  const bubble = toneBubble[resolvedTone]\r\n\r\n  return (\r\n    <div\r\n      data-slot=\"chat-bubble\"\r\n      data-tone={resolvedTone}\r\n      className={cn(chatBubbleVariants({ tone: resolvedTone }), className)}\r\n      {...props}\r\n    >\r\n      <Bubble variant={bubble.variant} align={bubble.align}>\r\n        <BubbleContent>{children}</BubbleContent>\r\n      </Bubble>\r\n    </div>\r\n  )\r\n}\r\n\r\nexport { ChatBubble }\r\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

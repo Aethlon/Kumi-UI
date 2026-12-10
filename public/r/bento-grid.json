@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "bento-grid",
+  "title": "Bento Grid",
+  "description": "Bento-style grid with spanning tiles for feature arrangements and metric walls.",
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "path": ".kumi-registry/bento-grid.tsx",
+      "content": "﻿import { cn } from \"@/lib/utils\"\n\nimport {\n  bentoGridItemVariants,\n  bentoGridVariants,\n  type BentoGridItemVariantProps,\n  type BentoGridVariantProps,\n} from \"./bento-grid.variants\"\nimport type { BentoGridItemProps, BentoGridProps } from \"./bento-grid.types\"\n\nfunction BentoGrid({\n  columns,\n  gap,\n  className,\n  children,\n  ...props\n}: BentoGridProps & BentoGridVariantProps) {\n  return (\n    <div\n      data-slot=\"bento-grid\"\n      data-columns={columns ?? \"4\"}\n      className={cn(bentoGridVariants({ columns, gap }), className)}\n      {...props}\n    >\n      {children}\n    </div>\n  )\n}\n\nfunction BentoGridItem({\n  colSpan = \"1\",\n  rowSpan = \"1\",\n  surface,\n  className,\n  children,\n  ...props\n}: BentoGridItemProps & BentoGridItemVariantProps) {\n  return (\n    <div\n      data-slot=\"bento-grid-item\"\n      data-col-span={colSpan}\n      data-row-span={rowSpan}\n      className={cn(bentoGridItemVariants({ colSpan, rowSpan, surface }), className)}\n      {...props}\n    >\n      {children}\n    </div>\n  )\n}\n\nexport { BentoGrid, BentoGridItem }\r\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

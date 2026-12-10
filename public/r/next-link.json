@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "next-link",
+  "title": "Next Link",
+  "description": "Card-style next-page link with dotmatrix meta, optional description and trailing chevron.",
+  "registryDependencies": [
+    "icons",
+    "utils"
+  ],
+  "files": [
+    {
+      "path": ".kumi-registry/next-link.tsx",
+      "content": "import { ChevronRightIcon } from \"@/lib/icons\"\nimport { cn } from \"@/lib/utils\"\n\nimport { nextLinkVariants, type NextLinkVariantProps } from \"./next-link.variants\"\nimport type { NextLinkProps } from \"./next-link.types\"\n\n/*\n * NextLink - card-style \"next page\" link with an optional dotmatrix meta\n * line and description. Renders an anchor with `href`, a button without.\n * The trailing chevron nudges on hover via an eased tween.\n */\n\nfunction NextLink({\n  href,\n  target,\n  rel,\n  meta,\n  description,\n  disabled,\n  className,\n  variant,\n  size,\n  children = \"Next\",\n  onClick,\n  ...props\n}: NextLinkProps & NextLinkVariantProps) {\n  const classes = cn(\n    nextLinkVariants({ variant, size }),\n    disabled && \"pointer-events-none opacity-50\",\n    className,\n  )\n\n  const content = (\n    <>\n      <span className=\"flex min-w-0 flex-col gap-0.5\">\n        {meta ? (\n          <span className=\"truncate font-dotmatrix text-xs text-muted-foreground\">{meta}</span>\n        ) : null}\n        <span className=\"truncate font-normal text-foreground\">{children}</span>\n        {description ? (\n          <span className=\"truncate text-xs font-normal text-muted-foreground\">\n            {description}\n          </span>\n        ) : null}\n      </span>\n      <span\n        aria-hidden\n        className=\"inline-flex size-7 shrink-0 items-center justify-center rounded-full border border-border/35 text-muted-foreground transition-[color,transform] duration-200 ease-[var(--ease-snappy)] group-hover:translate-x-0.5 group-hover:text-foreground [&_svg]:size-4\"\n      >\n        <ChevronRightIcon />\n      </span>\n    </>\n  )\n\n  if (href) {\n    return (\n      <a\n        data-slot=\"next-link\"\n        href={href}\n        target={target}\n        rel={rel}\n        aria-disabled={disabled || undefined}\n        tabIndex={disabled ? -1 : undefined}\n        className={classes}\n        onClick={(event) => {\n          if (disabled) {\n            event.preventDefault()\n            return\n          }\n          onClick?.(event)\n        }}\n        {...props}\n      >\n        {content}\n      </a>\n    )\n  }\n\n  return (\n    <button\n      type=\"button\"\n      data-slot=\"next-link\"\n      disabled={disabled}\n      className={classes}\n      onClick={onClick as React.MouseEventHandler<HTMLButtonElement> | undefined}\n      {...(props as React.ButtonHTMLAttributes<HTMLButtonElement>)}\n    >\n      {content}\n    </button>\n  )\n}\n\nexport { NextLink }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

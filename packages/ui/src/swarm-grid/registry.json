@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "swarm-grid",
+  "type": "registry:ui",
+  "title": "Swarm Grid",
+  "description": "Responsive tiled board of swarm agents with status pills and dotmatrix metrics.",
+  "category": "Agents",
+  "version": "0.1.0",
+  "status": "stable",
+  "files": [
+    {
+      "path": "packages/ui/src/swarm-grid/swarm-grid.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "dependencies": ["@phosphor-icons/react", "class-variance-authority"],
+  "registryDependencies": [],
+  "variants": {
+    "variant": ["default", "single", "wide"],
+    "size": ["sm", "md", "lg"]
+  },
+  "tags": ["swarm-grid", "agents", "swarm", "grid"]
+}

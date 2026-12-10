@@ -1,0 +1,48 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "reviewer-panel",
+  "type": "registry:ui",
+  "title": "Reviewer Panel",
+  "description": "Review verdicts per change with approved, changes-requested and pending counts.",
+  "category": "Agents",
+  "version": "0.1.0",
+  "status": "stable",
+  "files": [
+    {
+      "path": "packages/ui/src/reviewer-panel/reviewer-panel.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "tags": [
+    "reviewer-panel",
+    "reviewer",
+    "agents",
+    "verdicts"
+  ],
+  "dependencies": [
+    "@phosphor-icons/react",
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "button",
+    "progress"
+  ],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "variants": {
+    "variant": [
+      "default",
+      "plain"
+    ],
+    "size": [
+      "sm",
+      "default",
+      "lg"
+    ]
+  }
+}

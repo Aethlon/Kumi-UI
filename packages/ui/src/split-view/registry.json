@@ -1,0 +1,16 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "split-view",
+  "type": "registry:ui",
+  "title": "Split View",
+  "description": "Two panes with a draggable, keyboard-operable separator and clamped percentage ratio.",
+  "category": "Core",
+  "version": "0.1.0",
+  "status": "stable",
+  "tags": ["layout", "split", "resizable", "panes"],
+  "dependencies": ["class-variance-authority"],
+  "registryDependencies": ["@kumi/utils"],
+  "files": [{ "path": "packages/ui/src/split-view/split-view.tsx", "type": "registry:ui" }],
+  "capabilities": { "ssr": true, "darkMode": true, "keyboardNavigation": true, "responsive": true, "reducedMotion": true },
+  "variants": { "orientation": ["horizontal", "vertical"], "variant": ["default", "muted"] }
+}

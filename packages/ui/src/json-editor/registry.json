@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "json-editor",
+  "type": "registry:ui",
+  "title": "JSON Editor",
+  "description": "Mono JSON textarea with pretty-format, live validation badge, and an error readout.",
+  "category": "Forms",
+  "version": "0.1.0",
+  "status": "stable",
+  "files": [
+    {
+      "path": "packages/ui/src/json-editor/json-editor.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "dependencies": ["@phosphor-icons/react", "class-variance-authority"],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "registryDependencies": ["badge", "button", "textarea"],
+  "tags": ["json", "editor", "validate", "form"],
+  "variants": {
+    "variant": ["default", "quiet"],
+    "size": ["sm", "md"]
+  }
+}

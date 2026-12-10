@@ -1,0 +1,29 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "commit-card",
+  "type": "registry:ui",
+  "title": "Commit Card",
+  "description": "Commit with dotmatrix SHA, message, author and change counts.",
+  "category": "Agents",
+  "version": "0.1.0",
+  "status": "stable",
+  "files": [
+    {
+      "path": "packages/ui/src/commit-card/commit-card.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "dependencies": ["@phosphor-icons/react", "class-variance-authority"],
+  "registryDependencies": ["utils"],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "variants": {
+    "variant": ["card", "plain"],
+    "density": ["default", "compact"]
+  }
+}

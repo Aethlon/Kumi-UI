@@ -1,0 +1,25 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "model-list",
+  "type": "registry:ui",
+  "title": "Model List",
+  "description": "Selectable model rows with provider, tier, context window, latency, and price per 1M tokens.",
+  "category": "Agents",
+  "version": "0.1.0",
+  "status": "stable",
+  "files": [{ "path": "packages/ui/src/model-list/model-list.tsx", "type": "registry:ui" }],
+  "tags": ["model-list", "model", "catalogue", "latency", "price"],
+  "dependencies": ["@phosphor-icons/react", "class-variance-authority"],
+  "registryDependencies": ["badge"],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "variants": {
+    "variant": ["default", "plain"],
+    "size": ["sm", "default", "lg"]
+  }
+}

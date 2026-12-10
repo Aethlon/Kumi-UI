@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "split-diff",
+  "type": "registry:ui",
+  "title": "Split Diff",
+  "description": "Side-by-side before/after diff computed from two file snapshots with an LCS line diff.",
+  "category": "Developer",
+  "version": "0.1.0",
+  "status": "stable",
+  "files": [
+    {
+      "path": "packages/ui/src/split-diff/split-diff.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "dependencies": ["class-variance-authority"],
+  "registryDependencies": ["@kumi/utils", "badge"],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "tags": ["diff", "split", "side-by-side", "compare"],
+  "variants": {
+    "variant": ["card", "plain"],
+    "density": ["default", "compact"]
+  }
+}

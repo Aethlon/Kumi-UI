@@ -1,0 +1,45 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "chart-card",
+  "type": "registry:ui",
+  "title": "Chart Card",
+  "description": "Matte chart shell with title, meta, action and footer slots around chart content.",
+  "category": "Data display",
+  "version": "0.1.0",
+  "status": "stable",
+  "files": [
+    {
+      "path": "packages/ui/src/chart-card/chart-card.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "dependencies": [
+    "class-variance-authority",
+    "@phosphor-icons/react"
+  ],
+  "registryDependencies": [],
+  "variants": {
+    "variant": [
+      "default",
+      "outline",
+      "quiet"
+    ],
+    "size": [
+      "sm",
+      "md",
+      "lg"
+    ]
+  },
+  "tags": [
+    "chart",
+    "card",
+    "data-display"
+  ]
+}

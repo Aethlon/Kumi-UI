@@ -1,0 +1,16 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "section-header",
+  "type": "registry:ui",
+  "title": "Section Header",
+  "description": "Compact section header with eyebrow, h2 title, description, meta, actions, and a filters slot.",
+  "category": "Core",
+  "version": "0.1.0",
+  "status": "stable",
+  "tags": ["layout", "header", "section", "typography"],
+  "dependencies": ["class-variance-authority"],
+  "registryDependencies": ["@kumi/utils"],
+  "files": [{ "path": "packages/ui/src/section-header/section-header.tsx", "type": "registry:ui" }],
+  "capabilities": { "ssr": true, "darkMode": true, "keyboardNavigation": true, "responsive": true, "reducedMotion": true },
+  "variants": { "surface": ["default", "muted", "card"], "size": ["sm", "md", "lg"], "align": ["start", "center"] }
+}

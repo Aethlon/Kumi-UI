@@ -39,8 +39,8 @@ import {
 import { useTheme } from "@kumi/ui/theme"
 import { cn } from "@kumi/utils"
 
-import { NEW_COMPONENT_GROUPS, NEW_COMPONENT_SLUGS } from "./catalog"
-import { DEMO_BY_SLUG, DEMOS, demosByCategory } from "./demos"
+import { NEW_COMPONENT_SLUGS } from "./catalog"
+import { DEMO_BY_SLUG, DEMOS, NEW_DEMOS, demosByCategory, demosByNewGroup } from "./demos"
 import { navigate, parseHash, useRoute } from "./route"
 import { ComponentView } from "./ComponentView"
 import { Installation } from "./pages/Installation"
@@ -309,23 +309,16 @@ function SidebarNav({
     })),
   ]
 
-  const newGroups: { label: string; items: NavItem[] }[] =
-    NEW_COMPONENT_GROUPS.map((group) => ({
+  const newGroups: { label: string; items: NavItem[] }[] = demosByNewGroup().map(
+    (group) => ({
       label: group.label,
-      items: group.slugs
-        .map((slug) => {
-          const demo = DEMO_BY_SLUG.get(slug)
-          return demo
-            ? {
-                id: `components/${demo.slug}`,
-                label: demo.title,
-                isNew: true,
-              }
-            : null
-        })
-        .filter((item): item is NonNullable<typeof item> => item !== null)
-        .sort((a, b) => a.label.localeCompare(b.label)),
-    }))
+      items: group.demos.map((demo) => ({
+        id: `components/${demo.slug}`,
+        label: demo.title,
+        isNew: true,
+      })),
+    }),
+  )
 
   const [collapsed, setCollapsed] = useState<Record<string, boolean>>(() => {
     const saved = loadCollapsed()
@@ -378,9 +371,7 @@ function SidebarNav({
       items: searching ? group.items.filter(matches) : group.items,
     }))
     .filter((group) => group.items.length > 0)
-  const anyExpanded = visibleGroups.some(
-    (group) => scope === "new" || !collapsed[group.label],
-  )
+  const anyExpanded = visibleGroups.some((group) => !collapsed[group.label])
   const resultCount = searching
     ? new Set(
         baseGroups
@@ -422,6 +413,11 @@ function SidebarNav({
     // allGroups is rebuilt every render; route + favorites drive this.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [route, favorites])
+
+  // Reset sidebar scroll position when switching between All and New views.
+  useEffect(() => {
+    if (scrollRef.current) scrollRef.current.scrollTop = 0
+  }, [scope])
 
   // Keep the active item visible inside the scrolling sidebar.
   useEffect(() => {
@@ -466,14 +462,14 @@ function SidebarNav({
   }, [active])
 
   function toggleAllGroups() {
-    if (scope === "new") setScope("all")
-    setCollapsed(() => {
+    setCollapsed((prev) => {
+      const next = { ...prev }
       if (anyExpanded) {
-        const next: Record<string, boolean> = {}
-        for (const group of baseGroups) next[group.label] = true
-        return next
+        for (const group of visibleGroups) next[group.label] = true
+      } else {
+        for (const group of visibleGroups) delete next[group.label]
       }
-      return {}
+      return next
     })
   }
 
@@ -659,7 +655,7 @@ function SidebarNav({
             >
               <span className="size-1.5 rounded-full bg-rx-sky" aria-hidden />
               <span>New</span>
-              <span className="text-rx-sky tabular-nums">{NEW_COMPONENT_SLUGS.size}</span>
+              <span className="text-rx-sky tabular-nums">{NEW_DEMOS.length}</span>
             </button>
           </div>
         ) : null}
@@ -681,7 +677,7 @@ function SidebarNav({
               items={group.items}
               route={route}
               onNavigate={onNavigate}
-              expanded={searching || scope === "new" || !collapsed[group.label]}
+              expanded={searching || !collapsed[group.label]}
               onToggle={() => toggleGroup(group.label)}
               favorites={favoriteSet}
               onToggleFavorite={toggleFavorite}
@@ -693,6 +689,21 @@ function SidebarNav({
             <p className="px-2 text-sm font-normal text-muted-foreground">
               {`No results for “${query.trim()}”`}
             </p>
+          )}
+          {!searching && visibleGroups.length === 0 && scope === "new" && (
+            <div className="flex flex-col gap-2 px-2 pt-2">
+              <p className="text-xs leading-relaxed font-normal text-muted-foreground">
+                No new components loaded in the current index yet. Refresh or switch back to all components.
+              </p>
+              <Button
+                type="button"
+                variant="outline"
+                size="sm"
+                onClick={() => setScope("all")}
+              >
+                Show all ({DEMOS.length})
+              </Button>
+            </div>
           )}
         </nav>
       </div>
@@ -709,12 +720,12 @@ function SidebarNav({
               {"[ open · Esc close · swipe ← to close"}
             </p>
             <p className="px-1.5 pt-1.5 font-dotmatrix text-[0.65rem] text-muted-foreground">
-              {`${DEMOS.length} COMPONENTS · ${NEW_COMPONENT_SLUGS.size} NEW · V0.1.0`}
+              {`${DEMOS.length} COMPONENTS · ${NEW_DEMOS.length} NEW · V0.1.0`}
             </p>
           </>
         ) : (
           <p className="border-t border-border/30 px-1.5 pt-3 font-dotmatrix text-[0.65rem] text-muted-foreground">
-            {`${DEMOS.length} COMPONENTS · ${NEW_COMPONENT_SLUGS.size} NEW · V0.1.0`}
+            {`${DEMOS.length} COMPONENTS · ${NEW_DEMOS.length} NEW · V0.1.0`}
           </p>
         )}
       </div>

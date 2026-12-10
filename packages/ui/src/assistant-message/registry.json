@@ -1,0 +1,36 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "assistant-message",
+  "type": "registry:ui",
+  "title": "Assistant Message",
+  "description": "Start-aligned agent message row with optional streaming cursor.",
+  "category": "Conversation",
+  "version": "0.1.0",
+  "status": "stable",
+  "files": [
+    {
+      "path": "packages/ui/src/assistant-message/assistant-message.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "variants": {
+    "variant": [
+      "default",
+      "quiet"
+    ]
+  },
+  "dependencies": [
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "message",
+    "chat-bubble"
+  ]
+}

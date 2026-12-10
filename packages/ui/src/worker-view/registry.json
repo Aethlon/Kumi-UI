@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "worker-view",
+  "type": "registry:ui",
+  "title": "Worker View",
+  "description": "Workers with presence status, role, task count and a load bar that warms near saturation.",
+  "category": "Developer",
+  "version": "0.1.0",
+  "status": "stable",
+  "tags": ["worker", "load", "fleet", "developer", "presence"],
+  "files": [
+    {
+      "path": "packages/ui/src/worker-view/worker-view.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "dependencies": ["@phosphor-icons/react", "class-variance-authority"],
+  "registryDependencies": ["@kumi/utils", "badge", "progress"],
+  "variants": {
+    "variant": ["default", "quiet"],
+    "size": ["sm", "md", "lg"]
+  }
+}

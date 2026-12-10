@@ -1,0 +1,42 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "conversation-list-item",
+  "type": "registry:ui",
+  "title": "Conversation List Item",
+  "description": "A conversation row with avatar, one-line preview, time, and unread indicator.",
+  "category": "Conversation",
+  "version": "0.1.0",
+  "status": "stable",
+  "files": [
+    {
+      "path": "packages/ui/src/conversation-list-item/conversation-list-item.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "dependencies": [
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "utils",
+    "avatar",
+    "badge"
+  ],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "variants": {
+    "variant": [
+      "default",
+      "quiet",
+      "selected"
+    ],
+    "size": [
+      "sm",
+      "md"
+    ]
+  }
+}

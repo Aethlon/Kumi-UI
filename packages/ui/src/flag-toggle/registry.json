@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "flag-toggle",
+  "type": "registry:ui",
+  "title": "Flag Toggle",
+  "description": "A single feature-flag switch row with dotmatrix key, environment badge and on/off readout.",
+  "category": "Developer",
+  "version": "0.1.0",
+  "status": "stable",
+  "files": [
+    {
+      "path": "packages/ui/src/flag-toggle/flag-toggle.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "dependencies": ["class-variance-authority", "@phosphor-icons/react"],
+  "registryDependencies": ["@kumi/utils", "@kumi/switch", "@kumi/badge"],
+  "variants": {
+    "variant": ["default", "plain"],
+    "size": ["sm", "md", "lg"]
+  },
+  "tags": ["flag-toggle", "developer", "feature-flag", "switch"]
+}

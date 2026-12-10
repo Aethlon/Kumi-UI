@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "button-row",
+  "title": "Button row",
+  "description": "Wrapping alignment row for a set of buttons with optional hairline rule.",
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "path": ".kumi-registry/button-row.tsx",
+      "content": "import { cn } from \"@/lib/utils\"\n\nimport { buttonRowVariants, type ButtonRowVariantProps } from \"./button-row.variants\"\nimport type { ButtonRowProps } from \"./button-row.types\"\n\nfunction ButtonRow({\n  align,\n  gap,\n  wrap,\n  variant,\n  className,\n  children,\n  ...props\n}: ButtonRowProps & ButtonRowVariantProps) {\n  return (\n    <div\n      data-slot=\"button-row\"\n      className={cn(buttonRowVariants({ align, gap, wrap, variant }), className)}\n      {...props}\n    >\n      {children}\n    </div>\n  )\n}\n\nexport { ButtonRow }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

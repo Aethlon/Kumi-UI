@@ -1,0 +1,25 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "cluster-layout",
+  "type": "registry:ui",
+  "title": "Cluster Layout",
+  "description": "Wrapping row primitive for chips, tags and action groups with gap, alignment and justification controls.",
+  "category": "Core",
+  "version": "0.1.0",
+  "status": "stable",
+  "files": [
+    {
+      "path": "packages/ui/src/cluster-layout/cluster-layout.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "dependencies": ["class-variance-authority"],
+  "tags": ["cluster", "layout", "wrap", "row"]
+}

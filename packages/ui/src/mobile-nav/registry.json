@@ -1,0 +1,32 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "mobile-nav",
+  "type": "registry:ui",
+  "title": "Mobile Nav",
+  "description": "Bottom navigation bar for small screens with icon, badge and active-route state.",
+  "category": "Navigation",
+  "version": "0.1.0",
+  "status": "stable",
+  "tags": ["mobile", "bottom-nav", "navigation", "responsive"],
+  "files": [
+    {
+      "path": "packages/ui/src/mobile-nav/mobile-nav.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "dependencies": ["class-variance-authority"],
+  "registryDependencies": ["badge"],
+  "variants": {
+    "variant": ["bar", "floating", "bare"],
+    "fixed": [true, false],
+    "collapse": [true, false],
+    "size": ["sm", "md", "lg"]
+  }
+}

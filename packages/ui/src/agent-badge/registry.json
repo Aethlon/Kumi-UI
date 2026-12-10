@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "agent-badge",
+  "type": "registry:ui",
+  "title": "Agent Badge",
+  "description": "Run-status pill or tonal dotmatrix badge for a model id or short agent label.",
+  "category": "Agents",
+  "version": "0.1.0",
+  "status": "stable",
+  "tags": ["agent", "badge", "status", "model", "telemetry"],
+  "dependencies": ["@base-ui/react", "class-variance-authority"],
+  "registryDependencies": ["@kumi/utils", "badge"],
+  "files": [
+    {
+      "path": "packages/ui/src/agent-badge/agent-badge.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "variants": {
+    "tone": ["neutral", "brand", "sky", "emerald", "amber", "rose", "violet", "cyan", "orange"],
+    "size": ["sm", "md"]
+  }
+}

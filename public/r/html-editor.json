@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "html-editor",
+  "title": "HTML Editor",
+  "description": "HTML source textarea with a Code/Preview toggle; the preview renders in a fully sandboxed iframe.",
+  "dependencies": [
+    "@phosphor-icons/react"
+  ],
+  "registryDependencies": [
+    "button",
+    "textarea",
+    "utils"
+  ],
+  "files": [
+    {
+      "path": ".kumi-registry/html-editor.tsx",
+      "content": "import * as React from \"react\"\nimport { Code as CodeIcon, Eye } from \"@phosphor-icons/react\"\n\nimport { cn } from \"@/lib/utils\"\n\nimport { Button } from \"@/components/ui/button\"\nimport { Textarea } from \"@/components/ui/textarea\"\nimport { htmlEditorVariants, type HtmlEditorVariantProps } from \"./html-editor.variants\"\nimport type { HtmlEditorProps, HtmlEditorView } from \"./html-editor.types\"\n\n/*\n * HtmlEditor - edit HTML source in a mono textarea, or preview it in a\n * sandboxed iframe (sandbox with no permissions, so scripts in the\n * preview cannot run). The toggle is a code/preview button pair.\n */\nfunction HtmlEditor({\n  label = \"HTML\",\n  value,\n  defaultValue = \"\",\n  onValueChange,\n  view: viewProp,\n  defaultView = \"code\",\n  onViewChange,\n  placeholder = \"<p>Write HTML here</p>\",\n  rows = 8,\n  disabled = false,\n  variant,\n  size,\n  className,\n  id,\n  ...props\n}: HtmlEditorProps & HtmlEditorVariantProps) {\n  const generatedId = React.useId().replace(/:/g, \"\")\n  const fieldId = id ?? `html-${generatedId}`\n  const [internal, setInternal] = React.useState(defaultValue)\n  const [internalView, setInternalView] = React.useState<HtmlEditorView>(defaultView)\n  const current = value ?? internal\n  const view = viewProp ?? internalView\n\n  function set(next: string) {\n    if (value === undefined) setInternal(next)\n    onValueChange?.(next)\n  }\n\n  function setView(next: HtmlEditorView) {\n    if (viewProp === undefined) setInternalView(next)\n    onViewChange?.(next)\n  }\n\n  return (\n    <div data-slot=\"html-editor\" className={cn(htmlEditorVariants({ variant, size }), className)} {...props}>\n      <div className=\"flex flex-wrap items-center justify-between gap-2\">\n        <label htmlFor={fieldId} className=\"text-xs font-normal text-muted-foreground\">\n          {label}\n        </label>\n        <div className=\"flex items-center gap-2\">\n          <span aria-live=\"polite\" className=\"font-dotmatrix text-xs text-muted-foreground\">\n            {current.length} chars\n          </span>\n          <div role=\"group\" aria-label=\"Editor view\" className=\"flex items-center gap-1\">\n            <Button\n              type=\"button\"\n              variant={view === \"code\" ? \"secondary\" : \"ghost\"}\n              size=\"xs\"\n              aria-pressed={view === \"code\"}\n              disabled={disabled}\n              onClick={() => setView(\"code\")}\n            >\n              <CodeIcon data-icon=\"inline-start\" aria-hidden />\n              Code\n            </Button>\n            <Button\n              type=\"button\"\n              variant={view === \"preview\" ? \"secondary\" : \"ghost\"}\n              size=\"xs\"\n              aria-pressed={view === \"preview\"}\n              disabled={disabled}\n              onClick={() => setView(\"preview\")}\n            >\n              <Eye data-icon=\"inline-start\" aria-hidden />\n              Preview\n            </Button>\n          </div>\n        </div>\n      </div>\n\n      {view === \"code\" ? (\n        <Textarea\n          id={fieldId}\n          value={current}\n          disabled={disabled}\n          placeholder={placeholder}\n          rows={rows}\n          spellCheck={false}\n          className=\"font-dotmatrix\"\n          onChange={(event) => set(event.target.value)}\n        />\n      ) : (\n        <div className=\"grid gap-2\">\n          <iframe\n            title={`${label} preview`}\n            sandbox=\"\"\n            srcDoc={current}\n            className=\"h-48 w-full rounded-lg border border-border/35 bg-background\"\n          />\n          <p className=\"text-xs font-normal text-muted-foreground\">\n            Preview runs in a sandbox with scripts disabled. Switch back to Code to edit the source.\n          </p>\n        </div>\n      )}\n    </div>\n  )\n}\n\nexport { HtmlEditor }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

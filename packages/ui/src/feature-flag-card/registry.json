@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "feature-flag-card",
+  "type": "registry:ui",
+  "title": "Feature Flag Card",
+  "description": "A feature flag card with a master switch, per-environment badges and rollout percentages.",
+  "category": "Developer",
+  "version": "0.1.0",
+  "status": "stable",
+  "files": [
+    {
+      "path": "packages/ui/src/feature-flag-card/feature-flag-card.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "dependencies": ["class-variance-authority", "@phosphor-icons/react"],
+  "registryDependencies": ["@kumi/utils", "@kumi/switch", "@kumi/badge"],
+  "variants": {
+    "variant": ["default", "plain"],
+    "size": ["sm", "md", "lg"]
+  },
+  "tags": ["feature-flag-card", "developer", "feature-flag", "rollout"]
+}

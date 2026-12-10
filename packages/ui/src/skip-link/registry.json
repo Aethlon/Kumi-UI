@@ -1,0 +1,16 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "skip-link",
+  "type": "registry:ui",
+  "title": "Skip Link",
+  "description": "Visually hidden skip-to-content anchor that reveals on focus and moves focus to its target.",
+  "category": "Core",
+  "version": "0.1.0",
+  "status": "stable",
+  "tags": ["a11y", "navigation", "skip-link", "accessibility"],
+  "dependencies": ["class-variance-authority"],
+  "registryDependencies": ["@kumi/utils", "@kumi/icons"],
+  "files": [{ "path": "packages/ui/src/skip-link/skip-link.tsx", "type": "registry:ui" }],
+  "capabilities": { "ssr": true, "darkMode": true, "keyboardNavigation": true, "responsive": true, "reducedMotion": true },
+  "variants": { "variant": ["default", "quiet"], "size": ["sm", "md", "lg"] }
+}

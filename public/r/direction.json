@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "direction",
+  "title": "Direction",
+  "description": "RTL direction provider that sets the dir attribute and exposes direction through context.",
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "path": ".kumi-registry/direction.tsx",
+      "content": "import * as React from \"react\"\n\nimport { cn } from \"@/lib/utils\"\n\nimport { directionVariants, type DirectionVariantProps } from \"./direction.variants\"\nimport type {\n  DirectionContextValue,\n  DirectionProviderProps,\n  DirectionValue,\n} from \"./direction.types\"\n\nconst DirectionContext = React.createContext<DirectionContextValue | null>(null)\n\nfunction DirectionProvider({\n  dir: dirProp,\n  defaultDir = \"ltr\",\n  onDirChange,\n  variant,\n  className,\n  children,\n  ...props\n}: DirectionProviderProps & DirectionVariantProps) {\n  const [internalDir, setInternalDir] = React.useState<DirectionValue>(defaultDir)\n  const dir = dirProp ?? internalDir\n\n  const value = React.useMemo<DirectionContextValue>(\n    () => ({\n      dir,\n      setDir: (next: DirectionValue) => {\n        if (dirProp === undefined) setInternalDir(next)\n        onDirChange?.(next)\n      },\n    }),\n    [dir, dirProp, onDirChange],\n  )\n\n  return (\n    <DirectionContext.Provider value={value}>\n      <div\n        data-slot=\"direction\"\n        data-dir={dir}\n        dir={dir}\n        className={cn(directionVariants({ variant }), className)}\n        {...props}\n      >\n        {children}\n      </div>\n    </DirectionContext.Provider>\n  )\n}\n\nfunction useDirection(): DirectionContextValue {\n  const context = React.useContext(DirectionContext)\n  if (!context) {\n    throw new Error(\"useDirection must be used within a DirectionProvider\")\n  }\n  return context\n}\n\nfunction flipDirection(dir: DirectionValue): DirectionValue {\n  return dir === \"ltr\" ? \"rtl\" : \"ltr\"\n}\n\nexport { DirectionProvider, flipDirection, useDirection }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

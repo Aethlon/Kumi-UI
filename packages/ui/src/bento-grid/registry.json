@@ -1,0 +1,16 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "bento-grid",
+  "type": "registry:ui",
+  "title": "Bento Grid",
+  "description": "Bento-style grid with spanning tiles for feature arrangements and metric walls.",
+  "category": "Core",
+  "version": "0.1.0",
+  "status": "stable",
+  "tags": ["layout", "grid", "bento", "tiles"],
+  "dependencies": ["class-variance-authority"],
+  "registryDependencies": ["@kumi/utils"],
+  "files": [{ "path": "packages/ui/src/bento-grid/bento-grid.tsx", "type": "registry:ui" }],
+  "capabilities": { "ssr": true, "darkMode": true, "keyboardNavigation": true, "responsive": true, "reducedMotion": true },
+  "variants": { "columns": ["2", "3", "4", "6"], "gap": ["sm", "md", "lg"], "colSpan": ["1", "2", "3", "full"], "rowSpan": ["1", "2", "3", "auto"], "surface": ["default", "muted", "accent", "outline"] }
+}

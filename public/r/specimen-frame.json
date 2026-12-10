@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "specimen-frame",
+  "title": "Specimen frame",
+  "description": "Labelled specimen panel with a dotmatrix index chip and header strip.",
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "path": ".kumi-registry/specimen-frame.tsx",
+      "content": "import { cn } from \"@/lib/utils\"\n\nimport {\n  specimenFrameBodyVariants,\n  specimenFrameVariants,\n  type SpecimenFrameBodyVariantProps,\n  type SpecimenFrameVariantProps,\n} from \"./specimen-frame.variants\"\nimport type { SpecimenFrameProps } from \"./specimen-frame.types\"\n\nfunction SpecimenFrame({\n  index,\n  label,\n  description,\n  meta,\n  actions,\n  variant,\n  size,\n  className,\n  children,\n  ...props\n}: SpecimenFrameProps & SpecimenFrameVariantProps & SpecimenFrameBodyVariantProps) {\n  const hasHeader = Boolean(index || label || description || meta || actions)\n\n  return (\n    <section\n      data-slot=\"specimen-frame\"\n      className={cn(specimenFrameVariants({ variant }), className)}\n      {...props}\n    >\n      {hasHeader ? (\n        <header\n          data-slot=\"specimen-frame-header\"\n          className=\"flex min-w-0 items-center gap-3 border-b border-border/35 bg-muted/40 px-4 py-2.5\"\n        >\n          {index ? (\n            <span\n              data-slot=\"specimen-frame-index\"\n              className=\"shrink-0 rounded-md border border-border/35 bg-background px-1.5 py-0.5 font-dotmatrix text-xs text-muted-foreground\"\n            >\n              {index}\n            </span>\n          ) : null}\n          <div className=\"flex min-w-0 flex-1 flex-col gap-0.5\">\n            {label ? (\n              <span\n                data-slot=\"specimen-frame-label\"\n                className=\"truncate text-sm font-normal text-foreground\"\n              >\n                {label}\n              </span>\n            ) : null}\n            {description ? (\n              <span\n                data-slot=\"specimen-frame-description\"\n                className=\"truncate text-xs font-normal text-muted-foreground\"\n              >\n                {description}\n              </span>\n            ) : null}\n          </div>\n          {meta ? (\n            <span\n              data-slot=\"specimen-frame-meta\"\n              className=\"shrink-0 font-dotmatrix text-xs tracking-wider text-muted-foreground uppercase\"\n            >\n              {meta}\n            </span>\n          ) : null}\n          {actions ? (\n            <div\n              data-slot=\"specimen-frame-actions\"\n              className=\"flex shrink-0 items-center gap-2\"\n            >\n              {actions}\n            </div>\n          ) : null}\n        </header>\n      ) : null}\n      <div\n        data-slot=\"specimen-frame-body\"\n        className={specimenFrameBodyVariants({ size })}\n      >\n        {children}\n      </div>\n    </section>\n  )\n}\n\nexport { SpecimenFrame }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

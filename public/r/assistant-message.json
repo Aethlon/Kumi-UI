@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "assistant-message",
+  "title": "Assistant Message",
+  "description": "Start-aligned agent message row with optional streaming cursor.",
+  "registryDependencies": [
+    "chat-bubble",
+    "message",
+    "utils"
+  ],
+  "files": [
+    {
+      "path": ".kumi-registry/assistant-message.tsx",
+      "content": "import { cn } from \"@/lib/utils\"\r\n\r\nimport { ChatBubble } from \"@/components/ui/chat-bubble\"\r\nimport {\r\n  Message,\r\n  MessageAvatar,\r\n  MessageContent,\r\n  MessageFooter,\r\n  MessageHeader,\r\n} from \"@/components/ui/message\"\r\nimport { assistantMessageVariants, type AssistantMessageVariantProps } from \"./assistant-message.variants\"\r\nimport type { AssistantMessageProps } from \"./assistant-message.types\"\r\n\r\nfunction deriveInitials(author: string) {\r\n  const letters = author\r\n    .split(/\\s+/)\r\n    .filter(Boolean)\r\n    .slice(0, 2)\r\n    .map((word) => word.charAt(0))\r\n    .join(\"\")\r\n    .toUpperCase()\r\n  return letters || \"AM\"\r\n}\r\n\r\nfunction AssistantMessage({\r\n  author = \"Assistant\",\r\n  time,\r\n  initials,\r\n  streaming = false,\r\n  meta,\r\n  variant,\r\n  className,\r\n  children,\r\n  ...props\r\n}: AssistantMessageProps & AssistantMessageVariantProps) {\r\n  return (\r\n    <div\r\n      data-slot=\"assistant-message\"\r\n      data-streaming={streaming || undefined}\r\n      className={cn(assistantMessageVariants({ variant }), className)}\r\n      {...props}\r\n    >\r\n      <Message>\r\n        <MessageAvatar label={author}>{initials ?? deriveInitials(author)}</MessageAvatar>\r\n        <MessageContent>\r\n          <MessageHeader>\r\n            <span className=\"text-foreground/80\">{author}</span>\r\n            {time ? (\r\n              <>\r\n                <span aria-hidden>·</span>\r\n                <span className=\"font-dotmatrix\">{time}</span>\r\n              </>\r\n            ) : null}\r\n          </MessageHeader>\r\n          <ChatBubble tone=\"assistant\">\r\n            {children}\r\n            {streaming ? (\r\n              <span\r\n                aria-hidden\r\n                className=\"ml-1 inline-block h-3.5 w-1.5 rounded-[2px] bg-brand/70 align-middle motion-safe:animate-pulse\"\r\n              />\r\n            ) : null}\r\n          </ChatBubble>\r\n          {meta ? <MessageFooter>{meta}</MessageFooter> : null}\r\n        </MessageContent>\r\n      </Message>\r\n    </div>\r\n  )\r\n}\r\n\r\nexport { AssistantMessage }\r\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

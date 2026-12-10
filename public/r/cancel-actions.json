@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "cancel-actions",
+  "title": "Cancel Actions",
+  "description": "Composer cancel action row with a quiet cancel button and a two-step armed discard action.",
+  "registryDependencies": [
+    "button",
+    "utils"
+  ],
+  "files": [
+    {
+      "path": ".kumi-registry/cancel-actions.tsx",
+      "content": "import * as React from \"react\"\n\nimport { cn } from \"@/lib/utils\"\n\nimport { Button } from \"@/components/ui/button\"\nimport { cancelActionsVariants, type CancelActionsVariantProps } from \"./cancel-actions.variants\"\nimport type { CancelActionsProps } from \"./cancel-actions.types\"\n\n/*\n * CancelActions — the abandon path for a composer: a quiet cancel button\n * plus an optional destructive discard. Two-step arm for discard when a\n * callback is supplied through the example pattern: the discard button\n * requires a second press within the row (see docs).\n */\nfunction CancelActions({\n  cancelLabel = \"Cancel\",\n  discardLabel,\n  status,\n  disabled = false,\n  onCancel,\n  onDiscard,\n  variant,\n  size,\n  align,\n  className,\n  ...props\n}: CancelActionsProps & CancelActionsVariantProps) {\n  const [armed, setArmed] = React.useState(false)\n\n  React.useEffect(() => {\n    if (!armed) return\n    const timer = setTimeout(() => setArmed(false), 4000)\n    return () => clearTimeout(timer)\n  }, [armed])\n\n  React.useEffect(() => {\n    if (disabled) setArmed(false)\n  }, [disabled])\n\n  function handleDiscard() {\n    if (!armed) {\n      setArmed(true)\n      return\n    }\n    setArmed(false)\n    onDiscard?.()\n  }\n\n  return (\n    <div\n      data-slot=\"cancel-actions\"\n      role=\"group\"\n      aria-label=\"Cancel actions\"\n      data-armed={armed || undefined}\n      className={cn(cancelActionsVariants({ variant, size, align }), className)}\n      {...props}\n    >\n      {status ? (\n        <span className=\"min-w-0 flex-1 text-xs font-normal text-muted-foreground\">{status}</span>\n      ) : null}\n      <span className=\"ml-auto flex shrink-0 flex-wrap items-center gap-2\">\n        <Button type=\"button\" variant=\"ghost\" size={size === \"sm\" ? \"sm\" : \"default\"} disabled={disabled} aria-disabled={disabled || undefined} onClick={onCancel}>\n          {cancelLabel}\n        </Button>\n        {discardLabel ? (\n          <Button\n            type=\"button\"\n            variant=\"destructive\"\n            size={size === \"sm\" ? \"sm\" : \"default\"}\n            disabled={disabled}\n            aria-disabled={disabled || undefined}\n            aria-pressed={armed}\n            onClick={handleDiscard}\n          >\n            {armed ? \"Confirm discard?\" : discardLabel}\n          </Button>\n        ) : null}\n      </span>\n    </div>\n  )\n}\n\nexport { CancelActions }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

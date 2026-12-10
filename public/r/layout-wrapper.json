@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "layout-wrapper",
+  "title": "Layout wrapper",
+  "description": "Centering page wrapper with width and gutter axes for contained, narrow or full-bleed columns.",
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "path": ".kumi-registry/layout-wrapper.tsx",
+      "content": "import { cn } from \"@/lib/utils\"\n\nimport type { LayoutWrapperProps } from \"./layout-wrapper.types\"\nimport {\n  layoutWrapperVariants,\n  type LayoutWrapperVariantProps,\n} from \"./layout-wrapper.variants\"\n\nfunction LayoutWrapper({\n  width,\n  gutter,\n  className,\n  children,\n  ...props\n}: LayoutWrapperProps & LayoutWrapperVariantProps) {\n  return (\n    <div\n      data-slot=\"layout-wrapper\"\n      data-width={width ?? \"contained\"}\n      className={cn(layoutWrapperVariants({ width, gutter }), className)}\n      {...props}\n    >\n      {children}\n    </div>\n  )\n}\n\nexport { LayoutWrapper }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

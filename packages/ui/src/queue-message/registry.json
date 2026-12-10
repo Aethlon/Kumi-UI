@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "queue-message",
+  "type": "registry:ui",
+  "title": "Queue message",
+  "description": "Queue-list composer: add, remove, and send queued messages in order.",
+  "category": "Composer",
+  "version": "0.1.0",
+  "status": "stable",
+  "tags": ["composer", "queue", "batch", "send"],
+  "files": [
+    { "path": "packages/ui/src/queue-message/queue-message.tsx", "type": "registry:ui" }
+  ],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "variants": { "variant": ["default", "compact"], "size": ["sm", "md"] },
+  "dependencies": ["@phosphor-icons/react", "class-variance-authority"],
+  "registryDependencies": ["button", "input", "@kumi/utils"]
+}

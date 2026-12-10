@@ -1,6 +1,6 @@
 # Seed control
 
-Numeric seed input with dice randomize and a lock toggle. Generative components render agent-returned interfaces and artifacts inside chat.
+Numeric deterministic seed input paired with a dice randomize action and lock toggle (`locked` / `onLockedChange`) so operators can freeze or roll reproducible seeds across runs.
 
 ## Installation
 
@@ -11,41 +11,42 @@ npx shadcn@latest add @kumi/seed-control
 ## Usage
 
 ```tsx
-import { SeedControl } from "@/components/ui/seed-control"
+import { SeedControl } from "@kumi/ui/seed-control"
 
-export default SeedControlExample
+export default function Demo() {
+  return (
+    <SeedControl
+      defaultValue={42107}
+      defaultLocked={false}
+      onValueChange={(seed) => console.log("Seed:", seed)}
+      onLockedChange={(locked) => console.log("Locked:", locked)}
+    />
+  )
+}
 ```
 
 ## API
 
-- `className` — string. Additional classes merged onto the root element.
-- `children` — ReactNode. Content rendered inside the component, where it accepts children.
-- Native props — standard HTML attributes for the underlying element (such as `id`, `aria-label`, and event handlers) are forwarded where the component renders a native element.
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `value` | `number` | — | Controlled integer seed |
+| `defaultValue` | `number` | random 6-digit seed | Initial uncontrolled seed |
+| `onValueChange` | `(seed: number) => void` | — | Fires on typed input or randomize click |
+| `locked` | `boolean` | — | Controlled seed-lock state (disables randomize rolling) |
+| `defaultLocked` | `boolean` | `false` | Initial uncontrolled lock state |
+| `onLockedChange` | `(locked: boolean) => void` | — | Fires when lock switch/button toggles |
+| `disabled` | `boolean` | `false` | Disables numeric input, roll button, and lock toggle |
+| `label` | `string` | `"Seed"` | Field label above the input group |
+| `variant` | `"default" \| "quiet"` | `"default"` | Input surface intensity |
+| `size` | `"sm" \| "md"` | `"md"` | Base scale |
+| `className` | `string` | — | Additional classes on root container |
 
 ## Accessibility
 
-- Generated content keeps a labelled container; interactive results announce their state in text.
-- Version labels are real text, so a revision is never identified by position alone.
-- Interactive elements keep a visible focus-visible ring — it is never removed.
-- Icon-only controls carry an aria-label, and state is never conveyed by color alone.
-- Keyboard: `Tab` — Reach the artifact's controls.
-
-## Motion
-
-- Artifacts enter once with ease-smooth; interactive widgets keep state changes to opacity and color.
-- Playing / breathing states are slow alive cues, disabled under reduced-motion.
-- Transitions are eased tweens only — never spring physics.
-
-## When to use
-
-- Agent-returned interfaces inside chat.
-- Artifacts are versioned: label the revision.
-
-## When not to use
-
-- When a plain answer is clearer — generated UI is for interactive results.
+- Numeric field renders in `font-dotmatrix` tabular digits (`inputMode="numeric"`).
+- Randomize button and lock toggle carry explicit `aria-label` / `aria-pressed` states and lock stops random rolls when active.
 
 ## Related
 
-- [`scene-card`](#/docs/scene-card) — Scene card
-- [`script-card`](#/docs/script-card) — Script card
+- `variant-grid` for sweeping multiple fixed seeds across visual styles.
+- `generation-history` for recalling past run seeds.

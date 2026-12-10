@@ -1,0 +1,47 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "watchlist-card",
+  "type": "registry:ui",
+  "title": "Watchlist Card",
+  "description": "One watched metric with its current value, alert limit, status and watch toggle.",
+  "category": "Intelligence",
+  "version": "0.1.0",
+  "status": "stable",
+  "files": [
+    {
+      "path": "packages/ui/src/watchlist-card/watchlist-card.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "tags": [
+    "watchlist-card",
+    "watchlist",
+    "metric",
+    "threshold"
+  ],
+  "dependencies": [
+    "@phosphor-icons/react",
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "badge"
+  ],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "variants": {
+    "variant": [
+      "default",
+      "plain"
+    ],
+    "size": [
+      "sm",
+      "default",
+      "lg"
+    ]
+  }
+}

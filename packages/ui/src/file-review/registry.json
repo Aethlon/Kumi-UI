@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "file-review",
+  "type": "registry:ui",
+  "title": "File Review",
+  "description": "File rows with approve/reject actions, status badges, and a live decision summary.",
+  "category": "Forms",
+  "version": "0.1.0",
+  "status": "stable",
+  "files": [
+    {
+      "path": "packages/ui/src/file-review/file-review.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "dependencies": ["@phosphor-icons/react", "class-variance-authority"],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "registryDependencies": ["badge", "button"],
+  "tags": ["file", "review", "approve", "form"],
+  "variants": {
+    "variant": ["default", "quiet"],
+    "size": ["sm", "md"]
+  }
+}

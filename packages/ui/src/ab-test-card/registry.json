@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "ab-test-card",
+  "type": "registry:ui",
+  "title": "AB Test Card",
+  "description": "An A/B test comparison card with computed conversion rates, leader badges, significance note and winner pick.",
+  "category": "Developer",
+  "version": "0.1.0",
+  "status": "stable",
+  "files": [
+    {
+      "path": "packages/ui/src/ab-test-card/ab-test-card.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "dependencies": ["class-variance-authority", "@phosphor-icons/react", "@base-ui/react"],
+  "registryDependencies": ["@kumi/utils", "@kumi/button", "@kumi/badge", "@kumi/progress"],
+  "variants": {
+    "variant": ["default", "plain"],
+    "size": ["sm", "md", "lg"]
+  },
+  "tags": ["ab-test-card", "developer", "experiment", "metrics"]
+}

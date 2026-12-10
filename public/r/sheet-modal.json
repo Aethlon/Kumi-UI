@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "sheet-modal",
+  "title": "Sheet modal",
+  "description": "Bottom sheet modal with header, scrollable body and footer actions.",
+  "registryDependencies": [
+    "button",
+    "sheet",
+    "utils"
+  ],
+  "files": [
+    {
+      "path": ".kumi-registry/sheet-modal.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\n\nimport { cn } from \"@/lib/utils\"\n\nimport { Button } from \"@/components/ui/button\"\nimport {\n  Sheet,\n  SheetClose,\n  SheetContent,\n  SheetDescription,\n  SheetFooter,\n  SheetHeader,\n  SheetTitle,\n  SheetTrigger,\n} from \"@/components/ui/sheet\"\n\nimport { sheetModalVariants, type SheetModalVariantProps } from \"./sheet-modal.variants\"\nimport type { SheetModalProps } from \"./sheet-modal.types\"\n\nfunction SheetModal({\n  open,\n  defaultOpen = false,\n  onOpenChange,\n  triggerLabel = \"Open sheet\",\n  title,\n  description,\n  meta,\n  children,\n  footer,\n  side = \"bottom\",\n  showCloseButton = true,\n  size,\n  className,\n}: SheetModalProps & SheetModalVariantProps) {\n  const [uncontrolledOpen, setUncontrolledOpen] = React.useState(defaultOpen)\n  const isControlled = open !== undefined\n  const isOpen = isControlled ? open : uncontrolledOpen\n\n  const handleOpenChange = (next: boolean) => {\n    if (!isControlled) setUncontrolledOpen(next)\n    onOpenChange?.(next)\n  }\n\n  return (\n    <Sheet\n      open={isOpen}\n      onOpenChange={(next) => handleOpenChange(next)}\n    >\n      {triggerLabel !== null ? (\n        <SheetTrigger render={<Button variant=\"outline\" />}>\n          {triggerLabel}\n        </SheetTrigger>\n      ) : null}\n      <SheetContent\n        data-slot=\"sheet-modal\"\n        side={side}\n        showCloseButton={showCloseButton}\n        className={cn(sheetModalVariants({ size }), className)}\n      >\n        <SheetHeader>\n          <SheetTitle className=\"pr-8\">{title}</SheetTitle>\n          {description ? (\n            <SheetDescription>{description}</SheetDescription>\n          ) : null}\n          {meta ? (\n            <p className=\"font-dotmatrix text-[0.7rem] tracking-wide text-muted-foreground uppercase\">\n              {meta}\n            </p>\n          ) : null}\n        </SheetHeader>\n        <div\n          data-slot=\"sheet-modal-body\"\n          className=\"min-h-0 flex-1 overflow-y-auto px-4 text-sm font-normal\"\n        >\n          {children}\n        </div>\n        {footer !== undefined ? (\n          <SheetFooter>{footer}</SheetFooter>\n        ) : (\n          <SheetFooter>\n            <SheetClose render={<Button variant=\"outline\" />}>\n              Close\n            </SheetClose>\n          </SheetFooter>\n        )}\n      </SheetContent>\n    </Sheet>\n  )\n}\n\nexport { SheetModal }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

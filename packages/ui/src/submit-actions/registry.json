@@ -1,0 +1,31 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "submit-actions",
+  "type": "registry:ui",
+  "title": "Submit Actions",
+  "description": "Composer submit action row with optional status text, secondary action, and loading spinner.",
+  "category": "Composer",
+  "version": "0.1.0",
+  "status": "stable",
+  "files": [
+    {
+      "path": "packages/ui/src/submit-actions/submit-actions.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "dependencies": ["class-variance-authority"],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "registryDependencies": ["button", "spinner"],
+  "tags": ["composer", "submit", "actions", "form"],
+  "variants": {
+    "variant": ["default", "quiet"],
+    "size": ["sm", "md"],
+    "align": ["start", "end", "between"]
+  }
+}

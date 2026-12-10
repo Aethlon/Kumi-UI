@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "diff-lines",
+  "type": "registry:ui",
+  "title": "Diff Lines",
+  "description": "Structured diff rows with gutter numbers, add/delete tones and click-to-select highlight.",
+  "category": "Developer",
+  "version": "0.1.0",
+  "status": "stable",
+  "files": [
+    {
+      "path": "packages/ui/src/diff-lines/diff-lines.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "dependencies": ["class-variance-authority"],
+  "registryDependencies": ["@kumi/utils"],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "tags": ["diff", "lines", "rows"],
+  "variants": {
+    "variant": ["plain", "card"],
+    "density": ["default", "compact"]
+  }
+}

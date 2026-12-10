@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "vitals-card",
+  "type": "registry:ui",
+  "title": "Vitals Card",
+  "description": "BPM, SpO2 and temperature beside a composed mini ECG trace.",
+  "category": "Data display",
+  "version": "0.1.0",
+  "status": "stable",
+  "files": [
+    {
+      "path": "packages/ui/src/vitals-card/vitals-card.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "dependencies": ["@phosphor-icons/react"],
+  "registryDependencies": ["@kumi/utils", "ecg-line"],
+  "tags": ["vitals", "bpm", "ecg", "health"],
+  "variants": {
+    "variant": ["default", "quiet"],
+    "size": ["sm", "md"]
+  }
+}

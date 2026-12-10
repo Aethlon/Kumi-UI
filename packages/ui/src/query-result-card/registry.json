@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "query-result-card",
+  "type": "registry:ui",
+  "title": "Query Result Card",
+  "description": "Table-like query result card with per-row confidence meters and summary footer.",
+  "category": "Intelligence",
+  "version": "0.1.0",
+  "status": "stable",
+  "files": [
+    {
+      "path": "packages/ui/src/query-result-card/query-result-card.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "dependencies": ["@base-ui/react", "@phosphor-icons/react", "class-variance-authority"],
+  "registryDependencies": ["@kumi/utils", "@kumi/progress"],
+  "tags": ["query", "results", "confidence", "intelligence"],
+  "variants": {
+    "variant": ["default", "quiet"],
+    "size": ["sm", "md", "lg"]
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "calendar-view",
+  "type": "registry:ui",
+  "title": "Calendar View",
+  "description": "A month grid with event dots, month navigation, and day selection.",
+  "category": "Data display",
+  "version": "0.1.0",
+  "status": "stable",
+  "files": [
+    { "path": "packages/ui/src/calendar-view/calendar-view.tsx", "type": "registry:ui" }
+  ],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "dependencies": ["class-variance-authority"],
+  "registryDependencies": ["@kumi/icons", "@kumi/utils", "button"],
+  "variants": { "variant": ["default", "quiet"], "size": ["sm", "md"] },
+  "tags": ["calendar-view", "calendar", "events", "data-display"]
+}

@@ -1,0 +1,27 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "range-input",
+  "type": "registry:ui",
+  "title": "Range input",
+  "description": "A slider synced with a numeric input, clamped to min/max.",
+  "category": "Forms",
+  "version": "0.1.0",
+  "status": "stable",
+  "files": [
+    {
+      "path": "packages/ui/src/range-input/range-input.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "registryDependencies": [
+    "slider",
+    "input"
+  ],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  }
+}

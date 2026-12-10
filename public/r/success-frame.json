@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "success-frame",
+  "title": "Success Frame",
+  "description": "Bordered success frame with emerald signal, heading, copy and continue action.",
+  "registryDependencies": [
+    "empty",
+    "icons",
+    "utils"
+  ],
+  "files": [
+    {
+      "path": ".kumi-registry/success-frame.tsx",
+      "content": "import { cn } from \"@/lib/utils\"\n\nimport {\n  Empty,\n  EmptyAction,\n  EmptyContent,\n  EmptyDescription,\n  EmptyHeader,\n  EmptyMedia,\n} from \"@/components/ui/empty\"\nimport { CircleCheckIcon } from \"@/lib/icons\"\nimport { successFrameVariants, type SuccessFrameVariantProps } from \"./success-frame.variants\"\nimport type { SuccessFrameProps } from \"./success-frame.types\"\n\nfunction SuccessFrame({\n  label = \"Success\",\n  title = \"All done\",\n  description,\n  action,\n  onAction,\n  actionLabel,\n  icon,\n  variant,\n  size,\n  className,\n  children,\n  ...props\n}: SuccessFrameProps & SuccessFrameVariantProps) {\n  const copy = description ?? children\n  const glyph = icon === undefined ? <CircleCheckIcon aria-hidden /> : icon\n  const actionNode =\n    action ??\n    (onAction ? (\n      <EmptyAction onClick={onAction}>{actionLabel ?? \"Continue\"}</EmptyAction>\n    ) : null)\n\n  return (\n    <div\n      data-slot=\"success-frame\"\n      role=\"status\"\n      className={cn(successFrameVariants({ variant, size }), className)}\n      {...props}\n    >\n      <Empty className=\"gap-3 p-0\">\n        <EmptyHeader className=\"gap-2.5\">\n          {glyph ? (\n            <EmptyMedia variant=\"icon\" className=\"rounded-lg text-rx-emerald\">\n              {glyph}\n            </EmptyMedia>\n          ) : null}\n          <span className=\"flex items-center gap-2\">\n            <span\n              aria-hidden=\"true\"\n              data-slot=\"success-frame-signal\"\n              className=\"size-1.5 shrink-0 rounded-full bg-rx-emerald motion-safe:animate-pulse motion-reduce:animate-none\"\n            />\n            <span className=\"font-dotmatrix text-xs tracking-wide text-muted-foreground uppercase\">\n              {label}\n            </span>\n          </span>\n          {title ? (\n            <h3\n              data-slot=\"success-frame-title\"\n              className=\"text-base font-semibold tracking-tight text-balance text-foreground\"\n            >\n              {title}\n            </h3>\n          ) : null}\n        </EmptyHeader>\n        {copy ? <EmptyDescription className=\"max-w-sm\">{copy}</EmptyDescription> : null}\n        {actionNode ? <EmptyContent>{actionNode}</EmptyContent> : null}\n      </Empty>\n    </div>\n  )\n}\n\nexport { SuccessFrame }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

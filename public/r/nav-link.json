@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "nav-link",
+  "title": "Nav Link",
+  "description": "Single navigation anchor with active, external and disabled states.",
+  "dependencies": [
+    "@phosphor-icons/react"
+  ],
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "path": ".kumi-registry/nav-link.tsx",
+      "content": "import { ArrowUpRight } from \"@phosphor-icons/react\"\n\nimport { cn } from \"@/lib/utils\"\n\nimport type { NavLinkProps } from \"./nav-link.types\"\nimport { navLinkVariants, type NavLinkVariantProps } from \"./nav-link.variants\"\n\nfunction NavLink({\n  href,\n  active,\n  variant,\n  size,\n  icon,\n  external,\n  disabled,\n  className,\n  children,\n  target,\n  rel,\n  tabIndex,\n  onClick,\n  \"aria-current\": ariaCurrent,\n  ...props\n}: NavLinkProps & NavLinkVariantProps) {\n  const isActive = active === true\n\n  return (\n    <a\n      data-slot=\"nav-link\"\n      data-active={isActive || undefined}\n      href={disabled ? undefined : href}\n      aria-current={isActive ? (ariaCurrent ?? \"page\") : ariaCurrent}\n      aria-disabled={disabled || undefined}\n      tabIndex={disabled ? -1 : tabIndex}\n      target={external && !target ? \"_blank\" : target}\n      rel={external ? (rel ?? \"noopener noreferrer\") : rel}\n      onClick={\n        disabled\n          ? (event) => {\n              event.preventDefault()\n            }\n          : onClick\n      }\n      className={cn(\n        navLinkVariants({ variant, size, active }),\n        disabled && \"pointer-events-none opacity-50\",\n        className,\n      )}\n      {...props}\n    >\n      {icon}\n      {children}\n      {external ? (\n        <ArrowUpRight size={12} weight=\"light\" aria-hidden=\"true\" />\n      ) : null}\n    </a>\n  )\n}\n\nexport { NavLink }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

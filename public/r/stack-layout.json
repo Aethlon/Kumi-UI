@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "stack-layout",
+  "title": "Stack Layout",
+  "description": "Vertical rhythm primitive with token gap scales, cross-axis alignment and optional hairline dividers.",
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "path": ".kumi-registry/stack-layout.tsx",
+      "content": "import { cn } from \"@/lib/utils\"\n\nimport { stackLayoutVariants, type StackLayoutVariantProps } from \"./stack-layout.variants\"\nimport type { StackLayoutProps } from \"./stack-layout.types\"\n\nfunction StackLayout({\n  variant,\n  size,\n  align,\n  className,\n  children,\n  ...props\n}: StackLayoutProps & StackLayoutVariantProps) {\n  return (\n    <div\n      data-slot=\"stack-layout\"\n      data-align={align ?? \"stretch\"}\n      data-size={size ?? \"default\"}\n      className={cn(stackLayoutVariants({ variant, size, align }), className)}\n      {...props}\n    >\n      {children}\n    </div>\n  )\n}\n\nexport { StackLayout }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

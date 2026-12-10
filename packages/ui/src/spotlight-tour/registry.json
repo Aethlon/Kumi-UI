@@ -1,0 +1,27 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "spotlight-tour",
+  "type": "registry:ui",
+  "title": "Spotlight Tour",
+  "description": "Dimmed step sequence with progress dots, Back, Next, Done and skip.",
+  "category": "Overlays",
+  "version": "0.1.0",
+  "status": "stable",
+  "tags": ["overlay", "tour", "onboarding", "steps", "spotlight"],
+  "files": [
+    {
+      "path": "packages/ui/src/spotlight-tour/spotlight-tour.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "dependencies": ["class-variance-authority"],
+  "registryDependencies": ["button"],
+  "variants": { "variant": ["default", "brand"], "size": ["sm", "md"] }
+}

@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "admin-bar",
+  "type": "registry:ui",
+  "title": "Admin Bar",
+  "description": "Tonal admin strip (inverted matte, brand, or muted) that announces the admin console with quick actions.",
+  "category": "Navigation",
+  "version": "0.1.0",
+  "status": "stable",
+  "tags": ["navigation", "bar", "admin", "console"],
+  "files": [
+    {
+      "path": "packages/ui/src/admin-bar/admin-bar.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "dependencies": ["class-variance-authority"],
+  "registryDependencies": ["@kumi/utils"],
+  "variants": {
+    "variant": ["default", "brand", "muted"],
+    "size": ["sm", "md"]
+  }
+}

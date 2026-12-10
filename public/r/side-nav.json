@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "side-nav",
+  "title": "Side Nav",
+  "description": "Vertical shell navigation with header/footer slots, sections, and a collapsible icon rail.",
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "path": ".kumi-registry/side-nav.tsx",
+      "content": "import { cn } from \"@/lib/utils\"\n\nimport type {\n  SideNavItemProps,\n  SideNavProps,\n  SideNavSectionProps,\n} from \"./side-nav.types\"\nimport {\n  sideNavItemVariants,\n  sideNavSectionLabelVariants,\n  sideNavVariants,\n} from \"./side-nav.variants\"\n\n/* Side navigation — a vertical shell for app layouts: header slot, a\n   scrollable item list, and a footer slot. `collapsed` shrinks it to an\n   icon rail (labels hide, items center); width tweens with an eased curve\n   and collapses under reduced motion. */\n\nfunction SideNav({\n  header,\n  footer,\n  collapsed = false,\n  children,\n  className,\n  variant = \"default\",\n  size = \"md\",\n  \"aria-label\": ariaLabel,\n  ...props\n}: SideNavProps) {\n  return (\n    <nav\n      data-slot=\"side-nav\"\n      data-collapsed={collapsed || undefined}\n      aria-label={ariaLabel ?? \"Side\"}\n      className={cn(\n        sideNavVariants({ variant, size }),\n        collapsed && \"w-16\",\n        collapsed &&\n          \"[&_[data-slot=side-nav-item]]:justify-center [&_[data-slot=side-nav-item-label]]:hidden [&_[data-slot=side-nav-section-label]]:hidden\",\n        className,\n      )}\n      {...props}\n    >\n      {header ? (\n        <div\n          data-slot=\"side-nav-header\"\n          className=\"flex h-12 shrink-0 items-center gap-2 px-3\"\n        >\n          {header}\n        </div>\n      ) : null}\n      <div className=\"flex min-w-0 flex-1 flex-col gap-1 overflow-y-auto px-2 pb-2\">\n        {children}\n      </div>\n      {footer ? (\n        <div\n          data-slot=\"side-nav-footer\"\n          className=\"shrink-0 border-t border-border/35 px-2 py-2\"\n        >\n          {footer}\n        </div>\n      ) : null}\n    </nav>\n  )\n}\n\nfunction SideNavItem({\n  active = false,\n  icon,\n  className,\n  children,\n  ...props\n}: SideNavItemProps) {\n  return (\n    <a\n      data-slot=\"side-nav-item\"\n      data-active={active || undefined}\n      aria-current={active ? \"page\" : undefined}\n      className={cn(sideNavItemVariants({ active }), className)}\n      {...props}\n    >\n      {icon ? (\n        <span aria-hidden=\"true\" className=\"inline-flex shrink-0 items-center\">\n          {icon}\n        </span>\n      ) : null}\n      <span data-slot=\"side-nav-item-label\" className=\"truncate\">\n        {children}\n      </span>\n    </a>\n  )\n}\n\nfunction SideNavSection({\n  label,\n  className,\n  children,\n  ...props\n}: SideNavSectionProps) {\n  return (\n    <div data-slot=\"side-nav-section\" className={cn(\"flex flex-col gap-1\", className)} {...props}>\n      {label ? (\n        <p\n          data-slot=\"side-nav-section-label\"\n          className={cn(sideNavSectionLabelVariants())}\n        >\n          {label}\n        </p>\n      ) : null}\n      {children}\n    </div>\n  )\n}\n\nexport { SideNav, SideNavItem, SideNavSection }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

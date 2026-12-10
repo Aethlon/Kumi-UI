@@ -1,0 +1,33 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "subagent-list",
+  "type": "registry:ui",
+  "title": "Subagent List",
+  "description": "Selectable roster of spawned subagents with task, progress and status per row.",
+  "category": "Agents",
+  "version": "0.1.0",
+  "status": "stable",
+  "files": [
+    {
+      "path": "packages/ui/src/subagent-list/subagent-list.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "dependencies": [
+    "class-variance-authority",
+    "@phosphor-icons/react"
+  ],
+  "registryDependencies": ["badge"],
+  "variants": {
+    "variant": ["default", "quiet"],
+    "size": ["sm", "md", "lg"]
+  },
+  "tags": ["subagent-list", "agents", "runs"]
+}

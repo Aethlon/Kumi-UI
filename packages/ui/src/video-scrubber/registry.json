@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "video-scrubber",
+  "type": "registry:ui",
+  "title": "Video Scrubber",
+  "description": "Thumbnail-strip video scrubber with a Slider overlaid on the timeline, frame seek buttons and time readout.",
+  "category": "Data display",
+  "version": "0.1.0",
+  "status": "stable",
+  "files": [
+    {
+      "path": "packages/ui/src/video-scrubber/video-scrubber.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "dependencies": ["@phosphor-icons/react"],
+  "registryDependencies": ["@kumi/utils", "slider"],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "tags": ["video", "scrubber", "seek", "slider", "thumbnails", "timeline"],
+  "variants": {
+    "variant": ["default", "quiet"],
+    "size": ["sm", "md", "lg"]
+  }
+}

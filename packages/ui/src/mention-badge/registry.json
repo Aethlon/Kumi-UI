@@ -1,0 +1,42 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "mention-badge",
+  "type": "registry:ui",
+  "title": "Mention Badge",
+  "description": "A highlight pill marking mentions of you.",
+  "category": "Conversation",
+  "version": "0.1.0",
+  "status": "stable",
+  "files": [
+    {
+      "path": "packages/ui/src/mention-badge/mention-badge.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "dependencies": [
+    "@phosphor-icons/react",
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "utils",
+    "badge"
+  ],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "variants": {
+    "tone": [
+      "brand",
+      "amber",
+      "muted"
+    ],
+    "size": [
+      "sm",
+      "md"
+    ]
+  }
+}

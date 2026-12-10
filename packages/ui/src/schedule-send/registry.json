@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "schedule-send",
+  "type": "registry:ui",
+  "title": "Schedule send",
+  "description": "Popover datetime picker with Now, tomorrow 9 AM, Monday, and custom presets.",
+  "category": "Composer",
+  "version": "0.1.0",
+  "status": "stable",
+  "tags": ["composer", "schedule", "datetime", "popover"],
+  "files": [
+    { "path": "packages/ui/src/schedule-send/schedule-send.tsx", "type": "registry:ui" }
+  ],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "variants": { "variant": ["default", "quiet"], "size": ["sm", "md"] },
+  "dependencies": ["@base-ui/react", "@phosphor-icons/react", "class-variance-authority"],
+  "registryDependencies": ["button", "input", "popover", "@kumi/utils"]
+}

@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "message-input",
+  "type": "registry:ui",
+  "title": "Message input",
+  "description": "Lean single-line direct-message field with leading actions and IME-guarded Enter submit.",
+  "category": "Composer",
+  "version": "0.1.0",
+  "status": "stable",
+  "files": [
+    {
+      "path": "packages/ui/src/message-input/message-input.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "tags": ["composer", "message", "direct-message", "single-line"],
+  "dependencies": [],
+  "registryDependencies": ["input", "send-button"],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "variants": {
+    "variant": ["default", "minimal"],
+    "size": ["sm", "md"]
+  }
+}

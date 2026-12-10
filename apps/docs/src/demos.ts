@@ -1,6 +1,12 @@
 import type { ComponentType } from "react"
 
-import { CATALOG, CATEGORY_ORDER, type CatalogEntry } from "./catalog"
+import {
+  CATALOG,
+  CATEGORY_ORDER,
+  NEW_COMPONENT_GROUPS,
+  NEW_COMPONENT_SLUGS,
+  type CatalogEntry,
+} from "./catalog"
 
 /*
  * Examples are auto-discovered from the component folders
@@ -59,9 +65,23 @@ export const DEMOS: DemoEntry[] = Object.entries(modules)
 
 export const DEMO_BY_SLUG = new Map(DEMOS.map((demo) => [demo.slug, demo]))
 
+export const NEW_DEMOS: DemoEntry[] = DEMOS.filter((demo) =>
+  NEW_COMPONENT_SLUGS.has(demo.slug),
+)
+
 export function demosByCategory() {
   return CATEGORY_ORDER.map((category) => ({
     category,
     demos: DEMOS.filter((demo) => demo.category === category),
+  })).filter((group) => group.demos.length > 0)
+}
+
+export function demosByNewGroup() {
+  return NEW_COMPONENT_GROUPS.map((group) => ({
+    label: group.label,
+    demos: group.slugs
+      .map((slug) => DEMO_BY_SLUG.get(slug))
+      .filter((demo): demo is DemoEntry => demo !== undefined)
+      .sort((a, b) => a.title.localeCompare(b.title)),
   })).filter((group) => group.demos.length > 0)
 }

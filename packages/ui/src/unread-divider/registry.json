@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "unread-divider",
+  "type": "registry:ui",
+  "title": "Unread Divider",
+  "description": "Hairline divider marking where unread messages begin, with a count badge and optional mark-read action.",
+  "category": "Conversation",
+  "version": "0.1.0",
+  "status": "stable",
+  "tags": ["conversation", "divider", "unread", "messages"],
+  "dependencies": ["@base-ui/react", "class-variance-authority"],
+  "registryDependencies": ["@kumi/utils", "badge", "button"],
+  "files": [
+    {
+      "path": "packages/ui/src/unread-divider/unread-divider.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "variants": {
+    "variant": ["default", "quiet"],
+    "size": ["sm", "md"]
+  }
+}

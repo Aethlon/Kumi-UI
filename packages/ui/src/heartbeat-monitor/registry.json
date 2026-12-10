@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "heartbeat-monitor",
+  "type": "registry:ui",
+  "title": "Heartbeat Monitor",
+  "description": "Liveness card with a static pulse trace, status dot and word, and last-beat time in dotmatrix.",
+  "category": "Agents",
+  "version": "0.1.0",
+  "status": "stable",
+  "files": [
+    {
+      "path": "packages/ui/src/heartbeat-monitor/heartbeat-monitor.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "dependencies": ["@phosphor-icons/react"],
+  "registryDependencies": ["@kumi/utils"],
+  "tags": ["heartbeat", "liveness", "monitor", "pulse"],
+  "variants": {
+    "variant": ["default", "quiet"],
+    "size": ["sm", "md"]
+  }
+}

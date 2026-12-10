@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "organization-switcher",
+  "type": "registry:ui",
+  "title": "Organization Switcher",
+  "description": "Organization dropdown with dotmatrix codes/plans and a check on the active organization.",
+  "category": "Navigation",
+  "version": "0.1.0",
+  "status": "stable",
+  "files": [
+    {
+      "path": "packages/ui/src/organization-switcher/organization-switcher.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "dependencies": ["@phosphor-icons/react", "class-variance-authority"],
+  "registryDependencies": ["button", "dropdown-menu"],
+  "variants": {
+    "variant": ["default", "quiet"],
+    "size": ["sm", "default"]
+  },
+  "tags": ["organization-switcher", "navigation", "dropdown-menu", "radio"]
+}

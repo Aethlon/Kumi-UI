@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "skip-link",
+  "title": "Skip Link",
+  "description": "Visually hidden skip-to-content anchor that reveals on focus and moves focus to its target.",
+  "registryDependencies": [
+    "icons",
+    "utils"
+  ],
+  "files": [
+    {
+      "path": ".kumi-registry/skip-link.tsx",
+      "content": "﻿import { cn } from \"@/lib/utils\"\n\nimport { ChevronDownIcon } from \"@/lib/icons\"\n\nimport { skipLinkVariants, type SkipLinkVariantProps } from \"./skip-link.variants\"\nimport type { SkipLinkProps } from \"./skip-link.types\"\n\nfunction SkipLink({\n  className,\n  variant,\n  size,\n  href = \"#main-content\",\n  onClick,\n  children,\n  ...props\n}: SkipLinkProps & SkipLinkVariantProps) {\n  const handleClick = (event: React.MouseEvent<HTMLAnchorElement>) => {\n    onClick?.(event)\n    if (event.defaultPrevented || !href.startsWith(\"#\") || href === \"#\") return\n    const id = href.slice(1)\n    try {\n      const target = document.getElementById(decodeURIComponent(id))\n      if (!target) return\n      if (!target.hasAttribute(\"tabindex\")) target.tabIndex = -1\n      target.focus({ preventScroll: false })\n    } catch {\n      /* Malformed fragment: let the browser handle the anchor natively. */\n    }\n  }\n\n  return (\n    <a\n      data-slot=\"skip-link\"\n      href={href}\n      onClick={handleClick}\n      className={cn(skipLinkVariants({ variant, size }), className)}\n      {...props}\n    >\n      <ChevronDownIcon aria-hidden />\n      {children ?? \"Skip to main content\"}\n    </a>\n  )\n}\n\nexport { SkipLink }\r\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

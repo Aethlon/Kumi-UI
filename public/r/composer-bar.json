@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "composer-bar",
+  "title": "Composer bar",
+  "description": "Slot shell for composing a message bar from field, actions, and footer pieces.",
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "path": ".kumi-registry/composer-bar.tsx",
+      "content": "import { cn } from \"@/lib/utils\"\n\nimport { composerBarVariants, type ComposerBarVariantProps } from \"./composer-bar.variants\"\nimport type { ComposerBarProps } from \"./composer-bar.types\"\n\nfunction ComposerBar({\n  className,\n  variant,\n  density,\n  attachments,\n  leadingActions,\n  trailingActions,\n  footer,\n  disabled = false,\n  streaming = false,\n  children,\n  ...props\n}: ComposerBarProps & ComposerBarVariantProps) {\n  const showActions = Boolean(leadingActions || trailingActions)\n\n  return (\n    <div\n      data-slot=\"composer-bar\"\n      data-state={streaming ? \"streaming\" : \"idle\"}\n      data-disabled={disabled || undefined}\n      aria-busy={streaming || undefined}\n      aria-disabled={disabled || undefined}\n      className={cn(\n        composerBarVariants({ variant, density }),\n        disabled && \"opacity-60\",\n        className\n      )}\n      {...props}\n    >\n      {attachments ? <div className=\"px-1 pt-1 pb-2\">{attachments}</div> : null}\n      {children ? <div className=\"min-w-0\">{children}</div> : null}\n      {showActions ? (\n        <div className=\"flex flex-wrap items-center gap-x-2 gap-y-1 px-1 pt-1\">\n          {leadingActions ? <div className=\"min-w-0\">{leadingActions}</div> : null}\n          {trailingActions ? (\n            <div className=\"ml-auto flex shrink-0 items-center gap-1.5\">{trailingActions}</div>\n          ) : null}\n        </div>\n      ) : null}\n      {footer}\n    </div>\n  )\n}\n\nexport { ComposerBar }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

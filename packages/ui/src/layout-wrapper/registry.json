@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "layout-wrapper",
+  "type": "registry:ui",
+  "title": "Layout wrapper",
+  "description": "Centering page wrapper with width and gutter axes for contained, narrow or full-bleed columns.",
+  "category": "Core",
+  "version": "0.1.0",
+  "status": "stable",
+  "tags": ["layout", "wrapper", "page", "container", "shell"],
+  "dependencies": ["class-variance-authority"],
+  "registryDependencies": ["@kumi/utils"],
+  "files": [
+    {
+      "path": "packages/ui/src/layout-wrapper/layout-wrapper.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "variants": {
+    "width": ["contained", "narrow", "full"],
+    "gutter": ["flush", "default", "roomy"]
+  }
+}

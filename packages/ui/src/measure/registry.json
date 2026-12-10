@@ -1,0 +1,26 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "measure",
+  "type": "registry:ui",
+  "title": "Measure",
+  "description": "Readable line-length wrapper with narrow, default, wide and full widths.",
+  "category": "Core",
+  "version": "0.1.0",
+  "status": "stable",
+  "tags": ["measure", "layout", "prose", "typography"],
+  "files": [
+    {
+      "path": "packages/ui/src/measure/measure.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "dependencies": ["class-variance-authority"],
+  "registryDependencies": []
+}

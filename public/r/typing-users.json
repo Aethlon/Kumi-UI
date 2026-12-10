@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "typing-users",
+  "title": "Typing Users",
+  "description": "Inline 'who is typing' indicator with names and motion-safe pulsing dots.",
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "path": ".kumi-registry/typing-users.tsx",
+      "content": "import { cn } from \"@/lib/utils\"\n\nimport {\n  typingUsersDotVariants,\n  typingUsersVariants,\n  type TypingUsersDotVariantProps,\n  type TypingUsersVariantProps,\n} from \"./typing-users.variants\"\nimport type { TypingUsersProps } from \"./typing-users.types\"\n\nfunction nameOf(user: string | { name: string }): string {\n  return typeof user === \"string\" ? user : user.name\n}\n\nfunction sentenceFor(names: string[]): string {\n  if (names.length === 1) return `${names[0]} is typing`\n  if (names.length === 2) return `${names[0]} and ${names[1]} are typing`\n  return `${names.length} people are typing`\n}\n\nfunction TypingUsers({\n  users,\n  label,\n  emptyLabel,\n  variant,\n  size,\n  tone,\n  className,\n  children,\n  ...props\n}: TypingUsersProps & TypingUsersVariantProps & TypingUsersDotVariantProps) {\n  const names = (users ?? []).map(nameOf).filter(Boolean)\n  const text = label ?? (names.length > 0 ? sentenceFor(names) : (emptyLabel ?? \"\"))\n\n  if (!text && !children) return null\n\n  return (\n    <span\n      data-slot=\"typing-users\"\n      role=\"status\"\n      aria-live=\"polite\"\n      data-count={names.length}\n      className={cn(typingUsersVariants({ variant, size }), className)}\n      {...props}\n    >\n      <span className=\"truncate\">{children ?? text}</span>\n      {names.length > 0 ? (\n        <span aria-hidden className=\"inline-flex items-center gap-1\">\n          {[0, 1, 2].map((index) => (\n            <span\n              key={index}\n              data-slot=\"typing-users-dot\"\n              className={cn(\"s02-lattice-dot\", typingUsersDotVariants({ tone }))}\n              style={{ animationDelay: `${index * 180}ms` }}\n            />\n          ))}\n        </span>\n      ) : null}\n    </span>\n  )\n}\n\nexport { TypingUsers }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

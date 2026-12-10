@@ -1,0 +1,31 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "pill-tabs",
+  "type": "registry:ui",
+  "title": "Pill Tabs",
+  "description": "Pill-shaped tab triggers over the Tabs primitive with a painted active state.",
+  "category": "Navigation",
+  "version": "0.1.0",
+  "status": "stable",
+  "files": [
+    {
+      "path": "packages/ui/src/pill-tabs/pill-tabs.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "dependencies": [
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "@kumi/utils",
+    "@kumi/tabs"
+  ],
+  "tags": ["tabs", "navigation", "filter"]
+}

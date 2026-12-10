@@ -1,0 +1,32 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "presence-list",
+  "type": "registry:ui",
+  "title": "Presence List",
+  "description": "Roster with online, away, busy and offline status dots, activity lines and per-status counts.",
+  "category": "Conversation",
+  "version": "0.1.0",
+  "status": "stable",
+  "tags": ["conversation", "presence", "status", "away", "busy"],
+  "dependencies": ["@base-ui/react", "class-variance-authority"],
+  "registryDependencies": ["@kumi/utils", "avatar"],
+  "files": [
+    {
+      "path": "packages/ui/src/presence-list/presence-list.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "variants": {
+    "variant": ["default", "plain"],
+    "size": ["sm", "md"],
+    "status": ["online", "away", "busy", "offline"],
+    "tone": ["neutral", "brand", "emerald", "amber", "rose", "sky", "violet"]
+  }
+}

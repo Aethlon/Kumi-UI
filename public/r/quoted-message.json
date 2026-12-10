@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "quoted-message",
+  "title": "Quoted Message",
+  "description": "A reply bubble with a quoted original message block.",
+  "dependencies": [
+    "@phosphor-icons/react"
+  ],
+  "registryDependencies": [
+    "bubble",
+    "button",
+    "message",
+    "utils"
+  ],
+  "files": [
+    {
+      "path": ".kumi-registry/quoted-message.tsx",
+      "content": "import { ArrowBendUpLeft } from \"@phosphor-icons/react\"\r\n\r\nimport { cn } from \"@/lib/utils\"\r\n\r\nimport { Bubble, BubbleContent } from \"@/components/ui/bubble\"\r\nimport { Button } from \"@/components/ui/button\"\r\nimport { Message, MessageAvatar, MessageContent, MessageHeader } from \"@/components/ui/message\"\r\nimport { quotedMessageVariants, type QuotedMessageVariantProps } from \"./quoted-message.variants\"\r\nimport type { QuotedMessageProps } from \"./quoted-message.types\"\r\n\r\nfunction QuotedMessage({\r\n  className, variant, size, quotedAuthor, quotedText, quotedTime, message, sender, time,\r\n  avatarLabel, align = \"start\", onJump, jumpLabel = \"Jump to original\", children, ...props\r\n}: QuotedMessageProps & QuotedMessageVariantProps) {\r\n  return (\r\n    <div data-slot=\"quoted-message\" className={cn(quotedMessageVariants({ variant, size }), className)} {...props}>\r\n      <Message align={align}>\r\n        {avatarLabel || sender ? <MessageAvatar label={sender}>{avatarLabel ?? sender?.slice(0, 2).toUpperCase()}</MessageAvatar> : null}\r\n        <MessageContent>\r\n          {sender || time ? (\r\n            <MessageHeader>\r\n              {sender ? <span className=\"text-foreground/80\">{sender}</span> : null}\r\n              {sender && time ? <span aria-hidden>\\u00b7</span> : null}\r\n              {time ? <span className=\"font-dotmatrix\">{time}</span> : null}\r\n            </MessageHeader>\r\n          ) : null}\r\n          <Bubble variant=\"secondary\" align={align}>\r\n            <BubbleContent>\r\n              <span className=\"flex min-w-0 flex-col gap-1.5\">\r\n                {quotedText || quotedAuthor ? (\r\n                  <span data-slot=\"quoted-message-quote\" className=\"flex min-w-0 flex-col gap-0.5 rounded-r-lg border-l-2 border-brand/60 bg-muted/60 px-2.5 py-1.5\">\r\n                    {quotedAuthor || quotedTime ? (\r\n                      <span className=\"flex min-w-0 items-center gap-1.5 text-xs font-normal text-muted-foreground\">\r\n                        {quotedAuthor ? <span className=\"truncate text-foreground/80\">{quotedAuthor}</span> : null}\r\n                        {quotedTime ? <span className=\"shrink-0 font-dotmatrix text-[0.7rem]\">{quotedTime}</span> : null}\r\n                      </span>\r\n                    ) : null}\r\n                    <span className=\"line-clamp-2 min-w-0 wrap-break-word text-muted-foreground\">{quotedText}</span>\r\n                  </span>\r\n                ) : null}\r\n                <span className=\"min-w-0 wrap-break-word\">{children ?? message}</span>\r\n              </span>\r\n            </BubbleContent>\r\n          </Bubble>\r\n          {onJump ? (\r\n            <div className=\"flex px-1 group-data-[align=end]/message:justify-end\">\r\n              <Button type=\"button\" variant=\"ghost\" size=\"xs\" onClick={onJump} className=\"border-border/35 text-muted-foreground hover:bg-accent hover:text-foreground\">\r\n                <ArrowBendUpLeft size={14} weight=\"light\" data-icon=\"inline-start\" aria-hidden />\r\n                {jumpLabel}\r\n              </Button>\r\n            </div>\r\n          ) : null}\r\n        </MessageContent>\r\n      </Message>\r\n    </div>\r\n  )\r\n}\r\n\r\nexport { QuotedMessage }\r\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

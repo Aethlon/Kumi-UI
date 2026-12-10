@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "starter-prompts-row",
+  "type": "registry:ui",
+  "title": "Starter Prompts Row",
+  "description": "Empty-state starter prompt cards for a new conversation.",
+  "category": "Conversation",
+  "version": "0.1.0",
+  "status": "stable",
+  "files": [
+    {
+      "path": "packages/ui/src/starter-prompts-row/starter-prompts-row.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "tags": ["conversation", "prompts", "empty-state", "starters"],
+  "dependencies": ["@phosphor-icons/react", "class-variance-authority"],
+  "registryDependencies": ["@kumi/utils"],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "variants": {
+    "variant": ["default", "quiet"],
+    "size": ["sm", "md"]
+  }
+}

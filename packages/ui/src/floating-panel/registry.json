@@ -1,0 +1,27 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "floating-panel",
+  "type": "registry:ui",
+  "title": "Floating panel",
+  "description": "Non-modal floating panel anchored to its trigger at a chosen corner.",
+  "category": "Overlays",
+  "version": "0.1.0",
+  "status": "stable",
+  "files": [
+    {
+      "path": "packages/ui/src/floating-panel/floating-panel.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "dependencies": ["class-variance-authority"],
+  "registryDependencies": ["button", "popover"],
+  "tags": ["floating", "panel", "popover", "overlay"],
+  "variants": { "size": ["sm", "default", "lg"] }
+}

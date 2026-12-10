@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "quote-card",
+  "type": "registry:ui",
+  "title": "Quote Card",
+  "description": "Pull-quote card with attribution avatar, source line and expandable long quotes.",
+  "category": "Intelligence",
+  "version": "0.1.0",
+  "status": "stable",
+  "files": [
+    {
+      "path": "packages/ui/src/quote-card/quote-card.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "dependencies": ["@phosphor-icons/react", "class-variance-authority"],
+  "registryDependencies": ["avatar", "button"],
+  "variants": {
+    "variant": ["default", "muted", "quiet"],
+    "size": ["sm", "default", "lg"]
+  },
+  "tags": ["quote-card", "intelligence", "quote", "attribution", "testimonial"]
+}

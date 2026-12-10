@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "calendar-heatmap",
+  "type": "registry:ui",
+  "title": "Calendar Heatmap",
+  "description": "One-month calendar heatmap grid with weekday and month labels, per-day titles and a Less/More legend.",
+  "category": "Data display",
+  "version": "0.1.0",
+  "status": "stable",
+  "files": [
+    {
+      "path": "packages/ui/src/calendar-heatmap/calendar-heatmap.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "dependencies": ["@phosphor-icons/react"],
+  "registryDependencies": ["@kumi/utils"],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "tags": ["calendar", "heatmap", "month", "activity"],
+  "variants": {
+    "variant": ["default", "quiet"],
+    "size": ["sm", "md", "lg"]
+  }
+}

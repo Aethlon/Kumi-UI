@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "anomaly-card",
+  "type": "registry:ui",
+  "title": "Anomaly Card",
+  "description": "An anomaly with tone banner, signed deviation, expected vs observed values and sparkline.",
+  "category": "Intelligence",
+  "version": "0.1.0",
+  "status": "stable",
+  "tags": ["anomaly", "deviation", "banner", "sparkline", "card", "intelligence"],
+  "files": [
+    {
+      "path": "packages/ui/src/anomaly-card/anomaly-card.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "dependencies": ["@phosphor-icons/react", "class-variance-authority"],
+  "registryDependencies": ["@kumi/badge", "@kumi/button", "@kumi/sparkline", "@kumi/utils"],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "variants": {
+    "variant": ["default", "quiet"],
+    "density": ["comfortable", "compact"]
+  }
+}

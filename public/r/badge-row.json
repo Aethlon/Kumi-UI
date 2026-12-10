@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "badge-row",
+  "title": "Badge row",
+  "description": "Wrapping row of Badge primitives with a dotmatrix overflow count chip.",
+  "registryDependencies": [
+    "badge",
+    "utils"
+  ],
+  "files": [
+    {
+      "path": ".kumi-registry/badge-row.tsx",
+      "content": "import * as React from \"react\"\n\nimport { cn } from \"@/lib/utils\"\n\nimport { Badge } from \"@/components/ui/badge\"\nimport { badgeRowVariants, type BadgeRowVariantProps } from \"./badge-row.variants\"\nimport type { BadgeRowProps } from \"./badge-row.types\"\n\nfunction BadgeRow({\n  items,\n  max,\n  overflowLabel,\n  gap,\n  className,\n  children,\n  ...props\n}: BadgeRowProps & BadgeRowVariantProps) {\n  if (!items && !children) return null\n  if (items && items.length === 0 && !children) return null\n\n  const limit =\n    typeof max === \"number\" && max > 0 ? Math.floor(max) : undefined\n  const visible = items && limit !== undefined ? items.slice(0, limit) : items\n  const hiddenCount = items && visible ? items.length - visible.length : 0\n  const overflowText =\n    typeof overflowLabel === \"function\"\n      ? overflowLabel(hiddenCount)\n      : (overflowLabel ?? `+${hiddenCount}`)\n\n  return (\n    <div\n      data-slot=\"badge-row\"\n      className={cn(badgeRowVariants({ gap }), className)}\n      {...props}\n    >\n      {visible\n        ? visible.map((item, index) => (\n            <Badge\n              key={item.id ?? `${index}-${String(item.label)}`}\n              variant={item.variant ?? \"secondary\"}\n              data-slot=\"badge-row-item\"\n            >\n              {item.icon ? (\n                <span aria-hidden className=\"inline-flex shrink-0 [&>svg]:size-3\">\n                  {item.icon}\n                </span>\n              ) : null}\n              {item.label}\n            </Badge>\n          ))\n        : children}\n      {hiddenCount > 0 ? (\n        <Badge\n          variant=\"outline\"\n          data-slot=\"badge-row-overflow\"\n          aria-label={`${hiddenCount} more`}\n          className=\"font-dotmatrix\"\n        >\n          <span aria-hidden>{overflowText}</span>\n          <span className=\"sr-only\">{hiddenCount} more</span>\n        </Badge>\n      ) : null}\n    </div>\n  )\n}\n\nexport { BadgeRow }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

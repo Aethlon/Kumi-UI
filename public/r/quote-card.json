@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "quote-card",
+  "title": "Quote Card",
+  "description": "Pull-quote card with attribution avatar, source line and expandable long quotes.",
+  "dependencies": [
+    "@phosphor-icons/react"
+  ],
+  "registryDependencies": [
+    "avatar",
+    "button",
+    "utils"
+  ],
+  "files": [
+    {
+      "path": ".kumi-registry/quote-card.tsx",
+      "content": "import * as React from \"react\"\nimport { Quotes } from \"@phosphor-icons/react\"\n\nimport { Avatar, AvatarFallback, AvatarImage } from \"@/components/ui/avatar\"\nimport { Button } from \"@/components/ui/button\"\nimport { cn } from \"@/lib/utils\"\n\nimport { quoteCardVariants, type QuoteCardVariantProps } from \"./quote-card.variants\"\nimport type { QuoteCardProps } from \"./quote-card.types\"\n\nfunction initialsFor(attribution: QuoteCardProps[\"attribution\"]) {\n  if (attribution.initials) return attribution.initials.slice(0, 2).toUpperCase()\n  return attribution.name\n    .split(/\\s+/)\n    .slice(0, 2)\n    .map((part) => part.charAt(0).toUpperCase())\n    .join(\"\")\n}\n\nfunction QuoteCard({\n  quote,\n  attribution,\n  source,\n  context,\n  className,\n  variant,\n  size,\n  ...props\n}: QuoteCardProps & QuoteCardVariantProps) {\n  const [expanded, setExpanded] = React.useState(false)\n  const isLong = quote.length > 180\n\n  return (\n    <figure\n      data-slot=\"quote-card\"\n      className={cn(quoteCardVariants({ variant, size }), className)}\n      {...props}\n    >\n      <span aria-hidden className=\"flex size-9 items-center justify-center rounded-lg bg-brand/10 text-brand\">\n        <Quotes size={18} weight=\"light\" />\n      </span>\n\n      <blockquote\n        className={cn(\n          \"text-base font-normal leading-relaxed text-foreground\",\n          isLong && !expanded && \"line-clamp-4\",\n        )}\n      >\n        {quote}\n      </blockquote>\n\n      {isLong ? (\n        <Button\n          type=\"button\"\n          size=\"xs\"\n          variant=\"ghost\"\n          aria-expanded={expanded}\n          onClick={() => setExpanded((prev) => !prev)}\n          className=\"-mt-2 w-fit px-0 font-dotmatrix text-[0.7rem] text-brand\"\n        >\n          {expanded ? \"SHOW LESS\" : \"READ FULL QUOTE\"}\n        </Button>\n      ) : null}\n\n      {context && expanded ? (\n        <p className=\"text-xs font-normal leading-relaxed text-muted-foreground\">{context}</p>\n      ) : null}\n\n      <figcaption className=\"flex min-w-0 items-center gap-3 border-t border-border/25 pt-4\">\n        <Avatar size=\"default\" className=\"size-10 shrink-0 rounded-full\">\n          {attribution.avatarSrc ? (\n            <AvatarImage src={attribution.avatarSrc} alt=\"\" className=\"rounded-full\" />\n          ) : null}\n          <AvatarFallback className=\"rounded-full bg-muted font-dotmatrix text-xs text-foreground\">\n            {initialsFor(attribution)}\n          </AvatarFallback>\n        </Avatar>\n        <div className=\"min-w-0 flex-1\">\n          <p className=\"truncate text-sm font-normal text-foreground\">{attribution.name}</p>\n          {attribution.role ? (\n            <p className=\"truncate text-xs font-normal text-muted-foreground\">{attribution.role}</p>\n          ) : null}\n        </div>\n        {source ? (\n          <cite className=\"shrink-0 font-dotmatrix text-[0.68rem] text-muted-foreground not-italic\">{source}</cite>\n        ) : null}\n      </figcaption>\n    </figure>\n  )\n}\n\nexport { QuoteCard }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

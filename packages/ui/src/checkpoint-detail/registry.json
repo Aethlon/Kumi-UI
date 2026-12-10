@@ -1,0 +1,38 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "checkpoint-detail",
+  "type": "registry:ui",
+  "title": "Checkpoint detail",
+  "description": "One checkpoint in full \u2014 identity, step, branch and author \u2014 with a restore action.",
+  "category": "Agents",
+  "version": "0.1.0",
+  "status": "stable",
+  "files": [
+    {
+      "path": "packages/ui/src/checkpoint-detail/checkpoint-detail.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "dependencies": [
+    "@phosphor-icons/react",
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "button",
+    "badge",
+    "avatar"
+  ],
+  "variants": {
+    "density": [
+      "comfortable",
+      "compact"
+    ]
+  }
+}

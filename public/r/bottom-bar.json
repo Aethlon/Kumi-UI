@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "bottom-bar",
+  "title": "Bottom Bar",
+  "description": "Fixed or sticky bottom action/navigation bar with safe-area padding and stacked icon items.",
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "path": ".kumi-registry/bottom-bar.tsx",
+      "content": "import { cn } from \"@/lib/utils\"\n\nimport type { BottomBarItemProps, BottomBarProps } from \"./bottom-bar.types\"\nimport {\n  bottomBarInnerVariants,\n  bottomBarItemVariants,\n  bottomBarVariants,\n} from \"./bottom-bar.variants\"\n\n/* Bottom bar — a fixed (or sticky) action/navigation bar pinned to the\n   bottom edge. Content clears the device safe area on fixed installs. */\n\nfunction BottomBar({\n  start,\n  end,\n  children,\n  className,\n  variant = \"default\",\n  position = \"fixed\",\n  size = \"md\",\n  \"aria-label\": ariaLabel,\n  ...props\n}: BottomBarProps) {\n  return (\n    <nav\n      data-slot=\"bottom-bar\"\n      data-position={position}\n      aria-label={ariaLabel ?? \"Bottom\"}\n      className={cn(bottomBarVariants({ variant, position, size }), className)}\n      {...props}\n    >\n      {/* Safe-area inset keeps content clear of home indicators when fixed. */}\n      <div className=\"pb-[env(safe-area-inset-bottom)]\">\n        <div className={cn(bottomBarInnerVariants({ size }))}>\n          <div className=\"flex min-w-0 flex-1 items-center justify-around gap-1 sm:justify-start sm:gap-2\">\n            {start ?? children}\n          </div>\n          {end ? (\n            <div className=\"flex shrink-0 items-center gap-1.5\">{end}</div>\n          ) : null}\n        </div>\n      </div>\n    </nav>\n  )\n}\n\nfunction BottomBarItem({\n  active = false,\n  className,\n  ...props\n}: BottomBarItemProps) {\n  return (\n    <a\n      data-slot=\"bottom-bar-item\"\n      data-active={active || undefined}\n      aria-current={active ? \"page\" : undefined}\n      className={cn(bottomBarItemVariants({ active }), className)}\n      {...props}\n    />\n  )\n}\n\nexport { BottomBar, BottomBarItem }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "tool-result-detail",
+  "title": "Tool Result Detail",
+  "description": "Result panel for one tool call with status, duration, a composed output body, and copy-to-clipboard.",
+  "dependencies": [
+    "@phosphor-icons/react",
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "badge",
+    "button",
+    "tool-output-view",
+    "utils"
+  ],
+  "files": [
+    {
+      "path": ".kumi-registry/tool-result-detail.tsx",
+      "content": "import { useEffect, useState } from \"react\"\r\nimport type * as React from \"react\"\r\nimport { cva, type VariantProps } from \"class-variance-authority\"\r\nimport { Check, Copy } from \"@phosphor-icons/react\"\r\n\r\nimport { cn } from \"@/lib/utils\"\r\n\r\nimport { Badge } from \"@/components/ui/badge\"\r\nimport { Button } from \"@/components/ui/button\"\r\nimport { ToolOutputView } from \"@/components/ui/tool-output-view\"\r\n\r\nexport const toolResultDetailVariants = cva(\r\n  \"flex w-full flex-col gap-2 rounded-2xl border border-border/35 bg-card p-3 font-normal text-foreground shadow-[var(--shadow-card)]\",\r\n  {\r\n    variants: {\r\n      variant: { default: \"\", plain: \"border-transparent bg-transparent p-0 shadow-none\" },\r\n      size: { sm: \"text-xs\", default: \"\", lg: \"gap-3\" },\r\n    },\r\n    defaultVariants: { variant: \"default\", size: \"default\" },\r\n  },\r\n)\r\nexport type ToolResultDetailVariantProps = VariantProps<typeof toolResultDetailVariants>\r\n\r\nexport type ToolResultStatus = \"complete\" | \"error\" | \"running\" | \"pending\"\r\n\r\nexport interface ToolResultDetailProps extends Omit<React.HTMLAttributes<HTMLDivElement>, \"onCopy\"> {\r\n  /** Raw result text. */\r\n  output: string\r\n  /** Panel heading. Defaults to \"Result\". */\r\n  title?: string\r\n  /** Drives the status badge and the output tone. */\r\n  status?: ToolResultStatus\r\n  /** Elapsed time label, e.g. \"0.4s\". */\r\n  duration?: string\r\n  /** Show the copy button. Defaults to true. */\r\n  copyable?: boolean\r\n  /** Fired after a copy attempt with the copied text. */\r\n  onCopy?: (text: string) => void\r\n}\r\n\r\nfunction ToolResultDetail({\r\n  output,\r\n  title = \"Result\",\r\n  status = \"complete\",\r\n  duration,\r\n  copyable = true,\r\n  onCopy,\r\n  variant,\r\n  size,\r\n  className,\r\n  ...props\r\n}: ToolResultDetailProps & ToolResultDetailVariantProps) {\r\n  const [copied, setCopied] = useState(false)\r\n\r\n  useEffect(() => {\r\n    if (!copied) return\r\n    const timer = window.setTimeout(() => setCopied(false), 2000)\r\n    return () => window.clearTimeout(timer)\r\n  }, [copied])\r\n\r\n  function handleCopy() {\r\n    try {\r\n      void navigator.clipboard?.writeText(output)?.catch(() => undefined)\r\n    } catch {\r\n      // Clipboard unavailable (permissions or insecure context); the copied\r\n      // state still confirms the attempt to the operator.\r\n    }\r\n    setCopied(true)\r\n    onCopy?.(output)\r\n  }\r\n\r\n  return (\r\n    <div data-slot=\"tool-result-detail\" data-status={status} className={cn(toolResultDetailVariants({ variant, size }), className)} {...props}>\r\n      <div className=\"flex min-w-0 items-center justify-between gap-3\">\r\n        <p className=\"flex min-w-0 items-center gap-2\">\r\n          <span className=\"truncate text-sm font-normal text-foreground\">{title}</span>\r\n          <Badge variant=\"outline\" className=\"shrink-0 font-dotmatrix text-[0.65rem] tracking-widest uppercase\">{status}</Badge>\r\n          {duration ? <span className=\"shrink-0 font-dotmatrix text-xs whitespace-nowrap text-muted-foreground tabular-nums\">{duration}</span> : null}\r\n        </p>\r\n        {copyable ? (\r\n          <Button type=\"button\" size=\"xs\" variant=\"ghost\" onClick={handleCopy} aria-label={copied ? \"Copied\" : \"Copy result\"}>\r\n            {copied ? (\r\n              <Check size={14} weight=\"light\" aria-hidden data-icon=\"inline-start\" />\r\n            ) : (\r\n              <Copy size={14} weight=\"light\" aria-hidden data-icon=\"inline-start\" />\r\n            )}\r\n            {copied ? \"Copied\" : \"Copy\"}\r\n          </Button>\r\n        ) : null}\r\n      </div>\r\n      <ToolOutputView output={output} tone={status === \"error\" ? \"error\" : \"default\"} hideHeader variant=\"plain\" />\r\n    </div>\r\n  )\r\n}\r\nexport { ToolResultDetail }\r\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

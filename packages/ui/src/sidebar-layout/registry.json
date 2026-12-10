@@ -1,0 +1,29 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "sidebar-layout",
+  "type": "registry:ui",
+  "title": "Sidebar Layout",
+  "description": "Responsive sidebar shell with a complementary rail, main column header and an optional collapse toggle.",
+  "category": "Core",
+  "version": "0.1.0",
+  "status": "stable",
+  "files": [
+    {
+      "path": "packages/ui/src/sidebar-layout/sidebar-layout.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "dependencies": [
+    "@phosphor-icons/react",
+    "class-variance-authority"
+  ],
+  "registryDependencies": ["button"],
+  "tags": ["sidebar", "shell", "layout", "responsive"]
+}

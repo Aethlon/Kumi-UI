@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "cluster-layout",
+  "title": "Cluster Layout",
+  "description": "Wrapping row primitive for chips, tags and action groups with gap, alignment and justification controls.",
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "path": ".kumi-registry/cluster-layout.tsx",
+      "content": "import { cn } from \"@/lib/utils\"\n\nimport { clusterLayoutVariants, type ClusterLayoutVariantProps } from \"./cluster-layout.variants\"\nimport type { ClusterLayoutProps } from \"./cluster-layout.types\"\n\nfunction ClusterLayout({\n  size,\n  align,\n  justify,\n  className,\n  children,\n  ...props\n}: ClusterLayoutProps & ClusterLayoutVariantProps) {\n  return (\n    <div\n      data-slot=\"cluster-layout\"\n      data-align={align ?? \"center\"}\n      data-justify={justify ?? \"start\"}\n      className={cn(clusterLayoutVariants({ size, align, justify }), className)}\n      {...props}\n    >\n      {children}\n    </div>\n  )\n}\n\nexport { ClusterLayout }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

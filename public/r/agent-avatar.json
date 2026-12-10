@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "agent-avatar",
+  "title": "Agent Avatar",
+  "description": "Sigil, initials or photo avatar for an agent with an optional status dot.",
+  "registryDependencies": [
+    "agent-ui",
+    "avatar",
+    "status-indicator",
+    "utils"
+  ],
+  "files": [
+    {
+      "path": ".kumi-registry/agent-avatar.tsx",
+      "content": "import { AgentMark, resolveAgentTone } from \"@/components/ui/agent-ui\"\nimport { Avatar, AvatarFallback, AvatarImage } from \"@/components/ui/avatar\"\nimport { statusDotVariants } from \"@/components/ui/status-indicator\"\nimport { cn } from \"@/lib/utils\"\n\nimport {\n  agentAvatarFallbackVariants,\n  agentAvatarVariants,\n  type AgentAvatarVariantProps,\n} from \"./agent-avatar.variants\"\nimport type { AgentAvatarProps, AgentAvatarStatus } from \"./agent-avatar.types\"\n\nconst STATUS_LABEL: Record<AgentAvatarStatus, string> = {\n  online: \"Online\",\n  busy: \"Busy\",\n  running: \"Running\",\n  idle: \"Idle\",\n  offline: \"Offline\",\n  paused: \"Paused\",\n  error: \"Error\",\n  complete: \"Complete\",\n}\n\nfunction initials(name: string): string {\n  return name\n    .split(/\\s+/)\n    .filter(Boolean)\n    .slice(0, 2)\n    .map((part) => part.charAt(0).toUpperCase())\n    .join(\"\")\n}\n\n/**\n * Agent avatar with three faces — photo, deterministic pixel sigil, or\n * tonal initials — and an optional status dot. Reuses the Avatar\n * primitive for image/fallback plumbing and the status dot variants\n * for the overlay hue.\n */\nfunction AgentAvatar({\n  name,\n  src,\n  alt,\n  tone = \"auto\",\n  sigil = false,\n  active = false,\n  status = \"idle\",\n  showStatus = true,\n  size = \"md\",\n  className,\n  ...props\n}: AgentAvatarProps & AgentAvatarVariantProps) {\n  const resolvedSize = size ?? \"md\"\n  const avatarSize = resolvedSize === \"lg\" || resolvedSize === \"xl\" ? \"lg\" : resolvedSize === \"xs\" || resolvedSize === \"sm\" ? \"sm\" : \"default\"\n  const markSize = resolvedSize === \"lg\" || resolvedSize === \"xl\" ? \"lg\" : resolvedSize === \"xs\" || resolvedSize === \"sm\" ? \"sm\" : \"md\"\n  const resolvedTone = resolveAgentTone(name, tone)\n  const label = `${name}, ${STATUS_LABEL[status]}`\n\n  return (\n    <span\n      data-slot=\"agent-avatar\"\n      data-size={resolvedSize}\n      data-status={status}\n      role=\"img\"\n      aria-label={label}\n      title={label}\n      className={cn(agentAvatarVariants({ size: resolvedSize }), className)}\n      {...props}\n    >\n      <Avatar size={avatarSize} className=\"size-full\">\n        {src ? <AvatarImage src={src} alt={alt ?? name} /> : null}\n        {!src && sigil ? (\n          <AvatarFallback className=\"bg-transparent p-0 hover:bg-transparent\">\n            <AgentMark name={name} tone={tone} active={active} size={markSize} className=\"size-full\" />\n          </AvatarFallback>\n        ) : (\n          <AvatarFallback\n            aria-label={name}\n            className={cn(\n              \"size-full rounded-full\",\n              agentAvatarFallbackVariants({ tone: resolvedTone }),\n              resolvedSize === \"xs\" && \"text-[0.55rem]\",\n            )}\n          >\n            {initials(name)}\n          </AvatarFallback>\n        )}\n      </Avatar>\n      {showStatus ? (\n        <span\n          aria-hidden\n          className=\"absolute right-0 bottom-0 flex size-3 items-center justify-center rounded-full ring-2 ring-background\"\n        >\n          <span className={cn(statusDotVariants({ status }), \"size-2\")} />\n        </span>\n      ) : null}\n    </span>\n  )\n}\n\nexport { AgentAvatar }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

@@ -1,0 +1,46 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "info-frame",
+  "type": "registry:ui",
+  "title": "Info Frame",
+  "description": "Bordered info frame with sky signal, heading, copy and acknowledgement action.",
+  "category": "Core",
+  "version": "0.1.0",
+  "status": "stable",
+  "tags": [
+    "info",
+    "notice",
+    "frame"
+  ],
+  "files": [
+    {
+      "path": "packages/ui/src/info-frame/info-frame.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "dependencies": [
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "@kumi/icons",
+    "@kumi/utils",
+    "empty"
+  ],
+  "variants": {
+    "variant": [
+      "default",
+      "quiet"
+    ],
+    "size": [
+      "sm",
+      "default"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "tree-chart",
+  "type": "registry:ui",
+  "title": "Tree Chart",
+  "description": "Indented, expandable tree with connectors, child-count badges and dotmatrix values.",
+  "category": "Data display",
+  "version": "0.1.0",
+  "status": "stable",
+  "files": [
+    {
+      "path": "packages/ui/src/tree-chart/tree-chart.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "dependencies": ["@phosphor-icons/react", "class-variance-authority"],
+  "registryDependencies": ["@kumi/badge", "@kumi/utils"],
+  "tags": ["tree", "chart", "hierarchy", "expandable", "dendrogram"],
+  "variants": { "variant": ["default", "quiet"], "size": ["sm", "md"] }
+}

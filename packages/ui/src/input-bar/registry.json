@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "input-bar",
+  "type": "registry:ui",
+  "title": "Input bar",
+  "description": "Single-line entry bar with slots, form submit, and a search variant on the shipped Input.",
+  "category": "Composer",
+  "version": "0.1.0",
+  "status": "stable",
+  "files": [
+    {
+      "path": "packages/ui/src/input-bar/input-bar.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "tags": ["input", "bar", "search", "form", "submit"],
+  "dependencies": [],
+  "registryDependencies": ["input", "send-button"],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "variants": {
+    "variant": ["default", "search", "inline"],
+    "size": ["sm", "md", "lg"]
+  }
+}

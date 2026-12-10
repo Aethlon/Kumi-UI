@@ -1,0 +1,48 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "terminal-pane",
+  "type": "registry:ui",
+  "title": "Terminal Pane",
+  "description": "Scrollable terminal body with a live prompt input line.",
+  "category": "Developer",
+  "version": "0.1.0",
+  "status": "stable",
+  "tags": [
+    "terminal",
+    "pane",
+    "console",
+    "input"
+  ],
+  "dependencies": [
+    "@phosphor-icons/react",
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "@kumi/utils",
+    "input",
+    "terminal"
+  ],
+  "files": [
+    {
+      "path": "packages/ui/src/terminal-pane/terminal-pane.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "variants": {
+    "variant": [
+      "default",
+      "flush"
+    ],
+    "size": [
+      "sm",
+      "md"
+    ]
+  }
+}

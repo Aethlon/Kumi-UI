@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "subagent-list",
+  "title": "Subagent List",
+  "description": "Selectable roster of spawned subagents with task, progress and status per row.",
+  "dependencies": [
+    "@phosphor-icons/react"
+  ],
+  "registryDependencies": [
+    "agent-ui",
+    "badge",
+    "utils"
+  ],
+  "files": [
+    {
+      "path": ".kumi-registry/subagent-list.tsx",
+      "content": "import * as React from \"react\"\nimport { CaretRight, Robot } from \"@phosphor-icons/react\"\n\nimport { AgentMark, AgentStatusPill, AgentSurfaceHeader } from \"@/components/ui/agent-ui\"\nimport { Badge } from \"@/components/ui/badge\"\nimport { cn } from \"@/lib/utils\"\n\nimport type { SubagentListProps } from \"./subagent-list.types\"\nimport { subagentListVariants, type SubagentListVariantProps } from \"./subagent-list.variants\"\n\nfunction SubagentList({\n  items,\n  title = \"Subagents\",\n  subtitle,\n  emptyLabel = \"No subagents spawned yet.\",\n  selectedId,\n  onSelect,\n  className,\n  variant,\n  size,\n  ...props\n}: SubagentListProps & SubagentListVariantProps) {\n  const [internalId, setInternalId] = React.useState<string | undefined>(items[0]?.id)\n  const selected = selectedId ?? internalId\n  const running = items.filter((item) => item.status === \"running\").length\n\n  return (\n    <section\n      data-slot=\"subagent-list\"\n      aria-label={title}\n      className={cn(subagentListVariants({ variant, size }), className)}\n      {...props}\n    >\n      <AgentSurfaceHeader\n        icon={<Robot size={16} weight=\"light\" className=\"text-foreground\" aria-hidden />}\n        title={title}\n        subtitle={subtitle ?? (items.length > 0 ? `${running} running · ${items.length} total` : undefined)}\n        right={\n          <Badge variant=\"secondary\" className=\"font-dotmatrix text-[0.65rem]\">\n            {items.length}\n          </Badge>\n        }\n      />\n\n      {items.length === 0 ? (\n        <p className=\"rounded-lg bg-muted/35 px-3 py-4 text-sm font-normal text-muted-foreground\">{emptyLabel}</p>\n      ) : (\n        <ul className=\"flex flex-col gap-1\">\n          {items.map((item) => {\n            const isSelected = item.id === selected\n            return (\n              <li key={item.id}>\n                <button\n                  type=\"button\"\n                  aria-pressed={isSelected}\n                  onClick={() => {\n                    setInternalId(item.id)\n                    onSelect?.(item)\n                  }}\n                  className={cn(\n                    \"flex min-h-11 w-full items-center gap-2.5 rounded-lg px-2.5 py-2 text-left transition-[background-color,transform] duration-200 ease-[var(--ease-snappy)] outline-none focus-visible:ring-3 focus-visible:ring-ring/50\",\n                    isSelected ? \"bg-muted/80 shadow-[var(--shadow-surface)]\" : \"hover:bg-muted/45 hover:translate-x-0.5\",\n                  )}\n                >\n                  <AgentMark name={item.name} size=\"sm\" active={item.status === \"running\"} />\n                  <span className=\"min-w-0 flex-1\">\n                    <span className=\"flex items-baseline gap-2\">\n                      <span className=\"truncate font-dotmatrix text-xs text-foreground\">{item.name}</span>\n                      {item.runId ? (\n                        <span className=\"shrink-0 font-dotmatrix text-[0.65rem] text-muted-foreground\">#{item.runId}</span>\n                      ) : null}\n                    </span>\n                    <span className=\"block truncate text-xs font-normal text-muted-foreground\">{item.task}</span>\n                  </span>\n                  {item.progress !== undefined ? (\n                    <span className=\"hidden shrink-0 font-dotmatrix text-[0.65rem] text-muted-foreground tabular-nums sm:inline\">\n                      {Math.min(100, Math.max(0, item.progress))}%\n                    </span>\n                  ) : null}\n                  <AgentStatusPill status={item.status} />\n                  <CaretRight size={14} weight=\"light\" className=\"shrink-0 text-muted-foreground\" aria-hidden />\n                </button>\n              </li>\n            )\n          })}\n        </ul>\n      )}\n    </section>\n  )\n}\n\nexport { SubagentList }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

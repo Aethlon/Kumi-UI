@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "mute-toggle",
+  "type": "registry:ui",
+  "title": "Mute Toggle",
+  "description": "Mute a conversation for a chosen duration (15m to forever) with a duration select and unmute action.",
+  "category": "Conversation",
+  "version": "0.1.0",
+  "status": "stable",
+  "tags": ["conversation", "mute", "notifications", "duration"],
+  "dependencies": ["@base-ui/react", "@phosphor-icons/react", "class-variance-authority"],
+  "registryDependencies": ["@kumi/utils", "button", "select"],
+  "files": [
+    {
+      "path": "packages/ui/src/mute-toggle/mute-toggle.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "variants": {
+    "variant": ["default", "quiet"],
+    "size": ["sm", "md"]
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "tool-call-detail",
+  "type": "registry:ui",
+  "title": "Tool Call Detail",
+  "description": "Expanded audit view of one tool call: the composed ToolCall row, structured argument rows, meta chips, and a copyable summary.",
+  "category": "Agents",
+  "version": "0.1.0",
+  "status": "stable",
+  "files": [
+    {
+      "path": "packages/ui/src/tool-call-detail/tool-call-detail.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "tags": [
+    "tool-call-detail",
+    "agents",
+    "tool-call",
+    "audit"
+  ],
+  "dependencies": [
+    "@phosphor-icons/react",
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "button",
+    "tool-arguments-view",
+    "tool-call"
+  ],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "variants": {
+    "variant": [
+      "default",
+      "plain"
+    ],
+    "size": [
+      "sm",
+      "default",
+      "lg"
+    ]
+  }
+}

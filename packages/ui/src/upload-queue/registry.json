@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "upload-queue",
+  "type": "registry:ui",
+  "title": "Upload Queue",
+  "description": "Controlled per-file upload list with progress, remove, cancel and retry.",
+  "category": "Forms",
+  "version": "0.1.0",
+  "status": "stable",
+  "tags": ["form", "upload", "queue", "file", "progress"],
+  "files": [
+    {
+      "path": "packages/ui/src/upload-queue/upload-queue.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "dependencies": ["@phosphor-icons/react", "class-variance-authority"],
+  "registryDependencies": ["badge", "button", "progress"],
+  "variants": {
+    "variant": ["default", "quiet"],
+    "size": ["sm", "default"]
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "input-adornment",
+  "title": "Input Adornment",
+  "description": "Leading and trailing slots overlaid inside a field, around its Input.",
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "path": ".kumi-registry/input-adornment.tsx",
+      "content": "import { cn } from \"@/lib/utils\"\n\nimport type { InputAdornmentProps } from \"./input-adornment.types\"\nimport {\n  inputAdornmentSlotVariants,\n  inputAdornmentVariants,\n  type InputAdornmentVariantProps,\n} from \"./input-adornment.variants\"\n\nfunction InputAdornment({\n  className,\n  size,\n  tone,\n  start,\n  end,\n  children,\n  ...props\n}: InputAdornmentProps & InputAdornmentVariantProps) {\n  return (\n    <div\n      data-slot=\"input-adornment\"\n      className={cn(inputAdornmentVariants({ size, tone }), className)}\n      {...props}\n    >\n      {start ? (\n        <span data-slot=\"input-adornment-start\" className={inputAdornmentSlotVariants({ position: \"start\" })}>\n          {start}\n        </span>\n      ) : null}\n      {children}\n      {end ? (\n        <span data-slot=\"input-adornment-end\" className={inputAdornmentSlotVariants({ position: \"end\" })}>\n          {end}\n        </span>\n      ) : null}\n    </div>\n  )\n}\n\nexport { InputAdornment }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

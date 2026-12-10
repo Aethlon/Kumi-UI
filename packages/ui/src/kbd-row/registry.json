@@ -1,0 +1,46 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "kbd-row",
+  "type": "registry:ui",
+  "title": "Kbd Row",
+  "description": "A label plus a sequence of Kbd keys for one shortcut, with an optional separator.",
+  "category": "Core",
+  "version": "0.1.0",
+  "status": "stable",
+  "tags": [
+    "kbd",
+    "shortcut",
+    "keyboard",
+    "hint"
+  ],
+  "files": [
+    {
+      "path": "packages/ui/src/kbd-row/kbd-row.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "dependencies": [
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "@kumi/utils",
+    "kbd"
+  ],
+  "variants": {
+    "variant": [
+      "default",
+      "quiet"
+    ],
+    "size": [
+      "sm",
+      "default"
+    ]
+  }
+}

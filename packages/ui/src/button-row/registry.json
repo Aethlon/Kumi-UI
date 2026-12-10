@@ -1,0 +1,57 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "button-row",
+  "type": "registry:ui",
+  "title": "Button row",
+  "description": "Wrapping alignment row for a set of buttons with optional hairline rule.",
+  "category": "Core",
+  "version": "0.1.0",
+  "status": "stable",
+  "tags": [
+    "button",
+    "row",
+    "actions",
+    "alignment"
+  ],
+  "dependencies": [
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "@kumi/utils"
+  ],
+  "files": [
+    {
+      "path": "packages/ui/src/button-row/button-row.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "variants": {
+    "align": [
+      "start",
+      "center",
+      "end",
+      "between"
+    ],
+    "gap": [
+      "sm",
+      "default",
+      "lg"
+    ],
+    "wrap": [
+      "true",
+      "false"
+    ],
+    "variant": [
+      "default",
+      "bordered",
+      "quiet"
+    ]
+  }
+}

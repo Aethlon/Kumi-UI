@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "retrieval-trace",
+  "type": "registry:ui",
+  "title": "Retrieval trace",
+  "description": "Query-to-chunks retrieval trace with relevance scores, stage funnel, and expandable score splits.",
+  "category": "Agents",
+  "version": "0.1.0",
+  "status": "stable",
+  "files": [
+    {
+      "path": "packages/ui/src/retrieval-trace/retrieval-trace.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "dependencies": ["@phosphor-icons/react", "class-variance-authority"],
+  "registryDependencies": [],
+  "variants": {
+    "variant": ["default", "quiet"],
+    "size": ["sm", "md"]
+  },
+  "tags": ["retrieval-trace", "agents", "retrieval", "scores"]
+}

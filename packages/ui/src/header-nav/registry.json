@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "header-nav",
+  "type": "registry:ui",
+  "title": "Header Nav",
+  "description": "Header link row with active-route state, badges and mobile collapse.",
+  "category": "Navigation",
+  "version": "0.1.0",
+  "status": "stable",
+  "files": [
+    {
+      "path": "packages/ui/src/header-nav/header-nav.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "dependencies": ["@phosphor-icons/react", "class-variance-authority"],
+  "registryDependencies": ["badge"],
+  "variants": {
+    "collapse": [true, false],
+    "variant": ["underline", "pill", "quiet"],
+    "size": ["sm", "md", "lg"]
+  }
+}

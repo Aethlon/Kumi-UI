@@ -1,0 +1,29 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "signup-page",
+  "type": "registry:ui",
+  "title": "Signup Page",
+  "description": "Two-column signup page composing the signup form with a brand and telemetry panel.",
+  "category": "Core",
+  "version": "0.1.0",
+  "status": "stable",
+  "files": [
+    {
+      "path": "packages/ui/src/signup-page/signup-page.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "dependencies": ["@phosphor-icons/react", "class-variance-authority"],
+  "registryDependencies": ["signup-form", "button", "checkbox", "input", "label", "password-input"],
+  "tags": ["page", "signup", "auth", "split"],
+  "variants": {
+    "variant": ["default", "quiet"]
+  }
+}

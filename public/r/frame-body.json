@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "frame-body",
+  "title": "Frame body",
+  "description": "Scroll-aware body region for bordered instrument frames, between header and footer strips.",
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "path": ".kumi-registry/frame-body.tsx",
+      "content": "import { cn } from \"@/lib/utils\"\n\nimport type { FrameBodyProps } from \"./frame-body.types\"\nimport { frameBodyVariants, type FrameBodyVariantProps } from \"./frame-body.variants\"\n\nfunction FrameBody({\n  scroll = false,\n  variant,\n  density,\n  className,\n  children,\n  ...props\n}: FrameBodyProps & FrameBodyVariantProps) {\n  return (\n    <div\n      data-slot=\"frame-body\"\n      data-scroll={scroll || undefined}\n      className={cn(frameBodyVariants({ variant, density }), className)}\n      {...props}\n    >\n      {children}\n    </div>\n  )\n}\n\nexport { FrameBody }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

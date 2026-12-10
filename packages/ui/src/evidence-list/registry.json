@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "evidence-list",
+  "type": "registry:ui",
+  "title": "Evidence List",
+  "description": "Filterable collection of EvidenceCards with kind filters, a verified-only toggle and a verified counter.",
+  "category": "Intelligence",
+  "version": "0.1.0",
+  "status": "stable",
+  "files": [
+    {
+      "path": "packages/ui/src/evidence-list/evidence-list.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "dependencies": ["@phosphor-icons/react", "class-variance-authority"],
+  "registryDependencies": ["evidence-card", "button"],
+  "variants": {
+    "variant": ["default", "muted", "quiet"],
+    "size": ["sm", "default", "lg"]
+  },
+  "tags": ["evidence-list", "intelligence", "evidence", "filter", "confidence"]
+}

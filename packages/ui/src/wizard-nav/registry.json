@@ -1,0 +1,34 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "wizard-nav",
+  "type": "registry:ui",
+  "title": "Wizard Nav",
+  "description": "StepNav with Back, Continue and Finish footer controls for linear wizard flows.",
+  "category": "Navigation",
+  "version": "0.1.0",
+  "status": "stable",
+  "files": [
+    {
+      "path": "packages/ui/src/wizard-nav/wizard-nav.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "dependencies": [
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "button",
+    "step-nav"
+  ],
+  "variants": {
+    "variant": ["default", "compact"],
+    "size": ["sm", "md"]
+  }
+}

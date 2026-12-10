@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "radial-gauge",
+  "type": "registry:ui",
+  "title": "Radial Gauge",
+  "description": "270-degree radial gauge with arc, tick marks, needle, and meter ARIA.",
+  "category": "Data display",
+  "version": "0.1.0",
+  "status": "stable",
+  "tags": ["radial-gauge", "gauge", "dial", "meter"],
+  "files": [
+    {
+      "path": "packages/ui/src/radial-gauge/radial-gauge.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "dependencies": ["class-variance-authority"],
+  "registryDependencies": ["@kumi/utils"],
+  "variants": {
+    "size": ["sm", "md", "lg"],
+    "tone": ["auto", "brand", "emerald", "sky", "amber", "rose", "violet"]
+  }
+}

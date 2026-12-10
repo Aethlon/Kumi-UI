@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "page-footer",
+  "title": "Page Footer",
+  "description": "Page bottom band with summary, dotmatrix meta, actions, and a pagination slot.",
+  "registryDependencies": [
+    "separator",
+    "utils"
+  ],
+  "files": [
+    {
+      "path": ".kumi-registry/page-footer.tsx",
+      "content": "﻿import { cn } from \"@/lib/utils\"\n\nimport { Separator } from \"@/components/ui/separator\"\n\nimport {\n  pageFooterContentVariants,\n  pageFooterVariants,\n  type PageFooterContentVariantProps,\n  type PageFooterVariantProps,\n} from \"./page-footer.variants\"\nimport type { PageFooterProps } from \"./page-footer.types\"\n\nfunction PageFooter({\n  summary,\n  meta,\n  actions,\n  align,\n  surface,\n  size,\n  className,\n  children,\n  ...props\n}: PageFooterProps & PageFooterVariantProps & PageFooterContentVariantProps) {\n  const hasMainRow = Boolean(summary || meta || actions)\n\n  return (\n    <footer\n      data-slot=\"page-footer\"\n      data-align={align ?? \"between\"}\n      className={cn(pageFooterVariants({ surface, size }), className)}\n      {...props}\n    >\n      <div className=\"grid w-full gap-4\">\n        {hasMainRow ? (\n          <div data-slot=\"page-footer-row\" className={pageFooterContentVariants({ align })}>\n            <div className={cn(\"flex min-w-0 flex-col gap-1\", align === \"center\" && \"items-center\")}>\n              {summary ? (\n                <p data-slot=\"page-footer-summary\" className=\"text-sm font-normal text-foreground\">\n                  {summary}\n                </p>\n              ) : null}\n              {meta ? (\n                <p data-slot=\"page-footer-meta\" className=\"font-dotmatrix text-xs text-muted-foreground\">\n                  {meta}\n                </p>\n              ) : null}\n            </div>\n            {actions ? (\n              <div data-slot=\"page-footer-actions\" className=\"flex flex-wrap items-center gap-2\">\n                {actions}\n              </div>\n            ) : null}\n          </div>\n        ) : null}\n        {children ? (\n          <>\n            {hasMainRow ? <Separator data-slot=\"page-footer-separator\" /> : null}\n            <div data-slot=\"page-footer-content\" className={cn(\"flex w-full flex-wrap items-center gap-2\", align === \"center\" ? \"justify-center\" : \"justify-between\")}>\n              {children}\n            </div>\n          </>\n        ) : null}\n      </div>\n    </footer>\n  )\n}\n\nexport { PageFooter }\r\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

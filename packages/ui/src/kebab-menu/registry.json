@@ -1,0 +1,16 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "kebab-menu",
+  "type": "registry:ui",
+  "title": "Kebab Menu",
+  "description": "An icon-only vertical-overflow dropdown for compact row and card actions.",
+  "category": "Overlays",
+  "version": "0.1.0",
+  "status": "stable",
+  "files": [{ "path": "packages/ui/src/kebab-menu/kebab-menu.tsx", "type": "registry:ui" }],
+  "capabilities": { "ssr": true, "darkMode": true, "keyboardNavigation": true, "responsive": true, "reducedMotion": true },
+  "dependencies": ["@base-ui/react", "class-variance-authority", "@phosphor-icons/react"],
+  "registryDependencies": ["dropdown-menu", "button"],
+  "variants": { "variant": ["default", "quiet", "panel"], "size": ["sm", "md", "lg"] },
+  "tags": ["kebab-menu", "dropdown", "overflow", "icon-button", "overlays"]
+}

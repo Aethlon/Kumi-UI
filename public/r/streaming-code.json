@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "streaming-code",
+  "title": "Streaming Code",
+  "description": "Chunked code reveal with a language header and copy action.",
+  "dependencies": [
+    "@phosphor-icons/react"
+  ],
+  "registryDependencies": [
+    "button",
+    "streaming-text",
+    "utils"
+  ],
+  "files": [
+    {
+      "path": ".kumi-registry/streaming-code.tsx",
+      "content": "import * as React from \"react\"\nimport { Check, CopySimple } from \"@phosphor-icons/react\"\n\nimport { cn } from \"@/lib/utils\"\n\nimport { Button } from \"@/components/ui/button\"\nimport { StreamingText } from \"@/components/ui/streaming-text\"\nimport { streamingCodeVariants, type StreamingCodeVariantProps } from \"./streaming-code.variants\"\nimport type { StreamingCodeProps } from \"./streaming-code.types\"\n\nfunction StreamingCode({\n  code,\n  language,\n  speed = 18,\n  chunk = 3,\n  showHeader = true,\n  showCopy = true,\n  onCopy,\n  onComplete,\n  className,\n  variant,\n  size,\n  ...props\n}: StreamingCodeProps & StreamingCodeVariantProps) {\n  const [copied, setCopied] = React.useState(false)\n  const [complete, setComplete] = React.useState(false)\n  const [previousCode, setPreviousCode] = React.useState(code)\n\n  if (previousCode !== code) {\n    setPreviousCode(code)\n    setComplete(false)\n  }\n\n  React.useEffect(() => {\n    if (!copied) return\n    const timer = window.setTimeout(() => setCopied(false), 1600)\n    return () => window.clearTimeout(timer)\n  }, [copied])\n\n  async function copy() {\n    try {\n      await navigator.clipboard.writeText(code)\n    } catch {\n      /* clipboard unavailable */\n    }\n    onCopy?.()\n    setCopied(true)\n  }\n\n  return (\n    <div\n      data-slot=\"streaming-code\"\n      data-language={language}\n      data-complete={complete || undefined}\n      className={cn(streamingCodeVariants({ variant, size }), className)}\n      {...props}\n    >\n      {showHeader ? (\n        <div className=\"flex items-center justify-between gap-2 border-b border-border/35 bg-muted/40 px-3 py-1.5\">\n          <span className=\"min-w-0 truncate font-dotmatrix text-xs tracking-wide text-muted-foreground uppercase\">\n            {language ?? \"code\"}\n          </span>\n          {showCopy ? (\n            <Button\n              type=\"button\"\n              variant=\"ghost\"\n              size=\"xs\"\n              aria-label={copied ? \"Copied\" : \"Copy code\"}\n              onClick={copy}\n              className=\"shrink-0 text-muted-foreground hover:text-foreground\"\n            >\n              {copied ? (\n                <Check size={13} weight=\"light\" className=\"text-brand\" aria-hidden />\n              ) : (\n                <CopySimple size={13} weight=\"light\" aria-hidden />\n              )}\n              <span className=\"hidden sm:inline\">{copied ? \"Copied\" : \"Copy\"}</span>\n            </Button>\n          ) : null}\n        </div>\n      ) : null}\n      <pre className=\"overflow-x-auto p-3 font-dotmatrix leading-relaxed font-normal text-foreground\">\n        {code ? (\n          <StreamingText\n            text={code}\n            speed={speed}\n            chunk={chunk}\n            cursor=\"bar\"\n            onComplete={() => {\n              setComplete(true)\n              onComplete?.()\n            }}\n          />\n        ) : (\n          <span className=\"text-muted-foreground\">No code yet</span>\n        )}\n      </pre>\n    </div>\n  )\n}\n\nexport { StreamingCode }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

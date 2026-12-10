@@ -1,0 +1,27 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "sheet-modal",
+  "type": "registry:ui",
+  "title": "Sheet modal",
+  "description": "Bottom sheet modal with header, scrollable body and footer actions.",
+  "category": "Overlays",
+  "version": "0.1.0",
+  "status": "stable",
+  "files": [
+    {
+      "path": "packages/ui/src/sheet-modal/sheet-modal.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "dependencies": ["class-variance-authority"],
+  "registryDependencies": ["button", "sheet"],
+  "tags": ["sheet", "modal", "bottom-sheet", "overlay"],
+  "variants": { "size": ["sm", "default", "lg"] }
+}

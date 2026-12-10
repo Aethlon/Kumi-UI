@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "progress-ring",
+  "type": "registry:ui",
+  "title": "Progress Ring",
+  "description": "SVG circular progress ring with percentage readout and meter ARIA.",
+  "category": "Data display",
+  "version": "0.1.0",
+  "status": "stable",
+  "tags": ["progress-ring", "ring", "circular-progress", "meter"],
+  "files": [
+    {
+      "path": "packages/ui/src/progress-ring/progress-ring.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "dependencies": ["class-variance-authority"],
+  "registryDependencies": ["@kumi/utils"],
+  "variants": {
+    "size": ["sm", "md", "lg"],
+    "tone": ["brand", "foreground", "emerald", "sky", "amber", "rose", "violet"]
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "typing-bubble",
+  "title": "Typing Bubble",
+  "description": "A message bubble with animated typing dots and a status label.",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "bubble",
+    "message",
+    "motion",
+    "utils"
+  ],
+  "files": [
+    {
+      "path": ".kumi-registry/typing-bubble.tsx",
+      "content": "import * as React from \"react\"\r\nimport { motion, useReducedMotion } from \"motion/react\"\r\n\r\nimport { cn } from \"@/lib/utils\"\r\n\r\nimport { Bubble, BubbleContent } from \"@/components/ui/bubble\"\r\nimport { Message, MessageAvatar, MessageContent, MessageHeader } from \"@/components/ui/message\"\r\nimport { easeSmooth } from \"@/components/ui/motion\"\r\nimport { typingBubbleVariants, type TypingBubbleVariantProps } from \"./typing-bubble.variants\"\r\nimport type { TypingBubbleProps } from \"./typing-bubble.types\"\r\n\r\nfunction TypingBubble({\r\n  className, variant, size, sender, time, avatarLabel, align = \"start\", label = \"Typing\",\r\n  showLabel, children, ...props\r\n}: TypingBubbleProps & TypingBubbleVariantProps) {\r\n  const reduceMotion = useReducedMotion()\r\n  const visibleLabel = showLabel ?? !sender\r\n  const statusText = children ? undefined : label\r\n  return (\r\n    <div data-slot=\"typing-bubble\" className={cn(typingBubbleVariants({ variant, size }), className)} {...props}>\r\n      <Message align={align}>\r\n        {avatarLabel || sender ? <MessageAvatar label={sender}>{avatarLabel ?? sender?.slice(0, 2).toUpperCase()}</MessageAvatar> : null}\r\n        <MessageContent>\r\n          {sender || time ? (\r\n            <MessageHeader>\r\n              {sender ? <span className=\"text-foreground/80\">{sender}</span> : null}\r\n              {sender && time ? <span aria-hidden>\\u00b7</span> : null}\r\n              {time ? <span className=\"font-dotmatrix\">{time}</span> : null}\r\n            </MessageHeader>\r\n          ) : null}\r\n          <Bubble variant=\"secondary\" align={align}>\r\n            <BubbleContent>\r\n              <span role=\"status\" aria-live=\"polite\" className=\"inline-flex min-w-0 items-center gap-2\">\r\n                \r\n                {children ?? (\r\n                  <>\r\n                    <span aria-hidden className=\"inline-flex shrink-0 items-center gap-1\">\r\n                      {[0, 1, 2].map((index) => (\r\n                        <motion.span key={index} data-typing-dot\r\n                          className=\"size-1.5 rounded-full bg-muted-foreground\"\r\n                          initial={false}\r\n                          animate={reduceMotion ? { opacity: 0.65 } : { y: [0, -3, 0], opacity: [0.4, 1, 0.4] }}\r\n                          transition={reduceMotion ? { duration: 0 } : { ...easeSmooth, duration: 1.15, repeat: Number.POSITIVE_INFINITY, repeatDelay: 0.2, delay: index * 0.14 }}\r\n                        />\r\n                      ))}\r\n                    </span>\r\n                    {visibleLabel ? <span className=\"min-w-0 truncate text-muted-foreground\">{statusText}</span> : <span className=\"sr-only\">{statusText}</span>}\r\n                  </>\r\n                )}\r\n              </span>\r\n            </BubbleContent>\r\n          </Bubble>\r\n        </MessageContent>\r\n      </Message>\r\n    </div>\r\n  )\r\n}\r\n\r\nexport { TypingBubble }\r\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

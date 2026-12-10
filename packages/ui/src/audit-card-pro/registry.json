@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "audit-card-pro",
+  "type": "registry:ui",
+  "title": "Audit Card Pro",
+  "description": "A single tamper-evident audit entry with actor avatar, dot-matrix hash and timestamp, and an inline verification toggle.",
+  "category": "Intelligence",
+  "version": "0.1.0",
+  "status": "stable",
+  "files": [
+    {
+      "path": "packages/ui/src/audit-card-pro/audit-card-pro.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "dependencies": ["@phosphor-icons/react", "class-variance-authority"],
+  "registryDependencies": ["badge", "button", "avatar"],
+  "variants": {
+    "variant": ["default", "muted", "quiet"],
+    "size": ["sm", "default", "lg"]
+  },
+  "tags": ["audit-card-pro", "intelligence", "audit", "provenance", "hash"]
+}

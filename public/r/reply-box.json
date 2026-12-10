@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "reply-box",
+  "title": "Reply Box",
+  "description": "A quoted-reply composer that keeps the original message attached above the reply field.",
+  "dependencies": [
+    "@phosphor-icons/react"
+  ],
+  "registryDependencies": [
+    "button",
+    "prompt-composer",
+    "utils"
+  ],
+  "files": [
+    {
+      "path": ".kumi-registry/reply-box.tsx",
+      "content": "import { ArrowBendUpLeft, X } from \"@phosphor-icons/react\"\r\n\r\nimport { cn } from \"@/lib/utils\"\r\n\r\nimport { Button } from \"@/components/ui/button\"\r\nimport { PromptComposer } from \"@/components/ui/prompt-composer\"\r\nimport { replyBoxVariants, type ReplyBoxVariantProps } from \"./reply-box.variants\"\r\nimport type { ReplyBoxProps } from \"./reply-box.types\"\r\n\r\nfunction ReplyBox({\r\n  className, variant, size, quotedAuthor, quotedText, quotedTime,\r\n  value, defaultValue, placeholder, disabled = false,\r\n  onValueChange, onSubmit, onQuoteRemove, onCancel, id,\r\n}: ReplyBoxProps & ReplyBoxVariantProps) {\r\n  return (\r\n    <div id={id} data-slot=\"reply-box\" className={cn(replyBoxVariants({ variant, size }), className)}>\r\n      <div\r\n        data-slot=\"reply-box-quote\"\r\n        className=\"mb-2 flex min-w-0 items-start gap-2 rounded-r-lg border-l-2 border-brand/60 bg-muted/60 px-2.5 py-2\"\r\n      >\r\n        <ArrowBendUpLeft size={14} weight=\"light\" aria-hidden className=\"mt-0.5 shrink-0 text-brand\" />\r\n        <div className=\"min-w-0 flex-1\">\r\n          <p className=\"flex min-w-0 items-center gap-1.5 text-sm font-normal text-foreground\">\r\n            <span className=\"truncate\">{quotedAuthor}</span>\r\n            {quotedTime ? (\r\n              <span className=\"shrink-0 font-dotmatrix text-[0.7rem] text-muted-foreground tabular-nums\">{quotedTime}</span>\r\n            ) : null}\r\n          </p>\r\n          <p className=\"line-clamp-3 min-w-0 text-sm font-normal wrap-break-word text-muted-foreground\">{quotedText}</p>\r\n        </div>\r\n        {onQuoteRemove ? (\r\n          <Button type=\"button\" variant=\"ghost\" size=\"icon-xs\" aria-label=\"Remove quoted message\" onClick={onQuoteRemove} className=\"shrink-0\">\r\n            <X size={14} weight=\"light\" aria-hidden />\r\n          </Button>\r\n        ) : null}\r\n      </div>\r\n      <PromptComposer\r\n        value={value}\r\n        defaultValue={defaultValue}\r\n        onValueChange={onValueChange}\r\n        onSubmit={onSubmit}\r\n        placeholder={placeholder ?? `Reply to ${quotedAuthor}\\u2026`}\r\n        disabled={disabled}\r\n        footer={\r\n          <span className=\"flex min-w-0 items-center gap-1.5\">\r\n            <ArrowBendUpLeft size={12} weight=\"light\" aria-hidden className=\"shrink-0\" />\r\n            <span className=\"truncate\">REPLYING TO {quotedAuthor.toUpperCase()}</span>\r\n          </span>\r\n        }\r\n        leftActions={\r\n          onCancel ? (\r\n            <Button type=\"button\" variant=\"ghost\" size=\"sm\" onClick={onCancel} className=\"shrink-0\">\r\n              Cancel\r\n            </Button>\r\n          ) : undefined\r\n        }\r\n      />\r\n    </div>\r\n  )\r\n}\r\n\r\nexport { ReplyBox }\r\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "agent-presence",
+  "title": "Agent Presence",
+  "description": "Online, idle, busy or offline connectivity dot and word with an optional last-seen detail.",
+  "registryDependencies": [
+    "status-indicator",
+    "utils"
+  ],
+  "files": [
+    {
+      "path": ".kumi-registry/agent-presence.tsx",
+      "content": "import { statusDotVariants } from \"@/components/ui/status-indicator\"\nimport { cn } from \"@/lib/utils\"\n\nimport { agentPresenceVariants, type AgentPresenceVariantProps } from \"./agent-presence.variants\"\nimport type { AgentPresenceProps, AgentPresenceValue } from \"./agent-presence.types\"\n\nconst PRESENCE_LABEL: Record<AgentPresenceValue, string> = {\n  online: \"Online\",\n  idle: \"Idle\",\n  busy: \"Busy\",\n  offline: \"Offline\",\n}\n\n/**\n * Connectivity readout for one agent: dot + word + optional last-seen\n * detail. This is presence, not run state — use AgentStatus for\n * running/done/failed. The dot hue comes from the shared\n * status-indicator dot variants.\n */\nfunction AgentPresence({\n  presence = \"online\",\n  label,\n  detail,\n  dotOnly = false,\n  size = \"md\",\n  className,\n  children,\n  ...props\n}: AgentPresenceProps & AgentPresenceVariantProps) {\n  const resolvedLabel = label ?? PRESENCE_LABEL[presence]\n\n  return (\n    <span\n      data-slot=\"agent-presence\"\n      data-presence={presence}\n      role=\"status\"\n      aria-label={resolvedLabel}\n      className={cn(agentPresenceVariants({ presence, size }), className)}\n      {...props}\n    >\n      <span aria-hidden className={cn(statusDotVariants({ status: presence }), \"shrink-0\")} />\n      {!dotOnly ? (\n        <span className=\"truncate\">{resolvedLabel}</span>\n      ) : (\n        <span className=\"sr-only\">{resolvedLabel}</span>\n      )}\n      {detail ? (\n        <span className=\"truncate font-dotmatrix text-[0.65rem] tracking-wide text-muted-foreground\">{detail}</span>\n      ) : null}\n      {children}\n    </span>\n  )\n}\n\nexport { AgentPresence }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "jump-nav",
+  "title": "Jump Nav",
+  "description": "A compact menu for jumping straight to a destination.",
+  "dependencies": [
+    "@phosphor-icons/react"
+  ],
+  "registryDependencies": [
+    "button",
+    "dropdown-menu",
+    "icons",
+    "utils"
+  ],
+  "files": [
+    {
+      "path": ".kumi-registry/jump-nav.tsx",
+      "content": "import * as React from \"react\"\nimport { ArrowUpRight } from \"@phosphor-icons/react\"\n\nimport { cn } from \"@/lib/utils\"\nimport { ChevronDownIcon } from \"@/lib/icons\"\n\nimport { Button } from \"@/components/ui/button\"\nimport {\n  DropdownMenu,\n  DropdownMenuContent,\n  DropdownMenuLabel,\n  DropdownMenuRadioGroup,\n  DropdownMenuRadioItem,\n  DropdownMenuTrigger,\n} from \"@/components/ui/dropdown-menu\"\nimport { jumpNavVariants, type JumpNavVariantProps } from \"./jump-nav.variants\"\nimport type { JumpNavProps } from \"./jump-nav.types\"\n\nfunction JumpNav({\n  items,\n  value,\n  defaultValue,\n  placeholder = \"Jump to\",\n  align = \"start\",\n  onJump,\n  onValueChange,\n  className,\n  variant,\n  size,\n  ...props\n}: JumpNavProps & JumpNavVariantProps) {\n  const [internal, setInternal] = React.useState<string | undefined>(defaultValue)\n  const current = value ?? internal\n  const selected = items.find((item) => item.id === current)\n\n  return (\n    <div data-slot=\"jump-nav\" className={cn(jumpNavVariants({ variant, size }), className)} {...props}>\n      <DropdownMenu>\n        <DropdownMenuTrigger\n          aria-label={selected ? `Jump to ${selected.label}` : placeholder}\n          render={<Button variant=\"outline\" size={size === \"sm\" ? \"sm\" : \"default\"} />}\n        >\n          <ArrowUpRight weight=\"light\" aria-hidden=\"true\" />\n          <span className=\"max-w-44 truncate\">{selected?.label ?? placeholder}</span>\n          <ChevronDownIcon className=\"ml-auto text-muted-foreground\" />\n        </DropdownMenuTrigger>\n        <DropdownMenuContent align={align} className=\"min-w-52\">\n          <DropdownMenuLabel>Jump to</DropdownMenuLabel>\n          <DropdownMenuRadioGroup\n            value={current ?? \"\"}\n            onValueChange={(id) => {\n              const item = items.find((entry) => entry.id === id)\n              if (!item) return\n              setInternal(id)\n              onValueChange?.(id, item)\n              onJump?.(item)\n            }}\n          >\n            {items.map((item) => (\n              <DropdownMenuRadioItem key={item.id} value={item.id} disabled={item.disabled}>\n                <span className=\"truncate\">{item.label}</span>\n                {item.href ? (\n                  <span className=\"ml-auto font-dotmatrix text-xs text-muted-foreground\">{item.href}</span>\n                ) : item.shortcut ? (\n                  <span className=\"ml-auto font-dotmatrix text-xs text-muted-foreground\">{item.shortcut}</span>\n                ) : null}\n              </DropdownMenuRadioItem>\n            ))}\n          </DropdownMenuRadioGroup>\n        </DropdownMenuContent>\n      </DropdownMenu>\n    </div>\n  )\n}\n\nexport { JumpNav }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

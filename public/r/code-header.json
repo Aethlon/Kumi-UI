@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "code-header",
+  "title": "Code Header",
+  "description": "File header chrome with filename, path, language badge and a copy action.",
+  "dependencies": [
+    "@phosphor-icons/react"
+  ],
+  "registryDependencies": [
+    "badge",
+    "button",
+    "icons",
+    "utils"
+  ],
+  "files": [
+    {
+      "path": ".kumi-registry/code-header.tsx",
+      "content": "import * as React from \"react\"\nimport { FileCode } from \"@phosphor-icons/react\"\n\nimport { CheckIcon, CopyIcon } from \"@/lib/icons\"\nimport { cn } from \"@/lib/utils\"\n\nimport { Badge } from \"@/components/ui/badge\"\nimport { Button } from \"@/components/ui/button\"\nimport { codeHeaderVariants, type CodeHeaderVariantProps } from \"./code-header.variants\"\nimport type { CodeHeaderProps } from \"./code-header.types\"\n\nfunction CodeHeader({\n  filename,\n  path,\n  language,\n  code = \"\",\n  onCopy,\n  showCopy,\n  actions,\n  badge,\n  variant,\n  density,\n  className,\n  children,\n  ...props\n}: CodeHeaderProps & CodeHeaderVariantProps) {\n  const [copied, setCopied] = React.useState(false)\n  const timer = React.useRef<number | undefined>(undefined)\n  const showCopyButton = showCopy ?? (Boolean(code) || Boolean(onCopy))\n\n  React.useEffect(() => () => window.clearTimeout(timer.current), [])\n\n  async function copy() {\n    try {\n      await navigator.clipboard?.writeText(code)\n    } catch {\n      /* clipboard unavailable — the callback still fires */\n    }\n    onCopy?.(code)\n    setCopied(true)\n    window.clearTimeout(timer.current)\n    timer.current = window.setTimeout(() => setCopied(false), 1600)\n  }\n\n  return (\n    <div data-slot=\"code-header\" className={cn(codeHeaderVariants({ variant, density }), className)} {...props}>\n      <FileCode size={16} weight=\"light\" aria-hidden className=\"shrink-0 text-muted-foreground\" />\n      <span className=\"flex min-w-0 items-baseline gap-1.5\">\n        {filename ? (\n          <span className=\"max-w-44 truncate font-dotmatrix text-xs text-foreground sm:max-w-64\">{filename}</span>\n        ) : null}\n        {path ? <span className=\"hidden max-w-40 truncate font-dotmatrix text-xs text-muted-foreground sm:block\">{path}</span> : null}\n      </span>\n      {language ? (\n        <Badge variant=\"outline\" className=\"shrink-0 font-dotmatrix text-[0.65rem] tracking-widest uppercase\">\n          {language}\n        </Badge>\n      ) : null}\n      {badge}\n      {children}\n      <span className=\"ml-auto flex shrink-0 items-center gap-1.5\">\n        {actions}\n        {showCopyButton ? (\n          <Button\n            type=\"button\"\n            variant=\"ghost\"\n            size=\"icon-sm\"\n            aria-label={copied ? \"Copied\" : \"Copy code\"}\n            onClick={copy}\n          >\n            {copied ? <CheckIcon size={14} className=\"text-rx-emerald\" /> : <CopyIcon size={14} />}\n          </Button>\n        ) : null}\n      </span>\n    </div>\n  )\n}\n\nexport { CodeHeader }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

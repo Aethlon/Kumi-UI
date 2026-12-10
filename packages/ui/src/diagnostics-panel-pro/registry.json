@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "diagnostics-panel-pro",
+  "type": "registry:ui",
+  "title": "Diagnostics Panel Pro",
+  "description": "Grouped diagnostics checks with durations, counts summary, last-run label, and a re-runnable run state.",
+  "category": "Agents",
+  "version": "0.1.0",
+  "status": "stable",
+  "files": [
+    {
+      "path": "packages/ui/src/diagnostics-panel-pro/diagnostics-panel-pro.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "dependencies": ["@phosphor-icons/react"],
+  "registryDependencies": ["@kumi/utils", "badge", "button"],
+  "tags": ["diagnostics", "checks", "health", "run", "groups"],
+  "variants": {
+    "variant": ["default", "quiet"],
+    "size": ["sm", "md"]
+  }
+}

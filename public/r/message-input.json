@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "message-input",
+  "title": "Message input",
+  "description": "Lean single-line direct-message field with leading actions and IME-guarded Enter submit.",
+  "registryDependencies": [
+    "input",
+    "send-button",
+    "utils"
+  ],
+  "files": [
+    {
+      "path": ".kumi-registry/message-input.tsx",
+      "content": "import * as React from \"react\"\n\nimport { cn } from \"@/lib/utils\"\n\nimport { Input } from \"@/components/ui/input\"\nimport { SendButton } from \"@/components/ui/send-button\"\nimport { messageInputVariants, type MessageInputVariantProps } from \"./message-input.variants\"\nimport type { MessageInputProps } from \"./message-input.types\"\n\n/*\n * MessageInput — the lean single-line DM field: shipped Input in a compact\n * bar with leading icon actions and a send button, form-submit on Enter.\n * Multiline threads belong to ChatInput; generic one-line entry (search,\n * quick-add) belongs to InputBar.\n */\nfunction MessageInput({\n  value,\n  defaultValue = \"\",\n  onValueChange,\n  onSubmit,\n  label = \"Message\",\n  placeholder = \"Message…\",\n  disabled = false,\n  maxLength,\n  leadingActions,\n  trailingActions,\n  showSend = true,\n  autoFocus = false,\n  name,\n  id,\n  className,\n  variant,\n  size,\n}: MessageInputProps & MessageInputVariantProps) {\n  const generatedId = React.useId().replace(/:/g, \"\")\n  const fieldId = id ?? generatedId\n  const [internal, setInternal] = React.useState(defaultValue)\n  const current = value ?? internal\n  const hasText = current.trim().length > 0\n  const bareInput = (variant ?? \"default\") === \"default\"\n\n  function update(next: string) {\n    if (value === undefined) setInternal(next)\n    onValueChange?.(next)\n  }\n\n  function submit() {\n    const text = current.trim()\n    if (!text || disabled) return\n    onSubmit?.(text)\n    update(\"\")\n  }\n\n  return (\n    <form\n      data-slot=\"message-input\"\n      data-variant={variant ?? \"default\"}\n      className={cn(messageInputVariants({ variant, size }), disabled && \"opacity-60\", className)}\n      onSubmit={(event) => {\n        event.preventDefault()\n        submit()\n      }}\n    >\n      <label htmlFor={fieldId} className=\"sr-only\">\n        {label}\n      </label>\n      {leadingActions ? (\n        <div className=\"flex shrink-0 items-center gap-1\">{leadingActions}</div>\n      ) : null}\n      <Input\n        id={fieldId}\n        name={name}\n        value={current}\n        onChange={(event) => update(event.target.value)}\n        onKeyDown={(event) => {\n          if (event.key === \"Enter\" && event.nativeEvent.isComposing) {\n            event.preventDefault()\n          }\n        }}\n        placeholder={placeholder}\n        aria-label={label}\n        disabled={disabled}\n        maxLength={maxLength}\n        autoFocus={autoFocus}\n        autoComplete=\"off\"\n        className={cn(\n          \"min-w-0 flex-1\",\n          size === \"sm\" ? \"min-h-8\" : \"min-h-9\",\n          bareInput &&\n            \"bg-transparent shadow-none hover:bg-transparent focus-visible:bg-transparent focus-visible:shadow-none\"\n        )}\n      />\n      {trailingActions ? (\n        <div className=\"flex shrink-0 items-center gap-1\">{trailingActions}</div>\n      ) : null}\n      {showSend ? (\n        <SendButton\n          onSend={submit}\n          disabled={disabled || !hasText}\n          className={size === \"sm\" ? \"size-8 shrink-0\" : \"size-9 shrink-0\"}\n        />\n      ) : null}\n    </form>\n  )\n}\n\nexport { MessageInput }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "starred-messages",
+  "title": "Starred Messages",
+  "description": "User-starred messages with jump and unstar actions.",
+  "dependencies": [
+    "@phosphor-icons/react"
+  ],
+  "registryDependencies": [
+    "badge",
+    "button",
+    "utils"
+  ],
+  "files": [
+    {
+      "path": ".kumi-registry/starred-messages.tsx",
+      "content": "import { Star, X } from \"@phosphor-icons/react\"\n\nimport { cn } from \"@/lib/utils\"\n\nimport { Badge } from \"@/components/ui/badge\"\nimport { Button } from \"@/components/ui/button\"\nimport { starredMessagesVariants, type StarredMessagesVariantProps } from \"./starred-messages.variants\"\nimport type { StarredMessagesProps } from \"./starred-messages.types\"\n\nfunction StarredMessages({\n  messages = [],\n  label = \"Starred messages\",\n  emptyLabel = \"No starred messages yet. Star one to find it here.\",\n  onJump,\n  onUnstar,\n  variant,\n  size,\n  className,\n  children,\n  ...props\n}: StarredMessagesProps & StarredMessagesVariantProps) {\n  return (\n    <div data-slot=\"starred-messages\" className={cn(\"flex w-full min-w-0 flex-col gap-2\", className)} {...props}>\n      <div className=\"flex items-center justify-between gap-2\">\n        <p className=\"flex items-center gap-1.5 text-xs font-normal text-muted-foreground\">\n          <Star size={14} weight=\"fill\" aria-hidden className=\"text-rx-amber\" />\n          {label}\n        </p>\n        <Badge variant=\"outline\" className=\"font-dotmatrix text-[0.65rem] tabular-nums\">\n          {messages.length} STARRED\n        </Badge>\n      </div>\n\n      {messages.length === 0 ? (\n        <p\n          data-slot=\"starred-messages-empty\"\n          className=\"rounded-2xl border border-border/35 bg-background/85 px-4 py-6 text-center text-sm font-normal text-muted-foreground\"\n        >\n          {emptyLabel}\n        </p>\n      ) : (\n        <ul className=\"flex flex-col gap-1.5\">\n          {messages.map((message) => (\n            <li key={message.id} data-slot=\"starred-message-row\" className=\"flex min-w-0 items-stretch gap-1.5\">\n              <button\n                type=\"button\"\n                data-slot=\"starred-message-jump\"\n                aria-label={`Jump to starred message: ${message.text}`}\n                onClick={() => onJump?.(message)}\n                className={cn(starredMessagesVariants({ variant, size }), \"min-w-0 flex-1\")}\n              >\n                <Star size={14} weight=\"fill\" aria-hidden className=\"mt-0.5 shrink-0 text-rx-amber\" />\n                <span className=\"flex min-w-0 flex-1 flex-col gap-0.5\">\n                  {message.author ? (\n                    <span className=\"truncate text-xs font-normal text-muted-foreground\">{message.author}</span>\n                  ) : null}\n                  <span data-slot=\"starred-message-text\" className=\"line-clamp-2 text-sm font-normal text-foreground\">\n                    {message.text}\n                  </span>\n                </span>\n                {message.meta ? (\n                  <span className=\"shrink-0 font-dotmatrix text-[0.65rem] text-muted-foreground tabular-nums\">\n                    {message.meta}\n                  </span>\n                ) : null}\n              </button>\n\n              {onUnstar ? (\n                <Button\n                  type=\"button\"\n                  variant=\"ghost\"\n                  size=\"icon-sm\"\n                  data-slot=\"starred-message-unstar\"\n                  aria-label={`Unstar message: ${message.text}`}\n                  onClick={() => onUnstar(message)}\n                  className=\"min-h-11 shrink-0 self-center text-muted-foreground hover:text-foreground sm:min-h-7\"\n                >\n                  <X size={14} weight=\"light\" aria-hidden />\n                </Button>\n              ) : null}\n            </li>\n          ))}\n        </ul>\n      )}\n\n      {children}\n    </div>\n  )\n}\n\nexport { StarredMessages }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

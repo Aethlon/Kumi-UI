@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "layout-grid",
+  "title": "Layout Grid",
+  "description": "Responsive grid patterns — two, three, four and twelve-column — with spanning panel cells.",
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "path": ".kumi-registry/layout-grid.tsx",
+      "content": "import { cn } from \"@/lib/utils\"\n\nimport {\n  layoutGridItemVariants,\n  layoutGridVariants,\n  type LayoutGridItemVariantProps,\n  type LayoutGridVariantProps,\n} from \"./layout-grid.variants\"\nimport type { LayoutGridItemProps, LayoutGridProps, LayoutGridSpan } from \"./layout-grid.types\"\n\nconst SPAN_CLASSES: Record<LayoutGridSpan, string> = {\n  \"1\": \"sm:col-span-1\",\n  \"2\": \"sm:col-span-2\",\n  \"3\": \"sm:col-span-3\",\n  \"4\": \"sm:col-span-4\",\n  \"6\": \"sm:col-span-6\",\n  \"8\": \"sm:col-span-8\",\n  \"12\": \"sm:col-span-12\",\n}\n\nfunction LayoutGrid({\n  variant,\n  size,\n  className,\n  children,\n  ...props\n}: LayoutGridProps & LayoutGridVariantProps) {\n  return (\n    <div\n      data-slot=\"layout-grid\"\n      data-variant={variant ?? \"three\"}\n      className={cn(layoutGridVariants({ variant, size }), className)}\n      {...props}\n    >\n      {children}\n    </div>\n  )\n}\n\nfunction LayoutGridItem({\n  span,\n  active = false,\n  variant,\n  className,\n  children,\n  ...props\n}: LayoutGridItemProps & LayoutGridItemVariantProps) {\n  return (\n    <div\n      data-slot=\"layout-grid-item\"\n      data-span={span}\n      data-active={active || undefined}\n      className={cn(\n        layoutGridItemVariants({ variant }),\n        span && SPAN_CLASSES[span],\n        active && \"border-brand/60 bg-accent\",\n        className,\n      )}\n      {...props}\n    >\n      {children}\n    </div>\n  )\n}\n\nexport { LayoutGrid, LayoutGridItem }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

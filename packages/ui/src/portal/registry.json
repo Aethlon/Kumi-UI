@@ -1,0 +1,16 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "portal",
+  "type": "registry:ui",
+  "title": "Portal",
+  "description": "Renders children into a DOM node outside the React tree via createPortal.",
+  "category": "Core",
+  "version": "0.1.0",
+  "status": "stable",
+  "tags": ["portal", "overlay", "dom", "utility"],
+  "dependencies": ["class-variance-authority", "react-dom"],
+  "registryDependencies": ["@kumi/utils"],
+  "files": [{ "path": "packages/ui/src/portal/portal.tsx", "type": "registry:ui" }],
+  "capabilities": { "ssr": true, "darkMode": true, "keyboardNavigation": true, "responsive": true, "reducedMotion": true },
+  "variants": { "variant": ["default", "block"] }
+}

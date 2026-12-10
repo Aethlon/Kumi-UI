@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "prompt-modal",
+  "title": "Prompt modal",
+  "description": "Modal dialog that collects a single text value with submit and cancel.",
+  "registryDependencies": [
+    "button",
+    "dialog",
+    "input",
+    "label",
+    "utils"
+  ],
+  "files": [
+    {
+      "path": ".kumi-registry/prompt-modal.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\n\nimport { cn } from \"@/lib/utils\"\n\nimport { Button } from \"@/components/ui/button\"\nimport {\n  Dialog,\n  DialogClose,\n  DialogContent,\n  DialogDescription,\n  DialogFooter,\n  DialogHeader,\n  DialogTitle,\n  DialogTrigger,\n} from \"@/components/ui/dialog\"\nimport { Input } from \"@/components/ui/input\"\nimport { Label } from \"@/components/ui/label\"\n\nimport { promptModalVariants, type PromptModalVariantProps } from \"./prompt-modal.variants\"\nimport type { PromptModalProps } from \"./prompt-modal.types\"\n\nfunction PromptModal({\n  open,\n  defaultOpen = false,\n  onOpenChange,\n  triggerLabel = \"Rename relay\",\n  title,\n  description,\n  meta,\n  label = \"Name\",\n  placeholder,\n  defaultValue = \"\",\n  type = \"text\",\n  required = true,\n  submitLabel = \"Save\",\n  cancelLabel = \"Cancel\",\n  onSubmit,\n  onCancel,\n  size,\n  className,\n}: PromptModalProps & PromptModalVariantProps) {\n  const [uncontrolledOpen, setUncontrolledOpen] = React.useState(defaultOpen)\n  const isControlled = open !== undefined\n  const isOpen = isControlled ? open : uncontrolledOpen\n  const [value, setValue] = React.useState(defaultValue)\n  const inputId = React.useId()\n\n  React.useEffect(() => {\n    if (isOpen) setValue(defaultValue)\n  }, [isOpen, defaultValue])\n\n  const handleOpenChange = (next: boolean) => {\n    if (!isControlled) setUncontrolledOpen(next)\n    onOpenChange?.(next)\n  }\n\n  const isSubmitDisabled = required && value.trim().length === 0\n\n  return (\n    <Dialog open={isOpen} onOpenChange={(next) => handleOpenChange(next)}>\n      {triggerLabel !== null ? (\n        <DialogTrigger render={<Button variant=\"outline\" />}>\n          {triggerLabel}\n        </DialogTrigger>\n      ) : null}\n      <DialogContent\n        data-slot=\"prompt-modal\"\n        className={cn(promptModalVariants({ size }), className)}\n      >\n        <form\n          data-slot=\"prompt-modal-form\"\n          className=\"grid gap-4\"\n          onSubmit={(event) => {\n            event.preventDefault()\n            if (isSubmitDisabled) return\n            onSubmit?.(value)\n            handleOpenChange(false)\n          }}\n        >\n          <DialogHeader>\n            <DialogTitle className=\"pr-8\">{title}</DialogTitle>\n            {description ? (\n              <DialogDescription>{description}</DialogDescription>\n            ) : null}\n            {meta ? (\n              <p className=\"font-dotmatrix text-[0.7rem] tracking-wide text-muted-foreground uppercase\">\n                {meta}\n              </p>\n            ) : null}\n          </DialogHeader>\n          <div className=\"grid gap-2\">\n            <Label htmlFor={inputId}>{label}</Label>\n            <Input\n              id={inputId}\n              type={type}\n              value={value}\n              placeholder={placeholder}\n              required={required}\n              onChange={(event) => setValue(event.target.value)}\n            />\n          </div>\n          <DialogFooter>\n            <DialogClose\n              render={<Button type=\"button\" variant=\"ghost\" />}\n              onClick={() => onCancel?.()}\n            >\n              {cancelLabel}\n            </DialogClose>\n            <Button type=\"submit\" disabled={isSubmitDisabled}>\n              {submitLabel}\n            </Button>\n          </DialogFooter>\n        </form>\n      </DialogContent>\n    </Dialog>\n  )\n}\n\nexport { PromptModal }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

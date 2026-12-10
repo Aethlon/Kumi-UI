@@ -1,0 +1,26 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "article",
+  "type": "registry:ui",
+  "title": "Article",
+  "description": "Semantic article shell with header, title, meta and footer slots.",
+  "category": "Core",
+  "version": "0.1.0",
+  "status": "stable",
+  "tags": ["article", "content", "semantic", "layout"],
+  "files": [
+    {
+      "path": "packages/ui/src/article/article.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "dependencies": ["class-variance-authority"],
+  "registryDependencies": []
+}

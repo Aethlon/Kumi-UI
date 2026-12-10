@@ -1,0 +1,33 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "yaml-view",
+  "type": "registry:ui",
+  "title": "YAML view",
+  "description": "Formatted YAML with filename header and copy, serialized without dependencies.",
+  "category": "Developer",
+  "version": "0.1.0",
+  "status": "stable",
+  "files": [
+    {
+      "path": "packages/ui/src/yaml-view/yaml-view.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "dependencies": [
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "badge",
+    "code-block"
+  ],
+  "variants": {
+    "density": ["comfortable", "compact"]
+  }
+}

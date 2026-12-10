@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "agent-status",
+  "type": "registry:ui",
+  "title": "Agent Status",
+  "description": "Run-state pill, dot or inline label for one agent, built on the shared status primitives.",
+  "category": "Agents",
+  "version": "0.1.0",
+  "status": "stable",
+  "tags": ["agent", "status", "pill", "dot", "indicator"],
+  "dependencies": ["class-variance-authority"],
+  "registryDependencies": ["@kumi/utils", "status-indicator"],
+  "files": [
+    {
+      "path": "packages/ui/src/agent-status/agent-status.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "variants": {
+    "display": ["pill", "dot", "inline"],
+    "size": ["sm", "md"]
+  }
+}

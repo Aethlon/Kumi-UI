@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "worker-row",
+  "type": "registry:ui",
+  "title": "Worker row",
+  "description": "Dense worker row with agent mark, current task, progress hairline and status label.",
+  "category": "Agents",
+  "version": "0.1.0",
+  "status": "stable",
+  "tags": ["agent", "worker", "row", "status", "progress"],
+  "dependencies": ["@phosphor-icons/react", "class-variance-authority"],
+  "registryDependencies": ["@kumi/utils", "worker-status"],
+  "files": [
+    {
+      "path": "packages/ui/src/worker-row/worker-row.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "variants": {
+    "variant": ["default", "boxed", "quiet"],
+    "size": ["compact", "default"]
+  }
+}

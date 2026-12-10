@@ -1,0 +1,47 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "orchestrator-status",
+  "type": "registry:ui",
+  "title": "Orchestrator Status",
+  "description": "Compact orchestrator status card with active, completed and queued delegation counts.",
+  "category": "Agents",
+  "version": "0.1.0",
+  "status": "stable",
+  "files": [
+    {
+      "path": "packages/ui/src/orchestrator-status/orchestrator-status.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "tags": [
+    "orchestrator-status",
+    "orchestrator",
+    "agents",
+    "status"
+  ],
+  "dependencies": [
+    "@phosphor-icons/react",
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "progress"
+  ],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "variants": {
+    "variant": [
+      "default",
+      "plain"
+    ],
+    "size": [
+      "sm",
+      "default",
+      "lg"
+    ]
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "job-row",
+  "title": "Job Row",
+  "description": "A compact job summary row with status icon and badge, dotmatrix id and duration, and an optional retry action.",
+  "dependencies": [
+    "@phosphor-icons/react"
+  ],
+  "registryDependencies": [
+    "badge",
+    "button",
+    "utils"
+  ],
+  "files": [
+    {
+      "path": ".kumi-registry/job-row.tsx",
+      "content": "import * as React from \"react\"\nimport { ArrowClockwise, CheckCircle, CircleNotch, Clock, Warning, XCircle } from \"@phosphor-icons/react\"\n\nimport { cn } from \"@/lib/utils\"\n\nimport { Badge } from \"@/components/ui/badge\"\nimport { Button } from \"@/components/ui/button\"\nimport { jobRowVariants, type JobRowVariantProps } from \"./job-row.variants\"\nimport type { JobRowProps, JobRowStatus } from \"./job-row.types\"\n\nconst STATUS_META: Record<JobRowStatus, { label: string; text: string }> = {\n  running: { label: \"Running\", text: \"text-brand\" },\n  success: { label: \"Success\", text: \"text-rx-emerald\" },\n  failed: { label: \"Failed\", text: \"text-rx-rose\" },\n  queued: { label: \"Queued\", text: \"text-muted-foreground\" },\n  cancelled: { label: \"Cancelled\", text: \"text-muted-foreground\" },\n}\n\nfunction StatusIcon({ status }: { status: JobRowStatus }) {\n  if (status === \"success\") return <CheckCircle size={16} weight=\"light\" aria-hidden className=\"shrink-0 text-rx-emerald\" />\n  if (status === \"running\") {\n    return (\n      <CircleNotch\n        size={16}\n        weight=\"light\"\n        aria-hidden\n        className=\"shrink-0 animate-spin text-brand motion-reduce:animate-none\"\n      />\n    )\n  }\n  if (status === \"failed\") return <XCircle size={16} weight=\"light\" aria-hidden className=\"shrink-0 text-rx-rose\" />\n  if (status === \"cancelled\") return <Warning size={16} weight=\"light\" aria-hidden className=\"shrink-0 text-muted-foreground\" />\n  return <Clock size={16} weight=\"light\" aria-hidden className=\"shrink-0 text-muted-foreground\" />\n}\n\nfunction JobRow({\n  name,\n  jobId,\n  status = \"queued\",\n  duration,\n  onRetry,\n  onSelect,\n  className,\n  variant,\n  size,\n  ...props\n}: JobRowProps & JobRowVariantProps) {\n  const meta = STATUS_META[status]\n  const showRetry = onRetry !== undefined && (status === \"failed\" || status === \"cancelled\")\n\n  return (\n    <div\n      data-slot=\"job-row\"\n      data-status={status}\n      className={cn(jobRowVariants({ variant, size }), className)}\n      {...props}\n      onClick={onSelect}\n    >\n      <StatusIcon status={status} />\n      <div className=\"min-w-0 flex-1\">\n        <p className=\"truncate text-sm font-normal text-foreground\">{name}</p>\n        {jobId ? (\n          <p className=\"truncate font-dotmatrix text-[0.65rem] text-muted-foreground tabular-nums\">{jobId}</p>\n        ) : null}\n      </div>\n      <Badge variant=\"outline\" className=\"hidden h-5 shrink-0 rounded-md px-1.5 py-0 min-[420px]:inline-flex\">\n        <span className={cn(\"font-dotmatrix text-[0.65rem] leading-none\", meta.text)}>{meta.label.toUpperCase()}</span>\n      </Badge>\n      {/* Text status for narrow widths where the badge hides: never colour alone. */}\n      <span className=\"sr-only\">{meta.label}</span>\n      {duration ? (\n        <span className=\"shrink-0 font-dotmatrix text-xs whitespace-nowrap text-muted-foreground tabular-nums\">\n          {duration}\n        </span>\n      ) : null}\n      {showRetry ? (\n        <Button\n          type=\"button\"\n          size=\"icon-xs\"\n          variant=\"ghost\"\n          aria-label={`Retry ${name}`}\n          onClick={(event) => {\n            event.stopPropagation()\n            onRetry?.()\n          }}\n          className=\"shrink-0\"\n        >\n          <ArrowClockwise size={14} weight=\"light\" aria-hidden />\n        </Button>\n      ) : null}\n    </div>\n  )\n}\n\nexport { JobRow }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

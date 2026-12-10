@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "loading-overlay",
+  "title": "Loading Overlay",
+  "description": "Spinner blocker overlay announced as a busy status while a panel loads.",
+  "registryDependencies": [
+    "spinner",
+    "utils"
+  ],
+  "files": [
+    {
+      "path": ".kumi-registry/loading-overlay.tsx",
+      "content": "\"use client\"\n\nimport { cn } from \"@/lib/utils\"\n\nimport { Spinner } from \"@/components/ui/spinner\"\nimport type { LoadingOverlayProps } from \"./loading-overlay.types\"\nimport {\n  loadingOverlayVariants,\n  type LoadingOverlayVariantProps,\n} from \"./loading-overlay.variants\"\n\nfunction LoadingOverlay({\n  label = \"Loading\",\n  description,\n  open = true,\n  variant = \"default\",\n  size = \"md\",\n  className,\n}: LoadingOverlayProps & LoadingOverlayVariantProps) {\n  if (!open) return null\n\n  return (\n    <div\n      data-slot=\"loading-overlay\"\n      role=\"status\"\n      aria-live=\"polite\"\n      aria-busy=\"true\"\n      aria-label={label}\n      className={cn(loadingOverlayVariants({ variant, size }), className)}\n    >\n      <Spinner\n        aria-hidden\n        className={cn(\"text-brand\", size === \"sm\" ? \"size-5\" : \"size-6\")}\n      />\n      <p className=\"text-sm font-normal text-foreground\">{label}</p>\n      {description ? (\n        <p className=\"max-w-xs text-sm font-normal text-muted-foreground\">\n          {description}\n        </p>\n      ) : null}\n    </div>\n  )\n}\n\nexport { LoadingOverlay }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "app-header",
+  "type": "registry:ui",
+  "title": "App Header",
+  "description": "Persistent application top bar with brand, navigation, search, meta and actions slots.",
+  "category": "Core",
+  "version": "0.1.0",
+  "status": "stable",
+  "tags": ["header", "navigation", "layout", "shell"],
+  "files": [
+    {
+      "path": "packages/ui/src/app-header/app-header.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "dependencies": ["class-variance-authority"],
+  "registryDependencies": ["input"],
+  "variants": {
+    "variant": ["default", "bordered", "muted"],
+    "sticky": ["true", "false"]
+  }
+}

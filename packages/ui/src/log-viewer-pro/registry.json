@@ -1,0 +1,50 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "log-viewer-pro",
+  "type": "registry:ui",
+  "title": "Log Viewer Pro",
+  "description": "Log viewer with multi-level filter chips, search navigation, highlighting and word wrap.",
+  "category": "Developer",
+  "version": "0.1.0",
+  "status": "stable",
+  "tags": [
+    "log",
+    "viewer",
+    "filter",
+    "search"
+  ],
+  "dependencies": [
+    "@phosphor-icons/react",
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "@kumi/utils",
+    "log-row",
+    "log-filter-bar",
+    "log-search",
+    "switch"
+  ],
+  "files": [
+    {
+      "path": "packages/ui/src/log-viewer-pro/log-viewer-pro.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "variants": {
+    "variant": [
+      "default",
+      "flush"
+    ],
+    "size": [
+      "sm",
+      "md"
+    ]
+  }
+}

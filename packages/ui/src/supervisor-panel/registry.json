@@ -1,0 +1,29 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "supervisor-panel",
+  "type": "registry:ui",
+  "title": "Supervisor panel",
+  "description": "Oversight summary with worker counts, a pending-approvals queue and approve or reject actions.",
+  "category": "Agents",
+  "version": "0.1.0",
+  "status": "stable",
+  "tags": ["agent", "supervisor", "oversight", "approval", "fleet"],
+  "dependencies": ["@phosphor-icons/react", "class-variance-authority"],
+  "registryDependencies": ["@kumi/utils", "badge", "button", "worker-status"],
+  "files": [
+    {
+      "path": "packages/ui/src/supervisor-panel/supervisor-panel.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "variants": {
+    "variant": ["default", "quiet"]
+  }
+}

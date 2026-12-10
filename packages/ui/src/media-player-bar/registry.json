@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "media-player-bar",
+  "type": "registry:ui",
+  "title": "Media Player Bar",
+  "description": "Compact media transport bar composing Button and Slider: previous, rewind, play/pause, forward, next, seek, volume and times.",
+  "category": "Data display",
+  "version": "0.1.0",
+  "status": "stable",
+  "files": [
+    {
+      "path": "packages/ui/src/media-player-bar/media-player-bar.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "dependencies": ["@phosphor-icons/react"],
+  "registryDependencies": ["@kumi/utils", "button", "slider"],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "tags": ["media", "player", "transport", "seek", "volume", "slider"],
+  "variants": {
+    "variant": ["default", "quiet"],
+    "size": ["sm", "md", "lg"]
+  }
+}

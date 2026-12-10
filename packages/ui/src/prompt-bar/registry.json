@@ -1,0 +1,29 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "prompt-bar",
+  "type": "registry:ui",
+  "title": "Prompt bar",
+  "description": "Agent prompt bar preset over PromptComposer with streaming stop and density variants.",
+  "category": "Composer",
+  "version": "0.1.0",
+  "status": "stable",
+  "files": [
+    {
+      "path": "packages/ui/src/prompt-bar/prompt-bar.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "tags": ["composer", "prompt", "agent", "streaming"],
+  "dependencies": [],
+  "registryDependencies": ["prompt-composer"],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "variants": {
+    "variant": ["default", "compact", "hero"]
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "quick-input",
+  "title": "Quick input",
+  "description": "Bare borderless one-line send field with an inset arrow button.",
+  "dependencies": [
+    "@phosphor-icons/react"
+  ],
+  "registryDependencies": [
+    "button",
+    "input",
+    "utils"
+  ],
+  "files": [
+    {
+      "path": ".kumi-registry/quick-input.tsx",
+      "content": "import * as React from \"react\"\nimport { ArrowUp } from \"@phosphor-icons/react\"\n\nimport { cn } from \"@/lib/utils\"\n\nimport { Button } from \"@/components/ui/button\"\nimport { Input } from \"@/components/ui/input\"\nimport type { QuickInputProps } from \"./quick-input.types\"\nimport { quickInputVariants, type QuickInputVariantProps } from \"./quick-input.variants\"\n\n/**\n * Quick input — the bare, borderless one-liner for quick replies and\n * inline prompts. Only affordance is the inset send arrow.\n * Compare: quick-editor (explicit save/cancel), quick-bar (chat dock).\n */\nfunction QuickInput({\n  value,\n  defaultValue = \"\",\n  onChange,\n  onSend,\n  onSubmit,\n  placeholder = \"Quick reply…\",\n  label = \"Quick message\",\n  id,\n  autoFocus,\n  disabled,\n  className,\n  variant,\n  size,\n}: QuickInputProps & QuickInputVariantProps) {\n  const reactId = React.useId()\n  const inputId = id ?? `quick-input-${reactId.replace(/:/g, \"\")}`\n  const [internal, setInternal] = React.useState(defaultValue)\n  const text = value ?? internal\n  const send = onSend ?? onSubmit\n\n  function submit() {\n    const clean = text.trim()\n    if (!clean) return\n    send?.(clean)\n    if (value === undefined) setInternal(\"\")\n    onChange?.(\"\")\n  }\n\n  return (\n    <div data-slot=\"quick-input\" className={cn(quickInputVariants({ variant, size }), className)}>\n      <label htmlFor={inputId} className=\"sr-only\">\n        {label}\n      </label>\n      <Input\n        id={inputId}\n        value={text}\n        disabled={disabled}\n        autoFocus={autoFocus}\n        placeholder={placeholder}\n        onChange={(event) => {\n          if (value === undefined) setInternal(event.target.value)\n          onChange?.(event.target.value)\n        }}\n        onKeyDown={(event) => {\n          if (event.key === \"Enter\" && !event.nativeEvent.isComposing) {\n            event.preventDefault()\n            submit()\n          }\n        }}\n        className=\"min-w-0 flex-1 bg-transparent pr-10 shadow-none hover:bg-transparent focus-visible:bg-transparent focus-visible:shadow-none\"\n      />\n      <Button\n        type=\"button\"\n        size=\"icon-xs\"\n        disabled={disabled || !text.trim()}\n        aria-label=\"Send quick message\"\n        onClick={submit}\n        className=\"absolute right-1.5 shrink-0 transition-[opacity,transform] duration-150 ease-[var(--ease-snappy)]\"\n      >\n        <ArrowUp size={14} weight=\"light\" aria-hidden />\n      </Button>\n    </div>\n  )\n}\n\nexport { QuickInput }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

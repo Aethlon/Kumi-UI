@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "panel",
+  "title": "Panel",
+  "description": "Matte surface panel with header, actions, body and footer slots.",
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "path": ".kumi-registry/panel.tsx",
+      "content": "import * as React from \"react\"\n\nimport { cn } from \"@/lib/utils\"\n\nimport { panelVariants, type PanelVariantProps } from \"./panel.variants\"\nimport type { PanelProps } from \"./panel.types\"\n\nfunction Panel({\n  title,\n  description,\n  meta,\n  actions,\n  footer,\n  children,\n  tone,\n  padding,\n  className,\n  ...props\n}: PanelProps & PanelVariantProps) {\n  const hasHeader =\n    title !== undefined || description !== undefined || actions !== undefined\n\n  return (\n    <section\n      data-slot=\"panel\"\n      className={cn(panelVariants({ tone, padding }), className)}\n      {...props}\n    >\n      {hasHeader ? (\n        <div\n          data-slot=\"panel-header\"\n          className=\"flex items-start justify-between gap-3\"\n        >\n          <div className=\"grid min-w-0 gap-1\">\n            {title !== undefined ? (\n              <h3 className=\"text-base font-normal tracking-normal text-foreground\">\n                {title}\n              </h3>\n            ) : null}\n            {description !== undefined ? (\n              <p className=\"text-sm font-normal text-muted-foreground\">\n                {description}\n              </p>\n            ) : null}\n            {meta ? (\n              <p className=\"font-dotmatrix text-[0.7rem] tracking-wide text-muted-foreground uppercase\">\n                {meta}\n              </p>\n            ) : null}\n          </div>\n          {actions !== undefined ? (\n            <div\n              data-slot=\"panel-actions\"\n              className=\"flex shrink-0 items-center gap-1.5\"\n            >\n              {actions}\n            </div>\n          ) : null}\n        </div>\n      ) : null}\n      {children !== undefined ? (\n        <div\n          data-slot=\"panel-body\"\n          className={cn(\"min-w-0\", hasHeader && \"mt-3\")}\n        >\n          {children}\n        </div>\n      ) : null}\n      {footer !== undefined ? (\n        <div\n          data-slot=\"panel-footer\"\n          className=\"mt-4 border-t border-border/25 pt-3\"\n        >\n          {footer}\n        </div>\n      ) : null}\n    </section>\n  )\n}\n\nexport { Panel }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

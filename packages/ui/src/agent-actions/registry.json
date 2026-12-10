@@ -1,0 +1,32 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "agent-actions",
+  "type": "registry:ui",
+  "title": "Agent Actions",
+  "description": "Action cluster toolbar for inspect, handoff, pause and stop on one agent.",
+  "category": "Agents",
+  "version": "0.1.0",
+  "status": "stable",
+  "files": [
+    {
+      "path": "packages/ui/src/agent-actions/agent-actions.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "dependencies": ["@phosphor-icons/react", "class-variance-authority"],
+  "registryDependencies": ["button"],
+  "variants": {
+    "variant": ["default", "quiet", "panel"],
+    "size": ["sm", "md", "lg"],
+    "align": ["start", "center", "end"],
+    "orientation": ["horizontal", "stacked"]
+  },
+  "tags": ["agent-actions", "agents", "toolbar"]
+}

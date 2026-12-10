@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "agent-status",
+  "title": "Agent Status",
+  "description": "Run-state pill, dot or inline label for one agent, built on the shared status primitives.",
+  "registryDependencies": [
+    "agent-ui",
+    "status-indicator",
+    "utils"
+  ],
+  "files": [
+    {
+      "path": ".kumi-registry/agent-status.tsx",
+      "content": "import { AgentStatusPill, type AgentPillStatus } from \"@/components/ui/agent-ui\"\nimport { StatusIndicator } from \"@/components/ui/status-indicator\"\nimport { cn } from \"@/lib/utils\"\n\nimport { agentStatusVariants, type AgentStatusVariantProps } from \"./agent-status.variants\"\nimport type { AgentStatusProps, AgentStatusValue } from \"./agent-status.types\"\n\nconst STATUS_LABEL: Record<AgentStatusValue, string> = {\n  online: \"Online\",\n  busy: \"Busy\",\n  running: \"Running\",\n  idle: \"Idle\",\n  offline: \"Offline\",\n  paused: \"Paused\",\n  error: \"Failed\",\n  complete: \"Done\",\n}\n\nfunction toPillStatus(status: AgentStatusValue): AgentPillStatus {\n  if (status === \"running\" || status === \"busy\" || status === \"online\") return \"running\"\n  if (status === \"complete\") return \"done\"\n  if (status === \"error\") return \"failed\"\n  if (status === \"paused\") return \"paused\"\n  return \"idle\"\n}\n\n/**\n * Run-state readout for one agent in three densities: a status pill\n * (default), a bare dot, or an inline dot + label. Delegates hues and\n * labels to the shared StatusIndicator / AgentStatusPill primitives.\n */\nfunction AgentStatus({\n  status = \"idle\",\n  label,\n  display = \"pill\",\n  size = \"md\",\n  className,\n  children,\n  ...props\n}: AgentStatusProps & AgentStatusVariantProps) {\n  const resolvedLabel = label ?? STATUS_LABEL[status]\n  const resolvedDisplay = display ?? \"pill\"\n\n  if (resolvedDisplay === \"dot\" || resolvedDisplay === \"inline\") {\n    return (\n      <span\n        data-slot=\"agent-status\"\n        data-status={status}\n        data-display={resolvedDisplay}\n        className={cn(\"inline-flex shrink-0 items-center gap-2\", className)}\n        {...props}\n      >\n        <StatusIndicator\n          status={status}\n          label={resolvedLabel}\n          showLabel={resolvedDisplay === \"inline\"}\n          className={agentStatusVariants({ display: resolvedDisplay, size })}\n        />\n        {children}\n      </span>\n    )\n  }\n\n  return (\n    <span\n      data-slot=\"agent-status\"\n      data-status={status}\n      data-display=\"pill\"\n      role=\"status\"\n      aria-label={resolvedLabel}\n      className={cn(agentStatusVariants({ display: \"pill\", size }), className)}\n      {...props}\n    >\n      <AgentStatusPill status={toPillStatus(status)} label={resolvedLabel} />\n      {children}\n    </span>\n  )\n}\n\nexport { AgentStatus }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

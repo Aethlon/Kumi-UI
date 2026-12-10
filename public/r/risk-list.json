@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "risk-list",
+  "title": "Risk List",
+  "description": "Scrollable rows of risks with severity badges and likelihood-impact scores.",
+  "dependencies": [
+    "@phosphor-icons/react",
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "badge",
+    "utils"
+  ],
+  "files": [
+    {
+      "path": ".kumi-registry/risk-list.tsx",
+      "content": "import type { HTMLAttributes } from \"react\"\nimport { Warning } from \"@phosphor-icons/react\"\nimport { cva, type VariantProps } from \"class-variance-authority\"\n\nimport { cn } from \"@/lib/utils\"\n\nimport { Badge } from \"@/components/ui/badge\"\n\nexport const riskListVariants = cva(\n  \"flex w-full max-w-md flex-col gap-3 rounded-2xl border border-border/35 bg-card p-4 text-sm font-normal text-foreground shadow-[var(--shadow-card)]\",\n  {\n    variants: {\n      variant: { default: \"\", plain: \"border-transparent bg-transparent p-0 shadow-none\" },\n      size: { sm: \"gap-2 text-xs\", default: \"\", lg: \"gap-4\" },\n    },\n    defaultVariants: { variant: \"default\", size: \"default\" },\n  },\n)\n\nexport type RiskListVariantProps = VariantProps<typeof riskListVariants>\n\nexport type RiskListLevel = \"low\" | \"medium\" | \"high\" | \"critical\"\n\nexport interface RiskListItem {\n  id?: string\n  title: string\n  level: RiskListLevel\n  likelihood: number\n  impact: number\n  owner?: string\n}\n\nexport interface RiskListProps extends HTMLAttributes<HTMLDivElement> {\n  title?: string\n  risks?: RiskListItem[]\n}\n\nconst LEVEL_BADGE: Record<RiskListLevel, string> = {\n  low: \"border-border/35 bg-muted/50 text-rx-emerald\",\n  medium: \"border-border/35 bg-muted/50 text-rx-amber\",\n  high: \"border-border/35 bg-muted/50 text-rx-orange\",\n  critical: \"border-border/35 bg-muted/50 text-rx-rose\",\n}\n\nconst LEVEL_LABEL: Record<RiskListLevel, string> = {\n  low: \"Low\",\n  medium: \"Medium\",\n  high: \"High\",\n  critical: \"Critical\",\n}\n\nfunction RiskList({\n  title = \"Risks\",\n  risks = [],\n  variant,\n  size,\n  className,\n  ...props\n}: RiskListProps & RiskListVariantProps) {\n  return (\n    <div\n      data-slot=\"risk-list\"\n      className={cn(riskListVariants({ variant, size }), className)}\n      {...props}\n    >\n      <div className=\"flex min-w-0 items-center justify-between gap-3\">\n        <p className=\"flex min-w-0 items-center gap-1.5 font-semibold text-foreground\">\n          <Warning size={16} weight=\"light\" aria-hidden className=\"shrink-0 text-muted-foreground\" />\n          <span className=\"truncate\">{title}</span>\n        </p>\n        <span className=\"shrink-0 font-dotmatrix text-xs tabular-nums text-muted-foreground\">\n          {risks.length} risks\n        </span>\n      </div>\n\n      {risks.length === 0 ? (\n        <p className=\"font-normal text-muted-foreground\">No risks to show.</p>\n      ) : (\n        <ul className=\"grid\">\n          {risks.map((risk) => (\n            <li\n              key={risk.id ?? risk.title}\n              data-slot=\"risk-list-item\"\n              data-level={risk.level}\n              className=\"flex min-w-0 flex-wrap items-center gap-2 border-b border-border/35 py-2.5 first:pt-0 last:border-b-0 last:pb-0\"\n            >\n              <span className=\"min-w-0 flex-1 basis-40\">\n                <span className=\"block truncate font-normal text-foreground\">{risk.title}</span>\n                {risk.owner ? (\n                  <span className=\"block truncate text-xs font-normal text-muted-foreground\">\n                    Owner {risk.owner}\n                  </span>\n                ) : null}\n              </span>\n              <span className=\"shrink-0 font-dotmatrix text-xs tabular-nums text-muted-foreground\">\n                L{Math.round(risk.likelihood)} I{Math.round(risk.impact)}\n              </span>\n              <span className=\"shrink-0 rounded-md border border-border/35 bg-muted/50 px-1.5 py-0.5 font-dotmatrix text-xs tabular-nums text-foreground\">\n                {Math.round(risk.likelihood * risk.impact)}\n              </span>\n              <Badge variant=\"outline\" className={cn(\"shrink-0\", LEVEL_BADGE[risk.level])}>\n                {LEVEL_LABEL[risk.level]}\n              </Badge>\n            </li>\n          ))}\n        </ul>\n      )}\n    </div>\n  )\n}\n\nexport { RiskList }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

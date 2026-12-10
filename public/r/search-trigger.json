@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "search-trigger",
+  "title": "Search Trigger",
+  "description": "A search button styled as a field, with a shortcut hint.",
+  "registryDependencies": [
+    "badge",
+    "icons",
+    "kbd",
+    "utils"
+  ],
+  "files": [
+    {
+      "path": ".kumi-registry/search-trigger.tsx",
+      "content": "import { SearchIcon } from \"@/lib/icons\"\nimport { cn } from \"@/lib/utils\"\n\nimport { Badge } from \"@/components/ui/badge\"\nimport { Kbd } from \"@/components/ui/kbd\"\nimport { searchTriggerVariants, type SearchTriggerVariantProps } from \"./search-trigger.variants\"\nimport type { SearchTriggerProps } from \"./search-trigger.types\"\n\nfunction SearchTrigger({\n  placeholder = \"Search\",\n  shortcut,\n  meta,\n  onOpen,\n  onClick,\n  className,\n  variant,\n  size,\n  type = \"button\",\n  ...props\n}: SearchTriggerProps & SearchTriggerVariantProps) {\n  return (\n    <button\n      type={type}\n      data-slot=\"search-trigger\"\n      aria-label={placeholder}\n      className={cn(searchTriggerVariants({ variant, size }), className)}\n      onClick={(event) => {\n        onClick?.(event)\n        onOpen?.()\n      }}\n      {...props}\n    >\n      <SearchIcon className=\"shrink-0 text-muted-foreground\" />\n      <span className=\"min-w-0 flex-1 truncate text-left text-muted-foreground\">{placeholder}</span>\n      {meta ? <Badge variant=\"secondary\">{meta}</Badge> : null}\n      {shortcut === null ? null : (shortcut ?? <Kbd>/</Kbd>)}\n    </button>\n  )\n}\n\nexport { SearchTrigger }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

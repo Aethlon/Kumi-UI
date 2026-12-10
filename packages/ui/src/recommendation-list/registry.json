@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "recommendation-list",
+  "type": "registry:ui",
+  "title": "Recommendation list",
+  "description": "Ranked AI recommendations with impact badges, confidence, selection and apply actions.",
+  "category": "Intelligence",
+  "version": "0.1.0",
+  "status": "stable",
+  "tags": ["recommendations", "ranked", "impact", "confidence", "apply"],
+  "dependencies": ["@base-ui/react", "@phosphor-icons/react", "class-variance-authority"],
+  "registryDependencies": ["@kumi/utils", "badge", "button", "checkbox", "progress"],
+  "files": [
+    {
+      "path": "packages/ui/src/recommendation-list/recommendation-list.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "variants": {
+    "variant": ["card", "plain"],
+    "density": ["comfortable", "compact"]
+  }
+}

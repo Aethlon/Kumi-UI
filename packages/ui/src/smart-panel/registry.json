@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "smart-panel",
+  "type": "registry:ui",
+  "title": "Smart Panel",
+  "description": "AI panel with insight, key points, confidence meter, and apply or dismiss actions.",
+  "category": "Intelligence",
+  "version": "0.1.0",
+  "status": "stable",
+  "files": [
+    {
+      "path": "packages/ui/src/smart-panel/smart-panel.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "dependencies": ["@phosphor-icons/react", "class-variance-authority"],
+  "registryDependencies": ["button"],
+  "tags": ["smart", "panel", "insight", "confidence", "ai"],
+  "variants": {
+    "variant": ["default", "quiet"],
+    "size": ["default", "sm"]
+  }
+}

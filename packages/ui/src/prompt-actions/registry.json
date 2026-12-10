@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "prompt-actions",
+  "type": "registry:ui",
+  "title": "Prompt actions",
+  "description": "Streaming-first prompt action row with context slot and send/stop morph.",
+  "category": "Composer",
+  "version": "0.1.0",
+  "status": "stable",
+  "files": [
+    {
+      "path": "packages/ui/src/prompt-actions/prompt-actions.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "tags": ["composer", "prompt", "actions", "streaming", "send"],
+  "dependencies": ["@phosphor-icons/react"],
+  "registryDependencies": ["icon-button", "send-button"],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "variants": {
+    "variant": ["default", "compact"],
+    "size": ["sm", "md"]
+  }
+}

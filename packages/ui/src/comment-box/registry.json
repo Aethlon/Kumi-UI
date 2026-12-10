@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "comment-box",
+  "type": "registry:ui",
+  "title": "Comment box",
+  "description": "Multiline comment composer with counter, cancel, and Ctrl+Enter to post.",
+  "category": "Composer",
+  "version": "0.1.0",
+  "status": "stable",
+  "files": [
+    {
+      "path": "packages/ui/src/comment-box/comment-box.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "tags": ["composer", "comment", "draft", "cancel"],
+  "dependencies": [],
+  "registryDependencies": ["textarea", "button"],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "variants": {
+    "variant": ["default", "flush", "inline"],
+    "size": ["sm", "md"]
+  }
+}

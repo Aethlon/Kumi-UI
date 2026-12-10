@@ -1,0 +1,25 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "model-metrics",
+  "type": "registry:ui",
+  "title": "Model Metrics",
+  "description": "Per-model quality, latency, cost, and throughput tiles with the top-quality model marked.",
+  "category": "Agents",
+  "version": "0.1.0",
+  "status": "stable",
+  "files": [{ "path": "packages/ui/src/model-metrics/model-metrics.tsx", "type": "registry:ui" }],
+  "tags": ["model-metrics", "model", "quality", "latency", "throughput"],
+  "dependencies": ["@base-ui/react", "@phosphor-icons/react", "class-variance-authority"],
+  "registryDependencies": ["progress", "badge"],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "variants": {
+    "variant": ["default", "plain"],
+    "size": ["sm", "default", "lg"]
+  }
+}

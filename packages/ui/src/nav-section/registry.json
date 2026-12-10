@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "nav-section",
+  "type": "registry:ui",
+  "title": "Nav Section",
+  "description": "Labelled group of navigation rows with an optional description and trailing action.",
+  "category": "Navigation",
+  "version": "0.1.0",
+  "status": "stable",
+  "tags": ["navigation", "section", "group", "label"],
+  "files": [
+    {
+      "path": "packages/ui/src/nav-section/nav-section.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "dependencies": ["class-variance-authority"],
+  "registryDependencies": [],
+  "variants": {
+    "variant": ["default", "quiet", "bordered"],
+    "size": ["sm", "md"]
+  }
+}

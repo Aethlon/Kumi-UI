@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "approve-bar",
+  "type": "registry:ui",
+  "title": "Approve Bar",
+  "description": "Approval status bar rolling reviewer states up against the required approval count.",
+  "category": "Developer",
+  "version": "0.1.0",
+  "status": "stable",
+  "files": [
+    {
+      "path": "packages/ui/src/approve-bar/approve-bar.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "tags": ["approve-bar", "approvals", "review", "merge"],
+  "dependencies": ["@base-ui/react", "@phosphor-icons/react", "class-variance-authority"],
+  "registryDependencies": ["avatar", "progress"],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "variants": {
+    "variant": ["default", "plain"],
+    "size": ["sm", "default", "lg"]
+  }
+}

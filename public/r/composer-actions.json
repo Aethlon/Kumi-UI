@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "composer-actions",
+  "title": "Composer actions",
+  "description": "Attach, mic, and send/stop action row for generic message composers.",
+  "dependencies": [
+    "@phosphor-icons/react"
+  ],
+  "registryDependencies": [
+    "icon-button",
+    "send-button",
+    "utils"
+  ],
+  "files": [
+    {
+      "path": ".kumi-registry/composer-actions.tsx",
+      "content": "import * as React from \"react\"\nimport { Microphone, Paperclip } from \"@phosphor-icons/react\"\n\nimport { cn } from \"@/lib/utils\"\n\nimport { IconButton } from \"@/components/ui/icon-button\"\nimport { SendButton } from \"@/components/ui/send-button\"\nimport { composerActionsVariants, type ComposerActionsVariantProps } from \"./composer-actions.variants\"\nimport type { ComposerActionsProps } from \"./composer-actions.types\"\n\nfunction ComposerActions({\n  onAttach,\n  onMic,\n  micPressed,\n  onMicPressChange,\n  onSubmit,\n  onStop,\n  streaming = false,\n  canSend,\n  disabled = false,\n  showSend = true,\n  attachLabel = \"Attach a file\",\n  micLabel = \"Voice input\",\n  children,\n  trailingActions,\n  className,\n  variant,\n  size,\n}: ComposerActionsProps & ComposerActionsVariantProps) {\n  const [internalMic, setInternalMic] = React.useState(false)\n  const micActive = micPressed ?? internalMic\n  const small = size === \"sm\"\n  const iconClass = small ? \"size-9 sm:size-8\" : \"size-10 sm:size-9\"\n\n  function toggleMic() {\n    const next = !micActive\n    if (micPressed === undefined) setInternalMic(next)\n    onMicPressChange?.(next)\n    onMic?.()\n  }\n\n  return (\n    <div\n      data-slot=\"composer-actions\"\n      data-state={streaming ? \"streaming\" : \"idle\"}\n      aria-busy={streaming || undefined}\n      className={cn(composerActionsVariants({ variant, size }), className)}\n    >\n      {onAttach ? (\n        <IconButton\n          label={attachLabel}\n          icon={<Paperclip size={16} weight=\"light\" />}\n          onClick={onAttach}\n          disabled={disabled}\n          className={cn(\"shrink-0\", iconClass)}\n        />\n      ) : null}\n      {onMic ? (\n        <IconButton\n          label={micLabel}\n          icon={<Microphone size={16} weight=\"light\" />}\n          onClick={toggleMic}\n          pressed={micActive}\n          disabled={disabled}\n          className={cn(\"shrink-0\", iconClass, micActive && \"bg-accent text-foreground\")}\n        />\n      ) : null}\n      {children ? <div className=\"flex min-w-0 items-center gap-1.5\">{children}</div> : null}\n      <div className=\"ml-auto flex shrink-0 items-center gap-1.5\">\n        {trailingActions}\n        {showSend ? (\n          <SendButton\n            state={streaming ? \"stop\" : \"send\"}\n            onSend={onSubmit}\n            onStop={onStop}\n            disabled={disabled || canSend === false}\n            className={iconClass}\n          />\n        ) : null}\n      </div>\n    </div>\n  )\n}\n\nexport { ComposerActions }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

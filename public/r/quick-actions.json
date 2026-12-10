@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "quick-actions",
+  "title": "Quick Actions",
+  "description": "A plus-button popover cluster of frequent actions with icons and descriptions.",
+  "dependencies": [
+    "@phosphor-icons/react"
+  ],
+  "registryDependencies": [
+    "button",
+    "popover",
+    "utils"
+  ],
+  "files": [
+    {
+      "path": ".kumi-registry/quick-actions.tsx",
+      "content": "import { Plus } from \"@phosphor-icons/react\"\n\nimport { cn } from \"@/lib/utils\"\n\nimport { Button } from \"@/components/ui/button\"\nimport {\n  Popover,\n  PopoverContent,\n  PopoverHeader,\n  PopoverTitle,\n  PopoverTrigger,\n} from \"@/components/ui/popover\"\nimport { quickActionsVariants, type QuickActionsVariantProps } from \"./quick-actions.variants\"\nimport type { QuickAction, QuickActionsProps } from \"./quick-actions.types\"\n\nconst DEFAULT_ACTIONS: QuickAction[] = [\n  { id: \"new-relay\", label: \"New relay\", description: \"Start a fresh node\" },\n  { id: \"invite\", label: \"Invite\", description: \"Add a teammate\" },\n  { id: \"import\", label: \"Import\", description: \"Bring a config in\" },\n  { id: \"report\", label: \"Report\", description: \"Export this view\" },\n]\n\nfunction QuickActions({\n  triggerLabel = \"Quick actions\",\n  title = \"Quick actions\",\n  actions,\n  align = \"center\",\n  side = \"bottom\",\n  open,\n  defaultOpen,\n  onOpenChange,\n  onAction,\n  className,\n  variant,\n  size = \"md\",\n  ...props\n}: QuickActionsProps & QuickActionsVariantProps) {\n  const list = actions ?? DEFAULT_ACTIONS\n  const width = size === \"sm\" ? \"w-72\" : size === \"lg\" ? \"w-96\" : \"w-80\"\n\n  return (\n    <div data-slot=\"quick-actions\" className={cn(quickActionsVariants({ variant, size }), className)} {...props}>\n      <Popover open={open} defaultOpen={defaultOpen} onOpenChange={onOpenChange}>\n        <PopoverTrigger render={<Button variant=\"secondary\" size={size === \"sm\" ? \"sm\" : size === \"lg\" ? \"lg\" : \"default\"} aria-label={triggerLabel} />}>\n          <Plus weight=\"light\" aria-hidden=\"true\" data-icon=\"inline-start\" />\n          <span className=\"max-w-36 truncate\">{triggerLabel}</span>\n        </PopoverTrigger>\n        <PopoverContent\n          align={align}\n          side={side}\n          className={cn(width, \"max-w-[calc(100vw-2rem)] rounded-2xl border border-border/35 bg-popover p-3 shadow-[var(--shadow-card)] data-open:s02-pop-in data-closed:s02-pop-out\")}\n        >\n          <PopoverHeader>\n            <PopoverTitle>{title}</PopoverTitle>\n          </PopoverHeader>\n          <div className=\"grid grid-cols-2 gap-1.5\">\n            {list.map((action) => (\n              <Button\n                key={action.id}\n                type=\"button\"\n                variant=\"secondary\"\n                disabled={action.disabled}\n                onClick={() => onAction?.(action.id, action)}\n                className=\"h-auto flex-col items-start justify-start gap-1 whitespace-normal px-3 py-2.5 text-left hover:scale-100 active:scale-100\"\n              >\n                {action.icon ? <span className=\"text-muted-foreground\">{action.icon}</span> : null}\n                <span className=\"truncate text-sm font-normal\">{action.label}</span>\n                {action.description ? <span className=\"text-xs font-normal whitespace-normal text-muted-foreground\">{action.description}</span> : null}\n              </Button>\n            ))}\n          </div>\n          <p className=\"font-dotmatrix text-xs text-muted-foreground\">{list.length} ACTIONS</p>\n        </PopoverContent>\n      </Popover>\n    </div>\n  )\n}\n\nexport { QuickActions }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

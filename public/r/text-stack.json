@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "text-stack",
+  "title": "Text stack",
+  "description": "Title, subtitle and dotmatrix meta stacked in one min-width-safe column.",
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "path": ".kumi-registry/text-stack.tsx",
+      "content": "import * as React from \"react\"\n\nimport { cn } from \"@/lib/utils\"\n\nimport {\n  textStackTitleVariants,\n  textStackVariants,\n  type TextStackVariantProps,\n} from \"./text-stack.variants\"\nimport type { TextStackProps } from \"./text-stack.types\"\n\nfunction TextStack({\n  title,\n  subtitle,\n  meta,\n  trailing,\n  align,\n  size,\n  className,\n  children,\n  ...props\n}: TextStackProps & TextStackVariantProps) {\n  const textColumn = (\n    <div\n      data-slot=\"text-stack-text\"\n      className={cn(\n        \"flex min-w-0 flex-col gap-0.5\",\n        align === \"center\" && \"items-center\",\n        align === \"end\" && \"items-end\",\n      )}\n    >\n      {title ? (\n        <span\n          data-slot=\"text-stack-title\"\n          title={typeof title === \"string\" ? title : undefined}\n          className={cn(textStackTitleVariants({ size }))}\n        >\n          {title}\n        </span>\n      ) : null}\n      {subtitle ? (\n        <span\n          data-slot=\"text-stack-subtitle\"\n          className=\"min-w-0 max-w-full truncate text-sm font-normal text-muted-foreground\"\n        >\n          {subtitle}\n        </span>\n      ) : null}\n      {meta ? (\n        <span\n          data-slot=\"text-stack-meta\"\n          className=\"font-dotmatrix text-xs tracking-wider text-muted-foreground uppercase\"\n        >\n          {meta}\n        </span>\n      ) : null}\n      {children}\n    </div>\n  )\n\n  if (!trailing) {\n    return (\n      <div\n        data-slot=\"text-stack\"\n        className={cn(textStackVariants({ align, size }), className)}\n        {...props}\n      >\n        {textColumn}\n      </div>\n    )\n  }\n\n  return (\n    <div\n      data-slot=\"text-stack\"\n      className={cn(textStackVariants({ align, size }), className)}\n      {...props}\n    >\n      <div\n        data-slot=\"text-stack-row\"\n        className={cn(\n          \"flex w-full min-w-0 items-start gap-3\",\n          align === \"center\" && \"justify-center\",\n          align === \"end\" && \"flex-row-reverse\",\n        )}\n      >\n        {textColumn}\n        <span data-slot=\"text-stack-trailing\" className=\"shrink-0\">\n          {trailing}\n        </span>\n      </div>\n    </div>\n  )\n}\n\nexport { TextStack }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

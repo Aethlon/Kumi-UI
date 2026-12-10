@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "message-preview",
+  "title": "Message Preview",
+  "description": "A compact one-message preview with sender, receipt, and unread count.",
+  "dependencies": [
+    "@phosphor-icons/react"
+  ],
+  "registryDependencies": [
+    "avatar",
+    "badge",
+    "utils"
+  ],
+  "files": [
+    {
+      "path": ".kumi-registry/message-preview.tsx",
+      "content": "import type * as React from \"react\"\r\nimport { Check, Checks, Paperclip } from \"@phosphor-icons/react\"\r\n\r\nimport { cn } from \"@/lib/utils\"\r\n\r\nimport { Avatar, AvatarFallback } from \"@/components/ui/avatar\"\r\nimport { Badge } from \"@/components/ui/badge\"\r\nimport { messagePreviewVariants, type MessagePreviewVariantProps } from \"./message-preview.variants\"\r\nimport type { MessagePreviewProps } from \"./message-preview.types\"\r\n\r\nfunction MessagePreview({\r\n  className, variant, size, sender, preview, time, avatarLabel, readState, hasAttachment,\r\n  unreadCount, onSelect, onClick, children, ...props\r\n}: MessagePreviewProps & MessagePreviewVariantProps) {\r\n  const showUnread = (unreadCount ?? 0) > 0\r\n  const receiptLabel = readState === \"read\" ? \"Read\" : readState === \"delivered\" ? \"Delivered\" : readState === \"sent\" ? \"Sent\" : undefined\r\n  const content = (\r\n    <>\r\n      <Avatar size=\"sm\" className=\"size-8 shrink-0 rounded-lg ring-1 ring-border/35\">\r\n        <AvatarFallback className=\"rounded-lg bg-muted font-dotmatrix text-[0.65rem] tracking-wide text-muted-foreground\">\r\n          {avatarLabel ?? sender?.trim().split(/\\s+/).slice(0, 2).map((p) => p[0]?.toUpperCase() ?? \"\").join(\"\")}\r\n        </AvatarFallback>\r\n      </Avatar>\r\n      <span className=\"flex min-w-0 flex-1 flex-col gap-0.5\">\r\n        <span className=\"flex min-w-0 items-center gap-1.5\">\r\n          {sender ? <span className=\"min-w-0 truncate text-foreground/85\">{sender}</span> : null}\r\n          {hasAttachment ? <Paperclip size={13} weight=\"light\" className=\"shrink-0 text-muted-foreground\" aria-label=\"Has attachment\" /> : null}\r\n          {time ? <span className=\"ml-auto shrink-0 font-dotmatrix text-[0.7rem] text-muted-foreground\">{time}</span> : null}\r\n        </span>\r\n        <span className=\"flex min-w-0 items-center gap-1.5\">\r\n          <span className=\"min-w-0 flex-1 truncate text-muted-foreground\">{preview ?? children}</span>\r\n          {readState === \"read\" ? <Checks size={14} weight=\"light\" className=\"shrink-0 text-brand\" aria-label=\"Read\" /> : readState === \"delivered\" ? <Checks size={14} weight=\"light\" className=\"shrink-0 text-muted-foreground\" aria-label=\"Delivered\" /> : readState === \"sent\" ? <Check size={14} weight=\"light\" className=\"shrink-0 text-muted-foreground\" aria-label=\"Sent\" /> : null}\r\n          {showUnread ? (\r\n            <Badge variant=\"default\" className=\"h-5 min-w-5 shrink-0 rounded-full bg-brand px-1.5 font-dotmatrix text-[0.65rem] text-brand-foreground hover:bg-brand\">{unreadCount}</Badge>\r\n          ) : null}\r\n        </span>\r\n      </span>\r\n      <span className=\"sr-only\">{receiptLabel}</span>\r\n    </>\r\n  )\r\n  const classes = cn(messagePreviewVariants({ variant, size }), className)\r\n  if (onSelect) {\r\n    return <button {...(props as React.ButtonHTMLAttributes<HTMLButtonElement>)} type=\"button\" data-slot=\"message-preview\" aria-label={[sender, receiptLabel].filter(Boolean).join(\", \") || undefined} onClick={(event) => { onClick?.(event); onSelect() }} className={classes}>{content}</button>\r\n  }\r\n  return <div data-slot=\"message-preview\" onClick={onClick} className={classes} {...props}>{content}</div>\r\n}\r\n\r\nexport { MessagePreview }\r\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

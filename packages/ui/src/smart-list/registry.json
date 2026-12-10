@@ -1,0 +1,29 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "smart-list",
+  "type": "registry:ui",
+  "title": "Smart List",
+  "description": "Ranked smart rows with dotmatrix ranks, score meters, and selection.",
+  "category": "Intelligence",
+  "version": "0.1.0",
+  "status": "stable",
+  "files": [
+    {
+      "path": "packages/ui/src/smart-list/smart-list.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "dependencies": ["@phosphor-icons/react", "class-variance-authority"],
+  "registryDependencies": [],
+  "tags": ["smart", "list", "ranked", "score", "ai"],
+  "variants": {
+    "variant": ["default", "quiet"]
+  }
+}

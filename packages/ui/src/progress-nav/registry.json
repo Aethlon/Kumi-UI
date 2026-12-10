@@ -1,0 +1,33 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "progress-nav",
+  "type": "registry:ui",
+  "title": "Progress Nav",
+  "description": "Stage navigation list with a determinate progress bar and dotmatrix step readout.",
+  "category": "Navigation",
+  "version": "0.1.0",
+  "status": "stable",
+  "files": [
+    {
+      "path": "packages/ui/src/progress-nav/progress-nav.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "dependencies": [
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "progress"
+  ],
+  "variants": {
+    "orientation": ["vertical", "horizontal"],
+    "size": ["sm", "md"]
+  }
+}

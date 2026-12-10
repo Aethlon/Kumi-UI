@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "agent-profile",
+  "type": "registry:ui",
+  "title": "Agent Profile",
+  "description": "Header card with agent identity, status, dotmatrix id and telemetry meta.",
+  "category": "Agents",
+  "version": "0.1.0",
+  "status": "stable",
+  "files": [
+    {
+      "path": "packages/ui/src/agent-profile/agent-profile.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "dependencies": ["class-variance-authority"],
+  "registryDependencies": ["avatar"],
+  "variants": {
+    "variant": ["default", "panel", "quiet"],
+    "size": ["sm", "md", "lg"]
+  },
+  "tags": ["agent-profile", "agents", "identity"]
+}

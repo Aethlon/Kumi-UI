@@ -1,0 +1,47 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "creatable-select",
+  "type": "registry:ui",
+  "title": "Creatable Select",
+  "description": "Type to filter options or create a new one on Enter.",
+  "category": "Forms",
+  "version": "0.1.0",
+  "status": "stable",
+  "tags": [
+    "creatable-select",
+    "select",
+    "form"
+  ],
+  "dependencies": [
+    "class-variance-authority",
+    "@phosphor-icons/react"
+  ],
+  "registryDependencies": [
+    "utils",
+    "input",
+    "icons"
+  ],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "variants": {
+    "variant": [
+      "default",
+      "quiet"
+    ],
+    "size": [
+      "sm",
+      "md"
+    ]
+  },
+  "files": [
+    {
+      "path": "packages/ui/src/creatable-select/creatable-select.tsx",
+      "type": "registry:ui"
+    }
+  ]
+}

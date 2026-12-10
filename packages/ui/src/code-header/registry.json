@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "code-header",
+  "type": "registry:ui",
+  "title": "Code Header",
+  "description": "File header chrome with filename, path, language badge and a copy action.",
+  "category": "Developer",
+  "version": "0.1.0",
+  "status": "stable",
+  "files": [
+    {
+      "path": "packages/ui/src/code-header/code-header.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "dependencies": ["@phosphor-icons/react", "class-variance-authority"],
+  "registryDependencies": ["@kumi/icons", "@kumi/utils", "badge", "button"],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "tags": ["code", "header", "filename", "editor"],
+  "variants": {
+    "variant": ["bar", "plain", "card"],
+    "density": ["default", "compact"]
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "icon-stack",
+  "type": "registry:ui",
+  "title": "Icon stack",
+  "description": "Overlapping round icon chips with per-icon tone and a +N overflow chip.",
+  "category": "Core",
+  "version": "0.1.0",
+  "status": "stable",
+  "tags": [
+    "icon",
+    "stack",
+    "overflow",
+    "group"
+  ],
+  "dependencies": [
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "@kumi/utils"
+  ],
+  "files": [
+    {
+      "path": "packages/ui/src/icon-stack/icon-stack.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "variants": {
+    "size": [
+      "sm",
+      "default",
+      "lg"
+    ],
+    "tone": [
+      "neutral",
+      "brand",
+      "emerald",
+      "amber",
+      "rose",
+      "sky",
+      "violet"
+    ]
+  }
+}

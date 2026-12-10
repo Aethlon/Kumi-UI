@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "nl-query-bar",
+  "title": "NL Query Bar",
+  "description": "Plain-language ask bar with suggestion chips, submit flow and query readout.",
+  "dependencies": [
+    "@phosphor-icons/react"
+  ],
+  "registryDependencies": [
+    "button",
+    "input",
+    "utils"
+  ],
+  "files": [
+    {
+      "path": ".kumi-registry/nl-query-bar.tsx",
+      "content": "import * as React from \"react\"\nimport { CircleNotch, Sparkle } from \"@phosphor-icons/react\"\n\nimport { cn } from \"@/lib/utils\"\n\nimport { Button } from \"@/components/ui/button\"\nimport { Input } from \"@/components/ui/input\"\nimport {\n  nlQueryBarVariants,\n  nlQuerySuggestionVariants,\n  type NlQueryBarVariantProps,\n} from \"./nl-query-bar.variants\"\nimport type { NlQueryBarProps } from \"./nl-query-bar.types\"\n\nfunction NlQueryBar({\n  className,\n  id,\n  variant,\n  size,\n  label = \"Ask in plain language\",\n  placeholder = \"Ask anything about your data…\",\n  value,\n  defaultValue = \"\",\n  onValueChange,\n  onAsk,\n  suggestions,\n  resultCount,\n  isLoading = false,\n}: NlQueryBarProps & NlQueryBarVariantProps) {\n  const [internalValue, setInternalValue] = React.useState(defaultValue)\n  const [submittedQuery, setSubmittedQuery] = React.useState<string | null>(null)\n  const currentValue = value ?? internalValue\n\n  function submitQuery(query: string) {\n    const trimmed = query.trim()\n    if (!trimmed || isLoading) return\n    setSubmittedQuery(trimmed)\n    onAsk?.(trimmed)\n    if (value === undefined) setInternalValue(trimmed)\n    onValueChange?.(trimmed)\n  }\n\n  function handleSubmit(event: React.FormEvent<HTMLFormElement>) {\n    event.preventDefault()\n    submitQuery(currentValue)\n  }\n\n  function handleChange(event: React.ChangeEvent<HTMLInputElement>) {\n    if (value === undefined) setInternalValue(event.target.value)\n    onValueChange?.(event.target.value)\n  }\n\n  return (\n    <form\n      id={id}\n      data-slot=\"nl-query-bar\"\n      onSubmit={handleSubmit}\n      className={cn(nlQueryBarVariants({ variant, size }), className)}\n    >\n      <div className=\"flex min-w-0 gap-2\">\n        <Input\n          aria-label={label}\n          placeholder={placeholder}\n          value={currentValue}\n          onChange={handleChange}\n          disabled={isLoading}\n          className=\"min-w-0 flex-1\"\n        />\n        <Button type=\"submit\" disabled={isLoading || !currentValue.trim()} className=\"shrink-0\">\n          {isLoading ? (\n            <CircleNotch\n              size={14}\n              weight=\"light\"\n              aria-hidden\n              data-icon=\"inline-start\"\n              className=\"animate-spin motion-reduce:animate-none\"\n            />\n          ) : (\n            <Sparkle size={14} weight=\"light\" aria-hidden data-icon=\"inline-start\" />\n          )}\n          {isLoading ? \"Asking…\" : \"Ask\"}\n        </Button>\n      </div>\n\n      {submittedQuery ? (\n        <p\n          data-slot=\"nl-query-readout\"\n          aria-live=\"polite\"\n          className=\"mt-2.5 flex min-w-0 items-center gap-2 text-sm font-normal text-foreground\"\n        >\n          <Sparkle size={14} weight=\"light\" aria-hidden className=\"shrink-0 text-rx-sky\" />\n          <span className=\"truncate\">{submittedQuery}</span>\n          <span className=\"shrink-0 font-dotmatrix text-xs text-muted-foreground tabular-nums\">\n            {resultCount !== undefined ? `${resultCount} rows` : \"ready\"}\n          </span>\n        </p>\n      ) : null}\n\n      {suggestions && suggestions.length > 0 ? (\n        <div className=\"mt-2.5 flex flex-wrap gap-2\" aria-label=\"Suggested questions\">\n          {suggestions.map((suggestion) => (\n            <button\n              key={suggestion}\n              type=\"button\"\n              className={nlQuerySuggestionVariants()}\n              onClick={() => submitQuery(suggestion)}\n            >\n              {suggestion}\n            </button>\n          ))}\n        </div>\n      ) : null}\n    </form>\n  )\n}\n\nexport { NlQueryBar }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

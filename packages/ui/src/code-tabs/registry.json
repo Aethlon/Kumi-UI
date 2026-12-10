@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "code-tabs",
+  "type": "registry:ui",
+  "title": "Code Tabs",
+  "description": "Editor file-tab strip with dirty dots, close buttons and roving-tabindex keyboard navigation.",
+  "category": "Developer",
+  "version": "0.1.0",
+  "status": "stable",
+  "files": [
+    {
+      "path": "packages/ui/src/code-tabs/code-tabs.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "dependencies": ["@phosphor-icons/react", "class-variance-authority"],
+  "registryDependencies": ["@kumi/icons", "@kumi/utils", "button"],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "tags": ["code", "tabs", "editor", "files"],
+  "variants": {
+    "variant": ["flush", "boxed", "underline"],
+    "density": ["default", "compact"]
+  }
+}

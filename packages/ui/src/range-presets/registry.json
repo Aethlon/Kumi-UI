@@ -1,0 +1,46 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "range-presets",
+  "type": "registry:ui",
+  "title": "Range Presets",
+  "description": "Preset chips that emit a numeric min/max range.",
+  "category": "Forms",
+  "version": "0.1.0",
+  "status": "stable",
+  "tags": [
+    "range-presets",
+    "chips",
+    "filter"
+  ],
+  "dependencies": [
+    "@base-ui/react",
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "utils",
+    "button"
+  ],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "variants": {
+    "variant": [
+      "default",
+      "quiet"
+    ],
+    "size": [
+      "sm",
+      "md"
+    ]
+  },
+  "files": [
+    {
+      "path": "packages/ui/src/range-presets/range-presets.tsx",
+      "type": "registry:ui"
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "risk-card",
+  "type": "registry:ui",
+  "title": "Risk Card",
+  "description": "A named risk with level, likelihood and impact, its mitigation and an acknowledge action.",
+  "category": "Intelligence",
+  "version": "0.1.0",
+  "status": "stable",
+  "files": [
+    {
+      "path": "packages/ui/src/risk-card/risk-card.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "tags": [
+    "risk-card",
+    "risk",
+    "mitigation"
+  ],
+  "dependencies": [
+    "class-variance-authority",
+    "@phosphor-icons/react"
+  ],
+  "registryDependencies": [
+    "@kumi/utils",
+    "@kumi/icons",
+    "@kumi/badge",
+    "@kumi/button"
+  ],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "variants": {
+    "variant": [
+      "default",
+      "plain"
+    ],
+    "size": [
+      "sm",
+      "default",
+      "lg"
+    ]
+  }
+}

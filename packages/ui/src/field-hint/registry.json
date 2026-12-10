@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "field-hint",
+  "type": "registry:ui",
+  "title": "Field Hint",
+  "description": "Supporting format guidance for a field, wired with aria-describedby.",
+  "category": "Forms",
+  "version": "0.1.0",
+  "status": "stable",
+  "tags": ["form", "hint", "field", "accessibility"],
+  "files": [
+    {
+      "path": "packages/ui/src/field-hint/field-hint.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "dependencies": ["class-variance-authority"],
+  "registryDependencies": [],
+  "variants": {
+    "size": ["sm", "default"],
+    "tone": ["default", "quiet"]
+  }
+}

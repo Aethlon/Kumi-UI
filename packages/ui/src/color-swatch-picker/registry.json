@@ -1,0 +1,26 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "color-swatch-picker",
+  "type": "registry:ui",
+  "title": "Color swatch picker",
+  "description": "Swatches mapped to semantic brand and rx telemetry tokens — never raw hex.",
+  "category": "Forms",
+  "version": "0.1.0",
+  "status": "stable",
+  "files": [
+    {
+      "path": "packages/ui/src/color-swatch-picker/color-swatch-picker.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "registryDependencies": [
+    "icons"
+  ],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  }
+}

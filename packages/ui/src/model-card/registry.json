@@ -1,0 +1,25 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "model-card",
+  "type": "registry:ui",
+  "title": "Model Card",
+  "description": "Model summary card with context-window scale bar, input and output prices, latency, and a select action.",
+  "category": "Agents",
+  "version": "0.1.0",
+  "status": "stable",
+  "files": [{ "path": "packages/ui/src/model-card/model-card.tsx", "type": "registry:ui" }],
+  "tags": ["model-card", "model", "context-window", "pricing", "latency"],
+  "dependencies": ["@base-ui/react", "@phosphor-icons/react", "class-variance-authority"],
+  "registryDependencies": ["progress", "badge", "button"],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "variants": {
+    "variant": ["default", "plain"],
+    "size": ["sm", "default", "lg"]
+  }
+}

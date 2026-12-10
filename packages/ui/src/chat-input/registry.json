@@ -1,0 +1,29 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "chat-input",
+  "type": "registry:ui",
+  "title": "Chat input",
+  "description": "Human chat composer with auto-growing field, attachment tray, attach/mic actions, and hint footer.",
+  "category": "Composer",
+  "version": "0.1.0",
+  "status": "stable",
+  "files": [
+    {
+      "path": "packages/ui/src/chat-input/chat-input.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "tags": ["composer", "chat", "message", "attachments"],
+  "dependencies": ["@phosphor-icons/react"],
+  "registryDependencies": ["textarea", "icon-button", "send-button", "attachment-tray", "composer-footer-bar"],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "variants": {
+    "variant": ["default", "compact", "flush"]
+  }
+}

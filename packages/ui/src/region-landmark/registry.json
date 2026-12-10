@@ -1,0 +1,25 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "region-landmark",
+  "type": "registry:ui",
+  "title": "Region Landmark",
+  "description": "Semantic landmark region (section, article, aside, nav or main) with wired heading, eyebrow and actions.",
+  "category": "Core",
+  "version": "0.1.0",
+  "status": "stable",
+  "files": [
+    {
+      "path": "packages/ui/src/region-landmark/region-landmark.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "dependencies": ["class-variance-authority"],
+  "tags": ["landmark", "section", "semantic", "layout"]
+}

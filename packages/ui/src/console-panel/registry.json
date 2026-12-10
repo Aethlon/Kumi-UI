@@ -1,0 +1,48 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "console-panel",
+  "type": "registry:ui",
+  "title": "Console Panel",
+  "description": "Framed REPL console panel with transcript, prompt input and clear action.",
+  "category": "Developer",
+  "version": "0.1.0",
+  "status": "stable",
+  "tags": [
+    "console",
+    "repl",
+    "terminal",
+    "panel"
+  ],
+  "dependencies": [
+    "@phosphor-icons/react",
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "@kumi/utils",
+    "input",
+    "terminal"
+  ],
+  "files": [
+    {
+      "path": "packages/ui/src/console-panel/console-panel.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "variants": {
+    "variant": [
+      "default",
+      "flush"
+    ],
+    "size": [
+      "sm",
+      "md"
+    ]
+  }
+}

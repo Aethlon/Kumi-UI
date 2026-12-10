@@ -1,0 +1,37 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "env-viewer-pro",
+  "type": "registry:ui",
+  "title": "Env viewer pro",
+  "description": "Grouped environment variables with masked secrets, reveal controls and copy.",
+  "category": "Developer",
+  "version": "0.1.0",
+  "status": "stable",
+  "files": [
+    {
+      "path": "packages/ui/src/env-viewer-pro/env-viewer-pro.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "dependencies": [
+    "@phosphor-icons/react",
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "badge",
+    "button",
+    "search-input",
+    "segmented-control",
+    "table"
+  ],
+  "variants": {
+    "density": ["comfortable", "compact"]
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "language-switcher",
+  "type": "registry:ui",
+  "title": "Language Switcher",
+  "description": "Language dropdown showing dotmatrix locale codes with a check on the active language.",
+  "category": "Navigation",
+  "version": "0.1.0",
+  "status": "stable",
+  "files": [
+    {
+      "path": "packages/ui/src/language-switcher/language-switcher.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "dependencies": ["@phosphor-icons/react", "class-variance-authority"],
+  "registryDependencies": ["button", "dropdown-menu"],
+  "variants": {
+    "variant": ["default", "quiet"],
+    "size": ["sm", "default"]
+  },
+  "tags": ["language-switcher", "navigation", "dropdown-menu", "i18n"]
+}

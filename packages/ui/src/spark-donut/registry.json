@@ -1,0 +1,27 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "spark-donut",
+  "type": "registry:ui",
+  "title": "Spark Donut",
+  "description": "Miniature donut of proportional segments with a centre total and optional legend.",
+  "category": "Data display",
+  "version": "0.1.0",
+  "status": "stable",
+  "files": [
+    {
+      "path": "packages/ui/src/spark-donut/spark-donut.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "dependencies": ["class-variance-authority"],
+  "registryDependencies": ["@kumi/utils"],
+  "tags": ["spark-donut", "donut", "proportion", "mini", "share"],
+  "variants": { "variant": ["default", "quiet"], "size": ["sm", "md", "lg"] }
+}

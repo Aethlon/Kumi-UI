@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "chat-footer",
+  "title": "Chat Footer",
+  "description": "Bottom bar hosting the composer with an optional dotmatrix hint line.",
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "path": ".kumi-registry/chat-footer.tsx",
+      "content": "import { cn } from \"@/lib/utils\"\r\n\r\nimport { chatFooterVariants, type ChatFooterVariantProps } from \"./chat-footer.variants\"\r\nimport type { ChatFooterProps } from \"./chat-footer.types\"\r\n\r\nfunction ChatFooter({\r\n  hint,\r\n  variant,\r\n  size,\r\n  className,\r\n  children,\r\n  ...props\r\n}: ChatFooterProps & ChatFooterVariantProps) {\r\n  return (\r\n    <footer\r\n      data-slot=\"chat-footer\"\r\n      className={cn(chatFooterVariants({ variant, size }), className)}\r\n      {...props}\r\n    >\r\n      <div className=\"flex w-full min-w-0 items-center gap-2\">{children}</div>\r\n      {hint ? (\r\n        <div className=\"flex justify-end px-1\">\r\n          <span className=\"font-dotmatrix text-[0.7rem] text-muted-foreground\">{hint}</span>\r\n        </div>\r\n      ) : null}\r\n    </footer>\r\n  )\r\n}\r\n\r\nexport { ChatFooter }\r\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

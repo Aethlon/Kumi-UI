@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "coverage-bar",
+  "type": "registry:ui",
+  "title": "Coverage Bar",
+  "description": "Test coverage bar with a threshold tick and covered-line counts.",
+  "category": "Developer",
+  "version": "0.1.0",
+  "status": "stable",
+  "files": [
+    {
+      "path": "packages/ui/src/coverage-bar/coverage-bar.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "tags": ["coverage-bar", "coverage", "tests", "threshold", "meter"],
+  "dependencies": ["@base-ui/react", "@phosphor-icons/react", "class-variance-authority"],
+  "registryDependencies": ["progress"],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "variants": {
+    "variant": ["default", "plain"],
+    "size": ["sm", "default", "lg"]
+  }
+}

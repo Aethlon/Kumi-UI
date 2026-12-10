@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "rollout-bar",
+  "type": "registry:ui",
+  "title": "Rollout Bar",
+  "description": "A percentage rollout control with a progress bar, step buttons and 0/25/50/100 presets.",
+  "category": "Developer",
+  "version": "0.1.0",
+  "status": "stable",
+  "files": [
+    {
+      "path": "packages/ui/src/rollout-bar/rollout-bar.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "dependencies": ["class-variance-authority", "@phosphor-icons/react", "@base-ui/react"],
+  "registryDependencies": ["@kumi/utils", "@kumi/button", "@kumi/badge", "@kumi/progress"],
+  "variants": {
+    "variant": ["default", "plain"],
+    "size": ["sm", "md", "lg"]
+  },
+  "tags": ["rollout-bar", "developer", "rollout", "progress"]
+}

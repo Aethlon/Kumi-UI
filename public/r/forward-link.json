@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "forward-link",
+  "title": "Forward Link",
+  "description": "Forward link with trailing chevron; renders an anchor with href or a button without.",
+  "registryDependencies": [
+    "icons",
+    "utils"
+  ],
+  "files": [
+    {
+      "path": ".kumi-registry/forward-link.tsx",
+      "content": "import { ChevronRightIcon } from \"@/lib/icons\"\nimport { cn } from \"@/lib/utils\"\n\nimport { forwardLinkVariants, type ForwardLinkVariantProps } from \"./forward-link.variants\"\nimport type { ForwardLinkProps } from \"./forward-link.types\"\n\n/*\n * ForwardLink - advances to the next view in a stack (the counterpart of\n * BackLink). Renders an anchor when `href` is set and a button otherwise.\n * Disabled anchors use aria-disabled and drop out of the tab order.\n */\n\nfunction ForwardLink({\n  href,\n  target,\n  rel,\n  disabled,\n  className,\n  variant,\n  size,\n  children = \"Forward\",\n  onClick,\n  ...props\n}: ForwardLinkProps & ForwardLinkVariantProps) {\n  const classes = cn(\n    forwardLinkVariants({ variant, size }),\n    disabled && \"pointer-events-none opacity-50\",\n    className,\n  )\n  const content = (\n    <>\n      {children}\n      <ChevronRightIcon data-icon=\"inline-end\" aria-hidden />\n    </>\n  )\n\n  if (href) {\n    return (\n      <a\n        data-slot=\"forward-link\"\n        href={href}\n        target={target}\n        rel={rel}\n        aria-disabled={disabled || undefined}\n        tabIndex={disabled ? -1 : undefined}\n        className={classes}\n        onClick={(event) => {\n          if (disabled) {\n            event.preventDefault()\n            return\n          }\n          onClick?.(event)\n        }}\n        {...props}\n      >\n        {content}\n      </a>\n    )\n  }\n\n  return (\n    <button\n      type=\"button\"\n      data-slot=\"forward-link\"\n      disabled={disabled}\n      className={classes}\n      onClick={onClick as React.MouseEventHandler<HTMLButtonElement> | undefined}\n      {...(props as React.ButtonHTMLAttributes<HTMLButtonElement>)}\n    >\n      {content}\n    </button>\n  )\n}\n\nexport { ForwardLink }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

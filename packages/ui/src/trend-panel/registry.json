@@ -1,0 +1,29 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "trend-panel",
+  "type": "registry:ui",
+  "title": "Trend Panel",
+  "description": "A sortable table of metric trends with direction, delta, values and sparklines.",
+  "category": "Intelligence",
+  "version": "0.1.0",
+  "status": "stable",
+  "tags": ["trend", "table", "sort", "delta", "panel", "intelligence"],
+  "files": [
+    {
+      "path": "packages/ui/src/trend-panel/trend-panel.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "dependencies": ["@phosphor-icons/react", "class-variance-authority"],
+  "registryDependencies": ["@kumi/badge", "@kumi/sparkline", "@kumi/utils"],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "variants": {
+    "variant": ["default", "quiet"]
+  }
+}

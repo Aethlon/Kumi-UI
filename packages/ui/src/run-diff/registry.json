@@ -1,0 +1,16 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "run-diff",
+  "type": "registry:ui",
+  "title": "Run Diff",
+  "description": "Changed-files summary for a run with status counts, +/- totals and selectable rows.",
+  "category": "Agents",
+  "version": "0.1.0",
+  "status": "stable",
+  "files": [{ "path": "packages/ui/src/run-diff/run-diff.tsx", "type": "registry:ui" }],
+  "capabilities": { "ssr": true, "darkMode": true, "keyboardNavigation": true, "responsive": true, "reducedMotion": true },
+  "dependencies": ["@phosphor-icons/react", "class-variance-authority"],
+  "registryDependencies": ["badge"],
+  "variants": { "variant": ["default", "quiet", "inset"], "size": ["sm", "md", "lg"] },
+  "tags": ["run-diff", "agents", "files", "summary"]
+}

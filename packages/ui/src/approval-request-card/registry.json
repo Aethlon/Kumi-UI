@@ -1,0 +1,38 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "approval-request-card",
+  "type": "registry:ui",
+  "title": "Approval request card",
+  "description": "A full approval request \u2014 who asked, when, and with what command \u2014 composing the shipped ApprovalCard for the decision itself.",
+  "category": "Agents",
+  "version": "0.1.0",
+  "status": "stable",
+  "files": [
+    {
+      "path": "packages/ui/src/approval-request-card/approval-request-card.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "dependencies": [
+    "@phosphor-icons/react",
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "avatar",
+    "badge",
+    "approval-card"
+  ],
+  "variants": {
+    "density": [
+      "comfortable",
+      "compact"
+    ]
+  }
+}

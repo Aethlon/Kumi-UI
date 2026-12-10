@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "scroll-tabs",
+  "title": "Scroll Tabs",
+  "description": "Horizontally scrollable underline tablist with edge fades for long tab sets; the list scrolls, never the page.",
+  "registryDependencies": [
+    "tabs",
+    "utils"
+  ],
+  "files": [
+    {
+      "path": ".kumi-registry/scroll-tabs.tsx",
+      "content": "import { cn } from \"@/lib/utils\"\nimport { Tabs, TabsContent, TabsList, TabsTrigger } from \"@/components/ui/tabs\"\n\nimport type {\n  ScrollTabsContentProps,\n  ScrollTabsListProps,\n  ScrollTabsProps,\n  ScrollTabsTriggerProps,\n} from \"./scroll-tabs.types\"\nimport {\n  scrollTabsListVariants,\n  scrollTabsTriggerVariants,\n} from \"./scroll-tabs.variants\"\n\n/* Scroll tabs — a horizontally scrollable underline tablist for long tab\n   sets. The list owns its overflow (`overflow-x-auto`, capped at the\n   container width) and fades both edges with a mask, so it never pushes\n   the page sideways at 390px. Keyboard roving and activation come from\n   the Tabs primitive. */\n\nfunction ScrollTabs({ className, ...props }: ScrollTabsProps) {\n  return <Tabs data-slot=\"scroll-tabs\" className={className} {...props} />\n}\n\nfunction ScrollTabsList({ className, size, ...props }: ScrollTabsListProps) {\n  return (\n    <div data-slot=\"scroll-tabs-viewport\" className=\"relative max-w-full\">\n      <TabsList\n        activateOnFocus\n        variant=\"line\"\n        data-slot=\"scroll-tabs-list\"\n        className={cn(scrollTabsListVariants({ size }), className)}\n        {...props}\n      />\n    </div>\n  )\n}\n\nfunction ScrollTabsTrigger({ className, size, ...props }: ScrollTabsTriggerProps) {\n  return (\n    <TabsTrigger\n      data-slot=\"scroll-tabs-trigger\"\n      className={cn(scrollTabsTriggerVariants({ size }), className)}\n      {...props}\n    />\n  )\n}\n\nfunction ScrollTabsContent({ className, ...props }: ScrollTabsContentProps) {\n  return <TabsContent data-slot=\"scroll-tabs-content\" className={className} {...props} />\n}\n\nexport { ScrollTabs, ScrollTabsList, ScrollTabsTrigger, ScrollTabsContent }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "edit-last-message",
+  "type": "registry:ui",
+  "title": "Edit last message",
+  "description": "Edit affordance for the last sent message with save and cancel.",
+  "category": "Composer",
+  "version": "0.1.0",
+  "status": "stable",
+  "tags": ["composer", "edit", "message", "inline"],
+  "files": [
+    { "path": "packages/ui/src/edit-last-message/edit-last-message.tsx", "type": "registry:ui" }
+  ],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "variants": { "variant": ["default", "compact"], "size": ["sm", "md"] },
+  "dependencies": ["@phosphor-icons/react", "class-variance-authority"],
+  "registryDependencies": ["badge", "button", "textarea", "@kumi/utils"]
+}

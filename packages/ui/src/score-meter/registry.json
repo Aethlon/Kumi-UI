@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "score-meter",
+  "type": "registry:ui",
+  "title": "Score Meter",
+  "description": "Segmented score meter with threshold tones and a derived grade pill.",
+  "category": "Data display",
+  "version": "0.1.0",
+  "status": "stable",
+  "tags": ["score-meter", "score", "grade", "quality"],
+  "files": [
+    {
+      "path": "packages/ui/src/score-meter/score-meter.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "dependencies": ["class-variance-authority"],
+  "registryDependencies": ["@kumi/utils"],
+  "variants": {
+    "variant": ["default", "boxed"],
+    "size": ["sm", "md", "lg"]
+  }
+}

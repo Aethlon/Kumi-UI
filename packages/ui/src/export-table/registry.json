@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "export-table",
+  "type": "registry:ui",
+  "title": "Export Table",
+  "description": "Table that copies a generated CSV payload to the clipboard.",
+  "category": "Data display",
+  "version": "0.1.0",
+  "status": "stable",
+  "files": [
+    { "path": "packages/ui/src/export-table/export-table.tsx", "type": "registry:ui" }
+  ],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "dependencies": ["class-variance-authority"],
+  "registryDependencies": ["@kumi/icons", "@kumi/utils", "badge", "button", "table"],
+  "variants": { "variant": ["default", "quiet"], "size": ["sm", "md"] },
+  "tags": ["export-table", "table", "csv", "export", "data-display"]
+}

@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "size-meter",
+  "title": "Size Meter",
+  "description": "Bundle size meter that compares a current size against a budget with warning and over-budget states.",
+  "dependencies": [
+    "@base-ui/react",
+    "@phosphor-icons/react"
+  ],
+  "registryDependencies": [
+    "progress",
+    "utils"
+  ],
+  "files": [
+    {
+      "path": ".kumi-registry/size-meter.tsx",
+      "content": "import type * as React from \"react\"\nimport { Progress as ProgressPrimitive } from \"@base-ui/react/progress\"\nimport { Ruler } from \"@phosphor-icons/react\"\n\nimport { cn } from \"@/lib/utils\"\n\nimport { ProgressIndicator, ProgressTrack } from \"@/components/ui/progress\"\nimport { sizeMeterVariants, type SizeMeterVariantProps } from \"./size-meter.variants\"\n\nexport interface SizeMeterProps extends React.HTMLAttributes<HTMLDivElement> {\n  /** Row title. */\n  label?: string\n  /** Current size, in the same unit as `budget`. */\n  size: number\n  /** Size budget (meter maximum). */\n  budget: number\n  /** Unit suffix, e.g. \"KB\". Defaults to \"KB\". */\n  unit?: string\n  /** Percentage at which the bar turns amber. Defaults to 80. */\n  warningAt?: number\n}\n\nfunction SizeMeter({\n  label = \"Bundle size\",\n  size: rawSize,\n  budget: rawBudget,\n  unit = \"KB\",\n  warningAt = 80,\n  variant,\n  className,\n  ...props\n}: SizeMeterProps & SizeMeterVariantProps) {\n  const safeBudget = Math.max(0, rawBudget)\n  const safeSize = Math.max(0, rawSize)\n  const clamped = Math.min(safeSize, safeBudget)\n  const percent = safeBudget > 0 ? Math.round((clamped / safeBudget) * 100) : 0\n  const over = safeSize > safeBudget && safeBudget > 0\n  const tone = over ? \"rose\" : percent >= warningAt ? \"amber\" : \"brand\"\n  const fill =\n    tone === \"rose\" ? \"bg-rx-rose\" : tone === \"amber\" ? \"bg-rx-amber\" : \"bg-brand\"\n  const fmt = (value: number) => `${value.toLocaleString(\"en-US\")} ${unit}`\n  const remaining = safeBudget - safeSize\n  const tick = Math.min(100, Math.max(0, warningAt))\n\n  return (\n    <div\n      data-slot=\"size-meter\"\n      data-tone={tone}\n      className={cn(sizeMeterVariants({ variant }), className)}\n      {...props}\n    >\n      <div className=\"flex min-w-0 items-center justify-between gap-3\">\n        <p className=\"flex min-w-0 items-center gap-1.5 text-sm font-normal text-foreground\">\n          <Ruler size={16} weight=\"light\" aria-hidden className=\"shrink-0 text-muted-foreground\" />\n          <span className=\"truncate\">{label}</span>\n        </p>\n        <p className=\"shrink-0 font-dotmatrix text-xs whitespace-nowrap text-muted-foreground tabular-nums\">\n          {fmt(safeSize)}<span className=\"text-muted-foreground/60\"> / </span>{fmt(safeBudget)}\n        </p>\n      </div>\n      <ProgressPrimitive.Root\n        role=\"meter\"\n        value={clamped}\n        min={0}\n        max={Math.max(safeBudget, 1)}\n        aria-label={label}\n        aria-valuetext={`${fmt(safeSize)} of ${fmt(safeBudget)} budget (${percent}%)`}\n        className=\"w-full\"\n      >\n        <ProgressTrack className=\"h-2\">\n          <ProgressIndicator className={cn(fill, \"motion-reduce:transition-none [&>span]:hidden\")} />\n          <span\n            aria-hidden\n            className=\"absolute inset-y-0 z-10 w-px -translate-x-1/2 bg-foreground/70\"\n            style={{ left: `${tick}%` }}\n          />\n        </ProgressTrack>\n      </ProgressPrimitive.Root>\n      <div className=\"flex flex-wrap items-baseline justify-between gap-x-3 gap-y-0.5\">\n        <p className=\"font-dotmatrix text-xs tabular-nums text-foreground\">{percent}% OF BUDGET</p>\n        {over ? (\n          <p className=\"font-dotmatrix text-xs whitespace-nowrap text-rx-rose tabular-nums\">OVER BY {fmt(Math.abs(remaining))}</p>\n        ) : (\n          <p className=\"font-dotmatrix text-xs whitespace-nowrap text-muted-foreground tabular-nums\">{fmt(Math.max(0, remaining))} LEFT</p>\n        )}\n      </div>\n    </div>\n  )\n}\n\nexport { SizeMeter }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

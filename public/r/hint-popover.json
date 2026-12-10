@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "hint-popover",
+  "title": "Hint Popover",
+  "description": "Dismissible lightbulb popover with a short tip and optional action.",
+  "dependencies": [
+    "@phosphor-icons/react"
+  ],
+  "registryDependencies": [
+    "button",
+    "icons",
+    "popover",
+    "utils"
+  ],
+  "files": [
+    {
+      "path": ".kumi-registry/hint-popover.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\nimport { Lightbulb } from \"@phosphor-icons/react\"\n\nimport { XIcon } from \"@/lib/icons\"\nimport { cn } from \"@/lib/utils\"\n\nimport { Button } from \"@/components/ui/button\"\nimport { Popover, PopoverContent, PopoverTrigger } from \"@/components/ui/popover\"\nimport type { HintPopoverProps } from \"./hint-popover.types\"\nimport {\n  hintPopoverVariants,\n  type HintPopoverVariantProps,\n} from \"./hint-popover.variants\"\n\nfunction HintPopover({\n  title,\n  description,\n  actionLabel,\n  onAction,\n  triggerLabel = \"Show hint\",\n  dismissLabel = \"Dismiss hint\",\n  children,\n  side = \"bottom\",\n  align = \"start\",\n  sideOffset = 8,\n  open,\n  defaultOpen = false,\n  onOpenChange,\n  variant = \"default\",\n  size = \"md\",\n  className,\n}: HintPopoverProps & HintPopoverVariantProps) {\n  const [internalOpen, setInternalOpen] = React.useState(defaultOpen)\n  const isOpen = open ?? internalOpen\n\n  const handleOpenChange = (next: boolean) => {\n    if (open === undefined) setInternalOpen(next)\n    onOpenChange?.(next)\n  }\n\n  const handleAction = () => {\n    onAction?.()\n    handleOpenChange(false)\n  }\n\n  return (\n    <Popover open={isOpen} onOpenChange={handleOpenChange}>\n      <PopoverTrigger\n        render={\n          <Button\n            variant=\"ghost\"\n            size=\"icon-sm\"\n            aria-label={triggerLabel}\n            className=\"text-muted-foreground hover:text-foreground\"\n          />\n        }\n      >\n        <Lightbulb size={16} weight=\"light\" aria-hidden />\n      </PopoverTrigger>\n      <PopoverContent\n        data-slot=\"hint-popover\"\n        side={side}\n        align={align}\n        sideOffset={sideOffset}\n        className={cn(hintPopoverVariants({ variant, size }), className)}\n      >\n        <div className=\"flex items-start gap-2.5\">\n          <span\n            aria-hidden\n            className={cn(\n              \"inline-flex size-8 shrink-0 items-center justify-center rounded-lg border border-border/35 bg-muted\",\n              variant === \"tinted\" ? \"text-brand\" : \"text-foreground\"\n            )}\n          >\n            <Lightbulb size={16} weight=\"light\" />\n          </span>\n          <div className=\"flex min-w-0 flex-1 flex-col gap-1\">\n            <p className=\"text-sm font-normal text-foreground\">{title}</p>\n            {description ? (\n              <p className=\"text-sm font-normal text-muted-foreground\">\n                {description}\n              </p>\n            ) : null}\n          </div>\n          <Button\n            variant=\"ghost\"\n            size=\"icon-xs\"\n            aria-label={dismissLabel}\n            className=\"shrink-0 text-muted-foreground hover:text-foreground\"\n            onClick={() => handleOpenChange(false)}\n          >\n            <XIcon aria-hidden />\n          </Button>\n        </div>\n        {children ? <div className=\"flex flex-col gap-2\">{children}</div> : null}\n        {actionLabel ? (\n          <div className=\"flex justify-end\">\n            <Button size=\"sm\" onClick={handleAction}>\n              {actionLabel}\n            </Button>\n          </div>\n        ) : null}\n      </PopoverContent>\n    </Popover>\n  )\n}\n\nexport { HintPopover }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

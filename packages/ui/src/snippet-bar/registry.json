@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "snippet-bar",
+  "type": "registry:ui",
+  "title": "Snippet Bar",
+  "description": "Compact one-row snippet bar with preview, language badge, copy, insert and dismiss.",
+  "category": "Developer",
+  "version": "0.1.0",
+  "status": "stable",
+  "files": [
+    {
+      "path": "packages/ui/src/snippet-bar/snippet-bar.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "dependencies": ["@phosphor-icons/react", "class-variance-authority"],
+  "registryDependencies": ["@kumi/icons", "@kumi/utils", "badge", "button"],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "tags": ["snippet", "bar", "code", "insert"],
+  "variants": {
+    "variant": ["bar", "dashed", "plain"],
+    "density": ["default", "compact"]
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "section-nav",
+  "title": "Section Nav",
+  "description": "Section links with an active rail indicator.",
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "path": ".kumi-registry/section-nav.tsx",
+      "content": "import * as React from \"react\"\n\nimport { cn } from \"@/lib/utils\"\n\nimport { sectionNavVariants, type SectionNavVariantProps } from \"./section-nav.variants\"\nimport type { SectionNavProps } from \"./section-nav.types\"\n\nfunction SectionNav({\n  sections,\n  activeId,\n  defaultActiveId,\n  orientation = \"vertical\",\n  title,\n  onSelect,\n  className,\n  variant,\n  size,\n  ...props\n}: SectionNavProps & SectionNavVariantProps) {\n  const [internal, setInternal] = React.useState<string | undefined>(\n    () => defaultActiveId ?? sections.find((section) => !section.disabled)?.id,\n  )\n  const current = activeId ?? internal\n  const vertical = orientation === \"vertical\"\n\n  return (\n    <nav\n      data-slot=\"section-nav\"\n      aria-label={props[\"aria-label\"] ?? \"Sections\"}\n      className={cn(sectionNavVariants({ variant, size }), className)}\n      {...props}\n    >\n      {title ? <p className=\"px-2.5 pb-1.5 text-sm font-semibold text-foreground\">{title}</p> : null}\n      <ul className={cn(\"flex gap-1\", vertical ? \"flex-col border-l border-border/35\" : \"flex-row flex-wrap items-center\")}>\n        {sections.map((section) => {\n          const active = section.id === current\n          return (\n            <li key={section.id} className=\"relative flex\">\n              {vertical && active ? (\n                <span aria-hidden=\"true\" className=\"absolute inset-y-1 -left-px w-0.5 rounded-full bg-brand\" />\n              ) : null}\n              <a\n                href={section.href ?? `#${section.id}`}\n                aria-current={active ? \"location\" : undefined}\n                aria-disabled={section.disabled || undefined}\n                tabIndex={section.disabled ? -1 : undefined}\n                data-active={active || undefined}\n                className={cn(\n                  \"inline-flex min-w-0 flex-1 flex-col gap-0.5 rounded-lg px-2.5 py-1.5 font-normal transition-[background-color,color,transform] duration-150 ease-[var(--ease-snappy)] hover:bg-accent/80 hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none\",\n                  active ? \"text-foreground\" : \"text-muted-foreground\",\n                  section.disabled && \"pointer-events-none opacity-50\",\n                )}\n                onClick={(event) => {\n                  if (section.disabled) { event.preventDefault(); return }\n                  setInternal(section.id)\n                  onSelect?.(section)\n                }}\n              >\n                <span className=\"truncate\">{section.label}</span>\n                {section.description ? (\n                  <span className=\"truncate text-xs text-muted-foreground\">{section.description}</span>\n                ) : null}\n              </a>\n            </li>\n          )\n        })}\n      </ul>\n    </nav>\n  )\n}\n\nexport { SectionNav }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

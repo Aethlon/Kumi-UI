@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "sticky-banner",
+  "type": "registry:ui",
+  "title": "Sticky Banner",
+  "description": "Dismissible banner that stays pinned to the top of its scroll container, with tone glyph, meta badge, action and close.",
+  "category": "Overlays",
+  "version": "0.1.0",
+  "status": "stable",
+  "tags": ["sticky-banner", "notice", "dismissible", "scroll"],
+  "files": [
+    {
+      "path": "packages/ui/src/sticky-banner/sticky-banner.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "dependencies": ["@base-ui/react", "class-variance-authority"],
+  "registryDependencies": ["@kumi/icons", "@kumi/utils", "badge", "button"],
+  "variants": {
+    "variant": ["default", "brand", "success", "warning", "error"],
+    "size": ["sm", "default"]
+  }
+}

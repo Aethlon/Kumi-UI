@@ -1,0 +1,31 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "agent-roster-item",
+  "type": "registry:ui",
+  "title": "Agent Roster Item",
+  "description": "Single roster row with agent mark, role, current task, model and status pill.",
+  "category": "Agents",
+  "version": "0.1.0",
+  "status": "stable",
+  "files": [
+    {
+      "path": "packages/ui/src/agent-roster-item/agent-roster-item.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "dependencies": ["@phosphor-icons/react", "class-variance-authority"],
+  "registryDependencies": [],
+  "variants": {
+    "variant": ["default", "muted", "quiet"],
+    "size": ["sm", "md", "lg"],
+    "selected": ["true", "false"]
+  },
+  "tags": ["agent-roster-item", "agents", "list-row"]
+}

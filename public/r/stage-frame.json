@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "stage-frame",
+  "title": "Stage Frame",
+  "description": "Generous dotted stage canvas with header, actions, footer and an optional collapse toggle.",
+  "dependencies": [
+    "@phosphor-icons/react"
+  ],
+  "registryDependencies": [
+    "button",
+    "utils"
+  ],
+  "files": [
+    {
+      "path": ".kumi-registry/stage-frame.tsx",
+      "content": "import * as React from \"react\"\nimport { FrameCorners, Minus, Plus } from \"@phosphor-icons/react\"\n\nimport { cn } from \"@/lib/utils\"\nimport { Button } from \"@/components/ui/button\"\n\nimport { stageFrameVariants, type StageFrameVariantProps } from \"./stage-frame.variants\"\nimport type { StageFrameProps } from \"./stage-frame.types\"\n\nfunction StageFrame({\n  label,\n  meta,\n  actions,\n  footer,\n  collapsible = false,\n  open: openProp,\n  defaultOpen = true,\n  onOpenChange,\n  variant,\n  size,\n  className,\n  style,\n  children,\n  ...props\n}: StageFrameProps & StageFrameVariantProps) {\n  const [internalOpen, setInternalOpen] = React.useState(defaultOpen)\n  const open = openProp !== undefined ? openProp : internalOpen\n\n  function toggle() {\n    const next = !open\n    if (openProp === undefined) setInternalOpen(next)\n    onOpenChange?.(next)\n  }\n\n  const showHeader = Boolean(label || meta || actions || collapsible)\n\n  return (\n    <div\n      data-slot=\"stage-frame\"\n      data-state={open ? \"open\" : \"closed\"}\n      className={cn(stageFrameVariants({ variant, size }), className)}\n      style={{\n        backgroundImage:\n          \"radial-gradient(color-mix(in srgb, var(--foreground) 13%, transparent) 1px, transparent 1px)\",\n        backgroundSize: \"20px 20px\",\n        ...style,\n      }}\n      {...props}\n    >\n      {showHeader ? (\n        <div className=\"flex min-w-0 flex-wrap items-center justify-between gap-2 pb-3\">\n          <span className=\"flex min-w-0 items-center gap-2\">\n            <span className=\"inline-flex size-7 shrink-0 items-center justify-center rounded-lg border border-border/35 bg-muted/50 text-muted-foreground\">\n              <FrameCorners size={16} weight=\"light\" aria-hidden />\n            </span>\n            {label ? (\n              <span className=\"truncate font-dotmatrix text-xs text-muted-foreground uppercase\">\n                {label}\n              </span>\n            ) : null}\n          </span>\n          <span className=\"flex min-w-0 items-center gap-2\">\n            {meta ? (\n              <span className=\"truncate font-dotmatrix text-xs text-muted-foreground\">\n                {meta}\n              </span>\n            ) : null}\n            {actions}\n            {collapsible ? (\n              <Button\n                type=\"button\"\n                size=\"icon-sm\"\n                variant=\"ghost\"\n                aria-expanded={open}\n                aria-label=\"Toggle stage content\"\n                onClick={toggle}\n                className=\"focus-visible:ring-3 focus-visible:ring-ring/50\"\n              >\n                {open ? (\n                  <Minus size={16} weight=\"light\" aria-hidden />\n                ) : (\n                  <Plus size={16} weight=\"light\" aria-hidden />\n                )}\n              </Button>\n            ) : null}\n          </span>\n        </div>\n      ) : null}\n      {open ? (\n        <div\n          data-slot=\"stage-frame-body\"\n          className=\"flex min-h-0 flex-1 flex-col items-center justify-center\"\n        >\n          {children}\n        </div>\n      ) : null}\n      {footer ? (\n        <div\n          data-slot=\"stage-frame-footer\"\n          className=\"mt-3 flex min-w-0 flex-wrap items-center justify-between gap-2 border-t border-border/35 pt-3\"\n        >\n          {footer}\n        </div>\n      ) : null}\n    </div>\n  )\n}\n\nexport { StageFrame }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "article",
+  "title": "Article",
+  "description": "Semantic article shell with header, title, meta and footer slots.",
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "path": ".kumi-registry/article.tsx",
+      "content": "import * as React from \"react\"\n\nimport { cn } from \"@/lib/utils\"\n\nimport { articleVariants, type ArticleVariantProps } from \"./article.variants\"\nimport type { ArticleProps } from \"./article.types\"\n\nfunction Article({\n  className,\n  variant,\n  size,\n  children,\n  ...props\n}: ArticleProps & ArticleVariantProps) {\n  return (\n    <article\n      data-slot=\"article\"\n      className={cn(articleVariants({ variant, size }), className)}\n      {...props}\n    >\n      {children}\n    </article>\n  )\n}\n\nfunction ArticleHeader({ className, ...props }: React.ComponentProps<\"header\">) {\n  return (\n    <header\n      data-slot=\"article-header\"\n      className={cn(\"flex min-w-0 flex-col gap-2\", className)}\n      {...props}\n    />\n  )\n}\n\nfunction ArticleTitle({ className, ...props }: React.ComponentProps<\"h2\">) {\n  return (\n    <h2\n      data-slot=\"article-title\"\n      className={cn(\n        \"text-xl font-semibold tracking-tight text-balance text-foreground sm:text-2xl\",\n        className,\n      )}\n      {...props}\n    />\n  )\n}\n\nfunction ArticleMeta({ className, ...props }: React.ComponentProps<\"div\">) {\n  return (\n    <div\n      data-slot=\"article-meta\"\n      className={cn(\n        \"flex flex-wrap items-center gap-x-3 gap-y-1 font-dotmatrix text-xs text-muted-foreground\",\n        className,\n      )}\n      {...props}\n    />\n  )\n}\n\nfunction ArticleFooter({ className, ...props }: React.ComponentProps<\"footer\">) {\n  return (\n    <footer\n      data-slot=\"article-footer\"\n      className={cn(\n        \"mt-6 flex flex-wrap items-center gap-2 border-t border-border/35 pt-4\",\n        className,\n      )}\n      {...props}\n    />\n  )\n}\n\nexport { Article, ArticleHeader, ArticleTitle, ArticleMeta, ArticleFooter }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

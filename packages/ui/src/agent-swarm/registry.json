@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "agent-swarm",
+  "type": "registry:ui",
+  "title": "Agent Swarm",
+  "description": "Swarm summary card with overlapping member stack, counts strip and member chips.",
+  "category": "Agents",
+  "version": "0.1.0",
+  "status": "stable",
+  "files": [
+    {
+      "path": "packages/ui/src/agent-swarm/agent-swarm.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "dependencies": ["@phosphor-icons/react", "class-variance-authority"],
+  "registryDependencies": [],
+  "variants": {
+    "variant": ["default", "panel", "quiet"],
+    "size": ["sm", "md", "lg"]
+  },
+  "tags": ["agent-swarm", "agents", "swarm"]
+}

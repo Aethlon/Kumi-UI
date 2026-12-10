@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "upload-progress",
+  "type": "registry:ui",
+  "title": "Upload Progress",
+  "description": "Overall upload progress card with status, percent and cancel.",
+  "category": "Forms",
+  "version": "0.1.0",
+  "status": "stable",
+  "tags": ["form", "upload", "progress", "file"],
+  "files": [
+    {
+      "path": "packages/ui/src/upload-progress/upload-progress.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "dependencies": ["class-variance-authority"],
+  "registryDependencies": ["badge", "button", "progress"],
+  "variants": {
+    "variant": ["default", "quiet"],
+    "size": ["sm", "default"]
+  }
+}

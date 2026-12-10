@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "scroll-to-bottom-button",
+  "type": "registry:ui",
+  "title": "Scroll To Bottom Button",
+  "description": "Floating scroll-to-latest button with an optional unread count badge.",
+  "category": "Conversation",
+  "version": "0.1.0",
+  "status": "stable",
+  "files": [
+    {
+      "path": "packages/ui/src/scroll-to-bottom-button/scroll-to-bottom-button.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "tags": ["conversation", "scroll", "unread", "floating"],
+  "dependencies": ["@phosphor-icons/react", "class-variance-authority"],
+  "registryDependencies": ["@kumi/utils", "badge", "button"],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "variants": {
+    "variant": ["default", "quiet"],
+    "size": ["sm", "md"]
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "run-metrics",
+  "type": "registry:ui",
+  "title": "Run Metrics",
+  "description": "Dotmatrix metric grid for one run: steps, tokens, cost and duration.",
+  "category": "Agents",
+  "version": "0.1.0",
+  "status": "stable",
+  "files": [{ "path": "packages/ui/src/run-metrics/run-metrics.tsx", "type": "registry:ui" }],
+  "capabilities": { "ssr": true, "darkMode": true, "keyboardNavigation": true, "responsive": true, "reducedMotion": true },
+  "dependencies": ["@phosphor-icons/react", "class-variance-authority"],
+  "registryDependencies": [],
+  "variants": { "variant": ["default", "quiet", "inset"], "size": ["sm", "md", "lg"] },
+  "tags": ["run-metrics", "agents", "tokens", "cost"]
+}

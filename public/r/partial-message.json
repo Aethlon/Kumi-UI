@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "partial-message",
+  "title": "Partial Message",
+  "description": "Incomplete message bubble with pulse, caret, and optional progress.",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "streaming-cursor",
+    "utils"
+  ],
+  "files": [
+    {
+      "path": ".kumi-registry/partial-message.tsx",
+      "content": "import { useReducedMotion } from \"motion/react\"\n\nimport { cn } from \"@/lib/utils\"\n\nimport { StreamingCursor } from \"@/components/ui/streaming-cursor\"\nimport { partialMessageVariants, type PartialMessageVariantProps } from \"./partial-message.variants\"\nimport type { PartialMessageProps } from \"./partial-message.types\"\n\nfunction PartialMessage({\n  text,\n  label = \"Still sending…\",\n  progress,\n  showCursor = true,\n  children,\n  className,\n  variant,\n  size,\n  ...props\n}: PartialMessageProps & PartialMessageVariantProps) {\n  const reduceMotion = useReducedMotion()\n  const clamped = progress === undefined ? undefined : Math.min(100, Math.max(0, progress))\n\n  return (\n    <div\n      data-slot=\"partial-message\"\n      data-state=\"partial\"\n      data-progress={clamped}\n      role=\"status\"\n      aria-live=\"polite\"\n      className={cn(partialMessageVariants({ variant, size }), className)}\n      {...props}\n    >\n      <p className=\"min-w-0 whitespace-pre-wrap break-words\">\n        {children ?? text}\n        {showCursor ? <StreamingCursor size=\"sm\" className=\"ml-1\" /> : null}\n      </p>\n      {clamped !== undefined ? (\n        <div\n          role=\"progressbar\"\n          aria-valuemin={0}\n          aria-valuemax={100}\n          aria-valuenow={Math.round(clamped)}\n          aria-label={label}\n          className=\"h-1 w-full overflow-hidden rounded-full bg-muted\"\n        >\n          <div\n            className=\"h-full rounded-full bg-brand transition-[width] duration-300 ease-[var(--ease-smooth)]\"\n            style={{ width: `${clamped}%` }}\n          />\n        </div>\n      ) : null}\n      <p className=\"flex min-w-0 items-center gap-1.5 text-xs font-normal text-muted-foreground\">\n        <span\n          aria-hidden\n          className={cn(\"size-1.5 shrink-0 rounded-full bg-brand\", !reduceMotion && \"s02-breathe\")}\n        />\n        <span className=\"truncate\">{label}</span>\n        {clamped !== undefined ? (\n          <span className=\"ml-auto shrink-0 font-dotmatrix text-xs\">{Math.round(clamped)}%</span>\n        ) : null}\n      </p>\n    </div>\n  )\n}\n\nexport { PartialMessage }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

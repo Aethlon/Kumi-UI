@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "summary-card",
+  "title": "Summary card",
+  "description": "TL;DR summary card with expandable supporting bullets.",
+  "dependencies": [
+    "@phosphor-icons/react"
+  ],
+  "registryDependencies": [
+    "badge",
+    "button",
+    "utils"
+  ],
+  "files": [
+    {
+      "path": ".kumi-registry/summary-card.tsx",
+      "content": "import * as React from \"react\"\nimport { CaretDown, CaretUp, FileText } from \"@phosphor-icons/react\"\n\nimport { cn } from \"@/lib/utils\"\n\nimport { Badge } from \"@/components/ui/badge\"\nimport { Button } from \"@/components/ui/button\"\nimport { summaryCardVariants, type SummaryCardVariantProps } from \"./summary-card.variants\"\nimport type { SummaryCardProps } from \"./summary-card.types\"\n\nfunction SummaryCard({\n  title = \"Summary\",\n  summary,\n  bullets = [],\n  collapsedCount = 2,\n  defaultExpanded = false,\n  meta,\n  expandLabel = \"Show all points\",\n  collapseLabel = \"Show fewer\",\n  onExpandedChange,\n  variant,\n  className,\n  ...props\n}: SummaryCardProps & SummaryCardVariantProps) {\n  const [expanded, setExpanded] = React.useState(defaultExpanded)\n\n  const limit = Math.max(0, Math.floor(collapsedCount))\n  const isCollapsible = bullets.length > limit\n  const visibleBullets = expanded || !isCollapsible ? bullets : bullets.slice(0, limit)\n  const hiddenCount = bullets.length - visibleBullets.length\n\n  function toggle() {\n    const next = !expanded\n    setExpanded(next)\n    onExpandedChange?.(next)\n  }\n\n  return (\n    <div\n      data-slot=\"summary-card\"\n      data-expanded={expanded || undefined}\n      className={cn(\n        summaryCardVariants({ variant }),\n        \"flex flex-col gap-3 p-4\",\n        className,\n      )}\n      {...props}\n    >\n      <div className=\"flex flex-wrap items-center gap-x-2 gap-y-1\">\n        <FileText\n          size={16}\n          weight=\"light\"\n          aria-hidden\n          className=\"shrink-0 text-muted-foreground\"\n        />\n        <p className=\"text-base font-semibold text-foreground\">{title}</p>\n        <Badge\n          variant=\"secondary\"\n          className=\"shrink-0 font-dotmatrix text-[0.6rem] tracking-widest uppercase\"\n        >\n          TL;DR\n        </Badge>\n        {meta ? (\n          <span className=\"ml-auto font-dotmatrix text-[0.65rem] tracking-widest text-muted-foreground uppercase\">\n            {meta}\n          </span>\n        ) : null}\n      </div>\n\n      <p className=\"text-sm font-normal break-words text-foreground\">{summary}</p>\n\n      {bullets.length > 0 ? (\n        <ul className=\"grid gap-1.5\">\n          {visibleBullets.map((bullet, index) => (\n            <li\n              key={index}\n              data-slot=\"summary-card-bullet\"\n              className=\"flex min-w-0 items-start gap-2 text-sm font-normal break-words text-muted-foreground\"\n            >\n              <span\n                aria-hidden\n                className=\"mt-[0.45rem] size-1.5 shrink-0 rounded-full bg-brand\"\n              />\n              <span className=\"min-w-0\">{bullet}</span>\n            </li>\n          ))}\n        </ul>\n      ) : null}\n\n      {isCollapsible ? (\n        <div>\n          <Button\n            type=\"button\"\n            size=\"sm\"\n            variant=\"ghost\"\n            aria-expanded={expanded}\n            onClick={toggle}\n            className=\"min-h-10 gap-1.5 sm:min-h-7\"\n          >\n            {expanded ? (\n              <>\n                {collapseLabel}\n                <CaretUp size={12} weight=\"light\" aria-hidden data-icon=\"inline-end\" />\n              </>\n            ) : (\n              <>\n                {expandLabel}\n                <span className=\"font-dotmatrix text-[0.65rem]\">\n                  +{hiddenCount}\n                </span>\n                <CaretDown size={12} weight=\"light\" aria-hidden data-icon=\"inline-end\" />\n              </>\n            )}\n          </Button>\n        </div>\n      ) : null}\n    </div>\n  )\n}\n\nexport { SummaryCard }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

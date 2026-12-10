@@ -1,0 +1,47 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "cost-panel",
+  "type": "registry:ui",
+  "title": "Cost Panel",
+  "description": "Spend summary panel with total cost, calls/tokens/average stats, a trend badge, and an optional budget bar.",
+  "category": "Agents",
+  "version": "0.1.0",
+  "status": "stable",
+  "files": [
+    {
+      "path": "packages/ui/src/cost-panel/cost-panel.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "tags": [
+    "cost-panel",
+    "agents",
+    "cost",
+    "spend"
+  ],
+  "dependencies": [
+    "@phosphor-icons/react",
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "badge"
+  ],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "variants": {
+    "variant": [
+      "default",
+      "plain"
+    ],
+    "size": [
+      "sm",
+      "default",
+      "lg"
+    ]
+  }
+}

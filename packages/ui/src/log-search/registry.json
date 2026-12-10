@@ -1,0 +1,47 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "log-search",
+  "type": "registry:ui",
+  "title": "Log Search",
+  "description": "Log search field with live match count and previous/next navigation.",
+  "category": "Developer",
+  "version": "0.1.0",
+  "status": "stable",
+  "tags": [
+    "log",
+    "search",
+    "find",
+    "filter"
+  ],
+  "dependencies": [
+    "@phosphor-icons/react",
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "@kumi/utils",
+    "input"
+  ],
+  "files": [
+    {
+      "path": "packages/ui/src/log-search/log-search.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "variants": {
+    "variant": [
+      "default",
+      "boxed"
+    ],
+    "size": [
+      "sm",
+      "md"
+    ]
+  }
+}

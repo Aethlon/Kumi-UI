@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "spawn-button",
+  "title": "Spawn Button",
+  "description": "Spawn action for subagents with idle, spawning and spawned states.",
+  "dependencies": [
+    "@phosphor-icons/react"
+  ],
+  "registryDependencies": [
+    "button",
+    "utils"
+  ],
+  "files": [
+    {
+      "path": ".kumi-registry/spawn-button.tsx",
+      "content": "import * as React from \"react\"\nimport { Check, CircleNotch, Plus } from \"@phosphor-icons/react\"\n\nimport { Button } from \"@/components/ui/button\"\nimport { cn } from \"@/lib/utils\"\n\nimport type { SpawnButtonProps, SpawnButtonState } from \"./spawn-button.types\"\nimport { spawnButtonVariants, type SpawnButtonVariantProps } from \"./spawn-button.variants\"\n\nfunction SpawnButton({\n  state,\n  label = \"Spawn subagent\",\n  spawningLabel = \"Spawning…\",\n  spawnedLabel = \"Spawned\",\n  onSpawn,\n  disabled,\n  className,\n  variant = \"default\",\n  size = \"md\",\n  type = \"button\",\n  ...props\n}: SpawnButtonProps & SpawnButtonVariantProps) {\n  const [internalState, setInternalState] = React.useState<SpawnButtonState>(\"idle\")\n  const current = state ?? internalState\n  const spawning = current === \"spawning\"\n\n  const handleClick = () => {\n    if (spawning) return\n    if (state === undefined) setInternalState(\"spawning\")\n    const result = onSpawn?.()\n    if (state === undefined) {\n      if (result && typeof (result as Promise<void>).then === \"function\") {\n        void (result as Promise<void>).then(() => setInternalState(\"spawned\"))\n      }\n    }\n  }\n\n  return (\n    <Button\n      type={type}\n      data-slot=\"spawn-button\"\n      data-state={current}\n      aria-busy={spawning || undefined}\n      disabled={disabled || spawning}\n      onClick={handleClick}\n      variant={variant === \"default\" ? \"default\" : variant === \"outline\" ? \"secondary\" : \"ghost\"}\n      size={size === \"sm\" ? \"sm\" : size === \"lg\" ? \"lg\" : \"default\"}\n      className={cn(spawnButtonVariants({ variant, size }), className)}\n      {...props}\n    >\n      {current === \"idle\" ? (\n        <Plus weight=\"light\" aria-hidden data-icon=\"inline-start\" />\n      ) : current === \"spawning\" ? (\n        <CircleNotch weight=\"light\" aria-hidden data-icon=\"inline-start\" className=\"motion-safe:animate-spin\" />\n      ) : (\n        <Check weight=\"light\" aria-hidden data-icon=\"inline-start\" />\n      )}\n      <span>{current === \"idle\" ? label : current === \"spawning\" ? spawningLabel : spawnedLabel}</span>\n    </Button>\n  )\n}\n\nexport { SpawnButton }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

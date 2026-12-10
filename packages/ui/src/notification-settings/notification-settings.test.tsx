@@ -1,0 +1,57 @@
+import { cleanup, fireEvent, render, screen } from "@testing-library/react"
+import { afterEach, describe, expect, it, vi } from "vitest"
+
+import { NotificationSettings } from "./notification-settings"
+import { notificationSettingsVariants } from "./notification-settings.variants"
+import Example from "./examples/notification-settings"
+
+afterEach(cleanup)
+
+describe("NotificationSettings", () => {
+  it("renders the level radiogroup and labelled toggles", () => {
+    render(<NotificationSettings />)
+    expect(screen.getByRole("radio", { name: "All messages" }).getAttribute("aria-checked")).toBe("true")
+    expect(screen.getByRole("radio", { name: "Mentions only" }).getAttribute("aria-checked")).toBe("false")
+    expect(screen.getByRole("switch", { name: "Sound" }).getAttribute("aria-checked")).toBe("true")
+    expect(screen.getByRole("switch", { name: "Desktop notifications" }).getAttribute("aria-checked")).toBe("false")
+  })
+
+  it("switches level when a radio is clicked", () => {
+    render(<NotificationSettings />)
+    fireEvent.click(screen.getByRole("radio", { name: "Mentions only" }))
+    expect(screen.getByRole("radio", { name: "Mentions only" }).getAttribute("aria-checked")).toBe("true")
+    expect(screen.getByText("Only when you are mentioned")).toBeTruthy()
+  })
+
+  it("disables toggles while silent", () => {
+    render(<NotificationSettings defaultLevel="none" />)
+    const control = screen.getByRole("switch", { name: "Sound" })
+    expect(control.getAttribute("data-disabled")).not.toBeNull()
+    expect(control.getAttribute("aria-checked")).toBe("true")
+    fireEvent.click(control)
+    expect(control.getAttribute("aria-checked")).toBe("true")
+    fireEvent.click(screen.getByRole("radio", { name: "All messages" }))
+    expect(screen.getByRole("switch", { name: "Sound" }).getAttribute("data-disabled")).toBeNull()
+  })
+
+  it("reports controlled level changes", () => {
+    const onLevelChange = vi.fn()
+    render(<NotificationSettings level="all" onLevelChange={onLevelChange} />)
+    fireEvent.click(screen.getByRole("radio", { name: "Silent" }))
+    expect(onLevelChange).toHaveBeenCalledWith("none")
+    expect(screen.getByRole("radio", { name: "All messages" }).getAttribute("aria-checked")).toBe("true")
+  })
+
+  it("exposes token-only variants", () => {
+    expect(notificationSettingsVariants({ variant: "plain" })).toContain("bg-transparent")
+  })
+})
+
+describe("NotificationSettingsExample", () => {
+  it("updates the readout when level changes", () => {
+    render(<Example />)
+    expect(screen.getByText(/Level mentions/)).toBeTruthy()
+    fireEvent.click(screen.getByRole("radio", { name: "Silent" }))
+    expect(screen.getByText(/Level none/)).toBeTruthy()
+  })
+})

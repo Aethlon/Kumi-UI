@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "code-diff-view",
+  "type": "registry:ui",
+  "title": "Code Diff View",
+  "description": "Full diff viewer with context toggle, collapsible hunks and a change-summary footer.",
+  "category": "Developer",
+  "version": "0.1.0",
+  "status": "stable",
+  "files": [
+    {
+      "path": "packages/ui/src/code-diff-view/code-diff-view.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "dependencies": ["@phosphor-icons/react", "class-variance-authority"],
+  "registryDependencies": ["@kumi/utils", "badge", "button"],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "tags": ["diff", "viewer", "review", "hunks"],
+  "variants": {
+    "variant": ["card", "plain"],
+    "density": ["default", "compact"]
+  }
+}

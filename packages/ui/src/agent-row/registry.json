@@ -1,0 +1,32 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "agent-row",
+  "type": "registry:ui",
+  "title": "Agent Row",
+  "description": "One dense agent row with sigil, task, dotmatrix meta, status pill and trailing actions.",
+  "category": "Agents",
+  "version": "0.1.0",
+  "status": "stable",
+  "tags": ["agent", "row", "dense", "selectable", "status"],
+  "dependencies": ["@phosphor-icons/react", "class-variance-authority"],
+  "registryDependencies": ["@kumi/utils", "button"],
+  "files": [
+    {
+      "path": "packages/ui/src/agent-row/agent-row.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "variants": {
+    "variant": ["default", "plain"],
+    "size": ["sm", "md", "lg"],
+    "state": ["default", "selected"],
+    "interactive": ["true", "false"]
+  }
+}

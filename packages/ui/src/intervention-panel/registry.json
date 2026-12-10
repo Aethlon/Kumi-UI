@@ -1,0 +1,48 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "intervention-panel",
+  "type": "registry:ui",
+  "title": "Intervention Panel",
+  "description": "Operator intervention panel with pause, resume, note editing, and stop controls for a live agent run.",
+  "category": "Agents",
+  "version": "0.1.0",
+  "status": "stable",
+  "files": [
+    {
+      "path": "packages/ui/src/intervention-panel/intervention-panel.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "tags": [
+    "intervention-panel",
+    "agents",
+    "run-controls",
+    "pause"
+  ],
+  "dependencies": [
+    "@phosphor-icons/react",
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "badge",
+    "button"
+  ],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "variants": {
+    "variant": [
+      "default",
+      "plain"
+    ],
+    "size": [
+      "sm",
+      "default",
+      "lg"
+    ]
+  }
+}

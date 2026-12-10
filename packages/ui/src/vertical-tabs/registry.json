@@ -1,0 +1,29 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "vertical-tabs",
+  "type": "registry:ui",
+  "title": "Vertical Tabs",
+  "description": "Vertical tablist for switching sections beside their content, with ArrowUp/ArrowDown roving navigation.",
+  "category": "Navigation",
+  "version": "0.1.0",
+  "status": "stable",
+  "tags": ["tabs", "navigation", "vertical"],
+  "files": [
+    {
+      "path": "packages/ui/src/vertical-tabs/vertical-tabs.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "dependencies": ["@base-ui/react", "class-variance-authority"],
+  "registryDependencies": ["@kumi/utils", "@kumi/tabs"],
+  "variants": {
+    "size": ["sm", "md"]
+  }
+}

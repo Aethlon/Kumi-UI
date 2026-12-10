@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "form-summary",
+  "type": "registry:ui",
+  "title": "Form Summary",
+  "description": "Whole-form error summary listing problems that focus their field.",
+  "category": "Forms",
+  "version": "0.1.0",
+  "status": "stable",
+  "tags": ["form", "summary", "error", "validation", "accessibility"],
+  "files": [
+    {
+      "path": "packages/ui/src/form-summary/form-summary.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "dependencies": ["class-variance-authority"],
+  "registryDependencies": ["badge"],
+  "variants": {
+    "variant": ["destructive", "neutral"],
+    "size": ["sm", "default"]
+  }
+}

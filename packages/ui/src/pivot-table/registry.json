@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "pivot-table",
+  "type": "registry:ui",
+  "title": "Pivot Table",
+  "description": "Grouped pivot grid with computed row totals, group subtotals, a grand-total footer and selectable cells.",
+  "category": "Data display",
+  "version": "0.1.0",
+  "status": "stable",
+  "tags": ["pivot", "grouped", "totals", "subtotal", "table"],
+  "dependencies": ["class-variance-authority"],
+  "registryDependencies": ["@kumi/utils", "@kumi/table", "@kumi/badge"],
+  "files": [
+    {
+      "path": "packages/ui/src/pivot-table/pivot-table.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "variants": {
+    "variant": ["default", "quiet"],
+    "size": ["sm", "md", "lg"]
+  }
+}

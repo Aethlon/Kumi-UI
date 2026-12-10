@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "warning-frame",
+  "title": "Warning Frame",
+  "description": "Amber signal frame that marks a state needing attention without shouting.",
+  "registryDependencies": [
+    "empty",
+    "icons",
+    "utils"
+  ],
+  "files": [
+    {
+      "path": ".kumi-registry/warning-frame.tsx",
+      "content": "import { cn } from \"@/lib/utils\"\n\nimport {\n  Empty,\n  EmptyAction,\n  EmptyContent,\n  EmptyDescription,\n  EmptyHeader,\n  EmptyMedia,\n} from \"@/components/ui/empty\"\nimport { TriangleAlertIcon } from \"@/lib/icons\"\nimport { warningFrameVariants, type WarningFrameVariantProps } from \"./warning-frame.variants\"\nimport type { WarningFrameProps } from \"./warning-frame.types\"\n\nfunction WarningFrame({\n  label = \"Attention needed\",\n  title,\n  description,\n  action,\n  onAction,\n  actionLabel,\n  icon,\n  variant,\n  size,\n  className,\n  children,\n  ...props\n}: WarningFrameProps & WarningFrameVariantProps) {\n  const copy = description ?? children\n  const glyph = icon === undefined ? <TriangleAlertIcon aria-hidden /> : icon\n  const actionNode =\n    action ??\n    (onAction ? (\n      <EmptyAction onClick={onAction}>{actionLabel ?? \"Acknowledge\"}</EmptyAction>\n    ) : null)\n\n  return (\n    <div\n      data-slot=\"warning-frame\"\n      role=\"note\"\n      className={cn(warningFrameVariants({ variant, size }), className)}\n      {...props}\n    >\n      <Empty className=\"gap-3 p-0\">\n        <EmptyHeader className=\"gap-2.5\">\n          {glyph ? (\n            <EmptyMedia variant=\"icon\" className=\"rounded-lg text-rx-amber\">\n              {glyph}\n            </EmptyMedia>\n          ) : null}\n          <span className=\"flex items-center gap-2\">\n            <span\n              aria-hidden=\"true\"\n              data-slot=\"warning-frame-signal\"\n              className=\"size-1.5 shrink-0 rounded-full bg-rx-amber motion-safe:animate-pulse motion-reduce:animate-none\"\n            />\n            <span className=\"font-dotmatrix text-xs tracking-wide text-muted-foreground uppercase\">\n              {label}\n            </span>\n          </span>\n          {title ? (\n            <h3\n              data-slot=\"warning-frame-title\"\n              className=\"text-base font-semibold tracking-tight text-balance text-foreground\"\n            >\n              {title}\n            </h3>\n          ) : null}\n        </EmptyHeader>\n        {copy ? <EmptyDescription className=\"max-w-sm\">{copy}</EmptyDescription> : null}\n        {actionNode ? <EmptyContent>{actionNode}</EmptyContent> : null}\n      </Empty>\n    </div>\n  )\n}\n\nexport { WarningFrame }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "density-table",
+  "type": "registry:ui",
+  "title": "Density Table",
+  "description": "Table with a compact and comfortable density switch for cell padding.",
+  "category": "Data display",
+  "version": "0.1.0",
+  "status": "stable",
+  "files": [
+    { "path": "packages/ui/src/density-table/density-table.tsx", "type": "registry:ui" }
+  ],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "dependencies": ["class-variance-authority"],
+  "registryDependencies": ["@kumi/utils", "badge", "button", "table"],
+  "variants": { "variant": ["default", "quiet"], "density": ["compact", "comfortable"] },
+  "tags": ["density-table", "table", "density", "data-display"]
+}

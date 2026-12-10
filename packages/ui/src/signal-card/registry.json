@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "signal-card",
+  "type": "registry:ui",
+  "title": "Signal Card",
+  "description": "A metric signal with current value, polarity-aware delta, health status and sparkline.",
+  "category": "Intelligence",
+  "version": "0.1.0",
+  "status": "stable",
+  "tags": ["signal", "metric", "sparkline", "status", "card", "intelligence"],
+  "files": [
+    {
+      "path": "packages/ui/src/signal-card/signal-card.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "dependencies": ["@phosphor-icons/react", "class-variance-authority"],
+  "registryDependencies": ["@kumi/badge", "@kumi/sparkline", "@kumi/utils"],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "variants": {
+    "variant": ["default", "accent", "quiet"],
+    "density": ["comfortable", "compact"]
+  }
+}

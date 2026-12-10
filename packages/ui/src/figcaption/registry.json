@@ -1,0 +1,46 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "figcaption",
+  "type": "registry:ui",
+  "title": "Figcaption",
+  "description": "Semantic figcaption for figures, with a dotmatrix figure-number slot and alignment.",
+  "category": "Core",
+  "version": "0.1.0",
+  "status": "stable",
+  "tags": [
+    "figcaption",
+    "figure",
+    "media",
+    "semantic"
+  ],
+  "files": [
+    {
+      "path": "packages/ui/src/figcaption/figcaption.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "dependencies": [
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "@kumi/utils"
+  ],
+  "variants": {
+    "variant": [
+      "default",
+      "quiet"
+    ],
+    "align": [
+      "start",
+      "center",
+      "end"
+    ]
+  }
+}

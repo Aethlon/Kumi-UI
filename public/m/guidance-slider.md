@@ -1,6 +1,6 @@
 # Guidance slider
 
-Guidance scale slider from 0 to 30 with Low and High labels. Generative components render agent-returned interfaces and artifacts inside chat.
+Precision CFG (classifier-free guidance) slider from `0` to `30` with a tabular `font-dotmatrix` value readout and customizable `Low` / `High` anchor labels for image and audio generation tuning.
 
 ## Installation
 
@@ -11,41 +11,45 @@ npx shadcn@latest add @kumi/guidance-slider
 ## Usage
 
 ```tsx
-import { GuidanceSlider } from "@/components/ui/guidance-slider"
+import { GuidanceSlider } from "@kumi/ui/guidance-slider"
 
-export default GuidanceSliderExample
+export default function Demo() {
+  return (
+    <GuidanceSlider
+      defaultValue={7.5}
+      min={0}
+      max={30}
+      step={0.5}
+      onValueChange={(value) => console.log("CFG:", value)}
+    />
+  )
+}
 ```
 
 ## API
 
-- `className` — string. Additional classes merged onto the root element.
-- `children` — ReactNode. Content rendered inside the component, where it accepts children.
-- Native props — standard HTML attributes for the underlying element (such as `id`, `aria-label`, and event handlers) are forwarded where the component renders a native element.
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `value` | `number` | — | Controlled guidance scale value |
+| `defaultValue` | `number` | `7.5` | Initial uncontrolled CFG scale |
+| `onValueChange` | `(value: number) => void` | — | Fires when slider position changes |
+| `min` | `number` | `0` | Minimum scale value |
+| `max` | `number` | `30` | Maximum scale value |
+| `step` | `number` | `0.5` | Step increment along the track |
+| `disabled` | `boolean` | `false` | Disables slider dragging and keyboard steps |
+| `label` | `string` | `"Guidance (CFG)"` | Header label paired with the numeric readout |
+| `lowLabel` | `string` | `"Low"` | Anchor caption below track start |
+| `highLabel` | `string` | `"High"` | Anchor caption below track end |
+| `variant` | `"default" \| "quiet"` | `"default"` | Track visual intensity |
+| `size` | `"sm" \| "md"` | `"md"` | Base text scale |
+| `className` | `string` | — | Additional classes on root container |
 
 ## Accessibility
 
-- Generated content keeps a labelled container; interactive results announce their state in text.
-- Version labels are real text, so a revision is never identified by position alone.
-- Interactive elements keep a visible focus-visible ring — it is never removed.
-- Icon-only controls carry an aria-label, and state is never conveyed by color alone.
-- Keyboard: `Tab` — Reach the artifact's controls.
-
-## Motion
-
-- Artifacts enter once with ease-smooth; interactive widgets keep state changes to opacity and color.
-- Playing / breathing states are slow alive cues, disabled under reduced-motion.
-- Transitions are eased tweens only — never spring physics.
-
-## When to use
-
-- Agent-returned interfaces inside chat.
-- Artifacts are versioned: label the revision.
-
-## When not to use
-
-- When a plain answer is clearer — generated UI is for interactive results.
+- Inherits full Base UI `<Slider>` ARIA `role="slider"`, `aria-valuemin`, `aria-valuemax`, `aria-valuenow`, and arrow/PageUp/PageDown step behavior.
+- Tabular numeric readout prevents layout jitter while scrubbing.
 
 ## Related
 
-- [`image-artifact`](#/docs/image-artifact) — Image artifact
-- [`image-carousel`](#/docs/image-carousel) — Image carousel
+- `steps-slider` for inference step count pairing.
+- `sampler-picker` and `seed-control` for complete diffusion parameter sidebars.

@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "swimlane-chart",
+  "type": "registry:ui",
+  "title": "Swimlane Chart",
+  "description": "Lanes with positioned work blocks, hover dimming and a selectable block detail line.",
+  "category": "Data display",
+  "version": "0.1.0",
+  "status": "stable",
+  "tags": ["swimlane", "lanes", "schedule", "blocks", "timeline"],
+  "dependencies": ["class-variance-authority"],
+  "registryDependencies": ["@kumi/utils", "@kumi/badge"],
+  "files": [
+    {
+      "path": "packages/ui/src/swimlane-chart/swimlane-chart.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "variants": {
+    "variant": ["default", "quiet"],
+    "size": ["sm", "md", "lg"]
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "frame-panel",
+  "type": "registry:ui",
+  "title": "Frame panel",
+  "description": "Single bordered instrument panel with header/footer strips, for nesting inside a frame layout.",
+  "category": "Core",
+  "version": "0.1.0",
+  "status": "stable",
+  "tags": ["frame", "panel", "instrument", "layout", "card"],
+  "dependencies": ["class-variance-authority"],
+  "registryDependencies": ["@kumi/utils", "frame-header", "frame-footer"],
+  "files": [
+    {
+      "path": "packages/ui/src/frame-panel/frame-panel.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "variants": {
+    "variant": ["default", "quiet", "muted"],
+    "size": ["sm", "default", "lg"]
+  }
+}

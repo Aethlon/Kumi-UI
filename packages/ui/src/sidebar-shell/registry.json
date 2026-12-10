@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "sidebar-shell",
+  "type": "registry:ui",
+  "title": "Sidebar Shell",
+  "description": "Sectioned sidebar shell with rail chrome variants, badges, and an icon-only collapsed rail.",
+  "category": "Core",
+  "version": "0.1.0",
+  "status": "stable",
+  "files": [
+    {
+      "path": "packages/ui/src/sidebar-shell/sidebar-shell.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "dependencies": ["@phosphor-icons/react", "class-variance-authority"],
+  "registryDependencies": ["button"],
+  "tags": ["shell", "sidebar", "navigation", "sections"],
+  "variants": {
+    "variant": ["default", "quiet"],
+    "railVariant": ["default", "inset", "floating", "quiet"]
+  }
+}

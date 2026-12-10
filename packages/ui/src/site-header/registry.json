@@ -1,0 +1,31 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "site-header",
+  "type": "registry:ui",
+  "title": "Site Header",
+  "description": "Sticky site header with brand, primary navigation, actions and a collapsing mobile menu.",
+  "category": "Navigation",
+  "version": "0.1.0",
+  "status": "stable",
+  "tags": ["header", "navigation", "sticky", "brand", "responsive"],
+  "files": [
+    {
+      "path": "packages/ui/src/site-header/site-header.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "dependencies": ["@phosphor-icons/react", "class-variance-authority"],
+  "registryDependencies": ["button"],
+  "variants": {
+    "variant": ["default", "bordered", "bare"],
+    "sticky": [true, false],
+    "size": ["sm", "md", "lg"]
+  }
+}

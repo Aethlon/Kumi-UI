@@ -1,0 +1,47 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "async-select",
+  "type": "registry:ui",
+  "title": "Async Select",
+  "description": "Debounced search select with loading state from a simulated or real async source.",
+  "category": "Forms",
+  "version": "0.1.0",
+  "status": "stable",
+  "tags": [
+    "async-select",
+    "search",
+    "form"
+  ],
+  "dependencies": [
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "utils",
+    "input",
+    "spinner",
+    "icons"
+  ],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "variants": {
+    "variant": [
+      "default",
+      "quiet"
+    ],
+    "size": [
+      "sm",
+      "md"
+    ]
+  },
+  "files": [
+    {
+      "path": "packages/ui/src/async-select/async-select.tsx",
+      "type": "registry:ui"
+    }
+  ]
+}

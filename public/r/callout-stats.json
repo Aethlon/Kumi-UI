@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "callout-stats",
+  "title": "Callout Stats",
+  "description": "Row of big callout numbers with units, delta badges and captions.",
+  "dependencies": [
+    "@phosphor-icons/react"
+  ],
+  "registryDependencies": [
+    "badge",
+    "utils"
+  ],
+  "files": [
+    {
+      "path": ".kumi-registry/callout-stats.tsx",
+      "content": "import { Minus, TrendDown, TrendUp } from \"@phosphor-icons/react\"\n\nimport { cn } from \"@/lib/utils\"\n\nimport { Badge } from \"@/components/ui/badge\"\nimport {\n  calloutStatsVariants,\n  type CalloutStatsVariantProps,\n} from \"./callout-stats.variants\"\nimport type { CalloutStatsProps } from \"./callout-stats.types\"\n\nconst COLUMN_CLASS: Record<number, string> = {\n  1: \"sm:grid-cols-1\",\n  2: \"sm:grid-cols-2\",\n  3: \"sm:grid-cols-3\",\n  4: \"sm:grid-cols-4\",\n}\n\nfunction formatValue(value: number | string) {\n  return typeof value === \"number\" ? value.toLocaleString(\"en-US\") : value\n}\n\nfunction CalloutStats({\n  className,\n  variant,\n  size,\n  stats,\n  ariaLabel,\n  ...props\n}: CalloutStatsProps & CalloutStatsVariantProps) {\n  const columnsClass = COLUMN_CLASS[Math.min(stats.length, 4)] ?? \"sm:grid-cols-3\"\n\n  return (\n    <div\n      data-slot=\"callout-stats\"\n      data-count={stats.length}\n      aria-label={ariaLabel}\n      className={cn(calloutStatsVariants({ variant, size }), className)}\n      {...props}\n    >\n      {stats.length === 0 ? (\n        <p\n          data-slot=\"callout-stats-empty\"\n          className=\"text-sm font-normal text-muted-foreground\"\n        >\n          No callout stats to show.\n        </p>\n      ) : (\n        <div className={cn(\"grid grid-cols-1 gap-5 min-[420px]:grid-cols-2\", columnsClass)}>\n          {stats.map((stat, index) => {\n            const DirectionIcon =\n              stat.deltaDirection === \"up\"\n                ? TrendUp\n                : stat.deltaDirection === \"down\"\n                  ? TrendDown\n                  : Minus\n            return (\n              <div\n                key={stat.id}\n                data-slot=\"callout-stat\"\n                className={cn(\n                  \"min-w-0 border-border/35 sm:border-l sm:pl-5 sm:first:border-l-0 sm:first:pl-0\",\n                  index === 0 && \"border-l-0 pl-0\",\n                )}\n              >\n                <p className=\"text-xs font-normal tracking-wide text-muted-foreground uppercase\">\n                  {stat.label}\n                </p>\n                <div className=\"mt-1 flex flex-wrap items-baseline gap-x-2 gap-y-1\">\n                  <span className=\"font-dotmatrix text-3xl text-foreground tabular-nums sm:text-4xl\">\n                    {formatValue(stat.value)}\n                  </span>\n                  {stat.unit ? (\n                    <span className=\"text-sm font-normal text-muted-foreground\">\n                      {stat.unit}\n                    </span>\n                  ) : null}\n                  {stat.delta ? (\n                    <Badge\n                      variant=\"secondary\"\n                      className=\"gap-0.5 font-dotmatrix text-[0.65rem] tabular-nums\"\n                    >\n                      <DirectionIcon size={12} weight=\"light\" aria-hidden />\n                      {stat.delta}\n                    </Badge>\n                  ) : null}\n                </div>\n                {stat.caption ? (\n                  <p className=\"mt-1 text-xs font-normal text-muted-foreground\">\n                    {stat.caption}\n                  </p>\n                ) : null}\n              </div>\n            )\n          })}\n        </div>\n      )}\n    </div>\n  )\n}\n\nexport { CalloutStats }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

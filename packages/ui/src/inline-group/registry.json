@@ -1,0 +1,51 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "inline-group",
+  "type": "registry:ui",
+  "title": "Inline group",
+  "description": "Inline row of items joined by a decorative dot, slash, dash or pipe separator.",
+  "category": "Core",
+  "version": "0.1.0",
+  "status": "stable",
+  "tags": [
+    "inline",
+    "group",
+    "separator",
+    "row"
+  ],
+  "dependencies": [
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "@kumi/utils"
+  ],
+  "files": [
+    {
+      "path": "packages/ui/src/inline-group/inline-group.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "variants": {
+    "align": [
+      "start",
+      "center",
+      "end"
+    ],
+    "gap": [
+      "sm",
+      "default",
+      "lg"
+    ],
+    "wrap": [
+      "true",
+      "false"
+    ]
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "composer-field",
+  "title": "Composer field",
+  "description": "Auto-growing labelled textarea with Enter-to-send and a character counter.",
+  "registryDependencies": [
+    "textarea",
+    "utils"
+  ],
+  "files": [
+    {
+      "path": ".kumi-registry/composer-field.tsx",
+      "content": "import * as React from \"react\"\n\nimport { cn } from \"@/lib/utils\"\n\nimport { Textarea } from \"@/components/ui/textarea\"\nimport { composerFieldVariants, type ComposerFieldVariantProps } from \"./composer-field.variants\"\nimport type { ComposerFieldProps } from \"./composer-field.types\"\n\nfunction ComposerField({\n  value,\n  defaultValue = \"\",\n  onValueChange,\n  onSubmit,\n  label = \"Message\",\n  placeholder = \"Type a message…\",\n  disabled = false,\n  readOnly = false,\n  maxLength,\n  maxRows = 8,\n  enterToSend = true,\n  hideCounter = false,\n  autoFocus = false,\n  name,\n  id,\n  required = false,\n  className,\n  variant,\n  size,\n}: ComposerFieldProps & ComposerFieldVariantProps) {\n  const generatedId = React.useId().replace(/:/g, \"\")\n  const fieldId = id ?? generatedId\n  const [internal, setInternal] = React.useState(defaultValue)\n  const current = value ?? internal\n  const lines = Math.max(1, current.split(\"\\n\").length)\n  const rows = Math.min(lines, Math.max(1, maxRows))\n  const showCounter = Boolean(maxLength && !hideCounter)\n\n  function update(next: string) {\n    if (value === undefined) setInternal(next)\n    onValueChange?.(next)\n  }\n\n  function submit() {\n    const text = current.trim()\n    if (!text || disabled || readOnly) return\n    onSubmit?.(text)\n    update(\"\")\n  }\n\n  return (\n    <div data-slot=\"composer-field\" data-lines={rows} className=\"w-full min-w-0\">\n      <label htmlFor={fieldId} className=\"sr-only\">\n        {label}\n      </label>\n      <Textarea\n        id={fieldId}\n        name={name}\n        value={current}\n        onChange={(event) => update(event.target.value)}\n        onKeyDown={(event) => {\n          if (\n            enterToSend &&\n            event.key === \"Enter\" &&\n            !event.shiftKey &&\n            !event.nativeEvent.isComposing\n          ) {\n            event.preventDefault()\n            submit()\n          }\n        }}\n        placeholder={placeholder}\n        disabled={disabled}\n        readOnly={readOnly}\n        maxLength={maxLength}\n        required={required}\n        autoFocus={autoFocus}\n        rows={rows}\n        aria-label={label}\n        className={cn(composerFieldVariants({ variant, size }), className)}\n      />\n      {showCounter ? (\n        <div\n          data-slot=\"composer-field-counter\"\n          className={cn(\n            \"px-2.5 pb-0.5 text-right font-dotmatrix text-[0.65rem] tabular-nums transition-colors duration-150 ease-[var(--ease-snappy)]\",\n            maxLength !== undefined && current.length >= maxLength\n              ? \"text-destructive\"\n              : \"text-muted-foreground\"\n          )}\n        >\n          {current.length}/{maxLength}\n        </div>\n      ) : null}\n    </div>\n  )\n}\n\nexport { ComposerField }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

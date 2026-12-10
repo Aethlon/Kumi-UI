@@ -1,0 +1,16 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "run-log-panel",
+  "type": "registry:ui",
+  "title": "Run Log Panel",
+  "description": "Scrollable run log with level badges and a level filter chip row.",
+  "category": "Agents",
+  "version": "0.1.0",
+  "status": "stable",
+  "files": [{ "path": "packages/ui/src/run-log-panel/run-log-panel.tsx", "type": "registry:ui" }],
+  "capabilities": { "ssr": true, "darkMode": true, "keyboardNavigation": true, "responsive": true, "reducedMotion": true },
+  "dependencies": ["@phosphor-icons/react", "class-variance-authority"],
+  "registryDependencies": ["button", "badge"],
+  "variants": { "variant": ["default", "quiet", "inset"], "size": ["sm", "md", "lg"] },
+  "tags": ["run-log-panel", "agents", "log", "filter"]
+}

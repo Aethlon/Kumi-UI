@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "orchestrator-status",
+  "title": "Orchestrator Status",
+  "description": "Compact orchestrator status card with active, completed and queued delegation counts.",
+  "registryDependencies": [
+    "agent-ui",
+    "progress",
+    "utils"
+  ],
+  "files": [
+    {
+      "path": ".kumi-registry/orchestrator-status.tsx",
+      "content": "import {\n  AgentMark,\n  AgentStatusPill,\n  AgentSurface,\n  AgentTelemetryStrip,\n} from \"@/components/ui/agent-ui\"\nimport { Progress } from \"@/components/ui/progress\"\nimport { cn } from \"@/lib/utils\"\n\nimport {\n  orchestratorStatusVariants,\n  type OrchestratorStatusVariantProps,\n} from \"./orchestrator-status.variants\"\nimport type { OrchestratorStatusProps } from \"./orchestrator-status.types\"\n\nfunction OrchestratorStatus({\n  name = \"Orchestrator\",\n  role = \"Delegation coordinator\",\n  status,\n  activeDelegations,\n  completedDelegations,\n  queuedDelegations,\n  progress,\n  meta,\n  variant,\n  size,\n  className,\n}: OrchestratorStatusProps & OrchestratorStatusVariantProps) {\n  const total = activeDelegations + completedDelegations + queuedDelegations\n  const derived = total > 0 ? Math.round((completedDelegations / total) * 100) : 0\n  const percent = Math.min(100, Math.max(0, progress ?? derived))\n\n  return (\n    <AgentSurface\n      data-slot=\"orchestrator-status\"\n      aria-label={`${name} status`}\n      className={cn(orchestratorStatusVariants({ variant, size }), \"max-w-xl\", className)}\n    >\n      <div className=\"flex flex-wrap items-center justify-between gap-2\">\n        <div className=\"flex min-w-0 items-center gap-2.5\">\n          <AgentMark name={name} size=\"lg\" active={status === \"running\"} />\n          <div className=\"min-w-0\">\n            <h3 className=\"truncate text-sm font-normal text-foreground\">{name}</h3>\n            <p className=\"truncate font-dotmatrix text-[0.65rem] text-muted-foreground\">{role}</p>\n          </div>\n        </div>\n        <AgentStatusPill status={status} />\n      </div>\n\n      <AgentTelemetryStrip\n        cells={[\n          { label: \"Active\", value: activeDelegations },\n          { label: \"Completed\", value: completedDelegations },\n          { label: \"Queued\", value: queuedDelegations },\n        ]}\n      />\n\n      <div className=\"flex items-center gap-3\">\n        <Progress\n          value={percent}\n          aria-label={`${completedDelegations} of ${total} delegations completed`}\n          className=\"min-w-0 flex-1\"\n        />\n        <span className=\"shrink-0 font-dotmatrix text-xs text-muted-foreground tabular-nums\">\n          {percent}%\n        </span>\n      </div>\n\n      {meta ? (\n        <p className=\"truncate font-dotmatrix text-[0.65rem] text-muted-foreground tabular-nums\">\n          {meta}\n        </p>\n      ) : null}\n    </AgentSurface>\n  )\n}\n\nexport { OrchestratorStatus }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

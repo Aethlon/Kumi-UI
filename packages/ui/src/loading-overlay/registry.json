@@ -1,0 +1,27 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "loading-overlay",
+  "type": "registry:ui",
+  "title": "Loading Overlay",
+  "description": "Spinner blocker overlay announced as a busy status while a panel loads.",
+  "category": "Overlays",
+  "version": "0.1.0",
+  "status": "stable",
+  "tags": ["overlay", "loading", "spinner", "busy"],
+  "files": [
+    {
+      "path": "packages/ui/src/loading-overlay/loading-overlay.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "dependencies": ["class-variance-authority"],
+  "registryDependencies": ["spinner"],
+  "variants": { "variant": ["default", "quiet"], "size": ["sm", "md"] }
+}

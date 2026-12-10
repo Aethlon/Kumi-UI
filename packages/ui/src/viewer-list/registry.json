@@ -1,0 +1,31 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "viewer-list",
+  "type": "registry:ui",
+  "title": "Viewer List",
+  "description": "Who has seen a message, with dotmatrix viewed-at times and an optional total count.",
+  "category": "Conversation",
+  "version": "0.1.0",
+  "status": "stable",
+  "tags": ["conversation", "viewers", "seen", "read-receipts"],
+  "dependencies": ["@base-ui/react", "@phosphor-icons/react", "class-variance-authority"],
+  "registryDependencies": ["@kumi/utils", "avatar"],
+  "files": [
+    {
+      "path": "packages/ui/src/viewer-list/viewer-list.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "variants": {
+    "variant": ["default", "plain"],
+    "size": ["sm", "md"],
+    "tone": ["neutral", "brand", "emerald", "amber", "rose", "sky", "violet"]
+  }
+}

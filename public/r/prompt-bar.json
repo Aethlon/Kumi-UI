@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "prompt-bar",
+  "title": "Prompt bar",
+  "description": "Agent prompt bar preset over PromptComposer with streaming stop and density variants.",
+  "registryDependencies": [
+    "prompt-composer",
+    "utils"
+  ],
+  "files": [
+    {
+      "path": ".kumi-registry/prompt-bar.tsx",
+      "content": "import { cn } from \"@/lib/utils\"\n\nimport { PromptComposer } from \"@/components/ui/prompt-composer\"\nimport { promptBarVariants, type PromptBarVariantProps } from \"./prompt-bar.variants\"\nimport type { PromptBarProps } from \"./prompt-bar.types\"\n\n/*\n * PromptBar — a prompt-specific preset over the shipped PromptComposer:\n * agent-console defaults (placeholder, streaming stop, footer hints) with\n * density variants, for surfaces that want the full prompt behaviour\n * without wiring PromptComposer slots by hand. Generic slot shells belong\n * to ComposerBar; human chat belongs to ChatInput.\n */\nfunction PromptBar({\n  value,\n  defaultValue = \"\",\n  onValueChange,\n  onSubmit,\n  placeholder = \"Ask anything…\",\n  streaming = false,\n  onStop,\n  disabled = false,\n  maxLength,\n  attachments,\n  leftActions,\n  rightActions,\n  footer,\n  className,\n  variant,\n}: PromptBarProps & PromptBarVariantProps) {\n  return (\n    <div\n      data-slot=\"prompt-bar\"\n      data-state={streaming ? \"streaming\" : \"idle\"}\n      data-variant={variant ?? \"default\"}\n      className=\"w-full min-w-0\"\n    >\n      <PromptComposer\n        value={value}\n        defaultValue={defaultValue}\n        onValueChange={onValueChange}\n        onSubmit={onSubmit}\n        placeholder={placeholder}\n        streaming={streaming}\n        disabled={disabled}\n        maxLength={maxLength}\n        onStop={onStop}\n        attachments={attachments}\n        leftActions={leftActions}\n        rightActions={rightActions}\n        footer={footer}\n        className={cn(promptBarVariants({ variant }), className)}\n      />\n    </div>\n  )\n}\n\nexport { PromptBar }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

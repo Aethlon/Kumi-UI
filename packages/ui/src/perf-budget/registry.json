@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "perf-budget",
+  "type": "registry:ui",
+  "title": "Perf Budget",
+  "description": "Performance budget bars judged pass or fail against their limits, with percent used and headroom.",
+  "category": "Developer",
+  "version": "0.1.0",
+  "status": "stable",
+  "tags": ["performance", "budget", "pass-fail", "bundle", "developer"],
+  "files": [
+    {
+      "path": "packages/ui/src/perf-budget/perf-budget.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "dependencies": ["@phosphor-icons/react", "class-variance-authority"],
+  "registryDependencies": ["@kumi/utils", "badge", "progress"],
+  "variants": {
+    "variant": ["default", "quiet"],
+    "size": ["sm", "md", "lg"]
+  }
+}

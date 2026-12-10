@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "forecast-card",
+  "type": "registry:ui",
+  "title": "Forecast Card",
+  "description": "A forecast with predicted value, likely-range band, horizon chip and confidence meter.",
+  "category": "Intelligence",
+  "version": "0.1.0",
+  "status": "stable",
+  "tags": ["forecast", "prediction", "range", "confidence", "card", "intelligence"],
+  "files": [
+    {
+      "path": "packages/ui/src/forecast-card/forecast-card.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "dependencies": ["@phosphor-icons/react", "class-variance-authority"],
+  "registryDependencies": ["@kumi/badge", "@kumi/progress", "@kumi/utils"],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "variants": {
+    "variant": ["default", "accent", "quiet"],
+    "density": ["comfortable", "compact"]
+  }
+}

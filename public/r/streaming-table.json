@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "streaming-table",
+  "title": "Streaming Table",
+  "description": "Controlled table whose rows append as a stream lands.",
+  "registryDependencies": [
+    "streaming-cursor",
+    "utils"
+  ],
+  "files": [
+    {
+      "path": ".kumi-registry/streaming-table.tsx",
+      "content": "import { cn } from \"@/lib/utils\"\n\nimport { StreamingCursor } from \"@/components/ui/streaming-cursor\"\nimport { streamingTableVariants, type StreamingTableVariantProps } from \"./streaming-table.variants\"\nimport type { StreamingTableProps } from \"./streaming-table.types\"\n\nconst ALIGN_CLASS = {\n  left: \"text-left\",\n  center: \"text-center\",\n  right: \"text-right\",\n} as const\n\nfunction StreamingTable({\n  columns,\n  rows,\n  caption,\n  emptyLabel = \"No rows yet\",\n  streaming = false,\n  className,\n  variant,\n  size,\n  ...props\n}: StreamingTableProps & StreamingTableVariantProps) {\n  return (\n    <div\n      data-slot=\"streaming-table\"\n      data-streaming={streaming || undefined}\n      aria-live={streaming ? \"polite\" : undefined}\n      className={cn(streamingTableVariants({ variant, size }), className)}\n      {...props}\n    >\n      <table className=\"w-full border-collapse\">\n        {caption ? (\n          <caption className=\"px-3 py-2 text-left font-dotmatrix text-xs text-muted-foreground\">{caption}</caption>\n        ) : null}\n        <thead>\n          <tr className=\"border-b border-border/35\">\n            {columns.map((column) => (\n              <th\n                key={column.key}\n                scope=\"col\"\n                className={cn(\n                  \"font-dotmatrix text-[0.7rem] tracking-wide text-muted-foreground uppercase\",\n                  ALIGN_CLASS[column.align ?? \"left\"]\n                )}\n              >\n                {column.label}\n              </th>\n            ))}\n          </tr>\n        </thead>\n        <tbody>\n          {rows.length === 0 ? (\n            <tr>\n              <td colSpan={Math.max(1, columns.length)} className=\"px-3 py-4 text-muted-foreground\">\n                {emptyLabel}\n              </td>\n            </tr>\n          ) : (\n            rows.map((row, rowIndex) => {\n              const isLast = rowIndex === rows.length - 1\n              return (\n                <tr\n                  key={rowIndex}\n                  data-row\n                  className={cn(\n                    \"border-b border-border/25 transition-colors duration-200 ease-[var(--ease-snappy)] last:border-b-0\",\n                    streaming && isLast && \"bg-muted/50\"\n                  )}\n                >\n                  {columns.map((column, columnIndex) => (\n                    <td\n                      key={column.key}\n                      className={cn(\"font-normal text-foreground\", ALIGN_CLASS[column.align ?? \"left\"])}\n                    >\n                      {row[column.key]}\n                      {streaming && isLast && columnIndex === columns.length - 1 ? (\n                        <StreamingCursor size=\"sm\" className=\"ml-1\" />\n                      ) : null}\n                    </td>\n                  ))}\n                </tr>\n              )\n            })\n          )}\n        </tbody>\n      </table>\n    </div>\n  )\n}\n\nexport { StreamingTable }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

@@ -1,0 +1,27 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "info-popover",
+  "type": "registry:ui",
+  "title": "Info Popover",
+  "description": "Info popover with a dotmatrix provenance footer and optional action.",
+  "category": "Overlays",
+  "version": "0.1.0",
+  "status": "stable",
+  "tags": ["popover", "overlay", "info", "definition"],
+  "files": [
+    {
+      "path": "packages/ui/src/info-popover/info-popover.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "dependencies": ["@base-ui/react", "class-variance-authority"],
+  "registryDependencies": ["button", "popover"],
+  "variants": { "variant": ["default", "tinted"], "size": ["sm", "md"] }
+}

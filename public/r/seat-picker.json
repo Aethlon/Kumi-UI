@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "seat-picker",
+  "title": "Seat Picker",
+  "description": "Seat quantity stepper with a live per-seat total.",
+  "registryDependencies": [
+    "quantity-stepper",
+    "utils"
+  ],
+  "files": [
+    {
+      "path": ".kumi-registry/seat-picker.tsx",
+      "content": "import * as React from \"react\"\r\n\r\nimport { cn } from \"@/lib/utils\"\r\n\r\nimport { QuantityStepper } from \"@/components/ui/quantity-stepper\"\r\nimport { seatPickerVariants, type SeatPickerVariantProps } from \"./seat-picker.variants\"\r\nimport type { SeatPickerProps } from \"./seat-picker.types\"\r\n\r\nfunction formatMoney(currency: string, amount: number) {\r\n  return `${currency}${amount.toLocaleString(\"en-US\", { maximumFractionDigits: 2 })}`\r\n}\r\n\r\nfunction SeatPicker({\r\n  id, label = \"Seats\", pricePerSeat, currency = \"$\", minSeats = 1, maxSeats = 50,\r\n  value, defaultValue = 1, onValueChange, disabled, className, variant, size,\r\n}: SeatPickerProps & SeatPickerVariantProps) {\r\n  const [internal, setInternal] = React.useState(defaultValue)\r\n  const seats = value ?? internal\r\n  const total = seats * pricePerSeat\r\n  return (\r\n    <div data-slot=\"seat-picker\" className={cn(seatPickerVariants({ variant, size }), className)}>\r\n      <QuantityStepper\r\n        id={id}\r\n        label={label}\r\n        value={seats}\r\n        min={minSeats}\r\n        max={maxSeats}\r\n        disabled={disabled}\r\n        onValueChange={(next) => {\r\n          if (value === undefined) setInternal(next)\r\n          onValueChange?.(next)\r\n        }}\r\n      />\r\n      <div className=\"grid gap-1 border-t border-border/35 pt-3\">\r\n        <p className=\"font-dotmatrix text-xs text-muted-foreground\">\r\n          {seats} × {formatMoney(currency, pricePerSeat)} / SEAT\r\n        </p>\r\n        <p role=\"status\" className=\"flex items-baseline justify-between gap-2\">\r\n          <span className=\"text-sm font-normal text-muted-foreground\">Total</span>\r\n          <span className=\"font-dotmatrix text-base text-foreground\">{formatMoney(currency, total)}</span>\r\n        </p>\r\n      </div>\r\n    </div>\r\n  )\r\n}\r\n\r\nexport { SeatPicker }\r\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

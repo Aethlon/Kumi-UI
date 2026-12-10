@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "density-switcher",
+  "title": "Density Switcher",
+  "description": "Segmented comfortable/cozy/compact density switcher that emits the active density.",
+  "registryDependencies": [
+    "toggle-group",
+    "utils"
+  ],
+  "files": [
+    {
+      "path": ".kumi-registry/density-switcher.tsx",
+      "content": "import * as React from \"react\"\n\nimport { cn } from \"@/lib/utils\"\nimport { ToggleGroup, ToggleGroupItem } from \"@/components/ui/toggle-group\"\nimport { densitySwitcherVariants, type DensitySwitcherVariantProps } from \"./density-switcher.variants\"\nimport type { Density, DensitySwitcherProps } from \"./density-switcher.types\"\n\nconst OPTIONS: { value: Density; label: string; code: string }[] = [\n  { value: \"comfortable\", label: \"Comfortable\", code: \"COMF\" },\n  { value: \"cozy\", label: \"Cozy\", code: \"COZY\" },\n  { value: \"compact\", label: \"Compact\", code: \"COMP\" },\n]\n\n/* Segmented row-density switcher. Controlled via `value`/`onValueChange`\n   or uncontrolled via `defaultValue`. The active item carries\n   `aria-pressed` and a dotmatrix code; re-clicking it is a no-op. */\nfunction DensitySwitcher({\n  value,\n  defaultValue = \"comfortable\",\n  onValueChange,\n  label = \"Density\",\n  disabled = false,\n  variant,\n  size,\n  id,\n  className,\n}: DensitySwitcherProps & DensitySwitcherVariantProps) {\n  const [internal, setInternal] = React.useState<Density>(defaultValue)\n  const current = value ?? internal\n\n  function select(next: Density) {\n    if (next === current) return\n    if (value === undefined) setInternal(next)\n    onValueChange?.(next)\n  }\n\n  return (\n    <div\n      data-slot=\"density-switcher\"\n      id={id}\n      className={cn(densitySwitcherVariants({ variant, size }), className)}\n    >\n      <ToggleGroup\n        aria-label={label}\n        variant=\"outline\"\n        size={size === \"sm\" ? \"sm\" : \"default\"}\n        value={[current]}\n        disabled={disabled}\n        onValueChange={(values) => {\n          const next = values[0] as Density | undefined\n          if (next) select(next)\n        }}\n        className=\"flex-wrap\"\n      >\n        {OPTIONS.map(({ value: optionValue, label: optionLabel, code }) => (\n          <ToggleGroupItem\n            key={optionValue}\n            value={optionValue}\n            aria-label={optionLabel}\n            title={optionLabel}\n            className=\"focus-visible:ring-3 focus-visible:ring-ring/50\"\n          >\n            <span aria-hidden className=\"font-dotmatrix text-xs\">\n              {code}\n            </span>\n            <span className=\"hidden sm:inline\">{optionLabel}</span>\n            <span className=\"sr-only sm:hidden\">{optionLabel}</span>\n          </ToggleGroupItem>\n        ))}\n      </ToggleGroup>\n    </div>\n  )\n}\n\nexport { DensitySwitcher }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "note",
+  "title": "Note",
+  "description": "Neutral boxed callout for plain information, with optional icon, title and dismiss control.",
+  "registryDependencies": [
+    "button",
+    "icons",
+    "utils"
+  ],
+  "files": [
+    {
+      "path": ".kumi-registry/note.tsx",
+      "content": "import * as React from \"react\"\n\nimport { InfoIcon, XIcon } from \"@/lib/icons\"\nimport { cn } from \"@/lib/utils\"\n\nimport { Button } from \"@/components/ui/button\"\nimport { noteVariants, type NoteVariantProps } from \"./note.variants\"\nimport type { NoteProps } from \"./note.types\"\n\nfunction Note({\n  title,\n  icon,\n  dismissible = false,\n  onDismiss,\n  variant,\n  size,\n  className,\n  children,\n  ...props\n}: NoteProps & NoteVariantProps) {\n  const [dismissed, setDismissed] = React.useState(false)\n\n  if (dismissed) return null\n\n  const glyph = icon === undefined ? <InfoIcon aria-hidden /> : icon\n\n  return (\n    <div\n      data-slot=\"note\"\n      role=\"note\"\n      className={cn(noteVariants({ variant, size }), className)}\n      {...props}\n    >\n      {glyph ? (\n        <span\n          data-slot=\"note-icon\"\n          aria-hidden\n          className=\"mt-px shrink-0 text-muted-foreground [&>svg]:size-4\"\n        >\n          {glyph}\n        </span>\n      ) : null}\n      <div data-slot=\"note-body\" className=\"flex min-w-0 flex-1 flex-col gap-1\">\n        {title ? (\n          <span data-slot=\"note-title\" className=\"font-normal text-foreground\">\n            {title}\n          </span>\n        ) : null}\n        {children ? (\n          <span data-slot=\"note-content\" className=\"min-w-0 font-normal\">\n            {children}\n          </span>\n        ) : null}\n      </div>\n      {dismissible ? (\n        <Button\n          type=\"button\"\n          variant=\"ghost\"\n          size=\"icon-xs\"\n          aria-label=\"Dismiss note\"\n          data-slot=\"note-dismiss\"\n          className=\"-mt-0.5 shrink-0\"\n          onClick={() => {\n            setDismissed(true)\n            onDismiss?.()\n          }}\n        >\n          <XIcon aria-hidden />\n        </Button>\n      ) : null}\n    </div>\n  )\n}\n\nexport { Note }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

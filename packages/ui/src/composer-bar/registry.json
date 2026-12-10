@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "composer-bar",
+  "type": "registry:ui",
+  "title": "Composer bar",
+  "description": "Slot shell for composing a message bar from field, actions, and footer pieces.",
+  "category": "Composer",
+  "version": "0.1.0",
+  "status": "stable",
+  "files": [
+    {
+      "path": "packages/ui/src/composer-bar/composer-bar.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "tags": ["composer", "shell", "slot", "bar"],
+  "dependencies": [],
+  "registryDependencies": [],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "variants": {
+    "variant": ["default", "inline", "flush"],
+    "density": ["default", "compact"]
+  }
+}

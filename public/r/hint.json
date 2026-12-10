@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "hint",
+  "title": "Hint",
+  "description": "Boxless muted inline hint line for secondary guidance under a field or label.",
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "path": ".kumi-registry/hint.tsx",
+      "content": "import { cn } from \"@/lib/utils\"\n\nimport { hintVariants, type HintVariantProps } from \"./hint.variants\"\nimport type { HintProps } from \"./hint.types\"\n\nfunction Hint({\n  icon,\n  variant,\n  size,\n  className,\n  children,\n  ...props\n}: HintProps & HintVariantProps) {\n  return (\n    <p\n      data-slot=\"hint\"\n      className={cn(hintVariants({ variant, size }), className)}\n      {...props}\n    >\n      {icon ? (\n        <span\n          data-slot=\"hint-icon\"\n          aria-hidden\n          className=\"mt-px shrink-0 text-muted-foreground [&>svg]:size-3.5\"\n        >\n          {icon}\n        </span>\n      ) : null}\n      <span data-slot=\"hint-content\" className=\"min-w-0 font-normal\">\n        {children}\n      </span>\n    </p>\n  )\n}\n\nexport { Hint }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

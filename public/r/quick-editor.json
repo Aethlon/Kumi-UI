@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "quick-editor",
+  "title": "Quick editor",
+  "description": "Bordered one-line inline editor with explicit save and cancel.",
+  "dependencies": [
+    "@phosphor-icons/react"
+  ],
+  "registryDependencies": [
+    "button",
+    "input",
+    "utils"
+  ],
+  "files": [
+    {
+      "path": ".kumi-registry/quick-editor.tsx",
+      "content": "import * as React from \"react\"\nimport { Check, X } from \"@phosphor-icons/react\"\n\nimport { cn } from \"@/lib/utils\"\n\nimport { Button } from \"@/components/ui/button\"\nimport { Input } from \"@/components/ui/input\"\nimport type { QuickEditorProps } from \"./quick-editor.types\"\nimport { quickEditorVariants, type QuickEditorVariantProps } from \"./quick-editor.variants\"\n\n/**\n * Quick editor — the bordered, explicit Save/Cancel one-liner for\n * editing a short value in place (titles, names, notes).\n * Compare: quick-input (bare send field), quick-bar (full chat dock).\n */\nfunction QuickEditor({\n  value,\n  defaultValue = \"\",\n  onChange,\n  onSave,\n  onCancel,\n  label,\n  placeholder = \"Type and save…\",\n  id,\n  autoFocus,\n  disabled,\n  className,\n  variant,\n  size,\n}: QuickEditorProps & QuickEditorVariantProps) {\n  const reactId = React.useId()\n  const inputId = id ?? `quick-editor-${reactId.replace(/:/g, \"\")}`\n  const [internal, setInternal] = React.useState(defaultValue)\n  const text = value ?? internal\n\n  function save() {\n    const clean = text.trim()\n    if (!clean) return\n    if (value === undefined) setInternal(clean)\n    onSave?.(clean)\n  }\n\n  function cancel() {\n    if (value === undefined) setInternal(defaultValue)\n    onCancel?.()\n  }\n\n  return (\n    <div data-slot=\"quick-editor\" className={cn(quickEditorVariants({ variant, size }), className)}>\n      {label ? (\n        <label\n          htmlFor={inputId}\n          className=\"shrink-0 pl-1.5 font-normal whitespace-nowrap text-muted-foreground\"\n        >\n          {label}\n        </label>\n      ) : null}\n      <Input\n        id={inputId}\n        value={text}\n        disabled={disabled}\n        autoFocus={autoFocus}\n        placeholder={placeholder}\n        aria-label={label ? undefined : \"Quick edit\"}\n        onChange={(event) => {\n          if (value === undefined) setInternal(event.target.value)\n          onChange?.(event.target.value)\n        }}\n        onKeyDown={(event) => {\n          if (event.key === \"Enter\" && !event.nativeEvent.isComposing) {\n            event.preventDefault()\n            save()\n          }\n          if (event.key === \"Escape\") {\n            event.preventDefault()\n            cancel()\n          }\n        }}\n        className=\"min-w-0 flex-1 bg-transparent hover:bg-transparent focus-visible:bg-transparent focus-visible:shadow-none\"\n      />\n      <Button\n        type=\"button\"\n        size=\"icon-sm\"\n        variant=\"ghost\"\n        disabled={disabled}\n        aria-label=\"Cancel editing\"\n        onClick={cancel}\n      >\n        <X size={15} weight=\"light\" aria-hidden />\n      </Button>\n      <Button\n        type=\"button\"\n        size=\"icon-sm\"\n        disabled={disabled || !text.trim()}\n        aria-label=\"Save\"\n        onClick={save}\n        className=\"shrink-0\"\n      >\n        <Check size={15} weight=\"light\" aria-hidden />\n      </Button>\n    </div>\n  )\n}\n\nexport { QuickEditor }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

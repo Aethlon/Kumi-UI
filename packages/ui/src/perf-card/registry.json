@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "perf-card",
+  "type": "registry:ui",
+  "title": "Perf Card",
+  "description": "Web-vitals style performance card with an overall score, grade badge and per-metric score bars.",
+  "category": "Developer",
+  "version": "0.1.0",
+  "status": "stable",
+  "tags": ["performance", "web-vitals", "lighthouse", "score", "developer"],
+  "files": [
+    {
+      "path": "packages/ui/src/perf-card/perf-card.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "dependencies": ["@phosphor-icons/react", "class-variance-authority"],
+  "registryDependencies": ["@kumi/utils", "badge", "progress"],
+  "variants": {
+    "variant": ["default", "quiet"],
+    "size": ["sm", "md", "lg"]
+  }
+}

@@ -1,0 +1,3 @@
+/* Public types for sla-card live in ./sla-card.tsx (next to the component) and
+   are re-exported here so consumers can import props without the implementation. */
+export type { SlaCardProps } from "./sla-card"

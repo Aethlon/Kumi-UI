@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "layout",
+  "title": "Layout",
+  "description": "Root layout primitive with header, sidebar, aside, main and footer region slots.",
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "path": ".kumi-registry/layout.tsx",
+      "content": "import { cn } from \"@/lib/utils\"\n\nimport {\n  layoutMainVariants,\n  layoutVariants,\n  type LayoutMainVariantProps,\n  type LayoutVariantProps,\n} from \"./layout.variants\"\nimport type { LayoutProps } from \"./layout.types\"\n\nfunction Layout({\n  header,\n  sidebar,\n  aside,\n  footer,\n  variant,\n  arrangement,\n  size,\n  className,\n  children,\n  ...props\n}: LayoutProps & LayoutVariantProps & LayoutMainVariantProps) {\n  const isSidebarRight = arrangement === \"sidebar-right\"\n  const hasSidebar = Boolean(sidebar)\n  const hasAside = Boolean(aside)\n  const hasColumns = hasSidebar || hasAside\n\n  const sidebarRegion = hasSidebar ? (\n    <aside\n      data-slot=\"layout-sidebar\"\n      className=\"w-full shrink-0 border-b border-border/35 bg-muted/30 p-4 lg:w-64 lg:border-r lg:border-b-0\"\n    >\n      {isSidebarRight ? (\n        <div\n          data-slot=\"layout-sidebar-inner\"\n          className=\"flex min-w-0 flex-col gap-3\"\n        >\n          {sidebar}\n        </div>\n      ) : (\n        sidebar\n      )}\n    </aside>\n  ) : null\n\n  const asideRegion = hasAside ? (\n    <aside\n      data-slot=\"layout-aside\"\n      className=\"w-full shrink-0 border-t border-border/35 bg-muted/30 p-4 lg:w-72 lg:border-t-0 lg:border-l\"\n    >\n      {aside}\n    </aside>\n  ) : null\n\n  const mainRegion = (\n    <main\n      data-slot=\"layout-main\"\n      className={layoutMainVariants({ size })}\n    >\n      {children}\n    </main>\n  )\n\n  return (\n    <div\n      data-slot=\"layout\"\n      data-arrangement={arrangement ?? \"stacked\"}\n      className={cn(layoutVariants({ variant, arrangement }), className)}\n      {...props}\n    >\n      {header ? (\n        <header\n          data-slot=\"layout-header\"\n          className=\"flex min-w-0 flex-wrap items-center gap-3 border-b border-border/35 px-4 py-3\"\n        >\n          {header}\n        </header>\n      ) : null}\n      {isSidebarRight ? (\n        <div data-slot=\"layout-columns\" className=\"flex min-w-0 flex-col lg:flex-row\">\n          {mainRegion}\n          {sidebarRegion}\n          {asideRegion}\n        </div>\n      ) : hasColumns ? (\n        <div data-slot=\"layout-columns\" className=\"flex min-w-0 flex-col lg:flex-row\">\n          {sidebarRegion}\n          {mainRegion}\n          {asideRegion}\n        </div>\n      ) : (\n        mainRegion\n      )}\n      {footer ? (\n        <footer\n          data-slot=\"layout-footer\"\n          className=\"flex min-w-0 flex-wrap items-center gap-3 border-t border-border/35 px-4 py-3 text-sm font-normal text-muted-foreground\"\n        >\n          {footer}\n        </footer>\n      ) : null}\n    </div>\n  )\n}\n\nexport { Layout }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

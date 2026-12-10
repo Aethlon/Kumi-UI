@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "vertical-tabs",
+  "title": "Vertical Tabs",
+  "description": "Vertical tablist for switching sections beside their content, with ArrowUp/ArrowDown roving navigation.",
+  "dependencies": [
+    "@base-ui/react"
+  ],
+  "registryDependencies": [
+    "tabs",
+    "utils"
+  ],
+  "files": [
+    {
+      "path": ".kumi-registry/vertical-tabs.tsx",
+      "content": "import { Tabs as TabsPrimitive } from \"@base-ui/react/tabs\"\nimport { cn } from \"@/lib/utils\"\nimport { TabsContent, TabsList, TabsTrigger } from \"@/components/ui/tabs\"\n\nimport type {\n  VerticalTabsContentProps,\n  VerticalTabsListProps,\n  VerticalTabsProps,\n  VerticalTabsTriggerProps,\n} from \"./vertical-tabs.types\"\nimport {\n  verticalTabsListVariants,\n  verticalTabsTriggerVariants,\n} from \"./vertical-tabs.variants\"\n\n/* Vertical tabs — a vertical tablist over the Tabs primitive.\n   ArrowUp/ArrowDown move between tabs (Home/End jump to the ends) and\n   activation follows focus by default (`activateOnFocus` on the list);\n   roving tabindex and aria-selected come from @base-ui/react Tabs.\n   The primitive root is rendered directly because the shared Tabs wrapper\n   does not forward `orientation`, which the composite list needs to switch\n   arrow-key direction; list/trigger/content still come from ../tabs/tabs,\n   and the active trigger is painted with data-active instead of the\n   wrapper's sliding indicator. */\n\nfunction VerticalTabs({\n  className,\n  orientation = \"vertical\",\n  ...props\n}: VerticalTabsProps) {\n  return (\n    <TabsPrimitive.Root\n      data-slot=\"vertical-tabs\"\n      data-orientation={orientation}\n      orientation={orientation}\n      className={className}\n      {...props}\n    />\n  )\n}\n\nfunction VerticalTabsList({ className, size, ...props }: VerticalTabsListProps) {\n  return (\n    <TabsList\n      activateOnFocus\n      data-slot=\"vertical-tabs-list\"\n      className={cn(verticalTabsListVariants({ size }), className)}\n      {...props}\n    />\n  )\n}\n\nfunction VerticalTabsTrigger({\n  className,\n  size,\n  ...props\n}: VerticalTabsTriggerProps) {\n  return (\n    <TabsTrigger\n      data-slot=\"vertical-tabs-trigger\"\n      className={cn(verticalTabsTriggerVariants({ size }), className)}\n      {...props}\n    />\n  )\n}\n\nfunction VerticalTabsContent({ className, ...props }: VerticalTabsContentProps) {\n  return (\n    <TabsContent data-slot=\"vertical-tabs-content\" className={className} {...props} />\n  )\n}\n\nexport { VerticalTabs, VerticalTabsList, VerticalTabsTrigger, VerticalTabsContent }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

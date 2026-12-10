@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "battery-meter",
+  "type": "registry:ui",
+  "title": "Battery Meter",
+  "description": "Segmented battery cell with threshold tones and an optional charging state.",
+  "category": "Data display",
+  "version": "0.1.0",
+  "status": "stable",
+  "tags": ["battery-meter", "battery", "charge", "meter"],
+  "files": [
+    {
+      "path": "packages/ui/src/battery-meter/battery-meter.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "dependencies": ["@phosphor-icons/react", "class-variance-authority"],
+  "registryDependencies": ["@kumi/utils"],
+  "variants": {
+    "variant": ["default", "boxed"],
+    "size": ["sm", "md", "lg"]
+  }
+}

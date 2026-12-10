@@ -1,0 +1,154 @@
+import * as React from "react"
+import { FileText } from "@phosphor-icons/react"
+
+import { cn } from "@kumi/utils"
+
+import { Badge } from "../badge/badge"
+import { summaryPanelVariants, type SummaryPanelVariantProps } from "./summary-panel.variants"
+import type { SummaryPanelProps } from "./summary-panel.types"
+
+function SummaryPanel({
+  title = "Summary",
+  subtitle,
+  sections,
+  activeId,
+  defaultActiveId,
+  emptyLabel = "No summary sections yet.",
+  onSectionChange,
+  variant,
+  className,
+  ...props
+}: SummaryPanelProps & SummaryPanelVariantProps) {
+  const [internalActive, setInternalActive] = React.useState<string | undefined>(
+    defaultActiveId,
+  )
+
+  const activeSection =
+    sections.find((section) => section.id === (activeId ?? internalActive)) ??
+    sections[0]
+
+  function select(id: string) {
+    if (activeId === undefined) setInternalActive(id)
+    onSectionChange?.(id)
+  }
+
+  return (
+    <div
+      data-slot="summary-panel"
+      className={cn(
+        summaryPanelVariants({ variant }),
+        "flex flex-col gap-3 p-4",
+        className,
+      )}
+      {...props}
+    >
+      <div className="min-w-0">
+        <p className="flex items-center gap-2 text-base font-semibold text-foreground">
+          <FileText
+            size={16}
+            weight="light"
+            aria-hidden
+            className="shrink-0 text-muted-foreground"
+          />
+          <span className="min-w-0">{title}</span>
+        </p>
+        {subtitle ? (
+          <p className="mt-1 text-sm font-normal text-muted-foreground">{subtitle}</p>
+        ) : null}
+      </div>
+
+      {sections.length === 0 || !activeSection ? (
+        <p className="rounded-lg bg-muted/35 px-3 py-4 text-sm font-normal text-muted-foreground">
+          {emptyLabel}
+        </p>
+      ) : (
+        <>
+          <div
+            role="tablist"
+            aria-label="Summary sections"
+            className="flex flex-wrap gap-1.5"
+          >
+            {sections.map((section) => {
+              const isActive = section.id === activeSection.id
+              const count = section.count ?? section.bullets?.length
+              return (
+                <button
+                  key={section.id}
+                  type="button"
+                  role="tab"
+                  id={`summary-panel-tab-${section.id}`}
+                  aria-selected={isActive}
+                  aria-controls={`summary-panel-body-${section.id}`}
+                  data-slot="summary-panel-tab"
+                  data-active={isActive || undefined}
+                  onClick={() => select(section.id)}
+                  className={cn(
+                    "inline-flex min-h-10 items-center gap-1.5 rounded-lg border border-border/35 px-2.5 text-sm font-normal whitespace-nowrap transition-colors duration-200 ease-[var(--ease-snappy)] outline-none focus-visible:ring-3 focus-visible:ring-ring/50 motion-reduce:transition-none sm:min-h-7",
+                    isActive
+                      ? "bg-primary text-primary-foreground"
+                      : "bg-muted/40 text-muted-foreground hover:bg-accent hover:text-foreground",
+                  )}
+                >
+                  {section.title}
+                  {count !== undefined && count > 0 ? (
+                    <Badge
+                      variant={isActive ? "secondary" : "outline"}
+                      className="font-dotmatrix text-[0.6rem]"
+                    >
+                      {count}
+                    </Badge>
+                  ) : null}
+                </button>
+              )
+            })}
+          </div>
+
+          <div
+            key={activeSection.id}
+            role="tabpanel"
+            id={`summary-panel-body-${activeSection.id}`}
+            aria-labelledby={`summary-panel-tab-${activeSection.id}`}
+            data-slot="summary-panel-body"
+            className="flex flex-col gap-2.5 rounded-lg bg-muted/35 px-3.5 py-3 motion-safe:animate-[s02-list-in_220ms_var(--ease-snappy)] motion-reduce:animate-none"
+          >
+            <p className="font-dotmatrix text-[0.65rem] tracking-widest text-muted-foreground uppercase">
+              {activeSection.title}
+              {activeSection.count ?? activeSection.bullets?.length
+                ? ` · ${activeSection.count ?? activeSection.bullets?.length}`
+                : ""}
+            </p>
+            {activeSection.body ? (
+              <div className="text-sm font-normal break-words text-foreground">
+                {activeSection.body}
+              </div>
+            ) : null}
+            {activeSection.bullets && activeSection.bullets.length > 0 ? (
+              <ul className="grid gap-1.5">
+                {activeSection.bullets.map((bullet, index) => (
+                  <li
+                    key={index}
+                    className="flex min-w-0 items-start gap-2 text-sm font-normal break-words text-muted-foreground"
+                  >
+                    <span
+                      aria-hidden
+                      className="mt-[0.45rem] size-1.5 shrink-0 rounded-full bg-brand"
+                    />
+                    <span className="min-w-0">{bullet}</span>
+                  </li>
+                ))}
+              </ul>
+            ) : null}
+            {!activeSection.body &&
+            (!activeSection.bullets || activeSection.bullets.length === 0) ? (
+              <p className="text-sm font-normal text-muted-foreground">
+                Nothing to summarise in this section yet.
+              </p>
+            ) : null}
+          </div>
+        </>
+      )}
+    </div>
+  )
+}
+
+export { SummaryPanel }

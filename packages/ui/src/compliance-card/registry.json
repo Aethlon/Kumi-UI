@@ -1,0 +1,52 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "compliance-card",
+  "type": "registry:ui",
+  "title": "Compliance Card",
+  "description": "Control status card with progress, evidence count and next review date.",
+  "category": "Intelligence",
+  "version": "0.1.0",
+  "status": "stable",
+  "files": [
+    {
+      "path": "packages/ui/src/compliance-card/compliance-card.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "tags": [
+    "compliance-card",
+    "compliance",
+    "control",
+    "evidence"
+  ],
+  "dependencies": [
+    "class-variance-authority",
+    "@phosphor-icons/react",
+    "@base-ui/react"
+  ],
+  "registryDependencies": [
+    "@kumi/utils",
+    "@kumi/icons",
+    "@kumi/progress",
+    "@kumi/badge",
+    "@kumi/button"
+  ],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "variants": {
+    "variant": [
+      "default",
+      "plain"
+    ],
+    "size": [
+      "sm",
+      "default",
+      "lg"
+    ]
+  }
+}

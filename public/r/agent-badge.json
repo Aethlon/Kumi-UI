@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "agent-badge",
+  "title": "Agent Badge",
+  "description": "Run-status pill or tonal dotmatrix badge for a model id or short agent label.",
+  "registryDependencies": [
+    "agent-ui",
+    "badge",
+    "utils"
+  ],
+  "files": [
+    {
+      "path": ".kumi-registry/agent-badge.tsx",
+      "content": "import { AgentStatusPill, type AgentPillStatus } from \"@/components/ui/agent-ui\"\nimport { Badge } from \"@/components/ui/badge\"\nimport { cn } from \"@/lib/utils\"\n\nimport { agentBadgeVariants, type AgentBadgeVariantProps } from \"./agent-badge.variants\"\nimport type { AgentBadgeProps, AgentBadgeStatus } from \"./agent-badge.types\"\n\nconst STATUS_LABEL: Record<AgentBadgeStatus, string> = {\n  online: \"Online\",\n  busy: \"Busy\",\n  running: \"Running\",\n  idle: \"Idle\",\n  offline: \"Offline\",\n  paused: \"Paused\",\n  error: \"Failed\",\n  complete: \"Done\",\n}\n\nfunction toPillStatus(status: AgentBadgeStatus): AgentPillStatus {\n  if (status === \"running\" || status === \"busy\" || status === \"online\") return \"running\"\n  if (status === \"complete\") return \"done\"\n  if (status === \"error\") return \"failed\"\n  if (status === \"paused\") return \"paused\"\n  return \"idle\"\n}\n\n/**\n * Compact telemetry badge for agents: a run-status pill when `status`\n * is given, otherwise a tonal dotmatrix badge for a model id or any\n * short custom label. Built on the shared Badge primitive.\n */\nfunction AgentBadge({\n  status,\n  label,\n  model,\n  icon,\n  tone = \"neutral\",\n  size = \"md\",\n  className,\n  children,\n  ...props\n}: AgentBadgeProps & AgentBadgeVariantProps) {\n  if (status && !label && !model) {\n    return (\n      <span data-slot=\"agent-badge\" data-status={status} className={cn(\"inline-flex shrink-0\", className)} {...props}>\n        <AgentStatusPill status={toPillStatus(status)} label={STATUS_LABEL[status]} />\n      </span>\n    )\n  }\n\n  const text = label ?? model ?? children\n\n  return (\n    <Badge\n      variant=\"outline\"\n      data-slot=\"agent-badge\"\n      data-tone={tone ?? \"neutral\"}\n      data-status={status}\n      className={cn(\"border-transparent\", agentBadgeVariants({ tone, size }), className)}\n      {...props}\n    >\n      {icon}\n      {text}\n    </Badge>\n  )\n}\n\nexport { AgentBadge }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

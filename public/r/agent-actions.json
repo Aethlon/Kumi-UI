@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "agent-actions",
+  "title": "Agent Actions",
+  "description": "Action cluster toolbar for inspect, handoff, pause and stop on one agent.",
+  "dependencies": [
+    "@phosphor-icons/react"
+  ],
+  "registryDependencies": [
+    "button",
+    "utils"
+  ],
+  "files": [
+    {
+      "path": ".kumi-registry/agent-actions.tsx",
+      "content": "import { ArrowsLeftRight, Eye, Pause, Square } from \"@phosphor-icons/react\"\n\nimport { cn } from \"@/lib/utils\"\n\nimport { Button } from \"@/components/ui/button\"\nimport { agentActionsVariants, type AgentActionsVariantProps } from \"./agent-actions.variants\"\nimport type { AgentActionItem, AgentActionsProps } from \"./agent-actions.types\"\n\nconst DEFAULT_ACTIONS: AgentActionItem[] = [\n  { id: \"inspect\", label: \"Inspect\", icon: <Eye weight=\"light\" aria-hidden=\"true\" />, variant: \"primary\" },\n  { id: \"handoff\", label: \"Handoff\", icon: <ArrowsLeftRight weight=\"light\" aria-hidden=\"true\" /> },\n  { id: \"pause\", label: \"Pause\", icon: <Pause weight=\"light\" aria-hidden=\"true\" />, variant: \"secondary\" },\n  { id: \"stop\", label: \"Stop\", icon: <Square weight=\"light\" aria-hidden=\"true\" />, variant: \"destructive\" },\n]\n\nfunction toButtonVariant(action: AgentActionItem) {\n  if (action.variant === \"primary\") return \"default\" as const\n  if (action.variant === \"destructive\") return \"destructive\" as const\n  if (action.variant === \"ghost\") return \"ghost\" as const\n  return \"secondary\" as const\n}\n\nfunction AgentActions({\n  actions,\n  label = \"Agent actions\",\n  onAction,\n  className,\n  variant,\n  size,\n  align,\n  orientation,\n  children,\n  ...props\n}: AgentActionsProps & AgentActionsVariantProps) {\n  const items = actions ?? DEFAULT_ACTIONS\n  const buttonSize = size === \"lg\" ? \"default\" : size === \"sm\" ? \"xs\" : \"sm\"\n\n  return (\n    <div\n      data-slot=\"agent-actions\"\n      role=\"toolbar\"\n      aria-label={label}\n      aria-orientation={orientation === \"stacked\" ? \"vertical\" : \"horizontal\"}\n      className={cn(agentActionsVariants({ variant, size, align, orientation }), className)}\n      {...props}\n    >\n      {children ??\n        items.map((action) => (\n          <Button\n            key={action.id}\n            type=\"button\"\n            variant={toButtonVariant(action)}\n            size={buttonSize}\n            disabled={action.disabled}\n            aria-label={action.ariaLabel}\n            onClick={() => onAction?.(action.id, action)}\n          >\n            {action.icon ? <span data-icon=\"inline-start\" className=\"inline-flex shrink-0\">{action.icon}</span> : null}\n            <span className=\"truncate\">{action.label}</span>\n            {action.shortcut ? (\n              <span className=\"font-dotmatrix text-[0.65rem] text-muted-foreground\">{action.shortcut}</span>\n            ) : null}\n          </Button>\n        ))}\n    </div>\n  )\n}\n\nexport { AgentActions }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

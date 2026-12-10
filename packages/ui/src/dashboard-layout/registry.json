@@ -1,0 +1,16 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "dashboard-layout",
+  "type": "registry:ui",
+  "title": "Dashboard Layout",
+  "description": "Dashboard shell with sidebar landmark plus header, main, and footer column slots.",
+  "category": "Core",
+  "version": "0.1.0",
+  "status": "stable",
+  "tags": ["layout", "dashboard", "shell", "sidebar"],
+  "dependencies": ["class-variance-authority"],
+  "registryDependencies": ["@kumi/utils", "@kumi/icons", "@kumi/ui/button"],
+  "files": [{ "path": "packages/ui/src/dashboard-layout/dashboard-layout.tsx", "type": "registry:ui" }],
+  "capabilities": { "ssr": true, "darkMode": true, "keyboardNavigation": true, "responsive": true, "reducedMotion": true },
+  "variants": { "surface": ["default", "muted"], "side": ["left", "right"] }
+}

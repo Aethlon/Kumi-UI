@@ -1,0 +1,31 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "bottom-banner",
+  "type": "registry:ui",
+  "title": "Bottom Banner",
+  "description": "Full-width dismissible bar at the bottom of a page or panel, with tone glyph, meta badge, action and close; optionally fixed to the viewport bottom.",
+  "category": "Overlays",
+  "version": "0.1.0",
+  "status": "stable",
+  "tags": ["bottom-banner", "announcement", "notice", "dismissible"],
+  "files": [
+    {
+      "path": "packages/ui/src/bottom-banner/bottom-banner.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "dependencies": ["@base-ui/react", "class-variance-authority"],
+  "registryDependencies": ["@kumi/icons", "@kumi/utils", "badge", "button"],
+  "variants": {
+    "variant": ["default", "brand", "success", "warning", "error"],
+    "size": ["sm", "default"],
+    "fixed": [true, false]
+  }
+}

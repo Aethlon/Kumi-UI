@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "worker-status",
+  "title": "Worker status",
+  "description": "Status pill or dot-plus-label for a worker or run, with running, waiting, queued, done and failed states.",
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "path": ".kumi-registry/worker-status.tsx",
+      "content": "import { cn } from \"@/lib/utils\"\n\nimport type { WorkerStatusProps } from \"./worker-status.types\"\nimport {\n  workerStatusDotVariants,\n  workerStatusVariants,\n  type WorkerStatusValue,\n  type WorkerStatusVariantProps,\n} from \"./worker-status.variants\"\n\nconst DEFAULT_LABELS: Record<WorkerStatusValue, string> = {\n  running: \"Running\",\n  waiting: \"Needs you\",\n  queued: \"Queued\",\n  done: \"Done\",\n  failed: \"Failed\",\n  paused: \"Paused\",\n  idle: \"Idle\",\n  offline: \"Offline\",\n}\n\nfunction WorkerStatus({\n  status = \"idle\",\n  appearance,\n  size,\n  label,\n  children,\n  className,\n  ...props\n}: WorkerStatusProps & WorkerStatusVariantProps) {\n  const resolved: WorkerStatusValue = status ?? \"idle\"\n  const text = children ?? label ?? DEFAULT_LABELS[resolved]\n\n  return (\n    <span\n      data-slot=\"worker-status\"\n      data-status={resolved}\n      data-appearance={appearance ?? \"pill\"}\n      className={cn(workerStatusVariants({ status: resolved, appearance, size }), className)}\n      {...props}\n    >\n      <span aria-hidden className={workerStatusDotVariants({ status: resolved })} />\n      <span>{text}</span>\n    </span>\n  )\n}\n\nexport { WorkerStatus }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

@@ -1,0 +1,159 @@
+import * as React from "react"
+import { CaretRight } from "@phosphor-icons/react"
+
+import { cn } from "@kumi/utils"
+import { WorkerStatus } from "../worker-status/worker-status"
+import type { RunListItem, RunListProps } from "./run-list.types"
+import { runListVariants, type RunListVariantProps } from "./run-list.variants"
+
+type RunFilter = "all" | "running" | "done" | "failed"
+
+const FILTERS: { value: RunFilter; label: string }[] = [
+  { value: "all", label: "All" },
+  { value: "running", label: "Running" },
+  { value: "done", label: "Done" },
+  { value: "failed", label: "Failed" },
+]
+
+function metaLine(run: RunListItem): string | undefined {
+  const parts = [
+    run.duration,
+    run.tokens === undefined ? undefined : `${run.tokens.toLocaleString()} tok`,
+    run.meta,
+  ].filter(Boolean)
+  return parts.length > 0 ? parts.join(" · ") : undefined
+}
+
+function RunList({
+  title = "Runs",
+  subtitle,
+  runs,
+  selectedId: selectedIdProp,
+  defaultSelectedId,
+  onSelect,
+  filterable = false,
+  emptyTitle = "No runs yet.",
+  variant,
+  className,
+  ...props
+}: RunListProps & RunListVariantProps) {
+  const [internalSelectedId, setInternalSelectedId] = React.useState<string | undefined>(
+    defaultSelectedId ?? runs[0]?.id,
+  )
+  const [filter, setFilter] = React.useState<RunFilter>("all")
+  const selectedId = selectedIdProp ?? internalSelectedId
+
+  const visibleRuns =
+    filterable && filter !== "all" ? runs.filter((run) => run.status === filter) : runs
+
+  function select(run: RunListItem) {
+    if (selectedIdProp === undefined) setInternalSelectedId(run.id)
+    onSelect?.(run)
+  }
+
+  return (
+    <section
+      data-slot="run-list"
+      aria-label={title}
+      className={cn(runListVariants({ variant }), className)}
+      {...props}
+    >
+      <div className="flex items-baseline justify-between gap-3 px-1">
+        <div className="flex min-w-0 items-baseline gap-2">
+          <h3 className="truncate text-sm font-normal text-foreground">{title}</h3>
+          {subtitle ? (
+            <p className="truncate text-xs font-normal text-muted-foreground">{subtitle}</p>
+          ) : null}
+        </div>
+        <p className="shrink-0 font-dotmatrix text-xs text-muted-foreground tabular-nums">
+          {runs.length} {runs.length === 1 ? "run" : "runs"}
+        </p>
+      </div>
+
+      {filterable ? (
+        <div
+          className="flex flex-wrap items-center gap-1 px-1"
+          role="group"
+          aria-label="Filter runs by status"
+        >
+          {FILTERS.map((item) => (
+            <button
+              key={item.value}
+              type="button"
+              aria-pressed={filter === item.value}
+              onClick={() => setFilter(item.value)}
+              className={cn(
+                "min-h-9 rounded-md px-2.5 py-1 font-dotmatrix text-[0.65rem] uppercase transition-colors duration-150 ease-[var(--ease-snappy)] motion-reduce:transition-none outline-none focus-visible:ring-3 focus-visible:ring-ring/50 sm:min-h-7",
+                filter === item.value
+                  ? "bg-muted text-foreground shadow-[var(--shadow-surface)]"
+                  : "text-muted-foreground hover:text-foreground",
+              )}
+            >
+              {item.label}
+            </button>
+          ))}
+        </div>
+      ) : null}
+
+      {visibleRuns.length > 0 ? (
+        <ul className="grid gap-1" aria-label="Runs">
+          {visibleRuns.map((run) => {
+            const selected = run.id === selectedId
+            const meta = metaLine(run)
+            return (
+              <li key={run.id}>
+                <button
+                  type="button"
+                  data-selected={selected || undefined}
+                  aria-current={selected || undefined}
+                  aria-label={run.title}
+                  onClick={() => select(run)}
+                  className={cn(
+                    "flex min-h-11 w-full min-w-0 items-center gap-2.5 rounded-xl px-3 py-2 text-left outline-none transition-colors duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none focus-visible:ring-3 focus-visible:ring-ring/50",
+                    selected ? "bg-muted shadow-[var(--shadow-surface)]" : "hover:bg-muted/60",
+                  )}
+                >
+                  <span className="flex min-w-0 flex-1 flex-col gap-0.5">
+                    <span className="flex min-w-0 items-baseline justify-between gap-2">
+                      <span className="truncate text-sm font-normal text-foreground">
+                        {run.title}
+                      </span>
+                      {run.startedAt ? (
+                        <span className="shrink-0 font-dotmatrix text-[0.68rem] text-muted-foreground tabular-nums">
+                          {run.startedAt}
+                        </span>
+                      ) : null}
+                    </span>
+                    <span className="flex min-w-0 flex-wrap items-center gap-x-2.5 gap-y-0.5">
+                      <WorkerStatus status={run.status} appearance="plain" />
+                      {meta ? (
+                        <span className="truncate font-dotmatrix text-[0.68rem] text-muted-foreground tabular-nums">
+                          {meta}
+                        </span>
+                      ) : null}
+                    </span>
+                  </span>
+                  <CaretRight
+                    size={14}
+                    weight="light"
+                    aria-hidden
+                    className={cn(
+                      "shrink-0 text-muted-foreground transition-opacity duration-150 ease-[var(--ease-snappy)] motion-reduce:transition-none",
+                      selected ? "opacity-100" : "opacity-0",
+                    )}
+                  />
+                </button>
+              </li>
+            )
+          })}
+        </ul>
+      ) : (
+        <p className="px-2 py-3 text-sm font-normal text-muted-foreground">
+          {runs.length === 0 ? emptyTitle : "No runs match this filter."}
+        </p>
+      )}
+    </section>
+  )
+}
+
+export { RunList }

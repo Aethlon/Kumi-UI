@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "composer-footer-bar",
+  "title": "Composer footer bar",
+  "description": "Keyboard-hint, counter, and actions strip that sits under a composer field.",
+  "registryDependencies": [
+    "kbd",
+    "utils"
+  ],
+  "files": [
+    {
+      "path": ".kumi-registry/composer-footer-bar.tsx",
+      "content": "import { cn } from \"@/lib/utils\"\n\nimport { Kbd } from \"@/components/ui/kbd\"\nimport { composerFooterBarVariants, type ComposerFooterBarVariantProps } from \"./composer-footer-bar.variants\"\nimport type { ComposerFooterBarProps } from \"./composer-footer-bar.types\"\n\nfunction ComposerFooterBar({\n  className,\n  variant,\n  size,\n  hint,\n  showKeyboardHints = true,\n  counter,\n  actions,\n  children,\n  ...props\n}: ComposerFooterBarProps & ComposerFooterBarVariantProps) {\n  const rightActions = actions ?? children\n\n  return (\n    <div\n      data-slot=\"composer-footer-bar\"\n      className={cn(composerFooterBarVariants({ variant, size }), className)}\n      {...props}\n    >\n      <span className=\"flex min-w-0 items-center gap-1.5\">\n        {hint ??\n          (showKeyboardHints ? (\n            <>\n              <Kbd className=\"px-1 py-0 text-[0.65rem]\">↵</Kbd>\n              <span className=\"truncate\">send</span>\n              <Kbd className=\"px-1 py-0 text-[0.65rem]\">⇧↵</Kbd>\n              <span className=\"hidden truncate sm:inline\">new line</span>\n            </>\n          ) : null)}\n      </span>\n      {(counter || rightActions) ? (\n        <span className=\"ml-auto flex shrink-0 items-center gap-2\">\n          {counter ? <span className=\"tabular-nums\">{counter}</span> : null}\n          {rightActions}\n        </span>\n      ) : null}\n    </div>\n  )\n}\n\nexport { ComposerFooterBar }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

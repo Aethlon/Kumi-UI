@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "field-label",
+  "title": "Field Label",
+  "description": "Accessible label for one control, with required and optional markers.",
+  "registryDependencies": [
+    "required-mark",
+    "utils"
+  ],
+  "files": [
+    {
+      "path": ".kumi-registry/field-label.tsx",
+      "content": "import { cn } from \"@/lib/utils\"\n\nimport { RequiredMark } from \"@/components/ui/required-mark\"\n\nimport type { FieldLabelProps } from \"./field-label.types\"\nimport { fieldLabelVariants, type FieldLabelVariantProps } from \"./field-label.variants\"\n\nfunction FieldLabel({\n  className,\n  required = false,\n  optional = false,\n  size,\n  children,\n  ...props\n}: FieldLabelProps & FieldLabelVariantProps) {\n  return (\n    <label\n      data-slot=\"field-label\"\n      className={cn(fieldLabelVariants({ size }), className)}\n      {...props}\n    >\n      <span className=\"min-w-0\">{children}</span>\n      {required ? <RequiredMark size={size === \"sm\" ? \"sm\" : \"default\"} /> : null}\n      {!required && optional ? (\n        <span className=\"font-dotmatrix text-xs text-muted-foreground\">(optional)</span>\n      ) : null}\n    </label>\n  )\n}\n\nexport { FieldLabel }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

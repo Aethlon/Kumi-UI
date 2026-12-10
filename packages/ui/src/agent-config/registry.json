@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "agent-config",
+  "type": "registry:ui",
+  "title": "Agent Config",
+  "description": "Read-only configuration summary rows for model, temperature, steps, tools and budget.",
+  "category": "Agents",
+  "version": "0.1.0",
+  "status": "stable",
+  "files": [
+    {
+      "path": "packages/ui/src/agent-config/agent-config.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "dependencies": ["class-variance-authority"],
+  "registryDependencies": ["badge"],
+  "variants": {
+    "variant": ["default", "panel", "quiet"],
+    "size": ["sm", "md", "lg"]
+  },
+  "tags": ["agent-config", "agents", "summary"]
+}

@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "masonry-grid",
+  "title": "Masonry Grid",
+  "description": "Variable-height items in balanced CSS columns that scale from two to four columns.",
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "path": ".kumi-registry/masonry-grid.tsx",
+      "content": "﻿import { Children } from \"react\"\n\nimport { cn } from \"@/lib/utils\"\n\nimport { masonryGridVariants, type MasonryGridVariantProps } from \"./masonry-grid.variants\"\nimport type { MasonryGridProps } from \"./masonry-grid.types\"\n\nfunction MasonryGrid({\n  columns,\n  gap,\n  balance = true,\n  className,\n  children,\n  ...props\n}: MasonryGridProps & MasonryGridVariantProps) {\n  return (\n    <div\n      data-slot=\"masonry-grid\"\n      data-columns={columns ?? \"3\"}\n      className={cn(\n        masonryGridVariants({ columns, gap }),\n        balance ? \"[column-fill:balance]\" : \"[column-fill:auto]\",\n        className,\n      )}\n      {...props}\n    >\n      {Children.map(children, (child, index) => (\n        <div\n          key={index}\n          data-slot=\"masonry-grid-item\"\n          className=\"break-inside-avoid\"\n        >\n          {child}\n        </div>\n      ))}\n    </div>\n  )\n}\n\nexport { MasonryGrid }\r\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

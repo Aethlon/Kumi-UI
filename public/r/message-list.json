@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "message-list",
+  "title": "Message List",
+  "description": "Scrollable, stick-to-bottom message log with a jump-to-latest affordance.",
+  "dependencies": [
+    "@phosphor-icons/react"
+  ],
+  "registryDependencies": [
+    "button",
+    "utils"
+  ],
+  "files": [
+    {
+      "path": ".kumi-registry/message-list.tsx",
+      "content": "import * as React from \"react\"\r\nimport { ArrowDown } from \"@phosphor-icons/react\"\r\n\r\nimport { cn } from \"@/lib/utils\"\r\n\r\nimport { Button } from \"@/components/ui/button\"\r\nimport { messageListVariants, type MessageListVariantProps } from \"./message-list.variants\"\r\nimport type { MessageListProps } from \"./message-list.types\"\r\n\r\nfunction MessageList({\r\n  stickToBottom = true,\r\n  label = \"Messages\",\r\n  emptyLabel = \"No messages yet\",\r\n  variant,\r\n  density,\r\n  className,\r\n  children,\r\n  ...props\r\n}: MessageListProps & MessageListVariantProps) {\r\n  const scrollRef = React.useRef<HTMLDivElement>(null)\r\n  const [pinned, setPinned] = React.useState(true)\r\n  const count = React.Children.count(children)\r\n\r\n  const scrollToBottom = React.useCallback(() => {\r\n    const el = scrollRef.current\r\n    if (el) el.scrollTop = el.scrollHeight\r\n  }, [])\r\n\r\n  React.useEffect(() => {\r\n    if (stickToBottom && pinned) scrollToBottom()\r\n  }, [children, pinned, stickToBottom, scrollToBottom])\r\n\r\n  function handleScroll(event: React.UIEvent<HTMLDivElement>) {\r\n    const el = event.currentTarget\r\n    setPinned(el.scrollHeight - el.scrollTop - el.clientHeight <= 48)\r\n  }\r\n\r\n  return (\r\n    <div\r\n      data-slot=\"message-list\"\r\n      className={cn(messageListVariants({ variant, density }), className)}\r\n      {...props}\r\n    >\r\n      <div\r\n        ref={scrollRef}\r\n        role=\"log\"\r\n        aria-label={label}\r\n        aria-relevant=\"additions\"\r\n        tabIndex={0}\r\n        onScroll={handleScroll}\r\n        className=\"min-h-0 flex-1 overflow-y-auto rounded-md outline-none focus-visible:ring-3 focus-visible:ring-ring/50 motion-safe:scroll-smooth\"\r\n      >\r\n        {count === 0 ? (\r\n          <p className=\"flex h-full min-h-24 items-center justify-center px-4 text-center text-sm font-normal text-muted-foreground\">\r\n            {emptyLabel}\r\n          </p>\r\n        ) : (\r\n          <div data-slot=\"message-list-inner\" className=\"flex min-w-0 flex-col gap-4 py-1\">\r\n            {children}\r\n          </div>\r\n        )}\r\n      </div>\r\n      {stickToBottom && !pinned && count > 0 ? (\r\n        <Button\r\n          type=\"button\"\r\n          size=\"sm\"\r\n          variant=\"secondary\"\r\n          onClick={() => {\r\n            setPinned(true)\r\n            scrollToBottom()\r\n          }}\r\n          className=\"absolute right-3 bottom-3 shadow-[var(--shadow-card)]\"\r\n        >\r\n          <ArrowDown data-icon=\"inline-start\" size={14} weight=\"light\" aria-hidden />\r\n          Latest\r\n        </Button>\r\n      ) : null}\r\n    </div>\r\n  )\r\n}\r\n\r\nexport { MessageList }\r\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

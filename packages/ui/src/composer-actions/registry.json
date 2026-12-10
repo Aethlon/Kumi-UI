@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "composer-actions",
+  "type": "registry:ui",
+  "title": "Composer actions",
+  "description": "Attach, mic, and send/stop action row for generic message composers.",
+  "category": "Composer",
+  "version": "0.1.0",
+  "status": "stable",
+  "files": [
+    {
+      "path": "packages/ui/src/composer-actions/composer-actions.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "tags": ["composer", "actions", "attach", "mic", "send"],
+  "dependencies": ["@phosphor-icons/react"],
+  "registryDependencies": ["icon-button", "send-button"],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "variants": {
+    "variant": ["default", "quiet"],
+    "size": ["sm", "md"]
+  }
+}

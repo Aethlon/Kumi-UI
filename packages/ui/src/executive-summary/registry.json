@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "executive-summary",
+  "type": "registry:ui",
+  "title": "Executive summary",
+  "description": "Hero executive summary with headline, key-number metric tiles and highlights.",
+  "category": "Intelligence",
+  "version": "0.1.0",
+  "status": "stable",
+  "tags": ["executive", "summary", "metrics", "headline", "kpi"],
+  "dependencies": ["@phosphor-icons/react", "class-variance-authority"],
+  "registryDependencies": ["@kumi/utils", "badge", "button"],
+  "files": [
+    {
+      "path": "packages/ui/src/executive-summary/executive-summary.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "variants": {
+    "variant": ["card", "plain"],
+    "density": ["comfortable", "compact"]
+  }
+}

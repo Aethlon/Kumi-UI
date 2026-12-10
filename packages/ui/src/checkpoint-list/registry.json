@@ -1,0 +1,37 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "checkpoint-list",
+  "type": "registry:ui",
+  "title": "Checkpoint list",
+  "description": "Selectable run checkpoints with kind, step, time and a restore action for the selected point.",
+  "category": "Agents",
+  "version": "0.1.0",
+  "status": "stable",
+  "files": [
+    {
+      "path": "packages/ui/src/checkpoint-list/checkpoint-list.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "dependencies": [
+    "@phosphor-icons/react",
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "button",
+    "badge"
+  ],
+  "variants": {
+    "density": [
+      "comfortable",
+      "compact"
+    ]
+  }
+}

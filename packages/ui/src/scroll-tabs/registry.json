@@ -1,0 +1,29 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "scroll-tabs",
+  "type": "registry:ui",
+  "title": "Scroll Tabs",
+  "description": "Horizontally scrollable underline tablist with edge fades for long tab sets; the list scrolls, never the page.",
+  "category": "Navigation",
+  "version": "0.1.0",
+  "status": "stable",
+  "tags": ["tabs", "navigation", "scroll"],
+  "files": [
+    {
+      "path": "packages/ui/src/scroll-tabs/scroll-tabs.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "dependencies": ["class-variance-authority"],
+  "registryDependencies": ["@kumi/utils", "@kumi/tabs"],
+  "variants": {
+    "size": ["sm", "md"]
+  }
+}

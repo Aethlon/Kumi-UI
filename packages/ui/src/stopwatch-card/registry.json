@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "stopwatch-card",
+  "type": "registry:ui",
+  "title": "Stopwatch Card",
+  "description": "An elapsed-time stopwatch with a dotmatrix readout, Start/Pause/Lap/Reset controls and a laps list.",
+  "category": "Developer",
+  "version": "0.1.0",
+  "status": "stable",
+  "tags": ["stopwatch", "lap", "elapsed", "timer", "developer"],
+  "files": [
+    {
+      "path": "packages/ui/src/stopwatch-card/stopwatch-card.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "dependencies": ["@phosphor-icons/react", "class-variance-authority"],
+  "registryDependencies": ["@kumi/utils", "badge", "button"],
+  "variants": {
+    "variant": ["default", "quiet"],
+    "size": ["sm", "md", "lg"]
+  }
+}

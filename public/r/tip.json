@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "tip",
+  "title": "Tip",
+  "description": "Brand-tinted callout for a helpful tip, with optional trailing action and dismiss control.",
+  "dependencies": [
+    "@phosphor-icons/react"
+  ],
+  "registryDependencies": [
+    "button",
+    "icons",
+    "utils"
+  ],
+  "files": [
+    {
+      "path": ".kumi-registry/tip.tsx",
+      "content": "import * as React from \"react\"\n\nimport { Lightbulb } from \"@phosphor-icons/react\"\n\nimport { XIcon } from \"@/lib/icons\"\nimport { cn } from \"@/lib/utils\"\n\nimport { Button } from \"@/components/ui/button\"\nimport { tipVariants, type TipVariantProps } from \"./tip.variants\"\nimport type { TipProps } from \"./tip.types\"\n\nfunction Tip({\n  title,\n  icon,\n  action,\n  dismissible = false,\n  onDismiss,\n  variant,\n  size,\n  className,\n  children,\n  ...props\n}: TipProps & TipVariantProps) {\n  const [dismissed, setDismissed] = React.useState(false)\n\n  if (dismissed) return null\n\n  const glyph =\n    icon === undefined ? (\n      <Lightbulb size={16} weight=\"light\" aria-hidden className=\"text-brand\" />\n    ) : (\n      icon\n    )\n\n  return (\n    <div\n      data-slot=\"tip\"\n      role=\"note\"\n      className={cn(tipVariants({ variant, size }), className)}\n      {...props}\n    >\n      {glyph ? (\n        <span\n          data-slot=\"tip-icon\"\n          className=\"mt-px shrink-0 text-brand [&>svg]:size-4\"\n        >\n          {glyph}\n        </span>\n      ) : null}\n      <div data-slot=\"tip-body\" className=\"flex min-w-0 flex-1 flex-col gap-1\">\n        {title ? (\n          <span data-slot=\"tip-title\" className=\"font-normal text-foreground\">\n            {title}\n          </span>\n        ) : null}\n        {children ? (\n          <span data-slot=\"tip-content\" className=\"min-w-0 font-normal\">\n            {children}\n          </span>\n        ) : null}\n      </div>\n      {action ? (\n        <div data-slot=\"tip-action\" className=\"flex shrink-0 items-center gap-1.5\">\n          {action}\n        </div>\n      ) : null}\n      {dismissible ? (\n        <Button\n          type=\"button\"\n          variant=\"ghost\"\n          size=\"icon-xs\"\n          aria-label=\"Dismiss tip\"\n          data-slot=\"tip-dismiss\"\n          className=\"-mt-0.5 shrink-0\"\n          onClick={() => {\n            setDismissed(true)\n            onDismiss?.()\n          }}\n        >\n          <XIcon aria-hidden />\n        </Button>\n      ) : null}\n    </div>\n  )\n}\n\nexport { Tip }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

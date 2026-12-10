@@ -7,7 +7,7 @@ import { XIcon } from "@kumi/icons"
 import { cn } from "@kumi/utils"
 
 import { NEW_COMPONENT_SLUGS } from "../catalog"
-import { DEMOS, demosByCategory } from "../demos"
+import { DEMOS, NEW_DEMOS, demosByCategory } from "../demos"
 import { navigate } from "../route"
 
 /*
@@ -16,11 +16,11 @@ import { navigate } from "../route"
  * preview at /components/<slug>.
  */
 
-const NEW_TAB = `New (${NEW_COMPONENT_SLUGS.size})`
+const NEW_TAB = `New (${NEW_DEMOS.length})`
 
 const CATEGORIES: string[] = [
   "All",
-  NEW_TAB,
+  ...(NEW_DEMOS.length > 0 ? [NEW_TAB] : []),
   ...demosByCategory().map((group) => group.category),
 ]
 

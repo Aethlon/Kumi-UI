@@ -1,0 +1,185 @@
+import * as React from "react"
+import { Check, FileText, MagnifyingGlass } from "@phosphor-icons/react"
+
+import { cn } from "@kumi/utils"
+
+import { Badge } from "../badge/badge"
+import { Button } from "../button/button"
+import { Input } from "../input/input"
+import { templatePickerVariants, type TemplatePickerVariantProps } from "./template-picker.variants"
+import type { TemplatePickerProps } from "./template-picker.types"
+
+const DEFAULT_TEMPLATES: NonNullable<TemplatePickerProps["templates"]> = [
+  {
+    id: "release",
+    title: "Release notes",
+    description: "Shipped work, fixes, and upgrades",
+    category: "Product",
+    body: "## Release notes\n\n### Shipped\n- \n\n### Fixed\n- \n\n### Upgrade notes\n- ",
+  },
+  {
+    id: "incident",
+    title: "Incident update",
+    description: "Status, impact, and next update time",
+    category: "Ops",
+    body: "Status: investigating\nImpact: \nNext update: ",
+  },
+  {
+    id: "welcome",
+    title: "Welcome message",
+    description: "Greet a new teammate or customer",
+    category: "People",
+    body: "Welcome aboard! Here is everything you need for day one:\n1. \n2. \n3. ",
+  },
+  {
+    id: "retro",
+    title: "Retrospective",
+    description: "Went well, to improve, actions",
+    category: "People",
+    body: "### Went well\n- \n\n### To improve\n- \n\n### Actions\n- [ ] ",
+  },
+]
+
+/*
+ * TemplatePicker — search templates, select one (radiogroup), preview its
+ * body, then "Use template" hands the template to the caller.
+ */
+function TemplatePicker({
+  label = "Templates",
+  value,
+  defaultValue,
+  onValueChange,
+  onTemplateSelect,
+  templates = DEFAULT_TEMPLATES,
+  disabled = false,
+  variant,
+  size,
+  className,
+  id,
+  ...props
+}: TemplatePickerProps & TemplatePickerVariantProps) {
+  const generatedId = React.useId().replace(/:/g, "")
+  const fieldId = id ?? `template-picker-${generatedId}`
+  const searchId = `${fieldId}-search`
+  const [internal, setInternal] = React.useState(defaultValue ?? templates[0]?.id ?? "")
+  const [query, setQuery] = React.useState("")
+  const selectedId = value ?? internal
+  const selected = templates.find((template) => template.id === selectedId) ?? null
+
+  const visible = React.useMemo(() => {
+    const q = query.trim().toLowerCase()
+    if (q === "") return templates
+    return templates.filter(
+      (template) =>
+        template.title.toLowerCase().includes(q) ||
+        (template.description ?? "").toLowerCase().includes(q) ||
+        (template.category ?? "").toLowerCase().includes(q),
+    )
+  }, [query, templates])
+
+  function select(templateId: string) {
+    if (value === undefined) setInternal(templateId)
+    onValueChange?.(templateId)
+  }
+
+  return (
+    <div data-slot="template-picker" className={cn(templatePickerVariants({ variant, size }), className)} {...props}>
+      <div className="flex flex-wrap items-start justify-between gap-2">
+        <div className="min-w-0">
+          <span id={`${fieldId}-label`} className="text-sm font-normal text-foreground">
+            {label}
+          </span>
+          <p className="text-xs font-normal text-muted-foreground">Search, select, preview — then use the template.</p>
+        </div>
+        <Badge variant="outline" className="font-dotmatrix" aria-live="polite">
+          {selected ? selected.title : "none selected"}
+        </Badge>
+      </div>
+
+      <div className="flex flex-col gap-1">
+        <label htmlFor={searchId} className="text-xs font-normal text-muted-foreground">
+          Search templates
+        </label>
+        <div className="relative">
+          <MagnifyingGlass
+            weight="light"
+            aria-hidden="true"
+            className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground"
+          />
+          <Input
+            id={searchId}
+            value={query}
+            disabled={disabled}
+            placeholder="Search by title or category…"
+            className="pl-9"
+            onChange={(event) => setQuery(event.target.value)}
+          />
+        </div>
+      </div>
+
+      {visible.length === 0 ? (
+        <p className="rounded-lg border border-border/35 bg-muted/40 px-3 py-4 text-center text-sm font-normal text-muted-foreground">
+          No templates match “{query}”.
+        </p>
+      ) : (
+        <div
+          role="radiogroup"
+          aria-labelledby={`${fieldId}-label`}
+          className="grid gap-2 sm:grid-cols-2"
+        >
+          {visible.map((template) => {
+            const isSelected = template.id === selectedId
+            return (
+              <button
+                key={template.id}
+                type="button"
+                role="radio"
+                aria-checked={isSelected}
+                disabled={disabled}
+                onClick={() => select(template.id)}
+                className={cn(
+                  "flex min-w-0 flex-col gap-1 rounded-lg border border-border/35 bg-muted/40 px-3 py-2.5 text-left outline-none transition-[background-color,color,border-color,transform] duration-150 ease-[var(--ease-snappy)] motion-reduce:transition-none hover:bg-accent focus-visible:ring-3 focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50",
+                  isSelected && "border-brand bg-accent text-foreground",
+                )}
+              >
+                <span className="flex items-center gap-1.5 text-sm font-normal">
+                  <FileText weight="light" aria-hidden="true" className="size-4 shrink-0 text-brand" />
+                  <span className="truncate">{template.title}</span>
+                  {isSelected ? <Check weight="light" aria-label="selected" className="size-4 shrink-0" /> : null}
+                </span>
+                {template.description ? (
+                  <span className="truncate text-xs font-normal text-muted-foreground">{template.description}</span>
+                ) : null}
+                {template.category ? (
+                  <span className="font-dotmatrix text-xs text-muted-foreground">{template.category}</span>
+                ) : null}
+              </button>
+            )
+          })}
+        </div>
+      )}
+
+      {selected ? (
+        <div className="rounded-lg border border-border/35 bg-muted/40 p-3" aria-live="polite">
+          <p className="pb-1 font-dotmatrix text-xs text-muted-foreground">preview · {selected.title}</p>
+          <pre className="max-h-40 overflow-y-auto font-dotmatrix text-xs whitespace-pre-wrap text-foreground">
+            {selected.body}
+          </pre>
+        </div>
+      ) : null}
+
+      <div className="flex justify-end">
+        <Button
+          type="button"
+          size="sm"
+          disabled={disabled || !selected}
+          onClick={() => selected && onTemplateSelect?.(selected)}
+        >
+          Use template
+        </Button>
+      </div>
+    </div>
+  )
+}
+
+export { TemplatePicker }

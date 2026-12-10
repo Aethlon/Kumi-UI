@@ -1,0 +1,38 @@
+import { fireEvent, render, screen } from "@testing-library/react"
+import { describe, expect, it } from "vitest"
+
+import { DonutChart } from "./donut-chart"
+
+const DATA = [
+  { label: "Search", value: 50 },
+  { label: "Draft", value: 30 },
+  { label: "Review", value: 20 },
+]
+
+describe("DonutChart", () => {
+  it("renders one slice point per datum with percentages", () => {
+    const { container } = render(<DonutChart data={DATA} title="Run share" />)
+    expect(container.querySelector('[data-slot="donut-chart"]')).toBeTruthy()
+    expect(container.querySelectorAll("[data-point]").length).toBe(DATA.length)
+    expect(screen.getByRole("img", { name: /Run share donut chart/ })).toBeTruthy()
+    expect(screen.getByText("Search: 50 (50.0%)")).toBeTruthy()
+    expect(screen.getByText("100")).toBeTruthy()
+  })
+
+  it("highlights a slice on hover and on focus", () => {
+    const { container } = render(<DonutChart data={DATA} title="Run share" />)
+    const points = container.querySelectorAll("[data-point]")
+    fireEvent.mouseOver(points[1])
+    expect(container.querySelector('[data-slot="donut-chart"]')?.getAttribute("data-highlighted-index")).toBe("1")
+    expect(screen.getByText(/Draft · 30 · 30\.0%/)).toBeTruthy()
+    fireEvent.mouseLeave(points[1])
+    fireEvent.focus(points[2])
+    expect(container.querySelector('[data-slot="donut-chart"]')?.getAttribute("data-highlighted-index")).toBe("2")
+  })
+
+  it("renders an empty state without points", () => {
+    const { container } = render(<DonutChart data={[]} />)
+    expect(screen.getByText("No data to chart yet.")).toBeTruthy()
+    expect(container.querySelectorAll("[data-point]").length).toBe(0)
+  })
+})

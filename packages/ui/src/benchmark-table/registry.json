@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "benchmark-table",
+  "type": "registry:ui",
+  "title": "Benchmark Table",
+  "description": "Benchmark runs compared in a table with per-run status, commit labels and a highlighted baseline row.",
+  "category": "Developer",
+  "version": "0.1.0",
+  "status": "stable",
+  "tags": ["benchmark", "table", "runs", "comparison", "developer"],
+  "files": [
+    {
+      "path": "packages/ui/src/benchmark-table/benchmark-table.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "dependencies": ["@phosphor-icons/react", "class-variance-authority"],
+  "registryDependencies": ["@kumi/utils", "badge"],
+  "variants": {
+    "variant": ["default", "quiet"],
+    "size": ["sm", "md", "lg"]
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "smart-chart",
+  "type": "registry:ui",
+  "title": "Smart Chart",
+  "description": "Hand-drawn SVG bar chart with selectable bars and an AI insight callout.",
+  "category": "Intelligence",
+  "version": "0.1.0",
+  "status": "stable",
+  "files": [
+    {
+      "path": "packages/ui/src/smart-chart/smart-chart.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "dependencies": ["@phosphor-icons/react", "class-variance-authority"],
+  "registryDependencies": [],
+  "tags": ["smart", "chart", "bars", "insight", "ai"],
+  "variants": {
+    "variant": ["default", "quiet"]
+  }
+}

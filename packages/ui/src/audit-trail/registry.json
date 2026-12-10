@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "audit-trail",
+  "type": "registry:ui",
+  "title": "Audit Trail",
+  "description": "Chronological, filterable trail of audit entries composed from AuditCardPro cards on a timeline rail.",
+  "category": "Intelligence",
+  "version": "0.1.0",
+  "status": "stable",
+  "files": [
+    {
+      "path": "packages/ui/src/audit-trail/audit-trail.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "dependencies": ["@phosphor-icons/react", "class-variance-authority"],
+  "registryDependencies": ["audit-card-pro", "button"],
+  "variants": {
+    "variant": ["default", "muted", "quiet"],
+    "size": ["sm", "default", "lg"]
+  },
+  "tags": ["audit-trail", "intelligence", "audit", "timeline", "provenance"]
+}

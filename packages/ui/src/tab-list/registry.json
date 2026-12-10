@@ -1,0 +1,34 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "tab-list",
+  "type": "registry:ui",
+  "title": "Tab List",
+  "description": "Generic items-driven tablist wrapper over Tabs with optional id-matched panels.",
+  "category": "Navigation",
+  "version": "0.1.0",
+  "status": "stable",
+  "files": [
+    {
+      "path": "packages/ui/src/tab-list/tab-list.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "dependencies": [
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "tabs"
+  ],
+  "variants": {
+    "variant": ["default", "line"],
+    "orientation": ["horizontal", "vertical"],
+    "size": ["sm", "md"]
+  }
+}

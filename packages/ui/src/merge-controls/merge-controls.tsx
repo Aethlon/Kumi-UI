@@ -1,0 +1,148 @@
+import * as React from "react"
+import { CaretDown, Check, GitMerge } from "@phosphor-icons/react"
+
+import { cn } from "@kumi/utils"
+
+import { Button } from "../button/button"
+import { mergeControlsVariants, type MergeControlsVariantProps } from "./merge-controls.variants"
+
+export type MergeStrategy = "merge-commit" | "squash" | "rebase"
+
+export interface MergeControlsProps extends Omit<React.HTMLAttributes<HTMLDivElement>, "onChange"> {
+  /** Card title. */
+  title?: string
+  /** Whether the pull request can be merged right now. */
+  canMerge: boolean
+  /** Reason shown when merging is blocked, e.g. "Checks are still running". */
+  blockedReason?: string
+  /** Checks summary shown beside the actions, e.g. "6/6 checks passing". */
+  checksLabel?: string
+  /** Called with the selected strategy when the merge button is pressed. */
+  onMerge?: (strategy: MergeStrategy) => void
+}
+
+const STRATEGIES: { value: MergeStrategy; label: string; description: string }[] = [
+  { value: "merge-commit", label: "Create a merge commit", description: "Preserve branch history" },
+  { value: "squash", label: "Squash and merge", description: "One commit for the whole PR" },
+  { value: "rebase", label: "Rebase and merge", description: "Linear history, fast-forward" },
+]
+
+function MergeControls({
+  title = "Merge pull request",
+  canMerge,
+  blockedReason,
+  checksLabel,
+  onMerge,
+  variant,
+  size,
+  className,
+  ...props
+}: MergeControlsProps & MergeControlsVariantProps) {
+  const [open, setOpen] = React.useState(false)
+  const [strategy, setStrategy] = React.useState<MergeStrategy>("merge-commit")
+  const selected = STRATEGIES.find((entry) => entry.value === strategy) ?? STRATEGIES[0]
+  const panelId = React.useId()
+
+  const choose = (value: MergeStrategy) => {
+    setStrategy(value)
+    setOpen(false)
+  }
+
+  return (
+    <div
+      data-slot="merge-controls"
+      data-can-merge={canMerge ? "true" : "false"}
+      className={cn(mergeControlsVariants({ variant, size }), className)}
+      onKeyDown={(event) => {
+        if (event.key === "Escape") setOpen(false)
+      }}
+      {...props}
+    >
+      <p className="flex min-w-0 items-center gap-1.5 text-sm font-normal text-foreground">
+        <GitMerge size={16} weight="light" aria-hidden className="shrink-0 text-muted-foreground" />
+        <span className="truncate">{title}</span>
+      </p>
+
+      <div className="relative flex items-stretch gap-2">
+        <Button
+          type="button"
+          className="flex-1"
+          disabled={!canMerge}
+          onClick={() => onMerge?.(strategy)}
+        >
+          <GitMerge data-icon="inline-start" size={14} weight="light" aria-hidden />
+          {selected.label === "Create a merge commit" ? "Merge pull request" : selected.label}
+        </Button>
+        <Button
+          type="button"
+          variant="secondary"
+          size="icon"
+          disabled={!canMerge}
+          aria-haspopup="menu"
+          aria-expanded={open}
+          aria-controls={panelId}
+          aria-label="Merge options"
+          onClick={() => setOpen((value) => !value)}
+        >
+          <CaretDown
+            size={14}
+            weight="light"
+            aria-hidden
+            className={cn("transition-transform duration-150 ease-[var(--ease-snappy)] motion-reduce:transition-none", open && "rotate-180")}
+          />
+        </Button>
+
+        {open ? (
+          <div
+            id={panelId}
+            role="menu"
+            aria-label="Merge strategy"
+            className="absolute top-full right-0 z-20 mt-2 flex w-64 max-w-[calc(100vw-2rem)] flex-col gap-1 rounded-xl border border-border/35 bg-popover p-1.5 text-popover-foreground shadow-[var(--shadow-modal)]"
+          >
+            {STRATEGIES.map((entry) => {
+              const active = entry.value === strategy
+              return (
+                <button
+                  key={entry.value}
+                  type="button"
+                  role="menuitemradio"
+                  aria-checked={active}
+                  onClick={() => choose(entry.value)}
+                  className="flex w-full items-start gap-2 rounded-lg px-2 py-1.5 text-left transition-[background-color,color,transform] duration-150 ease-[var(--ease-snappy)] hover:bg-accent hover:text-accent-foreground focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none data-highlighted:bg-accent data-highlighted:text-accent-foreground"
+                  data-highlighted={active || undefined}
+                >
+                  <span className="mt-0.5 flex size-4 shrink-0 items-center justify-center" aria-hidden>
+                    {active ? <Check size={14} weight="light" /> : null}
+                  </span>
+                  <span className="min-w-0">
+                    <span className="block truncate text-xs font-normal">{entry.label}</span>
+                    <span className="block truncate text-xs font-normal text-muted-foreground">{entry.description}</span>
+                  </span>
+                </button>
+              )
+            })}
+          </div>
+        ) : null}
+      </div>
+
+      <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-normal text-muted-foreground">
+        <span>
+          Strategy: <span className="text-foreground">{selected.label}</span>
+        </span>
+        {checksLabel ? <span className="font-dotmatrix tabular-nums">{checksLabel}</span> : null}
+      </div>
+
+      {!canMerge ? (
+        <p className="text-xs font-normal text-rx-amber" role="status">
+          {blockedReason ?? "This pull request cannot be merged right now."}
+        </p>
+      ) : (
+        <p className="text-xs font-normal text-muted-foreground" role="status">
+          Ready to merge.
+        </p>
+      )}
+    </div>
+  )
+}
+
+export { MergeControls }

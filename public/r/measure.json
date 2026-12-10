@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "measure",
+  "title": "Measure",
+  "description": "Readable line-length wrapper with narrow, default, wide and full widths.",
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "path": ".kumi-registry/measure.tsx",
+      "content": "import { cn } from \"@/lib/utils\"\n\nimport { measureVariants, type MeasureVariantProps } from \"./measure.variants\"\nimport type { MeasureProps } from \"./measure.types\"\n\nfunction Measure({\n  size,\n  align,\n  className,\n  children,\n  ...props\n}: MeasureProps & MeasureVariantProps) {\n  return (\n    <div\n      data-slot=\"measure\"\n      className={cn(measureVariants({ size, align }), className)}\n      {...props}\n    >\n      {children}\n    </div>\n  )\n}\n\nexport { Measure }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

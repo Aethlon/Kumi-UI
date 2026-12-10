@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "timeline-scrubber",
+  "type": "registry:ui",
+  "title": "Timeline Scrubber",
+  "description": "Ruler timeline with a playhead slider, event markers and a play control.",
+  "category": "Data display",
+  "version": "0.1.0",
+  "status": "stable",
+  "tags": ["timeline", "scrubber", "playhead", "ruler", "slider"],
+  "dependencies": ["@base-ui/react", "@phosphor-icons/react", "class-variance-authority"],
+  "registryDependencies": ["@kumi/utils", "@kumi/slider", "@kumi/button", "@kumi/badge"],
+  "files": [
+    {
+      "path": "packages/ui/src/timeline-scrubber/timeline-scrubber.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "variants": {
+    "variant": ["default", "quiet"],
+    "size": ["sm", "md", "lg"]
+  }
+}

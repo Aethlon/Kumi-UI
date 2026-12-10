@@ -1,0 +1,16 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "run-replay",
+  "type": "registry:ui",
+  "title": "Run Replay",
+  "description": "Replay scrubber for a finished run with play/pause state, time readout and markers.",
+  "category": "Agents",
+  "version": "0.1.0",
+  "status": "stable",
+  "files": [{ "path": "packages/ui/src/run-replay/run-replay.tsx", "type": "registry:ui" }],
+  "capabilities": { "ssr": true, "darkMode": true, "keyboardNavigation": true, "responsive": true, "reducedMotion": true },
+  "dependencies": ["@phosphor-icons/react", "class-variance-authority"],
+  "registryDependencies": ["button", "badge"],
+  "variants": { "variant": ["default", "quiet", "inset"], "size": ["sm", "md", "lg"] },
+  "tags": ["run-replay", "agents", "scrubber", "playback"]
+}

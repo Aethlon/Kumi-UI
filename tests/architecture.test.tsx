@@ -43,6 +43,28 @@ function sourceFiles(dir: string): string[] {
   })
 }
 
+/**
+ * Module specifiers of real import/export statements matching `prefix`.
+ * Anchored to statement-start keywords (mirrors check-boundaries.mjs) so
+ * `from "..."` appearing inside code-sample string literals in examples
+ * (diff snippets quoting `import { theme } from "@kumi/tokens"`) is not
+ * mistaken for an actual import.
+ */
+function importSpecifiers(source: string, prefix: RegExp): string[] {
+  const found: string[] = []
+  const patterns = [
+    /(?:^|\n)[ \t]*(?:import|export)\b[\s\S]*?\bfrom\s*"([^"\n]+)"/g,
+    /(?:^|\n)[ \t]*import\s*"([^"\n]+)"/g,
+    /(?:^|\n)[^\n]*?\bimport\s*\(\s*"([^"\n]+)"/g,
+  ]
+  for (const pattern of patterns) {
+    for (const match of source.matchAll(pattern)) {
+      if (prefix.test(match[1])) found.push(match[1])
+    }
+  }
+  return found
+}
+
 describe("packages/ui component contract", () => {
   const folders = componentFolders()
 
@@ -118,8 +140,8 @@ describe("packages/ui component contract", () => {
     const offenders: string[] = []
     for (const file of sourceFiles(UI_SRC)) {
       const source = readFileSync(file, "utf8")
-      for (const match of source.matchAll(/from\s+"(@\/[^"]+)"/g)) {
-        offenders.push(`${file.replace(ROOT + "\\", "").replaceAll("\\", "/")}: ${match[1]}`)
+      for (const match of importSpecifiers(source, /^@\//)) {
+        offenders.push(`${file.replace(ROOT + "\\", "").replaceAll("\\", "/")}: ${match}`)
       }
     }
     expect(offenders).toEqual([])
@@ -130,8 +152,8 @@ describe("packages/ui component contract", () => {
     const offenders: string[] = []
     for (const file of sourceFiles(UI_SRC)) {
       const source = readFileSync(file, "utf8")
-      for (const match of source.matchAll(/from\s+"(@kumi\/[^"]+)"/g)) {
-        if (!allowed.some((pattern) => pattern.test(match[1]))) offenders.push(`${file}: ${match[1]}`)
+      for (const match of importSpecifiers(source, /^@kumi\//)) {
+        if (!allowed.some((pattern) => pattern.test(match))) offenders.push(`${file}: ${match}`)
       }
     }
     expect(offenders).toEqual([])

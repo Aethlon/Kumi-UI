@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "nav-section",
+  "title": "Nav Section",
+  "description": "Labelled group of navigation rows with an optional description and trailing action.",
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "path": ".kumi-registry/nav-section.tsx",
+      "content": "import * as React from \"react\"\n\nimport { cn } from \"@/lib/utils\"\n\nimport type { NavSectionProps } from \"./nav-section.types\"\nimport {\n  navSectionLabelVariants,\n  navSectionVariants,\n} from \"./nav-section.variants\"\n\nfunction NavSection({\n  label,\n  description,\n  action,\n  children,\n  className,\n  variant = \"default\",\n  size = \"md\",\n  id,\n  ...props\n}: NavSectionProps) {\n  const generatedId = React.useId().replace(/:/g, \"\")\n  const labelId = label ? `${id ?? \"nav-section\"}-${generatedId}-label` : undefined\n  const descriptionId = description\n    ? `${id ?? \"nav-section\"}-${generatedId}-description`\n    : undefined\n\n  return (\n    <div\n      data-slot=\"nav-section\"\n      id={id}\n      role=\"group\"\n      aria-labelledby={label ? labelId : undefined}\n      aria-describedby={description ? descriptionId : undefined}\n      className={cn(navSectionVariants({ variant, size }), className)}\n      {...props}\n    >\n      {label || description || action ? (\n        <div data-slot=\"nav-section-header\" className=\"flex items-start gap-2 px-2\">\n          <div className=\"min-w-0 flex-1\">\n            {label ? (\n              <p\n                id={labelId}\n                data-slot=\"nav-section-label\"\n                className={navSectionLabelVariants({ variant })}\n              >\n                {label}\n              </p>\n            ) : null}\n            {description ? (\n              <p\n                id={descriptionId}\n                className=\"mt-0.5 truncate text-xs font-normal text-muted-foreground\"\n              >\n                {description}\n              </p>\n            ) : null}\n          </div>\n          {action ? <div className=\"flex shrink-0 items-center gap-1\">{action}</div> : null}\n        </div>\n      ) : null}\n      <div className=\"flex min-w-0 flex-col gap-0.5\">{children}</div>\n    </div>\n  )\n}\n\nexport { NavSection }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

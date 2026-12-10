@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "agent-presence",
+  "type": "registry:ui",
+  "title": "Agent Presence",
+  "description": "Online, idle, busy or offline connectivity dot and word with an optional last-seen detail.",
+  "category": "Agents",
+  "version": "0.1.0",
+  "status": "stable",
+  "tags": ["agent", "presence", "online", "idle", "busy", "offline"],
+  "dependencies": ["class-variance-authority"],
+  "registryDependencies": ["@kumi/utils", "status-indicator"],
+  "files": [
+    {
+      "path": "packages/ui/src/agent-presence/agent-presence.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "variants": {
+    "presence": ["online", "idle", "busy", "offline"],
+    "size": ["sm", "md"]
+  }
+}

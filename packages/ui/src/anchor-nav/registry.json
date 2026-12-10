@@ -1,0 +1,42 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "anchor-nav",
+  "type": "registry:ui",
+  "title": "Anchor Nav",
+  "description": "In-page anchor pills for a single document.",
+  "category": "Navigation",
+  "version": "0.1.0",
+  "status": "stable",
+  "files": [
+    {
+      "path": "packages/ui/src/anchor-nav/anchor-nav.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "dependencies": [
+    "class-variance-authority"
+  ],
+  "registryDependencies": [],
+  "variants": {
+    "variant": [
+      "default",
+      "panel",
+      "quiet"
+    ],
+    "size": [
+      "sm",
+      "md"
+    ]
+  },
+  "tags": [
+    "anchor-nav",
+    "navigation"
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "input-adornment",
+  "type": "registry:ui",
+  "title": "Input Adornment",
+  "description": "Leading and trailing slots overlaid inside a field, around its Input.",
+  "category": "Forms",
+  "version": "0.1.0",
+  "status": "stable",
+  "tags": ["form", "input", "adornment", "prefix", "suffix"],
+  "files": [
+    {
+      "path": "packages/ui/src/input-adornment/input-adornment.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "dependencies": ["class-variance-authority"],
+  "registryDependencies": ["input"],
+  "variants": {
+    "size": ["sm", "default", "lg"],
+    "tone": ["default", "foreground"]
+  }
+}

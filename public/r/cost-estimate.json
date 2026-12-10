@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "cost-estimate",
+  "title": "Cost estimate",
+  "description": "Tokens × rate cost readout with an optional budget line.",
+  "registryDependencies": [
+    "badge",
+    "token-count",
+    "utils"
+  ],
+  "files": [
+    {
+      "path": ".kumi-registry/cost-estimate.tsx",
+      "content": "import { cn } from \"@/lib/utils\"\n\nimport { Badge } from \"@/components/ui/badge\"\nimport { estimateTokens } from \"@/components/ui/token-count\"\nimport type { CostEstimateProps } from \"./cost-estimate.types\"\nimport { costEstimateVariants, type CostEstimateVariantProps } from \"./cost-estimate.variants\"\n\nexport function formatCost(amount: number, currency = \"$\"): string {\n  if (amount === 0) return `${currency}0.0000`\n  if (amount < 0.01) return `${currency}${amount.toFixed(4)}`\n  if (amount < 1) return `${currency}${amount.toFixed(3)}`\n  return `${currency}${amount.toFixed(2)}`\n}\n\nfunction CostEstimate({\n  text,\n  tokens,\n  ratePer1K = 0.003,\n  outputRatePer1K,\n  currency = \"$\",\n  budget,\n  label = \"Estimated cost\",\n  className,\n  variant,\n  size,\n}: CostEstimateProps & CostEstimateVariantProps) {\n  const tokenTotal = tokens ?? estimateTokens(text ?? \"\")\n  const blendedRate =\n    outputRatePer1K === undefined ? ratePer1K : (ratePer1K + outputRatePer1K) / 2\n  const cost = (tokenTotal / 1000) * blendedRate\n  const overBudget = budget !== undefined && cost > budget\n  const remaining = budget === undefined ? undefined : budget - cost\n\n  return (\n    <div\n      data-slot=\"cost-estimate\"\n      className={cn(costEstimateVariants({ variant, size }), className)}\n    >\n      <div className=\"flex flex-wrap items-center justify-between gap-2\">\n        <span className=\"font-normal text-muted-foreground\">{label}</span>\n        <Badge variant=\"outline\" className=\"font-dotmatrix\">\n          est.\n        </Badge>\n      </div>\n\n      <p\n        aria-live=\"polite\"\n        className={cn(\n          \"font-dotmatrix text-base text-foreground\",\n          overBudget && \"text-rx-rose\",\n        )}\n      >\n        <span data-slot=\"cost-estimate-amount\">{formatCost(cost, currency)}</span>\n        <span className=\"ml-2 text-xs text-muted-foreground\">\n          ~{new Intl.NumberFormat(\"en-US\").format(tokenTotal)} tokens ×{\" \"}\n          {currency}\n          {blendedRate.toFixed(4)}/1k\n        </span>\n      </p>\n\n      {budget !== undefined ? (\n        <p className={cn(\"font-dotmatrix text-xs text-muted-foreground\", overBudget && \"text-rx-rose\")}>\n          <span data-slot=\"cost-estimate-budget\">\n            budget {formatCost(budget, currency)} ·{\" \"}\n            {overBudget\n              ? `${formatCost(cost - budget, currency)} over`\n              : `${formatCost(remaining ?? 0, currency)} left`}\n          </span>\n        </p>\n      ) : null}\n    </div>\n  )\n}\n\nexport { CostEstimate }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

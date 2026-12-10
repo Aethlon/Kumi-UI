@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "unread-badge",
+  "title": "Unread Badge",
+  "description": "A compact unread count pill or dot.",
+  "registryDependencies": [
+    "badge",
+    "utils"
+  ],
+  "files": [
+    {
+      "path": ".kumi-registry/unread-badge.tsx",
+      "content": "import { cn } from \"@/lib/utils\"\r\n\r\nimport { Badge } from \"@/components/ui/badge\"\r\nimport { unreadBadgeVariants, type UnreadBadgeVariantProps } from \"./unread-badge.variants\"\r\nimport type { UnreadBadgeProps } from \"./unread-badge.types\"\r\n\r\nfunction UnreadBadge({\r\n  className, tone, size, shape, count, maxCount = 99, dot, label, children, ...props\r\n}: UnreadBadgeProps & UnreadBadgeVariantProps) {\r\n  const isDot = shape === \"dot\" || dot\r\n  if (isDot) {\r\n    const text = label ?? \"Unread\"\r\n    return (\r\n      <span data-slot=\"unread-badge\" data-shape=\"dot\" className={cn(\"inline-flex shrink-0 items-center\", className)} {...props}>\r\n        <span aria-hidden className={cn(unreadBadgeVariants({ tone, size, shape: \"dot\" }))} />\r\n        <span className=\"sr-only\">{text}</span>\r\n      </span>\r\n    )\r\n  }\r\n  if (children == null && (count === undefined || count <= 0)) return null\r\n  const display = children ?? (count !== undefined && count > maxCount ? `${maxCount}+` : count)\r\n  const text = label ?? (count !== undefined ? `${count} unread messages` : \"Unread\")\r\n  return (\r\n    <span data-slot=\"unread-badge\" className={cn(\"inline-flex shrink-0\", className)} {...props}>\r\n      <Badge variant=\"default\" aria-label={text} className={cn(unreadBadgeVariants({ tone, size, shape }), \"border-transparent hover:bg-brand\")}>\r\n        {display}\r\n      </Badge>\r\n    </span>\r\n  )\r\n}\r\n\r\nexport { UnreadBadge }\r\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

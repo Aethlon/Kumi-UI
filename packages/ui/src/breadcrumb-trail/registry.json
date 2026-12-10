@@ -1,0 +1,33 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "breadcrumb-trail",
+  "type": "registry:ui",
+  "title": "Breadcrumb Trail",
+  "description": "Breadcrumb trail that collapses middle crumbs behind an ellipsis menu past maxItems.",
+  "category": "Navigation",
+  "version": "0.1.0",
+  "status": "stable",
+  "files": [
+    {
+      "path": "packages/ui/src/breadcrumb-trail/breadcrumb-trail.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "dependencies": [
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "breadcrumb"
+  ],
+  "variants": {
+    "variant": ["default", "compact"],
+    "size": ["sm", "md"]
+  }
+}

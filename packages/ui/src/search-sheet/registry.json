@@ -1,0 +1,16 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "search-sheet",
+  "type": "registry:ui",
+  "title": "Search Sheet",
+  "description": "A bottom-sheet search panel with a focused input and filterable result rows.",
+  "category": "Overlays",
+  "version": "0.1.0",
+  "status": "stable",
+  "files": [{ "path": "packages/ui/src/search-sheet/search-sheet.tsx", "type": "registry:ui" }],
+  "capabilities": { "ssr": true, "darkMode": true, "keyboardNavigation": true, "responsive": true, "reducedMotion": true },
+  "dependencies": ["@base-ui/react", "class-variance-authority", "@phosphor-icons/react"],
+  "registryDependencies": ["sheet", "input", "button"],
+  "variants": { "variant": ["default", "quiet"], "size": ["sm", "md", "lg"] },
+  "tags": ["search-sheet", "sheet", "search", "input", "overlays"]
+}

@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "log-row",
+  "title": "Log Row",
+  "description": "A single timestamped log line with level dot, wrap and search highlighting.",
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "path": ".kumi-registry/log-row.tsx",
+      "content": "import * as React from \"react\"\n\nimport { cn } from \"@/lib/utils\"\n\nimport { logRowLevelVariants, logRowVariants, type LogRowVariantProps } from \"./log-row.variants\"\nimport type { LogRowLevel, LogRowProps } from \"./log-row.types\"\n\nconst LEVEL_DOT: Record<LogRowLevel, string> = {\n  debug: \"bg-muted-foreground/40\",\n  info: \"bg-rx-sky\",\n  success: \"bg-rx-emerald\",\n  warn: \"bg-rx-amber\",\n  error: \"bg-rx-rose\",\n}\n\nfunction highlightText(text: string, highlight: string): React.ReactNode {\n  const lower = text.toLowerCase()\n  const needle = highlight.toLowerCase()\n  const parts: React.ReactNode[] = []\n  let from = 0\n  let index = lower.indexOf(needle, from)\n  let key = 0\n  while (index >= 0) {\n    if (index > from) parts.push(text.slice(from, index))\n    parts.push(\n      <mark key={key} className=\"rounded-sm bg-rx-amber/30 px-0 text-inherit\">\n        {text.slice(index, index + highlight.length)}\n      </mark>,\n    )\n    key += 1\n    from = index + highlight.length\n    index = lower.indexOf(needle, from)\n  }\n  if (from < text.length) parts.push(text.slice(from))\n  return parts.length > 0 ? parts : text\n}\n\n/*\n * LogRow — a single timestamped, levelled log line. This is the row the\n * shipped LogViewer draws inline; extracted here so image-stream,\n * build and pro viewers share one rendering (wrap + search highlight).\n */\nfunction LogRow({\n  time,\n  level = \"info\",\n  message,\n  highlight,\n  wrap = false,\n  variant,\n  className,\n  children,\n  ...props\n}: LogRowProps & Omit<LogRowVariantProps, \"level\">) {\n  const content = children ?? message ?? \"\"\n  const rendered =\n    highlight && typeof content === \"string\" && highlight.length > 0\n      ? highlightText(content, highlight)\n      : content\n  return (\n    <div\n      data-slot=\"log-row\"\n      data-level={level}\n      className={cn(logRowVariants({ variant, level }), className)}\n      {...props}\n    >\n      {time ? (\n        <span className=\"shrink-0 font-dotmatrix text-[0.65rem] text-muted-foreground/80 tabular-nums\">{time}</span>\n      ) : null}\n      <span className={logRowLevelVariants({ level })}>\n        <span aria-hidden className={cn(\"size-1.5 shrink-0 rounded-full\", LEVEL_DOT[level])} />\n        {level}\n      </span>\n      <span\n        className={cn(\n          \"min-w-0 flex-1 font-dotmatrix text-xs leading-relaxed text-foreground/90\",\n          wrap ? \"whitespace-pre-wrap [overflow-wrap:anywhere]\" : \"truncate\",\n        )}\n      >\n        {rendered}\n      </span>\n    </div>\n  )\n}\n\nexport { LogRow }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

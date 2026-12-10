@@ -1,0 +1,38 @@
+import { fireEvent, render, screen } from "@testing-library/react"
+import { describe, expect, it, vi } from "vitest"
+
+import { SandboxPanel } from "./sandbox-panel"
+import { sandboxPanelVariants } from "./sandbox-panel.variants"
+import Example from "./examples/sandbox-panel"
+
+describe("SandboxPanel", () => {
+  it("renders limits as telemetry and the network profile", () => {
+    render(<SandboxPanel cpuLimit="4 CPU" memoryLimit="8 GiB" allowedTools={["read_file"]} />)
+    expect(screen.getByText("4 CPU")).toBeTruthy()
+    expect(screen.getByText("8 GiB")).toBeTruthy()
+    expect(screen.getByText(/Isolated — no egress/)).toBeTruthy()
+    expect(screen.getByText("read_file")).toBeTruthy()
+  })
+
+  it("shows an empty-tools note when no tools are granted", () => {
+    render(<SandboxPanel />)
+    expect(screen.getByText(/No tools granted/)).toBeTruthy()
+  })
+
+  it("fires onNetworkChange from the profile buttons", () => {
+    const onNetworkChange = vi.fn()
+    render(<SandboxPanel network="isolated" onNetworkChange={onNetworkChange} />)
+    fireEvent.click(screen.getByRole("button", { name: "open" }))
+    expect(onNetworkChange).toHaveBeenCalledWith("open")
+  })
+
+  it("supports the quiet variant", () => {
+    expect(sandboxPanelVariants({ variant: "quiet" })).toContain("bg-transparent")
+  })
+
+  it("example switches the network profile", () => {
+    render(<Example />)
+    fireEvent.click(screen.getByRole("button", { name: "restricted" }))
+    expect(screen.getByText(/NETWORK \/ RESTRICTED/)).toBeTruthy()
+  })
+})

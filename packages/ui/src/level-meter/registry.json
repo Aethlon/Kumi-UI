@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "level-meter",
+  "type": "registry:ui",
+  "title": "Level Meter",
+  "description": "Ascending segmented level meter with position-based threshold tones.",
+  "category": "Data display",
+  "version": "0.1.0",
+  "status": "stable",
+  "tags": ["level-meter", "level", "audio", "meter"],
+  "files": [
+    {
+      "path": "packages/ui/src/level-meter/level-meter.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "dependencies": ["class-variance-authority"],
+  "registryDependencies": ["@kumi/utils"],
+  "variants": {
+    "variant": ["default", "boxed"],
+    "size": ["sm", "md", "lg"]
+  }
+}

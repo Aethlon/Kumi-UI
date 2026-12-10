@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "system-message",
+  "title": "System Message",
+  "description": "Centered system notice pill for joins, events and milestones.",
+  "registryDependencies": [
+    "icons",
+    "utils"
+  ],
+  "files": [
+    {
+      "path": ".kumi-registry/system-message.tsx",
+      "content": "import { InfoIcon } from \"@/lib/icons\"\r\nimport { cn } from \"@/lib/utils\"\r\n\r\nimport { systemMessageVariants, type SystemMessageVariantProps } from \"./system-message.variants\"\r\nimport type { SystemMessageProps } from \"./system-message.types\"\r\n\r\nfunction SystemMessage({\r\n  icon,\r\n  variant,\r\n  size,\r\n  className,\r\n  children,\r\n  ...props\r\n}: SystemMessageProps & SystemMessageVariantProps) {\r\n  return (\r\n    <div\r\n      data-slot=\"system-message\"\r\n      className={cn(systemMessageVariants({ variant, size }), className)}\r\n      {...props}\r\n    >\r\n      <span\r\n        role=\"note\"\r\n        data-slot=\"system-message-pill\"\r\n        className=\"inline-flex max-w-full min-w-0 items-center gap-1.5 rounded-lg border border-border/35 bg-muted/50 px-3 py-1.5 text-sm font-normal text-muted-foreground\"\r\n      >\r\n        <span aria-hidden className=\"inline-flex shrink-0\">\r\n          {icon ?? <InfoIcon className=\"size-3.5\" />}\r\n        </span>\r\n        <span className=\"min-w-0 truncate\">{children}</span>\r\n      </span>\r\n    </div>\r\n  )\r\n}\r\n\r\nexport { SystemMessage }\r\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

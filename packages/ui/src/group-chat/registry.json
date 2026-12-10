@@ -1,0 +1,31 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "group-chat",
+  "type": "registry:ui",
+  "title": "Group Chat",
+  "description": "Group conversation header: member avatar stack, member and online counts, unread badge and actions.",
+  "category": "Conversation",
+  "version": "0.1.0",
+  "status": "stable",
+  "tags": ["conversation", "group", "header", "members"],
+  "dependencies": ["@base-ui/react", "@phosphor-icons/react", "class-variance-authority"],
+  "registryDependencies": ["@kumi/utils", "avatar", "badge", "button"],
+  "files": [
+    {
+      "path": "packages/ui/src/group-chat/group-chat.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "variants": {
+    "variant": ["default", "plain"],
+    "size": ["sm", "md"],
+    "tone": ["neutral", "brand", "emerald", "amber", "rose", "sky", "violet"]
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "agent-fleet-item",
+  "type": "registry:ui",
+  "title": "Agent Fleet Item",
+  "description": "Fleet row with sigil, host/version/uptime meta, load meter and status pill.",
+  "category": "Agents",
+  "version": "0.1.0",
+  "status": "stable",
+  "files": [
+    {
+      "path": "packages/ui/src/agent-fleet-item/agent-fleet-item.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "dependencies": ["@phosphor-icons/react", "class-variance-authority"],
+  "registryDependencies": [],
+  "variants": {
+    "variant": ["default", "muted", "quiet"],
+    "size": ["sm", "md", "lg"],
+    "selected": ["true", "false"]
+  },
+  "tags": ["agent-fleet-item", "agents", "fleet"]
+}

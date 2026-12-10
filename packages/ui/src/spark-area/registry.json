@@ -1,0 +1,27 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "spark-area",
+  "type": "registry:ui",
+  "title": "Spark Area",
+  "description": "Miniature filled area chart with focusable points and a live value readout.",
+  "category": "Data display",
+  "version": "0.1.0",
+  "status": "stable",
+  "files": [
+    {
+      "path": "packages/ui/src/spark-area/spark-area.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "dependencies": ["class-variance-authority"],
+  "registryDependencies": ["@kumi/sparkbar", "@kumi/utils"],
+  "tags": ["spark-area", "area", "mini", "trend", "metric"],
+  "variants": { "variant": ["default", "quiet"], "size": ["sm", "md", "lg"] }
+}

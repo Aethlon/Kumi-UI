@@ -1,0 +1,47 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "token-budget-panel",
+  "type": "registry:ui",
+  "title": "Token Budget Panel",
+  "description": "Token budget summary with a segmented allocation bar, used/limit/remaining stats, and a status badge.",
+  "category": "Agents",
+  "version": "0.1.0",
+  "status": "stable",
+  "files": [
+    {
+      "path": "packages/ui/src/token-budget-panel/token-budget-panel.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "tags": [
+    "token-budget-panel",
+    "agents",
+    "tokens",
+    "budget"
+  ],
+  "dependencies": [
+    "@phosphor-icons/react",
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "badge"
+  ],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "variants": {
+    "variant": [
+      "default",
+      "plain"
+    ],
+    "size": [
+      "sm",
+      "default",
+      "lg"
+    ]
+  }
+}

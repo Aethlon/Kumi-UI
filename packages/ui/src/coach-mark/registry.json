@@ -1,0 +1,27 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "coach-mark",
+  "type": "registry:ui",
+  "title": "Coach Mark",
+  "description": "Anchored callout card with arrow notch, index chip and dismiss action.",
+  "category": "Overlays",
+  "version": "0.1.0",
+  "status": "stable",
+  "tags": ["overlay", "callout", "coach-mark", "onboarding"],
+  "files": [
+    {
+      "path": "packages/ui/src/coach-mark/coach-mark.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "dependencies": ["class-variance-authority"],
+  "registryDependencies": ["button"],
+  "variants": { "variant": ["default", "brand"], "size": ["sm", "md"] }
+}

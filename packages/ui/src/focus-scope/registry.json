@@ -1,0 +1,16 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "focus-scope",
+  "type": "registry:ui",
+  "title": "Focus Scope",
+  "description": "Traps, moves, and restores keyboard focus inside a region for modal surfaces.",
+  "category": "Core",
+  "version": "0.1.0",
+  "status": "stable",
+  "tags": ["a11y", "focus", "focus-trap", "keyboard"],
+  "dependencies": ["class-variance-authority"],
+  "registryDependencies": ["@kumi/utils"],
+  "files": [{ "path": "packages/ui/src/focus-scope/focus-scope.tsx", "type": "registry:ui" }],
+  "capabilities": { "ssr": true, "darkMode": true, "keyboardNavigation": true, "responsive": true, "reducedMotion": true },
+  "variants": { "variant": ["default", "contained"] }
+}

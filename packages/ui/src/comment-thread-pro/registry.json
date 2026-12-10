@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "comment-thread-pro",
+  "type": "registry:ui",
+  "title": "Comment Thread Pro",
+  "description": "Nested comment thread with inline reply composers and posted-reply state.",
+  "category": "Developer",
+  "version": "0.1.0",
+  "status": "stable",
+  "files": [
+    {
+      "path": "packages/ui/src/comment-thread-pro/comment-thread-pro.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "tags": ["comment-thread-pro", "comments", "nested", "reply", "thread"],
+  "dependencies": ["@phosphor-icons/react", "class-variance-authority"],
+  "registryDependencies": ["avatar", "button"],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "variants": {
+    "variant": ["default", "plain"],
+    "size": ["sm", "default", "lg"]
+  }
+}

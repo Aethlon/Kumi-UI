@@ -1,0 +1,16 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "visually-hidden",
+  "type": "registry:ui",
+  "title": "Visually Hidden",
+  "description": "Sr-only utility that hides content visually while exposing it to assistive technology.",
+  "category": "Core",
+  "version": "0.1.0",
+  "status": "stable",
+  "tags": ["a11y", "sr-only", "accessibility", "utility"],
+  "dependencies": ["class-variance-authority"],
+  "registryDependencies": ["@kumi/utils"],
+  "files": [{ "path": "packages/ui/src/visually-hidden/visually-hidden.tsx", "type": "registry:ui" }],
+  "capabilities": { "ssr": true, "darkMode": true, "keyboardNavigation": true, "responsive": true, "reducedMotion": true },
+  "variants": { "variant": ["default", "focusable"] }
+}

@@ -1,0 +1,50 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "risk-list",
+  "type": "registry:ui",
+  "title": "Risk List",
+  "description": "Scrollable rows of risks with severity badges and likelihood-impact scores.",
+  "category": "Intelligence",
+  "version": "0.1.0",
+  "status": "stable",
+  "files": [
+    {
+      "path": "packages/ui/src/risk-list/risk-list.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "tags": [
+    "risk-list",
+    "risk",
+    "severity"
+  ],
+  "dependencies": [
+    "class-variance-authority",
+    "@phosphor-icons/react",
+    "@base-ui/react"
+  ],
+  "registryDependencies": [
+    "@kumi/utils",
+    "@kumi/icons",
+    "@kumi/progress",
+    "@kumi/badge"
+  ],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "variants": {
+    "variant": [
+      "default",
+      "plain"
+    ],
+    "size": [
+      "sm",
+      "default",
+      "lg"
+    ]
+  }
+}

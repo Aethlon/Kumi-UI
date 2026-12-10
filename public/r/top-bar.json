@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "top-bar",
+  "title": "Top Bar",
+  "description": "Sticky, fixed, or static top header bar with safe-area padding and leading/trailing slots.",
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "path": ".kumi-registry/top-bar.tsx",
+      "content": "import { cn } from \"@/lib/utils\"\n\nimport type { TopBarProps } from \"./top-bar.types\"\nimport { topBarInnerVariants, topBarVariants } from \"./top-bar.variants\"\n\nfunction TopBar({\n  start,\n  end,\n  children,\n  className,\n  variant = \"default\",\n  position = \"sticky\",\n  size = \"md\",\n  ...props\n}: TopBarProps) {\n  return (\n    <header\n      data-slot=\"top-bar\"\n      data-position={position}\n      className={cn(topBarVariants({ variant, position, size }), className)}\n      {...props}\n    >\n      {/* Safe-area inset keeps content clear of notches/status bars when fixed. */}\n      <div className=\"pt-[env(safe-area-inset-top)]\">\n        <div className={cn(topBarInnerVariants({ size }))}>\n          <div className=\"flex min-w-0 flex-1 items-center gap-3\">\n            {start ?? children}\n          </div>\n          {end ? (\n            <div className=\"flex shrink-0 items-center gap-1.5\">{end}</div>\n          ) : null}\n        </div>\n      </div>\n    </header>\n  )\n}\n\nexport { TopBar }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

@@ -1,0 +1,16 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "presence",
+  "type": "registry:ui",
+  "title": "Presence",
+  "description": "Enter/exit animation state machine that unmounts children only after their exit tween.",
+  "category": "Core",
+  "version": "0.1.0",
+  "status": "stable",
+  "tags": ["animation", "mount", "unmount", "motion", "utility"],
+  "dependencies": ["class-variance-authority"],
+  "registryDependencies": ["@kumi/utils"],
+  "files": [{ "path": "packages/ui/src/presence/presence.tsx", "type": "registry:ui" }],
+  "capabilities": { "ssr": true, "darkMode": true, "keyboardNavigation": true, "responsive": true, "reducedMotion": true },
+  "variants": { "effect": ["fade", "slide", "scale", "none"], "phase": ["entering", "entered", "exiting", "exited"] }
+}

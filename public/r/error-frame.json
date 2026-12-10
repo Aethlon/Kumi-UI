@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "error-frame",
+  "title": "Error Frame",
+  "description": "Bordered error frame with rose signal, heading, copy and retry action.",
+  "registryDependencies": [
+    "empty",
+    "icons",
+    "utils"
+  ],
+  "files": [
+    {
+      "path": ".kumi-registry/error-frame.tsx",
+      "content": "import { cn } from \"@/lib/utils\"\n\nimport {\n  Empty,\n  EmptyAction,\n  EmptyContent,\n  EmptyDescription,\n  EmptyHeader,\n  EmptyMedia,\n} from \"@/components/ui/empty\"\nimport { OctagonXIcon } from \"@/lib/icons\"\nimport { errorFrameVariants, type ErrorFrameVariantProps } from \"./error-frame.variants\"\nimport type { ErrorFrameProps } from \"./error-frame.types\"\n\nfunction ErrorFrame({\n  label = \"Error\",\n  title = \"Something went wrong\",\n  description,\n  action,\n  onAction,\n  actionLabel,\n  icon,\n  variant,\n  size,\n  className,\n  children,\n  ...props\n}: ErrorFrameProps & ErrorFrameVariantProps) {\n  const copy = description ?? children\n  const glyph = icon === undefined ? <OctagonXIcon aria-hidden /> : icon\n  const actionNode =\n    action ??\n    (onAction ? (\n      <EmptyAction onClick={onAction}>{actionLabel ?? \"Try again\"}</EmptyAction>\n    ) : null)\n\n  return (\n    <div\n      data-slot=\"error-frame\"\n      role=\"alert\"\n      className={cn(errorFrameVariants({ variant, size }), className)}\n      {...props}\n    >\n      <Empty className=\"gap-3 p-0\">\n        <EmptyHeader className=\"gap-2.5\">\n          {glyph ? (\n            <EmptyMedia variant=\"icon\" className=\"rounded-lg text-rx-rose\">\n              {glyph}\n            </EmptyMedia>\n          ) : null}\n          <span className=\"flex items-center gap-2\">\n            <span\n              aria-hidden=\"true\"\n              data-slot=\"error-frame-signal\"\n              className=\"size-1.5 shrink-0 rounded-full bg-rx-rose motion-safe:animate-pulse motion-reduce:animate-none\"\n            />\n            <span className=\"font-dotmatrix text-xs tracking-wide text-muted-foreground uppercase\">\n              {label}\n            </span>\n          </span>\n          {title ? (\n            <h3\n              data-slot=\"error-frame-title\"\n              className=\"text-base font-semibold tracking-tight text-balance text-foreground\"\n            >\n              {title}\n            </h3>\n          ) : null}\n        </EmptyHeader>\n        {copy ? <EmptyDescription className=\"max-w-sm\">{copy}</EmptyDescription> : null}\n        {actionNode ? <EmptyContent>{actionNode}</EmptyContent> : null}\n      </Empty>\n    </div>\n  )\n}\n\nexport { ErrorFrame }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

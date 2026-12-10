@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "level-meter",
+  "title": "Level Meter",
+  "description": "Ascending segmented level meter with position-based threshold tones.",
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "path": ".kumi-registry/level-meter.tsx",
+      "content": "import { cn } from \"@/lib/utils\"\n\nimport { levelMeterVariants, type LevelMeterVariantProps } from \"./level-meter.variants\"\nimport type { LevelMeterProps } from \"./level-meter.types\"\n\nfunction segmentTone(position: number) {\n  if (position < 0.65) return \"bg-rx-emerald\"\n  if (position < 0.85) return \"bg-rx-amber\"\n  return \"bg-rx-rose\"\n}\n\nfunction LevelMeter({\n  value,\n  label = \"Level\",\n  segments = 12,\n  showPercent = true,\n  className,\n  variant,\n  size,\n  ...props\n}: LevelMeterProps & LevelMeterVariantProps) {\n  const percent = Math.round(Math.min(100, Math.max(0, value)))\n  const segmentCount = Math.max(1, Math.floor(segments))\n  const filledCount = Math.round((percent / 100) * segmentCount)\n\n  return (\n    <div\n      data-slot=\"level-meter\"\n      role=\"meter\"\n      aria-valuenow={percent}\n      aria-valuemin={0}\n      aria-valuemax={100}\n      aria-label={label}\n      aria-valuetext={`${percent}%`}\n      className={cn(levelMeterVariants({ variant, size }), className)}\n      {...props}\n    >\n      <div className=\"flex items-baseline justify-between gap-3\">\n        <span className=\"text-micro text-muted-foreground\">{label}</span>\n        {showPercent ? (\n          <span className=\"font-dotmatrix text-xs text-foreground tabular-nums\">{percent}%</span>\n        ) : null}\n      </div>\n      <div aria-hidden className=\"flex h-8 items-end gap-1\">\n        {Array.from({ length: segmentCount }, (_, index) => {\n          const filled = index < filledCount\n          const position = segmentCount === 1 ? 0 : index / (segmentCount - 1)\n          const height = segmentCount === 1 ? 100 : 35 + position * 65\n          return (\n            <span\n              key={index}\n              data-filled={filled || undefined}\n              data-segment={index}\n              className={cn(\n                \"flex-1 rounded-[2px] transition-colors duration-[var(--duration-layout)] ease-[var(--ease-smooth)]\",\n                filled ? segmentTone(position) : \"bg-muted\",\n              )}\n              style={{ height: `${height}%` }}\n            />\n          )\n        })}\n      </div>\n    </div>\n  )\n}\n\nexport { LevelMeter }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

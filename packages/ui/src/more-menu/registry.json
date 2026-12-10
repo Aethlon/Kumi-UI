@@ -1,0 +1,16 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "more-menu",
+  "type": "registry:ui",
+  "title": "More Menu",
+  "description": "A labelled overflow dropdown for secondary actions that do not fit the primary toolbar.",
+  "category": "Overlays",
+  "version": "0.1.0",
+  "status": "stable",
+  "files": [{ "path": "packages/ui/src/more-menu/more-menu.tsx", "type": "registry:ui" }],
+  "capabilities": { "ssr": true, "darkMode": true, "keyboardNavigation": true, "responsive": true, "reducedMotion": true },
+  "dependencies": ["@base-ui/react", "class-variance-authority", "@phosphor-icons/react"],
+  "registryDependencies": ["dropdown-menu", "button"],
+  "variants": { "variant": ["default", "quiet", "panel"], "size": ["sm", "md", "lg"] },
+  "tags": ["more-menu", "dropdown", "overflow", "overlays"]
+}

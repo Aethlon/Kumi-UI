@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "form-actions",
+  "title": "Form Actions",
+  "description": "Submit and cancel bar for a form, with status text and alignment presets.",
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "path": ".kumi-registry/form-actions.tsx",
+      "content": "import { cn } from \"@/lib/utils\"\n\nimport type { FormActionsProps } from \"./form-actions.types\"\nimport { formActionsVariants, type FormActionsVariantProps } from \"./form-actions.variants\"\n\nfunction FormActions({\n  className,\n  align,\n  variant,\n  status,\n  children,\n  ...props\n}: FormActionsProps & FormActionsVariantProps) {\n  return (\n    <div\n      data-slot=\"form-actions\"\n      className={cn(formActionsVariants({ align, variant }), className)}\n      {...props}\n    >\n      {status ? (\n        <span data-slot=\"form-actions-status\" className=\"min-w-0 flex-1 basis-full text-sm font-normal text-muted-foreground sm:basis-auto\">\n          {status}\n        </span>\n      ) : null}\n      {children}\n    </div>\n  )\n}\n\nexport { FormActions }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

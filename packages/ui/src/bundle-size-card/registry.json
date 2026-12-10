@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "bundle-size-card",
+  "type": "registry:ui",
+  "title": "Bundle Size Card",
+  "description": "Bundle size card with total and gzip sizes in dotmatrix numerals plus a per-file breakdown.",
+  "category": "Developer",
+  "version": "0.1.0",
+  "status": "stable",
+  "files": [
+    {
+      "path": "packages/ui/src/bundle-size-card/bundle-size-card.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "tags": ["bundle-size-card", "bundle", "gzip", "webpack", "vite"],
+  "dependencies": ["@base-ui/react", "@phosphor-icons/react", "class-variance-authority"],
+  "registryDependencies": ["badge", "progress"],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "variants": {
+    "variant": ["default", "plain"],
+    "size": ["sm", "default", "lg"]
+  }
+}

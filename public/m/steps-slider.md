@@ -1,6 +1,6 @@
 # Steps slider
 
-Inference steps slider from 1 to 100 with a dotmatrix readout. Generative components render agent-returned interfaces and artifacts inside chat.
+Inference step slider (`1` to `100` by default) displaying live step counts in `font-dotmatrix` alongside a subtle latency/detail framing track.
 
 ## Installation
 
@@ -11,41 +11,41 @@ npx shadcn@latest add @kumi/steps-slider
 ## Usage
 
 ```tsx
-import { StepsSlider } from "@/components/ui/steps-slider"
+import { StepsSlider } from "@kumi/ui/steps-slider"
 
-export default StepsSliderExample
+export default function Demo() {
+  return (
+    <StepsSlider
+      defaultValue={28}
+      min={1}
+      max={100}
+      onValueChange={(steps) => console.log("Steps:", steps)}
+    />
+  )
+}
 ```
 
 ## API
 
-- `className` — string. Additional classes merged onto the root element.
-- `children` — ReactNode. Content rendered inside the component, where it accepts children.
-- Native props — standard HTML attributes for the underlying element (such as `id`, `aria-label`, and event handlers) are forwarded where the component renders a native element.
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `value` | `number` | — | Controlled step count |
+| `defaultValue` | `number` | `28` | Initial uncontrolled step count |
+| `onValueChange` | `(value: number) => void` | — | Fires as step count changes |
+| `min` | `number` | `1` | Minimum inference steps |
+| `max` | `number` | `100` | Maximum inference steps |
+| `disabled` | `boolean` | `false` | Disables slider input |
+| `label` | `string` | `"Steps"` | Header label beside numeric readout |
+| `variant` | `"default" \| "quiet"` | `"default"` | Track visual intensity |
+| `size` | `"sm" \| "md"` | `"md"` | Base text scale |
+| `className` | `string` | — | Additional classes on root container |
 
 ## Accessibility
 
-- Generated content keeps a labelled container; interactive results announce their state in text.
-- Version labels are real text, so a revision is never identified by position alone.
-- Interactive elements keep a visible focus-visible ring — it is never removed.
-- Icon-only controls carry an aria-label, and state is never conveyed by color alone.
-- Keyboard: `Tab` — Reach the artifact's controls.
-
-## Motion
-
-- Artifacts enter once with ease-smooth; interactive widgets keep state changes to opacity and color.
-- Playing / breathing states are slow alive cues, disabled under reduced-motion.
-- Transitions are eased tweens only — never spring physics.
-
-## When to use
-
-- Agent-returned interfaces inside chat.
-- Artifacts are versioned: label the revision.
-
-## When not to use
-
-- When a plain answer is clearer — generated UI is for interactive results.
+- Built on Base UI `<Slider>` with full keyboard step (`ArrowLeft` / `ArrowRight`) support and accessible `aria-label`.
+- Value displays cleanly in tabular monospace numerals (`font-dotmatrix`).
 
 ## Related
 
-- [`storyboard-board`](#/docs/storyboard-board) — Storyboard board
-- [`style-picker`](#/docs/style-picker) — Style picker
+- `guidance-slider` for CFG weighting.
+- `sampler-picker` for selecting sampling schedulers suited to lower or higher step counts.

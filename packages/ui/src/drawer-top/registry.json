@@ -1,0 +1,27 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "drawer-top",
+  "type": "registry:ui",
+  "title": "Drawer top",
+  "description": "Top-anchored drawer for banners, filters and quick context.",
+  "category": "Overlays",
+  "version": "0.1.0",
+  "status": "stable",
+  "files": [
+    {
+      "path": "packages/ui/src/drawer-top/drawer-top.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "dependencies": ["class-variance-authority"],
+  "registryDependencies": ["button", "drawer"],
+  "tags": ["drawer", "top", "panel", "overlay"],
+  "variants": { "size": ["sm", "default", "lg"] }
+}

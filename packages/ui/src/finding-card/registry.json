@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "finding-card",
+  "type": "registry:ui",
+  "title": "Finding Card",
+  "description": "A single finding with severity accent, evidence link and acknowledge action.",
+  "category": "Intelligence",
+  "version": "0.1.0",
+  "status": "stable",
+  "tags": ["finding", "severity", "evidence", "card", "intelligence"],
+  "files": [
+    {
+      "path": "packages/ui/src/finding-card/finding-card.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "dependencies": ["@phosphor-icons/react", "class-variance-authority"],
+  "registryDependencies": ["@kumi/badge", "@kumi/button", "@kumi/utils"],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "variants": {
+    "variant": ["default", "accent", "quiet"],
+    "density": ["comfortable", "compact"]
+  }
+}

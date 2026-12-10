@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "consent-banner",
+  "type": "registry:ui",
+  "title": "Consent Banner",
+  "description": "Granular consent card with per-purpose Switch toggles (locked categories stay on), Accept all and Save preferences.",
+  "category": "Overlays",
+  "version": "0.1.0",
+  "status": "stable",
+  "tags": ["consent-banner", "consent", "privacy", "gdpr", "switches"],
+  "files": [
+    {
+      "path": "packages/ui/src/consent-banner/consent-banner.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "dependencies": ["@base-ui/react", "@phosphor-icons/react", "class-variance-authority"],
+  "registryDependencies": ["@kumi/utils", "badge", "button", "switch"],
+  "variants": {
+    "variant": ["default", "brand"],
+    "size": ["sm", "default"]
+  }
+}

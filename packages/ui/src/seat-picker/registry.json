@@ -1,0 +1,45 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "seat-picker",
+  "type": "registry:ui",
+  "title": "Seat Picker",
+  "description": "Seat quantity stepper with a live per-seat total.",
+  "category": "Forms",
+  "version": "0.1.0",
+  "status": "stable",
+  "tags": [
+    "seat-picker",
+    "quantity",
+    "pricing"
+  ],
+  "dependencies": [
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "utils",
+    "quantity-stepper"
+  ],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "variants": {
+    "variant": [
+      "default",
+      "quiet"
+    ],
+    "size": [
+      "sm",
+      "md"
+    ]
+  },
+  "files": [
+    {
+      "path": "packages/ui/src/seat-picker/seat-picker.tsx",
+      "type": "registry:ui"
+    }
+  ]
+}

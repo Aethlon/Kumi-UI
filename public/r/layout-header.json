@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "layout-header",
+  "title": "Layout header",
+  "description": "Page banner header landmark with title, dotmatrix meta, actions and optional sticky pinning.",
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "path": ".kumi-registry/layout-header.tsx",
+      "content": "import { cn } from \"@/lib/utils\"\n\nimport type { LayoutHeaderProps } from \"./layout-header.types\"\nimport {\n  layoutHeaderVariants,\n  type LayoutHeaderVariantProps,\n} from \"./layout-header.variants\"\n\nfunction LayoutHeader({\n  title,\n  description,\n  meta,\n  actions,\n  sticky = false,\n  variant,\n  size,\n  className,\n  children,\n  ...props\n}: LayoutHeaderProps & LayoutHeaderVariantProps) {\n  return (\n    <header\n      data-slot=\"layout-header\"\n      data-sticky={sticky || undefined}\n      className={cn(layoutHeaderVariants({ variant, size }), className)}\n      {...props}\n    >\n      <div className=\"flex min-w-0 flex-1 items-center gap-3\">\n        <div className=\"flex min-w-0 flex-col gap-0.5\">\n          {title ? (\n            <span\n              data-slot=\"layout-header-title\"\n              className=\"truncate text-base font-normal tracking-tight text-foreground\"\n            >\n              {title}\n            </span>\n          ) : null}\n          {description ? (\n            <span\n              data-slot=\"layout-header-description\"\n              className=\"truncate text-sm font-normal text-muted-foreground\"\n            >\n              {description}\n            </span>\n          ) : null}\n          {children}\n        </div>\n        {meta ? (\n          <span\n            data-slot=\"layout-header-meta\"\n            className=\"shrink-0 font-dotmatrix text-[0.65rem] tracking-wider text-muted-foreground uppercase\"\n          >\n            {meta}\n          </span>\n        ) : null}\n      </div>\n      {actions ? (\n        <div data-slot=\"layout-header-actions\" className=\"flex shrink-0 items-center gap-2\">\n          {actions}\n        </div>\n      ) : null}\n    </header>\n  )\n}\n\nexport { LayoutHeader }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

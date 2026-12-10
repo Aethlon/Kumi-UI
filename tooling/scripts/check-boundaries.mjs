@@ -33,7 +33,17 @@ function sources(dir, out = []) {
 
 function specifiers(source) {
   const found = []
-  for (const match of source.matchAll(/(?:from|import)\s*\(?\s*"([^"]+)"/g)) found.push(match[1])
+  // Anchor on statement-start import/export so the words "from"/"import"
+  // inside string literals (e.g. id: "import") don't false-positive, and
+  // forbid newline-spanning specifiers (real specifiers never span lines).
+  const patterns = [
+    /(?:^|\n)[ \t]*(?:import|export)\b[\s\S]*?\bfrom\s*"([^"\n]+)"/g,
+    /(?:^|\n)[ \t]*import\s*"([^"\n]+)"/g,
+    /(?:^|\n)[^\n]*?\bimport\s*\(\s*"([^"\n]+)"/g,
+  ]
+  for (const pattern of patterns) {
+    for (const match of source.matchAll(pattern)) found.push(match[1])
+  }
   return found
 }
 

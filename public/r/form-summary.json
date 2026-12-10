@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "form-summary",
+  "title": "Form Summary",
+  "description": "Whole-form error summary listing problems that focus their field.",
+  "registryDependencies": [
+    "badge",
+    "icons",
+    "utils"
+  ],
+  "files": [
+    {
+      "path": ".kumi-registry/form-summary.tsx",
+      "content": "import { OctagonXIcon, TriangleAlertIcon } from \"@/lib/icons\"\nimport { cn } from \"@/lib/utils\"\n\nimport { Badge } from \"@/components/ui/badge\"\n\nimport type { FormSummaryItem, FormSummaryProps } from \"./form-summary.types\"\nimport { formSummaryVariants, type FormSummaryVariantProps } from \"./form-summary.variants\"\n\nfunction defaultTitle(count: number) {\n  if (count === 1) return \"There is 1 problem to fix\"\n  return `There are ${count} problems to fix`\n}\n\nfunction FormSummary({\n  className,\n  variant,\n  size,\n  items,\n  title,\n  onItemSelect,\n  children,\n  ...props\n}: FormSummaryProps & FormSummaryVariantProps) {\n  const list = items ?? []\n  const hasContent = list.length > 0 || children !== undefined\n\n  if (!hasContent) {\n    return null\n  }\n\n  function handleSelect(item: FormSummaryItem) {\n    if (item.fieldId && typeof document !== \"undefined\") {\n      document.getElementById(item.fieldId)?.focus()\n    }\n    onItemSelect?.(item)\n  }\n\n  return (\n    <div\n      data-slot=\"form-summary\"\n      role=\"alert\"\n      className={cn(formSummaryVariants({ variant, size }), className)}\n      {...props}\n    >\n      <div className=\"flex min-w-0 items-center gap-2\">\n        <TriangleAlertIcon\n          aria-hidden=\"true\"\n          className={cn(\"size-4 shrink-0\", variant === \"neutral\" ? \"text-muted-foreground\" : \"text-destructive\")}\n        />\n        <h2 className=\"min-w-0 flex-1 text-sm font-semibold text-foreground\">\n          {title ?? defaultTitle(list.length)}\n        </h2>\n        {list.length > 0 ? (\n          <Badge variant={variant === \"neutral\" ? \"outline\" : \"destructive\"}>\n            <span className=\"font-dotmatrix\">{list.length}</span>\n          </Badge>\n        ) : null}\n      </div>\n      {children ?? (\n        <ul className=\"grid gap-1\">\n          {list.map((item, index) => {\n            const key = item.id ?? item.fieldId ?? `${item.label}-${index}`\n            const labelContent = (\n              <>\n                <span className=\"min-w-0\">{item.label}</span>\n                {item.message ? (\n                  <span className=\"min-w-0 text-muted-foreground\">— {item.message}</span>\n                ) : null}\n              </>\n            )\n            const interactive = item.fieldId !== undefined || onItemSelect !== undefined\n\n            return (\n              <li key={key} className=\"flex min-w-0 items-start gap-1.5 text-sm font-normal text-foreground\">\n                <OctagonXIcon aria-hidden=\"true\" className=\"mt-0.5 size-3.5 shrink-0 text-destructive\" />\n                {interactive ? (\n                  <button\n                    type=\"button\"\n                    data-slot=\"form-summary-item\"\n                    onClick={() => handleSelect(item)}\n                    className=\"flex min-w-0 flex-wrap items-baseline gap-x-1.5 rounded-md text-left outline-none transition-colors duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none hover:text-foreground hover:underline hover:underline-offset-4 focus-visible:ring-3 focus-visible:ring-ring/50\"\n                  >\n                    {labelContent}\n                  </button>\n                ) : (\n                  <span className=\"flex min-w-0 flex-wrap items-baseline gap-x-1.5\">{labelContent}</span>\n                )}\n              </li>\n            )\n          })}\n        </ul>\n      )}\n    </div>\n  )\n}\n\nexport { FormSummary }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

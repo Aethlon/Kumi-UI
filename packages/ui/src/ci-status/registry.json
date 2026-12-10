@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "ci-status",
+  "type": "registry:ui",
+  "title": "CI Status",
+  "description": "Continuous integration pipeline status pill with branch, commit, duration, and a run link.",
+  "category": "Developer",
+  "version": "0.1.0",
+  "status": "stable",
+  "files": [
+    {
+      "path": "packages/ui/src/ci-status/ci-status.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "tags": ["ci-status", "ci", "pipeline", "build", "status"],
+  "dependencies": ["@phosphor-icons/react", "class-variance-authority"],
+  "registryDependencies": ["badge"],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "variants": {
+    "variant": ["default", "plain"],
+    "size": ["sm", "default", "lg"]
+  }
+}

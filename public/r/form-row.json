@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "form-row",
+  "title": "Form Row",
+  "description": "Responsive grid row of fields that stacks on narrow screens.",
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "path": ".kumi-registry/form-row.tsx",
+      "content": "import { cn } from \"@/lib/utils\"\n\nimport type { FormRowProps } from \"./form-row.types\"\nimport { formRowVariants, type FormRowVariantProps } from \"./form-row.variants\"\n\nfunction FormRow({\n  className,\n  columns,\n  gap,\n  children,\n  ...props\n}: FormRowProps & FormRowVariantProps) {\n  return (\n    <div\n      data-slot=\"form-row\"\n      data-columns={columns ?? \"two\"}\n      className={cn(formRowVariants({ columns, gap }), className)}\n      {...props}\n    >\n      {children}\n    </div>\n  )\n}\n\nexport { FormRow }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

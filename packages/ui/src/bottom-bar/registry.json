@@ -1,0 +1,31 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "bottom-bar",
+  "type": "registry:ui",
+  "title": "Bottom Bar",
+  "description": "Fixed or sticky bottom action/navigation bar with safe-area padding and stacked icon items.",
+  "category": "Navigation",
+  "version": "0.1.0",
+  "status": "stable",
+  "tags": ["navigation", "bar", "mobile", "bottom"],
+  "files": [
+    {
+      "path": "packages/ui/src/bottom-bar/bottom-bar.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "dependencies": ["class-variance-authority"],
+  "registryDependencies": ["@kumi/utils"],
+  "variants": {
+    "variant": ["default", "muted", "quiet"],
+    "position": ["fixed", "sticky", "static"],
+    "size": ["sm", "md", "lg"]
+  }
+}

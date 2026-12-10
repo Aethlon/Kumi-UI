@@ -1,0 +1,49 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "quality-gate-bar",
+  "type": "registry:ui",
+  "title": "Quality Gate Bar",
+  "description": "Release quality-gate bar summarising passing, failing, and pending gates with an overall pass fraction.",
+  "category": "Data display",
+  "version": "0.1.0",
+  "status": "stable",
+  "files": [
+    {
+      "path": "packages/ui/src/quality-gate-bar/quality-gate-bar.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "tags": [
+    "quality-gate-bar",
+    "quality-gate",
+    "ci",
+    "release",
+    "meter"
+  ],
+  "dependencies": [
+    "@base-ui/react",
+    "@phosphor-icons/react",
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "progress"
+  ],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "variants": {
+    "variant": [
+      "default",
+      "plain"
+    ],
+    "size": [
+      "sm",
+      "default",
+      "lg"
+    ]
+  }
+}

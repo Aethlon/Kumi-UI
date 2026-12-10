@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "portal",
+  "title": "Portal",
+  "description": "Renders children into a DOM node outside the React tree via createPortal.",
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "path": ".kumi-registry/portal.tsx",
+      "content": "﻿import { useEffect, useState } from \"react\"\nimport { createPortal } from \"react-dom\"\n\nimport { cn } from \"@/lib/utils\"\n\nimport { portalVariants, type PortalVariantProps } from \"./portal.variants\"\nimport type { PortalProps } from \"./portal.types\"\n\nfunction Portal({\n  children,\n  container,\n  target,\n  disabled = false,\n  variant,\n  className,\n}: PortalProps & PortalVariantProps) {\n  const [host, setHost] = useState<Element | DocumentFragment | null>(null)\n\n  useEffect(() => {\n    if (disabled) {\n      setHost(null)\n      return\n    }\n    let resolved: Element | DocumentFragment | null = container ?? null\n    if (!resolved && target) {\n      try {\n        resolved = document.querySelector(target)\n      } catch {\n        resolved = null\n      }\n    }\n    setHost(resolved ?? document.body)\n  }, [container, target, disabled])\n\n  const wrapper = (\n    <div data-slot=\"portal\" className={cn(portalVariants({ variant }), className)}>\n      {children}\n    </div>\n  )\n\n  if (disabled) return wrapper\n  if (!host) return null\n  return createPortal(wrapper, host)\n}\n\nexport { Portal }\r\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

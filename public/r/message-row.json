@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "message-row",
+  "title": "Message Row",
+  "description": "Generic message row with avatar, header, bubble and footer slots.",
+  "registryDependencies": [
+    "bubble",
+    "message",
+    "utils"
+  ],
+  "files": [
+    {
+      "path": ".kumi-registry/message-row.tsx",
+      "content": "import { cn } from \"@/lib/utils\"\r\n\r\nimport { Bubble, BubbleContent } from \"@/components/ui/bubble\"\r\nimport { Message, MessageAvatar, MessageContent, MessageFooter, MessageHeader } from \"@/components/ui/message\"\r\nimport { messageRowVariants, type MessageRowVariantProps } from \"./message-row.variants\"\r\nimport type { MessageRowProps } from \"./message-row.types\"\r\n\r\nfunction deriveInitials(author: string) {\r\n  const letters = author\r\n    .split(/\\s+/)\r\n    .filter(Boolean)\r\n    .slice(0, 2)\r\n    .map((word) => word.charAt(0))\r\n    .join(\"\")\r\n    .toUpperCase()\r\n  return letters || \"M\"\r\n}\r\n\r\nfunction MessageRow({\r\n  align = \"start\",\r\n  author,\r\n  time,\r\n  initials,\r\n  avatar,\r\n  bubbleVariant,\r\n  footer,\r\n  variant,\r\n  className,\r\n  children,\r\n  ...props\r\n}: MessageRowProps & MessageRowVariantProps) {\r\n  return (\r\n    <div\r\n      data-slot=\"message-row\"\r\n      data-align={align}\r\n      className={cn(messageRowVariants({ variant }), className)}\r\n      {...props}\r\n    >\r\n      <Message align={align}>\r\n        {avatar ?? (\r\n          <MessageAvatar label={author}>{initials ?? deriveInitials(author ?? \"Message\")}</MessageAvatar>\r\n        )}\r\n        <MessageContent>\r\n          {author || time ? (\r\n            <MessageHeader>\r\n              {author ? <span className=\"text-foreground/80\">{author}</span> : null}\r\n              {author && time ? <span aria-hidden>·</span> : null}\r\n              {time ? <span className=\"font-dotmatrix\">{time}</span> : null}\r\n            </MessageHeader>\r\n          ) : null}\r\n          <Bubble\r\n            variant={bubbleVariant ?? (align === \"end\" ? \"default\" : \"secondary\")}\r\n            align={align}\r\n          >\r\n            <BubbleContent>{children}</BubbleContent>\r\n          </Bubble>\r\n          {footer ? <MessageFooter>{footer}</MessageFooter> : null}\r\n        </MessageContent>\r\n      </Message>\r\n    </div>\r\n  )\r\n}\r\n\r\nexport { MessageRow }\r\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

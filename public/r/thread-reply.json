@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "thread-reply",
+  "title": "Thread Reply",
+  "description": "A nested threaded reply with a parent preview and connector.",
+  "dependencies": [
+    "@phosphor-icons/react"
+  ],
+  "registryDependencies": [
+    "bubble",
+    "button",
+    "message",
+    "utils"
+  ],
+  "files": [
+    {
+      "path": ".kumi-registry/thread-reply.tsx",
+      "content": "import * as React from \"react\"\r\nimport { ArrowBendUpLeft, CaretDown, CaretUp } from \"@phosphor-icons/react\"\r\n\r\nimport { cn } from \"@/lib/utils\"\r\n\r\nimport { Bubble, BubbleContent } from \"@/components/ui/bubble\"\r\nimport { Button } from \"@/components/ui/button\"\r\nimport { Message, MessageAvatar, MessageContent, MessageHeader } from \"@/components/ui/message\"\r\nimport { threadReplyVariants, type ThreadReplyVariantProps } from \"./thread-reply.variants\"\r\nimport type { ThreadReplyProps } from \"./thread-reply.types\"\r\n\r\nfunction ThreadReply({\r\n  className, variant, size, parentAuthor, parentText, message, sender, time, avatarLabel,\r\n  replyCount, expanded, defaultExpanded = true, onExpandedChange, children, ...props\r\n}: ThreadReplyProps & ThreadReplyVariantProps) {\r\n  const [uncontrolled, setUncontrolled] = React.useState(defaultExpanded)\r\n  const open = expanded ?? uncontrolled\r\n  function toggle() {\r\n    const next = !open\r\n    if (expanded === undefined) setUncontrolled(next)\r\n    onExpandedChange?.(next)\r\n  }\r\n  const label = replyCount !== undefined ? `${replyCount} ${replyCount === 1 ? \"reply\" : \"replies\"}` : \"Replies\"\r\n  return (\r\n    <div data-slot=\"thread-reply\" className={cn(threadReplyVariants({ variant, size }), className)} {...props}>\r\n      {parentText || parentAuthor ? (\r\n        <p className=\"flex min-w-0 items-center gap-1.5 pl-1 text-xs font-normal text-muted-foreground\">\r\n          <ArrowBendUpLeft size={14} weight=\"light\" className=\"shrink-0 text-brand\" aria-hidden />\r\n          <span className=\"min-w-0 truncate\">\r\n            {parentAuthor ? <span className=\"text-foreground/80\">{parentAuthor}: </span> : null}\r\n            <span>{parentText}</span>\r\n          </span>\r\n        </p>\r\n      ) : null}\r\n      <Message>\r\n        {avatarLabel || sender ? <MessageAvatar label={sender}>{avatarLabel ?? sender?.slice(0, 2).toUpperCase()}</MessageAvatar> : null}\r\n        <MessageContent>\r\n          {sender || time ? (\r\n            <MessageHeader>\r\n              {sender ? <span className=\"text-foreground/80\">{sender}</span> : null}\r\n              {sender && time ? <span aria-hidden>\\u00b7</span> : null}\r\n              {time ? <span className=\"font-dotmatrix\">{time}</span> : null}\r\n            </MessageHeader>\r\n          ) : null}\r\n          <Bubble variant=\"secondary\">\r\n            <BubbleContent>{message}</BubbleContent>\r\n          </Bubble>\r\n        </MessageContent>\r\n      </Message>\r\n      {children ? (\r\n        <div className=\"flex flex-col gap-1.5\">\r\n          <div className=\"pl-1\">\r\n            <Button type=\"button\" variant=\"ghost\" size=\"xs\" aria-expanded={open} onClick={toggle} className=\"border-border/35 text-muted-foreground hover:bg-accent hover:text-foreground\">\r\n              {open ? <CaretUp size={14} weight=\"light\" data-icon=\"inline-start\" aria-hidden /> : <CaretDown size={14} weight=\"light\" data-icon=\"inline-start\" aria-hidden />}\r\n              {label}\r\n            </Button>\r\n          </div>\r\n          {open ? (\r\n            <div data-slot=\"thread-reply-nested\" className=\"relative ml-1 flex min-w-0 flex-col gap-2.5 border-l border-border/35 pl-4\">\r\n              <span aria-hidden className=\"absolute top-0 -left-px h-3 w-3 border-b border-l-0 border-border/35\" />\r\n              {children}\r\n            </div>\r\n          ) : null}\r\n        </div>\r\n      ) : replyCount !== undefined ? (\r\n        <div className=\"pl-1\">\r\n          <Button type=\"button\" variant=\"ghost\" size=\"xs\" aria-expanded={open} onClick={toggle} className=\"border-border/35 text-muted-foreground hover:bg-accent hover:text-foreground\">\r\n            {open ? <CaretUp size={14} weight=\"light\" data-icon=\"inline-start\" aria-hidden /> : <CaretDown size={14} weight=\"light\" data-icon=\"inline-start\" aria-hidden />}\r\n            {label}\r\n          </Button>\r\n        </div>\r\n      ) : null}\r\n    </div>\r\n  )\r\n}\r\n\r\nexport { ThreadReply }\r\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

@@ -1,0 +1,27 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "drawer-bottom",
+  "type": "registry:ui",
+  "title": "Drawer bottom",
+  "description": "Bottom-anchored drawer for actions and sheets on small screens.",
+  "category": "Overlays",
+  "version": "0.1.0",
+  "status": "stable",
+  "files": [
+    {
+      "path": "packages/ui/src/drawer-bottom/drawer-bottom.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "dependencies": ["class-variance-authority"],
+  "registryDependencies": ["button", "drawer"],
+  "tags": ["drawer", "bottom", "sheet", "overlay"],
+  "variants": { "size": ["sm", "default", "lg"] }
+}

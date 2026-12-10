@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "send-later",
+  "title": "Send later",
+  "description": "Queued scheduled-message row with undo and send-now actions.",
+  "dependencies": [
+    "@phosphor-icons/react"
+  ],
+  "registryDependencies": [
+    "badge",
+    "button",
+    "utils"
+  ],
+  "files": [
+    {
+      "path": ".kumi-registry/send-later.tsx",
+      "content": "import * as React from \"react\"\nimport { ArrowClockwise, Clock, PaperPlaneTilt } from \"@phosphor-icons/react\"\n\nimport { cn } from \"@/lib/utils\"\n\nimport { Badge } from \"@/components/ui/badge\"\nimport { Button } from \"@/components/ui/button\"\nimport type { SendLaterProps } from \"./send-later.types\"\nimport { sendLaterVariants, type SendLaterVariantProps } from \"./send-later.variants\"\n\nfunction formatWhen(when: Date | string): string {\n  if (typeof when === \"string\") return when\n  return when.toLocaleString(\"en-US\", {\n    weekday: \"short\",\n    month: \"short\",\n    day: \"numeric\",\n    hour: \"numeric\",\n    minute: \"2-digit\",\n  })\n}\n\nfunction SendLater({\n  message,\n  scheduledFor,\n  onUndo,\n  onRestore,\n  onSendNow,\n  disabled,\n  className,\n  variant,\n  size,\n}: SendLaterProps & SendLaterVariantProps) {\n  const [undone, setUndone] = React.useState(false)\n\n  if (undone) {\n    return (\n      <div\n        data-slot=\"send-later\"\n        data-state=\"undone\"\n        className={cn(sendLaterVariants({ variant, size }), \"border-dashed bg-muted/45\", className)}\n      >\n        <ArrowClockwise size={16} weight=\"light\" aria-hidden className=\"shrink-0 text-muted-foreground\" />\n        <p className=\"min-w-0 flex-1 font-normal text-muted-foreground\">\n          <span>Send later undone.</span>{\" \"}\n          <span className=\"truncate\">{message}</span>\n        </p>\n        <Button\n          type=\"button\"\n          size=\"sm\"\n          variant=\"secondary\"\n          disabled={disabled}\n          onClick={() => {\n            setUndone(false)\n            onRestore?.()\n          }}\n        >\n          Restore\n        </Button>\n      </div>\n    )\n  }\n\n  return (\n    <div data-slot=\"send-later\" data-state=\"queued\" className={cn(sendLaterVariants({ variant, size }), className)}>\n      <Clock size={16} weight=\"light\" aria-hidden className=\"shrink-0 text-brand\" />\n      <div className=\"min-w-0 flex-1\">\n        <p className=\"truncate font-normal text-foreground\">{message}</p>\n        <p className=\"font-dotmatrix text-xs text-muted-foreground\">\n          Scheduled · {formatWhen(scheduledFor)}\n        </p>\n      </div>\n      <Badge variant=\"outline\" className=\"hidden shrink-0 font-dotmatrix sm:inline-flex\">\n        Queued\n      </Badge>\n      <div className=\"flex shrink-0 items-center gap-1\">\n        <Button\n          type=\"button\"\n          size=\"sm\"\n          variant=\"ghost\"\n          disabled={disabled}\n          aria-label=\"Undo scheduled send\"\n          onClick={() => {\n            setUndone(true)\n            onUndo?.()\n          }}\n        >\n          Undo\n        </Button>\n        <Button\n          type=\"button\"\n          size=\"icon-sm\"\n          variant=\"secondary\"\n          disabled={disabled}\n          aria-label=\"Send now instead\"\n          onClick={onSendNow}\n        >\n          <PaperPlaneTilt size={15} weight=\"light\" aria-hidden />\n        </Button>\n      </div>\n    </div>\n  )\n}\n\nexport { SendLater }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

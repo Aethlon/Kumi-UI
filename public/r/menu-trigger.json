@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "menu-trigger",
+  "title": "Menu Trigger",
+  "description": "A generic labelled button that opens a dropdown menu.",
+  "registryDependencies": [
+    "button",
+    "dropdown-menu",
+    "icons",
+    "utils"
+  ],
+  "files": [
+    {
+      "path": ".kumi-registry/menu-trigger.tsx",
+      "content": "import { cn } from \"@/lib/utils\"\nimport { ChevronDownIcon } from \"@/lib/icons\"\n\nimport { Button } from \"@/components/ui/button\"\nimport {\n  DropdownMenu,\n  DropdownMenuContent,\n  DropdownMenuItem,\n  DropdownMenuLabel,\n  DropdownMenuShortcut,\n  DropdownMenuTrigger,\n} from \"@/components/ui/dropdown-menu\"\nimport { menuTriggerVariants, type MenuTriggerVariantProps } from \"./menu-trigger.variants\"\nimport type { MenuTriggerProps } from \"./menu-trigger.types\"\n\nconst BUTTON_VARIANT = { outline: \"outline\", ghost: \"ghost\", secondary: \"secondary\", quiet: \"ghost\" } as const\nconst BUTTON_SIZE = { sm: \"sm\", md: \"default\", lg: \"lg\" } as const\n\nfunction MenuTrigger({\n  items,\n  label,\n  icon,\n  menuLabel,\n  align = \"end\",\n  side = \"bottom\",\n  chevron = true,\n  disabled = false,\n  onSelect,\n  className,\n  variant = \"outline\",\n  size = \"md\",\n  ...props\n}: MenuTriggerProps & MenuTriggerVariantProps) {\n  return (\n    <div data-slot=\"menu-trigger\" className={cn(menuTriggerVariants({ variant, size }), className)} {...props}>\n      <DropdownMenu>\n        <DropdownMenuTrigger\n          aria-label={label}\n          disabled={disabled}\n          render={<Button variant={BUTTON_VARIANT[variant ?? \"outline\"]} size={BUTTON_SIZE[size ?? \"md\"]} />}\n        >\n          {icon}\n          <span className=\"max-w-44 truncate\">{label}</span>\n          {chevron ? <ChevronDownIcon className=\"ml-auto text-muted-foreground\" /> : null}\n        </DropdownMenuTrigger>\n        <DropdownMenuContent align={align} side={side} className=\"min-w-48\">\n          {menuLabel ? <DropdownMenuLabel>{menuLabel}</DropdownMenuLabel> : null}\n          {items.map((item) => (\n            <DropdownMenuItem\n              key={item.id}\n              variant={item.destructive ? \"destructive\" : \"default\"}\n              disabled={item.disabled}\n              onClick={() => onSelect?.(item.id, item)}\n            >\n              {item.icon}\n              <span className=\"truncate\">{item.label}</span>\n              {item.shortcut ? <DropdownMenuShortcut>{item.shortcut}</DropdownMenuShortcut> : null}\n            </DropdownMenuItem>\n          ))}\n        </DropdownMenuContent>\n      </DropdownMenu>\n    </div>\n  )\n}\n\nexport { MenuTrigger }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

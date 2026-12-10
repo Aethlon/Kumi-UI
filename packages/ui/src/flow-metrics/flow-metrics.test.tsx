@@ -1,0 +1,56 @@
+import { cleanup, fireEvent, render, screen } from "@testing-library/react"
+import { afterEach, describe, expect, it, vi } from "vitest"
+
+import { FlowMetrics } from "./flow-metrics"
+import type { FlowStepMetric } from "./flow-metrics.types"
+import Example from "./examples/flow-metrics"
+
+const STEPS: FlowStepMetric[] = [
+  { id: "signup", label: "Signup", value: 1000, delta: 5 },
+  { id: "verify", label: "Verified", value: 800 },
+  { id: "paid", label: "Paid", value: 200, delta: -3.2 },
+]
+
+afterEach(cleanup)
+
+describe("FlowMetrics", () => {
+  it("computes step and end-to-end conversion as text", () => {
+    render(<FlowMetrics label="Onboarding" steps={STEPS} />)
+    expect(screen.getByText("20%")).toBeTruthy()
+    expect(screen.getByRole("button", { name: /Verified, 800, 80% of previous step/ })).toBeTruthy()
+    expect(screen.getByRole("button", { name: /Paid, 200, 25% of previous step, down 3.2% versus previous period/ })).toBeTruthy()
+  })
+
+  it("selects a step and reports it", () => {
+    const onSelect = vi.fn()
+    render(<FlowMetrics label="Onboarding" steps={STEPS} onSelect={onSelect} />)
+    fireEvent.click(screen.getByRole("button", { name: /Paid, 200/ }))
+    expect(onSelect).toHaveBeenCalledWith(STEPS[2], 2)
+    expect(screen.getByRole("status").textContent).toContain("25% of verified")
+  })
+
+  it("handles a zero first step without dividing by zero", () => {
+    render(
+      <FlowMetrics
+        label="Onboarding"
+        steps={[
+          { id: "a", label: "Start", value: 0 },
+          { id: "b", label: "End", value: 10 },
+        ]}
+      />,
+    )
+    expect(screen.getByRole("figure", { name: /end-to-end conversion 0%/ })).toBeTruthy()
+  })
+
+  it("renders an empty state", () => {
+    render(<FlowMetrics label="Onboarding" steps={[]} />)
+    expect(screen.getByText("No flow steps yet.")).toBeTruthy()
+  })
+
+  it("renders its interactive example and switches periods", () => {
+    render(<Example />)
+    expect(screen.getByText("640 subscribed")).toBeTruthy()
+    fireEvent.click(screen.getByRole("button", { name: "Last week" }))
+    expect(screen.getByText("572 subscribed")).toBeTruthy()
+  })
+})

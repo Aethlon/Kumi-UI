@@ -1,0 +1,45 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "badge-row",
+  "type": "registry:ui",
+  "title": "Badge row",
+  "description": "Wrapping row of Badge primitives with a dotmatrix overflow count chip.",
+  "category": "Core",
+  "version": "0.1.0",
+  "status": "stable",
+  "tags": [
+    "badge",
+    "row",
+    "tags",
+    "overflow",
+    "count"
+  ],
+  "dependencies": [
+    "@base-ui/react",
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "@kumi/utils",
+    "badge"
+  ],
+  "files": [
+    {
+      "path": "packages/ui/src/badge-row/badge-row.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "variants": {
+    "gap": [
+      "sm",
+      "default",
+      "lg"
+    ]
+  }
+}

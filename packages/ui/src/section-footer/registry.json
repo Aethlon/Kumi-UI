@@ -1,0 +1,16 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "section-footer",
+  "type": "registry:ui",
+  "title": "Section Footer",
+  "description": "Section closing band with note, dotmatrix meta, actions, and a source/links slot.",
+  "category": "Core",
+  "version": "0.1.0",
+  "status": "stable",
+  "tags": ["layout", "footer", "section"],
+  "dependencies": ["class-variance-authority"],
+  "registryDependencies": ["@kumi/utils", "@kumi/ui/separator"],
+  "files": [{ "path": "packages/ui/src/section-footer/section-footer.tsx", "type": "registry:ui" }],
+  "capabilities": { "ssr": true, "darkMode": true, "keyboardNavigation": true, "responsive": true, "reducedMotion": true },
+  "variants": { "surface": ["default", "muted", "borderless"], "size": ["sm", "md"], "align": ["start", "between", "center"] }
+}

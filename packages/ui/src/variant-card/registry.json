@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "variant-card",
+  "type": "registry:ui",
+  "title": "Variant Card",
+  "description": "A single experiment variant with traffic weight bar, metric readout, weight steppers and select toggle.",
+  "category": "Developer",
+  "version": "0.1.0",
+  "status": "stable",
+  "files": [
+    {
+      "path": "packages/ui/src/variant-card/variant-card.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "dependencies": ["class-variance-authority", "@phosphor-icons/react", "@base-ui/react"],
+  "registryDependencies": ["@kumi/utils", "@kumi/button", "@kumi/badge", "@kumi/progress"],
+  "variants": {
+    "variant": ["default", "plain", "selected"],
+    "size": ["sm", "md", "lg"]
+  },
+  "tags": ["variant-card", "developer", "experiment", "allocation"]
+}

@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "field-error",
+  "title": "Field Error",
+  "description": "Validation message for one field, announced as an alert.",
+  "registryDependencies": [
+    "icons",
+    "utils"
+  ],
+  "files": [
+    {
+      "path": ".kumi-registry/field-error.tsx",
+      "content": "import { TriangleAlertIcon } from \"@/lib/icons\"\nimport { cn } from \"@/lib/utils\"\n\nimport type { FieldErrorProps } from \"./field-error.types\"\nimport { fieldErrorVariants, type FieldErrorVariantProps } from \"./field-error.variants\"\n\nfunction FieldError({\n  className,\n  size,\n  children,\n  role,\n  ...props\n}: FieldErrorProps & FieldErrorVariantProps) {\n  if (children === null || children === undefined || children === \"\") {\n    return null\n  }\n\n  return (\n    <p\n      data-slot=\"field-error\"\n      role={role ?? \"alert\"}\n      className={cn(fieldErrorVariants({ size }), className)}\n      {...props}\n    >\n      <TriangleAlertIcon aria-hidden=\"true\" className=\"size-3.5\" />\n      <span className=\"min-w-0\">{children}</span>\n    </p>\n  )\n}\n\nexport { FieldError }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

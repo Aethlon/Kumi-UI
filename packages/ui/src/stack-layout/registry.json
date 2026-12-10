@@ -1,0 +1,25 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "stack-layout",
+  "type": "registry:ui",
+  "title": "Stack Layout",
+  "description": "Vertical rhythm primitive with token gap scales, cross-axis alignment and optional hairline dividers.",
+  "category": "Core",
+  "version": "0.1.0",
+  "status": "stable",
+  "files": [
+    {
+      "path": "packages/ui/src/stack-layout/stack-layout.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "dependencies": ["class-variance-authority"],
+  "tags": ["stack", "layout", "spacing", "vertical"]
+}

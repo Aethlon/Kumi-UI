@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "swarm-view",
+  "type": "registry:ui",
+  "title": "Swarm View",
+  "description": "Full swarm canvas list with status filter chips built on roster rows.",
+  "category": "Agents",
+  "version": "0.1.0",
+  "status": "stable",
+  "files": [
+    {
+      "path": "packages/ui/src/swarm-view/swarm-view.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "dependencies": ["@phosphor-icons/react", "class-variance-authority"],
+  "registryDependencies": ["agent-roster-item"],
+  "variants": {
+    "variant": ["default", "panel", "quiet"],
+    "size": ["sm", "md", "lg"]
+  },
+  "tags": ["swarm-view", "agents", "swarm", "roster"]
+}

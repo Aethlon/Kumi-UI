@@ -1,0 +1,27 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "stat-delta",
+  "type": "registry:ui",
+  "title": "Stat Delta",
+  "description": "Horizontal stat row pairing a label and dotmatrix value with a signed delta pill.",
+  "category": "Data display",
+  "version": "0.1.0",
+  "status": "stable",
+  "files": [
+    {
+      "path": "packages/ui/src/stat-delta/stat-delta.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "dependencies": ["@phosphor-icons/react", "class-variance-authority"],
+  "registryDependencies": ["@kumi/badge", "@kumi/utils"],
+  "tags": ["stat", "delta", "row", "metric", "change"],
+  "variants": { "variant": ["default", "divider"], "size": ["sm", "md", "lg"] }
+}

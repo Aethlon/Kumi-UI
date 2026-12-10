@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "plan-view",
+  "title": "Plan View",
+  "description": "Full execution plan with status, progress, and step states.",
+  "dependencies": [
+    "@phosphor-icons/react"
+  ],
+  "registryDependencies": [
+    "badge",
+    "task-checklist",
+    "utils"
+  ],
+  "files": [
+    {
+      "path": ".kumi-registry/plan-view.tsx",
+      "content": "import { ListChecks } from \"@phosphor-icons/react\"\n\nimport { Badge } from \"@/components/ui/badge\"\nimport { TaskChecklist } from \"@/components/ui/task-checklist\"\nimport { cn } from \"@/lib/utils\"\n\nimport { planViewVariants, type PlanViewVariantProps } from \"./plan-view.variants\"\nimport type { PlanViewProps, PlanViewStatus } from \"./plan-view.types\"\n\nconst STATUS_TONE: Record<PlanViewStatus, string> = {\n  running: \"text-rx-sky\",\n  done: \"text-rx-emerald\",\n  pending: \"text-muted-foreground\",\n  blocked: \"text-rx-amber\",\n  failed: \"text-rx-rose\",\n}\n\nconst STATUS_LABEL: Record<PlanViewStatus, string> = {\n  running: \"Running\",\n  done: \"Done\",\n  pending: \"Pending\",\n  blocked: \"Blocked\",\n  failed: \"Failed\",\n}\n\n/**\n * Full plan surface: titled header with a status pill and telemetry id, an\n * overall progress bar, and the step list (composed from TaskChecklist).\n * Toggle a step via `onStepToggle` to advance the bar — see the example.\n */\nfunction PlanView({\n  title = \"Execution plan\",\n  planId,\n  subtitle,\n  status,\n  steps,\n  meta,\n  onStepToggle,\n  variant,\n  className,\n}: PlanViewProps & PlanViewVariantProps) {\n  const done = steps.filter((step) => step.state === \"done\").length\n  const resolvedStatus: PlanViewStatus =\n    status ??\n    (steps.some((step) => step.state === \"blocked\")\n      ? \"blocked\"\n      : steps.some((step) => step.state === \"running\")\n        ? \"running\"\n        : steps.length > 0 && done === steps.length\n          ? \"done\"\n          : \"pending\")\n\n  return (\n    <section\n      data-slot=\"plan-view\"\n      aria-label={title}\n      className={cn(planViewVariants({ variant }), className)}\n    >\n      {/* The title itself is rendered by the embedded TaskChecklist below;\n          this row carries the plan icon, subtitle, telemetry id, and status. */}\n      <div className=\"flex items-center gap-2.5\">\n        <span className=\"grid size-7 shrink-0 place-items-center rounded-lg border border-border/35 bg-muted/60 text-foreground\">\n          <ListChecks size={15} weight=\"light\" aria-hidden />\n        </span>\n        <p className=\"min-w-0 flex-1 truncate text-xs font-normal text-muted-foreground\">\n          {subtitle ?? planId ?? \"\"}\n        </p>\n        {subtitle && planId ? (\n          <span className=\"shrink-0 font-dotmatrix text-xs text-muted-foreground tabular-nums\">\n            {planId}\n          </span>\n        ) : null}\n        <Badge\n          variant=\"outline\"\n          className={cn(\"shrink-0 font-dotmatrix text-[0.65rem]\", STATUS_TONE[resolvedStatus])}\n        >\n          {STATUS_LABEL[resolvedStatus]}\n        </Badge>\n      </div>\n\n      {/* TaskChecklist renders the title row, count badge, and progress bar. */}\n      {steps.length > 0 ? (\n        <TaskChecklist\n          title={title}\n          variant=\"plain\"\n          steps={steps.map(({ label, state, detail }) => ({ label, state, detail }))}\n          onStepToggle={\n            onStepToggle\n              ? (index, doneStep) => {\n                  const step = steps[index]\n                  if (step) onStepToggle(step.id, doneStep)\n                }\n              : undefined\n          }\n        />\n      ) : (\n        <p className=\"text-sm font-normal text-muted-foreground\">No steps yet.</p>\n      )}\n\n      {meta ? (\n        <p className=\"border-t border-border/35 pt-2.5 font-dotmatrix text-xs text-muted-foreground\">\n          {meta}\n        </p>\n      ) : null}\n    </section>\n  )\n}\n\nexport { PlanView }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

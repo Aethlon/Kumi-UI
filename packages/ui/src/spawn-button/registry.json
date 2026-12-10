@@ -1,0 +1,33 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "spawn-button",
+  "type": "registry:ui",
+  "title": "Spawn Button",
+  "description": "Spawn action for subagents with idle, spawning and spawned states.",
+  "category": "Agents",
+  "version": "0.1.0",
+  "status": "stable",
+  "files": [
+    {
+      "path": "packages/ui/src/spawn-button/spawn-button.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "dependencies": [
+    "class-variance-authority",
+    "@phosphor-icons/react"
+  ],
+  "registryDependencies": ["button"],
+  "variants": {
+    "variant": ["default", "outline", "ghost"],
+    "size": ["sm", "md", "lg"]
+  },
+  "tags": ["spawn-button", "agents", "actions"]
+}

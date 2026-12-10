@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "load-more",
+  "title": "Load More",
+  "description": "Explicit append button composed from Button, with loading and end-of-results states.",
+  "registryDependencies": [
+    "button",
+    "icons"
+  ],
+  "files": [
+    {
+      "path": ".kumi-registry/load-more.tsx",
+      "content": "import { Loader2Icon } from \"@/lib/icons\"\nimport { Button } from \"@/components/ui/button\"\n\nimport type { LoadMoreVariantProps } from \"./load-more.variants\"\nimport type { LoadMoreProps } from \"./load-more.types\"\n\n/*\n * LoadMore - explicit append button with a loading state, composed from\n * Button (variant/size are the Button maps via loadMoreVariants). When\n * hasMore is false it renders a dotmatrix end-of-results status instead\n * of the button (or nothing when endLabel is null).\n */\n\nfunction LoadMore({\n  onLoadMore,\n  onClick,\n  loading = false,\n  hasMore = true,\n  label = \"Load more\",\n  loadingLabel = \"Loading\",\n  endLabel = \"No more results\",\n  variant = \"outline\",\n  size = \"default\",\n  disabled,\n  className,\n  ...props\n}: LoadMoreProps & LoadMoreVariantProps) {\n  if (!hasMore) {\n    if (endLabel === null || endLabel === undefined) return null\n    return (\n      <span\n        role=\"status\"\n        data-slot=\"load-more-end\"\n        className=\"inline-flex font-dotmatrix text-xs text-muted-foreground\"\n      >\n        {endLabel}\n      </span>\n    )\n  }\n\n  return (\n    <Button\n      type=\"button\"\n      data-slot=\"load-more\"\n      variant={variant}\n      size={size}\n      className={className}\n      disabled={disabled || loading}\n      aria-busy={loading || undefined}\n      onClick={(event) => {\n        if (loading) return\n        if (onLoadMore) {\n          onLoadMore(event)\n        } else {\n          onClick?.(event)\n        }\n      }}\n      {...props}\n    >\n      {loading ? <Loader2Icon aria-hidden className=\"motion-safe:animate-spin\" /> : null}\n      {loading ? loadingLabel : label}\n    </Button>\n  )\n}\n\nexport { LoadMore }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

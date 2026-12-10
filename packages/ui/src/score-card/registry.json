@@ -1,0 +1,50 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "score-card",
+  "type": "registry:ui",
+  "title": "Score Card",
+  "description": "One big score with a derived grade, meter and delta against the previous period.",
+  "category": "Intelligence",
+  "version": "0.1.0",
+  "status": "stable",
+  "files": [
+    {
+      "path": "packages/ui/src/score-card/score-card.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "tags": [
+    "score-card",
+    "score",
+    "grade"
+  ],
+  "dependencies": [
+    "class-variance-authority",
+    "@phosphor-icons/react",
+    "@base-ui/react"
+  ],
+  "registryDependencies": [
+    "@kumi/utils",
+    "@kumi/icons",
+    "@kumi/progress",
+    "@kumi/badge"
+  ],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "variants": {
+    "variant": [
+      "default",
+      "plain"
+    ],
+    "size": [
+      "sm",
+      "default",
+      "lg"
+    ]
+  }
+}

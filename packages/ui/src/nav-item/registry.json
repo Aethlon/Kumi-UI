@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "nav-item",
+  "type": "registry:ui",
+  "title": "Nav Item",
+  "description": "Navigation link row with icon, label, description and badge.",
+  "category": "Navigation",
+  "version": "0.1.0",
+  "status": "stable",
+  "files": [
+    {
+      "path": "packages/ui/src/nav-item/nav-item.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "dependencies": ["@phosphor-icons/react", "class-variance-authority"],
+  "registryDependencies": ["badge"],
+  "variants": {
+    "variant": ["default", "quiet", "inset"],
+    "size": ["sm", "md", "lg"],
+    "active": [true, false]
+  }
+}

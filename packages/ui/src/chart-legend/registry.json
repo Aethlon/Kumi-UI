@@ -1,0 +1,28 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "chart-legend",
+  "type": "registry:ui",
+  "title": "Chart Legend",
+  "description": "Clickable series legend that toggles series visibility via controlled or internal state.",
+  "category": "Data display",
+  "version": "0.1.0",
+  "status": "stable",
+  "files": [
+    { "path": "packages/ui/src/chart-legend/chart-legend.tsx", "type": "registry:ui" }
+  ],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "dependencies": ["class-variance-authority"],
+  "registryDependencies": ["button"],
+  "variants": {
+    "variant": ["default", "quiet"],
+    "orientation": ["horizontal", "vertical"],
+    "size": ["sm", "md", "lg"]
+  },
+  "tags": ["chart", "legend", "data-display"]
+}

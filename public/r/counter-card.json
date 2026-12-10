@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "counter-card",
+  "title": "Counter Card",
+  "description": "Animated metric card with a delta pill, composed from CountUp and Badge.",
+  "dependencies": [
+    "@phosphor-icons/react"
+  ],
+  "registryDependencies": [
+    "badge",
+    "count-up",
+    "utils"
+  ],
+  "files": [
+    {
+      "path": ".kumi-registry/counter-card.tsx",
+      "content": "import { ArrowDownRight, ArrowUpRight, Minus } from \"@phosphor-icons/react\"\n\nimport { cn } from \"@/lib/utils\"\n\nimport { Badge } from \"@/components/ui/badge\"\nimport { CountUp } from \"@/components/ui/count-up\"\nimport { counterCardVariants, type CounterCardVariantProps } from \"./counter-card.variants\"\nimport type { CounterCardProps } from \"./counter-card.types\"\n\nfunction formatDelta(delta: number) {\n  const magnitude = Math.abs(delta)\n  const text = Number.isInteger(magnitude) ? String(magnitude) : magnitude.toFixed(1)\n  if (delta > 0) return `+${text}%`\n  if (delta < 0) return `-${text}%`\n  return \"0%\"\n}\n\nfunction CounterCard({\n  label,\n  value,\n  delta,\n  deltaLabel,\n  prefix,\n  suffix,\n  decimals = 0,\n  duration = 0.9,\n  icon,\n  invertTrend = false,\n  footer,\n  className,\n  variant,\n  size,\n  ...props\n}: CounterCardProps & CounterCardVariantProps) {\n  const isPositive = delta !== undefined && delta > 0\n  const isNegative = delta !== undefined && delta < 0\n  const good = delta !== undefined && delta !== 0 && (invertTrend ? isNegative : isPositive)\n\n  return (\n    <div\n      data-slot=\"counter-card\"\n      className={cn(counterCardVariants({ variant, size }), className)}\n      {...props}\n    >\n      <div className=\"flex items-center justify-between gap-2\">\n        <p className=\"flex items-center gap-1.5 text-micro text-muted-foreground\">\n          {icon ? (\n            <span aria-hidden className=\"inline-flex shrink-0 text-muted-foreground\">\n              {icon}\n            </span>\n          ) : null}\n          {label}\n        </p>\n        {delta !== undefined ? (\n          <span className=\"inline-flex items-center gap-1.5\">\n            <Badge\n              variant=\"outline\"\n              className={cn(\n                \"font-dotmatrix tabular-nums\",\n                good ? \"text-rx-emerald\" : delta === 0 ? \"text-muted-foreground\" : \"text-rx-rose\",\n              )}\n            >\n              {isPositive ? (\n                <ArrowUpRight size={12} weight=\"light\" aria-hidden />\n              ) : isNegative ? (\n                <ArrowDownRight size={12} weight=\"light\" aria-hidden />\n              ) : (\n                <Minus size={12} weight=\"light\" aria-hidden />\n              )}\n              {formatDelta(delta)}\n            </Badge>\n          </span>\n        ) : null}\n      </div>\n      <p className=\"font-dotmatrix text-3xl text-foreground tabular-nums\">\n        {prefix ? <span className=\"text-muted-foreground\">{prefix}</span> : null}\n        <CountUp value={value} decimals={decimals} duration={duration} />\n        {suffix ? <span className=\"text-base text-muted-foreground\">{suffix}</span> : null}\n      </p>\n      {deltaLabel ? <p className=\"text-xs font-normal text-muted-foreground\">{deltaLabel}</p> : null}\n      {footer ? <div className=\"border-t border-border/35 pt-2\">{footer}</div> : null}\n    </div>\n  )\n}\n\nexport { CounterCard }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

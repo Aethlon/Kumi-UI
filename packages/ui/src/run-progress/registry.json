@@ -1,0 +1,16 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "run-progress",
+  "type": "registry:ui",
+  "title": "Run Progress",
+  "description": "Overall run percentage with current phase, step counter, ETA and a phase list.",
+  "category": "Agents",
+  "version": "0.1.0",
+  "status": "stable",
+  "files": [{ "path": "packages/ui/src/run-progress/run-progress.tsx", "type": "registry:ui" }],
+  "capabilities": { "ssr": true, "darkMode": true, "keyboardNavigation": true, "responsive": true, "reducedMotion": true },
+  "dependencies": ["@phosphor-icons/react", "class-variance-authority"],
+  "registryDependencies": ["progress"],
+  "variants": { "variant": ["default", "quiet", "inset"], "size": ["sm", "md", "lg"] },
+  "tags": ["run-progress", "agents", "phase", "percent"]
+}

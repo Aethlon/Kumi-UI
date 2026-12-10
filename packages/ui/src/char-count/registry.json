@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "char-count",
+  "type": "registry:ui",
+  "title": "Char count",
+  "description": "Live character counter with limit, remaining count, and usage bar.",
+  "category": "Composer",
+  "version": "0.1.0",
+  "status": "stable",
+  "tags": ["composer", "counter", "character", "limit"],
+  "files": [
+    { "path": "packages/ui/src/char-count/char-count.tsx", "type": "registry:ui" }
+  ],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "variants": { "variant": ["default", "quiet"], "size": ["sm", "md"] },
+  "dependencies": ["class-variance-authority"],
+  "registryDependencies": ["textarea", "@kumi/utils"]
+}

@@ -1,0 +1,47 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "plan-picker",
+  "type": "registry:ui",
+  "title": "Plan Picker",
+  "description": "Pricing plans as a radio group of cards with prices and features.",
+  "category": "Forms",
+  "version": "0.1.0",
+  "status": "stable",
+  "tags": [
+    "plan-picker",
+    "pricing",
+    "radio"
+  ],
+  "dependencies": [
+    "@base-ui/react",
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "utils",
+    "radio-group",
+    "icons"
+  ],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "variants": {
+    "variant": [
+      "default",
+      "quiet"
+    ],
+    "size": [
+      "sm",
+      "md"
+    ]
+  },
+  "files": [
+    {
+      "path": "packages/ui/src/plan-picker/plan-picker.tsx",
+      "type": "registry:ui"
+    }
+  ]
+}

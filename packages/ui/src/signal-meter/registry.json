@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "signal-meter",
+  "type": "registry:ui",
+  "title": "Signal Meter",
+  "description": "Ascending signal bars with a strength descriptor and meter ARIA.",
+  "category": "Data display",
+  "version": "0.1.0",
+  "status": "stable",
+  "tags": ["signal-meter", "signal", "strength", "bars"],
+  "files": [
+    {
+      "path": "packages/ui/src/signal-meter/signal-meter.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "dependencies": ["@phosphor-icons/react", "class-variance-authority"],
+  "registryDependencies": ["@kumi/utils"],
+  "variants": {
+    "variant": ["default", "boxed"],
+    "size": ["sm", "md", "lg"]
+  }
+}

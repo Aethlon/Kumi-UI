@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "quick-bar",
+  "type": "registry:ui",
+  "title": "Quick bar",
+  "description": "Full-width chat dock bar with attach, mic, field, and send.",
+  "category": "Composer",
+  "version": "0.1.0",
+  "status": "stable",
+  "tags": ["composer", "chat-bar", "dock", "one-line"],
+  "files": [
+    { "path": "packages/ui/src/quick-bar/quick-bar.tsx", "type": "registry:ui" }
+  ],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "variants": { "variant": ["default", "flush", "docked"], "size": ["sm", "md"] },
+  "dependencies": ["@phosphor-icons/react", "class-variance-authority"],
+  "registryDependencies": ["button", "input", "@kumi/utils"]
+}

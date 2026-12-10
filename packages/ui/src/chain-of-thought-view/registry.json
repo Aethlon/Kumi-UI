@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "chain-of-thought-view",
+  "type": "registry:ui",
+  "title": "Chain of thought view",
+  "description": "Collapsible chain-of-thought steps on a numbered timeline with durations, confidence, and tool references.",
+  "category": "Agents",
+  "version": "0.1.0",
+  "status": "stable",
+  "files": [
+    {
+      "path": "packages/ui/src/chain-of-thought-view/chain-of-thought-view.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "dependencies": ["@phosphor-icons/react", "@base-ui/react", "class-variance-authority"],
+  "registryDependencies": ["button"],
+  "variants": {
+    "variant": ["default", "quiet"],
+    "size": ["sm", "md"]
+  },
+  "tags": ["chain-of-thought-view", "agents", "reasoning", "thought"]
+}

@@ -1,0 +1,27 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "network-graph",
+  "type": "registry:ui",
+  "title": "Network Graph",
+  "description": "Node-link diagram over a scaled field; selecting a node highlights its edges and labels.",
+  "category": "Data display",
+  "version": "0.1.0",
+  "status": "stable",
+  "files": [
+    {
+      "path": "packages/ui/src/network-graph/network-graph.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "dependencies": ["class-variance-authority"],
+  "registryDependencies": ["@kumi/utils"],
+  "tags": ["network", "graph", "nodes", "edges", "topology"],
+  "variants": { "variant": ["default", "quiet"], "size": ["sm", "md"] }
+}

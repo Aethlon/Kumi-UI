@@ -1,0 +1,27 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "alert-modal",
+  "type": "registry:ui",
+  "title": "Alert modal",
+  "description": "Single-action alert modal with info, success, warning and destructive tones.",
+  "category": "Overlays",
+  "version": "0.1.0",
+  "status": "stable",
+  "files": [
+    {
+      "path": "packages/ui/src/alert-modal/alert-modal.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "dependencies": ["class-variance-authority"],
+  "registryDependencies": ["button", "dialog"],
+  "tags": ["alert", "modal", "notice", "overlay"],
+  "variants": { "tone": ["info", "success", "warning", "destructive"] }
+}

@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "frame-layout",
+  "title": "Frame layout",
+  "description": "Outer bordered instrument frame arranging header strip, body and footer strip around panels and sections.",
+  "registryDependencies": [
+    "frame-footer",
+    "frame-header",
+    "utils"
+  ],
+  "files": [
+    {
+      "path": ".kumi-registry/frame-layout.tsx",
+      "content": "import { cn } from \"@/lib/utils\"\n\nimport { FrameFooter } from \"@/components/ui/frame-footer\"\nimport { FrameHeader } from \"@/components/ui/frame-header\"\nimport type { FrameLayoutProps } from \"./frame-layout.types\"\nimport { frameLayoutVariants, type FrameLayoutVariantProps } from \"./frame-layout.variants\"\n\nfunction FrameLayout({\n  title,\n  description,\n  meta,\n  actions,\n  footer,\n  footerMeta,\n  variant,\n  className,\n  children,\n  ...props\n}: FrameLayoutProps & FrameLayoutVariantProps) {\n  const hasHeader = Boolean(title || description || meta || actions)\n  const hasFooter = Boolean(footer || footerMeta)\n\n  return (\n    <section\n      data-slot=\"frame-layout\"\n      className={cn(frameLayoutVariants({ variant }), className)}\n      {...props}\n    >\n      {hasHeader ? (\n        <FrameHeader title={title} description={description} meta={meta} actions={actions} />\n      ) : null}\n      <div data-slot=\"frame-layout-body\" className=\"flex min-h-0 min-w-0 flex-1 flex-col\">\n        {children}\n      </div>\n      {hasFooter ? <FrameFooter meta={footerMeta}>{footer}</FrameFooter> : null}\n    </section>\n  )\n}\n\nexport { FrameLayout }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

@@ -1,0 +1,29 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "frame-layout",
+  "type": "registry:ui",
+  "title": "Frame layout",
+  "description": "Outer bordered instrument frame arranging header strip, body and footer strip around panels and sections.",
+  "category": "Core",
+  "version": "0.1.0",
+  "status": "stable",
+  "tags": ["frame", "layout", "instrument", "shell", "panel"],
+  "dependencies": ["class-variance-authority"],
+  "registryDependencies": ["@kumi/utils", "frame-header", "frame-footer"],
+  "files": [
+    {
+      "path": "packages/ui/src/frame-layout/frame-layout.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "variants": {
+    "variant": ["default", "quiet", "muted"]
+  }
+}

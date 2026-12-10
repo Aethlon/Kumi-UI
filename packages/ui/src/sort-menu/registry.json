@@ -1,0 +1,16 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "sort-menu",
+  "type": "registry:ui",
+  "title": "Sort Menu",
+  "description": "A radio dropdown choosing the sort field and ascending or descending direction.",
+  "category": "Overlays",
+  "version": "0.1.0",
+  "status": "stable",
+  "files": [{ "path": "packages/ui/src/sort-menu/sort-menu.tsx", "type": "registry:ui" }],
+  "capabilities": { "ssr": true, "darkMode": true, "keyboardNavigation": true, "responsive": true, "reducedMotion": true },
+  "dependencies": ["@base-ui/react", "class-variance-authority", "@phosphor-icons/react"],
+  "registryDependencies": ["dropdown-menu", "button"],
+  "variants": { "variant": ["default", "quiet"], "size": ["sm", "md", "lg"] },
+  "tags": ["sort-menu", "dropdown", "radio", "overlays"]
+}

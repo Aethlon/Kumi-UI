@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "nav-list",
+  "title": "Nav List",
+  "description": "Semantic ul wrapper for navigation link rows.",
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "path": ".kumi-registry/nav-list.tsx",
+      "content": "import { cn } from \"@/lib/utils\"\n\nimport type { NavListProps } from \"./nav-list.types\"\nimport { navListVariants, type NavListVariantProps } from \"./nav-list.variants\"\n\nfunction NavList({\n  orientation,\n  size,\n  label,\n  className,\n  children,\n  ...props\n}: NavListProps & NavListVariantProps) {\n  return (\n    <ul\n      data-slot=\"nav-list\"\n      aria-label={label}\n      className={cn(navListVariants({ orientation, size }), className)}\n      {...props}\n    >\n      {children}\n    </ul>\n  )\n}\n\nexport { NavList }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

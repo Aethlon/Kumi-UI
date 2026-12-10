@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "composer-field",
+  "type": "registry:ui",
+  "title": "Composer field",
+  "description": "Auto-growing labelled textarea with Enter-to-send and a character counter.",
+  "category": "Composer",
+  "version": "0.1.0",
+  "status": "stable",
+  "files": [
+    {
+      "path": "packages/ui/src/composer-field/composer-field.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "tags": ["composer", "textarea", "auto-grow", "enter-to-send"],
+  "dependencies": [],
+  "registryDependencies": ["textarea"],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "variants": {
+    "variant": ["bare", "boxed"],
+    "size": ["sm", "md", "lg"]
+  }
+}

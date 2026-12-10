@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "layout-footer",
+  "title": "Layout footer",
+  "description": "Page contentinfo footer landmark with summary content, dotmatrix meta and actions.",
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "path": ".kumi-registry/layout-footer.tsx",
+      "content": "import { cn } from \"@/lib/utils\"\n\nimport type { LayoutFooterProps } from \"./layout-footer.types\"\nimport {\n  layoutFooterVariants,\n  type LayoutFooterVariantProps,\n} from \"./layout-footer.variants\"\n\nfunction LayoutFooter({\n  meta,\n  actions,\n  variant,\n  size,\n  className,\n  children,\n  ...props\n}: LayoutFooterProps & LayoutFooterVariantProps) {\n  return (\n    <footer\n      data-slot=\"layout-footer\"\n      className={cn(layoutFooterVariants({ variant, size }), className)}\n      {...props}\n    >\n      <div data-slot=\"layout-footer-content\" className=\"flex min-w-0 flex-1 items-center gap-3\">\n        <span className=\"min-w-0 truncate text-sm font-normal text-muted-foreground\">\n          {children}\n        </span>\n        {meta ? (\n          <span\n            data-slot=\"layout-footer-meta\"\n            className=\"shrink-0 font-dotmatrix text-[0.65rem] tracking-wider text-muted-foreground uppercase\"\n          >\n            {meta}\n          </span>\n        ) : null}\n      </div>\n      {actions ? (\n        <div data-slot=\"layout-footer-actions\" className=\"flex shrink-0 items-center gap-2\">\n          {actions}\n        </div>\n      ) : null}\n    </footer>\n  )\n}\n\nexport { LayoutFooter }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

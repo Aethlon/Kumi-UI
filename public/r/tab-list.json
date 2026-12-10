@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "tab-list",
+  "title": "Tab List",
+  "description": "Generic items-driven tablist wrapper over Tabs with optional id-matched panels.",
+  "registryDependencies": [
+    "tabs",
+    "utils"
+  ],
+  "files": [
+    {
+      "path": ".kumi-registry/tab-list.tsx",
+      "content": "import { cn } from \"@/lib/utils\"\nimport { Tabs, TabsContent, TabsList, TabsTrigger } from \"@/components/ui/tabs\"\n\nimport { tabListVariants, type TabListVariantProps } from \"./tab-list.variants\"\nimport type { TabListProps } from \"./tab-list.types\"\n\n/*\n * TabList - generic items-driven wrapper over the Tabs primitive. Panels\n * come from the `panels` prop (matched by id) or from `children` when the\n * caller composes TabsContent elements itself. Keyboard traversal (arrow\n * keys, Home/End) is inherited from Base UI via Tabs.\n */\n\nfunction TabList({\n  items,\n  panels,\n  value,\n  defaultValue,\n  onValueChange,\n  variant = \"default\",\n  orientation = \"horizontal\",\n  size,\n  className,\n  children,\n  ...props\n}: TabListProps & TabListVariantProps) {\n  const resolvedOrientation = orientation ?? \"horizontal\"\n  return (\n    <div\n      data-slot=\"tab-list\"\n      className={cn(tabListVariants({ orientation: resolvedOrientation, size }), className)}\n      {...props}\n    >\n      <Tabs\n        orientation={resolvedOrientation}\n        value={value}\n        defaultValue={defaultValue}\n        onValueChange={(next) => {\n          if (typeof next === \"string\") onValueChange?.(next)\n        }}\n        className={cn(\n          \"min-w-0\",\n          orientation === \"vertical\" ? \"flex-row items-start\" : \"flex-col\",\n          \"[&_[data-slot=panels]]:min-w-0\",\n        )}\n      >\n        <TabsList variant={variant} aria-label={props[\"aria-label\"]}>\n          {items.map((item) => (\n            <TabsTrigger key={item.id} value={item.id} disabled={item.disabled}>\n              {item.icon ? (\n                <span aria-hidden className=\"inline-flex shrink-0\">\n                  {item.icon}\n                </span>\n              ) : null}\n              {item.label}\n            </TabsTrigger>\n          ))}\n        </TabsList>\n        {children ??\n          panels?.map((panel) => (\n            <TabsContent key={panel.id} value={panel.id} className=\"min-w-0 flex-1\">\n              {panel.content}\n            </TabsContent>\n          ))}\n      </Tabs>\n    </div>\n  )\n}\n\nexport { TabList }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

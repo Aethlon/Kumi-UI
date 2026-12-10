@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "footer-nav",
+  "title": "Footer Nav",
+  "description": "Footer link columns that stack on small screens, with active state.",
+  "dependencies": [
+    "@phosphor-icons/react"
+  ],
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "path": ".kumi-registry/footer-nav.tsx",
+      "content": "import { ArrowUpRight } from \"@phosphor-icons/react\"\n\nimport { cn } from \"@/lib/utils\"\n\nimport type { FooterNavLink, FooterNavProps } from \"./footer-nav.types\"\nimport {\n  footerNavLinkVariants,\n  footerNavVariants,\n  type FooterNavLinkVariantProps,\n  type FooterNavVariantProps,\n} from \"./footer-nav.variants\"\n\nfunction FooterNavLinkRow({\n  link,\n  onNavigate,\n}: {\n  link: FooterNavLink\n  onNavigate?: FooterNavProps[\"onNavigate\"]\n}) {\n  const variantProps: FooterNavLinkVariantProps = { active: link.active ?? false }\n  return (\n    <a\n      data-slot=\"footer-nav-link\"\n      data-active={link.active || undefined}\n      href={link.disabled ? undefined : link.href}\n      aria-current={link.active ? \"page\" : undefined}\n      aria-disabled={link.disabled || undefined}\n      tabIndex={link.disabled ? -1 : undefined}\n      target={link.external ? \"_blank\" : undefined}\n      rel={link.external ? \"noopener noreferrer\" : undefined}\n      onClick={(event) => {\n        if (link.disabled) {\n          event.preventDefault()\n          return\n        }\n        onNavigate?.(link, event)\n      }}\n      className={cn(\n        footerNavLinkVariants(variantProps),\n        link.disabled && \"pointer-events-none opacity-50\",\n      )}\n    >\n      {link.label}\n      {link.external ? <ArrowUpRight weight=\"light\" aria-hidden=\"true\" /> : null}\n    </a>\n  )\n}\n\nfunction FooterNav({\n  columns,\n  items,\n  label = \"Footer\",\n  layout,\n  size,\n  onNavigate,\n  className,\n  children,\n  ...props\n}: FooterNavProps & FooterNavVariantProps) {\n  const effectiveLayout = layout ?? (items && !columns ? \"stacked\" : \"columns\")\n\n  return (\n    <nav\n      data-slot=\"footer-nav\"\n      aria-label={label}\n      className={cn(footerNavVariants({ layout: effectiveLayout, size }), className)}\n      {...props}\n    >\n      {children ??\n        (columns ? (\n          columns.map((column) => (\n            <div key={column.id} className=\"min-w-0\">\n              <p className=\"mb-2.5 font-dotmatrix text-xs text-muted-foreground uppercase\">\n                {column.label}\n              </p>\n              <ul className=\"m-0 grid list-none gap-2 p-0\">\n                {column.links.map((link) => (\n                  <li key={link.id}>\n                    <FooterNavLinkRow link={link} onNavigate={onNavigate} />\n                  </li>\n                ))}\n              </ul>\n            </div>\n          ))\n        ) : (\n          <ul\n            className={cn(\n              \"m-0 list-none p-0\",\n              effectiveLayout === \"inline\" ? \"flex flex-wrap items-center gap-x-5 gap-y-2\" : \"grid gap-2\",\n            )}\n          >\n            {items?.map((link) => (\n              <li key={link.id}>\n                <FooterNavLinkRow link={link} onNavigate={onNavigate} />\n              </li>\n            ))}\n          </ul>\n        ))}\n    </nav>\n  )\n}\n\nexport { FooterNav }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

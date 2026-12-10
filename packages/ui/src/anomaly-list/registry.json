@@ -1,0 +1,29 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "anomaly-list",
+  "type": "registry:ui",
+  "title": "Anomaly List",
+  "description": "Dense selectable anomaly rows with tone dots, signed deviations and observed vs expected meta.",
+  "category": "Intelligence",
+  "version": "0.1.0",
+  "status": "stable",
+  "tags": ["anomaly", "list", "deviation", "rows", "intelligence"],
+  "files": [
+    {
+      "path": "packages/ui/src/anomaly-list/anomaly-list.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "dependencies": ["@phosphor-icons/react", "class-variance-authority"],
+  "registryDependencies": ["@kumi/utils"],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "variants": {
+    "variant": ["default", "quiet"]
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "rich-tooltip",
+  "title": "Rich Tooltip",
+  "description": "Title and description tooltip with an optional telemetry meta footer.",
+  "registryDependencies": [
+    "button",
+    "icons",
+    "tooltip",
+    "utils"
+  ],
+  "files": [
+    {
+      "path": ".kumi-registry/rich-tooltip.tsx",
+      "content": "\"use client\"\n\nimport { InfoIcon } from \"@/lib/icons\"\nimport { cn } from \"@/lib/utils\"\n\nimport { Button } from \"@/components/ui/button\"\nimport {\n  Tooltip,\n  TooltipContent,\n  TooltipProvider,\n  TooltipTrigger,\n} from \"@/components/ui/tooltip\"\nimport type { RichTooltipProps } from \"./rich-tooltip.types\"\nimport {\n  richTooltipVariants,\n  type RichTooltipVariantProps,\n} from \"./rich-tooltip.variants\"\n\nfunction RichTooltip({\n  title,\n  description,\n  meta,\n  shortcut,\n  children,\n  triggerLabel,\n  side = \"top\",\n  align = \"center\",\n  sideOffset = 6,\n  delay = 0,\n  open,\n  defaultOpen,\n  onOpenChange,\n  variant = \"default\",\n  size = \"md\",\n  className,\n}: RichTooltipProps & RichTooltipVariantProps) {\n  return (\n    <TooltipProvider delay={delay}>\n      <Tooltip open={open} defaultOpen={defaultOpen} onOpenChange={onOpenChange}>\n        <TooltipTrigger\n          render={\n            <Button\n              variant=\"ghost\"\n              size=\"sm\"\n              aria-label={triggerLabel ?? (children ? undefined : \"More information\")}\n            />\n          }\n        >\n          {children ?? <InfoIcon aria-hidden />}\n        </TooltipTrigger>\n        <TooltipContent\n          data-slot=\"rich-tooltip\"\n          side={side}\n          align={align}\n          sideOffset={sideOffset}\n          className={cn(richTooltipVariants({ variant, size }), className)}\n        >\n          <div className=\"flex flex-col gap-1\">\n            {title ? (\n              <p\n                className={cn(\n                  \"text-sm font-normal text-foreground\",\n                  variant === \"accent\" && \"text-brand\"\n                )}\n              >\n                {title}\n              </p>\n            ) : null}\n            {description ? (\n              <p className=\"text-xs font-normal text-muted-foreground\">{description}</p>\n            ) : null}\n            {meta || shortcut ? (\n              <div className=\"mt-1.5 flex items-center justify-between gap-3 border-t border-border/35 pt-1.5\">\n                {meta ? (\n                  <span className=\"font-dotmatrix text-[0.6875rem] text-muted-foreground\">\n                    {meta}\n                  </span>\n                ) : (\n                  <span />\n                )}\n                {shortcut}\n              </div>\n            ) : null}\n          </div>\n        </TooltipContent>\n      </Tooltip>\n    </TooltipProvider>\n  )\n}\n\nexport { RichTooltip }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

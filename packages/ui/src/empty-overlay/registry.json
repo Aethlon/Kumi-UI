@@ -1,0 +1,27 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "empty-overlay",
+  "type": "registry:ui",
+  "title": "Empty Overlay",
+  "description": "Empty panel overlay with an icon, message and call to action.",
+  "category": "Overlays",
+  "version": "0.1.0",
+  "status": "stable",
+  "tags": ["overlay", "empty-state", "placeholder"],
+  "files": [
+    {
+      "path": "packages/ui/src/empty-overlay/empty-overlay.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "dependencies": ["@phosphor-icons/react", "class-variance-authority"],
+  "registryDependencies": ["button"],
+  "variants": { "variant": ["default", "quiet"], "size": ["sm", "md"] }
+}

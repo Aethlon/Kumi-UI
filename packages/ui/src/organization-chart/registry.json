@@ -1,0 +1,27 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "organization-chart",
+  "type": "registry:ui",
+  "title": "Organization Chart",
+  "description": "Nested reporting hierarchy drawn as connected person cards; click or tab to a node to select it.",
+  "category": "Data display",
+  "version": "0.1.0",
+  "status": "stable",
+  "files": [
+    {
+      "path": "packages/ui/src/organization-chart/organization-chart.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "dependencies": ["class-variance-authority"],
+  "registryDependencies": ["@kumi/utils"],
+  "tags": ["organization", "chart", "hierarchy", "reporting", "org-chart"],
+  "variants": { "variant": ["default", "quiet"], "size": ["sm", "md"] }
+}

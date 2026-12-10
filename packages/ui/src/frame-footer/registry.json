@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "frame-footer",
+  "type": "registry:ui",
+  "title": "Frame footer",
+  "description": "Bordered instrument footer strip with summary content, dotmatrix meta and actions.",
+  "category": "Core",
+  "version": "0.1.0",
+  "status": "stable",
+  "tags": ["frame", "footer", "instrument", "layout", "strip"],
+  "dependencies": ["class-variance-authority"],
+  "registryDependencies": ["@kumi/utils"],
+  "files": [
+    {
+      "path": "packages/ui/src/frame-footer/frame-footer.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "variants": {
+    "variant": ["default", "quiet", "card"],
+    "size": ["sm", "default", "lg"]
+  }
+}

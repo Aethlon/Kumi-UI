@@ -1,6 +1,6 @@
 # Aspect picker
 
-Aspect ratio selector with proportional visual boxes. Generative components render agent-returned interfaces and artifacts inside chat.
+Aspect ratio selector displaying proportional matte wireframe boxes alongside pixel ratio labels and orientation hints. Supports both controlled (`value` + `onValueChange`) and uncontrolled (`defaultValue`) selection.
 
 ## Installation
 
@@ -11,41 +11,38 @@ npx shadcn@latest add @kumi/aspect-picker
 ## Usage
 
 ```tsx
-import { AspectPicker } from "@/components/ui/aspect-picker"
+import { AspectPicker } from "@kumi/ui/aspect-picker"
 
-export default AspectPickerExample
+export default function Demo() {
+  return (
+    <AspectPicker
+      defaultValue="16:9"
+      onValueChange={(id) => console.log("Selected ratio:", id)}
+    />
+  )
+}
 ```
 
 ## API
 
-- `className` — string. Additional classes merged onto the root element.
-- `children` — ReactNode. Content rendered inside the component, where it accepts children.
-- Native props — standard HTML attributes for the underlying element (such as `id`, `aria-label`, and event handlers) are forwarded where the component renders a native element.
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `options` | `AspectPickerOption[]` | `DEFAULT_ASPECT_OPTIONS` | Aspect options (`id`, `label`, `width`, `height`, `description?`) |
+| `value` | `string` | — | Controlled selected aspect id |
+| `defaultValue` | `string` | `"1:1"` | Initial selected aspect id when uncontrolled |
+| `onValueChange` | `(id: string) => void` | — | Fires when a ratio card is selected |
+| `disabled` | `boolean` | `false` | Disables all ratio options |
+| `variant` | `"default" \| "quiet"` | `"default"` | Card surface contrast (`default` or recessed `quiet`) |
+| `size` | `"sm" \| "md"` | `"md"` | Compact or standard label scale |
+| `className` | `string` | — | Additional classes merged on the `radiogroup` root |
 
 ## Accessibility
 
-- Generated content keeps a labelled container; interactive results announce their state in text.
-- Version labels are real text, so a revision is never identified by position alone.
-- Interactive elements keep a visible focus-visible ring — it is never removed.
-- Icon-only controls carry an aria-label, and state is never conveyed by color alone.
-- Keyboard: `Tab` — Reach the artifact's controls.
-
-## Motion
-
-- Artifacts enter once with ease-smooth; interactive widgets keep state changes to opacity and color.
-- Playing / breathing states are slow alive cues, disabled under reduced-motion.
-- Transitions are eased tweens only — never spring physics.
-
-## When to use
-
-- Agent-returned interfaces inside chat.
-- Artifacts are versioned: label the revision.
-
-## When not to use
-
-- When a plain answer is clearer — generated UI is for interactive results.
+- Exposes `role="radiogroup"` with individual `role="radio"` tiles and `aria-checked` state.
+- Supports `ArrowRight` / `ArrowLeft` / `Home` / `End` focus movement cleanly with `focus-visible:ring-3 focus-visible:ring-ring/50`.
+- Active state uses semantic `--brand` border hairline plus label highlight — never color alone.
 
 ## Related
 
-- [`asset-card`](#/docs/asset-card) — Asset card
-- [`asset-grid`](#/docs/asset-grid) — Asset grid
+- `canvas-frame` for inspecting the chosen ratio with safe-area guides and zoom.
+- `steps-slider` and `guidance-slider` for pairing ratio controls with diffusion parameters.

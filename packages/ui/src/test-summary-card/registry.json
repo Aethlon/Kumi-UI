@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "test-summary-card",
+  "type": "registry:ui",
+  "title": "Test Summary Card",
+  "description": "Test run summary card with passed, failed, and skipped counts and a segmented outcome bar.",
+  "category": "Developer",
+  "version": "0.1.0",
+  "status": "stable",
+  "files": [
+    {
+      "path": "packages/ui/src/test-summary-card/test-summary-card.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "tags": ["test-summary-card", "tests", "pass-rate", "ci"],
+  "dependencies": ["@phosphor-icons/react", "class-variance-authority"],
+  "registryDependencies": [],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "variants": {
+    "variant": ["default", "plain"],
+    "size": ["sm", "default", "lg"]
+  }
+}

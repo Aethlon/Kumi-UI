@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "insight-card",
+  "type": "registry:ui",
+  "title": "Insight Card",
+  "description": "A single insight with title, explanation, confidence meter and acknowledge action.",
+  "category": "Intelligence",
+  "version": "0.1.0",
+  "status": "stable",
+  "tags": ["insight", "confidence", "card", "intelligence"],
+  "files": [
+    {
+      "path": "packages/ui/src/insight-card/insight-card.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "dependencies": ["@phosphor-icons/react", "class-variance-authority"],
+  "registryDependencies": ["@kumi/badge", "@kumi/button", "@kumi/progress", "@kumi/utils"],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "variants": {
+    "variant": ["default", "accent", "quiet"],
+    "density": ["comfortable", "compact"]
+  }
+}

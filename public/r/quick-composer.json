@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "quick-composer",
+  "title": "Quick Composer",
+  "description": "A single-row, chrome-free composer for one-line messages.",
+  "dependencies": [
+    "@phosphor-icons/react"
+  ],
+  "registryDependencies": [
+    "button",
+    "send-button",
+    "textarea",
+    "utils"
+  ],
+  "files": [
+    {
+      "path": ".kumi-registry/quick-composer.tsx",
+      "content": "import * as React from \"react\"\r\nimport { Microphone, Paperclip } from \"@phosphor-icons/react\"\r\n\r\nimport { cn } from \"@/lib/utils\"\r\n\r\nimport { Button } from \"@/components/ui/button\"\r\nimport { SendButton } from \"@/components/ui/send-button\"\r\nimport { Textarea } from \"@/components/ui/textarea\"\r\nimport { quickComposerVariants, type QuickComposerVariantProps } from \"./quick-composer.variants\"\r\nimport type { QuickComposerProps } from \"./quick-composer.types\"\r\n\r\nfunction QuickComposer({\r\n  className, variant, size, value, defaultValue = \"\",\r\n  placeholder = \"Quick message\\u2026\", disabled = false, maxLength,\r\n  onValueChange, onSubmit, onAttach, onVoiceToggle, id,\r\n}: QuickComposerProps & QuickComposerVariantProps) {\r\n  const [internal, setInternal] = React.useState(defaultValue)\r\n  const [voice, setVoice] = React.useState(false)\r\n  const current = value ?? internal\r\n  const hasText = current.trim().length > 0\r\n\r\n  function update(next: string) {\r\n    if (value === undefined) setInternal(next)\r\n    onValueChange?.(next)\r\n  }\r\n\r\n  function submit() {\r\n    const text = current.trim()\r\n    if (!text || disabled) return\r\n    onSubmit?.(text)\r\n    update(\"\")\r\n  }\r\n\r\n  function toggleVoice() {\r\n    const next = !voice\r\n    setVoice(next)\r\n    onVoiceToggle?.(next)\r\n  }\r\n\r\n  return (\r\n    <div id={id} data-slot=\"quick-composer\" className={cn(quickComposerVariants({ variant, size }), className)}>\r\n      <div className=\"flex min-w-0 items-center gap-1\">\r\n        {onAttach ? (\r\n          <Button type=\"button\" variant=\"ghost\" size=\"icon-sm\" aria-label=\"Attach a file\" disabled={disabled} onClick={onAttach} className=\"shrink-0 text-muted-foreground\">\r\n            <Paperclip size={15} weight=\"light\" aria-hidden />\r\n          </Button>\r\n        ) : null}\r\n        <Button\r\n          type=\"button\" variant={voice ? \"secondary\" : \"ghost\"} size=\"icon-sm\"\r\n          aria-label={voice ? \"Stop voice input\" : \"Start voice input\"} aria-pressed={voice}\r\n          disabled={disabled} onClick={toggleVoice}\r\n          className={cn(\"shrink-0\", !voice && \"text-muted-foreground\")}\r\n        >\r\n          <Microphone size={15} weight=\"light\" aria-hidden />\r\n        </Button>\r\n        <Textarea\r\n          value={current}\r\n          onChange={(e) => update(e.target.value)}\r\n          onKeyDown={(e) => {\r\n            if (e.key === \"Enter\" && !e.shiftKey && !e.nativeEvent.isComposing) {\r\n              e.preventDefault()\r\n              submit()\r\n            }\r\n          }}\r\n          placeholder={placeholder}\r\n          aria-label=\"Quick message\"\r\n          disabled={disabled}\r\n          maxLength={maxLength}\r\n          rows={1}\r\n          className=\"min-h-9 min-w-0 flex-1 resize-none overflow-y-auto bg-transparent py-1.5 shadow-none hover:bg-transparent focus-visible:bg-transparent focus-visible:shadow-none\"\r\n        />\r\n        <SendButton onSend={submit} disabled={disabled || !hasText} className=\"size-9 shrink-0\" />\r\n      </div>\r\n      {voice ? (\r\n        <p role=\"status\" className=\"px-1.5 pt-1.5 font-dotmatrix text-[0.7rem] text-muted-foreground\">\r\n          LISTENING\\u2026 TYPE OR TAP MIC TO STOP\r\n        </p>\r\n      ) : null}\r\n    </div>\r\n  )\r\n}\r\n\r\nexport { QuickComposer }\r\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "compact-composer",
+  "title": "Compact Composer",
+  "description": "A slim-labelled multi-line composer with a status dot and character counter.",
+  "registryDependencies": [
+    "prompt-composer",
+    "utils"
+  ],
+  "files": [
+    {
+      "path": ".kumi-registry/compact-composer.tsx",
+      "content": "import { cn } from \"@/lib/utils\"\r\n\r\nimport { PromptComposer } from \"@/components/ui/prompt-composer\"\r\nimport { compactComposerVariants, type CompactComposerVariantProps } from \"./compact-composer.variants\"\r\nimport type { CompactComposerProps } from \"./compact-composer.types\"\r\n\r\nfunction CompactComposer({\r\n  className, variant, size, label = \"Message\", value, defaultValue,\r\n  placeholder = \"Type a message\\u2026\", disabled = false, maxLength = 500,\r\n  attachments, onValueChange, onSubmit, id,\r\n}: CompactComposerProps & CompactComposerVariantProps) {\r\n  return (\r\n    <div id={id} data-slot=\"compact-composer\" className={cn(compactComposerVariants({ variant, size }), className)}>\r\n      <div className=\"mb-1.5 flex min-w-0 items-center gap-1.5 px-0.5\">\r\n        <span className=\"truncate text-xs font-normal text-muted-foreground\">{label}</span>\r\n        <span className=\"ml-auto flex shrink-0 items-center gap-1.5 font-dotmatrix text-[0.65rem] text-muted-foreground\">\r\n          <span aria-hidden className=\"size-1.5 rounded-full bg-rx-emerald\" />\r\n          READY\r\n        </span>\r\n      </div>\r\n      <PromptComposer\r\n        value={value}\r\n        defaultValue={defaultValue}\r\n        onValueChange={onValueChange}\r\n        onSubmit={onSubmit}\r\n        placeholder={placeholder}\r\n        disabled={disabled}\r\n        maxLength={maxLength}\r\n        attachments={attachments}\r\n        footer={<span className=\"truncate\">ENTER SENDS \\u00b7 SHIFT+ENTER NEW LINE</span>}\r\n      />\r\n    </div>\r\n  )\r\n}\r\n\r\nexport { CompactComposer }\r\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "stat-delta",
+  "title": "Stat Delta",
+  "description": "Horizontal stat row pairing a label and dotmatrix value with a signed delta pill.",
+  "dependencies": [
+    "@phosphor-icons/react",
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "badge",
+    "utils"
+  ],
+  "files": [
+    {
+      "path": ".kumi-registry/stat-delta.tsx",
+      "content": "import * as React from \"react\"\nimport { ArrowDown, ArrowUp, Minus } from \"@phosphor-icons/react\"\nimport { cva, type VariantProps } from \"class-variance-authority\"\n\nimport { cn } from \"@/lib/utils\"\nimport { Badge } from \"@/components/ui/badge\"\n\nexport type StatDeltaDirection = \"up\" | \"down\" | \"flat\"\nexport type StatDeltaTone = \"positive\" | \"negative\" | \"neutral\"\n\nconst statDeltaVariants = cva(\"flex items-start justify-between gap-3\", {\n  variants: {\n    variant: {\n      default: \"\",\n      divider: \"border-b border-border/35 pb-3\",\n    },\n    size: {\n      sm: \"text-xs\",\n      md: \"text-sm\",\n      lg: \"text-base\",\n    },\n  },\n  defaultVariants: { variant: \"default\", size: \"md\" },\n})\n\nexport type StatDeltaVariantProps = VariantProps<typeof statDeltaVariants>\n\nconst tonePill: Record<StatDeltaTone, string> = {\n  positive: \"border-rx-emerald/25 bg-rx-emerald/10 text-rx-emerald\",\n  negative: \"border-rx-rose/25 bg-rx-rose/10 text-rx-rose\",\n  neutral: \"border-border/35 bg-muted/50 text-muted-foreground\",\n}\n\nfunction resolveTone(delta: number, invertPolarity: boolean): StatDeltaTone {\n  if (delta === 0) return \"neutral\"\n  const good = invertPolarity ? delta < 0 : delta > 0\n  return good ? \"positive\" : \"negative\"\n}\n\nfunction directionOf(delta: number): StatDeltaDirection {\n  return delta > 0 ? \"up\" : delta < 0 ? \"down\" : \"flat\"\n}\n\nexport interface StatDeltaProps extends Omit<\n  React.HTMLAttributes<HTMLDivElement>,\n  \"onSelect\"\n> {\n  label: string\n  value: string\n  delta?: number\n  deltaText?: string\n  unit?: string\n  deltaPrecision?: number\n  invertPolarity?: boolean\n  caption?: string\n}\n\nfunction StatDelta({\n  label,\n  value,\n  delta,\n  deltaText,\n  unit = \"%\",\n  deltaPrecision = 1,\n  invertPolarity = false,\n  caption,\n  variant,\n  size = \"md\",\n  className,\n  ...props\n}: StatDeltaProps & StatDeltaVariantProps) {\n  const hasDelta = delta !== undefined || deltaText !== undefined\n  const numeric = delta ?? 0\n  const direction = directionOf(numeric)\n  const tone = delta === undefined ? \"neutral\" : resolveTone(numeric, invertPolarity)\n  const pillText =\n    deltaText ??\n    `${numeric > 0 ? \"+\" : \"\"}${numeric.toFixed(deltaPrecision)}${unit}`\n  const directionWord =\n    direction === \"up\" ? \"increased\" : direction === \"down\" ? \"decreased\" : \"unchanged\"\n  const Icon = direction === \"up\" ? ArrowUp : direction === \"down\" ? ArrowDown : Minus\n  const valueSize =\n    size === \"sm\" ? \"text-base\" : size === \"lg\" ? \"text-2xl\" : \"text-xl\"\n\n  return (\n    <div\n      data-slot=\"stat-delta\"\n      className={cn(statDeltaVariants({ variant, size }), className)}\n      {...props}\n    >\n      <div className=\"flex min-w-0 flex-col gap-0.5\">\n        <dt className=\"truncate font-normal text-muted-foreground\">{label}</dt>\n        {caption ? (\n          <dd className=\"truncate text-xs font-normal font-dotmatrix text-muted-foreground tabular-nums\">\n            {caption}\n          </dd>\n        ) : null}\n      </div>\n      <div className=\"flex shrink-0 items-center gap-2\">\n        <span className={cn(\"font-dotmatrix font-normal text-foreground tabular-nums\", valueSize)}>\n          {value}\n        </span>\n        {hasDelta ? (\n          <Badge\n            variant=\"outline\"\n            data-tone={tone}\n            data-direction={direction}\n            className={cn(\"font-dotmatrix tabular-nums\", tonePill[tone])}\n          >\n            <span className=\"sr-only\">{directionWord} </span>\n            <Icon size={12} weight=\"light\" aria-hidden />\n            {pillText}\n          </Badge>\n        ) : null}\n      </div>\n    </div>\n  )\n}\n\nexport { StatDelta, statDeltaVariants }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

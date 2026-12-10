@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "announcement-bar",
+  "type": "registry:ui",
+  "title": "Announcement Bar",
+  "description": "Slim centred announcement strip with megaphone glyph, meta badge, link and optional dismiss.",
+  "category": "Overlays",
+  "version": "0.1.0",
+  "status": "stable",
+  "tags": ["announcement-bar", "strip", "link", "dismissible"],
+  "files": [
+    {
+      "path": "packages/ui/src/announcement-bar/announcement-bar.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "dependencies": ["@base-ui/react", "@phosphor-icons/react", "class-variance-authority"],
+  "registryDependencies": ["@kumi/icons", "@kumi/utils", "badge", "button"],
+  "variants": {
+    "variant": ["default", "brand", "success", "warning", "error"],
+    "size": ["sm", "default"]
+  }
+}

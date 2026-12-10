@@ -1,0 +1,16 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "view-menu",
+  "type": "registry:ui",
+  "title": "View Menu",
+  "description": "A radio dropdown switching a collection between list, cards, board and table layouts.",
+  "category": "Overlays",
+  "version": "0.1.0",
+  "status": "stable",
+  "files": [{ "path": "packages/ui/src/view-menu/view-menu.tsx", "type": "registry:ui" }],
+  "capabilities": { "ssr": true, "darkMode": true, "keyboardNavigation": true, "responsive": true, "reducedMotion": true },
+  "dependencies": ["@base-ui/react", "class-variance-authority", "@phosphor-icons/react"],
+  "registryDependencies": ["dropdown-menu", "button"],
+  "variants": { "variant": ["default", "quiet"], "size": ["sm", "md", "lg"] },
+  "tags": ["view-menu", "dropdown", "radio", "layout", "overlays"]
+}

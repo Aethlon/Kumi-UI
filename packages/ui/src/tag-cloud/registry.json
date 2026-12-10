@@ -1,0 +1,27 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "tag-cloud",
+  "type": "registry:ui",
+  "title": "Tag Cloud",
+  "description": "Chip cloud of tags sized by count, rendered through Badge as links or selectable buttons.",
+  "category": "Data display",
+  "version": "0.1.0",
+  "status": "stable",
+  "files": [
+    {
+      "path": "packages/ui/src/tag-cloud/tag-cloud.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "dependencies": ["class-variance-authority"],
+  "registryDependencies": ["@kumi/badge", "@kumi/utils"],
+  "tags": ["tags", "cloud", "chips", "taxonomy", "counts"],
+  "variants": { "variant": ["default", "quiet"], "size": ["sm", "md", "lg"] }
+}

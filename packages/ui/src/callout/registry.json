@@ -1,0 +1,51 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "callout",
+  "type": "registry:ui",
+  "title": "Callout",
+  "description": "Left-aligned tonal callout with icon, title, body, action slot and optional dismiss.",
+  "category": "Core",
+  "version": "0.1.0",
+  "status": "stable",
+  "tags": [
+    "callout",
+    "notice",
+    "info",
+    "warning"
+  ],
+  "files": [
+    {
+      "path": "packages/ui/src/callout/callout.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "dependencies": [
+    "@base-ui/react",
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "@kumi/icons",
+    "@kumi/utils",
+    "button"
+  ],
+  "variants": {
+    "variant": [
+      "default",
+      "info",
+      "success",
+      "warning",
+      "error"
+    ],
+    "size": [
+      "sm",
+      "default"
+    ]
+  }
+}

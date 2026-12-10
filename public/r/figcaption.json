@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "figcaption",
+  "title": "Figcaption",
+  "description": "Semantic figcaption for figures, with a dotmatrix figure-number slot and alignment.",
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "path": ".kumi-registry/figcaption.tsx",
+      "content": "import { cn } from \"@/lib/utils\"\n\nimport { figcaptionVariants, type FigcaptionVariantProps } from \"./figcaption.variants\"\nimport type { FigcaptionProps } from \"./figcaption.types\"\n\nfunction Figcaption({\n  className,\n  variant,\n  align,\n  children,\n  ...props\n}: FigcaptionProps & FigcaptionVariantProps) {\n  return (\n    <figcaption\n      data-slot=\"figcaption\"\n      className={cn(figcaptionVariants({ variant, align }), className)}\n      {...props}\n    >\n      {children}\n    </figcaption>\n  )\n}\n\nexport { Figcaption }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

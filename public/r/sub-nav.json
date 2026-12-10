@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "sub-nav",
+  "title": "Sub Nav",
+  "description": "Compact underline link row under a page header; links scroll inside the row at small widths.",
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "path": ".kumi-registry/sub-nav.tsx",
+      "content": "import { cn } from \"@/lib/utils\"\n\nimport type { SubNavItemProps, SubNavProps } from \"./sub-nav.types\"\nimport {\n  subNavItemVariants,\n  subNavListVariants,\n  subNavVariants,\n} from \"./sub-nav.variants\"\n\n/* Sub navigation — a compact underline link row that sits directly under a\n   page header. Links scroll inside the row at 390px; the active link paints\n   a foreground underline over the hairline. */\n\nfunction SubNav({\n  children,\n  className,\n  variant = \"default\",\n  size = \"md\",\n  \"aria-label\": ariaLabel,\n  ...props\n}: SubNavProps) {\n  return (\n    <nav\n      data-slot=\"sub-nav\"\n      aria-label={ariaLabel ?? \"Sub navigation\"}\n      className={cn(subNavVariants({ variant, size }), className)}\n      {...props}\n    >\n      <div\n        data-slot=\"sub-nav-list\"\n        className={cn(subNavListVariants({ size }))}\n      >\n        {children}\n      </div>\n    </nav>\n  )\n}\n\nfunction SubNavItem({\n  active = false,\n  size,\n  className,\n  ...props\n}: SubNavItemProps) {\n  return (\n    <a\n      data-slot=\"sub-nav-item\"\n      data-active={active || undefined}\n      aria-current={active ? \"page\" : undefined}\n      className={cn(subNavItemVariants({ active, size }), className)}\n      {...props}\n    />\n  )\n}\n\nexport { SubNav, SubNavItem }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

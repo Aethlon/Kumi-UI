@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "nav-group",
+  "title": "Nav Group",
+  "description": "Collapsible navigation group with a chevron trigger and badge count.",
+  "registryDependencies": [
+    "badge",
+    "icons",
+    "utils"
+  ],
+  "files": [
+    {
+      "path": ".kumi-registry/nav-group.tsx",
+      "content": "import * as React from \"react\"\n\nimport { ChevronDownIcon } from \"@/lib/icons\"\nimport { cn } from \"@/lib/utils\"\n\nimport { Badge } from \"@/components/ui/badge\"\nimport type { NavGroupProps } from \"./nav-group.types\"\nimport { navGroupVariants, type NavGroupVariantProps } from \"./nav-group.variants\"\n\nfunction NavGroup({\n  label,\n  icon,\n  badge,\n  open,\n  defaultOpen = false,\n  onOpenChange,\n  variant,\n  size,\n  className,\n  children,\n  ...props\n}: NavGroupProps & NavGroupVariantProps) {\n  const [internalOpen, setInternalOpen] = React.useState(defaultOpen)\n  const isOpen = open ?? internalOpen\n  const triggerId = React.useId()\n  const contentId = React.useId()\n\n  function toggle() {\n    const next = !isOpen\n    if (open === undefined) setInternalOpen(next)\n    onOpenChange?.(next)\n  }\n\n  return (\n    <div\n      data-slot=\"nav-group\"\n      data-open={isOpen || undefined}\n      className={cn(navGroupVariants({ variant, size }), className)}\n      {...props}\n    >\n      <button\n        type=\"button\"\n        id={triggerId}\n        data-slot=\"nav-group-trigger\"\n        aria-expanded={isOpen}\n        aria-controls={contentId}\n        onClick={toggle}\n        className=\"flex w-full items-center gap-2 rounded-lg py-1.5 text-left outline-none transition-colors duration-200 ease-[var(--ease-snappy)] focus-visible:ring-3 focus-visible:ring-ring/50 motion-reduce:transition-none\"\n      >\n        {icon ? (\n          <span aria-hidden=\"true\" className=\"inline-flex shrink-0 items-center text-muted-foreground\">\n            {icon}\n          </span>\n        ) : null}\n        <span className=\"min-w-0 flex-1 truncate font-dotmatrix text-xs text-muted-foreground uppercase\">\n          {label}\n        </span>\n        {badge !== undefined && badge !== null ? (\n          <Badge variant=\"secondary\" className=\"shrink-0\">\n            {badge}\n          </Badge>\n        ) : null}\n        <ChevronDownIcon\n          aria-hidden=\"true\"\n          className={cn(\n            \"shrink-0 text-muted-foreground transition-transform duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none\",\n            isOpen && \"rotate-180\",\n          )}\n        />\n      </button>\n      {isOpen ? (\n        <div\n          id={contentId}\n          data-slot=\"nav-group-content\"\n          role=\"region\"\n          aria-labelledby={triggerId}\n        >\n          {children}\n        </div>\n      ) : null}\n    </div>\n  )\n}\n\nexport { NavGroup }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

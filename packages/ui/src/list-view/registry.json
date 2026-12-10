@@ -1,0 +1,27 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "list-view",
+  "type": "registry:ui",
+  "title": "List View",
+  "description": "Dense selectable list with compact, default and spacious row densities.",
+  "category": "Data display",
+  "version": "0.1.0",
+  "status": "stable",
+  "files": [
+    { "path": "packages/ui/src/list-view/list-view.tsx", "type": "registry:ui" }
+  ],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "dependencies": ["class-variance-authority", "@phosphor-icons/react"],
+  "registryDependencies": ["badge"],
+  "variants": {
+    "variant": ["default", "quiet"],
+    "density": ["compact", "default", "spacious"]
+  },
+  "tags": ["list", "density", "data-display"]
+}

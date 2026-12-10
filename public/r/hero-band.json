@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "hero-band",
+  "title": "Hero Band",
+  "description": "Flat tonal hero band with eyebrow, emphasised accent word, actions and a media slot. No gradient.",
+  "registryDependencies": [
+    "badge",
+    "utils"
+  ],
+  "files": [
+    {
+      "path": ".kumi-registry/hero-band.tsx",
+      "content": "import * as React from \"react\"\n\nimport { cn } from \"@/lib/utils\"\nimport { Badge } from \"@/components/ui/badge\"\n\nimport { heroBandVariants, type HeroBandVariantProps } from \"./hero-band.variants\"\nimport type { HeroBandProps } from \"./hero-band.types\"\n\nfunction HeroBand({\n  eyebrow,\n  title,\n  accent,\n  description,\n  actions,\n  meta,\n  media,\n  headingLevel = 1,\n  align = \"left\",\n  variant,\n  size,\n  className,\n  children,\n  ...props\n}: HeroBandProps & HeroBandVariantProps) {\n  const Heading = headingLevel === 2 ? \"h2\" : \"h1\"\n  const centered = align === \"center\"\n\n  return (\n    <section\n      data-slot=\"hero-band\"\n      data-align={align}\n      className={cn(heroBandVariants({ variant, size, align }), className)}\n      {...props}\n    >\n      <div\n        className={cn(\n          \"mx-auto flex w-full min-w-0 max-w-5xl flex-col gap-6\",\n          media && !centered && \"md:flex-row md:items-center\",\n          centered && \"items-center text-center\",\n        )}\n      >\n        <div\n          className={cn(\n            \"flex min-w-0 flex-col gap-4\",\n            centered ? \"items-center\" : \"items-start\",\n            media && !centered && \"flex-1\",\n          )}\n        >\n          {eyebrow ? (\n            <Badge variant=\"outline\" className=\"font-dotmatrix uppercase\">\n              {eyebrow}\n            </Badge>\n          ) : null}\n          {title || accent ? (\n            <Heading className=\"text-3xl font-semibold tracking-tight text-foreground text-balance sm:text-4xl\">\n              {title}\n              {accent ? (\n                <>\n                  {\" \"}\n                  <span className=\"font-emphasis text-brand italic\">{accent}</span>\n                </>\n              ) : null}\n            </Heading>\n          ) : null}\n          {description ? (\n            <p className=\"max-w-xl text-base font-normal text-muted-foreground text-pretty\">\n              {description}\n            </p>\n          ) : null}\n          {children}\n          {actions ? <div className=\"flex flex-wrap items-center gap-2\">{actions}</div> : null}\n          {meta ? (\n            <span className=\"font-dotmatrix text-xs text-muted-foreground\">{meta}</span>\n          ) : null}\n        </div>\n        {media ? (\n          <div data-slot=\"hero-band-media\" className={cn(\"min-w-0 shrink-0\", !centered && \"md:w-72\")}>\n            {media}\n          </div>\n        ) : null}\n      </div>\n    </section>\n  )\n}\n\nexport { HeroBand }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

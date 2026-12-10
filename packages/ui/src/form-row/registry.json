@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "form-row",
+  "type": "registry:ui",
+  "title": "Form Row",
+  "description": "Responsive grid row of fields that stacks on narrow screens.",
+  "category": "Forms",
+  "version": "0.1.0",
+  "status": "stable",
+  "tags": ["form", "layout", "row", "grid", "responsive"],
+  "files": [
+    {
+      "path": "packages/ui/src/form-row/form-row.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "dependencies": ["class-variance-authority"],
+  "registryDependencies": [],
+  "variants": {
+    "columns": ["single", "two", "three"],
+    "gap": ["sm", "default", "lg"]
+  }
+}

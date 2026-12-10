@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "diff-stat-bar",
+  "title": "Diff Stat Bar",
+  "description": "Additions/deletions proportion bar with dotmatrix counts.",
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "path": ".kumi-registry/diff-stat-bar.tsx",
+      "content": "import { cn } from \"@/lib/utils\"\n\nimport { diffStatBarVariants, type DiffStatBarVariantProps } from \"./diff-stat-bar.variants\"\nimport type { DiffStatBarProps } from \"./diff-stat-bar.types\"\n\nfunction DiffStatBar({\n  additions,\n  deletions,\n  filesChanged,\n  showCounts = true,\n  label,\n  variant,\n  size,\n  className,\n  ...props\n}: DiffStatBarProps & DiffStatBarVariantProps) {\n  const safeAdd = Math.max(0, additions)\n  const safeDel = Math.max(0, deletions)\n  const total = safeAdd + safeDel\n  const addPct = total > 0 ? (safeAdd / total) * 100 : 0\n  const delPct = total > 0 ? (safeDel / total) * 100 : 0\n  const summary = label ?? `+${safeAdd} additions, −${safeDel} deletions${filesChanged !== undefined ? `, ${filesChanged} files changed` : \"\"}`\n\n  return (\n    <div\n      data-slot=\"diff-stat-bar\"\n      className={cn(diffStatBarVariants({ variant, size }), className)}\n      {...props}\n    >\n      <div\n        role=\"img\"\n        aria-label={summary}\n        className=\"flex h-2 min-w-0 flex-1 items-center gap-0.5 overflow-hidden rounded-full bg-muted\"\n      >\n        {safeAdd > 0 ? (\n          <span\n            data-part=\"additions\"\n            className=\"h-full shrink-0 rounded-full bg-rx-emerald/80 transition-[width] duration-300 ease-[var(--ease-smooth)] motion-reduce:transition-none\"\n            style={{ width: `${addPct}%` }}\n          />\n        ) : null}\n        {safeDel > 0 ? (\n          <span\n            data-part=\"deletions\"\n            className=\"h-full shrink-0 rounded-full bg-rx-rose/80 transition-[width] duration-300 ease-[var(--ease-smooth)] motion-reduce:transition-none\"\n            style={{ width: `${delPct}%` }}\n          />\n        ) : null}\n        {total === 0 ? <span className=\"h-full w-full\" /> : null}\n      </div>\n\n      {showCounts ? (\n        <span className=\"flex shrink-0 items-center gap-1.5 font-dotmatrix text-[0.65rem] tabular-nums\">\n          <span className=\"rounded bg-rx-emerald/15 px-1.5 py-0.5 text-foreground\">+{safeAdd}</span>\n          <span className=\"rounded bg-rx-rose/15 px-1.5 py-0.5 text-foreground\">−{safeDel}</span>\n          {filesChanged !== undefined ? (\n            <span className=\"text-muted-foreground\">\n              {filesChanged} {filesChanged === 1 ? \"file\" : \"files\"}\n            </span>\n          ) : null}\n        </span>\n      ) : null}\n    </div>\n  )\n}\n\nexport { DiffStatBar }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

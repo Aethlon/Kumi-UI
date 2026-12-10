@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "child-run-row",
+  "title": "Child Run Row",
+  "description": "Nested child-run row with depth indentation, task, progress and status.",
+  "dependencies": [
+    "@phosphor-icons/react"
+  ],
+  "registryDependencies": [
+    "agent-ui",
+    "button",
+    "utils"
+  ],
+  "files": [
+    {
+      "path": ".kumi-registry/child-run-row.tsx",
+      "content": "import { ArrowBendDownRight, ArrowUpRight } from \"@phosphor-icons/react\"\n\nimport { AgentMark, AgentStatusPill } from \"@/components/ui/agent-ui\"\nimport { Button } from \"@/components/ui/button\"\nimport { cn } from \"@/lib/utils\"\n\nimport type { ChildRunRowProps } from \"./child-run-row.types\"\nimport { childRunRowVariants, type ChildRunRowVariantProps } from \"./child-run-row.variants\"\n\nfunction ChildRunRow({\n  name,\n  task,\n  status,\n  depth = 1,\n  runId,\n  elapsed,\n  progress,\n  onOpen,\n  className,\n  variant,\n  size,\n  ...props\n}: ChildRunRowProps & ChildRunRowVariantProps) {\n  const level = Math.min(6, Math.max(0, Math.floor(depth)))\n  const clamped = progress === undefined ? undefined : Math.min(100, Math.max(0, progress))\n\n  return (\n    <li\n      data-slot=\"child-run-row\"\n      data-depth={level}\n      className={cn(childRunRowVariants({ variant, size }), className)}\n      style={{ marginInlineStart: `${level * 1.25}rem` }}\n      {...props}\n    >\n      <span aria-hidden className=\"flex shrink-0 items-center gap-1 text-muted-foreground\">\n        {level > 0 ? <ArrowBendDownRight size={14} weight=\"light\" /> : null}\n      </span>\n      <AgentMark name={name} size=\"sm\" active={status === \"running\"} />\n      <span className=\"min-w-0 flex-1\">\n        <span className=\"flex min-w-0 items-baseline gap-2\">\n          <span className=\"truncate font-dotmatrix text-xs text-foreground\">{name}</span>\n          {runId ? (\n            <span className=\"shrink-0 font-dotmatrix text-[0.65rem] text-muted-foreground\">#{runId}</span>\n          ) : null}\n          {clamped !== undefined ? (\n            <span className=\"shrink-0 font-dotmatrix text-[0.65rem] text-muted-foreground tabular-nums\">{clamped}%</span>\n          ) : null}\n        </span>\n        {task ? <span className=\"block truncate text-xs font-normal text-muted-foreground\">{task}</span> : null}\n      </span>\n      {elapsed ? (\n        <span className=\"hidden shrink-0 font-dotmatrix text-[0.65rem] text-muted-foreground tabular-nums sm:inline\">\n          {elapsed}\n        </span>\n      ) : null}\n      <AgentStatusPill status={status} />\n      {onOpen ? (\n        <Button\n          type=\"button\"\n          variant=\"ghost\"\n          size=\"icon-sm\"\n          aria-label={`Open ${name} run`}\n          onClick={onOpen}\n          className=\"shrink-0 text-muted-foreground hover:text-foreground\"\n        >\n          <ArrowUpRight weight=\"light\" aria-hidden />\n        </Button>\n      ) : null}\n    </li>\n  )\n}\n\nexport { ChildRunRow }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

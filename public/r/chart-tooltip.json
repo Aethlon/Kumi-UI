@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "chart-tooltip",
+  "title": "Chart Tooltip",
+  "description": "Matte tooltip content shell with dotmatrix values for chart hover points.",
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "path": ".kumi-registry/chart-tooltip.tsx",
+      "content": "import { cn } from \"@/lib/utils\"\n\nimport { chartTooltipVariants, type ChartTooltipVariantProps } from \"./chart-tooltip.variants\"\nimport type { ChartTooltipEntry, ChartTooltipProps } from \"./chart-tooltip.types\"\n\nconst DEFAULT_COLORS = [\n  \"var(--chart-1)\",\n  \"var(--chart-2)\",\n  \"var(--chart-3)\",\n  \"var(--chart-4)\",\n  \"var(--chart-5)\",\n] as const\n\nfunction ChartTooltip({\n  label,\n  entries,\n  total,\n  totalLabel = \"Total\",\n  emptyLabel = \"No data\",\n  className,\n  variant,\n  size,\n  children,\n  ...props\n}: ChartTooltipProps & ChartTooltipVariantProps) {\n  const resolvedEntries: ChartTooltipEntry[] = entries ?? []\n  return (\n    <div\n      data-slot=\"chart-tooltip\"\n      role=\"tooltip\"\n      aria-label={label ? `${label} tooltip` : \"Chart values\"}\n      className={cn(chartTooltipVariants({ variant, size }), className)}\n      {...props}\n    >\n      {label ? (\n        <p className=\"mb-1.5 font-dotmatrix text-[0.65rem] text-muted-foreground\">{label.toUpperCase()}</p>\n      ) : null}\n      {resolvedEntries.length === 0 && !children ? (\n        <p className=\"text-xs font-normal text-muted-foreground\">{emptyLabel}</p>\n      ) : (\n        <ul className=\"flex flex-col gap-1\">\n          {resolvedEntries.map((entry, index) => (\n            <li key={`${entry.label}-${index}`} className=\"flex items-center gap-2\">\n              <span\n                aria-hidden=\"true\"\n                className=\"size-2 shrink-0 rounded-[3px]\"\n                style={{ backgroundColor: entry.color ?? DEFAULT_COLORS[index % DEFAULT_COLORS.length] }}\n              />\n              <span className=\"min-w-0 flex-1 truncate text-sm font-normal\">{entry.label}</span>\n              <span className=\"font-dotmatrix text-sm tabular-nums\">{entry.value}</span>\n            </li>\n          ))}\n        </ul>\n      )}\n      {total !== undefined ? (\n        <div className=\"mt-1.5 flex items-center justify-between gap-3 border-t border-border/35 pt-1.5\">\n          <span className=\"text-xs font-normal text-muted-foreground\">{totalLabel}</span>\n          <span className=\"font-dotmatrix text-sm tabular-nums\">{total}</span>\n        </div>\n      ) : null}\n      {children}\n    </div>\n  )\n}\n\nexport { ChartTooltip }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

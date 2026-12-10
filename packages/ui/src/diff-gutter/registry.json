@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "diff-gutter",
+  "type": "registry:ui",
+  "title": "Diff Gutter",
+  "description": "Standalone diff line-number gutter with single or dual old/new columns and current-line highlight.",
+  "category": "Developer",
+  "version": "0.1.0",
+  "status": "stable",
+  "files": [
+    {
+      "path": "packages/ui/src/diff-gutter/diff-gutter.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "dependencies": ["class-variance-authority"],
+  "registryDependencies": ["@kumi/utils"],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "tags": ["diff", "gutter", "line-numbers"],
+  "variants": {
+    "variant": ["plain", "boxed"],
+    "density": ["default", "compact"]
+  }
+}

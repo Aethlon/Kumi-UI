@@ -1,0 +1,37 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "multi-select-field",
+  "type": "registry:ui",
+  "title": "Multi Select Field",
+  "description": "Labelled multi-choice field with a searchable popover, removable chips, an optional selection cap, and a count readout.",
+  "category": "Forms",
+  "version": "0.1.0",
+  "status": "stable",
+  "files": [
+    {
+      "path": "packages/ui/src/multi-select-field/multi-select-field.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "dependencies": [
+    "@base-ui/react",
+    "@phosphor-icons/react",
+    "class-variance-authority",
+    "cmdk"
+  ],
+  "registryDependencies": [
+    "button",
+    "checkbox",
+    "chip",
+    "command",
+    "label",
+    "popover"
+  ]
+}

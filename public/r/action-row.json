@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "action-row",
+  "title": "Action row",
+  "description": "Labelled action strip with a muted leading slot opposite trailing actions.",
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "path": ".kumi-registry/action-row.tsx",
+      "content": "import { cn } from \"@/lib/utils\"\n\nimport { actionRowVariants, type ActionRowVariantProps } from \"./action-row.variants\"\nimport type { ActionRowProps } from \"./action-row.types\"\n\nfunction ActionRow({\n  leading,\n  variant,\n  align,\n  className,\n  children,\n  ...props\n}: ActionRowProps & ActionRowVariantProps) {\n  return (\n    <div\n      data-slot=\"action-row\"\n      className={cn(actionRowVariants({ variant, align }), className)}\n      {...props}\n    >\n      {leading ? (\n        <div\n          data-slot=\"action-row-leading\"\n          className=\"flex min-w-0 flex-1 items-center gap-2 text-sm font-normal text-muted-foreground\"\n        >\n          {leading}\n        </div>\n      ) : null}\n      <div\n        data-slot=\"action-row-actions\"\n        className=\"flex shrink-0 flex-wrap items-center gap-2\"\n      >\n        {children}\n      </div>\n    </div>\n  )\n}\n\nexport { ActionRow }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

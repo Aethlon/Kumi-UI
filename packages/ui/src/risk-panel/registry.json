@@ -1,0 +1,51 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "risk-panel",
+  "type": "registry:ui",
+  "title": "Risk Panel",
+  "description": "Risk matrix summary: counts by level plus risks ranked by likelihood times impact.",
+  "category": "Intelligence",
+  "version": "0.1.0",
+  "status": "stable",
+  "files": [
+    {
+      "path": "packages/ui/src/risk-panel/risk-panel.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "tags": [
+    "risk-panel",
+    "risk",
+    "matrix",
+    "summary"
+  ],
+  "dependencies": [
+    "class-variance-authority",
+    "@phosphor-icons/react",
+    "@base-ui/react"
+  ],
+  "registryDependencies": [
+    "@kumi/utils",
+    "@kumi/icons",
+    "@kumi/progress",
+    "@kumi/badge"
+  ],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "variants": {
+    "variant": [
+      "default",
+      "plain"
+    ],
+    "size": [
+      "sm",
+      "default",
+      "lg"
+    ]
+  }
+}

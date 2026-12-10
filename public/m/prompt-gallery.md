@@ -1,6 +1,6 @@
-# Prompt Gallery
+# Prompt gallery
 
-Kumi Prompt Gallery component. Core components are the everyday primitives other Kumi surfaces compose from.
+Filterable grid of reusable prompt cards with category filter chips, author metadata, dotmatrix usage counters, and instant Copy and Use prompt actions.
 
 ## Installation
 
@@ -11,38 +11,40 @@ npx shadcn@latest add @kumi/prompt-gallery
 ## Usage
 
 ```tsx
-import { PromptGallery } from "@/components/ui/prompt-gallery"
+import { PromptGallery, DEFAULT_PROMPT_GALLERY_ITEMS } from "@kumi/ui/prompt-gallery"
 
-export default PromptGalleryExample
+export default function Demo() {
+  return (
+    <PromptGallery
+      items={DEFAULT_PROMPT_GALLERY_ITEMS}
+      onUse={(item) => console.log("Insert prompt:", item.prompt)}
+      onCopy={(item) => console.log("Copied:", item.id)}
+    />
+  )
+}
 ```
 
 ## API
 
-- `className` — string. Additional classes merged onto the root element.
-- `children` — ReactNode. Content rendered inside the component, where it accepts children.
-- Native props — standard HTML attributes for the underlying element (such as `id`, `aria-label`, and event handlers) are forwarded where the component renders a native element.
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `items` | `PromptGalleryItem[]` | `DEFAULT_PROMPT_GALLERY_ITEMS` | Prompt entries (`id`, `prompt`, `category`, `uses?`, `author?`) |
+| `value` | `string` | — | Controlled active category filter (`"All"` or category name) |
+| `defaultValue` | `string` | `"All"` | Initial active filter when uncontrolled |
+| `onValueChange` | `(category: string) => void` | — | Fires when a category filter chip is clicked |
+| `onUse` | `(item: PromptGalleryItem) => void` | — | Primary action button handler on a prompt card |
+| `onCopy` | `(item: PromptGalleryItem) => void` | — | Copy action button handler with instant feedback |
+| `emptyLabel` | `string` | `"No prompts found"` | Empty fallback text when filter yields no items |
+| `variant` | `"default" \| "quiet"` | `"default"` | Card background intensity |
+| `size` | `"sm" \| "md"` | `"md"` | Base text scale |
+| `className` | `string` | — | Additional classes on root wrapper |
 
 ## Accessibility
 
-- Every interactive element keeps a visible focus-visible ring (ring-3, ring/50) — never removed.
-- Icon-only controls need an aria-label; status must never be conveyed by color alone.
-- Keyboard: `Tab` — Move focus to the control; `Enter / Space` — Activate the focused control.
-
-## Motion
-
-- Micro-interactions use ease-snappy (250ms); entrances use ease-smooth (550ms) — eased tweens only, never spring physics.
-- prefers-reduced-motion collapses animation globally; new motion must not fight it.
-
-## When to use
-
-- Everyday product actions and labels.
-- Compose primitives before reaching for a domain component.
-
-## When not to use
-
-- For domain workflows — use the Conversation, Composer or Agents families.
+- Category filter pills use `aria-pressed` semantics and full keyboard focus rings.
+- Copy and Use buttons preserve distinct accessible labels per prompt card.
 
 ## Related
 
-- [`sampler-picker`](#/docs/sampler-picker) — Sampler Picker
-- [`scene-card`](#/docs/scene-card) — Scene Card
+- `template-gallery` for parameterized prompt templates with `{variable}` slots.
+- `generation-card` for inspecting outputs produced from selected prompts.

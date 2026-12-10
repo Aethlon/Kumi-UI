@@ -1,0 +1,50 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "confidence-list",
+  "type": "registry:ui",
+  "title": "Confidence List",
+  "description": "Per-item confidence rows with band labels (High, Moderate, Low) and meters.",
+  "category": "Intelligence",
+  "version": "0.1.0",
+  "status": "stable",
+  "files": [
+    {
+      "path": "packages/ui/src/confidence-list/confidence-list.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "tags": [
+    "confidence-list",
+    "confidence",
+    "rows"
+  ],
+  "dependencies": [
+    "class-variance-authority",
+    "@phosphor-icons/react",
+    "@base-ui/react"
+  ],
+  "registryDependencies": [
+    "@kumi/utils",
+    "@kumi/icons",
+    "@kumi/progress",
+    "@kumi/badge"
+  ],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "variants": {
+    "variant": [
+      "default",
+      "plain"
+    ],
+    "size": [
+      "sm",
+      "default",
+      "lg"
+    ]
+  }
+}

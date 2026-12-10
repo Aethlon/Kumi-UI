@@ -1,6 +1,6 @@
 # Sampler picker
 
-Radio-card list of samplers with descriptions and speed badges. Generative components render agent-returned interfaces and artifacts inside chat.
+Radio-card selector for diffusion sampling algorithms featuring method descriptions, speed telemetry badges (`Fast`, `Balanced`, `Precise`), and keyboard-accessible focus states.
 
 ## Installation
 
@@ -11,41 +11,38 @@ npx shadcn@latest add @kumi/sampler-picker
 ## Usage
 
 ```tsx
-import { SamplerPicker } from "@/components/ui/sampler-picker"
+import { SamplerPicker, DEFAULT_SAMPLER_OPTIONS } from "@kumi/ui/sampler-picker"
 
-export default SamplerPickerExample
+export default function Demo() {
+  return (
+    <SamplerPicker
+      options={DEFAULT_SAMPLER_OPTIONS}
+      defaultValue="dpm2m-karras"
+      onValueChange={(id) => console.log("Sampler:", id)}
+    />
+  )
+}
 ```
 
 ## API
 
-- `className` — string. Additional classes merged onto the root element.
-- `children` — ReactNode. Content rendered inside the component, where it accepts children.
-- Native props — standard HTML attributes for the underlying element (such as `id`, `aria-label`, and event handlers) are forwarded where the component renders a native element.
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `options` | `SamplerPickerOption[]` | `DEFAULT_SAMPLER_OPTIONS` | Samplers (`id`, `label`, `description`, `speed?`) |
+| `value` | `string` | — | Controlled active sampler id |
+| `defaultValue` | `string` | `"dpm2m-karras"` | Initial selected sampler id |
+| `onValueChange` | `(id: string) => void` | — | Fires when another sampler row is chosen |
+| `disabled` | `boolean` | `false` | Disables all sampler choices |
+| `variant` | `"default" \| "quiet"` | `"default"` | Surface contrast of sampler cards |
+| `size` | `"sm" \| "md"` | `"md"` | Typography scale |
+| `className` | `string` | — | Additional classes on the radiogroup container |
 
 ## Accessibility
 
-- Generated content keeps a labelled container; interactive results announce their state in text.
-- Version labels are real text, so a revision is never identified by position alone.
-- Interactive elements keep a visible focus-visible ring — it is never removed.
-- Icon-only controls carry an aria-label, and state is never conveyed by color alone.
-- Keyboard: `Tab` — Reach the artifact's controls.
-
-## Motion
-
-- Artifacts enter once with ease-smooth; interactive widgets keep state changes to opacity and color.
-- Playing / breathing states are slow alive cues, disabled under reduced-motion.
-- Transitions are eased tweens only — never spring physics.
-
-## When to use
-
-- Agent-returned interfaces inside chat.
-- Artifacts are versioned: label the revision.
-
-## When not to use
-
-- When a plain answer is clearer — generated UI is for interactive results.
+- Exposes `role="radiogroup"` and `role="radio"` items with `aria-checked` state.
+- Speed badges remain plain readable text (`Fast`, `Balanced`, `Precise`) alongside semantic telemetry hues.
 
 ## Related
 
-- [`seed-control`](#/docs/seed-control) — Seed control
-- [`scene-card`](#/docs/scene-card) — Scene card
+- `model-picker-gen` for checkpoint selection.
+- `steps-slider` and `guidance-slider` for configuring sampling budget and CFG scale.

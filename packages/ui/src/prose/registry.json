@@ -1,0 +1,26 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "prose",
+  "type": "registry:ui",
+  "title": "Prose",
+  "description": "Token typography scope for headings, lists, code, quotes and rules in markdown-ish content.",
+  "category": "Core",
+  "version": "0.1.0",
+  "status": "stable",
+  "tags": ["prose", "typography", "markdown", "content"],
+  "files": [
+    {
+      "path": "packages/ui/src/prose/prose.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "dependencies": ["class-variance-authority"],
+  "registryDependencies": []
+}

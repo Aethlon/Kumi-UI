@@ -1,0 +1,29 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "underline-tabs",
+  "type": "registry:ui",
+  "title": "Underline Tabs",
+  "description": "Flat text tabs on a hairline rule with an active underline, built on the Tabs primitive.",
+  "category": "Navigation",
+  "version": "0.1.0",
+  "status": "stable",
+  "tags": ["tabs", "navigation", "underline"],
+  "files": [
+    {
+      "path": "packages/ui/src/underline-tabs/underline-tabs.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "dependencies": ["class-variance-authority"],
+  "registryDependencies": ["@kumi/utils", "@kumi/tabs"],
+  "variants": {
+    "size": ["sm", "md", "lg"]
+  }
+}

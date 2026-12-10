@@ -1,0 +1,57 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "instrument-frame",
+  "type": "registry:ui",
+  "title": "Instrument frame",
+  "description": "Telemetry frame with header strip, live status and dotmatrix readout strip.",
+  "category": "Core",
+  "version": "0.1.0",
+  "status": "stable",
+  "tags": [
+    "instrument",
+    "frame",
+    "telemetry",
+    "readouts",
+    "panel"
+  ],
+  "dependencies": [
+    "@base-ui/react",
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "@kumi/utils",
+    "badge"
+  ],
+  "files": [
+    {
+      "path": "packages/ui/src/instrument-frame/instrument-frame.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "variants": {
+    "variant": [
+      "default",
+      "quiet"
+    ],
+    "size": [
+      "sm",
+      "default",
+      "lg"
+    ],
+    "tone": [
+      "neutral",
+      "brand",
+      "emerald",
+      "amber",
+      "rose",
+      "sky"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "wizard-dialog",
+  "type": "registry:ui",
+  "title": "Wizard dialog",
+  "description": "Multi-step modal dialog with progress indicator and back/next navigation.",
+  "category": "Overlays",
+  "version": "0.1.0",
+  "status": "stable",
+  "files": [
+    {
+      "path": "packages/ui/src/wizard-dialog/wizard-dialog.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "dependencies": ["class-variance-authority"],
+  "registryDependencies": ["button", "dialog"],
+  "tags": ["wizard", "steps", "multi-step", "dialog", "overlay"],
+  "variants": { "size": ["sm", "default", "lg"] }
+}

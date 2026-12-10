@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "quick-input",
+  "type": "registry:ui",
+  "title": "Quick input",
+  "description": "Bare borderless one-line send field with an inset arrow button.",
+  "category": "Composer",
+  "version": "0.1.0",
+  "status": "stable",
+  "tags": ["composer", "one-line", "quick-reply", "send"],
+  "files": [
+    { "path": "packages/ui/src/quick-input/quick-input.tsx", "type": "registry:ui" }
+  ],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "variants": { "variant": ["default", "boxed"], "size": ["sm", "md"] },
+  "dependencies": ["@phosphor-icons/react", "class-variance-authority"],
+  "registryDependencies": ["button", "input", "@kumi/utils"]
+}

@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "app-footer",
+  "title": "App Footer",
+  "description": "Application footer with brand, status slot, link columns, and copyright/version row.",
+  "registryDependencies": [
+    "separator",
+    "utils"
+  ],
+  "files": [
+    {
+      "path": ".kumi-registry/app-footer.tsx",
+      "content": "﻿import { cn } from \"@/lib/utils\"\n\nimport { Separator } from \"@/components/ui/separator\"\n\nimport { appFooterVariants, type AppFooterVariantProps } from \"./app-footer.variants\"\nimport type { AppFooterProps } from \"./app-footer.types\"\n\nfunction AppFooter({\n  brand,\n  description,\n  status,\n  copyright,\n  version,\n  navLabel = \"Footer\",\n  surface,\n  size,\n  className,\n  children,\n  ...props\n}: AppFooterProps & AppFooterVariantProps) {\n  const hasTopRow = Boolean(brand || description || status)\n  const hasBottomRow = Boolean(copyright || version)\n\n  return (\n    <footer\n      data-slot=\"app-footer\"\n      className={cn(appFooterVariants({ surface, size }), className)}\n      {...props}\n    >\n      <div className=\"mx-auto grid w-full max-w-6xl gap-8\">\n        {hasTopRow ? (\n          <div data-slot=\"app-footer-top\" className=\"flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between\">\n            <div className=\"flex min-w-0 flex-col gap-1.5\">\n              {brand ? (\n                <div data-slot=\"app-footer-brand\" className=\"text-base font-normal text-foreground\">\n                  {brand}\n                </div>\n              ) : null}\n              {description ? (\n                <p data-slot=\"app-footer-description\" className=\"max-w-md text-sm font-normal text-muted-foreground\">\n                  {description}\n                </p>\n              ) : null}\n            </div>\n            {status ? (\n              <div data-slot=\"app-footer-status\" className=\"flex shrink-0 flex-wrap items-center gap-2\">\n                {status}\n              </div>\n            ) : null}\n          </div>\n        ) : null}\n        {children ? (\n          <nav data-slot=\"app-footer-nav\" aria-label={navLabel} className=\"grid gap-6 sm:grid-cols-2 lg:grid-cols-4\">\n            {children}\n          </nav>\n        ) : null}\n        {hasBottomRow ? (\n          <>\n            <Separator data-slot=\"app-footer-separator\" />\n            <div data-slot=\"app-footer-bottom\" className=\"flex flex-col gap-2 text-sm font-normal text-muted-foreground sm:flex-row sm:items-center sm:justify-between\">\n              {copyright ? <p>{copyright}</p> : <span />}\n              {version ? (\n                <span className=\"font-dotmatrix text-xs text-muted-foreground\">{version}</span>\n              ) : null}\n            </div>\n          </>\n        ) : null}\n      </div>\n    </footer>\n  )\n}\n\nexport { AppFooter }\r\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

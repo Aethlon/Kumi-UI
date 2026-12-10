@@ -1,0 +1,45 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "unread-badge",
+  "type": "registry:ui",
+  "title": "Unread Badge",
+  "description": "A compact unread count pill or dot.",
+  "category": "Conversation",
+  "version": "0.1.0",
+  "status": "stable",
+  "files": [
+    {
+      "path": "packages/ui/src/unread-badge/unread-badge.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "dependencies": [
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "utils",
+    "badge"
+  ],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "variants": {
+    "tone": [
+      "brand",
+      "destructive",
+      "muted"
+    ],
+    "size": [
+      "sm",
+      "md"
+    ],
+    "shape": [
+      "pill",
+      "dot"
+    ]
+  }
+}

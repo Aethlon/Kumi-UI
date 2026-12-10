@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "deploy-progress",
+  "type": "registry:ui",
+  "title": "Deploy Progress",
+  "description": "A deployment step tracker with progress bar, per-step status and durations, selectable detail and an advance action.",
+  "category": "Developer",
+  "version": "0.1.0",
+  "status": "stable",
+  "files": [
+    {
+      "path": "packages/ui/src/deploy-progress/deploy-progress.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "dependencies": ["class-variance-authority", "@phosphor-icons/react", "@base-ui/react"],
+  "registryDependencies": ["@kumi/utils", "@kumi/button", "@kumi/badge", "@kumi/progress"],
+  "variants": {
+    "variant": ["default", "plain"],
+    "size": ["sm", "md", "lg"]
+  },
+  "tags": ["deploy-progress", "developer", "deploy", "progress"]
+}

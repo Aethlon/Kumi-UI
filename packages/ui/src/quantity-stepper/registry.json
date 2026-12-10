@@ -1,0 +1,49 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "quantity-stepper",
+  "type": "registry:ui",
+  "title": "Quantity Stepper",
+  "description": "Minus and plus buttons around an editable numeric value, clamped to bounds.",
+  "category": "Forms",
+  "version": "0.1.0",
+  "status": "stable",
+  "tags": [
+    "quantity-stepper",
+    "number",
+    "form"
+  ],
+  "dependencies": [
+    "@base-ui/react",
+    "class-variance-authority",
+    "@phosphor-icons/react"
+  ],
+  "registryDependencies": [
+    "utils",
+    "button",
+    "input",
+    "icons"
+  ],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "variants": {
+    "variant": [
+      "default",
+      "quiet"
+    ],
+    "size": [
+      "sm",
+      "md"
+    ]
+  },
+  "files": [
+    {
+      "path": "packages/ui/src/quantity-stepper/quantity-stepper.tsx",
+      "type": "registry:ui"
+    }
+  ]
+}

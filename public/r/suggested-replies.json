@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "suggested-replies",
+  "title": "Suggested Replies",
+  "description": "AI-drafted reply suggestions with apply and dismiss.",
+  "dependencies": [
+    "@phosphor-icons/react"
+  ],
+  "registryDependencies": [
+    "badge",
+    "button",
+    "utils"
+  ],
+  "files": [
+    {
+      "path": ".kumi-registry/suggested-replies.tsx",
+      "content": "import * as React from \"react\"\nimport { Sparkle, X } from \"@phosphor-icons/react\"\n\nimport { cn } from \"@/lib/utils\"\n\nimport { Badge } from \"@/components/ui/badge\"\nimport { Button } from \"@/components/ui/button\"\nimport { suggestedRepliesVariants, type SuggestedRepliesVariantProps } from \"./suggested-replies.variants\"\nimport type { SuggestedRepliesProps } from \"./suggested-replies.types\"\n\nfunction SuggestedReplies({\n  suggestions,\n  onApply,\n  onDismiss,\n  label = \"Suggested replies\",\n  disabled = false,\n  className,\n  variant,\n  size,\n  ...props\n}: SuggestedRepliesProps & SuggestedRepliesVariantProps) {\n  const [dismissed, setDismissed] = React.useState<Set<string>>(() => new Set())\n  const visible = suggestions.filter((suggestion) => !dismissed.has(suggestion.id))\n\n  if (visible.length === 0) return null\n\n  function dismiss(id: string) {\n    setDismissed((previous) => new Set(previous).add(id))\n    onDismiss?.(id)\n  }\n\n  return (\n    <div\n      data-slot=\"suggested-replies\"\n      data-count={visible.length}\n      role=\"group\"\n      aria-label={label}\n      className={cn(suggestedRepliesVariants({ variant, size }), className)}\n      {...props}\n    >\n      <div className=\"flex items-center gap-1.5 px-1.5 py-1\">\n        <Sparkle size={14} weight=\"light\" className=\"shrink-0 text-brand\" aria-hidden />\n        <span className=\"min-w-0 truncate font-dotmatrix text-[0.7rem] tracking-wide text-muted-foreground uppercase\">\n          {label}\n        </span>\n        <Badge variant=\"secondary\" className=\"ml-auto shrink-0 font-dotmatrix\">\n          {visible.length}\n        </Badge>\n      </div>\n      {visible.map((suggestion) => (\n        <div\n          key={suggestion.id}\n          data-suggestion-id={suggestion.id}\n          className=\"flex items-center gap-2 rounded-md px-1.5 py-1 transition-colors duration-150 ease-[var(--ease-snappy)] hover:bg-accent/60\"\n        >\n          <p className=\"min-w-0 flex-1 text-sm font-normal break-words text-foreground\">{suggestion.text}</p>\n          {suggestion.confidence !== undefined ? (\n            <span className=\"shrink-0 font-dotmatrix text-xs text-muted-foreground\">\n              {Math.round(suggestion.confidence * 100)}%\n            </span>\n          ) : null}\n          <Button\n            type=\"button\"\n            variant=\"secondary\"\n            size=\"xs\"\n            disabled={disabled}\n            aria-label={`Apply suggestion: ${suggestion.text}`}\n            onClick={() => onApply?.(suggestion)}\n            className=\"shrink-0\"\n          >\n            Apply\n          </Button>\n          <Button\n            type=\"button\"\n            variant=\"ghost\"\n            size=\"icon-xs\"\n            disabled={disabled}\n            aria-label=\"Dismiss suggestion\"\n            onClick={() => dismiss(suggestion.id)}\n            className=\"shrink-0 text-muted-foreground hover:text-foreground\"\n          >\n            <X size={13} weight=\"light\" aria-hidden />\n          </Button>\n        </div>\n      ))}\n    </div>\n  )\n}\n\nexport { SuggestedReplies }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "code-review-bar",
+  "type": "registry:ui",
+  "title": "Code Review Bar",
+  "description": "Approve, request-changes, and comment actions with local verdict state and callbacks.",
+  "category": "Developer",
+  "version": "0.1.0",
+  "status": "stable",
+  "files": [
+    {
+      "path": "packages/ui/src/code-review-bar/code-review-bar.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "tags": ["code-review-bar", "review", "approve", "verdict"],
+  "dependencies": ["@phosphor-icons/react", "class-variance-authority"],
+  "registryDependencies": ["badge", "button"],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "variants": {
+    "variant": ["default", "plain"],
+    "size": ["sm", "default", "lg"]
+  }
+}

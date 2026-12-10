@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "icon-stack",
+  "title": "Icon stack",
+  "description": "Overlapping round icon chips with per-icon tone and a +N overflow chip.",
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "path": ".kumi-registry/icon-stack.tsx",
+      "content": "import * as React from \"react\"\n\nimport { cn } from \"@/lib/utils\"\n\nimport {\n  iconStackItemVariants,\n  iconStackVariants,\n  type IconStackItemVariantProps,\n  type IconStackVariantProps,\n} from \"./icon-stack.variants\"\nimport type { IconStackProps } from \"./icon-stack.types\"\n\nfunction IconStack({\n  items,\n  max,\n  overflowCount,\n  label,\n  size,\n  className,\n  children,\n  ...props\n}: IconStackProps & IconStackVariantProps) {\n  if (!items && !children) return null\n  if (items && items.length === 0 && !children) return null\n\n  const limit = typeof max === \"number\" && max > 0 ? Math.floor(max) : undefined\n  const visible = items && limit !== undefined ? items.slice(0, limit) : items\n  const derived = items && visible ? Math.max(0, items.length - visible.length) : 0\n  const hidden = overflowCount ?? derived\n  const chipSize: NonNullable<IconStackItemVariantProps[\"size\"]> =\n    size ?? \"default\"\n\n  return (\n    <div\n      data-slot=\"icon-stack\"\n      role=\"group\"\n      aria-label={label}\n      className={cn(iconStackVariants({ size }), className)}\n      {...props}\n    >\n      {visible\n        ? visible.map((item) => (\n            <span\n              key={item.label}\n              data-slot=\"icon-stack-item\"\n              role=\"img\"\n              aria-label={item.label}\n              title={item.label}\n              tabIndex={0}\n              className={cn(\n                iconStackItemVariants({ size: chipSize, tone: item.tone }),\n              )}\n            >\n              <span aria-hidden className=\"inline-flex\">\n                {item.icon}\n              </span>\n            </span>\n          ))\n        : children}\n      {hidden > 0 ? (\n        <span\n          data-slot=\"icon-stack-overflow\"\n          aria-label={`${hidden} more`}\n          className={cn(\n            iconStackItemVariants({ size: chipSize, tone: \"neutral\" }),\n            \"bg-muted font-dotmatrix hover:bg-accent\",\n          )}\n        >\n          <span aria-hidden>+{hidden}</span>\n          <span className=\"sr-only\">{hidden} more</span>\n        </span>\n      ) : null}\n    </div>\n  )\n}\n\nexport { IconStack }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

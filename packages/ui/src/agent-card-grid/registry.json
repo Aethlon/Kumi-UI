@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "agent-card-grid",
+  "type": "registry:ui",
+  "title": "Agent Card Grid",
+  "description": "Information cards per agent with identity header, task, progress and dotmatrix footer.",
+  "category": "Agents",
+  "version": "0.1.0",
+  "status": "stable",
+  "tags": ["agent", "grid", "cards", "progress", "tasks"],
+  "dependencies": ["@base-ui/react", "class-variance-authority"],
+  "registryDependencies": ["@kumi/utils", "badge", "button", "progress"],
+  "files": [
+    {
+      "path": "packages/ui/src/agent-card-grid/agent-card-grid.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "variants": {
+    "variant": ["default", "plain"],
+    "state": ["default", "selected"]
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "layout-frame",
+  "title": "Layout frame",
+  "description": "Outermost borderless page shell that arranges LayoutHeader, LayoutBody and LayoutFooter landmark slots.",
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "path": ".kumi-registry/layout-frame.tsx",
+      "content": "import { cn } from \"@/lib/utils\"\n\nimport type { LayoutFrameProps } from \"./layout-frame.types\"\nimport {\n  layoutFrameVariants,\n  type LayoutFrameVariantProps,\n} from \"./layout-frame.variants\"\n\nfunction LayoutFrame({\n  fillHeight = false,\n  variant,\n  className,\n  children,\n  ...props\n}: LayoutFrameProps & LayoutFrameVariantProps) {\n  return (\n    <div\n      data-slot=\"layout-frame\"\n      data-fill={fillHeight || undefined}\n      className={cn(layoutFrameVariants({ variant }), className)}\n      {...props}\n    >\n      {children}\n    </div>\n  )\n}\n\nexport { LayoutFrame }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

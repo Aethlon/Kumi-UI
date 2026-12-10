@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "section-footer",
+  "title": "Section Footer",
+  "description": "Section closing band with note, dotmatrix meta, actions, and a source/links slot.",
+  "registryDependencies": [
+    "separator",
+    "utils"
+  ],
+  "files": [
+    {
+      "path": ".kumi-registry/section-footer.tsx",
+      "content": "﻿import { cn } from \"@/lib/utils\"\n\nimport { Separator } from \"@/components/ui/separator\"\n\nimport {\n  sectionFooterContentVariants,\n  sectionFooterVariants,\n  type SectionFooterContentVariantProps,\n  type SectionFooterVariantProps,\n} from \"./section-footer.variants\"\nimport type { SectionFooterProps } from \"./section-footer.types\"\n\nfunction SectionFooter({\n  note,\n  meta,\n  actions,\n  align,\n  surface,\n  size,\n  className,\n  children,\n  ...props\n}: SectionFooterProps & SectionFooterVariantProps & SectionFooterContentVariantProps) {\n  const hasRow = Boolean(note || meta || actions)\n\n  return (\n    <footer\n      data-slot=\"section-footer\"\n      data-align={align ?? \"between\"}\n      className={cn(sectionFooterVariants({ surface, size }), className)}\n      {...props}\n    >\n      <div className=\"grid w-full gap-3\">\n        {hasRow ? (\n          <div data-slot=\"section-footer-row\" className={sectionFooterContentVariants({ align })}>\n            <div className={cn(\"flex min-w-0 flex-col gap-1\", align === \"center\" && \"items-center\")}>\n              {note ? (\n                <p data-slot=\"section-footer-note\" className=\"text-sm font-normal text-foreground\">\n                  {note}\n                </p>\n              ) : null}\n              {meta ? (\n                <p data-slot=\"section-footer-meta\" className=\"font-dotmatrix text-xs text-muted-foreground\">\n                  {meta}\n                </p>\n              ) : null}\n            </div>\n            {actions ? (\n              <div data-slot=\"section-footer-actions\" className=\"flex flex-wrap items-center gap-2\">\n                {actions}\n              </div>\n            ) : null}\n          </div>\n        ) : null}\n        {children ? (\n          <>\n            {hasRow ? <Separator data-slot=\"section-footer-separator\" /> : null}\n            <div data-slot=\"section-footer-content\" className=\"flex w-full flex-wrap items-center gap-x-4 gap-y-1\">\n              {children}\n            </div>\n          </>\n        ) : null}\n      </div>\n    </footer>\n  )\n}\n\nexport { SectionFooter }\r\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

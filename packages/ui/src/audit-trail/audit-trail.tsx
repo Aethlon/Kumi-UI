@@ -1,0 +1,138 @@
+import * as React from "react"
+import { ClockCounterClockwise } from "@phosphor-icons/react"
+
+import { AuditCardPro } from "../audit-card-pro/audit-card-pro"
+import { Button } from "../button/button"
+import { cn } from "@kumi/utils"
+
+import { auditTrailVariants, type AuditTrailVariantProps } from "./audit-trail.variants"
+import type { AuditTrailEntry, AuditTrailKind, AuditTrailProps } from "./audit-trail.types"
+
+type AuditTrailFilter = "all" | AuditTrailKind
+
+const FILTERS: { value: AuditTrailFilter; label: string }[] = [
+  { value: "all", label: "All" },
+  { value: "creation", label: "Created" },
+  { value: "change", label: "Changed" },
+  { value: "export", label: "Exported" },
+  { value: "approval", label: "Approved" },
+  { value: "flag", label: "Flagged" },
+  { value: "system", label: "System" },
+]
+
+const KIND_DOT: Record<AuditTrailKind, string> = {
+  creation: "bg-brand",
+  change: "bg-rx-sky",
+  export: "bg-rx-violet",
+  approval: "bg-rx-emerald",
+  flag: "bg-rx-rose",
+  system: "bg-muted-foreground",
+}
+
+function AuditTrail({
+  title = "Audit trail",
+  description,
+  entries,
+  className,
+  variant,
+  size,
+  ...props
+}: AuditTrailProps & AuditTrailVariantProps) {
+  const [filter, setFilter] = React.useState<AuditTrailFilter>("all")
+  const [showAll, setShowAll] = React.useState(false)
+
+  const filtered =
+    filter === "all" ? entries : entries.filter((entry) => (entry.kind ?? "change") === filter)
+  const visible = showAll ? filtered : filtered.slice(0, 5)
+  const hiddenCount = filtered.length - visible.length
+
+  return (
+    <div
+      data-slot="audit-trail"
+      className={cn(auditTrailVariants({ variant, size }), className)}
+      {...props}
+    >
+      <div className="flex min-w-0 items-start gap-3">
+        <span className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-brand/10 text-brand">
+          <ClockCounterClockwise size={18} weight="light" aria-hidden />
+        </span>
+        <div className="min-w-0 flex-1">
+          <h3 className="truncate text-sm font-semibold text-foreground">{title}</h3>
+          {description ? (
+            <p className="mt-0.5 text-xs font-normal text-muted-foreground">{description}</p>
+          ) : null}
+        </div>
+        <span className="shrink-0 font-dotmatrix text-xs text-muted-foreground tabular-nums">
+          {entries.length} ENTRIES
+        </span>
+      </div>
+
+      <div className="flex flex-wrap gap-1" role="group" aria-label="Filter audit entries by kind">
+        {FILTERS.map((item) => (
+          <Button
+            key={item.value}
+            type="button"
+            size="xs"
+            variant={filter === item.value ? "secondary" : "ghost"}
+            aria-pressed={filter === item.value}
+            onClick={() => {
+              setFilter(item.value)
+              setShowAll(false)
+            }}
+            className="font-dotmatrix text-[0.7rem]"
+          >
+            {item.label.toUpperCase()}
+          </Button>
+        ))}
+      </div>
+
+      {visible.length > 0 ? (
+        <ol className="relative flex flex-col gap-3">
+          <span aria-hidden className="absolute top-2 bottom-2 left-[5px] w-px bg-border/50" />
+          {visible.map((entry: AuditTrailEntry) => (
+            <li key={entry.id} className="relative flex min-w-0 gap-3 pl-0">
+              <span
+                aria-hidden
+                className={cn(
+                  "relative z-10 mt-4 size-[11px] shrink-0 rounded-full ring-2 ring-card",
+                  KIND_DOT[entry.kind ?? "change"],
+                )}
+              />
+              <div className="min-w-0 flex-1">
+                <AuditCardPro
+                  actor={entry.actor}
+                  action={entry.action}
+                  target={entry.target}
+                  timestamp={entry.timestamp}
+                  hash={entry.hash ?? "sha256 · pending"}
+                  status={entry.status}
+                  location={entry.location}
+                  variant="muted"
+                  size="sm"
+                />
+              </div>
+            </li>
+          ))}
+        </ol>
+      ) : (
+        <p className="rounded-lg bg-muted/40 px-3 py-4 text-center text-xs font-normal text-muted-foreground">
+          {entries.length === 0 ? "No audit entries yet." : "No entries match this filter."}
+        </p>
+      )}
+
+      {hiddenCount > 0 ? (
+        <Button
+          type="button"
+          size="sm"
+          variant="ghost"
+          onClick={() => setShowAll(true)}
+          className="w-fit font-dotmatrix text-[0.7rem]"
+        >
+          SHOW {hiddenCount} MORE
+        </Button>
+      ) : null}
+    </div>
+  )
+}
+
+export { AuditTrail }

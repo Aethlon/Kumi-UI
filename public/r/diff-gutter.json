@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "diff-gutter",
+  "title": "Diff Gutter",
+  "description": "Standalone diff line-number gutter with single or dual old/new columns and current-line highlight.",
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "path": ".kumi-registry/diff-gutter.tsx",
+      "content": "import { cn } from \"@/lib/utils\"\n\nimport { diffGutterVariants, type DiffGutterVariantProps } from \"./diff-gutter.variants\"\nimport type { DiffGutterEntry, DiffGutterProps } from \"./diff-gutter.types\"\n\nfunction DiffGutter({\n  entries,\n  startLine = 1,\n  count = 0,\n  mode,\n  currentLine,\n  variant,\n  density,\n  className,\n  children,\n  ...props\n}: DiffGutterProps & DiffGutterVariantProps) {\n  const rows: DiffGutterEntry[] =\n    entries ?? Array.from({ length: count }, (_, index) => ({ value: startLine + index, kind: \"ctx\" as const }))\n  const dual = mode === \"dual\" || rows.some((row) => row.secondary !== undefined)\n  const compact = density === \"compact\"\n\n  return (\n    <div\n      data-slot=\"diff-gutter\"\n      aria-hidden=\"true\"\n      className={cn(diffGutterVariants({ variant, density }), className)}\n      {...props}\n    >\n      {rows.map((row, index) => {\n        const isCurrent = currentLine !== undefined && (row.value === currentLine || row.secondary === currentLine)\n        return (\n          <div\n            key={index}\n            data-kind={row.kind ?? \"ctx\"}\n            data-current={isCurrent || undefined}\n            className={cn(\n              \"flex items-center gap-2 leading-relaxed\",\n              compact ? \"px-2 py-px\" : \"px-3 py-0.5\",\n              isCurrent && \"bg-brand/10 text-foreground\",\n              row.kind === \"add\" && \"text-rx-emerald\",\n              row.kind === \"del\" && \"text-rx-rose\",\n            )}\n          >\n            {dual ? (\n              <>\n                <span className=\"w-8 shrink-0 text-right tabular-nums\">{row.value ?? \"\"}</span>\n                <span className=\"w-8 shrink-0 text-right tabular-nums\">{row.secondary ?? \"\"}</span>\n              </>\n            ) : (\n              <span className=\"w-8 shrink-0 text-right tabular-nums\">{row.value ?? \"\"}</span>\n            )}\n          </div>\n        )\n      })}\n      {rows.length === 0 && !children ? <div className={cn(compact ? \"px-2 py-px\" : \"px-3 py-0.5\")}>—</div> : null}\n      {children}\n    </div>\n  )\n}\n\nexport { DiffGutter }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

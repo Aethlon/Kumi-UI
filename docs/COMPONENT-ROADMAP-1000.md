@@ -5,888 +5,888 @@
 > `node tooling/scripts/scaffold-component.mjs <slug> --category <category>`
 > then follow architecture/component-standard.md (8-file contract).
 
-Existing: 356 components. Planned additions: 924. Target total: 1280.
+Built: 1289 components in packages/ui/src (356 pre-existing + 73 Generative + 860 roadmap/audit additions).
 
 ## Core (+70)
 
-- [ ] `app-header` — App Header
-- [ ] `app-footer` — App Footer
-- [ ] `page-header` — Page Header
-- [ ] `page-footer` — Page Footer
-- [ ] `section-header` — Section Header
-- [ ] `section-footer` — Section Footer
-- [ ] `skip-link` — Skip Link
-- [ ] `visually-hidden` — Visually Hidden
-- [ ] `portal` — Portal
-- [ ] `focus-scope` — Focus Scope
-- [ ] `presence` — Presence
-- [ ] `dashboard-layout` — Dashboard Layout
-- [ ] `split-view` — Split View
-- [ ] `masonry-grid` — Masonry Grid
-- [ ] `bento-grid` — Bento Grid
-- [ ] `canvas-board` — Canvas Board
-- [ ] `stage-frame` — Stage Frame
-- [ ] `surface-well` — Surface Well
-- [ ] `layout-grid` — Layout Grid
-- [ ] `content-frame` — Content Frame
-- [ ] `region-landmark` — Region Landmark
-- [ ] `stack-layout` — Stack Layout
-- [ ] `cluster-layout` — Cluster Layout
-- [ ] `sidebar-layout` — Sidebar Layout
-- [ ] `two-column-layout` — Two Column Layout
-- [ ] `hero-band` — Hero Band
-- [ ] `cta-band` — Cta Band
-- [ ] `stat-band` — Stat Band
-- [ ] `logo-strip` — Logo Strip
-- [ ] `kbd-row` — Kbd Row
-- [ ] `kbd-group` — Kbd Group
-- [ ] `empty-frame` — Empty Frame
-- [ ] `loading-frame` — Loading Frame
-- [ ] `error-frame` — Error Frame
-- [ ] `success-frame` — Success Frame
-- [ ] `info-frame` — Info Frame
-- [ ] `warning-frame` — Warning Frame
-- [ ] `measure` — Measure
-- [ ] `prose` — Prose
-- [ ] `article` — Article
-- [ ] `figure` — Figure
-- [ ] `figcaption` — Figcaption
-- [ ] `callout` — Callout
-- [ ] `note` — Note
-- [ ] `tip` — Tip
-- [ ] `hint` — Hint
-- [ ] `badge-row` — Badge Row
-- [ ] `avatar-stack` — Avatar Stack
-- [ ] `icon-stack` — Icon Stack
-- [ ] `text-stack` — Text Stack
-- [ ] `inline-group` — Inline Group
-- [ ] `button-row` — Button Row
-- [ ] `action-row` — Action Row
-- [ ] `meta-row` — Meta Row
-- [ ] `specimen-frame` — Specimen Frame
-- [ ] `instrument-frame` — Instrument Frame
-- [ ] `layout` — Layout
-- [ ] `layout-panel` — Layout Panel
-- [ ] `layout-section` — Layout Section
-- [ ] `layout-header` — Layout Header
-- [ ] `layout-footer` — Layout Footer
-- [ ] `layout-body` — Layout Body
-- [ ] `layout-wrapper` — Layout Wrapper
-- [ ] `layout-frame` — Layout Frame
-- [ ] `frame-layout` — Frame Layout
-- [ ] `frame-panel` — Frame Panel
-- [ ] `frame-section` — Frame Section
-- [ ] `frame-header` — Frame Header
-- [ ] `frame-footer` — Frame Footer
-- [ ] `frame-body` — Frame Body
+- [x] `app-header` — App Header
+- [x] `app-footer` — App Footer
+- [x] `page-header` — Page Header
+- [x] `page-footer` — Page Footer
+- [x] `section-header` — Section Header
+- [x] `section-footer` — Section Footer
+- [x] `skip-link` — Skip Link
+- [x] `visually-hidden` — Visually Hidden
+- [x] `portal` — Portal
+- [x] `focus-scope` — Focus Scope
+- [x] `presence` — Presence
+- [x] `dashboard-layout` — Dashboard Layout
+- [x] `split-view` — Split View
+- [x] `masonry-grid` — Masonry Grid
+- [x] `bento-grid` — Bento Grid
+- [x] `canvas-board` — Canvas Board
+- [x] `stage-frame` — Stage Frame
+- [x] `surface-well` — Surface Well
+- [x] `layout-grid` — Layout Grid
+- [x] `content-frame` — Content Frame
+- [x] `region-landmark` — Region Landmark
+- [x] `stack-layout` — Stack Layout
+- [x] `cluster-layout` — Cluster Layout
+- [x] `sidebar-layout` — Sidebar Layout
+- [x] `two-column-layout` — Two Column Layout
+- [x] `hero-band` — Hero Band
+- [x] `cta-band` — Cta Band
+- [x] `stat-band` — Stat Band
+- [x] `logo-strip` — Logo Strip
+- [x] `kbd-row` — Kbd Row
+- [x] `kbd-group` — Kbd Group
+- [x] `empty-frame` — Empty Frame
+- [x] `loading-frame` — Loading Frame
+- [x] `error-frame` — Error Frame
+- [x] `success-frame` — Success Frame
+- [x] `info-frame` — Info Frame
+- [x] `warning-frame` — Warning Frame
+- [x] `measure` — Measure
+- [x] `prose` — Prose
+- [x] `article` — Article
+- [x] `figure` — Figure
+- [x] `figcaption` — Figcaption
+- [x] `callout` — Callout
+- [x] `note` — Note
+- [x] `tip` — Tip
+- [x] `hint` — Hint
+- [x] `badge-row` — Badge Row
+- [x] `avatar-stack` — Avatar Stack
+- [x] `icon-stack` — Icon Stack
+- [x] `text-stack` — Text Stack
+- [x] `inline-group` — Inline Group
+- [x] `button-row` — Button Row
+- [x] `action-row` — Action Row
+- [x] `meta-row` — Meta Row
+- [x] `specimen-frame` — Specimen Frame
+- [x] `instrument-frame` — Instrument Frame
+- [x] `layout` — Layout
+- [x] `layout-panel` — Layout Panel
+- [x] `layout-section` — Layout Section
+- [x] `layout-header` — Layout Header
+- [x] `layout-footer` — Layout Footer
+- [x] `layout-body` — Layout Body
+- [x] `layout-wrapper` — Layout Wrapper
+- [x] `layout-frame` — Layout Frame
+- [x] `frame-layout` — Frame Layout
+- [x] `frame-panel` — Frame Panel
+- [x] `frame-section` — Frame Section
+- [x] `frame-header` — Frame Header
+- [x] `frame-footer` — Frame Footer
+- [x] `frame-body` — Frame Body
 
 ## Forms (+93)
 
-- [ ] `email-input` — Email Input
-- [ ] `url-input` — Url Input
-- [ ] `tel-input` — Tel Input
-- [ ] `currency-input` — Currency Input
-- [ ] `percent-input` — Percent Input
-- [ ] `slug-input` — Slug Input
-- [ ] `code-input` — Code Input
-- [ ] `search-field` — Search Field
-- [ ] `date-field` — Date Field
-- [ ] `time-field` — Time Field
-- [ ] `datetime-field` — Datetime Field
-- [ ] `month-picker` — Month Picker
-- [ ] `year-picker` — Year Picker
-- [ ] `week-picker` — Week Picker
-- [ ] `quarter-picker` — Quarter Picker
-- [ ] `time-range-picker` — Time Range Picker
-- [ ] `duration-input` — Duration Input
-- [ ] `range-input` — Range Input
-- [ ] `dual-range-slider` — Dual Range Slider
-- [ ] `rating-stars` — Rating Stars
-- [ ] `rating-hearts` — Rating Hearts
-- [ ] `emoji-selector` — Emoji Selector
-- [ ] `icon-picker` — Icon Picker
-- [ ] `color-swatch-picker` — Color Swatch Picker
-- [ ] `font-picker` — Font Picker
-- [ ] `token-input` — Token Input
-- [ ] `mention-picker` — Mention Picker
-- [ ] `highlight-picker` — Highlight Picker
-- [ ] `tag-editor` — Tag Editor
-- [ ] `list-editor` — List Editor
-- [ ] `key-value-editor` — Key Value Editor
-- [ ] `json-editor` — Json Editor
-- [ ] `code-editor-input` — Code Editor Input
-- [ ] `markdown-editor` — Markdown Editor
-- [ ] `rich-text-editor` — Rich Text Editor
-- [ ] `html-editor` — Html Editor
-- [ ] `signature-pad` — Signature Pad
-- [ ] `image-cropper` — Image Cropper
-- [ ] `file-review` — File Review
-- [ ] `upload-queue` — Upload Queue
-- [ ] `upload-progress` — Upload Progress
-- [ ] `form-section` — Form Section
-- [ ] `form-group` — Form Group
-- [ ] `form-row` — Form Row
-- [ ] `form-actions` — Form Actions
-- [ ] `form-summary` — Form Summary
-- [ ] `field-error` — Field Error
-- [ ] `field-hint` — Field Hint
-- [ ] `field-label` — Field Label
-- [ ] `required-mark` — Required Mark
-- [ ] `input-adornment` — Input Adornment
-- [ ] `input-prefix` — Input Prefix
-- [ ] `input-suffix` — Input Suffix
-- [ ] `inline-edit` — Inline Edit
-- [ ] `inline-select` — Inline Select
-- [ ] `editable-text` — Editable Text
-- [ ] `editable-value` — Editable Value
-- [ ] `segmented-input` — Segmented Input
-- [ ] `pin-input` — Pin Input
-- [ ] `otp-field` — Otp Field
-- [ ] `verification-input` — Verification Input
-- [ ] `secret-input` — Secret Input
-- [ ] `masked-input` — Masked Input
-- [ ] `formatted-input` — Formatted Input
-- [ ] `measurement-input` — Measurement Input
-- [ ] `coordinate-input` — Coordinate Input
-- [ ] `lat-long-input` — Lat Long Input
-- [ ] `address-input` — Address Input
-- [ ] `postcode-input` — Postcode Input
-- [ ] `phone-field` — Phone Field
-- [ ] `country-select` — Country Select
-- [ ] `language-select` — Language Select
-- [ ] `timezone-select` — Timezone Select
-- [ ] `unit-select` — Unit Select
-- [ ] `priority-select` — Priority Select
-- [ ] `status-select` — Status Select
-- [ ] `assignee-select` — Assignee Select
-- [ ] `multi-select-field` — Multi Select Field
-- [ ] `creatable-select` — Creatable Select
-- [ ] `async-select` — Async Select
-- [ ] `tree-select` — Tree Select
-- [ ] `cascade-select` — Cascade Select
-- [ ] `radio-card` — Radio Card
-- [ ] `checkbox-card` — Checkbox Card
-- [ ] `toggle-card` — Toggle Card
-- [ ] `choice-card` — Choice Card
-- [ ] `option-card` — Option Card
-- [ ] `plan-picker` — Plan Picker
-- [ ] `seat-picker` — Seat Picker
-- [ ] `quantity-stepper` — Quantity Stepper
-- [ ] `price-range` — Price Range
-- [ ] `range-presets` — Range Presets
-- [ ] `date-presets` — Date Presets
+- [x] `email-input` — Email Input
+- [x] `url-input` — Url Input
+- [x] `tel-input` — Tel Input
+- [x] `currency-input` — Currency Input
+- [x] `percent-input` — Percent Input
+- [x] `slug-input` — Slug Input
+- [x] `code-input` — Code Input
+- [x] `search-field` — Search Field
+- [x] `date-field` — Date Field
+- [x] `time-field` — Time Field
+- [x] `datetime-field` — Datetime Field
+- [x] `month-picker` — Month Picker
+- [x] `year-picker` — Year Picker
+- [x] `week-picker` — Week Picker
+- [x] `quarter-picker` — Quarter Picker
+- [x] `time-range-picker` — Time Range Picker
+- [x] `duration-input` — Duration Input
+- [x] `range-input` — Range Input
+- [x] `dual-range-slider` — Dual Range Slider
+- [x] `rating-stars` — Rating Stars
+- [x] `rating-hearts` — Rating Hearts
+- [x] `emoji-selector` — Emoji Selector
+- [x] `icon-picker` — Icon Picker
+- [x] `color-swatch-picker` — Color Swatch Picker
+- [x] `font-picker` — Font Picker
+- [x] `token-input` — Token Input
+- [x] `mention-picker` — Mention Picker
+- [x] `highlight-picker` — Highlight Picker
+- [x] `tag-editor` — Tag Editor
+- [x] `list-editor` — List Editor
+- [x] `key-value-editor` — Key Value Editor
+- [x] `json-editor` — Json Editor
+- [x] `code-editor-input` — Code Editor Input
+- [x] `markdown-editor` — Markdown Editor
+- [x] `rich-text-editor` — Rich Text Editor
+- [x] `html-editor` — Html Editor
+- [x] `signature-pad` — Signature Pad
+- [x] `image-cropper` — Image Cropper
+- [x] `file-review` — File Review
+- [x] `upload-queue` — Upload Queue
+- [x] `upload-progress` — Upload Progress
+- [x] `form-section` — Form Section
+- [x] `form-group` — Form Group
+- [x] `form-row` — Form Row
+- [x] `form-actions` — Form Actions
+- [x] `form-summary` — Form Summary
+- [x] `field-error` — Field Error
+- [x] `field-hint` — Field Hint
+- [x] `field-label` — Field Label
+- [x] `required-mark` — Required Mark
+- [x] `input-adornment` — Input Adornment
+- [x] `input-prefix` — Input Prefix
+- [x] `input-suffix` — Input Suffix
+- [x] `inline-edit` — Inline Edit
+- [x] `inline-select` — Inline Select
+- [x] `editable-text` — Editable Text
+- [x] `editable-value` — Editable Value
+- [x] `segmented-input` — Segmented Input
+- [x] `pin-input` — Pin Input
+- [x] `otp-field` — Otp Field
+- [x] `verification-input` — Verification Input
+- [x] `secret-input` — Secret Input
+- [x] `masked-input` — Masked Input
+- [x] `formatted-input` — Formatted Input
+- [x] `measurement-input` — Measurement Input
+- [x] `coordinate-input` — Coordinate Input
+- [x] `lat-long-input` — Lat Long Input
+- [x] `address-input` — Address Input
+- [x] `postcode-input` — Postcode Input
+- [x] `phone-field` — Phone Field
+- [x] `country-select` — Country Select
+- [x] `language-select` — Language Select
+- [x] `timezone-select` — Timezone Select
+- [x] `unit-select` — Unit Select
+- [x] `priority-select` — Priority Select
+- [x] `status-select` — Status Select
+- [x] `assignee-select` — Assignee Select
+- [x] `multi-select-field` — Multi Select Field
+- [x] `creatable-select` — Creatable Select
+- [x] `async-select` — Async Select
+- [x] `tree-select` — Tree Select
+- [x] `cascade-select` — Cascade Select
+- [x] `radio-card` — Radio Card
+- [x] `checkbox-card` — Checkbox Card
+- [x] `toggle-card` — Toggle Card
+- [x] `choice-card` — Choice Card
+- [x] `option-card` — Option Card
+- [x] `plan-picker` — Plan Picker
+- [x] `seat-picker` — Seat Picker
+- [x] `quantity-stepper` — Quantity Stepper
+- [x] `price-range` — Price Range
+- [x] `range-presets` — Range Presets
+- [x] `date-presets` — Date Presets
 
 ## Navigation (+65)
 
-- [ ] `site-header` — Site Header
-- [ ] `site-footer` — Site Footer
-- [ ] `header-nav` — Header Nav
-- [ ] `footer-nav` — Footer Nav
-- [ ] `mobile-nav` — Mobile Nav
-- [ ] `drawer-nav` — Drawer Nav
-- [ ] `nav-link` — Nav Link
-- [ ] `nav-item` — Nav Item
-- [ ] `nav-list` — Nav List
-- [ ] `nav-panel` — Nav Panel
-- [ ] `nav-group` — Nav Group
-- [ ] `nav-section` — Nav Section
-- [ ] `nav-divider` — Nav Divider
-- [ ] `top-bar` — Top Bar
-- [ ] `bottom-bar` — Bottom Bar
-- [ ] `utility-bar` — Utility Bar
-- [ ] `admin-bar` — Admin Bar
-- [ ] `sub-nav` — Sub Nav
-- [ ] `secondary-nav` — Secondary Nav
-- [ ] `side-nav` — Side Nav
-- [ ] `vertical-tabs` — Vertical Tabs
-- [ ] `icon-tabs` — Icon Tabs
-- [ ] `pill-tabs` — Pill Tabs
-- [ ] `segmented-tabs` — Segmented Tabs
-- [ ] `underline-tabs` — Underline Tabs
-- [ ] `scroll-tabs` — Scroll Tabs
-- [ ] `tab-bar` — Tab Bar
-- [ ] `tab-list` — Tab List
-- [ ] `step-nav` — Step Nav
-- [ ] `wizard-nav` — Wizard Nav
-- [ ] `progress-nav` — Progress Nav
-- [ ] `breadcrumb-trail` — Breadcrumb Trail
-- [ ] `back-link` — Back Link
-- [ ] `forward-link` — Forward Link
-- [ ] `next-link` — Next Link
-- [ ] `prev-next` — Prev Next
-- [ ] `pager` — Pager
-- [ ] `infinite-nav` — Infinite Nav
-- [ ] `load-more` — Load More
-- [ ] `page-nav` — Page Nav
-- [ ] `section-nav` — Section Nav
-- [ ] `toc-nav` — Toc Nav
-- [ ] `anchor-nav` — Anchor Nav
-- [ ] `jump-nav` — Jump Nav
-- [ ] `quick-nav` — Quick Nav
-- [ ] `jump-to` — Jump To
-- [ ] `command-trigger-bar` — Command Trigger Bar
-- [ ] `search-trigger` — Search Trigger
-- [ ] `menu-trigger` — Menu Trigger
-- [ ] `user-menu` — User Menu
-- [ ] `account-menu` — Account Menu
-- [ ] `workspace-switcher` — Workspace Switcher
-- [ ] `organization-switcher` — Organization Switcher
-- [ ] `theme-switcher` — Theme Switcher
-- [ ] `language-switcher` — Language Switcher
-- [ ] `view-switcher` — View Switcher
-- [ ] `layout-switcher` — Layout Switcher
-- [ ] `density-switcher` — Density Switcher
-- [ ] `sidebar-toggle` — Sidebar Toggle
-- [ ] `rail-toggle` — Rail Toggle
-- [ ] `collapse-toggle` — Collapse Toggle
-- [ ] `expand-all` — Expand All
-- [ ] `tree-nav` — Tree Nav
-- [ ] `folder-tree` — Folder Tree
-- [ ] `file-tree-nav` — File Tree Nav
+- [x] `site-header` — Site Header
+- [x] `site-footer` — Site Footer
+- [x] `header-nav` — Header Nav
+- [x] `footer-nav` — Footer Nav
+- [x] `mobile-nav` — Mobile Nav
+- [x] `drawer-nav` — Drawer Nav
+- [x] `nav-link` — Nav Link
+- [x] `nav-item` — Nav Item
+- [x] `nav-list` — Nav List
+- [x] `nav-panel` — Nav Panel
+- [x] `nav-group` — Nav Group
+- [x] `nav-section` — Nav Section
+- [x] `nav-divider` — Nav Divider
+- [x] `top-bar` — Top Bar
+- [x] `bottom-bar` — Bottom Bar
+- [x] `utility-bar` — Utility Bar
+- [x] `admin-bar` — Admin Bar
+- [x] `sub-nav` — Sub Nav
+- [x] `secondary-nav` — Secondary Nav
+- [x] `side-nav` — Side Nav
+- [x] `vertical-tabs` — Vertical Tabs
+- [x] `icon-tabs` — Icon Tabs
+- [x] `pill-tabs` — Pill Tabs
+- [x] `segmented-tabs` — Segmented Tabs
+- [x] `underline-tabs` — Underline Tabs
+- [x] `scroll-tabs` — Scroll Tabs
+- [x] `tab-bar` — Tab Bar
+- [x] `tab-list` — Tab List
+- [x] `step-nav` — Step Nav
+- [x] `wizard-nav` — Wizard Nav
+- [x] `progress-nav` — Progress Nav
+- [x] `breadcrumb-trail` — Breadcrumb Trail
+- [x] `back-link` — Back Link
+- [x] `forward-link` — Forward Link
+- [x] `next-link` — Next Link
+- [x] `prev-next` — Prev Next
+- [x] `pager` — Pager
+- [x] `infinite-nav` — Infinite Nav
+- [x] `load-more` — Load More
+- [x] `page-nav` — Page Nav
+- [x] `section-nav` — Section Nav
+- [x] `toc-nav` — Toc Nav
+- [x] `anchor-nav` — Anchor Nav
+- [x] `jump-nav` — Jump Nav
+- [x] `quick-nav` — Quick Nav
+- [x] `jump-to` — Jump To
+- [x] `command-trigger-bar` — Command Trigger Bar
+- [x] `search-trigger` — Search Trigger
+- [x] `menu-trigger` — Menu Trigger
+- [x] `user-menu` — User Menu
+- [x] `account-menu` — Account Menu
+- [x] `workspace-switcher` — Workspace Switcher
+- [x] `organization-switcher` — Organization Switcher
+- [x] `theme-switcher` — Theme Switcher
+- [x] `language-switcher` — Language Switcher
+- [x] `view-switcher` — View Switcher
+- [x] `layout-switcher` — Layout Switcher
+- [x] `density-switcher` — Density Switcher
+- [x] `sidebar-toggle` — Sidebar Toggle
+- [x] `rail-toggle` — Rail Toggle
+- [x] `collapse-toggle` — Collapse Toggle
+- [x] `expand-all` — Expand All
+- [x] `tree-nav` — Tree Nav
+- [x] `folder-tree` — Folder Tree
+- [x] `file-tree-nav` — File Tree Nav
 
 ## Overlays (+58)
 
-- [ ] `modal` — Modal
-- [ ] `confirm-dialog` — Confirm Dialog
-- [ ] `alert-modal` — Alert Modal
-- [ ] `prompt-modal` — Prompt Modal
-- [ ] `choice-dialog` — Choice Dialog
-- [ ] `wizard-dialog` — Wizard Dialog
-- [ ] `drawer-right` — Drawer Right
-- [ ] `drawer-top` — Drawer Top
-- [ ] `drawer-bottom` — Drawer Bottom
-- [ ] `slide-over` — Slide Over
-- [ ] `sheet-modal` — Sheet Modal
-- [ ] `panel` — Panel
-- [ ] `floating-panel` — Floating Panel
-- [ ] `popover-panel` — Popover Panel
-- [ ] `hover-panel` — Hover Panel
-- [ ] `preview-panel` — Preview Panel
-- [ ] `detail-panel` — Detail Panel
-- [ ] `inspector-panel` — Inspector Panel
-- [ ] `settings-panel` — Settings Panel
-- [ ] `activity-panel` — Activity Panel
-- [ ] `notification-panel` — Notification Panel
-- [ ] `inbox-panel` — Inbox Panel
-- [ ] `menu-panel` — Menu Panel
-- [ ] `overflow-menu` — Overflow Menu
-- [ ] `context-panel` — Context Panel
-- [ ] `quick-actions` — Quick Actions
-- [ ] `action-menu` — Action Menu
-- [ ] `command-sheet` — Command Sheet
-- [ ] `search-sheet` — Search Sheet
-- [ ] `filter-sheet` — Filter Sheet
-- [ ] `sort-menu` — Sort Menu
-- [ ] `view-menu` — View Menu
-- [ ] `density-menu` — Density Menu
-- [ ] `theme-menu` — Theme Menu
-- [ ] `export-menu` — Export Menu
-- [ ] `share-menu` — Share Menu
-- [ ] `more-menu` — More Menu
-- [ ] `kebab-menu` — Kebab Menu
-- [ ] `tooltip-card` — Tooltip Card
-- [ ] `rich-tooltip` — Rich Tooltip
-- [ ] `annotated-tooltip` — Annotated Tooltip
-- [ ] `hint-popover` — Hint Popover
-- [ ] `help-popover` — Help Popover
-- [ ] `info-popover` — Info Popover
-- [ ] `tour-popover` — Tour Popover
-- [ ] `coach-mark` — Coach Mark
-- [ ] `spotlight-tour` — Spotlight Tour
-- [ ] `onboarding-overlay` — Onboarding Overlay
-- [ ] `empty-overlay` — Empty Overlay
-- [ ] `loading-overlay` — Loading Overlay
-- [ ] `blocking-overlay` — Blocking Overlay
-- [ ] `top-banner` — Top Banner
-- [ ] `bottom-banner` — Bottom Banner
-- [ ] `inline-banner` — Inline Banner
-- [ ] `sticky-banner` — Sticky Banner
-- [ ] `announcement-bar` — Announcement Bar
-- [ ] `cookie-banner` — Cookie Banner
-- [ ] `consent-banner` — Consent Banner
+- [x] `modal` — Modal
+- [x] `confirm-dialog` — Confirm Dialog
+- [x] `alert-modal` — Alert Modal
+- [x] `prompt-modal` — Prompt Modal
+- [x] `choice-dialog` — Choice Dialog
+- [x] `wizard-dialog` — Wizard Dialog
+- [x] `drawer-right` — Drawer Right
+- [x] `drawer-top` — Drawer Top
+- [x] `drawer-bottom` — Drawer Bottom
+- [x] `slide-over` — Slide Over
+- [x] `sheet-modal` — Sheet Modal
+- [x] `panel` — Panel
+- [x] `floating-panel` — Floating Panel
+- [x] `popover-panel` — Popover Panel
+- [x] `hover-panel` — Hover Panel
+- [x] `preview-panel` — Preview Panel
+- [x] `detail-panel` — Detail Panel
+- [x] `inspector-panel` — Inspector Panel
+- [x] `settings-panel` — Settings Panel
+- [x] `activity-panel` — Activity Panel
+- [x] `notification-panel` — Notification Panel
+- [x] `inbox-panel` — Inbox Panel
+- [x] `menu-panel` — Menu Panel
+- [x] `overflow-menu` — Overflow Menu
+- [x] `context-panel` — Context Panel
+- [x] `quick-actions` — Quick Actions
+- [x] `action-menu` — Action Menu
+- [x] `command-sheet` — Command Sheet
+- [x] `search-sheet` — Search Sheet
+- [x] `filter-sheet` — Filter Sheet
+- [x] `sort-menu` — Sort Menu
+- [x] `view-menu` — View Menu
+- [x] `density-menu` — Density Menu
+- [x] `theme-menu` — Theme Menu
+- [x] `export-menu` — Export Menu
+- [x] `share-menu` — Share Menu
+- [x] `more-menu` — More Menu
+- [x] `kebab-menu` — Kebab Menu
+- [x] `tooltip-card` — Tooltip Card
+- [x] `rich-tooltip` — Rich Tooltip
+- [x] `annotated-tooltip` — Annotated Tooltip
+- [x] `hint-popover` — Hint Popover
+- [x] `help-popover` — Help Popover
+- [x] `info-popover` — Info Popover
+- [x] `tour-popover` — Tour Popover
+- [x] `coach-mark` — Coach Mark
+- [x] `spotlight-tour` — Spotlight Tour
+- [x] `onboarding-overlay` — Onboarding Overlay
+- [x] `empty-overlay` — Empty Overlay
+- [x] `loading-overlay` — Loading Overlay
+- [x] `blocking-overlay` — Blocking Overlay
+- [x] `top-banner` — Top Banner
+- [x] `bottom-banner` — Bottom Banner
+- [x] `inline-banner` — Inline Banner
+- [x] `sticky-banner` — Sticky Banner
+- [x] `announcement-bar` — Announcement Bar
+- [x] `cookie-banner` — Cookie Banner
+- [x] `consent-banner` — Consent Banner
 
 ## Data display (+121)
 
-- [ ] `bar-chart` — Bar Chart
-- [ ] `column-chart` — Column Chart
-- [ ] `line-chart` — Line Chart
-- [ ] `area-chart` — Area Chart
-- [ ] `pie-chart` — Pie Chart
-- [ ] `donut-chart` — Donut Chart
-- [ ] `radar-chart` — Radar Chart
-- [ ] `scatter-chart` — Scatter Chart
-- [ ] `bubble-chart` — Bubble Chart
-- [ ] `heatmap-chart` — Heatmap Chart
-- [ ] `sankey-diagram` — Sankey Diagram
-- [ ] `venn-diagram` — Venn Diagram
-- [ ] `organization-chart` — Organization Chart
-- [ ] `network-graph` — Network Graph
-- [ ] `tree-chart` — Tree Chart
-- [ ] `sunburst-diagram` — Sunburst Diagram
-- [ ] `word-cloud` — Word Cloud
-- [ ] `tag-cloud` — Tag Cloud
-- [ ] `sparkbar` — Sparkbar
-- [ ] `spark-area` — Spark Area
-- [ ] `spark-donut` — Spark Donut
-- [ ] `metric-delta` — Metric Delta
-- [ ] `kpi-delta` — Kpi Delta
-- [ ] `stat-delta` — Stat Delta
-- [ ] `counter-card` — Counter Card
-- [ ] `countdown` — Countdown
-- [ ] `timer-display` — Timer Display
-- [ ] `clock-display` — Clock Display
-- [ ] `gauge-card` — Gauge Card
-- [ ] `progress-ring` — Progress Ring
-- [ ] `radial-gauge` — Radial Gauge
-- [ ] `thermometer` — Thermometer
-- [ ] `battery-meter` — Battery Meter
-- [ ] `level-meter` — Level Meter
-- [ ] `signal-meter` — Signal Meter
-- [ ] `score-meter` — Score Meter
-- [ ] `health-score` — Health Score
-- [ ] `quality-gate-bar` — Quality Gate Bar
-- [ ] `sla-meter` — Sla Meter
-- [ ] `budget-bar` — Budget Bar
-- [ ] `usage-bar` — Usage Bar
-- [ ] `quota-bar` — Quota Bar
-- [ ] `capacity-bar` — Capacity Bar
-- [ ] `utilization-bar` — Utilization Bar
-- [ ] `throughput-bar` — Throughput Bar
-- [ ] `latency-bar` — Latency Bar
-- [ ] `error-rate-bar` — Error Rate Bar
-- [ ] `success-rate` — Success Rate
-- [ ] `uptime-strip` — Uptime Strip
-- [ ] `availability-strip` — Availability Strip
-- [ ] `status-strip` — Status Strip
-- [ ] `heatmap-strip` — Heatmap Strip
-- [ ] `calendar-heatmap` — Calendar Heatmap
-- [ ] `contribution-graph` — Contribution Graph
-- [ ] `activity-graph` — Activity Graph
-- [ ] `pulse-graph` — Pulse Graph
-- [ ] `waveform` — Waveform
-- [ ] `audio-spectrum` — Audio Spectrum
-- [ ] `video-scrubber` — Video Scrubber
-- [ ] `media-player-bar` — Media Player Bar
-- [ ] `timeline-scrubber` — Timeline Scrubber
-- [ ] `range-bar` — Range Bar
-- [ ] `milestone-bar` — Milestone Bar
-- [ ] `phase-bar` — Phase Bar
-- [ ] `swimlane-chart` — Swimlane Chart
-- [ ] `kanban-metrics` — Kanban Metrics
-- [ ] `flow-metrics` — Flow Metrics
-- [ ] `funnel-metrics` — Funnel Metrics
-- [ ] `cohort-table` — Cohort Table
-- [ ] `pivot-table` — Pivot Table
-- [ ] `matrix-table` — Matrix Table
-- [ ] `comparison-table` — Comparison Table
-- [ ] `spec-table` — Spec Table
-- [ ] `properties-table` — Properties Table
-- [ ] `ledger-table` — Ledger Table
-- [ ] `audit-table` — Audit Table
-- [ ] `log-table` — Log Table
-- [ ] `event-table` — Event Table
-- [ ] `data-grid` — Data Grid
-- [ ] `editable-grid` — Editable Grid
-- [ ] `virtual-grid` — Virtual Grid
-- [ ] `tree-table` — Tree Table
-- [ ] `grouped-table` — Grouped Table
-- [ ] `summary-table` — Summary Table
-- [ ] `detail-rows` — Detail Rows
-- [ ] `expandable-rows` — Expandable Rows
-- [ ] `selectable-rows` — Selectable Rows
-- [ ] `sortable-table` — Sortable Table
-- [ ] `filterable-table` — Filterable Table
-- [ ] `column-visibility` — Column Visibility
-- [ ] `density-table` — Density Table
-- [ ] `compact-table` — Compact Table
-- [ ] `report-table` — Report Table
-- [ ] `export-table` — Export Table
-- [ ] `timeline-view` — Timeline View
-- [ ] `calendar-view` — Calendar View
-- [ ] `agenda-view` — Agenda View
-- [ ] `board-view` — Board View
-- [ ] `list-view` — List View
-- [ ] `gallery-view` — Gallery View
-- [ ] `map-view` — Map View
-- [ ] `chart-card` — Chart Card
-- [ ] `chart-header` — Chart Header
-- [ ] `chart-legend` — Chart Legend
-- [ ] `chart-tooltip` — Chart Tooltip
-- [ ] `chart-axis` — Chart Axis
-- [ ] `chart-gridlines` — Chart Gridlines
-- [ ] `chart-annotations` — Chart Annotations
-- [ ] `chart-brush` — Chart Brush
-- [ ] `chart-zoom` — Chart Zoom
-- [ ] `big-number` — Big Number
-- [ ] `hero-metric` — Hero Metric
-- [ ] `metric-strip` — Metric Strip
-- [ ] `metrics-row` — Metrics Row
-- [ ] `telemetry-strip` — Telemetry Strip
-- [ ] `telemetry-card` — Telemetry Card
-- [ ] `diagnostics-card` — Diagnostics Card
-- [ ] `vitals-card` — Vitals Card
-- [ ] `pulse-card` — Pulse Card
-- [ ] `heartbeat-line` — Heartbeat Line
-- [ ] `ecg-line` — Ecg Line
+- [x] `bar-chart` — Bar Chart
+- [x] `column-chart` — Column Chart
+- [x] `line-chart` — Line Chart
+- [x] `area-chart` — Area Chart
+- [x] `pie-chart` — Pie Chart
+- [x] `donut-chart` — Donut Chart
+- [x] `radar-chart` — Radar Chart
+- [x] `scatter-chart` — Scatter Chart
+- [x] `bubble-chart` — Bubble Chart
+- [x] `heatmap-chart` — Heatmap Chart
+- [x] `sankey-diagram` — Sankey Diagram
+- [x] `venn-diagram` — Venn Diagram
+- [x] `organization-chart` — Organization Chart
+- [x] `network-graph` — Network Graph
+- [x] `tree-chart` — Tree Chart
+- [x] `sunburst-diagram` — Sunburst Diagram
+- [x] `word-cloud` — Word Cloud
+- [x] `tag-cloud` — Tag Cloud
+- [x] `sparkbar` — Sparkbar
+- [x] `spark-area` — Spark Area
+- [x] `spark-donut` — Spark Donut
+- [x] `metric-delta` — Metric Delta
+- [x] `kpi-delta` — Kpi Delta
+- [x] `stat-delta` — Stat Delta
+- [x] `counter-card` — Counter Card
+- [x] `countdown` — Countdown
+- [x] `timer-display` — Timer Display
+- [x] `clock-display` — Clock Display
+- [x] `gauge-card` — Gauge Card
+- [x] `progress-ring` — Progress Ring
+- [x] `radial-gauge` — Radial Gauge
+- [x] `thermometer` — Thermometer
+- [x] `battery-meter` — Battery Meter
+- [x] `level-meter` — Level Meter
+- [x] `signal-meter` — Signal Meter
+- [x] `score-meter` — Score Meter
+- [x] `health-score` — Health Score
+- [x] `quality-gate-bar` — Quality Gate Bar
+- [x] `sla-meter` — Sla Meter
+- [x] `budget-bar` — Budget Bar
+- [x] `usage-bar` — Usage Bar
+- [x] `quota-bar` — Quota Bar
+- [x] `capacity-bar` — Capacity Bar
+- [x] `utilization-bar` — Utilization Bar
+- [x] `throughput-bar` — Throughput Bar
+- [x] `latency-bar` — Latency Bar
+- [x] `error-rate-bar` — Error Rate Bar
+- [x] `success-rate` — Success Rate
+- [x] `uptime-strip` — Uptime Strip
+- [x] `availability-strip` — Availability Strip
+- [x] `status-strip` — Status Strip
+- [x] `heatmap-strip` — Heatmap Strip
+- [x] `calendar-heatmap` — Calendar Heatmap
+- [x] `contribution-graph` — Contribution Graph
+- [x] `activity-graph` — Activity Graph
+- [x] `pulse-graph` — Pulse Graph
+- [x] `waveform` — Waveform
+- [x] `audio-spectrum` — Audio Spectrum
+- [x] `video-scrubber` — Video Scrubber
+- [x] `media-player-bar` — Media Player Bar
+- [x] `timeline-scrubber` — Timeline Scrubber
+- [x] `range-bar` — Range Bar
+- [x] `milestone-bar` — Milestone Bar
+- [x] `phase-bar` — Phase Bar
+- [x] `swimlane-chart` — Swimlane Chart
+- [x] `kanban-metrics` — Kanban Metrics
+- [x] `flow-metrics` — Flow Metrics
+- [x] `funnel-metrics` — Funnel Metrics
+- [x] `cohort-table` — Cohort Table
+- [x] `pivot-table` — Pivot Table
+- [x] `matrix-table` — Matrix Table
+- [x] `comparison-table` — Comparison Table
+- [x] `spec-table` — Spec Table
+- [x] `properties-table` — Properties Table
+- [x] `ledger-table` — Ledger Table
+- [x] `audit-table` — Audit Table
+- [x] `log-table` — Log Table
+- [x] `event-table` — Event Table
+- [x] `data-grid` — Data Grid
+- [x] `editable-grid` — Editable Grid
+- [x] `virtual-grid` — Virtual Grid
+- [x] `tree-table` — Tree Table
+- [x] `grouped-table` — Grouped Table
+- [x] `summary-table` — Summary Table
+- [x] `detail-rows` — Detail Rows
+- [x] `expandable-rows` — Expandable Rows
+- [x] `selectable-rows` — Selectable Rows
+- [x] `sortable-table` — Sortable Table
+- [x] `filterable-table` — Filterable Table
+- [x] `column-visibility` — Column Visibility
+- [x] `density-table` — Density Table
+- [x] `compact-table` — Compact Table
+- [x] `report-table` — Report Table
+- [x] `export-table` — Export Table
+- [x] `timeline-view` — Timeline View
+- [x] `calendar-view` — Calendar View
+- [x] `agenda-view` — Agenda View
+- [x] `board-view` — Board View
+- [x] `list-view` — List View
+- [x] `gallery-view` — Gallery View
+- [x] `map-view` — Map View
+- [x] `chart-card` — Chart Card
+- [x] `chart-header` — Chart Header
+- [x] `chart-legend` — Chart Legend
+- [x] `chart-tooltip` — Chart Tooltip
+- [x] `chart-axis` — Chart Axis
+- [x] `chart-gridlines` — Chart Gridlines
+- [x] `chart-annotations` — Chart Annotations
+- [x] `chart-brush` — Chart Brush
+- [x] `chart-zoom` — Chart Zoom
+- [x] `big-number` — Big Number
+- [x] `hero-metric` — Hero Metric
+- [x] `metric-strip` — Metric Strip
+- [x] `metrics-row` — Metrics Row
+- [x] `telemetry-strip` — Telemetry Strip
+- [x] `telemetry-card` — Telemetry Card
+- [x] `diagnostics-card` — Diagnostics Card
+- [x] `vitals-card` — Vitals Card
+- [x] `pulse-card` — Pulse Card
+- [x] `heartbeat-line` — Heartbeat Line
+- [x] `ecg-line` — Ecg Line
 
 ## Conversation (+70)
 
-- [ ] `chat-room` — Chat Room
-- [ ] `chat-thread` — Chat Thread
-- [ ] `chat-header` — Chat Header
-- [ ] `chat-footer` — Chat Footer
-- [ ] `chat-input-bar` — Chat Input Bar
-- [ ] `message-list` — Message List
-- [ ] `message-group` — Message Group
-- [ ] `message-row` — Message Row
-- [ ] `message-bubble-group` — Message Bubble Group
-- [ ] `chat-bubble` — Chat Bubble
-- [ ] `user-message` — User Message
-- [ ] `assistant-message` — Assistant Message
-- [ ] `system-message` — System Message
-- [ ] `tool-message` — Tool Message
-- [ ] `error-message` — Error Message
-- [ ] `edited-message` — Edited Message
-- [ ] `quoted-message` — Quoted Message
-- [ ] `thread-reply` — Thread Reply
-- [ ] `reply-chain` — Reply Chain
-- [ ] `conversation-list-item` — Conversation List Item
-- [ ] `chat-list-item` — Chat List Item
-- [ ] `inbox-list-item` — Inbox List Item
-- [ ] `message-preview` — Message Preview
-- [ ] `conversation-preview` — Conversation Preview
-- [ ] `unread-badge` — Unread Badge
-- [ ] `mention-badge` — Mention Badge
-- [ ] `typing-bubble` — Typing Bubble
-- [ ] `thinking-bubble` — Thinking Bubble
-- [ ] `reading-indicator` — Reading Indicator
-- [ ] `streaming-cursor` — Streaming Cursor
-- [ ] `streaming-table` — Streaming Table
-- [ ] `streaming-code` — Streaming Code
-- [ ] `partial-message` — Partial Message
-- [ ] `message-skeleton` — Message Skeleton
-- [ ] `conversation-skeleton` — Conversation Skeleton
-- [ ] `message-actions-bar` — Message Actions Bar
-- [ ] `message-toolbar` — Message Toolbar
-- [ ] `message-menu` — Message Menu
-- [ ] `message-reactions` — Message Reactions
-- [ ] `emoji-reactions` — Emoji Reactions
-- [ ] `quick-replies` — Quick Replies
-- [ ] `suggested-replies` — Suggested Replies
-- [ ] `follow-up-prompts` — Follow Up Prompts
-- [ ] `starter-prompts-row` — Starter Prompts Row
-- [ ] `prompt-history-list` — Prompt History List
-- [ ] `prompt-library-row` — Prompt Library Row
-- [ ] `saved-prompts` — Saved Prompts
-- [ ] `pinned-messages` — Pinned Messages
-- [ ] `starred-messages` — Starred Messages
-- [ ] `bookmarked-messages` — Bookmarked Messages
-- [ ] `message-search` — Message Search
-- [ ] `conversation-search` — Conversation Search
-- [ ] `jump-to-message` — Jump To Message
-- [ ] `scroll-to-bottom-button` — Scroll To Bottom Button
-- [ ] `new-messages-divider` — New Messages Divider
-- [ ] `date-divider` — Date Divider
-- [ ] `unread-divider` — Unread Divider
-- [ ] `channel-divider` — Channel Divider
-- [ ] `thread-divider` — Thread Divider
-- [ ] `participant-list` — Participant List
-- [ ] `online-list` — Online List
-- [ ] `presence-list` — Presence List
-- [ ] `typing-users` — Typing Users
-- [ ] `viewer-list` — Viewer List
-- [ ] `chat-settings` — Chat Settings
-- [ ] `conversation-settings` — Conversation Settings
-- [ ] `notification-settings` — Notification Settings
-- [ ] `mute-toggle` — Mute Toggle
-- [ ] `pin-conversation` — Pin Conversation
-- [ ] `group-chat` — Group Chat
+- [x] `chat-room` — Chat Room
+- [x] `chat-thread` — Chat Thread
+- [x] `chat-header` — Chat Header
+- [x] `chat-footer` — Chat Footer
+- [x] `chat-input-bar` — Chat Input Bar
+- [x] `message-list` — Message List
+- [x] `message-group` — Message Group
+- [x] `message-row` — Message Row
+- [x] `message-bubble-group` — Message Bubble Group
+- [x] `chat-bubble` — Chat Bubble
+- [x] `user-message` — User Message
+- [x] `assistant-message` — Assistant Message
+- [x] `system-message` — System Message
+- [x] `tool-message` — Tool Message
+- [x] `error-message` — Error Message
+- [x] `edited-message` — Edited Message
+- [x] `quoted-message` — Quoted Message
+- [x] `thread-reply` — Thread Reply
+- [x] `reply-chain` — Reply Chain
+- [x] `conversation-list-item` — Conversation List Item
+- [x] `chat-list-item` — Chat List Item
+- [x] `inbox-list-item` — Inbox List Item
+- [x] `message-preview` — Message Preview
+- [x] `conversation-preview` — Conversation Preview
+- [x] `unread-badge` — Unread Badge
+- [x] `mention-badge` — Mention Badge
+- [x] `typing-bubble` — Typing Bubble
+- [x] `thinking-bubble` — Thinking Bubble
+- [x] `reading-indicator` — Reading Indicator
+- [x] `streaming-cursor` — Streaming Cursor
+- [x] `streaming-table` — Streaming Table
+- [x] `streaming-code` — Streaming Code
+- [x] `partial-message` — Partial Message
+- [x] `message-skeleton` — Message Skeleton
+- [x] `conversation-skeleton` — Conversation Skeleton
+- [x] `message-actions-bar` — Message Actions Bar
+- [x] `message-toolbar` — Message Toolbar
+- [x] `message-menu` — Message Menu
+- [x] `message-reactions` — Message Reactions
+- [x] `emoji-reactions` — Emoji Reactions
+- [x] `quick-replies` — Quick Replies
+- [x] `suggested-replies` — Suggested Replies
+- [x] `follow-up-prompts` — Follow Up Prompts
+- [x] `starter-prompts-row` — Starter Prompts Row
+- [x] `prompt-history-list` — Prompt History List
+- [x] `prompt-library-row` — Prompt Library Row
+- [x] `saved-prompts` — Saved Prompts
+- [x] `pinned-messages` — Pinned Messages
+- [x] `starred-messages` — Starred Messages
+- [x] `bookmarked-messages` — Bookmarked Messages
+- [x] `message-search` — Message Search
+- [x] `conversation-search` — Conversation Search
+- [x] `jump-to-message` — Jump To Message
+- [x] `scroll-to-bottom-button` — Scroll To Bottom Button
+- [x] `new-messages-divider` — New Messages Divider
+- [x] `date-divider` — Date Divider
+- [x] `unread-divider` — Unread Divider
+- [x] `channel-divider` — Channel Divider
+- [x] `thread-divider` — Thread Divider
+- [x] `participant-list` — Participant List
+- [x] `online-list` — Online List
+- [x] `presence-list` — Presence List
+- [x] `typing-users` — Typing Users
+- [x] `viewer-list` — Viewer List
+- [x] `chat-settings` — Chat Settings
+- [x] `conversation-settings` — Conversation Settings
+- [x] `notification-settings` — Notification Settings
+- [x] `mute-toggle` — Mute Toggle
+- [x] `pin-conversation` — Pin Conversation
+- [x] `group-chat` — Group Chat
 
 ## Composer (+55)
 
-- [ ] `composer-bar` — Composer Bar
-- [ ] `composer-field` — Composer Field
-- [ ] `composer-actions` — Composer Actions
-- [ ] `composer-footer-bar` — Composer Footer Bar
-- [ ] `prompt-bar` — Prompt Bar
-- [ ] `prompt-field` — Prompt Field
-- [ ] `prompt-actions` — Prompt Actions
-- [ ] `input-bar` — Input Bar
-- [ ] `chat-input` — Chat Input
-- [ ] `message-input` — Message Input
-- [ ] `comment-box` — Comment Box
-- [ ] `reply-box` — Reply Box
-- [ ] `note-composer` — Note Composer
-- [ ] `email-composer` — Email Composer
-- [ ] `draft-composer` — Draft Composer
-- [ ] `quick-composer` — Quick Composer
-- [ ] `compact-composer` — Compact Composer
-- [ ] `full-composer` — Full Composer
-- [ ] `voice-composer` — Voice Composer
-- [ ] `image-composer` — Image Composer
-- [ ] `file-composer` — File Composer
-- [ ] `code-composer` — Code Composer
-- [ ] `table-composer` — Table Composer
-- [ ] `list-composer` — List Composer
-- [ ] `link-composer` — Link Composer
-- [ ] `emoji-composer` — Emoji Composer
-- [ ] `mention-composer` — Mention Composer
-- [ ] `slash-composer` — Slash Composer
-- [ ] `command-composer` — Command Composer
-- [ ] `macro-composer` — Macro Composer
-- [ ] `template-picker` — Template Picker
-- [ ] `snippet-picker` — Snippet Picker
-- [ ] `preset-picker` — Preset Picker
-- [ ] `variable-input` — Variable Input
-- [ ] `parameter-input` — Parameter Input
-- [ ] `argument-input` — Argument Input
-- [ ] `attachment-button` — Attachment Button
-- [ ] `mic-button-press` — Mic Button Press
-- [ ] `send-button-group` — Send Button Group
-- [ ] `submit-actions` — Submit Actions
-- [ ] `cancel-actions` — Cancel Actions
-- [ ] `draft-status` — Draft Status
-- [ ] `autosave-status` — Autosave Status
-- [ ] `word-count` — Word Count
-- [ ] `char-count` — Char Count
-- [ ] `token-count` — Token Count
-- [ ] `cost-estimate` — Cost Estimate
-- [ ] `schedule-send` — Schedule Send
-- [ ] `send-later` — Send Later
-- [ ] `queue-message` — Queue Message
-- [ ] `edit-last-message` — Edit Last Message
-- [ ] `voice-waveform-input` — Voice Waveform Input
-- [ ] `quick-editor` — Quick Editor
-- [ ] `quick-input` — Quick Input
-- [ ] `quick-bar` — Quick Bar
+- [x] `composer-bar` — Composer Bar
+- [x] `composer-field` — Composer Field
+- [x] `composer-actions` — Composer Actions
+- [x] `composer-footer-bar` — Composer Footer Bar
+- [x] `prompt-bar` — Prompt Bar
+- [x] `prompt-field` — Prompt Field
+- [x] `prompt-actions` — Prompt Actions
+- [x] `input-bar` — Input Bar
+- [x] `chat-input` — Chat Input
+- [x] `message-input` — Message Input
+- [x] `comment-box` — Comment Box
+- [x] `reply-box` — Reply Box
+- [x] `note-composer` — Note Composer
+- [x] `email-composer` — Email Composer
+- [x] `draft-composer` — Draft Composer
+- [x] `quick-composer` — Quick Composer
+- [x] `compact-composer` — Compact Composer
+- [x] `full-composer` — Full Composer
+- [x] `voice-composer` — Voice Composer
+- [x] `image-composer` — Image Composer
+- [x] `file-composer` — File Composer
+- [x] `code-composer` — Code Composer
+- [x] `table-composer` — Table Composer
+- [x] `list-composer` — List Composer
+- [x] `link-composer` — Link Composer
+- [x] `emoji-composer` — Emoji Composer
+- [x] `mention-composer` — Mention Composer
+- [x] `slash-composer` — Slash Composer
+- [x] `command-composer` — Command Composer
+- [x] `macro-composer` — Macro Composer
+- [x] `template-picker` — Template Picker
+- [x] `snippet-picker` — Snippet Picker
+- [x] `preset-picker` — Preset Picker
+- [x] `variable-input` — Variable Input
+- [x] `parameter-input` — Parameter Input
+- [x] `argument-input` — Argument Input
+- [x] `attachment-button` — Attachment Button
+- [x] `mic-button-press` — Mic Button Press
+- [x] `send-button-group` — Send Button Group
+- [x] `submit-actions` — Submit Actions
+- [x] `cancel-actions` — Cancel Actions
+- [x] `draft-status` — Draft Status
+- [x] `autosave-status` — Autosave Status
+- [x] `word-count` — Word Count
+- [x] `char-count` — Char Count
+- [x] `token-count` — Token Count
+- [x] `cost-estimate` — Cost Estimate
+- [x] `schedule-send` — Schedule Send
+- [x] `send-later` — Send Later
+- [x] `queue-message` — Queue Message
+- [x] `edit-last-message` — Edit Last Message
+- [x] `voice-waveform-input` — Voice Waveform Input
+- [x] `quick-editor` — Quick Editor
+- [x] `quick-input` — Quick Input
+- [x] `quick-bar` — Quick Bar
 
 ## Agents (+142)
 
-- [ ] `agent-identity` — Agent Identity
-- [ ] `agent-avatar` — Agent Avatar
-- [ ] `agent-badge` — Agent Badge
-- [ ] `agent-status` — Agent Status
-- [ ] `agent-presence` — Agent Presence
-- [ ] `agent-list` — Agent List
-- [ ] `agent-grid` — Agent Grid
-- [ ] `agent-gallery-grid` — Agent Gallery Grid
-- [ ] `agent-card-grid` — Agent Card Grid
-- [ ] `agent-row` — Agent Row
-- [ ] `agent-panel-header` — Agent Panel Header
-- [ ] `agent-controls` — Agent Controls
-- [ ] `agent-actions` — Agent Actions
-- [ ] `agent-menu` — Agent Menu
-- [ ] `agent-settings` — Agent Settings
-- [ ] `agent-config` — Agent Config
-- [ ] `agent-profile` — Agent Profile
-- [ ] `agent-roster-item` — Agent Roster Item
-- [ ] `agent-fleet-item` — Agent Fleet Item
-- [ ] `agent-swarm` — Agent Swarm
-- [ ] `swarm-view` — Swarm View
-- [ ] `swarm-grid` — Swarm Grid
-- [ ] `swarm-status` — Swarm Status
-- [ ] `swarm-panel` — Swarm Panel
-- [ ] `orchestrator-panel` — Orchestrator Panel
-- [ ] `orchestrator-status` — Orchestrator Status
-- [ ] `planner-panel` — Planner Panel
-- [ ] `planner-card` — Planner Card
-- [ ] `researcher-panel` — Researcher Panel
-- [ ] `coder-panel` — Coder Panel
-- [ ] `reviewer-panel` — Reviewer Panel
-- [ ] `tester-panel` — Tester Panel
-- [ ] `executor-panel` — Executor Panel
-- [ ] `supervisor-panel` — Supervisor Panel
-- [ ] `worker-panel` — Worker Panel
-- [ ] `worker-row` — Worker Row
-- [ ] `worker-status` — Worker Status
-- [ ] `task-assignment` — Task Assignment
-- [ ] `task-router` — Task Router
-- [ ] `task-dispatcher` — Task Dispatcher
-- [ ] `task-queue-panel` — Task Queue Panel
-- [ ] `run-list` — Run List
-- [ ] `run-detail` — Run Detail
-- [ ] `run-header` — Run Header
-- [ ] `run-controls-bar` — Run Controls Bar
-- [ ] `run-progress` — Run Progress
-- [ ] `run-metrics` — Run Metrics
-- [ ] `run-log-panel` — Run Log Panel
-- [ ] `run-trace` — Run Trace
-- [ ] `run-diff` — Run Diff
-- [ ] `run-replay` — Run Replay
-- [ ] `run-share` — Run Share
-- [ ] `run-export` — Run Export
-- [ ] `run-clone` — Run Clone
-- [ ] `run-compare` — Run Compare
-- [ ] `run-branch-view` — Run Branch View
-- [ ] `run-fork` — Run Fork
-- [ ] `checkpoint-list` — Checkpoint List
-- [ ] `checkpoint-detail` — Checkpoint Detail
-- [ ] `rewind-controls` — Rewind Controls
-- [ ] `approval-flow` — Approval Flow
-- [ ] `approval-chain` — Approval Chain
-- [ ] `approval-history` — Approval History
-- [ ] `approval-request-card` — Approval Request Card
-- [ ] `human-in-the-loop` — Human In The Loop
-- [ ] `escalation-card` — Escalation Card
-- [ ] `intervention-panel` — Intervention Panel
-- [ ] `tool-call-detail` — Tool Call Detail
-- [ ] `tool-result-detail` — Tool Result Detail
-- [ ] `tool-arguments-view` — Tool Arguments View
-- [ ] `tool-output-view` — Tool Output View
-- [ ] `tool-trace-row` — Tool Trace Row
-- [ ] `tool-usage-meter` — Tool Usage Meter
-- [ ] `tool-budget-bar` — Tool Budget Bar
-- [ ] `token-budget-panel` — Token Budget Panel
-- [ ] `cost-panel` — Cost Panel
-- [ ] `cost-breakdown` — Cost Breakdown
-- [ ] `budget-tracker` — Budget Tracker
-- [ ] `spend-meter` — Spend Meter
-- [ ] `usage-quota` — Usage Quota
-- [ ] `rate-limit-panel` — Rate Limit Panel
-- [ ] `model-selector-pro` — Model Selector Pro
-- [ ] `model-list` — Model List
-- [ ] `model-card` — Model Card
-- [ ] `model-metrics` — Model Metrics
-- [ ] `model-comparison` — Model Comparison
-- [ ] `context-inspector` — Context Inspector
-- [ ] `context-viewer` — Context Viewer
-- [ ] `context-breakdown` — Context Breakdown
-- [ ] `memory-panel-pro` — Memory Panel Pro
-- [ ] `memory-list` — Memory List
-- [ ] `memory-graph-view` — Memory Graph View
-- [ ] `knowledge-panel` — Knowledge Panel
-- [ ] `retrieval-trace` — Retrieval Trace
-- [ ] `citation-panel` — Citation Panel
-- [ ] `source-list` — Source List
-- [ ] `evidence-panel` — Evidence Panel
-- [ ] `reasoning-trace` — Reasoning Trace
-- [ ] `chain-of-thought-view` — Chain Of Thought View
-- [ ] `plan-view` — Plan View
-- [ ] `plan-steps` — Plan Steps
-- [ ] `plan-progress` — Plan Progress
-- [ ] `todo-board` — Todo Board
-- [ ] `task-board` — Task Board
-- [ ] `task-list-pro` — Task List Pro
-- [ ] `task-detail` — Task Detail
-- [ ] `task-meta` — Task Meta
-- [ ] `handoff-panel` — Handoff Panel
-- [ ] `handoff-timeline` — Handoff Timeline
-- [ ] `delegation-panel` — Delegation Panel
-- [ ] `delegation-chain` — Delegation Chain
-- [ ] `subagent-card` — Subagent Card
-- [ ] `subagent-list` — Subagent List
-- [ ] `child-run-row` — Child Run Row
-- [ ] `parent-run-link` — Parent Run Link
-- [ ] `spawn-button` — Spawn Button
-- [ ] `delegate-picker` — Delegate Picker
-- [ ] `sandbox-panel` — Sandbox Panel
-- [ ] `environment-view` — Environment View
-- [ ] `workspace-panel` — Workspace Panel
-- [ ] `repo-panel` — Repo Panel
-- [ ] `branch-panel` — Branch Panel
-- [ ] `diff-viewer-pro` — Diff Viewer Pro
-- [ ] `diff-stat-bar` — Diff Stat Bar
-- [ ] `patch-view` — Patch View
-- [ ] `file-change-card` — File Change Card
-- [ ] `commit-card` — Commit Card
-- [ ] `pr-card` — Pr Card
-- [ ] `pr-status` — Pr Status
-- [ ] `test-run-panel` — Test Run Panel
-- [ ] `test-results-card` — Test Results Card
-- [ ] `lint-result-card` — Lint Result Card
-- [ ] `build-status-card` — Build Status Card
-- [ ] `deploy-card` — Deploy Card
-- [ ] `release-card` — Release Card
-- [ ] `incident-card` — Incident Card
-- [ ] `alert-card-pro` — Alert Card Pro
-- [ ] `watchdog-panel` — Watchdog Panel
-- [ ] `heartbeat-monitor` — Heartbeat Monitor
-- [ ] `liveness-meter` — Liveness Meter
-- [ ] `health-panel` — Health Panel
-- [ ] `diagnostics-panel-pro` — Diagnostics Panel Pro
+- [x] `agent-identity` — Agent Identity
+- [x] `agent-avatar` — Agent Avatar
+- [x] `agent-badge` — Agent Badge
+- [x] `agent-status` — Agent Status
+- [x] `agent-presence` — Agent Presence
+- [x] `agent-list` — Agent List
+- [x] `agent-grid` — Agent Grid
+- [x] `agent-gallery-grid` — Agent Gallery Grid
+- [x] `agent-card-grid` — Agent Card Grid
+- [x] `agent-row` — Agent Row
+- [x] `agent-panel-header` — Agent Panel Header
+- [x] `agent-controls` — Agent Controls
+- [x] `agent-actions` — Agent Actions
+- [x] `agent-menu` — Agent Menu
+- [x] `agent-settings` — Agent Settings
+- [x] `agent-config` — Agent Config
+- [x] `agent-profile` — Agent Profile
+- [x] `agent-roster-item` — Agent Roster Item
+- [x] `agent-fleet-item` — Agent Fleet Item
+- [x] `agent-swarm` — Agent Swarm
+- [x] `swarm-view` — Swarm View
+- [x] `swarm-grid` — Swarm Grid
+- [x] `swarm-status` — Swarm Status
+- [x] `swarm-panel` — Swarm Panel
+- [x] `orchestrator-panel` — Orchestrator Panel
+- [x] `orchestrator-status` — Orchestrator Status
+- [x] `planner-panel` — Planner Panel
+- [x] `planner-card` — Planner Card
+- [x] `researcher-panel` — Researcher Panel
+- [x] `coder-panel` — Coder Panel
+- [x] `reviewer-panel` — Reviewer Panel
+- [x] `tester-panel` — Tester Panel
+- [x] `executor-panel` — Executor Panel
+- [x] `supervisor-panel` — Supervisor Panel
+- [x] `worker-panel` — Worker Panel
+- [x] `worker-row` — Worker Row
+- [x] `worker-status` — Worker Status
+- [x] `task-assignment` — Task Assignment
+- [x] `task-router` — Task Router
+- [x] `task-dispatcher` — Task Dispatcher
+- [x] `task-queue-panel` — Task Queue Panel
+- [x] `run-list` — Run List
+- [x] `run-detail` — Run Detail
+- [x] `run-header` — Run Header
+- [x] `run-controls-bar` — Run Controls Bar
+- [x] `run-progress` — Run Progress
+- [x] `run-metrics` — Run Metrics
+- [x] `run-log-panel` — Run Log Panel
+- [x] `run-trace` — Run Trace
+- [x] `run-diff` — Run Diff
+- [x] `run-replay` — Run Replay
+- [x] `run-share` — Run Share
+- [x] `run-export` — Run Export
+- [x] `run-clone` — Run Clone
+- [x] `run-compare` — Run Compare
+- [x] `run-branch-view` — Run Branch View
+- [x] `run-fork` — Run Fork
+- [x] `checkpoint-list` — Checkpoint List
+- [x] `checkpoint-detail` — Checkpoint Detail
+- [x] `rewind-controls` — Rewind Controls
+- [x] `approval-flow` — Approval Flow
+- [x] `approval-chain` — Approval Chain
+- [x] `approval-history` — Approval History
+- [x] `approval-request-card` — Approval Request Card
+- [x] `human-in-the-loop` — Human In The Loop
+- [x] `escalation-card` — Escalation Card
+- [x] `intervention-panel` — Intervention Panel
+- [x] `tool-call-detail` — Tool Call Detail
+- [x] `tool-result-detail` — Tool Result Detail
+- [x] `tool-arguments-view` — Tool Arguments View
+- [x] `tool-output-view` — Tool Output View
+- [x] `tool-trace-row` — Tool Trace Row
+- [x] `tool-usage-meter` — Tool Usage Meter
+- [x] `tool-budget-bar` — Tool Budget Bar
+- [x] `token-budget-panel` — Token Budget Panel
+- [x] `cost-panel` — Cost Panel
+- [x] `cost-breakdown` — Cost Breakdown
+- [x] `budget-tracker` — Budget Tracker
+- [x] `spend-meter` — Spend Meter
+- [x] `usage-quota` — Usage Quota
+- [x] `rate-limit-panel` — Rate Limit Panel
+- [x] `model-selector-pro` — Model Selector Pro
+- [x] `model-list` — Model List
+- [x] `model-card` — Model Card
+- [x] `model-metrics` — Model Metrics
+- [x] `model-comparison` — Model Comparison
+- [x] `context-inspector` — Context Inspector
+- [x] `context-viewer` — Context Viewer
+- [x] `context-breakdown` — Context Breakdown
+- [x] `memory-panel-pro` — Memory Panel Pro
+- [x] `memory-list` — Memory List
+- [x] `memory-graph-view` — Memory Graph View
+- [x] `knowledge-panel` — Knowledge Panel
+- [x] `retrieval-trace` — Retrieval Trace
+- [x] `citation-panel` — Citation Panel
+- [x] `source-list` — Source List
+- [x] `evidence-panel` — Evidence Panel
+- [x] `reasoning-trace` — Reasoning Trace
+- [x] `chain-of-thought-view` — Chain Of Thought View
+- [x] `plan-view` — Plan View
+- [x] `plan-steps` — Plan Steps
+- [x] `plan-progress` — Plan Progress
+- [x] `todo-board` — Todo Board
+- [x] `task-board` — Task Board
+- [x] `task-list-pro` — Task List Pro
+- [x] `task-detail` — Task Detail
+- [x] `task-meta` — Task Meta
+- [x] `handoff-panel` — Handoff Panel
+- [x] `handoff-timeline` — Handoff Timeline
+- [x] `delegation-panel` — Delegation Panel
+- [x] `delegation-chain` — Delegation Chain
+- [x] `subagent-card` — Subagent Card
+- [x] `subagent-list` — Subagent List
+- [x] `child-run-row` — Child Run Row
+- [x] `parent-run-link` — Parent Run Link
+- [x] `spawn-button` — Spawn Button
+- [x] `delegate-picker` — Delegate Picker
+- [x] `sandbox-panel` — Sandbox Panel
+- [x] `environment-view` — Environment View
+- [x] `workspace-panel` — Workspace Panel
+- [x] `repo-panel` — Repo Panel
+- [x] `branch-panel` — Branch Panel
+- [x] `diff-viewer-pro` — Diff Viewer Pro
+- [x] `diff-stat-bar` — Diff Stat Bar
+- [x] `patch-view` — Patch View
+- [x] `file-change-card` — File Change Card
+- [x] `commit-card` — Commit Card
+- [x] `pr-card` — Pr Card
+- [x] `pr-status` — Pr Status
+- [x] `test-run-panel` — Test Run Panel
+- [x] `test-results-card` — Test Results Card
+- [x] `lint-result-card` — Lint Result Card
+- [x] `build-status-card` — Build Status Card
+- [x] `deploy-card` — Deploy Card
+- [x] `release-card` — Release Card
+- [x] `incident-card` — Incident Card
+- [x] `alert-card-pro` — Alert Card Pro
+- [x] `watchdog-panel` — Watchdog Panel
+- [x] `heartbeat-monitor` — Heartbeat Monitor
+- [x] `liveness-meter` — Liveness Meter
+- [x] `health-panel` — Health Panel
+- [x] `diagnostics-panel-pro` — Diagnostics Panel Pro
 
 ## Developer (+87)
 
-- [ ] `code-tabs` — Code Tabs
-- [ ] `code-toolbar` — Code Toolbar
-- [ ] `code-header` — Code Header
-- [ ] `code-footer` — Code Footer
-- [ ] `code-diff-view` — Code Diff View
-- [ ] `diff-lines` — Diff Lines
-- [ ] `diff-gutter` — Diff Gutter
-- [ ] `unified-diff` — Unified Diff
-- [ ] `split-diff` — Split Diff
-- [ ] `patch-viewer` — Patch Viewer
-- [ ] `snippet-card` — Snippet Card
-- [ ] `snippet-bar` — Snippet Bar
-- [ ] `terminal-header` — Terminal Header
-- [ ] `terminal-tabs` — Terminal Tabs
-- [ ] `terminal-pane` — Terminal Pane
-- [ ] `output-pane` — Output Pane
-- [ ] `build-log` — Build Log
-- [ ] `log-stream` — Log Stream
-- [ ] `log-viewer-pro` — Log Viewer Pro
-- [ ] `log-row` — Log Row
-- [ ] `log-filter-bar` — Log Filter Bar
-- [ ] `log-search` — Log Search
-- [ ] `log-export` — Log Export
-- [ ] `console-panel` — Console Panel
-- [ ] `dev-console` — Dev Console
-- [ ] `inspector-panel-dev` — Inspector Panel Dev
-- [ ] `state-inspector` — State Inspector
-- [ ] `props-inspector` — Props Inspector
-- [ ] `tree-inspector` — Tree Inspector
-- [ ] `component-tree` — Component Tree
-- [ ] `dom-tree` — Dom Tree
-- [ ] `network-panel` — Network Panel
-- [ ] `network-log` — Network Log
-- [ ] `request-card` — Request Card
-- [ ] `response-card` — Response Card
-- [ ] `webhook-card` — Webhook Card
-- [ ] `webhook-detail` — Webhook Detail
-- [ ] `event-card` — Event Card
-- [ ] `event-stream` — Event Stream
-- [ ] `event-log` — Event Log
-- [ ] `api-card` — Api Card
-- [ ] `endpoint-card` — Endpoint Card
-- [ ] `schema-viewer` — Schema Viewer
-- [ ] `json-view` — Json View
-- [ ] `yaml-view` — Yaml View
-- [ ] `toml-view` — Toml View
-- [ ] `env-viewer-pro` — Env Viewer Pro
-- [ ] `config-viewer` — Config Viewer
-- [ ] `settings-view` — Settings View
-- [ ] `feature-flag-card` — Feature Flag Card
-- [ ] `flag-toggle` — Flag Toggle
-- [ ] `experiment-panel` — Experiment Panel
-- [ ] `ab-test-card` — Ab Test Card
-- [ ] `variant-card` — Variant Card
-- [ ] `rollout-bar` — Rollout Bar
-- [ ] `deploy-progress` — Deploy Progress
-- [ ] `pipeline-view` — Pipeline View
-- [ ] `stage-tracker` — Stage Tracker
-- [ ] `job-card` — Job Card
-- [ ] `job-row` — Job Row
-- [ ] `queue-view` — Queue View
-- [ ] `worker-view` — Worker View
-- [ ] `cron-card` — Cron Card
-- [ ] `schedule-card` — Schedule Card
-- [ ] `schedule-view` — Schedule View
-- [ ] `timer-card` — Timer Card
-- [ ] `countdown-card` — Countdown Card
-- [ ] `stopwatch-card` — Stopwatch Card
-- [ ] `benchmark-card` — Benchmark Card
-- [ ] `benchmark-table` — Benchmark Table
-- [ ] `perf-card` — Perf Card
-- [ ] `perf-budget` — Perf Budget
-- [ ] `lighthouse-card` — Lighthouse Card
-- [ ] `bundle-size-card` — Bundle Size Card
-- [ ] `size-meter` — Size Meter
-- [ ] `coverage-card` — Coverage Card
-- [ ] `coverage-bar` — Coverage Bar
-- [ ] `test-summary-card` — Test Summary Card
-- [ ] `ci-status` — Ci Status
-- [ ] `checks-list` — Checks List
-- [ ] `merge-request-card` — Merge Request Card
-- [ ] `review-card` — Review Card
-- [ ] `review-threads` — Review Threads
-- [ ] `comment-thread-pro` — Comment Thread Pro
-- [ ] `code-review-bar` — Code Review Bar
-- [ ] `approve-bar` — Approve Bar
-- [ ] `merge-controls` — Merge Controls
+- [x] `code-tabs` — Code Tabs
+- [x] `code-toolbar` — Code Toolbar
+- [x] `code-header` — Code Header
+- [x] `code-footer` — Code Footer
+- [x] `code-diff-view` — Code Diff View
+- [x] `diff-lines` — Diff Lines
+- [x] `diff-gutter` — Diff Gutter
+- [x] `unified-diff` — Unified Diff
+- [x] `split-diff` — Split Diff
+- [x] `patch-viewer` — Patch Viewer
+- [x] `snippet-card` — Snippet Card
+- [x] `snippet-bar` — Snippet Bar
+- [x] `terminal-header` — Terminal Header
+- [x] `terminal-tabs` — Terminal Tabs
+- [x] `terminal-pane` — Terminal Pane
+- [x] `output-pane` — Output Pane
+- [x] `build-log` — Build Log
+- [x] `log-stream` — Log Stream
+- [x] `log-viewer-pro` — Log Viewer Pro
+- [x] `log-row` — Log Row
+- [x] `log-filter-bar` — Log Filter Bar
+- [x] `log-search` — Log Search
+- [x] `log-export` — Log Export
+- [x] `console-panel` — Console Panel
+- [x] `dev-console` — Dev Console
+- [x] `inspector-panel-dev` — Inspector Panel Dev
+- [x] `state-inspector` — State Inspector
+- [x] `props-inspector` — Props Inspector
+- [x] `tree-inspector` — Tree Inspector
+- [x] `component-tree` — Component Tree
+- [x] `dom-tree` — Dom Tree
+- [x] `network-panel` — Network Panel
+- [x] `network-log` — Network Log
+- [x] `request-card` — Request Card
+- [x] `response-card` — Response Card
+- [x] `webhook-card` — Webhook Card
+- [x] `webhook-detail` — Webhook Detail
+- [x] `event-card` — Event Card
+- [x] `event-stream` — Event Stream
+- [x] `event-log` — Event Log
+- [x] `api-card` — Api Card
+- [x] `endpoint-card` — Endpoint Card
+- [x] `schema-viewer` — Schema Viewer
+- [x] `json-view` — Json View
+- [x] `yaml-view` — Yaml View
+- [x] `toml-view` — Toml View
+- [x] `env-viewer-pro` — Env Viewer Pro
+- [x] `config-viewer` — Config Viewer
+- [x] `settings-view` — Settings View
+- [x] `feature-flag-card` — Feature Flag Card
+- [x] `flag-toggle` — Flag Toggle
+- [x] `experiment-panel` — Experiment Panel
+- [x] `ab-test-card` — Ab Test Card
+- [x] `variant-card` — Variant Card
+- [x] `rollout-bar` — Rollout Bar
+- [x] `deploy-progress` — Deploy Progress
+- [x] `pipeline-view` — Pipeline View
+- [x] `stage-tracker` — Stage Tracker
+- [x] `job-card` — Job Card
+- [x] `job-row` — Job Row
+- [x] `queue-view` — Queue View
+- [x] `worker-view` — Worker View
+- [x] `cron-card` — Cron Card
+- [x] `schedule-card` — Schedule Card
+- [x] `schedule-view` — Schedule View
+- [x] `timer-card` — Timer Card
+- [x] `countdown-card` — Countdown Card
+- [x] `stopwatch-card` — Stopwatch Card
+- [x] `benchmark-card` — Benchmark Card
+- [x] `benchmark-table` — Benchmark Table
+- [x] `perf-card` — Perf Card
+- [x] `perf-budget` — Perf Budget
+- [x] `lighthouse-card` — Lighthouse Card
+- [x] `bundle-size-card` — Bundle Size Card
+- [x] `size-meter` — Size Meter
+- [x] `coverage-card` — Coverage Card
+- [x] `coverage-bar` — Coverage Bar
+- [x] `test-summary-card` — Test Summary Card
+- [x] `ci-status` — Ci Status
+- [x] `checks-list` — Checks List
+- [x] `merge-request-card` — Merge Request Card
+- [x] `review-card` — Review Card
+- [x] `review-threads` — Review Threads
+- [x] `comment-thread-pro` — Comment Thread Pro
+- [x] `code-review-bar` — Code Review Bar
+- [x] `approve-bar` — Approve Bar
+- [x] `merge-controls` — Merge Controls
 
 ## Intelligence (+90)
 
-- [ ] `insight-card` — Insight Card
-- [ ] `insight-panel` — Insight Panel
-- [ ] `insight-list` — Insight List
-- [ ] `finding-card` — Finding Card
-- [ ] `findings-panel` — Findings Panel
-- [ ] `signal-card` — Signal Card
-- [ ] `signal-list` — Signal List
-- [ ] `anomaly-card` — Anomaly Card
-- [ ] `anomaly-list` — Anomaly List
-- [ ] `trend-card` — Trend Card
-- [ ] `trend-panel` — Trend Panel
-- [ ] `forecast-card` — Forecast Card
-- [ ] `forecast-panel` — Forecast Panel
-- [ ] `prediction-card` — Prediction Card
-- [ ] `confidence-panel` — Confidence Panel
-- [ ] `confidence-list` — Confidence List
-- [ ] `score-card` — Score Card
-- [ ] `risk-card` — Risk Card
-- [ ] `risk-panel` — Risk Panel
-- [ ] `risk-list` — Risk List
-- [ ] `threat-card` — Threat Card
-- [ ] `vulnerability-card` — Vulnerability Card
-- [ ] `exposure-card` — Exposure Card
-- [ ] `compliance-card` — Compliance Card
-- [ ] `compliance-panel` — Compliance Panel
-- [ ] `audit-card-pro` — Audit Card Pro
-- [ ] `audit-trail` — Audit Trail
-- [ ] `evidence-card` — Evidence Card
-- [ ] `evidence-list` — Evidence List
-- [ ] `citation-card` — Citation Card
-- [ ] `citation-list` — Citation List
-- [ ] `quote-card` — Quote Card
-- [ ] `claim-card` — Claim Card
-- [ ] `verdict-card` — Verdict Card
-- [ ] `decision-card-pro` — Decision Card Pro
-- [ ] `recommendation-card` — Recommendation Card
-- [ ] `recommendation-list` — Recommendation List
-- [ ] `suggestion-card` — Suggestion Card
-- [ ] `action-item-card` — Action Item Card
-- [ ] `next-steps` — Next Steps
-- [ ] `summary-card` — Summary Card
-- [ ] `summary-panel` — Summary Panel
-- [ ] `digest-card` — Digest Card
-- [ ] `brief-card` — Brief Card
-- [ ] `report-card` — Report Card
-- [ ] `report-panel` — Report Panel
-- [ ] `report-header` — Report Header
-- [ ] `executive-summary` — Executive Summary
-- [ ] `key-findings` — Key Findings
-- [ ] `highlights-card` — Highlights Card
-- [ ] `callout-stats` — Callout Stats
-- [ ] `chat-with-data` — Chat With Data
-- [ ] `nl-query-bar` — Nl Query Bar
-- [ ] `query-result-card` — Query Result Card
-- [ ] `semantic-search-bar` — Semantic Search Bar
-- [ ] `vector-search-panel` — Vector Search Panel
-- [ ] `embedding-view` — Embedding View
-- [ ] `similarity-meter` — Similarity Meter
-- [ ] `cluster-view` — Cluster View
-- [ ] `cluster-card` — Cluster Card
-- [ ] `topic-card` — Topic Card
-- [ ] `topic-list` — Topic List
-- [ ] `entity-card` — Entity Card
-- [ ] `entity-list` — Entity List
-- [ ] `entity-graph` — Entity Graph
-- [ ] `relation-card` — Relation Card
-- [ ] `knowledge-graph` — Knowledge Graph
-- [ ] `insight-chart` — Insight Chart
-- [ ] `signal-chart` — Signal Chart
-- [ ] `anomaly-chart` — Anomaly Chart
-- [ ] `forecast-chart` — Forecast Chart
-- [ ] `confidence-chart` — Confidence Chart
-- [ ] `metric-correlation` — Metric Correlation
-- [ ] `scatter-insight` — Scatter Insight
-- [ ] `watchlist-card` — Watchlist Card
-- [ ] `watchlist-panel` — Watchlist Panel
-- [ ] `alert-rule-card` — Alert Rule Card
-- [ ] `threshold-card` — Threshold Card
-- [ ] `threshold-panel` — Threshold Panel
-- [ ] `monitor-card` — Monitor Card
-- [ ] `monitor-list` — Monitor List
-- [ ] `sla-card` — Sla Card
-- [ ] `slo-card` — Slo Card
-- [ ] `error-budget-card` — Error Budget Card
-- [ ] `burn-rate-card` — Burn Rate Card
-- [ ] `smart-card` — Smart Card
-- [ ] `smart-panel` — Smart Panel
-- [ ] `smart-list` — Smart List
-- [ ] `smart-chart` — Smart Chart
-- [ ] `smart-view` — Smart View
+- [x] `insight-card` — Insight Card
+- [x] `insight-panel` — Insight Panel
+- [x] `insight-list` — Insight List
+- [x] `finding-card` — Finding Card
+- [x] `findings-panel` — Findings Panel
+- [x] `signal-card` — Signal Card
+- [x] `signal-list` — Signal List
+- [x] `anomaly-card` — Anomaly Card
+- [x] `anomaly-list` — Anomaly List
+- [x] `trend-card` — Trend Card
+- [x] `trend-panel` — Trend Panel
+- [x] `forecast-card` — Forecast Card
+- [x] `forecast-panel` — Forecast Panel
+- [x] `prediction-card` — Prediction Card
+- [x] `confidence-panel` — Confidence Panel
+- [x] `confidence-list` — Confidence List
+- [x] `score-card` — Score Card
+- [x] `risk-card` — Risk Card
+- [x] `risk-panel` — Risk Panel
+- [x] `risk-list` — Risk List
+- [x] `threat-card` — Threat Card
+- [x] `vulnerability-card` — Vulnerability Card
+- [x] `exposure-card` — Exposure Card
+- [x] `compliance-card` — Compliance Card
+- [x] `compliance-panel` — Compliance Panel
+- [x] `audit-card-pro` — Audit Card Pro
+- [x] `audit-trail` — Audit Trail
+- [x] `evidence-card` — Evidence Card
+- [x] `evidence-list` — Evidence List
+- [x] `citation-card` — Citation Card
+- [x] `citation-list` — Citation List
+- [x] `quote-card` — Quote Card
+- [x] `claim-card` — Claim Card
+- [x] `verdict-card` — Verdict Card
+- [x] `decision-card-pro` — Decision Card Pro
+- [x] `recommendation-card` — Recommendation Card
+- [x] `recommendation-list` — Recommendation List
+- [x] `suggestion-card` — Suggestion Card
+- [x] `action-item-card` — Action Item Card
+- [x] `next-steps` — Next Steps
+- [x] `summary-card` — Summary Card
+- [x] `summary-panel` — Summary Panel
+- [x] `digest-card` — Digest Card
+- [x] `brief-card` — Brief Card
+- [x] `report-card` — Report Card
+- [x] `report-panel` — Report Panel
+- [x] `report-header` — Report Header
+- [x] `executive-summary` — Executive Summary
+- [x] `key-findings` — Key Findings
+- [x] `highlights-card` — Highlights Card
+- [x] `callout-stats` — Callout Stats
+- [x] `chat-with-data` — Chat With Data
+- [x] `nl-query-bar` — Nl Query Bar
+- [x] `query-result-card` — Query Result Card
+- [x] `semantic-search-bar` — Semantic Search Bar
+- [x] `vector-search-panel` — Vector Search Panel
+- [x] `embedding-view` — Embedding View
+- [x] `similarity-meter` — Similarity Meter
+- [x] `cluster-view` — Cluster View
+- [x] `cluster-card` — Cluster Card
+- [x] `topic-card` — Topic Card
+- [x] `topic-list` — Topic List
+- [x] `entity-card` — Entity Card
+- [x] `entity-list` — Entity List
+- [x] `entity-graph` — Entity Graph
+- [x] `relation-card` — Relation Card
+- [x] `knowledge-graph` — Knowledge Graph
+- [x] `insight-chart` — Insight Chart
+- [x] `signal-chart` — Signal Chart
+- [x] `anomaly-chart` — Anomaly Chart
+- [x] `forecast-chart` — Forecast Chart
+- [x] `confidence-chart` — Confidence Chart
+- [x] `metric-correlation` — Metric Correlation
+- [x] `scatter-insight` — Scatter Insight
+- [x] `watchlist-card` — Watchlist Card
+- [x] `watchlist-panel` — Watchlist Panel
+- [x] `alert-rule-card` — Alert Rule Card
+- [x] `threshold-card` — Threshold Card
+- [x] `threshold-panel` — Threshold Panel
+- [x] `monitor-card` — Monitor Card
+- [x] `monitor-list` — Monitor List
+- [x] `sla-card` — Sla Card
+- [x] `slo-card` — Slo Card
+- [x] `error-budget-card` — Error Budget Card
+- [x] `burn-rate-card` — Burn Rate Card
+- [x] `smart-card` — Smart Card
+- [x] `smart-panel` — Smart Panel
+- [x] `smart-list` — Smart List
+- [x] `smart-chart` — Smart Chart
+- [x] `smart-view` — Smart View
 
 ## Generative (+73)
 

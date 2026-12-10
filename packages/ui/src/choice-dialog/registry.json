@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "choice-dialog",
+  "type": "registry:ui",
+  "title": "Choice dialog",
+  "description": "Modal dialog with radio options and a confirm action.",
+  "category": "Overlays",
+  "version": "0.1.0",
+  "status": "stable",
+  "files": [
+    {
+      "path": "packages/ui/src/choice-dialog/choice-dialog.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "dependencies": ["class-variance-authority"],
+  "registryDependencies": ["button", "dialog", "radio-group"],
+  "tags": ["choice", "radio", "select", "dialog", "overlay"],
+  "variants": {
+    "size": ["sm", "default", "lg"],
+    "tone": ["default", "muted"]
+  }
+}

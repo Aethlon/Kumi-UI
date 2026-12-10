@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "chat-settings",
+  "type": "registry:ui",
+  "title": "Chat Settings",
+  "description": "Per-chat preferences panel: notification, sound, enter-to-send and preview toggles plus a density select.",
+  "category": "Conversation",
+  "version": "0.1.0",
+  "status": "stable",
+  "tags": ["conversation", "settings", "preferences", "toggles"],
+  "dependencies": ["@base-ui/react", "class-variance-authority"],
+  "registryDependencies": ["@kumi/utils", "select", "switch"],
+  "files": [
+    {
+      "path": "packages/ui/src/chat-settings/chat-settings.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "variants": {
+    "variant": ["default", "plain"],
+    "size": ["sm", "md"]
+  }
+}

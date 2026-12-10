@@ -1,0 +1,29 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "nav-panel",
+  "type": "registry:ui",
+  "title": "Nav Panel",
+  "description": "Matte panel container for a titled group of navigation links.",
+  "category": "Navigation",
+  "version": "0.1.0",
+  "status": "stable",
+  "files": [
+    {
+      "path": "packages/ui/src/nav-panel/nav-panel.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "dependencies": ["class-variance-authority"],
+  "registryDependencies": ["separator"],
+  "variants": {
+    "variant": ["default", "quiet", "inset"],
+    "size": ["sm", "md", "lg"]
+  }
+}

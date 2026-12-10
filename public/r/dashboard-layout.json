@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "dashboard-layout",
+  "title": "Dashboard Layout",
+  "description": "Dashboard shell with sidebar landmark plus header, main, and footer column slots.",
+  "registryDependencies": [
+    "button",
+    "icons",
+    "utils"
+  ],
+  "files": [
+    {
+      "path": ".kumi-registry/dashboard-layout.tsx",
+      "content": "﻿import { useState } from \"react\"\n\nimport { cn } from \"@/lib/utils\"\nimport { PanelLeftCloseIcon, PanelLeftOpenIcon } from \"@/lib/icons\"\n\nimport { Button } from \"@/components/ui/button\"\n\nimport {\n  dashboardLayoutVariants,\n  dashboardSidebarVariants,\n  type DashboardLayoutVariantProps,\n  type DashboardSidebarVariantProps,\n} from \"./dashboard-layout.variants\"\nimport type { DashboardLayoutProps } from \"./dashboard-layout.types\"\n\nfunction DashboardLayout({\n  sidebar,\n  header,\n  footer,\n  sidebarOpen,\n  defaultSidebarOpen = true,\n  onSidebarOpenChange,\n  showSidebarToggle = false,\n  sidebarLabel = \"Sidebar\",\n  headerSticky = false,\n  surface,\n  side = \"left\",\n  className,\n  children,\n  ...props\n}: DashboardLayoutProps & DashboardLayoutVariantProps & DashboardSidebarVariantProps) {\n  const [uncontrolledOpen, setUncontrolledOpen] = useState(defaultSidebarOpen)\n  const open = sidebarOpen ?? uncontrolledOpen\n\n  const setOpen = (next: boolean) => {\n    if (sidebarOpen === undefined) setUncontrolledOpen(next)\n    onSidebarOpenChange?.(next)\n  }\n\n  const sidebarNode = sidebar && open ? (\n    <aside\n      data-slot=\"dashboard-layout-sidebar\"\n      data-side={side}\n      aria-label={sidebarLabel}\n      className={cn(\n        dashboardSidebarVariants({ side }),\n        \"fixed inset-y-0 z-40 w-64 max-w-[85vw] shadow-[var(--shadow-modal)] md:static md:z-auto md:w-60 md:shadow-none\",\n        side === \"left\" ? \"left-0\" : \"right-0\",\n      )}\n    >\n      {sidebar}\n    </aside>\n  ) : null\n\n  return (\n    <div data-slot=\"dashboard-layout\" className={cn(dashboardLayoutVariants({ surface }), className)} {...props}>\n      {side === \"left\" ? sidebarNode : null}\n      <div data-slot=\"dashboard-layout-column\" className=\"flex min-h-0 min-w-0 flex-1 flex-col\">\n        {showSidebarToggle ? (\n          <div data-slot=\"dashboard-layout-toolbar\" className=\"flex items-center gap-2 border-b border-border/35 px-3 py-2\">\n            <Button\n              type=\"button\"\n              variant=\"ghost\"\n              size=\"icon-sm\"\n              aria-label=\"Toggle sidebar\"\n              aria-expanded={open}\n              onClick={() => setOpen(!open)}\n            >\n              {open ? <PanelLeftCloseIcon aria-hidden /> : <PanelLeftOpenIcon aria-hidden />}\n            </Button>\n            <span className=\"font-dotmatrix text-xs text-muted-foreground\">\n              SIDEBAR {open ? \"OPEN\" : \"CLOSED\"}\n            </span>\n          </div>\n        ) : null}\n        {header ? (\n          <header\n            data-slot=\"dashboard-layout-header\"\n            className={cn(\"shrink-0\", headerSticky && \"sticky top-0 z-30\")}\n          >\n            {header}\n          </header>\n        ) : null}\n        <main data-slot=\"dashboard-layout-main\" className=\"min-h-0 min-w-0 flex-1\">\n          {children}\n        </main>\n        {footer ? (\n          <footer data-slot=\"dashboard-layout-footer\" className=\"shrink-0\">\n            {footer}\n          </footer>\n        ) : null}\n      </div>\n      {side === \"right\" ? sidebarNode : null}\n    </div>\n  )\n}\n\nexport { DashboardLayout }\r\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

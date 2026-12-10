@@ -1,0 +1,51 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "meta-row",
+  "type": "registry:ui",
+  "title": "Meta row",
+  "description": "Dotmatrix key-value strip for compact telemetry metadata pairs.",
+  "category": "Core",
+  "version": "0.1.0",
+  "status": "stable",
+  "tags": [
+    "meta",
+    "key-value",
+    "telemetry",
+    "dotmatrix",
+    "row"
+  ],
+  "dependencies": [
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "@kumi/utils"
+  ],
+  "files": [
+    {
+      "path": "packages/ui/src/meta-row/meta-row.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "variants": {
+    "gap": [
+      "sm",
+      "default",
+      "lg"
+    ],
+    "tone": [
+      "neutral",
+      "brand",
+      "emerald",
+      "amber",
+      "rose",
+      "sky"
+    ]
+  }
+}

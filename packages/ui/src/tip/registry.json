@@ -1,0 +1,50 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "tip",
+  "type": "registry:ui",
+  "title": "Tip",
+  "description": "Brand-tinted callout for a helpful tip, with optional trailing action and dismiss control.",
+  "category": "Core",
+  "version": "0.1.0",
+  "status": "stable",
+  "tags": [
+    "tip",
+    "callout",
+    "hint",
+    "brand"
+  ],
+  "dependencies": [
+    "@phosphor-icons/react",
+    "@base-ui/react",
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "@kumi/utils",
+    "@kumi/icons",
+    "button"
+  ],
+  "files": [
+    {
+      "path": "packages/ui/src/tip/tip.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "variants": {
+    "variant": [
+      "default",
+      "outline",
+      "quiet"
+    ],
+    "size": [
+      "sm",
+      "default"
+    ]
+  }
+}

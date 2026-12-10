@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "prose",
+  "title": "Prose",
+  "description": "Token typography scope for headings, lists, code, quotes and rules in markdown-ish content.",
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "path": ".kumi-registry/prose.tsx",
+      "content": "import { cn } from \"@/lib/utils\"\n\nimport { proseVariants, type ProseVariantProps } from \"./prose.variants\"\nimport type { ProseProps } from \"./prose.types\"\n\nfunction Prose({ size, className, children, ...props }: ProseProps & ProseVariantProps) {\n  return (\n    <div data-slot=\"prose\" className={cn(proseVariants({ size }), className)} {...props}>\n      {children}\n    </div>\n  )\n}\n\nexport { Prose }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

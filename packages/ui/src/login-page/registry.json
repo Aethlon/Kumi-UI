@@ -1,0 +1,29 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "login-page",
+  "type": "registry:ui",
+  "title": "Login Page",
+  "description": "Two-column login page composing the login form with a brand and telemetry panel.",
+  "category": "Core",
+  "version": "0.1.0",
+  "status": "stable",
+  "files": [
+    {
+      "path": "packages/ui/src/login-page/login-page.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "dependencies": ["@phosphor-icons/react", "class-variance-authority"],
+  "registryDependencies": ["login-form", "button", "checkbox", "input", "label", "password-input"],
+  "tags": ["page", "login", "auth", "split"],
+  "variants": {
+    "variant": ["default", "quiet"]
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "worker-status",
+  "type": "registry:ui",
+  "title": "Worker status",
+  "description": "Status pill or dot-plus-label for a worker or run, with running, waiting, queued, done and failed states.",
+  "category": "Agents",
+  "version": "0.1.0",
+  "status": "stable",
+  "tags": ["agent", "worker", "status", "pill", "telemetry"],
+  "dependencies": ["class-variance-authority"],
+  "registryDependencies": ["@kumi/utils"],
+  "files": [
+    {
+      "path": "packages/ui/src/worker-status/worker-status.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "variants": {
+    "status": ["running", "waiting", "queued", "done", "failed", "paused", "idle", "offline"],
+    "appearance": ["pill", "plain"],
+    "size": ["sm", "md"]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "kpi-delta",
+  "type": "registry:ui",
+  "title": "KPI Delta",
+  "description": "Card KPI with headline value, polarity-aware delta pill and an optional mini bar trend.",
+  "category": "Data display",
+  "version": "0.1.0",
+  "status": "stable",
+  "files": [
+    {
+      "path": "packages/ui/src/kpi-delta/kpi-delta.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "dependencies": ["@phosphor-icons/react", "class-variance-authority"],
+  "registryDependencies": ["@kumi/badge", "@kumi/utils"],
+  "tags": ["kpi", "delta", "card", "metric", "trend"],
+  "variants": { "variant": ["default", "quiet"], "size": ["sm", "md", "lg"] }
+}

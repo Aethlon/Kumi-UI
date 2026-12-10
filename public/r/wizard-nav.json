@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "wizard-nav",
+  "title": "Wizard Nav",
+  "description": "StepNav with Back, Continue and Finish footer controls for linear wizard flows.",
+  "registryDependencies": [
+    "button",
+    "step-nav",
+    "utils"
+  ],
+  "files": [
+    {
+      "path": ".kumi-registry/wizard-nav.tsx",
+      "content": "import * as React from \"react\"\n\nimport { cn } from \"@/lib/utils\"\nimport { Button } from \"@/components/ui/button\"\nimport { StepNav } from \"@/components/ui/step-nav\"\n\nimport { wizardNavVariants, type WizardNavVariantProps } from \"./wizard-nav.variants\"\nimport type { WizardNavProps } from \"./wizard-nav.types\"\n\n/*\n * WizardNav - StepNav plus a Back/Next footer for linear wizard flows.\n * Owns the current step when uncontrolled; completed steps stay clickable\n * so users can jump back. On the last step the primary action becomes\n * Finish and fires onComplete instead of advancing.\n */\n\nfunction WizardNav({\n  steps,\n  current,\n  defaultCurrent = 0,\n  onCurrentChange,\n  onComplete,\n  backLabel = \"Back\",\n  nextLabel = \"Continue\",\n  completeLabel = \"Finish\",\n  hideControls = false,\n  variant = \"default\",\n  size = \"md\",\n  className,\n  children,\n  ...props\n}: WizardNavProps & WizardNavVariantProps) {\n  const [internal, setInternal] = React.useState(defaultCurrent)\n  const index = Math.min(\n    Math.max(current ?? internal, 0),\n    Math.max(steps.length - 1, 0),\n  )\n  const isLast = index >= steps.length - 1\n  const currentStep = steps[index]\n  const nextBlocked =\n    currentStep?.disabled === true || currentStep?.state === \"error\" || currentStep?.state === \"disabled\"\n\n  function go(nextIndex: number) {\n    const clamped = Math.min(Math.max(nextIndex, 0), Math.max(steps.length - 1, 0))\n    if (clamped === index) return\n    if (current === undefined) setInternal(clamped)\n    onCurrentChange?.(clamped)\n  }\n\n  function handleNext() {\n    if (nextBlocked) return\n    if (isLast) {\n      onComplete?.()\n      return\n    }\n    go(index + 1)\n  }\n\n  return (\n    <div\n      data-slot=\"wizard-nav\"\n      className={cn(wizardNavVariants({ variant, size }), className)}\n      {...props}\n    >\n      <StepNav\n        steps={steps}\n        current={index}\n        size={size === \"sm\" ? \"sm\" : \"md\"}\n        showLabels={variant !== \"compact\"}\n        onStepClick={(stepIndex) => go(stepIndex)}\n      />\n      {children}\n      {!hideControls ? (\n        <div\n          data-slot=\"wizard-nav-controls\"\n          className=\"flex items-center justify-between gap-3 border-t border-border/35 pt-3\"\n        >\n          <Button\n            type=\"button\"\n            variant=\"outline\"\n            size={size === \"sm\" ? \"sm\" : \"default\"}\n            disabled={index === 0}\n            onClick={() => go(index - 1)}\n          >\n            {backLabel}\n          </Button>\n          <span\n            aria-live=\"polite\"\n            className=\"font-dotmatrix text-xs text-muted-foreground tabular-nums\"\n          >\n            STEP {String(index + 1).padStart(2, \"0\")} /{\" \"}\n            {String(Math.max(steps.length, 1)).padStart(2, \"0\")}\n          </span>\n          <Button\n            type=\"button\"\n            size={size === \"sm\" ? \"sm\" : \"default\"}\n            disabled={nextBlocked}\n            onClick={handleNext}\n          >\n            {isLast ? completeLabel : nextLabel}\n          </Button>\n        </div>\n      ) : null}\n    </div>\n  )\n}\n\nexport { WizardNav }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

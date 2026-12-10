@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "smart-card",
+  "type": "registry:ui",
+  "title": "Smart Card",
+  "description": "AI insight card with a confidence meter and apply or dismiss actions.",
+  "category": "Intelligence",
+  "version": "0.1.0",
+  "status": "stable",
+  "files": [
+    {
+      "path": "packages/ui/src/smart-card/smart-card.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "dependencies": ["@phosphor-icons/react", "class-variance-authority"],
+  "registryDependencies": ["button"],
+  "tags": ["smart", "insight", "confidence", "ai", "card"],
+  "variants": {
+    "variant": ["default", "quiet"],
+    "size": ["default", "sm"]
+  }
+}

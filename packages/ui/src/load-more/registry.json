@@ -1,0 +1,31 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "load-more",
+  "type": "registry:ui",
+  "title": "Load More",
+  "description": "Explicit append button composed from Button, with loading and end-of-results states.",
+  "category": "Navigation",
+  "version": "0.1.0",
+  "status": "stable",
+  "files": [
+    {
+      "path": "packages/ui/src/load-more/load-more.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "dependencies": [],
+  "registryDependencies": [
+    "button"
+  ],
+  "variants": {
+    "variant": ["default", "outline", "secondary", "ghost", "destructive", "link"],
+    "size": ["default", "xs", "sm", "lg"]
+  }
+}

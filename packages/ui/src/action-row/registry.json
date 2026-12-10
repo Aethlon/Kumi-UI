@@ -1,0 +1,48 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "action-row",
+  "type": "registry:ui",
+  "title": "Action row",
+  "description": "Labelled action strip with a muted leading slot opposite trailing actions.",
+  "category": "Core",
+  "version": "0.1.0",
+  "status": "stable",
+  "tags": [
+    "action",
+    "row",
+    "footer",
+    "actions",
+    "toolbar"
+  ],
+  "dependencies": [
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "@kumi/utils"
+  ],
+  "files": [
+    {
+      "path": "packages/ui/src/action-row/action-row.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "variants": {
+    "variant": [
+      "default",
+      "quiet",
+      "boxed"
+    ],
+    "align": [
+      "between",
+      "start",
+      "end"
+    ]
+  }
+}

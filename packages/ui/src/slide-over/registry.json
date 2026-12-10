@@ -1,0 +1,27 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "slide-over",
+  "type": "registry:ui",
+  "title": "Slide over",
+  "description": "Right slide-over panel with header, scrollable body and footer actions.",
+  "category": "Overlays",
+  "version": "0.1.0",
+  "status": "stable",
+  "files": [
+    {
+      "path": "packages/ui/src/slide-over/slide-over.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "dependencies": ["class-variance-authority"],
+  "registryDependencies": ["button", "sheet"],
+  "tags": ["slide-over", "sheet", "panel", "overlay"],
+  "variants": { "size": ["sm", "default", "lg"] }
+}

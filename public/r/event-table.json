@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "event-table",
+  "title": "Event Table",
+  "description": "Domain event stream rows with kind badges and summaries.",
+  "registryDependencies": [
+    "badge",
+    "table",
+    "utils"
+  ],
+  "files": [
+    {
+      "path": ".kumi-registry/event-table.tsx",
+      "content": "\"use client\"\n\nimport { cn } from \"@/lib/utils\"\n\nimport { Badge } from \"@/components/ui/badge\"\nimport { Table, TableBody, TableCaption, TableCell, TableHead, TableHeader, TableRow } from \"@/components/ui/table\"\nimport { eventTableVariants, type EventTableVariantProps } from \"./event-table.variants\"\nimport type { EventKind, EventTableProps } from \"./event-table.types\"\n\nconst KIND_TONE: Record<EventKind, string> = {\n  created: \"bg-rx-emerald/12 text-rx-emerald\",\n  updated: \"bg-rx-sky/12 text-rx-sky\",\n  deleted: \"bg-rx-rose/12 text-rx-rose\",\n  deploy: \"bg-rx-violet/12 text-rx-violet\",\n  system: \"bg-rx-amber/12 text-rx-amber\",\n  message: \"bg-rx-cyan/12 text-rx-cyan\",\n}\n\n/**\n * EventTable — a domain event stream as rows: time, kind badge, summary\n * (title + optional detail) and actor. `newestFirst` reverses array order;\n * timestamps are display strings and are never parsed.\n */\nfunction EventTable({\n  className,\n  variant,\n  events = [],\n  newestFirst = false,\n  kindLabels,\n  caption,\n  labels,\n  emptyMessage,\n  ...props\n}: EventTableProps & EventTableVariantProps) {\n  const visible = newestFirst ? [...events].reverse() : events\n  return (\n    <div data-slot=\"event-table\" className={cn(eventTableVariants({ variant }), className)} {...props}>\n      <Table>\n        {caption ? <TableCaption>{caption}</TableCaption> : null}\n        <TableHeader>\n          <TableRow>\n            <TableHead>{labels?.time ?? \"Time\"}</TableHead>\n            <TableHead>{labels?.event ?? \"Event\"}</TableHead>\n            <TableHead>{labels?.summary ?? \"Summary\"}</TableHead>\n            <TableHead>{labels?.actor ?? \"Actor\"}</TableHead>\n          </TableRow>\n        </TableHeader>\n        <TableBody>\n          {visible.length === 0 ? (\n            <TableRow>\n              <TableCell colSpan={4}>{emptyMessage ?? \"No events.\"}</TableCell>\n            </TableRow>\n          ) : (\n            visible.map((event) => (\n              <TableRow key={event.id}>\n                <TableCell className=\"font-dotmatrix\">{event.time}</TableCell>\n                <TableCell>\n                  <Badge variant=\"outline\" className={cn(\"border-transparent font-dotmatrix uppercase\", KIND_TONE[event.kind])}>\n                    {kindLabels?.[event.kind] ?? event.kind}\n                  </Badge>\n                </TableCell>\n                <TableCell className=\"min-w-48 whitespace-normal\">\n                  <span className=\"block text-foreground\">{event.title}</span>\n                  {event.detail ? <span className=\"mt-0.5 block text-xs text-muted-foreground\">{event.detail}</span> : null}\n                </TableCell>\n                <TableCell>{event.actor ?? \"\\u2014\"}</TableCell>\n              </TableRow>\n            ))\n          )}\n        </TableBody>\n      </Table>\n    </div>\n  )\n}\n\nexport { EventTable }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

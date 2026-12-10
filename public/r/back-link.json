@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "back-link",
+  "title": "Back Link",
+  "description": "Back link with leading chevron; renders an anchor with href or a button without.",
+  "registryDependencies": [
+    "icons",
+    "utils"
+  ],
+  "files": [
+    {
+      "path": ".kumi-registry/back-link.tsx",
+      "content": "import { ChevronLeftIcon } from \"@/lib/icons\"\nimport { cn } from \"@/lib/utils\"\n\nimport { backLinkVariants, type BackLinkVariantProps } from \"./back-link.variants\"\nimport type { BackLinkProps } from \"./back-link.types\"\n\n/*\n * BackLink - returns to the previous view. Renders an anchor when `href`\n * is set and a button otherwise, so it works for both routing and local\n * history state. Disabled anchors use aria-disabled and drop out of the\n * tab order.\n */\n\nfunction BackLink({\n  href,\n  target,\n  rel,\n  disabled,\n  className,\n  variant,\n  size,\n  children = \"Back\",\n  onClick,\n  ...props\n}: BackLinkProps & BackLinkVariantProps) {\n  const classes = cn(\n    backLinkVariants({ variant, size }),\n    disabled && \"pointer-events-none opacity-50\",\n    className,\n  )\n  const content = (\n    <>\n      <ChevronLeftIcon data-icon=\"inline-start\" aria-hidden />\n      {children}\n    </>\n  )\n\n  if (href) {\n    return (\n      <a\n        data-slot=\"back-link\"\n        href={href}\n        target={target}\n        rel={rel}\n        aria-disabled={disabled || undefined}\n        tabIndex={disabled ? -1 : undefined}\n        className={classes}\n        onClick={(event) => {\n          if (disabled) {\n            event.preventDefault()\n            return\n          }\n          onClick?.(event)\n        }}\n        {...props}\n      >\n        {content}\n      </a>\n    )\n  }\n\n  return (\n    <button\n      type=\"button\"\n      data-slot=\"back-link\"\n      disabled={disabled}\n      className={classes}\n      onClick={onClick as React.MouseEventHandler<HTMLButtonElement> | undefined}\n      {...(props as React.ButtonHTMLAttributes<HTMLButtonElement>)}\n    >\n      {content}\n    </button>\n  )\n}\n\nexport { BackLink }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

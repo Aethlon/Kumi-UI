@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "figure",
+  "title": "Figure",
+  "description": "Semantic figure wrapper with optional framed chrome and caption alignment.",
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "path": ".kumi-registry/figure.tsx",
+      "content": "import { cn } from \"@/lib/utils\"\n\nimport { figureVariants, type FigureVariantProps } from \"./figure.variants\"\nimport type { FigureProps } from \"./figure.types\"\n\nfunction Figure({\n  className,\n  variant,\n  align,\n  children,\n  ...props\n}: FigureProps & FigureVariantProps) {\n  return (\n    <figure\n      data-slot=\"figure\"\n      className={cn(figureVariants({ variant, align }), className)}\n      {...props}\n    >\n      {children}\n    </figure>\n  )\n}\n\nexport { Figure }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

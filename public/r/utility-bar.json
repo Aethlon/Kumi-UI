@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "utility-bar",
+  "title": "Utility Bar",
+  "description": "Thin meta strip above the header carrying environment, region and uptime telemetry in dotmatrix type.",
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "path": ".kumi-registry/utility-bar.tsx",
+      "content": "import { cn } from \"@/lib/utils\"\n\nimport type { UtilityBarItemProps, UtilityBarProps } from \"./utility-bar.types\"\nimport {\n  utilityBarInnerVariants,\n  utilityBarItemVariants,\n  utilityBarVariants,\n} from \"./utility-bar.variants\"\n\n/* Utility bar — a thin meta strip that sits above the primary header:\n   environment, region, uptime and quick utility links in dotmatrix type.\n   The leading slot scrolls inside the bar so it never overflows at 390px. */\n\nfunction UtilityBar({\n  start,\n  end,\n  children,\n  className,\n  variant = \"default\",\n  size = \"md\",\n  \"aria-label\": ariaLabel,\n  ...props\n}: UtilityBarProps) {\n  return (\n    <div\n      data-slot=\"utility-bar\"\n      role=\"region\"\n      aria-label={ariaLabel ?? \"Utility\"}\n      className={cn(utilityBarVariants({ variant, size }), className)}\n      {...props}\n    >\n      <div className={cn(utilityBarInnerVariants({ size }))}>\n        <div className=\"flex min-w-0 flex-1 items-center gap-4 overflow-x-auto\">\n          {start ?? children}\n        </div>\n        {end ? (\n          <div className=\"flex shrink-0 items-center gap-3\">{end}</div>\n        ) : null}\n      </div>\n    </div>\n  )\n}\n\nfunction UtilityBarItem({\n  className,\n  tone,\n  ...props\n}: UtilityBarItemProps) {\n  return (\n    <span\n      data-slot=\"utility-bar-item\"\n      className={cn(utilityBarItemVariants({ tone }), className)}\n      {...props}\n    />\n  )\n}\n\nexport { UtilityBar, UtilityBarItem }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

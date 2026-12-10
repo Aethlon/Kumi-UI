@@ -1,0 +1,26 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "time-range-picker",
+  "type": "registry:ui",
+  "title": "Time range picker",
+  "description": "Pick a start and end time with hour/minute selects and a span readout.",
+  "category": "Forms",
+  "version": "0.1.0",
+  "status": "stable",
+  "files": [
+    {
+      "path": "packages/ui/src/time-range-picker/time-range-picker.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "registryDependencies": [
+    "native-select"
+  ],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "big-number",
+  "title": "Big Number",
+  "description": "Oversized dotmatrix value with unit, delta trend pill and caption.",
+  "dependencies": [
+    "@phosphor-icons/react"
+  ],
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "path": ".kumi-registry/big-number.tsx",
+      "content": "import { TrendDown, TrendUp } from \"@phosphor-icons/react\"\n\nimport { cn } from \"@/lib/utils\"\n\nimport {\n  bigNumberValueVariants,\n  bigNumberVariants,\n  type BigNumberVariantProps,\n} from \"./big-number.variants\"\nimport type { BigNumberProps } from \"./big-number.types\"\n\nfunction formatValue(value: number | string, decimals?: number) {\n  if (typeof value === \"string\") return value\n  if (!Number.isFinite(value)) return \"—\"\n  const places =\n    decimals ??\n    (Number.isInteger(value) ? 0 : Math.min(4, String(value).split(\".\")[1]?.length ?? 0))\n  return value.toLocaleString(\"en-US\", {\n    minimumFractionDigits: places,\n    maximumFractionDigits: places,\n  })\n}\n\nfunction BigNumber({\n  className,\n  variant = \"default\",\n  size = \"md\",\n  value,\n  label,\n  unit,\n  decimals,\n  delta,\n  deltaUnit = \"%\",\n  caption,\n  tone,\n  ...props\n}: BigNumberProps & BigNumberVariantProps) {\n  const resolvedTone =\n    tone ??\n    (delta === undefined || delta === 0 ? \"neutral\" : delta > 0 ? \"positive\" : \"negative\")\n  const formattedDelta =\n    delta === undefined\n      ? null\n      : `${delta > 0 ? \"+\" : \"\"}${delta.toLocaleString(\"en-US\", {\n          minimumFractionDigits: Number.isInteger(delta) ? 0 : 1,\n          maximumFractionDigits: 2,\n        })}${deltaUnit}`\n\n  return (\n    <div\n      data-slot=\"big-number\"\n      data-tone={resolvedTone}\n      className={cn(bigNumberVariants({ variant, size }), className)}\n      {...props}\n    >\n      {label ? (\n        <span className=\"text-xs tracking-wide text-muted-foreground uppercase\">{label}</span>\n      ) : null}\n      <div className=\"flex flex-wrap items-baseline gap-x-3 gap-y-2\">\n        <span className={cn(bigNumberValueVariants({ size }), \"leading-none\")}>\n          {formatValue(value, decimals)}\n        </span>\n        {unit ? <span className=\"font-dotmatrix text-sm text-muted-foreground\">{unit}</span> : null}\n        {formattedDelta && resolvedTone !== \"neutral\" ? (\n          <span\n            data-slot=\"big-number-delta\"\n            data-tone={resolvedTone}\n            className={cn(\n              \"inline-flex items-center gap-1 rounded-md border border-border/35 px-1.5 py-0.5 font-dotmatrix text-xs tabular-nums\",\n              resolvedTone === \"positive\" ? \"bg-rx-emerald/15 text-rx-emerald\" : \"bg-rx-rose/15 text-rx-rose\",\n            )}\n          >\n            {resolvedTone === \"positive\" ? (\n              <TrendUp size={16} weight=\"light\" aria-hidden=\"true\" />\n            ) : (\n              <TrendDown size={16} weight=\"light\" aria-hidden=\"true\" />\n            )}\n            {formattedDelta}\n          </span>\n        ) : null}\n      </div>\n      {caption ? <span className=\"text-sm text-muted-foreground\">{caption}</span> : null}\n    </div>\n  )\n}\n\nexport { BigNumber }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

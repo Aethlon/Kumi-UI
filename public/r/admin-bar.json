@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "admin-bar",
+  "title": "Admin Bar",
+  "description": "Tonal admin strip (inverted matte, brand, or muted) that announces the admin console with quick actions.",
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "path": ".kumi-registry/admin-bar.tsx",
+      "content": "import { cn } from \"@/lib/utils\"\n\nimport type { AdminBarItemProps, AdminBarProps } from \"./admin-bar.types\"\nimport {\n  adminBarInnerVariants,\n  adminBarItemVariants,\n  adminBarVariants,\n} from \"./admin-bar.variants\"\n\n/* Admin bar — a tonal strip that announces \"you are in the admin console\":\n   inverted matte by default, brand for live consoles, muted when quiet.\n   Items dim to 80% opacity and brighten on hover/focus on every tone. */\n\nfunction AdminBar({\n  start,\n  end,\n  children,\n  className,\n  variant = \"default\",\n  size = \"md\",\n  \"aria-label\": ariaLabel,\n  ...props\n}: AdminBarProps) {\n  return (\n    <div\n      data-slot=\"admin-bar\"\n      role=\"region\"\n      aria-label={ariaLabel ?? \"Admin\"}\n      className={cn(adminBarVariants({ variant, size }), className)}\n      {...props}\n    >\n      <div className={cn(adminBarInnerVariants({ size }))}>\n        <div className=\"flex min-w-0 flex-1 items-center gap-2 overflow-x-auto\">\n          {start ?? children}\n        </div>\n        {end ? (\n          <div className=\"flex shrink-0 items-center gap-1\">{end}</div>\n        ) : null}\n      </div>\n    </div>\n  )\n}\n\nfunction AdminBarItem({\n  active = false,\n  className,\n  ...props\n}: AdminBarItemProps) {\n  return (\n    <a\n      data-slot=\"admin-bar-item\"\n      data-active={active || undefined}\n      aria-current={active ? \"page\" : undefined}\n      className={cn(adminBarItemVariants({ active }), className)}\n      {...props}\n    />\n  )\n}\n\nexport { AdminBar, AdminBarItem }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

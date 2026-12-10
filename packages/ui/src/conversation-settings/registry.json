@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "conversation-settings",
+  "type": "registry:ui",
+  "title": "Conversation Settings",
+  "description": "Conversation-level preferences: pin, star, mute and archive toggles with visibility and retention selects.",
+  "category": "Conversation",
+  "version": "0.1.0",
+  "status": "stable",
+  "tags": ["conversation", "settings", "pin", "archive", "retention"],
+  "dependencies": ["@base-ui/react", "class-variance-authority"],
+  "registryDependencies": ["@kumi/utils", "select", "switch"],
+  "files": [
+    {
+      "path": "packages/ui/src/conversation-settings/conversation-settings.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "variants": {
+    "variant": ["default", "plain"],
+    "size": ["sm", "md"]
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "task-detail",
+  "title": "Task Detail",
+  "description": "Single-task detail panel with status, description, metadata, and actions.",
+  "registryDependencies": [
+    "badge",
+    "button",
+    "utils"
+  ],
+  "files": [
+    {
+      "path": ".kumi-registry/task-detail.tsx",
+      "content": "import { Badge } from \"@/components/ui/badge\"\nimport { Button } from \"@/components/ui/button\"\nimport { cn } from \"@/lib/utils\"\n\nimport { taskDetailVariants, type TaskDetailVariantProps } from \"./task-detail.variants\"\nimport type { TaskDetailProps, TaskDetailStatus } from \"./task-detail.types\"\n\nconst STATUS_TONE: Record<TaskDetailStatus, string> = {\n  todo: \"text-muted-foreground\",\n  doing: \"text-rx-sky\",\n  done: \"text-rx-emerald\",\n  blocked: \"text-rx-amber\",\n}\n\nconst STATUS_LABEL: Record<TaskDetailStatus, string> = {\n  todo: \"To do\",\n  doing: \"Doing\",\n  done: \"Done\",\n  blocked: \"Blocked\",\n}\n\n/**\n * Single-task detail panel: title with status pill, description, a metadata\n * slot (compose `<TaskMeta variant=\"plain\" />` here), and an action row.\n * Pass custom `actions`, or let the built-in primary action render from\n * `primaryActionLabel` + `onPrimaryAction`.\n */\nfunction TaskDetail({\n  title,\n  description,\n  status,\n  taskId,\n  meta,\n  actions,\n  primaryActionLabel,\n  onPrimaryAction,\n  children,\n  variant,\n  className,\n}: TaskDetailProps & TaskDetailVariantProps) {\n  const resolvedStatus: TaskDetailStatus = status ?? \"todo\"\n\n  return (\n    <section\n      data-slot=\"task-detail\"\n      aria-label={title}\n      className={cn(taskDetailVariants({ variant }), className)}\n    >\n      <div className=\"flex items-start justify-between gap-3\">\n        <div className=\"min-w-0\">\n          <div className=\"flex flex-wrap items-center gap-x-2 gap-y-1\">\n            <h3 className=\"text-base font-normal text-foreground\">{title}</h3>\n            {taskId ? (\n              <span className=\"font-dotmatrix text-xs text-muted-foreground tabular-nums\">\n                {taskId}\n              </span>\n            ) : null}\n          </div>\n          {description ? (\n            <p className=\"mt-1 text-sm font-normal text-muted-foreground\">{description}</p>\n          ) : null}\n        </div>\n        <Badge\n          variant=\"outline\"\n          className={cn(\"shrink-0 font-dotmatrix text-[0.65rem]\", STATUS_TONE[resolvedStatus])}\n        >\n          {STATUS_LABEL[resolvedStatus]}\n        </Badge>\n      </div>\n\n      {meta ? <div className=\"border-t border-border/35 pt-3\">{meta}</div> : null}\n      {children}\n\n      {actions ? (\n        <div className=\"flex flex-wrap items-center gap-2 border-t border-border/35 pt-3\">\n          {actions}\n        </div>\n      ) : onPrimaryAction || primaryActionLabel ? (\n        <div className=\"flex flex-wrap items-center gap-2 border-t border-border/35 pt-3\">\n          <Button size=\"sm\" onClick={onPrimaryAction} disabled={!onPrimaryAction}>\n            {primaryActionLabel ?? \"Mark done\"}\n          </Button>\n        </div>\n      ) : null}\n    </section>\n  )\n}\n\nexport { TaskDetail }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

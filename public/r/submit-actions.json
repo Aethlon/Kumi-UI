@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "submit-actions",
+  "title": "Submit Actions",
+  "description": "Composer submit action row with optional status text, secondary action, and loading spinner.",
+  "registryDependencies": [
+    "button",
+    "spinner",
+    "utils"
+  ],
+  "files": [
+    {
+      "path": ".kumi-registry/submit-actions.tsx",
+      "content": "import { cn } from \"@/lib/utils\"\n\nimport { Button } from \"@/components/ui/button\"\nimport { Spinner } from \"@/components/ui/spinner\"\nimport { submitActionsVariants, type SubmitActionsVariantProps } from \"./submit-actions.variants\"\nimport type { SubmitActionsProps } from \"./submit-actions.types\"\n\n/*\n * SubmitActions — the composer's closing action row: optional status text,\n * an optional secondary action, and the primary submit button (with a\n * loading spinner). Layout wraps cleanly at narrow widths.\n */\nfunction SubmitActions({\n  submitLabel = \"Submit\",\n  secondaryLabel,\n  status,\n  loading = false,\n  disabled = false,\n  onSubmit,\n  onSecondary,\n  variant,\n  size,\n  align,\n  className,\n  ...props\n}: SubmitActionsProps & SubmitActionsVariantProps) {\n  const isDisabled = disabled || loading\n  return (\n    <div\n      data-slot=\"submit-actions\"\n      role=\"group\"\n      aria-label=\"Submit actions\"\n      className={cn(submitActionsVariants({ variant, size, align }), className)}\n      {...props}\n    >\n      {status ? (\n        <span className=\"min-w-0 flex-1 text-xs font-normal text-muted-foreground\">{status}</span>\n      ) : null}\n      <span className=\"ml-auto flex shrink-0 flex-wrap items-center gap-2\">\n        {secondaryLabel ? (\n          <Button\n            type=\"button\"\n            variant=\"ghost\"\n            size={size === \"sm\" ? \"sm\" : \"default\"}\n            disabled={isDisabled}\n            aria-disabled={isDisabled || undefined}\n            onClick={onSecondary}\n          >\n            {secondaryLabel}\n          </Button>\n        ) : null}\n        <Button\n          type=\"button\"\n          size={size === \"sm\" ? \"sm\" : \"default\"}\n          disabled={isDisabled}\n          aria-disabled={isDisabled || undefined}\n          aria-busy={loading || undefined}\n          onClick={onSubmit}\n        >\n          {loading ? <Spinner className=\"size-3.5\" /> : null}\n          {loading ? \"Submitting…\" : submitLabel}\n        </Button>\n      </span>\n    </div>\n  )\n}\n\nexport { SubmitActions }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "secondary-nav",
+  "title": "Secondary Nav",
+  "description": "Taller underline link row for section routes with a pinned trailing meta/action slot.",
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "path": ".kumi-registry/secondary-nav.tsx",
+      "content": "import { cn } from \"@/lib/utils\"\n\nimport type {\n  SecondaryNavItemProps,\n  SecondaryNavProps,\n} from \"./secondary-nav.types\"\nimport {\n  secondaryNavInnerVariants,\n  secondaryNavItemVariants,\n  secondaryNavVariants,\n} from \"./secondary-nav.variants\"\n\n/* Secondary navigation — a taller underline link row for section-level\n   routes, with a trailing slot for meta or actions. The link list scrolls\n   inside its own box at 390px while the trailing slot stays pinned. */\n\nfunction SecondaryNav({\n  end,\n  children,\n  className,\n  variant = \"default\",\n  size = \"md\",\n  \"aria-label\": ariaLabel,\n  ...props\n}: SecondaryNavProps) {\n  return (\n    <nav\n      data-slot=\"secondary-nav\"\n      aria-label={ariaLabel ?? \"Secondary\"}\n      className={cn(secondaryNavVariants({ variant, size }), className)}\n      {...props}\n    >\n      <div\n        data-slot=\"secondary-nav-inner\"\n        className={cn(secondaryNavInnerVariants({ size }))}\n      >\n        <div\n          data-slot=\"secondary-nav-list\"\n          className=\"flex min-w-0 flex-1 items-stretch gap-1 overflow-x-auto\"\n        >\n          {children}\n        </div>\n        {end ? (\n          <div className=\"flex shrink-0 items-center gap-2\">{end}</div>\n        ) : null}\n      </div>\n    </nav>\n  )\n}\n\nfunction SecondaryNavItem({\n  active = false,\n  size,\n  className,\n  ...props\n}: SecondaryNavItemProps) {\n  return (\n    <a\n      data-slot=\"secondary-nav-item\"\n      data-active={active || undefined}\n      aria-current={active ? \"page\" : undefined}\n      className={cn(secondaryNavItemVariants({ active, size }), className)}\n      {...props}\n    />\n  )\n}\n\nexport { SecondaryNav, SecondaryNavItem }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

@@ -1,0 +1,27 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "annotated-tooltip",
+  "type": "registry:ui",
+  "title": "Annotated Tooltip",
+  "description": "Numbered dot marker that reveals an explanatory callout card.",
+  "category": "Overlays",
+  "version": "0.1.0",
+  "status": "stable",
+  "tags": ["tooltip", "overlay", "annotation", "callout"],
+  "files": [
+    {
+      "path": "packages/ui/src/annotated-tooltip/annotated-tooltip.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "dependencies": ["@base-ui/react", "class-variance-authority"],
+  "registryDependencies": ["button", "tooltip"],
+  "variants": { "variant": ["default", "accent"], "size": ["sm", "md"] }
+}

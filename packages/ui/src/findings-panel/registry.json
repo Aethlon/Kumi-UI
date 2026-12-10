@@ -1,0 +1,29 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "findings-panel",
+  "type": "registry:ui",
+  "title": "Findings Panel",
+  "description": "Findings grouped by severity with counts, filter chips, collapsible groups and acknowledgement.",
+  "category": "Intelligence",
+  "version": "0.1.0",
+  "status": "stable",
+  "tags": ["finding", "severity", "grouped", "panel", "triage", "intelligence"],
+  "files": [
+    {
+      "path": "packages/ui/src/findings-panel/findings-panel.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "dependencies": ["@phosphor-icons/react", "class-variance-authority"],
+  "registryDependencies": ["@kumi/badge", "@kumi/button", "@kumi/utils"],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "variants": {
+    "variant": ["default", "quiet"]
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "participant-list",
+  "type": "registry:ui",
+  "title": "Participant List",
+  "description": "Matte roster of conversation participants with avatars, detail lines and role badges.",
+  "category": "Conversation",
+  "version": "0.1.0",
+  "status": "stable",
+  "tags": ["conversation", "participants", "roster", "roles"],
+  "dependencies": ["@base-ui/react", "class-variance-authority"],
+  "registryDependencies": ["@kumi/utils", "avatar", "badge"],
+  "files": [
+    {
+      "path": "packages/ui/src/participant-list/participant-list.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "variants": {
+    "variant": ["default", "plain"],
+    "size": ["sm", "md"],
+    "tone": ["neutral", "brand", "emerald", "amber", "rose", "sky", "violet"]
+  }
+}

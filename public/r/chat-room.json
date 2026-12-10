@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "chat-room",
+  "title": "Chat Room",
+  "description": "Full conversation shell: header, scrolling list and composer.",
+  "registryDependencies": [
+    "chat-footer",
+    "chat-header",
+    "chat-input-bar",
+    "message-list",
+    "utils"
+  ],
+  "files": [
+    {
+      "path": ".kumi-registry/chat-room.tsx",
+      "content": "import { cn } from \"@/lib/utils\"\r\n\r\nimport { ChatFooter } from \"@/components/ui/chat-footer\"\r\nimport { ChatHeader } from \"@/components/ui/chat-header\"\r\nimport { ChatInputBar } from \"@/components/ui/chat-input-bar\"\r\nimport { MessageList } from \"@/components/ui/message-list\"\r\nimport { chatRoomVariants, type ChatRoomVariantProps } from \"./chat-room.variants\"\r\nimport type { ChatRoomProps } from \"./chat-room.types\"\r\n\r\nfunction ChatRoom({\r\n  title,\r\n  subtitle,\r\n  presence,\r\n  initials,\r\n  headerActions,\r\n  footerHint,\r\n  inputPlaceholder,\r\n  inputDisabled,\r\n  sendDisabled,\r\n  onSend,\r\n  variant,\r\n  className,\r\n  children,\r\n  ...props\r\n}: ChatRoomProps & ChatRoomVariantProps) {\r\n  return (\r\n    <div\r\n      data-slot=\"chat-room\"\r\n      className={cn(chatRoomVariants({ variant }), className)}\r\n      {...props}\r\n    >\r\n      <ChatHeader\r\n        title={title}\r\n        subtitle={subtitle}\r\n        presence={presence}\r\n        initials={initials}\r\n        actions={headerActions}\r\n      />\r\n      <MessageList className=\"min-h-0 flex-1 px-3 py-2\">{children}</MessageList>\r\n      <ChatFooter hint={footerHint}>\r\n        <ChatInputBar\r\n          placeholder={inputPlaceholder}\r\n          disabled={inputDisabled}\r\n          sendDisabled={sendDisabled}\r\n          onSubmit={onSend}\r\n        />\r\n      </ChatFooter>\r\n    </div>\r\n  )\r\n}\r\n\r\nexport { ChatRoom }\r\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

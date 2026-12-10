@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "lighthouse-card",
+  "type": "registry:ui",
+  "title": "Lighthouse Card",
+  "description": "Lighthouse audit card with per-category score bars and an overall average.",
+  "category": "Developer",
+  "version": "0.1.0",
+  "status": "stable",
+  "files": [
+    {
+      "path": "packages/ui/src/lighthouse-card/lighthouse-card.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "tags": ["lighthouse-card", "lighthouse", "performance", "audit", "scores"],
+  "dependencies": ["@base-ui/react", "@phosphor-icons/react", "class-variance-authority"],
+  "registryDependencies": ["progress"],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "variants": {
+    "variant": ["default", "plain"],
+    "size": ["sm", "default", "lg"]
+  }
+}

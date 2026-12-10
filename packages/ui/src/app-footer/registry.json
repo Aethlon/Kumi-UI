@@ -1,0 +1,16 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "app-footer",
+  "type": "registry:ui",
+  "title": "App Footer",
+  "description": "Application footer with brand, status slot, link columns, and copyright/version row.",
+  "category": "Core",
+  "version": "0.1.0",
+  "status": "stable",
+  "tags": ["layout", "footer", "app", "navigation"],
+  "dependencies": ["class-variance-authority"],
+  "registryDependencies": ["@kumi/utils", "@kumi/ui/separator"],
+  "files": [{ "path": "packages/ui/src/app-footer/app-footer.tsx", "type": "registry:ui" }],
+  "capabilities": { "ssr": true, "darkMode": true, "keyboardNavigation": true, "responsive": true, "reducedMotion": true },
+  "variants": { "surface": ["default", "muted", "borderless"], "size": ["sm", "md"] }
+}

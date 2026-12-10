@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "topic-list",
+  "title": "Topic list",
+  "description": "Ranked topics by mentions, sentiment or label with selectable rows.",
+  "registryDependencies": [
+    "topic-card",
+    "topic-card.types",
+    "utils"
+  ],
+  "files": [
+    {
+      "path": ".kumi-registry/topic-list.tsx",
+      "content": "import * as React from \"react\"\n\nimport { cn } from \"@/lib/utils\"\n\nimport { TopicCard } from \"@/components/ui/topic-card\"\nimport type { Topic } from \"@/components/ui/topic-card.types\"\nimport type { TopicListProps, TopicSort } from \"./topic-list.types\"\nimport { topicListVariants, type TopicListVariantProps } from \"./topic-list.variants\"\n\nfunction sortTopics(topics: Topic[], sortBy: TopicSort): Topic[] {\n  const next = [...topics]\n  if (sortBy === \"sentiment\") {\n    next.sort((a, b) => (b.sentiment ?? 0) - (a.sentiment ?? 0))\n  } else if (sortBy === \"label\") {\n    next.sort((a, b) => a.label.localeCompare(b.label))\n  } else {\n    next.sort((a, b) => b.mentions - a.mentions)\n  }\n  return next\n}\n\n/*\n * TopicList — ranked topics, heaviest first by default. Selection is\n * controlled when selectedId is passed, otherwise the list tracks its own\n * selection so it works standalone in a demo panel.\n */\nfunction TopicList({\n  topics,\n  title = \"Topics\",\n  sortBy = \"mentions\",\n  selectedId,\n  defaultSelectedId = null,\n  onSelect,\n  emptyLabel = \"No topics in this window.\",\n  maxRows,\n  variant,\n  size,\n  className,\n  ...props\n}: TopicListProps & TopicListVariantProps) {\n  const [internalId, setInternalId] = React.useState<string | null>(defaultSelectedId)\n  const activeId = selectedId !== undefined ? selectedId : internalId\n\n  const ranked = React.useMemo(() => sortTopics(topics, sortBy), [topics, sortBy])\n  const visible = maxRows ? ranked.slice(0, maxRows) : ranked\n  const totalMentions = topics.reduce((sum, topic) => sum + topic.mentions, 0)\n\n  function handleSelect(topic: Topic) {\n    if (selectedId === undefined) setInternalId(topic.id)\n    onSelect?.(topic)\n  }\n\n  return (\n    <div\n      data-slot=\"topic-list\"\n      className={cn(topicListVariants({ variant, size }), className)}\n      {...props}\n    >\n      <div className=\"flex items-baseline justify-between gap-3\">\n        <p className=\"text-sm font-normal text-foreground\">{title}</p>\n        <p className=\"font-dotmatrix text-xs text-muted-foreground tabular-nums\">\n          {topics.length} TOPICS · {totalMentions.toLocaleString()} MENTIONS\n        </p>\n      </div>\n\n      {visible.length === 0 ? (\n        <p className=\"py-2 text-sm font-normal text-muted-foreground\">{emptyLabel}</p>\n      ) : (\n        <ol className=\"grid gap-2\">\n          {visible.map((topic, index) => (\n            <li key={topic.id} className=\"flex items-start gap-2\">\n              <span\n                aria-hidden\n                className=\"mt-3 w-6 shrink-0 text-center font-dotmatrix text-xs text-muted-foreground tabular-nums\"\n              >\n                {String(index + 1).padStart(2, \"0\")}\n              </span>\n              <div className=\"min-w-0 flex-1\">\n                <TopicCard\n                  topic={topic}\n                  size=\"sm\"\n                  selected={topic.id === activeId}\n                  onSelect={handleSelect}\n                />\n              </div>\n            </li>\n          ))}\n        </ol>\n      )}\n\n      {maxRows && ranked.length > maxRows ? (\n        <p className=\"font-dotmatrix text-xs text-muted-foreground tabular-nums\">\n          +{ranked.length - maxRows} MORE TOPICS\n        </p>\n      ) : null}\n    </div>\n  )\n}\n\nexport { TopicList }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

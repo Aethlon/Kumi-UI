@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "kbd-row",
+  "title": "Kbd Row",
+  "description": "A label plus a sequence of Kbd keys for one shortcut, with an optional separator.",
+  "registryDependencies": [
+    "kbd",
+    "utils"
+  ],
+  "files": [
+    {
+      "path": ".kumi-registry/kbd-row.tsx",
+      "content": "import { cn } from \"@/lib/utils\"\n\nimport { Kbd } from \"@/components/ui/kbd\"\n\nimport { kbdRowVariants, type KbdRowVariantProps } from \"./kbd-row.variants\"\nimport type { KbdRowProps } from \"./kbd-row.types\"\n\nfunction KbdRow({\n  keys,\n  label,\n  labelPosition = \"start\",\n  separator = \"+\",\n  variant,\n  size,\n  className,\n  children,\n  ...props\n}: KbdRowProps & KbdRowVariantProps) {\n  const sequence =\n    keys && keys.length > 0 ? (\n      <>\n        {keys.map((key, index) => (\n          <span key={index} className=\"inline-flex items-center gap-2\">\n            {index > 0 && separator != null ? (\n              <span\n                aria-hidden=\"true\"\n                data-slot=\"kbd-row-separator\"\n                className=\"font-dotmatrix text-xs text-muted-foreground select-none\"\n              >\n                {separator}\n              </span>\n            ) : null}\n            <Kbd>{key}</Kbd>\n          </span>\n        ))}\n      </>\n    ) : (\n      children\n    )\n\n  const labelNode = label ? (\n    <span data-slot=\"kbd-row-label\" className=\"font-normal text-muted-foreground\">\n      {label}\n    </span>\n  ) : null\n\n  return (\n    <div\n      data-slot=\"kbd-row\"\n      className={cn(kbdRowVariants({ variant, size }), className)}\n      {...props}\n    >\n      {labelPosition === \"end\" ? (\n        <>\n          {sequence}\n          {labelNode}\n        </>\n      ) : (\n        <>\n          {labelNode}\n          {sequence}\n        </>\n      )}\n    </div>\n  )\n}\n\nexport { KbdRow }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

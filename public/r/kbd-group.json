@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "kbd-group",
+  "title": "Kbd Group",
+  "description": "Titled panel of shortcut rows: action names with right-aligned Kbd sequences.",
+  "registryDependencies": [
+    "kbd-row",
+    "utils"
+  ],
+  "files": [
+    {
+      "path": ".kumi-registry/kbd-group.tsx",
+      "content": "import { cn } from \"@/lib/utils\"\n\nimport { KbdRow } from \"@/components/ui/kbd-row\"\n\nimport { kbdGroupVariants, type KbdGroupVariantProps } from \"./kbd-group.variants\"\nimport type { KbdGroupProps } from \"./kbd-group.types\"\n\nfunction KbdGroup({\n  title,\n  meta,\n  items,\n  separator,\n  variant,\n  size,\n  className,\n  children,\n  ...props\n}: KbdGroupProps & KbdGroupVariantProps) {\n  return (\n    <div\n      data-slot=\"kbd-group\"\n      role=\"group\"\n      aria-label={typeof title === \"string\" ? title : undefined}\n      className={cn(kbdGroupVariants({ variant, size }), className)}\n      {...props}\n    >\n      {title || meta ? (\n        <div className=\"flex min-w-0 items-baseline justify-between gap-3\">\n          {title ? (\n            <span data-slot=\"kbd-group-title\" className=\"text-sm font-semibold text-foreground\">\n              {title}\n            </span>\n          ) : (\n            <span />\n          )}\n          {meta ? (\n            <span\n              data-slot=\"kbd-group-meta\"\n              className=\"shrink-0 font-dotmatrix text-xs text-muted-foreground uppercase\"\n            >\n              {meta}\n            </span>\n          ) : null}\n        </div>\n      ) : null}\n      <div data-slot=\"kbd-group-list\" className=\"flex min-w-0 flex-col gap-2\">\n        {items && items.length > 0\n          ? items.map((item, index) => (\n              <KbdRow\n                key={index}\n                label={item.label}\n                keys={[...item.keys]}\n                separator={item.separator ?? separator}\n                variant=\"quiet\"\n                className=\"w-full justify-between border-transparent bg-transparent px-0 py-0\"\n              />\n            ))\n          : children}\n      </div>\n    </div>\n  )\n}\n\nexport { KbdGroup }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

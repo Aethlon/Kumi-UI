@@ -1,0 +1,29 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "streaming-cursor",
+  "type": "registry:ui",
+  "title": "Streaming Cursor",
+  "description": "Standalone streaming caret in bar, block, underline, and dot shapes.",
+  "category": "Conversation",
+  "version": "0.1.0",
+  "status": "stable",
+  "files": [
+    {
+      "path": "packages/ui/src/streaming-cursor/streaming-cursor.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "dependencies": ["class-variance-authority", "motion"],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "variants": {
+    "cursor": ["bar", "block", "underline", "dot"],
+    "tone": ["brand", "muted", "foreground"],
+    "size": ["sm", "md", "lg"]
+  }
+}

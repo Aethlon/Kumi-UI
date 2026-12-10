@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "checkbox-card",
+  "title": "Checkbox Card",
+  "description": "A multi-select card with checkbox semantics and a selected ring.",
+  "registryDependencies": [
+    "checkbox",
+    "utils"
+  ],
+  "files": [
+    {
+      "path": ".kumi-registry/checkbox-card.tsx",
+      "content": "import * as React from \"react\"\n\nimport { cn } from \"@/lib/utils\"\n\nimport { Checkbox } from \"@/components/ui/checkbox\"\nimport { checkboxCardVariants, type CheckboxCardVariantProps } from \"./checkbox-card.variants\"\nimport type { CheckboxCardProps } from \"./checkbox-card.types\"\n\nfunction CheckboxCard({\n  id, title, description, meta, icon, checked, defaultChecked = false,\n  onCheckedChange, disabled, className, variant, size,\n}: CheckboxCardProps & CheckboxCardVariantProps) {\n  const [internal, setInternal] = React.useState(defaultChecked)\n  const isChecked = checked ?? internal\n\n  function update(next: boolean) {\n    if (disabled) return\n    if (checked === undefined) setInternal(next)\n    onCheckedChange?.(next)\n  }\n\n  return (\n    <div\n      data-slot=\"checkbox-card\"\n      onClick={(e) => {\n        if ((e.target as HTMLElement).closest(\"[data-slot=checkbox]\")) return\n        update(!isChecked)\n      }}\n      className={cn(\n        checkboxCardVariants({ variant, size, selected: isChecked }),\n        disabled && \"cursor-not-allowed opacity-50\",\n        className,\n      )}\n    >\n      <span className=\"mt-0.5 shrink-0\" onClick={(e) => e.stopPropagation()}>\n        <Checkbox\n          id={id}\n          aria-label={title}\n          checked={isChecked}\n          disabled={disabled}\n          onCheckedChange={(next) => update(next === true)}\n        />\n      </span>\n      <span className=\"grid min-w-0 flex-1 gap-0.5\">\n        <span className=\"text-sm font-normal text-foreground\">{title}</span>\n        {description ? (\n          <span className=\"text-sm font-normal text-muted-foreground\">{description}</span>\n        ) : null}\n      </span>\n      <span className=\"flex shrink-0 items-center gap-2\">\n        {meta ? <span className=\"font-dotmatrix text-xs text-muted-foreground\">{meta}</span> : null}\n        {icon}\n      </span>\n    </div>\n  )\n}\n\nexport { CheckboxCard }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

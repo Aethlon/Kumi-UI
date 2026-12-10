@@ -1,0 +1,27 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "drawer-right",
+  "type": "registry:ui",
+  "title": "Drawer right",
+  "description": "Right-anchored drawer for details and settings, swipeable to close.",
+  "category": "Overlays",
+  "version": "0.1.0",
+  "status": "stable",
+  "files": [
+    {
+      "path": "packages/ui/src/drawer-right/drawer-right.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "dependencies": ["class-variance-authority"],
+  "registryDependencies": ["button", "drawer"],
+  "tags": ["drawer", "right", "panel", "overlay"],
+  "variants": { "size": ["sm", "default", "lg"] }
+}

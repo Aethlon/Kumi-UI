@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "required-mark",
+  "type": "registry:ui",
+  "title": "Required Mark",
+  "description": "Asterisk marking a required field with screen-reader text.",
+  "category": "Forms",
+  "version": "0.1.0",
+  "status": "stable",
+  "tags": ["form", "required", "label", "accessibility"],
+  "files": [
+    {
+      "path": "packages/ui/src/required-mark/required-mark.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "dependencies": ["class-variance-authority"],
+  "registryDependencies": [],
+  "variants": {
+    "tone": ["default", "brand"],
+    "size": ["sm", "default"]
+  }
+}

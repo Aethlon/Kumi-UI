@@ -1,0 +1,27 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "dual-range-slider",
+  "type": "registry:ui",
+  "title": "Dual range slider",
+  "description": "Two-thumb range slider with synced min/max number inputs; thumbs never cross.",
+  "category": "Forms",
+  "version": "0.1.0",
+  "status": "stable",
+  "files": [
+    {
+      "path": "packages/ui/src/dual-range-slider/dual-range-slider.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "registryDependencies": [
+    "slider",
+    "input"
+  ],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "voice-waveform-input",
+  "type": "registry:ui",
+  "title": "Voice waveform input",
+  "description": "Microphone toggle with animated waveform bars and recording timer.",
+  "category": "Composer",
+  "version": "0.1.0",
+  "status": "stable",
+  "tags": ["composer", "voice", "waveform", "recording"],
+  "files": [
+    { "path": "packages/ui/src/voice-waveform-input/voice-waveform-input.tsx", "type": "registry:ui" }
+  ],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "variants": { "variant": ["default", "compact"], "size": ["sm", "md"] },
+  "dependencies": ["@phosphor-icons/react", "class-variance-authority"],
+  "registryDependencies": ["button", "@kumi/utils"]
+}

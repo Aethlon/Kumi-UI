@@ -1,0 +1,49 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "tool-result-detail",
+  "type": "registry:ui",
+  "title": "Tool Result Detail",
+  "description": "Result panel for one tool call with status, duration, a composed output body, and copy-to-clipboard.",
+  "category": "Agents",
+  "version": "0.1.0",
+  "status": "stable",
+  "files": [
+    {
+      "path": "packages/ui/src/tool-result-detail/tool-result-detail.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "tags": [
+    "tool-result-detail",
+    "agents",
+    "result",
+    "copy"
+  ],
+  "dependencies": [
+    "@phosphor-icons/react",
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "badge",
+    "button",
+    "tool-output-view"
+  ],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "variants": {
+    "variant": [
+      "default",
+      "plain"
+    ],
+    "size": [
+      "sm",
+      "default",
+      "lg"
+    ]
+  }
+}

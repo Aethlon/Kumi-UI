@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "prompt-field",
+  "type": "registry:ui",
+  "title": "Prompt field",
+  "description": "Streaming-aware auto-growing prompt textarea with Enter-to-send outside IME composition.",
+  "category": "Composer",
+  "version": "0.1.0",
+  "status": "stable",
+  "files": [
+    {
+      "path": "packages/ui/src/prompt-field/prompt-field.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "tags": ["composer", "prompt", "textarea", "streaming"],
+  "dependencies": [],
+  "registryDependencies": ["textarea"],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "variants": {
+    "variant": ["bare", "boxed"],
+    "size": ["sm", "md"]
+  }
+}
