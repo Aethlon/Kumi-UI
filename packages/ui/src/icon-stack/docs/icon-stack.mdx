@@ -44,7 +44,8 @@ Slots: `icon-stack`, `icon-stack-item`, `icon-stack-overflow`. Empty `items` ren
 ## Accessibility
 
 - Each chip is `role="img"` with its `label`, is focusable, and shows `focus-visible:ring-ring/50`.
-- Hover lift collapses under `prefers-reduced-motion`.
+- Hover lift and `active` press (`scale(0.95)`) collapse under `prefers-reduced-motion`.
+- Chips settle in with a capped 40ms stagger (never more than 300ms total), so a changing set reads as a sequence instead of a snap.
 
 ## Do / don't
 

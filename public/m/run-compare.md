@@ -31,3 +31,9 @@ import { RunCompare } from "@kumi/ui/run-compare"
 
 - Do keep both sides on the same prompt/settings — a compare across different inputs misleads.
 - Don't chase deltas on identical rows; identical rows intentionally show no badge.
+
+## Motion
+
+- Metric rows cascade in on mount (30ms stagger) and delta badges pop when the highlight toggle changes.
+- Row highlight and the checkbox label tween at 150ms; the toggle row keeps a 44px touch target on phones.
+- Reduced motion renders the final comparison with every reveal collapsed.

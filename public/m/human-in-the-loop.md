@@ -16,7 +16,13 @@ npx shadcn@latest add @kumi/human-in-the-loop
 
 ## Accessibility
 
-Interactive rows and actions are real buttons with visible text labels and the standard `focus-visible:ring-3 focus-visible:ring-ring/50` ring, so the full flow is keyboard reachable without a custom key handler. Status is always written out in text (never colour-only) and times and IDs use `font-dotmatrix`. A status line uses `aria-live="polite"` where the component reports an outcome. Motion is limited to short eased colour/opacity transitions (`--ease-snappy`); there is no auto-playing animation to disable, and the global reduced-motion rules collapse what remains.
+Interactive rows and actions are real buttons with visible text labels and the standard `focus-visible:ring-3 focus-visible:ring-ring/50` ring, so the full flow is keyboard reachable without a custom key handler. Status is always written out in text (never colour-only) and times and IDs use `font-dotmatrix`. A status line uses `aria-live="polite"` where the component reports an outcome.
+
+## Motion
+
+- Rows cascade in with `s02-list-in` (stagger capped at ~300ms); the waiting count and caught-up state replay a short pop on change.
+- A resolved task stays mounted for one `s02-pop-out` exit tween before unmount (presence state), then the list settles; reduced motion skips the presence window and removes it immediately.
+- Actions keep 44px targets on touch (`min-h-11`) and compress to compact heights from `sm:` up; all motion collapses under `prefers-reduced-motion`.
 
 ## When to use
 

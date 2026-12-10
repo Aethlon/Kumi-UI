@@ -36,14 +36,14 @@ function KbdGroup({
           {meta ? (
             <span
               data-slot="kbd-group-meta"
-              className="shrink-0 font-dotmatrix text-xs text-muted-foreground uppercase"
+              className="shrink-0 font-dotmatrix text-xs text-muted-foreground uppercase transition-colors duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none"
             >
               {meta}
             </span>
           ) : null}
         </div>
       ) : null}
-      <div data-slot="kbd-group-list" className="flex min-w-0 flex-col gap-2">
+      <div data-slot="kbd-group-list" className="s02-list-in flex min-w-0 flex-col gap-2">
         {items && items.length > 0
           ? items.map((item, index) => (
               <KbdRow

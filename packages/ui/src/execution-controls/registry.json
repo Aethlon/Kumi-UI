@@ -24,7 +24,6 @@
     "@phosphor-icons/react"
   ],
   "registryDependencies": [
-    "button",
-    "status-indicator"
+    "button"
   ]
 }

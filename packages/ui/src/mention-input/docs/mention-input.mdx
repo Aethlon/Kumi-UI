@@ -1,6 +1,6 @@
 # Mention input
 
-Type @ to reference files, agents and tools inline. Composer components form the prompt-input surface and its slots.
+A single-line field where typing `@` opens an anchored listbox of mentions. Arrow keys move the active option, Enter picks it, Escape dismisses until the text changes again.
 
 ## Installation
 
@@ -19,9 +19,9 @@ export default function MentionInputDemo() {
       mentions={[
         { id: "settings", label: "settings.tsx", detail: "~/src/settings.tsx" },
         { id: "tokens", label: "tokens.css", detail: "~/src/styles" },
-        { id: "relay", label: "RELAY-0420", detail: "grid channel" },
       ]}
       placeholder="Reference a file with @…"
+      onMentionSelect={(mention) => console.log("picked", mention.id)}
     />
   )
 }
@@ -29,33 +29,27 @@ export default function MentionInputDemo() {
 
 ## API
 
-- `className` — string. Additional classes merged onto the root element.
-- `children` — ReactNode. Content rendered inside the component, where it accepts children.
-- Native props — standard HTML attributes for the underlying element (such as `id`, `aria-label`, and event handlers) are forwarded where the component renders a native element.
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `mentions` | `Mention[]` | — | Options offered after `@` (`{ id, label, detail? }`) |
+| `value` / `defaultValue` / `onValueChange` | `string` / handler | `""` | Controlled or internal text |
+| `onMentionSelect` | `(mention: Mention) => void` | — | Fires with the picked mention |
+| `placeholder` | `string` | `Reference with @…` | Field placeholder |
+| `className` | `string` | — | Classes merged onto the relative root |
 
 ## Accessibility
 
-- The textarea carries an aria-label; send state is disabled (not just dimmed) when empty.
-- Focus-within lifts the whole surface so keyboard users can see where they are.
-- Keyboard: `Enter` — Send the prompt; `Shift+Enter` — Insert a newline.
+- The field is a combobox: `aria-haspopup="listbox"`, `aria-autocomplete="list"`, `aria-expanded`, `aria-controls` and `aria-activedescendant` all track the panel.
+- ArrowUp/ArrowDown wrap through the filtered options, Enter picks the active one, Escape dismisses and Tab closes.
+- Options are real buttons with `role="option"` and `aria-selected`; the panel is `inert` and `aria-hidden` while closed.
 
 ## Motion
 
-- The surface lifts its shadow on focus-within (200ms, ease-smooth); the textarea auto-grows to its content.
-- Send / stop states cross-fade in the same control — the bar never changes size.
-- prefers-reduced-motion is honoured globally, so motion collapses for users who request it.
-- Transitions are eased tweens only — never spring physics.
+- The anchored panel stages with `s02-menu-in` on open and the faster `s02-menu-out` on close (`data-state` keeps the exit mounted), with options staggering via `s02-list-in`.
+- Options press to `scale(0.98)` and keep 44px rows on phones; the list scrolls inside (`overscroll-contain`) instead of growing the page.
+- All motion collapses to the end state under `prefers-reduced-motion`.
 
-## When to use
+## Do / Don't
 
-- Prompt input is a system: tray, modes, model and send state.
-- Keep the bar under ~72px tall on mobile.
-
-## When not to use
-
-- For plain comments between people — a simple textarea is enough.
-
-## Related
-
-- [`token-counter`](#/docs/token-counter) — Token counter
-- [`prompt-library`](#/docs/prompt-library) — Prompt library
+- Do give mentions stable ids; they key the active-descendant ids.
+- Don't rely on hover to reveal the panel — it opens from typing and the keyboard path.

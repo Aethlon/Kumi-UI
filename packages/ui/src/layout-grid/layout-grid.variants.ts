@@ -1,6 +1,6 @@
 import { cva, type VariantProps } from "class-variance-authority"
 
-export const layoutGridVariants = cva("grid w-full min-w-0", {
+export const layoutGridVariants = cva("s02-list-in grid w-full min-w-0", {
   variants: {
     variant: {
       two: "grid-cols-1 sm:grid-cols-2",
@@ -18,7 +18,7 @@ export const layoutGridVariants = cva("grid w-full min-w-0", {
 })
 
 export const layoutGridItemVariants = cva(
-  "min-w-0 text-sm font-normal text-foreground transition-[background-color,border-color] duration-200 ease-[var(--ease-snappy)]",
+  "min-w-0 text-sm font-normal text-foreground transition-[background-color,border-color,box-shadow,transform] duration-200 ease-[var(--ease-snappy)] hover:border-border/60 hover:bg-accent/25 focus-within:border-border/60 focus-within:bg-accent/25 active:scale-[0.995] data-[active=true]:border-brand/60 data-[active=true]:bg-accent motion-reduce:transition-none",
   {
     variants: {
       variant: {

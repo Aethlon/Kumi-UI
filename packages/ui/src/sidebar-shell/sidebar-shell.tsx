@@ -60,9 +60,16 @@ function SidebarShell({
       >
         <Sparkle size={16} weight="light" />
       </span>
-      {!collapsed ? (
-        <span className="truncate text-sm font-normal text-foreground">{brandName}</span>
-      ) : null}
+      <span
+        aria-hidden={collapsed || undefined}
+        className={cn(
+          "truncate text-sm font-normal text-foreground",
+          "transition-[max-width,opacity] duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none",
+          collapsed ? "max-w-0 opacity-0" : "max-w-full opacity-100",
+        )}
+      >
+        {brandName}
+      </span>
     </span>
   )
 
@@ -80,6 +87,7 @@ function SidebarShell({
         data-rail-variant={railVariant}
         className={cn(
           sidebarShellAsideVariants({ variant: railVariant }),
+          "motion-reduce:transition-none",
           collapsed && "sm:w-16 sm:items-center sm:px-2",
         )}
       >
@@ -103,8 +111,15 @@ function SidebarShell({
         <nav aria-label={sidebarLabel} className="flex w-full min-w-0 flex-col gap-4">
           {sections.map((section) => (
             <div key={section.id} className="flex min-w-0 flex-col gap-1">
-              {section.label && !collapsed ? (
-                <p className="px-2 font-dotmatrix text-[0.65rem] tracking-wide text-muted-foreground uppercase">
+              {section.label ? (
+                <p
+                  aria-hidden={collapsed || undefined}
+                  className={cn(
+                    "overflow-hidden px-2 font-dotmatrix text-[0.65rem] tracking-wide text-muted-foreground uppercase",
+                    "transition-[max-height,opacity] duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none",
+                    collapsed ? "max-h-0 opacity-0" : "max-h-6 opacity-100",
+                  )}
+                >
                   {section.label}
                 </p>
               ) : null}
@@ -120,8 +135,10 @@ function SidebarShell({
                         aria-label={collapsed ? item.label : undefined}
                         onClick={() => select(item)}
                         className={cn(
-                          "flex w-full min-w-0 items-center gap-2 rounded-lg px-2.5 py-1.5 text-left text-sm font-normal outline-none transition-[background-color,color] duration-200 ease-[var(--ease-snappy)] focus-visible:ring-3 focus-visible:ring-ring/50",
-                          collapsed && "justify-center px-0",
+                          "flex min-h-9 w-full min-w-0 items-center gap-2 rounded-lg px-2.5 py-1.5 text-left text-sm font-normal outline-none",
+                          "transition-[background-color,color,transform] duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none",
+                          "focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-[0.99] max-sm:min-h-11",
+                          collapsed && "justify-center gap-0 px-0",
                           selected
                             ? "bg-accent text-foreground"
                             : "text-muted-foreground hover:bg-accent/60 hover:text-foreground",
@@ -130,16 +147,22 @@ function SidebarShell({
                         <span aria-hidden className="flex shrink-0 items-center">
                           {item.icon}
                         </span>
-                        {!collapsed ? (
-                          <>
-                            <span className="min-w-0 flex-1 truncate">{item.label}</span>
-                            {item.badge ? (
-                              <span className="shrink-0 rounded-full bg-muted px-1.5 py-0.5 font-dotmatrix text-[0.65rem] text-muted-foreground tabular-nums">
-                                {item.badge}
-                              </span>
-                            ) : null}
-                          </>
-                        ) : null}
+                        <span
+                          data-slot="sidebar-shell-item-label"
+                          aria-hidden={collapsed || undefined}
+                          className={cn(
+                            "flex min-w-0 flex-1 items-center gap-2 overflow-hidden",
+                            "transition-[max-width,opacity] duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none",
+                            collapsed ? "max-w-0 opacity-0" : "max-w-full opacity-100",
+                          )}
+                        >
+                          <span className="min-w-0 flex-1 truncate">{item.label}</span>
+                          {item.badge ? (
+                            <span className="shrink-0 rounded-full bg-muted px-1.5 py-0.5 font-dotmatrix text-[0.65rem] text-muted-foreground tabular-nums">
+                              {item.badge}
+                            </span>
+                          ) : null}
+                        </span>
                       </button>
                     </li>
                   )
@@ -149,8 +172,20 @@ function SidebarShell({
           ))}
         </nav>
 
-        {footer && !collapsed ? (
-          <div className="mt-auto w-full border-t border-border/35 pt-3">{footer}</div>
+        {footer ? (
+          <div
+            aria-hidden={collapsed || undefined}
+            inert={collapsed || undefined}
+            className={cn(
+              "mt-auto grid w-full overflow-hidden",
+              "transition-[grid-template-rows,opacity] duration-300 ease-[var(--ease-smooth)] motion-reduce:transition-none",
+              collapsed
+                ? "grid-rows-[0fr] opacity-0"
+                : "grid-rows-[1fr] border-t border-border/35 pt-3 opacity-100",
+            )}
+          >
+            <div className="min-h-0 overflow-hidden">{footer}</div>
+          </div>
         ) : null}
       </aside>
 

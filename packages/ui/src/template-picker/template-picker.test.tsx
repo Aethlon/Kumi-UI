@@ -21,6 +21,22 @@ describe("TemplatePicker", () => {
     expect(screen.getByText(/Welcome aboard/)).toBeTruthy()
   })
 
+  it("tweens selection with brand tile, press scale and a popping preview", () => {
+    const { container } = render(<TemplatePicker />)
+    const selected = screen.getByRole("radio", { name: /release notes/i })
+    expect(selected.getAttribute("data-state")).toBe("selected")
+    expect(selected.className).toContain("active:scale-[0.98]")
+    expect(selected.className).toContain("min-h-11")
+    expect(selected.className).toContain("duration-150")
+    const tile = container.querySelector('[data-slot="template-picker-icon-tile"]')
+    expect(tile?.className).toContain("text-brand")
+    expect(container.querySelector('[data-slot="template-picker-preview"]')?.className).toContain("s02-pop-in")
+    expect(container.querySelector('[data-slot="template-picker"]')?.getAttribute("data-selected-id")).toBe("release")
+    fireEvent.click(screen.getByRole("radio", { name: /retro/i }))
+    expect(screen.getByRole("radio", { name: /retro/i }).getAttribute("data-state")).toBe("selected")
+    expect(screen.getByText(/preview · Retrospective/i)).toBeTruthy()
+  })
+
   it("hands the selected template to onTemplateSelect", () => {
     const onTemplateSelect = vi.fn()
     render(<TemplatePicker onTemplateSelect={onTemplateSelect} />)

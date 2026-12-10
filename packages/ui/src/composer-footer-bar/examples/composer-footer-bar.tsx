@@ -4,17 +4,55 @@ import { Button } from "@kumi/ui/button"
 import { ComposerField } from "@kumi/ui/composer-field"
 import { ComposerFooterBar } from "@kumi/ui/composer-footer-bar"
 
+const FRAMES = ["Type — watch the footer counter…", "Short draft", "A slightly longer draft that the footer counts", ""]
+
 export default function ComposerFooterBarDemo() {
-  const [value, setValue] = React.useState("")
+  const [value, setValue] = React.useState(FRAMES[0])
   const [sent, setSent] = React.useState("")
+  const [paused, setPaused] = React.useState(false)
+  const [handed, setHanded] = React.useState(false)
+  const stepRef = React.useRef(0)
+  const lastTextRef = React.useRef(FRAMES[0])
+  const reduced =
+    typeof window !== "undefined" &&
+    typeof window.matchMedia === "function" &&
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches
+
+  React.useEffect(() => {
+    if (reduced || paused || handed) return
+    const timer = window.setInterval(() => {
+      stepRef.current = (stepRef.current + 1) % FRAMES.length
+      const frame = FRAMES[stepRef.current]
+      if (frame === "") {
+        setSent(lastTextRef.current.trim())
+        setValue("")
+      } else {
+        lastTextRef.current = frame
+        setValue(frame)
+      }
+    }, 2600)
+    return () => window.clearInterval(timer)
+  }, [paused, handed, reduced])
 
   return (
-    <div className="flex w-full min-w-0 max-w-lg flex-1 flex-col gap-3">
+    <div
+      className="flex w-full min-w-0 max-w-lg flex-1 flex-col gap-3"
+      onMouseEnter={() => setPaused(true)}
+      onMouseLeave={() => setPaused(false)}
+      onFocus={() => setPaused(true)}
+      onBlur={() => setPaused(false)}
+      onPointerDownCapture={() => setHanded(true)}
+      onInputCapture={() => setHanded(true)}
+    >
       <div className="rounded-2xl border border-border/35 bg-card p-2">
         <ComposerField
           value={value}
-          onValueChange={setValue}
+          onValueChange={(next) => {
+            setHanded(true)
+            setValue(next)
+          }}
           onSubmit={(text) => {
+            setHanded(true)
             setSent(text)
             setValue("")
           }}
@@ -29,8 +67,11 @@ export default function ComposerFooterBarDemo() {
               variant="ghost"
               size="xs"
               disabled={value.length === 0}
-              onClick={() => setValue("")}
-              className="font-dotmatrix text-[0.65rem]"
+              onClick={() => {
+                setHanded(true)
+                setValue("")
+              }}
+              className="min-h-11 font-dotmatrix text-[0.65rem] sm:min-h-6"
             >
               clear
             </Button>

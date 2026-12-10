@@ -42,7 +42,8 @@ Slots: `layout-panel`, `layout-panel-header`, `layout-panel-title`, `layout-pane
 ## Accessibility
 
 - Renders a `<section>`; pass `aria-label` when the panel needs a landmark name distinct from its visible title.
-- Header/footer actions are real buttons with visible focus rings; body copy truncates/wraps at 390px.
+- Header/footer actions are real buttons with visible focus rings and 44px touch targets below `sm`; body copy truncates/wraps at 390px.
+- Header and footer rows stage their entrance (`s02-pop-in`); the example autoplays a calm variant loop that pauses on hover/focus, hands over on interaction and parks under `prefers-reduced-motion`.
 - Transitions collapse under `prefers-reduced-motion`.
 
 ## Do / don't

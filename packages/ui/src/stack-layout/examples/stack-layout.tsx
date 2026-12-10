@@ -1,4 +1,4 @@
-import { useState } from "react"
+import { useEffect, useRef, useState } from "react"
 
 import { Avatar, AvatarFallback } from "@kumi/ui/avatar"
 import { Button } from "@kumi/ui/button"
@@ -19,12 +19,55 @@ const ROWS = [
   { initials: "RP", name: "Ravi Poulsen", note: "Telemetry editor" },
 ]
 
+/* Living preview: calm autoplay of the primary state. Pauses on hover/focus,
+   hands over permanently on the first interaction, static under reduced
+   motion. */
+function useCalmLoop(step: () => void, intervalMs = 2600) {
+  const [paused, setPaused] = useState(false)
+  const [held, setHeld] = useState(false)
+  const [reduced, setReduced] = useState(() =>
+    typeof window === "undefined"
+      ? true
+      : !!window.matchMedia?.("(prefers-reduced-motion: reduce)").matches,
+  )
+  const stepRef = useRef(step)
+  stepRef.current = step
+
+  useEffect(() => {
+    const query = window.matchMedia?.("(prefers-reduced-motion: reduce)")
+    if (!query) return
+    const sync = () => setReduced(query.matches)
+    sync()
+    query.addEventListener?.("change", sync)
+    return () => query.removeEventListener?.("change", sync)
+  }, [])
+
+  useEffect(() => {
+    if (paused || held || reduced) return
+    const timer = window.setInterval(() => stepRef.current(), intervalMs)
+    return () => window.clearInterval(timer)
+  }, [paused, held, reduced, intervalMs])
+
+  return {
+    "data-autoplay": held ? "handed-over" : reduced ? "static" : paused ? "paused" : "on",
+    onMouseEnter: () => setPaused(true),
+    onMouseLeave: () => setPaused(false),
+    onFocusCapture: () => setPaused(true),
+    onBlurCapture: () => setPaused(false),
+    onPointerDownCapture: () => setHeld(true),
+    onKeyDownCapture: () => setHeld(true),
+  } as const
+}
+
 export default function StackLayoutDemo() {
   const [gap, setGap] = useState<Gap>("default")
   const [align, setAlign] = useState<Align>("stretch")
+  const loop = useCalmLoop(() =>
+    setGap((current) => GAPS[(GAPS.findIndex((option) => option.value === current) + 1) % GAPS.length].value),
+  )
 
   return (
-    <div className="flex w-full min-w-0 flex-col gap-3">
+    <div {...loop} className="flex w-full min-w-0 flex-col gap-3">
       <div className="flex flex-wrap items-center gap-2">
         {GAPS.map((option) => (
           <Button

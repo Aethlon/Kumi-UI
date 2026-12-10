@@ -22,6 +22,7 @@ function ModelSelector({
   defaultValue,
   onValueChange,
   placeholder = "Select model",
+  disabled = false,
   className,
 }: {
   models: ModelOption[]
@@ -29,6 +30,7 @@ function ModelSelector({
   defaultValue?: string
   onValueChange?: (value: string) => void
   placeholder?: string
+  disabled?: boolean
   className?: string
 }) {
   const providers = Array.from(
@@ -39,12 +41,17 @@ function ModelSelector({
     <Select
       value={value}
       defaultValue={defaultValue}
+      disabled={disabled}
       onValueChange={(next) => onValueChange?.(String(next))}
     >
-      <SelectTrigger data-slot="model-selector" className={cn("w-fit", className)}>
+      <SelectTrigger
+        data-slot="model-selector"
+        aria-label="Model"
+        className={cn("w-fit max-w-full min-h-11 transition-[background-color,box-shadow,transform] duration-150 ease-[var(--ease-snappy)] active:scale-[0.98] motion-reduce:transition-none sm:min-h-0", className)}
+      >
         <SelectValue placeholder={placeholder} />
       </SelectTrigger>
-      <SelectContent>
+      <SelectContent className="max-w-[calc(100vw-1.5rem)] overscroll-contain">
         {providers.map((provider) => (
           <SelectGroup key={provider}>
             <SelectLabel>{provider}</SelectLabel>

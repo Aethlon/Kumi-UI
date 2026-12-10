@@ -28,14 +28,17 @@ function LayoutFooter({
         {meta ? (
           <span
             data-slot="layout-footer-meta"
-            className="shrink-0 font-dotmatrix text-[0.65rem] tracking-wider text-muted-foreground uppercase"
+            className="shrink-0 font-dotmatrix text-[0.65rem] tracking-wider text-muted-foreground tabular-nums uppercase transition-colors duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none"
           >
             {meta}
           </span>
         ) : null}
       </div>
       {actions ? (
-        <div data-slot="layout-footer-actions" className="flex shrink-0 items-center gap-2">
+        <div
+          data-slot="layout-footer-actions"
+          className="flex shrink-0 items-center gap-2 [&_[data-slot=button]]:min-h-11 sm:[&_[data-slot=button]]:min-h-0"
+        >
           {actions}
         </div>
       ) : null}

@@ -41,8 +41,9 @@ export default function SplitButtonDemo() {
 
 ## Motion
 
-- Micro-interactions use ease-snappy (250ms); entrances use ease-smooth (550ms) — eased tweens only, never spring physics.
-- prefers-reduced-motion collapses animation globally; new motion must not fight it.
+- Both halves share the Button press feedback (`active:scale`), and the chevron rotates 180° with `--ease-snappy` while the menu is open.
+- On coarse pointers both halves grow to a 44px touch target; the menu trigger is disabled when `items` is empty.
+- The example autoplays the variant cycle (~2.6s), pauses on hover or focus, hands over permanently on interaction, and stays static under `prefers-reduced-motion`.
 
 ## When to use
 

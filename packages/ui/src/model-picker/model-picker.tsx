@@ -39,7 +39,7 @@ function SegmentedMeter({
   const clamped = clamp01(value)
   const filled = Math.round(clamped * 5)
   return (
-    <span className="grid min-w-0 gap-1">
+    <span className="grid min-w-0 gap-1" data-active={active || undefined}>
       <span className="flex items-center justify-between gap-2">
         <span className="font-dotmatrix text-[0.65rem] tracking-widest text-muted-foreground uppercase">
           {label}
@@ -52,8 +52,9 @@ function SegmentedMeter({
         {Array.from({ length: 5 }, (_, index) => (
           <span
             key={index}
+            data-filled={active && index < filled ? "true" : undefined}
             className={cn(
-              "h-1.5 flex-1 rounded-full transition-colors duration-200",
+              "h-1.5 flex-1 rounded-full transition-[background-color,opacity] duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none",
               active && index < filled ? "bg-brand" : "bg-muted",
             )}
             style={{ transitionDelay: `${index * 30}ms` }}
@@ -124,7 +125,7 @@ function ModelPicker({
           render={
             <Button
               variant="secondary"
-              className="w-full justify-between gap-2"
+              className="w-full justify-between gap-2 max-sm:min-h-11"
               aria-label="Select model"
             />
           }
@@ -132,7 +133,7 @@ function ModelPicker({
           <span className="truncate">{selected?.label ?? placeholder}</span>
           <ChevronDownIcon
             className={cn(
-              "shrink-0 text-muted-foreground transition-transform duration-200 ease-[var(--ease-snappy)]",
+              "shrink-0 text-muted-foreground transition-transform duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none",
               open && "rotate-180",
             )}
           />
@@ -157,6 +158,7 @@ function ModelPicker({
                   key={model.id}
                   type="button"
                   aria-pressed={active}
+                  data-selected={active || undefined}
                   aria-label={`${model.label}, ${model.provider}, quality ${Math.round(clamp01(model.quality) * 100)}, speed ${Math.round(clamp01(model.speed) * 100)}, ${model.price}`}
                   onClick={() => select(model)}
                   onMouseEnter={() => setHoveredId(model.id)}
@@ -172,7 +174,7 @@ function ModelPicker({
                     )
                   }
                   className={cn(
-                    "w-full rounded-lg px-2.5 py-2 text-left transition-colors duration-200 ease-[var(--ease-snappy)] outline-none focus-visible:ring-3 focus-visible:ring-ring/50",
+                    "w-full rounded-lg px-2.5 py-2 text-left outline-none transition-[background-color,color,transform] duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none active:scale-[0.98] focus-visible:ring-3 focus-visible:ring-ring/50",
                     active
                       ? "bg-muted text-foreground"
                       : "text-muted-foreground hover:bg-muted/60 hover:text-foreground",
@@ -192,7 +194,7 @@ function ModelPicker({
                     </span>
                     <span className="flex size-4 shrink-0 items-center justify-center">
                       {active ? (
-                        <CheckIcon className="size-4 text-brand" />
+                        <CheckIcon className="s02-check-pop size-4 text-brand" />
                       ) : null}
                     </span>
                   </span>
@@ -228,7 +230,10 @@ function ModelPicker({
             </Label>
             <span className="flex items-center gap-3">
               {hoveredModel?.ttft ? (
-                <span className="font-dotmatrix text-xs text-muted-foreground tabular-nums">
+                <span
+                  key={hoveredModel.id}
+                  className="s02-pop-in font-dotmatrix text-xs text-muted-foreground tabular-nums"
+                >
                   ~{hoveredModel.ttft} · {hoveredModel.price}
                 </span>
               ) : null}

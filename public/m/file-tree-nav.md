@@ -42,3 +42,9 @@ basic tree keyboard contract (arrows + Home/End).
 
 - Do set `kind` from extensions so icons stay truthful.
 - Don't use it for folder-only browsing — FolderTree is the leaner surface.
+
+## Micro-interactions
+
+- Rows are 44px targets with press polish (`active:scale-[0.98]` + accent tint, 120ms), folder counts that pop (`s02-pop-in`, keyed) when they change, and child groups entering with the `s02-list-in` stagger.
+- Optional `onLongPress` (500ms hold with a filling brand bar; movement > 8px, release, or Escape cancels) is a shortcut only — the row button is the visible equivalent activation, and Shift+F10 / ContextMenu on the focused row fires the same callback. Its following click is swallowed.
+- The example cycles the active file every 2.8s (hover/focus pauses, first interaction stops the loop for good); no autoplay under reduced motion.

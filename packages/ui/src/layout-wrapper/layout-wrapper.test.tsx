@@ -39,4 +39,17 @@ describe("LayoutWrapperExample", () => {
     expect(root?.getAttribute("data-width")).toBe("full")
     expect(screen.getByText(/Width full/)).toBeTruthy()
   })
+
+  it("crossfades the column content and hands the loop over on interaction", () => {
+    const { container } = render(<Example />)
+    const stage = container.querySelector("[data-autoplay]")
+
+    expect(stage?.getAttribute("data-autoplay")).toBe("static")
+    expect(container.querySelector('[data-slot="layout-wrapper-card"]')?.className).toContain(
+      "s02-pop-in",
+    )
+
+    fireEvent.pointerDown(stage as Element)
+    expect(stage?.getAttribute("data-autoplay")).toBe("handed-over")
+  })
 })

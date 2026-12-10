@@ -2,6 +2,7 @@ import { cleanup, fireEvent, render, screen } from "@testing-library/react"
 import { afterEach, describe, expect, it, vi } from "vitest"
 
 import { InputBar } from "./input-bar"
+import Example from "./examples/input-bar"
 import { inputBarVariants } from "./input-bar.variants"
 
 afterEach(cleanup)
@@ -37,6 +38,24 @@ describe("InputBar", () => {
     const field = screen.getByLabelText("Input") as HTMLInputElement
     expect(field.getAttribute("type")).toBe("search")
     expect(field.getAttribute("placeholder")).toBe("Search…")
+  })
+
+  it("marks empty and filled states and keeps 44px touch targets", () => {
+    const { container } = render(<InputBar onSubmit={() => {}} />)
+    const form = container.querySelector('[data-slot="input-bar"]') as HTMLElement
+    expect(form.getAttribute("data-state")).toBe("empty")
+    fireEvent.change(screen.getByLabelText("Input"), { target: { value: "hello" } })
+    expect(form.getAttribute("data-state")).toBe("filled")
+    expect((screen.getByLabelText("Input") as HTMLElement).className).toContain("max-sm:min-h-11")
+    expect(screen.getByRole("button", { name: "Send message" }).className).toContain("max-sm:size-11")
+  })
+
+  it("living example marks its autoplay state and hands over on interaction", () => {
+    render(<Example />)
+    const root = document.querySelector("[data-autoplay]") as HTMLElement
+    expect(root.getAttribute("data-autoplay")).toBe("static")
+    fireEvent.pointerDown(root)
+    expect(root.getAttribute("data-autoplay")).toBe("handed-over")
   })
 
   it("inputBarVariants maps inline to a borderless row", () => {

@@ -60,8 +60,9 @@ export default function MeasureDemo() {
 
 ## Motion
 
-- Micro-interactions use ease-snappy (250ms); entrances use ease-smooth (550ms) — eased tweens only, never spring physics.
-- prefers-reduced-motion collapses animation globally; new motion must not fight it.
+- `max-width` is a layout property: the column snaps between sizes and the copy crossfades (`s02-pop-in` on keyed content in the example) instead of tweening the box.
+- Controls carry hover, pressed (`active:scale-[0.98]`) and focus-visible states; they are 44px tall on touch screens.
+- The example autoplays a calm size loop that pauses on hover/focus, hands over on interaction and parks under `prefers-reduced-motion`.
 
 ## When to use
 

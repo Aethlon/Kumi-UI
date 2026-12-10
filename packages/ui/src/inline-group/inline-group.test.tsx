@@ -52,11 +52,12 @@ describe("InlineGroup", () => {
 })
 
 describe("InlineGroupExample", () => {
-  it("cycles separator and alignment", () => {
-    render(<Example />)
-    fireEvent.click(screen.getByRole("button", { name: "pipe" }))
-    expect(screen.getByText(/Separator pipe/)).toBeTruthy()
-    fireEvent.click(screen.getByRole("button", { name: "end" }))
-    expect(screen.getByText(/align end/)).toBeTruthy()
+  it("stays static under reduced motion and hands over on interaction", () => {
+    const { container } = render(<Example />)
+    expect(container.querySelector('[data-autoplay="static"]')).toBeTruthy()
+    expect(screen.getByText("Separator dot - align start")).toBeTruthy()
+
+    fireEvent.pointerDown(container.querySelector("[data-autoplay]") as HTMLElement)
+    expect(container.querySelector('[data-autoplay="handed-over"]')).toBeTruthy()
   })
 })

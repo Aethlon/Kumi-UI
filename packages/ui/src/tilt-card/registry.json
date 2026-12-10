@@ -19,5 +19,6 @@
     "keyboardNavigation": true,
     "responsive": true,
     "reducedMotion": true
-  }
+  },
+  "registryDependencies": ["@kumi/utils"]
 }

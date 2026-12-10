@@ -1,29 +1,46 @@
 import * as React from "react"
 
-import { Button } from "@kumi/ui/button"
 import { LayoutBody } from "@kumi/ui/layout-body"
 import { LayoutFrame } from "@kumi/ui/layout-frame"
 import { LayoutHeader } from "@kumi/ui/layout-header"
-import { Eye, EyeSlash } from "@phosphor-icons/react"
+
+/* Living preview: a calm autoplay of the primary state change. It pauses on
+   hover/focus, hands over permanently on the first user interaction, and stays
+   static under prefers-reduced-motion. */
+function useLivingLoop(step: () => void, intervalMs = 2600) {
+  const [paused, setPaused] = React.useState(false)
+  const [handedOver, setHandedOver] = React.useState(false)
+  const stepRef = React.useRef(step)
+  stepRef.current = step
+  const reduceMotion =
+    typeof window !== "undefined" &&
+    !!window.matchMedia?.("(prefers-reduced-motion: reduce)").matches
+
+  React.useEffect(() => {
+    if (paused || handedOver || reduceMotion) return
+    const timer = window.setInterval(() => stepRef.current(), intervalMs)
+    return () => window.clearInterval(timer)
+  }, [paused, handedOver, reduceMotion, intervalMs])
+
+  return {
+    "data-autoplay": handedOver ? "handed-over" : reduceMotion ? "static" : paused ? "paused" : "on",
+    onMouseEnter: () => setPaused(true),
+    onMouseLeave: () => setPaused(false),
+    onFocus: () => setPaused(true),
+    onBlur: () => setPaused(false),
+    onPointerDown: () => setHandedOver(true),
+    onKeyDown: () => setHandedOver(true),
+  }
+}
 
 export default function LayoutHeaderExample() {
-  const [showMeta, setShowMeta] = React.useState(true)
-  const [sticky, setSticky] = React.useState(false)
+  const [step, setStep] = React.useState(0)
+  const loop = useLivingLoop(() => setStep((value) => value + 1))
+  const showMeta = step % 2 === 0
+  const sticky = Math.floor(step / 2) % 2 === 1
 
   return (
-    <div className="flex w-full max-w-lg flex-col gap-3">
-      <div className="flex flex-wrap gap-1.5" role="group" aria-label="Header options">
-        <Button
-          type="button"
-          size="sm"
-          variant={sticky ? "default" : "secondary"}
-          aria-pressed={sticky}
-          onClick={() => setSticky((value) => !value)}
-          className="min-h-9 flex-1 sm:min-h-7 sm:flex-none"
-        >
-          Sticky
-        </Button>
-      </div>
+    <div className="flex w-full max-w-lg flex-col gap-3" {...loop}>
       <div className="h-56 overflow-hidden rounded-lg border border-border/35">
         <LayoutFrame fillHeight>
           <LayoutHeader
@@ -31,24 +48,6 @@ export default function LayoutHeaderExample() {
             title="Workspace"
             description="Page banner inside a layout frame"
             meta={showMeta ? "#WS-01 | 08:42" : undefined}
-            actions={
-              <Button
-                type="button"
-                size="sm"
-                variant="secondary"
-                aria-pressed={showMeta}
-                aria-label={showMeta ? "Hide header meta" : "Show header meta"}
-                onClick={() => setShowMeta((value) => !value)}
-                className="min-h-9 sm:min-h-7"
-              >
-                {showMeta ? (
-                  <Eye data-icon="inline-start" weight="light" />
-                ) : (
-                  <EyeSlash data-icon="inline-start" weight="light" />
-                )}
-                Meta
-              </Button>
-            }
           />
           <LayoutBody density="comfortable">
             <p className="text-sm font-normal">
@@ -56,7 +55,8 @@ export default function LayoutHeaderExample() {
               inside a bordered instrument.
             </p>
             <p className="text-sm font-normal text-muted-foreground">
-              Toggle sticky to pin the banner, or hide the dotmatrix meta with the header action.
+              The meta chip mounts and unmounts on a calm loop; sticky pins the banner with an
+              opaque fill.
             </p>
           </LayoutBody>
         </LayoutFrame>

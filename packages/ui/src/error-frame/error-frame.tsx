@@ -31,20 +31,30 @@ function ErrorFrame({
   const actionNode =
     action ??
     (onAction ? (
-      <EmptyAction onClick={onAction}>{actionLabel ?? "Try again"}</EmptyAction>
+      <EmptyAction onClick={onAction} className="max-sm:min-h-11">
+        {actionLabel ?? "Try again"}
+      </EmptyAction>
     ) : null)
 
   return (
     <div
       data-slot="error-frame"
+      data-variant={variant ?? "default"}
       role="alert"
-      className={cn(errorFrameVariants({ variant, size }), className)}
+      className={cn(
+        errorFrameVariants({ variant, size }),
+        "s02-pop-in [animation-duration:var(--duration-menu)] motion-reduce:animate-none",
+        className,
+      )}
       {...props}
     >
       <Empty className="gap-3 p-0">
         <EmptyHeader className="gap-2.5">
           {glyph ? (
-            <EmptyMedia variant="icon" className="rounded-lg text-rx-rose">
+            <EmptyMedia
+              variant="icon"
+              className="rounded-lg text-rx-rose transition-[background-color,color,transform] duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none"
+            >
               {glyph}
             </EmptyMedia>
           ) : null}

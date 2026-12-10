@@ -21,6 +21,13 @@ A live words / characters / reading-time readout computed from a `value` prop, r
 | variant | `"default" \| "quiet"` | `"default"` | Bordered pill or flush |
 | size | `"sm" \| "md"` | `"md"` | Density |
 
+## Motion & state
+
+- The root exposes `data-state` (`ok` / `over`) and each segment carries `data-over` when it exceeds its limit.
+- Every figure re-settles with a short eased `s02-pop-in` when it changes; nothing counts up in the background.
+- Over-limit segments add a rose dot and the printed words “over limit” next to the figure, so colour is never the only signal.
+- `prefers-reduced-motion` collapses the pop to its end state.
+
 ## Accessibility
 
 The readout is a `role="status"` region with `aria-live="polite"`; its `aria-label` is the full sentence (`4 words, 21 chars, < 1 min read`), including over-limit notes, so screen readers hear the same summary sighted users see.

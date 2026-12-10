@@ -1,10 +1,37 @@
-﻿import { cleanup, fireEvent, render, screen } from "@testing-library/react"
+﻿import { act, cleanup, fireEvent, render, screen } from "@testing-library/react"
 import { afterEach, describe, expect, it, vi } from "vitest"
 
 import { FocusScope } from "./focus-scope"
 import { focusScopeVariants } from "./focus-scope.variants"
+import Example from "./examples/focus-scope"
 
 afterEach(cleanup)
+
+/* jsdom's setup reports prefers-reduced-motion as matching; opt this file into
+   "motion allowed" only for the autoplay assertion, then restore. */
+function allowMotion() {
+  const original = window.matchMedia
+  Object.defineProperty(window, "matchMedia", {
+    configurable: true,
+    writable: true,
+    value: (query: string) => ({
+      matches: false,
+      media: query,
+      onchange: null,
+      addListener: () => {},
+      removeListener: () => {},
+      addEventListener: () => {},
+      removeEventListener: () => {},
+      dispatchEvent: () => false,
+    }),
+  })
+  return () =>
+    Object.defineProperty(window, "matchMedia", {
+      configurable: true,
+      writable: true,
+      value: original,
+    })
+}
 
 function ui(enabled: boolean, onEscape?: () => void) {
   return (
@@ -71,8 +98,53 @@ describe("FocusScope", () => {
     expect(document.activeElement).toBe(outside)
   })
 
-  it("contained variant draws a token border box", () => {
+  it("contained variant draws a token border box that settles when the trap engages", () => {
     expect(focusScopeVariants({ variant: "contained" })).toContain("border-border/35")
     expect(focusScopeVariants({ variant: "contained" })).toContain("bg-card")
+    expect(focusScopeVariants({ variant: "contained" })).toContain(
+      "data-[enabled=true]:ring-ring/30",
+    )
+    expect(focusScopeVariants({})).toContain("focus-visible:ring-ring/50")
+  })
+
+  it("exposes the enabled state on the scope element", () => {
+    const { container, rerender } = render(<FocusScope enabled={false}>inside</FocusScope>)
+    const root = container.querySelector('[data-slot="focus-scope"]')
+    expect(root?.getAttribute("data-enabled")).toBe("false")
+    rerender(<FocusScope enabled>inside</FocusScope>)
+    expect(root?.getAttribute("data-enabled")).toBe("true")
+  })
+})
+
+describe("FocusScopeExample", () => {
+  it("stays static under prefers-reduced-motion with the trap engaged", () => {
+    const { container } = render(<Example />)
+    expect(container.querySelector('[data-autoplay="static"]')).toBeTruthy()
+    expect(container.querySelector('[data-slot="focus-scope"]')?.getAttribute("data-enabled")).toBe(
+      "true",
+    )
+  })
+
+  it("autoplays the trap state and hands over on interaction", () => {
+    const restore = allowMotion()
+    vi.useFakeTimers()
+    try {
+      const { container } = render(<Example />)
+      const stage = container.querySelector("[data-autoplay]") as HTMLElement
+      const scope = () => container.querySelector('[data-slot="focus-scope"]')
+      expect(stage.getAttribute("data-autoplay")).toBe("on")
+      expect(scope()?.getAttribute("data-enabled")).toBe("true")
+
+      act(() => vi.advanceTimersByTime(2600))
+      expect(scope()?.getAttribute("data-enabled")).toBe("false")
+
+      fireEvent.pointerDown(stage)
+      expect(stage.getAttribute("data-autoplay")).toBe("handed-over")
+      act(() => vi.advanceTimersByTime(5200))
+      expect(scope()?.getAttribute("data-enabled")).toBe("false")
+    } finally {
+      vi.useRealTimers()
+      restore()
+    }
   })
 })

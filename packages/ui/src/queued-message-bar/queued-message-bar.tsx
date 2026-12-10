@@ -23,22 +23,31 @@ function QueuedMessageBar({
   return (
     <div
       data-slot="queued-message-bar"
-      aria-live="polite"
-      className={cn("flex w-full flex-col gap-1.5", className)}
+      data-count={items.length}
+      className={cn("flex w-full min-w-0 flex-col gap-1.5", className)}
     >
       <div className="flex items-center gap-2 px-1">
+        <span
+          aria-hidden
+          className="size-1.5 shrink-0 rounded-full bg-brand transition-colors duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none"
+        />
         <span className="font-dotmatrix text-[0.65rem] tracking-widest text-muted-foreground uppercase">
           Queued
         </span>
-        <span className="font-dotmatrix text-[0.65rem] text-muted-foreground tabular-nums">
+        <span
+          key={items.length}
+          data-slot="queued-message-bar-count"
+          aria-live="polite"
+          className="s02-pop-in font-dotmatrix text-[0.65rem] text-muted-foreground tabular-nums"
+        >
           {items.length}
         </span>
       </div>
-      <ul className="flex flex-col gap-1.5">
+      <ul className="s02-list-in flex max-h-64 flex-col gap-1.5 overflow-y-auto overscroll-contain">
         {items.map((item, index) => (
           <li
             key={item.id}
-            className="flex items-center gap-2 rounded-lg bg-muted px-3 py-2"
+            className="flex min-w-0 items-center gap-2 rounded-lg bg-muted px-3 py-1.5 transition-[background-color] duration-150 ease-[var(--ease-snappy)] hover:bg-accent motion-reduce:transition-none sm:py-2"
           >
             <span
               aria-hidden
@@ -58,7 +67,7 @@ function QueuedMessageBar({
                 size="xs"
                 aria-label={`Send now: ${item.text}`}
                 onClick={() => onSendNow(item.id)}
-                className="shrink-0 text-brand hover:bg-brand/10 hover:text-brand"
+                className="min-h-11 shrink-0 text-brand transition-[background-color,color,transform] duration-150 ease-[var(--ease-snappy)] hover:bg-brand/10 hover:text-brand active:scale-[0.98] motion-reduce:transition-none sm:min-h-6"
               >
                 Send now
               </Button>
@@ -69,7 +78,7 @@ function QueuedMessageBar({
                 size="icon-xs"
                 aria-label={`Remove queued message: ${item.text}`}
                 onClick={() => onRemove(item.id)}
-                className="shrink-0"
+                className="size-11 shrink-0 transition-[background-color,color,transform] duration-150 ease-[var(--ease-snappy)] active:scale-[0.98] motion-reduce:transition-none sm:size-6"
               >
                 <XIcon />
               </Button>

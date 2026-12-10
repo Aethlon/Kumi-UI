@@ -643,6 +643,7 @@
       "registryDependencies": [
         "agent-ui",
         "lattice-loader",
+        "presence",
         "status-indicator",
         "utils"
       ]
@@ -695,7 +696,8 @@
         }
       ],
       "dependencies": [
-        "@phosphor-icons/react"
+        "@phosphor-icons/react",
+        "motion"
       ],
       "registryDependencies": [
         "agent-ui",
@@ -954,6 +956,7 @@
         "card",
         "chip",
         "icons",
+        "motion",
         "separator",
         "stat",
         "status-indicator",
@@ -992,12 +995,14 @@
         }
       ],
       "dependencies": [
-        "@phosphor-icons/react"
+        "@phosphor-icons/react",
+        "motion"
       ],
       "registryDependencies": [
         "agent-ui",
         "badge",
         "button",
+        "motion",
         "utils"
       ]
     },
@@ -1029,12 +1034,14 @@
         }
       ],
       "dependencies": [
-        "@phosphor-icons/react"
+        "@phosphor-icons/react",
+        "motion"
       ],
       "registryDependencies": [
         "agent-ui",
         "button",
         "input",
+        "motion",
         "progress",
         "utils"
       ]
@@ -1106,7 +1113,8 @@
         }
       ],
       "dependencies": [
-        "@phosphor-icons/react"
+        "@phosphor-icons/react",
+        "motion"
       ],
       "registryDependencies": [
         "agent-ui",
@@ -1126,10 +1134,12 @@
         }
       ],
       "dependencies": [
-        "@phosphor-icons/react"
+        "@phosphor-icons/react",
+        "motion"
       ],
       "registryDependencies": [
         "agent-ui",
+        "motion",
         "utils"
       ]
     },
@@ -1155,7 +1165,7 @@
     {
       "name": "agent-router",
       "type": "registry:ui",
-      "title": "Agent router",
+      "title": "Agent Router",
       "description": "A request routed across agent candidates with confidence scores — and a sent-to-a-person fallback when confidence runs low.",
       "files": [
         {
@@ -1251,7 +1261,7 @@
     {
       "name": "agent-settings-panel",
       "type": "registry:ui",
-      "title": "Agent settings",
+      "title": "Agent Settings Panel",
       "description": "Per-agent name, temperature, step limit and tool selection.",
       "files": [
         {
@@ -1272,7 +1282,7 @@
     {
       "name": "agent-state-machine",
       "type": "registry:ui",
-      "title": "Agent state machine",
+      "title": "Agent State Machine",
       "description": "Run states as nodes with curved transitions and per-edge counts.",
       "files": [
         {
@@ -1308,7 +1318,7 @@
     {
       "name": "agent-steering",
       "type": "registry:ui",
-      "title": "Agent steering",
+      "title": "Agent Steering",
       "description": "Queue a note for a running agent or interrupt it now; applied notes join the plan.",
       "files": [
         {
@@ -1348,7 +1358,7 @@
     {
       "name": "agent-time-split",
       "type": "registry:ui",
-      "title": "Agent time split",
+      "title": "Agent Time Split",
       "description": "Tick breakdown of working, tool, wait, and idle durations.",
       "files": [
         {
@@ -1367,7 +1377,7 @@
     {
       "name": "agent-timing",
       "type": "registry:ui",
-      "title": "Agent timing",
+      "title": "Agent Timing",
       "description": "Digital signal timing waveform across cooperating agents.",
       "files": [
         {
@@ -1386,7 +1396,7 @@
     {
       "name": "agent-trail",
       "type": "registry:ui",
-      "title": "Agent trail",
+      "title": "Agent Trail",
       "description": "Quiet dotted rail of run steps with a live expanded step and an approval pause.",
       "files": [
         {
@@ -1858,7 +1868,8 @@
         }
       ],
       "dependencies": [
-        "@phosphor-icons/react"
+        "@phosphor-icons/react",
+        "motion"
       ],
       "registryDependencies": [
         "agent-ui",
@@ -1900,11 +1911,15 @@
           "type": "registry:ui"
         }
       ],
+      "dependencies": [
+        "motion"
+      ],
       "registryDependencies": [
         "badge",
         "button",
         "empty",
         "icons",
+        "motion",
         "utils"
       ]
     },
@@ -2252,6 +2267,7 @@
         "dialog",
         "file-icon",
         "icons",
+        "use-mobile",
         "utils"
       ]
     },
@@ -2269,6 +2285,7 @@
       "registryDependencies": [
         "chip",
         "file-icon",
+        "use-mobile",
         "utils"
       ]
     },
@@ -2477,7 +2494,8 @@
         }
       ],
       "dependencies": [
-        "@base-ui/react"
+        "@base-ui/react",
+        "class-variance-authority"
       ],
       "registryDependencies": [
         "utils"
@@ -2815,7 +2833,7 @@
       "name": "blur-text",
       "type": "registry:ui",
       "title": "Blur text",
-      "description": "Word-by-word blur-to-clear heading reveal on entering view.",
+      "description": "Blur-to-clear text reveal, split by word or character.",
       "files": [
         {
           "path": ".kumi-registry/blur-text.tsx",
@@ -2866,6 +2884,7 @@
       "registryDependencies": [
         "badge",
         "button",
+        "use-mobile",
         "utils"
       ]
     },
@@ -3099,8 +3118,7 @@
       ],
       "dependencies": [
         "@base-ui/react",
-        "@phosphor-icons/react",
-        "class-variance-authority"
+        "@phosphor-icons/react"
       ],
       "registryDependencies": [
         "badge",
@@ -4058,6 +4076,7 @@
       ],
       "registryDependencies": [
         "checkbox",
+        "use-mobile",
         "utils"
       ]
     },
@@ -4158,6 +4177,7 @@
       ],
       "registryDependencies": [
         "icons",
+        "use-mobile",
         "utils"
       ]
     },
@@ -5364,8 +5384,8 @@
     {
       "name": "conflict-radar",
       "type": "registry:ui",
-      "title": "Conflict radar",
-      "description": "Concurrent branch conflict resolver with merge gate.",
+      "title": "Conflict Radar",
+      "description": "Per-file merge conflicts with one resolution pick per branch and a merge action.",
       "files": [
         {
           "path": ".kumi-registry/conflict-radar.tsx",
@@ -5935,12 +5955,15 @@
       "name": "count-up",
       "type": "registry:ui",
       "title": "Count up",
-      "description": "Animates a number from zero to its value on mount.",
+      "description": "Animates a number to its value without shifting the layout.",
       "files": [
         {
           "path": ".kumi-registry/count-up.tsx",
           "type": "registry:ui"
         }
+      ],
+      "registryDependencies": [
+        "utils"
       ]
     },
     {
@@ -7382,6 +7405,7 @@
         "bubble",
         "button",
         "message",
+        "use-mobile",
         "utils"
       ]
     },
@@ -7581,6 +7605,7 @@
       "registryDependencies": [
         "button",
         "message-reactions",
+        "use-mobile",
         "utils"
       ]
     },
@@ -8155,7 +8180,6 @@
       "registryDependencies": [
         "button",
         "icons",
-        "status-indicator",
         "utils"
       ]
     },
@@ -8639,6 +8663,7 @@
       "registryDependencies": [
         "file-icon",
         "icons",
+        "use-mobile",
         "utils"
       ]
     },
@@ -8692,6 +8717,7 @@
         "@phosphor-icons/react"
       ],
       "registryDependencies": [
+        "use-mobile",
         "utils"
       ]
     },
@@ -8958,6 +8984,7 @@
         "@phosphor-icons/react"
       ],
       "registryDependencies": [
+        "use-mobile",
         "utils"
       ]
     },
@@ -9901,7 +9928,7 @@
       "name": "heartbeat-monitor",
       "type": "registry:ui",
       "title": "Heartbeat Monitor",
-      "description": "Liveness card with a static pulse trace, status dot and word, and last-beat time in dotmatrix.",
+      "description": "Liveness card with a pulse trace, status dot and word, and last-beat time in dotmatrix.",
       "files": [
         {
           "path": ".kumi-registry/heartbeat-monitor.tsx",
@@ -10205,7 +10232,8 @@
       ],
       "registryDependencies": [
         "button",
-        "tooltip"
+        "tooltip",
+        "utils"
       ]
     },
     {
@@ -10292,6 +10320,7 @@
         "button",
         "icons",
         "progress",
+        "use-mobile",
         "utils"
       ]
     },
@@ -10392,6 +10421,7 @@
       "registryDependencies": [
         "badge",
         "button",
+        "use-mobile",
         "utils"
       ]
     },
@@ -10617,6 +10647,7 @@
         "button",
         "input",
         "label",
+        "use-mobile",
         "utils"
       ]
     },
@@ -11188,7 +11219,7 @@
       "name": "kanban-board",
       "type": "registry:ui",
       "title": "Kanban Board",
-      "description": "Kumi Kanban Board component.",
+      "description": "Horizontally scrollable columns of draggable cards, with keyboard move controls and a polite live region for every move.",
       "files": [
         {
           "path": ".kumi-registry/kanban-board.tsx",
@@ -12473,6 +12504,7 @@
         "badge",
         "media-card",
         "media-card.types",
+        "use-mobile",
         "utils"
       ]
     },
@@ -12514,6 +12546,7 @@
         "button",
         "media-card",
         "media-card.types",
+        "use-mobile",
         "utils"
       ]
     },
@@ -12848,6 +12881,7 @@
       "registryDependencies": [
         "avatar",
         "tooltip",
+        "use-mobile",
         "utils"
       ]
     },
@@ -12867,7 +12901,6 @@
       ],
       "registryDependencies": [
         "icon-button",
-        "icons",
         "separator",
         "utils"
       ]
@@ -12889,6 +12922,7 @@
       "registryDependencies": [
         "icon-button",
         "message-actions",
+        "use-mobile",
         "utils"
       ]
     },
@@ -12994,6 +13028,7 @@
       "registryDependencies": [
         "button",
         "dropdown-menu",
+        "use-mobile",
         "utils"
       ]
     },
@@ -14951,6 +14986,7 @@
       ],
       "registryDependencies": [
         "checkbox",
+        "icons",
         "spinner",
         "status-indicator",
         "utils"
@@ -14980,7 +15016,7 @@
       "name": "plan-viewer",
       "type": "registry:ui",
       "title": "Plan viewer",
-      "description": "Plan document with numbered steps and an approve action.",
+      "description": "Plan document with numbered steps, telemetry and an approve / undo action.",
       "files": [
         {
           "path": ".kumi-registry/plan-viewer.tsx",
@@ -14988,11 +15024,13 @@
         }
       ],
       "dependencies": [
-        "@phosphor-icons/react"
+        "@phosphor-icons/react",
+        "motion"
       ],
       "registryDependencies": [
         "agent-ui",
         "button",
+        "motion",
         "progress",
         "utils"
       ]
@@ -15001,7 +15039,7 @@
       "name": "plan-vs-actual",
       "type": "registry:ui",
       "title": "Plan vs actual",
-      "description": "Actual execution bars layered over dashed planned estimates.",
+      "description": "Actual execution bars layered over dashed planned estimates, with a variance verdict.",
       "files": [
         {
           "path": ".kumi-registry/plan-vs-actual.tsx",
@@ -15368,7 +15406,7 @@
       "name": "profile-menu",
       "type": "registry:ui",
       "title": "Profile menu",
-      "description": "Avatar popover with account details, profile completion and account actions.",
+      "description": "Avatar menu with account details, profile completion and account actions.",
       "files": [
         {
           "path": ".kumi-registry/profile-menu.tsx",
@@ -15376,11 +15414,11 @@
         }
       ],
       "dependencies": [
+        "@base-ui/react",
         "@phosphor-icons/react"
       ],
       "registryDependencies": [
         "avatar",
-        "popover",
         "progress",
         "separator",
         "utils"
@@ -15440,7 +15478,7 @@
       "name": "progress-tracker",
       "type": "registry:ui",
       "title": "Progress tracker",
-      "description": "Onboarding checklist with progress bar and auto-play.",
+      "description": "Onboarding checklist with a completion meter, per-step toggles and auto-play.",
       "files": [
         {
           "path": ".kumi-registry/progress-tracker.tsx",
@@ -15775,7 +15813,7 @@
       "name": "quality-gate",
       "type": "registry:ui",
       "title": "Quality gate",
-      "description": "Validation checks with an overall pass, fail or pending verdict.",
+      "description": "Validation checks with an overall pass, fail or pending verdict and a re-run action.",
       "files": [
         {
           "path": ".kumi-registry/quality-gate.tsx",
@@ -16137,6 +16175,7 @@
       "registryDependencies": [
         "button",
         "icons",
+        "use-mobile",
         "utils"
       ]
     },
@@ -16158,6 +16197,7 @@
         "bubble",
         "button",
         "message",
+        "use-mobile",
         "utils"
       ]
     },
@@ -16338,8 +16378,7 @@
       ],
       "dependencies": [
         "@base-ui/react",
-        "@phosphor-icons/react",
-        "class-variance-authority"
+        "@phosphor-icons/react"
       ],
       "registryDependencies": [
         "badge",
@@ -16674,6 +16713,7 @@
       ],
       "registryDependencies": [
         "avatar",
+        "use-mobile",
         "utils"
       ]
     },
@@ -16943,11 +16983,13 @@
         }
       ],
       "dependencies": [
-        "@phosphor-icons/react"
+        "@phosphor-icons/react",
+        "motion"
       ],
       "registryDependencies": [
         "button",
         "input",
+        "motion",
         "streaming-text",
         "utils"
       ]
@@ -17121,7 +17163,8 @@
         }
       ],
       "dependencies": [
-        "@phosphor-icons/react"
+        "@phosphor-icons/react",
+        "motion"
       ],
       "registryDependencies": [
         "utils"
@@ -17320,7 +17363,8 @@
         }
       ],
       "dependencies": [
-        "@phosphor-icons/react"
+        "@phosphor-icons/react",
+        "motion"
       ],
       "registryDependencies": [
         "agent-ui",
@@ -19760,6 +19804,7 @@
       "registryDependencies": [
         "badge",
         "button",
+        "use-mobile",
         "utils"
       ]
     },
@@ -20132,7 +20177,7 @@
       "name": "streaming-text",
       "type": "registry:ui",
       "title": "Streaming text",
-      "description": "Incremental text reveal with a live cursor.",
+      "description": "Incremental character or word reveal with a live caret.",
       "files": [
         {
           "path": ".kumi-registry/streaming-text.tsx",
@@ -20143,6 +20188,7 @@
         "motion"
       ],
       "registryDependencies": [
+        "motion",
         "utils"
       ]
     },
@@ -20744,6 +20790,7 @@
         "badge",
         "button",
         "input",
+        "use-mobile",
         "utils"
       ]
     },
@@ -20930,6 +20977,7 @@
       ],
       "registryDependencies": [
         "badge",
+        "switch",
         "utils"
       ]
     },
@@ -21263,7 +21311,7 @@
       "name": "text-scramble",
       "type": "registry:ui",
       "title": "Text scramble",
-      "description": "Decode reveal that scrambles glyphs and resolves left to right.",
+      "description": "Decode reveal that scrambles glyphs and settles in a chosen direction.",
       "files": [
         {
           "path": ".kumi-registry/text-scramble.tsx",
@@ -21285,7 +21333,11 @@
           "type": "registry:ui"
         }
       ],
+      "dependencies": [
+        "motion"
+      ],
       "registryDependencies": [
+        "motion",
         "utils"
       ]
     },
@@ -21365,7 +21417,8 @@
       "registryDependencies": [
         "button",
         "theme",
-        "tooltip"
+        "tooltip",
+        "utils"
       ]
     },
     {
@@ -21416,7 +21469,11 @@
           "type": "registry:ui"
         }
       ],
+      "dependencies": [
+        "motion"
+      ],
       "registryDependencies": [
+        "motion",
         "spinner",
         "utils"
       ]
@@ -21980,8 +22037,7 @@
         }
       ],
       "dependencies": [
-        "@phosphor-icons/react",
-        "class-variance-authority"
+        "@phosphor-icons/react"
       ],
       "registryDependencies": [
         "badge",
@@ -22150,8 +22206,7 @@
         }
       ],
       "dependencies": [
-        "@phosphor-icons/react",
-        "class-variance-authority"
+        "@phosphor-icons/react"
       ],
       "registryDependencies": [
         "utils"
@@ -22637,6 +22692,7 @@
       "registryDependencies": [
         "badge",
         "table",
+        "use-mobile",
         "utils"
       ]
     },
@@ -22654,6 +22710,7 @@
       "registryDependencies": [
         "file-icon",
         "icons",
+        "use-mobile",
         "utils"
       ]
     },
@@ -22941,6 +22998,7 @@
         "button",
         "icons",
         "progress",
+        "use-mobile",
         "utils"
       ]
     },
@@ -23957,9 +24015,10 @@
         }
       ],
       "dependencies": [
-        "class-variance-authority"
+        "motion"
       ],
       "registryDependencies": [
+        "motion",
         "utils"
       ]
     },
@@ -24057,7 +24116,7 @@
       "name": "workspace-panel",
       "type": "registry:ui",
       "title": "Workspace Panel",
-      "description": "Workspace summary with plan, telemetry, avatar group and member roster.",
+      "description": "Workspace summary with plan, animated telemetry, storage meter, avatar group and an expandable member roster.",
       "files": [
         {
           "path": ".kumi-registry/workspace-panel.tsx",

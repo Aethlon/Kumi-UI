@@ -27,8 +27,9 @@ import { AgentControls } from "@kumi/ui/agent-controls"
 ## Accessibility
 
 - Buttons carry visible labels plus `aria-label` names scoped to the agent.
-- Focus rings follow the shared Button contract; motion is an eased color tween only and collapses under `prefers-reduced-motion`.
-- The bar wraps at 390px so no control is clipped.
+- Focus rings follow the shared Button contract; the status pill and pause/resume glyph re-pop on change with eased tweens that collapse under `prefers-reduced-motion`.
+- Status transitions are announced through a polite live region.
+- Buttons are 44px tall on touch screens, and the bar wraps at 390px so no control is clipped.
 
 ## Do / Don't
 

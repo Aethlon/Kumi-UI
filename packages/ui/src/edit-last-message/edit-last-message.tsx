@@ -56,7 +56,7 @@ function EditLastMessage({
       <div
         data-slot="edit-last-message"
         data-state="editing"
-        className={cn(editLastMessageVariants({ variant, size }), className)}
+        className={cn(editLastMessageVariants({ variant, size }), "s02-reveal", className)}
       >
         <label htmlFor={`edit-last-${fieldId}`} className="font-normal text-muted-foreground">
           {label}
@@ -83,11 +83,11 @@ function EditLastMessage({
         <div className="flex flex-wrap items-center justify-between gap-2">
           <span className="font-dotmatrix text-xs text-muted-foreground">Enter save · Esc cancel</span>
           <div className="flex items-center gap-1.5">
-            <Button type="button" size="sm" variant="ghost" disabled={disabled} onClick={cancel}>
+            <Button type="button" size="sm" variant="ghost" disabled={disabled} onClick={cancel} className="min-h-11 sm:min-h-7">
               <X size={14} weight="light" aria-hidden data-icon="inline-start" />
               Cancel
             </Button>
-            <Button type="button" size="sm" disabled={disabled || !draft.trim()} onClick={save}>
+            <Button type="button" size="sm" disabled={disabled || !draft.trim()} onClick={save} className="min-h-11 sm:min-h-7">
               <Check size={14} weight="light" aria-hidden data-icon="inline-start" />
               Save
             </Button>
@@ -104,9 +104,12 @@ function EditLastMessage({
       className={cn(editLastMessageVariants({ variant, size }), className)}
     >
       <div className="flex min-w-0 items-start gap-2">
-        <p className="min-w-0 flex-1 font-normal break-words text-foreground">{text}</p>
+        <p key={text} className="s02-reveal min-w-0 flex-1 font-normal break-words text-foreground">
+          {text}
+        </p>
         {wasEdited ? (
-          <Badge variant="outline" className="shrink-0 font-dotmatrix">
+          <Badge variant="outline" className="s02-reveal inline-flex shrink-0 items-center gap-1 font-dotmatrix">
+            <span aria-hidden className="size-1.5 rounded-full bg-rx-amber" />
             edited
           </Badge>
         ) : null}
@@ -117,6 +120,7 @@ function EditLastMessage({
           disabled={disabled}
           aria-label="Edit last message"
           onClick={startEdit}
+          className="min-h-11 min-w-11 sm:min-h-7 sm:min-w-7"
         >
           <PencilSimple size={15} weight="light" aria-hidden />
         </Button>

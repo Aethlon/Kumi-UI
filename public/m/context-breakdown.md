@@ -41,6 +41,9 @@ import { ContextBreakdown } from "@kumi/ui/context-breakdown"
 
 ## Motion
 
+- The stacked bar grows from zero on mount with a 40ms-per-segment stagger (capped at 240ms); segment and legend selection tween with `--ease-snappy`.
+- The detail line re-reveals on each selection change.
+- The example walks the selected segment every 2.6s, pauses on hover/focus, hands over on the first select, and never loops under `prefers-reduced-motion`.
 - Opacity and background transitions use `--ease-snappy` tweens only; `prefers-reduced-motion` collapses them globally.
 
 ## When to use

@@ -28,7 +28,11 @@ import { StreamingCode } from "@kumi/ui/streaming-code"
 
 ## Accessibility
 
-`StreamingText` keeps the full code in a screen-reader-only node and announces politely, so assistive tech gets the complete snippet immediately. Under `prefers-reduced-motion` the whole snippet renders at once and `onComplete` fires straight away. Long lines scroll horizontally inside the well at 390px.
+The code well is `aria-busy` until the reveal settles, and a polite status region announces the handoff ("typescript code complete"). `StreamingText` keeps the full code in a screen-reader-only node, so assistive tech gets the complete snippet immediately. Under `prefers-reduced-motion` the whole snippet renders at once and `onComplete` fires straight away. Long lines scroll inside the well at 390px, and the reserved line height means streamed lines never push content below them.
+
+## Motion
+
+The language label settles with a short keyed fade, the header dot breathes while code is still arriving and parks once complete, and the copy glyph crossfades into a popping check. Every loop is a CSS `motion-reduce` candidate, so reduced motion keeps the final state without any JavaScript branch.
 
 ## When to use
 

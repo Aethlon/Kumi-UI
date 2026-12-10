@@ -55,7 +55,13 @@ function PageFooter({
         {children ? (
           <>
             {hasMainRow ? <Separator data-slot="page-footer-separator" /> : null}
-            <div data-slot="page-footer-content" className={cn("flex w-full flex-wrap items-center gap-2", align === "center" ? "justify-center" : "justify-between")}>
+            <div
+              data-slot="page-footer-content"
+              className={cn(
+                "s02-list-in flex w-full flex-wrap items-center gap-2",
+                align === "center" ? "justify-center" : "justify-between",
+              )}
+            >
               {children}
             </div>
           </>

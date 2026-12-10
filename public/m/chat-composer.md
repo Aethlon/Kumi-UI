@@ -27,13 +27,16 @@ export default function ChatComposerDemo() {
 ## Accessibility
 
 - The textarea carries an aria-label; send state is disabled (not just dimmed) when empty.
+- App chips are a labelled group (`Connected apps`) with `aria-pressed`; approval and mic controls also expose their pressed state.
 - Focus-within lifts the whole surface so keyboard users can see where they are.
 - Keyboard: `Enter` — Send the prompt; `Shift+Enter` — Insert a newline.
 
 ## Motion
 
 - The surface lifts its shadow on focus-within (200ms, ease-smooth); the textarea auto-grows to its content.
+- App chips tween background, colour and a `0.98` press (150ms, `--ease-snappy`) and grow to 44px on touch screens.
 - Send / stop states cross-fade in the same control — the bar never changes size.
+- The example cycles the model set, app set and placeholder every 2.8s, pausing on hover/focus and handing over permanently on first interaction; it stays static under reduced motion.
 - prefers-reduced-motion is honoured globally, so motion collapses for users who request it.
 - Transitions are eased tweens only — never spring physics.
 

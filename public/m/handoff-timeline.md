@@ -42,7 +42,8 @@ import { HandoffTimeline } from "@kumi/ui/handoff-timeline"
 
 ## Motion
 
-- Static by design; the spine and dots carry no animation.
+- Events stagger once on mount; dots ease their `--rx-*` state color (emerald accepted, rose declined, muted pending) at 200ms; the event count pops on change. State badges keep the same hue with the word printed.
+- The example cycles the newest event's state every ~2.6s, pauses on hover/focus, hands over on interaction, and parks under `prefers-reduced-motion`.
 
 ## When to use
 

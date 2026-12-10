@@ -50,7 +50,7 @@ The composed ToolCall row is a real collapsible button (expanded state exposed, 
 
 ## Motion
 
-Width, colour, and height changes use eased tweens (`--ease-snappy` / `--ease-smooth`, 150–300ms) and collapse under `prefers-reduced-motion`. No spring physics, no looping animation.
+The meta chips stagger in once on mount (`s02-list-in`). The copy icon pops between copy and check with a 300ms eased tween while the label swaps, and the composed ToolCall handles its own grid-row reveal and chevron rotation. Status colour changes tween over 200ms. Everything collapses to its end state under `prefers-reduced-motion`; nothing loops.
 
 ## Do / Don't
 

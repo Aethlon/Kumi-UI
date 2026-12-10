@@ -2,6 +2,12 @@
 
 Selectable model rows with provider, tier, context window, latency, and price per 1M tokens.
 
+## Motion
+
+- Rows stagger in once on mount and each row eases background, border and press scale (`active:scale-[0.99]`) over 150ms.
+- The selected check pops in and selection is restated by `aria-pressed`, never by motion alone.
+- Rows keep a 44px minimum height; reduced motion collapses every tween to the end state.
+
 ## When to use
 
 - Use it to browse and pick one model from a short catalogue.

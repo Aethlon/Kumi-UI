@@ -40,7 +40,9 @@ function PageHeader({
           </div>
         ) : null}
         {eyebrow ? (
-          <span className="font-dotmatrix text-xs tracking-wider text-brand uppercase">{eyebrow}</span>
+          <span className="s02-pop-in font-dotmatrix text-xs tracking-wider text-brand uppercase">
+            {eyebrow}
+          </span>
         ) : null}
         {hasRow ? (
           <div
@@ -52,8 +54,9 @@ function PageHeader({
             <div className={cn("flex min-w-0 flex-col gap-2", align === "center" && "items-center")}>
               {title ? (
                 <Heading
+                  key={typeof title === "string" ? title : "title"}
                   data-slot="page-header-title"
-                  className="max-w-3xl text-2xl font-semibold tracking-tight text-balance text-foreground sm:text-3xl"
+                  className="s02-pop-in max-w-3xl text-2xl font-semibold tracking-tight text-balance text-foreground sm:text-3xl"
                 >
                   {title}
                 </Heading>
@@ -70,7 +73,10 @@ function PageHeader({
               ) : null}
             </div>
             {actions ? (
-              <div data-slot="page-header-actions" className="flex shrink-0 flex-wrap items-center gap-2">
+              <div
+                data-slot="page-header-actions"
+                className="s02-pop-in flex shrink-0 flex-wrap items-center gap-2"
+              >
                 {actions}
               </div>
             ) : null}

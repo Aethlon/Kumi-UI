@@ -38,3 +38,9 @@ The embedded checkbox keeps `role="checkbox"` and `aria-checked`, activated by c
 
 - Do keep `options` short enough to scan on a 390px viewport, or filter them.
 - Don't use this control for free-form long text; use a text field instead.
+
+## Micro-interactions
+
+- The card presses at scale(0.98) over 120ms; the selected brand ring, border and tint transition with it, and keyboard focus shows a card-level ring (`focus-within`). Selected state is exposed as `data-selected`.
+- Long press: holding the card (or its checkbox) for 500ms shows a progress bar (`data-pressing`) and toggles exactly once - the trailing click is suppressed. Moving beyond tolerance or Escape cancels the hold.
+- Equivalents: a quick click toggles on release, and the embedded checkbox is the full keyboard path (Space/Enter). The hold is a shortcut, never the only way.

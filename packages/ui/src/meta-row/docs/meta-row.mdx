@@ -41,6 +41,8 @@ Slots: `meta-row`, `meta-row-item`, `meta-row-value`, `meta-row-separator`. Rend
 
 - Real `<dt>`/`<dd>` semantics pair each label with its value.
 - Value tones are semantic (`emerald` = pass, `rose` = error); never colour-only - the value text itself carries the meaning.
+- Pairs stagger in on mount (`s02-list-in`, ≤300ms) and separators pop when the separator changes (`s02-pop-in`); values tween their tone colour.
+- The example autoplays a calm separator cycle that pauses on hover/focus, hands over on interaction and parks under `prefers-reduced-motion`.
 
 ## Do / don't
 

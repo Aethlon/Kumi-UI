@@ -61,12 +61,13 @@ function PromptHistory({
               variant="ghost"
               size="icon"
               aria-label="Prompt history"
+              className="size-11 transition-[background-color,color,transform] duration-150 ease-[var(--ease-snappy)] active:scale-[0.98] motion-reduce:transition-none sm:size-8"
             />
           }
         >
           <ClockCounterClockwise weight="light" aria-hidden />
         </PopoverTrigger>
-        <PopoverContent align="start" className="w-80 p-0">
+        <PopoverContent align="start" className="w-80 max-w-[calc(100vw-1.5rem)] overscroll-contain p-0">
           <Command
             label="Prompt history"
             shouldFilter={false}
@@ -78,7 +79,7 @@ function PromptHistory({
               value={query}
               onValueChange={setQuery}
             />
-            <CommandList>
+            <CommandList className="max-h-72 overflow-y-auto overscroll-contain">
               {items.length === 0 ? (
                 <CommandEmpty>{emptyText}</CommandEmpty>
               ) : visible.length === 0 ? (
@@ -90,6 +91,7 @@ function PromptHistory({
                       key={item.id}
                       value={item.text}
                       onSelect={() => pick(item.text)}
+                      className="min-h-11 transition-[background-color,color,transform] duration-150 ease-[var(--ease-snappy)] motion-reduce:transition-none hover:translate-x-0.5 data-selected:translate-x-0.5 sm:min-h-9"
                     >
                       <span
                         className="min-w-0 flex-1 truncate"

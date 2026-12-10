@@ -1,22 +1,56 @@
-import { render, screen } from "@testing-library/react"
+import { fireEvent, render, screen } from "@testing-library/react"
 import { describe, expect, it } from "vitest"
 
 import { TypingBubble } from "./typing-bubble"
+import Example from "./examples/typing-bubble"
 
 describe("TypingBubble", () => {
-  it("renders sender, status role and three dots", () => {
+  it("renders sender, one status region and three dots", () => {
     const { container } = render(<TypingBubble sender="Mira" avatarLabel="MI" />)
     expect(screen.getByText("Mira")).toBeTruthy()
     expect(screen.getByRole("status")).toBeTruthy()
     expect(container.querySelectorAll("[data-typing-dot]").length).toBe(3)
-    expect(screen.getByText("Typing")).toBeTruthy()
   })
-  it("keeps the label sr-only when a sender header is shown", () => {
-    render(<TypingBubble sender="Mira" label="Mira is typing" />)
-    expect(screen.getByText("Mira is typing")).toBeTruthy()
+
+  it("keeps the label as sr-only status text when a sender header is shown", () => {
+    const { container } = render(<TypingBubble sender="Mira" label="Mira is typing" />)
+    expect(container.querySelector(".sr-only")?.textContent).toBe("Mira is typing")
+    expect(container.querySelector('[data-slot="typing-bubble-label"]')).toBeNull()
   })
+
+  it("settles the label statically under reduced motion (jsdom stub)", () => {
+    const { container } = render(<TypingBubble label="Composing" />)
+    const root = container.querySelector('[data-slot="typing-bubble"]')
+    expect(root?.getAttribute("data-motion")).toBe("static")
+    const label = container.querySelector('[data-slot="typing-bubble-label"]')
+    expect(label?.getAttribute("data-motion")).toBe("static")
+    expect(label?.getAttribute("aria-hidden")).toBe("true")
+    expect(
+      container.querySelector('[data-slot="typing-bubble-dots"]')?.getAttribute("data-motion"),
+    ).toBe("static")
+  })
+
+  it("marks the paused state and holds the dot wave", () => {
+    const { container } = render(<TypingBubble paused />)
+    const root = container.querySelector('[data-slot="typing-bubble"]')
+    expect(root?.getAttribute("data-paused")).toBe("true")
+    expect(root?.getAttribute("data-motion")).toBe("paused")
+    expect(
+      container.querySelector('[data-slot="typing-bubble-dots"]')?.getAttribute("data-motion"),
+    ).toBe("static")
+  })
+
   it("renders custom children instead of dots", () => {
-    render(<TypingBubble>Composing…</TypingBubble>)
+    const { container } = render(<TypingBubble>Composing…</TypingBubble>)
     expect(screen.getByText("Composing…")).toBeTruthy()
+    expect(container.querySelectorAll("[data-typing-dot]").length).toBe(0)
+  })
+
+  it("hands the example loop over on interaction", () => {
+    const { container } = render(<Example />)
+    fireEvent.click(screen.getByRole("button", { name: "Next typer" }))
+    expect(
+      container.querySelector("[data-example='typing-bubble']")?.getAttribute("data-handover"),
+    ).toBe("true")
   })
 })

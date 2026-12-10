@@ -20,6 +20,10 @@ Ordered positional argument fields for a command or tool call. Leading positions
 | variant | `"default" \| "quiet"` | `"default"` | Bordered card or flush |
 | size | `"sm" \| "md"` | `"md"` | Density |
 
+## Motion
+
+Rows pop in (`s02-pop-in`) when added and the filled-argument count re-keys with the same pop as it changes, so the delta is visible. Removing a row keeps it mounted for one 180ms eased exit (`--ease-exit`) with `data-leaving`, then hands the shifted values to `onValueChange`, so the list never snaps while it reflows. Fields, selects and row buttons are 44px tall on touch screens (compact-density at `sm` and up) with the snappy ease on hover/focus. Under reduced motion the pops collapse to the end state. The example cycles argument presets every 2.8s, pausing on hover/focus and handing over permanently on first interaction.
+
 ## Accessibility
 
 Rows are numbered in the dotmatrix face and labelled (`Argument 1`, or the definition label). Remove buttons are named per row, and the filled count announces politely via `aria-live`.

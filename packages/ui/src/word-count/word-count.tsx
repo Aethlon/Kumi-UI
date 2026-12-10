@@ -56,11 +56,13 @@ function WordCount({
     segments.push({ key: "chars", text: `${characters} ${characters === 1 ? "char" : "chars"}${maxCharacters !== undefined ? ` / ${maxCharacters}` : ""}`, over: overCharacters })
   }
   if (showReadTime) segments.push({ key: "read", text: readTime, over: false })
+  const overLimit = overWords || overCharacters
 
   return (
     <span
       data-slot="word-count"
-      data-over-limit={overWords || overCharacters || undefined}
+      data-state={overLimit ? "over" : "ok"}
+      data-over-limit={overLimit || undefined}
       role="status"
       aria-live="polite"
       aria-label={parts.join(", ")}
@@ -68,13 +70,37 @@ function WordCount({
       {...props}
     >
       {segments.map((segment, index) => (
-        <span key={segment.key} className="inline-flex items-center gap-1.5">
+        <span
+          key={segment.key}
+          data-slot={`word-count-${segment.key}`}
+          data-over={segment.over || undefined}
+          className="inline-flex items-center gap-1.5"
+        >
           {index > 0 ? (
             <span aria-hidden className="text-muted-foreground/60">
               ·
             </span>
           ) : null}
-          <span className={cn("tabular-nums", segment.over && "text-rx-rose")}>{segment.text}</span>
+          {segment.over ? (
+            <span
+              aria-hidden="true"
+              data-slot="word-count-dot"
+              className="size-1.5 shrink-0 rounded-full bg-rx-rose s02-pop-in"
+              style={{ animationDuration: "var(--duration-micro)" }}
+            />
+          ) : null}
+          <span
+            key={segment.text}
+            className={cn("inline-block tabular-nums s02-pop-in", segment.over && "text-rx-rose")}
+            style={{ animationDuration: "var(--duration-micro)" }}
+          >
+            {segment.text}
+          </span>
+          {segment.over ? (
+            <span key={`over-${segment.text}`} className="text-rx-rose s02-pop-in">
+              over limit
+            </span>
+          ) : null}
         </span>
       ))}
       {segments.length === 0 ? <span className="tabular-nums">0 words</span> : null}

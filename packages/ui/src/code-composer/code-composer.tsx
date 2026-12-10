@@ -47,7 +47,12 @@ function CodeComposer({
   }
 
   return (
-    <div id={id} data-slot="code-composer" className={cn(codeComposerVariants({ variant, size }), className)}>
+    <div
+      id={id}
+      data-slot="code-composer"
+      data-state={hasCode ? "ready" : "empty"}
+      className={cn(codeComposerVariants({ variant, size }), className)}
+    >
       <div className="mb-2 flex min-w-0 flex-wrap items-center gap-1.5 px-0.5">
         <span className="flex min-w-0 items-center gap-1.5 text-sm font-normal text-foreground">
           <Code size={14} weight="light" aria-hidden className="shrink-0 text-muted-foreground" />
@@ -67,7 +72,7 @@ function CodeComposer({
             )
           })}
         </span>
-        <span data-slot="code-composer-language" className="hidden shrink-0 rounded-md bg-muted px-1.5 py-0.5 font-dotmatrix text-[0.65rem] text-muted-foreground sm:inline-block">
+        <span data-slot="code-composer-language" aria-live="polite" className="hidden shrink-0 rounded-md bg-muted px-1.5 py-0.5 font-dotmatrix text-[0.65rem] text-muted-foreground sm:inline-block">
           {language.toLowerCase()}
         </span>
       </div>
@@ -80,7 +85,7 @@ function CodeComposer({
         disabled={disabled}
         rows={3}
         spellCheck={false}
-        className="mb-2 min-h-20 w-full min-w-0 resize-y font-dotmatrix text-[0.8rem]"
+        className="mb-2 min-h-20 w-full min-w-0 resize-y overscroll-contain font-dotmatrix text-[0.8rem]"
       />
 
       <PromptComposer
@@ -95,7 +100,7 @@ function CodeComposer({
           </Button>
         }
         footer={
-          <span className="truncate">
+          <span key={hasCode ? "ready" : "empty"} className="s02-pop-in truncate">
             {hasCode ? `${language.toUpperCase()} \u00b7 READY TO INSERT` : "WRITE CODE ABOVE \u00b7 OR JUST DESCRIBE IT"}
           </span>
         }

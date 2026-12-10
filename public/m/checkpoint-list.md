@@ -20,6 +20,12 @@ npx shadcn@latest add @kumi/checkpoint-list
 
 Interactive rows and actions are real buttons with visible text labels and the standard `focus-visible:ring-3 focus-visible:ring-ring/50` ring, so the full flow is keyboard reachable without a custom key handler. Status is always written out in text (never colour-only) and times and IDs use `font-dotmatrix`. A status line uses `aria-live="polite"` where the component reports an outcome. Motion is limited to short eased colour/opacity transitions (`--ease-snappy`); there is no auto-playing animation to disable, and the global reduced-motion rules collapse what remains.
 
+## Motion
+
+- Selection tweens the row background and pops the timeline dot (`--brand` for the active point); kind badges carry their hue (`--brand` milestone, `--rx-sky` auto, `--rx-violet` manual).
+- Rows cascade in at 40ms intervals and long lists scroll inside the panel with `overscroll-contain`.
+- The example walks the selection every 2.6s, pauses on hover/focus, hands over on the first select or restore, and never loops under `prefers-reduced-motion`.
+
 ## When to use
 
 - Selectable run checkpoints with kind, step, time and a restore action for the selected point.

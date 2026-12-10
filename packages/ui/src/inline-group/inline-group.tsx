@@ -6,12 +6,15 @@ import { inlineGroupVariants, type InlineGroupVariantProps } from "./inline-grou
 import type { InlineGroupProps, InlineGroupSeparator } from "./inline-group.types"
 
 function SeparatorGlyph({ separator }: { separator: InlineGroupSeparator }) {
+  const shared =
+    "shrink-0 transition-[background-color,color,opacity] duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none"
+
   if (separator === "pipe") {
     return (
       <span
         aria-hidden
         data-slot="inline-group-separator"
-        className="h-3.5 w-px shrink-0 bg-border/60"
+        className={`${shared} h-3.5 w-px bg-border/60`}
       />
     )
   }
@@ -20,7 +23,7 @@ function SeparatorGlyph({ separator }: { separator: InlineGroupSeparator }) {
       <span
         aria-hidden
         data-slot="inline-group-separator"
-        className="size-1 shrink-0 rounded-full bg-muted-foreground/60"
+        className={`${shared} size-1 rounded-full bg-muted-foreground/60`}
       />
     )
   }
@@ -29,7 +32,7 @@ function SeparatorGlyph({ separator }: { separator: InlineGroupSeparator }) {
       <span
         aria-hidden
         data-slot="inline-group-separator"
-        className="shrink-0 font-dotmatrix text-xs text-muted-foreground/70"
+        className={`${shared} font-dotmatrix text-xs text-muted-foreground/70`}
       >
         /
       </span>
@@ -40,7 +43,7 @@ function SeparatorGlyph({ separator }: { separator: InlineGroupSeparator }) {
       <span
         aria-hidden
         data-slot="inline-group-separator"
-        className="shrink-0 text-muted-foreground/70"
+        className={`${shared} text-muted-foreground/70`}
       >
         -
       </span>

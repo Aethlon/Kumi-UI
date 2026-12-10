@@ -16,7 +16,11 @@ function StackLayout({
       data-slot="stack-layout"
       data-align={align ?? "stretch"}
       data-size={size ?? "default"}
-      className={cn(stackLayoutVariants({ variant, size, align }), className)}
+      className={cn(
+        stackLayoutVariants({ variant, size, align }),
+        variant === "divided" && "s02-list-in",
+        className,
+      )}
       {...props}
     >
       {children}

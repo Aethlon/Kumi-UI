@@ -3,7 +3,7 @@ import { cva, type VariantProps } from "class-variance-authority"
 /* Tokens only: prompt fields are transparent inside a prompt shell by
    default; `boxed` keeps the shipped Textarea surface for standalone use. */
 export const promptFieldVariants = cva(
-  "max-h-50 min-h-0 w-full min-w-0 resize-none overflow-y-auto px-2.5 pt-1.5 pb-2 text-sm font-normal text-foreground caret-foreground transition-[background-color,color] duration-150 ease-[var(--ease-snappy)]",
+  "max-h-50 min-h-11 w-full min-w-0 resize-none overflow-y-auto overscroll-contain px-2.5 pt-1.5 pb-2 text-sm font-normal text-foreground caret-foreground transition-[background-color,color] duration-150 ease-[var(--ease-snappy)] motion-reduce:transition-none",
   {
     variants: {
       variant: {

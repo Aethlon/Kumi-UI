@@ -25,9 +25,15 @@ import { RunReplay } from "@kumi/ui/run-replay"
 
 ## Accessibility
 
-- The playhead is a native range input (arrow keys scrub) with a visible focus ring.
-- Play/pause is one button whose label always matches its action; time is `aria-live` polite.
+- The playhead is a native range input (arrow keys scrub) with a visible focus ring and an `aria-valuetext` clock readout.
+- Play/pause is one button whose label always matches its action; the ticking time is muted from the live region while playing.
 - Playback never autoplays; it only advances after an explicit Play press, so reduced-motion users are never set in motion unprompted.
+
+## Motion
+
+- The playhead rail fills with a 300ms `--ease-smooth` width tween, and marker ticks ride the same rail.
+- Play/Pause swaps its icon with a 240ms eased pop; transport and marker chips give press feedback and grow to 44px on touch.
+- `prefers-reduced-motion` keeps the readout instant.
 
 ## Do / Don't
 

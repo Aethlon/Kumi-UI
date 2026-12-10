@@ -25,8 +25,8 @@ CommentBox is the comment composer: a labelled multiline field in a matte shell 
 
 ## Accessibility
 
-A screen-reader-only label is linked to the textarea. Ctrl/Cmd+Enter submits outside IME composition; submit is disabled while the draft is empty. The counter is muted dotmatrix text and turns destructive at the cap.
+A screen-reader-only label is linked to the textarea. Ctrl/Cmd+Enter submits outside IME composition; submit is disabled while the draft is empty. The counter is muted dotmatrix text and turns destructive at the cap; it is a polite live region with `data-state="full"` at the limit, and the root exposes `data-state="empty" | "ready"`.
 
 ## Motion
 
-Shell focus ring uses the smooth ease (200ms); counter color transitions use the snappy ease. No springs.
+Shell focus ring uses the smooth ease (200ms); counter color transitions use the snappy ease (150ms, `motion-reduce` collapsed). The field scrolls inside itself (`overscroll-contain`). The example cycles draft lengths every 2.8s so the counter walks from comfortable to near-limit, pausing on hover/focus and handing over permanently on first interaction; it stays static under reduced motion. No springs.

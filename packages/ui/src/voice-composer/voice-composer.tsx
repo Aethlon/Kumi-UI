@@ -15,9 +15,10 @@ function formatElapsed(total: number) {
 
 function VoiceComposer({
   className, variant, size, value, defaultValue, placeholder = "Message, or tap the mic and talk\u2026",
-  disabled = false, onValueChange, onSubmit, onRecordingChange, id,
+  disabled = false, onValueChange, onSubmit, onRecordingChange, recording: controlledRecording, defaultRecording = false, id,
 }: VoiceComposerProps & VoiceComposerVariantProps) {
-  const [recording, setRecording] = React.useState(false)
+  const [internalRecording, setInternalRecording] = React.useState(defaultRecording)
+  const recording = controlledRecording ?? internalRecording
   const [elapsed, setElapsed] = React.useState(0)
   const [tick, setTick] = React.useState(0)
   const [reducedMotion, setReducedMotion] = React.useState(false)
@@ -31,7 +32,10 @@ function VoiceComposer({
   }, [])
 
   React.useEffect(() => {
-    if (!recording) return
+    if (!recording) {
+      setElapsed(0)
+      return
+    }
     const second = window.setInterval(() => setElapsed((e) => e + 1), 1000)
     const frame = reducedMotion ? undefined : window.setInterval(() => setTick((t) => t + 1), 160)
     return () => {
@@ -42,13 +46,13 @@ function VoiceComposer({
 
   function toggle() {
     const next = !recording
-    setRecording(next)
+    setInternalRecording(next)
     if (next) setElapsed(0)
     onRecordingChange?.(next, next ? 0 : elapsed)
   }
 
   function submit(text: string) {
-    if (recording) setRecording(false)
+    if (recording) setInternalRecording(false)
     onSubmit?.(text)
   }
 
@@ -59,7 +63,12 @@ function VoiceComposer({
   })
 
   return (
-    <div id={id} data-slot="voice-composer" className={cn(voiceComposerVariants({ variant, size }), className)}>
+    <div
+      id={id}
+      data-slot="voice-composer"
+      data-state={recording ? "recording" : "idle"}
+      className={cn(voiceComposerVariants({ variant, size }), className)}
+    >
       <PromptComposer
         value={value}
         defaultValue={defaultValue}
@@ -69,17 +78,28 @@ function VoiceComposer({
         disabled={disabled}
         attachments={
           <div className="flex min-w-0 flex-col gap-1.5 px-1">
-            <div aria-hidden data-recording={recording || undefined} className="flex h-8 min-w-0 items-center gap-[3px]">
+            <div
+              aria-hidden
+              data-recording={recording || undefined}
+              data-state={recording ? "recording" : "idle"}
+              className="flex h-8 min-w-0 items-center gap-[3px]"
+            >
               {bars.map((h, i) => (
                 <span
                   key={i}
-                  className={cn("w-1 shrink-0 rounded-full transition-[height,background-color] duration-150 ease-[var(--ease-snappy)] motion-reduce:transition-none", recording ? "bg-brand" : "bg-muted-foreground/40")}
+                  className={cn("w-1 shrink-0 rounded-full transition-[height,background-color] duration-150 ease-[var(--ease-snappy)] motion-reduce:transition-none", recording ? "bg-rx-rose" : "bg-muted-foreground/40")}
                   style={{ height: `${Math.round(h * 100)}%` }}
                 />
               ))}
             </div>
             <p role="status" aria-live="polite" className="font-dotmatrix text-[0.7rem] text-muted-foreground tabular-nums">
-              {recording ? `RECORDING ${formatElapsed(elapsed)}` : "MIC IDLE \u00b7 TAP MIC TO RECORD"}
+              <span
+                key={recording ? "recording" : "idle"}
+                className="inline-block s02-pop-in"
+                style={{ animationDuration: "var(--duration-micro)" }}
+              >
+                {recording ? `RECORDING ${formatElapsed(elapsed)}` : "MIC IDLE \u00b7 TAP MIC TO RECORD"}
+              </span>
             </p>
           </div>
         }
@@ -87,7 +107,8 @@ function VoiceComposer({
           <Button
             type="button" variant={recording ? "secondary" : "ghost"} size="icon-sm"
             aria-label={recording ? "Stop voice input" : "Start voice input"} aria-pressed={recording}
-            disabled={disabled} onClick={toggle} className={cn("shrink-0", !recording && "text-muted-foreground")}
+            disabled={disabled} onClick={toggle}
+            className={cn("max-sm:min-h-11 max-sm:min-w-11 shrink-0", recording ? "text-rx-rose" : "text-muted-foreground")}
           >
             <Microphone size={15} weight="light" aria-hidden />
           </Button>

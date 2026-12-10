@@ -16,7 +16,9 @@ export const metaRowVariants = cva(
   },
 )
 
-export const metaRowValueVariants = cva("font-dotmatrix text-xs", {
+export const metaRowValueVariants = cva(
+  "font-dotmatrix text-xs transition-colors duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none",
+  {
   variants: {
     tone: {
       neutral: "text-foreground",

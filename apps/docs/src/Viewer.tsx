@@ -1,5 +1,8 @@
 import {
+  memo,
+  useCallback,
   useEffect,
+  useMemo,
   useRef,
   useState,
   type CSSProperties,
@@ -7,8 +10,6 @@ import {
 } from "react"
 import { AnimatePresence, motion } from "motion/react"
 import {
-  ArrowsInLineVertical,
-  ArrowsOutLineVertical,
   BookOpen,
   Brain,
   ChatsCircle,
@@ -240,6 +241,9 @@ function NavGroup({
         )}
       >
         <div className="overflow-hidden">
+          {/* Collapsed groups unmount their rows entirely: the open group
+              animates, the ~1,200 hidden rows cost no DOM or layout. */}
+          {expanded ? (
           <ul className="flex flex-col gap-0.5 pl-0.5">
             {items.map((item) => {
               const active =
@@ -294,7 +298,9 @@ function NavGroup({
                       touch && "right-0 size-11",
                       favorite
                         ? "text-rx-amber opacity-100"
-                        : "text-muted-foreground opacity-0 group-focus-within/navitem:opacity-100 group-hover/navitem:opacity-100 hover:text-foreground",
+                        : touch
+                          ? "text-muted-foreground opacity-60 hover:text-foreground focus-visible:opacity-100"
+                          : "text-muted-foreground opacity-0 group-focus-within/navitem:opacity-100 group-hover/navitem:opacity-100 hover:text-foreground",
                     )}
                   >
                     <Star
@@ -307,23 +313,26 @@ function NavGroup({
               )
             })}
           </ul>
+          ) : null}
         </div>
       </div>
     </div>
   )
 }
 
+/* Memoized so a filter keystroke re-renders only groups whose items,
+   route, or favorites actually changed — not all twelve families. */
+const MemoNavGroup = memo(NavGroup)
+
 function SidebarNav({
   route,
   onNavigate,
-  onOpenSearch,
   variant = "sidebar",
   onClose,
   active = true,
 }: {
   route: string
   onNavigate: (id: string) => void
-  onOpenSearch: () => void
   /** "sheet" is the mobile drawer: bigger targets, close affordance. */
   variant?: "sidebar" | "sheet"
   onClose?: () => void
@@ -331,127 +340,213 @@ function SidebarNav({
   active?: boolean
 }) {
   const inSheet = variant === "sheet"
-  const groups = demosByCategory()
+  const groups = useMemo(() => demosByCategory(), [])
   /* On a Pages route the sidebar shows pages, not the component catalog. */
   const onPagesRoute = route === "pages" || route.startsWith("pages/")
   const [query, setQuery] = useState("")
+  /* Filtering runs off the debounced query (~120ms): typing stays instant
+     and the nav recomputes once per pause, not per keystroke. */
+  const [debouncedQuery, setDebouncedQuery] = useState("")
   const [scope, setScope] = useState<"all" | "new">("all")
-  const [favorites, setFavorites] = useState<string[]>(loadFavorites)
+  /* Favorites hydrate from localStorage on idle (below), not at first
+     paint — a storage read + JSON parse must never block the sidebar. */
+  const [favorites, setFavorites] = useState<string[]>([])
   const searchRef = useRef<HTMLInputElement | null>(null)
   const scrollRef = useRef<HTMLDivElement | null>(null)
 
-  const baseGroups: { label: string; items: NavItem[] }[] = [
-    { label: "Getting started", items: PAGES },
-    { label: "Pages", items: [{ id: "pages", label: "Overview" }] },
-    ...PAGE_FAMILIES.map((family) => ({
-      label: family,
-      items: PAGES_CATALOG.filter((page) => page.family === family).map((page) => ({
-        id: `pages/${page.slug}`,
-        label: page.title,
+  /* One calm index in reading order: the guide, then page families, then
+     component families. The browse links ("Components", "Pages") live once
+     in Getting started — no second Pages group restating them. */
+  /* All index computations are memoized module-static derivations: they
+     run once, and their stable identities let memoized groups skip
+     re-renders on filter keystrokes. */
+  const guideGroup = useMemo<{ label: string; items: NavItem[] }>(
+    () => ({ label: "Getting started", items: PAGES }),
+    [],
+  )
+  const pageFamilyGroups = useMemo<{ label: string; items: NavItem[] }[]>(
+    () =>
+      PAGE_FAMILIES.map((family) => ({
+        label: family,
+        items: PAGES_CATALOG.filter((page) => page.family === family).map(
+          (page) => ({
+            id: `pages/${page.slug}`,
+            label: page.title,
+          }),
+        ),
       })),
-    })),
-    ...groups.map((group) => ({
-      label: group.category,
-      items: group.demos.map((demo) => ({
-        id: `components/${demo.slug}`,
-        label: demo.title,
-        isNew: NEW_COMPONENT_SLUGS.has(demo.slug),
+    [],
+  )
+  const componentGroups = useMemo<{ label: string; items: NavItem[] }[]>(
+    () =>
+      groups.map((group) => ({
+        label: group.category,
+        items: group.demos.map((demo) => ({
+          id: `components/${demo.slug}`,
+          label: demo.title,
+          isNew: NEW_COMPONENT_SLUGS.has(demo.slug),
+        })),
       })),
-    })),
-  ]
-
-  const pageScopeGroups = onPagesRoute
-    ? baseGroups.filter((group) => !groups.some((entry) => entry.category === group.label))
-    : baseGroups
-
-  const newGroups: { label: string; items: NavItem[] }[] = (onPagesRoute ? [] : demosByNewGroup()).map(
-    (group) => ({
-      label: group.label,
-      items: group.demos.map((demo) => ({
-        id: `components/${demo.slug}`,
-        label: demo.title,
-        isNew: true,
-      })),
-    }),
+    [groups],
+  )
+  const staticGroups = useMemo(
+    () => [guideGroup, ...pageFamilyGroups, ...componentGroups],
+    [guideGroup, pageFamilyGroups, componentGroups],
+  )
+  const pageGroups = useMemo(
+    () => [guideGroup, ...pageFamilyGroups],
+    [guideGroup, pageFamilyGroups],
   )
 
+  const newGroups = useMemo<{ label: string; items: NavItem[] }[]>(
+    () =>
+      demosByNewGroup().map((group) => ({
+        label: group.label,
+        items: group.demos.map((demo) => ({
+          id: `components/${demo.slug}`,
+          label: demo.title,
+          isNew: true,
+        })),
+      })),
+    [],
+  )
+
+  /* First paint uses the first-visit layout (Getting started + the active
+     route's family open, the rest collapsed); saved collapsed/favorites
+     state hydrates on idle below and replaces it without blocking paint. */
   const [collapsed, setCollapsed] = useState<Record<string, boolean>>(() => {
-    const saved = loadCollapsed()
-    if (saved) return saved
-    // First-visit layout: keep Getting started + the active route's category
-    // open so the sidebar renders a clean scannable overview of all domains
-    // instead of dumping 400+ rows expanded at once.
     const initial: Record<string, boolean> = {}
-    for (const group of baseGroups) {
+    for (const group of staticGroups) {
       if (group.label === "Getting started") continue
       const containsRoute = group.items.some((item) => item.id === route)
       if (!containsRoute) initial[group.label] = true
     }
     return initial
   })
+  const [navStorageReady, setNavStorageReady] = useState(false)
 
-  const labelById = new Map(
-    baseGroups.flatMap((group) => group.items).map((item) => [item.id, item]),
+  useEffect(() => {
+    const applySaved = () => {
+      const savedCollapsed = loadCollapsed()
+      if (savedCollapsed) setCollapsed(savedCollapsed)
+      const savedFavorites = loadFavorites()
+      if (savedFavorites.length > 0) setFavorites(savedFavorites)
+      setNavStorageReady(true)
+    }
+    const idleWindow = window as Window & {
+      requestIdleCallback?: (
+        cb: () => void,
+        opts?: { timeout: number },
+      ) => number
+      cancelIdleCallback?: (id: number) => void
+    }
+    if (idleWindow.requestIdleCallback) {
+      const id = idleWindow.requestIdleCallback(applySaved, { timeout: 300 })
+      return () => idleWindow.cancelIdleCallback?.(id)
+    }
+    const timer = window.setTimeout(applySaved, 0)
+    return () => window.clearTimeout(timer)
+  }, [])
+
+  const labelById = useMemo(
+    () =>
+      new Map(
+        staticGroups.flatMap((group) => group.items).map((item) => [item.id, item]),
+      ),
+    [staticGroups],
   )
-  const favoriteItems: NavItem[] = favorites.flatMap((id) => {
-    const item = labelById.get(id)
-    return item ? [item] : []
-  })
-  const allGroups: { label: string; items: NavItem[] }[] =
-    scope === "new"
-      ? newGroups
-      : [
-          ...(favoriteItems.length > 0
-            ? [{ label: "Favorites", items: favoriteItems }]
-            : []),
-          ...pageScopeGroups,
-        ]
+  const favoriteItems = useMemo<NavItem[]>(
+    () =>
+      favorites.flatMap((id) => {
+        const item = labelById.get(id)
+        return item ? [item] : []
+      }),
+    [favorites, labelById],
+  )
+  /* The All/New scope only ever filters components; on a Pages route the
+     toggle is hidden and the page index always shows. */
+  const effectiveScope = onPagesRoute ? "all" : scope
+  const allGroups = useMemo<{ label: string; items: NavItem[] }[]>(
+    () =>
+      effectiveScope === "new"
+        ? newGroups
+        : [
+            ...(favoriteItems.length > 0
+              ? [{ label: "Favorites", items: favoriteItems }]
+              : []),
+            ...(onPagesRoute ? pageGroups : staticGroups),
+          ],
+    [
+      effectiveScope,
+      newGroups,
+      favoriteItems,
+      onPagesRoute,
+      pageGroups,
+      staticGroups,
+    ],
+  )
 
-  const searching = query.trim().length > 0
-  const normalizedQuery = query.trim().toLowerCase()
+  const searching = debouncedQuery.trim().length > 0
+  const normalizedQuery = debouncedQuery.trim().toLowerCase()
   const matches = (item: NavItem) =>
     item.label.toLowerCase().includes(normalizedQuery) ||
     item.id.toLowerCase().includes(normalizedQuery)
+  /* Search scans the whole index regardless of route or scope, so one
+     filter field always finds any destination. */
   const sourceGroups = searching
     ? [
         ...(favoriteItems.length > 0
           ? [{ label: "Favorites", items: favoriteItems }]
           : []),
-        ...pageScopeGroups,
+        ...staticGroups,
       ]
     : allGroups
-  const visibleGroups = sourceGroups
-    .map((group) => ({
-      ...group,
-      items: searching ? group.items.filter(matches) : group.items,
-    }))
-    .filter((group) => group.items.length > 0)
-  const anyExpanded = visibleGroups.some((group) => !collapsed[group.label])
+  const visibleGroups = useMemo(
+    () =>
+      sourceGroups
+        .map((group) => ({
+          ...group,
+          items: searching ? group.items.filter(matches) : group.items,
+        }))
+        .filter((group) => group.items.length > 0),
+    // matches closes over normalizedQuery, which is the real dependency.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [sourceGroups, searching, normalizedQuery],
+  )
   const resultCount = searching
     ? new Set(
-        baseGroups
+        staticGroups
           .flatMap((group) => group.items)
           .filter(matches)
           .map((item) => item.id),
       ).size
     : 0
-  const favoriteSet = new Set(favorites)
+  const favoriteSet = useMemo(() => new Set(favorites), [favorites])
 
+  /* Persist only after idle hydration, so first-paint defaults can never
+     overwrite the saved state before it has been read. */
   useEffect(() => {
+    if (!navStorageReady) return
     try {
       localStorage.setItem(NAV_COLLAPSED_KEY, JSON.stringify(collapsed))
     } catch {
       /* storage unavailable */
     }
-  }, [collapsed])
+  }, [collapsed, navStorageReady])
 
   useEffect(() => {
+    if (!navStorageReady) return
     try {
       localStorage.setItem(NAV_FAVORITES_KEY, JSON.stringify(favorites))
     } catch {
       /* storage unavailable */
     }
-  }, [favorites])
+  }, [favorites, navStorageReady])
+
+  useEffect(() => {
+    const timer = window.setTimeout(() => setDebouncedQuery(query), 120)
+    return () => window.clearTimeout(timer)
+  }, [query])
 
   // The group containing the active route always expands on navigation.
   useEffect(() => {
@@ -516,19 +611,7 @@ function SidebarNav({
     return () => window.removeEventListener("keydown", onKeyDown)
   }, [active])
 
-  function toggleAllGroups() {
-    setCollapsed((prev) => {
-      const next = { ...prev }
-      if (anyExpanded) {
-        for (const group of visibleGroups) next[group.label] = true
-      } else {
-        for (const group of visibleGroups) delete next[group.label]
-      }
-      return next
-    })
-  }
-
-  function toggleGroup(label: string) {
+  const toggleGroup = useCallback((label: string) => {
     setCollapsed((prev) => {
       const next = { ...prev }
       if (next[label]) {
@@ -538,13 +621,13 @@ function SidebarNav({
       }
       return next
     })
-  }
+  }, [])
 
-  function toggleFavorite(id: string) {
+  const toggleFavorite = useCallback((id: string) => {
     setFavorites((prev) =>
       prev.includes(id) ? prev.filter((fav) => fav !== id) : [...prev, id],
     )
-  }
+  }, [])
 
   return (
     <div className="flex h-full min-h-0 flex-col">
@@ -574,40 +657,18 @@ function SidebarNav({
               </span>
             </span>
           </button>
-          <div className="flex shrink-0 items-center gap-1">
-            {!searching ? (
-              <Button
-                type="button"
-                variant="ghost"
-                size="icon"
-                className={cn(
-                  "text-muted-foreground hover:text-foreground",
-                  inSheet ? "size-11" : "size-7",
-                )}
-                onClick={toggleAllGroups}
-                aria-label={anyExpanded ? "Collapse all categories" : "Expand all categories"}
-                title={anyExpanded ? "Collapse all categories" : "Expand all categories"}
-              >
-                {anyExpanded ? (
-                  <ArrowsInLineVertical size={15} weight="light" aria-hidden />
-                ) : (
-                  <ArrowsOutLineVertical size={15} weight="light" aria-hidden />
-                )}
-              </Button>
-            ) : null}
-            {inSheet && onClose ? (
-              <Button
-                variant="ghost"
-                size="icon"
-                className="-mr-2 size-11 shrink-0"
-                onClick={onClose}
-                aria-label="Close navigation"
-                data-autofocus
-              >
-                <XIcon />
-              </Button>
-            ) : null}
-          </div>
+          {inSheet && onClose ? (
+            <Button
+              variant="ghost"
+              size="icon"
+              className="-mr-2 size-11 shrink-0"
+              onClick={onClose}
+              aria-label="Close navigation"
+              data-autofocus
+            >
+              <XIcon />
+            </Button>
+          ) : null}
         </div>
 
         <div className="flex flex-col gap-2">
@@ -623,7 +684,10 @@ function SidebarNav({
             value={query}
             onChange={(event) => setQuery(event.target.value)}
             onKeyDown={(event) => {
-              if (event.key === "Escape") setQuery("")
+              if (event.key === "Escape") {
+                setQuery("")
+                setDebouncedQuery("")
+              }
             }}
             placeholder="Filter components…"
             aria-label="Filter navigation"
@@ -633,7 +697,10 @@ function SidebarNav({
             <button
               type="button"
               aria-label="Clear filter"
-              onClick={() => setQuery("")}
+              onClick={() => {
+                setQuery("")
+                setDebouncedQuery("")
+              }}
               className={cn(
                 "absolute top-1/2 flex -translate-y-1/2 items-center justify-center rounded-md text-muted-foreground outline-none transition-colors duration-[var(--duration-micro)] ease-[var(--ease-snappy)] hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50",
                 inSheet ? "right-1.5 size-8" : "right-1.5 size-6",
@@ -656,24 +723,9 @@ function SidebarNav({
             {`${resultCount} results`}
           </p>
         )}
-        {/* The sheet already has the filter input above — a second search
-            affordance there is duplication. The header search icon and ⌘K
-            still open the palette from anywhere. */}
-        {!inSheet ? (
-          <Button
-            variant="ghost"
-            size="sm"
-            onClick={onOpenSearch}
-            className="justify-between text-muted-foreground"
-          >
-            <span className="flex items-center gap-2">
-              <SearchIcon />
-              Command palette
-            </span>
-            <Kbd>⌘K</Kbd>
-          </Button>
-        ) : null}
-        {!searching ? (
+        {/* One search field only: this filter. The header search button and
+            ⌘K still open the command palette from anywhere. */}
+        {!searching && !onPagesRoute ? (
           <div
             role="tablist"
             aria-label="Component scope"
@@ -726,7 +778,7 @@ function SidebarNav({
       >
         <nav className="flex flex-col gap-3.5">
           {visibleGroups.map((group) => (
-            <NavGroup
+            <MemoNavGroup
               key={group.label}
               label={group.label}
               items={group.items}
@@ -742,10 +794,10 @@ function SidebarNav({
           ))}
           {searching && resultCount === 0 && (
             <p className="px-2 text-sm font-normal text-muted-foreground">
-              {`No results for “${query.trim()}”`}
+              {`No results for “${debouncedQuery.trim()}”`}
             </p>
           )}
-          {!searching && visibleGroups.length === 0 && scope === "new" && (
+          {!searching && visibleGroups.length === 0 && effectiveScope === "new" && (
             <div className="flex flex-col gap-2 px-2 pt-2">
               <p className="text-xs leading-relaxed font-normal text-muted-foreground">
                 No new components loaded in the current index yet. Refresh or switch back to all components.
@@ -763,27 +815,15 @@ function SidebarNav({
         </nav>
       </div>
 
-      <div
-        className={cn(
-          "shrink-0 pb-4",
-          inSheet ? "border-t border-border/40 px-4 pt-3" : "px-3",
-        )}
-      >
-        {inSheet ? (
-          <>
-            <p className="px-1.5 font-dotmatrix text-[0.6rem] leading-relaxed text-muted-foreground">
-              {"[ open · Esc close · swipe ← to close"}
-            </p>
-            <p className="px-1.5 pt-1.5 font-dotmatrix text-[0.65rem] text-muted-foreground">
-              {`${DEMOS.length} COMPONENTS · ${NEW_DEMOS.length} NEW · V0.1.0`}
-            </p>
-          </>
-        ) : (
-          <p className="border-t border-border/30 px-1.5 pt-3 font-dotmatrix text-[0.65rem] text-muted-foreground">
-            {`${DEMOS.length} COMPONENTS · ${NEW_DEMOS.length} NEW · V0.1.0`}
+      {/* Counts live once, in the brand row. The sheet keeps only its
+          gesture hint; the desktop column ends with the nav itself. */}
+      {inSheet ? (
+        <div className="shrink-0 border-t border-border/40 px-4 pt-3 pb-4">
+          <p className="px-1.5 font-dotmatrix text-[0.6rem] leading-relaxed text-muted-foreground">
+            {"[ open · Esc close · swipe ← to close ]"}
           </p>
-        )}
-      </div>
+        </div>
+      ) : null}
     </div>
   )
 }
@@ -1810,12 +1850,16 @@ export default function Viewer() {
       <NotFoundPage route={route} />
     )
 
-  function go(id: string) {
+  /* Stable identity so memoized sidebar groups do not re-render when the
+     shell re-renders for unrelated state. beginClose only touches refs
+     and stable setters, so the first-render closure stays correct. */
+  const go = useCallback((id: string) => {
     navigate(id)
     // Mobile sheet closes (the route effect would too); on desktop the
     // sheet is unmounted and there is nothing to close.
     if (navOpenRef.current) beginClose()
-  }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
 
   /* The sheet/scrim render only in a live phase. Inline styles exist only
      while dragging (finger-owned), settling (tween to identity), or
@@ -1909,11 +1953,7 @@ export default function Viewer() {
             aria-hidden={navCollapsed}
             inert={navCollapsed}
           >
-            <SidebarNav
-              route={route}
-              onNavigate={go}
-              onOpenSearch={() => setCommandOpen(true)}
-            />
+            <SidebarNav route={route} onNavigate={go} />
           </aside>
 
           <div className="min-w-0 flex-1 overflow-clip rounded-2xl bg-card">
@@ -2013,10 +2053,6 @@ export default function Viewer() {
               route={route}
               onNavigate={go}
               onClose={closeNav}
-              onOpenSearch={() => {
-                beginClose()
-                setCommandOpen(true)
-              }}
             />
           </div>
         </>

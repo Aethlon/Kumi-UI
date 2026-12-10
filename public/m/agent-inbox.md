@@ -67,6 +67,8 @@ export default function AgentInboxDemo() {
 
 ## Motion
 
+- Rows expand with a grid-rows 0fr→1fr reveal; decisions pop in, tab counts roll, and progress fills transition.
+
 - State morphs (pending → approved, running → complete) fade and shift a few pixels with ease-smooth.
 - Spinners and breathing dots are the only continuous motion, and they stop when the state settles.
 - prefers-reduced-motion is honoured globally, so motion collapses for users who request it.

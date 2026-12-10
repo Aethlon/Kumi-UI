@@ -1,10 +1,17 @@
-import { StreamingText } from "@kumi/ui/streaming-text"
-
 # StreamingText
 
-StreamingText reveals a finished string gradually, a few characters at a time, with a small breathing brand caret trailing the newest characters. It gives an agent reply the pacing of a live stream — the sense that text is being composed now — without the caller having to chunk tokens by hand.
+StreamingText reveals a finished string gradually - a few characters or whole
+words at a time - with a small breathing caret trailing the newest segment. It
+gives an agent reply the pacing of a live stream without the caller having to
+chunk tokens by hand.
 
-Pass it the complete text and it plays the reveal once, fires `onComplete`, and leaves the full string on screen. Changing the `text` prop replays the reveal from the start, which makes it ideal for one-shot status lines, short answers, and transcript moments where motion sells liveness.
+Pass it the complete text and it plays the reveal once, fires `onComplete`, and
+leaves the full string on screen. Changing `text` replays the reveal, and `loop`
+repeats it after a hold. The unrevealed remainder stays in flow invisibly, so
+the line reserves its final box from the first frame and nothing below shifts.
+
+Built from the React Bits **Text Type** (typing with a caret) and **Split Text**
+(word or character granularity) techniques, adapted to Kumi tokens.
 
 ## Installation
 
@@ -17,45 +24,77 @@ npx shadcn@latest add @kumi/streaming-text
 ```tsx
 import { StreamingText } from "@kumi/ui/streaming-text"
 
-<p className="max-w-md text-base font-normal text-foreground">
-  <StreamingText text="I will reuse the existing design tokens and consolidate the settings layout. Type checking passed on the first run." />
-</p>
+export default function StreamingTextDemo() {
+  return (
+    <div className="grid max-w-md gap-4">
+      <p className="text-sm font-normal leading-relaxed text-foreground">
+        <StreamingText
+          text="I reused the existing design tokens and consolidated the settings layout."
+          speed={14}
+          chunk={2}
+          loop
+        />
+      </p>
+      <p className="font-dotmatrix text-xs text-muted-foreground">
+        <StreamingText
+          text="bun run typecheck · 0 errors"
+          cursor="block"
+          speed={90}
+          chunk={1}
+          reveal="words"
+          loop
+        />
+      </p>
+    </div>
+  )
+}
 ```
-
-<div className="mt-6 max-w-md">
-  <p className="text-base font-normal text-foreground"><StreamingText text="Indexed 128 sources across the workspace. No stale relays found, and the run is clear to continue." /></p>
-</div>
 
 ## API
 
-- `text` — required. The full string to reveal. The reveal restarts from zero whenever this value changes.
-- `speed` — interval in milliseconds between ticks. Defaults to `14`.
-- `chunk` — characters revealed per tick. Defaults to `2`, roughly 140 characters per second at the default speed — raise it for long strings.
-- `showCursor` — shows the trailing caret while revealing. Defaults to `true`. The caret disappears the moment the text completes.
-- `onComplete` — fires once when the final characters land, or immediately under reduced motion.
-- `className` — additional classes merged onto the root span. Whitespace is preserved, so newlines in `text` render as line breaks.
-- Replay behaviour — the count resets on every `text` change, so swapping in a new answer replays the stream rather than appending to it.
-- Completion — `onComplete` fires exactly once per reveal, including the reduced-motion fast path.
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `text` | `string` | required | Full string to reveal. |
+| `speed` | `number` | `18` | Milliseconds between ticks. |
+| `chunk` | `number` | `2` | Segments revealed per tick. |
+| `startDelay` | `number` | `0` | Milliseconds before the first segment. |
+| `cursor` | `"bar" \| "block" \| "underline" \| "none"` | `"bar"` | Caret style while revealing. |
+| `showCursor` | `boolean` | `true` | Deprecated; use `cursor="none"`. |
+| `reveal` | `"chars" \| "words"` | `"chars"` | Reveal granularity. |
+| `loop` | `boolean` | `false` | Repeats the stream after `loopDelayMs`. |
+| `loopDelayMs` | `number` | `2200` | Hold time between loop cycles. |
+| `onComplete` | `() => void` | - | Fires once per reveal, including the reduced-motion fast path. |
+| `className` | `string` | - | Classes merged onto the root span. |
 
 ## Accessibility
 
-The root span is an `aria-live="polite"` region and the caret is hidden from assistive tech, so the text itself is the announcement. Users with `prefers-reduced-motion` skip the reveal entirely: the full text renders at once and `onComplete` fires immediately. Because every tick updates a live region, keep streamed strings to short lines and status sentences; for long-form answers use AiAnswer, which streams into a paragraph built for reading rather than a live-region ticker.
+- The root carries the final text as its accessible name (`aria-label`); the
+  animated layer and the caret are `aria-hidden`, so assistive tech gets the
+  finished string once, never every tick.
+- The full text is present in the DOM from the first render (part of it
+  invisible), so the component never changes the page's layout while streaming.
+- `prefers-reduced-motion: reduce` skips the reveal entirely: the full text
+  renders at once, no caret is drawn, and `onComplete` fires immediately.
+- Hover or focus pauses the loop between cycles; the stream itself is never
+  hover-only.
 
 ## Motion
 
-Reveal is interval-driven rather than spring-driven: two characters every 14ms by default, steady and mechanical. The caret uses the shared breathing utility while text is in flight. There is no fade, slide, or layout animation, and nothing overshoots — the eye should track the growing edge of text and nothing else. Raising `chunk` shortens the show without changing its character.
+- Segments land on an interval; only the newest chunk carries a short
+  `opacity 0.3 → 1` settle on `ease-snappy`, so the eye tracks the growing edge.
+- The caret uses the shared breathe/blink utilities (`opacity` only).
+- No fade, slide or layout animation; nothing overshoots. The remainder's
+  invisible box owns layout, so the reveal is paint-only.
 
 ## When to use
 
 - Short agent status lines and one-shot replies where a stream feel adds liveness.
 - Transcript moments after a tool call, summarising what just happened.
-- Any complete string you want paced out for readability instead of landed at once.
-- Paired with a ToolCall finishing, so the transcript reads as action, then narration.
-- Empty-state or onboarding lines that benefit from feeling freshly written.
-- Short error or warning notices you want read at stream pace, not skimmed.
+- Terminal-style command echoes (`reveal="words"` reads well for these).
 
 ## When not to use
 
-- True token-by-token SSE streams: StreamingText resets when `text` changes, so feeding it growing chunks restarts the reveal. Let AiAnswer own token appends instead.
-- Long-form answers, code, or anything users must copy mid-stream — land the full text at once.
-- Static labels, headings, or documentation prose, where motion implies a live system that is not there.
+- True token-by-token SSE streams: StreamingText resets when `text` changes, so
+  feeding it growing chunks restarts the reveal. Let AiAnswer own token appends.
+- Long-form answers, code, or anything users must copy mid-stream.
+- Static labels or headings, where motion implies a live system that is not there.

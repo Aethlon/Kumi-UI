@@ -24,41 +24,49 @@ const STAGES: BadgeVariant[] = ["default", "secondary", "destructive", "outline"
    hover/focus, hands over permanently on the first user interaction, and
    stays static under prefers-reduced-motion. */
 function useLivingLoop(step: () => void, intervalMs = 2600) {
-  const [paused, setPaused] = React.useState(false)
-  const [handedOver, setHandedOver] = React.useState(false)
   const stepRef = React.useRef(step)
   stepRef.current = step
-  const reduceMotion =
-    typeof window !== "undefined" &&
-    !!window.matchMedia?.("(prefers-reduced-motion: reduce)").matches
+  const [paused, setPaused] = React.useState(false)
+  const [engaged, setEngaged] = React.useState(false)
+  const [reduced, setReduced] = React.useState(false)
 
   React.useEffect(() => {
-    if (paused || handedOver || reduceMotion) return
+    const query = window.matchMedia?.("(prefers-reduced-motion: reduce)")
+    if (!query) return
+    const sync = () => setReduced(query.matches)
+    sync()
+    query.addEventListener?.("change", sync)
+    return () => query.removeEventListener?.("change", sync)
+  }, [])
+
+  React.useEffect(() => {
+    if (paused || engaged || reduced) return
     const timer = window.setInterval(() => stepRef.current(), intervalMs)
     return () => window.clearInterval(timer)
-  }, [paused, handedOver, reduceMotion, intervalMs])
+  }, [paused, engaged, reduced, intervalMs])
+
+  const handOver = () => setEngaged(true)
 
   return {
-    "data-autoplay": handedOver
-      ? "handed-over"
-      : reduceMotion
-        ? "static"
-        : paused
-          ? "paused"
-          : "on",
-    onMouseEnter: () => setPaused(true),
-    onMouseLeave: () => setPaused(false),
-    onFocus: () => setPaused(true),
-    onBlur: () => setPaused(false),
-    onPointerDown: () => setHandedOver(true),
-    onKeyDown: () => setHandedOver(true),
+    handOver,
+    loopProps: {
+      "data-autoplay": engaged ? "handed-over" : reduced ? "static" : paused ? "paused" : "on",
+      onPointerEnter: () => setPaused(true),
+      onPointerLeave: () => setPaused(false),
+      onFocusCapture: () => setPaused(true),
+      onBlurCapture: () => setPaused(false),
+      onPointerDown: handOver,
+      onKeyDown: (event: React.KeyboardEvent) => {
+        if (event.key !== "Tab") handOver()
+      },
+    },
   }
 }
 
 export default function BadgeDemo() {
   const v = useDemoValues<BadgeValues>("badge")
   const [stage, setStage] = React.useState(0)
-  const loop = useLivingLoop(() => setStage((s) => (s + 1) % STAGES.length))
+  const loop = useLivingLoop(() => setStage((value) => (value + 1) % STAGES.length))
 
   /* A playground variant change takes over from the autoplay loop. */
   const initialValues = React.useRef(JSON.stringify(v))
@@ -66,7 +74,7 @@ export default function BadgeDemo() {
   const variant = playgroundTouched ? v.variant : STAGES[stage % STAGES.length]
 
   return (
-    <div {...loop} className="flex flex-col items-center gap-3">
+    <div {...loop.loopProps} className="flex flex-col items-center gap-3">
       <div className="flex flex-wrap items-center justify-center gap-2">
         <Badge variant={variant}>{LABELS[variant]}</Badge>
         <Badge

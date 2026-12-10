@@ -17,8 +17,11 @@ function Carousel({
 }) {
   const [index, setIndex] = React.useState(0)
   const [paused, setPaused] = React.useState(false)
+  const [userPaused, setUserPaused] = React.useState(false)
+  const [interacted, setInteracted] = React.useState(false)
   const [reducedMotion, setReducedMotion] = React.useState(false)
   const safe = slides.length > 0 ? ((index % slides.length) + slides.length) % slides.length : 0
+  const autoplaying = !paused && !userPaused && !interacted && !reducedMotion
 
   React.useEffect(() => {
     const query = window.matchMedia("(prefers-reduced-motion: reduce)")
@@ -29,21 +32,34 @@ function Carousel({
   }, [])
 
   React.useEffect(() => {
-    if (!autoplayMs || paused || reducedMotion || slides.length < 2) return
+    if (!autoplayMs || !autoplaying || slides.length < 2) return
     const id = window.setInterval(
       () => setIndex((current) => current + 1),
       autoplayMs,
     )
     return () => window.clearInterval(id)
-  }, [autoplayMs, paused, reducedMotion, slides.length])
+  }, [autoplayMs, autoplaying, slides.length])
 
+  // Any deliberate navigation hands the carousel over for good.
   function go(next: number) {
+    setInteracted(true)
     setIndex(next)
   }
+
+  const autoplayState = interacted
+    ? "handed-over"
+    : userPaused
+      ? "paused"
+      : reducedMotion
+        ? "static"
+        : paused
+          ? "paused"
+          : "running"
 
   return (
     <div
       data-slot="carousel"
+      data-autoplay={autoplayState}
       role="region"
       aria-roledescription="carousel"
       aria-label={label}
@@ -65,7 +81,8 @@ function Carousel({
       )}
     >
       <div
-        className="flex transition-transform duration-[var(--duration-layout)] ease-[var(--ease-smooth)]"
+        data-slot="carousel-track"
+        className="flex transition-transform duration-[var(--duration-layout)] ease-[var(--ease-smooth)] motion-reduce:transition-none"
         style={{ transform: `translateX(-${safe * 100}%)` }}
       >
         {slides.map((slide, slideIndex) => (
@@ -76,7 +93,11 @@ function Carousel({
             aria-label={`${slideIndex + 1} of ${slides.length}`}
             aria-hidden={slideIndex !== safe}
             inert={slideIndex !== safe}
-            className="flex min-h-36 w-full shrink-0 flex-col justify-center px-6 py-7 sm:px-8"
+            data-active={slideIndex === safe || undefined}
+            className={cn(
+              "flex min-h-36 w-full shrink-0 flex-col justify-center px-6 py-7 transition-opacity duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none sm:px-8",
+              slideIndex === safe ? "opacity-100" : "opacity-0",
+            )}
           >
             {slide}
           </div>
@@ -89,7 +110,7 @@ function Carousel({
             size="icon-xs"
             aria-label="Previous slide"
             onClick={() => go(safe - 1)}
-            className="absolute top-1/2 left-2 -translate-y-1/2 text-muted-foreground opacity-0 transition-opacity duration-200 ease-[var(--ease-snappy)] group-hover:opacity-100 hover:text-foreground focus-visible:opacity-100"
+            className="absolute top-1/2 left-2 -translate-y-1/2 text-muted-foreground/70 transition-[color,opacity,transform] duration-200 ease-[var(--ease-snappy)] hover:text-foreground active:scale-[0.94] max-sm:size-11"
           >
             <ChevronLeftIcon />
           </Button>
@@ -98,7 +119,7 @@ function Carousel({
             size="icon-xs"
             aria-label="Next slide"
             onClick={() => go(safe + 1)}
-            className="absolute top-1/2 right-2 -translate-y-1/2 text-muted-foreground opacity-0 transition-opacity duration-200 ease-[var(--ease-snappy)] group-hover:opacity-100 hover:text-foreground focus-visible:opacity-100"
+            className="absolute top-1/2 right-2 -translate-y-1/2 text-muted-foreground/70 transition-[color,opacity,transform] duration-200 ease-[var(--ease-snappy)] hover:text-foreground active:scale-[0.94] max-sm:size-11"
           >
             <ChevronRightIcon />
           </Button>
@@ -106,7 +127,7 @@ function Carousel({
             <span className="font-dotmatrix text-[0.6rem] tracking-widest text-muted-foreground tabular-nums uppercase">
               {String(safe + 1).padStart(2, "0")} / {String(slides.length).padStart(2, "0")}
             </span>
-            <div className="flex items-center gap-1.5">
+            <div className="flex items-center gap-1.5 max-sm:gap-4">
               {slides.map((_, dot) => (
                 <button
                   key={dot}
@@ -114,11 +135,11 @@ function Carousel({
                   aria-label={`Go to slide ${dot + 1}`}
                   aria-current={dot === safe || undefined}
                   onClick={() => go(dot)}
-                  className="group/dot flex h-4 items-center justify-center rounded-full focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none"
+                  className="group/dot relative flex h-4 items-center justify-center rounded-full outline-none after:absolute after:-inset-3.5 after:content-[''] focus-visible:ring-3 focus-visible:ring-ring/50"
                 >
                   <span
                     className={cn(
-                      "h-1 rounded-full transition-all duration-300 ease-[var(--ease-smooth)]",
+                      "h-1 rounded-full transition-[width,background-color] duration-300 ease-[var(--ease-smooth)] motion-reduce:transition-none",
                       dot === safe
                         ? "w-5 bg-brand"
                         : "w-1.5 bg-muted-foreground/35 group-hover/dot:bg-muted-foreground/75",
@@ -127,7 +148,21 @@ function Carousel({
                 </button>
               ))}
             </div>
+            <Button
+              type="button"
+              variant="ghost"
+              size="xs"
+              aria-label={userPaused ? "Play autoplay" : "Pause autoplay"}
+              aria-pressed={userPaused}
+              onClick={() => setUserPaused((value) => !value)}
+              className="font-dotmatrix text-[0.6rem] tracking-widest text-muted-foreground uppercase max-sm:min-h-11"
+            >
+              {userPaused ? "Play" : "Pause"}
+            </Button>
           </div>
+          <p aria-live="polite" aria-atomic="true" className="sr-only">
+            Slide {safe + 1} of {slides.length}
+          </p>
         </>
       ) : null}
     </div>

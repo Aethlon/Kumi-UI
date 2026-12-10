@@ -9,7 +9,7 @@
   "status": "stable",
   "files": [
     {
-      "path": "packages/ui/src/composer/agent-mode-selector/agent-mode-selector.tsx",
+      "path": "packages/ui/src/agent-mode-selector/agent-mode-selector.tsx",
       "type": "registry:ui"
     }
   ],
@@ -20,6 +20,7 @@
     "responsive": true,
     "reducedMotion": true
   },
+  "dependencies": ["@phosphor-icons/react"],
   "registryDependencies": [
     "segmented-control"
   ]

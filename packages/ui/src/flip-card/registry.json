@@ -7,12 +7,14 @@
   "category": "Core",
   "version": "0.1.0",
   "status": "stable",
+  "tags": ["flip", "card", "media", "reveal"],
   "files": [
     {
-      "path": "packages/ui/src/core/flip-card/flip-card.tsx",
+      "path": "packages/ui/src/flip-card/flip-card.tsx",
       "type": "registry:ui"
     }
   ],
+  "registryDependencies": ["@kumi/utils"],
   "capabilities": {
     "ssr": true,
     "darkMode": true,

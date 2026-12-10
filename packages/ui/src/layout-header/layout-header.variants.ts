@@ -4,7 +4,7 @@ import { cva, type VariantProps } from "class-variance-authority"
    the FrameHeader instrument strip, and no muted strip fill by default.
    `sticky` pins it to the top with an opaque background fill. */
 export const layoutHeaderVariants = cva(
-  "flex min-w-0 items-center justify-between gap-3 text-foreground transition-colors duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none data-[sticky=true]:sticky data-[sticky=true]:top-0 data-[sticky=true]:z-10 data-[sticky=true]:bg-background",
+  "s02-list-in flex min-w-0 items-center justify-between gap-3 text-foreground transition-[background-color,box-shadow] duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none data-[sticky=true]:sticky data-[sticky=true]:top-0 data-[sticky=true]:z-10 data-[sticky=true]:bg-background data-[sticky=true]:shadow-[var(--shadow-surface)]",
   {
     variants: {
       variant: {

@@ -39,16 +39,19 @@ function IconStack({
       {...props}
     >
       {visible
-        ? visible.map((item) => (
+        ? visible.map((item, index) => (
             <span
               key={item.label}
               data-slot="icon-stack-item"
+              data-tone={item.tone ?? "neutral"}
               role="img"
               aria-label={item.label}
               title={item.label}
               tabIndex={0}
+              style={{ animationDelay: `${Math.min(index, 9) * 40}ms` }}
               className={cn(
                 iconStackItemVariants({ size: chipSize, tone: item.tone }),
+                "motion-safe:[animation:s02-item-in_200ms_var(--ease-snappy)_both] motion-reduce:animate-none",
               )}
             >
               <span aria-hidden className="inline-flex">
@@ -61,9 +64,10 @@ function IconStack({
         <span
           data-slot="icon-stack-overflow"
           aria-label={`${hidden} more`}
+          style={{ animationDelay: `${Math.min((visible?.length ?? 0), 9) * 40}ms` }}
           className={cn(
             iconStackItemVariants({ size: chipSize, tone: "neutral" }),
-            "bg-muted font-dotmatrix hover:bg-accent",
+            "bg-muted font-dotmatrix hover:bg-accent motion-safe:[animation:s02-item-in_200ms_var(--ease-snappy)_both] motion-reduce:animate-none",
           )}
         >
           <span aria-hidden>+{hidden}</span>

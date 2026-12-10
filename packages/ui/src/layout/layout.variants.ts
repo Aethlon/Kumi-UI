@@ -4,7 +4,7 @@ import { cva, type VariantProps } from "class-variance-authority"
    side regions stack above the main column below `lg` so 390px keeps a
    single readable column. */
 export const layoutVariants = cva(
-  "flex w-full min-w-0 flex-col font-normal text-foreground transition-colors duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none",
+  "s02-list-in flex w-full min-w-0 flex-col font-normal text-foreground transition-colors duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none",
   {
     variants: {
       variant: {

@@ -1,6 +1,6 @@
 # Macro Composer
 
-Runnable macros with run counts that append their steps to a controlled draft. Composer components form the prompt-input surface and its slots.
+Runnable snippet macros: each row appends its steps to a controlled draft and tracks how many times it ran. New macros can be defined inline from a name and comma-separated steps.
 
 ## Installation
 
@@ -11,50 +11,48 @@ npx shadcn@latest add @kumi/macro-composer
 ## Usage
 
 ```tsx
-import { MacroComposer } from "@/components/ui/macro-composer"
-
-
+import { MacroComposer } from "@kumi/ui/macro-composer"
 
 export function MacroComposerExample() {
   const [text, setText] = React.useState("Team update\n")
   return (
-    <div className="flex w-full max-w-xl flex-col gap-4">
-      <MacroComposer label="Run a macro" value={text} onValueChange={setText} />
-      <MacroComposer label="Disabled" defaultValue="Locked draft" disabled />
-    </div>
+    <MacroComposer
+      label="Run a macro"
+      value={text}
+      onValueChange={setText}
+      onMacroRun={(macro) => console.log("ran", macro.id)}
+    />
   )
 }
 ```
 
 ## API
 
-- `className` — string. Additional classes merged onto the root element.
-- `children` — ReactNode. Content rendered inside the component, where it accepts children.
-- Native props — standard HTML attributes for the underlying element (such as `id`, `aria-label`, and event handlers) are forwarded where the component renders a native element.
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `label` | `string` | `"Macros"` | Visible label for the draft |
+| `value` / `defaultValue` / `onValueChange` | `string` / handler | `""` | Controlled draft text |
+| `macros` | `MacroComposerMacro[]` | 3 starter macros | Initial macro rows (`{ id, label, description?, steps }`) |
+| `onMacroRun` | `(macro) => void` | — | Fires after a macro appends its steps |
+| `placeholder` | `string` | `Draft text, macro steps appear here…` | Draft placeholder |
+| `disabled` | `boolean` | `false` | Disables every control |
+| `variant` / `size` | `default \| quiet` / `sm \| md` | `default` / `md` | Surface and density |
+
+The root also accepts native `div` attributes.
 
 ## Accessibility
 
-- The textarea carries an aria-label; send state is disabled (not just dimmed) when empty.
-- Focus-within lifts the whole surface so keyboard users can see where they are.
-- Keyboard: `Enter` — Send the prompt; `Shift+Enter` — Insert a newline.
+- Every Run control is named for its macro (`Run macro Standup update`); the draft is a labelled field.
+- Run counts are printed words (`ran 2×`) inside a polite live region, so the count never depends on animation alone.
+- The inline form error is a `role="alert"` with `aria-describedby` wired from the steps field.
 
 ## Motion
 
-- The surface lifts its shadow on focus-within (200ms, ease-smooth); the textarea auto-grows to its content.
-- Send / stop states cross-fade in the same control — the bar never changes size.
-- prefers-reduced-motion is honoured globally, so motion collapses for users who request it.
-- Transitions are eased tweens only — never spring physics.
+- Macro rows stagger in (`s02-pop-in`, 30ms per row) and each run count re-pops on change.
+- The form error is an inline reveal (`grid-template-rows: 0fr → 1fr` + opacity) rather than a snap.
+- Run/Add controls keep 44px touch targets on phones; all transitions collapse under `prefers-reduced-motion`.
 
-## When to use
+## Do / Don't
 
-- Prompt input is a system: tray, modes, model and send state.
-- Keep the bar under ~72px tall on mobile.
-
-## When not to use
-
-- For plain comments between people — a simple textarea is enough.
-
-## Related
-
-- [`mention-composer`](#/docs/mention-composer) — Mention Composer
-- [`message-input`](#/docs/message-input) — Message input
+- Do keep macro ids stable; they key the run counts.
+- Don't put destructive actions in a macro without your own confirmation step.

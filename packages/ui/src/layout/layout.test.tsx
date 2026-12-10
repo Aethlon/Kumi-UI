@@ -56,13 +56,12 @@ describe("Layout", () => {
 })
 
 describe("LayoutExample", () => {
-  it("switches arrangement and toggles the sidebar slot", () => {
-    render(<Example />)
-    fireEvent.click(screen.getByRole("button", { name: "sidebar-right" }))
-    expect(screen.getByText(/Arrangement sidebar-right/)).toBeTruthy()
-    fireEvent.click(screen.getByRole("button", { name: /Sidebar on/ }))
-    expect(screen.getByText(/sidebar off/)).toBeTruthy()
-    fireEvent.click(screen.getByRole("button", { name: /Border on/ }))
-    expect(screen.getByRole("button", { name: /Border off/ })).toBeTruthy()
+  it("stays static under reduced motion and hands over on interaction", () => {
+    const { container } = render(<Example />)
+    expect(container.querySelector('[data-autoplay="static"]')).toBeTruthy()
+    expect(screen.getByText(/Arrangement sidebar - sidebar on/)).toBeTruthy()
+
+    fireEvent.pointerDown(container.querySelector("[data-autoplay]") as HTMLElement)
+    expect(container.querySelector('[data-autoplay="handed-over"]')).toBeTruthy()
   })
 })

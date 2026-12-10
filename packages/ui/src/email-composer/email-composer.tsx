@@ -64,11 +64,21 @@ function EmailComposer({
             aria-describedby={showError ? `email-to-error-${uid}` : undefined}
             className={fieldClass}
           />
-          {showError ? (
-            <p id={`email-to-error-${uid}`} role="alert" className="mt-1 text-xs font-normal text-destructive">
-              Enter a valid email address.
-            </p>
-          ) : null}
+          <div
+            className={cn(
+              "grid transition-[grid-template-rows,opacity] duration-250 ease-[var(--ease-smooth)] motion-reduce:transition-none",
+              showError ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0",
+            )}
+          >
+            <div className="min-h-0 overflow-hidden">
+              {showError ? (
+                <p id={`email-to-error-${uid}`} role="alert" className="mt-1 flex items-center gap-1.5 text-xs font-normal text-destructive">
+                  <span aria-hidden className="size-1.5 shrink-0 rounded-full bg-rx-rose" />
+                  Enter a valid email address.
+                </p>
+              ) : null}
+            </div>
+          </div>
         </div>
         <div>
           <label htmlFor={`email-subject-${uid}`} className={labelClass}>Subject</label>
@@ -80,20 +90,29 @@ function EmailComposer({
         </div>
         <div className="flex min-w-0 flex-wrap items-center gap-1.5 border-t border-border/35 pt-3">
           <span className="mr-auto flex min-w-0 items-center gap-1.5 font-dotmatrix text-[0.7rem] text-muted-foreground">
+            <span
+              aria-hidden
+              className={cn(
+                "size-1.5 shrink-0 rounded-full transition-colors duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none",
+                toValid ? "bg-rx-emerald" : showError ? "bg-rx-rose" : "bg-muted-foreground/60",
+              )}
+            />
             <EnvelopeSimple size={12} weight="light" aria-hidden className="shrink-0" />
-            <span className="truncate">{toValid ? "READY TO SEND" : "RECIPIENT REQUIRED"}</span>
+            <span key={toValid ? "ready" : "required"} className="s02-reveal truncate">
+              {toValid ? "READY TO SEND" : "RECIPIENT REQUIRED"}
+            </span>
           </span>
           {onDiscard ? (
-            <Button type="button" variant="ghost" size="sm" disabled={disabled} onClick={discard} className="gap-1">
+            <Button type="button" variant="ghost" size="sm" disabled={disabled} onClick={discard} className="min-h-11 gap-1 sm:min-h-7">
               <Trash size={13} weight="light" aria-hidden /> Discard
             </Button>
           ) : null}
           {onSaveDraft ? (
-            <Button type="button" variant="secondary" size="sm" disabled={disabled} onClick={() => onSaveDraft(payload())} className="gap-1">
+            <Button type="button" variant="secondary" size="sm" disabled={disabled} onClick={() => onSaveDraft(payload())} className="min-h-11 gap-1 sm:min-h-7">
               <FloppyDisk size={13} weight="light" aria-hidden /> Save draft
             </Button>
           ) : null}
-          <Button type="submit" size="sm" disabled={!canSend} className="gap-1.5">
+          <Button type="submit" size="sm" disabled={!canSend} className="min-h-11 gap-1.5 sm:min-h-7">
             <PaperPlaneTilt size={13} weight="light" aria-hidden /> Send
           </Button>
         </div>

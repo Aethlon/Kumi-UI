@@ -36,7 +36,11 @@ import { StreamingTable } from "@kumi/ui/streaming-table"
 
 ## Accessibility
 
-Native table semantics (`scope="col"` headers) are preserved. When `streaming` is on, the wrapper is a polite live region — keep row counts small so announcements stay useful. The wrapper scrolls horizontally at 390px instead of squeezing columns.
+Native table semantics (`scope="col"` headers) are preserved. When `streaming` is on, the wrapper is a polite live region (`aria-live="polite"`) and the caption carries a printed "Streaming" word next to its decorative brand dot — keep row counts small so announcements stay useful. The wrapper scrolls horizontally at 390px instead of squeezing columns.
+
+## Motion
+
+Each appended row mounts with a short rise-and-settle (`s02-item-in`, 240ms `--ease-snappy`); positional keys mean rows already on screen never replay. The newest streaming row stays highlighted (`data-latest`) with a trailing caret, and the caption dot breathes while rows are arriving. Under `prefers-reduced-motion` the entrance is parked at its final state.
 
 ## When to use
 

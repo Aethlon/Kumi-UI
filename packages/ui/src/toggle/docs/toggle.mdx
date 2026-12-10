@@ -39,8 +39,10 @@ export default function ToggleDemo() {
 
 ## Motion
 
+- Press and hover run a 150ms `--ease-snappy` tween on transform, background, color and border; the pressed state settles at `scale(0.98)` and the selected tint fades in instead of snapping.
 - Micro-interactions use ease-snappy (250ms); entrances use ease-smooth (550ms) — eased tweens only, never spring physics.
-- prefers-reduced-motion collapses animation globally; new motion must not fight it.
+- `prefers-reduced-motion` collapses animation globally; the pressed tint and ring still render as the final state.
+- On touch widths the control keeps a 44px minimum target, so the press area never shrinks below a finger.
 
 ## When to use
 

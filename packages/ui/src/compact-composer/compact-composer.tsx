@@ -10,12 +10,24 @@ function CompactComposer({
   attachments, onValueChange, onSubmit, id,
 }: CompactComposerProps & CompactComposerVariantProps) {
   return (
-    <div id={id} data-slot="compact-composer" className={cn(compactComposerVariants({ variant, size }), className)}>
+    <div
+      id={id}
+      data-slot="compact-composer"
+      data-state={disabled ? "disabled" : "idle"}
+      data-disabled={disabled || undefined}
+      className={cn(compactComposerVariants({ variant, size }), className)}
+    >
       <div className="mb-1.5 flex min-w-0 items-center gap-1.5 px-0.5">
         <span className="truncate text-xs font-normal text-muted-foreground">{label}</span>
         <span className="ml-auto flex shrink-0 items-center gap-1.5 font-dotmatrix text-[0.65rem] text-muted-foreground">
-          <span aria-hidden className="size-1.5 rounded-full bg-rx-emerald" />
-          READY
+          <span
+            aria-hidden
+            className={cn(
+              "size-1.5 rounded-full transition-colors duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none",
+              disabled ? "bg-muted-foreground/50" : "bg-rx-emerald",
+            )}
+          />
+          {disabled ? "DISABLED" : "READY"}
         </span>
       </div>
       <PromptComposer

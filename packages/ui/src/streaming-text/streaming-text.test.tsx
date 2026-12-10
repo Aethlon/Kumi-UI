@@ -1,30 +1,78 @@
-/* Generated smoke test: renders the canonical example from ./examples in
-   jsdom and checks that its aria references resolve. Regenerate with
-   node tooling/scripts/generate-contract-modules.mjs. */
-import { render } from "@testing-library/react"
-import { describe, expect, it } from "vitest"
+import { fireEvent, render, screen } from "@testing-library/react"
+import { afterEach, describe, expect, it } from "vitest"
 
+import { StreamingText } from "./streaming-text"
 import Example from "./examples/streaming-text"
 
-const Story = () => <Example />
+const originalMatchMedia = window.matchMedia
+
+function stubMotionPreference(matches: boolean) {
+  window.matchMedia = ((query: string) => ({
+    ...originalMatchMedia(query),
+    matches: query.includes("prefers-reduced-motion")
+      ? matches
+      : originalMatchMedia(query).matches,
+  })) as typeof window.matchMedia
+}
+
+afterEach(() => {
+  window.matchMedia = originalMatchMedia
+})
 
 describe("streaming-text", () => {
   it("renders its canonical example", () => {
-    const { container } = render(<Story />)
-    expect(container).toBeTruthy()
+    const { container } = render(<Example />)
+    expect(container.querySelector("[data-slot='streaming-text']")).toBeTruthy()
   })
 
-  it("keeps aria references resolvable", () => {
-    const { container } = render(<Story />)
-    const attrs = ["aria-labelledby", "aria-describedby"]
+  it("lands on the full text under reduced motion", () => {
+    render(<StreamingText text="Hello there" />)
+    const root = screen.getByLabelText("Hello there")
+    expect(root).toHaveAttribute("data-slot", "streaming-text")
+    expect(root).toHaveAttribute("data-motion", "reduced")
+    expect(root).toHaveAttribute("data-complete", "true")
+    expect(root.textContent).toBe("Hello there")
+    expect(root.querySelector("[data-slot='streaming-cursor']")).toBeNull()
+  })
 
-    for (const element of container.querySelectorAll(attrs.map((a) => `[${a}]`).join(","))) {
-      for (const attr of attrs) {
-        for (const id of element.getAttribute(attr)?.split(/\s+/).filter(Boolean) ?? []) {
-          const target = container.querySelector(`#${id}`) ?? document.getElementById(id)
-          expect(target, `${attr}=${id} resolves`).toBeTruthy()
-        }
-      }
-    }
+  it("reports the cursor style as state", () => {
+    render(<StreamingText text="cursor" cursor="block" />)
+    expect(screen.getByLabelText("cursor")).toHaveAttribute("data-cursor", "block")
+  })
+
+  it("drops the cursor when it is disabled", () => {
+    render(<StreamingText text="quiet" showCursor={false} />)
+    expect(screen.getByLabelText("quiet")).toHaveAttribute("data-cursor", "none")
+  })
+
+  it("reveals whole words while preserving the source string", () => {
+    stubMotionPreference(false)
+    render(<StreamingText text="alpha beta" reveal="words" chunk={1} />)
+    const root = screen.getByLabelText("alpha beta")
+    expect(root).toHaveAttribute("data-reveal", "words")
+    expect(root).toHaveAttribute("data-segments", "2")
+    expect(root).toHaveAttribute("data-motion", "animated")
+    expect(root.textContent).toBe("alpha beta")
+  })
+
+  it("keeps the unrevealed remainder in flow so the line reserves its space", () => {
+    stubMotionPreference(false)
+    render(<StreamingText text="reserved tail" chunk={2} />)
+    const root = screen.getByLabelText("reserved tail")
+    expect(root.querySelector(".invisible")?.textContent).toBe("reserved tail")
+    expect(root.querySelector("[data-newest-chunk]")).toBeNull()
+  })
+
+  it("marks itself paused on pointer enter and focus, resuming on leave and blur", () => {
+    render(<StreamingText text="Hold" loop />)
+    const root = screen.getByLabelText("Hold")
+    fireEvent.mouseEnter(root)
+    expect(root).toHaveAttribute("data-paused", "true")
+    fireEvent.mouseLeave(root)
+    expect(root).not.toHaveAttribute("data-paused")
+    fireEvent.focus(root)
+    expect(root).toHaveAttribute("data-paused", "true")
+    fireEvent.blur(root)
+    expect(root).not.toHaveAttribute("data-paused")
   })
 })

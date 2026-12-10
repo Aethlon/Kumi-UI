@@ -55,6 +55,7 @@ function MessageInput({
     <form
       data-slot="message-input"
       data-variant={variant ?? "default"}
+      data-state={hasText ? "filled" : "empty"}
       className={cn(messageInputVariants({ variant, size }), disabled && "opacity-60", className)}
       onSubmit={(event) => {
         event.preventDefault()
@@ -84,7 +85,7 @@ function MessageInput({
         autoFocus={autoFocus}
         autoComplete="off"
         className={cn(
-          "min-w-0 flex-1",
+          "min-w-0 flex-1 max-sm:min-h-11",
           size === "sm" ? "min-h-8" : "min-h-9",
           bareInput &&
             "bg-transparent shadow-none hover:bg-transparent focus-visible:bg-transparent focus-visible:shadow-none"
@@ -97,7 +98,7 @@ function MessageInput({
         <SendButton
           onSend={submit}
           disabled={disabled || !hasText}
-          className={size === "sm" ? "size-8 shrink-0" : "size-9 shrink-0"}
+          className={cn("max-sm:size-11", size === "sm" ? "size-8 shrink-0" : "size-9 shrink-0")}
         />
       ) : null}
     </form>

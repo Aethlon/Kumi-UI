@@ -1,24 +1,64 @@
-import { fireEvent, render, screen } from "@testing-library/react"
-import { describe, expect, it } from "vitest"
+import { act, fireEvent, render, screen } from "@testing-library/react"
+import { afterEach, describe, expect, it, vi } from "vitest"
 
 import { FrameBody } from "./frame-body"
 import { frameBodyVariants } from "./frame-body.variants"
 import Example from "./examples/frame-body"
 
-describe("FrameBody", () => {
-  it("renders children in the frame-body slot", () => {
-    const { container } = render(<FrameBody>body copy</FrameBody>)
-
-    expect(screen.getByText("body copy")).toBeTruthy()
-    expect(container.querySelector('[data-slot="frame-body"]')).toBeTruthy()
+/* jsdom's setup reports prefers-reduced-motion as matching; opt this file into
+   "motion allowed" only for the autoplay assertion, then restore. */
+function allowMotion() {
+  const original = window.matchMedia
+  Object.defineProperty(window, "matchMedia", {
+    configurable: true,
+    writable: true,
+    value: (query: string) => ({
+      matches: false,
+      media: query,
+      onchange: null,
+      addListener: () => {},
+      removeListener: () => {},
+      addEventListener: () => {},
+      removeEventListener: () => {},
+      dispatchEvent: () => false,
+    }),
   })
+  return () =>
+    Object.defineProperty(window, "matchMedia", {
+      configurable: true,
+      writable: true,
+      value: original,
+    })
+}
 
-  it("marks scroll mode with data-scroll and the overflow utility", () => {
-    const { container } = render(<FrameBody scroll>scrolling copy</FrameBody>)
+afterEach(() => {
+  vi.useRealTimers()
+})
+
+describe("FrameBody", () => {
+  it("renders children in the frame-body slot with state attributes", () => {
+    const { container } = render(<FrameBody>body copy</FrameBody>)
     const root = container.querySelector('[data-slot="frame-body"]')
 
-    expect(root?.getAttribute("data-scroll")).toBe("true")
-    expect(root?.className).toContain("overflow-y-auto")
+    expect(screen.getByText("body copy")).toBeTruthy()
+    expect(root?.getAttribute("data-density")).toBe("comfortable")
+    expect(root?.getAttribute("data-variant")).toBe("default")
+  })
+
+  it("marks scroll mode with data-scroll, a keyboard stop and contained overscroll", () => {
+    const { container } = render(<FrameBody scroll>scrolling copy</FrameBody>)
+    const root = container.querySelector('[data-slot="frame-body"]') as HTMLElement
+
+    expect(root.getAttribute("data-scroll")).toBe("true")
+    expect(root.className).toContain("overflow-y-auto")
+    expect(root.className).toContain("overscroll-contain")
+    expect(root.className).toContain("focus-visible:ring-ring/50")
+    expect(root.tabIndex).toBe(0)
+  })
+
+  it("stays out of the tab order when not scrolling", () => {
+    const { container } = render(<FrameBody>quiet copy</FrameBody>)
+    expect(container.querySelector('[data-slot="frame-body"]')?.getAttribute("tabindex")).toBeNull()
   })
 
   it("exposes token-only variant maps", () => {
@@ -29,16 +69,35 @@ describe("FrameBody", () => {
 })
 
 describe("FrameBodyExample", () => {
-  it("toggles scroll and density from the option buttons", () => {
+  it("stays static under prefers-reduced-motion", () => {
     const { container } = render(<Example />)
+    expect(container.querySelector('[data-autoplay="static"]')).toBeTruthy()
+    expect(
+      container.querySelector('[data-slot="frame-body"]')?.getAttribute("data-density"),
+    ).toBe("comfortable")
+  })
 
-    expect(screen.getByText(/Scroll on/)).toBeTruthy()
-    fireEvent.click(screen.getByRole("button", { name: "Scroll" }))
+  it("autoplays density and hands over on interaction", () => {
+    const restore = allowMotion()
+    vi.useFakeTimers()
+    try {
+      const { container } = render(<Example />)
+      const stage = container.querySelector("[data-autoplay]") as HTMLElement
+      const body = () => container.querySelector('[data-slot="frame-body"]')
+      expect(stage.getAttribute("data-autoplay")).toBe("on")
 
-    expect(screen.getByText(/Scroll off/)).toBeTruthy()
-    fireEvent.click(screen.getByRole("button", { name: "Compact" }))
-    const readout = container.querySelector('[aria-live="polite"]')
-    expect(readout?.textContent).toContain("Scroll off")
-    expect(readout?.textContent).toContain("Compact")
+      act(() => vi.advanceTimersByTime(2600))
+      expect(body()?.getAttribute("data-density")).toBe("compact")
+      act(() => vi.advanceTimersByTime(2600))
+      expect(body()?.getAttribute("data-density")).toBe("flush")
+
+      fireEvent.pointerDown(stage)
+      expect(stage.getAttribute("data-autoplay")).toBe("handed-over")
+      act(() => vi.advanceTimersByTime(5200))
+      expect(body()?.getAttribute("data-density")).toBe("flush")
+    } finally {
+      vi.useRealTimers()
+      restore()
+    }
   })
 })

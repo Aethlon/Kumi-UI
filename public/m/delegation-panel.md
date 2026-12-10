@@ -48,6 +48,7 @@ import { DelegationPanel } from "@kumi/ui/delegation-panel"
 ## Motion
 
 - Row hover transitions are eased tweens (`--ease-snappy`); the progress bar collapses under global `prefers-reduced-motion` handling.
+- Rows stagger in, status dots breathe only while running, the done count pops on change, and progress bars enter with the running row.
 
 ## When to use
 

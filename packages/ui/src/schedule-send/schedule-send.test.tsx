@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from "@testing-library/react"
+import { fireEvent, render, screen, waitFor } from "@testing-library/react"
 import { describe, expect, it, vi } from "vitest"
 
 import { presetDate, ScheduleSend } from "./schedule-send"
@@ -28,5 +28,29 @@ describe("schedule-send", () => {
     fireEvent.click(choice)
     expect(onChange).toHaveBeenCalledWith(expect.any(Date), "tomorrow-9am")
     expect(screen.getByRole("button", { name: /Schedule send: .*9:00 AM/ })).toBeTruthy()
+  })
+
+  it("stages the preset list, pops the active check and keeps press feedback", async () => {
+    render(<ScheduleSend />)
+    fireEvent.click(screen.getByRole("button", { name: /Schedule send/ }))
+    const presets = await screen.findByRole("group", { name: "Send time presets" })
+    expect(presets.className).toContain("s02-list-in")
+    const active = screen.getByRole("button", { name: /^Now/ })
+    expect(active.getAttribute("aria-pressed")).toBe("true")
+    expect(active.querySelector(".s02-check-pop")).toBeTruthy()
+    expect(active.className).toContain("active:scale-[0.98]")
+    expect(active.className).toContain("max-sm:min-h-11")
+    expect(active.className).toContain("motion-reduce:transition-none")
+    fireEvent.keyDown(presets, { key: "Escape" })
+    await waitFor(() =>
+      expect(screen.queryByRole("group", { name: "Send time presets" })).toBeNull(),
+    )
+  })
+
+  it("living example is static under reduced motion and hands over on interaction", () => {
+    const { container } = render(<Example />)
+    expect(container.querySelector('[data-autoplay="static"]')).toBeTruthy()
+    fireEvent.pointerDown(screen.getByRole("button", { name: /Schedule send/ }))
+    expect(container.querySelector('[data-autoplay="handed-over"]')).toBeTruthy()
   })
 })

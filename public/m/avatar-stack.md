@@ -46,6 +46,12 @@ Slots: `avatar-stack`, `avatar-stack-group`, `avatar-stack-item`, `avatar-stack-
 - The group is labelled via `label`; each person keeps their name as image `alt` or fallback label.
 - The count chip announces `"N more"`. Hover lift collapses under `prefers-reduced-motion`.
 
+## Motion
+
+- People reveal once on mount with a 60ms stagger capped at 240ms (`s02-reveal`), so the stack assembles in under 300ms.
+- The `+N` count re-keys and reveals over 250ms whenever the hidden count changes; `data-count` mirrors the value.
+- The living example autoplays the visible count every ~2.6s: it pauses on hover/focus, hands over permanently on the first interaction, and stays static under `prefers-reduced-motion`.
+
 ## Do / don't
 
 - Do supply `src` with fallback initials so a failed image still reads well.

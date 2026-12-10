@@ -1,30 +1,37 @@
-/* Generated smoke test: renders the canonical example from ./examples in
-   jsdom and checks that its aria references resolve. Regenerate with
-   node tooling/scripts/generate-contract-modules.mjs. */
-import { render } from "@testing-library/react"
+import { fireEvent, render, screen } from "@testing-library/react"
 import { describe, expect, it } from "vitest"
 
+import { Spinner } from "./spinner"
 import Example from "./examples/spinner"
-
-const Story = () => <Example />
 
 describe("spinner", () => {
   it("renders its canonical example", () => {
-    const { container } = render(<Story />)
+    const { container } = render(<Example />)
     expect(container).toBeTruthy()
   })
 
-  it("keeps aria references resolvable", () => {
-    const { container } = render(<Story />)
-    const attrs = ["aria-labelledby", "aria-describedby"]
+  it("exposes a named status role and static reduced-motion fallback", () => {
+    render(<Spinner />)
+    const status = screen.getByRole("status", { name: "Loading" })
+    expect(status.getAttribute("data-slot")).toBe("spinner")
+    const classes = status.getAttribute("class") ?? ""
+    expect(classes).toContain("animate-spin")
+    expect(classes).toContain("motion-reduce:animate-none")
+    expect(classes).toContain("pointer-events-none")
+  })
 
-    for (const element of container.querySelectorAll(attrs.map((a) => `[${a}]`).join(","))) {
-      for (const attr of attrs) {
-        for (const id of element.getAttribute(attr)?.split(/\s+/).filter(Boolean) ?? []) {
-          const target = container.querySelector(`#${id}`) ?? document.getElementById(id)
-          expect(target, `${attr}=${id} resolves`).toBeTruthy()
-        }
-      }
-    }
+  it("keeps the phase text and progress fill in sync with the loop state", () => {
+    const { container } = render(<Example />)
+    expect(screen.getByText("Indexing relays")).toBeTruthy()
+    const fill = container.querySelector('[data-phase] > span') as HTMLElement
+    expect(fill.style.width).toBe("33.33333333333333%")
+  })
+
+  it("hands its living loop over after interaction", () => {
+    const { container } = render(<Example />)
+    const root = container.querySelector("[data-autoplay]")
+    expect(root?.getAttribute("data-autoplay")).toBe("static")
+    fireEvent.pointerDown(root as HTMLElement)
+    expect(root?.getAttribute("data-autoplay")).toBe("handed-over")
   })
 })

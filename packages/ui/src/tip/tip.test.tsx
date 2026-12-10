@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from "@testing-library/react"
+import { act, fireEvent, render, screen } from "@testing-library/react"
 import { describe, expect, it, vi } from "vitest"
 
 import { Tip } from "./tip"
@@ -15,13 +15,15 @@ describe("Tip", () => {
     const root = container.querySelector('[data-slot="tip"]')
     expect(root?.className).toContain("border-brand/35")
     expect(root?.className).toContain("bg-brand/10")
+    expect(root?.className).toContain("s02-pop-in")
+    expect(root?.getAttribute("data-state")).toBe("open")
     expect(screen.getByText("Shortcut")).toBeTruthy()
     expect(screen.getByText("Press cmd twice")).toBeTruthy()
     expect(screen.getByRole("button", { name: "Apply" })).toBeTruthy()
     expect(container.querySelector('[data-slot="tip-icon"]')).toBeTruthy()
   })
 
-  it("dismisses and calls onDismiss", () => {
+  it("dismisses instantly under reduced motion and calls onDismiss", () => {
     const onDismiss = vi.fn()
     render(
       <Tip dismissible onDismiss={onDismiss}>
@@ -33,6 +35,43 @@ describe("Tip", () => {
     expect(screen.queryByText("Tip body")).toBeNull()
   })
 
+  it("stages the exit before unmounting when motion is allowed", () => {
+    const original = window.matchMedia
+    window.matchMedia = ((query: string) => ({
+      matches: false,
+      media: query,
+      onchange: null,
+      addListener: () => {},
+      removeListener: () => {},
+      addEventListener: () => {},
+      removeEventListener: () => {},
+      dispatchEvent: () => false,
+    })) as typeof window.matchMedia
+
+    vi.useFakeTimers()
+    try {
+      render(<Tip dismissible>Staged body</Tip>)
+      fireEvent.click(screen.getByRole("button", { name: "Dismiss tip" }))
+      const root = document.querySelector('[data-slot="tip"]')
+      expect(root?.getAttribute("data-state")).toBe("closed")
+      expect(root?.className).toContain("s02-pop-out")
+      expect(root?.className).toContain("pointer-events-none")
+      expect(screen.getByText("Staged body")).toBeTruthy()
+
+      act(() => vi.advanceTimersByTime(320))
+      expect(screen.queryByText("Staged body")).toBeNull()
+    } finally {
+      vi.useRealTimers()
+      window.matchMedia = original
+    }
+  })
+
+  it("gives the dismiss control a 44px touch target", () => {
+    render(<Tip dismissible>Tip body</Tip>)
+    const button = screen.getByRole("button", { name: "Dismiss tip" })
+    expect(button.className).toContain("max-sm:size-11")
+  })
+
   it("exposes token-only variants", () => {
     expect(tipVariants({})).toContain("bg-brand/10")
     expect(tipVariants({ variant: "quiet" })).toContain("text-muted-foreground")
@@ -40,11 +79,11 @@ describe("Tip", () => {
 })
 
 describe("TipExample", () => {
-  it("toggles the trailing action and switches variant", () => {
-    render(<Example />)
+  it("toggles the trailing action", () => {
+    const { container } = render(<Example />)
     fireEvent.click(screen.getByRole("button", { name: "Apply" }))
     expect(screen.getByText(/applied/)).toBeTruthy()
-    fireEvent.click(screen.getByRole("button", { name: "outline" }))
-    expect(screen.getByText(/Variant outline/)).toBeTruthy()
+    expect(screen.getByRole("button", { name: "Applied" })).toBeTruthy()
+    expect(container.querySelector('[data-autoplay="static"]')).toBeTruthy()
   })
 })

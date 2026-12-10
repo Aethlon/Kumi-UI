@@ -120,15 +120,20 @@ function MicButtonPress({
         onClick={(event) => event.preventDefault()}
         onContextMenu={(event) => event.preventDefault()}
         className={cn(
-          "touch-none select-none",
-          recording && "bg-rx-rose/15 text-rx-rose hover:bg-rx-rose/20 hover:text-rx-rose",
+          "max-sm:size-11 touch-none select-none motion-reduce:transition-none",
+          recording &&
+            "scale-[0.98] hover:scale-[0.98] active:scale-[0.98] bg-rx-rose/15 text-rx-rose hover:bg-rx-rose/20 hover:text-rx-rose",
         )}
       >
         <Microphone aria-hidden />
       </Button>
       <span className="text-xs font-normal text-muted-foreground">
         {recording ? (
-          <span role="timer" aria-label={`Recording elapsed ${formatted}`} className="font-dotmatrix text-rx-rose tabular-nums">
+          <span
+            role="timer"
+            aria-label={`Recording elapsed ${formatted}`}
+            className="s02-pop-in font-dotmatrix text-rx-rose tabular-nums"
+          >
             {formatted}
           </span>
         ) : (
@@ -136,7 +141,7 @@ function MicButtonPress({
         )}
       </span>
       {recording ? (
-        <span aria-hidden className="size-2 shrink-0 rounded-full bg-rx-rose motion-reduce:animate-none" />
+        <span aria-hidden className="s02-breathe size-2 shrink-0 rounded-full bg-rx-rose motion-reduce:animate-none" />
       ) : null}
     </span>
   )

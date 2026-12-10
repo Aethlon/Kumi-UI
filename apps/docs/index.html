@@ -10,7 +10,29 @@
       content="Kumi Component Library — borderless, matte, motion-first React components with design tokens, live demos and docs."
     />
     <meta name="theme-color" content="#09090b" />
+    <!-- Media variants for browsers without the inline script below; the
+         script still owns the first (unconditional) theme-color meta, so a
+         stored preference wins over the OS colour scheme. -->
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#09090b" />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f6f6f7" />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <!-- Inter is the critical text face: preconnect + preload its CSS so
+         discovery does not wait for the stylesheet cascade. Weights are
+         trimmed to what the UI uses (400/500/600 + italics; no 700). -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="preload"
+      as="style"
+      href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;1,400;1,600&display=swap"
+    />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;1,400;1,600&display=swap"
+    />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+    <meta name="author" content="Aethlon" />
+    <link rel="canonical" href="https://kumi.aethlon.xyz/" />
     <!-- Paint the correct theme before the first frame. Mirrors
          packages/ui/src/theme.tsx exactly: same storage key, same
          prefers-color-scheme fallback, same .light / data-theme contract.
@@ -49,11 +71,70 @@
       })()
     </script>
     <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Kumi" />
     <meta property="og:title" content="Kumi — Component Library" />
     <meta
       property="og:description"
       content="Borderless, matte, motion-first React components — tokens, demos and docs."
     />
+    <meta property="og:url" content="https://kumi.aethlon.xyz/" />
+    <meta property="og:image" content="https://kumi.aethlon.xyz/kumi_fav.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="128" />
+    <meta property="og:image:height" content="128" />
+    <meta property="og:image:alt" content="Kumi — Component Library" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="Kumi — Component Library" />
+    <meta
+      name="twitter:description"
+      content="Borderless, matte, motion-first React components — tokens, demos and docs."
+    />
+    <meta name="twitter:image" content="https://kumi.aethlon.xyz/kumi_fav.png" />
+    <meta name="twitter:image:alt" content="Kumi — Component Library" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Organization",
+            "@id": "https://kumi.aethlon.xyz/#organization",
+            "name": "Aethlon",
+            "url": "https://kumi.aethlon.xyz/",
+            "sameAs": ["https://github.com/Aethlon/Kumi-UI"]
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://kumi.aethlon.xyz/#website",
+            "name": "Kumi",
+            "alternateName": "@kumi/ui",
+            "url": "https://kumi.aethlon.xyz/",
+            "description": "Matte, borderless, motion-first React component library on Base UI with design tokens, live demos and docs. MIT licensed.",
+            "publisher": { "@id": "https://kumi.aethlon.xyz/#organization" },
+            "sameAs": ["https://github.com/Aethlon/Kumi-UI"]
+          },
+          {
+            "@type": "SoftwareApplication",
+            "@id": "https://kumi.aethlon.xyz/#software",
+            "name": "Kumi",
+            "alternateName": "@kumi/ui",
+            "url": "https://kumi.aethlon.xyz/",
+            "description": "Matte, borderless, motion-first React component library built on Base UI primitives, distributed through a shadcn-compatible registry with design tokens, live demos and documentation. MIT licensed.",
+            "applicationCategory": "DeveloperApplication",
+            "operatingSystem": "Web",
+            "license": "https://spdx.org/licenses/MIT",
+            "image": "https://kumi.aethlon.xyz/kumi_fav.png",
+            "author": { "@id": "https://kumi.aethlon.xyz/#organization" },
+            "publisher": { "@id": "https://kumi.aethlon.xyz/#organization" },
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "USD"
+            },
+            "sameAs": ["https://github.com/Aethlon/Kumi-UI"]
+          }
+        ]
+      }
+    </script>
     <title>Kumi — Component Library</title>
   </head>
   <body>

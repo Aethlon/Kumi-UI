@@ -46,6 +46,21 @@ describe("LayoutPanel", () => {
     expect(container.querySelector('[data-slot="layout-panel-footer"]')).toBeNull()
   })
 
+  it("stages the header and footer entrances", () => {
+    const { container } = render(
+      <LayoutPanel title="Runs" footer={<span>Live</span>}>
+        body
+      </LayoutPanel>,
+    )
+
+    expect(container.querySelector('[data-slot="layout-panel-header"]')?.className).toContain(
+      "s02-pop-in",
+    )
+    expect(container.querySelector('[data-slot="layout-panel-footer"]')?.className).toContain(
+      "s02-pop-in",
+    )
+  })
+
   it("exposes token-only variant maps", () => {
     expect(layoutPanelVariants({})).toContain("rounded-2xl")
     expect(layoutPanelVariants({})).toContain("border-border/35")
@@ -66,5 +81,15 @@ describe("LayoutPanelExample", () => {
 
     fireEvent.click(screen.getByRole("button", { name: "muted" }))
     expect(screen.getByText(/Variant muted/)).toBeTruthy()
+  })
+
+  it("autoplays only when motion is allowed and hands over on interaction", () => {
+    const { container } = render(<Example />)
+    const stage = container.querySelector("[data-autoplay]")
+
+    // The shared test setup reports prefers-reduced-motion, so the loop parks.
+    expect(stage?.getAttribute("data-autoplay")).toBe("static")
+    fireEvent.pointerDown(stage as Element)
+    expect(stage?.getAttribute("data-autoplay")).toBe("handed-over")
   })
 })

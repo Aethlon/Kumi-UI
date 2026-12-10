@@ -6,30 +6,32 @@ import type { NodeCanvasEdge, NodeCanvasNode } from "@kumi/ui/node-canvas"
 export const GITHUB_REPO_URL = "https://github.com/Aethlon/Kumi-UI"
 export const GITHUB_ISSUES_URL = "https://github.com/Aethlon/Kumi-UI/issues/new"
 
+export const REGISTRY_COMMAND = "npx shadcn@latest add @kumi/button"
+
 export const LANDING_PRINCIPLES = [
   {
     code: "01",
-    title: "Obsidian & telemetry",
+    title: "Tokens flow one way",
     detail:
-      "Ash-black surface ladder (#09090b -> #141416 -> #f4f4f5) paired with purposeful blue, emerald, amber, and rose signals.",
+      "Primitives feed semantic tokens, semantic tokens feed dark and light themes. Components consume semantics only — never a raw value.",
   },
   {
     code: "02",
-    title: "Agent-native primitives",
+    title: "Eight files per component",
     detail:
-      "Streaming checkpoints, approval gates, tool waterfalls, and pan/zoom node graphs built as composable parts.",
+      "Component, variants, types, test, barrel, registry metadata, a living example and docs. An architecture test fails the build if a folder drifts.",
   },
   {
     code: "03",
-    title: "Eased tween motion",
+    title: "Peer dependencies only",
     detail:
-      "Three calibrated cubic-bezier curves with zero spring physics and full prefers-reduced-motion compliance.",
+      "React 19, Base UI, motion, Phosphor icons and CVA are peers you already own. No bundled runtime, no second design system.",
   },
   {
     code: "04",
-    title: "Copy-safe portability",
+    title: "Eased tweens, reduced-motion safe",
     detail:
-      "Strict Base UI primitives, tabular OpenMono figures, sharp 8px radii, and dynamic root rem typography.",
+      "Three calibrated cubic-bezier curves, zero spring physics. Every loop and entrance collapses to its end state under prefers-reduced-motion.",
   },
 ] as const
 
@@ -207,13 +209,29 @@ export const BENTO_PLAN_STEPS: AgentPlanStep[] = [
   { id: "bp-4", title: "Publish registry bundles", status: "pending", tool: "shadcn.build" },
 ]
 
-export type PackageManager = "npm" | "pnpm" | "bun"
-
-export const PACKAGE_MANAGERS: { value: PackageManager; label: string; command: string }[] = [
-  { value: "npm", label: "npm", command: "npm i @kumi/ui" },
-  { value: "pnpm", label: "pnpm", command: "pnpm add @kumi/ui" },
-  { value: "bun", label: "bun", command: "bun add @kumi/ui" },
-]
+export const QUICKSTART_STEPS = [
+  {
+    code: "01",
+    title: "Install the package",
+    detail:
+      "Tokens ship as CSS and components as tree-shakeable modules — import only what you render.",
+    command: "npm install @kumi/ui",
+  },
+  {
+    code: "02",
+    title: "Run the docs app locally",
+    detail:
+      "Every component example, props table and code tab, running on your machine.",
+    command: "npm run dev",
+  },
+  {
+    code: "03",
+    title: "Scaffold your own component",
+    detail:
+      "Creates the enforced eight-file folder for your slug, then register it in the catalog to appear here.",
+    command: "node tooling/scripts/scaffold-component.mjs my-widget --category agents",
+  },
+] as const
 
 export const QUICKSTART_CODE = `import "@kumi/ui/styles.css"
 import { ThemeProvider } from "@kumi/ui/theme"
@@ -259,20 +277,11 @@ export const HERO_CITED_SOURCES = [
 ]
 
 export const TOKEN_SPECIMENS = [
-  { token: "--background", label: "Abyss surface", value: "#09090B" },
-  { token: "--card", label: "Ash elevated", value: "#141416" },
-  { token: "--foreground", label: "Silver ink", value: "#F4F4F5" },
-  { token: "--brand", label: "Sky live", value: "#3B82F6" },
-  { token: "--rx-emerald", label: "Healthy pass", value: "#34D399" },
-  { token: "--rx-amber", label: "Approval gate", value: "#FBBF24" },
-  { token: "--rx-rose", label: "Failed halt", value: "#FB7185" },
-] as const
-
-export const LANDING_FEATURED_CATEGORIES = [
-  "Agents",
-  "Intelligence",
-  "Developer",
-  "Conversation",
-  "Forms",
-  "Core",
+  { token: "--background", label: "Abyss surface" },
+  { token: "--card", label: "Ash elevated" },
+  { token: "--foreground", label: "Silver ink" },
+  { token: "--brand", label: "Sky live path" },
+  { token: "--rx-emerald", label: "Healthy pass" },
+  { token: "--rx-amber", label: "Needs attention" },
+  { token: "--rx-rose", label: "Failed halt" },
 ] as const

@@ -29,13 +29,54 @@ const SPECIMENS = [
 
 type FrameVariant = "default" | "quiet" | "muted"
 
+/* Living preview: calm autoplay of the primary state. Pauses on hover/focus,
+   hands over permanently on the first interaction, static under reduced
+   motion. */
+function useCalmLoop(step: () => void, intervalMs = 2600) {
+  const [paused, setPaused] = React.useState(false)
+  const [held, setHeld] = React.useState(false)
+  const [reduced, setReduced] = React.useState(() =>
+    typeof window === "undefined"
+      ? true
+      : !!window.matchMedia?.("(prefers-reduced-motion: reduce)").matches,
+  )
+  const stepRef = React.useRef(step)
+  stepRef.current = step
+
+  React.useEffect(() => {
+    const query = window.matchMedia?.("(prefers-reduced-motion: reduce)")
+    if (!query) return
+    const sync = () => setReduced(query.matches)
+    sync()
+    query.addEventListener?.("change", sync)
+    return () => query.removeEventListener?.("change", sync)
+  }, [])
+
+  React.useEffect(() => {
+    if (paused || held || reduced) return
+    const timer = window.setInterval(() => stepRef.current(), intervalMs)
+    return () => window.clearInterval(timer)
+  }, [paused, held, reduced, intervalMs])
+
+  return {
+    "data-autoplay": held ? "handed-over" : reduced ? "static" : paused ? "paused" : "on",
+    onMouseEnter: () => setPaused(true),
+    onMouseLeave: () => setPaused(false),
+    onFocusCapture: () => setPaused(true),
+    onBlurCapture: () => setPaused(false),
+    onPointerDownCapture: () => setHeld(true),
+    onKeyDownCapture: () => setHeld(true),
+  } as const
+}
+
 export default function SpecimenFrameExample() {
   const [position, setPosition] = React.useState(0)
   const [variant, setVariant] = React.useState<FrameVariant>("default")
   const specimen = SPECIMENS[position % SPECIMENS.length]
+  const loop = useCalmLoop(() => setPosition((value) => (value + 1) % SPECIMENS.length))
 
   return (
-    <div className="flex w-full max-w-md flex-col gap-3">
+    <div {...loop} className="flex w-full max-w-md flex-col gap-3">
       <div className="flex flex-wrap gap-1.5" role="group" aria-label="Specimen controls">
         <Button
           type="button"

@@ -52,6 +52,7 @@ export default function ToggleGroupDemo() {
   return (
     <div {...loop} className="grid gap-4">
       <ToggleGroup
+        aria-label="Text alignment"
         value={align}
         onValueChange={(value) => setAlign(value as string[])}
         variant="outline"
@@ -61,6 +62,7 @@ export default function ToggleGroupDemo() {
         <ToggleGroupItem value="right">Right</ToggleGroupItem>
       </ToggleGroup>
       <ToggleGroup
+        aria-label="Text formatting"
         value={format}
         onValueChange={(value) => setFormat(value as string[])}
         multiple

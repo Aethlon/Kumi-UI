@@ -73,6 +73,12 @@ const NODES: TreeTableNode[] = [
 
 - For interactive editing — tables are for reading; edit in place via forms.
 
+## Micro-interactions
+
+- Expand toggles and Expand all / Collapse all are 44px touch targets on small screens with press polish (`active:scale-[0.98]`, 120ms); child-count badges pop when the count changes, and newly revealed rows fade in (`s02-overlay-in`, collapsed instantly under reduced motion).
+- Holding a toggle for 500ms (filling brand bar; drift/Escape cancels) expands that whole subtree — the visible Expand all button does the same job globally, and Shift+F10 on the focused toggle fires the subtree expansion from the keyboard.
+- The example cycles expansion through deterministic stages every 2.8s, pausing on hover/focus and stopping permanently on first toggle; no loop under reduced motion.
+
 ## Related
 
 - [`uptime-strip`](#/docs/uptime-strip) — Uptime Strip

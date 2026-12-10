@@ -35,7 +35,13 @@ Also exports `presetDate(preset, from?)`.
 
 - Trigger is a real button naming the current choice (“Schedule send: Tomorrow…”); presets are toggle buttons (`aria-pressed`).
 - Custom field has a visible label; Escape closes the popover (Base UI); focus rings on every control.
-- Popover width is capped at the viewport so it stays usable at 390px.
+- Popover width is capped at the viewport so it stays usable at 390px; rows and trigger keep 44px touch targets on phones.
+
+## Motion
+
+- The popover enters and exits with the staged `s02-menu-in` / `s02-menu-out` choreography on Base UI's `data-open` / `data-closed` (exit finishes before unmount); the preset list staggers with `s02-list-in`.
+- The active preset's check pops (`s02-check-pop`) while the row's background eases in; every control depresses to 0.98 on press and eases hover states at 150ms `--ease-snappy`.
+- `prefers-reduced-motion` collapses the staging, stagger and press tweens to their end state.
 
 ## Do / don't
 

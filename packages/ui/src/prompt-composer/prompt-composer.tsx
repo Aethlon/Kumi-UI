@@ -59,14 +59,23 @@ function PromptComposer({
       data-state={streaming ? "streaming" : "idle"}
       aria-busy={streaming || undefined}
       className={cn(
-        "group/composer w-full min-w-0 rounded-2xl bg-card p-2 shadow-[var(--shadow-card)] outline-none transition-shadow duration-200 ease-[var(--ease-smooth)] focus-within:shadow-[var(--shadow-modal),0_0_0_1px_color-mix(in_srgb,var(--foreground)_22%,transparent)]",
+        "group/composer w-full min-w-0 rounded-2xl bg-card p-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] shadow-[var(--shadow-card)] outline-none transition-[box-shadow,opacity] duration-200 ease-[var(--ease-smooth)] focus-within:shadow-[var(--shadow-modal),0_0_0_1px_color-mix(in_srgb,var(--foreground)_22%,transparent)] motion-reduce:transition-none",
         disabled && "opacity-60",
         className
       )}
     >
-      {attachments ? (
-        <div className="s02-reveal px-1.5 pt-1 pb-2">{attachments}</div>
-      ) : null}
+      <div
+        aria-hidden={!attachments}
+        data-state={attachments ? "open" : "closed"}
+        className={cn(
+          "grid transition-[grid-template-rows,opacity] duration-200 ease-[var(--ease-smooth)] motion-reduce:transition-none",
+          attachments ? "[grid-template-rows:1fr] opacity-100" : "[grid-template-rows:0fr] opacity-0"
+        )}
+      >
+        <div className="min-h-0 overflow-hidden">
+          {attachments ? <div className="px-1.5 pt-1 pb-2">{attachments}</div> : null}
+        </div>
+      </div>
       <Textarea
         value={current}
         onChange={(event) => update(event.target.value)}
@@ -85,7 +94,7 @@ function PromptComposer({
         disabled={disabled}
         maxLength={maxLength}
         rows={1}
-        className="max-h-50 min-h-0 resize-none overflow-y-auto bg-transparent px-2.5 pt-1.5 pb-2 text-sm font-normal caret-foreground text-foreground shadow-none outline-none placeholder:text-muted-foreground/70 hover:bg-transparent focus-visible:bg-transparent focus-visible:text-foreground focus-visible:shadow-none focus-visible:placeholder:text-muted-foreground/70"
+        className="max-h-50 min-h-0 resize-none overflow-y-auto overscroll-contain bg-transparent px-2.5 pt-1.5 pb-2 text-sm font-normal caret-foreground text-foreground shadow-none outline-none placeholder:text-muted-foreground/70 hover:bg-transparent focus-visible:bg-transparent focus-visible:text-foreground focus-visible:shadow-none focus-visible:placeholder:text-muted-foreground/70"
       />
       <div className="flex flex-wrap items-center gap-x-2 gap-y-1 px-1">
         {leftActions ? <div className="min-w-0">{leftActions}</div> : null}
@@ -96,7 +105,7 @@ function PromptComposer({
             onSend={submit}
             onStop={onStop}
             disabled={disabled || !hasText}
-            className="size-10 sm:size-9"
+            className="size-11 sm:size-9"
           />
         </div>
       </div>
@@ -118,7 +127,7 @@ function PromptComposer({
         <div
           data-slot="prompt-composer-counter"
           className={cn(
-            "px-2.5 pb-0.5 text-right font-dotmatrix text-[0.65rem] tabular-nums transition-colors duration-200 ease-[var(--ease-snappy)]",
+            "px-2.5 pb-0.5 text-right font-dotmatrix text-[0.65rem] tabular-nums transition-colors duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none",
             current.length >= maxLength
               ? "text-destructive"
               : "text-muted-foreground"

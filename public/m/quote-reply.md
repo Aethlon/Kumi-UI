@@ -69,6 +69,11 @@ export default function QuoteReplyDemo() {
 
 - For system-to-user notices that are not part of the thread — use Banner.
 
+## Micro-interactions
+
+- Holding the quote for 500ms reveals and focuses the Remove button (progress hairline along the bottom edge, `data-revealed`) — it never removes directly on release. The visible Remove button (Tab + Enter) is the equivalent path; `Shift+F10` on the quote focuses Remove too, and Escape cancels a hold and clears the reveal.
+- Remove is a 44px touch target with 120ms press polish (scale 0.98).
+
 ## Related
 
 - [`system-notice`](#/docs/system-notice) — System notice

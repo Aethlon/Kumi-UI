@@ -21,6 +21,14 @@ A text editor for message templates that understands `{{token}}` variables. Toke
 | variant | `"default" \| "quiet"` | `"default"` | Bordered card or flush |
 | size | `"sm" \| "md"` | `"md"` | Density |
 
+## Motion & state
+
+- The root exposes `data-state` (`filled` / `empty`) and `data-token-count`.
+- Token chips pop in with an eased `s02-pop-in`; the chip row reveals with `grid-template-rows: 0fr → 1fr` plus opacity and collapses when the last variable is removed. The empty hint fades in the opposite direction.
+- The variable counter re-settles with a short eased pop on every change.
+- Insert buttons and chip remove controls are 44px targets on touch screens; remove presses scale to 0.9.
+- `prefers-reduced-motion` collapses every tween to its end state.
+
 ## Accessibility
 
 The field is labelled by `label`; the variable count announces politely via `aria-live`. Every chip remove control is named (`Remove variable <name>`), and every insert button is named (`Insert variable <name>`) with a visible focus ring.

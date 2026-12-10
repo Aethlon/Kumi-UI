@@ -49,6 +49,7 @@ function MagneticButton({
     <span
       ref={ref}
       data-slot="magnetic-button"
+      data-magnetic={gated ? "off" : "on"}
       className="inline-block"
       onMouseMove={onMove}
       onMouseLeave={() => setOffset({ x: 0, y: 0 })}
@@ -56,9 +57,10 @@ function MagneticButton({
       <Button
         variant={variant}
         onClick={onClick}
+        onFocus={() => setOffset({ x: 0, y: 0 })}
         style={{
           transform: gated ? "none" : `translate(${offset.x}px, ${offset.y}px)`,
-          transition: "transform var(--duration-micro) var(--ease-spring)",
+          transition: "transform 200ms var(--ease-snappy)",
         }}
       >
         {label}

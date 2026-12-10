@@ -83,7 +83,12 @@ function TemplatePicker({
   }
 
   return (
-    <div data-slot="template-picker" className={cn(templatePickerVariants({ variant, size }), className)} {...props}>
+    <div
+      data-slot="template-picker"
+      data-selected-id={selected?.id ?? undefined}
+      className={cn(templatePickerVariants({ variant, size }), className)}
+      {...props}
+    >
       <div className="flex flex-wrap items-start justify-between gap-2">
         <div className="min-w-0">
           <span id={`${fieldId}-label`} className="text-sm font-normal text-foreground">
@@ -92,7 +97,16 @@ function TemplatePicker({
           <p className="text-xs font-normal text-muted-foreground">Search, select, preview — then use the template.</p>
         </div>
         <Badge variant="outline" className="font-dotmatrix" aria-live="polite">
-          {selected ? selected.title : "none selected"}
+          <span
+            aria-hidden="true"
+            className={cn(
+              "size-1.5 shrink-0 rounded-full transition-colors duration-150 ease-[var(--ease-snappy)] motion-reduce:transition-none",
+              selected ? "bg-brand" : "bg-muted-foreground/40",
+            )}
+          />
+          <span key={selected?.id ?? "none"} className="inline-block truncate s02-pop-in">
+            {selected ? selected.title : "none selected"}
+          </span>
         </Badge>
       </div>
 
@@ -118,14 +132,14 @@ function TemplatePicker({
       </div>
 
       {visible.length === 0 ? (
-        <p className="rounded-lg border border-border/35 bg-muted/40 px-3 py-4 text-center text-sm font-normal text-muted-foreground">
+        <p className="rounded-lg border border-border/35 bg-muted/40 px-3 py-4 text-center text-sm font-normal text-muted-foreground s02-pop-in">
           No templates match “{query}”.
         </p>
       ) : (
         <div
           role="radiogroup"
           aria-labelledby={`${fieldId}-label`}
-          className="grid gap-2 sm:grid-cols-2"
+          className="grid gap-2 sm:grid-cols-2 s02-list-in"
         >
           {visible.map((template) => {
             const isSelected = template.id === selectedId
@@ -137,15 +151,31 @@ function TemplatePicker({
                 aria-checked={isSelected}
                 disabled={disabled}
                 onClick={() => select(template.id)}
+                data-state={isSelected ? "selected" : "idle"}
                 className={cn(
-                  "flex min-w-0 flex-col gap-1 rounded-lg border border-border/35 bg-muted/40 px-3 py-2.5 text-left outline-none transition-[background-color,color,border-color,transform] duration-150 ease-[var(--ease-snappy)] motion-reduce:transition-none hover:bg-accent focus-visible:ring-3 focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50",
+                  "flex min-h-11 min-w-0 flex-col gap-1 rounded-lg border border-border/35 bg-muted/40 px-3 py-2.5 text-left outline-none transition-[background-color,color,border-color,transform] duration-150 ease-[var(--ease-snappy)] motion-reduce:transition-none hover:bg-accent focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-[0.98] disabled:pointer-events-none disabled:opacity-50",
                   isSelected && "border-brand bg-accent text-foreground",
                 )}
               >
-                <span className="flex items-center gap-1.5 text-sm font-normal">
-                  <FileText weight="light" aria-hidden="true" className="size-4 shrink-0 text-brand" />
-                  <span className="truncate">{template.title}</span>
-                  {isSelected ? <Check weight="light" aria-label="selected" className="size-4 shrink-0" /> : null}
+                <span className="flex min-w-0 items-center gap-1.5 text-sm font-normal">
+                  <span
+                    aria-hidden="true"
+                    data-slot="template-picker-icon-tile"
+                    className={cn(
+                      "inline-flex size-6 shrink-0 items-center justify-center rounded-md transition-[background-color,color] duration-150 ease-[var(--ease-snappy)] motion-reduce:transition-none",
+                      isSelected ? "bg-brand/15 text-brand" : "bg-muted text-muted-foreground",
+                    )}
+                  >
+                    <FileText weight="light" className="size-3.5 shrink-0" />
+                  </span>
+                  <span className="min-w-0 flex-1 truncate">{template.title}</span>
+                  {isSelected ? (
+                    <Check
+                      weight="light"
+                      aria-label="selected"
+                      className="size-4 shrink-0 text-brand s02-check-pop"
+                    />
+                  ) : null}
                 </span>
                 {template.description ? (
                   <span className="truncate text-xs font-normal text-muted-foreground">{template.description}</span>
@@ -160,9 +190,14 @@ function TemplatePicker({
       )}
 
       {selected ? (
-        <div className="rounded-lg border border-border/35 bg-muted/40 p-3" aria-live="polite">
+        <div
+          key={selected.id}
+          data-slot="template-picker-preview"
+          className="rounded-lg border border-border/35 bg-muted/40 p-3 s02-pop-in"
+          aria-live="polite"
+        >
           <p className="pb-1 font-dotmatrix text-xs text-muted-foreground">preview · {selected.title}</p>
-          <pre className="max-h-40 overflow-y-auto font-dotmatrix text-xs whitespace-pre-wrap text-foreground">
+          <pre className="max-h-40 overflow-y-auto overscroll-contain font-dotmatrix text-xs whitespace-pre-wrap text-foreground">
             {selected.body}
           </pre>
         </div>
@@ -173,6 +208,7 @@ function TemplatePicker({
           type="button"
           size="sm"
           disabled={disabled || !selected}
+          className="max-sm:min-h-11"
           onClick={() => selected && onTemplateSelect?.(selected)}
         >
           Use template

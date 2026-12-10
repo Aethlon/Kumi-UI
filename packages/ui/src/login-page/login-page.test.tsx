@@ -43,4 +43,20 @@ describe("LoginPage", () => {
     expect(screen.getByRole("heading", { name: "Back so soon?" })).toBeTruthy()
     expect(screen.getByText("42")).toBeTruthy()
   })
+
+  it("staggers the telemetry stats and pops changed values", () => {
+    const { container } = render(<LoginPage />)
+    const list = container.querySelector("dl")
+    expect(list?.className).toContain("s02-list-in")
+    expect(container.querySelector("dd")?.className).toContain("s02-pop-in")
+  })
+
+  it("parks the living example under reduced motion and hands it over on interaction", () => {
+    const { container } = render(<Example />)
+    const stage = container.querySelector("[data-autoplay]")
+
+    expect(stage?.getAttribute("data-autoplay")).toBe("static")
+    fireEvent.pointerDown(stage as Element)
+    expect(stage?.getAttribute("data-autoplay")).toBe("handed-over")
+  })
 })

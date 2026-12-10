@@ -20,6 +20,7 @@ function MasonryGrid({
       className={cn(
         masonryGridVariants({ columns, gap }),
         balance ? "[column-fill:balance]" : "[column-fill:auto]",
+        "s02-list-in",
         className,
       )}
       {...props}

@@ -2,6 +2,7 @@
 import { afterEach, describe, expect, it, vi } from "vitest"
 
 import { SplitView } from "./split-view"
+import SplitViewExample from "./examples/split-view"
 
 afterEach(() => {
   cleanup()
@@ -99,6 +100,35 @@ describe("SplitView", () => {
     render(<SplitView orientation="vertical" first="Top" second="Bottom" />)
     expect(screen.getByRole("separator").getAttribute("aria-orientation")).toBe("horizontal")
     expect(document.querySelector('[data-slot="split-view"]')?.className).toContain("flex-col")
+  })
+
+  it("tweens the pane basis between values but not while dragging", () => {
+    const { container } = render(<SplitView first="A" second="B" />)
+    const first = container.querySelector('[data-slot="split-view-first"]') as HTMLElement
+    const separator = screen.getByRole("separator")
+    expect(first.className).toContain("transition-[flex-basis]")
+    expect(separator.getAttribute("aria-valuetext")).toBe("50%")
+    fireEvent.pointerDown(separator, { clientX: 10, clientY: 10, pointerId: 1 })
+    expect(separator.getAttribute("data-dragging")).toBe("true")
+    expect(first.className).toContain("[transition:none]")
+    fireEvent.pointerUp(separator)
+    expect(separator.getAttribute("data-dragging")).toBeNull()
+    expect(first.className).toContain("transition-[flex-basis]")
+  })
+
+  it("expands the divider hit area on coarse pointers", () => {
+    render(<SplitView first="A" second="B" />)
+    const separator = screen.getByRole("separator")
+    expect(separator.className).toContain("pointer-coarse:before:-inset-y-[18px]")
+    expect(separator.className).toContain("active:bg-accent/80")
+  })
+
+  it("hands its living example over after interaction", () => {
+    const { container } = render(<SplitViewExample />)
+    const root = container.querySelector("[data-autoplay]")
+    expect(root?.getAttribute("data-autoplay")).toBe("static")
+    fireEvent.pointerDown(screen.getByRole("separator", { name: "Resize preview panes" }))
+    expect(root?.getAttribute("data-autoplay")).toBe("handed-over")
   })
 
   it("disabled removes the separator from tab order and ignores keys", () => {

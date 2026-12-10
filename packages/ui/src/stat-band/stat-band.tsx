@@ -45,9 +45,22 @@ function StatBandCellContent({ label, value, suffix, delta, trend = "flat", hint
       </dd>
       {delta ? (
         <span className="mt-1.5 flex items-center gap-1.5">
-          <Badge variant="outline" className={cn("font-dotmatrix tabular-nums", TREND_CLASS[trend])}>
-            <TrendIcon size={12} weight="light" aria-hidden />
+          <Badge
+            variant="outline"
+            className={cn(
+              "font-dotmatrix tabular-nums transition-[color,background-color,border-color] duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none",
+              TREND_CLASS[trend],
+            )}
+          >
+            <TrendIcon
+              key={trend}
+              className="s02-check-pop"
+              size={12}
+              weight="light"
+              aria-hidden
+            />
             {delta}
+            <span className="sr-only">trend {trend}</span>
           </Badge>
           {hint ? <span className="text-xs font-normal text-muted-foreground">{hint}</span> : null}
         </span>
@@ -98,7 +111,7 @@ function StatBand({
           </div>
         ) : null}
         {children ?? (
-          <dl className={cn("grid w-full min-w-0 gap-3 sm:gap-4", COLUMN_CLASSES[columns])}>
+          <dl className={cn("s02-list-in grid w-full min-w-0 gap-3 sm:gap-4", COLUMN_CLASSES[columns])}>
             {stats?.map((entry, index) => {
               const id = entry.id ?? entry.label
               const active = interactive && selectedId === id
@@ -107,7 +120,7 @@ function StatBand({
                 cells &&
                   "rounded-lg border border-border/35 bg-card p-3 shadow-[var(--shadow-surface)]",
                 interactive &&
-                  "rounded-lg text-left transition-[background-color,border-color,transform] duration-200 ease-[var(--ease-snappy)] outline-none hover:bg-accent focus-visible:ring-3 focus-visible:ring-ring/50 motion-safe:hover:-translate-y-0.5",
+                  "rounded-lg text-left transition-[background-color,border-color,box-shadow,transform] duration-200 ease-[var(--ease-snappy)] outline-none hover:bg-accent focus-visible:ring-3 focus-visible:ring-ring/50 motion-safe:hover:-translate-y-0.5 motion-safe:active:scale-[0.99] motion-reduce:transition-none pointer-coarse:min-h-11",
                 active && "ring-1 ring-brand/60",
               )
               return interactive ? (

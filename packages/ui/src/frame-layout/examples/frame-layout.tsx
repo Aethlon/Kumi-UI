@@ -1,50 +1,73 @@
 import * as React from "react"
 
-import { Button } from "@kumi/ui/button"
 import { FrameBody } from "@kumi/ui/frame-body"
 import { FrameLayout } from "@kumi/ui/frame-layout"
 import { FramePanel } from "@kumi/ui/frame-panel"
 import { FrameSection } from "@kumi/ui/frame-section"
 import { CheckCircle } from "@phosphor-icons/react"
 
+const STAGES = [
+  { variant: "default", footer: true },
+  { variant: "quiet", footer: false },
+  { variant: "muted", footer: true },
+] as const
+type Stage = (typeof STAGES)[number]
+
+/* Living preview: a calm autoplay of the primary state change. It pauses on
+   hover/focus, hands over permanently on the first user interaction, and stays
+   static under prefers-reduced-motion. */
+function useLivingLoop(step: () => void, intervalMs = 2600) {
+  const [paused, setPaused] = React.useState(false)
+  const [handedOver, setHandedOver] = React.useState(false)
+  const stepRef = React.useRef(step)
+  stepRef.current = step
+  const reduceMotion =
+    typeof window !== "undefined" &&
+    !!window.matchMedia?.("(prefers-reduced-motion: reduce)").matches
+
+  React.useEffect(() => {
+    if (paused || handedOver || reduceMotion) return
+    const timer = window.setInterval(() => stepRef.current(), intervalMs)
+    return () => window.clearInterval(timer)
+  }, [paused, handedOver, reduceMotion, intervalMs])
+
+  return {
+    "data-autoplay": handedOver
+      ? "handed-over"
+      : reduceMotion
+        ? "static"
+        : paused
+          ? "paused"
+          : "on",
+    onMouseEnter: () => setPaused(true),
+    onMouseLeave: () => setPaused(false),
+    onFocus: () => setPaused(true),
+    onBlur: () => setPaused(false),
+    onPointerDown: () => setHandedOver(true),
+    onKeyDown: () => setHandedOver(true),
+  }
+}
+
 export default function FrameLayoutExample() {
-  const [showFooter, setShowFooter] = React.useState(true)
-  const [variant, setVariant] = React.useState<"default" | "quiet" | "muted">("default")
+  const [stage, setStage] = React.useState(0)
+  const loop = useLivingLoop(() => setStage((current) => (current + 1) % STAGES.length))
+  const { variant, footer: footerShown }: Stage = STAGES[stage]
 
   return (
-    <div className="flex w-full max-w-lg flex-col gap-3">
-      <div className="flex flex-wrap gap-1.5" role="group" aria-label="Frame layout options">
-        <Button
-          type="button"
-          size="sm"
-          variant={showFooter ? "default" : "secondary"}
-          aria-pressed={showFooter}
-          onClick={() => setShowFooter((value) => !value)}
-          className="min-h-9 flex-1 sm:min-h-7 sm:flex-none"
-        >
-          Footer
-        </Button>
-        {(["default", "quiet", "muted"] as const).map((value) => (
-          <Button
-            key={value}
-            type="button"
-            size="sm"
-            variant={variant === value ? "default" : "secondary"}
-            aria-pressed={variant === value}
-            onClick={() => setVariant(value)}
-            className="min-h-9 flex-1 capitalize sm:min-h-7 sm:flex-none"
-          >
-            {value}
-          </Button>
-        ))}
-      </div>
+    <div {...loop} className="flex w-full max-w-lg flex-col gap-3">
       <FrameLayout
         variant={variant}
         title="Observatory"
         description="Outer instrument frame"
         meta="#OBS-01 · live"
-        footer={showFooter ? <span className="text-xs font-normal text-muted-foreground">Frame footer strip</span> : undefined}
-        footerMeta={showFooter ? "synced 08:42" : undefined}
+        footer={
+          footerShown ? (
+            <span className="text-xs font-normal text-muted-foreground">
+              Frame footer strip
+            </span>
+          ) : undefined
+        }
+        footerMeta={footerShown ? "synced 08:42" : undefined}
       >
         <FrameBody density="comfortable">
           <div className="grid gap-3 sm:grid-cols-2">
@@ -67,11 +90,8 @@ export default function FrameLayoutExample() {
           </FrameSection>
         </FrameBody>
       </FrameLayout>
-      <p
-        aria-live="polite"
-        className="font-dotmatrix text-[0.65rem] tracking-widest text-muted-foreground uppercase"
-      >
-        Variant {variant} · footer {showFooter ? "shown" : "hidden"}
+      <p className="font-dotmatrix text-xs tracking-widest text-muted-foreground uppercase">
+        Variant {variant} · footer {footerShown ? "shown" : "hidden"}
       </p>
     </div>
   )

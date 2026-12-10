@@ -60,7 +60,7 @@ function SignupPage({
           {footerText}{" "}
           <a
             href={footerHref}
-            className="font-normal text-foreground underline-offset-4 outline-none transition-colors duration-200 ease-[var(--ease-snappy)] hover:underline focus-visible:ring-3 focus-visible:ring-ring/50"
+            className="rounded-sm font-normal text-foreground underline-offset-4 outline-none transition-[color,opacity] duration-200 ease-[var(--ease-snappy)] hover:underline focus-visible:ring-3 focus-visible:ring-ring/50 active:opacity-70 motion-reduce:transition-none"
           >
             {footerLabel}
           </a>
@@ -91,10 +91,16 @@ function SignupPage({
                 {brandDescription}
               </p>
             </div>
-            <dl className="grid grid-cols-3 gap-3">
+            <dl
+              data-slot="signup-page-stats"
+              className="s02-list-in grid grid-cols-3 gap-3"
+            >
               {stats.map((stat) => (
                 <div key={stat.label} className="flex min-w-0 flex-col gap-0.5">
-                  <dd className="truncate font-dotmatrix text-base text-foreground tabular-nums">
+                  <dd
+                    key={stat.value}
+                    className="s02-overlay-in truncate font-dotmatrix text-base text-foreground tabular-nums"
+                  >
                     {stat.value}
                   </dd>
                   <dt className="truncate font-dotmatrix text-[0.65rem] tracking-wide text-muted-foreground uppercase">

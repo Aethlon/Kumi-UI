@@ -30,7 +30,8 @@ function ComposerActions({
   const [internalMic, setInternalMic] = React.useState(false)
   const micActive = micPressed ?? internalMic
   const small = size === "sm"
-  const iconClass = small ? "size-9 sm:size-8" : "size-10 sm:size-9"
+  /* 44px touch targets on small screens, tighter desktop rhythm. */
+  const iconClass = small ? "size-11 shrink-0 active:scale-[0.98] sm:size-8" : "size-11 shrink-0 active:scale-[0.98] sm:size-9"
 
   function toggleMic() {
     const next = !micActive
@@ -52,17 +53,27 @@ function ComposerActions({
           icon={<Paperclip size={16} weight="light" />}
           onClick={onAttach}
           disabled={disabled}
-          className={cn("shrink-0", iconClass)}
+          className={iconClass}
         />
       ) : null}
       {onMic ? (
         <IconButton
           label={micLabel}
-          icon={<Microphone size={16} weight="light" />}
+          icon={
+            <span className="relative inline-flex">
+              <Microphone size={16} weight="light" />
+              {micActive ? (
+                <span
+                  aria-hidden
+                  className="absolute -top-1 -right-1 size-1.5 rounded-full bg-brand transition-[opacity,transform] duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none"
+                />
+              ) : null}
+            </span>
+          }
           onClick={toggleMic}
           pressed={micActive}
           disabled={disabled}
-          className={cn("shrink-0", iconClass, micActive && "bg-accent text-foreground")}
+          className={cn(iconClass, micActive && "bg-accent text-foreground")}
         />
       ) : null}
       {children ? <div className="flex min-w-0 items-center gap-1.5">{children}</div> : null}

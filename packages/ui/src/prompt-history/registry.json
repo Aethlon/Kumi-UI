@@ -9,7 +9,7 @@
   "status": "stable",
   "files": [
     {
-      "path": "packages/ui/src/composer/prompt-history/prompt-history.tsx",
+      "path": "packages/ui/src/prompt-history/prompt-history.tsx",
       "type": "registry:ui"
     }
   ],

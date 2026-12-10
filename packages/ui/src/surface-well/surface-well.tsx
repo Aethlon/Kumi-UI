@@ -24,15 +24,15 @@ function SurfaceWell({
       data-active={active || undefined}
       className={cn(
         surfaceWellVariants({ variant, size }),
-        active && "border-brand/60 bg-accent",
+        active && "border-brand/60 bg-accent ring-1 ring-brand/25",
         className,
       )}
       {...props}
     >
       {showHeader ? (
-        <div className="flex min-w-0 items-center gap-2.5">
+        <div className="s02-list-in flex min-w-0 items-center gap-2.5">
           {icon ? (
-            <span className="inline-flex size-8 shrink-0 items-center justify-center rounded-md border border-border/35 bg-card text-muted-foreground">
+            <span className="inline-flex size-8 shrink-0 items-center justify-center rounded-md border border-border/35 bg-card text-muted-foreground transition-colors duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none">
               {icon}
             </span>
           ) : null}

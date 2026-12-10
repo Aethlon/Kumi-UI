@@ -37,9 +37,15 @@ import { PrCard } from "@kumi/ui/pr-card"
 
 ## Accessibility
 
-- The header button (when `onOpen` is set) is keyboard reachable with a visible focus ring; the progress bar carries its own text label.
-- Status is spelled out in the badge; checks are `passed/total` text, not colour alone.
+- The header button (when `onOpen` is set) is keyboard reachable with a visible focus ring, is 44px tall on touch, and presses with a scale-down; the progress bar carries its own text label.
+- Status is spelled out in the badge; checks are `passed/total` text, not colour alone, and the checks block is a polite live region.
 - Progress width transitions use the shared eased tween and honour reduced motion globally.
+
+## Motion
+
+- Change-count chips cascade in once on mount (`s02-list-in`, ≤ 290ms).
+- The checks percentage re-enters with a short eased rise when the reading changes; the meter fill tweens.
+- Hover lifts the header by a pixel and press settles it back (`--ease-snappy`); all of it collapses under `prefers-reduced-motion`.
 
 ## Do / Don't
 

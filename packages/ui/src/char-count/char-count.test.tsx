@@ -35,4 +35,20 @@ describe("char-count", () => {
     expect(screen.getByText(/7 \/ 20/)).toBeTruthy()
     expect(screen.queryByLabelText("Message")).toBeNull()
   })
+
+  it("exposes warn and over states on the root and the bar", () => {
+    const { container, rerender } = render(<CharCount value={"a".repeat(250)} onChange={() => {}} maxLength={280} />)
+    const root = container.querySelector('[data-slot="char-count"]') as HTMLElement
+    const bar = container.querySelector('[data-slot="char-count-bar"]') as HTMLElement
+    expect(root.getAttribute("data-state")).toBe("warn")
+    expect(bar.className).toContain("bg-rx-amber")
+    expect(bar.className).toContain("motion-reduce:transition-none")
+    expect(bar.className).toContain("ease-[var(--ease-smooth)]")
+
+    rerender(<CharCount value={"a".repeat(290)} onChange={() => {}} maxLength={280} />)
+    expect(root.getAttribute("data-state")).toBe("over")
+    expect(bar.className).toContain("bg-rx-rose")
+    const counter = container.querySelector(`#${container.querySelector("textarea")?.id}-counter`) as HTMLElement
+    expect(counter.getAttribute("aria-atomic")).toBe("true")
+  })
 })

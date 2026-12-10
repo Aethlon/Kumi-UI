@@ -15,21 +15,38 @@ interface SparklesProps {
   density?: number
 }
 
+/* Deterministic variation: mixed loops keep the field from pulsing in unison,
+   and two dot sizes plus three brand alphas give it depth without randomness. */
+const DOT_SIZES = ["size-[2px]", "size-[3px]", "size-1"] as const
+const DOT_TONES = ["bg-brand/50", "bg-brand/75", "bg-brand"] as const
+const DOT_LOOPS = ["s02-breathe", "s02-twinkle"] as const
+
 function Sparkles({ children, className, count = 40, density = 1 }: SparklesProps) {
   const total = Math.max(0, Math.min(240, Math.round(count * density)))
-  const dots = Array.from({ length: total }, (_, index) => ({
-    left: seededValue(index, 1) * 100,
-    top: seededValue(index, 2) * 100,
-    delay: seededValue(index, 3) * 1.8,
-  }))
+  const dots = Array.from({ length: total }, (_, index) => {
+    const size = seededValue(index, 4)
+    const tone = seededValue(index, 5)
+    return {
+      left: seededValue(index, 1) * 100,
+      top: seededValue(index, 2) * 100,
+      delay: seededValue(index, 3) * 1.8,
+      size: DOT_SIZES[Math.floor(size * DOT_SIZES.length)],
+      tone: DOT_TONES[Math.floor(tone * DOT_TONES.length)],
+      loop: DOT_LOOPS[index % DOT_LOOPS.length],
+    }
+  })
 
   return (
-    <div data-slot="sparkles" className={cn("relative overflow-hidden", className)}>
-      <span aria-hidden className="pointer-events-none absolute inset-0">
+    <div
+      data-slot="sparkles"
+      data-count={total}
+      className={cn("relative overflow-hidden", className)}
+    >
+      <span aria-hidden="true" className="pointer-events-none absolute inset-0">
         {dots.map((dot, index) => (
           <span
             key={index}
-            className="s02-breathe absolute size-[3px] rounded-full bg-brand"
+            className={cn("absolute rounded-full", dot.size, dot.tone, dot.loop)}
             style={{
               left: `${dot.left.toFixed(2)}%`,
               top: `${dot.top.toFixed(2)}%`,

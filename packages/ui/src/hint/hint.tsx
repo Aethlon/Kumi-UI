@@ -14,6 +14,8 @@ function Hint({
   return (
     <p
       data-slot="hint"
+      data-variant={variant ?? "default"}
+      data-size={size ?? "default"}
       className={cn(hintVariants({ variant, size }), className)}
       {...props}
     >
@@ -21,7 +23,7 @@ function Hint({
         <span
           data-slot="hint-icon"
           aria-hidden
-          className="mt-px shrink-0 text-muted-foreground [&>svg]:size-3.5"
+          className="mt-px shrink-0 text-muted-foreground transition-colors duration-[var(--duration-micro)] ease-[var(--ease-snappy)] [&>svg]:size-3.5 motion-safe:[animation:s02-item-in_180ms_var(--ease-snappy)_both] motion-reduce:animate-none"
         >
           {icon}
         </span>

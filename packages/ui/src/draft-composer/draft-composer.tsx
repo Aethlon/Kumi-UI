@@ -63,7 +63,7 @@ function DraftComposer({
   const labelClass = "text-xs font-normal text-muted-foreground"
 
   return (
-    <div id={id} data-slot="draft-composer" className={cn(draftComposerVariants({ variant, size }), className)}>
+    <div id={id} data-slot="draft-composer" data-state={state} className={cn(draftComposerVariants({ variant, size }), className)}>
       <div className="flex flex-col gap-3">
         <div>
           <label htmlFor={`draft-title-${uid}`} className={labelClass}>Title</label>
@@ -83,14 +83,14 @@ function DraftComposer({
         </div>
         <div className="flex min-w-0 flex-wrap items-center gap-1.5 border-t border-border/35 pt-3">
           <span role="status" aria-live="polite" className="mr-auto flex min-w-0 items-center gap-1.5 font-dotmatrix text-[0.7rem] text-muted-foreground">
-            <span aria-hidden className={cn("size-1.5 shrink-0 rounded-full transition-colors duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none", dotClass)} />
-            <span className="truncate">
+            <span aria-hidden className={cn("size-1.5 shrink-0 rounded-full transition-colors duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none", state === "saving" && "motion-safe:s02-breathe", dotClass)} />
+            <span key={state} className="s02-reveal truncate">
               {STATE_LABEL[state]}{state === "saved" && savedAt ? ` ${savedAt}` : ""}
             </span>
             <span className="shrink-0 tabular-nums">{words}W</span>
           </span>
           {onDiscard ? (
-            <Button type="button" variant="ghost" size="sm" disabled={disabled} onClick={discard} className="gap-1">
+            <Button type="button" variant="ghost" size="sm" disabled={disabled} onClick={discard} className="min-h-11 gap-1 sm:min-h-7">
               <X size={13} weight="light" aria-hidden /> Discard
             </Button>
           ) : null}
@@ -98,9 +98,9 @@ function DraftComposer({
             <Button
               type="button" size="sm" disabled={disabled || (!title.trim() && !body.trim())}
               onClick={() => { if (timer.current) window.clearTimeout(timer.current); setStatus("saved", clock()); onSave({ title: title.trim(), body: body.trim() }) }}
-              className="gap-1"
+              className="min-h-11 gap-1 sm:min-h-7"
             >
-              {state === "saved" ? <Check size={13} weight="light" aria-hidden /> : <FloppyDisk size={13} weight="light" aria-hidden />} Save draft
+              {state === "saved" ? <Check size={13} weight="light" aria-hidden className="s02-check-pop text-rx-emerald" /> : <FloppyDisk size={13} weight="light" aria-hidden />} Save draft
             </Button>
           ) : null}
         </div>

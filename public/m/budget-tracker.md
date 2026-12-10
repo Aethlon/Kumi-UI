@@ -32,6 +32,13 @@ Spend against a budget limit with a warning tick, expected-pace marker, projecti
 - Ticks are decorative (`aria-hidden`); the marker meaning is restated in text below the bar.
 - Width transitions collapse under `prefers-reduced-motion`.
 
+## Motion
+
+- The meter fill tweens its width over `--duration-layout` (`--ease-smooth`) and both pace markers transition their position.
+- Spend, percent, remaining, projection and delta re-pop when their value changes (`s02-pop-in`, keyed); the stat cells enter with one stagger.
+- The fill tone carries meaning - brand on pace, amber near the limit, rose over - and the badge always prints the pace word beside a matching dot.
+- `prefers-reduced-motion` collapses transitions to the end state.
+
 ## Do / Don't
 
 - Do pass an honest `elapsedPercent`; projection is only as good as the elapsed fraction.

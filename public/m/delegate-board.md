@@ -50,6 +50,7 @@ export default function DelegateBoardDemo() {
 - State morphs (pending → approved, running → complete) fade and shift a few pixels with ease-smooth.
 - Spinners and breathing dots are the only continuous motion, and they stop when the state settles.
 - prefers-reduced-motion is honoured globally, so motion collapses for users who request it.
+- Queue rows and agent cards carry eased hover/press states, load meters tween their width, and the empty-queue note reveals inline with a grid-rows collapse.
 - Transitions are eased tweens only — never spring physics.
 
 ## When to use

@@ -113,6 +113,10 @@ function CommandComposer({
               } else if (event.key === "Enter" && visible[clampedIndex]) {
                 event.preventDefault()
                 pick(visible[clampedIndex])
+              } else if (event.key === "Escape" && query !== "") {
+                event.preventDefault()
+                setQuery("")
+                setActiveIndex(0)
               }
             }}
           />
@@ -120,7 +124,10 @@ function CommandComposer({
       </div>
 
       {visible.length === 0 ? (
-        <p className="rounded-lg border border-border/35 bg-muted/40 px-3 py-3 text-sm font-normal text-muted-foreground">
+        <p
+          role="status"
+          className="s02-pop-in rounded-lg border border-border/35 bg-muted/40 px-3 py-3 text-sm font-normal text-muted-foreground"
+        >
           No commands match “{query}”.
         </p>
       ) : (
@@ -128,7 +135,7 @@ function CommandComposer({
           id={listId}
           role="listbox"
           aria-label="Commands"
-          className="max-h-52 overflow-y-auto rounded-lg border border-border/35 bg-popover p-1"
+          className="s02-list-in max-h-52 overflow-y-auto overscroll-contain rounded-lg border border-border/35 bg-popover p-1"
         >
           {visible.map((command, index) => (
             <li key={command.id}>
@@ -141,7 +148,7 @@ function CommandComposer({
                 onClick={() => pick(command)}
                 onMouseEnter={() => setActiveIndex(index)}
                 className={cn(
-                  "flex w-full items-center gap-2 rounded-md px-2 py-1.5 text-left text-sm font-normal outline-none transition-[background-color,color,transform] duration-150 ease-[var(--ease-snappy)] motion-reduce:transition-none hover:bg-accent focus-visible:ring-3 focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50",
+                  "flex min-h-11 w-full touch-manipulation items-center gap-2 rounded-md px-2 py-1.5 text-left text-sm font-normal outline-none transition-[background-color,color,transform] duration-150 ease-[var(--ease-snappy)] hover:bg-accent focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-[0.98] motion-reduce:transition-none motion-reduce:active:scale-100 disabled:pointer-events-none disabled:opacity-50 sm:min-h-8",
                   index === clampedIndex ? "bg-accent text-foreground" : "text-muted-foreground",
                 )}
               >
@@ -158,7 +165,7 @@ function CommandComposer({
         <div className="flex flex-wrap items-center gap-1.5" aria-live="polite">
           <span className="font-dotmatrix text-xs text-muted-foreground">recent</span>
           {recent.map((command) => (
-            <Badge key={command.id} variant="outline" className="font-dotmatrix">
+            <Badge key={command.id} variant="outline" className="s02-pop-in font-dotmatrix">
               /{command.label}
             </Badge>
           ))}
@@ -174,6 +181,7 @@ function CommandComposer({
         disabled={disabled}
         placeholder={placeholder}
         onChange={(event) => setText(event.target.value)}
+        className="overscroll-contain"
       />
     </div>
   )

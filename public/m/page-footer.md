@@ -31,7 +31,8 @@ import { PageFooter } from "@kumi/ui/page-footer"
 ## A11y
 
 - Landmark `<footer>`; pagination keeps its own labelled `<nav>` with `aria-current="page"`.
-- Rows wrap on narrow (390px) viewports instead of overflowing.
+- Rows wrap on narrow (390px) viewports instead of overflowing; pagination targets are 44px on touch.
+- The secondary slot staggers in (`s02-list-in`) and changed summary values pop (`s02-pop-in`); the example autoplays a calm page loop that pauses on hover/focus, hands over on interaction and parks under `prefers-reduced-motion`.
 
 ## Do / Don't
 

@@ -1,8 +1,9 @@
 ﻿import { cva, type VariantProps } from "class-variance-authority"
 
-/* Presence phases drive eased opacity/transform tweens (no spring physics). */
+/* Presence phases drive eased opacity/transform tweens (no spring physics):
+   enter decelerates on --ease-smooth, exit accelerates on --ease-exit. */
 export const presenceVariants = cva(
-  "transition-[opacity,transform] duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none",
+  "transition-[opacity,transform] duration-200 ease-[var(--ease-smooth)] motion-reduce:transition-none",
   {
     variants: {
       effect: {

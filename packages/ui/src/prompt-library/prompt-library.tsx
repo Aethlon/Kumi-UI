@@ -78,7 +78,8 @@ function PromptLibrary({
       <div className="min-w-0">
         <p className="px-1 pb-2 text-micro">Templates</p>
         <div
-          className="flex gap-1 overflow-x-auto pb-1 sm:flex-col sm:overflow-visible sm:pb-0"
+          key={templates.length}
+          className="s02-list-in flex gap-1 overflow-x-auto overscroll-contain pb-1 sm:flex-col sm:overflow-visible sm:pb-0"
           aria-label="Prompt templates"
         >
           {templates.map((template) => {
@@ -90,9 +91,9 @@ function PromptLibrary({
                 aria-pressed={active}
                 onClick={() => setSelectedId(template.id)}
                 className={cn(
-                  "flex min-w-36 shrink-0 flex-col gap-0.5 rounded-lg px-2.5 py-2 text-left transition-[background-color,color] duration-200 ease-[var(--ease-snappy)] outline-none focus-visible:ring-3 focus-visible:ring-ring/50 sm:min-w-0",
+                  "flex min-h-11 min-w-36 shrink-0 flex-col gap-0.5 rounded-lg px-2.5 py-2 text-left transition-[background-color,color,transform] duration-150 ease-[var(--ease-snappy)] outline-none focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-[0.98] motion-reduce:transition-none sm:min-w-0",
                   active
-                    ? "bg-muted text-foreground"
+                    ? "bg-muted text-foreground shadow-[var(--shadow-surface)]"
                     : "text-muted-foreground hover:bg-muted/60 hover:text-foreground",
                 )}
               >
@@ -113,16 +114,29 @@ function PromptLibrary({
         </div>
       </div>
 
-      <div className="flex min-w-0 flex-col gap-3">
+      <div key={selected?.id ?? "none"} className="s02-pop-in flex min-w-0 flex-col gap-3">
         {selected ? (
           <>
             <div className="flex items-baseline justify-between gap-3">
               <p className="min-w-0 truncate text-sm font-normal text-foreground">
                 {selected.title}
               </p>
-              <span className="shrink-0 font-dotmatrix text-[0.65rem] text-muted-foreground">
+              <span
+                key={`${filledCount}-${variables.length}`}
+                aria-live="polite"
+                className="s02-pop-in shrink-0 font-dotmatrix text-[0.65rem] text-muted-foreground tabular-nums"
+              >
                 {filledCount}/{variables.length} FILLED
               </span>
+            </div>
+            <div aria-hidden data-slot="prompt-library-progress" className="h-1 w-full overflow-hidden rounded-full bg-muted">
+              <div
+                className={cn(
+                  "h-full rounded-full transition-[width,background-color] duration-300 ease-[var(--ease-smooth)] motion-reduce:transition-none",
+                  canUse ? "bg-rx-emerald" : "bg-brand"
+                )}
+                style={{ width: `${variables.length === 0 ? 100 : (filledCount / variables.length) * 100}%` }}
+              />
             </div>
 
             {variables.length > 0 ? (
@@ -157,11 +171,20 @@ function PromptLibrary({
             </div>
 
             <div className="flex items-center gap-3">
-              <span className="font-dotmatrix text-[0.65rem] text-muted-foreground">
-                {canUse ? "READY" : `${variables.length - filledCount} TO FILL`}
+              <span role="status" className="flex items-center gap-1.5 font-dotmatrix text-[0.65rem] text-muted-foreground">
+                <span
+                  aria-hidden
+                  className={cn(
+                    "size-1.5 shrink-0 rounded-full transition-colors duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none",
+                    canUse ? "bg-rx-emerald" : "bg-rx-amber"
+                  )}
+                />
+                <span key={canUse ? "ready" : "fill"} className="s02-pop-in">
+                  {canUse ? "READY" : `${variables.length - filledCount} TO FILL`}
+                </span>
               </span>
               <Button
-                className="ml-auto"
+                className="ml-auto min-h-11 transition-[background-color,color,transform] duration-150 ease-[var(--ease-snappy)] active:scale-[0.98] motion-reduce:transition-none sm:min-h-8"
                 disabled={!canUse}
                 onClick={() => onUse?.(assembled)}
               >

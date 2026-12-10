@@ -29,4 +29,20 @@ describe("CommandComposer", () => {
     fireEvent.keyDown(search, { key: "Enter" })
     expect(onCommandSelect).toHaveBeenCalledWith(expect.objectContaining({ label: "bulletize" }))
   })
+
+  it("clears the filter with Escape and keeps the list contained", () => {
+    render(<CommandComposer />)
+    const search = screen.getByLabelText("Search commands") as HTMLInputElement
+    fireEvent.change(search, { target: { value: "summ" } })
+    expect(screen.getAllByRole("option").length).toBe(1)
+
+    fireEvent.keyDown(search, { key: "Escape" })
+    expect(search.value).toBe("")
+    expect(screen.getAllByRole("option").length).toBeGreaterThan(1)
+
+    const list = screen.getByRole("listbox")
+    expect(list.className).toContain("overscroll-contain")
+    expect(list.className).toContain("s02-list-in")
+    expect(screen.getAllByRole("option")[0]?.className).toContain("active:scale-[0.98]")
+  })
 })

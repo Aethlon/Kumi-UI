@@ -12,20 +12,25 @@ describe("CanvasBoard", () => {
     expect(screen.getByText("SELECTED / NONE")).toBeTruthy()
   })
 
-  it("selects a node on click and updates the readout", () => {
-    render(<Example />)
+  it("selects a node on click, updates the readout and hands the loop over", () => {
+    const { container } = render(<Example />)
+    const stage = container.firstElementChild as HTMLElement
+    expect(stage.getAttribute("data-autoplay")).toBe("static")
     const node = screen.getByRole("button", { name: /Relay B/ })
     expect(node.getAttribute("aria-pressed")).toBe("false")
     fireEvent.click(node)
     expect(node.getAttribute("aria-pressed")).toBe("true")
     expect(node.getAttribute("data-selected")).toBe("true")
     expect(screen.getByText("SELECTED / RELAY-B")).toBeTruthy()
+    expect(stage.getAttribute("data-autoplay")).toBe("handed-over")
   })
 
-  it("toggles the dot grid from the example control", () => {
-    render(<Example />)
-    fireEvent.click(screen.getByRole("button", { name: "Dot grid" }))
-    expect(screen.getByText("GRID / OFF")).toBeTruthy()
+  it("presses with scale feedback and staggers node entrances", () => {
+    const { container } = render(<Example />)
+    const node = screen.getByRole("button", { name: /Relay A/ })
+    expect(node.className).toContain("motion-safe:active:scale-[0.98]")
+    const surface = container.querySelector('[data-slot="canvas-board-surface"]')
+    expect(surface?.className).toContain("s02-list-in")
   })
 
   it("omits the dot background when dotted is false", () => {

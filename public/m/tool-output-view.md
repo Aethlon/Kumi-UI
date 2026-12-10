@@ -46,7 +46,7 @@ Output is rendered as text inside a `<pre>`, so it is readable (and selectable) 
 
 ## Motion
 
-Width, colour, and height changes use eased tweens (`--ease-snappy` / `--ease-smooth`, 150–300ms) and collapse under `prefers-reduced-motion`. No spring physics, no looping animation.
+The character count rolls with a 240ms eased tween on change, and a new output swaps in with the same item-in tween (keyed by the text, once per change). The body scrolls with `overscroll-contain` and its tone/ring transition over 200ms. `prefers-reduced-motion` collapses both tweens to the end state; nothing loops.
 
 ## Do / Don't
 

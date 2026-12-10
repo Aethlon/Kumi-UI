@@ -4,6 +4,7 @@ import { afterEach, describe, expect, it } from "vitest"
 
 import { PageHeader } from "./page-header"
 import { pageHeaderVariants } from "./page-header.variants"
+import Example from "./examples/page-header"
 
 afterEach(cleanup)
 
@@ -68,5 +69,17 @@ describe("PageHeader", () => {
     expect(document.querySelector('[data-slot="page-header"]')?.getAttribute("data-align")).toBe("start")
     fireEvent.click(screen.getByRole("button", { name: "Center header" }))
     expect(document.querySelector('[data-slot="page-header"]')?.getAttribute("data-align")).toBe("center")
+  })
+
+  it("stages the title entrance and parks the living example under reduced motion", () => {
+    const { container } = render(<Example />)
+    expect(container.querySelector('[data-slot="page-header-title"]')?.className).toContain(
+      "s02-pop-in",
+    )
+
+    const stage = container.querySelector("[data-autoplay]")
+    expect(stage?.getAttribute("data-autoplay")).toBe("static")
+    fireEvent.pointerDown(stage as Element)
+    expect(stage?.getAttribute("data-autoplay")).toBe("handed-over")
   })
 })

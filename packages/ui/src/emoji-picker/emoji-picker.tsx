@@ -76,21 +76,31 @@ function EmojiPicker({
     <div data-slot="emoji-picker" className={cn("inline-flex", className)}>
       <Popover open={open} onOpenChange={handleOpenChange}>
         <PopoverTrigger
-          render={<Button variant="ghost" size="sm" aria-label="Emoji" />}
+          render={
+            <Button
+              variant="ghost"
+              size="sm"
+              aria-label="Emoji"
+              className="min-h-11 gap-1.5 px-3 transition-[background-color,color,transform] duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none active:scale-[0.98] sm:min-h-8"
+            />
+          }
         >
           <Smiley weight="light" aria-hidden />
           Emoji
         </PopoverTrigger>
-        <PopoverContent align="start" className="w-72">
+        <PopoverContent align="start" className="w-72 max-w-[calc(100vw-1.5rem)]">
           <Input
             value={query}
             onChange={(event) => setQuery(event.target.value)}
             placeholder="Search emoji…"
             aria-label="Search emoji"
           />
+          <p aria-live="polite" className="sr-only">
+            {visible.length} emoji available
+          </p>
           {visible.length > 0 ? (
             <div
-              className="grid grid-cols-6 gap-1"
+              className="s02-list-in grid max-h-56 grid-cols-5 gap-1 overflow-y-auto overscroll-contain pr-0.5 sm:grid-cols-6"
               role="group"
               aria-label="Emoji"
             >
@@ -101,7 +111,7 @@ function EmojiPicker({
                   aria-label={emoji.name}
                   title={emoji.name}
                   onClick={() => pick(emoji.char)}
-                  className="flex size-9 items-center justify-center rounded-lg text-lg outline-none transition-colors duration-200 ease-[var(--ease-snappy)] hover:bg-muted focus-visible:ring-3 focus-visible:ring-ring/50"
+                  className="flex size-11 items-center justify-center rounded-lg text-lg outline-none transition-[background-color,color,transform] duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none hover:bg-muted focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-[0.98] sm:size-9"
                 >
                   <span aria-hidden>{emoji.char}</span>
                 </button>

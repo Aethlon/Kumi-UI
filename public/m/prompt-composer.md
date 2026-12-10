@@ -50,7 +50,7 @@ The textarea carries an `aria-label` of `Prompt`, so it stays labelled even when
 
 ## Motion
 
-The textarea resizes instantly to fit content, capped at 200px before it scrolls internally. The card shadow transitions over 200ms with the smooth ease when the composer gains focus, and the send-to-stop morph is handled by the embedded SendButton. There are no springs and no entrance animation — the composer should already be where the eye expects it when a conversation opens.
+The textarea resizes instantly to fit content, capped at 200px before it scrolls internally with `overscroll-contain`. The card shadow transitions over 200ms with the smooth ease when the composer gains focus, and the send-to-stop morph is handled by the embedded SendButton. The attachment slot is an inline reveal (`grid-template-rows: 0fr → 1fr` plus opacity), so chips grow in and collapse out instead of snapping. The shell pads for the bottom safe area on phones and the send button is a 44px touch target there. There are no springs and no entrance animation for the composer itself — it should already be where the eye expects it when a conversation opens. `prefers-reduced-motion` collapses every tween to its end state.
 
 ## When to use
 

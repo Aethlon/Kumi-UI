@@ -30,7 +30,7 @@ import { StreamingCursor } from "@kumi/ui/streaming-cursor"
 
 ## Accessibility
 
-Decoration by default (`aria-hidden`); pass `label` when the caret itself carries meaning. Animation stops under `prefers-reduced-motion`, leaving a static caret.
+Decoration by default (`aria-hidden`); pass `label` when the caret itself carries meaning. The block caret blinks hard (`s02-caret-blink`); bar, underline, and dot breathe on an eased opacity tween. Inactive carets park (`data-parked`) as a static caret that keeps its reserved box, so surrounding text never shifts. Under `prefers-reduced-motion` the loop is parked by `motion-reduce` (the caret keeps its final static state), and `data-motion` reports `reduced`.
 
 ## When to use
 

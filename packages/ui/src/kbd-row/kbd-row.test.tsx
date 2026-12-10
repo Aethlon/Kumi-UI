@@ -23,11 +23,13 @@ describe("KbdRow", () => {
     expect(screen.getByText("custom sequence")).toBeTruthy()
   })
 
-  it("switches the shortcut sequence in the example", () => {
-    render(<Example />)
+  it("stays static under reduced motion and hands over on interaction", () => {
+    const { container } = render(<Example />)
+    expect(container.querySelector('[data-autoplay="static"]')).toBeTruthy()
     expect(screen.getByText("Shortcut palette")).toBeTruthy()
-    fireEvent.click(screen.getByRole("button", { name: "Search everything" }))
-    expect(screen.getByText("Shortcut search")).toBeTruthy()
-    expect(screen.getByText("/")).toBeTruthy()
+    expect(screen.getByText("K")).toBeTruthy()
+
+    fireEvent.pointerDown(container.querySelector("[data-autoplay]") as HTMLElement)
+    expect(container.querySelector('[data-autoplay="handed-over"]')).toBeTruthy()
   })
 })

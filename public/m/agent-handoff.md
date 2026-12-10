@@ -55,6 +55,8 @@ export default function AgentHandoffDemo() {
 
 ## Motion
 
+- The detail sheet re-stages on every relay change; carried (emerald) and trimmed (amber) indicators animate while the counts roll.
+
 - State morphs (pending → approved, running → complete) fade and shift a few pixels with ease-smooth.
 - Spinners and breathing dots are the only continuous motion, and they stop when the state settles.
 - prefers-reduced-motion is honoured globally, so motion collapses for users who request it.

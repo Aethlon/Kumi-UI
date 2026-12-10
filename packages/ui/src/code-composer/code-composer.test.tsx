@@ -32,4 +32,15 @@ describe("CodeComposer", () => {
     render(<CodeComposer />)
     expect((screen.getByRole("button", { name: /Insert code block/ }) as HTMLButtonElement).disabled).toBe(true)
   })
+
+  it("marks readiness, announces the language, and pops the footer", () => {
+    const { container } = render(<CodeComposer defaultCode="x = 1" />)
+    const root = container.querySelector('[data-slot="code-composer"]') as HTMLElement
+    expect(root.getAttribute("data-state")).toBe("ready")
+    expect(
+      container.querySelector('[data-slot="code-composer-language"]')?.getAttribute("aria-live"),
+    ).toBe("polite")
+    expect(screen.getByText(/READY TO INSERT/).className).toContain("s02-pop-in")
+    expect(screen.getByLabelText("Code snippet").className).toContain("overscroll-contain")
+  })
 })

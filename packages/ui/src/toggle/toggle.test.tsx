@@ -1,30 +1,34 @@
-/* Generated smoke test: renders the canonical example from ./examples in
-   jsdom and checks that its aria references resolve. Regenerate with
-   node tooling/scripts/generate-contract-modules.mjs. */
-import { render } from "@testing-library/react"
+import { fireEvent, render, screen } from "@testing-library/react"
 import { describe, expect, it } from "vitest"
 
+import { Toggle } from "./toggle"
+import { toggleVariants } from "./toggle.variants"
 import Example from "./examples/toggle"
 
-const Story = () => <Example />
-
 describe("toggle", () => {
-  it("renders its canonical example", () => {
-    const { container } = render(<Story />)
-    expect(container).toBeTruthy()
+  it("toggles aria-pressed on click", () => {
+    render(<Toggle>Pin</Toggle>)
+    const button = screen.getByRole("button", { name: "Pin" })
+    expect(button.getAttribute("aria-pressed")).toBe("false")
+    fireEvent.click(button)
+    expect(button.getAttribute("aria-pressed")).toBe("true")
+    fireEvent.click(button)
+    expect(button.getAttribute("aria-pressed")).toBe("false")
   })
 
-  it("keeps aria references resolvable", () => {
-    const { container } = render(<Story />)
-    const attrs = ["aria-labelledby", "aria-describedby"]
+  it("carries eased press polish and a 44px touch target", () => {
+    const classes = toggleVariants({})
+    expect(classes).toContain("duration-150")
+    expect(classes).toContain("ease-[var(--ease-snappy)]")
+    expect(classes).toContain("active:scale-[0.98]")
+    expect(classes).toContain("focus-visible:ring-[3px]")
+    expect(classes).toContain("max-sm:min-h-11")
+    expect(classes).toContain("motion-reduce:transition-none")
+  })
 
-    for (const element of container.querySelectorAll(attrs.map((a) => `[${a}]`).join(","))) {
-      for (const attr of attrs) {
-        for (const id of element.getAttribute(attr)?.split(/\s+/).filter(Boolean) ?? []) {
-          const target = container.querySelector(`#${id}`) ?? document.getElementById(id)
-          expect(target, `${attr}=${id} resolves`).toBeTruthy()
-        }
-      }
-    }
+  it("parks the living loop under reduced motion", () => {
+    const { container } = render(<Example />)
+    expect(container.querySelector('[data-autoplay="static"]')).toBeTruthy()
+    expect(screen.getByRole("button", { name: "Pin" })).toBeTruthy()
   })
 })

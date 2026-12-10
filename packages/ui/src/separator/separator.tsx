@@ -14,7 +14,7 @@ function Separator({
       data-slot="separator"
       orientation={orientation}
       className={cn(
-        "shrink-0 bg-border/40 data-horizontal:h-px data-horizontal:w-full data-vertical:w-px data-vertical:self-stretch data-vertical:bg-muted",
+        "shrink-0 bg-border/40 transition-colors duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none data-horizontal:h-px data-horizontal:w-full data-vertical:w-px data-vertical:self-stretch data-vertical:bg-muted",
         className
       )}
       {...props}

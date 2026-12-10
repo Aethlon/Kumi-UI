@@ -68,6 +68,7 @@ function TableComposer({
     buildCells(clamp(initialRows, 1, maxRows), clamp(initialColumns, 1, maxColumns)),
   )
   const [headerRow, setHeaderRow] = React.useState(defaultHeaderRow)
+  const [insertedLabel, setInsertedLabel] = React.useState("")
   const current = value ?? internal
 
   function setText(next: string) {
@@ -104,10 +105,19 @@ function TableComposer({
     const table = lines.join("\n")
     const separator = current.trim() === "" ? "" : current.endsWith("\n\n") ? "" : current.endsWith("\n") ? "\n" : "\n\n"
     setText(`${current}${separator}${table}\n`)
+    setInsertedLabel(`Table inserted · ${rowCount} × ${colCount}`)
   }
 
   return (
-    <div data-slot="table-composer" className={cn(tableComposerVariants({ variant, size }), className)} {...props}>
+    <div
+      data-slot="table-composer"
+      data-rows={rowCount}
+      data-columns={colCount}
+      data-header-row={headerRow || undefined}
+      data-inserted={insertedLabel ? "true" : undefined}
+      className={cn(tableComposerVariants({ variant, size }), className)}
+      {...props}
+    >
       <div className="flex flex-wrap items-start justify-between gap-2">
         <div className="min-w-0">
           <label htmlFor={textId} className="text-sm font-normal text-foreground">
@@ -116,7 +126,13 @@ function TableComposer({
           <p className="text-xs font-normal text-muted-foreground">Resize the grid, edit cells, then insert.</p>
         </div>
         <Badge variant="outline" className="font-dotmatrix" aria-live="polite">
-          {rowCount} × {colCount}
+          <span
+            key={`${rowCount}x${colCount}`}
+            data-slot="table-composer-size"
+            className="inline-block tabular-nums s02-pop-in"
+          >
+            {rowCount} × {colCount}
+          </span>
         </Badge>
       </div>
 
@@ -128,6 +144,7 @@ function TableComposer({
             size="icon-sm"
             variant="outline"
             disabled={disabled || rowCount <= 1}
+            className="max-sm:min-h-11 max-sm:min-w-11"
             aria-label="Decrease rows"
             onClick={() => changeRows(rowCount - 1)}
           >
@@ -141,6 +158,7 @@ function TableComposer({
             size="icon-sm"
             variant="outline"
             disabled={disabled || rowCount >= maxRows}
+            className="max-sm:min-h-11 max-sm:min-w-11"
             aria-label="Increase rows"
             onClick={() => changeRows(rowCount + 1)}
           >
@@ -154,6 +172,7 @@ function TableComposer({
             size="icon-sm"
             variant="outline"
             disabled={disabled || colCount <= 1}
+            className="max-sm:min-h-11 max-sm:min-w-11"
             aria-label="Decrease columns"
             onClick={() => changeColumns(colCount - 1)}
           >
@@ -167,6 +186,7 @@ function TableComposer({
             size="icon-sm"
             variant="outline"
             disabled={disabled || colCount >= maxColumns}
+            className="max-sm:min-h-11 max-sm:min-w-11"
             aria-label="Increase columns"
             onClick={() => changeColumns(colCount + 1)}
           >
@@ -180,13 +200,26 @@ function TableComposer({
           disabled={disabled}
           aria-pressed={headerRow}
           onClick={() => setHeaderRow((prev) => !prev)}
+          className="max-sm:min-h-11"
         >
-          {headerRow ? <Check weight="light" data-icon="inline-start" /> : null}
+          <span
+            aria-hidden="true"
+            className={cn(
+              "size-1.5 shrink-0 rounded-full transition-colors duration-150 ease-[var(--ease-snappy)] motion-reduce:transition-none",
+              headerRow ? "bg-brand" : "bg-muted-foreground/40",
+            )}
+          />
+          {headerRow ? (
+            <Check key="header-on" weight="light" data-icon="inline-start" className="text-brand s02-check-pop" />
+          ) : null}
           Header row
         </Button>
       </div>
 
-      <div className="overflow-x-auto rounded-lg border border-border/35">
+      <div
+        data-slot="table-composer-grid"
+        className="max-w-full overflow-x-auto overscroll-contain rounded-lg border border-border/35"
+      >
         <table className="w-full min-w-72 table-fixed border-collapse">
           <tbody>
             {cells.map((row, r) => (
@@ -195,6 +228,7 @@ function TableComposer({
                   <td key={c} className="border border-border/35 p-1">
                     <Input
                       value={cell}
+                      className="min-h-11 sm:min-h-9"
                       disabled={disabled}
                       aria-label={`Row ${r + 1} column ${c + 1}`}
                       placeholder={headerRow && r === 0 ? `Column ${c + 1}` : ""}
@@ -219,11 +253,26 @@ function TableComposer({
         onChange={(event) => setText(event.target.value)}
       />
 
+      <div
+        aria-live="polite"
+        className={cn(
+          "grid transition-[grid-template-rows,opacity] duration-200 ease-[var(--ease-smooth)] motion-reduce:transition-none",
+          insertedLabel ? "[grid-template-rows:1fr] opacity-100" : "[grid-template-rows:0fr] opacity-0",
+        )}
+      >
+        <div className="min-h-0 overflow-hidden">
+          <p className="flex items-center gap-1.5 pt-0.5 text-xs font-normal text-muted-foreground">
+            <Check weight="light" aria-hidden="true" className="size-3.5 shrink-0 text-rx-emerald" />
+            <span className="font-dotmatrix">{insertedLabel}</span>
+          </p>
+        </div>
+      </div>
+
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <p className="font-dotmatrix text-xs text-muted-foreground" aria-live="polite">
+        <p className="font-dotmatrix text-xs text-muted-foreground tabular-nums" aria-live="polite">
           {current.length} chars
         </p>
-        <Button type="button" size="sm" disabled={disabled} onClick={insertTable}>
+        <Button type="button" size="sm" disabled={disabled} onClick={insertTable} className="max-sm:min-h-11">
           <Table weight="light" data-icon="inline-start" />
           Insert table
         </Button>

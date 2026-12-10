@@ -33,4 +33,4 @@ A screen-reader-only label is linked to the input; the send button is labelled `
 
 ## Motion
 
-Shell shadow transitions use the smooth ease (200ms). No springs.
+Shell shadow transitions use the smooth ease (200ms). The form marks `data-state="empty|filled"` as you type, the field and send control keep 44px targets on phones (`max-sm:min-h-11`, `max-sm:size-11`) and press with the eased scale. No springs; every transition collapses under `prefers-reduced-motion`.

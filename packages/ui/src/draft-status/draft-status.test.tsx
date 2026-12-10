@@ -31,4 +31,15 @@ describe("DraftStatus", () => {
     fireEvent.click(screen.getByRole("button", { name: "Retry saving draft" }))
     expect(onRetry).toHaveBeenCalledTimes(1)
   })
+
+  it("exposes its lifecycle on data-state", () => {
+    const { container, rerender } = render(<DraftStatus state="idle" />)
+    const root = () => container.querySelector('[data-slot="draft-status"]')
+    expect(root()?.getAttribute("data-state")).toBe("idle")
+    rerender(<DraftStatus state="saving" />)
+    expect(root()?.getAttribute("data-state")).toBe("saving")
+    rerender(<DraftStatus state="error" onRetry={() => {}} />)
+    expect(root()?.getAttribute("data-state")).toBe("error")
+    expect(container.querySelector(".bg-rx-rose")).toBeTruthy()
+  })
 })

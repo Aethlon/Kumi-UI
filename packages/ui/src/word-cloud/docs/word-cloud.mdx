@@ -27,24 +27,36 @@ import { WordCloud } from "@kumi/ui/word-cloud"
 
 ## API
 
-- `words` — `WordCloudWord[]`: `{ id?, text, weight, hint? }`. Order is preserved; sort before passing for a classic cloud feel.
-- `selectedId` / `defaultSelectedId` / `onWordSelect(word)` — selection state.
-- `minSizeRem` (0.75) / `maxSizeRem` (2) — size range in rem, scaled by `size`.
-- `hideReadout` — hides the selected-word line.
-- `variant` — `default` | `mono` (dotmatrix face). `size` — `sm` | `md` | `lg`.
-
-## Accessibility
-
-- Every word is a button with an `aria-label` of "text, weight N" — weight is never conveyed by size alone. Selection exposes `aria-pressed` and the readout is `aria-live="polite"`.
-- The group label names the word count and the most frequent term.
+- `words` - `WordCloudWord[]`: `{ id?, text, weight, hint? }`. Order is preserved; sort before passing for a classic cloud feel.
+- `selectedId` / `defaultSelectedId` / `onWordSelect(word)` - selection state.
+- `minSizeRem` (0.75) / `maxSizeRem` (2) - size range in rem, scaled by `size`.
+- `hideReadout` - hides the selected-word line.
+- `variant` - `default` | `mono` (dotmatrix face). `size` - `sm` | `md` | `lg`.
 
 ## Motion
 
+- **Split Text entrance**: words settle from a short blur/offset one after the
+  other, ordered by weight (heaviest first) with the stagger capped so large
+  clouds never drag. The flex layout is reserved from the first frame - only
+  `transform`, `opacity` and `filter` animate. The entrance replays only when
+  the word set changes, not on selection.
+- **Shiny Text**: the selected word runs a one-shot sheen sweep across its
+  glyphs (a brand-to-foreground gradient clipped to the text) before settling
+  on brand with its underline.
+- **Count Up**: the readout weight tweens from the previous value to the next
+  over ~320ms; the readout line re-pops per selection.
+- Under `prefers-reduced-motion` every word renders at its final size and
+  colour with no entrance, no sheen and an instant readout.
+
+## Accessibility
+
+- Every word is a button with an `aria-label` of "text, weight N" - weight is never conveyed by size alone. Selection exposes `aria-pressed` and the readout is `aria-live="polite"`.
+- The group label names the word count and the most frequent term.
 - Hover lift is an eased snappy tween, disabled under reduced motion.
 
 ## When to use
 
-- Term frequency, ticket themes, search trends — glanceable weight at a glance.
+- Term frequency, ticket themes, search trends - glanceable weight at a glance.
 
 ## When not to use
 

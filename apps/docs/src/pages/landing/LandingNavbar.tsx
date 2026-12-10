@@ -8,6 +8,7 @@ import { SearchIcon } from "@kumi/icons"
 import { DEMOS } from "../../demos"
 import { navigate } from "../../route"
 import { GITHUB_REPO_URL } from "./landingData"
+import { LANDING_CONTAINER } from "./shared"
 
 const TOP_LINKS = [
   { label: "Components", route: "components", href: "/components" },
@@ -30,13 +31,13 @@ export function LandingNavbar({
 
   return (
     <header className="sticky top-0 z-30 border-b border-border/30 bg-background">
-      <div className="mx-auto flex h-14 max-w-[1380px] items-center justify-between gap-4 px-5 sm:px-8 lg:px-12">
+      <div className={`${LANDING_CONTAINER} flex h-14 items-center justify-between gap-4`}>
         <div className="flex items-center gap-3">
           {onOpenNav ? (
             <Button
               variant="ghost"
               size="icon"
-              className="-ml-2 size-10 md:hidden"
+              className="-ml-2 size-11 md:hidden"
               onClick={onOpenNav}
               aria-label="Open navigation"
             >
@@ -55,7 +56,7 @@ export function LandingNavbar({
             <span className="text-base font-semibold tracking-tight text-foreground">
               kumi<span className="text-muted-foreground">.</span>
             </span>
-            <span className="hidden font-dotmatrix text-[0.6rem] tracking-widest text-muted-foreground uppercase sm:inline">
+            <span className="hidden font-dotmatrix text-xs tracking-widest text-muted-foreground uppercase sm:inline">
               {DEMOS.length} COMPONENTS · MIT
             </span>
           </a>
@@ -98,7 +99,7 @@ export function LandingNavbar({
               size="icon"
               onClick={onOpenSearch}
               aria-label="Search components"
-              className="size-9 lg:hidden"
+              className="size-11 lg:hidden"
             >
               <SearchIcon />
             </Button>
@@ -110,7 +111,7 @@ export function LandingNavbar({
             rel="noopener noreferrer"
             aria-label="Kumi UI on GitHub"
             title="View Kumi UI on GitHub (MIT)"
-            className="inline-flex size-9 items-center justify-center rounded-lg text-muted-foreground transition-colors duration-[var(--duration-micro)] ease-[var(--ease-snappy)] hover:bg-accent hover:text-foreground outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
+            className="inline-flex size-11 items-center justify-center rounded-lg text-muted-foreground transition-colors duration-[var(--duration-micro)] ease-[var(--ease-snappy)] hover:bg-accent hover:text-foreground outline-none focus-visible:ring-3 focus-visible:ring-ring/50 sm:size-9"
           >
             <GithubLogo size={17} weight="light" aria-hidden />
           </a>
@@ -120,7 +121,7 @@ export function LandingNavbar({
             size="icon"
             onClick={toggleTheme}
             aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
-            className="size-9 text-muted-foreground hover:text-foreground"
+            className="size-11 text-muted-foreground hover:text-foreground sm:size-9"
           >
             {isDark ? <Sun size={16} weight="light" /> : <Moon size={16} weight="light" />}
           </Button>

@@ -39,4 +39,23 @@ describe("LoadingFrame", () => {
     expect(frame.className).toContain("border-border/35")
     expect(frame.className).toContain("bg-transparent")
   })
+
+  it("stages the label, heading and copy entrances", () => {
+    const { container } = render(<LoadingFrame title="Indexing">Body</LoadingFrame>)
+    expect(container.querySelector('[data-slot="loading-frame-label"]')?.className).toContain(
+      "s02-pop-in",
+    )
+    expect(container.querySelector('[data-slot="loading-frame-title"]')?.className).toContain(
+      "s02-pop-in",
+    )
+  })
+
+  it("parks the living example under reduced motion and hands it over on interaction", () => {
+    const { container } = render(<Example />)
+    const stage = container.querySelector("[data-autoplay]")
+
+    expect(stage?.getAttribute("data-autoplay")).toBe("static")
+    fireEvent.pointerDown(stage as Element)
+    expect(stage?.getAttribute("data-autoplay")).toBe("handed-over")
+  })
 })

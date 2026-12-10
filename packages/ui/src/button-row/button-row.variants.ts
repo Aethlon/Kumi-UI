@@ -3,7 +3,7 @@ import { cva, type VariantProps } from "class-variance-authority"
 /* Tokens only: generic row for a set of Buttons. Wraps by default so a row
    stays usable at 390px; `between` spreads the group edge to edge. */
 export const buttonRowVariants = cva(
-  "flex w-full min-w-0 font-normal transition-colors duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none",
+  "flex w-full min-w-0 font-normal transition-colors duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none pointer-coarse:[&_[data-slot=button]]:min-h-11",
   {
     variants: {
       align: {
@@ -19,7 +19,7 @@ export const buttonRowVariants = cva(
       },
       wrap: {
         true: "flex-wrap",
-        false: "flex-nowrap overflow-x-auto",
+        false: "flex-nowrap overflow-x-auto overscroll-x-contain",
       },
       variant: {
         default: "",

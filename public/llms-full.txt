@@ -8,6 +8,27 @@ Registry: https://kumi.aethlon.xyz/r/{name}.json
 Install: npx shadcn@latest add @kumi/<name>
 Total: 1289 components
 
+## What is Kumi
+
+Kumi (@kumi/ui) is an MIT-licensed, matte and borderless React 19 component library by Aethlon, built on Base UI primitives and distributed through a shadcn-compatible registry at https://kumi.aethlon.xyz/r/{name}.json. It combines design tokens with dark and light themes, accessible interactive components, live demos and documentation at https://kumi.aethlon.xyz, and the catalog currently lists 1289 components.
+
+## Entry points
+
+- Docs: https://kumi.aethlon.xyz/docs
+- Components: https://kumi.aethlon.xyz/components
+- Pages (full-page screens): https://kumi.aethlon.xyz/pages
+- Request a component: https://kumi.aethlon.xyz/pages/request
+- Tokens: https://kumi.aethlon.xyz/tokens
+- Agents: https://kumi.aethlon.xyz/agents
+- Installation: https://kumi.aethlon.xyz/installation
+- Theming: https://kumi.aethlon.xyz/theming
+- Create (theme generator): https://kumi.aethlon.xyz/create
+- Registry (per component): https://kumi.aethlon.xyz/r/{name}.json
+- API catalog: https://kumi.aethlon.xyz/api/components.json
+- llms.txt: https://kumi.aethlon.xyz/llms.txt
+- This file (llms-full.txt): https://kumi.aethlon.xyz/llms-full.txt
+- GitHub: https://github.com/Aethlon/Kumi-UI
+
 ## Developer
 
 ### AB Test Card (`ab-test-card`)

@@ -46,7 +46,9 @@ export default function ButtonGroupDemo() {
 ## Motion
 
 - Micro-interactions use ease-snappy (250ms); entrances use ease-smooth (550ms) — eased tweens only, never spring physics.
-- prefers-reduced-motion collapses animation globally; new motion must not fight it.
+- Adjacent segments raise the hovered, focused or pressed child above its neighbours (`z-10`) so the shared edge never clips the active surface; child buttons own their press scale.
+- On coarse pointers every segment grows to a 44px target (`pointer-coarse:[&>*]:min-h-11`).
+- The living example autoplays the selected page every ~2.6s: it pauses on hover/focus, hands over permanently on the first interaction, and stays static under `prefers-reduced-motion`.
 
 ## When to use
 

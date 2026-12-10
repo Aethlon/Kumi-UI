@@ -45,14 +45,22 @@ function SidebarLayout({
       data-collapsed={collapsed || undefined}
       className={cn(
         "flex w-full min-w-0 shrink-0 flex-col gap-3 border-b border-border/35 p-3 sm:border-b-0 sm:border-e",
+        "transition-[width,padding,background-color,border-color] duration-300 ease-[var(--ease-smooth)] motion-reduce:transition-none",
         position === "end" && "sm:border-e-0 sm:border-s",
         WIDTH_CLASSES[width],
         collapsed && "sm:w-16 sm:items-center sm:px-2",
       )}
     >
       <div className="flex w-full min-w-0 items-center justify-between gap-2">
-        {!collapsed && sidebarMeta ? (
-          <span className="truncate font-dotmatrix text-xs text-muted-foreground uppercase">
+        {sidebarMeta ? (
+          <span
+            aria-hidden={collapsed || undefined}
+            className={cn(
+              "truncate font-dotmatrix text-xs text-muted-foreground uppercase",
+              "transition-[max-width,opacity] duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none",
+              collapsed ? "max-w-0 opacity-0" : "max-w-full opacity-100",
+            )}
+          >
             {sidebarMeta}
           </span>
         ) : (
@@ -72,7 +80,21 @@ function SidebarLayout({
           </Button>
         ) : null}
       </div>
-      {collapsed ? null : <div className="min-w-0">{sidebar}</div>}
+      {/* The rail content stays mounted and collapses through a 0fr grid row
+          + opacity tween; `inert` keeps the hidden controls out of focus and
+          the accessibility tree while the animation runs. */}
+      <div
+        data-slot="sidebar-layout-content"
+        data-state={collapsed ? "closed" : "open"}
+        aria-hidden={collapsed || undefined}
+        inert={collapsed || undefined}
+        className={cn(
+          "grid min-w-0 transition-[grid-template-rows,opacity] duration-300 ease-[var(--ease-smooth)] motion-reduce:transition-none",
+          collapsed ? "grid-rows-[0fr] opacity-0" : "grid-rows-[1fr] opacity-100",
+        )}
+      >
+        <div className="min-h-0 min-w-0 overflow-hidden">{sidebar}</div>
+      </div>
     </aside>
   )
 

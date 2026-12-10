@@ -42,7 +42,8 @@ import { TaskMeta } from "@kumi/ui/task-meta"
 
 ## Motion
 
-- Static by design; no animation of its own.
+- Cells stage in on mount (`s02-list-in`, ≤290ms total).
+- A changed value remounts its keyed reading, so it settles in with a 240ms eased tween instead of swapping silently; `prefers-reduced-motion` collapses it to the final text.
 
 ## When to use
 

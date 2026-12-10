@@ -32,6 +32,12 @@ import { BentoGrid, BentoGridItem } from "@kumi/ui/bento-grid"
 - Single column on mobile (390px), so reading order matches DOM order; spans only apply at sm+.
 - Tiles are plain divs - give interactive tiles real buttons/links inside.
 
+## Motion
+
+- Tiles reveal once on mount with a 60ms stagger capped at 300ms (`s02-reveal`), so the wall assembles calmly instead of flashing in.
+- The living example autoplays a tile rotation every ~2.6s: it pauses on hover/focus, hands over permanently on the first interaction, and stays static under `prefers-reduced-motion`.
+- No layout property is transitioned - reordering is instant, only the entrance animates.
+
 ## Do / Don't
 
 - Do reserve wide/row spans for the primary feature tile.

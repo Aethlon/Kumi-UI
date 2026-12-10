@@ -1,6 +1,6 @@
 # Token counter
 
-Input, output and total token accounting in mono. Composer components form the prompt-input surface and its slots.
+Input, output and total token accounting in the dotmatrix face. A compact readout for composer footers and run summaries.
 
 ## Installation
 
@@ -20,33 +20,27 @@ export default function TokenCounterDemo() {
 
 ## API
 
-- `className` — string. Additional classes merged onto the root element.
-- `children` — ReactNode. Content rendered inside the component, where it accepts children.
-- Native props — standard HTML attributes for the underlying element (such as `id`, `aria-label`, and event handlers) are forwarded where the component renders a native element.
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `input` | `number` | — | Prompt / input tokens |
+| `output` | `number` | — | Completion / output tokens |
+| `className` | `string` | — | Merged onto the root |
 
-## Accessibility
-
-- The textarea carries an aria-label; send state is disabled (not just dimmed) when empty.
-- Focus-within lifts the whole surface so keyboard users can see where they are.
-- Keyboard: `Enter` — Send the prompt; `Shift+Enter` — Insert a newline.
+The root exposes `data-input`, `data-output` and `data-total` for consumers that need the raw figures.
 
 ## Motion
 
-- The surface lifts its shadow on focus-within (200ms, ease-smooth); the textarea auto-grows to its content.
-- Send / stop states cross-fade in the same control — the bar never changes size.
-- prefers-reduced-motion is honoured globally, so motion collapses for users who request it.
-- Transitions are eased tweens only — never spring physics.
+- Each figure re-settles with a short eased `s02-pop-in` when its value changes; nothing counts up in the background.
+- `prefers-reduced-motion` collapses the pop to the instant end state.
+- Figures use `tabular-nums`, so a changing digit never shifts the row.
 
-## When to use
+## Accessibility
 
-- Prompt input is a system: tray, modes, model and send state.
-- Keep the bar under ~72px tall on mobile.
+- The root carries a full sentence `aria-label` (“68,400 input tokens, 3,120 output tokens, 71,520 total”).
+- The printed IN / OUT / TOTAL words carry the meaning; the total’s brand dot is decorative and `aria-hidden`.
+- Text stays `foreground` / `muted-foreground`; only the indicator dot takes a hue.
 
-## When not to use
+## Do / don't
 
-- For plain comments between people — a simple textarea is enough.
-
-## Related
-
-- [`prompt-library`](#/docs/prompt-library) — Prompt library
-- [`thinking-loader`](#/docs/thinking-loader) — Thinking loader
+- Do use it where the numbers are already known (a finished run, a footer).
+- Don’t use it as a progress meter; use `context-meter` or `token-count` for budgets.

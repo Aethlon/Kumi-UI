@@ -42,7 +42,8 @@ export default function Demo() {
 - Rendered with `role="status"`; `error-frame` interrupts like an alert, the rest inform without stealing focus.
 - The signal dot is decorative colour plus a pulse and is hidden from assistive tech; the label and heading carry the meaning.
 - The pulse uses `motion-safe:` so it collapses under `prefers-reduced-motion`.
-- The built-in action is a real button with a visible focus ring.
+- The built-in action is a real button with a visible focus ring and a 44px touch target below `sm`.
+- The label, heading, copy and action stage their entrance (`s02-pop-in`, keyed by content so a change re-plays); the example autoplays the loading script, pausing on hover/focus, handing over on interaction and parking under `prefers-reduced-motion`.
 
 ## When to use
 

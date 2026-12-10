@@ -1,6 +1,5 @@
 import * as React from "react"
 
-import { Button } from "@kumi/ui/button"
 import { LayoutBody } from "@kumi/ui/layout-body"
 import { LayoutFrame } from "@kumi/ui/layout-frame"
 import { LayoutHeader } from "@kumi/ui/layout-header"
@@ -15,42 +14,49 @@ const ROWS = [
   { id: "#A0144", label: "Context compaction scheduled", done: false },
 ]
 
+/* Living preview: a calm autoplay of the primary state change. It pauses on
+   hover/focus, hands over permanently on the first user interaction, and stays
+   static under prefers-reduced-motion. */
+function useLivingLoop(step: () => void, intervalMs = 2600) {
+  const [paused, setPaused] = React.useState(false)
+  const [handedOver, setHandedOver] = React.useState(false)
+  const stepRef = React.useRef(step)
+  stepRef.current = step
+  const reduceMotion =
+    typeof window !== "undefined" &&
+    !!window.matchMedia?.("(prefers-reduced-motion: reduce)").matches
+
+  React.useEffect(() => {
+    if (paused || handedOver || reduceMotion) return
+    const timer = window.setInterval(() => stepRef.current(), intervalMs)
+    return () => window.clearInterval(timer)
+  }, [paused, handedOver, reduceMotion, intervalMs])
+
+  return {
+    "data-autoplay": handedOver ? "handed-over" : reduceMotion ? "static" : paused ? "paused" : "on",
+    onMouseEnter: () => setPaused(true),
+    onMouseLeave: () => setPaused(false),
+    onFocus: () => setPaused(true),
+    onBlur: () => setPaused(false),
+    onPointerDown: () => setHandedOver(true),
+    onKeyDown: () => setHandedOver(true),
+  }
+}
+
 export default function LayoutBodyExample() {
-  const [scroll, setScroll] = React.useState(true)
   const [compact, setCompact] = React.useState(false)
+  const loop = useLivingLoop(() => setCompact((value) => !value))
 
   return (
-    <div className="flex w-full max-w-lg flex-col gap-3">
-      <div role="group" aria-label="Body options" className="flex flex-wrap gap-1.5">
-        <Button
-          type="button"
-          size="sm"
-          variant={scroll ? "default" : "secondary"}
-          aria-pressed={scroll}
-          onClick={() => setScroll((value) => !value)}
-          className="min-h-9 flex-1 sm:min-h-7 sm:flex-none"
-        >
-          Scroll
-        </Button>
-        <Button
-          type="button"
-          size="sm"
-          variant={compact ? "default" : "secondary"}
-          aria-pressed={compact}
-          onClick={() => setCompact((value) => !value)}
-          className="min-h-9 flex-1 sm:min-h-7 sm:flex-none"
-        >
-          Compact
-        </Button>
-      </div>
+    <div className="flex w-full max-w-lg flex-col gap-3" {...loop}>
       <div className="flex h-56 overflow-hidden rounded-lg border border-border/35">
         <LayoutFrame fillHeight>
           <LayoutHeader title="Run log" meta="6 events" size="sm" />
-          <LayoutBody scroll={scroll} density={compact ? "compact" : "comfortable"}>
+          <LayoutBody scroll density={compact ? "compact" : "comfortable"}>
             {ROWS.map((row) => (
               <div
                 key={row.id}
-                className="flex items-center gap-2.5 rounded-lg border border-border/35 bg-background px-3 py-2"
+                className="flex items-center gap-2.5 rounded-lg border border-border/35 bg-background px-3 py-2 transition-colors duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none"
               >
                 {row.done ? (
                   <CheckCircle
@@ -80,7 +86,7 @@ export default function LayoutBodyExample() {
         aria-live="polite"
         className="font-dotmatrix text-[0.65rem] tracking-widest text-muted-foreground uppercase"
       >
-        {scroll ? "Scroll on" : "Scroll off"} | {compact ? "Compact" : "Comfortable"}
+        Scroll on | {compact ? "Compact" : "Comfortable"}
       </p>
     </div>
   )

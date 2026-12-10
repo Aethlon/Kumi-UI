@@ -67,8 +67,11 @@ describe("Chip micro-interactions", () => {
     expect(chip.getAttribute("data-long-press-armed")).toBe("true")
     expect(onRemove).not.toHaveBeenCalled()
 
+    const confirm = screen.getByRole("button", { name: "Remove confirm" })
+    expect(confirm.className).toContain("s02-pop-in")
+
     fireEvent.pointerUp(chip)
-    fireEvent.click(screen.getByRole("button", { name: "Remove confirm" }))
+    fireEvent.click(confirm)
     expect(onRemove).toHaveBeenCalledTimes(1)
   })
 

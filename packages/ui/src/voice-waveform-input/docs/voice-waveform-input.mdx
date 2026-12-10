@@ -35,6 +35,12 @@ export function Demo() {
 - Bars are `aria-hidden` decoration with SSR-stable heights (no random values).
 - Reduced motion: `matchMedia` listener + `motion-safe:` classes — bars never pulse for reduced-motion users.
 
+## Motion & state
+
+- `data-state` on the root reports `recording` / `idle`; bar heights and hues tween over 200ms `--ease-snappy` (rose while recording), and the mic presses through the shared button motion.
+- The mic is a 44px target on touch screens; the root is a wrapping flex row, so nothing overflows at 390px.
+- Printed `Recording…` text and the rose timer carry the state without relying on colour or animation.
+
 ## Do / don't
 
 - Do own the actual MediaRecorder in the parent; this component only models state + visuals.

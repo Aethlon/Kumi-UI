@@ -42,11 +42,13 @@ function AvatarStack({
     >
       <AvatarGroup data-slot="avatar-stack-group">
         {visible
-          ? visible.map((person) => (
+          ? visible.map((person, index) => (
               <Avatar
                 key={`${person.name}-${person.initials}`}
                 size={size}
                 data-slot="avatar-stack-item"
+                className="s02-reveal"
+                style={{ animationDelay: `${Math.min(index * 60, 240)}ms` }}
               >
                 {person.src ? (
                   <AvatarImage src={person.src} alt={person.name} />
@@ -65,10 +67,19 @@ function AvatarStack({
         {hidden > 0 ? (
           <AvatarGroupCount
             data-slot="avatar-stack-overflow"
+            data-count={hidden}
             aria-label={`${hidden} more`}
             className="font-dotmatrix text-xs"
           >
-            <span aria-hidden>+{hidden}</span>
+            <span
+              key={hidden}
+              aria-hidden
+              data-slot="avatar-stack-count"
+              className="s02-reveal inline-block tabular-nums"
+              style={{ animationDuration: "250ms" }}
+            >
+              +{hidden}
+            </span>
             <span className="sr-only">{hidden} more</span>
           </AvatarGroupCount>
         ) : null}

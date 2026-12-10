@@ -10,5 +10,7 @@ export interface TypingBubbleProps extends Omit<React.HTMLAttributes<HTMLDivElem
   label?: string
   /** Show the label text; when false it is sr-only. Defaults to true without a sender. */
   showLabel?: boolean
+  /** Additive: freeze the dot wave (e.g. demo hover/handover). */
+  paused?: boolean
   children?: React.ReactNode
 }

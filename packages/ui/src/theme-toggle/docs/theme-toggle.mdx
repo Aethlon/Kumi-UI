@@ -43,8 +43,9 @@ export default function ThemeToggleDemo() {
 
 ## Motion
 
+- The sun/moon glyph swaps with a 180ms rotate-and-fade tween on `--ease-snappy`; the labeled variant crossfades its theme word over 150ms.
+- Under `prefers-reduced-motion: reduce` the swap is instant (no rotation, zero duration) — the final icon and label still render.
 - Micro-interactions use ease-snappy (250ms); entrances use ease-smooth (550ms) — eased tweens only, never spring physics.
-- prefers-reduced-motion collapses animation globally; new motion must not fight it.
 
 ## When to use
 

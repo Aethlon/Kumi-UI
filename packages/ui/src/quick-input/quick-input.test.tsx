@@ -30,4 +30,28 @@ describe("quick-input", () => {
     fireEvent.click(screen.getByRole("button", { name: "Send quick message" }))
     expect(onSend).toHaveBeenCalledWith("Hi")
   })
+
+  it("tweens the ready arrow with brand ink, press feedback and 44px targets", () => {
+    const { container } = render(<QuickInput onSend={() => undefined} />)
+    const arrow = screen.getByRole("button", { name: "Send quick message" })
+    expect(container.querySelector('[data-slot="quick-input"]')?.getAttribute("data-ready")).toBeNull()
+    expect(arrow.className).toContain("opacity-40")
+    fireEvent.change(screen.getByLabelText("Quick message"), { target: { value: "Ready" } })
+    expect(container.querySelector('[data-slot="quick-input"]')?.getAttribute("data-ready")).toBe("true")
+    expect(arrow.className).toContain("text-brand")
+    expect(arrow.className).toContain("active:scale-[0.98]")
+    expect(arrow.className).toContain("max-sm:min-h-11")
+    expect(arrow.className).toContain("motion-reduce:transition-none")
+  })
+
+  it("living example is static under reduced motion and hands over on interaction", () => {
+    const { container } = render(<Example />)
+    expect(container.querySelector('[data-autoplay="static"]')).toBeTruthy()
+    const field = screen.getAllByLabelText("Quick message")[0]
+    fireEvent.pointerDown(field)
+    expect(container.querySelector('[data-autoplay="handed-over"]')).toBeTruthy()
+    fireEvent.change(field, { target: { value: "typed by hand" } })
+    fireEvent.keyDown(field, { key: "Enter" })
+    expect(screen.getByText(/sent · typed by hand/)).toBeTruthy()
+  })
 })

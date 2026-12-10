@@ -53,3 +53,9 @@ Slots: `agent-card-grid`, `agent-card-grid-card`, `agent-card-grid-empty`.
 
 - Do clamp progress yourself — out-of-range values are clamped here as a safety net.
 - Don't duplicate the status pill text in `task`; the pill already says it.
+
+## Motion
+
+- Cards enter with a staggered list reveal (capped under 300ms) and the selected card pops when selection moves.
+- Status pills and task text re-pop on change; progress fills tween their width over ~450ms.
+- Every control keeps an eased hover/press state and 44px touch height; the layout stays single-column at 390px.

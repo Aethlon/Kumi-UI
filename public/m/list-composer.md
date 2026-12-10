@@ -4,13 +4,15 @@ Edit bullet or numbered items inline — add, reorder, remove — then insert th
 
 ## Install
 
-```tsx
-import { ListComposer } from "@kumi/ui/list-composer"
+```bash
+npx shadcn@latest add @kumi/list-composer
 ```
 
 ## Usage
 
 ```tsx
+import { ListComposer } from "@kumi/ui/list-composer"
+
 const [text, setText] = React.useState("")
 <ListComposer value={text} onValueChange={setText} />
 ```
@@ -31,6 +33,11 @@ const [text, setText] = React.useState("")
 - Items are labelled `Item N`; move/remove controls carry those numbers in their names.
 - Enter inside an item adds the next item and moves focus to it.
 - Kind toggles use `aria-pressed`; the item count is announced via `aria-live`.
+
+## Motion
+
+- Item rows pop in with an eased tween (30ms stagger, capped at 10 rows) and the count badge re-pops on every change.
+- Move/remove/add controls keep 44px touch targets on phones; all transitions collapse under `prefers-reduced-motion`.
 
 ## Do / Don't
 

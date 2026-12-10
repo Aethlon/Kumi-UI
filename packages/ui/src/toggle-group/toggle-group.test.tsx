@@ -42,8 +42,9 @@ describe("ToggleGroup micro-interactions", () => {
     )
     const right = screen.getByRole("button", { name: "Right" })
     expect(right.className).toContain("active:scale-[0.98]")
-    expect(right.className).toContain("duration-[120ms]")
+    expect(right.className).toContain("duration-150")
     expect(right.className).toContain("min-h-11")
+    expect(right.className).toContain("aria-pressed:ring-1")
     expect(right.getAttribute("aria-pressed")).toBe("false")
 
     fireEvent.pointerDown(right, { button: 0 })
@@ -64,5 +65,12 @@ describe("ToggleGroup micro-interactions", () => {
     fireEvent.click(italic)
     expect(italic.getAttribute("aria-pressed")).toBe("true")
     expect(screen.getByRole("button", { name: "Bold" }).getAttribute("aria-pressed")).toBe("true")
+  })
+
+  it("parks the living loop under reduced motion", () => {
+    const { container } = render(<Story />)
+    expect(container.querySelector('[data-autoplay="static"]')).toBeTruthy()
+    expect(screen.getByRole("group", { name: "Text alignment" })).toBeTruthy()
+    expect(screen.getByRole("group", { name: "Text formatting" })).toBeTruthy()
   })
 })

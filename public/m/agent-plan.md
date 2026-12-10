@@ -43,10 +43,15 @@ export default function AgentPlanDemo() {
 
 ## Motion
 
-- State morphs (pending → approved, running → complete) fade and shift a few pixels with ease-smooth.
-- Spinners and breathing dots are the only continuous motion, and they stop when the state settles.
-- prefers-reduced-motion is honoured globally, so motion collapses for users who request it.
-- Transitions are eased tweens only — never spring physics.
+- Steps enter, reorder and leave with layout tweening plus a short opacity/height exit (`AnimatePresence`), so removal finishes before unmount.
+- The inline rename field pops in; the status tile pops its check/warning glyph and breathes while running.
+- Row controls press with the shared button scale; icon-only controls grow to 44px under coarse pointers.
+- `prefers-reduced-motion` disables layout and exit tweens and renders every row immediately.
+
+## Color
+
+- Step status lives on the leading tile: `--rx-emerald` done, `--rx-rose` failed, `--rx-sky` running (breathing), muted pending. The status word stays printed in the row and the progress fill tracks completion.
+- Row rails echo the same hue (sky running, rose failed) instead of a monochrome ring.
 
 ## When to use
 

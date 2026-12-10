@@ -37,7 +37,7 @@ function ItemIcon({ className, children }: ItemIconProps) {
       data-slot="item-icon"
       aria-hidden
       className={cn(
-        "grid size-8 shrink-0 place-items-center rounded-lg bg-muted text-muted-foreground ring-1 ring-border/35 [&_svg]:size-4",
+        "grid size-8 shrink-0 place-items-center rounded-lg bg-muted text-muted-foreground ring-1 ring-border/35 transition-colors duration-200 ease-[var(--ease-snappy)] group-hover/item:bg-accent group-hover/item:text-foreground motion-reduce:transition-none [&_svg]:size-4",
         className,
       )}
     >
@@ -83,7 +83,7 @@ function ItemMeta({ className, children, ...props }: ItemMetaProps) {
     <span
       data-slot="item-meta"
       className={cn(
-        "shrink-0 font-dotmatrix text-[0.65rem] tracking-wide whitespace-nowrap text-muted-foreground uppercase",
+        "shrink-0 font-dotmatrix text-[0.65rem] tracking-wide whitespace-nowrap text-muted-foreground uppercase transition-colors duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none",
         className,
       )}
       {...props}
@@ -97,7 +97,10 @@ function ItemActions({ className, children, ...props }: ItemActionsProps) {
   return (
     <div
       data-slot="item-actions"
-      className={cn("flex shrink-0 items-center gap-1.5", className)}
+      className={cn(
+        "flex shrink-0 items-center gap-1.5 [&_[data-slot=button]]:min-h-11 [&_[data-slot=button]]:min-w-11 sm:[&_[data-slot=button]]:min-h-0 sm:[&_[data-slot=button]]:min-w-0",
+        className,
+      )}
       {...props}
     >
       {children}

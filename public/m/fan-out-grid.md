@@ -1,6 +1,6 @@
 # Fan-out grid
 
-Parallel worker cell grid showing completion, retries, and failures. Agent components make execution visible: plans, tool calls, approvals, and handoffs.
+Parallel worker cell grid showing completion, retries, and failures. Each cell is a pressable shard; the detail row repeats the inspected shard's status in words.
 
 ## Installation
 
@@ -11,44 +11,33 @@ npx shadcn@latest add @kumi/fan-out-grid
 ## Usage
 
 ```tsx
-import { FanOutGrid, type FanOutTask } from "@/components/ui/fan-out-grid"
+import { FanOutGrid, type FanOutTask } from "@kumi/ui/fan-out-grid"
 
-export default function FanOutGridDemo() {
-  return <FanOutGrid tasks={TASKS} cost="$0.24" eta="9s left" />
-}
+<FanOutGrid tasks={TASKS} cost="$0.24" eta="9s left" />
 ```
 
 ## API
 
-- `className` — string. Additional classes merged onto the root element.
-- `children` — ReactNode. Content rendered inside the component, where it accepts children.
-- Native props — standard HTML attributes for the underlying element (such as `id`, `aria-label`, and event handlers) are forwarded where the component renders a native element.
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `tasks` | `FanOutTask[]` | - | `id`, `label`, `status`, optional `worker` and `duration` |
+| `title` / `subtitle` | string | `"Worker fan-out"` | Header copy |
+| `cost` / `eta` | string | `"$0.18"` / `"14s left"` | Telemetry values |
+| `showTelemetry` | boolean | `true` | Show the done/running/failed/cost strip |
+| `className` | string | - | Merged after the component classes |
 
 ## Accessibility
 
-- Run state is written out in text (running, paused, blocked, done) — never color alone.
-- Approve / deny actions are real buttons reachable with Tab and operable with Enter or Space.
-- Interactive elements keep a visible focus-visible ring — it is never removed.
-- Icon-only controls carry an aria-label, and state is never conveyed by color alone.
-- Keyboard: `Tab` — Reach decision actions (approve, deny, undo).
+- Each cell is a native button named `<label>: <status>` with `aria-pressed`; the detail row repeats the status word.
+- Status hues are paired with words: emerald done, sky running (live, breathing), amber retrying, rose failed, muted queued; the selected cell uses a brand ring.
+- Cells are 44px tall on touch screens and 28px from `sm` up, and the grid never overflows at 390px.
 
 ## Motion
 
-- State morphs (pending → approved, running → complete) fade and shift a few pixels with ease-smooth.
-- Spinners and breathing dots are the only continuous motion, and they stop when the state settles.
-- prefers-reduced-motion is honoured globally, so motion collapses for users who request it.
-- Transitions are eased tweens only — never spring physics.
-
-## When to use
-
-- Execution visibility: plans, tool calls, approvals and handoffs.
-- Every run state should be honest — running, paused, blocked, done.
-
-## When not to use
-
-- For decorative status — if nothing is executing, show a badge instead.
+- Cells stagger once on mount; background, ring and scale ease at 200ms (`--ease-snappy`); the detail row re-reveals on selection.
+- The example moves the running shard every ~2.6s, pauses on hover/focus, hands over on interaction, and parks under `prefers-reduced-motion`.
 
 ## Related
 
-- [`handoff-relay`](#/docs/handoff-relay) — Handoff relay
-- [`handoff-swimlanes`](#/docs/handoff-swimlanes) — Handoff swimlanes
+- [`handoff-relay`](#/docs/handoff-relay) - Sequential relay across roles
+- [`handoff-swimlanes`](#/docs/handoff-swimlanes) - Handoffs laid out across lanes

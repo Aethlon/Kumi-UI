@@ -40,7 +40,9 @@ return (
 
 ## Motion
 
-- The fill width tweens with the progress system easing and is disabled under reduced motion; the indicator shimmer is hidden for meter use.
+- The fill width tweens over `500ms` with `--ease-smooth` (tone colour changes over `200ms` `--ease-snappy`) and the threshold tick slides to its new position with the same curve.
+- The big value and the Live / Degraded / Down word replay a short pop when they change, so the delta is visible rather than silent.
+- All of it is disabled under reduced motion, where the final value, fill and tick still render.
 
 ## When to use
 

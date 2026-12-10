@@ -1,6 +1,6 @@
 # Agent mode selector
 
-Ask, plan, edit and agent modes in one segmented control. Composer components form the prompt-input surface and its slots.
+Ask, plan, edit and agent modes in one segmented control for a composer toolbar. The active segment is a sliding indicator; each mode keeps its icon and label visible at 390px.
 
 ## Installation
 
@@ -11,36 +11,40 @@ npx shadcn@latest add @kumi/agent-mode-selector
 ## Usage
 
 ```tsx
-import { AgentModeSelector } from "@kumi/ui/agent-mode-selector"
+import { AgentModeSelector, type AgentMode } from "@kumi/ui/agent-mode-selector"
 
 export default function AgentModeSelectorDemo() {
-  return <AgentModeSelector />
+  const [mode, setMode] = React.useState<AgentMode>("agent")
+  return <AgentModeSelector value={mode} onValueChange={setMode} />
 }
 ```
 
 ## API
 
-- `className` — string. Additional classes merged onto the root element.
-- `children` — ReactNode. Content rendered inside the component, where it accepts children.
-- Native props — standard HTML attributes for the underlying element (such as `id`, `aria-label`, and event handlers) are forwarded where the component renders a native element.
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `value` | `"ask" \| "plan" \| "edit" \| "agent"` | — | Controlled active mode |
+| `defaultValue` | `AgentMode` | `"agent"` | Initial mode when uncontrolled |
+| `onValueChange` | `(mode: AgentMode) => void` | — | Fired on every selection |
+| `className` | string | — | Classes merged onto the root group |
+
+Exports: `AgentModeSelector`, `AGENT_MODES` (value, label, description, icon per mode), `AgentMode`.
 
 ## Accessibility
 
-- The textarea carries an aria-label; send state is disabled (not just dimmed) when empty.
-- Focus-within lifts the whole surface so keyboard users can see where they are.
-- Keyboard: `Enter` — Send the prompt; `Shift+Enter` — Insert a newline.
+- `role="group"` with `aria-label="Agent mode"`; each option is a button with `aria-pressed`.
+- Mode buttons are at least 44px tall on touch screens and carry the shared focus ring.
+- The root exposes `data-active-mode` for styling/state hooks; selection is never carried by colour alone — the pressed segment and its label name the mode.
 
 ## Motion
 
-- The surface lifts its shadow on focus-within (200ms, ease-smooth); the textarea auto-grows to its content.
-- Send / stop states cross-fade in the same control — the bar never changes size.
-- prefers-reduced-motion is honoured globally, so motion collapses for users who request it.
-- Transitions are eased tweens only — never spring physics.
+- The indicator slides between segments with the snappy ease (150–250ms); press feedback is `active:scale-[0.98]`.
+- Under `prefers-reduced-motion` the indicator renders statically at the active segment.
+- The example cycles ask → plan → edit → agent every 2.8s, pauses on hover/focus, and hands over permanently on first pointer interaction.
 
 ## When to use
 
-- Prompt input is a system: tray, modes, model and send state.
-- Keep the bar under ~72px tall on mobile.
+- Prompt input is a system: tray, modes, model and send state stay together in the composer bar.
 
 ## When not to use
 

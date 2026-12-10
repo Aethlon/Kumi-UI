@@ -1,3 +1,4 @@
+import { useEffect, useState } from "react"
 import { ArrowRight } from "@phosphor-icons/react"
 
 import { Button } from "@kumi/ui/button"
@@ -15,21 +16,39 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@kumi/ui/tabs"
 import { CATALOG } from "./catalog"
 import { CodeBlock } from "./CodeBlock"
 import { getComponentDoc, type ComponentDoc } from "./componentDocsData.ts"
-import type { DemoEntry } from "./demos"
-import { DEMO_BY_SLUG } from "./demos"
+import { DEMO_BY_SLUG, loadDemoCode, type DemoEntry } from "./demos"
 import { MDX_SLUGS, MdxDoc } from "./pages/MdxDoc"
 import { navigate } from "./route"
 
-/*
- * Raw demo sources for the Usage block. ComponentDocs lives in src/docs/,
- * so demos resolve at ./demos/<slug>.tsx (entry.code carries the same
- * source and is the fallback when a slug is not in the glob).
- */
-const demoSources = import.meta.glob<string>("./demos/*.tsx", {
-  eager: true,
-  query: "?raw",
-  import: "default",
-})
+/* Usage source loads on demand via demos.ts (per-slug promise cache) and
+   shows the first 40 lines, so the main bundle carries no example text. */
+function UsageCode({ slug }: { slug: string }) {
+  const [code, setCode] = useState<string | null>(null)
+
+  useEffect(() => {
+    let live = true
+    loadDemoCode(slug).then((source) => {
+      const trimmed = source.trim()
+      const text = trimmed
+        ? trimmed.split("\n").slice(0, 40).join("\n")
+        : `// ${slug} demo source is not available yet.`
+      if (live) setCode(text)
+    })
+    return () => {
+      live = false
+    }
+  }, [slug])
+
+  if (code === null) {
+    return (
+      <div className="flex flex-col gap-3">
+        <div aria-hidden className="h-32 animate-pulse rounded-2xl bg-muted motion-reduce:animate-none" />
+        <span className="sr-only">Loading example code…</span>
+      </div>
+    )
+  }
+  return <CodeBlock code={code} label="example.tsx" />
+}
 
 type PackageManager = "pnpm" | "npm" | "yarn" | "bun"
 
@@ -51,17 +70,6 @@ function cliCommand(manager: PackageManager, slug: string) {
     case "bun":
       return `bunx --bun shadcn@latest add @kumi/${slug}`
   }
-}
-
-function demoSourceFor(slug: string, fallback: string) {
-  const key = Object.keys(demoSources).find((path) => path.endsWith(`/${slug}.tsx`))
-  return (key ? demoSources[key] : undefined) ?? fallback
-}
-
-function usageCodeFor(slug: string, fallback: string) {
-  const raw = demoSourceFor(slug, fallback).trim()
-  if (!raw) return `// ${slug} demo source is not available yet.`
-  return raw.split("\n").slice(0, 40).join("\n")
 }
 
 function Section({
@@ -172,7 +180,6 @@ interface ComponentDocsProps {
 function ComponentDocs({ slug, entry, doc, onNavigate }: ComponentDocsProps) {
   const resolved = doc ?? getComponentDoc(slug, entry.category)
   const goRelated = onNavigate ?? ((next: string) => navigate(`components/${next}`))
-  const usageCode = usageCodeFor(slug, entry.code)
   const hasGuide = MDX_SLUGS.includes(slug)
   const related = (resolved.related ?? []).filter((next) => next !== slug).slice(0, 4)
 
@@ -235,7 +242,7 @@ function ComponentDocs({ slug, entry, doc, onNavigate }: ComponentDocsProps) {
       </Section>
 
       <Section title="Usage">
-        <CodeBlock code={usageCode} label="example.tsx" />
+        <UsageCode slug={slug} />
       </Section>
 
       {resolved.api && resolved.api.length > 0 ? (

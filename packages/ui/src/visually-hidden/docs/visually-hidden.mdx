@@ -29,7 +29,13 @@ import { VisuallyHidden } from "@kumi/ui/visually-hidden"
 ## A11y
 
 - Uses the clip technique, not `display:none`, so content stays in the accessibility tree and find-in-page.
+- `focusable` reveals a surfaced pill on focus (background, hairline border, ring) instead of raw floating text, so keyboard users can actually read it.
 - Never put interactive content inside the default variant; it cannot be seen or focused comfortably. Use `focusable` for that.
+
+## Motion
+
+- The `focusable` reveal pops in over `--duration-overlay-in` with `--ease-smooth`; it never animates layout while hidden.
+- `prefers-reduced-motion: reduce` renders the revealed pill instantly in its final state.
 
 ## Do / Don't
 

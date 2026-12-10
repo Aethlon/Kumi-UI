@@ -5,7 +5,8 @@ export const articleVariants = cva(
   {
     variants: {
       variant: {
-        default: "border-border/35 bg-card shadow-[var(--shadow-surface)]",
+        default:
+          "border-border/35 bg-card shadow-[var(--shadow-surface)] focus-within:border-border/60",
         quiet: "border-transparent bg-transparent shadow-none",
       },
       size: {

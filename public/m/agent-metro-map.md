@@ -45,9 +45,21 @@ export default function AgentMetroMapDemo() {
 
 ## API
 
+- `lines` — `AgentMetroLine[]` (`{ agent, color?, stations: { label, time? }[] }`).
+- `title` — string header, default `"Agent metro map"`.
+- `live` — boolean, default `false`. When true the train keeps travelling; otherwise it runs one eased journey on mount and parks.
 - `className` — string. Additional classes merged onto the root element.
-- `children` — ReactNode. Content rendered inside the component, where it accepts children.
-- Native props — standard HTML attributes for the underlying element (such as `id`, `aria-label`, and event handlers) are forwarded where the component renders a native element.
+
+## Motion
+
+- On mount the line strokes draw in (`stroke-dashoffset` 1 → 0 over 600ms `--ease-smooth`) and station dots pop in with a 40ms-per-station stagger capped at 280ms. Nothing loops unless `live`.
+- The train runs a single 1.6s journey and parks by default; `live` keeps the existing alternate loop for live data. Reduced motion parks it at a fixed representative position with no animation.
+- Every entrance carries a reduced-motion collapse; the final map always renders.
+
+## Color
+
+- Line identity uses the telemetry palette (`--brand`, `--rx-sky`, `--rx-violet`, …) on the line, station dots, train and legend swatch; the agent name is printed on each line and in the legend.
+- Interchanges switch to a foreground ring with a printed "INTERCHANGE" legend entry.
 
 ## Accessibility
 
@@ -59,10 +71,8 @@ export default function AgentMetroMapDemo() {
 
 ## Motion
 
-- State morphs (pending → approved, running → complete) fade and shift a few pixels with ease-smooth.
-- Spinners and breathing dots are the only continuous motion, and they stop when the state settles.
-- prefers-reduced-motion is honoured globally, so motion collapses for users who request it.
-- Transitions are eased tweens only — never spring physics.
+- Line draw and station stagger play once on mount (≤300ms total); the train only loops when `live`.
+- `prefers-reduced-motion` renders the final map instantly with the train parked.
 
 ## When to use
 

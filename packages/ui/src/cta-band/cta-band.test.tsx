@@ -15,12 +15,17 @@ describe("CtaBand", () => {
     expect(screen.getByText("Clicks / 0")).toBeTruthy()
   })
 
-  it("counts primary clicks and switches to the brand surface", () => {
+  it("counts primary clicks and hands the living example over", () => {
     const { container } = render(<Example />)
+    const stage = container.firstElementChild as HTMLElement
+    expect(stage.getAttribute("data-autoplay")).toBe("static")
     fireEvent.click(screen.getByRole("button", { name: /Start free/ }))
     expect(screen.getByText("Clicks / 1")).toBeTruthy()
+    expect(stage.getAttribute("data-autoplay")).toBe("handed-over")
+  })
 
-    fireEvent.click(screen.getByRole("button", { name: "Brand" }))
+  it("maps the brand surface to the brand token", () => {
+    const { container } = render(<CtaBand variant="brand" title="Brand band" />)
     const band = container.querySelector('[data-slot="cta-band"]')
     expect(band?.getAttribute("data-variant")).toBe("brand")
     expect(band?.className).toContain("bg-brand")

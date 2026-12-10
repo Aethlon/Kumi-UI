@@ -30,23 +30,28 @@ export default function RewindBranchesDemo() {
 
 ## API
 
-- `className` — string. Additional classes merged onto the root element.
-- `children` — ReactNode. Content rendered inside the component, where it accepts children.
-- Native props — standard HTML attributes for the underlying element (such as `id`, `aria-label`, and event handlers) are forwarded where the component renders a native element.
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `checkpoints` | `RewindCheckpoint[]` | — | Main-lane history (`id`, `label`, `time`, `active`) |
+| `newAttempt` | `string[]` | retry + verify labels | Steps drawn on the forked brand lane |
+| `branchLabel` | `string` | `"New attempt"` | Caption under each forked step |
+| `activeId` / `defaultActiveId` | `string` | flagged / last | Controlled or initial rewind point |
+| `onSelect` | `(id: string) => void` | — | Fires when a checkpoint is selected |
+| `title` | `string` | `"Rewind & branch"` | Heading |
+| `className` | `string` | — | Additional classes merged onto the root |
 
 ## Accessibility
 
-- Run state is written out in text (running, paused, blocked, done) — never color alone.
-- Approve / deny actions are real buttons reachable with Tab and operable with Enter or Space.
-- Interactive elements keep a visible focus-visible ring — it is never removed.
-- Icon-only controls carry an aria-label, and state is never conveyed by color alone.
-- Keyboard: `Tab` — Reach decision actions (approve, deny, undo).
+- Every checkpoint is a keyboard-operable `role="button"` with `aria-pressed`, `aria-label` and Enter/Space activation.
+- Active, future and past checkpoints are distinguished by text, dashes and opacity, never color alone.
+- Node focus draws a visible ring on the hit target; it is never removed.
+- The graph's `role="group"` label summarizes checkpoint count and the current rewind point.
 
 ## Motion
 
-- State morphs (pending → approved, running → complete) fade and shift a few pixels with ease-smooth.
-- Spinners and breathing dots are the only continuous motion, and they stop when the state settles.
-- prefers-reduced-motion is honoured globally, so motion collapses for users who request it.
+- Selecting a checkpoint redraws the fork path with a `pathLength` eased tween and cascades the new-attempt nodes in.
+- Node fill/stroke and the HEAD readout tween at 200ms with `--ease-snappy`; nodes keep hover, focus and press states.
+- prefers-reduced-motion is honoured: path draws and reveals render their end state immediately.
 - Transitions are eased tweens only — never spring physics.
 
 ## When to use

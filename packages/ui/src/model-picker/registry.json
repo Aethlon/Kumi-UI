@@ -9,7 +9,7 @@
   "status": "stable",
   "files": [
     {
-      "path": "packages/ui/src/composer/model-picker/model-picker.tsx",
+      "path": "packages/ui/src/model-picker/model-picker.tsx",
       "type": "registry:ui"
     }
   ],
@@ -21,6 +21,8 @@
     "reducedMotion": true
   },
   "registryDependencies": [
+    "utils",
+    "icons",
     "button",
     "label",
     "popover",

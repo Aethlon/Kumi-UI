@@ -55,3 +55,9 @@ export default function TagInputDemo() {
 
 - [`time-picker`](#/docs/time-picker) — Time picker
 - [`date-time-picker`](#/docs/date-time-picker) — Date time picker
+
+## Micro-interactions
+
+- Committing only duplicates shakes the surface once (\<=200ms, `data-shaking`, skipped under reduced motion).
+- The container is 44px tall on touch widths and 120ms snappy on focus/hover fills.
+- Tag chips pop in over 200ms and inherit the Chip micro-interactions: press scale(0.98), and a 500ms long-press hold with progress that arms a "Remove?" confirm (x button and Shift+F10/Delete/Escape keyboard paths included) - the hold never deletes.

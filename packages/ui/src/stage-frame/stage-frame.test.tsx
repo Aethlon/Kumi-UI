@@ -14,16 +14,26 @@ describe("StageFrame", () => {
     expect(screen.getByText("Preview surface")).toBeTruthy()
   })
 
-  it("collapses and reopens the body from the header toggle", () => {
+  it("collapses and reopens the body with a stateful inline reveal", () => {
     const { container } = render(<Example />)
     const toggle = screen.getByRole("button", { name: "Toggle stage content" })
     expect(toggle.getAttribute("aria-expanded")).toBe("true")
+    const wrapper = () =>
+      container.querySelector('[data-slot="stage-frame-body-wrapper"]') as HTMLElement
+
     fireEvent.click(toggle)
     expect(toggle.getAttribute("aria-expanded")).toBe("false")
-    expect(container.querySelector('[data-slot="stage-frame-body"]')).toBeNull()
-    expect(screen.queryByText("Preview surface")).toBeNull()
+    expect(wrapper().getAttribute("data-state")).toBe("closed")
+    expect(wrapper().getAttribute("aria-hidden")).toBe("true")
+    expect(wrapper().hasAttribute("inert")).toBe(true)
+    expect(wrapper().className).toContain("grid-rows-[0fr]")
+    expect(toggle.getAttribute("aria-controls")).toBe(wrapper().id)
+
     fireEvent.click(toggle)
-    expect(screen.getByText("Preview surface")).toBeTruthy()
+    expect(wrapper().getAttribute("data-state")).toBe("open")
+    expect(wrapper().getAttribute("aria-hidden")).toBeNull()
+    expect(wrapper().hasAttribute("inert")).toBe(false)
+    expect(wrapper().className).toContain("grid-rows-[1fr]")
   })
 
   it("renders header actions when supplied", () => {
@@ -35,5 +45,13 @@ describe("StageFrame", () => {
     render(<StageFrame label="S">body</StageFrame>)
     expect(screen.queryByRole("button", { name: "Toggle stage content" })).toBeNull()
     expect(screen.getByText("body")).toBeTruthy()
+  })
+
+  it("hands its living loop over after interaction", () => {
+    const { container } = render(<Example />)
+    const root = container.querySelector("[data-autoplay]")
+    expect(root?.getAttribute("data-autoplay")).toBe("static")
+    fireEvent.pointerDown(screen.getByRole("button", { name: "Toggle stage content" }))
+    expect(root?.getAttribute("data-autoplay")).toBe("handed-over")
   })
 })

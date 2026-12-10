@@ -48,14 +48,16 @@ export default function QuickComposerExample() {
 
 - The textarea carries an aria-label; send state is disabled (not just dimmed) when empty.
 - Focus-within lifts the whole surface so keyboard users can see where they are.
+- The voice line is a polite status region: it reveals in place and is hidden from assistive tech while closed.
+- Icon controls keep 44px touch targets on phones and show press feedback (`active:scale-[0.98]`).
 - Keyboard: `Enter` — Send the prompt; `Shift+Enter` — Insert a newline.
 
 ## Motion
 
-- The surface lifts its shadow on focus-within (200ms, ease-smooth); the textarea auto-grows to its content.
-- Send / stop states cross-fade in the same control — the bar never changes size.
-- prefers-reduced-motion is honoured globally, so motion collapses for users who request it.
-- Transitions are eased tweens only — never spring physics.
+- Icon controls ease their hover, focus and press states (150ms, `--ease-snappy`) and depress to 0.98 while pressed.
+- The listening line reveals inline with a `grid-template-rows: 0fr → 1fr` + opacity tween (200ms, `--ease-smooth`) instead of snapping in and out; its brand dot breathes only while listening.
+- The surface border eases toward `foreground/25` on focus-within; the bottom padding respects the safe-area inset.
+- prefers-reduced-motion is honoured: every tween collapses to its end state.
 
 ## When to use
 

@@ -48,7 +48,12 @@ import { AgentPanelHeader } from "@kumi/ui/agent-panel-header"
 | `children` | `ReactNode` | — | Extra lines under the subtitle |
 | `className` | `string` | — | Merged after variant classes |
 
-Slots: `agent-panel-header` (with `data-status`, `data-sticky`), inner `agent-mark`, `agent-status-pill`.
+Slots: `agent-panel-header` (with `data-status`, `data-sticky`), `agent-panel-header-count`, `agent-panel-header-status`, inner `agent-mark`, `agent-status-pill`.
+
+## Motion
+
+- A changed `count` or `status` re-keys its node and plays a short `s02-pop-in`; both carry `motion-reduce:animate-none` so reduced motion renders the final value instantly.
+- `sticky` headers get top safe-area padding (`env(safe-area-inset-top)`) and a hairline rim instead of a blur.
 
 ## Accessibility
 

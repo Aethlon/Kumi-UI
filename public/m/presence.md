@@ -26,15 +26,16 @@ import { Presence } from "@kumi/ui/presence"
 | `present` | boolean | - | Whether the child is present |
 | `effect` | `"fade" \| "slide" \| "scale" \| "none"` | `"fade"` | Tween character |
 | `initial` | boolean | `true` | Animate on first mount |
-| `duration` | number | `200` | Tween ms (enter and exit) |
-| `exitDuration` | number | `duration` | Exit-only override ms |
+| `duration` | number | `200` | Enter tween ms |
+| `exitDuration` | number | `duration / 1.5` | Exit-only override ms (exit is faster than enter) |
 | `keepMounted` | boolean | `false` | Stay mounted with `exited` phase after exit |
 | `onEnterComplete` / `onExitComplete` | `() => void` | - | Phase completion callbacks |
 | `children` | node or `(phase) => node` | - | Single element is cloned with `data-presence-state` |
 
 ## A11y
 
-- Content is unmounted after exit by default, removing it from the accessibility tree.
+- Content is unmounted after exit by default, removing it from the accessibility tree. With `keepMounted`, exited content is marked `aria-hidden`.
+- Enter decelerates on `--ease-smooth`; exit accelerates on `--ease-exit` and runs ~1.5x faster. Re-toggling mid-animation cancels the pending phase and restarts cleanly.
 - `prefers-reduced-motion` collapses durations to 0ms.
 - Pair with Focus Scope for modal panels so focus is managed separately.
 

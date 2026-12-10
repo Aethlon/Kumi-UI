@@ -11,7 +11,7 @@ npx shadcn@latest add @kumi/voice-composer
 ## Usage
 
 ```tsx
-import { VoiceComposer } from "@/components/ui/voice-composer"
+import { VoiceComposer } from "@kumi/ui/voice-composer"
 
 export default function VoiceComposerExample() {
   const [sent, setSent] = React.useState<string[]>([])
@@ -34,21 +34,30 @@ export default function VoiceComposerExample() {
 
 ## API
 
-- `className` — string. Additional classes merged onto the root element.
-- `children` — ReactNode. Content rendered inside the component, where it accepts children.
-- Native props — standard HTML attributes for the underlying element (such as `id`, `aria-label`, and event handlers) are forwarded where the component renders a native element.
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `value` / `defaultValue` | `string` | `""` | Controlled or uncontrolled draft text |
+| `placeholder` | `string` | mic hint | Textarea placeholder |
+| `disabled` | `boolean` | `false` | Blocks typing, mic and send |
+| `onValueChange` | `(value) => void` | — | Fires on every edit |
+| `onSubmit` | `(text) => void` | — | Fires with the trimmed message |
+| `onRecordingChange` | `(recording, seconds) => void` | — | Fires on mic start/stop |
+| `recording` | `boolean` | — | Controlled recording state |
+| `defaultRecording` | `boolean` | `false` | Initial state when uncontrolled |
+| `id` / `className` | `string` | — | Root identity and styling |
+| `variant` / `size` | `default\|quiet` / `sm\|md` | `default` / `md` | Shell and density |
 
 ## Accessibility
 
-- The textarea carries an aria-label; send state is disabled (not just dimmed) when empty.
-- Focus-within lifts the whole surface so keyboard users can see where they are.
-- Keyboard: `Enter` — Send the prompt; `Shift+Enter` — Insert a newline.
+- The textarea carries an `aria-label="Prompt"`; send is disabled (not just dimmed) when empty.
+- The mic is a named toggle (`Start/Stop voice input`) with `aria-pressed`; the recording status line is a polite live region.
+- Focus rings come from the shared `Button` / `Textarea` primitives.
 
 ## Motion
 
-- The surface lifts its shadow on focus-within (200ms, ease-smooth); the textarea auto-grows to its content.
-- Send / stop states cross-fade in the same control — the bar never changes size.
-- prefers-reduced-motion is honoured globally, so motion collapses for users who request it.
+- The recording waveform and timer are the only moving parts: bars tween height and hue (rose while recording) on a deterministic wave, and the status word re-settles with a short eased pop.
+- The waveform freezes under `prefers-reduced-motion`; the printed RECORDING / MIC IDLE words carry the state either way.
+- Press, hover and focus tween through the shared button motion (200ms `--ease-snappy`, press at 0.985 scale).
 - Transitions are eased tweens only — never spring physics.
 
 ## When to use

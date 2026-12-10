@@ -1,7 +1,7 @@
 import { cva, type VariantProps } from "class-variance-authority"
 
 export const infoFrameVariants = cva(
-  "w-full min-w-0 rounded-2xl border text-center shadow-[var(--shadow-surface)] transition-[border-color,background-color] duration-[var(--duration-micro)] ease-[var(--ease-snappy)] motion-reduce:transition-none",
+  "s02-pop-in w-full min-w-0 rounded-2xl border text-center shadow-[var(--shadow-surface)] transition-[border-color,background-color] duration-[var(--duration-micro)] ease-[var(--ease-snappy)] focus-within:border-border/60 motion-reduce:transition-none",
   {
     variants: {
       variant: {

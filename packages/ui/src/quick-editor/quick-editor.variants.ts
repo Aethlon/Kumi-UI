@@ -1,7 +1,7 @@
 import { cva, type VariantProps } from "class-variance-authority"
 
 export const quickEditorVariants = cva(
-  "flex w-full min-w-0 items-center gap-1.5 rounded-lg border border-border/35 bg-card p-1.5 text-foreground transition-[border-color,background-color] duration-200 ease-[var(--ease-snappy)] focus-within:border-foreground/25",
+  "flex w-full min-w-0 flex-wrap items-center gap-1.5 rounded-lg border border-border/35 bg-card p-1.5 text-foreground transition-[border-color,background-color] duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none focus-within:border-foreground/25",
   {
     variants: {
       variant: {

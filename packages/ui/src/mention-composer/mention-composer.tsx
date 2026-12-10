@@ -48,9 +48,9 @@ function MentionComposer({
   const afterAt = atIndex >= 0 ? current.slice(atIndex + 1) : null
   const query = afterAt !== null && !/\s/.test(afterAt) ? afterAt : null
   const open = query !== null && !dismissed && !disabled
-  const visible = open
-    ? people.filter((person) => person.label.toLowerCase().includes(query.toLowerCase()))
-    : []
+  const term = query?.toLowerCase() ?? ""
+  const visible =
+    query === null ? [] : people.filter((person) => person.label.toLowerCase().includes(term))
   const clampedIndex = visible.length === 0 ? 0 : Math.min(activeIndex, visible.length - 1)
 
   function set(next: string) {
@@ -81,7 +81,7 @@ function MentionComposer({
           </label>
           <p className="text-xs font-normal text-muted-foreground">Type @ to mention; arrows move, Enter picks.</p>
         </div>
-        <Button type="button" size="sm" variant="outline" disabled={disabled} onClick={startMention}>
+        <Button type="button" size="sm" variant="outline" disabled={disabled} onClick={startMention} className="max-sm:min-h-11">
           <At weight="light" data-icon="inline-start" />
           Mention
         </Button>
@@ -121,40 +121,54 @@ function MentionComposer({
         }}
       />
 
-      {open ? (
-        <ul
-          id={listId}
-          role="listbox"
-          aria-label="People"
-          className="max-h-48 overflow-y-auto rounded-lg border border-border/35 bg-popover p-1"
-        >
-          {visible.length === 0 ? (
-            <li className="px-2 py-1.5 text-xs font-normal text-muted-foreground">No matches for @{query}</li>
-          ) : (
-            visible.map((person, index) => (
-              <li key={person.id}>
-                <button
-                  type="button"
-                  id={`${listId}-opt-${person.id}`}
-                  role="option"
-                  aria-selected={index === clampedIndex}
-                  onClick={() => pick(person)}
-                  onMouseEnter={() => setActiveIndex(index)}
-                  className={cn(
-                    "flex w-full items-center gap-2 rounded-md px-2 py-1.5 text-left text-sm font-normal outline-none transition-[background-color,color,transform] duration-150 ease-[var(--ease-snappy)] motion-reduce:transition-none hover:bg-accent focus-visible:ring-3 focus-visible:ring-ring/50",
-                    index === clampedIndex ? "bg-accent text-foreground" : "text-muted-foreground",
-                  )}
-                >
-                  <span className="font-dotmatrix text-brand">@{person.label}</span>
-                  {person.detail ? <span className="truncate text-xs">{person.detail}</span> : null}
-                </button>
-              </li>
-            ))
-          )}
-        </ul>
-      ) : null}
+      <div
+        data-slot="mention-composer-panel"
+        data-state={open ? "open" : "closed"}
+        aria-hidden={!open}
+        inert={!open}
+        className={cn(
+          "grid transition-[grid-template-rows,opacity] duration-200 ease-[var(--ease-smooth)] motion-reduce:transition-none",
+          open ? "[grid-template-rows:1fr] opacity-100" : "[grid-template-rows:0fr] opacity-0",
+        )}
+      >
+        <div className="min-h-0 overflow-hidden">
+          {query !== null ? (
+            <ul
+              key={open ? "open" : "closed"}
+              id={listId}
+              role="listbox"
+              aria-label="People"
+              className="s02-list-in max-h-48 overflow-y-auto overscroll-contain rounded-lg border border-border/35 bg-popover p-1"
+            >
+              {visible.length === 0 ? (
+                <li className="px-2 py-1.5 text-xs font-normal text-muted-foreground">No matches for @{query}</li>
+              ) : (
+                visible.map((person, index) => (
+                  <li key={person.id}>
+                    <button
+                      type="button"
+                      id={`${listId}-opt-${person.id}`}
+                      role="option"
+                      aria-selected={index === clampedIndex}
+                      onClick={() => pick(person)}
+                      onMouseEnter={() => setActiveIndex(index)}
+                      className={cn(
+                        "flex w-full items-center gap-2 rounded-md px-2 py-1.5 text-left text-sm font-normal outline-none transition-[background-color,color,transform] duration-150 ease-[var(--ease-snappy)] motion-reduce:transition-none active:scale-[0.98] hover:bg-accent focus-visible:ring-3 focus-visible:ring-ring/50 max-sm:min-h-11",
+                        index === clampedIndex ? "bg-accent text-foreground" : "text-muted-foreground",
+                      )}
+                    >
+                      <span className="font-dotmatrix text-brand">@{person.label}</span>
+                      {person.detail ? <span className="truncate text-xs">{person.detail}</span> : null}
+                    </button>
+                  </li>
+                ))
+              )}
+            </ul>
+          ) : null}
+        </div>
+      </div>
 
-      <p className="font-dotmatrix text-xs text-muted-foreground" aria-live="polite">
+      <p className="font-dotmatrix text-xs text-muted-foreground tabular-nums" aria-live="polite" data-count={current.length}>
         {current.length} chars
       </p>
     </div>

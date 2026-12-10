@@ -30,7 +30,7 @@ PromptBar is the agent-prompt preset: it composes the shipped PromptComposer wit
 
 ## Accessibility
 
-The composed field keeps PromptComposer's `aria-label="Prompt"`, Enter-to-send / Shift+Enter-newline contract, and IME guard. While streaming, submit is blocked and the button is labelled `Stop generating`.
+The composed field keeps PromptComposer's `aria-label="Prompt"`, Enter-to-send / Shift+Enter-newline contract, and IME guard. While streaming, submit is blocked, the wrapper reports `aria-busy`, and the button is labelled `Stop generating`.
 
 ## Motion
 

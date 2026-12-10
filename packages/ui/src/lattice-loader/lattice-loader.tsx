@@ -66,6 +66,7 @@ function LatticeLoader({
       data-slot="lattice-loader"
       data-grid={grid}
       data-pattern={pattern}
+      data-paused={paused || undefined}
       role="status"
       aria-label={label ?? `Loading (${grid} by ${grid} lattice)`}
       className={cn(latticeLoaderVariants({ size }), className)}
@@ -81,6 +82,9 @@ function LatticeLoader({
             tone === "spectrum"
               ? SPECTRUM_CLASSES[idx % SPECTRUM_CLASSES.length]
               : TONE_CLASS[tone]
+          /* Inline opacity is the representative static frame: while the CSS
+             animation runs it wins the cascade, and under reduced motion
+             (animation: none) the matrix still reads as a graded wave. */
           return (
             <span
               key={idx}
@@ -89,16 +93,18 @@ function LatticeLoader({
                 dotClass,
                 colorCls,
                 latticeDotShapeVariants({ shape }),
+                "transition-opacity duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none",
                 !paused && "s02-lattice-dot",
               )}
-              style={
-                paused
-                  ? { opacity: 0.28 + phase * 0.65 }
+              style={{
+                opacity: 0.28 + phase * 0.65,
+                ...(paused
+                  ? null
                   : {
                       animationDuration: `${duration}ms`,
                       animationDelay: `${delayMs}ms`,
-                    }
-              }
+                    }),
+              }}
             />
           )
         })}
@@ -107,10 +113,12 @@ function LatticeLoader({
       {label || detail ? (
         <span className="flex min-w-0 flex-col">
           {label ? (
-            <span className="truncate font-normal text-foreground">{label}</span>
+            <span className="truncate font-normal text-foreground transition-colors duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none">
+              {label}
+            </span>
           ) : null}
           {detail ? (
-            <span className="truncate font-dotmatrix text-[0.65rem] text-muted-foreground">
+            <span className="truncate font-dotmatrix text-[0.65rem] text-muted-foreground transition-colors duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none">
               {detail}
             </span>
           ) : null}

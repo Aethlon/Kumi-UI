@@ -54,3 +54,14 @@ import { AgentCard } from "@kumi/ui/agent-card"
 - `progress` — optional number from 0 to 100. When provided, a progress bar renders below the task.
 - `meta` — optional machine-readable line in the data face, for run IDs, elapsed time, or queue counters.
 - `className` — additional classes merged onto the root card element.
+
+## Motion
+
+- The card pops in on mount, and a status change re-pops the status indicator instead of snapping.
+- Task text swaps with a short rise-and-fade; the progress fill tweens its width over ~450ms on the smooth easing.
+- The card lifts on hover and honours `prefers-reduced-motion` (all tweens collapse to the end state).
+
+## Accessibility
+
+- The root exposes `data-status` and the status indicator is a live `role="status"` with a text label.
+- Progress bars carry an accessible `"<name> task progress"` label and a numeric value.

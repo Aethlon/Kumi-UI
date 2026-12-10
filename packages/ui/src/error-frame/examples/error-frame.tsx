@@ -1,38 +1,70 @@
-import { useState } from "react"
+import * as React from "react"
 
 import { ErrorFrame } from "@kumi/ui/error-frame"
 
 type Variant = "default" | "quiet"
 
+/* Living preview: the frame alternates its surfaces on a calm deterministic
+   loop. It pauses on hover/focus, hands over on the first interaction and
+   stays static under prefers-reduced-motion. */
+function useLivingLoop(step: () => void, delay = 2600) {
+  const [paused, setPaused] = React.useState(false)
+  const [handedOver, setHandedOver] = React.useState(false)
+  const stepRef = React.useRef(step)
+  stepRef.current = step
+  const reduced =
+    typeof window !== "undefined" &&
+    !!window.matchMedia?.("(prefers-reduced-motion: reduce)").matches
+
+  React.useEffect(() => {
+    if (paused || handedOver || reduced) return
+    const id = window.setInterval(() => stepRef.current(), delay)
+    return () => window.clearInterval(id)
+  }, [paused, handedOver, reduced, delay])
+
+  return {
+    takeOver: () => setHandedOver(true),
+    props: {
+      "data-autoplay": handedOver
+        ? "handed-over"
+        : reduced
+          ? "static"
+          : paused
+            ? "paused"
+            : "running",
+      onMouseEnter: () => setPaused(true),
+      onMouseLeave: () => setPaused(false),
+      onFocus: () => setPaused(true),
+      onBlur: () => setPaused(false),
+      onPointerDown: () => setHandedOver(true),
+      onClick: () => setHandedOver(true),
+      onKeyDown: () => setHandedOver(true),
+    },
+  }
+}
+
 export default function ErrorFrameDemo() {
-  const [variant, setVariant] = useState<Variant>("default")
-  const [count, setCount] = useState(0)
+  const [variant, setVariant] = React.useState<Variant>("default")
+  const [count, setCount] = React.useState(0)
+  const loop = useLivingLoop(() =>
+    setVariant((value) => (value === "default" ? "quiet" : "default")),
+  )
 
   return (
-    <div className="flex w-full min-w-0 flex-col gap-3">
+    <div {...loop.props} className="flex w-full min-w-0 flex-col gap-2">
       <ErrorFrame
         variant={variant}
-        onAction={() => setCount((value) => value + 1)}
+        onAction={() => {
+          loop.takeOver()
+          setCount((value) => value + 1)
+        }}
         actionLabel="Try again"
       >
         We could not reach the sync relay. Check your connection, then try again.
       </ErrorFrame>
-      <div className="flex flex-wrap items-center gap-2">
-        {(["default", "quiet"] as Variant[]).map((value) => (
-          <button
-            key={value}
-            type="button"
-            aria-pressed={variant === value}
-            onClick={() => setVariant(value)}
-            className="inline-flex h-7 items-center rounded-lg border border-border/35 bg-muted/50 px-2.5 font-dotmatrix text-xs text-foreground uppercase transition-colors duration-[var(--duration-micro)] ease-[var(--ease-snappy)] hover:bg-accent focus-visible:ring-3 focus-visible:ring-ring/50 motion-reduce:transition-none aria-pressed:border-transparent aria-pressed:bg-primary aria-pressed:text-primary-foreground"
-          >
-            {value}
-          </button>
-        ))}
-        <span aria-live="polite" className="font-dotmatrix text-xs text-muted-foreground uppercase">
-          {"Frame " + variant + " / Attempts " + String(count).padStart(2, "0")}
-        </span>
-      </div>
+      <span aria-live="polite" className="font-dotmatrix text-xs text-muted-foreground uppercase">
+        {"Frame " + variant + " / Attempts " + String(count).padStart(2, "0")}
+      </span>
     </div>
   )
 }

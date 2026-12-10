@@ -19,6 +19,8 @@ function FrameSection({
   return (
     <section
       data-slot="frame-section"
+      data-variant={variant ?? "default"}
+      data-density={density ?? "comfortable"}
       className={cn(frameSectionVariants({ variant, density }), className)}
       {...props}
     >
@@ -39,8 +41,9 @@ function FrameSection({
               ) : null}
               {meta ? (
                 <span
+                  key={meta}
                   data-slot="frame-section-meta"
-                  className="shrink-0 font-dotmatrix text-[0.65rem] tracking-wider text-muted-foreground uppercase"
+                  className="shrink-0 font-dotmatrix text-[0.65rem] tracking-wider text-muted-foreground uppercase motion-safe:[animation:s02-item-in_200ms_var(--ease-snappy)_both] motion-reduce:animate-none"
                 >
                   {meta}
                 </span>
@@ -63,7 +66,10 @@ function FrameSection({
         </div>
       ) : null}
       {children ? (
-        <div data-slot="frame-section-body" className="min-w-0">
+        <div
+          data-slot="frame-section-body"
+          className="min-w-0 motion-safe:[animation:s02-item-in_240ms_var(--ease-snappy)_both] motion-reduce:animate-none"
+        >
           {children}
         </div>
       ) : null}

@@ -44,7 +44,10 @@ The expand toggle is a real button with `aria-expanded` and a visible focus ring
 
 ## Motion
 
-Width, colour, and height changes use eased tweens (`--ease-snappy` / `--ease-smooth`, 150–300ms) and collapse under `prefers-reduced-motion`. No spring physics, no looping animation.
+- Rows stage in on mount (`s02-list-in`) and the hidden rows are an inline reveal: `grid-template-rows` animates `0fr → 1fr` with opacity from the expanded state, so the section opens and closes instead of snapping.
+- The expand toggle keeps a 44px touch target, presses with an opacity dip, and rotates its chevron over 200ms with `--ease-smooth`.
+- The argument count rolls in on change (keyed 240ms tween); long argument lists scroll inside `max-h-64` with `overscroll-contain`.
+- `prefers-reduced-motion` collapses every transition and animation to its final state.
 
 ## Do / Don't
 

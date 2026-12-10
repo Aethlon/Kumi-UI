@@ -56,10 +56,25 @@ function CancelActions({
       {...props}
     >
       {status ? (
-        <span className="min-w-0 flex-1 text-xs font-normal text-muted-foreground">{status}</span>
+        <span aria-live="polite" className="min-w-0 flex-1 text-xs font-normal text-muted-foreground">
+          <span
+            key={typeof status === "string" ? status : "status"}
+            className="s02-pop-in inline-block"
+          >
+            {status}
+          </span>
+        </span>
       ) : null}
       <span className="ml-auto flex shrink-0 flex-wrap items-center gap-2">
-        <Button type="button" variant="ghost" size={size === "sm" ? "sm" : "default"} disabled={disabled} aria-disabled={disabled || undefined} onClick={onCancel}>
+        <Button
+          type="button"
+          variant="ghost"
+          size={size === "sm" ? "sm" : "default"}
+          disabled={disabled}
+          aria-disabled={disabled || undefined}
+          onClick={onCancel}
+          className={cn("min-h-11", size === "sm" ? "sm:min-h-7" : "sm:min-h-8")}
+        >
           {cancelLabel}
         </Button>
         {discardLabel ? (
@@ -70,9 +85,17 @@ function CancelActions({
             disabled={disabled}
             aria-disabled={disabled || undefined}
             aria-pressed={armed}
+            data-armed={armed || undefined}
             onClick={handleDiscard}
+            className={cn(
+              "min-h-11",
+              size === "sm" ? "sm:min-h-7" : "sm:min-h-8",
+              armed && "ring-2 ring-destructive/50",
+            )}
           >
-            {armed ? "Confirm discard?" : discardLabel}
+            <span key={armed ? "armed" : "idle"} className="s02-pop-in inline-block">
+              {armed ? "Confirm discard?" : discardLabel}
+            </span>
           </Button>
         ) : null}
       </span>

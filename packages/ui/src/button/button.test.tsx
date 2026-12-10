@@ -2,8 +2,27 @@ import { cleanup, fireEvent, render, screen } from "@testing-library/react"
 import { afterEach, describe, expect, it, vi } from "vitest"
 
 import { Button, buttonVariants } from "./button"
+import Example from "./examples/button"
 
 afterEach(cleanup)
+
+/* jsdom reports prefers-reduced-motion: reduce by default; this helper lets a
+   test observe the motion-allowed states without touching wall-clock timers. */
+function motionEnabled() {
+  return vi.spyOn(window, "matchMedia").mockImplementation(
+    (query: string) =>
+      ({
+        matches: false,
+        media: query,
+        onchange: null,
+        addListener: vi.fn(),
+        removeListener: vi.fn(),
+        addEventListener: vi.fn(),
+        removeEventListener: vi.fn(),
+        dispatchEvent: vi.fn(() => false),
+      }) as unknown as MediaQueryList,
+  )
+}
 
 describe("Button", () => {
   it("renders its children as an accessible button", () => {
@@ -55,6 +74,49 @@ describe("Button", () => {
     ]) {
       expect(classes).toContain(className)
     }
+  })
+
+  it("carries press feedback, a focus ring, coarse-pointer sizing and reduced-motion safety", () => {
+    const classes = buttonVariants()
+    for (const name of [
+      "hover:scale-[1.015]",
+      "active:scale-[0.985]",
+      "focus-visible:ring-3",
+      "focus-visible:ring-ring/50",
+      "pointer-coarse:min-h-11",
+      "touch-manipulation",
+      "motion-reduce:transition-none",
+    ]) {
+      expect(classes).toContain(name)
+    }
+    expect(buttonVariants({ size: "icon" })).toContain("pointer-coarse:min-w-11")
+  })
+
+  it("living example is static under reduced motion and hands over on interaction", () => {
+    const { container } = render(<Example />)
+    const stage = container.querySelector("[data-autoplay]")
+    expect(stage?.getAttribute("data-autoplay")).toBe("static")
+
+    fireEvent.pointerDown(stage as Element)
+    expect(stage?.getAttribute("data-autoplay")).toBe("handed-over")
+  })
+
+  it("living example pauses on hover when motion is allowed", () => {
+    const spy = motionEnabled()
+    const { container } = render(<Example />)
+    spy.mockRestore()
+
+    const stage = container.querySelector("[data-autoplay]")
+    expect(stage?.getAttribute("data-autoplay")).toBe("on")
+
+    fireEvent.pointerEnter(stage as Element)
+    expect(stage?.getAttribute("data-autoplay")).toBe("paused")
+
+    fireEvent.pointerLeave(stage as Element)
+    expect(stage?.getAttribute("data-autoplay")).toBe("on")
+
+    fireEvent.pointerDown(stage as Element)
+    expect(stage?.getAttribute("data-autoplay")).toBe("handed-over")
   })
 
   it("exposes loading semantics as disabled + aria-busy (no `loading` prop exists)", () => {

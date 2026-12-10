@@ -51,9 +51,10 @@ export default function AgentWorkbenchDemo() {
 
 ## Motion
 
-- State morphs (pending → approved, running → complete) fade and shift a few pixels with ease-smooth.
-- Spinners and breathing dots are the only continuous motion, and they stop when the state settles.
-- prefers-reduced-motion is honoured globally, so motion collapses for users who request it.
+- Column headers tween their dot, label and active state over 200 ms with `--ease-snappy`; the header keeps a 44px target on touch and a visible press (`active:scale-[0.99]`).
+- File and tool chips enter once with a short stagger (`s02-list-in`, ≤ 300 ms) and the output block pops in (`s02-pop-in`) when it appears; neither loops.
+- Counts re-pop when they change, and the tool status dots tween through the shared status vocabulary.
+- prefers-reduced-motion is honoured globally: entrances collapse to their end state, so the data is always visible.
 - Transitions are eased tweens only — never spring physics.
 
 ## When to use

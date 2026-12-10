@@ -49,6 +49,12 @@ import { HeroBand } from "@kumi/ui/hero-band"
 One `h1` per page: keep `headingLevel={1}` only on the page hero, use `2`
 elsewhere. The accent is text, not colour alone — it stays italic.
 
+## Motion
+
+Eyebrow, heading, description, children, actions, meta and media settle in
+reading order on mount (240ms tween each, ≤240ms total stagger). Under
+`prefers-reduced-motion` the final state renders immediately.
+
 ## Do / Don't
 
 - Do keep the accent to 1–2 words.

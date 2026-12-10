@@ -40,8 +40,16 @@ import { TextStack } from "@kumi/ui/text-stack"
 
 Slots: `text-stack`, `text-stack-text`, `text-stack-title`, `text-stack-subtitle`, `text-stack-meta`, `text-stack-trailing`.
 
+## Motion
+
+- **Split Text (words) x Blur Text**: string `title`, `subtitle` and `meta` lines split into words that settle from a short blur/offset, staggered left to right (subtitle and meta follow the title on a small base delay). The stagger is capped so long lines never drag, and the blur is dropped past 24 words to keep the filter cost bounded.
+- Words stay `inline-block`, so the line keeps its natural width and wrapping - only `transform`, `opacity` and `filter` animate, and nothing below the stack shifts.
+- Lines re-key on content change, so swapping the title replays the reveal in place.
+- Under `prefers-reduced-motion` the words render as plain static spans in their final state.
+
 ## Accessibility
 
+- Animated words are `aria-hidden`; the line carries the final text as its accessible name (`aria-label`), following the TextScramble pattern.
 - A string `title` also sets the `title` attribute so truncated text stays recoverable.
 - Safe at 390px: the column is `min-w-0` and trailing content never pushes it off-screen.
 

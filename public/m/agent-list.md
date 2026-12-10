@@ -42,7 +42,13 @@ import { AgentList } from "@kumi/ui/agent-list"
 | `children` | `ReactNode` | — | Custom list content, replaces rows |
 | `className` | `string` | — | Merged after variant classes |
 
-Slots: `agent-list`, `agent-list-item`, `agent-list-row`, `agent-list-empty`.
+Slots: `agent-list`, `agent-list-item`, `agent-list-row`, `agent-list-empty`, `agent-list-count`.
+
+## Motion
+
+- Rows cascade in on mount through the shared `s02-list-in` stagger (max 10 items, 290ms cap) and collapse to the final state under `prefers-reduced-motion`.
+- Selectable rows carry a 150ms `--ease-snappy` press state (`active:bg-accent active:scale-[0.995]`) with a `motion-reduce` escape.
+- The header count re-keys on change and pops (`s02-pop-in`); the empty state pops in too.
 
 ## Accessibility
 

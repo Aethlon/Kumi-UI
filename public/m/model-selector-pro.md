@@ -2,6 +2,12 @@
 
 Searchable, provider-grouped model select with context, price, and latency meta for the selection.
 
+## Motion
+
+- The selected-model meta line re-stages on every change (staggered chips, popping check).
+- Search clear and select rows keep 150ms eased hover/press states, and touch targets grow to 44px.
+- Reduced motion collapses the staging to the final line.
+
 ## When to use
 
 - Use it when choosing a model needs search plus price/latency context before committing.

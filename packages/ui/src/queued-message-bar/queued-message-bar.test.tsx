@@ -1,30 +1,38 @@
-/* Generated smoke test: renders the canonical example from ./examples in
-   jsdom and checks that its aria references resolve. Regenerate with
-   node tooling/scripts/generate-contract-modules.mjs. */
-import { render } from "@testing-library/react"
-import { describe, expect, it } from "vitest"
+import { fireEvent, render, screen } from "@testing-library/react"
+import { describe, expect, it, vi } from "vitest"
 
+import { QueuedMessageBar } from "./queued-message-bar"
 import Example from "./examples/queued-message-bar"
 
-const Story = () => <Example />
+const ITEMS = [
+  { id: "1", text: "Summarize the logs" },
+  { id: "2", text: "Draft the handoff" },
+]
 
 describe("queued-message-bar", () => {
   it("renders its canonical example", () => {
-    const { container } = render(<Story />)
-    expect(container).toBeTruthy()
+    render(<Example />)
+    expect(screen.getByText("Queued")).toBeTruthy()
   })
 
-  it("keeps aria references resolvable", () => {
-    const { container } = render(<Story />)
-    const attrs = ["aria-labelledby", "aria-describedby"]
+  it("renders nothing when the queue is empty", () => {
+    const { container } = render(<QueuedMessageBar items={[]} />)
+    expect(container.firstChild).toBeNull()
+  })
 
-    for (const element of container.querySelectorAll(attrs.map((a) => `[${a}]`).join(","))) {
-      for (const attr of attrs) {
-        for (const id of element.getAttribute(attr)?.split(/\s+/).filter(Boolean) ?? []) {
-          const target = container.querySelector(`#${id}`) ?? document.getElementById(id)
-          expect(target, `${attr}=${id} resolves`).toBeTruthy()
-        }
-      }
-    }
+  it("prints the count and forwards row actions", () => {
+    const onRemove = vi.fn()
+    const onSendNow = vi.fn()
+    const { container } = render(
+      <QueuedMessageBar items={ITEMS} onRemove={onRemove} onSendNow={onSendNow} />
+    )
+    expect(container.querySelector('[data-slot="queued-message-bar"]')?.getAttribute("data-count")).toBe("2")
+    expect(container.querySelector('[data-slot="queued-message-bar-count"]')?.textContent).toBe("2")
+
+    fireEvent.click(screen.getByRole("button", { name: "Send now: Summarize the logs" }))
+    expect(onSendNow).toHaveBeenCalledWith("1")
+
+    fireEvent.click(screen.getByRole("button", { name: "Remove queued message: Draft the handoff" }))
+    expect(onRemove).toHaveBeenCalledWith("2")
   })
 })

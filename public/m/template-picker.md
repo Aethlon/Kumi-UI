@@ -26,6 +26,11 @@ const [id, setId] = React.useState("release")
 | `templates` | `{ id, title, description?, body, category? }[]` | starter set | Templates offered |
 | `disabled` | boolean | `false` | Disables search and selection |
 
+## Motion & mobile
+
+- Template rows are 44px minimum, press at `scale-[0.98]` over 150ms `--ease-snappy`, and the selected row’s icon tile turns brand while its check pops in — the printed selected title in the badge always carries the same meaning.
+- The preview re-pops (`s02-pop-in`) on selection change and its body scrolls internally (`overscroll-contain`); the grid is single-column on phones.
+
 ## Accessibility
 
 - Templates are a `radiogroup` of `radio` buttons with `aria-checked`.

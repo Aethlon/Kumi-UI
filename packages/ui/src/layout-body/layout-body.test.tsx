@@ -13,14 +13,17 @@ describe("LayoutBody", () => {
     expect(root?.tagName).toBe("MAIN")
     expect(screen.getByText("body copy")).toBeTruthy()
     expect(root?.getAttribute("data-scroll")).toBeNull()
+    expect(root?.getAttribute("tabindex")).toBeNull()
   })
 
-  it("marks scroll mode with data-scroll and the overflow utility", () => {
+  it("marks scroll mode with data-scroll, the overflow utility and a focus stop", () => {
     const { container } = render(<LayoutBody scroll>scrolling copy</LayoutBody>)
     const root = container.querySelector('[data-slot="layout-body"]')
 
     expect(root?.getAttribute("data-scroll")).toBe("true")
+    expect(root?.getAttribute("tabindex")).toBe("0")
     expect(root?.className).toContain("overflow-y-auto")
+    expect(root?.className).toContain("overscroll-contain")
   })
 
   it("exposes token-only variant maps", () => {
@@ -31,21 +34,14 @@ describe("LayoutBody", () => {
 })
 
 describe("LayoutBodyExample", () => {
-  it("composes a mini page and toggles scroll and density", () => {
+  it("composes a mini page, stays static under reduced motion and hands over", () => {
     const { container } = render(<Example />)
 
     expect(container.querySelector('[data-slot="layout-header"]')).toBeTruthy()
-    expect(screen.getByText(/Scroll on/)).toBeTruthy()
+    expect(screen.getByText(/Scroll on \| Comfortable/)).toBeTruthy()
+    expect(container.querySelector('[data-autoplay="static"]')).toBeTruthy()
 
-    fireEvent.click(screen.getByRole("button", { name: "Scroll" }))
-    expect(screen.getByText(/Scroll off/)).toBeTruthy()
-    expect(
-      container.querySelector('[data-slot="layout-body"]')?.getAttribute("data-scroll"),
-    ).toBeNull()
-
-    fireEvent.click(screen.getByRole("button", { name: "Compact" }))
-    const readout = container.querySelector('[aria-live="polite"]')
-    expect(readout?.textContent).toContain("Scroll off")
-    expect(readout?.textContent).toContain("Compact")
+    fireEvent.pointerDown(container.querySelector("[data-autoplay]") as HTMLElement)
+    expect(container.querySelector('[data-autoplay="handed-over"]')).toBeTruthy()
   })
 })

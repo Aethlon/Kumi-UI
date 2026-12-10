@@ -50,20 +50,32 @@ function QueueMessage({
   }
 
   return (
-    <div data-slot="queue-message" className={cn(queueMessageVariants({ variant, size }), className)}>
-      <p className="font-normal text-muted-foreground" aria-live="polite">
+    <div
+      data-slot="queue-message"
+      data-count={items.length}
+      data-at-max={atMax || undefined}
+      className={cn(queueMessageVariants({ variant, size }), className)}
+    >
+      <p className="flex flex-wrap items-center gap-1.5 font-normal text-muted-foreground" aria-live="polite">
+        <span
+          aria-hidden
+          className={cn(
+            "size-1.5 shrink-0 rounded-full transition-colors duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none",
+            atMax ? "bg-rx-amber" : "bg-rx-sky"
+          )}
+        />
         <span>{label}</span>{" "}
-        <span className="font-dotmatrix text-xs" data-slot="queue-message-count">
-          {items.length} queued
+        <span key={items.length} className="s02-pop-in font-dotmatrix text-xs tabular-nums" data-slot="queue-message-count">
+          {items.length} queued{atMax ? " · at max" : ""}
         </span>
       </p>
 
       {items.length > 0 ? (
-        <ol className="flex flex-col gap-1" aria-label={label}>
+        <ol className="flex max-h-56 flex-col gap-1 overflow-y-auto overscroll-contain" aria-label={label}>
           {items.map((item, index) => (
             <li
               key={`${index}-${item}`}
-              className="flex min-w-0 items-center gap-2 rounded-lg bg-muted/45 px-2 py-1.5 transition-colors duration-150 ease-[var(--ease-snappy)] hover:bg-muted"
+              className="s02-pop-in flex min-w-0 items-center gap-2 rounded-lg bg-muted/45 px-2 py-1.5 transition-colors duration-150 ease-[var(--ease-snappy)] hover:bg-muted motion-reduce:transition-none"
             >
               <span className="font-dotmatrix text-xs text-muted-foreground">
                 {String(index + 1).padStart(2, "0")}
@@ -74,7 +86,7 @@ function QueueMessage({
                 disabled={disabled}
                 aria-label={`Remove queued message ${index + 1}: ${item}`}
                 onClick={() => removeAt(index)}
-                className="inline-flex size-7 shrink-0 items-center justify-center rounded-lg text-muted-foreground transition-[background-color,color] duration-150 ease-[var(--ease-snappy)] outline-none hover:bg-accent hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50"
+                className="inline-flex size-11 shrink-0 items-center justify-center rounded-lg text-muted-foreground transition-[background-color,color,transform] duration-150 ease-[var(--ease-snappy)] outline-none hover:bg-accent hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-[0.98] motion-reduce:transition-none disabled:pointer-events-none disabled:opacity-50 sm:size-7"
               >
                 <X size={14} weight="light" aria-hidden />
               </button>
@@ -82,7 +94,7 @@ function QueueMessage({
           ))}
         </ol>
       ) : (
-        <p className="rounded-lg border border-dashed border-border/35 px-3 py-2 font-normal text-muted-foreground">
+        <p className="s02-pop-in rounded-lg border border-dashed border-border/35 px-3 py-2 font-normal text-muted-foreground">
           Nothing queued yet. Add a message below.
         </p>
       )}
@@ -110,7 +122,7 @@ function QueueMessage({
           variant="secondary"
           disabled={disabled || atMax || !draft.trim()}
           onClick={addDraft}
-          className="shrink-0"
+          className="min-h-11 shrink-0 transition-[background-color,color,transform] duration-150 ease-[var(--ease-snappy)] active:scale-[0.98] motion-reduce:transition-none sm:min-h-7"
         >
           <Plus size={14} weight="light" aria-hidden data-icon="inline-start" />
           Queue
@@ -125,7 +137,7 @@ function QueueMessage({
         ) : (
           <span />
         )}
-        <Button type="button" size="sm" disabled={disabled || items.length === 0} onClick={sendAll}>
+        <Button type="button" size="sm" disabled={disabled || items.length === 0} onClick={sendAll} className="min-h-11 transition-[background-color,color,transform] duration-150 ease-[var(--ease-snappy)] active:scale-[0.98] motion-reduce:transition-none sm:min-h-7">
           <PaperPlaneTilt size={14} weight="light" aria-hidden data-icon="inline-start" />
           Send all
         </Button>

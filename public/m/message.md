@@ -69,6 +69,12 @@ export default function MessageDemo() {
 
 - For system-to-user notices that are not part of the thread — use Banner.
 
+## Micro-interactions
+
+- Optional long press: pass `onLongPress` and holding the row for 500ms (8px tolerance) fires it, with a brand progress hairline filling along the bottom edge and a subtle tint while `data-pressing` is set. Motion drift, pointer cancel/leave, or Escape cancels; the click after a committed hold is swallowed so the row does not also activate.
+- Long press is a shortcut only: keep a visible menu/button doing the same job. While such a row is focused, `Shift+F10` / the ContextMenu key fire the same callback, and `longPressLabel` adds a screen-reader hint. Never delete directly on release — reveal actions or enter selection instead.
+- Rows stay safe at 390px with `min-w-0` wrapping; under reduced motion the progress completes instantly with the same end state.
+
 ## Related
 
 - [`message-scroller`](#/docs/message-scroller) — Message scroller

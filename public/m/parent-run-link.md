@@ -2,6 +2,12 @@
 
 A full-width link row back to the run that spawned the current one: relation label, parent sigil and name, task, run-id badge, elapsed time, status pill and an up-right affordance.
 
+## Motion
+
+- The row eases background and border on hover/focus over 200ms, presses with `active:scale-[0.99]`, and the arrow nudges on hover and keyboard focus alike.
+- The status pill colors tween when the parent state changes.
+- Reduced motion drops the press scale and all transitions.
+
 ## When to use
 
 - Use it at the top of a child run so operators can jump back to the parent.

@@ -43,6 +43,12 @@ export default function Demo() {
 - The header pill announces "N to review" while approvals wait.
 - Rows keep visible focus rings and eased `--ease-snappy` transitions that stop under reduced motion.
 
+## Motion
+
+- Decided approval rows keep their presence until the exit tween finishes: the row collapses (`grid-template-rows 1fr → 0fr`) and fades over 200ms before unmount, then the caught-up state pops in.
+- Counts roll on change and the status pill replays a short entrance; worker rows stagger once on mount.
+- Buttons keep a 44px touch target on small screens; `prefers-reduced-motion` collapses all tweens.
+
 ## When to use
 
 - A supervisor's home surface: fleet health plus the decisions only a human can make.

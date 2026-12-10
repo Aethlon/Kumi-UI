@@ -59,10 +59,9 @@ const BALANCED: ModelComparisonModel = {
 
 ## Motion
 
-- State morphs (pending → approved, running → complete) fade and shift a few pixels with ease-smooth.
-- Spinners and breathing dots are the only continuous motion, and they stop when the state settles.
-- prefers-reduced-motion is honoured globally, so motion collapses for users who request it.
-- Transitions are eased tweens only — never spring physics.
+- Rows mount on a short stagger (\<=300ms) and the best-in-row check pops when the leader changes.
+- Rows tint on hover with a 150ms eased tween; the compared-model badges re-enter when the model set changes.
+- Under `prefers-reduced-motion` every entrance collapses to its final state, so the full table always renders.
 
 ## When to use
 

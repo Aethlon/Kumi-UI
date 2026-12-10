@@ -53,8 +53,9 @@ function CopyButton({
       variant={variant}
       size={size}
       onClick={handleCopy}
+      data-copied={copied || undefined}
       aria-label={copied ? copiedLabel : label || "Copy"}
-      className={cn(showLabel && "min-w-28", className)}
+      className={cn(showLabel && "min-w-28", "max-sm:min-h-11 max-sm:min-w-11", className)}
       {...props}
     >
       <span

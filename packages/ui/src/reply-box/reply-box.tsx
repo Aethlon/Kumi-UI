@@ -29,7 +29,7 @@ function ReplyBox({
           <p className="line-clamp-3 min-w-0 text-sm font-normal wrap-break-word text-muted-foreground">{quotedText}</p>
         </div>
         {onQuoteRemove ? (
-          <Button type="button" variant="ghost" size="icon-xs" aria-label="Remove quoted message" onClick={onQuoteRemove} className="shrink-0">
+          <Button type="button" variant="ghost" size="icon-xs" aria-label="Remove quoted message" onClick={onQuoteRemove} className="shrink-0 transition-[background-color,color,transform] duration-150 ease-[var(--ease-snappy)] motion-reduce:transition-none active:scale-[0.98] max-sm:min-h-11 max-sm:min-w-11">
             <X size={14} weight="light" aria-hidden />
           </Button>
         ) : null}
@@ -49,7 +49,7 @@ function ReplyBox({
         }
         leftActions={
           onCancel ? (
-            <Button type="button" variant="ghost" size="sm" onClick={onCancel} className="shrink-0">
+            <Button type="button" variant="ghost" size="sm" onClick={onCancel} className="shrink-0 transition-[background-color,color,transform] duration-150 ease-[var(--ease-snappy)] motion-reduce:transition-none active:scale-[0.98] max-sm:min-h-11">
               Cancel
             </Button>
           ) : undefined

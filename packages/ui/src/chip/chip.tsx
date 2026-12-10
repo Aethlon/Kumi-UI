@@ -131,7 +131,7 @@ function Chip({
                 setConfirmRemove(false)
                 onRemove()
               }}
-              className="ml-0.5 inline-flex min-h-6 touch-manipulation items-center justify-center rounded-full bg-destructive/10 px-1.5 text-destructive outline-none transition-[transform,background-color] duration-[120ms] ease-[var(--ease-snappy)] motion-reduce:transition-none active:scale-[0.98] focus-visible:ring-2 focus-visible:ring-ring/60"
+              className="s02-pop-in relative ml-0.5 inline-flex min-h-6 touch-manipulation items-center justify-center rounded-full bg-destructive/10 px-1.5 text-destructive outline-none transition-[transform,background-color] duration-[120ms] ease-[var(--ease-snappy)] after:absolute after:-inset-2.5 after:content-[''] motion-reduce:animate-none motion-reduce:transition-none active:scale-[0.98] focus-visible:ring-2 focus-visible:ring-ring/60 [animation-duration:var(--duration-tooltip-in)]"
             >
               Remove?
             </button>
@@ -140,7 +140,7 @@ function Chip({
             type="button"
             aria-label={removeLabel}
             onClick={onRemove}
-            className="relative ml-0.5 inline-flex size-6 touch-manipulation items-center justify-center rounded-full opacity-70 outline-none transition-[opacity,transform] duration-[120ms] ease-[var(--ease-snappy)] after:absolute after:-inset-2 after:content-[''] hover:rotate-90 hover:opacity-100 focus-visible:rotate-90 focus-visible:ring-2 focus-visible:ring-ring/60 active:scale-90 motion-reduce:transition-none"
+            className="relative ml-0.5 inline-flex size-6 touch-manipulation items-center justify-center rounded-full opacity-70 outline-none transition-[opacity,transform] duration-[120ms] ease-[var(--ease-snappy)] after:absolute after:-inset-2.5 after:content-[''] hover:rotate-90 hover:opacity-100 focus-visible:rotate-90 focus-visible:ring-2 focus-visible:ring-ring/60 active:scale-90 motion-reduce:transition-none"
           >
             <XIcon className="size-3" />
           </button>

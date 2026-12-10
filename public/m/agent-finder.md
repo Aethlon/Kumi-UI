@@ -59,6 +59,8 @@ export default function AgentFinderDemo() {
 
 ## Motion
 
+- Agent rows and call tiles re-stage with a ≤300ms stagger when you switch agents; Back/Forward and tiles carry 200ms press states.
+
 - State morphs (pending → approved, running → complete) fade and shift a few pixels with ease-smooth.
 - Spinners and breathing dots are the only continuous motion, and they stop when the state settles.
 - prefers-reduced-motion is honoured globally, so motion collapses for users who request it.

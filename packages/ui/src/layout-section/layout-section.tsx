@@ -28,7 +28,7 @@ function LayoutSection({
       {hasHeader ? (
         <div
           data-slot="layout-section-header"
-          className="mb-3 flex items-start justify-between gap-3"
+          className="s02-pop-in mb-3 flex items-start justify-between gap-3"
         >
           <div className="flex min-w-0 flex-1 flex-col gap-0.5">
             <div className="flex min-w-0 flex-wrap items-center gap-x-2.5 gap-y-1">
@@ -42,8 +42,9 @@ function LayoutSection({
               ) : null}
               {meta ? (
                 <span
+                  key={meta}
                   data-slot="layout-section-meta"
-                  className="shrink-0 font-dotmatrix text-[0.65rem] tracking-wider text-muted-foreground uppercase"
+                  className="s02-pop-in shrink-0 font-dotmatrix text-[0.65rem] tracking-wider text-muted-foreground uppercase"
                 >
                   {meta}
                 </span>
@@ -59,14 +60,17 @@ function LayoutSection({
             ) : null}
           </div>
           {actions ? (
-            <div data-slot="layout-section-actions" className="flex shrink-0 items-center gap-2">
+            <div
+              data-slot="layout-section-actions"
+              className="flex shrink-0 items-center gap-2 [&_[data-slot=button]]:min-h-11 sm:[&_[data-slot=button]]:min-h-7"
+            >
               {actions}
             </div>
           ) : null}
         </div>
       ) : null}
       {children ? (
-        <div data-slot="layout-section-body" className="min-w-0">
+        <div data-slot="layout-section-body" className="s02-pop-in min-w-0">
           {children}
         </div>
       ) : null}

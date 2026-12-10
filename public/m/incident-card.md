@@ -48,7 +48,9 @@ return (
 
 ## Motion
 
-- Hover transitions use `--ease-snappy` only; no pulsing status dots.
+- Severity/status badges and the siren tile tween their tone (`200ms`, `--ease-snappy`) as an incident changes state; a critical unresolved SEV-1 siren breathes calmly (it stops when resolved or under reduced motion).
+- Started-at/duration stamps and the status word replay a short pop when they change; the summary and responder roster reveal once on mount.
+- No looping decoration; every entrance collapses to its end state under `prefers-reduced-motion`.
 
 ## When to use
 

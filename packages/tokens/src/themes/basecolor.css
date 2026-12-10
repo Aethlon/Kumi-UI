@@ -20,6 +20,7 @@
   /* dark end · warm */
   --s02-abyss: #0c0a09;
   --s02-ash: #1c1917;
+  --s02-soot: #231f1e;
   --s02-charcoal: #292524;
   --s02-graphite: #44403c;
   --s02-smoke: #a8a29e;
@@ -35,6 +36,7 @@
   /* dark end · cool blue-gray */
   --s02-abyss: #020617;
   --s02-ash: #0f172a;
+  --s02-soot: #172033;
   --s02-charcoal: #1e293b;
   --s02-graphite: #334155;
   --s02-smoke: #94a3b8;
@@ -50,6 +52,7 @@
   /* dark end · purple-gray */
   --s02-abyss: #0f0b14;
   --s02-ash: #1a1420;
+  --s02-soot: #201928;
   --s02-charcoal: #251d30;
   --s02-graphite: #3d334d;
   --s02-smoke: #aba0bb;
@@ -65,6 +68,7 @@
   /* dark end · green-gray */
   --s02-abyss: #0b0d09;
   --s02-ash: #151810;
+  --s02-soot: #1b1f15;
   --s02-charcoal: #21251a;
   --s02-graphite: #39402d;
   --s02-smoke: #a6b096;
@@ -84,15 +88,15 @@
   --foreground: var(--s02-ghost);
   --card: var(--s02-ash);
   --card-foreground: var(--s02-ghost);
-  --popover: var(--s02-ash);
+  --popover: var(--s02-soot);
   --popover-foreground: var(--s02-ghost);
   --primary: var(--s02-ghost);
   --primary-foreground: var(--s02-abyss);
-  --secondary: var(--s02-ash);
+  --secondary: var(--s02-graphite);
   --secondary-foreground: var(--s02-ghost);
   --muted: var(--s02-charcoal);
   --muted-foreground: var(--s02-smoke);
-  --accent: var(--s02-charcoal);
+  --accent: var(--s02-graphite);
   --accent-foreground: var(--s02-ghost);
   --destructive: var(--s02-smoke);
   --destructive-foreground: var(--s02-ghost);
@@ -105,7 +109,7 @@
   --sidebar-foreground: var(--s02-ghost);
   --sidebar-primary: var(--s02-ghost);
   --sidebar-primary-foreground: var(--s02-abyss);
-  --sidebar-accent: var(--s02-charcoal);
+  --sidebar-accent: var(--s02-graphite);
   --sidebar-accent-foreground: var(--s02-ghost);
 }
 

@@ -1,50 +1,86 @@
-import { useState } from "react"
+import * as React from "react"
 import { TreeStructure } from "@phosphor-icons/react"
 
-import { Button } from "@kumi/ui/button"
 import { RegionLandmark } from "@kumi/ui/region-landmark"
 
+const ELEMENTS = ["section", "article", "aside"] as const
+
+/* Living example helpers: a calm deterministic loop that pauses on hover or
+   focus, hands over permanently on interaction, and never runs when the user
+   prefers reduced motion. */
+function usePrefersReducedMotion() {
+  const [reduced, setReduced] = React.useState(false)
+
+  React.useEffect(() => {
+    if (typeof window.matchMedia !== "function") return
+    const query = window.matchMedia("(prefers-reduced-motion: reduce)")
+    const update = () => setReduced(query.matches)
+    update()
+    query.addEventListener?.("change", update)
+    return () => query.removeEventListener?.("change", update)
+  }, [])
+
+  return reduced
+}
+
+function useLivingLoop(steps: number, intervalMs = 2600) {
+  const reduced = usePrefersReducedMotion()
+  const [step, setStep] = React.useState(0)
+  const [held, setHeld] = React.useState(false)
+  const [paused, setPaused] = React.useState(false)
+
+  React.useEffect(() => {
+    if (reduced || held || paused) return
+    const id = window.setInterval(
+      () => setStep((value) => (value + 1) % steps),
+      intervalMs,
+    )
+    return () => window.clearInterval(id)
+  }, [reduced, held, paused, steps, intervalMs])
+
+  return {
+    step: reduced ? 0 : step,
+    reduced,
+    held,
+    handOver: () => setHeld(true),
+    pause: () => setPaused(true),
+    resume: () => setPaused(false),
+    status: held ? "handed-over" : reduced ? "reduced" : paused ? "paused" : "playing",
+  }
+}
+
 export default function RegionLandmarkDemo() {
-  const [element, setElement] = useState<"section" | "article" | "aside">("section")
+  const loop = useLivingLoop(ELEMENTS.length)
+  const element = ELEMENTS[loop.step]
 
   return (
-    <div className="flex w-full min-w-0 flex-col gap-3">
-      <div className="flex flex-wrap items-center gap-2">
-        {(["section", "article", "aside"] as const).map((value) => (
-          <Button
-            key={value}
-            type="button"
-            size="sm"
-            variant={element === value ? "default" : "outline"}
-            aria-pressed={element === value}
-            onClick={() => setElement(value)}
-          >
-            {value}
-          </Button>
-        ))}
-        <span aria-live="polite" className="font-dotmatrix text-xs text-muted-foreground uppercase">
-          Landmark / {element}
-        </span>
-      </div>
+    <div
+      data-autoplay={loop.status}
+      data-element={element}
+      className="flex w-full min-w-0 flex-col gap-3"
+      onPointerEnter={loop.pause}
+      onPointerLeave={loop.resume}
+      onFocusCapture={loop.pause}
+      onBlurCapture={loop.resume}
+      onPointerDown={() => loop.handOver()}
+      onKeyDown={() => loop.handOver()}
+    >
       <RegionLandmark
+        key={element}
         as={element}
         eyebrow="Region"
         icon={<TreeStructure size={16} weight="light" aria-hidden />}
         title="Workspace overview"
         description="The same frame, announced correctly by assistive technology."
-        actions={
-          <Button type="button" size="sm" variant="outline">
-            Inspect
-          </Button>
-        }
         footer={
           <span className="font-dotmatrix text-xs text-muted-foreground">
-            HEADING / H2 WIRED
+            LANDMARK / {element.toUpperCase()} - HEADING / H2 WIRED
           </span>
         }
+        className="s02-overlay-in"
       >
         <p className="text-sm font-normal text-muted-foreground">
-          Body copy lives inside the landmark. Switch the element above and
+          Body copy lives inside the landmark. The element cycles by itself and
           the region keeps its accessible name.
         </p>
       </RegionLandmark>

@@ -1,21 +1,21 @@
-/* Generated smoke test: renders the canonical example from ./examples in
-   jsdom and checks that its aria references resolve. Regenerate with
-   node tooling/scripts/generate-contract-modules.mjs. */
-import { render } from "@testing-library/react"
-import { describe, expect, it } from "vitest"
+import { act, fireEvent, render, screen } from "@testing-library/react"
+import { afterEach, describe, expect, it, vi } from "vitest"
 
+import { CopyButton } from "./copy-button"
 import Example from "./examples/copy-button"
 
-const Story = () => <Example />
+afterEach(() => {
+  vi.useRealTimers()
+})
 
 describe("copy-button", () => {
   it("renders its canonical example", () => {
-    const { container } = render(<Story />)
+    const { container } = render(<Example />)
     expect(container).toBeTruthy()
   })
 
   it("keeps aria references resolvable", () => {
-    const { container } = render(<Story />)
+    const { container } = render(<Example />)
     const attrs = ["aria-labelledby", "aria-describedby"]
 
     for (const element of container.querySelectorAll(attrs.map((a) => `[${a}]`).join(","))) {
@@ -26,5 +26,29 @@ describe("copy-button", () => {
         }
       }
     }
+  })
+
+  it("copies, shows the copied state, then resets after its timer", async () => {
+    vi.useFakeTimers()
+    const onCopy = vi.fn()
+    render(<CopyButton text="hello" onCopy={onCopy} />)
+    await act(async () => {
+      fireEvent.click(screen.getByRole("button", { name: "Copy" }))
+    })
+    expect(onCopy).toHaveBeenCalledTimes(1)
+    expect(screen.getByRole("button", { name: "Copied" }).getAttribute("data-copied")).toBe("true")
+
+    act(() => {
+      vi.advanceTimersByTime(1600)
+    })
+    expect(screen.getByRole("button", { name: "Copy" }).getAttribute("data-copied")).toBeNull()
+  })
+
+  it("living example is static under reduced motion and hands over on copy", () => {
+    const { container } = render(<Example />)
+    const stage = container.firstElementChild as HTMLElement
+    expect(stage.getAttribute("data-autoplay")).toBe("static")
+    fireEvent.pointerDown(screen.getByRole("button", { name: "Copy" }))
+    expect(stage.getAttribute("data-autoplay")).toBe("handed-over")
   })
 })

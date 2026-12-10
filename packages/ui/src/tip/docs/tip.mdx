@@ -46,8 +46,14 @@ Slots: `tip`, `tip-icon`, `tip-body`, `tip-title`, `tip-content`, `tip-action`, 
 
 ## Accessibility
 
-- Renders `role="note"`; trailing action and dismiss are real controls with visible focus rings.
+- Renders `role="note"`; trailing action and dismiss are real controls with visible focus rings and 44px touch targets.
 - Copy wraps at 390px; transitions collapse under `prefers-reduced-motion`.
+- Dismissing runs the exit animation before unmount (instant under reduced motion), so the note never vanishes mid-frame.
+
+## Motion
+
+- Enters with `s02-pop-in` and leaves with the faster `s02-pop-out` before unmounting.
+- Under `prefers-reduced-motion: reduce` the dismiss is instant and the final state renders immediately.
 
 ## Do / don't
 

@@ -108,7 +108,7 @@ function AttachmentTrayChip({ attachment, leaving, revealed, onRemove, onReveal 
       style={{ transform: dragX === null ? undefined : `translateX(${dragX}px)` }}
       className={cn(
         "relative inline-flex max-w-full transition-transform duration-150 ease-[var(--ease-snappy)] active:scale-[0.98] motion-reduce:transition-none motion-reduce:active:scale-100",
-        dragX !== null && "duration-[120ms] ease-linear",
+        dragX !== null && "transition-none",
       )}
     >
       <Chip
@@ -158,6 +158,8 @@ function AttachmentTray({
 }) {
   const [removing, setRemoving] = React.useState<string[]>([])
   const [revealedId, setRevealedId] = React.useState<string | null>(null)
+  // Keeps the hint text through the collapse after the reveal is dismissed.
+  const [lastRevealed, setLastRevealed] = React.useState<string | null>(null)
   const timers = React.useRef<number[]>([])
 
   React.useEffect(
@@ -174,6 +176,13 @@ function AttachmentTray({
     }
   }, [attachments, revealedId])
 
+  const revealed = attachments.find((attachment) => attachment.id === revealedId)
+  const revealedName = revealed?.name ?? null
+
+  React.useEffect(() => {
+    if (revealedName) setLastRevealed(revealedName)
+  }, [revealedName])
+
   /* Leave the chip mounted for one eased exit, then hand removal to the
      owner. Without this the list snaps while the layout reflows. */
   function remove(id: string) {
@@ -188,8 +197,6 @@ function AttachmentTray({
   }
 
   if (attachments.length === 0) return null
-
-  const revealed = attachments.find((attachment) => attachment.id === revealedId)
 
   return (
     <div
@@ -208,15 +215,28 @@ function AttachmentTray({
           onReveal={setRevealedId}
         />
       ))}
-      {revealed ? (
-        <p
-          role="status"
-          data-slot="attachment-tray-hint"
-          className="basis-full text-xs font-normal text-rx-rose"
-        >
-          Remove revealed for {revealed.name} — use its Remove button · Esc or swipe right dismisses
-        </p>
-      ) : null}
+      <div
+        data-slot="attachment-tray-reveal"
+        data-state={revealed ? "open" : "closed"}
+        className={cn(
+          "grid basis-full transition-[grid-template-rows,opacity] duration-200 ease-[var(--ease-smooth)] motion-reduce:transition-none",
+          revealed ? "[grid-template-rows:1fr] opacity-100" : "[grid-template-rows:0fr] opacity-0",
+        )}
+      >
+        <div className="min-h-0 overflow-hidden">
+          {lastRevealed ? (
+            <p
+              role={revealed ? "status" : undefined}
+              aria-hidden={!revealed}
+              data-slot="attachment-tray-hint"
+              className="flex items-center gap-1.5 text-xs font-normal text-foreground"
+            >
+              <span aria-hidden className="size-1.5 shrink-0 rounded-full bg-rx-rose" />
+              Remove revealed for {lastRevealed} — use its Remove button · Esc or swipe right dismisses
+            </p>
+          ) : null}
+        </div>
+      </div>
     </div>
   )
 }

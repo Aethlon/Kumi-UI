@@ -27,7 +27,11 @@ import { PartialMessage } from "@kumi/ui/partial-message"
 
 ## Accessibility
 
-The bubble is a polite live region, so growth is announced without focus jumps; the status dot is decorative and its label carries the meaning. The pulse settles under `prefers-reduced-motion`.
+The bubble is a polite live region, so growth is announced without focus jumps; the status dot is decorative and its label carries the meaning. Partial text is real text (only the newest words carry the entrance animation), so screen readers always read the full snapshot. The pulse and word stagger settle under `prefers-reduced-motion` (`data-motion` reports the state).
+
+## Motion
+
+New words mount with a short rise-and-settle (`s02-item-in`, 240ms `--ease-snappy`) while already-received words keep their nodes and never replay; the status label crossfades when it changes, the caret breathes, and the progress fill tweens its width (300ms `--ease-smooth`) with a tabular percentage.
 
 ## When to use
 

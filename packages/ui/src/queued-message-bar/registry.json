@@ -9,7 +9,7 @@
   "status": "stable",
   "files": [
     {
-      "path": "packages/ui/src/composer/queued-message-bar/queued-message-bar.tsx",
+      "path": "packages/ui/src/queued-message-bar/queued-message-bar.tsx",
       "type": "registry:ui"
     }
   ],

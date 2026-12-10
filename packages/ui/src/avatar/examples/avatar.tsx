@@ -1,3 +1,5 @@
+import * as React from "react"
+
 import {
   Avatar,
   AvatarBadge,
@@ -45,19 +47,69 @@ const FUNKY_AVATARS = [
   },
 ] as const
 
+const PRESENCE = [
+  { tone: "emerald", label: "Miko is online" },
+  { tone: "amber", label: "Miko is away" },
+  { tone: "rose", label: "Miko is busy" },
+] as const
+
+/* Living preview: a calm autoplay of the primary state change. It pauses on
+   hover/focus, hands over permanently on the first user interaction, and
+   stays static under prefers-reduced-motion. */
+function useLivingLoop(step: () => void, intervalMs = 2600) {
+  const stepRef = React.useRef(step)
+  stepRef.current = step
+  const [paused, setPaused] = React.useState(false)
+  const [engaged, setEngaged] = React.useState(false)
+  const [reduced, setReduced] = React.useState(false)
+
+  React.useEffect(() => {
+    const query = window.matchMedia?.("(prefers-reduced-motion: reduce)")
+    if (!query) return
+    const sync = () => setReduced(query.matches)
+    sync()
+    query.addEventListener?.("change", sync)
+    return () => query.removeEventListener?.("change", sync)
+  }, [])
+
+  React.useEffect(() => {
+    if (paused || engaged || reduced) return
+    const timer = window.setInterval(() => stepRef.current(), intervalMs)
+    return () => window.clearInterval(timer)
+  }, [paused, engaged, reduced, intervalMs])
+
+  const handOver = () => setEngaged(true)
+
+  return {
+    handOver,
+    loopProps: {
+      "data-autoplay": engaged ? "handed-over" : reduced ? "static" : paused ? "paused" : "on",
+      onPointerEnter: () => setPaused(true),
+      onPointerLeave: () => setPaused(false),
+      onFocusCapture: () => setPaused(true),
+      onBlurCapture: () => setPaused(false),
+      onPointerDown: handOver,
+      onKeyDown: (event: React.KeyboardEvent) => {
+        if (event.key !== "Tab") handOver()
+      },
+    },
+  }
+}
+
 export default function AvatarDemo() {
   const v = useDemoValues<AvatarValues>("avatar")
+  const [stage, setStage] = React.useState(0)
+  const loop = useLivingLoop(() => setStage((value) => (value + 1) % PRESENCE.length))
+  const presence = PRESENCE[stage % PRESENCE.length]
 
   return (
-    <div className="grid justify-items-center gap-6">
+    <div {...loop.loopProps} className="grid justify-items-center gap-6">
       <div className="flex items-center gap-3">
         {FUNKY_AVATARS.slice(0, 3).map((person, index) => (
           <Avatar key={person.initials} size={v.size}>
             <AvatarImage src={person.src} alt={person.name} />
             <AvatarFallback>{person.initials}</AvatarFallback>
-            {index === 0 ? (
-              <AvatarBadge className="bg-rx-emerald" />
-            ) : null}
+            {index === 0 ? <AvatarBadge tone={presence.tone} /> : null}
           </Avatar>
         ))}
       </div>
@@ -70,6 +122,12 @@ export default function AvatarDemo() {
         ))}
         <AvatarGroupCount>+4</AvatarGroupCount>
       </AvatarGroup>
+      <p
+        aria-live="polite"
+        className="font-dotmatrix text-xs tracking-widest text-muted-foreground uppercase"
+      >
+        {presence.label}
+      </p>
     </div>
   )
 }

@@ -4,6 +4,7 @@ import { afterEach, describe, expect, it } from "vitest"
 
 import { VisuallyHidden } from "./visually-hidden"
 import { visuallyHiddenVariants } from "./visually-hidden.variants"
+import Example from "./examples/visually-hidden"
 
 afterEach(cleanup)
 
@@ -30,6 +31,16 @@ describe("VisuallyHidden", () => {
     const classes = visuallyHiddenVariants({ variant: "focusable" })
     expect(classes).toContain("focus:[clip-path:none]")
     expect(classes).toContain("focus-visible:ring-3")
+    expect(classes).toContain("focus:bg-background")
+    expect(classes).toContain("focus:border-border")
+    expect(classes).toContain("focus:min-h-11")
+    expect(classes).toContain("animation:s02-pop-in")
+  })
+
+  it("parks the living loop under reduced motion", () => {
+    const { container } = render(<Example />)
+    expect(container.querySelector('[data-autoplay="static"]')).toBeTruthy()
+    expect(screen.getByRole("button", { name: "Refresh data" })).toBeTruthy()
   })
 
   it("interactive: a toggle updates hidden text read by assistive tech", () => {

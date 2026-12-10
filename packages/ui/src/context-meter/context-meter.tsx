@@ -25,15 +25,31 @@ function ContextMeter({
   className?: string
 }) {
   const percent = total > 0 ? Math.min(100, Math.round((used / total) * 100)) : 0
-  const warning = percent >= 80
+  const critical = percent >= 90
+  const warning = !critical && percent >= 75
+  const state = critical ? "critical" : warning ? "warning" : "ok"
+  const stateWord = critical ? ", critical" : warning ? ", warning high" : ""
 
   return (
-    <div data-slot="context-meter" className={cn("grid w-full max-w-sm gap-2", className)}>
+    <div
+      data-slot="context-meter"
+      data-state={state}
+      data-percent={percent}
+      className={cn("grid w-full max-w-sm gap-2", className)}
+    >
       <div className="flex items-baseline justify-between gap-3">
         <span className="text-micro">{label}</span>
         <span className="font-dotmatrix text-xs text-muted-foreground">
           {formatTokens(used)} / {formatTokens(total)}
-          <span className={warning ? "text-rx-amber" : undefined}> · {percent}%</span>
+          <span
+            className={cn(
+              "transition-colors duration-300 ease-[var(--ease-snappy)] motion-reduce:transition-none",
+              critical ? "text-rx-rose" : warning ? "text-rx-amber" : undefined,
+            )}
+          >
+            {" "}
+            · {percent}%
+          </span>
         </span>
       </div>
       <div
@@ -41,6 +57,7 @@ function ContextMeter({
         aria-valuenow={percent}
         aria-valuemin={0}
         aria-valuemax={100}
+        aria-valuetext={`${percent}%${stateWord}`}
         aria-label={label}
         className="flex h-2 w-full overflow-hidden rounded-full bg-muted"
       >
@@ -49,7 +66,7 @@ function ContextMeter({
             <span
               key={segment.label}
               title={`${segment.label}: ${formatTokens(segment.tokens)}`}
-              className="h-full transition-all duration-500 ease-[var(--ease-smooth)]"
+              className="h-full transition-[width] duration-500 ease-[var(--ease-smooth)] motion-reduce:transition-none"
               style={{
                 width: `${total > 0 ? (segment.tokens / total) * 100 : 0}%`,
                 background: segment.color ?? "var(--brand)",
@@ -59,8 +76,8 @@ function ContextMeter({
         ) : (
           <span
             className={cn(
-              "h-full rounded-full transition-all duration-500 ease-[var(--ease-smooth)]",
-              warning ? "bg-rx-amber" : "bg-brand",
+              "h-full rounded-full transition-[width,background-color] duration-500 ease-[var(--ease-smooth)] motion-reduce:transition-none",
+              critical ? "bg-rx-rose" : warning ? "bg-rx-amber" : "bg-brand",
             )}
             style={{ width: `${percent}%` }}
           />

@@ -1,4 +1,4 @@
-﻿import { useState } from "react"
+﻿import * as React from "react"
 
 import { cn } from "@kumi/utils"
 import { PanelLeftCloseIcon, PanelLeftOpenIcon } from "@kumi/icons"
@@ -29,28 +29,49 @@ function DashboardLayout({
   children,
   ...props
 }: DashboardLayoutProps & DashboardLayoutVariantProps & DashboardSidebarVariantProps) {
-  const [uncontrolledOpen, setUncontrolledOpen] = useState(defaultSidebarOpen)
+  const [uncontrolledOpen, setUncontrolledOpen] = React.useState(defaultSidebarOpen)
   const open = sidebarOpen ?? uncontrolledOpen
+
+  // Presence: the rail stays mounted with data-closed while its exit tween
+  // runs, so it never vanishes in one frame.
+  const [railPresent, setRailPresent] = React.useState(open)
+  React.useEffect(() => {
+    if (open) {
+      setRailPresent(true)
+      return
+    }
+    if (!railPresent) return
+    const timer = window.setTimeout(() => setRailPresent(false), 200)
+    return () => window.clearTimeout(timer)
+  }, [open, railPresent])
 
   const setOpen = (next: boolean) => {
     if (sidebarOpen === undefined) setUncontrolledOpen(next)
     onSidebarOpenChange?.(next)
   }
 
-  const sidebarNode = sidebar && open ? (
-    <aside
-      data-slot="dashboard-layout-sidebar"
-      data-side={side}
-      aria-label={sidebarLabel}
-      className={cn(
-        dashboardSidebarVariants({ side }),
-        "fixed inset-y-0 z-40 w-64 max-w-[85vw] shadow-[var(--shadow-modal)] md:static md:z-auto md:w-60 md:shadow-none",
-        side === "left" ? "left-0" : "right-0",
-      )}
-    >
-      {sidebar}
-    </aside>
-  ) : null
+  const sidebarNode =
+    sidebar && railPresent ? (
+      <aside
+        data-slot="dashboard-layout-sidebar"
+        data-side={side}
+        data-open={open ? "" : undefined}
+        data-closed={open ? undefined : ""}
+        aria-label={sidebarLabel}
+        aria-hidden={open ? undefined : true}
+        inert={open ? undefined : true}
+        className={cn(
+          dashboardSidebarVariants({ side }),
+          "fixed inset-y-0 z-40 w-64 max-w-[85vw] shadow-[var(--shadow-modal)] transition-[opacity,transform] duration-200 ease-[var(--ease-snappy)] md:static md:z-auto md:w-60 md:shadow-none motion-reduce:transition-none",
+          side === "left" ? "left-0" : "right-0",
+          open
+            ? "translate-x-0 opacity-100"
+            : cn("pointer-events-none opacity-0", side === "left" ? "-translate-x-2" : "translate-x-2"),
+        )}
+      >
+        {sidebar}
+      </aside>
+    ) : null
 
   return (
     <div data-slot="dashboard-layout" className={cn(dashboardLayoutVariants({ surface }), className)} {...props}>
@@ -65,8 +86,14 @@ function DashboardLayout({
               aria-label="Toggle sidebar"
               aria-expanded={open}
               onClick={() => setOpen(!open)}
+              className="active:scale-[0.94] max-sm:size-11"
             >
-              {open ? <PanelLeftCloseIcon aria-hidden /> : <PanelLeftOpenIcon aria-hidden />}
+              <span
+                key={open ? "open" : "closed"}
+                className="s02-pop-in inline-flex [animation-duration:var(--duration-tooltip-in)] motion-reduce:animate-none"
+              >
+                {open ? <PanelLeftCloseIcon aria-hidden /> : <PanelLeftOpenIcon aria-hidden />}
+              </span>
             </Button>
             <span className="font-dotmatrix text-xs text-muted-foreground">
               SIDEBAR {open ? "OPEN" : "CLOSED"}

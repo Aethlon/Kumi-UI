@@ -1,4 +1,4 @@
-﻿import { useState } from "react"
+﻿import * as React from "react"
 
 import { BentoGrid, BentoGridItem } from "@kumi/ui/bento-grid"
 import { Button } from "@kumi/ui/button"
@@ -12,15 +12,61 @@ const tileData: Record<string, { title: string; meta: string; span: "1" | "2"; s
   alerts: { title: "Needs you", meta: "3 OPEN", span: "1", surface: "default" },
 }
 
+const INITIAL_ORDER = Object.keys(tileData)
+
+/* Living preview: a calm autoplay of the primary state change. It pauses on
+   hover/focus, hands over permanently on the first user interaction, and
+   stays static under prefers-reduced-motion. */
+function useLivingLoop(step: () => void, intervalMs = 2600) {
+  const stepRef = React.useRef(step)
+  stepRef.current = step
+  const [paused, setPaused] = React.useState(false)
+  const [engaged, setEngaged] = React.useState(false)
+  const [reduced, setReduced] = React.useState(false)
+
+  React.useEffect(() => {
+    const query = window.matchMedia?.("(prefers-reduced-motion: reduce)")
+    if (!query) return
+    const sync = () => setReduced(query.matches)
+    sync()
+    query.addEventListener?.("change", sync)
+    return () => query.removeEventListener?.("change", sync)
+  }, [])
+
+  React.useEffect(() => {
+    if (paused || engaged || reduced) return
+    const timer = window.setInterval(() => stepRef.current(), intervalMs)
+    return () => window.clearInterval(timer)
+  }, [paused, engaged, reduced, intervalMs])
+
+  const handOver = () => setEngaged(true)
+
+  return {
+    handOver,
+    loopProps: {
+      "data-autoplay": engaged ? "handed-over" : reduced ? "static" : paused ? "paused" : "on",
+      onPointerEnter: () => setPaused(true),
+      onPointerLeave: () => setPaused(false),
+      onFocusCapture: () => setPaused(true),
+      onBlurCapture: () => setPaused(false),
+      onPointerDown: handOver,
+      onKeyDown: (event: React.KeyboardEvent) => {
+        if (event.key !== "Tab") handOver()
+      },
+    },
+  }
+}
+
 export default function BentoGridExample() {
-  const [order, setOrder] = useState(Object.keys(tileData))
-  const [gap, setGap] = useState<"md" | "lg">("md")
-  const [showAlerts, setShowAlerts] = useState(true)
+  const [order, setOrder] = React.useState(INITIAL_ORDER)
+  const [gap, setGap] = React.useState<"md" | "lg">("md")
+  const [showAlerts, setShowAlerts] = React.useState(true)
 
   const rotate = () => setOrder(([first, ...rest]) => [...rest, first!])
+  const loop = useLivingLoop(rotate)
 
   return (
-    <div className="grid w-full gap-3 p-1">
+    <div {...loop.loopProps} className="grid w-full gap-3 p-1">
       <div className="flex flex-wrap items-center gap-2">
         <Button size="sm" onClick={rotate}>Rotate tiles</Button>
         <Button size="sm" variant="outline" aria-pressed={gap === "lg"} onClick={() => setGap(gap === "md" ? "lg" : "md")}>

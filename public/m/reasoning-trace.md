@@ -39,7 +39,9 @@ import { ReasoningTrace } from "@kumi/ui/reasoning-trace"
 
 ## Motion
 
-- Bars animate width on eased layout tweens; the active node breathes via the shared token animation and collapses under reduced-motion.
+- Duration bars draw once from zero on mount, staggered 60ms per step (≤ 240ms) with `--ease-smooth`; later elapsed changes tween the width.
+- Expanding a step reveals its detail inline with `grid-template-rows: 0fr → 1fr` plus opacity, so the row height eases instead of snapping.
+- Rows press with a subtle scale-down; the active node breathes via the shared token animation. Everything collapses under reduced-motion, and the printed values are always final.
 
 ## When to use
 

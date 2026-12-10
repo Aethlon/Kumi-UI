@@ -17,7 +17,7 @@ export const iconStackVariants = cva(
 )
 
 export const iconStackItemVariants = cva(
-  "relative inline-flex shrink-0 items-center justify-center rounded-full border border-border/35 bg-card text-muted-foreground ring-2 ring-background transition-[transform,background-color,color] duration-200 ease-[var(--ease-snappy)] hover:z-10 hover:-translate-y-0.5 hover:bg-accent hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none motion-reduce:transition-none motion-reduce:hover:translate-y-0",
+  "relative inline-flex shrink-0 items-center justify-center rounded-full border border-border/35 bg-card text-muted-foreground ring-2 ring-background transition-[transform,background-color,color] duration-200 ease-[var(--ease-snappy)] hover:z-10 hover:-translate-y-0.5 hover:bg-accent hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none active:scale-95 active:bg-accent motion-reduce:transition-none motion-reduce:hover:translate-y-0 motion-reduce:active:scale-100",
   {
     variants: {
       size: {

@@ -1,5 +1,5 @@
 import { fireEvent, render, screen } from "@testing-library/react"
-import { describe, expect, it } from "vitest"
+import { describe, expect, it, vi } from "vitest"
 
 import { BadgeRow } from "./badge-row"
 import { badgeRowVariants } from "./badge-row.variants"
@@ -56,7 +56,7 @@ describe("BadgeRow micro-interactions", () => {
     const { container, rerender } = render(<BadgeRow items={items} max={3} />)
     const count = () => container.querySelector('[data-slot="badge-row-count"]')
     expect(count()?.textContent).toBe("+1")
-    expect(count()?.className).toContain("s02-pop-in")
+    expect(count()?.className).toContain("s02-reveal")
     expect((count() as HTMLElement).style.animationDuration).toBe("250ms")
 
     rerender(<BadgeRow items={items} max={2} />)
@@ -69,11 +69,53 @@ describe("BadgeRow micro-interactions", () => {
     expect(container.querySelector('[data-slot="badge-row-overflow"]')).toBeNull()
   })
 
-  it("pops badges in on mount", () => {
+  it("reveals badges in on mount without spring easing", () => {
     const { container } = render(<BadgeRow items={[{ label: "one" }]} />)
     const item = container.querySelector('[data-slot="badge-row-item"]') as HTMLElement
-    expect(item.className).toContain("s02-pop-in")
+    expect(item.className).toContain("s02-reveal")
+    expect(item.className).not.toContain("s02-pop-in")
     expect(item.style.animationDuration).toBe("200ms")
+  })
+})
+
+/* jsdom reports prefers-reduced-motion: reduce by default; this helper lets a
+   test observe the motion-allowed states without touching wall-clock timers. */
+function motionEnabled() {
+  return vi.spyOn(window, "matchMedia").mockImplementation(
+    (query: string) =>
+      ({
+        matches: false,
+        media: query,
+        onchange: null,
+        addListener: vi.fn(),
+        removeListener: vi.fn(),
+        addEventListener: vi.fn(),
+        removeEventListener: vi.fn(),
+        dispatchEvent: vi.fn(() => false),
+      }) as unknown as MediaQueryList,
+  )
+}
+
+describe("BadgeRow living example", () => {
+  it("stays static under reduced motion and hands over on interaction", () => {
+    const { container } = render(<Example />)
+    const stage = container.querySelector("[data-autoplay]")
+    expect(stage?.getAttribute("data-autoplay")).toBe("static")
+
+    fireEvent.pointerDown(stage as Element)
+    expect(stage?.getAttribute("data-autoplay")).toBe("handed-over")
+  })
+
+  it("pauses on hover when motion is allowed", () => {
+    const spy = motionEnabled()
+    const { container } = render(<Example />)
+    spy.mockRestore()
+
+    const stage = container.querySelector("[data-autoplay]")
+    expect(stage?.getAttribute("data-autoplay")).toBe("on")
+
+    fireEvent.pointerEnter(stage as Element)
+    expect(stage?.getAttribute("data-autoplay")).toBe("paused")
   })
 })
 

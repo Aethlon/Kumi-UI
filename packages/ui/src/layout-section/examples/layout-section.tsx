@@ -4,14 +4,45 @@ import { Button } from "@kumi/ui/button"
 import { LayoutBody } from "@kumi/ui/layout-body"
 import { LayoutFrame } from "@kumi/ui/layout-frame"
 import { LayoutSection } from "@kumi/ui/layout-section"
+import { cn } from "@kumi/utils"
 import { CaretDown, CaretUp } from "@phosphor-icons/react"
+
+/* Living preview: a calm autoplay of the primary state change. It pauses on
+   hover/focus, hands over permanently on the first user interaction, and stays
+   static under prefers-reduced-motion. */
+function useLivingLoop(step: () => void, intervalMs = 2600) {
+  const [paused, setPaused] = React.useState(false)
+  const [handedOver, setHandedOver] = React.useState(false)
+  const stepRef = React.useRef(step)
+  stepRef.current = step
+  const reduceMotion =
+    typeof window !== "undefined" &&
+    !!window.matchMedia?.("(prefers-reduced-motion: reduce)").matches
+
+  React.useEffect(() => {
+    if (paused || handedOver || reduceMotion) return
+    const timer = window.setInterval(() => stepRef.current(), intervalMs)
+    return () => window.clearInterval(timer)
+  }, [paused, handedOver, reduceMotion, intervalMs])
+
+  return {
+    "data-autoplay": handedOver ? "handed-over" : reduceMotion ? "static" : paused ? "paused" : "on",
+    onMouseEnter: () => setPaused(true),
+    onMouseLeave: () => setPaused(false),
+    onFocus: () => setPaused(true),
+    onBlur: () => setPaused(false),
+    onPointerDown: () => setHandedOver(true),
+    onKeyDown: () => setHandedOver(true),
+  }
+}
 
 export default function LayoutSectionExample() {
   const [open, setOpen] = React.useState(true)
   const [divided, setDivided] = React.useState(true)
+  const loop = useLivingLoop(() => setDivided((value) => !value))
 
   return (
-    <div className="flex w-full max-w-lg flex-col gap-3">
+    <div {...loop} className="flex w-full max-w-lg flex-col gap-3">
       <div className="flex flex-wrap gap-1.5" role="group" aria-label="Section options">
         <Button
           type="button"
@@ -19,7 +50,7 @@ export default function LayoutSectionExample() {
           variant={divided ? "default" : "secondary"}
           aria-pressed={divided}
           onClick={() => setDivided((value) => !value)}
-          className="min-h-9 flex-1 sm:min-h-7 sm:flex-none"
+          className="min-h-11 flex-1 sm:min-h-7 sm:flex-none"
         >
           Divided
         </Button>
@@ -38,9 +69,10 @@ export default function LayoutSectionExample() {
                   size="sm"
                   variant="ghost"
                   aria-expanded={open}
+                  aria-controls="layout-section-runs-reveal"
                   aria-label={open ? "Collapse runs section" : "Expand runs section"}
                   onClick={() => setOpen((value) => !value)}
-                  className="min-h-9 sm:min-h-7"
+                  className="min-h-11 sm:min-h-7"
                 >
                   {open ? (
                     <CaretUp data-icon="inline-end" weight="light" />
@@ -51,15 +83,22 @@ export default function LayoutSectionExample() {
                 </Button>
               }
             >
-              {open ? (
-                <p className="text-sm font-normal text-muted-foreground">
-                  Nightly eval and retrieval probe rows live in this page section.
-                </p>
-              ) : (
-                <p className="font-dotmatrix text-[0.65rem] tracking-wider text-muted-foreground uppercase">
-                  Section collapsed
-                </p>
-              )}
+              {/* Inline reveal: grid-rows 0fr → 1fr + opacity, never a snap. */}
+              <div
+                id="layout-section-runs-reveal"
+                data-slot="layout-section-reveal"
+                data-open={open}
+                className={cn(
+                  "grid transition-[grid-template-rows,opacity] duration-300 ease-[var(--ease-smooth)] motion-reduce:transition-none",
+                  open ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0",
+                )}
+              >
+                <div className="overflow-hidden">
+                  <p className="text-sm font-normal text-muted-foreground">
+                    Nightly eval and retrieval probe rows live in this page section.
+                  </p>
+                </div>
+              </div>
             </LayoutSection>
             <LayoutSection
               title="Usage"

@@ -27,4 +27,14 @@ describe("Measure", () => {
     const el = container.querySelector('[data-slot="measure"]') as HTMLElement
     expect(el.className).toContain("mx-auto")
   })
+
+  it("crossfades the copy and parks the living example under reduced motion", () => {
+    const { container } = render(<Example />)
+    expect(container.querySelector(".s02-pop-in")).toBeTruthy()
+
+    const stage = container.querySelector("[data-autoplay]")
+    expect(stage?.getAttribute("data-autoplay")).toBe("static")
+    fireEvent.pointerDown(stage as Element)
+    expect(stage?.getAttribute("data-autoplay")).toBe("handed-over")
+  })
 })

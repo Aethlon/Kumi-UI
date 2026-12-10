@@ -45,6 +45,13 @@ export default function MessageActionsDemo() {
 
 - For system-to-user notices that are not part of the thread — use Banner.
 
+## Micro-interactions
+
+- Every action button uses press/release polish (scale 0.98 + tint, 120ms snappy) and a 44px touch target on small screens, relaxing to 32px on `sm` and up.
+- Copy success draws its check via `stroke-dashoffset` over 250ms (instant end state under reduced motion), announces "Copied to clipboard" politely, and restores after 1.6s.
+- A rejected clipboard write shakes the copy button once (200ms, never looping), turns it rose with a "Copy failed" label, announces the failure, and does not fire `onCopy`. With no Clipboard API at all, `onCopy` still fires (legacy contract).
+- Feedback toggles pop their glyph when pressed (`aria-pressed` carries the state). No long press here: these buttons are themselves the visible equivalents.
+
 ## Related
 
 - [`response-switcher`](#/docs/response-switcher) — Response switcher

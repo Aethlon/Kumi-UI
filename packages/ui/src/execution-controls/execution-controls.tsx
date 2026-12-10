@@ -3,8 +3,6 @@ import { ArrowClockwise } from "@phosphor-icons/react"
 
 import { Button } from "../button/button"
 import { OctagonXIcon } from "@kumi/icons"
-import type { Status } from "../status-indicator/status-indicator"
-import { StatusIndicator } from "../status-indicator/status-indicator"
 import { cn } from "@kumi/utils"
 
 function ExecutionControls({
@@ -23,7 +21,7 @@ function ExecutionControls({
   className?: string
 }) {
   const [state, setState] = React.useState<"running" | "paused">(initialState)
-  const status: Status = state === "running" ? "running" : "paused"
+  const statusLabel = state === "running" ? "Running" : "Paused"
 
   function toggle() {
     if (state === "running") {
@@ -48,10 +46,32 @@ function ExecutionControls({
     >
       <span className="flex min-w-11 items-center pl-2 pr-1">
         <span
-          key={status}
+          key={state}
           className="inline-flex motion-safe:animate-[s02-item-in_240ms_var(--ease-snappy)_both] motion-reduce:animate-none"
         >
-          <StatusIndicator status={status} />
+          {/* Mirrors status-indicator's presentation, with execution hues per
+              INTERACTION-CONTRACT §7: brand+breathe only while live/running;
+              a paused run needs attention, so its dot is amber (the printed
+              word carries the state alongside the color). */}
+          <span
+            data-slot="status-indicator"
+            data-status={state}
+            role="status"
+            title={statusLabel}
+            className="inline-flex items-center gap-2 text-sm font-normal text-muted-foreground"
+          >
+            <span
+              aria-hidden
+              data-slot="status-indicator-dot"
+              className={cn(
+                "size-2 shrink-0 rounded-full transition-[background-color,opacity] duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none",
+                state === "running" ? "bg-brand s02-breathe" : "bg-rx-amber",
+              )}
+            />
+            <span key={statusLabel} className="s02-list-in">
+              <span>{statusLabel}</span>
+            </span>
+          </span>
         </span>
       </span>
       <Button size="sm" variant="secondary" onClick={toggle} className="min-h-11 sm:min-h-7">

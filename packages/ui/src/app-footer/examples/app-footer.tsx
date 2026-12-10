@@ -1,8 +1,8 @@
-﻿import { useState } from "react"
+﻿import * as React from "react"
 
 import { AppFooter } from "@kumi/ui/app-footer"
-import { Button } from "@kumi/ui/button"
 import { Badge } from "@kumi/ui/badge"
+import { Button } from "@kumi/ui/button"
 
 const columns = [
   { title: "Product", links: ["Runs", "Agents", "Tokens", "Pricing"] },
@@ -10,12 +10,56 @@ const columns = [
   { title: "Legal", links: ["Privacy", "Terms", "Security"] },
 ]
 
+/* Living preview: a calm autoplay of the primary state change. It pauses on
+   hover/focus, hands over permanently on the first user interaction, and
+   stays static under prefers-reduced-motion. */
+function useLivingLoop(step: () => void, intervalMs = 2600) {
+  const stepRef = React.useRef(step)
+  stepRef.current = step
+  const [paused, setPaused] = React.useState(false)
+  const [engaged, setEngaged] = React.useState(false)
+  const [reduced, setReduced] = React.useState(false)
+
+  React.useEffect(() => {
+    const query = window.matchMedia?.("(prefers-reduced-motion: reduce)")
+    if (!query) return
+    const sync = () => setReduced(query.matches)
+    sync()
+    query.addEventListener?.("change", sync)
+    return () => query.removeEventListener?.("change", sync)
+  }, [])
+
+  React.useEffect(() => {
+    if (paused || engaged || reduced) return
+    const timer = window.setInterval(() => stepRef.current(), intervalMs)
+    return () => window.clearInterval(timer)
+  }, [paused, engaged, reduced, intervalMs])
+
+  const handOver = () => setEngaged(true)
+
+  return {
+    handOver,
+    loopProps: {
+      "data-autoplay": engaged ? "handed-over" : reduced ? "static" : paused ? "paused" : "on",
+      onPointerEnter: () => setPaused(true),
+      onPointerLeave: () => setPaused(false),
+      onFocusCapture: () => setPaused(true),
+      onBlurCapture: () => setPaused(false),
+      onPointerDown: handOver,
+      onKeyDown: (event: React.KeyboardEvent) => {
+        if (event.key !== "Tab") handOver()
+      },
+    },
+  }
+}
+
 export default function AppFooterExample() {
-  const [surface, setSurface] = useState<"default" | "muted">("default")
-  const [showStatus, setShowStatus] = useState(true)
+  const [surface, setSurface] = React.useState<"default" | "muted">("default")
+  const [showStatus, setShowStatus] = React.useState(true)
+  const loop = useLivingLoop(() => setShowStatus((value) => !value))
 
   return (
-    <div className="grid w-full gap-3">
+    <div {...loop.loopProps} className="grid w-full gap-3">
       <div className="flex flex-wrap items-center gap-2 px-1">
         <Button size="sm" variant={surface === "default" ? "default" : "outline"} aria-pressed={surface === "default"} onClick={() => setSurface("default")}>
           Default
@@ -53,7 +97,7 @@ export default function AppFooterExample() {
                 key={link}
                 href={`#${link.toLowerCase()}`}
                 onClick={(event) => event.preventDefault()}
-                className="w-fit text-sm font-normal text-muted-foreground transition-colors duration-150 ease-[var(--ease-snappy)] outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50"
+                className="w-fit text-sm font-normal text-muted-foreground transition-colors duration-150 ease-[var(--ease-snappy)] outline-none pointer-coarse:inline-flex pointer-coarse:min-h-11 pointer-coarse:items-center hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 active:text-foreground motion-reduce:transition-none"
               >
                 {link}
               </a>

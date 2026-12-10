@@ -44,8 +44,14 @@ function CharCount({
     onChange?.(next)
   }
 
+  const state = over ? "over" : warn ? "warn" : "ok"
+
   return (
-    <div data-slot="char-count" className={cn(charCountVariants({ variant, size }), className)}>
+    <div
+      data-slot="char-count"
+      data-state={state}
+      className={cn(charCountVariants({ variant, size }), className)}
+    >
       {showInput ? (
         <>
           <label htmlFor={inputId} className="font-normal text-foreground">
@@ -71,11 +77,13 @@ function CharCount({
           aria-valuemin={0}
           aria-valuemax={maxLength}
           aria-valuenow={Math.min(shownCount, maxLength)}
+          aria-valuetext={`${shownCount} of ${maxLength} characters`}
         >
           <div
             data-slot="char-count-bar"
+            data-state={state}
             className={cn(
-              "h-full rounded-lg transition-[width,background-color] duration-200 ease-[var(--ease-snappy)]",
+              "h-full rounded-lg transition-[width,background-color] duration-300 ease-[var(--ease-smooth)] motion-reduce:transition-none",
               over ? "bg-rx-rose" : warn ? "bg-rx-amber" : "bg-brand",
             )}
             style={{ width: `${percent}%` }}
@@ -84,13 +92,15 @@ function CharCount({
         <p
           id={counterId}
           aria-live="polite"
+          aria-atomic="true"
+          data-state={state}
           className={cn(
-            "font-dotmatrix text-xs whitespace-nowrap text-muted-foreground",
+            "font-dotmatrix text-xs whitespace-nowrap text-muted-foreground transition-colors duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none",
             over && "text-rx-rose",
             warn && "text-rx-amber",
           )}
         >
-          <span data-slot="char-count-value">
+          <span key={shownCount} data-slot="char-count-value" className="s02-pop-in inline-block tabular-nums">
             {shownCount} / {maxLength}
           </span>{" "}
           ·{" "}

@@ -6,13 +6,14 @@
   "description": "Rich composer with model picker, apps, voice, and approval toggle.",
   "category": "Composer",
   "version": "0.1.0",
-  "status": "ready",
+  "status": "stable",
   "files": [
     {
       "path": "packages/ui/src/chat-composer/chat-composer.tsx",
       "type": "registry:ui"
     }
   ],
+  "registryDependencies": ["button", "textarea"],
   "capabilities": {
     "ssr": true,
     "darkMode": true,

@@ -7,17 +7,17 @@
   --foreground: var(--s02-ghost);
   --card: var(--s02-ash);
   --card-foreground: var(--s02-ghost);
-  --popover: var(--s02-ash);
+  --popover: var(--s02-soot);
   --popover-foreground: var(--s02-ghost);
 
   /* actions */
   --primary: var(--s02-ghost);
   --primary-foreground: var(--s02-abyss);
-  --secondary: var(--s02-ash);
+  --secondary: var(--s02-graphite);
   --secondary-foreground: var(--s02-ghost);
   --muted: var(--s02-charcoal);
   --muted-foreground: var(--s02-smoke);
-  --accent: var(--s02-charcoal);
+  --accent: var(--s02-graphite);
   --accent-foreground: var(--s02-ghost);
   --destructive: var(--s02-rx-rose);
   --destructive-foreground: var(--s02-abyss);
@@ -39,12 +39,12 @@
   --sidebar-foreground: var(--s02-ghost);
   --sidebar-primary: var(--s02-ghost);
   --sidebar-primary-foreground: var(--s02-abyss);
-  --sidebar-accent: var(--s02-charcoal);
+  --sidebar-accent: var(--s02-graphite);
   --sidebar-accent-foreground: var(--s02-ghost);
   --sidebar-border: oklch(1 0 0 / 12%);
   --sidebar-ring: oklch(0.708 0 0);
 
-  /* aethlon extensions · ash-black canvas + living semantic highlights */
+  /* aethlon extensions · graphite canvas + living semantic highlights */
   --brand: #3b82f6;
   --brand-foreground: #ffffff;
   --overlay: rgb(0 0 0 / 80%);

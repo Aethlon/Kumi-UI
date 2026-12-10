@@ -43,8 +43,15 @@ import { StageFrame } from "@kumi/ui/stage-frame"
 
 ## Accessibility
 
-The toggle is a real button with `aria-expanded` and a visible focus ring.
-When closed, the body is removed from the tree rather than visually hidden.
+The toggle is a real button with `aria-expanded`, `aria-controls` and a visible focus ring.
+When closed, the body stays mounted for the reveal animation but is hidden with
+`aria-hidden` and `inert`, so it leaves the accessibility tree and cannot take focus.
+On coarse pointers the toggle grows to a 44px target.
+
+## Motion
+
+- The body reveals inline with `grid-template-rows: 0fr → 1fr` plus opacity (`--ease-smooth`, 300ms), and the toggle glyph pops on each state change.
+- The example autoplays the collapse (~2.6s), pauses on hover or focus, hands over permanently on interaction, and stays static under `prefers-reduced-motion`.
 
 ## Do / Don't
 

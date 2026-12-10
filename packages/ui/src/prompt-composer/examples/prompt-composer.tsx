@@ -22,6 +22,29 @@ const POOL: Attachment[] = [
   { id: "a3", name: "tokens.json", meta: "12 KB" },
 ]
 
+const DRAFTS: { text: string; attachments: number }[] = [
+  { text: "Make this interface more minimal using our design system.", attachments: 1 },
+  { text: "Keep the footer readable at 390px.", attachments: 2 },
+  { text: "Swap the send button for stop while streaming.", attachments: 0 },
+  { text: "Let me attach a file mid-draft.", attachments: 3 },
+]
+
+function usePrefersReducedMotion(): boolean {
+  const [reduced, setReduced] = React.useState(false)
+  React.useEffect(() => {
+    if (typeof window.matchMedia !== "function") return
+    const query = window.matchMedia("(prefers-reduced-motion: reduce)")
+    setReduced(query.matches)
+    const listener = () => setReduced(query.matches)
+    query.addEventListener?.("change", listener)
+    return () => query.removeEventListener?.("change", listener)
+  }, [])
+  return reduced
+}
+
+/* Living example: a draft and its attachment tray advance every 2.8s, so the
+   inline tray reveal and the counter tween on their own. Pauses on
+   hover/focus, hands over for good on interaction, static under reduced motion. */
 export default function PromptComposerDemo() {
   const v = useDemoValues<PromptComposerValues>("prompt-composer")
   const [value, setValue] = React.useState("")
@@ -35,8 +58,12 @@ export default function PromptComposerDemo() {
     { id: 1, role: "agent", text: "Composer is ready — drop a file or type." },
   ])
   const [streaming, setStreaming] = React.useState(false)
+  const [paused, setPaused] = React.useState(false)
+  const [handedOver, setHandedOver] = React.useState(false)
+  const reduceMotion = usePrefersReducedMotion()
   const nextId = React.useRef(2)
   const startTimer = React.useRef<number | undefined>(undefined)
+  const stepRef = React.useRef(0)
 
   const busy = streaming || Boolean(v.streaming)
 
@@ -46,6 +73,17 @@ export default function PromptComposerDemo() {
     },
     []
   )
+
+  React.useEffect(() => {
+    if (reduceMotion || paused || handedOver || busy) return
+    const timer = window.setInterval(() => {
+      stepRef.current = (stepRef.current + 1) % DRAFTS.length
+      const draft = DRAFTS[stepRef.current]
+      setValue(draft.text)
+      setAttachments(POOL.slice(0, draft.attachments))
+    }, 2800)
+    return () => window.clearInterval(timer)
+  }, [reduceMotion, paused, handedOver, busy])
 
   function send(text: string) {
     setTurns((current) => [
@@ -87,7 +125,20 @@ export default function PromptComposerDemo() {
   }[mode]
 
   return (
-    <div className="flex w-full min-w-0 max-w-lg flex-1 flex-col gap-3">
+    <div
+      data-living={
+        reduceMotion ? "static" : handedOver ? "handed-over" : paused ? "paused" : "playing"
+      }
+      onMouseEnter={() => setPaused(true)}
+      onMouseLeave={() => setPaused(false)}
+      onFocus={() => setPaused(true)}
+      onBlur={(event) => {
+        if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setPaused(false)
+      }}
+      onPointerDownCapture={() => setHandedOver(true)}
+      onKeyDownCapture={() => setHandedOver(true)}
+      className="flex w-full min-w-0 max-w-lg flex-1 flex-col gap-3"
+    >
       <div className="flex min-w-0 flex-col gap-2 px-1">
         {turns.map((turn) => (
           <div
@@ -149,7 +200,7 @@ export default function PromptComposerDemo() {
               label="Attach a file"
               icon={<Paperclip size={15} weight="light" />}
               onClick={attach}
-              className="size-10 shrink-0 sm:size-8"
+              className="size-11 shrink-0 transition-[background-color,color,transform] duration-150 ease-[var(--ease-snappy)] active:scale-[0.98] motion-reduce:transition-none sm:size-8"
             />
           </div>
         }

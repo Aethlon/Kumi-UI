@@ -23,5 +23,8 @@
   "dependencies": [
     "@base-ui/react",
     "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "@kumi/utils"
   ]
 }

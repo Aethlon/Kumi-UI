@@ -26,16 +26,17 @@ export default function RunControlsDemo() {
 
 ## Accessibility
 
-- The textarea carries an aria-label; send state is disabled (not just dimmed) when empty.
-- Focus-within lifts the whole surface so keyboard users can see where they are.
-- Keyboard: `Enter` — Send the prompt; `Shift+Enter` — Insert a newline.
+- The steer field is labelled (`Steer or queue prompt`); Queue disables until there is text.
+- The mode toggle is a pressed-button group (`aria-pressed`); the status pill prints the state word next to its colored dot.
+- Queued instructions announce through a polite live list.
+- Keyboard: `Enter` in the field queues the instruction; all controls keep visible focus rings.
 
 ## Motion
 
-- The surface lifts its shadow on focus-within (200ms, ease-smooth); the textarea auto-grows to its content.
-- Send / stop states cross-fade in the same control — the bar never changes size.
-- prefers-reduced-motion is honoured globally, so motion collapses for users who request it.
-- Transitions are eased tweens only — never spring physics.
+- Stop / Resume swap fades in (`s02-tooltip-in`), the mode highlight eases between segments (150ms, `--ease-snappy`), and controls depress to 0.98 while pressed.
+- Queued chips stagger in (`s02-list-in`) instead of popping as a block.
+- Buttons and the mode segments keep 44px touch targets on phones.
+- prefers-reduced-motion is honoured globally, so motion collapses for users who request it; transitions are eased tweens only.
 
 ## When to use
 

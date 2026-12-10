@@ -59,10 +59,12 @@ export default function AgentTreeDemo() {
 
 ## Motion
 
-- State morphs (pending → approved, running → complete) fade and shift a few pixels with ease-smooth.
-- Spinners and breathing dots are the only continuous motion, and they stop when the state settles.
-- prefers-reduced-motion is honoured globally, so motion collapses for users who request it.
-- Transitions are eased tweens only — never spring physics.
+- Collapsing a branch animates the reveal (`grid-template-rows: 0fr → 1fr` plus opacity, `--duration-layout`, `--ease-smooth`) instead of unmounting it; collapsed children are `inert`, so keyboard focus never enters a hidden subtree.
+- Child rows and the header counters enter once with a short staggered pop (`s02-list-in` / `s02-pop-in`, ≤ 300 ms) and never loop.
+- Status changes tween the node card border/background and re-pop the status pill; the collapse caret rotates instead of swapping glyphs.
+- Hover, focus and press states run on `--ease-snappy` (150–200 ms), with an `active:scale-95` press on the branch toggle.
+- prefers-reduced-motion is honoured globally: the reveal collapses to its end state and every entrance is skipped.
+
 
 ## When to use
 

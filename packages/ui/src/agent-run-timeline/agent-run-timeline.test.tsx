@@ -79,7 +79,17 @@ describe("agent-run-timeline", () => {
     const { container } = render(
       <AgentRunTimeline runId="RUN-0" progress={{ done: 0, total: 0 }} events={[]} />,
     )
-    expect(screen.getByText("No events yet.").className).toContain("s02-pop-in")
-    expect(container.querySelector(".s02-list-in")).toBeNull()
+    const empty = screen.getByText("No events yet.")
+    // Staged entrance on the empty state itself, never a snapped-in swap.
+    expect(empty.className).toContain("s02-pop-in")
+    // No timeline list is mounted for an empty run. Scope this to the
+    // timeline slot: the header status word legitimately carries its own
+    // s02-list-in swap animation, so a container-wide query matches that.
+    expect(container.querySelector('[data-slot="timeline"]')).toBeNull()
+    // Reduced motion (stubbed true in tests/setup): the final empty state
+    // renders statically in the document, never gated behind the entrance.
+    expect(window.matchMedia("(prefers-reduced-motion: reduce)").matches).toBe(true)
+    expect(empty).toBeInTheDocument()
+    expect(empty.textContent).toBe("No events yet.")
   })
 })

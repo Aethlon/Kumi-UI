@@ -2,6 +2,7 @@ import { act, cleanup, fireEvent, render, screen } from "@testing-library/react"
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest"
 
 import { MicButtonPress } from "./mic-button-press"
+import Example from "./examples/mic-button-press"
 
 beforeEach(() => {
   vi.useFakeTimers()
@@ -20,11 +21,17 @@ describe("MicButtonPress", () => {
     const button = screen.getByRole("button", { name: "Hold to record" })
     expect(button.getAttribute("aria-pressed")).toBe("false")
     fireEvent.pointerDown(button)
-    expect(screen.getByRole("button", { name: /Recording, release to stop/ }).getAttribute("aria-pressed")).toBe("true")
+    const pressed = screen.getByRole("button", { name: /Recording, release to stop/ })
+    expect(pressed.getAttribute("aria-pressed")).toBe("true")
+    expect(pressed.className).toContain("scale-[0.98]")
+    expect(pressed.className).toContain("max-sm:size-11")
     act(() => {
       vi.advanceTimersByTime(2000)
     })
-    expect(screen.getByRole("timer").textContent).toBe("00:02")
+    const timer = screen.getByRole("timer")
+    expect(timer.textContent).toBe("00:02")
+    expect(timer.className).toContain("s02-pop-in")
+    expect(document.querySelector(".s02-breathe")).toBeTruthy()
     fireEvent.pointerUp(button)
     expect(onPressEnd).toHaveBeenCalledWith(2)
     expect(onRecordingChange).toHaveBeenCalledWith(true)
@@ -49,5 +56,13 @@ describe("MicButtonPress", () => {
     expect(button).toHaveProperty("disabled", true)
     fireEvent.pointerDown(button)
     expect(onPressStart).not.toHaveBeenCalled()
+  })
+
+  it("living example marks its autoplay state and hands over on interaction", () => {
+    render(<Example />)
+    const root = document.querySelector("[data-autoplay]") as HTMLElement
+    expect(root.getAttribute("data-autoplay")).toBe("static")
+    fireEvent.pointerDown(root)
+    expect(root.getAttribute("data-autoplay")).toBe("handed-over")
   })
 })

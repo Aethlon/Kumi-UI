@@ -8,6 +8,10 @@ import { cn } from "@kumi/utils"
  * wrapper is role="presentation" (the tilt implies no interaction), and
  * the surface settles back with --ease-smooth on leave. Children own
  * their own surface styling (bg, radius, shadow).
+ *
+ * Motion: tracking follows the pointer on a 120ms --ease-snappy tween (no
+ * spring physics); the release settles over 260ms --ease-smooth. The glare
+ * is a neutral specular sheen (foreground mix), not a brand signal.
  */
 function TiltCard({
   children,
@@ -44,7 +48,7 @@ function TiltCard({
 
   const capped = Math.min(12, Math.max(0, maxTilt))
 
-  function onMove(event: React.MouseEvent<HTMLDivElement>) {
+  function onPointerMove(event: React.PointerEvent<HTMLDivElement>) {
     if (gated) return
     const rect = ref.current?.getBoundingClientRect()
     if (!rect || rect.width === 0 || rect.height === 0) return
@@ -57,7 +61,7 @@ function TiltCard({
     setGlare({ x: px * 100, y: py * 100, opacity: 1 })
   }
 
-  function onLeave() {
+  function onPointerLeave() {
     setSettling(true)
     setTransform("rotateX(0deg) rotateY(0deg)")
     setGlare((current) => ({ ...current, opacity: 0 }))
@@ -69,22 +73,25 @@ function TiltCard({
         ref={ref}
         role="presentation"
         data-slot="tilt-card"
-        onMouseMove={onMove}
-        onMouseLeave={onLeave}
+        data-gated={gated ? "true" : "false"}
+        data-settling={settling ? "true" : "false"}
+        onPointerMove={onPointerMove}
+        onPointerLeave={onPointerLeave}
         className={cn("relative will-change-transform", className)}
         style={{
           transform: gated ? "none" : transform,
-          transition: settling
-            ? "transform 250ms var(--ease-smooth)"
-            : "transform 150ms var(--ease-spring)",
+          // Tracking is 1:1 with the pointer (honest dragging); only the
+          // release is animated, with --ease-smooth.
+          transition: settling ? "transform 260ms var(--ease-smooth)" : "none",
         }}
       >
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 z-10 rounded-[inherit] transition-opacity duration-200 ease-[var(--ease-snappy)]"
+          data-slot="tilt-card-glare"
+          className="pointer-events-none absolute inset-0 z-10 rounded-[inherit] transition-opacity duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none"
           style={{
             opacity: gated ? 0 : glare.opacity,
-            background: `radial-gradient(240px circle at ${glare.x}% ${glare.y}%, color-mix(in oklab, var(--brand) 9%, transparent), transparent 70%)`,
+            background: `radial-gradient(240px circle at ${glare.x}% ${glare.y}%, color-mix(in oklab, var(--foreground) 8%, transparent), transparent 70%)`,
           }}
         />
         {children}

@@ -45,7 +45,7 @@ Exposes `role="meter"` with `aria-valuemin/max/now`, `aria-label`, and a human-r
 
 ## Motion
 
-Width, colour, and height changes use eased tweens (`--ease-snappy` / `--ease-smooth`, 150–300ms) and collapse under `prefers-reduced-motion`. No spring physics, no looping animation.
+The fill and threshold tick tween their width/position over 500ms with `--ease-smooth` whenever `used` changes, and fade in once on mount with a short stagger. Changed counts re-mount their dotmatrix cells with a 240ms item-in tween, and the footer state (`… LEFT` → `Near limit` → `OVER BY`) swaps with the same tween. Everything collapses to its end state under `prefers-reduced-motion`; nothing loops.
 
 ## Do / Don't
 

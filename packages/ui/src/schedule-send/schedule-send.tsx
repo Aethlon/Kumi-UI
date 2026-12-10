@@ -1,5 +1,5 @@
 import * as React from "react"
-import { CaretDown, Clock } from "@phosphor-icons/react"
+import { CaretDown, Check, Clock } from "@phosphor-icons/react"
 
 import { cn } from "@kumi/utils"
 
@@ -9,6 +9,7 @@ import { Popover, PopoverContent, PopoverTrigger } from "../popover/popover"
 import type { SchedulePresetId, ScheduleSendProps } from "./schedule-send.types"
 import { scheduleSendVariants, type ScheduleSendVariantProps } from "./schedule-send.variants"
 
+// oxlint-disable-next-line react/only-export-components -- presetDate is a public helper documented alongside the component.
 export function presetDate(preset: Exclude<SchedulePresetId, "custom">, from = new Date()): Date {
   const date = new Date(from)
   if (preset === "now") return date
@@ -100,7 +101,7 @@ function ScheduleSend({
         </PopoverTrigger>
         <PopoverContent align="start" side="bottom" className="w-72 max-w-[calc(100vw-1.5rem)]">
           <p className="text-sm font-normal text-foreground">{label}</p>
-          <div className="flex flex-col gap-1" role="group" aria-label="Send time presets">
+          <div className="s02-list-in flex flex-col gap-1" role="group" aria-label="Send time presets">
             {PRESETS.map((option) => {
               const active = preset === option.id
               return (
@@ -110,14 +111,26 @@ function ScheduleSend({
                   aria-pressed={active}
                   onClick={() => pickPreset(option.id)}
                   className={cn(
-                    "flex min-h-9 items-center justify-between gap-2 rounded-lg px-2.5 text-left text-sm font-normal transition-[background-color,color,transform] duration-150 ease-[var(--ease-snappy)] outline-none focus-visible:ring-3 focus-visible:ring-ring/50",
+                    "flex min-h-9 items-center justify-between gap-2 rounded-lg px-2.5 text-left text-sm font-normal transition-[background-color,color,transform] duration-150 ease-[var(--ease-snappy)] outline-none focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-[0.98] motion-reduce:transition-none max-sm:min-h-11",
                     active
                       ? "bg-accent text-foreground"
                       : "text-muted-foreground hover:bg-accent/80 hover:text-foreground",
                   )}
                 >
-                  <span>{option.label}</span>
-                  <span className="font-dotmatrix text-[0.65rem] text-muted-foreground">
+                  <span className="flex min-w-0 items-center gap-1.5">
+                    {active ? (
+                      <Check
+                        size={13}
+                        weight="light"
+                        aria-hidden
+                        className="s02-check-pop shrink-0 text-brand motion-reduce:animate-none"
+                      />
+                    ) : (
+                      <span aria-hidden className="size-[13px] shrink-0" />
+                    )}
+                    <span className="truncate">{option.label}</span>
+                  </span>
+                  <span className="shrink-0 font-dotmatrix text-[0.65rem] text-muted-foreground">
                     {option.id === "now"
                       ? "immediate"
                       : option.id === "custom"

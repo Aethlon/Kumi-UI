@@ -57,6 +57,9 @@ import {
 
 Slots are plain elements; give action buttons accessible names, and hide
 decorative meta at narrow widths with responsive classes on `ItemMeta`.
+`data-active="true"` on the root highlights the current row with a brand
+hairline and accent fill; it is a visual state only, so pair it with
+`aria-current` where the row represents the selected entry.
 
 ## Do / Don't
 

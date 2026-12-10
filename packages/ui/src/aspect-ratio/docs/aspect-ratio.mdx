@@ -60,7 +60,9 @@ export default function AspectRatioDemo() {
 
 ## Motion
 
+- The box itself resizes instantly (aspect-ratio is not animatable); the ratio label inside re-keys and reveals over 200ms (`s02-reveal`, ease-smooth) so the change is legible.
 - Micro-interactions use ease-snappy (250ms); entrances use ease-smooth (550ms) — eased tweens only, never spring physics.
+- The living example autoplays the preset every ~2.6s: it pauses on hover/focus, hands over permanently on the first interaction, and stays static under `prefers-reduced-motion`.
 - prefers-reduced-motion collapses animation globally; new motion must not fight it.
 
 ## When to use

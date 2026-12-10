@@ -35,6 +35,13 @@ export function Demo() {
 - Count is `aria-live="polite"`; list is a real `<ol>`.
 - Keyboard: `Enter` queues the draft; Tab reaches every row action.
 
+## Motion
+
+- Rows enter with a pop and the count pops on change; the list scrolls inside the card.
+- Queue, remove and send buttons press to `scale(0.98)` on a 150ms snappy tween, with 44px touch targets on phones.
+- The header dot cross-fades to amber at the item cap.
+- `prefers-reduced-motion` collapses the pops and presses to the end state.
+
 ## Do / don't
 
 - Do pass `maxItems` when your backend has a batch cap.

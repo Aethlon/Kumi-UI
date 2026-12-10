@@ -5,11 +5,12 @@
    which primitive a theme maps to.
    -------------------------------------------------------------------------- */
 :root {
-  /* neutral ramp · dark end (surfaces are darker, text is lighter) */
-  --s02-abyss: #09090b;
-  --s02-ash: #141416;
-  --s02-charcoal: #1d1d22;
-  --s02-graphite: #2f2f37;
+  /* neutral ramp · dark end — graphite ladder (surfaces are darker, text is lighter) */
+  --s02-abyss: #101012;
+  --s02-ash: #17171a;
+  --s02-soot: #1a1a1e;
+  --s02-charcoal: #212126;
+  --s02-graphite: #26262c;
   --s02-smoke: #a1a1aa; /* boosted: muted text must stay legible on abyss */
   --s02-ghost: #f4f4f5;
 

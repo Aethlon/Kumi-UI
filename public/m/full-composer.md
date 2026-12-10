@@ -30,6 +30,12 @@ Every field is labelled, focus rings use `focus-visible:ring-ring/50`, Enter
 submits and Shift+Enter inserts a newline. Motion is eased tweens only and
 collapses under `prefers-reduced-motion`. Layouts wrap safely at 390px.
 
+## Motion
+
+- The footer hint swaps with a `s02-pop-in` pop; the running dot breathes instead of flickering.
+- The attach control presses to `scale(0.98)` and keeps a 44px target on phones; the mode selector and tray controls use the shared eased button motion.
+- All transitions are eased tweens that collapse under `prefers-reduced-motion`.
+
 ## Do / Don't
 
 - Do pick the density that matches the surface (quick one-liners vs full

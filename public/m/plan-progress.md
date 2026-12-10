@@ -42,7 +42,8 @@ import { PlanProgress } from "@kumi/ui/plan-progress"
 
 ## Motion
 
-- The bar width animates with an eased tween and collapses under global `prefers-reduced-motion` handling.
+- The bar fills with an eased tween, the percent readout pops on change, and the tone dot retones (breathing only while running).
+- Reduced motion renders the final bar and readout.
 
 ## When to use
 

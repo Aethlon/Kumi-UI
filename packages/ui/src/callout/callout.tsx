@@ -36,9 +36,19 @@ function Callout({
   children,
   ...props
 }: CalloutProps & CalloutVariantProps) {
-  const [dismissed, setDismissed] = React.useState(false)
+  // Two-phase dismissal: the surface stays mounted with data-closed while its
+  // exit tween runs, then unmounts. Re-toggling restarts from the current
+  // state instead of flashing the final one.
+  const [phase, setPhase] = React.useState<"open" | "closing" | "closed">("open")
+  const closing = phase === "closing"
 
-  if (dismissed) return null
+  React.useEffect(() => {
+    if (!closing) return
+    const timer = window.setTimeout(() => setPhase("closed"), 200)
+    return () => window.clearTimeout(timer)
+  }, [closing])
+
+  if (phase === "closed") return null
 
   const tone = variant ?? "default"
   const glyph = icon === undefined ? TONE_ICONS[tone] : icon
@@ -46,8 +56,15 @@ function Callout({
   return (
     <div
       data-slot="callout"
+      data-open={closing ? undefined : ""}
+      data-closed={closing ? "" : undefined}
       role="note"
-      className={cn(calloutVariants({ variant, size }), className)}
+      aria-live="polite"
+      className={cn(
+        calloutVariants({ variant, size }),
+        "data-open:s02-pop-in data-open:[animation-duration:var(--duration-menu)] data-closed:s02-pop-out data-closed:[animation-duration:var(--duration-menu-exit)] motion-reduce:animate-none",
+        className,
+      )}
       {...props}
     >
       {glyph ? (
@@ -83,9 +100,9 @@ function Callout({
           size="icon-xs"
           aria-label="Dismiss callout"
           data-slot="callout-dismiss"
-          className="-mt-0.5 shrink-0"
+          className="-mt-0.5 shrink-0 active:scale-[0.94] max-sm:size-11"
           onClick={() => {
-            setDismissed(true)
+            setPhase("closing")
             onDismiss?.()
           }}
         >

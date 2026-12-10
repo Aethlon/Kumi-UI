@@ -3,7 +3,7 @@
   "name": "streaming-text",
   "type": "registry:ui",
   "title": "Streaming text",
-  "description": "Incremental text reveal with a live cursor.",
+  "description": "Incremental character or word reveal with a live caret.",
   "category": "Conversation",
   "version": "0.1.0",
   "status": "stable",

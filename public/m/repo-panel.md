@@ -30,8 +30,13 @@ import { RepoPanel } from "@kumi/ui/repo-panel"
 ## Accessibility
 
 - Branch rows are buttons with `aria-pressed` and visible focus rings; the current branch also appears in telemetry.
-- Visibility is text, not colour alone.
-- Motion is a snappy eased hover tween only, reduced-motion safe.
+- Visibility is text, not colour alone; the selected branch glyph takes the brand hue beside its printed name.
+
+## Motion
+
+- Branch rows cascade in once (`s02-list-in`, ≤ 290ms), tween their surface on selection and press with a subtle scale-down.
+- The telemetry branch readout re-enters with a short eased rise when the branch changes.
+- The bundled example autoplays a calm 2.6s branch rotation, pauses on hover/focus, hands over once you interact, and stays static under `prefers-reduced-motion`.
 
 ## Do / Don't
 

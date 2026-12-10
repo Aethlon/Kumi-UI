@@ -2,16 +2,24 @@ import * as React from "react"
 
 import { cn } from "@kumi/utils"
 
+import type { FlipCardProps } from "./flip-card.types"
+
 function FlipCard({
   front,
   back,
   className,
-}: {
-  front: React.ReactNode
-  back: React.ReactNode
-  className?: string
-}) {
-  const [flipped, setFlipped] = React.useState(false)
+  flipped: flippedProp,
+  defaultFlipped = false,
+  onFlippedChange,
+}: FlipCardProps) {
+  const [internalFlipped, setInternalFlipped] = React.useState(defaultFlipped)
+  const flipped = flippedProp ?? internalFlipped
+  const setFlipped = (next: boolean | ((value: boolean) => boolean)) => {
+    const resolved = typeof next === "function" ? next(flipped) : next
+    if (flippedProp === undefined) setInternalFlipped(resolved)
+    onFlippedChange?.(resolved)
+  }
+
   /* Hover flips only where hover is a real signal (fine pointer). On touch
      devices a tap fires mouseenter before click, so hover+toggling click
      would fight and can strand the card mid-flip; there tap toggles. */
@@ -34,10 +42,15 @@ function FlipCard({
   return (
     <div
       data-slot="flip-card"
+      data-state={flipped ? "back" : "front"}
       role="button"
       tabIndex={0}
       aria-pressed={flipped}
-      aria-label={flipped ? "Showing back — activate to flip to front" : "Showing front — activate to flip to back"}
+      aria-label={
+        flipped
+          ? "Showing back — activate to flip to front"
+          : "Showing front — activate to flip to back"
+      }
       onMouseEnter={() => {
         if (canHover) setFlipped(true)
       }}
@@ -64,12 +77,12 @@ function FlipCard({
            max-w-sm width (never wider than the parent). Consumers sizing
            below 24rem via className should pass a min-w-* override too.
            aspect-[4/3] replaces the fixed height, min-h-56 is the floor. */
-        "relative aspect-[4/3] min-h-56 w-[min(100%,24rem)] min-w-[min(24rem,100%)] max-w-sm cursor-pointer outline-none [perspective:1200px] focus-visible:ring-3 focus-visible:ring-ring/50 rounded-2xl",
+        "relative aspect-[4/3] min-h-56 w-[min(100%,24rem)] min-w-[min(24rem,100%)] max-w-sm cursor-pointer rounded-2xl outline-none transition-transform duration-150 ease-[var(--ease-snappy)] [perspective:1200px] focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-[0.99] motion-reduce:transition-none motion-reduce:active:scale-100",
         className,
       )}
     >
       <div
-        className="absolute inset-0 transition-transform duration-[var(--duration-layout)] ease-[var(--ease-smooth)] [transform-style:preserve-3d] motion-reduce:transition-none"
+        className="absolute inset-0 transition-transform duration-[var(--duration-menu)] ease-[var(--ease-smooth)] [transform-style:preserve-3d] motion-reduce:transition-none"
         style={{ transform: flipped ? "rotateY(180deg)" : "rotateY(0deg)" }}
       >
         {/* Faces also toggle `visibility` in sync with the flip (switching
@@ -79,25 +92,31 @@ function FlipCard({
             the away-facing side never paints, whatever the engine does
             with culling; correct engines see no difference. */}
         <div
+          data-face="front"
           className={cn(
-            "absolute inset-0 flex flex-col justify-center gap-2 overflow-hidden rounded-2xl bg-card p-6 shadow-[var(--shadow-card)] [backface-visibility:hidden] [-webkit-backface-visibility:hidden] transition-[visibility] duration-0",
+            "absolute inset-0 flex flex-col justify-center gap-2 overflow-hidden rounded-2xl bg-card p-6 shadow-[var(--shadow-card)] transition-[visibility] duration-0 [backface-visibility:hidden] [-webkit-backface-visibility:hidden]",
             flipped
-              ? "invisible [transition-delay:calc(var(--duration-layout)*0.5)] motion-reduce:[transition-delay:0ms]"
+              ? "invisible [transition-delay:calc(var(--duration-menu)*0.5)] motion-reduce:[transition-delay:0ms]"
               : "visible [transition-delay:0ms]",
           )}
         >
-          {front}
+          <div className={cn("flex flex-col gap-2", !flipped && "s02-list-in")}>
+            {front}
+          </div>
         </div>
         <div
+          data-face="back"
           className={cn(
-            "absolute inset-0 flex flex-col justify-center gap-2 overflow-hidden rounded-2xl bg-brand/10 p-6 shadow-[var(--shadow-card)] [backface-visibility:hidden] [-webkit-backface-visibility:hidden] transition-[visibility] duration-0",
+            "absolute inset-0 flex flex-col justify-center gap-2 overflow-hidden rounded-2xl bg-brand/10 p-6 shadow-[var(--shadow-card)] transition-[visibility] duration-0 [backface-visibility:hidden] [-webkit-backface-visibility:hidden]",
             flipped
               ? "visible [transition-delay:0ms]"
-              : "invisible [transition-delay:calc(var(--duration-layout)*0.5)] motion-reduce:[transition-delay:0ms]",
+              : "invisible [transition-delay:calc(var(--duration-menu)*0.5)] motion-reduce:[transition-delay:0ms]",
           )}
           style={{ transform: "rotateY(180deg)" }}
         >
-          {back}
+          <div className={cn("flex flex-col gap-2", flipped && "s02-list-in")}>
+            {back}
+          </div>
         </div>
       </div>
     </div>

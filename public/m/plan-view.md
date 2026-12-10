@@ -52,7 +52,9 @@ import { PlanView } from "@kumi/ui/plan-view"
 
 ## Motion
 
-- Progress and hover transitions are eased tweens (`--ease-snappy`); global `prefers-reduced-motion` handling collapses them.
+- The status badge pops and retones with the plan, the icon tile carries the status hue, and the meta line re-enters when it changes.
+- Progress fills ease smoothly instead of snapping.
+- Reduced motion settles to the final state.
 
 ## When to use
 

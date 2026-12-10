@@ -1,6 +1,6 @@
 # Draft indicator
 
-Autosave pill: idle, saving and saved states with a save hook. Composer components form the prompt-input surface and its slots.
+Autosave pill: idle, saving and saved states with a save hook. The pill prints its state word next to a hued dot (neutral idle, brand spinner while saving, emerald check when saved) and never relies on colour alone. `useDraftIndicator` drives the same states for a composer: `save()` moves idle → saving → saved after a short settle, `reset()` returns to idle, and both are cleaned up on unmount.
 
 ## Installation
 
@@ -20,17 +20,12 @@ export default function DraftIndicatorDemo() {
     <div className="flex flex-wrap items-center gap-3">
       <DraftIndicator state="idle" />
       <DraftIndicator state="saved" savedAt="12:04:31" />
-      <span className="inline-flex items-center gap-2">
-        <DraftIndicator
-          state={draft.state}
-          savedAt={draft.savedAt}
-          onSave={draft.save}
-          onRetry={draft.save}
-        />
-        <Button variant="outline" size="sm" onClick={draft.save}>
-          Simulate edit
-        </Button>
-      </span>
+      <DraftIndicator
+        state={draft.state}
+        savedAt={draft.savedAt}
+        onSave={draft.save}
+        onRetry={draft.save}
+      />
     </div>
   )
 }
@@ -38,33 +33,36 @@ export default function DraftIndicatorDemo() {
 
 ## API
 
-- `className` — string. Additional classes merged onto the root element.
-- `children` — ReactNode. Content rendered inside the component, where it accepts children.
-- Native props — standard HTML attributes for the underlying element (such as `id`, `aria-label`, and event handlers) are forwarded where the component renders a native element.
+- `state` — `idle` | `saving` | `saved`. Defaults to `idle`.
+- `savedAt` — dotmatrix timestamp shown beside the saved check.
+- `onSave` / `onRetry` — render the “Save now” / “Retry” action for the matching state.
+- `className` — additional classes merged onto the pill.
+- `useDraftIndicator(initialState?)` — returns `{ state, savedAt, save, reset, setState }` with timers cleaned up on unmount.
 
 ## Accessibility
 
-- The textarea carries an aria-label; send state is disabled (not just dimmed) when empty.
-- Focus-within lifts the whole surface so keyboard users can see where they are.
-- Keyboard: `Enter` — Send the prompt; `Shift+Enter` — Insert a newline.
+- The pill is a polite live region (`role="status"`, `aria-live="polite"`) whose `aria-label` reads the state in words: “Draft”, “Saving draft”, “Draft saved at 12:04:31”.
+- Every state carries a printed word, so the dot colour is never the only signal.
+- Action buttons are real buttons with names (“Save draft now”, “Retry saving draft”) and 44px touch targets on small screens.
+- Focus rings stay visible; nothing is hover-only.
 
 ## Motion
 
-- The surface lifts its shadow on focus-within (200ms, ease-smooth); the textarea auto-grows to its content.
-- Send / stop states cross-fade in the same control — the bar never changes size.
-- prefers-reduced-motion is honoured globally, so motion collapses for users who request it.
-- Transitions are eased tweens only — never spring physics.
+- State swaps crossfade through the `.s02-reveal` entrance and the saved check pops with `.s02-check-pop`; the dot and pill tween colour over 200ms.
+- Colour tweens are eased (`--ease-snappy`), never spring physics.
+- `prefers-reduced-motion` collapses every entrance and tween to its end state; the words and tones still change instantly.
 
 ## When to use
 
-- Prompt input is a system: tray, modes, model and send state.
-- Keep the bar under ~72px tall on mobile.
+- Beside a draft field or composer toolbar where autosave state should stay visible.
+- In a document editor header, paired with `draft-status` for richer retry copy.
 
 ## When not to use
 
-- For plain comments between people — a simple textarea is enough.
+- For full save/error/retry workflows with timestamps and actions, use `draft-status`.
+- For the whole editable draft surface, use `draft-composer`.
 
 ## Related
 
-- [`voice-input`](#/docs/voice-input) — Voice input
-- [`prompt-history`](#/docs/prompt-history) — Prompt history
+- [`draft-status`](#/docs/draft-status) — Draft status
+- [`draft-composer`](#/docs/draft-composer) — Draft composer

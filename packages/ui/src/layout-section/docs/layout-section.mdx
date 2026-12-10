@@ -40,8 +40,9 @@ Slots: `layout-section`, `layout-section-header`, `layout-section-title`, `layou
 ## Accessibility
 
 - Renders a semantic `<section>`; give it `aria-label` when the title text is not backed by a real heading.
-- Collapse controls belong in `actions` as real buttons with `aria-expanded`, so keyboard focus and state come from the primitives.
-- Title/meta truncate or wrap at 390px without overflowing; transitions collapse under `prefers-reduced-motion`.
+- Collapse controls belong in `actions` as real buttons with `aria-expanded` and `aria-controls`, so keyboard focus and state come from the primitives. Reveal content with `grid-template-rows: 0fr → 1fr` + opacity (see the example) instead of unmounting it.
+- Header actions keep 44px touch targets below `sm`; title/meta truncate or wrap at 390px without overflowing.
+- The meta counter pops on change (`s02-pop-in`); the example autoplays a calm variant loop that pauses on hover/focus, hands over on interaction and parks under `prefers-reduced-motion`.
 
 ## Do / don't
 

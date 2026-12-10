@@ -33,6 +33,7 @@ function PromptBar({
       data-slot="prompt-bar"
       data-state={streaming ? "streaming" : "idle"}
       data-variant={variant ?? "default"}
+      aria-busy={streaming || undefined}
       className="w-full min-w-0"
     >
       <PromptComposer

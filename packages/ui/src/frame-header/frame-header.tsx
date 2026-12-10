@@ -17,6 +17,8 @@ function FrameHeader({
   return (
     <header
       data-slot="frame-header"
+      data-variant={variant ?? "default"}
+      data-size={size ?? "default"}
       className={cn(frameHeaderVariants({ variant, size }), className)}
       {...props}
     >
@@ -42,8 +44,9 @@ function FrameHeader({
         </div>
         {meta ? (
           <span
+            key={meta}
             data-slot="frame-header-meta"
-            className="shrink-0 font-dotmatrix text-[0.65rem] tracking-wider text-muted-foreground uppercase"
+            className="shrink-0 font-dotmatrix text-[0.65rem] tracking-wider text-muted-foreground uppercase motion-safe:[animation:s02-item-in_200ms_var(--ease-snappy)_both] motion-reduce:animate-none"
           >
             {meta}
           </span>

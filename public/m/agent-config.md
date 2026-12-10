@@ -61,8 +61,8 @@ export default function AgentConfigDemo() {
 
 ## Motion
 
-- State morphs (pending → approved, running → complete) fade and shift a few pixels with ease-smooth.
-- Spinners and breathing dots are the only continuous motion, and they stop when the state settles.
+- Rows enter once with a staggered reveal; a changed value re-pops its dotmatrix cell so the delta is visible.
+- Tool badges pop in/out with the preset instead of snapping.
 - prefers-reduced-motion is honoured globally, so motion collapses for users who request it.
 - Transitions are eased tweens only — never spring physics.
 

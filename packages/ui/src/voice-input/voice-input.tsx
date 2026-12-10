@@ -14,54 +14,56 @@ function formatElapsed(totalSeconds: number): string {
   return `${String(minutes).padStart(2, "0")}:${String(seconds).padStart(2, "0")}`
 }
 
+/*
+ * VoiceInput — a mic toggle that reveals a live waveform, elapsed timer and
+ * transcript handoff inline while recording. The reveal is a grid-track tween,
+ * never an instant swap; the waveform carries the rose recording hue.
+ */
 function VoiceInput({
   onTranscript,
   defaultTranscript = "Summarize the relay logs from this morning.",
   onToggle,
+  recording: controlledRecording,
+  defaultRecording = false,
   disabled = false,
   className,
 }: {
   onTranscript?: (text: string) => void
   defaultTranscript?: string
   onToggle?: (recording: boolean) => void
+  /** Controlled recording state. Omit to let the component own it. */
+  recording?: boolean
+  /** Initial recording state when uncontrolled. */
+  defaultRecording?: boolean
   disabled?: boolean
   className?: string
 }) {
-  const [recording, setRecording] = React.useState(false)
+  const [internal, setInternal] = React.useState(defaultRecording)
+  const recording = controlledRecording ?? internal
   const [elapsed, setElapsed] = React.useState(0)
 
   React.useEffect(() => {
-    if (!recording) return
-    const timer = setInterval(() => {
+    if (!recording) {
+      setElapsed(0)
+      return
+    }
+    const timer = window.setInterval(() => {
       setElapsed((current) => current + 1)
     }, 1000)
-    return () => clearInterval(timer)
+    return () => window.clearInterval(timer)
   }, [recording])
 
   function start() {
     setElapsed(0)
-    setRecording(true)
+    setInternal(true)
     onToggle?.(true)
   }
 
   function stop(useTranscript: boolean) {
-    setRecording(false)
+    setInternal(false)
     setElapsed(0)
     onToggle?.(false)
     if (useTranscript) onTranscript?.(defaultTranscript)
-  }
-
-  if (!recording) {
-    return (
-      <span data-slot="voice-input" className={cn("inline-flex", className)}>
-        <IconButton
-          label="Voice input"
-          icon={<Microphone weight="light" aria-hidden />}
-          disabled={disabled}
-          onClick={start}
-        />
-      </span>
-    )
   }
 
   const formatted = formatElapsed(elapsed)
@@ -69,42 +71,64 @@ function VoiceInput({
   return (
     <span
       data-slot="voice-input"
-      data-recording="true"
-      className={cn(
-        "inline-flex items-center gap-2 rounded-full bg-brand/10 py-1 pr-1 pl-1.5",
-        className,
-      )}
+      data-state={recording ? "recording" : "idle"}
+      className={cn("inline-flex min-w-0 items-center gap-1.5", className)}
     >
-      <Button
-        variant="ghost"
-        size="icon-xs"
-        aria-label="Stop recording"
-        onClick={() => stop(false)}
-        className="shrink-0 bg-brand/10 text-brand hover:bg-brand/20 hover:text-brand"
-      >
-        <Square size={12} weight="fill" aria-hidden />
-      </Button>
-      <AudioWaveform
-        data={WAVEFORM_DATA}
-        playing
-        label="Recording waveform"
-        className="h-5 w-16 max-w-none shrink-0"
+      <IconButton
+        label={recording ? "Stop recording" : "Voice input"}
+        icon={
+          recording ? (
+            <Square weight="fill" aria-hidden />
+          ) : (
+            <Microphone weight="light" aria-hidden />
+          )
+        }
+        pressed={recording}
+        disabled={disabled}
+        onClick={() => (recording ? stop(false) : start())}
+        className={cn(
+          "max-sm:min-h-11 max-sm:min-w-11",
+          recording && "bg-rx-rose/10 text-rx-rose hover:bg-rx-rose/20 hover:text-rx-rose",
+        )}
       />
       <span
-        role="timer"
-        aria-label={`Recording, ${formatted}`}
-        className="font-dotmatrix text-xs text-brand tabular-nums"
+        aria-hidden={!recording}
+        inert={!recording}
+        data-slot="voice-input-recording"
+        className={cn(
+          "grid min-w-0 transition-[grid-template-rows,grid-template-columns,opacity] duration-200 ease-[var(--ease-smooth)] motion-reduce:transition-none",
+          recording
+            ? "[grid-template-rows:1fr] [grid-template-columns:1fr] opacity-100"
+            : "[grid-template-rows:0fr] [grid-template-columns:0fr] opacity-0",
+        )}
       >
-        {formatted}
+        <span className="min-h-0 min-w-0 overflow-hidden">
+          <span className="inline-flex items-center gap-2 rounded-full bg-rx-rose/10 py-0.5 pr-1 pl-1.5">
+            <AudioWaveform
+              data={WAVEFORM_DATA}
+              playing={recording}
+              label="Recording waveform"
+              className="h-5 w-16 max-w-none shrink-0 [&_span]:bg-rx-rose"
+            />
+            <span
+              role="timer"
+              aria-label={`Recording, ${formatted}`}
+              className="font-dotmatrix text-xs text-rx-rose tabular-nums"
+            >
+              {formatted}
+            </span>
+            <Button
+              size="sm"
+              aria-label="Use transcript"
+              disabled={disabled}
+              onClick={() => stop(true)}
+              className="max-sm:min-h-11 shrink-0"
+            >
+              Use
+            </Button>
+          </span>
+        </span>
       </span>
-      <Button
-        size="sm"
-        aria-label="Use transcript"
-        onClick={() => stop(true)}
-        className="shrink-0"
-      >
-        Use
-      </Button>
     </span>
   )
 }

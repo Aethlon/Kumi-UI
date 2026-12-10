@@ -50,7 +50,7 @@ Approve and Deny are real Buttons with visible text labels and the standard focu
 
 ## Motion
 
-The morph between pending and resolved is a layout animation over 0.25s with the smooth ease: the card fades and shifts 6px as its height settles, with no spring overshoot. Under the global reduced-motion rules the transition collapses to an instant swap. The decision should feel like a receipt being stamped, not an element being flung.
+The morph between pending and resolved is a 0.25s layout animation with the smooth ease: the card fades and shifts 6px as its height settles, and the decision icon pops in with `s02-check-pop`. The resolved row is a polite live region, so the outcome is announced, not just drawn. `useReducedMotion` collapses the whole morph (no entrance, no exit delay) so the final state renders instantly when the user requests less motion. The decision should feel like a receipt being stamped, not an element being flung.
 
 ## When to use
 

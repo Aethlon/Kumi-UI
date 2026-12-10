@@ -50,3 +50,9 @@ Slots: `badge-row`, `badge-row-item`, `badge-row-overflow`. An empty `items` arr
 
 - Do set `max` from the densest surface the row appears on (mobile first).
 - Don't encode meaning in the overflow count alone - the full set belongs in a detail view.
+
+## Micro-interactions
+
+- Badges reveal (fade + 8px rise, `s02-reveal`) over 200ms when they mount (e.g. a tag is added).
+- The overflow `+N` count re-keys and reveals over 250ms whenever the hidden count changes (`data-count`); the accessible name is always "N more".
+- Count motion is decoration only: the folded count is text and is announced live by the example readout.

@@ -77,7 +77,7 @@ function ListComposer({
   }
 
   return (
-    <div data-slot="list-composer" className={cn(listComposerVariants({ variant, size }), className)} {...props}>
+    <div data-slot="list-composer" data-item-count={items.length} className={cn(listComposerVariants({ variant, size }), className)} {...props}>
       <div className="flex flex-wrap items-start justify-between gap-2">
         <div className="min-w-0">
           <label htmlFor={textId} className="text-sm font-normal text-foreground">
@@ -85,8 +85,10 @@ function ListComposer({
           </label>
           <p className="text-xs font-normal text-muted-foreground">Press Enter in an item to add the next one.</p>
         </div>
-        <Badge variant="outline" className="font-dotmatrix" aria-live="polite">
-          {items.filter((item) => item.trim()).length} items
+        <Badge variant="outline" className="font-dotmatrix tabular-nums" aria-live="polite">
+          <span key={items.length} className="s02-pop-in inline-block">
+            {items.filter((item) => item.trim()).length} items
+          </span>
         </Badge>
       </div>
 
@@ -117,7 +119,11 @@ function ListComposer({
 
       <ul className="flex flex-col gap-1.5">
         {items.map((item, index) => (
-          <li key={index} className="flex items-center gap-2">
+          <li
+            key={index}
+            className="s02-pop-in flex items-center gap-2"
+            style={{ animationDelay: `${Math.min(index, 9) * 30}ms` }}
+          >
             <span className="w-6 shrink-0 text-center font-dotmatrix text-sm text-muted-foreground" aria-hidden="true">
               {kind === "numbered" ? `${index + 1}.` : "•"}
             </span>
@@ -146,6 +152,7 @@ function ListComposer({
               disabled={disabled || index === 0}
               aria-label={`Move item ${index + 1} up`}
               onClick={() => moveItem(index, -1)}
+              className="max-sm:min-h-11 max-sm:min-w-11"
             >
               <CaretUp weight="light" data-icon="inline-start" />
             </Button>
@@ -156,6 +163,7 @@ function ListComposer({
               disabled={disabled || index === items.length - 1}
               aria-label={`Move item ${index + 1} down`}
               onClick={() => moveItem(index, 1)}
+              className="max-sm:min-h-11 max-sm:min-w-11"
             >
               <CaretDown weight="light" data-icon="inline-start" />
             </Button>
@@ -166,6 +174,7 @@ function ListComposer({
               disabled={disabled || items.length <= 1}
               aria-label={`Remove item ${index + 1}`}
               onClick={() => setItems((prev) => prev.filter((_, i) => i !== index))}
+              className="max-sm:min-h-11 max-sm:min-w-11"
             >
               <X weight="light" data-icon="inline-start" />
             </Button>
@@ -174,7 +183,7 @@ function ListComposer({
       </ul>
 
       <div>
-        <Button type="button" size="sm" variant="outline" disabled={disabled} onClick={() => addItem()}>
+        <Button type="button" size="sm" variant="outline" disabled={disabled} onClick={() => addItem()} className="max-sm:min-h-11">
           <Plus weight="light" data-icon="inline-start" />
           Add item
         </Button>
@@ -195,7 +204,7 @@ function ListComposer({
         <p className="font-dotmatrix text-xs text-muted-foreground" aria-live="polite">
           {kind === "numbered" ? "1." : "-"} format
         </p>
-        <Button type="button" size="sm" disabled={disabled} onClick={insertList}>
+        <Button type="button" size="sm" disabled={disabled} onClick={insertList} className="max-sm:min-h-11">
           Insert list
         </Button>
       </div>

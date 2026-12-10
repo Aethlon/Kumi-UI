@@ -18,4 +18,17 @@ describe("CompactComposer", () => {
     fireEvent.click(screen.getByRole("button", { name: "Send message" }))
     expect(onSubmit).toHaveBeenCalledWith("picked up")
   })
+
+  it("tweens the status dot and swaps the printed word when disabled", () => {
+    const { container, rerender } = render(<CompactComposer />)
+    let root = container.querySelector('[data-slot="compact-composer"]')
+    expect(root?.getAttribute("data-state")).toBe("idle")
+    expect(root?.className).toContain("motion-reduce:transition-none")
+    rerender(<CompactComposer disabled />)
+    root = container.querySelector('[data-slot="compact-composer"]')
+    expect(root?.getAttribute("data-state")).toBe("disabled")
+    expect(root?.getAttribute("data-disabled")).toBe("true")
+    expect(screen.getByText("DISABLED")).toBeTruthy()
+    expect(screen.queryByText("READY")).toBeNull()
+  })
 })

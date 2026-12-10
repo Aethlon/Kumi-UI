@@ -34,6 +34,8 @@ function ComposerField({
   const lines = Math.max(1, current.split("\n").length)
   const rows = Math.min(lines, Math.max(1, maxRows))
   const showCounter = Boolean(maxLength && !hideCounter)
+  const atLimit = maxLength !== undefined && current.length >= maxLength
+  const nearLimit = maxLength !== undefined && !atLimit && current.length >= maxLength * 0.9
 
   function update(next: string) {
     if (value === undefined) setInternal(next)
@@ -81,14 +83,20 @@ function ComposerField({
       {showCounter ? (
         <div
           data-slot="composer-field-counter"
+          data-over-limit={atLimit || undefined}
+          data-near-limit={nearLimit || undefined}
           className={cn(
-            "px-2.5 pb-0.5 text-right font-dotmatrix text-[0.65rem] tabular-nums transition-colors duration-150 ease-[var(--ease-snappy)]",
-            maxLength !== undefined && current.length >= maxLength
-              ? "text-destructive"
-              : "text-muted-foreground"
+            "px-2.5 pb-0.5 text-right font-dotmatrix text-[0.65rem] tabular-nums transition-colors duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none",
+            atLimit ? "text-rx-rose" : nearLimit ? "text-rx-amber" : "text-muted-foreground"
           )}
         >
           {current.length}/{maxLength}
+          {atLimit ? (
+            <span role="status" className="sr-only">
+              {" "}
+              character limit reached
+            </span>
+          ) : null}
         </div>
       ) : null}
     </div>

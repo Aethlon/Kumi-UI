@@ -65,7 +65,7 @@ function AppHeaderSearch({ className, ...props }: AppHeaderSearchProps) {
         aria-hidden="true"
         className="pointer-events-none absolute top-1/2 left-2.5 -translate-y-1/2 text-muted-foreground"
       />
-      <Input type="search" className="h-8 min-h-8 pl-8" {...props} />
+      <Input type="search" className="h-8 min-h-8 pl-8 pointer-coarse:min-h-11" {...props} />
     </div>
   )
 }

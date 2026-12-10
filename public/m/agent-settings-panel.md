@@ -38,8 +38,12 @@ export default function AgentSettingsPanelDemo() {
 
 ## API
 
+- `defaultSettings` — `Partial<AgentSettings>`. Initial values for the uncontrolled panel.
+- `settings` — `AgentSettings`. Controlled values; the panel renders these instead of its internal state.
+- `onSettingsChange` — `(settings: AgentSettings) => void`. Fires on every edit, controlled or not.
+- `tools` / `availableTools` — `string[]`. Tool names offered as toggle chips.
+- `onSave` — `(settings: AgentSettings) => void`. Receives the saved snapshot.
 - `className` — string. Additional classes merged onto the root element.
-- `children` — ReactNode. Content rendered inside the component, where it accepts children.
 - Native props — standard HTML attributes for the underlying element (such as `id`, `aria-label`, and event handlers) are forwarded where the component renders a native element.
 
 ## Accessibility
@@ -52,10 +56,9 @@ export default function AgentSettingsPanelDemo() {
 
 ## Motion
 
-- State morphs (pending → approved, running → complete) fade and shift a few pixels with ease-smooth.
-- Spinners and breathing dots are the only continuous motion, and they stop when the state settles.
-- prefers-reduced-motion is honoured globally, so motion collapses for users who request it.
-- Transitions are eased tweens only — never spring physics.
+- Tool chips press to `scale(0.97)` and keep a 44px touch target; the tool count and temperature readout re-key so each change fades in over 180ms.
+- The "settings saved" banner reveals with `grid-template-rows: 0fr → 1fr` plus opacity and collapses (still mounted, `inert`) as soon as a field changes.
+- `prefers-reduced-motion` collapses every fade and reveal to the end state.
 
 ## When to use
 

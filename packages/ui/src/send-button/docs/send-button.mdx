@@ -35,16 +35,15 @@ export default function SendButtonDemo() {
 
 ## Accessibility
 
-- The textarea carries an aria-label; send state is disabled (not just dimmed) when empty.
-- Focus-within lifts the whole surface so keyboard users can see where they are.
-- Keyboard: `Enter` — Send the prompt; `Shift+Enter` — Insert a newline.
+- The icon-only control always carries a stateful accessible name (`Send message` / `Stop generating`); the disabled state is a real `disabled` (plus `aria-disabled`) while idle.
+- 44px touch target on phones; visible focus ring from the shared Button primitive.
+- The two glyphs are `aria-hidden` layers, so the name never doubles.
 
 ## Motion
 
-- The surface lifts its shadow on focus-within (200ms, ease-smooth); the textarea auto-grows to its content.
-- Send / stop states cross-fade in the same control — the bar never changes size.
-- prefers-reduced-motion is honoured globally, so motion collapses for users who request it.
-- Transitions are eased tweens only — never spring physics.
+- Send and stop crossfade inside the same control (opacity + translate + scale, 200ms `--ease-smooth`) so the button never changes size.
+- The control depresses to 0.98 on press and eases back; `prefers-reduced-motion` collapses both the crossfade and the press tween to their end states.
+- The living example cycles send → stop → send every ~2.6s, pauses on hover or focus, and hands over permanently once you interact.
 
 ## When to use
 

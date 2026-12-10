@@ -35,7 +35,7 @@ function SectionFooter({
           <div data-slot="section-footer-row" className={sectionFooterContentVariants({ align })}>
             <div className={cn("flex min-w-0 flex-col gap-1", align === "center" && "items-center")}>
               {note ? (
-                <p data-slot="section-footer-note" className="text-sm font-normal text-foreground">
+                <p data-slot="section-footer-note" className="text-sm font-normal text-pretty text-foreground">
                   {note}
                 </p>
               ) : null}

@@ -30,6 +30,12 @@ import { SkipLink } from "@kumi/ui/skip-link"
 - Rendered as a real `<a>`; hidden with clip/path only, revealed on `:focus` with a visible ring.
 - On activation, focus moves to the target (given `tabIndex={-1}` if missing) so screen-reader and keyboard users land in the content, not just scroll to it.
 - Keep it as the first focusable element on the page.
+- On touch screens the revealed link grows to a 44px target; press feedback is a background shift.
+
+## Motion
+
+- The revealed link fades in with `s02-overlay-in` (eased tween, collapsed under `prefers-reduced-motion`).
+- The example autoplays a calm variant/target loop (~2.6s), pauses on hover or focus, hands over permanently on interaction, and stays static under reduced motion.
 
 ## Do / Don't
 

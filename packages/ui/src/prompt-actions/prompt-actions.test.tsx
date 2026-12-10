@@ -31,9 +31,13 @@ describe("PromptActions", () => {
 
   it("swaps to stop while streaming and keeps stop enabled", () => {
     const onStop = vi.fn()
-    render(<PromptActions streaming canSend={false} onStop={onStop} onSubmit={() => {}} />)
+    const { container } = render(<PromptActions streaming canSend={false} onStop={onStop} onSubmit={() => {}} />)
     const stop = screen.getByRole("button", { name: "Stop generating" }) as HTMLButtonElement
     expect(stop.disabled).toBe(false)
+    const root = container.querySelector('[data-slot="prompt-actions"]')
+    expect(root?.getAttribute("data-state")).toBe("streaming")
+    expect(root?.getAttribute("aria-busy")).toBe("true")
+    expect(screen.getByRole("status").textContent).toBe("Agent running")
     fireEvent.click(stop)
     expect(onStop).toHaveBeenCalledTimes(1)
   })

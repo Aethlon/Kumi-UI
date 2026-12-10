@@ -20,7 +20,7 @@ export const logoStripVariants = cva(
 )
 
 export const logoStripItemVariants = cva(
-  "inline-flex min-w-0 max-w-full items-center gap-2 rounded-lg px-3 py-2 text-sm font-normal text-muted-foreground transition-[background-color,border-color,color,transform] duration-200 ease-[var(--ease-snappy)] outline-none",
+  "inline-flex min-h-11 min-w-0 max-w-full items-center gap-2 rounded-lg px-3 py-2 text-sm font-normal text-muted-foreground transition-[background-color,border-color,color,transform] duration-200 ease-[var(--ease-snappy)] outline-none sm:min-h-0",
   {
     variants: {
       variant: {

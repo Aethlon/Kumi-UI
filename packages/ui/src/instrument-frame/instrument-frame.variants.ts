@@ -29,19 +29,22 @@ export const instrumentFrameBodyVariants = cva(
   },
 )
 
-export const instrumentFrameReadoutValueVariants = cva("font-dotmatrix text-sm", {
-  variants: {
-    tone: {
-      neutral: "text-foreground",
-      brand: "text-brand",
-      emerald: "text-rx-emerald",
-      amber: "text-rx-amber",
-      rose: "text-rx-rose",
-      sky: "text-rx-sky",
+export const instrumentFrameReadoutValueVariants = cva(
+  "font-dotmatrix text-sm tabular-nums transition-colors duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none",
+  {
+    variants: {
+      tone: {
+        neutral: "text-foreground",
+        brand: "text-brand",
+        emerald: "text-rx-emerald",
+        amber: "text-rx-amber",
+        rose: "text-rx-rose",
+        sky: "text-rx-sky",
+      },
     },
+    defaultVariants: { tone: "neutral" },
   },
-  defaultVariants: { tone: "neutral" },
-})
+)
 
 export type InstrumentFrameVariantProps = VariantProps<
   typeof instrumentFrameVariants

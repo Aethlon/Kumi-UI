@@ -38,6 +38,7 @@ function CommentBox({
   const [internal, setInternal] = React.useState(defaultValue)
   const current = value ?? internal
   const hasText = current.trim().length > 0
+  const overLimit = maxLength !== undefined && current.length >= maxLength
   const buttonSize = size === "sm" ? "sm" : "default"
 
   function update(next: string) {
@@ -62,6 +63,7 @@ function CommentBox({
     <div
       data-slot="comment-box"
       data-disabled={disabled || undefined}
+      data-state={hasText ? "ready" : "empty"}
       className={cn(commentBoxVariants({ variant, size }), disabled && "opacity-60", className)}
     >
       <label htmlFor={fieldId} className="sr-only">
@@ -88,15 +90,17 @@ function CommentBox({
         maxLength={maxLength}
         autoFocus={autoFocus}
         rows={rows}
-        className="min-h-0 w-full resize-y bg-transparent px-2.5 pt-1.5 pb-2 text-sm font-normal text-foreground shadow-none outline-none hover:bg-transparent focus-visible:bg-transparent focus-visible:text-foreground focus-visible:shadow-none focus-visible:outline-none"
+        className="min-h-0 w-full resize-y overscroll-contain bg-transparent px-2.5 pt-1.5 pb-2 text-sm font-normal text-foreground shadow-none outline-none hover:bg-transparent focus-visible:bg-transparent focus-visible:text-foreground focus-visible:shadow-none focus-visible:outline-none"
       />
       <div className="flex flex-wrap items-center gap-x-3 gap-y-1 px-2.5 pt-1 pb-0.5">
         {maxLength ? (
           <span
             data-slot="comment-box-counter"
+            data-state={overLimit ? "full" : "ok"}
+            aria-live="polite"
             className={cn(
-              "font-dotmatrix text-[0.65rem] tabular-nums transition-colors duration-150 ease-[var(--ease-snappy)]",
-              current.length >= maxLength ? "text-destructive" : "text-muted-foreground"
+              "font-dotmatrix text-[0.65rem] tabular-nums transition-colors duration-150 ease-[var(--ease-snappy)] motion-reduce:transition-none",
+              overLimit ? "text-destructive" : "text-muted-foreground"
             )}
           >
             {current.length}/{maxLength}

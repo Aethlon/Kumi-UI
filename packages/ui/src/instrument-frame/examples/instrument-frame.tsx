@@ -1,52 +1,50 @@
 import * as React from "react"
 
-import { Button } from "@kumi/ui/button"
 import { InstrumentFrame } from "@kumi/ui/instrument-frame"
 
-export default function InstrumentFrameExample() {
-  const [playing, setPlaying] = React.useState(true)
-  const [tick, setTick] = React.useState(0)
+/* Living preview: a calm autoplay of the primary state change. It pauses on
+   hover/focus, hands over permanently on the first user interaction, and stays
+   static under prefers-reduced-motion. */
+function useLivingLoop(step: () => void, intervalMs = 2400) {
+  const [paused, setPaused] = React.useState(false)
+  const [handedOver, setHandedOver] = React.useState(false)
+  const stepRef = React.useRef(step)
+  stepRef.current = step
+  const reduceMotion =
+    typeof window !== "undefined" &&
+    !!window.matchMedia?.("(prefers-reduced-motion: reduce)").matches
 
   React.useEffect(() => {
-    if (!playing) return
-    const id = window.setInterval(() => {
-      setTick((value) => value + 1)
-    }, 1000)
-    return () => window.clearInterval(id)
-  }, [playing])
+    if (paused || handedOver || reduceMotion) return
+    const timer = window.setInterval(() => stepRef.current(), intervalMs)
+    return () => window.clearInterval(timer)
+  }, [paused, handedOver, reduceMotion, intervalMs])
+
+  return {
+    "data-autoplay": handedOver ? "handed-over" : reduceMotion ? "static" : paused ? "paused" : "on",
+    onMouseEnter: () => setPaused(true),
+    onMouseLeave: () => setPaused(false),
+    onFocus: () => setPaused(true),
+    onBlur: () => setPaused(false),
+    onPointerDown: () => setHandedOver(true),
+    onKeyDown: () => setHandedOver(true),
+  }
+}
+
+export default function InstrumentFrameExample() {
+  const [tick, setTick] = React.useState(0)
+  const loop = useLivingLoop(() => setTick((value) => value + 1))
 
   const cpu = 38 + (tick % 7)
   const mem = 61 + (tick % 5)
   const queue = 2 + (tick % 3)
 
   return (
-    <div className="flex w-full max-w-lg flex-col gap-3">
-      <div className="flex flex-wrap gap-1.5" role="group" aria-label="Instrument controls">
-        <Button
-          type="button"
-          size="sm"
-          variant={playing ? "secondary" : "default"}
-          aria-pressed={playing}
-          onClick={() => setPlaying((value) => !value)}
-          className="min-h-9 flex-1 sm:min-h-7 sm:flex-none"
-        >
-          {playing ? "Pause telemetry" : "Resume telemetry"}
-        </Button>
-        <Button
-          type="button"
-          size="sm"
-          variant="secondary"
-          onClick={() => setTick(0)}
-          className="min-h-9 flex-1 sm:min-h-7 sm:flex-none"
-        >
-          Reset readouts
-        </Button>
-      </div>
+    <div className="flex w-full max-w-lg flex-col gap-3" {...loop}>
       <InstrumentFrame
         title="Run telemetry"
         meta="#A013F"
-        statusLabel={playing ? "Live" : "Paused"}
-        live={playing}
+        statusLabel="Live"
         readouts={[
           { label: "CPU", value: `${cpu}%`, tone: "brand" },
           { label: "Memory", value: `${mem}%`, tone: "neutral" },
@@ -63,17 +61,17 @@ export default function InstrumentFrameExample() {
         }
       >
         <p className="text-sm font-normal text-foreground">
-          Readouts update every second while live.
+          Readouts advance on a calm interval while the instrument is live.
         </p>
         <p className="text-sm font-normal text-muted-foreground">
-          Pause freezes the values above; the frame chrome stays put.
+          The frame chrome stays put; only the dotmatrix values tween.
         </p>
       </InstrumentFrame>
       <p
         aria-live="polite"
         className="font-dotmatrix text-xs tracking-widest text-muted-foreground uppercase"
       >
-        {playing ? "Live" : "Paused"} - tick {tick}
+        Live - tick {tick}
       </p>
     </div>
   )

@@ -40,6 +40,7 @@ import { PageHeader } from "@kumi/ui/page-header"
 
 - Exactly one `h1` per page: pass `headingLevel={2}` when nested under another h1.
 - Actions stay real buttons/links; breadcrumb separators are aria-hidden.
+- The title, eyebrow and actions stage their entrance (`s02-pop-in`); the example autoplays a calm tab cycle that pauses on hover/focus, hands over on interaction and parks under `prefers-reduced-motion`.
 
 ## Do / Don't
 

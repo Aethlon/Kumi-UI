@@ -21,7 +21,7 @@
     "responsive": true,
     "reducedMotion": true
   },
-  "registryDependencies": ["button"],
+  "registryDependencies": ["utils", "button"],
   "tags": ["composer", "microphone", "voice", "press-and-hold"],
   "variants": {
     "variant": ["default", "quiet"],

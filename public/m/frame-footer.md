@@ -33,6 +33,7 @@ Slots: `frame-footer`, `frame-footer-content`, `frame-footer-meta`, `frame-foote
 
 - Renders a semantic `<footer>` element; scoped inside a panel it is not a page contentinfo landmark.
 - Content and actions wrap at 390px instead of overflowing; actions keep their own visible `focus-visible` rings.
+- A changed `meta` value re-mounts its cell and settles in with a 200ms tween (`s02-item-in`), so counts and timestamps are readable as they update.
 - Colour transitions are eased tweens and collapse under `prefers-reduced-motion`.
 
 ## Do / don't

@@ -42,6 +42,11 @@ Slots: `agent-badge` (with `data-status`, `data-tone`), inner `agent-status-pill
 - Status is always text, never colour alone.
 - Badges are passive; do not make them clickable — use `Button` for actions.
 
+## Motion
+
+- A status change re-enters the pill with a 300ms eased pop, and the text swaps with a short rise-and-fade instead of snapping.
+- Tonal hues cross-fade over 150ms; everything collapses under `prefers-reduced-motion`.
+
 ## Do / don't
 
 - Do keep labels to one short token (`ATLAS-2`, `REVIEWER`).

@@ -9,7 +9,7 @@
   "status": "stable",
   "files": [
     {
-      "path": "packages/ui/src/core/aspect-ratio/aspect-ratio.tsx",
+      "path": "packages/ui/src/aspect-ratio/aspect-ratio.tsx",
       "type": "registry:ui"
     }
   ],

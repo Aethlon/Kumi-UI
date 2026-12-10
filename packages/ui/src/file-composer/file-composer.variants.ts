@@ -1,7 +1,7 @@
 import { cva, type VariantProps } from "class-variance-authority"
 
 export const fileComposerVariants = cva(
-  "w-full min-w-0 rounded-2xl border text-sm font-normal text-foreground transition-[background-color,box-shadow] duration-200 ease-[var(--ease-snappy)]",
+  "w-full min-w-0 rounded-2xl border text-sm font-normal text-foreground transition-[background-color,border-color,box-shadow,transform] duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none",
   {
     variants: {
       variant: {

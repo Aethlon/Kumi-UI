@@ -31,6 +31,7 @@ function AspectRatio({
     <div
       data-slot="aspect-ratio"
       data-preset={preset}
+      data-ratio={resolvedRatio}
       style={
         {
           ...style,

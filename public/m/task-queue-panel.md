@@ -41,6 +41,13 @@ export default function Demo() {
 - Remove and Clear are real buttons with task-specific labels ("Remove Wire the theme toggles").
 - Assignee marks are decorative; the assignee name is supplied as screen-reader text.
 - The ordered list conveys dispatch position; priority is text on a badge, never colour alone.
+- Remove and Clear are real buttons with task-specific labels ("Remove Wire the theme toggles") and 44px touch targets.
+- A row that is leaving is marked `aria-hidden` and `inert`, so focus never lands on it mid-exit.
+
+## Motion
+
+- Rows stage in on mount (`s02-list-in`, ≤290ms total).
+- A removed row fades and slides out for 200ms (`--ease-exit`) before it unmounts; the queued count drops immediately and rolls (keyed 240ms tween). Under `prefers-reduced-motion` the exit is skipped and everything renders at its end state.
 
 ## When to use
 

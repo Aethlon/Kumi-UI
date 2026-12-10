@@ -38,13 +38,16 @@ import { ChainOfThoughtView } from "@kumi/ui/chain-of-thought-view"
 
 ## Accessibility
 
-- Each step is a disclosure button with `aria-expanded`; the numbered node is decorative (`aria-hidden`).
+- Each step is a disclosure button with `aria-expanded` and `aria-controls`; the numbered node is decorative (`aria-hidden`).
 - Durations, confidence, and tool counts are printed text; confidence also exposes `role="meter"` when expanded.
 - Expand-all is a pressed-state button reflecting whether every step is open.
+- Collapsed bodies stay mounted for the height tween but are `inert` and `aria-hidden`, so they leave the tab order and the accessibility tree.
 
 ## Motion
 
-- Chevron rotation and confidence bars use eased tweens; reduced-motion is honoured globally.
+- Step bodies reveal on a `grid-template-rows: 0fr → 1fr` tween plus opacity driven by the open state; the confidence meter fills only while its step is open (both `--ease-smooth`, collapsed under reduced motion).
+- Steps cascade in at 40ms intervals (capped at 240ms), the chevron rotates on open, and the numbered node and confidence tone tween between states.
+- Triggers keep a 44px touch target on phones and give press feedback (`active:scale-[0.99]`).
 
 ## When to use
 

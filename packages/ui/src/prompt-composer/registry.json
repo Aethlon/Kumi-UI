@@ -9,7 +9,7 @@
   "status": "stable",
   "files": [
     {
-      "path": "packages/ui/src/composer/prompt-composer/prompt-composer.tsx",
+      "path": "packages/ui/src/prompt-composer/prompt-composer.tsx",
       "type": "registry:ui"
     }
   ],

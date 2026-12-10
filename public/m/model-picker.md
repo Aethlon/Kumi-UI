@@ -1,6 +1,6 @@
 # Model picker
 
-Popover model menu with quality and speed bars, price and extended thinking. Composer components form the prompt-input surface and its slots.
+A popover model roster: each row names the model and provider, prints its price, meters quality and speed, and marks the active choice with a check. A footer switch toggles extended thinking and surfaces the hovered model's time-to-first-token.
 
 ## Installation
 
@@ -14,48 +14,45 @@ npx shadcn@latest add @kumi/model-picker
 import { ModelPicker } from "@kumi/ui/model-picker"
 
 export default function ModelPickerDemo() {
-  const [value, setValue] = useState("meridian-flash")
-
+  const [value, setValue] = React.useState("meridian-flash")
   return (
-    <div className="flex flex-col items-start gap-3">
-      <ModelPicker models={MODELS} value={value} onChange={setValue} />
-      <p className="font-dotmatrix text-xs text-muted-foreground uppercase">
-        Selected {value}
-      </p>
-    </div>
+    <ModelPicker
+      models={[
+        { id: "meridian-pro", label: "Meridian Pro", provider: "Lumen", quality: 0.94, speed: 0.48, price: "$6 / 1M", ttft: "820ms" },
+        { id: "meridian-flash", label: "Meridian Flash", provider: "Lumen", quality: 0.78, speed: 0.92, price: "$0.80 / 1M", ttft: "180ms" },
+      ]}
+      value={value}
+      onChange={setValue}
+    />
   )
 }
 ```
 
 ## API
 
-- `className` — string. Additional classes merged onto the root element.
-- `children` — ReactNode. Content rendered inside the component, where it accepts children.
-- Native props — standard HTML attributes for the underlying element (such as `id`, `aria-label`, and event handlers) are forwarded where the component renders a native element.
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `models` | `ModelPickerModel[]` | — | Roster: `{ id, label, provider, quality, speed, price, ttft? }` (quality/speed are `0–1`) |
+| `value` / `defaultValue` / `onChange` | `string` / handler | first model | Selected model id |
+| `extendedThinking` / `defaultExtendedThinking` / `onExtendedThinkingChange` | `boolean` / handler | `false` | Footer switch state |
+| `placeholder` | `string` | `Select model` | Trigger text with no selection |
+| `className` | `string` | — | Classes merged onto the inline root |
+
+`ModelPickerModel` is exported for rosters built elsewhere.
 
 ## Accessibility
 
-- The textarea carries an aria-label; send state is disabled (not just dimmed) when empty.
-- Focus-within lifts the whole surface so keyboard users can see where they are.
-- Keyboard: `Enter` — Send the prompt; `Shift+Enter` — Insert a newline.
+- The trigger is a named `Select model` button with `aria-expanded`; rows are buttons with `aria-pressed` and a full spoken summary (provider, quality, speed, price).
+- The active row also prints a visible check, and each meter prints its percentage, so rank never depends on bar color alone.
+- The popover is a Base UI surface: Escape closes it, focus returns to the trigger, and the footer switch is a labelled `switch`.
 
 ## Motion
 
-- The surface lifts its shadow on focus-within (200ms, ease-smooth); the textarea auto-grows to its content.
-- Send / stop states cross-fade in the same control — the bar never changes size.
-- prefers-reduced-motion is honoured globally, so motion collapses for users who request it.
-- Transitions are eased tweens only — never spring physics.
+- The popover stages `s02-menu-in` / `s02-menu-out` from the primitive; the chevron rotates 200ms.
+- The selected check pops (`s02-check-pop`), the hovered latency readout pops in, and meter segments tween their tone with a 30ms per-segment delay.
+- Rows and the trigger keep 44px touch targets on phones; everything collapses under `prefers-reduced-motion`.
 
-## When to use
+## Do / Don't
 
-- Prompt input is a system: tray, modes, model and send state.
-- Keep the bar under ~72px tall on mobile.
-
-## When not to use
-
-- For plain comments between people — a simple textarea is enough.
-
-## Related
-
-- [`emoji-picker`](#/docs/emoji-picker) — Emoji picker
-- [`attachment-preview`](#/docs/attachment-preview) — Attachment preview
+- Do keep `quality` and `speed` normalized to `0–1`; the meter clamps and prints percentages.
+- Don't use it for a static pricing table; it is a picker with one active value.

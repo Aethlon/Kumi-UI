@@ -34,16 +34,15 @@ export default function SlashCommandMenuDemo() {
 
 ## Accessibility
 
-- The textarea carries an aria-label; send state is disabled (not just dimmed) when empty.
-- Focus-within lifts the whole surface so keyboard users can see where they are.
-- Keyboard: `Enter` — Send the prompt; `Shift+Enter` — Insert a newline.
+- The search field is labelled (`Search commands`) and the list is a labelled command listbox driven by cmdk: type to filter, `↑`/`↓` to move the highlight, `Enter` to run.
+- Selecting a command clears the query and returns focus to the field.
+- Items keep 44px touch targets on phones and a visible highlight for both pointer and keyboard.
 
 ## Motion
 
-- The surface lifts its shadow on focus-within (200ms, ease-smooth); the textarea auto-grows to its content.
-- Send / stop states cross-fade in the same control — the bar never changes size.
-- prefers-reduced-motion is honoured globally, so motion collapses for users who request it.
-- Transitions are eased tweens only — never spring physics.
+- The command list staggers in (`s02-list-in`) and items ease their highlight (150ms, `--ease-snappy`) with a 0.98 press.
+- Long lists scroll inside the panel (`overscroll-contain`) instead of pushing the page at 390px.
+- `prefers-reduced-motion` collapses the stagger and press tweens to their end states; the living example refreshes the list every ~2.6s, pauses on hover or focus, and hands over permanently once you interact.
 
 ## When to use
 

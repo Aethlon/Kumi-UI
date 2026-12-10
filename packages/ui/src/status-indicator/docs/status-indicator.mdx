@@ -32,6 +32,11 @@ export default function StatusIndicatorDemo() {
 - `children` — ReactNode. Content rendered inside the component, where it accepts children.
 - Native props — standard HTML attributes for the underlying element (such as `id`, `aria-label`, and event handlers) are forwarded where the component renders a native element.
 
+## Motion
+
+- Dot colours tween at 200ms `--ease-snappy`, the printed word crossfades in on each change, and `running`/`busy` carry a calm breathe that the reduced-motion guard stops.
+- The example autoplays a rotating window of statuses (~2.6s), pauses on hover or focus, hands over permanently on interaction, and stays static under `prefers-reduced-motion`.
+
 ## Accessibility
 
 - Every interactive element keeps a visible focus-visible ring (ring-3, ring/50) — never removed.

@@ -1,28 +1,65 @@
-import { useState } from "react"
+import * as React from "react"
 
-import { Button } from "@kumi/ui/button"
 import { CanvasBoard, CanvasBoardNode } from "@kumi/ui/canvas-board"
 
+const ORDER = ["RELAY-A", "RELAY-B", "RELAY-C"]
+
+/* Living preview: selection walks the canvas on a calm deterministic loop.
+   It pauses on hover/focus, hands over on the first interaction and stays
+   static under prefers-reduced-motion. */
+function useLivingLoop(step: () => void, delay = 2600) {
+  const [paused, setPaused] = React.useState(false)
+  const [handedOver, setHandedOver] = React.useState(false)
+  const stepRef = React.useRef(step)
+  stepRef.current = step
+  const reduced =
+    typeof window !== "undefined" &&
+    !!window.matchMedia?.("(prefers-reduced-motion: reduce)").matches
+
+  React.useEffect(() => {
+    if (paused || handedOver || reduced) return
+    const id = window.setInterval(() => stepRef.current(), delay)
+    return () => window.clearInterval(id)
+  }, [paused, handedOver, reduced, delay])
+
+  return {
+    props: {
+      "data-autoplay": handedOver
+        ? "handed-over"
+        : reduced
+          ? "static"
+          : paused
+            ? "paused"
+            : "running",
+      onMouseEnter: () => setPaused(true),
+      onMouseLeave: () => setPaused(false),
+      onFocus: () => setPaused(true),
+      onBlur: () => setPaused(false),
+      onPointerDown: () => setHandedOver(true),
+      onClick: () => setHandedOver(true),
+      onKeyDown: () => setHandedOver(true),
+    },
+  }
+}
+
 export default function CanvasBoardDemo() {
-  const [dotted, setDotted] = useState(true)
+  const [selected, setSelected] = React.useState<string | null>(null)
+  const loop = useLivingLoop(() =>
+    setSelected((current) => {
+      const index = current ? ORDER.indexOf(current) : -1
+      return ORDER[(index + 1) % ORDER.length]
+    }),
+  )
 
   return (
-    <div className="flex w-full min-w-0 flex-col gap-3">
-      <div className="flex flex-wrap items-center gap-2">
-        <Button
-          type="button"
-          size="sm"
-          variant={dotted ? "default" : "outline"}
-          aria-pressed={dotted}
-          onClick={() => setDotted((value) => !value)}
-        >
-          Dot grid
-        </Button>
-        <span aria-live="polite" className="font-dotmatrix text-xs text-muted-foreground">
-          GRID / {dotted ? "20PX" : "OFF"}
-        </span>
-      </div>
-      <CanvasBoard label="Canvas / 01" meta="3 NODES" dotted={dotted} size="lg">
+    <div {...loop.props} className="w-full min-w-0">
+      <CanvasBoard
+        label="Canvas / 01"
+        meta="3 NODES"
+        selectedId={selected}
+        onSelectedChange={setSelected}
+        size="lg"
+      >
         <CanvasBoardNode nodeId="RELAY-A" label="Relay A" description="INLET / 02" x={6} y={8} />
         <CanvasBoardNode
           nodeId="RELAY-B"

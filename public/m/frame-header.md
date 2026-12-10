@@ -35,6 +35,7 @@ Slots: `frame-header`, `frame-header-title`, `frame-header-description`, `frame-
 
 - Renders a semantic `<header>` element; when scoped inside a bordered panel it is not a page banner.
 - Title text truncates rather than overflowing at 390px; actions keep their own visible `focus-visible` rings from the button primitives.
+- A changed `meta` value re-mounts its cell and settles in with a 200ms tween (`s02-item-in`), so counters and timestamps are readable as they update.
 - Colour transitions are eased tweens and collapse under `prefers-reduced-motion`.
 
 ## Do / don't

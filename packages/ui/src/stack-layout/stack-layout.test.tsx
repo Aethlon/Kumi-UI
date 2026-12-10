@@ -29,5 +29,14 @@ describe("StackLayout", () => {
     const stack = container.querySelector('[data-slot="stack-layout"]')
     expect(stack?.className).toContain("divide-y")
     expect(stack?.className).toContain("items-start")
+    expect(stack?.className).toContain("s02-list-in")
+  })
+
+  it("hands its living loop over after interaction", () => {
+    const { container } = render(<Example />)
+    const root = container.querySelector("[data-autoplay]")
+    expect(root?.getAttribute("data-autoplay")).toBe("static")
+    fireEvent.pointerDown(screen.getByRole("button", { name: "Loose" }))
+    expect(root?.getAttribute("data-autoplay")).toBe("handed-over")
   })
 })

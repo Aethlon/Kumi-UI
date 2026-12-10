@@ -2,7 +2,7 @@ import { ContextMeter } from "@kumi/ui/context-meter"
 
 # ContextMeter
 
-ContextMeter shows how much of an agent's token window is already spoken for: a micro label, a data-face counter such as `68.4K / 128K`, a percentage, and a single bar. At 80 percent or more the percentage and bar turn amber, so a run approaching its limit warns before it has to be compacted or cut short.
+ContextMeter shows how much of an agent's token window is already spoken for: a micro label, a data-face counter such as `68.4K / 128K`, a percentage, and a single bar. At 75 percent or more the percentage and bar turn amber, and at 90 percent they turn rose, so a run approaching its limit warns before it has to be compacted or cut short.
 
 Use it in the composer header, run sidebar, or agent detail view while a conversation is in flight. Optional segments split the bar into what is consuming the window — files, conversation, memory, tools — so the user can see whether trimming history or dropping context would actually help.
 
@@ -45,6 +45,8 @@ import { ContextMeter } from "@kumi/ui/context-meter"
 - `ContextSegment` — the exported segment type.
 - `className` — additional classes merged onto the root element.
 
+The root exposes the reading as data attributes for consumers styling around it: `data-state` (`ok`, `warning` at 75 percent or more, `critical` at 90) and `data-percent`.
+
 ## Accessibility
 
 The bar is a real progressbar with `aria-valuenow`, `aria-valuemin` of 0, `aria-valuemax` of 100, and an `aria-label` taken from `label`. The counter and percentage are plain text, so the value never depends on reading the bar. Segment colours are always paired with legend labels and counts, and each segment also carries a `title` with its token count. The warning state changes the percentage text colour and adds no meaning that the number does not already carry.
@@ -57,7 +59,7 @@ Bar widths transition over 500ms with the smooth ease whenever `used` or the seg
 
 - Beside the PromptComposer or in a run sidebar, tracking one live conversation.
 - Segmented, when users can act on the breakdown: drop files, clear memory, trim history.
-- Long-running agents where watching the window approach 80 percent prevents a hard stop.
+- Long-running agents where watching the window approach its limit prevents a hard stop.
 
 ## When not to use
 

@@ -1,6 +1,6 @@
 # Model selector
 
-Provider-grouped model picker for the composer. Composer components form the prompt-input surface and its slots.
+Provider-grouped model picker for prompt and composer surfaces. Built on the shipped `select` primitive, so it inherits its keyboard contract and staged menu motion.
 
 ## Installation
 
@@ -17,6 +17,7 @@ export default function ModelSelectorDemo() {
   return (
     <ModelSelector
       defaultValue="deepseek-flash"
+      onValueChange={(model) => setModel(model)}
       models={[
         { value: "deepseek-flash", label: "DeepSeek Flash", provider: "DeepSeek", detail: "128K" },
         { value: "deepseek-pro", label: "DeepSeek Pro", provider: "DeepSeek", detail: "128K" },
@@ -29,33 +30,36 @@ export default function ModelSelectorDemo() {
 
 ## API
 
-- `className` — string. Additional classes merged onto the root element.
-- `children` — ReactNode. Content rendered inside the component, where it accepts children.
-- Native props — standard HTML attributes for the underlying element (such as `id`, `aria-label`, and event handlers) are forwarded where the component renders a native element.
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `models` | `ModelOption[]` | - | `{ value, label, provider?, detail? }`; grouped by provider |
+| `value` / `defaultValue` | `string` | - | Controlled or initial model id |
+| `onValueChange` | `(value: string) => void` | - | Fired when a model is picked |
+| `placeholder` | `string` | `"Select model"` | Trigger hint when nothing is picked |
+| `disabled` | `boolean` | `false` | Disables the trigger |
+| `className` | `string` | - | Merged onto the trigger |
 
 ## Accessibility
 
-- The textarea carries an aria-label; send state is disabled (not just dimmed) when empty.
-- Focus-within lifts the whole surface so keyboard users can see where they are.
-- Keyboard: `Enter` — Send the prompt; `Shift+Enter` — Insert a newline.
+- The trigger carries `aria-label="Model"` so it stays named when the selected label truncates.
+- Options are real select items: arrow keys move `data-highlighted` items, Home/End jump, Enter picks, Escape closes.
+- The trigger is a 44px touch target on phones and tightens on desktop.
 
 ## Motion
 
-- The surface lifts its shadow on focus-within (200ms, ease-smooth); the textarea auto-grows to its content.
-- Send / stop states cross-fade in the same control — the bar never changes size.
-- prefers-reduced-motion is honoured globally, so motion collapses for users who request it.
-- Transitions are eased tweens only — never spring physics.
+- Hover, focus and press use a 150ms snappy-ease tween; press settles at `scale(0.98)`.
+- The menu panel stages its enter and exit with the `s02-menu-in` / `s02-menu-out` tiers from the select primitive.
+- `prefers-reduced-motion` collapses every transition and animation to its end state.
 
 ## When to use
 
-- Prompt input is a system: tray, modes, model and send state.
-- Keep the bar under ~72px tall on mobile.
+- Any composer that lets the user choose the model or provider before running.
 
 ## When not to use
 
-- For plain comments between people — a simple textarea is enough.
+- A long, searchable model catalog with pricing and capabilities - use a full command palette instead.
 
 ## Related
 
-- [`agent-mode-selector`](#/docs/agent-mode-selector) — Agent mode selector
-- [`send-button`](#/docs/send-button) — Send button
+- [`select`](#/docs/select) - the underlying menu primitive
+- [`prompt-bar`](#/docs/prompt-bar) - the complete prompt surface

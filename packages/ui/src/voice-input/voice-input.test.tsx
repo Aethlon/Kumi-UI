@@ -1,30 +1,45 @@
-/* Generated smoke test: renders the canonical example from ./examples in
-   jsdom and checks that its aria references resolve. Regenerate with
-   node tooling/scripts/generate-contract-modules.mjs. */
-import { render } from "@testing-library/react"
-import { describe, expect, it } from "vitest"
+import { fireEvent, render, screen } from "@testing-library/react"
+import { describe, expect, it, vi } from "vitest"
 
+import { VoiceInput } from "./voice-input"
 import Example from "./examples/voice-input"
-
-const Story = () => <Example />
 
 describe("voice-input", () => {
   it("renders its canonical example", () => {
-    const { container } = render(<Story />)
-    expect(container).toBeTruthy()
+    const { container } = render(<Example />)
+    expect(container.querySelector('[data-slot="voice-input"]')).toBeTruthy()
   })
 
-  it("keeps aria references resolvable", () => {
-    const { container } = render(<Story />)
-    const attrs = ["aria-labelledby", "aria-describedby"]
+  it("pins the living example under reduced motion (jsdom stub)", () => {
+    const { container } = render(<Example />)
+    expect(container.querySelector('[data-living="static"]')).toBeTruthy()
+  })
 
-    for (const element of container.querySelectorAll(attrs.map((a) => `[${a}]`).join(","))) {
-      for (const attr of attrs) {
-        for (const id of element.getAttribute(attr)?.split(/\s+/).filter(Boolean) ?? []) {
-          const target = container.querySelector(`#${id}`) ?? document.getElementById(id)
-          expect(target, `${attr}=${id} resolves`).toBeTruthy()
-        }
-      }
-    }
+  it("reveals the recording pill inline and hands the transcript over", () => {
+    const onTranscript = vi.fn()
+    const onToggle = vi.fn()
+    const { container } = render(<VoiceInput onTranscript={onTranscript} onToggle={onToggle} />)
+    const root = container.querySelector('[data-slot="voice-input"]')
+    const panel = container.querySelector('[data-slot="voice-input-recording"]')
+    expect(root?.getAttribute("data-state")).toBe("idle")
+    expect(panel?.className).toContain("[grid-template-rows:0fr]")
+    expect(panel?.getAttribute("aria-hidden")).toBe("true")
+
+    fireEvent.click(screen.getByRole("button", { name: "Voice input" }))
+    expect(onToggle).toHaveBeenCalledWith(true)
+    expect(root?.getAttribute("data-state")).toBe("recording")
+    expect(panel?.className).toContain("[grid-template-rows:1fr]")
+    expect(panel?.getAttribute("aria-hidden")).toBe("false")
+    expect(screen.getByRole("timer").getAttribute("aria-label")).toBe("Recording, 00:00")
+
+    fireEvent.click(screen.getByRole("button", { name: "Use transcript" }))
+    expect(onTranscript).toHaveBeenCalledWith("Summarize the relay logs from this morning.")
+    expect(root?.getAttribute("data-state")).toBe("idle")
+  })
+
+  it("honours a controlled recording prop with a 44px mic target", () => {
+    const { container } = render(<VoiceInput recording />)
+    expect(container.querySelector('[data-slot="voice-input"]')?.getAttribute("data-state")).toBe("recording")
+    expect(screen.getByRole("button", { name: "Stop recording" }).className).toContain("max-sm:min-h-11")
   })
 })

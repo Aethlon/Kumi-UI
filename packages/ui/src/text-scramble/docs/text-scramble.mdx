@@ -1,6 +1,13 @@
 # Text scramble
 
-Decode reveal that scrambles glyphs and resolves left to right. Core components are the everyday primitives other Kumi surfaces compose from.
+Deterministic decode reveal: unresolved glyphs flicker through a seeded hash
+while characters resolve left to right (or from the end, or from the centre),
+each one easing from a muted to a full tone as it settles. The final text sits
+invisibly underneath, reserving the exact line box, so glyph swaps never reflow
+the line.
+
+Built from the React Bits **Decrypted Text** and **Scramble** techniques,
+adapted to Kumi tokens and made deterministic (no `Math.random`).
 
 ## Installation
 
@@ -17,13 +24,13 @@ export default function TextScrambleDemo() {
   return (
     <div className="grid gap-4">
       <p className="text-base font-normal text-foreground">
-        <TextScramble text="Agent run initiated" replayOnHover />
+        <TextScramble text="Agent run initiated" loop />
       </p>
       <p className="text-sm font-normal text-muted-foreground">
-        <TextScramble text="RELAY-0420 // EU-WEST-1" mono replayOnHover />
+        <TextScramble text="RELAY-0420 // EU-WEST-1" mono loop />
       </p>
       <p className="text-sm font-normal text-muted-foreground">
-        Hover either line to replay the decode.
+        <TextScramble text="resolve from the centre" revealDirection="center" loop />
       </p>
     </div>
   )
@@ -32,31 +39,50 @@ export default function TextScrambleDemo() {
 
 ## API
 
-- `className` — string. Additional classes merged onto the root element.
-- `children` — ReactNode. Content rendered inside the component, where it accepts children.
-- Native props — standard HTML attributes for the underlying element (such as `id`, `aria-label`, and event handlers) are forwarded where the component renders a native element.
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `text` | `string` | required | Final text. The decode restarts whenever it changes. |
+| `className` | `string` | - | Classes merged onto the root span. |
+| `speed` | `number` | `1` | Reveal multiplier. `1` is ~600ms, `2` ~300ms. |
+| `mono` | `boolean` | `false` | Renders in the dot-matrix face with tabular figures. |
+| `replayOnHover` | `boolean` | `false` | Restarts the decode when the pointer enters. |
+| `loop` | `boolean` | `false` | Repeats the decode after `loopDelayMs`. |
+| `loopDelayMs` | `number` | `2400` | Hold time between loop cycles. |
+| `characters` | `string` | built-in glyph set | Glyph alphabet used for unresolved characters. |
+| `revealDirection` | `"start" \| "end" \| "center"` | `"start"` | Where resolved characters appear first. |
 
 ## Accessibility
 
-- Every interactive element keeps a visible focus-visible ring (ring-3, ring/50) — never removed.
-- Icon-only controls need an aria-label; status must never be conveyed by color alone.
-- Keyboard: `Tab` — Move focus to the control; `Enter / Space` — Activate the focused control.
+- The root carries the final text as its accessible name (`aria-label`); both
+  the visible decode layer and the invisible measuring layer are `aria-hidden`.
+- The settled text is always present in the layout, so the component never
+  collapses or jumps while decoding.
+- `prefers-reduced-motion: reduce` renders the final text immediately with every
+  character resolved; no decode runs and no loop starts.
+- The loop pauses on hover and focus; `replayOnHover` is an explicit opt-in
+  restart, never the only way to see the effect.
 
 ## Motion
 
-- Micro-interactions use ease-snappy (250ms); entrances use ease-smooth (550ms) — eased tweens only, never spring physics.
-- prefers-reduced-motion collapses animation globally; new motion must not fight it.
+- Characters resolve on an `easeInOutCubic` curve; unresolved glyphs change on
+  a 50ms frame bucket, from a seeded hash of `(character, frame, run)`.
+- Each character's opacity eases `0.6 → 1` as it resolves (150–200ms
+  `ease-snappy`), so the settle reads without moving layout.
+- Only glyph content and opacity change. No transform, no width animation.
 
 ## When to use
 
-- Everyday product actions and labels.
-- Compose primitives before reaching for a domain component.
+- Short technical labels, run IDs, status lines and terminal-flavoured text.
+- A heading that should "decrypt" once, or loop calmly in a hero.
 
 ## When not to use
 
-- For domain workflows — use the Conversation, Composer or Agents families.
+- Long prose, code, or anything users need to read while it is still decoding.
+- Numbers that carry live meaning; use count-up for values.
+- Repeatedly on the same screen: many decodes at once read as noise.
 
 ## Related
 
-- [`blur-text`](#/docs/blur-text) — Blur text
-- [`sparkles`](#/docs/sparkles) — Sparkles
+- [`streaming-text`](#/docs/streaming-text) - incremental stream with a caret
+- [`blur-text`](#/docs/blur-text) - blur-to-clear word reveal
+- [`count-up`](#/docs/count-up) - animated numeric value

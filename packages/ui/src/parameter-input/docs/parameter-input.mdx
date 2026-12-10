@@ -21,7 +21,13 @@ Named, typed fields for one composer or run invocation. Each definition renders 
 
 ## Accessibility
 
-Every field is labelled with its parameter name and label (required fields are marked and carry `required`). The boolean control is a toggle button with `aria-pressed`, and the settled count (`2/4 set`) announces politely.
+Every field is labelled with its parameter name and label (required fields are marked and carry `required`, plus a screen-reader "(required)"). The boolean control is a toggle button with `aria-pressed`, and the settled count (`2/4 set`) announces politely.
+
+## Motion
+
+- The settled count pops on change and the fill meter tweens its width over 300ms with the smooth ease; both are driven by the same value record.
+- Text, select and toggle controls are 44px touch targets on phones and tighten on desktop; presses settle at `scale(0.98)`.
+- `prefers-reduced-motion` collapses the meter and pops to their end state.
 
 ## Do / don't
 

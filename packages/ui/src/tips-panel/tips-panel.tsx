@@ -3,13 +3,7 @@ import { ArrowRight, Check } from "@phosphor-icons/react"
 
 import { Button } from "../button/button"
 import { cn } from "@kumi/utils"
-
-interface TipItem {
-  id: string
-  title: string
-  description: string
-  actionLabel: string
-}
+import type { TipItem } from "./tips-panel.types"
 
 function TipsPanel({
   tips,
@@ -23,6 +17,11 @@ function TipsPanel({
   className?: string
 }) {
   const [done, setDone] = React.useState<Record<string, boolean>>({})
+  const total = tips.length
+  const appliedCount = tips.reduce(
+    (count, tip) => count + (done[tip.id] ? 1 : 0),
+    0,
+  )
 
   return (
     <section
@@ -30,15 +29,41 @@ function TipsPanel({
       aria-label={title}
       className={cn("flex w-full max-w-2xl flex-col gap-3", className)}
     >
-      <p className="text-micro">{title}</p>
-      <div className="grid gap-2.5 sm:grid-cols-3">
+      <div className="flex items-center justify-between gap-3">
+        <p className="text-micro">{title}</p>
+        <div className="flex items-center gap-2">
+          <span
+            role="progressbar"
+            aria-label="Tips applied"
+            aria-valuemin={0}
+            aria-valuemax={total}
+            aria-valuenow={appliedCount}
+            className="h-1 w-16 overflow-hidden rounded-full bg-muted"
+          >
+            <span
+              data-slot="tips-panel-progress"
+              className="block h-full rounded-full bg-rx-emerald transition-[width] duration-300 ease-[var(--ease-smooth)] motion-reduce:transition-none"
+              style={{ width: total ? `${(appliedCount / total) * 100}%` : "0%" }}
+            />
+          </span>
+          <span
+            aria-live="polite"
+            className="font-dotmatrix text-[0.65rem] tracking-widest text-muted-foreground uppercase"
+          >
+            {appliedCount}/{total} applied
+          </span>
+        </div>
+      </div>
+      <div className="s02-list-in grid gap-2.5 sm:grid-cols-3">
         {tips.map((tip) => {
           const applied = Boolean(done[tip.id])
           return (
             <div
               key={tip.id}
+              data-slot="tips-panel-item"
+              data-applied={applied ? "true" : "false"}
               className={cn(
-                "flex flex-col justify-between gap-3 rounded-2xl bg-card p-4 shadow-[var(--shadow-card)] transition-opacity duration-200",
+                "group/tip flex flex-col justify-between gap-3 rounded-2xl border border-border/35 bg-card p-4 shadow-[var(--shadow-card)] transition-[opacity,border-color] duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none hover:border-border/60",
                 applied && "opacity-60",
               )}
             >
@@ -51,22 +76,32 @@ function TipsPanel({
               <Button
                 size="xs"
                 variant={applied ? "ghost" : "secondary"}
-                disabled={applied}
+                aria-pressed={applied}
                 onClick={() => {
-                  setDone((prev) => ({ ...prev, [tip.id]: true }))
-                  onApply?.(tip.id)
+                  setDone((prev) => ({ ...prev, [tip.id]: !prev[tip.id] }))
+                  if (!applied) onApply?.(tip.id)
                 }}
-                className="w-fit gap-1"
+                className="w-fit gap-1 active:scale-[0.98] max-sm:min-h-11"
               >
                 {applied ? (
                   <>
-                    <Check size={12} weight="light" aria-hidden />
+                    <Check
+                      size={12}
+                      weight="light"
+                      aria-hidden
+                      className="s02-check-pop"
+                    />
                     Done
                   </>
                 ) : (
                   <>
                     {tip.actionLabel}
-                    <ArrowRight size={12} weight="light" aria-hidden />
+                    <ArrowRight
+                      size={12}
+                      weight="light"
+                      aria-hidden
+                      className="transition-transform duration-150 ease-[var(--ease-snappy)] group-hover/tip:translate-x-0.5 motion-reduce:transition-none"
+                    />
                   </>
                 )}
               </Button>
@@ -79,4 +114,3 @@ function TipsPanel({
 }
 
 export { TipsPanel }
-export type { TipItem }

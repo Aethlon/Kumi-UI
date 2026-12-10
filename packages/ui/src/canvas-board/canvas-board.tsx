@@ -78,9 +78,10 @@ function CanvasBoard({
               ) : null}
               {showReadout ? (
                 <span
+                  key={selectedId ?? "none"}
                   aria-live="polite"
                   data-slot="canvas-board-readout"
-                  className="shrink-0 font-dotmatrix text-xs text-foreground tabular-nums"
+                  className="s02-pop-in shrink-0 font-dotmatrix text-xs text-foreground tabular-nums [animation-duration:var(--duration-tooltip-in)] motion-reduce:animate-none"
                 >
                   SELECTED / {selectedId ?? "NONE"}
                 </span>
@@ -91,7 +92,7 @@ function CanvasBoard({
         <div
           data-slot="canvas-board-surface"
           className={cn(
-            "relative flex min-h-0 flex-1 flex-wrap content-start gap-2 overflow-hidden rounded-lg border border-border/35 p-3",
+            "s02-list-in relative flex min-h-0 flex-1 flex-wrap content-start gap-2 overflow-hidden rounded-lg border border-border/35 p-3",
             variant === "quiet" && "border-transparent",
           )}
           style={
@@ -140,7 +141,7 @@ function CanvasBoardNode({
         onClick?.(event)
       }}
       className={cn(
-        "inline-flex max-w-full items-center gap-2 rounded-lg border border-border/35 bg-card px-3 py-2 text-left text-sm font-normal text-foreground shadow-[var(--shadow-surface)] transition-[background-color,border-color,transform] duration-200 ease-[var(--ease-snappy)] outline-none hover:bg-accent focus-visible:ring-3 focus-visible:ring-ring/50 motion-safe:hover:-translate-y-0.5 disabled:pointer-events-none disabled:opacity-50 data-[selected=true]:border-brand data-[selected=true]:bg-accent",
+        "inline-flex max-w-full items-center gap-2 rounded-lg border border-border/35 bg-card px-3 py-2 text-left text-sm font-normal text-foreground shadow-[var(--shadow-surface)] transition-[background-color,border-color,transform,color] duration-200 ease-[var(--ease-snappy)] outline-none hover:bg-accent focus-visible:ring-3 focus-visible:ring-ring/50 motion-safe:hover:-translate-y-0.5 motion-safe:active:translate-y-0 motion-safe:active:scale-[0.98] disabled:pointer-events-none disabled:opacity-50 data-[selected=true]:border-brand data-[selected=true]:bg-accent max-sm:min-h-11",
         positioned && "absolute",
         className,
       )}
@@ -156,7 +157,12 @@ function CanvasBoardNode({
         ) : null}
       </span>
       {selected ? (
-        <Check size={16} weight="light" aria-hidden className="shrink-0 text-brand" />
+        <Check
+          size={16}
+          weight="light"
+          aria-hidden
+          className="s02-check-pop shrink-0 text-brand"
+        />
       ) : null}
     </button>
   )

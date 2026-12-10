@@ -40,6 +40,12 @@ Severity is a per-finding badge: `error` (destructive), `warning` (secondary), `
 - Rows are native buttons when `onFindingSelect` is set: `Tab` to reach, `Enter`/`Space` to activate, visible focus ring.
 - Severity icons are `aria-hidden`; the badge text and dotmatrix location carry the information.
 
+## Motion
+
+- Findings cascade in with `s02-list-in` (stagger capped at ~300ms); the severity counts and empty state replay a short pop when they change.
+- Selecting a row keeps a visible highlight (`aria-pressed`) with a `150ms` `--ease-snappy` background tween; severity tiles and badges tween their tone when a finding changes.
+- Rows are 44px on touch and compress from `sm:` up; every transition is disabled under `prefers-reduced-motion`.
+
 ## Do / Don't
 
 - Do keep messages to one line; put full diagnostics behind the select action.

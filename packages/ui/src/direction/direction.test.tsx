@@ -24,14 +24,18 @@ describe("Direction", () => {
     const { container } = render(<Example />)
     const wrapper = container.querySelector('[data-slot="direction"]')
     expect(wrapper?.getAttribute("dir")).toBe("ltr")
-    expect(screen.getByText(/dir \/ ltr/)).toBeTruthy()
+    expect(screen.getByText(/Left to right/)).toBeTruthy()
   })
 
-  it("switches the example to RTL from the toggle", () => {
+  it("flips the example to RTL from the keyboard and hands the loop over", () => {
     const { container } = render(<Example />)
-    fireEvent.click(screen.getByRole("button", { name: "Right to left" }))
+    const stage = container.querySelector('[data-autoplay]') as HTMLElement
+    expect(stage.getAttribute("data-autoplay")).toBe("static")
+    const group = screen.getByRole("group", { name: /Reading direction demo/ })
+    fireEvent.keyDown(group, { key: "Enter" })
     expect(container.querySelector('[data-slot="direction"]')?.getAttribute("dir")).toBe("rtl")
-    expect(screen.getByText(/dir \/ rtl/)).toBeTruthy()
+    expect(screen.getByText(/Right to left/)).toBeTruthy()
+    expect(stage.getAttribute("data-autoplay")).toBe("handed-over")
   })
 
   it("exposes and updates direction through useDirection", () => {

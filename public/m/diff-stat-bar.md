@@ -48,3 +48,8 @@ import { DiffStatBar } from "@kumi/ui/diff-stat-bar"
 
 - [`diff-viewer-pro`](#/docs/diff-viewer-pro) — Full diff lines behind the stat
 - [`pr-card`](#/docs/pr-card) — Pull request summary with checks
+
+## Motion
+
+- Segments grow from their left edge once on mount (420ms `--ease-smooth`, 60ms stagger) through the Web Animations API; skipped under `prefers-reduced-motion` and where the API is unavailable.
+- Width changes on data updates tween, and the `+`/`−` counts re-enter when their value changes. Nothing loops.

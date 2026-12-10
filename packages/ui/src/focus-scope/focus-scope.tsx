@@ -80,6 +80,7 @@ function FocusScope({
     <div
       ref={ref}
       data-slot="focus-scope"
+      data-enabled={enabled ? "true" : "false"}
       tabIndex={-1}
       onKeyDown={handleKeyDown}
       className={cn(focusScopeVariants({ variant }), className)}

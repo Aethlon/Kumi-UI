@@ -8,6 +8,7 @@ import {
   Auth05Page,
   Auth06Page,
 } from "./pages/AuthPages"
+import { RequestPage } from "./pages/RequestPage"
 import { Workspace01Page } from "./pages/WorkspacePages"
 
 /*
@@ -73,6 +74,14 @@ export const PAGES_CATALOG: DocsPageEntry[] = [
     family: "Workspace",
     description: "Sidebar, breadcrumb, KPI cards and a live fetch table.",
     Component: Workspace01Page,
+  },
+  {
+    slug: "request",
+    title: "Request a component",
+    family: "Requests",
+    description:
+      "New component, enhancement or bug — build a prefilled GitHub issue from a short form.",
+    Component: RequestPage,
   },
 ]
 

@@ -39,7 +39,7 @@ function BadgeRow({
               key={item.id ?? `${index}-${String(item.label)}`}
               variant={item.variant ?? "secondary"}
               data-slot="badge-row-item"
-              className="s02-pop-in"
+              className="s02-reveal"
               style={{ animationDuration: "200ms" }}
             >
               {item.icon ? (
@@ -63,7 +63,7 @@ function BadgeRow({
             key={hiddenCount}
             aria-hidden
             data-slot="badge-row-count"
-            className="s02-pop-in inline-block tabular-nums"
+            className="s02-reveal inline-block tabular-nums"
             style={{ animationDuration: "250ms" }}
           >
             {overflowText}

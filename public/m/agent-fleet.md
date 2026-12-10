@@ -59,6 +59,8 @@ export default function AgentFleetDemo() {
 
 ## Motion
 
+- Selecting a lead stages its branch cards in; the panel fades out before unmount, and status pills pop on change.
+
 - State morphs (pending → approved, running → complete) fade and shift a few pixels with ease-smooth.
 - Spinners and breathing dots are the only continuous motion, and they stop when the state settles.
 - prefers-reduced-motion is honoured globally, so motion collapses for users who request it.

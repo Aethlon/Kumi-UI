@@ -47,6 +47,11 @@ Rows and unstar buttons are native buttons with visible focus rings and
 explicit `aria-label`s. Touch targets are at least 44px tall on small screens;
 the filled star is decorative (`aria-hidden`) because the label carries meaning.
 
+## Micro-interactions
+
+- Holding a row for 500ms arms a "Confirm unstar" state on its remove button (progress hairline along the row edge) — it never unstars directly, and the click after a committed hold does not jump. The X button is the visible equivalent (clicking it while armed confirms); `Shift+F10` on the focused row arms the same state, Escape disarms it, drift past 8px cancels the hold.
+- Rows press with scale 0.98 over 120ms, stay 44px tall on touch, and the header count re-pops whenever the total changes.
+
 ## Do / Don't
 
 - Do keep stars private by default; never show another user's stars here.

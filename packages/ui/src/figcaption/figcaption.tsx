@@ -13,6 +13,8 @@ function Figcaption({
   return (
     <figcaption
       data-slot="figcaption"
+      data-variant={variant ?? "default"}
+      data-align={align ?? "start"}
       className={cn(figcaptionVariants({ variant, align }), className)}
       {...props}
     >

@@ -32,13 +32,14 @@ function SplitButton({
   disabled?: boolean
 }) {
   return (
-    <div data-slot="split-button" className={cn("inline-flex", className)}>
+    <div data-slot="split-button" className={cn("inline-flex max-w-full", className)}>
       <Button
+        type="button"
         variant={variant}
         size={size}
         onClick={onClick}
         disabled={disabled}
-        className="rounded-r-none"
+        className="rounded-r-none pointer-coarse:min-h-11"
       >
         {label}
       </Button>
@@ -46,17 +47,21 @@ function SplitButton({
         <DropdownMenuTrigger
           render={
             <Button
+              type="button"
               variant={variant}
               size={size}
-              disabled={disabled}
+              disabled={disabled || items.length === 0}
               aria-label="More actions"
-              className="-ml-px rounded-l-none px-1.5"
+              className="group/split-trigger -ml-px rounded-l-none px-1.5 pointer-coarse:min-h-11"
             />
           }
         >
-          <ChevronDownIcon />
+          <ChevronDownIcon className="transition-transform duration-200 ease-[var(--ease-snappy)] group-data-[popup-open]/split-trigger:rotate-180 motion-reduce:transition-none" />
         </DropdownMenuTrigger>
-        <DropdownMenuContent align="end">
+        <DropdownMenuContent
+          align="end"
+          className="pointer-coarse:[&_[data-slot=dropdown-menu-item]]:min-h-11"
+        >
           {items.map((item) => (
             <DropdownMenuItem
               key={item.label}

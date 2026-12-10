@@ -46,6 +46,10 @@ The heading is a real `h1`, the brand panel is a complementary `aside`, and
 every control keeps the login form's labels and focus rings. The split only
 appears at `lg`, so 390px stays a single readable column.
 
+- The telemetry stats stagger in on mount (`s02-list-in`) and a changed value pops in (`s02-pop-in`).
+- The footer switch link thickens its underline on hover and dims on press; it never scales.
+- The example autoplays a calm telemetry tick that pauses on hover/focus, hands over on interaction and parks under `prefers-reduced-motion`.
+
 ## Do / Don't
 
 - Do point the footer link at the real signup route.

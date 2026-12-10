@@ -4,7 +4,7 @@ import { cva, type VariantProps } from "class-variance-authority"
    transparent page fill - unlike the FrameFooter instrument strip it
    carries no muted fill by default, because the page ends here. */
 export const layoutFooterVariants = cva(
-  "flex min-w-0 flex-wrap items-center justify-between gap-2 text-foreground transition-colors duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none",
+  "s02-list-in flex min-w-0 flex-wrap items-center justify-between gap-2 text-foreground transition-colors duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none",
   {
     variants: {
       variant: {

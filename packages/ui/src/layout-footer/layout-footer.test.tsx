@@ -39,14 +39,18 @@ describe("LayoutFooter", () => {
 })
 
 describe("LayoutFooterExample", () => {
-  it("increments the footer meta count and switches variant", () => {
-    render(<Example />)
+  it("increments the footer meta count, stays static and hands over", () => {
+    const { container } = render(<Example />)
 
+    expect(container.querySelector('[data-autoplay="static"]')).toBeTruthy()
     expect(screen.getByText("2 items | saved")).toBeTruthy()
+    expect(screen.getByText(/Variant default \| count 2/)).toBeTruthy()
+
     fireEvent.click(screen.getByRole("button", { name: "Add item" }))
     expect(screen.getByText("3 items | saved")).toBeTruthy()
+    expect(screen.getByText(/Variant default \| count 3/)).toBeTruthy()
 
-    fireEvent.click(screen.getByRole("button", { name: "muted" }))
-    expect(screen.getByText(/Variant muted/)).toBeTruthy()
+    fireEvent.pointerDown(container.querySelector("[data-autoplay]") as HTMLElement)
+    expect(container.querySelector('[data-autoplay="handed-over"]')).toBeTruthy()
   })
 })

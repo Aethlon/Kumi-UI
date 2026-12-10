@@ -2,21 +2,27 @@ import { cva, type VariantProps } from "class-variance-authority"
 
 import { cn } from "@kumi/utils"
 
-const statusDotVariants = cva("size-2 shrink-0 rounded-full", {
-  variants: {
-    status: {
-      online: "bg-brand",
-      busy: "bg-rx-amber s02-breathe",
-      running: "bg-rx-amber s02-breathe",
-      idle: "bg-muted-foreground",
-      offline: "bg-muted-foreground/40",
-      paused: "bg-rx-sky",
-      error: "bg-rx-rose",
-      complete: "bg-brand",
+/* One hue per meaning (INTERACTION-CONTRACT §7): emerald = healthy/done,
+   amber = needs attention, sky = neutral live, rose = failed, brand = the
+   active path, muted = idle/offline. Every state also prints its word. */
+const statusDotVariants = cva(
+  "size-2 shrink-0 rounded-full transition-[background-color,opacity] duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none",
+  {
+    variants: {
+      status: {
+        online: "bg-rx-emerald",
+        busy: "bg-rx-amber s02-breathe",
+        running: "bg-brand s02-breathe",
+        idle: "bg-muted-foreground",
+        offline: "bg-muted-foreground/40",
+        paused: "bg-rx-sky",
+        error: "bg-rx-rose",
+        complete: "bg-rx-emerald",
+      },
     },
+    defaultVariants: { status: "idle" },
   },
-  defaultVariants: { status: "idle" },
-})
+)
 
 type Status = NonNullable<VariantProps<typeof statusDotVariants>["status"]>
 
@@ -50,18 +56,24 @@ function StatusIndicator({
       data-status={resolved}
       role="status"
       title={resolvedLabel}
-      className={cn("inline-flex items-center gap-2 text-sm text-muted-foreground", className)}
+      className={cn(
+        "inline-flex items-center gap-2 text-sm font-normal text-muted-foreground",
+        className,
+      )}
       {...props}
     >
-      <span aria-hidden className={statusDotVariants({ status: resolved })} />
-      {showLabel ? (
-        <span>{resolvedLabel}</span>
-      ) : (
-        <span className="sr-only">{resolvedLabel}</span>
-      )}
+      <span
+        aria-hidden
+        data-slot="status-indicator-dot"
+        className={statusDotVariants({ status: resolved })}
+      />
+      <span key={resolvedLabel} className="s02-list-in">
+        <span className={showLabel ? undefined : "sr-only"}>{resolvedLabel}</span>
+      </span>
     </span>
   )
 }
 
+// oxlint-disable-next-line react/only-export-components -- the cva map is part of the public contract; the variants module re-exports it from here.
 export { StatusIndicator, statusDotVariants }
 export type { Status }

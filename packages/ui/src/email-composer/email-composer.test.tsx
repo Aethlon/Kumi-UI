@@ -33,4 +33,34 @@ describe("EmailComposer", () => {
     fireEvent.blur(to)
     expect(screen.getByRole("alert")).toBeTruthy()
   })
+
+  it("reveals the recipient error inline with wired aria and a rose dot", () => {
+    render(<EmailComposer />)
+    const to = screen.getByLabelText("To")
+    fireEvent.change(to, { target: { value: "not-an-email" } })
+    fireEvent.blur(to)
+
+    const error = screen.getByRole("alert")
+    expect(to.getAttribute("aria-invalid")).toBe("true")
+    expect(to.getAttribute("aria-describedby")).toBe(error.id)
+    expect(error.textContent).toContain("Enter a valid email address.")
+    expect(error.querySelector(".bg-rx-rose")).toBeTruthy()
+
+    const reveal = error.parentElement?.parentElement
+    expect(reveal?.className).toContain("grid-rows-[1fr]")
+    expect(reveal?.className).toContain("transition-[grid-template-rows,opacity]")
+    expect(reveal?.className).toContain("motion-reduce:transition-none")
+  })
+
+  it("prints the recipient state beside a hued dot", () => {
+    const first = render(<EmailComposer />)
+    expect(screen.getByText("RECIPIENT REQUIRED")).toBeTruthy()
+    expect(screen.getByText("RECIPIENT REQUIRED").className).toContain("s02-reveal")
+    expect(first.container.querySelector('[class*="bg-muted-foreground"]')).toBeTruthy()
+    first.unmount()
+
+    const second = render(<EmailComposer defaultTo="mara@example.com" />)
+    expect(screen.getByText("READY TO SEND")).toBeTruthy()
+    expect(second.container.querySelector(".bg-rx-emerald")).toBeTruthy()
+  })
 })

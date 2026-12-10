@@ -32,6 +32,11 @@ import { StackLayout } from "@kumi/ui/stack-layout"
 | `size` | `"none" \| "sm" \| "default" \| "lg" \| "xl"` | `"default"` | Gap scale |
 | `align` | `"start" \| "center" \| "end" \| "stretch"` | `"stretch"` | Cross-axis alignment |
 
+## Motion
+
+- The `divided` variant stages its rows in once on mount (`s02-list-in`, ≤300ms total); reduced motion renders them instantly.
+- The example autoplays the gap scale (~2.6s), pauses on hover or focus, hands over permanently on interaction, and stays static under `prefers-reduced-motion`.
+
 ## Accessibility
 
 The stack is a plain container with no semantics of its own — keep list

@@ -31,6 +31,14 @@ const [id, setId] = React.useState("calm")
 - Presets are a `radiogroup` of `radio` buttons; category chips use `aria-pressed`.
 - Applied state is a visible badge announced via `aria-live`.
 - Settings render as a definition list in dotmatrix type.
+- Every control is a 44px touch target on phones.
+
+## Motion
+
+- The settings summary is an inline reveal: `grid-template-rows: 0fr → 1fr` plus opacity, driven by the selected preset.
+- Filtering a category re-enters the preset grid with the staggered `s02-list-in` cascade; the check and badges pop.
+- Chips and tiles press to `scale(0.98)` on a 150ms snappy tween.
+- `prefers-reduced-motion` collapses the reveal, cascade and pops to the end state.
 
 ## Do / Don't
 

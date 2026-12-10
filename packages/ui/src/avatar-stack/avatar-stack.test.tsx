@@ -1,5 +1,5 @@
 import { fireEvent, render, screen } from "@testing-library/react"
-import { describe, expect, it } from "vitest"
+import { describe, expect, it, vi } from "vitest"
 
 import { AvatarStack } from "./avatar-stack"
 import { avatarStackFallbackVariants } from "./avatar-stack.variants"
@@ -41,6 +41,66 @@ describe("AvatarStack", () => {
   it("exposes token-only fallback tones", () => {
     expect(avatarStackFallbackVariants({ tone: "emerald" })).toContain("bg-rx-emerald/15")
     expect(avatarStackFallbackVariants({})).toContain("bg-muted")
+  })
+
+  it("reveals people with a bounded stagger and re-keys the overflow count", () => {
+    const { container } = render(
+      <AvatarStack people={PEOPLE} max={2} label="Members" />,
+    )
+    const items = Array.from(
+      container.querySelectorAll('[data-slot="avatar-stack-item"]'),
+    ) as HTMLElement[]
+    expect(items[0]?.className).toContain("s02-reveal")
+    expect(items[0]?.style.animationDelay).toBe("0ms")
+    expect(items[1]?.style.animationDelay).toBe("60ms")
+
+    const count = container.querySelector('[data-slot="avatar-stack-count"]') as HTMLElement
+    expect(count.className).toContain("s02-reveal")
+    expect(count.style.animationDuration).toBe("250ms")
+    expect(
+      container.querySelector('[data-slot="avatar-stack-overflow"]')?.getAttribute("data-count"),
+    ).toBe("2")
+  })
+})
+
+/* jsdom reports prefers-reduced-motion: reduce by default; this helper lets a
+   test observe the motion-allowed states without touching wall-clock timers. */
+function motionEnabled() {
+  return vi.spyOn(window, "matchMedia").mockImplementation(
+    (query: string) =>
+      ({
+        matches: false,
+        media: query,
+        onchange: null,
+        addListener: vi.fn(),
+        removeListener: vi.fn(),
+        addEventListener: vi.fn(),
+        removeEventListener: vi.fn(),
+        dispatchEvent: vi.fn(() => false),
+      }) as unknown as MediaQueryList,
+  )
+}
+
+describe("AvatarStack living example", () => {
+  it("stays static under reduced motion and hands over on interaction", () => {
+    const { container } = render(<Example />)
+    const stage = container.querySelector("[data-autoplay]")
+    expect(stage?.getAttribute("data-autoplay")).toBe("static")
+
+    fireEvent.pointerDown(stage as Element)
+    expect(stage?.getAttribute("data-autoplay")).toBe("handed-over")
+  })
+
+  it("pauses on hover when motion is allowed", () => {
+    const spy = motionEnabled()
+    const { container } = render(<Example />)
+    spy.mockRestore()
+
+    const stage = container.querySelector("[data-autoplay]")
+    expect(stage?.getAttribute("data-autoplay")).toBe("on")
+
+    fireEvent.pointerEnter(stage as Element)
+    expect(stage?.getAttribute("data-autoplay")).toBe("paused")
   })
 })
 

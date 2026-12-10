@@ -35,9 +35,15 @@ import { TestResultsCard } from "@kumi/ui/test-results-card"
 
 ## Accessibility
 
-- Filter chips are real buttons with `aria-pressed` and a visible focus ring; they are reachable by `Tab` and activatable with `Enter`/`Space`.
-- Each row's state is icon + text (duration/error); tints use background colours only.
-- Test names render in the mono (dotmatrix) face.
+- Filter chips are real buttons with `aria-pressed` and a visible focus ring; they are reachable by `Tab` and activatable with `Enter`/`Space`, with 44px touch targets.
+- Every row state icon is exposed as an image named Passed/Failed/Skipped, and tinted state plates carry meaning beyond colour.
+- The `Np · Nf · Ns` summary is a polite live region; test names render in the mono (dotmatrix) face.
+
+## Motion
+
+- The row list remounts per filter, staging rows in with the `s02-list-in` stagger (≤290ms total).
+- The summary rolls in on change (keyed 240ms tween) and rows ease their hover tint over 150ms.
+- Long result lists scroll inside `max-h-80` with `overscroll-contain`; `prefers-reduced-motion` collapses every tween to its end state.
 
 ## Do / Don't
 

@@ -71,6 +71,12 @@ export default function FileExplorerDemo() {
 
 - For marketing pages — code surfaces belong in product UI.
 
+## Micro-interactions
+
+- Rows are 44px targets with press polish (`active:scale-[0.98]` + accent tint, 120ms `--ease-snappy`), a rotating chevron, and child groups that enter with the `s02-list-in` stagger.
+- Optional `onLongPress` (500ms hold with a filling brand bar, 8px drift cancels) fires instead of selection; the row button itself (click / Enter / Space) is the visible equivalent, and Shift+F10 / ContextMenu on the focused row fires the same callback from the keyboard. A committed hold swallows its following click.
+- The example calmly cycles selection every 2.6s, pausing on hover/focus and handing over permanently on first interaction. No loop under reduced motion.
+
 ## Related
 
 - [`terminal`](#/docs/terminal) — Terminal

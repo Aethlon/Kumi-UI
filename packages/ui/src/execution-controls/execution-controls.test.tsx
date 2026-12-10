@@ -36,13 +36,23 @@ describe("execution-controls", () => {
     const toolbar = screen.getByRole("toolbar", { name: "Execution controls" })
     expect(toolbar.getAttribute("data-state")).toBe("running")
     expect(container.querySelector('[data-slot="status-indicator"]')?.getAttribute("data-status")).toBe("running")
-    expect(container.querySelector('[data-status="running"] [aria-hidden]')?.className).toContain("bg-rx-amber")
+    // §7: brand + breathe is the live/running path only.
+    expect(container.querySelector('[data-status="running"] [aria-hidden]')?.className).toContain("bg-brand")
+    expect(container.querySelector('[data-status="running"] [aria-hidden]')?.className).toContain("s02-breathe")
+    expect(screen.getByText("Running")).toBeTruthy()
     expect(container.innerHTML).toContain("s02-item-in")
 
     fireEvent.click(screen.getByRole("button", { name: "Pause" }))
     expect(onPause).toHaveBeenCalledTimes(1)
     expect(toolbar.getAttribute("data-state")).toBe("paused")
     expect(container.querySelector('[data-slot="status-indicator"]')?.getAttribute("data-status")).toBe("paused")
+    // A paused run is not live: amber (needs attention), no breathe, and the
+    // printed PAUSED word carries the state alongside the color.
+    const pausedDot = container.querySelector('[data-status="paused"] [aria-hidden]')?.className
+    expect(pausedDot).toContain("bg-rx-amber")
+    expect(pausedDot).not.toContain("bg-brand")
+    expect(pausedDot).not.toContain("s02-breathe")
+    expect(screen.getByText("Paused")).toBeTruthy()
 
     fireEvent.click(screen.getByRole("button", { name: "Resume" }))
     expect(onResume).toHaveBeenCalledTimes(1)

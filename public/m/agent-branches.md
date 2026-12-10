@@ -59,8 +59,9 @@ export default function AgentBranchesDemo() {
 
 ## Motion
 
-- State morphs (pending → approved, running → complete) fade and shift a few pixels with ease-smooth.
-- Spinners and breathing dots are the only continuous motion, and they stop when the state settles.
+- Lanes fade in once on mount with a 90ms stagger (≤ 300ms total); the graph never loops while idle.
+- Node selection tweens the dot radius, stroke and opacity over 200ms, and the detail panel pops in per selection.
+- Nodes have a padded 44px hit area, a visible keyboard outline, and the graph scrolls inside its own rail at 390px.
 - prefers-reduced-motion is honoured globally, so motion collapses for users who request it.
 - Transitions are eased tweens only — never spring physics.
 

@@ -30,6 +30,11 @@ import { EmojiReactions } from "@kumi/ui/emoji-reactions"
 
 The add button exposes `aria-haspopup`/`aria-expanded`; picker entries are menu items named `React with {label}` with pressed state. Chips reuse `MessageReactions` toggle semantics, including the shared focus ring.
 
+## Micro-interactions
+
+- Holding an existing reaction chip for 500ms opens the picker instead of toggling (brand progress hairline under the chips; the following click is swallowed). Clicking still toggles, the Add reaction button is the visible/keyboard path, and `Shift+F10` on a focused chip opens the picker too. Drift past 8px or Escape cancels a hold.
+- Escape closes an open picker. Picker entries and the Add button are 44px on touch with 120ms press polish; the panel pops in on open and counts/glyphs animate as in `MessageReactions`.
+
 ## When to use
 
 - Letting readers add their first reaction to a message, not just toggle existing ones.

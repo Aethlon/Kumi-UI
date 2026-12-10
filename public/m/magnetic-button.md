@@ -37,8 +37,10 @@ export default function MagneticButtonDemo() {
 
 ## Motion
 
-- Micro-interactions use ease-snappy (250ms); entrances use ease-smooth (550ms) — eased tweens only, never spring physics.
-- prefers-reduced-motion collapses animation globally; new motion must not fight it.
+- The pull follows the pointer with a 200ms `--ease-snappy` tween (eased tween only, never spring physics); release eases back to centre.
+- Focus resets the offset to centre, so the keyboard never inherits a stale pointer pull.
+- The magnet is gated off for `prefers-reduced-motion: reduce` and coarse pointers, where the button stays a plain, fully usable control (`data-magnetic="off"`).
+- The example autoplays a gentle deterministic orbit of the pull, pausing on hover/focus, handing over on the first real pointer interaction and parking under reduced motion.
 
 ## When to use
 

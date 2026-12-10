@@ -47,7 +47,9 @@ return (
 
 ## Motion
 
-- Link hover uses a `--ease-snappy` colour tween only.
+- Highlights cascade in once on mount (`s02-list-in`, ≤ 290ms); the version re-enters with a short eased rise when it changes.
+- The status dot and badge tone tween on change, and the notes link lifts its arrow on hover with an `--ease-snappy` tween plus a press settle.
+- The bundled example autoplays a calm 2.6s loop of the status change, pauses on hover/focus, hands over once you interact, and stays static under `prefers-reduced-motion`.
 
 ## When to use
 

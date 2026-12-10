@@ -22,6 +22,24 @@ describe("AutosaveStatus", () => {
     expect(screen.getByRole("status", { name: "Loading" })).toBeTruthy()
   })
 
+  it("pops the indicator in on state change and keeps Retry a 44px target", () => {
+    const { container, rerender } = render(<AutosaveStatus state="idle" />)
+    const root = container.querySelector('[data-slot="autosave-status"]') as HTMLElement
+    expect(root.getAttribute("data-state")).toBe("idle")
+    expect(root.getAttribute("aria-atomic")).toBe("true")
+    expect(root.querySelector(".s02-pop-in")).toBeTruthy()
+
+    rerender(<AutosaveStatus state="saved" savedAt="09:41:07" />)
+    expect(root.getAttribute("data-state")).toBe("saved")
+    expect(root.querySelector(".s02-pop-in")).toBeTruthy()
+    expect(screen.getByText("Autosaved")).toBeTruthy()
+
+    rerender(<AutosaveStatus state="error" onRetry={() => {}} />)
+    expect(screen.getByRole("button", { name: "Retry autosave now" }).className).toContain("min-h-11")
+    // Colour lives on the dot/check, never on the status words.
+    expect(screen.getByText("Autosave failed").className).not.toContain("text-rx-rose")
+  })
+
   it("offers retry on error and offline", () => {
     const onRetry = vi.fn()
     const { rerender } = render(<AutosaveStatus state="error" onRetry={onRetry} />)

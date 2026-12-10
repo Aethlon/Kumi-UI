@@ -6,22 +6,58 @@ import { LayoutFrame } from "@kumi/ui/layout-frame"
 import { LayoutPanel } from "@kumi/ui/layout-panel"
 import { CheckCircle, Pulse } from "@phosphor-icons/react"
 
+const VARIANTS = ["default", "quiet", "muted"] as const
+type PanelVariant = (typeof VARIANTS)[number]
+
+/* Living preview: a calm autoplay of the primary state change. It pauses on
+   hover/focus, hands over permanently on the first user interaction, and stays
+   static under prefers-reduced-motion. */
+function useLivingLoop(step: () => void, intervalMs = 2600) {
+  const [paused, setPaused] = React.useState(false)
+  const [handedOver, setHandedOver] = React.useState(false)
+  const stepRef = React.useRef(step)
+  stepRef.current = step
+  const reduceMotion =
+    typeof window !== "undefined" &&
+    !!window.matchMedia?.("(prefers-reduced-motion: reduce)").matches
+
+  React.useEffect(() => {
+    if (paused || handedOver || reduceMotion) return
+    const timer = window.setInterval(() => stepRef.current(), intervalMs)
+    return () => window.clearInterval(timer)
+  }, [paused, handedOver, reduceMotion, intervalMs])
+
+  return {
+    "data-autoplay": handedOver ? "handed-over" : reduceMotion ? "static" : paused ? "paused" : "on",
+    onMouseEnter: () => setPaused(true),
+    onMouseLeave: () => setPaused(false),
+    onFocus: () => setPaused(true),
+    onBlur: () => setPaused(false),
+    onPointerDown: () => setHandedOver(true),
+    onKeyDown: () => setHandedOver(true),
+  }
+}
+
 export default function LayoutPanelExample() {
-  const [variant, setVariant] = React.useState<"default" | "quiet" | "muted">("default")
+  const [variantIndex, setVariantIndex] = React.useState(0)
   const [runs, setRuns] = React.useState(12)
+  const variant: PanelVariant = VARIANTS[variantIndex]
+  const loop = useLivingLoop(() =>
+    setVariantIndex((current) => (current + 1) % VARIANTS.length),
+  )
 
   return (
-    <div className="flex w-full max-w-lg flex-col gap-3">
+    <div {...loop} className="flex w-full max-w-lg flex-col gap-3">
       <div className="flex flex-wrap gap-1.5" role="group" aria-label="Panel variant">
-        {(["default", "quiet", "muted"] as const).map((value) => (
+        {VARIANTS.map((value, index) => (
           <Button
             key={value}
             type="button"
             size="sm"
             variant={variant === value ? "default" : "secondary"}
             aria-pressed={variant === value}
-            onClick={() => setVariant(value)}
-            className="min-h-9 flex-1 capitalize sm:min-h-7 sm:flex-none"
+            onClick={() => setVariantIndex(index)}
+            className="min-h-11 flex-1 capitalize sm:min-h-7 sm:flex-none"
           >
             {value}
           </Button>
@@ -48,13 +84,15 @@ export default function LayoutPanelExample() {
                   variant="secondary"
                   aria-label="Record run"
                   onClick={() => setRuns((value) => value + 1)}
-                  className="min-h-9 sm:min-h-7"
+                  className="min-h-11 sm:min-h-7"
                 >
                   Record
                 </Button>
               }
             >
-              <p className="text-2xl font-normal tracking-tight">{runs}</p>
+              <p key={runs} className="s02-pop-in text-2xl font-normal tracking-tight">
+                {runs}
+              </p>
               <p className="text-sm font-normal text-muted-foreground">
                 Page content panel in normal flow - a padded header row, not an instrument strip.
               </p>

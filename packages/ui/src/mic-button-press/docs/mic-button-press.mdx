@@ -22,7 +22,7 @@ A press-and-hold microphone control for composers. Holding (pointer down, or Spa
 
 ## Accessibility
 
-The button carries `aria-pressed` while recording, its name includes the live `mm:ss` readout, and the timer exposes `role="timer"`. Keyboard hold (Space/Enter down/up) mirrors pointer hold, and all motion collapses under reduced motion. Cleanup on unmount stops any active recording timer.
+The button carries `aria-pressed` while recording, its name includes the live `mm:ss` readout, and the timer exposes `role="timer"`. While held the control keeps its depressed state (scale plus the rose tone) for the whole recording, so a long hold never looks released; the recording dot breathes instead of flickering. Keyboard hold (Space/Enter down/up) mirrors pointer hold, and all motion collapses under reduced motion. Cleanup on unmount stops any active recording timer.
 
 ## Do / don't
 

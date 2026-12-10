@@ -5,7 +5,12 @@ import type { ProseProps } from "./prose.types"
 
 function Prose({ size, className, children, ...props }: ProseProps & ProseVariantProps) {
   return (
-    <div data-slot="prose" className={cn(proseVariants({ size }), className)} {...props}>
+    <div
+      data-slot="prose"
+      data-size={size ?? "default"}
+      className={cn(proseVariants({ size }), className)}
+      {...props}
+    >
       {children}
     </div>
   )

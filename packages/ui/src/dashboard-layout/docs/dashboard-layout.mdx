@@ -41,6 +41,7 @@ import { DashboardLayout } from "@kumi/ui/dashboard-layout"
 
 - Renders `complementary`, `banner`-adjacent header slot, single `<main>`, and footer landmarks.
 - Toggle buttons expose `aria-expanded`; at 390px the open sidebar overlays instead of squeezing content.
+- Closing stages an exit tween: the rail stays mounted with `data-closed` and `aria-hidden`/`inert`, then unmounts after the tween.
 
 ## Do / Don't
 

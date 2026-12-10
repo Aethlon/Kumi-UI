@@ -3,10 +3,21 @@ import * as React from "react"
 import { Input } from "@kumi/ui/input"
 import { SendButton } from "@kumi/ui/send-button"
 
+const DEMO_TEXT = "Handoff note: relay is green"
+
+/* Living preview: cycles send → stop → send on a calm cadence so the icon
+   crossfade is visible. It pauses on hover/focus, hands over permanently on the
+   first user interaction, and stays static under prefers-reduced-motion. */
 export default function SendButtonDemo() {
   const [text, setText] = React.useState("")
   const [state, setState] = React.useState<"send" | "stop">("send")
+  const [paused, setPaused] = React.useState(false)
+  const [handedOver, setHandedOver] = React.useState(false)
+  const stepRef = React.useRef(0)
   const timer = React.useRef<number | undefined>(undefined)
+  const reduceMotion =
+    typeof window !== "undefined" &&
+    !!window.matchMedia?.("(prefers-reduced-motion: reduce)").matches
 
   React.useEffect(
     () => () => {
@@ -14,6 +25,20 @@ export default function SendButtonDemo() {
     },
     []
   )
+
+  React.useEffect(() => {
+    if (paused || handedOver || reduceMotion) return
+    const loop = window.setInterval(() => {
+      stepRef.current += 1
+      if (stepRef.current % 2 === 1) {
+        setText(DEMO_TEXT)
+        setState("stop")
+      } else {
+        setState("send")
+      }
+    }, 2600)
+    return () => window.clearInterval(loop)
+  }, [paused, handedOver, reduceMotion])
 
   function send() {
     setState("stop")
@@ -29,11 +54,23 @@ export default function SendButtonDemo() {
   }
 
   return (
-    <div className="flex w-full min-w-0 max-w-md flex-1 flex-col gap-4">
+    <div
+      data-autoplay={handedOver ? "handed-over" : reduceMotion ? "static" : paused ? "paused" : "on"}
+      className="flex w-full min-w-0 max-w-md flex-1 flex-col gap-4"
+      onMouseEnter={() => setPaused(true)}
+      onMouseLeave={() => setPaused(false)}
+      onFocus={() => setPaused(true)}
+      onBlur={() => setPaused(false)}
+      onPointerDown={() => setHandedOver(true)}
+      onKeyDown={() => setHandedOver(true)}
+    >
       <div className="flex items-center gap-2 rounded-xl bg-card p-2 shadow-[var(--shadow-surface)]">
         <Input
           value={text}
-          onChange={(event) => setText(event.target.value)}
+          onChange={(event) => {
+            setHandedOver(true)
+            setText(event.target.value)
+          }}
           placeholder="Type to enable send…"
           aria-label="Message"
           disabled={state === "stop"}

@@ -42,6 +42,12 @@ Source order stays lead-then-trail even when `reverse` swaps the visual
 order, so keyboard and screen-reader order never surprise the user. Keep
 exactly one primary heading inside the lead.
 
+## Motion
+
+- Columns stagger in once on mount (`s02-list-in`, 20–50ms per column, ≤300ms total); a trail added later joins with the same entrance.
+- Chrome on the trail tweens background, border and shadow over 200ms `--ease-snappy` when `surface` changes.
+- `prefers-reduced-motion: reduce` collapses the entrance to its final state; content is never gated behind the animation.
+
 ## Do / Don't
 
 - Do let the columns stack on mobile; don't squeeze fixed tracks.

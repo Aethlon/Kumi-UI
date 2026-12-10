@@ -3,7 +3,7 @@
   "name": "blur-text",
   "type": "registry:ui",
   "title": "Blur text",
-  "description": "Word-by-word blur-to-clear heading reveal on entering view.",
+  "description": "Blur-to-clear text reveal, split by word or character.",
   "category": "Core",
   "version": "0.1.0",
   "status": "stable",

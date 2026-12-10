@@ -1,38 +1,64 @@
-import { useState } from "react"
+import * as React from "react"
 
 import { InfoFrame } from "@kumi/ui/info-frame"
 
 type Variant = "default" | "quiet"
 
+const VARIANTS: Variant[] = ["default", "quiet"]
+
+/* Living preview: a calm autoplay of the primary state change. It pauses on
+   hover/focus, hands over permanently on the first user interaction, and stays
+   static under prefers-reduced-motion. */
+function useLivingLoop(step: () => void, intervalMs = 2600) {
+  const [paused, setPaused] = React.useState(false)
+  const [handedOver, setHandedOver] = React.useState(false)
+  const stepRef = React.useRef(step)
+  stepRef.current = step
+  const reduceMotion =
+    typeof window !== "undefined" &&
+    !!window.matchMedia?.("(prefers-reduced-motion: reduce)").matches
+
+  React.useEffect(() => {
+    if (paused || handedOver || reduceMotion) return
+    const timer = window.setInterval(() => stepRef.current(), intervalMs)
+    return () => window.clearInterval(timer)
+  }, [paused, handedOver, reduceMotion, intervalMs])
+
+  return {
+    "data-autoplay": handedOver ? "handed-over" : reduceMotion ? "static" : paused ? "paused" : "on",
+    onMouseEnter: () => setPaused(true),
+    onMouseLeave: () => setPaused(false),
+    onFocus: () => setPaused(true),
+    onBlur: () => setPaused(false),
+    onPointerDown: () => setHandedOver(true),
+    onKeyDown: () => setHandedOver(true),
+  }
+}
+
 export default function InfoFrameDemo() {
-  const [variant, setVariant] = useState<Variant>("default")
-  const [count, setCount] = useState(0)
+  const [variantIndex, setVariantIndex] = React.useState(0)
+  const [count, setCount] = React.useState(0)
+  const loop = useLivingLoop(() =>
+    setVariantIndex((index) => (index + 1) % VARIANTS.length),
+  )
+  const variant = VARIANTS[variantIndex]
 
   return (
-    <div className="flex w-full min-w-0 flex-col gap-3">
+    <div className="flex w-full min-w-0 flex-col gap-3" {...loop}>
       <InfoFrame
         variant={variant}
         onAction={() => setCount((value) => value + 1)}
         actionLabel="Got it"
       >
-        Keyboard shortcuts now follow your layout. Press the shortcut key to open the palette from anywhere.
+        Keyboard shortcuts now follow your layout. Press the shortcut key to open the palette
+        from anywhere.
       </InfoFrame>
-      <div className="flex flex-wrap items-center gap-2">
-        {(["default", "quiet"] as Variant[]).map((value) => (
-          <button
-            key={value}
-            type="button"
-            aria-pressed={variant === value}
-            onClick={() => setVariant(value)}
-            className="inline-flex h-7 items-center rounded-lg border border-border/35 bg-muted/50 px-2.5 font-dotmatrix text-xs text-foreground uppercase transition-colors duration-[var(--duration-micro)] ease-[var(--ease-snappy)] hover:bg-accent focus-visible:ring-3 focus-visible:ring-ring/50 motion-reduce:transition-none aria-pressed:border-transparent aria-pressed:bg-primary aria-pressed:text-primary-foreground"
-          >
-            {value}
-          </button>
-        ))}
-        <span aria-live="polite" className="font-dotmatrix text-xs text-muted-foreground uppercase">
-          {"Frame " + variant + " / Reads " + String(count).padStart(2, "0")}
-        </span>
-      </div>
+      <p
+        aria-live="polite"
+        className="font-dotmatrix text-xs tracking-wide text-muted-foreground uppercase"
+      >
+        {"Frame " + variant + " / Reads " + String(count).padStart(2, "0")}
+      </p>
     </div>
   )
 }

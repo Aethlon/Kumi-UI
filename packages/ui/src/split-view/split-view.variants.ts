@@ -19,7 +19,7 @@ export const splitViewVariants = cva("flex w-full min-w-0", {
 })
 
 export const splitDividerVariants = cva(
-  "group/split-divider relative flex shrink-0 touch-none items-center justify-center outline-none transition-colors duration-150 ease-[var(--ease-snappy)] motion-reduce:transition-none focus-visible:ring-3 focus-visible:ring-ring/50",
+  "group/split-divider relative flex shrink-0 touch-none items-center justify-center outline-none transition-[background-color] duration-150 ease-[var(--ease-snappy)] active:bg-accent/80 motion-reduce:transition-none focus-visible:ring-3 focus-visible:ring-ring/50 pointer-coarse:before:absolute pointer-coarse:before:inset-x-0 pointer-coarse:before:-inset-y-[18px] pointer-coarse:before:content-[''] sm:pointer-coarse:before:inset-y-0 sm:pointer-coarse:before:-inset-x-[18px]",
   {
     variants: {
       orientation: {

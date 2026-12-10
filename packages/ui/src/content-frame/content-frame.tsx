@@ -33,9 +33,23 @@ function ContentFrame({
   ...props
 }: ContentFrameProps & ContentFrameVariantProps) {
   const titleId = React.useId()
+  const bodyId = React.useId()
   const [internalExpanded, setInternalExpanded] = React.useState(defaultExpanded)
   const expanded = expandedProp !== undefined ? expandedProp : internalExpanded
   const showBody = !collapsible || expanded
+
+  // Presence for the inline reveal: the body stays mounted while the
+  // grid-rows collapse tween runs, then leaves. Opening re-mounts instantly.
+  const [bodyMounted, setBodyMounted] = React.useState(showBody)
+  React.useEffect(() => {
+    if (showBody) {
+      setBodyMounted(true)
+      return
+    }
+    if (!bodyMounted) return
+    const timer = window.setTimeout(() => setBodyMounted(false), 200)
+    return () => window.clearTimeout(timer)
+  }, [showBody, bodyMounted])
 
   function toggle() {
     const next = !expanded
@@ -86,9 +100,24 @@ function ContentFrame({
           {actions ? <div className="flex shrink-0 flex-wrap items-center gap-2">{actions}</div> : null}
         </div>
       ) : null}
-      {showBody && children ? (
-        <div data-slot="content-frame-body" className={cn(showHeader && "mt-4")}>
-          {children}
+      {children && bodyMounted ? (
+        <div
+          id={bodyId}
+          data-slot="content-frame-reveal"
+          data-open={showBody ? "" : undefined}
+          data-closed={showBody ? undefined : ""}
+          aria-hidden={showBody ? undefined : true}
+          className={cn(
+            "grid transition-[grid-template-rows,opacity] duration-200 ease-[var(--ease-smooth)] motion-reduce:transition-none",
+            showHeader && "mt-4",
+            showBody ? "[grid-template-rows:1fr] opacity-100" : "[grid-template-rows:0fr] opacity-0",
+          )}
+        >
+          <div className="min-h-0 overflow-hidden">
+            <div data-slot="content-frame-body" inert={showBody ? undefined : true}>
+              {children}
+            </div>
+          </div>
         </div>
       ) : null}
       <div className="mt-4 flex flex-wrap items-center gap-2">
@@ -98,8 +127,9 @@ function ContentFrame({
             size="sm"
             variant="ghost"
             aria-expanded={expanded}
+            aria-controls={bodyId}
             onClick={toggle}
-            className="focus-visible:ring-3 focus-visible:ring-ring/50"
+            className="focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-[0.98]"
           >
             {expanded ? "Read less" : "Read more"}
           </Button>

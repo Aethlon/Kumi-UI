@@ -35,10 +35,10 @@ function NoteComposer({
           <span className="truncate">Internal note</span>
         </span>
         <span className="ml-auto flex shrink-0 items-center gap-1" role="group" aria-label="Note visibility">
-          <Button type="button" size="xs" variant={visibility === "internal" ? "secondary" : "ghost"} aria-pressed={visibility === "internal"} disabled={disabled} onClick={() => pick("internal")} className="gap-1">
+          <Button type="button" size="xs" variant={visibility === "internal" ? "secondary" : "ghost"} aria-pressed={visibility === "internal"} disabled={disabled} onClick={() => pick("internal")} className="min-h-11 gap-1 transition-[background-color,color,transform] duration-150 ease-[var(--ease-snappy)] active:scale-[0.98] motion-reduce:transition-none sm:min-h-6">
             <LockSimple size={12} weight="light" aria-hidden /> Internal
           </Button>
-          <Button type="button" size="xs" variant={visibility === "team" ? "secondary" : "ghost"} aria-pressed={visibility === "team"} disabled={disabled} onClick={() => pick("team")} className="gap-1">
+          <Button type="button" size="xs" variant={visibility === "team" ? "secondary" : "ghost"} aria-pressed={visibility === "team"} disabled={disabled} onClick={() => pick("team")} className="min-h-11 gap-1 transition-[background-color,color,transform] duration-150 ease-[var(--ease-snappy)] active:scale-[0.98] motion-reduce:transition-none sm:min-h-6">
             <UsersThree size={12} weight="light" aria-hidden /> Team
           </Button>
         </span>
@@ -50,8 +50,17 @@ function NoteComposer({
         placeholder={placeholder}
         disabled={disabled}
         footer={
-          <span className="truncate">
-            {visibility === "internal" ? "ONLY VISIBLE TO YOU AND ADMINS" : "VISIBLE TO THE WHOLE TEAM"}
+          <span className="flex min-w-0 items-center gap-1.5" aria-live="polite">
+            <span
+              aria-hidden
+              className={cn(
+                "size-1.5 shrink-0 rounded-full transition-colors duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none",
+                visibility === "internal" ? "bg-rx-amber" : "bg-rx-sky"
+              )}
+            />
+            <span key={visibility} className="s02-pop-in truncate">
+              {visibility === "internal" ? "ONLY VISIBLE TO YOU AND ADMINS" : "VISIBLE TO THE WHOLE TEAM"}
+            </span>
           </span>
         }
       />

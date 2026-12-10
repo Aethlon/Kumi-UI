@@ -33,7 +33,15 @@ const [draft, setDraft] = React.useState("")
 
 - Snippets are a `radiogroup` of `radio` buttons; search covers title, language, shortcut, and content.
 - Copy failures fall back silently (clipboard may be unavailable) — the draft insert always works.
-- Preview and copied state are announced via `aria-live`.
+- Preview and copied state are announced via `aria-live`; the copied state prints a word and shows an emerald dot, never color alone.
+- Rows and actions keep 44px touch targets on phones.
+
+## Motion
+
+- Selecting a snippet eases the row highlight (150ms `--ease-snappy`), pops the check (`s02-check-pop`) and fades the preview in (`s02-tooltip-in`); rows depress to 0.98 on press.
+- Copying crossfades the copy glyph into a check and flips the footer word to `COPIED` with the emerald indicator.
+- Long previews and the draft scroll inside themselves (`overscroll-contain`); `prefers-reduced-motion` collapses every tween to its end state.
+- The living example moves the selection every ~2.6s, pauses on hover or focus, and hands over permanently once you interact.
 
 ## Do / Don't
 

@@ -25,7 +25,7 @@ function KbdRow({
               <span
                 aria-hidden="true"
                 data-slot="kbd-row-separator"
-                className="font-dotmatrix text-xs text-muted-foreground select-none"
+                className="font-dotmatrix text-xs text-muted-foreground select-none transition-colors duration-150 ease-[var(--ease-snappy)] motion-reduce:transition-none"
               >
                 {separator}
               </span>
@@ -39,7 +39,10 @@ function KbdRow({
     )
 
   const labelNode = label ? (
-    <span data-slot="kbd-row-label" className="font-normal text-muted-foreground">
+    <span
+      data-slot="kbd-row-label"
+      className="font-normal text-muted-foreground transition-colors duration-150 ease-[var(--ease-snappy)] motion-reduce:transition-none"
+    >
       {label}
     </span>
   ) : null

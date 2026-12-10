@@ -1,41 +1,60 @@
 import * as React from "react"
 
 import { CancelActions } from "@kumi/ui/cancel-actions"
-import { Badge } from "@kumi/ui/badge"
-import { Button } from "@kumi/ui/button"
+
+const STATUSES = [
+  "Editing in progress — nothing discarded yet",
+  "Unsaved changes will be lost if you discard",
+  "Draft is backed up — safe to cancel",
+]
+
+function prefersReducedMotion() {
+  return (
+    typeof window !== "undefined" &&
+    typeof window.matchMedia === "function" &&
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches
+  )
+}
 
 export default function CancelActionsDemo() {
-  const [outcome, setOutcome] = React.useState("Editing in progress")
-  const [disabled, setDisabled] = React.useState(false)
+  const [outcome, setOutcome] = React.useState(STATUSES[0] as string)
   const [discards, setDiscards] = React.useState(0)
+  const [paused, setPaused] = React.useState(false)
+  const [stopped, setStopped] = React.useState(false)
+
+  React.useEffect(() => {
+    if (paused || stopped || prefersReducedMotion()) return
+    const timer = window.setInterval(() => {
+      setOutcome((current) => STATUSES[(STATUSES.indexOf(current) + 1) % STATUSES.length] as string)
+    }, 2800)
+    return () => window.clearInterval(timer)
+  }, [paused, stopped])
+
   return (
-    <div className="grid w-full max-w-lg gap-3">
+    <div
+      className="grid w-full max-w-lg gap-3"
+      onMouseEnter={() => setPaused(true)}
+      onMouseLeave={() => setPaused(false)}
+      onFocus={() => setPaused(true)}
+      onBlur={(event) => {
+        if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setPaused(false)
+      }}
+      onPointerDownCapture={() => setStopped(true)}
+    >
       <CancelActions
         cancelLabel="Keep editing"
         discardLabel="Discard draft"
         status={outcome}
-        disabled={disabled}
         onCancel={() => setOutcome("Cancelled — edits kept in this demo")}
         onDiscard={() => {
           setOutcome("Draft discarded")
           setDiscards((value) => value + 1)
         }}
       />
-      <div className="flex flex-wrap items-center gap-2">
-        <Button type="button" variant="outline" size="sm" aria-pressed={disabled} onClick={() => setDisabled((v) => !v)}>
-          {disabled ? "Enable actions" : "Disable actions"}
-        </Button>
-        <Button type="button" variant="ghost" size="sm" onClick={() => setOutcome("Editing in progress")}>
-          Reset demo
-        </Button>
-        <span className="flex items-center gap-2 text-xs font-normal text-muted-foreground">
-          Discarded
-          <Badge variant="secondary" className="font-dotmatrix">
-            {discards}
-          </Badge>
-        </span>
-      </div>
-      <p className="text-xs font-normal text-muted-foreground">Discard arms on the first press and only fires on the confirming press.</p>
+      <p className="flex flex-wrap items-center gap-2 text-xs font-normal text-muted-foreground">
+        Discard arms on the first press and only fires on the confirming press.
+        <span className="font-dotmatrix tabular-nums">discarded ×{discards}</span>
+      </p>
     </div>
   )
 }

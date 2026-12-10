@@ -38,6 +38,11 @@ import { SpecimenFrame } from "@kumi/ui/specimen-frame"
 
 Slots: `specimen-frame`, `specimen-frame-header`, `specimen-frame-index`, `specimen-frame-label`, `specimen-frame-description`, `specimen-frame-meta`, `specimen-frame-actions`, `specimen-frame-body`. The header strip is omitted when no header props are given.
 
+## Motion
+
+- The header strip stages in once on mount (`s02-list-in`, ≤300ms total); the index chip pops when the specimen changes.
+- The example autoplays the specimen sequence (~2.6s), pauses on hover or focus, hands over permanently on interaction, and stays static under `prefers-reduced-motion`.
+
 ## Accessibility
 
 - Renders a `<section>`; add `aria-label` when it needs a landmark name beyond the visible label.

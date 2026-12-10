@@ -77,3 +77,9 @@ export default function ComboboxDemo() {
 
 - [`native-select`](#/docs/native-select) — Native select
 - [`slider`](#/docs/slider) — Slider
+
+## Micro-interactions
+
+- The input group is 44px tall on touch widths with a 120ms snappy fill transition.
+- Clear and open-list buttons grow to 40px on touch widths and press at scale(0.98) over 120ms.
+- Items are 44px rows on touch widths; highlighted items translate 2px with a tint over 150ms and press at scale(0.98). The selected check pops in over 250ms.

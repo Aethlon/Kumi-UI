@@ -23,15 +23,22 @@ npx shadcn@latest add @kumi/typing-bubble
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `sender` / `time` / `avatarLabel` | `string` |  | Header row; time is dotmatrix |
+| `sender` / `time` / `avatarLabel` | `string` | - | Header row; time is dotmatrix |
 | `label` | `string` | `"Typing"` | Status text |
 | `showLabel` | `boolean` | viewer-dependent | Visible vs sr-only label |
 | `align` | `"start" \| "end"` | `"start"` | Bubble side |
-| `children` | `ReactNode` |  | Custom bubble content (replaces dots/label) |
+| `paused` | `boolean` | `false` | Freezes the dot wave |
+| `children` | `ReactNode` | - | Custom bubble content (replaces dots/label) |
+
+## Motion
+
+- The three dots run a staggered wave (`y`, `scale`, `opacity`) on an eased tween with a repeat delay - a calm loop, not a flicker. `paused` holds them at a static opacity.
+- **Blur Text settle**: when `label` changes, the visible label clears from a short blur/offset on an eased tween.
+- Under `prefers-reduced-motion` the dots render statically (no loop) and the label renders as plain text with no settle.
 
 ## Accessibility
 
-- The bubble exposes `role="status"` with `aria-live="polite"`; dots are `aria-hidden`. With `prefers-reduced-motion` the dots render statically (no loop).
+- The bubble exposes `role="status"` with `aria-live="polite"`; the final label is announced from an sr-only span while the dots and the animated label glyphs are `aria-hidden`.
 - Interactive elements are real buttons with visible `focus-visible:ring-ring/50` rings and honour `prefers-reduced-motion` (`motion-reduce:transition-none` / reduced-motion motion checks).
 - Text truncates with `min-w-0` so layouts hold at 390px.
 

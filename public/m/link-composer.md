@@ -1,6 +1,6 @@
 # Link Composer
 
-Link text and URL fields that insert Markdown links into a controlled draft. Composer components form the prompt-input surface and its slots.
+Compose a Markdown link: pick a kind (web / email / anchor), enter link text and a URL, and insert `[text](url)` into a controlled draft.
 
 ## Installation
 
@@ -11,50 +11,46 @@ npx shadcn@latest add @kumi/link-composer
 ## Usage
 
 ```tsx
-import { LinkComposer } from "@/components/ui/link-composer"
-
-
+import { LinkComposer } from "@kumi/ui/link-composer"
 
 export function LinkComposerExample() {
   const [text, setText] = React.useState("See the ")
   return (
-    <div className="flex w-full max-w-xl flex-col gap-4">
-      <LinkComposer label="Insert a link" value={text} onValueChange={setText} />
-      <LinkComposer label="Disabled" defaultValue="Locked draft" defaultUrl="https://example.com" disabled />
-    </div>
+    <LinkComposer
+      label="Insert a link"
+      value={text}
+      onValueChange={setText}
+      defaultUrl="https://kumi.dev"
+    />
   )
 }
 ```
 
 ## API
 
-- `className` — string. Additional classes merged onto the root element.
-- `children` — ReactNode. Content rendered inside the component, where it accepts children.
-- Native props — standard HTML attributes for the underlying element (such as `id`, `aria-label`, and event handlers) are forwarded where the component renders a native element.
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `label` | `string` | `"Link"` | Visible label for the draft |
+| `value` / `defaultValue` / `onValueChange` | `string` / handler | `""` | Controlled draft text; inserted links append here |
+| `placeholder` | `string` | `Draft text, inserted links appear here…` | Draft placeholder |
+| `defaultLinkText` / `defaultUrl` | `string` | `""` | Starting field values |
+| `disabled` | `boolean` | `false` | Disables every control |
+| `variant` / `size` | `default \| quiet` / `sm \| md` | `default` / `md` | Surface and density |
+
+The root also accepts native `div` attributes.
 
 ## Accessibility
 
-- The textarea carries an aria-label; send state is disabled (not just dimmed) when empty.
-- Focus-within lifts the whole surface so keyboard users can see where they are.
-- Keyboard: `Enter` — Send the prompt; `Shift+Enter` — Insert a newline.
+- Link text, URL and draft are real labelled fields; the kind buttons are a `role="group"` with `aria-pressed` on the active kind.
+- An empty URL on insert prints an inline error with `role="alert"`, marks the URL field `aria-invalid`, and wires `aria-describedby`.
+- The Markdown preview is a polite live region; the ready dot is decorative and always paired with the printed preview.
 
 ## Motion
 
-- The surface lifts its shadow on focus-within (200ms, ease-smooth); the textarea auto-grows to its content.
-- Send / stop states cross-fade in the same control — the bar never changes size.
-- prefers-reduced-motion is honoured globally, so motion collapses for users who request it.
-- Transitions are eased tweens only — never spring physics.
+- The error slot is an inline reveal (`grid-template-rows: 0fr → 1fr` + opacity, 200ms `--ease-snappy`) instead of an instant appearance; the URL indicator dot tweens its tone.
+- All controls keep a 44px touch target on phones and collapse their transitions under `prefers-reduced-motion`.
 
-## When to use
+## Do / Don't
 
-- Prompt input is a system: tray, modes, model and send state.
-- Keep the bar under ~72px tall on mobile.
-
-## When not to use
-
-- For plain comments between people — a simple textarea is enough.
-
-## Related
-
-- [`list-composer`](#/docs/list-composer) — List Composer
-- [`macro-composer`](#/docs/macro-composer) — Macro Composer
+- Do keep the draft controlled so insertions survive outside edits.
+- Don't use it for bare URLs with no draft; a copy field is simpler.

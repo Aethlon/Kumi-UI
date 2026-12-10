@@ -1,11 +1,32 @@
-﻿import { cleanup, fireEvent, render, screen } from "@testing-library/react"
+﻿import { act, cleanup, fireEvent, render, screen } from "@testing-library/react"
 import { useState } from "react"
-import { afterEach, describe, expect, it } from "vitest"
+import { afterEach, describe, expect, it, vi } from "vitest"
 
 import { Portal } from "./portal"
+import Example from "./examples/portal"
+
+/* jsdom has no real media query list; this stub lets a test choose whether the
+   user prefers reduced motion while autoplay is exercised. */
+function mockReducedMotion(reduced: boolean) {
+  const original = window.matchMedia
+  window.matchMedia = ((query: string) => ({
+    matches: reduced && query.includes("prefers-reduced-motion"),
+    media: query,
+    onchange: null,
+    addListener: () => undefined,
+    removeListener: () => undefined,
+    addEventListener: () => undefined,
+    removeEventListener: () => undefined,
+    dispatchEvent: () => false,
+  })) as typeof window.matchMedia
+  return () => {
+    window.matchMedia = original
+  }
+}
 
 afterEach(() => {
   cleanup()
+  vi.useRealTimers()
   document.body.innerHTML = ""
 })
 
@@ -85,5 +106,61 @@ describe("Portal", () => {
     expect(screen.getByText("Count 0")).toBeTruthy()
     fireEvent.click(screen.getByRole("button", { name: "Increment in portal" }))
     expect(screen.getByText("Count 1")).toBeTruthy()
+  })
+
+  it("living example autoplays the portal host, pauses on hover and hands over", () => {
+    vi.useFakeTimers()
+    const restore = mockReducedMotion(false)
+    try {
+      const { container } = render(<Example />)
+      const root = container.firstElementChild as HTMLElement
+      expect(root.getAttribute("data-autoplay")).toBe("playing")
+      expect(root.getAttribute("data-host")).toBe("body")
+      expect(document.querySelector('[data-slot="portal"]')?.getAttribute("data-target")).toBe(
+        "body",
+      )
+
+      act(() => {
+        vi.advanceTimersByTime(2600)
+      })
+      expect(root.getAttribute("data-host")).toBe("demo")
+      expect(document.querySelector('[data-slot="portal"]')?.getAttribute("data-target")).toBe(
+        "custom",
+      )
+
+      fireEvent.pointerEnter(root)
+      expect(root.getAttribute("data-autoplay")).toBe("paused")
+      act(() => {
+        vi.advanceTimersByTime(5200)
+      })
+      expect(root.getAttribute("data-host")).toBe("demo")
+
+      fireEvent.pointerLeave(root)
+      fireEvent.click(screen.getByRole("button", { name: "Move portal" }))
+      expect(root.getAttribute("data-autoplay")).toBe("handed-over")
+      expect(root.getAttribute("data-host")).toBe("body")
+      act(() => {
+        vi.advanceTimersByTime(5200)
+      })
+      expect(root.getAttribute("data-host")).toBe("body")
+    } finally {
+      restore()
+    }
+  })
+
+  it("living example stays static under reduced motion", () => {
+    vi.useFakeTimers()
+    const restore = mockReducedMotion(true)
+    try {
+      const { container } = render(<Example />)
+      const root = container.firstElementChild as HTMLElement
+      expect(root.getAttribute("data-autoplay")).toBe("reduced")
+      act(() => {
+        vi.advanceTimersByTime(5200)
+      })
+      expect(root.getAttribute("data-host")).toBe("body")
+    } finally {
+      restore()
+    }
   })
 })

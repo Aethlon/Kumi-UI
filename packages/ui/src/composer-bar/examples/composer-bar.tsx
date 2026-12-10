@@ -5,18 +5,46 @@ import { ComposerActions } from "@kumi/ui/composer-actions"
 import { ComposerField } from "@kumi/ui/composer-field"
 import { ComposerFooterBar } from "@kumi/ui/composer-footer-bar"
 
+const PHRASES = ["Write inside the bar shell", "Attach the brief, then send", "Footer tracks the draft"]
+
 export default function ComposerBarDemo() {
-  const [value, setValue] = React.useState("")
+  const [value, setValue] = React.useState(PHRASES[0])
   const [sent, setSent] = React.useState<string[]>([])
   const [attached, setAttached] = React.useState(false)
+  const [paused, setPaused] = React.useState(false)
+  const [handed, setHanded] = React.useState(false)
+  const stepRef = React.useRef(0)
+  const reduced =
+    typeof window !== "undefined" &&
+    typeof window.matchMedia === "function" &&
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches
+
+  React.useEffect(() => {
+    if (reduced || paused || handed) return
+    const timer = window.setInterval(() => {
+      stepRef.current += 1
+      setValue(PHRASES[stepRef.current % PHRASES.length])
+      setAttached(stepRef.current % 2 === 1)
+    }, 2600)
+    return () => window.clearInterval(timer)
+  }, [paused, handed, reduced])
 
   function submit(text: string) {
-    setSent((current) => [...current, text])
+    setHanded(true)
+    setSent((current) => [...current.slice(-2), text])
     setValue("")
   }
 
   return (
-    <div className="flex w-full min-w-0 max-w-lg flex-1 flex-col gap-3">
+    <div
+      className="flex w-full min-w-0 max-w-lg flex-1 flex-col gap-3"
+      onMouseEnter={() => setPaused(true)}
+      onMouseLeave={() => setPaused(false)}
+      onFocus={() => setPaused(true)}
+      onBlur={() => setPaused(false)}
+      onPointerDownCapture={() => setHanded(true)}
+      onInputCapture={() => setHanded(true)}
+    >
       <ComposerBar
         attachments={
           attached ? (
@@ -28,7 +56,10 @@ export default function ComposerBarDemo() {
         leadingActions={
           <ComposerActions
             canSend={value.trim().length > 0}
-            onAttach={() => setAttached((current) => !current)}
+            onAttach={() => {
+              setHanded(true)
+              setAttached((current) => !current)
+            }}
             onSubmit={() => submit(value)}
           />
         }
@@ -36,7 +67,10 @@ export default function ComposerBarDemo() {
       >
         <ComposerField
           value={value}
-          onValueChange={setValue}
+          onValueChange={(next) => {
+            setHanded(true)
+            setValue(next)
+          }}
           onSubmit={submit}
           label="Draft message"
           placeholder="Write inside the bar shell…"

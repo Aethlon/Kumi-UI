@@ -89,14 +89,14 @@
   - Registry dependencies: segmented-control, utils
 - [Agent fleet](https://kumi.aethlon.xyz/r/agent-fleet.json): Several agents side by side — select a card to expand its tree summary inline. — install: npx shadcn@latest add @kumi/agent-fleet
   - Dependencies: @phosphor-icons/react
-  - Registry dependencies: agent-ui, lattice-loader, status-indicator, utils
+  - Registry dependencies: agent-ui, lattice-loader, presence, status-indicator, utils
 - [Agent Fleet Item](https://kumi.aethlon.xyz/r/agent-fleet-item.json): Fleet row with sigil, host/version/uptime meta, load meter and status pill. — install: npx shadcn@latest add @kumi/agent-fleet-item
   - Dependencies: @phosphor-icons/react
   - Registry dependencies: agent-ui, utils
 - [Agent Gallery Grid](https://kumi.aethlon.xyz/r/agent-gallery-grid.json): Visual agent cards with a tonal sigil plate, pinned status pill and dotmatrix footer. — install: npx shadcn@latest add @kumi/agent-gallery-grid
   - Registry dependencies: agent-ui, button, utils
 - [Agent graph](https://kumi.aethlon.xyz/r/agent-graph.json): Network of agents and tool calls with live pulse state. — install: npx shadcn@latest add @kumi/agent-graph
-  - Dependencies: @phosphor-icons/react
+  - Dependencies: @phosphor-icons/react, motion
   - Registry dependencies: agent-ui, utils
 - [Agent Grid](https://kumi.aethlon.xyz/r/agent-grid.json): Uniform centered tiles for a fleet of agents in a responsive grid. — install: npx shadcn@latest add @kumi/agent-grid
   - Registry dependencies: agent-ui, utils
@@ -133,18 +133,18 @@
   - Registry dependencies: segmented-control, utils
 - [Agent monitor](https://kumi.aethlon.xyz/r/agent-monitor.json): One agent at work: ticking step timer, cost so far, finished tool calls and an approval prompt. — install: npx shadcn@latest add @kumi/agent-monitor
   - Dependencies: @phosphor-icons/react, motion
-  - Registry dependencies: approval-card, avatar, card, chip, icons, separator, stat, status-indicator, task-checklist, utils
+  - Registry dependencies: approval-card, avatar, card, chip, icons, motion, separator, stat, status-indicator, task-checklist, utils
 - [Agent org chart](https://kumi.aethlon.xyz/r/agent-org-chart.json): People and agents in one reporting tree, with an escalation route. — install: npx shadcn@latest add @kumi/agent-org-chart
   - Dependencies: @phosphor-icons/react
   - Registry dependencies: agent-ui, utils
 - [Agent overlap map](https://kumi.aethlon.xyz/r/agent-overlap-map.json): Collision map linking agents touching shared resources. — install: npx shadcn@latest add @kumi/agent-overlap-map
-  - Dependencies: @phosphor-icons/react
-  - Registry dependencies: agent-ui, badge, button, utils
+  - Dependencies: @phosphor-icons/react, motion
+  - Registry dependencies: agent-ui, badge, button, motion, utils
 - [Agent Panel Header](https://kumi.aethlon.xyz/r/agent-panel-header.json): Panel header for an agent surface with sigil, title, status pill, telemetry meta and trailing actions. — install: npx shadcn@latest add @kumi/agent-panel-header
   - Registry dependencies: agent-ui, utils
 - [Agent plan](https://kumi.aethlon.xyz/r/agent-plan.json): Editable step plan with live playback and retry. — install: npx shadcn@latest add @kumi/agent-plan
-  - Dependencies: @phosphor-icons/react
-  - Registry dependencies: agent-ui, button, input, progress, utils
+  - Dependencies: @phosphor-icons/react, motion
+  - Registry dependencies: agent-ui, button, input, motion, progress, utils
 - [Agent Presence](https://kumi.aethlon.xyz/r/agent-presence.json): Online, idle, busy or offline connectivity dot and word with an optional last-seen detail. — install: npx shadcn@latest add @kumi/agent-presence
   - Registry dependencies: status-indicator, utils
 - [Agent Profile](https://kumi.aethlon.xyz/r/agent-profile.json): Header card with agent identity, status, dotmatrix id and telemetry meta. — install: npx shadcn@latest add @kumi/agent-profile
@@ -153,15 +153,15 @@
   - Dependencies: @phosphor-icons/react, motion
   - Registry dependencies: agent-ui, button, motion, utils
 - [Agent recap](https://kumi.aethlon.xyz/r/agent-recap.json): While-you-were-away recap: needs you, failed and done, each with an action. — install: npx shadcn@latest add @kumi/agent-recap
-  - Dependencies: @phosphor-icons/react
+  - Dependencies: @phosphor-icons/react, motion
   - Registry dependencies: agent-ui, button, utils
 - [Agent roster](https://kumi.aethlon.xyz/r/agent-roster.json): Fleet list with per-agent status and current task. — install: npx shadcn@latest add @kumi/agent-roster
-  - Dependencies: @phosphor-icons/react
-  - Registry dependencies: agent-ui, utils
+  - Dependencies: @phosphor-icons/react, motion
+  - Registry dependencies: agent-ui, motion, utils
 - [Agent Roster Item](https://kumi.aethlon.xyz/r/agent-roster-item.json): Single roster row with agent mark, role, current task, model and status pill. — install: npx shadcn@latest add @kumi/agent-roster-item
   - Dependencies: @phosphor-icons/react
   - Registry dependencies: agent-ui, utils
-- [Agent router](https://kumi.aethlon.xyz/r/agent-router.json): A request routed across agent candidates with confidence scores — and a sent-to-a-person fallback when confidence runs low. — install: npx shadcn@latest add @kumi/agent-router
+- [Agent Router](https://kumi.aethlon.xyz/r/agent-router.json): A request routed across agent candidates with confidence scores — and a sent-to-a-person fallback when confidence runs low. — install: npx shadcn@latest add @kumi/agent-router
   - Dependencies: @phosphor-icons/react
   - Registry dependencies: agent-ui, progress, utils
 - [Agent Row](https://kumi.aethlon.xyz/r/agent-row.json): One dense agent row with sigil, task, dotmatrix meta, status pill and trailing actions. — install: npx shadcn@latest add @kumi/agent-row
@@ -174,26 +174,26 @@
 - [Agent Settings](https://kumi.aethlon.xyz/r/agent-settings.json): Agent settings rows for model, temperature slider, max-step stepper and tool switches. — install: npx shadcn@latest add @kumi/agent-settings
   - Dependencies: @phosphor-icons/react
   - Registry dependencies: button, slider, switch, utils
-- [Agent settings](https://kumi.aethlon.xyz/r/agent-settings-panel.json): Per-agent name, temperature, step limit and tool selection. — install: npx shadcn@latest add @kumi/agent-settings-panel
+- [Agent Settings Panel](https://kumi.aethlon.xyz/r/agent-settings-panel.json): Per-agent name, temperature, step limit and tool selection. — install: npx shadcn@latest add @kumi/agent-settings-panel
   - Registry dependencies: button, chip, field, input, number-input, slider, utils
-- [Agent state machine](https://kumi.aethlon.xyz/r/agent-state-machine.json): Run states as nodes with curved transitions and per-edge counts. — install: npx shadcn@latest add @kumi/agent-state-machine
+- [Agent State Machine](https://kumi.aethlon.xyz/r/agent-state-machine.json): Run states as nodes with curved transitions and per-edge counts. — install: npx shadcn@latest add @kumi/agent-state-machine
   - Dependencies: @phosphor-icons/react
   - Registry dependencies: agent-ui, utils
 - [Agent Status](https://kumi.aethlon.xyz/r/agent-status.json): Run-state pill, dot or inline label for one agent, built on the shared status primitives. — install: npx shadcn@latest add @kumi/agent-status
   - Registry dependencies: agent-ui, status-indicator, utils
-- [Agent steering](https://kumi.aethlon.xyz/r/agent-steering.json): Queue a note for a running agent or interrupt it now; applied notes join the plan. — install: npx shadcn@latest add @kumi/agent-steering
+- [Agent Steering](https://kumi.aethlon.xyz/r/agent-steering.json): Queue a note for a running agent or interrupt it now; applied notes join the plan. — install: npx shadcn@latest add @kumi/agent-steering
   - Dependencies: @phosphor-icons/react
   - Registry dependencies: agent-ui, button, input, utils
 - [Agent Swarm](https://kumi.aethlon.xyz/r/agent-swarm.json): Swarm summary card with overlapping member stack, counts strip and member chips. — install: npx shadcn@latest add @kumi/agent-swarm
   - Dependencies: @phosphor-icons/react
   - Registry dependencies: agent-ui, utils
-- [Agent time split](https://kumi.aethlon.xyz/r/agent-time-split.json): Tick breakdown of working, tool, wait, and idle durations. — install: npx shadcn@latest add @kumi/agent-time-split
+- [Agent Time Split](https://kumi.aethlon.xyz/r/agent-time-split.json): Tick breakdown of working, tool, wait, and idle durations. — install: npx shadcn@latest add @kumi/agent-time-split
   - Dependencies: @phosphor-icons/react
   - Registry dependencies: agent-ui, utils
-- [Agent timing](https://kumi.aethlon.xyz/r/agent-timing.json): Digital signal timing waveform across cooperating agents. — install: npx shadcn@latest add @kumi/agent-timing
+- [Agent Timing](https://kumi.aethlon.xyz/r/agent-timing.json): Digital signal timing waveform across cooperating agents. — install: npx shadcn@latest add @kumi/agent-timing
   - Dependencies: @phosphor-icons/react
   - Registry dependencies: agent-ui, utils
-- [Agent trail](https://kumi.aethlon.xyz/r/agent-trail.json): Quiet dotted rail of run steps with a live expanded step and an approval pause. — install: npx shadcn@latest add @kumi/agent-trail
+- [Agent Trail](https://kumi.aethlon.xyz/r/agent-trail.json): Quiet dotted rail of run steps with a live expanded step and an approval pause. — install: npx shadcn@latest add @kumi/agent-trail
   - Dependencies: @phosphor-icons/react, motion
   - Registry dependencies: agent-ui, lattice-loader, motion, utils
 - [Agent tree](https://kumi.aethlon.xyz/r/agent-tree.json): Nested agents with status, cost and expandable branches. — install: npx shadcn@latest add @kumi/agent-tree
@@ -256,13 +256,14 @@
   - Dependencies: @phosphor-icons/react
   - Registry dependencies: agent-ui, button, progress, utils
 - [Approval gates](https://kumi.aethlon.xyz/r/approval-gates.json): Stacked tool approval queue with inline argument edits. — install: npx shadcn@latest add @kumi/approval-gates
-  - Dependencies: @phosphor-icons/react
+  - Dependencies: @phosphor-icons/react, motion
   - Registry dependencies: agent-ui, badge, button, textarea, utils
 - [Approval history](https://kumi.aethlon.xyz/r/approval-history.json): A filterable log of past approval decisions — who decided, when, and what happened next. — install: npx shadcn@latest add @kumi/approval-history
   - Dependencies: @phosphor-icons/react
   - Registry dependencies: agent-ui, avatar, badge, utils
 - [Approval queue](https://kumi.aethlon.xyz/r/approval-queue.json): Pending approvals decided one at a time. — install: npx shadcn@latest add @kumi/approval-queue
-  - Registry dependencies: badge, button, empty, icons, utils
+  - Dependencies: motion
+  - Registry dependencies: badge, button, empty, icons, motion, utils
 - [Approval request card](https://kumi.aethlon.xyz/r/approval-request-card.json): A full approval request — who asked, when, and with what command — composing the shipped ApprovalCard for the decision itself. — install: npx shadcn@latest add @kumi/approval-request-card
   - Dependencies: @phosphor-icons/react
   - Registry dependencies: agent-ui, approval-card, avatar, badge, utils
@@ -309,9 +310,9 @@
   - Registry dependencies: badge, button, utils
 - [Attachment preview](https://kumi.aethlon.xyz/r/attachment-preview.json): One attachment card with image thumbnail, enlarge dialog and remove. — install: npx shadcn@latest add @kumi/attachment-preview
   - Dependencies: @phosphor-icons/react
-  - Registry dependencies: button, dialog, file-icon, icons, utils
+  - Registry dependencies: button, dialog, file-icon, icons, use-mobile, utils
 - [Attachment tray](https://kumi.aethlon.xyz/r/attachment-tray.json): Removable chips for files attached to a prompt. — install: npx shadcn@latest add @kumi/attachment-tray
-  - Registry dependencies: chip, file-icon, utils
+  - Registry dependencies: chip, file-icon, use-mobile, utils
 - [Audio Card](https://kumi.aethlon.xyz/r/audio-card.json): Audio track card with a data-driven waveform, simulated play/pause and seek, and dotmatrix times. — install: npx shadcn@latest add @kumi/audio-card
   - Dependencies: @phosphor-icons/react
   - Registry dependencies: badge, button, progress, utils
@@ -341,7 +342,7 @@
   - Dependencies: @phosphor-icons/react
   - Registry dependencies: utils
 - [Avatar](https://kumi.aethlon.xyz/r/avatar.json): Identity marker with fallback initials, groups and status. — install: npx shadcn@latest add @kumi/avatar
-  - Dependencies: @base-ui/react
+  - Dependencies: @base-ui/react, class-variance-authority
   - Registry dependencies: utils
 - [Avatar stack](https://kumi.aethlon.xyz/r/avatar-stack.json): Overlapping avatar stack reusing Avatar primitives with a +N overflow count. — install: npx shadcn@latest add @kumi/avatar-stack
   - Registry dependencies: avatar, utils
@@ -390,7 +391,7 @@
 - [Blocking Overlay](https://kumi.aethlon.xyz/r/blocking-overlay.json): Modal blocker message with warning and destructive tones until the caller resolves it. — install: npx shadcn@latest add @kumi/blocking-overlay
   - Dependencies: @base-ui/react
   - Registry dependencies: button, icons, utils
-- [Blur text](https://kumi.aethlon.xyz/r/blur-text.json): Word-by-word blur-to-clear heading reveal on entering view. — install: npx shadcn@latest add @kumi/blur-text
+- [Blur text](https://kumi.aethlon.xyz/r/blur-text.json): Blur-to-clear text reveal, split by word or character. — install: npx shadcn@latest add @kumi/blur-text
   - Dependencies: motion
   - Registry dependencies: motion, utils
 - [Board View](https://kumi.aethlon.xyz/r/board-view.json): View-only kanban columns with card counts, labels, priority and selection. — install: npx shadcn@latest add @kumi/board-view
@@ -398,7 +399,7 @@
   - Registry dependencies: badge, utils
 - [Bookmarked Messages](https://kumi.aethlon.xyz/r/bookmarked-messages.json): Bookmarked messages saved to read again later, with jump and removal. — install: npx shadcn@latest add @kumi/bookmarked-messages
   - Dependencies: @phosphor-icons/react
-  - Registry dependencies: badge, button, utils
+  - Registry dependencies: badge, button, use-mobile, utils
 - [Bottom Banner](https://kumi.aethlon.xyz/r/bottom-banner.json): Full-width dismissible bar at the bottom of a page or panel, with tone glyph, meta badge, action and close; optionally fixed to the viewport bottom. — install: npx shadcn@latest add @kumi/bottom-banner
   - Registry dependencies: badge, button, icons, presence, utils
 - [Bottom Bar](https://kumi.aethlon.xyz/r/bottom-bar.json): Fixed or sticky bottom action/navigation bar with safe-area padding and stacked icon items. — install: npx shadcn@latest add @kumi/bottom-bar
@@ -430,7 +431,7 @@
   - Dependencies: @base-ui/react, @phosphor-icons/react, class-variance-authority
   - Registry dependencies: progress, utils
 - [Budget Tracker](https://kumi.aethlon.xyz/r/budget-tracker.json): Spend against a budget limit with a warning tick, expected-pace marker, projection, and pace state. — install: npx shadcn@latest add @kumi/budget-tracker
-  - Dependencies: @base-ui/react, @phosphor-icons/react, class-variance-authority
+  - Dependencies: @base-ui/react, @phosphor-icons/react
   - Registry dependencies: badge, progress, utils
 - [Build Log](https://kumi.aethlon.xyz/r/build-log.json): CI-style build step list with statuses, durations and a progress summary. — install: npx shadcn@latest add @kumi/build-log
   - Dependencies: @phosphor-icons/react
@@ -566,7 +567,7 @@
   - Dependencies: @base-ui/react
   - Registry dependencies: icons, utils
 - [Checkbox Card](https://kumi.aethlon.xyz/r/checkbox-card.json): A multi-select card with checkbox semantics and a selected ring. — install: npx shadcn@latest add @kumi/checkbox-card
-  - Registry dependencies: checkbox, utils
+  - Registry dependencies: checkbox, use-mobile, utils
 - [Checkpoint detail](https://kumi.aethlon.xyz/r/checkpoint-detail.json): One checkpoint in full — identity, step, branch and author — with a restore action. — install: npx shadcn@latest add @kumi/checkpoint-detail
   - Dependencies: @phosphor-icons/react
   - Registry dependencies: agent-ui, avatar, badge, button, utils
@@ -581,7 +582,7 @@
   - Registry dependencies: agent-ui, button, utils
 - [Chip](https://kumi.aethlon.xyz/r/chip.json): Removable or selectable label with a soft fill. — install: npx shadcn@latest add @kumi/chip
   - Dependencies: class-variance-authority
-  - Registry dependencies: icons, utils
+  - Registry dependencies: icons, use-mobile, utils
 - [Choice Card](https://kumi.aethlon.xyz/r/choice-card.json): A grouped single-choice card backed by a native radio input. — install: npx shadcn@latest add @kumi/choice-card
   - Registry dependencies: utils
 - [Choice dialog](https://kumi.aethlon.xyz/r/choice-dialog.json): Modal dialog with radio options and a confirm action. — install: npx shadcn@latest add @kumi/choice-dialog
@@ -751,7 +752,7 @@
   - Registry dependencies: badge, button, search-input, segmented-control, utils
 - [Confirm dialog](https://kumi.aethlon.xyz/r/confirm-dialog.json): Destructive confirmation dialog with cancel and confirm actions. — install: npx shadcn@latest add @kumi/confirm-dialog
   - Registry dependencies: alert-dialog, button, icons, utils
-- [Conflict radar](https://kumi.aethlon.xyz/r/conflict-radar.json): Concurrent branch conflict resolver with merge gate. — install: npx shadcn@latest add @kumi/conflict-radar
+- [Conflict Radar](https://kumi.aethlon.xyz/r/conflict-radar.json): Per-file merge conflicts with one resolution pick per branch and a merge action. — install: npx shadcn@latest add @kumi/conflict-radar
   - Dependencies: @phosphor-icons/react
   - Registry dependencies: agent-ui, button, utils
 - [Connection status](https://kumi.aethlon.xyz/r/connection-status-card.json): Provider or integration health with latency and reconnect. — install: npx shadcn@latest add @kumi/connection-status-card
@@ -830,7 +831,8 @@
   - Registry dependencies: utils
 - [Cost waterfall](https://kumi.aethlon.xyz/r/cost-waterfall.json): Per-step cost bars accumulating to a run total, switchable to tokens. — install: npx shadcn@latest add @kumi/cost-waterfall
   - Registry dependencies: segmented-control, utils
-- [Count up](https://kumi.aethlon.xyz/r/count-up.json): Animates a number from zero to its value on mount. — install: npx shadcn@latest add @kumi/count-up
+- [Count up](https://kumi.aethlon.xyz/r/count-up.json): Animates a number to its value without shifting the layout. — install: npx shadcn@latest add @kumi/count-up
+  - Registry dependencies: utils
 - [Countdown](https://kumi.aethlon.xyz/r/countdown.json): Target-based countdown with days/hours/minutes/seconds cells, pause support, and a once-only completion callback. — install: npx shadcn@latest add @kumi/countdown
   - Registry dependencies: utils
 - [Countdown Card](https://kumi.aethlon.xyz/r/countdown-card.json): A target-date countdown card with big days/hours/minutes/seconds units, optional elapsed progress, pause and reset. — install: npx shadcn@latest add @kumi/countdown-card
@@ -1031,7 +1033,7 @@
   - Registry dependencies: button, input, utils
 - [Edited Message](https://kumi.aethlon.xyz/r/edited-message.json): A message bubble that marks edits and reveals version history. — install: npx shadcn@latest add @kumi/edited-message
   - Dependencies: @phosphor-icons/react
-  - Registry dependencies: bubble, button, message, utils
+  - Registry dependencies: bubble, button, message, use-mobile, utils
 - [Editor tabs](https://kumi.aethlon.xyz/r/editor-tabs.json): Open-file tabs with dirty markers and close. — install: npx shadcn@latest add @kumi/editor-tabs
   - Registry dependencies: file-icon, icons, utils
 - [Email Composer](https://kumi.aethlon.xyz/r/email-composer.json): A structured email composer with To, Subject and body fields plus draft and discard actions. — install: npx shadcn@latest add @kumi/email-composer
@@ -1060,7 +1062,7 @@
   - Registry dependencies: button, input, popover, utils
 - [Emoji Reactions](https://kumi.aethlon.xyz/r/emoji-reactions.json): Reaction chips with an add-reaction emoji picker. — install: npx shadcn@latest add @kumi/emoji-reactions
   - Dependencies: @phosphor-icons/react
-  - Registry dependencies: button, message-reactions, utils
+  - Registry dependencies: button, message-reactions, use-mobile, utils
 - [Emoji selector](https://kumi.aethlon.xyz/r/emoji-selector.json): Searchable unicode emoji grid panel with a live selection readout. — install: npx shadcn@latest add @kumi/emoji-selector
   - Registry dependencies: input, utils
 - [Empty](https://kumi.aethlon.xyz/r/empty.json): Empty-state composition: media, title, description and action. — install: npx shadcn@latest add @kumi/empty
@@ -1141,7 +1143,7 @@
   - Registry dependencies: confidence-indicator, utils
 - [Execution controls](https://kumi.aethlon.xyz/r/execution-controls.json): Pause, resume, retry and cancel for a live run. — install: npx shadcn@latest add @kumi/execution-controls
   - Dependencies: @phosphor-icons/react
-  - Registry dependencies: button, icons, status-indicator, utils
+  - Registry dependencies: button, icons, utils
 - [Execution summary](https://kumi.aethlon.xyz/r/execution-summary.json): Completed work, outcome and run metrics. — install: npx shadcn@latest add @kumi/execution-summary
   - Dependencies: @phosphor-icons/react
   - Registry dependencies: agent-ui, utils
@@ -1209,7 +1211,7 @@
   - Registry dependencies: attachment-tray, button, prompt-composer, utils
 - [File explorer](https://kumi.aethlon.xyz/r/file-explorer.json): Expandable workspace tree with selection. — install: npx shadcn@latest add @kumi/file-explorer
   - Dependencies: @phosphor-icons/react
-  - Registry dependencies: file-icon, icons, utils
+  - Registry dependencies: file-icon, icons, use-mobile, utils
 - [File icon](https://kumi.aethlon.xyz/r/file-icon.json): Language tile derived from a filename extension. — install: npx shadcn@latest add @kumi/file-icon
   - Registry dependencies: utils
 - [File Review](https://kumi.aethlon.xyz/r/file-review.json): File rows with approve/reject actions, status badges, and a live decision summary. — install: npx shadcn@latest add @kumi/file-review
@@ -1217,7 +1219,7 @@
   - Registry dependencies: badge, button, utils
 - [File Tree Nav](https://kumi.aethlon.xyz/r/file-tree-nav.json): Mixed file/folder tree with per-kind icons, active-file highlight and tree keyboard support. — install: npx shadcn@latest add @kumi/file-tree-nav
   - Dependencies: @phosphor-icons/react
-  - Registry dependencies: utils
+  - Registry dependencies: use-mobile, utils
 - [File upload](https://kumi.aethlon.xyz/r/file-upload.json): Drag-and-drop dropzone with a removable file list. — install: npx shadcn@latest add @kumi/file-upload
   - Dependencies: @phosphor-icons/react
   - Registry dependencies: icons, utils
@@ -1255,7 +1257,7 @@
   - Registry dependencies: utils
 - [Folder Tree](https://kumi.aethlon.xyz/r/folder-tree.json): Folder-only tree with open/closed folder glyphs, dotmatrix counts and tree keyboard support. — install: npx shadcn@latest add @kumi/folder-tree
   - Dependencies: @phosphor-icons/react
-  - Registry dependencies: utils
+  - Registry dependencies: use-mobile, utils
 - [Follow Up Prompts](https://kumi.aethlon.xyz/r/follow-up-prompts.json): Suggested next-prompt chips shown under an assistant reply. — install: npx shadcn@latest add @kumi/follow-up-prompts
   - Dependencies: @phosphor-icons/react
   - Registry dependencies: utils
@@ -1384,7 +1386,7 @@
   - Registry dependencies: progress, utils
 - [Heartbeat Line](https://kumi.aethlon.xyz/r/heartbeat-line.json): Schematic heartbeat spike train with a travelling sweep segment. — install: npx shadcn@latest add @kumi/heartbeat-line
   - Registry dependencies: utils
-- [Heartbeat Monitor](https://kumi.aethlon.xyz/r/heartbeat-monitor.json): Liveness card with a static pulse trace, status dot and word, and last-beat time in dotmatrix. — install: npx shadcn@latest add @kumi/heartbeat-monitor
+- [Heartbeat Monitor](https://kumi.aethlon.xyz/r/heartbeat-monitor.json): Liveness card with a pulse trace, status dot and word, and last-beat time in dotmatrix. — install: npx shadcn@latest add @kumi/heartbeat-monitor
   - Dependencies: @phosphor-icons/react
   - Registry dependencies: utils
 - [Heatmap Chart](https://kumi.aethlon.xyz/r/heatmap-chart.json): Heatmap grid with intensity cells, focusable values, a scale legend and a screen-reader data list. — install: npx shadcn@latest add @kumi/heatmap-chart
@@ -1427,7 +1429,7 @@
 - [Human input request](https://kumi.aethlon.xyz/r/human-input-request.json): Agent asks, operator answers inline — with undo. — install: npx shadcn@latest add @kumi/human-input-request
   - Registry dependencies: button, icons, input, utils
 - [Icon button](https://kumi.aethlon.xyz/r/icon-button.json): Icon-only button with a tooltip label and pressed state. — install: npx shadcn@latest add @kumi/icon-button
-  - Registry dependencies: button, tooltip
+  - Registry dependencies: button, tooltip, utils
 - [Icon picker](https://kumi.aethlon.xyz/r/icon-picker.json): Searchable grid over a Phosphor icon subset, rendered light at 20px. — install: npx shadcn@latest add @kumi/icon-picker
   - Dependencies: @phosphor-icons/react
   - Registry dependencies: input, utils
@@ -1441,7 +1443,7 @@
   - Registry dependencies: artifact
 - [Image carousel](https://kumi.aethlon.xyz/r/image-carousel.json): Image slide deck with arrows, dots, keyboard navigation and optional autoplay. — install: npx shadcn@latest add @kumi/image-carousel
   - Dependencies: @phosphor-icons/react
-  - Registry dependencies: badge, button, icons, progress, utils
+  - Registry dependencies: badge, button, icons, progress, use-mobile, utils
 - [Image compare](https://kumi.aethlon.xyz/r/image-compare.json): Two images with a draggable divider for before-and-after inspection. — install: npx shadcn@latest add @kumi/image-compare
   - Dependencies: @phosphor-icons/react
   - Registry dependencies: badge, slider, utils
@@ -1456,7 +1458,7 @@
   - Registry dependencies: button, separator, tooltip, utils
 - [Image grid](https://kumi.aethlon.xyz/r/image-grid.json): Responsive image grid with single or multiple selection. — install: npx shadcn@latest add @kumi/image-grid
   - Dependencies: @phosphor-icons/react
-  - Registry dependencies: badge, button, utils
+  - Registry dependencies: badge, button, use-mobile, utils
 - [Image preview](https://kumi.aethlon.xyz/r/image-preview.json): Single image with caption, zoom toggle and prev/next navigation. — install: npx shadcn@latest add @kumi/image-preview
   - Dependencies: @phosphor-icons/react
   - Registry dependencies: badge, button, icons, utils
@@ -1486,7 +1488,7 @@
   - Registry dependencies: utils
 - [Inline edit](https://kumi.aethlon.xyz/r/inline-edit.json): Click a labelled value to edit it in place; Enter saves, Escape cancels. — install: npx shadcn@latest add @kumi/inline-edit
   - Dependencies: @phosphor-icons/react
-  - Registry dependencies: button, input, label, utils
+  - Registry dependencies: button, input, label, use-mobile, utils
 - [Inline group](https://kumi.aethlon.xyz/r/inline-group.json): Inline row of items joined by a decorative dot, slash, dash or pipe separator. — install: npx shadcn@latest add @kumi/inline-group
   - Registry dependencies: utils
 - [Inline select](https://kumi.aethlon.xyz/r/inline-select.json): Click a value to change it from a select in place. — install: npx shadcn@latest add @kumi/inline-select
@@ -1566,7 +1568,7 @@
 - [Jump To Message](https://kumi.aethlon.xyz/r/jump-to-message.json): Menu button that jumps to a chosen message in a long thread. — install: npx shadcn@latest add @kumi/jump-to-message
   - Dependencies: @phosphor-icons/react
   - Registry dependencies: button, utils
-- [Kanban Board](https://kumi.aethlon.xyz/r/kanban-board.json): Kumi Kanban Board component. — install: npx shadcn@latest add @kumi/kanban-board
+- [Kanban Board](https://kumi.aethlon.xyz/r/kanban-board.json): Horizontally scrollable columns of draggable cards, with keyboard move controls and a polite live region for every move. — install: npx shadcn@latest add @kumi/kanban-board
   - Registry dependencies: badge, button, card, empty, icons, utils
 - [Kanban Metrics](https://kumi.aethlon.xyz/r/kanban-metrics.json): Per-column card counts with WIP limit meters, throughput, lead time and an over-limit summary. — install: npx shadcn@latest add @kumi/kanban-metrics
   - Dependencies: @phosphor-icons/react
@@ -1744,13 +1746,13 @@
   - Registry dependencies: avatar, badge, button, card, utils
 - [Media Grid](https://kumi.aethlon.xyz/r/media-grid.json): Responsive grid of media cards with single-item playback. — install: npx shadcn@latest add @kumi/media-grid
   - Dependencies: @phosphor-icons/react
-  - Registry dependencies: badge, media-card, media-card.types, utils
+  - Registry dependencies: badge, media-card, media-card.types, use-mobile, utils
 - [Media Player Bar](https://kumi.aethlon.xyz/r/media-player-bar.json): Compact media transport bar composing Button and Slider: previous, rewind, play/pause, forward, next, seek, volume and times. — install: npx shadcn@latest add @kumi/media-player-bar
   - Dependencies: @phosphor-icons/react
   - Registry dependencies: button, slider, utils
 - [Media Row](https://kumi.aethlon.xyz/r/media-row.json): Horizontal snap-scroll row of media cards with arrow navigation and single-item playback. — install: npx shadcn@latest add @kumi/media-row
   - Dependencies: @phosphor-icons/react
-  - Registry dependencies: button, media-card, media-card.types, utils
+  - Registry dependencies: button, media-card, media-card.types, use-mobile, utils
 - [Mega menu](https://kumi.aethlon.xyz/r/mega-menu.json): Wide three-column dropdown with promo strip, opened on hover intent. — install: npx shadcn@latest add @kumi/mega-menu
   - Dependencies: @phosphor-icons/react
   - Registry dependencies: button, icons, popover, utils
@@ -1796,13 +1798,13 @@
   - Dependencies: @phosphor-icons/react
   - Registry dependencies: avatar, badge, utils
 - [Message](https://kumi.aethlon.xyz/r/message.json): Structured message row with avatar, header, content and footer. — install: npx shadcn@latest add @kumi/message
-  - Registry dependencies: avatar, tooltip, utils
+  - Registry dependencies: avatar, tooltip, use-mobile, utils
 - [Message actions](https://kumi.aethlon.xyz/r/message-actions.json): Copy-with-confirmation, retry and feedback bar. — install: npx shadcn@latest add @kumi/message-actions
   - Dependencies: @phosphor-icons/react
-  - Registry dependencies: icon-button, icons, separator, utils
+  - Registry dependencies: icon-button, separator, utils
 - [Message Actions Bar](https://kumi.aethlon.xyz/r/message-actions-bar.json): Bordered hover actions bar with reply, copy, and feedback. — install: npx shadcn@latest add @kumi/message-actions-bar
   - Dependencies: @phosphor-icons/react
-  - Registry dependencies: icon-button, message-actions, utils
+  - Registry dependencies: icon-button, message-actions, use-mobile, utils
 - [Message Bubble Group](https://kumi.aethlon.xyz/r/message-bubble-group.json): Stacked bubbles from one sender with an optional label header. — install: npx shadcn@latest add @kumi/message-bubble-group
   - Registry dependencies: bubble, utils
 - [Message editor](https://kumi.aethlon.xyz/r/message-editor.json): Edit a sent prompt with save and cancel. — install: npx shadcn@latest add @kumi/message-editor
@@ -1816,7 +1818,7 @@
   - Registry dependencies: button, utils
 - [Message Menu](https://kumi.aethlon.xyz/r/message-menu.json): Overflow actions menu for a single message. — install: npx shadcn@latest add @kumi/message-menu
   - Dependencies: @phosphor-icons/react
-  - Registry dependencies: button, dropdown-menu, utils
+  - Registry dependencies: button, dropdown-menu, use-mobile, utils
 - [Message Preview](https://kumi.aethlon.xyz/r/message-preview.json): A compact one-message preview with sender, receipt, and unread count. — install: npx shadcn@latest add @kumi/message-preview
   - Dependencies: @phosphor-icons/react
   - Registry dependencies: avatar, badge, utils
@@ -2090,14 +2092,14 @@
 - [Plan Progress](https://kumi.aethlon.xyz/r/plan-progress.json): Plan progress header with done/total readout, bar, and current step. — install: npx shadcn@latest add @kumi/plan-progress
   - Registry dependencies: badge, progress, utils
 - [Plan Steps](https://kumi.aethlon.xyz/r/plan-steps.json): Vertical plan step list with connector spine and per-step status. — install: npx shadcn@latest add @kumi/plan-steps
-  - Registry dependencies: checkbox, spinner, status-indicator, utils
+  - Registry dependencies: checkbox, icons, spinner, status-indicator, utils
 - [Plan View](https://kumi.aethlon.xyz/r/plan-view.json): Full execution plan with status, progress, and step states. — install: npx shadcn@latest add @kumi/plan-view
   - Dependencies: @phosphor-icons/react
   - Registry dependencies: badge, task-checklist, utils
-- [Plan viewer](https://kumi.aethlon.xyz/r/plan-viewer.json): Plan document with numbered steps and an approve action. — install: npx shadcn@latest add @kumi/plan-viewer
-  - Dependencies: @phosphor-icons/react
-  - Registry dependencies: agent-ui, button, progress, utils
-- [Plan vs actual](https://kumi.aethlon.xyz/r/plan-vs-actual.json): Actual execution bars layered over dashed planned estimates. — install: npx shadcn@latest add @kumi/plan-vs-actual
+- [Plan viewer](https://kumi.aethlon.xyz/r/plan-viewer.json): Plan document with numbered steps, telemetry and an approve / undo action. — install: npx shadcn@latest add @kumi/plan-viewer
+  - Dependencies: @phosphor-icons/react, motion
+  - Registry dependencies: agent-ui, button, motion, progress, utils
+- [Plan vs actual](https://kumi.aethlon.xyz/r/plan-vs-actual.json): Actual execution bars layered over dashed planned estimates, with a variance verdict. — install: npx shadcn@latest add @kumi/plan-vs-actual
   - Dependencies: @phosphor-icons/react
   - Registry dependencies: agent-ui, utils
 - [Planner Card](https://kumi.aethlon.xyz/r/planner-card.json): Compact plan card with a completion meter, step dots and the next step up. — install: npx shadcn@latest add @kumi/planner-card
@@ -2148,9 +2150,9 @@
 - [Priority Select](https://kumi.aethlon.xyz/r/priority-select.json): Task priority picker with a dotmatrix priority code and a reactive tone dot. — install: npx shadcn@latest add @kumi/priority-select
   - Dependencies: @phosphor-icons/react, class-variance-authority
   - Registry dependencies: badge, label, select, utils
-- [Profile menu](https://kumi.aethlon.xyz/r/profile-menu.json): Avatar popover with account details, profile completion and account actions. — install: npx shadcn@latest add @kumi/profile-menu
-  - Dependencies: @phosphor-icons/react
-  - Registry dependencies: avatar, popover, progress, separator, utils
+- [Profile menu](https://kumi.aethlon.xyz/r/profile-menu.json): Avatar menu with account details, profile completion and account actions. — install: npx shadcn@latest add @kumi/profile-menu
+  - Dependencies: @base-ui/react, @phosphor-icons/react
+  - Registry dependencies: avatar, progress, separator, utils
 - [Progress](https://kumi.aethlon.xyz/r/progress.json): Determinate progress bar with label and value. — install: npx shadcn@latest add @kumi/progress
   - Dependencies: @base-ui/react
   - Registry dependencies: utils
@@ -2158,7 +2160,7 @@
   - Registry dependencies: icons, progress, utils
 - [Progress Ring](https://kumi.aethlon.xyz/r/progress-ring.json): SVG circular progress ring with percentage readout and meter ARIA. — install: npx shadcn@latest add @kumi/progress-ring
   - Registry dependencies: utils
-- [Progress tracker](https://kumi.aethlon.xyz/r/progress-tracker.json): Onboarding checklist with progress bar and auto-play. — install: npx shadcn@latest add @kumi/progress-tracker
+- [Progress tracker](https://kumi.aethlon.xyz/r/progress-tracker.json): Onboarding checklist with a completion meter, per-step toggles and auto-play. — install: npx shadcn@latest add @kumi/progress-tracker
   - Dependencies: @phosphor-icons/react
   - Registry dependencies: agent-ui, button, progress, utils
 - [Project card](https://kumi.aethlon.xyz/r/project-card.json): Project summary with a progress ring, team avatars and a status picker; expands on hover. — install: npx shadcn@latest add @kumi/project-card
@@ -2205,7 +2207,7 @@
 - [Pulse Graph](https://kumi.aethlon.xyz/r/pulse-graph.json): ECG-style pulse graph with BPM readout, traveling signal animation and a run/pause toggle; static under reduced motion. — install: npx shadcn@latest add @kumi/pulse-graph
   - Dependencies: @phosphor-icons/react
   - Registry dependencies: button, utils
-- [Quality gate](https://kumi.aethlon.xyz/r/quality-gate.json): Validation checks with an overall pass, fail or pending verdict. — install: npx shadcn@latest add @kumi/quality-gate
+- [Quality gate](https://kumi.aethlon.xyz/r/quality-gate.json): Validation checks with an overall pass, fail or pending verdict and a re-run action. — install: npx shadcn@latest add @kumi/quality-gate
   - Dependencies: @phosphor-icons/react
   - Registry dependencies: agent-ui, button, spinner, utils
 - [Quality Gate Bar](https://kumi.aethlon.xyz/r/quality-gate-bar.json): Release quality-gate bar summarising passing, failing, and pending gates with an overall pass fraction. — install: npx shadcn@latest add @kumi/quality-gate-bar
@@ -2256,10 +2258,10 @@
   - Dependencies: @phosphor-icons/react
   - Registry dependencies: avatar, button, utils
 - [Quote reply](https://kumi.aethlon.xyz/r/quote-reply.json): Quoted message block with brand edge and remove action. — install: npx shadcn@latest add @kumi/quote-reply
-  - Registry dependencies: button, icons, utils
+  - Registry dependencies: button, icons, use-mobile, utils
 - [Quoted Message](https://kumi.aethlon.xyz/r/quoted-message.json): A reply bubble with a quoted original message block. — install: npx shadcn@latest add @kumi/quoted-message
   - Dependencies: @phosphor-icons/react
-  - Registry dependencies: bubble, button, message, utils
+  - Registry dependencies: bubble, button, message, use-mobile, utils
 - [Radar Chart](https://kumi.aethlon.xyz/r/radar-chart.json): Radar chart with focusable vertices, axis labels, a legend and a screen-reader data list. — install: npx shadcn@latest add @kumi/radar-chart
   - Registry dependencies: utils
 - [Radial Gauge](https://kumi.aethlon.xyz/r/radial-gauge.json): 270-degree radial gauge with arc, tick marks, needle, and meter ARIA. — install: npx shadcn@latest add @kumi/radial-gauge
@@ -2283,7 +2285,7 @@
 - [Range slider](https://kumi.aethlon.xyz/r/range-slider.json): Dual-thumb range with live min/max readouts. — install: npx shadcn@latest add @kumi/range-slider
   - Registry dependencies: slider, utils
 - [Rate Limit Panel](https://kumi.aethlon.xyz/r/rate-limit-panel.json): Rate-limit windows with used and remaining counts and live dotmatrix reset countdowns. — install: npx shadcn@latest add @kumi/rate-limit-panel
-  - Dependencies: @base-ui/react, @phosphor-icons/react, class-variance-authority
+  - Dependencies: @base-ui/react, @phosphor-icons/react
   - Registry dependencies: badge, progress, utils
 - [Rate limit planner](https://kumi.aethlon.xyz/r/rate-limit-planner.json): Hourly planned load against the limit, with a multiplier slider to rescale the plan. — install: npx shadcn@latest add @kumi/rate-limit-planner
   - Registry dependencies: slider, utils
@@ -2332,7 +2334,7 @@
   - Dependencies: @phosphor-icons/react
   - Registry dependencies: button, prompt-composer, utils
 - [Reply Chain](https://kumi.aethlon.xyz/r/reply-chain.json): An ordered depth chain of replies with connectors and a current step. — install: npx shadcn@latest add @kumi/reply-chain
-  - Registry dependencies: avatar, utils
+  - Registry dependencies: avatar, use-mobile, utils
 - [Repo map](https://kumi.aethlon.xyz/r/repo-map.json): Proportional codebase treemap showing active agent hotspots. — install: npx shadcn@latest add @kumi/repo-map
   - Dependencies: @phosphor-icons/react
   - Registry dependencies: agent-ui, utils
@@ -2370,8 +2372,8 @@
   - Dependencies: @phosphor-icons/react
   - Registry dependencies: button, utils
 - [Response stream](https://kumi.aethlon.xyz/r/response-stream.json): One answer streaming with stop, resume from the exact character, retry and queued steering notes. — install: npx shadcn@latest add @kumi/response-stream
-  - Dependencies: @phosphor-icons/react
-  - Registry dependencies: button, input, streaming-text, utils
+  - Dependencies: @phosphor-icons/react, motion
+  - Registry dependencies: button, input, motion, streaming-text, utils
 - [Response switcher](https://kumi.aethlon.xyz/r/response-switcher.json): Navigate alternative responses for one prompt. — install: npx shadcn@latest add @kumi/response-switcher
   - Registry dependencies: button, icons, utils
 - [Retrieval result](https://kumi.aethlon.xyz/r/retrieval-result.json): Retrieved chunk with relevance score and source. — install: npx shadcn@latest add @kumi/retrieval-result
@@ -2395,7 +2397,7 @@
   - Dependencies: @phosphor-icons/react
   - Registry dependencies: agent-ui, button, progress, utils
 - [Rewind branches](https://kumi.aethlon.xyz/r/rewind-branches.json): Git graph of a run: rewind a checkpoint and fork a new attempt while the old future fades dashed. — install: npx shadcn@latest add @kumi/rewind-branches
-  - Dependencies: @phosphor-icons/react
+  - Dependencies: @phosphor-icons/react, motion
   - Registry dependencies: utils
 - [Rewind controls](https://kumi.aethlon.xyz/r/rewind-controls.json): Step back and forward through a run, scrub to any step, and rewind to the step being inspected. — install: npx shadcn@latest add @kumi/rewind-controls
   - Dependencies: @phosphor-icons/react
@@ -2424,7 +2426,7 @@
   - Dependencies: @phosphor-icons/react
   - Registry dependencies: agent-ui, badge, button, utils
 - [Run Clone](https://kumi.aethlon.xyz/r/run-clone.json): Clone a run with a dialog-less inline confirm: name the copy, then confirm or cancel in place. — install: npx shadcn@latest add @kumi/run-clone
-  - Dependencies: @phosphor-icons/react
+  - Dependencies: @phosphor-icons/react, motion
   - Registry dependencies: agent-ui, badge, button, input, utils
 - [Run Compare](https://kumi.aethlon.xyz/r/run-compare.json): Two-run comparison summary with derived deltas and a highlight-differences toggle. — install: npx shadcn@latest add @kumi/run-compare
   - Dependencies: @phosphor-icons/react
@@ -2774,7 +2776,7 @@
   - Registry dependencies: badge, utils
 - [Starred Messages](https://kumi.aethlon.xyz/r/starred-messages.json): User-starred messages with jump and unstar actions. — install: npx shadcn@latest add @kumi/starred-messages
   - Dependencies: @phosphor-icons/react
-  - Registry dependencies: badge, button, utils
+  - Registry dependencies: badge, button, use-mobile, utils
 - [Starter prompt](https://kumi.aethlon.xyz/r/starter-prompt.json): Suggested initial requests as tappable cards. — install: npx shadcn@latest add @kumi/starter-prompt
   - Registry dependencies: utils
 - [Starter Prompts Row](https://kumi.aethlon.xyz/r/starter-prompts-row.json): Empty-state starter prompt cards for a new conversation. — install: npx shadcn@latest add @kumi/starter-prompts-row
@@ -2828,9 +2830,9 @@
   - Registry dependencies: utils
 - [Streaming Table](https://kumi.aethlon.xyz/r/streaming-table.json): Controlled table whose rows append as a stream lands. — install: npx shadcn@latest add @kumi/streaming-table
   - Registry dependencies: streaming-cursor, utils
-- [Streaming text](https://kumi.aethlon.xyz/r/streaming-text.json): Incremental text reveal with a live cursor. — install: npx shadcn@latest add @kumi/streaming-text
+- [Streaming text](https://kumi.aethlon.xyz/r/streaming-text.json): Incremental character or word reveal with a live caret. — install: npx shadcn@latest add @kumi/streaming-text
   - Dependencies: motion
-  - Registry dependencies: utils
+  - Registry dependencies: motion, utils
 - [Style Card](https://kumi.aethlon.xyz/r/style-card.json): Visual style preset card with a token swatch strip, prompt snippet and apply state. — install: npx shadcn@latest add @kumi/style-card
   - Registry dependencies: badge, button, icons, utils
 - [Style Picker](https://kumi.aethlon.xyz/r/style-picker.json): Single-select style preset cards with tone swatches and descriptions. — install: npx shadcn@latest add @kumi/style-picker
@@ -2915,7 +2917,7 @@
   - Registry dependencies: badge, utils
 - [Tag Editor](https://kumi.aethlon.xyz/r/tag-editor.json): Editable tag list - type and press Enter to add, remove chips inline, with optional suggestions. — install: npx shadcn@latest add @kumi/tag-editor
   - Dependencies: @phosphor-icons/react
-  - Registry dependencies: badge, button, input, utils
+  - Registry dependencies: badge, button, input, use-mobile, utils
 - [Tag input](https://kumi.aethlon.xyz/r/tag-input.json): Tokenizing input — enter or comma to add, backspace to remove. — install: npx shadcn@latest add @kumi/tag-input
   - Registry dependencies: chip, utils
 - [Task assignment](https://kumi.aethlon.xyz/r/task-assignment.json): Assignee picker row with avatar, availability and load, for routing a task to a worker. — install: npx shadcn@latest add @kumi/task-assignment
@@ -2940,7 +2942,7 @@
   - Registry dependencies: agent-ui, badge, button, utils
 - [Task router](https://kumi.aethlon.xyz/r/task-router.json): Routing rules summary with priority order, destinations and enable switches. — install: npx shadcn@latest add @kumi/task-router
   - Dependencies: @phosphor-icons/react
-  - Registry dependencies: badge, utils
+  - Registry dependencies: badge, switch, utils
 - [Telephone input](https://kumi.aethlon.xyz/r/tel-input.json): Telephone field with digit-count validation and a tel keypad on mobile. — install: npx shadcn@latest add @kumi/tel-input
   - Dependencies: @phosphor-icons/react
   - Registry dependencies: input-group, utils
@@ -2990,10 +2992,11 @@
 - [Text field](https://kumi.aethlon.xyz/r/text-field.json): Labeled input with prefix, suffix, reveal, clear, and copy actions. — install: npx shadcn@latest add @kumi/text-field
   - Dependencies: @phosphor-icons/react
   - Registry dependencies: icons, input-group, label, utils
-- [Text scramble](https://kumi.aethlon.xyz/r/text-scramble.json): Decode reveal that scrambles glyphs and resolves left to right. — install: npx shadcn@latest add @kumi/text-scramble
+- [Text scramble](https://kumi.aethlon.xyz/r/text-scramble.json): Decode reveal that scrambles glyphs and settles in a chosen direction. — install: npx shadcn@latest add @kumi/text-scramble
   - Registry dependencies: utils
 - [Text stack](https://kumi.aethlon.xyz/r/text-stack.json): Title, subtitle and dotmatrix meta stacked in one min-width-safe column. — install: npx shadcn@latest add @kumi/text-stack
-  - Registry dependencies: utils
+  - Dependencies: motion
+  - Registry dependencies: motion, utils
 - [Textarea](https://kumi.aethlon.xyz/r/textarea.json): Multi-line text field with the same matte surface. — install: npx shadcn@latest add @kumi/textarea
   - Registry dependencies: utils
 - [Theme](https://kumi.aethlon.xyz/r/theme.json): ThemeProvider and useTheme. Toggles the .light class. — install: npx shadcn@latest add @kumi/theme
@@ -3005,14 +3008,15 @@
   - Registry dependencies: button, dropdown-menu, theme, utils
 - [Theme toggle](https://kumi.aethlon.xyz/r/theme-toggle.json): Switches between dark and light through the theme context. — install: npx shadcn@latest add @kumi/theme-toggle
   - Dependencies: @phosphor-icons/react, class-variance-authority, motion
-  - Registry dependencies: button, theme, tooltip
+  - Registry dependencies: button, theme, tooltip, utils
 - [Thermometer](https://kumi.aethlon.xyz/r/thermometer.json): Vertical thermometer tube and bulb with threshold tones and meter ARIA. — install: npx shadcn@latest add @kumi/thermometer
   - Registry dependencies: utils
 - [Thinking Bubble](https://kumi.aethlon.xyz/r/thinking-bubble.json): A message bubble showing an agent is thinking, with label and dots. — install: npx shadcn@latest add @kumi/thinking-bubble
   - Dependencies: @phosphor-icons/react, motion
   - Registry dependencies: bubble, message, motion, utils
 - [Thinking loader](https://kumi.aethlon.xyz/r/thinking-loader.json): Pill spinner with rotating phase labels, elapsed time and phase dots. — install: npx shadcn@latest add @kumi/thinking-loader
-  - Registry dependencies: spinner, utils
+  - Dependencies: motion
+  - Registry dependencies: motion, spinner, utils
 - [Thinking state](https://kumi.aethlon.xyz/r/thinking-state.json): Collapsible reasoning trace with elapsed clock and sources. — install: npx shadcn@latest add @kumi/thinking-state
   - Dependencies: @phosphor-icons/react
   - Registry dependencies: agent-ui, spinner, utils
@@ -3093,7 +3097,7 @@
 - [Token budget](https://kumi.aethlon.xyz/r/token-budget.json): Per-run token bars against a limit, with average and max. — install: npx shadcn@latest add @kumi/token-budget
   - Registry dependencies: utils
 - [Token Budget Panel](https://kumi.aethlon.xyz/r/token-budget-panel.json): Token budget summary with a segmented allocation bar, used/limit/remaining stats, and a status badge. — install: npx shadcn@latest add @kumi/token-budget-panel
-  - Dependencies: @phosphor-icons/react, class-variance-authority
+  - Dependencies: @phosphor-icons/react
   - Registry dependencies: badge, utils
 - [Token count](https://kumi.aethlon.xyz/r/token-count.json): Live estimated token counter with budget bar and over-budget state. — install: npx shadcn@latest add @kumi/token-count
   - Registry dependencies: textarea, utils
@@ -3117,7 +3121,7 @@
 - [Tool activity](https://kumi.aethlon.xyz/r/tool-activity.json): Which tools an agent used, day by day, as a dot field with mono totals and a today marker. — install: npx shadcn@latest add @kumi/tool-activity
   - Registry dependencies: utils
 - [Tool Arguments View](https://kumi.aethlon.xyz/r/tool-arguments-view.json): Key/value rows for a tool call's arguments, in dotmatrix type, with a show-all toggle past the row limit. — install: npx shadcn@latest add @kumi/tool-arguments-view
-  - Dependencies: @phosphor-icons/react, class-variance-authority
+  - Dependencies: @phosphor-icons/react
   - Registry dependencies: utils
 - [Tool Budget Bar](https://kumi.aethlon.xyz/r/tool-budget-bar.json): Tool budget consumption bar with a warning-threshold tick, compact amounts, and within/near/over status text. — install: npx shadcn@latest add @kumi/tool-budget-bar
   - Dependencies: @base-ui/react, @phosphor-icons/react, class-variance-authority
@@ -3187,9 +3191,9 @@
   - Registry dependencies: icons, input, utils
 - [Tree Table](https://kumi.aethlon.xyz/r/tree-table.json): Hierarchical expandable rows with depth indent and expand-all controls. — install: npx shadcn@latest add @kumi/tree-table
   - Dependencies: @phosphor-icons/react
-  - Registry dependencies: badge, table, utils
+  - Registry dependencies: badge, table, use-mobile, utils
 - [Tree view](https://kumi.aethlon.xyz/r/tree-view.json): Generic expandable, selectable hierarchy. — install: npx shadcn@latest add @kumi/tree-view
-  - Registry dependencies: file-icon, icons, utils
+  - Registry dependencies: file-icon, icons, use-mobile, utils
 - [Treemap](https://kumi.aethlon.xyz/r/treemap.json): Kumi Treemap component. — install: npx shadcn@latest add @kumi/treemap
   - Registry dependencies: utils
 - [Trend Card](https://kumi.aethlon.xyz/r/trend-card.json): A metric's direction of travel with signed delta, period chip and sparkline. — install: npx shadcn@latest add @kumi/trend-card
@@ -3228,7 +3232,7 @@
   - Registry dependencies: badge, button, icons, progress, utils
 - [Upload Queue](https://kumi.aethlon.xyz/r/upload-queue.json): Controlled per-file upload list with progress, remove, cancel and retry. — install: npx shadcn@latest add @kumi/upload-queue
   - Dependencies: @phosphor-icons/react
-  - Registry dependencies: badge, button, icons, progress, utils
+  - Registry dependencies: badge, button, icons, progress, use-mobile, utils
 - [Upscale Button](https://kumi.aethlon.xyz/r/upscale-button.json): Upscale button with a 2x and 4x scale popover and a loading progress state. — install: npx shadcn@latest add @kumi/upscale-button
   - Dependencies: @phosphor-icons/react
   - Registry dependencies: button, popover, progress, spinner, utils
@@ -3374,8 +3378,8 @@
 - [Wizard Nav](https://kumi.aethlon.xyz/r/wizard-nav.json): StepNav with Back, Continue and Finish footer controls for linear wizard flows. — install: npx shadcn@latest add @kumi/wizard-nav
   - Registry dependencies: button, step-nav, utils
 - [Word Cloud](https://kumi.aethlon.xyz/r/word-cloud.json): Weighted word layout where type size encodes frequency; words are selectable buttons. — install: npx shadcn@latest add @kumi/word-cloud
-  - Dependencies: class-variance-authority
-  - Registry dependencies: utils
+  - Dependencies: motion
+  - Registry dependencies: motion, utils
 - [Word Count](https://kumi.aethlon.xyz/r/word-count.json): Live words, characters, and reading-time readout computed from a value, with optional limits. — install: npx shadcn@latest add @kumi/word-count
   - Registry dependencies: utils
 - [Worker panel](https://kumi.aethlon.xyz/r/worker-panel.json): Worker detail panel with current task, progress, telemetry metrics and pause controls. — install: npx shadcn@latest add @kumi/worker-panel
@@ -3388,7 +3392,7 @@
 - [Worker View](https://kumi.aethlon.xyz/r/worker-view.json): Workers with presence status, role, task count and a load bar that warms near saturation. — install: npx shadcn@latest add @kumi/worker-view
   - Dependencies: @phosphor-icons/react
   - Registry dependencies: badge, progress, utils
-- [Workspace Panel](https://kumi.aethlon.xyz/r/workspace-panel.json): Workspace summary with plan, telemetry, avatar group and member roster. — install: npx shadcn@latest add @kumi/workspace-panel
+- [Workspace Panel](https://kumi.aethlon.xyz/r/workspace-panel.json): Workspace summary with plan, animated telemetry, storage meter, avatar group and an expandable member roster. — install: npx shadcn@latest add @kumi/workspace-panel
   - Dependencies: @phosphor-icons/react
   - Registry dependencies: agent-ui, avatar, badge, button, utils
 - [Workspace Switcher](https://kumi.aethlon.xyz/r/workspace-switcher.json): A dropdown to switch workspaces, with the current one checked. — install: npx shadcn@latest add @kumi/workspace-switcher

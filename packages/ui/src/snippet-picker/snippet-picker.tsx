@@ -143,7 +143,7 @@ function SnippetPicker({
             value={query}
             disabled={disabled}
             placeholder="Search title, language, or shortcut…"
-            className="pl-9"
+            className="pl-9 max-sm:min-h-11"
             onChange={(event) => setQuery(event.target.value)}
           />
         </div>
@@ -166,7 +166,7 @@ function SnippetPicker({
                 disabled={disabled}
                 onClick={() => select(snippet.id)}
                 className={cn(
-                  "flex min-w-0 items-center gap-2 rounded-lg border border-border/35 bg-muted/40 px-2.5 py-2 text-left outline-none transition-[background-color,color,border-color,transform] duration-150 ease-[var(--ease-snappy)] motion-reduce:transition-none hover:bg-accent focus-visible:ring-3 focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50",
+                  "flex min-w-0 items-center gap-2 rounded-lg border border-border/35 bg-muted/40 px-2.5 py-2 text-left outline-none transition-[background-color,color,border-color,transform] duration-150 ease-[var(--ease-snappy)] motion-reduce:transition-none hover:bg-accent focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-[0.98] disabled:pointer-events-none disabled:opacity-50 max-sm:min-h-11",
                   isSelected && "border-brand bg-accent text-foreground",
                 )}
               >
@@ -178,7 +178,11 @@ function SnippetPicker({
                 {snippet.shortcut ? (
                   <span className="font-dotmatrix text-xs text-muted-foreground">/{snippet.shortcut}</span>
                 ) : null}
-                {isSelected ? <Check weight="light" aria-label="selected" className="size-4 shrink-0" /> : null}
+                {isSelected ? (
+                  <span key={selectedId} className="s02-check-pop flex shrink-0 motion-reduce:animate-none">
+                    <Check weight="light" aria-label="selected" className="size-4" />
+                  </span>
+                ) : null}
               </button>
             )
           })}
@@ -186,11 +190,15 @@ function SnippetPicker({
       )}
 
       {selected ? (
-        <div className="rounded-lg border border-border/35 bg-muted/40 p-3" aria-live="polite">
+        <div
+          key={selected.id}
+          className="s02-tooltip-in rounded-lg border border-border/35 bg-muted/40 p-3 motion-reduce:animate-none"
+          aria-live="polite"
+        >
           <p className="pb-1 font-dotmatrix text-xs text-muted-foreground">
             preview · {selected.language ?? "text"}
           </p>
-          <pre className="max-h-40 overflow-y-auto font-dotmatrix text-xs whitespace-pre-wrap text-foreground">
+          <pre className="max-h-40 overflow-y-auto overscroll-contain font-dotmatrix text-xs whitespace-pre-wrap text-foreground">
             {selected.content}
           </pre>
         </div>
@@ -204,18 +212,50 @@ function SnippetPicker({
         value={draft}
         disabled={disabled}
         placeholder="Inserted snippets appear here…"
+        className="overscroll-contain"
         onChange={(event) => setDraft(event.target.value)}
       />
 
       <div className="flex flex-wrap items-center justify-end gap-2">
-        <p className="mr-auto font-dotmatrix text-xs text-muted-foreground" aria-live="polite">
-          {copied ? "copied" : selected ? `${selected.content.length} chars` : ""}
+        <p className="mr-auto flex items-center gap-1.5 font-dotmatrix text-xs text-muted-foreground" aria-live="polite">
+          {copied ? (
+            <>
+              <span aria-hidden className="size-1.5 shrink-0 rounded-full bg-rx-emerald" />
+              COPIED
+            </>
+          ) : selected ? (
+            `${selected.content.length} chars`
+          ) : (
+            ""
+          )}
         </p>
-        <Button type="button" size="sm" variant="outline" disabled={disabled || !selected} onClick={copy}>
-          <Copy weight="light" data-icon="inline-start" />
-          Copy
+        <Button
+          type="button"
+          size="sm"
+          variant="outline"
+          disabled={disabled || !selected}
+          onClick={copy}
+          className="max-sm:min-h-11"
+        >
+          <span aria-hidden className="relative flex size-4 shrink-0 items-center justify-center">
+            <Copy
+              weight="light"
+              className={cn(
+                "transition-[opacity,transform] duration-150 ease-[var(--ease-snappy)] motion-reduce:transition-none",
+                copied ? "scale-75 opacity-0" : "scale-100 opacity-100",
+              )}
+            />
+            <Check
+              weight="light"
+              className={cn(
+                "absolute inset-0 m-auto text-rx-emerald transition-[opacity,transform] duration-150 ease-[var(--ease-snappy)] motion-reduce:transition-none",
+                copied ? "scale-100 opacity-100" : "scale-75 opacity-0",
+              )}
+            />
+          </span>
+          {copied ? "Copied" : "Copy"}
         </Button>
-        <Button type="button" size="sm" disabled={disabled || !selected} onClick={insert}>
+        <Button type="button" size="sm" disabled={disabled || !selected} onClick={insert} className="max-sm:min-h-11">
           Insert snippet
         </Button>
       </div>

@@ -104,10 +104,11 @@ function MacroComposer({
       </div>
 
       <ul className="flex flex-col gap-2">
-        {macroList.map((macro) => (
+        {macroList.map((macro, index) => (
           <li
             key={macro.id}
-            className="flex flex-wrap items-center gap-2 rounded-lg border border-border/35 bg-muted/40 px-2.5 py-2"
+            className="s02-pop-in flex flex-wrap items-center gap-2 rounded-lg border border-border/35 bg-muted/40 px-2.5 py-2"
+            style={{ animationDelay: `${Math.min(index, 9) * 30}ms` }}
           >
             <div className="min-w-0 flex-1">
               <p className="truncate text-sm font-normal text-foreground">{macro.label}</p>
@@ -115,8 +116,10 @@ function MacroComposer({
                 {macro.description ?? macro.steps.join(" · ")}
               </p>
             </div>
-            <Badge variant="outline" className="font-dotmatrix" aria-live="polite">
-              ran {runCounts[macro.id] ?? 0}×
+            <Badge variant="outline" className="font-dotmatrix tabular-nums" aria-live="polite" data-run-count={runCounts[macro.id] ?? 0}>
+              <span key={runCounts[macro.id] ?? 0} className="s02-pop-in inline-block">
+                ran {runCounts[macro.id] ?? 0}×
+              </span>
             </Badge>
             <Button
               type="button"
@@ -124,6 +127,7 @@ function MacroComposer({
               disabled={disabled}
               aria-label={`Run macro ${macro.label}`}
               onClick={() => runMacro(macro)}
+              className="max-sm:min-h-11"
             >
               <Play weight="light" data-icon="inline-start" />
               Run
@@ -143,6 +147,7 @@ function MacroComposer({
               value={newName}
               disabled={disabled}
               placeholder="Weekly report"
+              className="max-sm:min-h-11"
               onChange={(event) => setNewName(event.target.value)}
             />
           </div>
@@ -157,6 +162,7 @@ function MacroComposer({
               placeholder="Headline, Highlights, Risks"
               aria-invalid={formError !== ""}
               aria-describedby={formError ? `${stepsId}-error` : undefined}
+              className="max-sm:min-h-11"
               onChange={(event) => {
                 setNewSteps(event.target.value)
                 setFormError("")
@@ -169,16 +175,32 @@ function MacroComposer({
               }}
             />
           </div>
-          <Button type="button" size="sm" variant="outline" disabled={disabled} onClick={addMacro}>
+          <Button type="button" size="sm" variant="outline" disabled={disabled} onClick={addMacro} className="max-sm:min-h-11">
             <Plus weight="light" data-icon="inline-start" />
             Add macro
           </Button>
         </div>
-        {formError ? (
-          <p id={`${stepsId}-error`} role="alert" className="text-xs font-normal text-destructive">
-            {formError}
-          </p>
-        ) : null}
+        <div
+          data-slot="macro-composer-error"
+          data-visible={formError ? true : undefined}
+          aria-hidden={!formError}
+          className={cn(
+            "grid transition-[grid-template-rows,opacity] duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none",
+            formError
+              ? "[grid-template-rows:1fr] opacity-100"
+              : "[grid-template-rows:0fr] opacity-0",
+          )}
+        >
+          <div className="min-h-0 overflow-hidden">
+            <p
+              id={`${stepsId}-error`}
+              role={formError ? "alert" : undefined}
+              className="pt-1 text-xs font-normal text-destructive"
+            >
+              {formError}
+            </p>
+          </div>
+        </div>
       </div>
 
       <label htmlFor={textId} className="text-xs font-normal text-muted-foreground">

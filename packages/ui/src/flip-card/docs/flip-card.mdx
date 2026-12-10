@@ -39,10 +39,12 @@ export default function FlipCardDemo() {
 
 ## API
 
+- `front` / `back` — ReactNode. The two faces; both stay mounted so the flip has something to rotate.
+- `flipped` — boolean. Controlled face state. Omit it and the card keeps its own state.
+- `defaultFlipped` — boolean, default `false`. Initial face when uncontrolled.
+- `onFlippedChange` — `(flipped: boolean) => void`. Called whenever hover, tap or keyboard requests a flip; with `flipped` set, the parent decides whether it happens.
 - `className` — string. Additional classes merged onto the root element. The root sizes itself to `min(100%, 24rem)` wide with a 4/3 aspect ratio (min-height 14rem) so the absolutely-positioned faces cannot collapse the card inside shrink-to-fit parents. To size the card below 24rem wide, also pass a `min-w-*` override (e.g. `min-w-48`).
 - Interaction — hover flips only on devices with a fine pointer (`hover: hover` and `pointer: fine`); on touch devices, tap toggles. `Enter` / `Space` always toggle; `aria-pressed` and the `aria-label` reflect the visible face.
-- `children` — ReactNode. Content rendered inside the component, where it accepts children.
-- Native props — standard HTML attributes for the underlying element (such as `id`, `aria-label`, and event handlers) are forwarded where the component renders a native element.
 
 ## Accessibility
 
@@ -52,8 +54,9 @@ export default function FlipCardDemo() {
 
 ## Motion
 
-- Micro-interactions use ease-snappy (250ms); entrances use ease-smooth (550ms) — eased tweens only, never spring physics.
-- prefers-reduced-motion collapses animation globally; new motion must not fight it.
+- The card rotates on a 320ms `--ease-smooth` tween; hover and press stay inside the 150–250ms snappy range, and the face content cascades in (`s02-list-in`) so a flip reads as one staged idea.
+- Press gives `active:scale-[0.99]` feedback.
+- prefers-reduced-motion collapses animation globally: the flip lands on its end face instantly; new motion must not fight it.
 
 ## When to use
 

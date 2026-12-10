@@ -7,9 +7,10 @@
   "category": "Core",
   "version": "0.1.0",
   "status": "stable",
+  "tags": ["icon", "button", "tooltip", "action"],
   "files": [
     {
-      "path": "packages/ui/src/core/icon-button/icon-button.tsx",
+      "path": "packages/ui/src/icon-button/icon-button.tsx",
       "type": "registry:ui"
     }
   ],
@@ -21,6 +22,7 @@
     "reducedMotion": true
   },
   "registryDependencies": [
+    "@kumi/utils",
     "button",
     "tooltip"
   ]

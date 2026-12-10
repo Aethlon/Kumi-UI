@@ -33,7 +33,12 @@ function Portal({
   }, [container, target, disabled])
 
   const wrapper = (
-    <div data-slot="portal" className={cn(portalVariants({ variant }), className)}>
+    <div
+      data-slot="portal"
+      data-disabled={disabled || undefined}
+      data-target={host && host !== document.body ? "custom" : "body"}
+      className={cn(portalVariants({ variant }), className)}
+    >
       {children}
     </div>
   )

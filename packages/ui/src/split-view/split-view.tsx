@@ -118,7 +118,12 @@ function SplitView({
     >
       <div
         data-slot="split-view-first"
-        className="min-w-0 shrink-0 overflow-hidden"
+        className={cn(
+          "min-w-0 shrink-0 overflow-hidden",
+          dragging
+            ? "[transition:none]"
+            : "transition-[flex-basis] duration-[var(--duration-layout)] ease-[var(--ease-smooth)] motion-reduce:transition-none",
+        )}
         style={{ flexBasis: `${value}%` }}
       >
         {first}
@@ -132,6 +137,7 @@ function SplitView({
         aria-valuenow={Math.round(value)}
         aria-valuemin={min}
         aria-valuemax={max}
+        aria-valuetext={`${Math.round(value)}%`}
         aria-disabled={disabled || undefined}
         tabIndex={disabled ? -1 : 0}
         title={separatorLabel}
@@ -147,8 +153,10 @@ function SplitView({
         <span
           aria-hidden
           className={cn(
-            "rounded-full bg-muted-foreground/50 transition-colors duration-150 ease-[var(--ease-snappy)] group-hover/split-divider:bg-foreground data-[dragging=true]:bg-foreground",
-            orientation === "vertical" ? "h-px w-8" : "h-px w-8 sm:h-8 sm:w-px",
+            "rounded-full bg-muted-foreground/50 transition-[background-color,width,height] duration-150 ease-[var(--ease-snappy)] group-hover/split-divider:bg-foreground data-[dragging=true]:bg-foreground motion-reduce:transition-none",
+            orientation === "vertical"
+              ? "h-px w-8 group-hover/split-divider:h-0.5"
+              : "h-px w-8 group-hover/split-divider:h-0.5 sm:h-8 sm:w-px sm:group-hover/split-divider:h-8 sm:group-hover/split-divider:w-0.5",
           )}
           data-dragging={dragging || undefined}
         />

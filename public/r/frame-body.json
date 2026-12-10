@@ -9,7 +9,7 @@
   "files": [
     {
       "path": ".kumi-registry/frame-body.tsx",
-      "content": "import { cn } from \"@/lib/utils\"\n\nimport type { FrameBodyProps } from \"./frame-body.types\"\nimport { frameBodyVariants, type FrameBodyVariantProps } from \"./frame-body.variants\"\n\nfunction FrameBody({\n  scroll = false,\n  variant,\n  density,\n  className,\n  children,\n  ...props\n}: FrameBodyProps & FrameBodyVariantProps) {\n  return (\n    <div\n      data-slot=\"frame-body\"\n      data-scroll={scroll || undefined}\n      className={cn(frameBodyVariants({ variant, density }), className)}\n      {...props}\n    >\n      {children}\n    </div>\n  )\n}\n\nexport { FrameBody }\n",
+      "content": "import { cn } from \"@/lib/utils\"\n\nimport type { FrameBodyProps } from \"./frame-body.types\"\nimport { frameBodyVariants, type FrameBodyVariantProps } from \"./frame-body.variants\"\n\nfunction FrameBody({\n  scroll = false,\n  variant,\n  density,\n  className,\n  children,\n  ...props\n}: FrameBodyProps & FrameBodyVariantProps) {\n  return (\n    <div\n      data-slot=\"frame-body\"\n      data-scroll={scroll || undefined}\n      data-variant={variant ?? \"default\"}\n      data-density={density ?? \"comfortable\"}\n      /* A scrollable region is a keyboard stop of its own so arrow keys can\n         scroll it even when its content has nothing focusable. Consumers can\n         still override tabIndex through props. */\n      tabIndex={scroll ? 0 : undefined}\n      className={cn(frameBodyVariants({ variant, density }), className)}\n      {...props}\n    >\n      {children}\n    </div>\n  )\n}\n\nexport { FrameBody }\n",
       "type": "registry:ui"
     }
   ],

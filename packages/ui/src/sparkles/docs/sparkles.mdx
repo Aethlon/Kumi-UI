@@ -42,8 +42,10 @@ export default function SparklesDemo() {
 
 ## Motion
 
+- Dots mix `s02-breathe` and `s02-twinkle` at seeded offsets, so the field never pulses in unison; sizes and brand alphas vary deterministically.
 - Micro-interactions use ease-snappy (250ms); entrances use ease-smooth (550ms) — eased tweens only, never spring physics.
-- prefers-reduced-motion collapses animation globally; new motion must not fight it.
+- prefers-reduced-motion collapses animation globally; the field then renders as a static set of dots.
+- The example autoplays the density step (~2.6s), pauses on hover or focus, hands over permanently on interaction, and cleans up its timer.
 
 ## When to use
 

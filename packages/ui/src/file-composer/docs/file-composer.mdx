@@ -1,6 +1,6 @@
 # File Composer
 
-A prompt composer carrying AttachmentTray file chips, with drag-drop intake. Composer components form the prompt-input surface and its slots.
+A prompt composer that carries file chips. Attached files sit in an `AttachmentTray` above the field, the attach button cycles a candidate pool when uncontrolled, and browser file drops are reported to the owner. The drop banner and empty hint reveal with a height tween instead of snapping.
 
 ## Installation
 
@@ -11,35 +11,26 @@ npx shadcn@latest add @kumi/file-composer
 ## Usage
 
 ```tsx
-import { FileComposer, type FileComposerPayload } from "@/components/ui/file-composer"
+import { FileComposer, type FileComposerPayload } from "@kumi/ui/file-composer"
+import type { Attachment } from "@kumi/ui/attachment-tray"
 
 export default function FileComposerExample() {
   const [sent, setSent] = React.useState<FileComposerPayload[]>([])
-  const [files, setFiles] = React.useState<Attachment[]>([
-    { id: "f1", name: "brief.md", meta: "8 KB" },
-  ])
+  const [files, setFiles] = React.useState<Attachment[]>([{ id: "f1", name: "brief.md", meta: "8 KB" }])
   return (
-    <div className="flex w-full min-w-0 max-w-md flex-col gap-3">
+    <div className="flex w-full max-w-md flex-col gap-3">
       <FileComposer
         files={files}
         onFilesChange={setFiles}
         onFilesDropped={(dropped) =>
-          setFiles((c) => [
-            ...c,
-            ...dropped.map((f, i) => ({ id: `drop-${Date.now()}-${i}`, name: f.name })),
+          setFiles((current) => [
+            ...current,
+            ...dropped.map((file, index) => ({ id: `drop-${index}`, name: file.name })),
           ])
         }
-        onSubmit={(p) => setSent((c) => [...c, p])}
+        onSubmit={(payload) => setSent((current) => [...current, payload])}
       />
-      {sent.length ? (
-        <ul className="flex flex-col gap-1" aria-label="Submitted file prompts">
-          {sent.map((p, i) => (
-            <li key={i} className="truncate font-dotmatrix text-[0.7rem] text-muted-foreground">
-              [{p.files.map((f) => f.name).join(", ") || "no files"}] {p.text}
-            </li>
-          ))}
-        </ul>
-      ) : null}
+      {sent.length ? <p className="text-xs text-muted-foreground">{sent.length} sent</p> : null}
     </div>
   )
 }
@@ -47,33 +38,30 @@ export default function FileComposerExample() {
 
 ## API
 
-- `className` — string. Additional classes merged onto the root element.
-- `children` — ReactNode. Content rendered inside the component, where it accepts children.
-- Native props — standard HTML attributes for the underlying element (such as `id`, `aria-label`, and event handlers) are forwarded where the component renders a native element.
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `value` / `defaultValue` / `onValueChange` | `string` / handler | — | Prompt text; forwarded to `PromptComposer` |
+| `files` / `defaultFiles` / `onFilesChange` | `Attachment[]` / handler | `[]` | Attached chips; controlled or internal |
+| `filePool` | `Attachment[]` | 3 demo files | Candidates the attach button cycles when uncontrolled |
+| `onFilesDropped` | `(files: File[]) => void` | — | Browser `File` objects from a drag-drop |
+| `onSubmit` | `(payload: FileComposerPayload) => void` | — | Receives `{ text, files }` |
+| `placeholder` / `disabled` | `string` / `boolean` | `Ask about these files…` / `false` | Field state |
+| `variant` / `size` | `default \| quiet` / `sm \| md` | `default` / `md` | Shell and density |
+| `className` / `id` | `string` | — | Root classes and id |
 
 ## Accessibility
 
-- The textarea carries an aria-label; send state is disabled (not just dimmed) when empty.
-- Focus-within lifts the whole surface so keyboard users can see where they are.
-- Keyboard: `Enter` — Send the prompt; `Shift+Enter` — Insert a newline.
+- The prompt field is labelled `Prompt`; the attach control is a named button; each chip's remove button names its file (`Remove brief.md`).
+- The footer count is a polite live region and mirrors `data-file-count`, so a screen reader hears `1 FILE ATTACHED` as files come and go.
+- Dragging is announced in the drop banner (`RELEASE TO ATTACH FILES`) as well as shown, so the state never depends on color.
 
 ## Motion
 
-- The surface lifts its shadow on focus-within (200ms, ease-smooth); the textarea auto-grows to its content.
-- Send / stop states cross-fade in the same control — the bar never changes size.
-- prefers-reduced-motion is honoured globally, so motion collapses for users who request it.
-- Transitions are eased tweens only — never spring physics.
+- The drop banner and empty hint use `grid-template-rows: 0fr → 1fr` plus opacity, driven by `data-dragging` and the file count (200ms, `--ease-snappy`).
+- The brand dot in the banner breathes while dragging; the footer count and chip changes are eased, and every transition is disabled under `prefers-reduced-motion`.
+- The attach button keeps a 44px target on touch screens (`min-h-11`) and presses to `scale(0.98)`.
 
-## When to use
+## Do / Don't
 
-- Prompt input is a system: tray, modes, model and send state.
-- Keep the bar under ~72px tall on mobile.
-
-## When not to use
-
-- For plain comments between people — a simple textarea is enough.
-
-## Related
-
-- [`full-composer`](#/docs/full-composer) — Full Composer
-- [`image-composer`](#/docs/image-composer) — Image Composer
+- Do keep `files` controlled when your upload queue owns the list.
+- Don't rely on the drop zone alone for keyboard users: the attach button is the equivalent path.

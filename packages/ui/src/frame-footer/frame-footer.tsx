@@ -15,6 +15,8 @@ function FrameFooter({
   return (
     <footer
       data-slot="frame-footer"
+      data-variant={variant ?? "default"}
+      data-size={size ?? "default"}
       className={cn(frameFooterVariants({ variant, size }), className)}
       {...props}
     >
@@ -22,8 +24,9 @@ function FrameFooter({
         {children}
         {meta ? (
           <span
+            key={meta}
             data-slot="frame-footer-meta"
-            className="font-dotmatrix text-[0.65rem] tracking-wider text-muted-foreground uppercase"
+            className="font-dotmatrix text-[0.65rem] tracking-wider text-muted-foreground uppercase motion-safe:[animation:s02-item-in_200ms_var(--ease-snappy)_both] motion-reduce:animate-none"
           >
             {meta}
           </span>

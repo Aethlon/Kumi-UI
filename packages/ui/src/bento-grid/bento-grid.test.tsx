@@ -1,9 +1,10 @@
 ﻿import { cleanup, fireEvent, render, screen } from "@testing-library/react"
 import { useState } from "react"
-import { afterEach, describe, expect, it } from "vitest"
+import { afterEach, describe, expect, it, vi } from "vitest"
 
 import { BentoGrid, BentoGridItem } from "./bento-grid"
 import { bentoGridItemVariants, bentoGridVariants } from "./bento-grid.variants"
+import Example from "./examples/bento-grid"
 
 afterEach(cleanup)
 
@@ -30,6 +31,13 @@ describe("BentoGrid", () => {
     expect(bentoGridVariants({ columns: "6" })).toContain("lg:grid-cols-6")
     expect(bentoGridVariants({ columns: "3" })).toContain("lg:grid-cols-3")
     expect(bentoGridVariants({ gap: "lg" })).toContain("sm:gap-6")
+  })
+
+  it("reveals tiles once with a bounded stagger", () => {
+    const classes = bentoGridVariants()
+    expect(classes).toContain("s02-reveal")
+    expect(classes).toContain("[&>*:nth-child(2)]:[animation-delay:60ms]")
+    expect(classes).toContain("[&>*:nth-child(n+6)]:[animation-delay:300ms]")
   })
 
   it("surfaces map to token backgrounds", () => {
@@ -65,5 +73,46 @@ describe("BentoGrid", () => {
     const rotated = document.querySelectorAll('[data-slot="bento-grid-item"]')
     expect(rotated[0]?.textContent).toBe("Beta")
     expect(rotated[2]?.textContent).toBe("Alpha")
+  })
+})
+
+/* jsdom reports prefers-reduced-motion: reduce by default; this helper lets a
+   test observe the motion-allowed states without touching wall-clock timers. */
+function motionEnabled() {
+  return vi.spyOn(window, "matchMedia").mockImplementation(
+    (query: string) =>
+      ({
+        matches: false,
+        media: query,
+        onchange: null,
+        addListener: vi.fn(),
+        removeListener: vi.fn(),
+        addEventListener: vi.fn(),
+        removeEventListener: vi.fn(),
+        dispatchEvent: vi.fn(() => false),
+      }) as unknown as MediaQueryList,
+  )
+}
+
+describe("BentoGrid living example", () => {
+  it("stays static under reduced motion and hands over on interaction", () => {
+    const { container } = render(<Example />)
+    const stage = container.querySelector("[data-autoplay]")
+    expect(stage?.getAttribute("data-autoplay")).toBe("static")
+
+    fireEvent.pointerDown(stage as Element)
+    expect(stage?.getAttribute("data-autoplay")).toBe("handed-over")
+  })
+
+  it("pauses on hover when motion is allowed", () => {
+    const spy = motionEnabled()
+    const { container } = render(<Example />)
+    spy.mockRestore()
+
+    const stage = container.querySelector("[data-autoplay]")
+    expect(stage?.getAttribute("data-autoplay")).toBe("on")
+
+    fireEvent.pointerEnter(stage as Element)
+    expect(stage?.getAttribute("data-autoplay")).toBe("paused")
   })
 })

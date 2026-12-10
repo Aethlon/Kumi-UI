@@ -1,4 +1,4 @@
-import { useEffect, useState, type MouseEvent, type ReactNode } from "react"
+import { useEffect, useState, type MouseEvent } from "react"
 import { createPortal } from "react-dom"
 import { ArrowDown, ArrowUpRight, Copy, GithubLogo } from "@phosphor-icons/react"
 
@@ -11,12 +11,11 @@ import { getComponentDoc } from "./componentDocsData.ts"
 import type { DemoEntry } from "./demos"
 import { DemoFrame } from "./DemoFrame"
 
-/* Editorial page: a header (category, title, description, install),
-   the stage, then the docs — with a borderless rail beside them on xl.
-   Reading order is linear on small screens: header → stage → guidance →
-   meta → prev/next, so nothing repeats and nothing is buried under chrome.
-   The install command lives once per breakpoint: in the header below xl,
-   in the rail above it. */
+/* Linear component page: title, preview, one compact install row, docs,
+   pagination. Metadata is stated once — the category line above the
+   title — instead of repeating across an eyebrow, a stage caption, a
+   desktop rail and a mobile colophon. The breadcrumb in the viewer
+   header already carries the Components / title path. */
 interface ComponentViewProps {
   entry: DemoEntry
   previous?: DemoEntry
@@ -26,7 +25,7 @@ interface ComponentViewProps {
 }
 
 /* Copyable install bar. The command may be longer than the viewport at
-   390px, so it breaks anywhere on phones and ellipsises on wider rails —
+   390px, so it breaks anywhere on phones and ellipsises on wider rows —
    it never pushes the page sideways. */
 function InstallBar({ command, className }: { command: string; className?: string }) {
   const [copied, setCopied] = useState(false)
@@ -75,31 +74,8 @@ function InstallBar({ command, className }: { command: string; className?: strin
   )
 }
 
-/* Borderless rail section: plain type, separated from its neighbours
-   by a hairline the caller adds via className. `srTitle` keeps the
-   section labelled for assistive tech without a visible heading. */
-function RailSection({
-  title,
-  srTitle,
-  className,
-  children,
-}: {
-  title?: string
-  srTitle?: string
-  className?: string
-  children: ReactNode
-}) {
-  return (
-    <section className={className}>
-      {title ? (
-        <h2 className="text-sm font-normal text-foreground">{title}</h2>
-      ) : srTitle ? (
-        <h2 className="sr-only">{srTitle}</h2>
-      ) : null}
-      <div className={title || srTitle ? "mt-3" : undefined}>{children}</div>
-    </section>
-  )
-}
+const UTILITY_LINK =
+  "inline-flex min-h-10 items-center gap-1.5 text-sm font-normal text-muted-foreground transition-colors duration-[var(--duration-micro)] ease-[var(--ease-snappy)] hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none"
 
 /* One compact arrow + title cell used by both the in-flow footer nav and
    the sticky mobile bar, so the two never drift apart. */
@@ -162,145 +138,55 @@ function ComponentView({ entry, previous, next, installCommand, onNavigate }: Co
 
   return (
     <article className="w-full pb-6">
-      {/* Component pages are dedicated stages: the viewer <main> goes full
-          width for this route, so the stage and rail (16rem) fill it. */}
-      <div className="grid grid-cols-[minmax(0,1fr)] xl:grid-cols-[minmax(0,1fr)_16rem] xl:gap-x-12">
-        <header className="min-w-0 xl:col-start-1 xl:row-start-1">
-          <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-            <span className="text-micro">{entry.category}</span>
-            <span aria-hidden className="text-muted-foreground/40">
-              /
-            </span>
-            <span className="font-dotmatrix text-[0.7rem] text-muted-foreground">
-              {entry.slug}.tsx
-            </span>
-          </div>
-          <h1 className="mt-2 text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
-            {entry.title}
-          </h1>
-          <p className="mt-3 max-w-[62ch] text-[0.95rem] font-normal leading-relaxed text-muted-foreground">
-            {entry.description}
-          </p>
+      <header className="min-w-0">
+        <p className="font-dotmatrix text-[0.65rem] tracking-widest text-muted-foreground uppercase">
+          {entry.category}
+        </p>
+        <h1 className="mt-2 text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
+          {entry.title}
+        </h1>
+        <p className="mt-3 max-w-[62ch] text-[0.95rem] leading-relaxed font-normal text-muted-foreground">
+          {entry.description}
+        </p>
+      </header>
 
-          {/* Below xl the rail stacks under the stage, so the install
-              command lives here — first thing after the description. */}
-          <InstallBar
-            command={installCommand}
-            className="mt-6 w-full max-w-xl xl:hidden"
-          />
-        </header>
+      {/* Preview first: the stage is the page's primary content. */}
+      <div className="mt-8 min-w-0">
+        <DemoFrame entry={entry} />
+      </div>
 
-        <div className="mt-8 min-w-0 border-t border-border/40 pt-6 xl:col-start-1 xl:row-start-2">
-          <DemoFrame entry={entry} />
-
-          <p className="mt-4 flex items-baseline justify-between gap-4 border-t border-border/40 pt-3">
-            <span className="font-dotmatrix text-[0.7rem] text-muted-foreground">
-              {entry.slug}
-            </span>
-            <span className="text-micro">Interactive</span>
-          </p>
+      {/* One compact install row under the preview, with the two utility
+          links that used to live in the desktop rail. */}
+      <div className="mt-6 flex max-w-2xl flex-col gap-2">
+        <InstallBar command={installCommand} className="w-full" />
+        <div className="flex flex-wrap items-center gap-x-6">
+          <a href="#component-docs" onClick={jumpToDocs} className={UTILITY_LINK}>
+            Guidance
+            <ArrowDown size={14} weight="light" aria-hidden />
+          </a>
+          <a
+            href={`https://github.com/Aethlon/Kumi-UI/issues/new?title=${encodeURIComponent(`[${entry.slug}] `)}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={UTILITY_LINK}
+          >
+            <GithubLogo size={14} weight="light" aria-hidden />
+            Request feature / report bug
+            <ArrowUpRight size={12} weight="light" aria-hidden />
+          </a>
         </div>
+      </div>
 
-        {/* Guidance comes directly after the stage on phones: the rail's
-            meta chrome no longer sits between the reader and the docs. */}
-        <div
-          id="component-docs"
-          className="min-w-0 scroll-mt-24 xl:col-start-1 xl:row-start-3"
-        >
-          <ComponentDocs
-            slug={entry.slug}
-            entry={entry}
-            doc={getComponentDoc(entry.slug, entry.category)}
-            onNavigate={onNavigate}
-          />
-        </div>
-
-        {/* Desktop rail — install, meta, in-page jump. Sticky beside the
-            stage + docs, and hidden entirely below xl. */}
-        <aside
-          aria-label="Component guidance"
-          className="hidden min-w-0 flex-col gap-8 self-start xl:col-start-2 xl:row-span-3 xl:row-start-1 xl:sticky xl:top-24 xl:flex"
-        >
-          <RailSection title="Install">
-            <InstallBar command={installCommand} />
-            <p className="mt-3 text-sm font-normal leading-relaxed text-muted-foreground">
-              From the @kumi registry — copies the component source into
-              your project, styled entirely with design tokens.
-            </p>
-          </RailSection>
-
-          <RailSection title="Meta" className="border-t border-border/40 pt-5">
-            <dl>
-              <div className="border-t border-border/40 py-3 first:border-t-0 first:pt-0">
-                <dt className="text-xs font-normal text-muted-foreground">Category</dt>
-                <dd className="mt-1 font-dotmatrix text-sm text-foreground">
-                  {entry.category}
-                </dd>
-              </div>
-              <div className="border-t border-border/40 py-3">
-                <dt className="text-xs font-normal text-muted-foreground">File</dt>
-                <dd className="mt-1 font-dotmatrix text-sm text-foreground">
-                  {entry.slug}.tsx
-                </dd>
-              </div>
-              <div className="border-t border-border/40 py-3 last:pb-0">
-                <dt className="text-xs font-normal text-muted-foreground">Deps</dt>
-                <dd className="mt-1 font-dotmatrix text-sm text-foreground">
-                  @kumi/ui
-                </dd>
-                <p className="mt-1 max-w-[62ch] text-xs font-normal leading-relaxed text-muted-foreground">
-                  Token-driven, no extra runtime deps beyond React.
-                </p>
-              </div>
-            </dl>
-          </RailSection>
-
-          <RailSection className="flex flex-col gap-1 border-t border-border/40 pt-5">
-            <a
-              href="#component-docs"
-              onClick={jumpToDocs}
-              className="inline-flex min-h-10 items-center gap-1.5 text-sm font-normal text-muted-foreground transition-colors duration-[var(--duration-micro)] ease-[var(--ease-snappy)] hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none"
-            >
-              Guidance
-              <ArrowDown size={14} weight="light" aria-hidden />
-            </a>
-            <a
-              href={`https://github.com/Aethlon/Kumi-UI/issues/new?title=${encodeURIComponent(`[${entry.slug}] `)}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex min-h-10 items-center gap-1.5 text-sm font-normal text-muted-foreground transition-colors duration-[var(--duration-micro)] ease-[var(--ease-snappy)] hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none"
-            >
-              <GithubLogo size={14} weight="light" aria-hidden />
-              Request feature / report bug
-              <ArrowUpRight size={12} weight="light" aria-hidden />
-            </a>
-          </RailSection>
-        </aside>
-
-        {/* Colophon after the docs on small screens; the rail carries the
-            same facts on xl. Plain definition list, no card. */}
-        <div className="mt-12 border-t border-border/40 pt-6 xl:hidden">
-          <dl className="grid grid-cols-2 gap-x-6 gap-y-5">
-            <div>
-              <dt className="text-xs font-normal text-muted-foreground">Category</dt>
-              <dd className="mt-1 font-dotmatrix text-sm text-foreground">
-                {entry.category}
-              </dd>
-            </div>
-            <div>
-              <dt className="text-xs font-normal text-muted-foreground">File</dt>
-              <dd className="mt-1 font-dotmatrix text-sm text-foreground">
-                {entry.slug}.tsx
-              </dd>
-            </div>
-            <div className="col-span-2">
-              <dt className="text-xs font-normal text-muted-foreground">Package</dt>
-              <dd className="mt-1 font-dotmatrix text-sm text-foreground">
-                @kumi/ui
-              </dd>
-            </div>
-          </dl>
-        </div>
+      <div
+        id="component-docs"
+        className="min-w-0 max-w-4xl scroll-mt-24"
+      >
+        <ComponentDocs
+          slug={entry.slug}
+          entry={entry}
+          doc={getComponentDoc(entry.slug, entry.category)}
+          onNavigate={onNavigate}
+        />
       </div>
 
       {/* End-of-page pagination for large screens. Phones get the sticky bar

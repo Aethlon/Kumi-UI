@@ -23,7 +23,7 @@ function MetaRow({
   return (
     <dl
       data-slot="meta-row"
-      className={cn(metaRowVariants({ gap }), className)}
+      className={cn(metaRowVariants({ gap }), "s02-list-in", className)}
       {...props}
     >
       {items
@@ -31,9 +31,10 @@ function MetaRow({
             <React.Fragment key={index}>
               {index > 0 && separator !== "none" ? (
                 <span
+                  key={separator}
                   aria-hidden
                   data-slot="meta-row-separator"
-                  className="shrink-0 text-muted-foreground/70"
+                  className="s02-pop-in shrink-0 text-muted-foreground/70"
                 >
                   {separator === "slash" ? (
                     <span className="font-dotmatrix text-xs">/</span>

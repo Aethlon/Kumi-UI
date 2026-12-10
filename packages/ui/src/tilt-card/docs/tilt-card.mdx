@@ -57,8 +57,10 @@ export default function TiltCardDemo() {
 
 ## Motion
 
+- Tracking follows the pointer 1:1 with no transition; the release settles back over 260ms `--ease-smooth`. No spring physics.
+- The glare is a neutral specular sheen that fades over 200ms `--ease-snappy`.
+- Tilt is gated off entirely for `prefers-reduced-motion: reduce` and coarse pointers; the card renders flat and static.
 - Micro-interactions use ease-snappy (250ms); entrances use ease-smooth (550ms) — eased tweens only, never spring physics.
-- prefers-reduced-motion collapses animation globally; new motion must not fight it.
 
 ## When to use
 

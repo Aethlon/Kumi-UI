@@ -76,14 +76,28 @@ function VariableInput({
     commit(current.replace(pattern, "").replace(/[ \t]{2,}/g, " ").trim())
   }
 
+  const filled = tokens.length > 0
+
   return (
-    <div data-slot="variable-input" className={cn(variableInputVariants({ variant, size }), className)} {...props}>
+    <div
+      data-slot="variable-input"
+      data-state={filled ? "filled" : "empty"}
+      data-token-count={tokens.length}
+      className={cn(variableInputVariants({ variant, size }), className)}
+      {...props}
+    >
       <div className="flex items-center justify-between gap-2">
         <label htmlFor={`${groupId}-field`} className="text-xs font-normal text-muted-foreground">
           {label}
         </label>
         <span aria-live="polite" className="font-dotmatrix text-xs text-muted-foreground">
-          {tokens.length} {tokens.length === 1 ? "variable" : "variables"}
+          <span
+            key={tokens.length}
+            className="inline-block tabular-nums s02-pop-in"
+            style={{ animationDuration: "var(--duration-micro)" }}
+          >
+            {tokens.length} {tokens.length === 1 ? "variable" : "variables"}
+          </span>
         </span>
       </div>
 
@@ -110,7 +124,7 @@ function VariableInput({
               aria-label={`Insert variable ${variable.name}`}
               title={variable.description}
               onClick={() => insertToken(variable.name)}
-              className="font-dotmatrix"
+              className="max-sm:min-h-11 font-dotmatrix"
             >
               {`{{${variable.label ?? variable.name}}}`}
             </Button>
@@ -118,30 +132,52 @@ function VariableInput({
         </div>
       ) : null}
 
-      {tokens.length > 0 ? (
-        <ul className="flex flex-wrap gap-1.5" aria-label="Inserted variables">
-          {tokens.map((name) => (
-            <li key={name}>
-              <Badge variant="secondary" className="h-6 gap-1 font-dotmatrix text-brand">
-                {`{{${name}}}`}
-                <button
-                  type="button"
-                  aria-label={`Remove variable ${name}`}
-                  disabled={disabled}
-                  onClick={() => removeToken(name)}
-                  className="inline-flex items-center justify-center rounded-sm outline-none transition-colors duration-150 ease-[var(--ease-snappy)] focus-visible:ring-2 focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50 motion-reduce:transition-none"
+      <div
+        data-slot="variable-input-tokens"
+        data-state={filled ? "filled" : "empty"}
+        className={cn(
+          "grid transition-[grid-template-rows,opacity] duration-200 ease-[var(--ease-smooth)] motion-reduce:transition-none",
+          filled ? "[grid-template-rows:1fr] opacity-100" : "[grid-template-rows:0fr] opacity-0",
+        )}
+      >
+        <div className="min-h-0 overflow-hidden">
+          <ul className="flex flex-wrap gap-1.5 pt-0.5" aria-label="Inserted variables">
+            {tokens.map((name) => (
+              <li key={name} className="max-w-full min-w-0 s02-pop-in">
+                <Badge
+                  variant="secondary"
+                  className="h-6 max-sm:h-11 max-w-full gap-1 overflow-visible font-dotmatrix text-brand"
                 >
-                  <X size={12} weight="light" aria-hidden />
-                </button>
-              </Badge>
-            </li>
-          ))}
-        </ul>
-      ) : (
-        <p className="text-xs font-normal text-muted-foreground">
-          No variables inserted yet. Type <span className="font-dotmatrix">{"{{name}}"}</span> or pick one above.
-        </p>
-      )}
+                  <span className="truncate">{`{{${name}}}`}</span>
+                  <button
+                    type="button"
+                    aria-label={`Remove variable ${name}`}
+                    disabled={disabled}
+                    onClick={() => removeToken(name)}
+                    className="inline-flex size-5 shrink-0 items-center justify-center rounded-sm outline-none transition-[color,background-color,transform] duration-150 ease-[var(--ease-snappy)] hover:bg-accent hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/50 active:scale-90 disabled:pointer-events-none disabled:opacity-50 motion-reduce:transition-none max-sm:size-11 max-sm:-my-2 max-sm:-mr-1.5"
+                  >
+                    <X size={12} weight="light" aria-hidden />
+                  </button>
+                </Badge>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+
+      <div
+        aria-hidden={filled || undefined}
+        className={cn(
+          "grid transition-[grid-template-rows,opacity] duration-200 ease-[var(--ease-smooth)] motion-reduce:transition-none",
+          filled ? "[grid-template-rows:0fr] opacity-0" : "[grid-template-rows:1fr] opacity-100",
+        )}
+      >
+        <div className="min-h-0 overflow-hidden">
+          <p className="text-xs font-normal text-muted-foreground">
+            No variables inserted yet. Type <span className="font-dotmatrix">{"{{name}}"}</span> or pick one above.
+          </p>
+        </div>
+      </div>
     </div>
   )
 }

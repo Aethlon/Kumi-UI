@@ -59,3 +59,9 @@ export default function Demo() {
 
 - [`run-list`](#/docs/run-list) — Run list
 - [`run-header`](#/docs/run-header) — Run header
+
+## Motion
+
+- The progress percentage pops on change, the telemetry strip reveals once, and the failure callout stages in rather than snapping.
+- Status changes replay the worker-status indicator tween; the progress fill eases to its new width.
+- Reduced motion renders the final state with all animation collapsed.

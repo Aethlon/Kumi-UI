@@ -3,14 +3,8 @@ import { cn } from "@kumi/utils"
 import { Badge } from "../badge/badge"
 import { estimateTokens } from "../token-count/token-count"
 import type { CostEstimateProps } from "./cost-estimate.types"
+import { formatCost } from "./cost-estimate.utils"
 import { costEstimateVariants, type CostEstimateVariantProps } from "./cost-estimate.variants"
-
-export function formatCost(amount: number, currency = "$"): string {
-  if (amount === 0) return `${currency}0.0000`
-  if (amount < 0.01) return `${currency}${amount.toFixed(4)}`
-  if (amount < 1) return `${currency}${amount.toFixed(3)}`
-  return `${currency}${amount.toFixed(2)}`
-}
 
 function CostEstimate({
   text,
@@ -34,6 +28,7 @@ function CostEstimate({
   return (
     <div
       data-slot="cost-estimate"
+      data-over-budget={overBudget || undefined}
       className={cn(costEstimateVariants({ variant, size }), className)}
     >
       <div className="flex flex-wrap items-center justify-between gap-2">
@@ -43,14 +38,13 @@ function CostEstimate({
         </Badge>
       </div>
 
-      <p
-        aria-live="polite"
-        className={cn(
-          "font-dotmatrix text-base text-foreground",
-          overBudget && "text-rx-rose",
-        )}
-      >
-        <span data-slot="cost-estimate-amount">{formatCost(cost, currency)}</span>
+      <p aria-live="polite" className="font-dotmatrix text-base text-foreground">
+        <span
+          data-slot="cost-estimate-amount"
+          className="tabular-nums transition-opacity duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none"
+        >
+          {formatCost(cost, currency)}
+        </span>
         <span className="ml-2 text-xs text-muted-foreground">
           ~{new Intl.NumberFormat("en-US").format(tokenTotal)} tokens ×{" "}
           {currency}
@@ -59,11 +53,18 @@ function CostEstimate({
       </p>
 
       {budget !== undefined ? (
-        <p className={cn("font-dotmatrix text-xs text-muted-foreground", overBudget && "text-rx-rose")}>
+        <p className="flex items-center gap-1.5 font-dotmatrix text-xs text-muted-foreground">
+          <span
+            aria-hidden
+            className={cn(
+              "size-1.5 shrink-0 rounded-full transition-colors duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none",
+              overBudget ? "bg-rx-rose" : "bg-rx-emerald",
+            )}
+          />
           <span data-slot="cost-estimate-budget">
             budget {formatCost(budget, currency)} ·{" "}
             {overBudget
-              ? `${formatCost(cost - budget, currency)} over`
+              ? `${formatCost(cost - budget, currency)} over budget`
               : `${formatCost(remaining ?? 0, currency)} left`}
           </span>
         </p>

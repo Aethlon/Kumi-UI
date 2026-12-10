@@ -25,6 +25,7 @@ function StageFrame({
 }: StageFrameProps & StageFrameVariantProps) {
   const [internalOpen, setInternalOpen] = React.useState(defaultOpen)
   const open = openProp !== undefined ? openProp : internalOpen
+  const bodyId = React.useId()
 
   function toggle() {
     const next = !open
@@ -72,28 +73,41 @@ function StageFrame({
                 size="icon-sm"
                 variant="ghost"
                 aria-expanded={open}
+                aria-controls={bodyId}
                 aria-label="Toggle stage content"
                 onClick={toggle}
-                className="focus-visible:ring-3 focus-visible:ring-ring/50"
+                className="pointer-coarse:min-h-11 pointer-coarse:min-w-11 focus-visible:ring-3 focus-visible:ring-ring/50 motion-reduce:transition-none"
               >
                 {open ? (
-                  <Minus size={16} weight="light" aria-hidden />
+                  <Minus key="minus" className="s02-check-pop" size={16} weight="light" aria-hidden />
                 ) : (
-                  <Plus size={16} weight="light" aria-hidden />
+                  <Plus key="plus" className="s02-check-pop" size={16} weight="light" aria-hidden />
                 )}
               </Button>
             ) : null}
           </span>
         </div>
       ) : null}
-      {open ? (
-        <div
-          data-slot="stage-frame-body"
-          className="flex min-h-0 flex-1 flex-col items-center justify-center"
-        >
-          {children}
+      <div
+        id={bodyId}
+        data-slot="stage-frame-body-wrapper"
+        data-state={open ? "open" : "closed"}
+        aria-hidden={open ? undefined : true}
+        inert={!open}
+        className={cn(
+          "grid transition-[grid-template-rows,opacity] duration-300 ease-[var(--ease-smooth)] motion-reduce:transition-none",
+          open ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0",
+        )}
+      >
+        <div className="min-h-0 overflow-hidden">
+          <div
+            data-slot="stage-frame-body"
+            className="flex min-h-0 flex-1 flex-col items-center justify-center"
+          >
+            {children}
+          </div>
         </div>
-      ) : null}
+      </div>
       {footer ? (
         <div
           data-slot="stage-frame-footer"

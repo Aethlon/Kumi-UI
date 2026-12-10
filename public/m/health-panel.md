@@ -38,7 +38,9 @@ return (
 
 ## Motion
 
-- None beyond `--ease-snappy` chrome transitions.
+- Service tiles cascade in on mount (`s02-list-in`, stagger capped at ~300ms) and settle to the final layout; nothing loops.
+- Status icons and badges tween their tone (`200ms`, `--ease-snappy`) when a service changes state; the healthy count and attention badge replay a short pop on change.
+- Tiles carry a quiet hover/focus-within hairline lift; every animation collapses to its end state under `prefers-reduced-motion`.
 
 ## When to use
 

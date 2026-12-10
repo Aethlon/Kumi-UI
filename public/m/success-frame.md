@@ -40,9 +40,14 @@ export default function Demo() {
 ## Accessibility
 
 - Rendered with `role="status"`; `error-frame` interrupts like an alert, the rest inform without stealing focus.
-- The signal dot is decorative colour plus a pulse and is hidden from assistive tech; the label and heading carry the meaning.
-- The pulse uses `motion-safe:` so it collapses under `prefers-reduced-motion`.
-- The built-in action is a real button with a visible focus ring.
+- The signal dot is decorative colour plus a calm breathe and is hidden from assistive tech; the label and heading carry the meaning.
+- The breathe collapses under `prefers-reduced-motion`; the check glyph and heading settle to their final state instead of animating.
+- The built-in action is a real button with a visible focus ring and a 44px target on coarse pointers.
+
+## Motion
+
+- The check glyph pops once per heading change and the heading crossfades in (`s02-list-in`).
+- The example autoplays the confirmation copy (~2.6s), pauses on hover or focus, hands over permanently on interaction, and stays static under reduced motion.
 
 ## When to use
 

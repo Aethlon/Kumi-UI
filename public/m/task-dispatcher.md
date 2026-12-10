@@ -44,6 +44,13 @@ export default function Demo() {
 - Dispatch disables itself while paused or when the queue is empty, rather than failing silently.
 - Progress depth carries an accessible label with both numbers; motion stops under reduced motion.
 
+## Motion
+
+- Depth and capacity readouts roll in on change (keyed 240ms eased tween); the progress fill tweens its width through the Progress primitive.
+- Pause/resume swaps the icon with a check-pop and dims the meter with a 200ms opacity tween.
+- Steppers and action buttons keep 44px touch targets on small screens; steppers press with `active:scale-90`.
+- `prefers-reduced-motion` collapses every animation to its final state.
+
 ## When to use
 
 - Operating a live queue from a supervisor or worker console.

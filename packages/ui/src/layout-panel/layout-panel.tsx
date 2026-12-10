@@ -35,7 +35,7 @@ function LayoutPanel({
       {hasHeader ? (
         <div
           data-slot="layout-panel-header"
-          className={layoutPanelHeaderVariants({ size })}
+          className={cn(layoutPanelHeaderVariants({ size }), "s02-pop-in")}
         >
           <div className="flex min-w-0 flex-1 flex-col gap-0.5">
             {title ? (
@@ -64,7 +64,10 @@ function LayoutPanel({
             </span>
           ) : null}
           {actions ? (
-            <div data-slot="layout-panel-actions" className="flex shrink-0 items-center gap-2">
+            <div
+              data-slot="layout-panel-actions"
+              className="flex shrink-0 items-center gap-2 [&_[data-slot=button]]:min-h-11 sm:[&_[data-slot=button]]:min-h-7"
+            >
               {actions}
             </div>
           ) : null}
@@ -76,7 +79,7 @@ function LayoutPanel({
       {hasFooter ? (
         <div
           data-slot="layout-panel-footer"
-          className={layoutPanelFooterVariants({ size })}
+          className={cn(layoutPanelFooterVariants({ size }), "s02-pop-in")}
         >
           <div className="flex min-w-0 flex-1 items-center gap-3">
             <span className="min-w-0 truncate text-sm font-normal text-muted-foreground">

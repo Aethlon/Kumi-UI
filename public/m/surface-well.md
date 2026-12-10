@@ -41,6 +41,11 @@ The well is a plain container; keep interactive elements inside it real
 buttons/inputs with visible focus rings. `active` is visual only — expose the
 selected state on the controlling element (for example `aria-pressed`).
 
+## Motion
+
+- Tonal and active changes tween background, border and ring at 200ms `--ease-snappy`; the header stages in once on mount.
+- The example autoplays the tonal variants (~2.6s), pauses on hover or focus, hands over permanently on interaction, and stays static under `prefers-reduced-motion`.
+
 ## Do / Don't
 
 - Do use one depth step at a time; stacking wells reads as mud.

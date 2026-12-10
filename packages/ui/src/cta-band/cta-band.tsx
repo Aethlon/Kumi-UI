@@ -27,7 +27,7 @@ function CtaBand({
       className={cn(ctaBandVariants({ variant, size }), className)}
       {...props}
     >
-      <div className="mx-auto flex w-full min-w-0 max-w-5xl flex-wrap items-center justify-between gap-4">
+      <div className="s02-list-in mx-auto flex w-full min-w-0 max-w-5xl flex-wrap items-center justify-between gap-4">
         <div className="flex min-w-0 flex-1 flex-col gap-2">
           {eyebrow ? (
             <span
@@ -72,7 +72,7 @@ function CtaBand({
           ) : null}
         </div>
         {primaryAction || secondaryAction ? (
-          <div className="flex shrink-0 flex-wrap items-center gap-2">
+          <div className="flex shrink-0 flex-wrap items-center gap-2 [&_a]:max-sm:min-h-11 [&_button]:max-sm:min-h-11">
             {primaryAction}
             {secondaryAction}
           </div>

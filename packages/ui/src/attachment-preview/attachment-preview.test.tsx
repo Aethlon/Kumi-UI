@@ -50,10 +50,19 @@ describe("attachment-preview", () => {
     })
     expect(card.getAttribute("data-revealed")).toBe("true")
     expect(screen.getByText(/Remove ready/)).toBeTruthy()
+    const reveal = container.querySelector('[data-slot="attachment-preview-reveal"]') as HTMLElement
+    expect(reveal.getAttribute("data-state")).toBe("open")
+    expect(reveal.className).toContain("[grid-template-rows:1fr]")
     expect(onRemove).not.toHaveBeenCalled()
 
     fireEvent.keyDown(screen.getByRole("button", { name: "Remove notes.md" }), { key: "Escape" })
     expect(card.getAttribute("data-revealed")).toBeNull()
+    expect(reveal.getAttribute("data-state")).toBe("closed")
+    // The hint stays mounted for its collapse, then unmounts.
+    act(() => {
+      vi.advanceTimersByTime(200)
+    })
+    expect(screen.queryByText(/Remove ready/)).toBeNull()
     expect(onRemove).not.toHaveBeenCalled()
   })
 

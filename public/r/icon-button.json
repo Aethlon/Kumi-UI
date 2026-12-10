@@ -5,12 +5,13 @@
   "description": "Icon-only button with a tooltip label and pressed state.",
   "registryDependencies": [
     "button",
-    "tooltip"
+    "tooltip",
+    "utils"
   ],
   "files": [
     {
       "path": ".kumi-registry/icon-button.tsx",
-      "content": "import * as React from \"react\"\n\nimport { Button } from \"@/components/ui/button\"\nimport {\n  Tooltip,\n  TooltipContent,\n  TooltipProvider,\n  TooltipTrigger,\n} from \"@/components/ui/tooltip\"\n\nfunction IconButton({\n  label,\n  icon,\n  variant = \"ghost\",\n  size = \"icon\",\n  pressed,\n  ...props\n}: Omit<React.ComponentProps<typeof Button>, \"size\"> & {\n  label: string\n  icon: React.ReactNode\n  size?: \"icon\" | \"icon-sm\" | \"icon-lg\"\n  pressed?: boolean\n}) {\n  const button = (\n    <Button\n      variant={variant}\n      size={size}\n      aria-label={label}\n      aria-pressed={pressed}\n      data-slot=\"icon-button\"\n      {...props}\n    >\n      {icon}\n    </Button>\n  )\n\n  if (!label) return button\n\n  return (\n    <TooltipProvider>\n      <Tooltip>\n        <TooltipTrigger render={button} />\n        <TooltipContent>{label}</TooltipContent>\n      </Tooltip>\n    </TooltipProvider>\n  )\n}\n\nexport { IconButton }\n",
+      "content": "import * as React from \"react\"\n\nimport { cn } from \"@/lib/utils\"\n\nimport { Button } from \"@/components/ui/button\"\nimport {\n  Tooltip,\n  TooltipContent,\n  TooltipProvider,\n  TooltipTrigger,\n} from \"@/components/ui/tooltip\"\n\nfunction IconButton({\n  label,\n  icon,\n  variant = \"ghost\",\n  size = \"icon\",\n  pressed,\n  className,\n  type = \"button\",\n  ...props\n}: Omit<React.ComponentProps<typeof Button>, \"size\"> & {\n  label: string\n  icon: React.ReactNode\n  size?: \"icon\" | \"icon-sm\" | \"icon-lg\"\n  pressed?: boolean\n}) {\n  const button = (\n    <Button\n      type={type}\n      variant={variant}\n      size={size}\n      aria-label={label}\n      aria-pressed={pressed}\n      data-slot=\"icon-button\"\n      /* The glyph stays compact on desktop, but a touch target is never\n         smaller than 44px (§5 of the interaction contract). */\n      className={cn(\"max-sm:size-11\", className)}\n      {...props}\n    >\n      {icon}\n    </Button>\n  )\n\n  if (!label) return button\n\n  return (\n    <TooltipProvider>\n      <Tooltip>\n        <TooltipTrigger render={button} />\n        <TooltipContent>{label}</TooltipContent>\n      </Tooltip>\n    </TooltipProvider>\n  )\n}\n\nexport { IconButton }\n",
       "type": "registry:ui"
     }
   ],

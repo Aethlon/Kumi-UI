@@ -115,11 +115,15 @@ function EmojiComposer({
       </div>
 
       {visible.length === 0 ? (
-        <p className="rounded-lg border border-border/35 bg-muted/40 px-3 py-4 text-center text-sm font-normal text-muted-foreground">
+        <p className="s02-reveal rounded-lg border border-border/35 bg-muted/40 px-3 py-4 text-center text-sm font-normal text-muted-foreground">
           No emoji match “{query}”.
         </p>
       ) : (
-        <div className="grid grid-cols-6 gap-1.5 sm:grid-cols-8" role="group" aria-label="Emoji">
+        <div
+          className="grid max-h-64 grid-cols-6 gap-1.5 overflow-y-auto overscroll-contain pr-0.5 sm:grid-cols-8"
+          role="group"
+          aria-label="Emoji"
+        >
           {visible.map((emoji) => (
             <button
               key={`${emoji.char}-${emoji.name}`}
@@ -128,7 +132,7 @@ function EmojiComposer({
               aria-label={`${emoji.name} emoji`}
               title={emoji.name}
               onClick={() => pick(emoji)}
-              className="flex aspect-square items-center justify-center rounded-lg border border-border/35 bg-muted/40 text-xl transition-[background-color,color,transform] duration-150 ease-[var(--ease-snappy)] outline-none motion-reduce:transition-none hover:bg-accent focus-visible:ring-3 focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50"
+              className="flex aspect-square min-h-11 items-center justify-center rounded-lg border border-border/35 bg-muted/40 text-xl transition-[background-color,color,transform] duration-200 ease-[var(--ease-snappy)] outline-none motion-reduce:transition-none hover:bg-accent focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-[0.98] disabled:pointer-events-none disabled:opacity-50"
             >
               <span aria-hidden="true">{emoji.char}</span>
             </button>
@@ -138,7 +142,9 @@ function EmojiComposer({
 
       <p className="flex items-center gap-1.5 font-dotmatrix text-xs text-muted-foreground" aria-live="polite">
         <Smiley weight="light" aria-hidden="true" className="size-3.5" />
-        {lastPicked ? `last: ${lastPicked.name}` : "none picked yet"}
+        <span key={lastPicked?.name ?? "none"} className="s02-reveal inline-block">
+          {lastPicked ? `last: ${lastPicked.name}` : "none picked yet"}
+        </span>
       </p>
 
       <label htmlFor={textId} className="text-xs font-normal text-muted-foreground">

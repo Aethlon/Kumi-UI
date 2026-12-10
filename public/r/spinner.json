@@ -10,7 +10,7 @@
   "files": [
     {
       "path": ".kumi-registry/spinner.tsx",
-      "content": "import { cn } from \"@/lib/utils\"\nimport { Loader2Icon } from \"@/lib/icons\"\n\nfunction Spinner({ className, ...props }: React.ComponentProps<\"svg\">) {\n  return (\n    <Loader2Icon\n      data-slot=\"spinner\"\n      role=\"status\"\n      aria-label=\"Loading\"\n      className={cn(\"size-4 animate-spin\", className)}\n      {...(props as React.ComponentProps<typeof Loader2Icon>)}\n    />\n  )\n}\n\nexport { Spinner }\n",
+      "content": "import { cn } from \"@/lib/utils\"\nimport { Loader2Icon } from \"@/lib/icons\"\n\nfunction Spinner({ className, ...props }: React.ComponentProps<\"svg\">) {\n  return (\n    <Loader2Icon\n      data-slot=\"spinner\"\n      role=\"status\"\n      aria-label=\"Loading\"\n      className={cn(\n        \"pointer-events-none size-4 shrink-0 animate-spin motion-reduce:animate-none\",\n        className,\n      )}\n      {...(props as React.ComponentProps<typeof Loader2Icon>)}\n    />\n  )\n}\n\nexport { Spinner }\n",
       "type": "registry:ui"
     }
   ],

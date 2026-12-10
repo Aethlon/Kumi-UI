@@ -38,4 +38,20 @@ describe("StatBand", () => {
     expect(container.querySelector("dt")?.textContent).toBe("Relays")
     expect(container.querySelector("dd")?.textContent).toContain("12")
   })
+
+  it("stages cells once on mount and prints the trend direction", () => {
+    const { container } = render(<Example />)
+    expect(container.querySelector("dl")?.className).toContain("s02-list-in")
+    expect(screen.getByText("trend up")).toBeTruthy()
+    const active = container.querySelector('[data-slot="stat-band-item"][data-active="true"]')
+    expect(active?.className).toContain("ring-brand/60")
+  })
+
+  it("hands its living loop over after interaction", () => {
+    const { container } = render(<Example />)
+    const root = container.querySelector("[data-autoplay]")
+    expect(root?.getAttribute("data-autoplay")).toBe("static")
+    fireEvent.pointerDown(screen.getByRole("button", { name: "Cell tiles" }))
+    expect(root?.getAttribute("data-autoplay")).toBe("handed-over")
+  })
 })

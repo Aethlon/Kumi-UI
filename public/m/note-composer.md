@@ -26,9 +26,17 @@ npx shadcn@latest add @kumi/note-composer
 
 Every field is labelled (visible `<label>` or `aria-label`), focus rings use
 `focus-visible:ring-ring/50`, Enter submits where single-line sending is the
-contract and Shift+Enter inserts a newline. Motion is eased tweens only and
-collapses under `prefers-reduced-motion`. Layouts wrap and truncate safely at
-390px.
+contract and Shift+Enter inserts a newline. Layouts wrap and truncate safely at
+390px. The visibility choice is a pressed-button group, and the footer audience
+line is a polite live region so the choice is announced, not just coloured.
+
+## Motion
+
+- Visibility chips press to `scale(0.98)` on a 150ms snappy tween; targets are
+  44px on touch and tighten on desktop.
+- The footer dot cross-fades between amber (internal) and sky (team) while the
+  audience word pops in, driven by the visibility state.
+- `prefers-reduced-motion` collapses both to the instant end state.
 
 ## Do / Don't
 

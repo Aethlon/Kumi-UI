@@ -37,10 +37,16 @@ export default function Demo() {
 
 ## Accessibility
 
-- Rendered with `role="note"`: it informs without interrupting. Reach for an alert pattern only when the message must be announced immediately.
+- Rendered with `role="note"` and `aria-live="polite"`: it informs without interrupting. Reach for an alert pattern only when the message must be announced immediately.
 - The glyph is decorative (`aria-hidden`); the title and copy carry the meaning.
 - The dismiss button is a real `Button` with an accessible name and a visible focus ring; keyboard users can tab to it and dismiss with Enter/Space.
 - Tone is never carried by colour alone — the glyph and words differ per variant.
+
+## Motion
+
+- Dismissing plays a staged exit (`s02-pop-out`, faster than the entrance) while the notice stays mounted with `data-closed`; it unmounts after the tween. Re-toggling restarts from the current state.
+- The entrance settles with `s02-pop-in`; hover, focus and press use eased 150–250ms tweens (`--ease-snappy`).
+- `prefers-reduced-motion` collapses both to their end state.
 
 ## When to use
 

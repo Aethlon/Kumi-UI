@@ -44,7 +44,9 @@ import { CitationPanel } from "@kumi/ui/citation-panel"
 
 ## Motion
 
-- Expansion and highlight transitions use eased tweens; reduced-motion is honoured globally.
+- The citation body reveals with `grid-template-rows: 0fr → 1fr` plus opacity, driven by the open state; collapsed bodies are `inert` and `aria-hidden`.
+- Rows cascade in at 40ms intervals (capped at 240ms); the index tile and arrow tween on selection.
+- The example rotates the expanded citation every 2.6s, pauses on hover/focus, hands over on the first select or jump, and never loops under `prefers-reduced-motion`.
 
 ## When to use
 

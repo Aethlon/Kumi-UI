@@ -14,7 +14,7 @@ function ButtonGroup({
       data-slot="button-group"
       data-orientation={orientation}
       className={cn(
-        "inline-flex w-fit items-stretch [&>*]:relative [&>*:hover]:z-10 [&>*:hover]:shadow-[var(--shadow-surface)] [&>*:focus-visible]:z-10",
+        "inline-flex w-fit items-stretch [&>*]:relative [&>*:hover]:z-10 [&>*:hover]:shadow-[var(--shadow-surface)] [&>*:focus-visible]:z-10 [&>*:active]:z-10 pointer-coarse:[&>*]:min-h-11",
         orientation === "horizontal" &&
           "[&>*:not(:first-child)]:-ml-px [&>*:not(:first-child)]:rounded-l-none [&>*:not(:last-child)]:rounded-r-none",
         orientation === "vertical" &&

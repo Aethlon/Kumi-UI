@@ -46,6 +46,11 @@ Slots: `agent-gallery-grid`, `agent-gallery-card`, `agent-gallery-plate`, `agent
 - Status is text in the pill pinned to the plate, never colour alone.
 - Hover lift is disabled under `prefers-reduced-motion`.
 
+## Motion
+
+- Cards stagger in once, lift on hover, and scale their sigils gently; status pills pop when a status changes.
+- Hover lift and transitions collapse under `prefers-reduced-motion`.
+
 ## Do / don't
 
 - Do keep taglines to two lines — they clamp.

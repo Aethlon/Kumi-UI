@@ -15,7 +15,7 @@ The middle region of a bordered instrument frame: a flexible column that sits be
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | `children` | `ReactNode` | — | Body content |
-| `scroll` | `boolean` | `false` | Enable vertical scrolling (`data-scroll`, `overflow-y-auto`) |
+| `scroll` | `boolean` | `false` | Enable vertical scrolling (`data-scroll`, `overflow-y-auto`, contained overscroll, keyboard-focusable region) |
 | `variant` | `"default" \| "muted" \| "card"` | `"default"` | Body fill |
 | `density` | `"flush" \| "compact" \| "comfortable"` | `"comfortable"` | Padding and gap |
 | `className` | `string` | — | Merged after the component classes |
@@ -29,7 +29,7 @@ Slot: `frame-body` (with `data-scroll` when scrolling is enabled).
 
 ## Accessibility
 
-- Plain `<div>` region — give the parent frame an accessible name if the body needs one; scrolling content stays keyboard-reachable when it contains focusable controls.
+- Plain `<div>` region — give the parent frame an accessible name if the body needs one. With `scroll`, the region itself becomes a keyboard stop (`tabIndex 0`, inset `focus-visible` ring) so arrow keys scroll it even when its content has nothing focusable, and `overscroll-behavior: contain` stops the page from scrolling past its end.
 - Rows truncate at 390px (`min-w-0` + `truncate`) instead of overflowing.
 - Transitions collapse under `prefers-reduced-motion`.
 

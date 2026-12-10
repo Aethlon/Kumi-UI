@@ -1,4 +1,11 @@
-/* No exported *Props type: tips-panel is typed inline in ./tips-panel.tsx.
-   This module keeps the folder contract uniform; promote the props type
-   here when the API needs a public name. */
-export {}
+/** One actionable improvement card rendered by the tips panel. */
+export interface TipItem {
+  /** Stable identity used for the applied map. */
+  id: string
+  /** Card heading. */
+  title: string
+  /** Supporting copy under the heading. */
+  description: string
+  /** Label for the apply button before the tip is done. */
+  actionLabel: string
+}

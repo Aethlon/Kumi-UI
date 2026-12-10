@@ -1,6 +1,6 @@
 # Profile menu
 
-Avatar popover with account details, profile completion and account actions. Core components are the everyday primitives other Kumi surfaces compose from.
+Avatar menu with account details, profile completion and account actions. Built on the Base UI Menu primitive so arrow traversal, typeahead, Escape and focus restore work out of the box.
 
 ## Installation
 
@@ -49,7 +49,8 @@ export default function ProfileMenuDemo() {
 
 - Every interactive element keeps a visible focus-visible ring (ring-3, ring/50) — never removed.
 - Icon-only controls need an aria-label; status must never be conveyed by color alone.
-- Keyboard: `Tab` — Move focus to the control; `Enter / Space` — Activate the focused control.
+- Keyboard: `Tab` moves to the avatar trigger; `Enter / Space / ArrowDown` opens the menu; arrows traverse items (`data-highlighted`), `Home / End` jump, `Enter / Space` activate, `Escape` closes and restores focus to the trigger.
+- Items are at least 44px tall on touch screens; the popup is capped at `calc(100vw - 1.5rem)` and scrolls inside at 390px.
 
 ## Motion
 

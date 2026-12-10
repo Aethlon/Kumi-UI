@@ -27,12 +27,13 @@ describe("KbdGroup", () => {
     expect(screen.getByText("custom rows")).toBeTruthy()
   })
 
-  it("toggles row separators in the example", () => {
+  it("supports the separator loop in the example and hands over on interaction", () => {
     const { container } = render(<Example />)
+    expect(container.querySelector('[data-autoplay="static"]')).toBeTruthy()
     expect(screen.getByText("Separators on")).toBeTruthy()
     expect(container.querySelectorAll('[data-slot="kbd-row-separator"]').length).toBeGreaterThan(0)
-    fireEvent.click(screen.getByRole("button", { name: "Show separators" }))
-    expect(screen.getByText("Separators off")).toBeTruthy()
-    expect(container.querySelectorAll('[data-slot="kbd-row-separator"]')).toHaveLength(0)
+
+    fireEvent.pointerDown(container.querySelector("[data-autoplay]") as HTMLElement)
+    expect(container.querySelector('[data-autoplay="handed-over"]')).toBeTruthy()
   })
 })

@@ -1,7 +1,4 @@
-/* Generated smoke test: renders the canonical example from ./examples in
-   jsdom and checks that its aria references resolve. Regenerate with
-   node tooling/scripts/generate-contract-modules.mjs. */
-import { render } from "@testing-library/react"
+import { fireEvent, render } from "@testing-library/react"
 import { describe, expect, it } from "vitest"
 
 import Example from "./examples/tilt-card"
@@ -26,5 +23,37 @@ describe("tilt-card", () => {
         }
       }
     }
+  })
+
+  it("gates tilt off under reduced motion and leaves the surface untransformed", () => {
+    const { container } = render(<Story />)
+    const surface = container.querySelector<HTMLElement>('[data-slot="tilt-card"]')
+    // tests/setup.ts reports prefers-reduced-motion: reduce.
+    expect(surface?.getAttribute("data-gated")).toBe("true")
+    expect(surface?.style.transform).toBe("none")
+
+    fireEvent.pointerMove(surface as HTMLElement, { clientX: 40, clientY: 20 })
+    expect(surface?.style.transform).toBe("none")
+  })
+
+  it("settles back on pointer leave", () => {
+    const { container } = render(<Story />)
+    const surface = container.querySelector('[data-slot="tilt-card"]')
+    expect(surface?.getAttribute("data-settling")).toBe("false")
+    fireEvent.pointerLeave(surface as HTMLElement)
+    expect(surface?.getAttribute("data-settling")).toBe("true")
+    expect(surface?.getAttribute("style")).toContain("260ms")
+  })
+
+  it("uses a neutral specular glare instead of a brand tint", () => {
+    const { container } = render(<Story />)
+    const glare = container.querySelector<HTMLElement>('[data-slot="tilt-card-glare"]')
+    expect(glare?.style.background).toContain("var(--foreground)")
+    expect(glare?.style.background).not.toContain("var(--brand)")
+  })
+
+  it("parks the living loop under reduced motion", () => {
+    const { container } = render(<Story />)
+    expect(container.querySelector('[data-autoplay="static"]')).toBeTruthy()
   })
 })

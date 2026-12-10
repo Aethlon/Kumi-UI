@@ -73,7 +73,7 @@ function LogoStrip({
           <span className="font-dotmatrix text-xs text-muted-foreground uppercase">{label}</span>
         ) : null}
         {children ?? (
-          <div className="flex w-full min-w-0 flex-wrap items-center justify-center gap-2 sm:gap-2.5">
+          <div className="s02-list-in flex w-full min-w-0 flex-wrap items-center justify-center gap-2 sm:gap-2.5">
             {logos?.map((logo) => {
               const active = interactive && selectedId === logo.id
               return interactive ? (
@@ -85,7 +85,7 @@ function LogoStrip({
                   aria-pressed={active}
                   aria-label={logo.name}
                   onClick={() => onSelect?.(logo.id)}
-                  className="min-w-0 rounded-lg outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
+                  className="min-w-0 rounded-lg outline-none transition-transform duration-150 ease-[var(--ease-snappy)] focus-visible:ring-3 focus-visible:ring-ring/50 motion-safe:active:scale-[0.98]"
                 >
                   <LogoStripTile name={logo.name} mark={logo.mark} active={active} tileVariant={tileVariant} />
                 </button>
@@ -121,7 +121,7 @@ function LogoStripItem({
       data-slot="logo-strip-item"
       data-active={active || undefined}
       aria-pressed={active}
-      className="min-w-0 rounded-lg outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
+      className="min-w-0 rounded-lg outline-none transition-transform duration-150 ease-[var(--ease-snappy)] focus-visible:ring-3 focus-visible:ring-ring/50 motion-safe:active:scale-[0.98]"
       {...props}
     >
       <LogoStripTile

@@ -35,7 +35,7 @@ Slots: `frame-section`, `frame-section-header`, `frame-section-title`, `frame-se
 
 - Renders a semantic `<section>`; give it `aria-label` when the title is not a heading you control.
 - Collapse/expand controls belong in `actions` as real buttons with `aria-expanded`, so keyboard focus and state come from the primitives.
-- Title/meta truncate or wrap at 390px without overflowing; transitions collapse under `prefers-reduced-motion`.
+- Title/meta truncate or wrap at 390px without overflowing; a changed `meta` settles in with a 200ms tween and the body enters with a 240ms tween, both collapsing under `prefers-reduced-motion`.
 
 ## Do / don't
 

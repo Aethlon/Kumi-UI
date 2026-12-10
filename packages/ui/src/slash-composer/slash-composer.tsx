@@ -59,6 +59,26 @@ function SlashComposer({
     : []
   const clampedIndex = visible.length === 0 ? 0 : Math.min(activeIndex, visible.length - 1)
 
+  // Keep the panel mounted through its collapse so the exit tween has content.
+  const [present, setPresent] = React.useState(false)
+  React.useEffect(() => {
+    if (open) {
+      setPresent(true)
+      return
+    }
+    const timer = window.setTimeout(() => setPresent(false), 220)
+    return () => window.clearTimeout(timer)
+  }, [open])
+
+  // Freeze the last shown frame for the exit tween.
+  const lastShown = React.useRef<{ items: SlashComposerCommand[]; query: string | null; empty: boolean }>({
+    items: [],
+    query: null,
+    empty: false,
+  })
+  if (open) lastShown.current = { items: visible, query, empty: visible.length === 0 }
+  const shown = open ? { items: visible, query, empty: visible.length === 0 } : lastShown.current
+
   function set(next: string) {
     if (value === undefined) setInternal(next)
     onValueChange?.(next)
@@ -88,7 +108,7 @@ function SlashComposer({
           </label>
           <p className="text-xs font-normal text-muted-foreground">Type / on a new line; arrows move, Enter inserts.</p>
         </div>
-        <Button type="button" size="sm" variant="outline" disabled={disabled} onClick={startSlash}>
+        <Button type="button" size="sm" variant="outline" disabled={disabled} onClick={startSlash} className="max-sm:min-h-11">
           <Terminal weight="light" data-icon="inline-start" />
           Slash
         </Button>
@@ -100,6 +120,7 @@ function SlashComposer({
         value={current}
         disabled={disabled}
         placeholder={placeholder}
+        className="overscroll-contain"
         role="combobox"
         aria-haspopup="listbox"
         aria-autocomplete="list"
@@ -130,40 +151,51 @@ function SlashComposer({
         }}
       />
 
-      {open ? (
-        <ul
-          id={listId}
-          role="listbox"
-          aria-label="Insert blocks"
-          className="max-h-48 overflow-y-auto rounded-lg border border-border/35 bg-popover p-1"
-        >
-          {visible.length === 0 ? (
-            <li className="px-2 py-1.5 text-xs font-normal text-muted-foreground">No commands match /{query}</li>
-          ) : (
-            visible.map((command, index) => (
-              <li key={command.id}>
-                <button
-                  type="button"
-                  id={`${listId}-opt-${command.id}`}
-                  role="option"
-                  aria-selected={index === clampedIndex}
-                  onClick={() => pick(command)}
-                  onMouseEnter={() => setActiveIndex(index)}
-                  className={cn(
-                    "flex w-full items-center gap-2 rounded-md px-2 py-1.5 text-left text-sm font-normal outline-none transition-[background-color,color,transform] duration-150 ease-[var(--ease-snappy)] motion-reduce:transition-none hover:bg-accent focus-visible:ring-3 focus-visible:ring-ring/50",
-                    index === clampedIndex ? "bg-accent text-foreground" : "text-muted-foreground",
-                  )}
-                >
-                  <span className="font-dotmatrix text-brand">/{command.label}</span>
-                  {command.description ? <span className="truncate text-xs">{command.description}</span> : null}
-                </button>
-              </li>
-            ))
+      {present ? (
+        <div
+          aria-hidden={!open}
+          className={cn(
+            "grid transition-[grid-template-rows,opacity] duration-200 ease-[var(--ease-smooth)] motion-reduce:transition-none",
+            open ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0",
           )}
-        </ul>
+        >
+          <div className="min-h-0 overflow-hidden">
+            <ul
+              id={listId}
+              role="listbox"
+              aria-label="Insert blocks"
+              className="s02-list-in max-h-48 overflow-y-auto overscroll-contain rounded-lg border border-border/35 bg-popover p-1"
+            >
+              {shown.empty ? (
+                <li className="px-2 py-1.5 text-xs font-normal text-muted-foreground">No commands match /{shown.query ?? ""}</li>
+              ) : (
+                shown.items.map((command, index) => (
+                  <li key={command.id}>
+                    <button
+                      type="button"
+                      id={`${listId}-opt-${command.id}`}
+                      role="option"
+                      tabIndex={-1}
+                      aria-selected={open && index === clampedIndex}
+                      onClick={() => pick(command)}
+                      onMouseEnter={() => setActiveIndex(index)}
+                      className={cn(
+                        "flex w-full items-center gap-2 rounded-md px-2 py-1.5 text-left text-sm font-normal outline-none transition-[background-color,color,transform] duration-150 ease-[var(--ease-snappy)] motion-reduce:transition-none hover:bg-accent focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-[0.98] max-sm:min-h-11",
+                        open && index === clampedIndex ? "bg-accent text-foreground" : "text-muted-foreground",
+                      )}
+                    >
+                      <span className="font-dotmatrix text-brand">/{command.label}</span>
+                      {command.description ? <span className="truncate text-xs">{command.description}</span> : null}
+                    </button>
+                  </li>
+                ))
+              )}
+            </ul>
+          </div>
+        </div>
       ) : null}
 
-      <p className="font-dotmatrix text-xs text-muted-foreground" aria-live="polite">
+      <p className="font-dotmatrix text-xs tabular-nums text-muted-foreground" aria-live="polite">
         {current.length} chars
       </p>
     </div>

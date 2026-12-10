@@ -47,7 +47,13 @@ export default function Demo() {
 
 - Selectable rows are native buttons: Tab to reach, Enter/Space to select, visible focus ring.
 - Progress exposes `role="progressbar"` with value attributes; status is text, not colour alone.
-- Transitions use `--ease-snappy` and stop under `prefers-reduced-motion`.
+- Transitions use `--ease-snappy` and stop under `prefers-reduced-motion`; rows keep a 44px touch height.
+
+## Motion
+
+- Selection and hover/press paint tween over 200ms; the selected row keeps its surface shadow.
+- The progress hairline tweens its width over 500ms with `--ease-smooth`, and the percent rolls on change.
+- Status changes tween the shared dot/label; `prefers-reduced-motion` collapses everything to the end state.
 
 ## When to use
 

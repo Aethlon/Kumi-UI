@@ -33,4 +33,4 @@ A screen-reader-only label is linked to the textarea. Enter submits outside IME 
 
 ## Motion
 
-Snappy-ease color transitions; instant auto-grow capped at 200px before internal scroll.
+Snappy-ease color transitions; instant auto-grow capped at 200px before internal scroll. The field keeps a 44px minimum height on touch, scrolls with `overscroll-contain`, and tweens the focus ring on its wrapper (150ms snappy ease). `prefers-reduced-motion` collapses the tween.

@@ -1,8 +1,5 @@
-/* Generated smoke test: renders the canonical example from ./examples in
-   jsdom and checks that its aria references resolve. Regenerate with
-   node tooling/scripts/generate-contract-modules.mjs. */
-import { render } from "@testing-library/react"
-import { describe, expect, it } from "vitest"
+import { fireEvent, render, screen } from "@testing-library/react"
+import { beforeEach, describe, expect, it } from "vitest"
 
 import { ThemeProvider } from "@kumi/ui/theme"
 
@@ -13,6 +10,10 @@ const Story = () => (
     <Example />
   </ThemeProvider>
 )
+
+beforeEach(() => {
+  window.localStorage.clear()
+})
 
 describe("theme-toggle", () => {
   it("renders its canonical example", () => {
@@ -32,5 +33,32 @@ describe("theme-toggle", () => {
         }
       }
     }
+  })
+
+  it("swaps theme, icon state and accessible label on press", () => {
+    render(<Story />)
+    const toggles = screen.getAllByRole("button", { name: /Toggle theme/ })
+    expect(toggles[0].getAttribute("data-theme")).toBe("dark")
+    expect(toggles[0].getAttribute("aria-label")).toBe("Toggle theme (Dark)")
+
+    fireEvent.click(toggles[0])
+
+    expect(toggles[0].getAttribute("data-theme")).toBe("light")
+    expect(toggles[0].getAttribute("aria-label")).toBe("Toggle theme (Light)")
+    expect(document.documentElement.dataset.theme).toBe("light")
+    expect(document.documentElement.classList.contains("light")).toBe(true)
+  })
+
+  it("keeps the icon swap instant under reduced motion", () => {
+    render(<Story />)
+    const toggle = screen.getAllByRole("button", { name: /Toggle theme/ })[0]
+    // tests/setup.ts reports prefers-reduced-motion: reduce.
+    expect(toggle.getAttribute("data-motion")).toBe("instant")
+    expect(toggle.className).toContain("max-sm:min-h-11")
+  })
+
+  it("parks the living loop under reduced motion", () => {
+    const { container } = render(<Story />)
+    expect(container.querySelector('[data-autoplay="static"]')).toBeTruthy()
   })
 })

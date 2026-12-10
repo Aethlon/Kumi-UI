@@ -47,7 +47,7 @@ import { Avatar, AvatarFallback, AvatarImage } from "@kumi/ui/avatar"
 - `size` on `Avatar` — `sm`, `default`, or `lg`. Drives the whole mark: fallback text and the presence badge scale with it, and groups follow the largest avatar.
 - `AvatarImage` — the photo. `src` and `alt` forward to the img element; the primitive keeps it hidden until it loads and falls back if it errors.
 - `AvatarFallback` — the initials shown during load or on error. Keep it to two characters so it reads as a mark, not a word.
-- `AvatarBadge` — small dot pinned to the bottom-right for presence. Decorative only: pair it with text status a screen reader can announce.
+- `AvatarBadge` — small dot pinned to the bottom-right for presence, with a `tone` (`default`, `emerald`, `amber`, `rose`, `sky`, `violet`) that tweens between semantic hues. Decorative only: pair it with text status a screen reader can announce.
 - `AvatarGroup` and `AvatarGroupCount` — overlapping stack with hover lift, plus a trailing count cell such as `+4`.
 - `className` — additional classes merged onto each part's root element.
 
@@ -59,7 +59,8 @@ import { Avatar, AvatarFallback, AvatarImage } from "@kumi/ui/avatar"
 
 ## Motion
 
-- The fallback transitions background and text color over 200ms with the snappy ease on hover.
+- The image fades and settles in (and out) over 200ms as it loads, using the primitive's starting/ending style attributes; the fallback crossfades underneath.
+- The presence badge pops in once (`s02-check-pop`) and its tone transitions over 200ms with the snappy ease when the status changes.
 - In a group, hovering an avatar lifts it slightly and brings it forward with ring emphasis, so the covered face becomes readable before you commit to anything.
 - All avatar motion collapses under the global `prefers-reduced-motion` rules.
 

@@ -39,7 +39,7 @@ function ImageComposer({
   }
 
   return (
-    <div id={id} data-slot="image-composer" className={cn(imageComposerVariants({ variant, size }), className)}>
+    <div id={id} data-slot="image-composer" data-image-count={current.length} className={cn(imageComposerVariants({ variant, size }), className)}>
       <PromptComposer
         value={value}
         defaultValue={defaultValue}
@@ -50,7 +50,7 @@ function ImageComposer({
         attachments={
           current.length > 0 ? (
             <div className="flex min-w-0 flex-col gap-2 px-1" role="list" aria-label="Attached images">
-              <div className="flex flex-wrap gap-2">
+              <div className="s02-list-in flex flex-wrap gap-2">
                 {current.map((image) => (
                   <figure key={image.id} role="listitem" data-slot="image-composer-item" className="group relative w-20 shrink-0 sm:w-24">
                     {image.src ? (
@@ -64,7 +64,7 @@ function ImageComposer({
                       type="button" variant="secondary" size="icon-xs"
                       aria-label={`Remove ${image.name}`} disabled={disabled}
                       onClick={() => setImages(current.filter((c) => c.id !== image.id))}
-                      className="absolute top-1 right-1 size-6 shrink-0"
+                      className="absolute top-1 right-1 size-6 shrink-0 after:absolute after:-inset-2.5 after:content-['']"
                     >
                       <X size={12} weight="light" aria-hidden />
                     </Button>
@@ -79,13 +79,15 @@ function ImageComposer({
           ) : undefined
         }
         leftActions={
-          <Button type="button" variant="secondary" size="sm" disabled={disabled} onClick={addImage} className="gap-1">
+          <Button type="button" variant="secondary" size="sm" disabled={disabled} onClick={addImage} className="gap-1 max-sm:min-h-11">
             <Plus size={13} weight="light" aria-hidden /> Add image
           </Button>
         }
         footer={
-          <span className="truncate">
-            {current.length ? `${current.length} IMAGE${current.length === 1 ? "" : "S"} ATTACHED \u00b7 ENTER SENDS` : "NO IMAGES \u00b7 ADD ONE OR TYPE A PROMPT"}
+          <span className="truncate" aria-live="polite" data-image-count={current.length}>
+            <span key={current.length} className="s02-pop-in inline-block">
+              {current.length ? `${current.length} IMAGE${current.length === 1 ? "" : "S"} ATTACHED \u00b7 ENTER SENDS` : "NO IMAGES \u00b7 ADD ONE OR TYPE A PROMPT"}
+            </span>
           </span>
         }
       />

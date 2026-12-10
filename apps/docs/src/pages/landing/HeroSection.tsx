@@ -1,6 +1,6 @@
-import { useState } from "react"
+import { useState, type KeyboardEvent } from "react"
 import { motion, useReducedMotion } from "motion/react"
-import { ArrowRight, ArrowUpRight, Copy, GithubLogo } from "@phosphor-icons/react"
+import { ArrowRight, ArrowUpRight } from "@phosphor-icons/react"
 
 import { ApprovalGates } from "@kumi/ui/approval-gates"
 import { CitedAnswer } from "@kumi/ui/cited-answer"
@@ -9,13 +9,11 @@ import { LatticeLoader } from "@kumi/ui/lattice-loader"
 import { NodeCanvas } from "@kumi/ui/node-canvas"
 import { Button } from "@kumi/ui/button"
 import { easeSmooth } from "@kumi/ui/motion"
-import { CheckIcon } from "@kumi/icons"
 import { cn } from "@kumi/utils"
 
-import { DEMOS } from "../../demos"
+import { DEMOS, demosByCategory } from "../../demos"
 import { navigate } from "../../route"
 import {
-  GITHUB_REPO_URL,
   HERO_APPROVAL_GATES,
   HERO_CITED_SOURCES,
   HERO_CITED_TEXT,
@@ -23,6 +21,7 @@ import {
   HERO_WORKFLOW_EDGES,
   HERO_WORKFLOW_NODES,
 } from "./landingData"
+import { LANDING_CONTAINER } from "./shared"
 
 const STAGE_DOTS = {
   backgroundImage:
@@ -33,139 +32,112 @@ const STAGE_DOTS = {
 const STAGE_VIEWS = [
   {
     id: "canvas",
-    label: "01 · Node canvas",
-    caption: "Pan, drag nodes, wire ports, and simulate waves",
+    label: "01 · Canvas",
+    caption: "Drag nodes, wire ports, run the wave",
     slug: "components/node-canvas",
   },
   {
     id: "citations",
-    label: "02 · Cited answer & Lattice",
-    caption: "Hover sources to focus exact claims alongside 3×3–5×5 lattice loaders",
+    label: "02 · Cited answer",
+    caption: "Hover a source to focus its exact claim",
     slug: "components/cited-answer",
   },
   {
     id: "approvals",
-    label: "03 · Approval gates",
-    caption: "Stacked operator decisions with live argument edits",
+    label: "03 · Approvals",
+    caption: "Operator gates with live argument edits",
     slug: "components/approval-gates",
   },
   {
     id: "telemetry",
-    label: "04 · Latency range",
-    caption: "Scrubbable p50–p95 whiskers against SLA threshold",
+    label: "04 · Latency",
+    caption: "p50–p95 ranges against an SLA line",
     slug: "components/latency-range",
   },
 ] as const
 
 type StageView = (typeof STAGE_VIEWS)[number]["id"]
 
+const componentCount = DEMOS.length.toLocaleString("en-US")
+const familyCount = demosByCategory().length
+
 export function HeroSection() {
   const reduceMotion = useReducedMotion()
   const [stageView, setStageView] = useState<StageView>("canvas")
-  const [copiedCli, setCopiedCli] = useState(false)
 
-  const currentStage = STAGE_VIEWS.find((s) => s.id === stageView) ?? STAGE_VIEWS[0]
+  const currentStage = STAGE_VIEWS.find((view) => view.id === stageView) ?? STAGE_VIEWS[0]
 
-  function copyInstall() {
-    navigator.clipboard?.writeText("npm i @kumi/ui").catch(() => {})
-    setCopiedCli(true)
-    window.setTimeout(() => setCopiedCli(false), 1600)
+  function onStageKeys(event: KeyboardEvent<HTMLDivElement>) {
+    const index = STAGE_VIEWS.findIndex((view) => view.id === stageView)
+    let nextIndex: number
+    switch (event.key) {
+      case "ArrowRight":
+      case "ArrowDown":
+        nextIndex = (index + 1) % STAGE_VIEWS.length
+        break
+      case "ArrowLeft":
+      case "ArrowUp":
+        nextIndex = (index - 1 + STAGE_VIEWS.length) % STAGE_VIEWS.length
+        break
+      case "Home":
+        nextIndex = 0
+        break
+      case "End":
+        nextIndex = STAGE_VIEWS.length - 1
+        break
+      default:
+        return
+    }
+    event.preventDefault()
+    const next = STAGE_VIEWS[nextIndex]
+    setStageView(next.id)
+    document.getElementById(`stage-tab-${next.id}`)?.focus()
   }
 
   return (
-    <section
-      aria-label="Hero"
-      className="relative overflow-hidden border-b border-border/30 bg-background"
-    >
-      {/* Subtle architectural micro-grid behind the hero */}
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-0 opacity-45"
-        style={{
-          backgroundImage:
-            "radial-gradient(color-mix(in srgb, var(--foreground) 12%, transparent) 1px, transparent 1px)",
-          backgroundSize: "28px 28px",
-          maskImage: "linear-gradient(to bottom, black 35%, transparent 96%)",
-        }}
-      />
-
-      <div className="relative mx-auto max-w-[1380px] px-5 pt-16 pb-20 sm:px-8 lg:px-12 lg:pt-24 lg:pb-28">
+    <section aria-label="Hero" className="border-b border-border/30 bg-background">
+      <div className={cn(LANDING_CONTAINER, "pt-14 pb-16 lg:pt-20 lg:pb-20")}>
         <motion.div
           initial={reduceMotion ? false : { opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={easeSmooth}
-          className="max-w-4xl"
+          className="max-w-3xl"
         >
-          <div className="inline-flex items-center gap-2.5 rounded-full border border-border/35 bg-card px-3 py-1.5">
+          <p className="flex items-center gap-3 font-dotmatrix text-xs tracking-wider text-muted-foreground uppercase">
             <LatticeLoader grid={3} size="sm" pattern="diagonal" tone="sky" />
-            <span className="font-dotmatrix text-[0.65rem] tracking-[0.14em] text-muted-foreground uppercase">
-              KUMI SYSTEM · {DEMOS.length} PRIMITIVES · MIT OPEN SOURCE
-            </span>
-          </div>
+            <span>Kumi · React component library</span>
+          </p>
 
-          <h1 className="mt-7 text-4xl leading-[0.98] font-semibold tracking-tighter text-foreground sm:text-6xl lg:text-[4.35rem]">
-            Interfaces engineered for{" "}
-            <span className="font-emphasis font-semibold text-foreground/85">
-              autonomous
-            </span>{" "}
-            systems.
+          <h1 className="mt-6 text-4xl leading-[1.02] font-semibold tracking-tight text-pretty text-foreground sm:text-6xl">
+            The interface layer for{" "}
+            <span className="font-emphasis text-foreground/85">agentic</span> software.
           </h1>
 
-          <p className="mt-6 max-w-[58ch] text-base leading-relaxed font-normal text-muted-foreground sm:text-lg">
-            A complete matte React component library built on Base UI — from
-            pan-and-zoom node canvases and agent approval gates to latency
-            waterfalls and pure monochrome typography.
+          <p className="mt-5 max-w-[58ch] text-base leading-relaxed font-normal text-muted-foreground sm:text-lg">
+            {componentCount} matte, obsidian components for agent consoles, node canvases,
+            approval gates and telemetry readouts. Semantic tokens, eased motion and
+            keyboard-first primitives throughout.
           </p>
 
           <div className="mt-8 flex flex-wrap items-center gap-3">
-            <Button
-              size="lg"
-              onClick={() => navigate("components")}
-              className="min-h-11 gap-2 px-5"
-            >
-              Explore {DEMOS.length} components
+            <Button size="lg" onClick={() => navigate("components")} className="min-h-11 gap-2 px-5">
+              Browse components
               <ArrowRight size={15} weight="light" aria-hidden />
             </Button>
-
             <Button
               size="lg"
               variant="secondary"
-              onClick={() => navigate("components/node-canvas")}
+              onClick={() => navigate("installation")}
               className="min-h-11 gap-2 px-5"
             >
-              Open Node Canvas
+              Quickstart
               <ArrowUpRight size={15} weight="light" aria-hidden />
             </Button>
-
-            <a
-              href={GITHUB_REPO_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-border/35 bg-card px-4 text-sm font-normal text-foreground transition-colors duration-200 ease-[var(--ease-snappy)] hover:border-border/65 hover:bg-accent focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none"
-            >
-              <GithubLogo size={16} weight="light" aria-hidden />
-              GitHub
-              <span className="font-dotmatrix text-[0.65rem] text-muted-foreground uppercase">
-                MIT
-              </span>
-              <ArrowUpRight size={13} weight="light" className="text-muted-foreground" aria-hidden />
-            </a>
-
-            <button
-              type="button"
-              onClick={copyInstall}
-              aria-label="Copy install command: npm i @kumi/ui"
-              className="inline-flex min-h-11 items-center gap-2.5 rounded-lg border border-border/35 bg-card px-3.5 font-dotmatrix text-xs text-muted-foreground transition-colors hover:border-border/65 hover:text-foreground outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
-            >
-              <span className="text-foreground/60">$</span>
-              <span className="text-foreground">npm i @kumi/ui</span>
-              {copiedCli ? (
-                <CheckIcon className="size-3.5 text-foreground" />
-              ) : (
-                <Copy size={13} weight="light" aria-hidden />
-              )}
-            </button>
           </div>
+
+          <p className="mt-6 font-dotmatrix text-xs tracking-wider text-muted-foreground tabular-nums uppercase">
+            {componentCount} components · {familyCount} families · MIT
+          </p>
         </motion.div>
 
         {/* Live interactive instrument stage */}
@@ -173,24 +145,32 @@ export function HeroSection() {
           initial={reduceMotion ? false : { opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ ...easeSmooth, delay: 0.08 }}
-          className="mt-14 overflow-hidden rounded-2xl border border-border/35 bg-card"
+          className="mt-12 overflow-hidden rounded-2xl border border-border/35 bg-card"
         >
-          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border/30 px-4 py-3 sm:px-5">
-            <div role="tablist" aria-label="Live component stage" className="flex flex-wrap gap-1.5">
+          <div className="flex flex-col gap-3 border-b border-border/30 px-4 py-3 sm:flex-row sm:items-center sm:justify-between sm:px-5">
+            <div
+              role="tablist"
+              aria-label="Live component stage"
+              onKeyDown={onStageKeys}
+              className="flex flex-wrap gap-1.5"
+            >
               {STAGE_VIEWS.map((tab) => {
                 const active = stageView === tab.id
                 return (
                   <button
                     key={tab.id}
+                    id={`stage-tab-${tab.id}`}
                     type="button"
                     role="tab"
                     aria-selected={active}
+                    aria-controls={`stage-panel-${tab.id}`}
+                    tabIndex={active ? 0 : -1}
                     onClick={() => setStageView(tab.id)}
                     className={cn(
-                      "min-h-8 rounded-md px-2.5 font-dotmatrix text-[0.65rem] uppercase transition-colors outline-none focus-visible:ring-3 focus-visible:ring-ring/50",
+                      "inline-flex min-h-11 items-center rounded-md px-3 font-dotmatrix text-xs tracking-wider uppercase transition-[background-color,color,transform] duration-200 ease-[var(--ease-snappy)] outline-none focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-[0.97] motion-reduce:transition-none sm:min-h-9",
                       active
                         ? "bg-foreground text-background"
-                        : "bg-muted/40 text-muted-foreground hover:text-foreground",
+                        : "bg-transparent text-muted-foreground hover:bg-accent hover:text-foreground",
                     )}
                   >
                     {tab.label}
@@ -201,24 +181,26 @@ export function HeroSection() {
 
             <a
               href={`/${currentStage.slug}`}
-              onClick={(e) => {
-                e.preventDefault()
+              onClick={(event) => {
+                event.preventDefault()
                 navigate(currentStage.slug)
               }}
-              className="inline-flex items-center gap-1.5 font-dotmatrix text-[0.65rem] text-muted-foreground uppercase transition-colors hover:text-foreground outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
+              className="inline-flex min-h-11 items-center gap-1.5 font-dotmatrix text-xs tracking-wider text-muted-foreground uppercase transition-colors duration-200 ease-[var(--ease-snappy)] outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 sm:min-h-9"
             >
               <span>{currentStage.caption}</span>
               <ArrowUpRight size={12} weight="light" aria-hidden />
             </a>
           </div>
 
-          <div className="relative bg-background/85 p-4 sm:p-6">
+          <div className="relative bg-background p-4 sm:p-6">
+            <div aria-hidden className="pointer-events-none absolute inset-0" style={STAGE_DOTS} />
             <div
-              aria-hidden
-              className="pointer-events-none absolute inset-0"
-              style={STAGE_DOTS}
-            />
-            <div className="relative">
+              key={stageView}
+              id={`stage-panel-${stageView}`}
+              role="tabpanel"
+              aria-labelledby={`stage-tab-${stageView}`}
+              className="s02-list-in relative"
+            >
               {stageView === "canvas" ? (
                 <NodeCanvas
                   title="Live triage graph"
@@ -227,11 +209,10 @@ export function HeroSection() {
                   defaultEdges={HERO_WORKFLOW_EDGES}
                   showInspector={true}
                   height={360}
-                  /* Flat stage: no stacked shadows in the landing hero. */
                   className="max-w-none shadow-none [&_*]:shadow-none"
                 />
               ) : stageView === "citations" ? (
-                <div className="grid items-center gap-6 py-2 lg:grid-cols-12">
+                <div className="grid items-center gap-8 py-2 lg:grid-cols-12">
                   <div className="lg:col-span-8">
                     <CitedAnswer
                       text={HERO_CITED_TEXT}
@@ -239,34 +220,31 @@ export function HeroSection() {
                       className="max-w-none"
                     />
                   </div>
-                  <div className="flex flex-col gap-3 rounded-xl border border-border/30 bg-card/85 p-4 lg:col-span-4">
-                    <p className="text-micro">Lattice matrix</p>
-                    <p className="text-xs leading-relaxed text-muted-foreground">
-                      Programmable 3×3, 4×4 &amp; 5×5 dot waves with diagonal, spiral, ripple &amp; snake modes.
+                  <div className="lg:col-span-4">
+                    <p className="text-sm font-normal text-foreground">Lattice loaders</p>
+                    <p className="mt-1.5 text-xs leading-relaxed font-normal text-muted-foreground">
+                      Programmable 3×3, 4×4 and 5×5 dot waves — diagonal, spiral, ripple
+                      and snake patterns for calm loading states.
                     </p>
-                    <div className="grid grid-cols-3 gap-2 pt-1">
-                      <div className="flex flex-col items-center gap-2 rounded-lg border border-border/25 bg-background/70 py-3">
+                    <div className="mt-5 flex items-start gap-8">
+                      <div className="flex flex-col items-center gap-2">
                         <LatticeLoader grid={3} pattern="diagonal" tone="sky" />
-                        <span className="font-dotmatrix text-[0.6rem] text-muted-foreground">3×3</span>
+                        <span className="font-dotmatrix text-xs text-muted-foreground">3×3</span>
                       </div>
-                      <div className="flex flex-col items-center gap-2 rounded-lg border border-border/25 bg-background/70 py-3">
+                      <div className="flex flex-col items-center gap-2">
                         <LatticeLoader grid={4} pattern="spiral" tone="emerald" />
-                        <span className="font-dotmatrix text-[0.6rem] text-muted-foreground">4×4</span>
+                        <span className="font-dotmatrix text-xs text-muted-foreground">4×4</span>
                       </div>
-                      <div className="flex flex-col items-center gap-2 rounded-lg border border-border/25 bg-background/70 py-3">
+                      <div className="flex flex-col items-center gap-2">
                         <LatticeLoader grid={5} pattern="ripple" tone="spectrum" />
-                        <span className="font-dotmatrix text-[0.6rem] text-muted-foreground">5×5</span>
+                        <span className="font-dotmatrix text-xs text-muted-foreground">5×5</span>
                       </div>
                     </div>
                   </div>
                 </div>
               ) : stageView === "approvals" ? (
                 <div className="flex justify-center py-4">
-                  <ApprovalGates
-                    title="Operator gates"
-                    gates={HERO_APPROVAL_GATES}
-                    className="max-w-xl"
-                  />
+                  <ApprovalGates title="Operator gates" gates={HERO_APPROVAL_GATES} className="max-w-xl" />
                 </div>
               ) : (
                 <div className="flex justify-center py-6">

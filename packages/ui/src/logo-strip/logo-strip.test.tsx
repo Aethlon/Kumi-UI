@@ -39,4 +39,21 @@ describe("LogoStrip", () => {
     expect(item.getAttribute("aria-pressed")).toBe("false")
     expect(screen.getByText("S")).toBeTruthy()
   })
+
+  it("staggers the tiles in and keeps a pressed state on the controls", () => {
+    const { container } = render(<Example />)
+    const row = container.querySelector(".s02-list-in")
+    expect(row).toBeTruthy()
+    const tile = screen.getByRole("button", { name: "Helios" })
+    expect(tile.className).toContain("motion-safe:active:scale-[0.98]")
+  })
+
+  it("parks the living example under reduced motion and hands it over on interaction", () => {
+    const { container } = render(<Example />)
+    const stage = container.querySelector("[data-autoplay]")
+
+    expect(stage?.getAttribute("data-autoplay")).toBe("static")
+    fireEvent.pointerDown(stage as Element)
+    expect(stage?.getAttribute("data-autoplay")).toBe("handed-over")
+  })
 })

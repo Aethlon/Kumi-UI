@@ -5,6 +5,7 @@ import { ArrowRight } from "@phosphor-icons/react"
 import { cn } from "@kumi/utils"
 
 import { CodeBlock } from "../CodeBlock"
+import { ColorStudio } from "./ColorStudio"
 import { navigate } from "../route"
 
 /*
@@ -55,6 +56,14 @@ const PAIRS = [
   ["--muted-foreground", "text-muted-foreground", "Secondary copy"],
   ["--border", "border-border/40", "Hairline only"],
   ["--brand", "text-brand", "Live and data emphasis"],
+] as const
+
+const DARK_LADDER = [
+  ["--background", "Background", "#101012"],
+  ["--card", "Card", "#17171a"],
+  ["--popover", "Popover", "#1a1a1e"],
+  ["--muted", "Muted", "#212126"],
+  ["--accent", "Accent / secondary", "#26262c"],
 ] as const
 
 const CUSTOM_STEPS = [
@@ -191,10 +200,30 @@ export function Theming() {
                 <span className="text-sm font-normal text-foreground">Dark</span>
                 <span className="font-dotmatrix text-xs text-muted-foreground">:root</span>
               </figcaption>
-              <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
-                Abyss surfaces, ghost text. No class or attribute needed — the default block
+              <p className="mt-1 text-sm leading-relaxed font-normal text-muted-foreground">
+                Graphite surfaces, ghost text. No class or attribute needed — the default block
                 already carries these values.
               </p>
+              <ul
+                data-stage-theme="dark"
+                aria-label="Dark graphite ladder"
+                className="mt-4 flex flex-wrap gap-x-4 gap-y-2"
+              >
+                {DARK_LADDER.map(([token, label, value]) => (
+                  <li key={token} className="flex items-center gap-2">
+                    <span
+                      aria-hidden
+                      className="size-4 rounded-sm"
+                      style={{
+                        backgroundColor: `var(${token})`,
+                        boxShadow: "inset 0 0 0 1px var(--border)",
+                      }}
+                    />
+                    <span className="text-sm font-normal text-foreground">{label}</span>
+                    <span className="font-dotmatrix text-xs text-muted-foreground">{value}</span>
+                  </li>
+                ))}
+              </ul>
             </figure>
             <figure>
               <ThemeMiniature mode="light" />
@@ -261,6 +290,14 @@ export function Theming() {
 
         <DocSection
           index="04"
+          title="Color studio"
+          description="ColorSnap, flattened into the token system: pick any colour and it snaps to the nearest semantic token, with a live preview and copy-ready values. Swatches resolve against the active theme — dark by default."
+        >
+          <ColorStudio />
+        </DocSection>
+
+        <DocSection
+          index="05"
           title="Adding a custom token"
           description="Three steps, in this order. Skip the bridge and the token exists but no utility is generated."
         >

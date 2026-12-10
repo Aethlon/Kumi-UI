@@ -1,10 +1,33 @@
-﻿import { cleanup, render, screen } from "@testing-library/react"
-import { afterEach, describe, expect, it } from "vitest"
+﻿import { act, cleanup, fireEvent, render, screen } from "@testing-library/react"
+import { afterEach, describe, expect, it, vi } from "vitest"
 
 import { SectionHeader } from "./section-header"
 import { sectionHeaderVariants } from "./section-header.variants"
+import Example from "./examples/section-header"
 
-afterEach(cleanup)
+/* jsdom has no real media query list; this stub lets a test choose whether the
+   user prefers reduced motion while autoplay is exercised. */
+function mockReducedMotion(reduced: boolean) {
+  const original = window.matchMedia
+  window.matchMedia = ((query: string) => ({
+    matches: reduced && query.includes("prefers-reduced-motion"),
+    media: query,
+    onchange: null,
+    addListener: () => undefined,
+    removeListener: () => undefined,
+    addEventListener: () => undefined,
+    removeEventListener: () => undefined,
+    dispatchEvent: () => false,
+  })) as typeof window.matchMedia
+  return () => {
+    window.matchMedia = original
+  }
+}
+
+afterEach(() => {
+  cleanup()
+  vi.useRealTimers()
+})
 
 describe("SectionHeader", () => {
   it("renders an h2 by default with eyebrow, description, meta and actions", () => {
@@ -46,5 +69,60 @@ describe("SectionHeader", () => {
     expect(sectionHeaderVariants({ surface: "card" })).toContain("border-border/35")
     expect(sectionHeaderVariants({ surface: "card" })).toContain("bg-card")
     expect(sectionHeaderVariants({ surface: "muted" })).toContain("bg-muted/50")
+  })
+
+  it("living example autoplays the status, pauses on hover and hands over", () => {
+    vi.useFakeTimers()
+    const restore = mockReducedMotion(false)
+    try {
+      const { container } = render(<Example />)
+      const root = container.firstElementChild as HTMLElement
+      const pill = () => container.querySelector('[data-slot="section-header-status"]')
+      expect(root.getAttribute("data-autoplay")).toBe("playing")
+      expect(pill()?.getAttribute("data-phase")).toBe("running")
+
+      act(() => {
+        vi.advanceTimersByTime(2600)
+      })
+      expect(pill()?.getAttribute("data-phase")).toBe("done")
+      expect(screen.getByText("43 RUNS - UPDATED 08:42")).toBeTruthy()
+
+      fireEvent.pointerEnter(root)
+      expect(root.getAttribute("data-autoplay")).toBe("paused")
+      act(() => {
+        vi.advanceTimersByTime(5200)
+      })
+      expect(pill()?.getAttribute("data-phase")).toBe("done")
+
+      fireEvent.pointerLeave(root)
+      fireEvent.pointerDown(root, { pointerId: 4 })
+      expect(root.getAttribute("data-autoplay")).toBe("handed-over")
+      act(() => {
+        vi.advanceTimersByTime(5200)
+      })
+      expect(pill()?.getAttribute("data-phase")).toBe("done")
+    } finally {
+      restore()
+    }
+  })
+
+  it("living example stays static under reduced motion", () => {
+    vi.useFakeTimers()
+    const restore = mockReducedMotion(true)
+    try {
+      const { container } = render(<Example />)
+      const root = container.firstElementChild as HTMLElement
+      expect(root.getAttribute("data-autoplay")).toBe("reduced")
+      act(() => {
+        vi.advanceTimersByTime(5200)
+      })
+      expect(
+        container
+          .querySelector('[data-slot="section-header-status"]')
+          ?.getAttribute("data-phase"),
+      ).toBe("running")
+    } finally {
+      restore()
+    }
   })
 })

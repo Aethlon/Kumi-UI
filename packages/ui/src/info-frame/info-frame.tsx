@@ -31,7 +31,12 @@ function InfoFrame({
   const actionNode =
     action ??
     (onAction ? (
-      <EmptyAction onClick={onAction}>{actionLabel ?? "Got it"}</EmptyAction>
+      <EmptyAction
+        onClick={onAction}
+        className="min-h-11 transition-[transform,background-color,color] duration-150 ease-[var(--ease-snappy)] active:scale-[0.98] motion-reduce:transition-none sm:min-h-8"
+      >
+        {actionLabel ?? "Got it"}
+      </EmptyAction>
     ) : null)
 
   return (
@@ -41,7 +46,7 @@ function InfoFrame({
       className={cn(infoFrameVariants({ variant, size }), className)}
       {...props}
     >
-      <Empty className="gap-3 p-0">
+      <Empty className="s02-list-in gap-3 p-0">
         <EmptyHeader className="gap-2.5">
           {glyph ? (
             <EmptyMedia variant="icon" className="rounded-lg text-rx-sky">
@@ -52,7 +57,7 @@ function InfoFrame({
             <span
               aria-hidden="true"
               data-slot="info-frame-signal"
-              className="size-1.5 shrink-0 rounded-full bg-rx-sky motion-safe:animate-pulse motion-reduce:animate-none"
+              className="s02-breathe size-1.5 shrink-0 rounded-full bg-rx-sky"
             />
             <span className="font-dotmatrix text-xs tracking-wide text-muted-foreground uppercase">
               {label}

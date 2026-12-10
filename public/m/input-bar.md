@@ -29,4 +29,6 @@ A screen-reader-only label is linked to the input. Form submission is guarded du
 
 ## Motion
 
-Shell shadow/background transitions use the smooth ease (200ms); no spring physics.
+- Shell shadow/background transitions use the smooth ease (200ms); the field and send control press with the standard eased scale.
+- On touch screens the field and send button keep 44px targets (`max-sm:min-h-11`, `max-sm:size-11`) while desktop density stays compact.
+- No spring physics; every transition collapses under `prefers-reduced-motion`.

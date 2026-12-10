@@ -4,6 +4,7 @@ import {
   PencilSimple,
   Robot,
 } from "@phosphor-icons/react"
+import * as React from "react"
 import type { ReactNode } from "react"
 
 import { cn } from "@kumi/utils"
@@ -55,9 +56,18 @@ function AgentModeSelector({
   onValueChange?: (mode: AgentMode) => void
   className?: string
 }) {
+  const [internal, setInternal] = React.useState<AgentMode>(defaultValue)
+  const current = value ?? internal
+
+  function select(next: AgentMode) {
+    if (value === undefined) setInternal(next)
+    onValueChange?.(next)
+  }
+
   return (
     <div
       data-slot="agent-mode-selector"
+      data-active-mode={current}
       role="group"
       aria-label="Agent mode"
       className={cn("w-fit max-w-full min-w-0", className)}
@@ -68,10 +78,10 @@ function AgentModeSelector({
           label,
           icon,
         }))}
-        value={value}
-        defaultValue={defaultValue}
-        onValueChange={(next) => onValueChange?.(next as AgentMode)}
+        value={current}
+        onValueChange={(next) => select(next as AgentMode)}
         size="sm"
+        className="max-w-full overflow-x-auto overscroll-contain"
       />
     </div>
   )

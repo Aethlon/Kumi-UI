@@ -38,8 +38,9 @@ export default function SpinnerDemo() {
 
 ## Motion
 
+- Spins with a single eased rotation; `prefers-reduced-motion` freezes it into a static loading glyph (the `role="status"` name still announces loading).
 - Micro-interactions use ease-snappy (250ms); entrances use ease-smooth (550ms) — eased tweens only, never spring physics.
-- prefers-reduced-motion collapses animation globally; new motion must not fight it.
+- The example autoplays the loading phase (~2.6s) with a tweened progress hairline, pauses on hover or focus, hands over permanently on interaction, and stays static under reduced motion.
 
 ## When to use
 

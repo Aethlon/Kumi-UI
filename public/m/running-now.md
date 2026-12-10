@@ -11,7 +11,7 @@ npx shadcn@latest add @kumi/running-now
 ## Usage
 
 ```tsx
-import { RunningNow } from "@/components/ui/running-now"
+import { RunningNow } from "@kumi/ui/running-now"
 
 export default function RunningNowDemo() {
   return (
@@ -28,24 +28,19 @@ export default function RunningNowDemo() {
 
 ## API
 
-- `className` — string. Additional classes merged onto the root element.
-- `children` — ReactNode. Content rendered inside the component, where it accepts children.
-- Native props — standard HTML attributes for the underlying element (such as `id`, `aria-label`, and event handlers) are forwarded where the component renders a native element.
+- `tasks` — `RunningTask[]` (`{ id, agent, step, doneSteps?, totalSteps?, waitingOnUser?, paused? }`).
+- `defaultOpen` / `labels` (`title`, `running`, `needsYou`, `open`) / `onOpen(id)` / `className`.
 
 ## Accessibility
 
-- Run state is written out in text (running, paused, blocked, done) — never color alone.
-- Approve / deny actions are real buttons reachable with Tab and operable with Enter or Space.
-- Interactive elements keep a visible focus-visible ring — it is never removed.
-- Icon-only controls carry an aria-label, and state is never conveyed by color alone.
-- Keyboard: `Tab` — Reach decision actions (approve, deny, undo).
+- The trigger is a button with `aria-expanded` and `aria-controls`; the panel is `inert` and `aria-hidden` while collapsed.
+- Task rows print the agent, step and status, and the counts are text; Pause/Resume buttons are labelled per agent.
 
 ## Motion
 
-- State morphs (pending → approved, running → complete) fade and shift a few pixels with ease-smooth.
-- Spinners and breathing dots are the only continuous motion, and they stop when the state settles.
-- prefers-reduced-motion is honoured globally, so motion collapses for users who request it.
-- Transitions are eased tweens only — never spring physics.
+- The task panel is a grid-rows reveal (`0fr → 1fr` + opacity, 200ms) with a 240ms pop on the content; it stays mounted and inert while collapsed so the exit can finish.
+- The live dot breathes in sky while tasks run, the needs-you chip is amber, and the step ring fills in brand (muted when paused); counts pop on change.
+- Pause/Resume swaps icons with an eased pop, controls grow to 44px on touch, and reduced motion collapses the reveal to the end state.
 
 ## When to use
 

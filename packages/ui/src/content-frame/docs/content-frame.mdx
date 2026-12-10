@@ -51,8 +51,16 @@ Set `collapsible` to gate the body behind a Read more / Read less toggle.
 
 ## Accessibility
 
-The toggle is a real button with `aria-expanded`. Collapsed body copy is
-removed from the tree, so screen readers never announce hidden text.
+The toggle is a real button with `aria-expanded` and `aria-controls` pointing
+at the body. While the body is collapsing it stays mounted for the exit tween
+with `aria-hidden` and `inert`, then leaves the tree, so screen readers never
+land on hidden text.
+
+## Motion
+
+The collapsible body reveals with an inline `grid-template-rows: 0fr → 1fr`
+plus opacity tween; collapse runs through a staged `data-closed` state before
+unmount. Both honor `prefers-reduced-motion`.
 
 ## Do / Don't
 

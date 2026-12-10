@@ -1,15 +1,62 @@
-﻿import { useState } from "react"
+﻿import { useEffect, useRef, useState } from "react"
 
 import { SplitView } from "@kumi/ui/split-view"
 import { Button } from "@kumi/ui/button"
+
+const RATIOS = [50, 30, 70] as const
+
+/* Living preview: calm autoplay of the primary state. Pauses on hover/focus,
+   hands over permanently on the first interaction, static under reduced
+   motion. */
+function useCalmLoop(step: () => void, intervalMs = 2600) {
+  const [paused, setPaused] = useState(false)
+  const [held, setHeld] = useState(false)
+  const [reduced, setReduced] = useState(() =>
+    typeof window === "undefined"
+      ? true
+      : !!window.matchMedia?.("(prefers-reduced-motion: reduce)").matches,
+  )
+  const stepRef = useRef(step)
+  stepRef.current = step
+
+  useEffect(() => {
+    const query = window.matchMedia?.("(prefers-reduced-motion: reduce)")
+    if (!query) return
+    const sync = () => setReduced(query.matches)
+    sync()
+    query.addEventListener?.("change", sync)
+    return () => query.removeEventListener?.("change", sync)
+  }, [])
+
+  useEffect(() => {
+    if (paused || held || reduced) return
+    const timer = window.setInterval(() => stepRef.current(), intervalMs)
+    return () => window.clearInterval(timer)
+  }, [paused, held, reduced, intervalMs])
+
+  return {
+    "data-autoplay": held ? "handed-over" : reduced ? "static" : paused ? "paused" : "on",
+    onMouseEnter: () => setPaused(true),
+    onMouseLeave: () => setPaused(false),
+    onFocusCapture: () => setPaused(true),
+    onBlurCapture: () => setPaused(false),
+    onPointerDownCapture: () => setHeld(true),
+    onKeyDownCapture: () => setHeld(true),
+  } as const
+}
 
 export default function SplitViewExample() {
   const [ratio, setRatio] = useState(50)
   const [orientation, setOrientation] = useState<"horizontal" | "vertical">("horizontal")
   const [disabled, setDisabled] = useState(false)
+  const loopIndex = useRef(0)
+  const loop = useCalmLoop(() => {
+    loopIndex.current = (loopIndex.current + 1) % RATIOS.length
+    setRatio(RATIOS[loopIndex.current])
+  })
 
   return (
-    <div className="grid w-full gap-3 p-1">
+    <div {...loop} className="grid w-full gap-3 p-1">
       <div className="flex flex-wrap items-center gap-2">
         <Button size="sm" variant={orientation === "horizontal" ? "default" : "outline"} aria-pressed={orientation === "horizontal"} onClick={() => setOrientation("horizontal")}>
           Side by side

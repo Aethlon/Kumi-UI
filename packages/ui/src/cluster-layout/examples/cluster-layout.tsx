@@ -1,22 +1,62 @@
-import { useState } from "react"
+import * as React from "react"
 
 import { Badge } from "@kumi/ui/badge"
-import { Button } from "@kumi/ui/button"
 import { ClusterLayout } from "@kumi/ui/cluster-layout"
 
 type Justify = "start" | "center" | "between"
 
-const JUSTIFY_OPTIONS: { value: Justify; label: string }[] = [
-  { value: "start", label: "Start" },
-  { value: "center", label: "Center" },
-  { value: "between", label: "Spread" },
-]
+const JUSTIFY_ORDER: Justify[] = ["start", "center", "between"]
 
 const TAGS = ["Routing", "Telemetry", "Reduced-motion", "Obsidian", "Dotmatrix", "WCAG 2.2"]
 
+/* Living preview: the cluster re-justifies and moves its selection on a calm
+   deterministic loop. It pauses on hover/focus, hands over on the first
+   interaction and stays static under prefers-reduced-motion. */
+function useLivingLoop(step: () => void, delay = 2600) {
+  const [paused, setPaused] = React.useState(false)
+  const [handedOver, setHandedOver] = React.useState(false)
+  const stepRef = React.useRef(step)
+  stepRef.current = step
+  const reduced =
+    typeof window !== "undefined" &&
+    !!window.matchMedia?.("(prefers-reduced-motion: reduce)").matches
+
+  React.useEffect(() => {
+    if (paused || handedOver || reduced) return
+    const id = window.setInterval(() => stepRef.current(), delay)
+    return () => window.clearInterval(id)
+  }, [paused, handedOver, reduced, delay])
+
+  return {
+    props: {
+      "data-autoplay": handedOver
+        ? "handed-over"
+        : reduced
+          ? "static"
+          : paused
+            ? "paused"
+            : "running",
+      onMouseEnter: () => setPaused(true),
+      onMouseLeave: () => setPaused(false),
+      onFocus: () => setPaused(true),
+      onBlur: () => setPaused(false),
+      onPointerDown: () => setHandedOver(true),
+      onClick: () => setHandedOver(true),
+      onKeyDown: () => setHandedOver(true),
+    },
+  }
+}
+
 export default function ClusterLayoutDemo() {
-  const [justify, setJustify] = useState<Justify>("start")
-  const [selected, setSelected] = useState<string[]>(["Routing"])
+  const [justify, setJustify] = React.useState<Justify>("start")
+  const [selected, setSelected] = React.useState<string[]>(["Routing"])
+  const loop = useLivingLoop(() => {
+    setJustify((value) => JUSTIFY_ORDER[(JUSTIFY_ORDER.indexOf(value) + 1) % JUSTIFY_ORDER.length])
+    setSelected((current) => {
+      const index = TAGS.indexOf(current[0] ?? TAGS[0])
+      return [TAGS[(index + 1) % TAGS.length]]
+    })
+  })
 
   function toggleTag(tag: string) {
     setSelected((current) =>
@@ -25,24 +65,7 @@ export default function ClusterLayoutDemo() {
   }
 
   return (
-    <div className="flex w-full min-w-0 flex-col gap-3">
-      <div className="flex flex-wrap items-center gap-2">
-        {JUSTIFY_OPTIONS.map((option) => (
-          <Button
-            key={option.value}
-            type="button"
-            size="sm"
-            variant={justify === option.value ? "default" : "outline"}
-            aria-pressed={justify === option.value}
-            onClick={() => setJustify(option.value)}
-          >
-            {option.label}
-          </Button>
-        ))}
-        <span aria-live="polite" className="font-dotmatrix text-xs text-muted-foreground uppercase">
-          {selected.length} selected
-        </span>
-      </div>
+    <div {...loop.props} className="flex w-full min-w-0 flex-col gap-3">
       <ClusterLayout justify={justify} size="sm">
         {TAGS.map((tag) => (
           <button
@@ -50,12 +73,15 @@ export default function ClusterLayoutDemo() {
             type="button"
             aria-pressed={selected.includes(tag)}
             onClick={() => toggleTag(tag)}
-            className="rounded-full outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
+            className="max-sm:min-h-11 rounded-full outline-none transition-transform duration-150 ease-[var(--ease-snappy)] focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-[0.98] motion-reduce:transition-none"
           >
             <Badge variant={selected.includes(tag) ? "default" : "outline"}>{tag}</Badge>
           </button>
         ))}
       </ClusterLayout>
+      <span aria-live="polite" className="font-dotmatrix text-xs text-muted-foreground uppercase">
+        {selected.length} selected Â· justify {justify}
+      </span>
     </div>
   )
 }

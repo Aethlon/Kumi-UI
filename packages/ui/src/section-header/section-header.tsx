@@ -58,7 +58,7 @@ function SectionHeader({
                 </Heading>
               ) : null}
               {description ? (
-                <p data-slot="section-header-description" className="max-w-2xl text-sm font-normal text-muted-foreground">
+                <p data-slot="section-header-description" className="max-w-2xl text-sm font-normal text-pretty text-muted-foreground">
                   {description}
                 </p>
               ) : null}

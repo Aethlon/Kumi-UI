@@ -44,7 +44,7 @@ function InstrumentFrame({
             <span
               aria-hidden
               data-slot="instrument-frame-live-dot"
-              className="size-1.5 shrink-0 animate-pulse rounded-full bg-rx-emerald motion-reduce:animate-none"
+              className="s02-breathe size-1.5 shrink-0 rounded-full bg-rx-emerald"
             />
           ) : null}
           <div className="flex min-w-0 flex-1 items-center gap-2.5">
@@ -69,7 +69,7 @@ function InstrumentFrame({
             <Badge
               variant="outline"
               data-slot="instrument-frame-status"
-              className="shrink-0 font-dotmatrix text-xs tracking-wider uppercase"
+              className="shrink-0 font-dotmatrix text-xs tracking-wider uppercase transition-colors duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none"
             >
               {statusLabel}
             </Badge>
@@ -77,7 +77,7 @@ function InstrumentFrame({
           {actions ? (
             <div
               data-slot="instrument-frame-actions"
-              className="flex shrink-0 items-center gap-2"
+              className="flex shrink-0 items-center gap-2 [&_[data-slot=button]]:min-h-11 sm:[&_[data-slot=button]]:min-h-0"
             >
               {actions}
             </div>
@@ -87,7 +87,7 @@ function InstrumentFrame({
       {hasReadouts ? (
         <div
           data-slot="instrument-frame-readouts"
-          className="flex flex-wrap border-b border-border/25 bg-muted/30"
+          className="s02-list-in flex flex-wrap border-b border-border/25 bg-muted/30"
         >
           {readouts!.map((readout) => (
             <div

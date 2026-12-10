@@ -9,7 +9,7 @@
   "status": "stable",
   "files": [
     {
-      "path": "packages/ui/src/composer/emoji-picker/emoji-picker.tsx",
+      "path": "packages/ui/src/emoji-picker/emoji-picker.tsx",
       "type": "registry:ui"
     }
   ],
@@ -24,6 +24,7 @@
     "@phosphor-icons/react"
   ],
   "registryDependencies": [
+    "utils",
     "button",
     "input",
     "popover"

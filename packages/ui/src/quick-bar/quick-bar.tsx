@@ -51,7 +51,11 @@ function QuickBar({
   const showMic = onMicToggle !== undefined
 
   return (
-    <div data-slot="quick-bar" className={cn(quickBarVariants({ variant, size }), className)}>
+    <div
+      data-slot="quick-bar"
+      data-recording={recording || undefined}
+      className={cn(quickBarVariants({ variant, size }), className)}
+    >
       {onAttach ? (
         <Button
           type="button"
@@ -60,7 +64,7 @@ function QuickBar({
           disabled={disabled}
           aria-label="Attach a file"
           onClick={onAttach}
-          className="shrink-0"
+          className="size-11 shrink-0 transition-[background-color,color,transform] duration-150 ease-[var(--ease-snappy)] active:scale-[0.98] motion-reduce:transition-none sm:size-7"
         >
           <Paperclip size={16} weight="light" aria-hidden />
         </Button>
@@ -96,11 +100,17 @@ function QuickBar({
           aria-pressed={recording}
           aria-label={recording ? "Stop voice input" : "Start voice input"}
           onClick={toggleMic}
-          className="shrink-0"
+          className="relative size-11 shrink-0 transition-[background-color,color,transform] duration-150 ease-[var(--ease-snappy)] active:scale-[0.98] motion-reduce:transition-none sm:size-7"
         >
           <Microphone size={16} weight="light" aria-hidden />
+          {recording ? (
+            <span aria-hidden className="s02-breathe absolute top-1 right-1 size-1.5 rounded-full bg-rx-rose" />
+          ) : null}
         </Button>
       ) : null}
+      <span aria-live="polite" className="sr-only">
+        {recording ? "Recording" : ""}
+      </span>
 
       <Button
         type="button"
@@ -108,7 +118,7 @@ function QuickBar({
         disabled={disabled || !text.trim()}
         aria-label="Send message"
         onClick={submit}
-        className="shrink-0"
+        className="size-11 shrink-0 transition-[background-color,color,transform] duration-150 ease-[var(--ease-snappy)] active:scale-[0.98] motion-reduce:transition-none sm:size-7"
       >
         <PaperPlaneTilt size={16} weight="light" aria-hidden />
       </Button>

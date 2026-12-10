@@ -38,7 +38,9 @@ import { MemoryGraphView } from "@kumi/ui/memory-graph-view"
 
 ## Motion
 
-- Stroke and fill transitions use `--ease-snappy` only; reduced-motion is honoured globally.
+- Nodes and edges stagger in once on mount (`s02-pop-in` / `s02-reveal`, delays capped at ~300ms) and never loop.
+- Selecting a node eases its fill opacity, ring weight and its edges' stroke/brand highlight over `200ms` (`--ease-snappy`); the detail block reveals with `s02-reveal`.
+- Node buttons keep 44px targets on touch, carry press feedback, and all motion is disabled under `prefers-reduced-motion`.
 
 ## When to use
 

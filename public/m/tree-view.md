@@ -63,6 +63,12 @@ export default function TreeViewDemo() {
 
 - Inside cards and small panels — navigation belongs to the shell.
 
+## Micro-interactions
+
+- Rows are 44px targets with press polish (`active:scale-[0.98]` + accent tint, 120ms), a rotating chevron, and child groups entering with the `s02-list-in` stagger; the container scrolls internally so nothing widens a 390px viewport.
+- Optional `onLongPress` (500ms hold with filling brand bar; drift or release cancels) is a shortcut only — the row button is the visible equivalent activation, and Shift+F10 / ContextMenu on the focused row fires the same callback.
+- The example cycles selection every 2.6s, pausing on hover/focus and handing over on first interaction; never under reduced motion.
+
 ## Related
 
 - [`navbar`](#/docs/navbar) — Navbar

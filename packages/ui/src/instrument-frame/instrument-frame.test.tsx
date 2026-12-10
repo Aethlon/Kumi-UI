@@ -1,5 +1,5 @@
-import { fireEvent, render, screen } from "@testing-library/react"
-import { describe, expect, it } from "vitest"
+import { act, fireEvent, render, screen } from "@testing-library/react"
+import { describe, expect, it, vi } from "vitest"
 
 import { InstrumentFrame } from "./instrument-frame"
 import {
@@ -7,6 +7,30 @@ import {
   instrumentFrameVariants,
 } from "./instrument-frame.variants"
 import Example from "./examples/instrument-frame"
+
+function allowMotion() {
+  const original = window.matchMedia
+  Object.defineProperty(window, "matchMedia", {
+    configurable: true,
+    writable: true,
+    value: (query: string) => ({
+      matches: false,
+      media: query,
+      onchange: null,
+      addListener: () => {},
+      removeListener: () => {},
+      addEventListener: () => {},
+      removeEventListener: () => {},
+      dispatchEvent: () => false,
+    }),
+  })
+  return () =>
+    Object.defineProperty(window, "matchMedia", {
+      configurable: true,
+      writable: true,
+      value: original,
+    })
+}
 
 describe("InstrumentFrame", () => {
   it("renders header strip, readout strip, body and footer", () => {
@@ -45,7 +69,7 @@ describe("InstrumentFrame", () => {
     )
     const dot = container.querySelector('[data-slot="instrument-frame-live-dot"]')
     expect(dot).toBeTruthy()
-    expect(dot?.className).toContain("motion-reduce:animate-none")
+    expect(dot?.className).toContain("s02-breathe")
   })
 
   it("exposes token-only variants", () => {
@@ -55,13 +79,29 @@ describe("InstrumentFrame", () => {
 })
 
 describe("InstrumentFrameExample", () => {
-  it("pauses and resumes telemetry readouts", () => {
-    render(<Example />)
-    expect(screen.getByText(/Live - tick/)).toBeTruthy()
-    fireEvent.click(screen.getByRole("button", { name: "Pause telemetry" }))
-    expect(screen.getByText(/Paused - tick/)).toBeTruthy()
-    expect(screen.getByRole("button", { name: "Resume telemetry" })).toBeTruthy()
-    fireEvent.click(screen.getByRole("button", { name: "Reset readouts" }))
-    expect(screen.getByText(/tick 0/)).toBeTruthy()
+  it("stays static under reduced motion and hands over on interaction", () => {
+    const { container } = render(<Example />)
+    expect(container.querySelector('[data-autoplay="static"]')).toBeTruthy()
+    expect(screen.getByText(/Live - tick 0/)).toBeTruthy()
+
+    fireEvent.pointerDown(container.querySelector("[data-autoplay]") as HTMLElement)
+    expect(container.querySelector('[data-autoplay="handed-over"]')).toBeTruthy()
+  })
+
+  it("advances the readouts on the autoplay tick when motion is allowed", () => {
+    const restore = allowMotion()
+    vi.useFakeTimers()
+    try {
+      const { container } = render(<Example />)
+      expect(container.querySelector('[data-autoplay="on"]')).toBeTruthy()
+      expect(screen.getByText("38%")).toBeTruthy()
+
+      act(() => vi.advanceTimersByTime(2400))
+      expect(screen.getByText("39%")).toBeTruthy()
+      expect(screen.getByText(/Live - tick 1/)).toBeTruthy()
+    } finally {
+      vi.useRealTimers()
+      restore()
+    }
   })
 })

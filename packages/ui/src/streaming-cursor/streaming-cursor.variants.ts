@@ -2,7 +2,7 @@ import { cva, type VariantProps } from "class-variance-authority"
 
 /* Cursor shapes mirror the shipped StreamingText caret geometry. */
 export const streamingCursorVariants = cva(
-  "inline-block shrink-0 align-baseline select-none",
+  "inline-block shrink-0 align-baseline transition-opacity duration-200 ease-[var(--ease-snappy)] select-none motion-reduce:transition-none",
   {
     variants: {
       cursor: {

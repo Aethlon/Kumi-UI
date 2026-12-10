@@ -33,3 +33,9 @@ import { RunControlsBar } from "@kumi/ui/run-controls-bar"
 
 - Do wire `onStop` to actually cancel the run — the bar only tracks local state.
 - Don't hide the bar while running; stale controls mislead more than none.
+
+## Motion
+
+- Transport state changes replay a short pop on the state readout; the status badge tone tweens with its printed word.
+- Buttons keep press feedback and 44px touch targets on phones.
+- Reduced motion collapses the pop to the instant end state.

@@ -1,6 +1,6 @@
 # Attachment preview
 
-One attachment card with image thumbnail, enlarge dialog and remove. Composer components form the prompt-input surface and its slots.
+One attachment card with an image thumbnail (or file icon), an enlarge dialog, and remove. The card is the composer's per-file surface.
 
 ## Installation
 
@@ -26,17 +26,10 @@ export default function AttachmentPreviewDemo() {
           key={attachment.name}
           attachment={attachment}
           onRemove={() =>
-            setItems((current) =>
-              current.filter((item) => item.name !== attachment.name),
-            )
+            setItems((current) => current.filter((item) => item.name !== attachment.name))
           }
         />
       ))}
-      {items.length === 0 ? (
-        <p className="text-sm font-normal text-muted-foreground">
-          All attachments removed.
-        </p>
-      ) : null}
     </div>
   )
 }
@@ -44,31 +37,32 @@ export default function AttachmentPreviewDemo() {
 
 ## API
 
-- `className` — string. Additional classes merged onto the root element.
-- `children` — ReactNode. Content rendered inside the component, where it accepts children.
-- Native props — standard HTML attributes for the underlying element (such as `id`, `aria-label`, and event handlers) are forwarded where the component renders a native element.
+| Prop | Type | Description |
+| --- | --- | --- |
+| `attachment` | `{ name: string; src?: string; meta?: string }` | File name, optional image source and dotmatrix size/meta line |
+| `onRemove` | `() => void` | Shows the Remove button; fires only from that button |
+| `onOpen` | `() => void` | Fired when the enlarge dialog opens |
+| `className` | string | Classes merged onto the card (`data-loaded`, `data-revealed`, `data-holding` expose state) |
 
 ## Accessibility
 
-- The textarea carries an aria-label; send state is disabled (not just dimmed) when empty.
-- Focus-within lifts the whole surface so keyboard users can see where they are.
-- Keyboard: `Enter` — Send the prompt; `Shift+Enter` — Insert a newline.
+- Enlarge and Remove are named buttons (`Enlarge relay.png`, `Remove relay.png`) with 44px targets at every width; the dialog is labelled by the file name and closes on Escape.
+- Holding the card (500ms, filling rose bar; drift, release, or Escape cancels) only *reveals* remove — the rose dot and printed "Remove ready" hint name the state, the visible Remove button commits, and Shift+F10 on a focused control inside the card reveals from the keyboard. Nothing is deleted by the hold itself.
+- Thumbnails fade in on load; reduced motion keeps the loaded end state.
 
 ## Motion
 
-- The surface lifts its shadow on focus-within (200ms, ease-smooth); the textarea auto-grows to its content.
-- Send / stop states cross-fade in the same control — the bar never changes size.
-- prefers-reduced-motion is honoured globally, so motion collapses for users who request it.
-- Transitions are eased tweens only — never spring physics.
+- Hover/press use the snappy ease (120–200ms) with `active:scale-[0.98]` on the icon buttons; the image cross-fades in on load.
+- The remove hint opens on an inline `grid-template-rows: 0fr → 1fr` + opacity tween (200ms, `--ease-smooth`) and collapses back before it unmounts, keyed off `data-state` on `[data-slot="attachment-preview-reveal"]`.
+- The example cycles a highlight across attachments every 2.8s, pausing on hover/focus and stopping permanently on first interaction; it stays static under reduced motion.
 
 ## When to use
 
-- Prompt input is a system: tray, modes, model and send state.
-- Keep the bar under ~72px tall on mobile.
+- Composer attachment rows where each file needs a thumbnail, enlarge, and remove.
 
 ## When not to use
 
-- For plain comments between people — a simple textarea is enough.
+- A strip of many removable files — use `AttachmentTray` chips instead.
 
 ## Related
 

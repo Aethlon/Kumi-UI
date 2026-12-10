@@ -44,7 +44,9 @@ export function Demo() {
 ## Accessibility
 
 - Field has a screen-reader label; attach/mic/send are labelled icon buttons (mic uses `aria-pressed`).
-- Send disables when empty; `Enter` sends. All targets ≥28px and the bar holds at 390px wide.
+- Send disables when empty; `Enter` sends. Targets are 44px on touch and tighten on desktop, and the bar holds at 390px wide.
+- While recording, the mic carries a breathing rose dot and a polite "Recording" announcement; the dot is decorative and the word is the signal.
+- `variant="docked"` pads for the bottom safe area.
 
 ## Do / don't
 

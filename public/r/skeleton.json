@@ -9,7 +9,7 @@
   "files": [
     {
       "path": ".kumi-registry/skeleton.tsx",
-      "content": "import { cn } from \"@/lib/utils\"\n\n/* Skeleton — matte shimmer; reduced motion is handled globally. */\nfunction Skeleton({ className, ...props }: React.ComponentProps<\"div\">) {\n  return (\n    <div\n      data-slot=\"skeleton\"\n      className={cn(\"shimmer-surface rounded-md\", className)}\n      {...props}\n    />\n  )\n}\n\nexport { Skeleton }\n",
+      "content": "import { cn } from \"@/lib/utils\"\n\n/* Skeleton - matte shimmer; reduced motion is handled globally. It is\n   decorative by default, so it stays out of the accessibility tree unless the\n   consumer labels it explicitly. */\nfunction Skeleton({ className, ...props }: React.ComponentProps<\"div\">) {\n  return (\n    <div\n      data-slot=\"skeleton\"\n      aria-hidden=\"true\"\n      className={cn(\"shimmer-surface rounded-md\", className)}\n      {...props}\n    />\n  )\n}\n\nexport { Skeleton }\n",
       "type": "registry:ui"
     }
   ],

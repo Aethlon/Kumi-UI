@@ -1,7 +1,10 @@
 ﻿import { cva, type VariantProps } from "class-variance-authority"
 
-/* Bento grid: fixed track count with items spanning columns/rows. */
-export const bentoGridVariants = cva("grid w-full min-w-0", {
+/* Bento grid: fixed track count with items spanning columns/rows. Tiles
+   reveal once on mount with a bounded stagger (<=300ms total). */
+export const bentoGridVariants = cva(
+  "grid w-full min-w-0 [&>*]:s02-reveal [&>*:nth-child(1)]:[animation-delay:0ms] [&>*:nth-child(2)]:[animation-delay:60ms] [&>*:nth-child(3)]:[animation-delay:120ms] [&>*:nth-child(4)]:[animation-delay:180ms] [&>*:nth-child(5)]:[animation-delay:240ms] [&>*:nth-child(n+6)]:[animation-delay:300ms]",
+  {
   variants: {
     columns: {
       "2": "grid-cols-1 sm:grid-cols-2",

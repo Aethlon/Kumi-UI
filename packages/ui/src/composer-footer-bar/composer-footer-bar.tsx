@@ -23,7 +23,7 @@ function ComposerFooterBar({
       className={cn(composerFooterBarVariants({ variant, size }), className)}
       {...props}
     >
-      <span className="flex min-w-0 items-center gap-1.5">
+      <span className="flex min-w-0 items-center gap-1.5 transition-opacity duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none">
         {hint ??
           (showKeyboardHints ? (
             <>
@@ -36,7 +36,14 @@ function ComposerFooterBar({
       </span>
       {(counter || rightActions) ? (
         <span className="ml-auto flex shrink-0 items-center gap-2">
-          {counter ? <span className="tabular-nums">{counter}</span> : null}
+          {counter ? (
+            <span
+              data-slot="composer-footer-bar-counter"
+              className="tabular-nums transition-colors duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none"
+            >
+              {counter}
+            </span>
+          ) : null}
           {rightActions}
         </span>
       ) : null}

@@ -34,6 +34,11 @@ npx shadcn@latest add @kumi/reply-chain
 - Interactive elements are real buttons with visible `focus-visible:ring-ring/50` rings and honour `prefers-reduced-motion` (`motion-reduce:transition-none` / reduced-motion motion checks).
 - Text truncates with `min-w-0` so layouts hold at 390px.
 
+## Micro-interactions
+
+- Holding a row for 500ms selects it (enter selection) with a progress hairline along the row edge — the same outcome as a click, and the click after a committed hold is swallowed so `onSelect` never fires twice. Drift past 8px or Escape cancels; `Shift+F10` / ContextMenu on a focused row selects too.
+- Rows are at least 44px tall with 120ms press polish (scale 0.98); the current-step highlight transitions its colors when selection moves.
+
 ## Do / Don't
 
 - Do use semantic tokens only; keep status meaning in words, not colour alone.

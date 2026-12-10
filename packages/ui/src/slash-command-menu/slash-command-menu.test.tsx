@@ -1,21 +1,22 @@
-/* Generated smoke test: renders the canonical example from ./examples in
-   jsdom and checks that its aria references resolve. Regenerate with
-   node tooling/scripts/generate-contract-modules.mjs. */
-import { render } from "@testing-library/react"
-import { describe, expect, it } from "vitest"
+import { fireEvent, render, screen } from "@testing-library/react"
+import { describe, expect, it, vi } from "vitest"
 
+import { SlashCommandMenu } from "./slash-command-menu"
 import Example from "./examples/slash-command-menu"
 
-const Story = () => <Example />
+const COMMANDS = [
+  { id: "deploy", label: "Deploy relay", description: "Ship current build", shortcut: "⌘D" },
+  { id: "test", label: "Run tests", description: "Full suite" },
+]
 
 describe("slash-command-menu", () => {
   it("renders its canonical example", () => {
-    const { container } = render(<Story />)
-    expect(container).toBeTruthy()
+    const { container } = render(<Example />)
+    expect(container.querySelector('[data-slot="slash-command-menu"]')).toBeTruthy()
   })
 
   it("keeps aria references resolvable", () => {
-    const { container } = render(<Story />)
+    const { container } = render(<Example />)
     const attrs = ["aria-labelledby", "aria-describedby"]
 
     for (const element of container.querySelectorAll(attrs.map((a) => `[${a}]`).join(","))) {
@@ -26,5 +27,32 @@ describe("slash-command-menu", () => {
         }
       }
     }
+  })
+
+  it("filters by query and selects a command", () => {
+    const onSelect = vi.fn()
+    render(<SlashCommandMenu commands={COMMANDS} onSelect={onSelect} />)
+    const input = screen.getByPlaceholderText("Type a command…")
+    fireEvent.change(input, { target: { value: "deploy" } })
+    expect(screen.queryByText("Run tests")).toBeNull()
+    fireEvent.click(screen.getByText("Deploy relay"))
+    expect(onSelect).toHaveBeenCalledWith(expect.objectContaining({ id: "deploy" }))
+    expect((input as HTMLInputElement).value).toBe("")
+  })
+
+  it("stages the list and keeps press feedback with 44px items", () => {
+    const { container } = render(<SlashCommandMenu commands={COMMANDS} />)
+    expect(container.querySelector('[data-slot="command-group"]')?.className).toContain("s02-list-in")
+    const item = screen.getByText("Deploy relay").closest('[data-slot="command-item"]')
+    expect(item?.className).toContain("active:scale-[0.98]")
+    expect(item?.className).toContain("max-sm:min-h-11")
+    expect(item?.className).toContain("motion-reduce:transition-none")
+  })
+
+  it("living example is static under reduced motion and hands over on interaction", () => {
+    const { container } = render(<Example />)
+    expect(container.querySelector('[data-autoplay="static"]')).toBeTruthy()
+    fireEvent.pointerDown(container.querySelector('[data-slot="slash-command-menu"]') as HTMLElement)
+    expect(container.querySelector('[data-autoplay="handed-over"]')).toBeTruthy()
   })
 })

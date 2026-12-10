@@ -69,6 +69,7 @@ function InputBar({
     <form
       data-slot="input-bar"
       data-variant={variant ?? "default"}
+      data-state={hasText ? "filled" : "empty"}
       className={cn(inputBarVariants({ variant, size }), disabled && "opacity-60", className)}
       onSubmit={(event) => {
         event.preventDefault()
@@ -96,7 +97,7 @@ function InputBar({
         autoFocus={autoFocus}
         autoComplete="off"
         className={cn(
-          "min-w-0 flex-1",
+          "min-w-0 flex-1 max-sm:min-h-11",
           sizeClass,
           bareInput &&
             "bg-transparent shadow-none hover:bg-transparent focus-visible:bg-transparent focus-visible:shadow-none"
@@ -109,7 +110,7 @@ function InputBar({
         <SendButton
           onSend={submit}
           disabled={disabled || !hasText}
-          className={size === "sm" ? "size-8" : "size-9 shrink-0"}
+          className={cn("max-sm:size-11", size === "sm" ? "size-8" : "size-9 shrink-0")}
         />
       ) : null}
     </form>

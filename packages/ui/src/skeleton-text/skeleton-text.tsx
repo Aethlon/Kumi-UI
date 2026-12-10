@@ -10,18 +10,21 @@ function SkeletonText({
   lines?: number
   className?: string
 }) {
+  const count = Math.max(0, Math.floor(lines))
+
   return (
     <div
       data-slot="skeleton-text"
+      data-lines={count}
       aria-hidden
       className={cn("grid w-full max-w-md gap-2.5", className)}
     >
-      {Array.from({ length: lines }).map((_, index) => (
+      {Array.from({ length: count }).map((_, index) => (
         <Skeleton
           key={index}
           className={cn(
             "h-3.5",
-            index === lines - 1
+            index === count - 1
               ? "w-2/5"
               : WIDTH_PATTERN[index % WIDTH_PATTERN.length],
           )}

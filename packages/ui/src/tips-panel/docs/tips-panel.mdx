@@ -1,6 +1,6 @@
 # Tips panel
 
-Actionable improvement cards that transition cleanly to done. Core components are the everyday primitives other Kumi surfaces compose from.
+Actionable improvement cards that transition cleanly to done, with a live applied-count meter.
 
 ## Installation
 
@@ -11,11 +11,12 @@ npx shadcn@latest add @kumi/tips-panel
 ## Usage
 
 ```tsx
-import { TipsPanel } from "@/components/ui/tips-panel"
+import { TipsPanel } from "@kumi/ui/tips-panel"
 
 export default function TipsPanelDemo() {
   return (
     <TipsPanel
+      onApply={(id) => console.log("applied", id)}
       tips={[
         { id: "t1", title: "Pin retry budget", description: "Limit fallback chains to 3 hops to keep p95 under 800 ms.", actionLabel: "Apply cap" },
         { id: "t2", title: "Mask secrets", description: "Redact tokens before trace spans leave sandbox.", actionLabel: "Enable rule" },
@@ -28,31 +29,27 @@ export default function TipsPanelDemo() {
 
 ## API
 
-- `className` — string. Additional classes merged onto the root element.
-- `children` — ReactNode. Content rendered inside the component, where it accepts children.
-- Native props — standard HTML attributes for the underlying element (such as `id`, `aria-label`, and event handlers) are forwarded where the component renders a native element.
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `tips` | `TipItem[]` | - | Cards with `id`, `title`, `description` and `actionLabel` |
+| `title` | `string` | `"Quick improvements"` | Section label and accessible name |
+| `onApply` | `(id: string) => void` | - | Called when a tip is applied (not when it is undone) |
+| `className` | `string` | - | Merged after component classes |
+
+## States
+
+- Applying a tip swaps the button to a checked `Done` state (`aria-pressed="true"`) and dims the card; clicking again undoes it.
+- The header meter is a real `progressbar` (`aria-valuenow`) plus a printed `n/total applied` count, so status never relies on color alone.
+- The emerald fill is an indicator only; the count carries the same meaning in words.
 
 ## Accessibility
 
-- Every interactive element keeps a visible focus-visible ring (ring-3, ring/50) — never removed.
-- Icon-only controls need an aria-label; status must never be conveyed by color alone.
-- Keyboard: `Tab` — Move focus to the control; `Enter / Space` — Activate the focused control.
+- Cards stay in reading order at 390px (`grid-cols-1` below `sm`); nothing overflows.
+- Every action is a real button with a visible focus-visible ring and a 44px touch target on phones.
+- The count is a polite live region, so applying a tip is announced without stealing focus.
 
 ## Motion
 
-- Micro-interactions use ease-snappy (250ms); entrances use ease-smooth (550ms) — eased tweens only, never spring physics.
-- prefers-reduced-motion collapses animation globally; new motion must not fight it.
-
-## When to use
-
-- Everyday product actions and labels.
-- Compose primitives before reaching for a domain component.
-
-## When not to use
-
-- For domain workflows — use the Conversation, Composer or Agents families.
-
-## Related
-
-- [`aspect-ratio`](#/docs/aspect-ratio) — Aspect ratio
-- [`avatar`](#/docs/avatar) — Avatar
+- Cards stagger in once on mount (`s02-list-in`, ≤290ms total).
+- The progress fill tweens its width over 300ms `--ease-smooth`; the check pops in with `s02-check-pop` and the trailing arrow nudges 2px over 150ms `--ease-snappy`.
+- `prefers-reduced-motion: reduce` collapses every tween to its final state; data is never gated behind animation.

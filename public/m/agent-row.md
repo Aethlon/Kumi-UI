@@ -54,6 +54,13 @@ Slots: `agent-row` (with `data-status`, `data-selected`), `agent-row-main`.
 
 - Selectable rows are native buttons with visible focus rings; the selection is `aria-current`, not colour alone.
 - Secondary telemetry hides progressively on narrow screens so the name and status always remain.
+- The row body keeps a 44px touch target on small screens.
+
+## Motion
+
+- Row chrome, the selection well and the status pill tween in 200ms `--ease-snappy`; the pill cross-fades when the run status changes.
+- Pressing the row body dips it to `scale(0.995)` with a soft opacity drop.
+- Running sigils twinkle slowly; `prefers-reduced-motion` collapses every transition to the end state.
 
 ## Do / don't
 

@@ -1,50 +1,25 @@
-import * as React from "react"
-
 import { StreamingText } from "@kumi/ui/streaming-text"
 
 const TEXT =
   "I reused the existing design tokens and consolidated the settings layout. Type checking passed on the first run, so the patch is ready for review."
 
 export default function StreamingTextDemo() {
-  const [run, setRun] = React.useState(0)
-  const [done, setDone] = React.useState(false)
-
-  React.useEffect(() => {
-    if (!done) return
-    const timer = window.setTimeout(() => {
-      setDone(false)
-      setRun((value) => value + 1)
-    }, 2400)
-    return () => window.clearTimeout(timer)
-  }, [done])
-
   return (
     <div className="flex w-full min-w-0 max-w-md flex-1 flex-col gap-4">
       <div className="rounded-xl bg-card p-4 shadow-[var(--shadow-surface)]">
         <p className="text-sm font-normal leading-relaxed text-foreground">
           <StreamingText
-            key={run}
             text={TEXT}
             speed={14}
             chunk={2}
             startDelay={300}
-            onComplete={() => setDone(true)}
+            loop
+            loopDelayMs={2600}
           />
         </p>
-        <div className="mt-3 flex items-center justify-between gap-3">
-          <span className="flex items-center gap-2 font-dotmatrix text-[0.7rem] tracking-wide uppercase">
-            <span
-              aria-hidden
-              className={
-                done
-                  ? "size-1.5 rounded-full bg-muted-foreground"
-                  : "s02-breathe size-1.5 rounded-full bg-brand"
-              }
-            />
-            <span className={done ? "text-muted-foreground" : "text-brand"}>
-              {done ? "complete · looping" : "streaming"}
-            </span>
-          </span>
+        <div className="mt-3 flex items-center gap-2 font-dotmatrix text-[0.7rem] tracking-wide uppercase">
+          <span aria-hidden className="s02-breathe size-1.5 rounded-full bg-brand" />
+          <span className="text-brand">streaming · loop</span>
         </div>
       </div>
       <div className="rounded-xl bg-muted/30 px-4 py-3">
@@ -53,16 +28,17 @@ export default function StreamingTextDemo() {
           <StreamingText
             text="bun run typecheck · 0 errors"
             cursor="block"
-            speed={26}
+            speed={90}
             chunk={1}
             startDelay={500}
+            reveal="words"
             loop
           />
         </p>
       </div>
       <p className="px-1 text-xs font-normal text-muted-foreground">
-        The caret is an eased opacity breathe; reduced-motion users see the full
-        text immediately with no caret.
+        The caret is an eased opacity breathe; hover or focus holds the loop, and
+        reduced motion shows the full line with no caret.
       </p>
     </div>
   )

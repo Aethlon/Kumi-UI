@@ -27,7 +27,7 @@ function PromptActions({
   variant,
   size,
 }: PromptActionsProps & PromptActionsVariantProps) {
-  const iconClass = size === "sm" ? "size-9 sm:size-8" : "size-10 sm:size-9"
+  const iconClass = size === "sm" ? "size-11 sm:size-8" : "size-11 sm:size-9"
 
   return (
     <div
@@ -36,6 +36,9 @@ function PromptActions({
       aria-busy={streaming || undefined}
       className={cn(promptActionsVariants({ variant, size }), className)}
     >
+      <span role="status" aria-live="polite" className="sr-only">
+        {streaming ? "Agent running" : "Agent idle"}
+      </span>
       {children ? <div className="flex min-w-0 items-center gap-1.5">{children}</div> : null}
       {onAttach ? (
         <IconButton

@@ -1,6 +1,6 @@
 # Attachment tray
 
-Removable chips for files attached to a prompt. Composer components form the prompt-input surface and its slots.
+Removable chips for files attached to a prompt. Chips enter with a fade-and-lift and leave through a 180ms eased exit before removal reaches the owner, so the row never snaps while it reflows.
 
 ## Installation
 
@@ -29,31 +29,32 @@ export default function AttachmentTrayDemo() {
 
 ## API
 
-- `className` — string. Additional classes merged onto the root element.
-- `children` — ReactNode. Content rendered inside the component, where it accepts children.
-- Native props — standard HTML attributes for the underlying element (such as `id`, `aria-label`, and event handlers) are forwarded where the component renders a native element.
+| Prop | Type | Description |
+| --- | --- | --- |
+| `attachments` | `{ id: string; name: string; meta?: string }[]` | Files to render as chips |
+| `onRemove` | `(id: string) => void` | Fired after the exit tween when a chip's Remove button commits |
+| `className` | string | Classes merged onto the list (`role="list"`, `aria-label="Attachments"`) |
 
 ## Accessibility
 
-- The textarea carries an aria-label; send state is disabled (not just dimmed) when empty.
-- Focus-within lifts the whole surface so keyboard users can see where they are.
-- Keyboard: `Enter` — Send the prompt; `Shift+Enter` — Insert a newline.
+- Each chip's Remove button is named (`Remove reference.png`) and is a 44px target on touch screens.
+- Holding a chip (500ms, filling rose bar) or swiping it left past ~48px *reveals* remove — the rose dot and printed hint name the state, a short swipe snaps back, Escape or a right swipe dismisses, and nothing is removed by the gesture itself. Shift+F10 on the Remove button reveals from the keyboard.
+- Reduced motion collapses the enter/exit tweens to the end state.
 
 ## Motion
 
-- The surface lifts its shadow on focus-within (200ms, ease-smooth); the textarea auto-grows to its content.
-- Send / stop states cross-fade in the same control — the bar never changes size.
-- prefers-reduced-motion is honoured globally, so motion collapses for users who request it.
-- Transitions are eased tweens only — never spring physics.
+- Chips press at `active:scale-[0.98]` (120ms, snappy ease) and keep their 180ms eased exit (`--ease-exit`) before removal reaches the owner.
+- While a chip is dragged its position follows the finger 1:1 with no transition; only the release settles back (150ms snappy) or commits.
+- The remove hint opens and collapses on an inline `grid-template-rows: 0fr → 1fr` + opacity tween (200ms, `--ease-smooth`), keyed by `data-state` on `[data-slot="attachment-tray-reveal"]`.
+- The example calmly adds/removes chips every 2.8s, pausing on hover/focus and stopping permanently on first interaction; no loop under reduced motion.
 
 ## When to use
 
-- Prompt input is a system: tray, modes, model and send state.
-- Keep the bar under ~72px tall on mobile.
+- Composer attachment strips with several small files.
 
 ## When not to use
 
-- For plain comments between people — a simple textarea is enough.
+- A single rich file card with thumbnail/enlarge — use `AttachmentPreview`.
 
 ## Related
 

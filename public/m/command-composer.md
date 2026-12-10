@@ -28,9 +28,15 @@ const [text, setText] = React.useState("")
 
 ## Accessibility
 
-- The search field is a combobox with `aria-activedescendant`; ArrowUp/ArrowDown move, Enter picks.
+- The search field is a combobox with `aria-activedescendant`; ArrowUp/ArrowDown move, Enter picks, Escape clears the filter.
 - Recent picks are `aria-live` badges, so screen readers announce new entries.
-- Options are buttons with visible focus rings.
+- Options are buttons with visible focus rings, 44px tall on touch screens, and a `0.98` press.
+
+## Motion
+
+- Options tween their highlight (150ms, `--ease-snappy`); the list staggers in with `s02-list-in`, the empty state and recent badges pop in, and matches swap without a snap.
+- The long list scrolls inside itself (`overscroll-contain`).
+- The example cycles the draft through picked commands every 2.8s, pausing on hover/focus and handing over permanently on first interaction; it stays static under reduced motion.
 
 ## Do / Don't
 

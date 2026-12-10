@@ -1,4 +1,4 @@
-import { useState } from "react"
+import * as React from "react"
 
 import { Badge } from "@kumi/ui/badge"
 import { Button } from "@kumi/ui/button"
@@ -7,34 +7,67 @@ import { TwoColumnLayout } from "@kumi/ui/two-column-layout"
 type Ratio = "equal" | "lead" | "trail"
 
 const RATIOS: { value: Ratio; label: string }[] = [
-  { value: "equal", label: "Equal" },
   { value: "lead", label: "Lead wide" },
+  { value: "equal", label: "Equal" },
   { value: "trail", label: "Trail wide" },
 ]
 
+/* Living preview: a calm autoplay of the primary state change. It pauses on
+   hover/focus, hands over permanently on the first user interaction, and stays
+   static under prefers-reduced-motion. */
+function useLivingLoop(step: () => void, intervalMs = 2600) {
+  const [paused, setPaused] = React.useState(false)
+  const [handedOver, setHandedOver] = React.useState(false)
+  const stepRef = React.useRef(step)
+  stepRef.current = step
+  const reduceMotion =
+    typeof window !== "undefined" &&
+    !!window.matchMedia?.("(prefers-reduced-motion: reduce)").matches
+
+  React.useEffect(() => {
+    if (paused || handedOver || reduceMotion) return
+    const timer = window.setInterval(() => stepRef.current(), intervalMs)
+    return () => window.clearInterval(timer)
+  }, [paused, handedOver, reduceMotion, intervalMs])
+
+  return {
+    "data-autoplay": handedOver
+      ? "handed-over"
+      : reduceMotion
+        ? "static"
+        : paused
+          ? "paused"
+          : "on",
+    onMouseEnter: () => setPaused(true),
+    onMouseLeave: () => setPaused(false),
+    onFocus: () => setPaused(true),
+    onBlur: () => setPaused(false),
+    onPointerDown: () => setHandedOver(true),
+    onKeyDown: () => setHandedOver(true),
+  }
+}
+
 export default function TwoColumnLayoutDemo() {
-  const [ratio, setRatio] = useState<Ratio>("lead")
-  const [acknowledged, setAcknowledged] = useState(false)
+  const [ratio, setRatio] = React.useState<Ratio>("lead")
+  const [acknowledged, setAcknowledged] = React.useState(false)
+  const loop = useLivingLoop(() => {
+    setRatio((current) => {
+      const index = RATIOS.findIndex((option) => option.value === current)
+      return RATIOS[(index + 1) % RATIOS.length].value
+    })
+    setAcknowledged(false)
+  })
+
+  const label = RATIOS.find((option) => option.value === ratio)?.label ?? ratio
 
   return (
-    <div className="flex w-full min-w-0 flex-col gap-3">
-      <div className="flex flex-wrap items-center gap-2">
-        {RATIOS.map((option) => (
-          <Button
-            key={option.value}
-            type="button"
-            size="sm"
-            variant={ratio === option.value ? "default" : "outline"}
-            aria-pressed={ratio === option.value}
-            onClick={() => setRatio(option.value)}
-          >
-            {option.label}
-          </Button>
-        ))}
-        <span aria-live="polite" className="font-dotmatrix text-xs text-muted-foreground uppercase">
-          Ratio / {ratio}
-        </span>
-      </div>
+    <div {...loop} className="flex w-full min-w-0 flex-col gap-3">
+      <span
+        aria-live="polite"
+        className="font-dotmatrix text-xs tracking-widest text-muted-foreground uppercase"
+      >
+        Ratio / {label}
+      </span>
       <TwoColumnLayout
         variant={ratio}
         surface="well"
@@ -66,6 +99,7 @@ export default function TwoColumnLayoutDemo() {
               variant={acknowledged ? "default" : "outline"}
               aria-pressed={acknowledged}
               onClick={() => setAcknowledged((value) => !value)}
+              className="max-sm:min-h-11"
             >
               {acknowledged ? "Acknowledged" : "Acknowledge"}
             </Button>

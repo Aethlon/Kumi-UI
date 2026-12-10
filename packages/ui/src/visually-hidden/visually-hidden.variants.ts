@@ -8,7 +8,7 @@ export const visuallyHiddenVariants = cva(
       variant: {
         default: "",
         focusable:
-          "focus:absolute focus:h-auto focus:w-auto focus:overflow-visible focus:whitespace-normal focus:[clip:auto] focus:[clip-path:none] focus-visible:ring-3 focus-visible:ring-ring/50",
+          "focus:absolute focus:z-50 focus:inline-flex focus:min-h-11 focus:h-auto focus:w-auto focus:items-center focus:overflow-visible focus:whitespace-normal focus:rounded-md focus:border focus:border-border focus:bg-background focus:px-3 focus:py-2 focus:text-foreground focus:shadow-[var(--shadow-surface)] focus:[clip:auto] focus:[clip-path:none] focus-visible:ring-3 focus-visible:ring-ring/50 focus:[animation:s02-pop-in_var(--duration-overlay-in)_var(--ease-smooth)_both]",
       },
     },
     defaultVariants: { variant: "default" },

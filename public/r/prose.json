@@ -9,7 +9,7 @@
   "files": [
     {
       "path": ".kumi-registry/prose.tsx",
-      "content": "import { cn } from \"@/lib/utils\"\n\nimport { proseVariants, type ProseVariantProps } from \"./prose.variants\"\nimport type { ProseProps } from \"./prose.types\"\n\nfunction Prose({ size, className, children, ...props }: ProseProps & ProseVariantProps) {\n  return (\n    <div data-slot=\"prose\" className={cn(proseVariants({ size }), className)} {...props}>\n      {children}\n    </div>\n  )\n}\n\nexport { Prose }\n",
+      "content": "import { cn } from \"@/lib/utils\"\n\nimport { proseVariants, type ProseVariantProps } from \"./prose.variants\"\nimport type { ProseProps } from \"./prose.types\"\n\nfunction Prose({ size, className, children, ...props }: ProseProps & ProseVariantProps) {\n  return (\n    <div\n      data-slot=\"prose\"\n      data-size={size ?? \"default\"}\n      className={cn(proseVariants({ size }), className)}\n      {...props}\n    >\n      {children}\n    </div>\n  )\n}\n\nexport { Prose }\n",
       "type": "registry:ui"
     }
   ],

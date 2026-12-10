@@ -39,7 +39,9 @@ import { RetrievalTrace } from "@kumi/ui/retrieval-trace"
 
 ## Motion
 
-- Score bars animate width on eased layout tweens; reduced-motion is honoured globally.
+- Chunk rows cascade in on mount (30ms stagger, capped at 300ms) and relevance bars grow from zero on an eased width tween.
+- Expanding a row reveals the score split with a `grid-template-rows: 0fr → 1fr` + opacity tween instead of a snap; the content stays mounted for a clean collapse.
+- Hover, focus and press states tween at 150–200ms with `--ease-snappy`; every animation collapses to its end state under `prefers-reduced-motion: reduce`.
 
 ## When to use
 

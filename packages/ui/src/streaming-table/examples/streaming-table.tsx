@@ -18,20 +18,44 @@ const POOL: Record<string, React.ReactNode>[] = [
   { name: "Epsilon", status: "Queued", score: 0 },
 ]
 
+/* Living preview: append a row on a calm beat, wrapping back to a short table.
+   It pauses on hover or focus, hands over permanently on the first interaction,
+   and stays static under prefers-reduced-motion (the button still drives it). */
+function useLivingLoop(step: () => void, intervalMs = 2400) {
+  const [paused, setPaused] = React.useState(false)
+  const [handedOver, setHandedOver] = React.useState(false)
+  const stepRef = React.useRef(step)
+  stepRef.current = step
+  const reduceMotion =
+    typeof window !== "undefined" &&
+    !!window.matchMedia?.("(prefers-reduced-motion: reduce)").matches
+
+  React.useEffect(() => {
+    if (paused || handedOver || reduceMotion) return
+    const timer = window.setInterval(() => stepRef.current(), intervalMs)
+    return () => window.clearInterval(timer)
+  }, [paused, handedOver, reduceMotion, intervalMs])
+
+  return {
+    "data-autoplay": handedOver ? "handed-over" : reduceMotion ? "static" : paused ? "paused" : "on",
+    onMouseEnter: () => setPaused(true),
+    onMouseLeave: () => setPaused(false),
+    onFocus: () => setPaused(true),
+    onBlur: () => setPaused(false),
+    onPointerDown: () => setHandedOver(true),
+    onKeyDown: () => setHandedOver(true),
+  }
+}
+
 export function StreamingTableExample() {
   const [count, setCount] = React.useState(2)
   const streaming = count < POOL.length
-
-  React.useEffect(() => {
-    if (!streaming) return
-    const timer = window.setInterval(() => {
-      setCount((value) => Math.min(POOL.length, value + 1))
-    }, 900)
-    return () => window.clearInterval(timer)
-  }, [streaming])
+  const loop = useLivingLoop(() => {
+    setCount((value) => (value >= POOL.length ? 2 : value + 1))
+  })
 
   return (
-    <div className="flex w-full min-w-0 max-w-lg flex-1 flex-col gap-3">
+    <div {...loop} className="flex w-full min-w-0 max-w-lg flex-1 flex-col gap-3">
       <StreamingTable columns={COLUMNS} rows={POOL.slice(0, count)} streaming={streaming} caption="Candidates" />
       <div className="flex flex-wrap items-center gap-2">
         <Button

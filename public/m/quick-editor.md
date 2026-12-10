@@ -41,6 +41,14 @@ export function Demo() {
 
 - Labelled by `label` or `aria-label="Quick edit"`; Save/Cancel are labelled icon buttons.
 - Keyboard: `Enter` saves, `Escape` cancels. Save disables on empty text.
+- Saving announces and reveals a polite status line (`SAVED · value`); editing again retracts it.
+
+## Motion
+
+- Save/Cancel ease hover, focus and press states (150ms, `--ease-snappy`) and depress to 0.98 while pressed.
+- The check pops on save (`s02-check-pop`) and the Save glyph tints brand only while there is text to save.
+- The saved line reveals inline with `grid-template-rows: 0fr → 1fr` + opacity (200ms, `--ease-smooth`) and collapses again on the next edit.
+- `prefers-reduced-motion` collapses every tween to its end state; icon controls keep 44px touch targets on phones.
 
 ## Do / don't
 

@@ -51,11 +51,25 @@ describe("LayoutSectionExample", () => {
 
     expect(container.querySelector('[data-slot="layout-body"]')?.tagName).toBe("MAIN")
     expect(container.querySelectorAll('[data-slot="layout-section"]').length).toBe(2)
+    expect(
+      container.querySelector('[data-slot="layout-section-reveal"]')?.getAttribute("data-open"),
+    ).toBe("true")
 
     fireEvent.click(screen.getByRole("button", { name: "Collapse runs section" }))
 
-    expect(screen.getByText("Section collapsed")).toBeTruthy()
+    const reveal = container.querySelector('[data-slot="layout-section-reveal"]')
+    expect(reveal?.getAttribute("data-open")).toBe("false")
+    expect(reveal?.className).toContain("grid-rows-[0fr]")
     expect(screen.getByText(/Runs collapsed/)).toBeTruthy()
     expect(screen.getByRole("button", { name: "Expand runs section" })).toBeTruthy()
+  })
+
+  it("autoplays only when motion is allowed and hands over on interaction", () => {
+    const { container } = render(<Example />)
+    const stage = container.querySelector("[data-autoplay]")
+
+    expect(stage?.getAttribute("data-autoplay")).toBe("static")
+    fireEvent.pointerDown(stage as Element)
+    expect(stage?.getAttribute("data-autoplay")).toBe("handed-over")
   })
 })

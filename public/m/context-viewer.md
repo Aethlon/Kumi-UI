@@ -26,6 +26,11 @@ Read-only context usage bar with used and free totals, a warning state, and a se
 - The legend repeats each segment's tokens and percent as text rows, not colour alone.
 - Near-full is a text badge ("NEAR FULL") paired with the amber bar segment, and the bar transition collapses under `prefers-reduced-motion`.
 
+## Motion
+
+- The stacked bar grows from zero on mount with a 40ms-per-segment stagger (capped at 240ms); legend rows cascade in and the warning badge reveals on state change.
+- The example adds a conversation turn every 2.4s then wraps, pauses on hover/focus, hands over on the first button press, and never loops under `prefers-reduced-motion`.
+
 ## Do / Don't
 
 - Do pass segments when you have them — the legend is the reason to choose this over a bare meter.

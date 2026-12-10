@@ -1,6 +1,6 @@
 # Plan vs actual
 
-Actual execution bars layered over dashed planned estimates. Agent components make execution visible: plans, tool calls, approvals, and handoffs.
+Two bars per step: a dashed planned estimate and a solid actual duration, normalised to the slowest step. Overruns switch the actual bar to the striped foreground tone and print `· OVER`.
 
 ## Installation
 
@@ -11,53 +11,37 @@ npx shadcn@latest add @kumi/plan-vs-actual
 ## Usage
 
 ```tsx
-import { PlanVsActual } from "@/components/ui/plan-vs-actual"
+import { PlanVsActual } from "@kumi/ui/plan-vs-actual"
 
-export default function PlanVsActualDemo() {
-  return (
-    <PlanVsActual
-      steps={[
-        { id: "1", label: "Index AST & routes", plannedSeconds: 6, actualSeconds: 5 },
-        { id: "2", label: "Refactor token layer", plannedSeconds: 12, actualSeconds: 18 },
-        { id: "3", label: "Run typecheck & tests", plannedSeconds: 15, actualSeconds: 14 },
-        { id: "4", label: "Build production bundle", plannedSeconds: 8, actualSeconds: 11 },
-      ]}
-    />
-  )
-}
+<PlanVsActual
+  steps={[
+    { id: "1", label: "Index AST & routes", plannedSeconds: 6, actualSeconds: 5 },
+    { id: "2", label: "Refactor token layer", plannedSeconds: 12, actualSeconds: 18 },
+  ]}
+/>
 ```
 
 ## API
 
-- `className` — string. Additional classes merged onto the root element.
-- `children` — ReactNode. Content rendered inside the component, where it accepts children.
-- Native props — standard HTML attributes for the underlying element (such as `id`, `aria-label`, and event handlers) are forwarded where the component renders a native element.
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `steps` | `PlanActualStep[]` | — | `{ id, label, plannedSeconds, actualSeconds }` |
+| `title` | `string` | `"Plan vs actual"` | Surface heading |
+| `subtitle` | `string` | — | Secondary header line |
+| `showTelemetry` | `boolean` | `true` | Planned / actual / delta / overrun strip |
+| `className` | `string` | — | Merged onto the root |
 
 ## Accessibility
 
-- Run state is written out in text (running, paused, blocked, done) — never color alone.
-- Approve / deny actions are real buttons reachable with Tab and operable with Enter or Space.
-- Interactive elements keep a visible focus-visible ring — it is never removed.
-- Icon-only controls carry an aria-label, and state is never conveyed by color alone.
-- Keyboard: `Tab` — Reach decision actions (approve, deny, undo).
+- Each row is a `role="meter"` named for its step, with `aria-valuenow` and a value text that spells both actual and planned seconds.
+- Overruns are printed as `· OVER` in addition to the striped fill, so the state never relies on the pattern alone.
 
 ## Motion
 
-- State morphs (pending → approved, running → complete) fade and shift a few pixels with ease-smooth.
-- Spinners and breathing dots are the only continuous motion, and they stop when the state settles.
-- prefers-reduced-motion is honoured globally, so motion collapses for users who request it.
-- Transitions are eased tweens only — never spring physics.
+- Bars grow from zero once on mount, staggered 60ms per row (≤ 240ms) with `--ease-smooth`; later data changes tween the width.
+- Planned markers fade in on the same stagger. `prefers-reduced-motion` renders the final widths immediately.
 
-## When to use
+## Do / Don't
 
-- Execution visibility: plans, tool calls, approvals and handoffs.
-- Every run state should be honest — running, paused, blocked, done.
-
-## When not to use
-
-- For decorative status — if nothing is executing, show a badge instead.
-
-## Related
-
-- [`progress-tracker`](#/docs/progress-tracker) — Progress tracker
-- [`run-window`](#/docs/run-window) — Run window
+- Do feed real measured durations so the variance verdict is honest.
+- Don't hide the numbers behind the bars — every value is printed.

@@ -4,9 +4,9 @@
 
   --background: var(--s02-abyss);
   --card: var(--s02-ash);
-  --popover: var(--s02-ash);
+  --popover: var(--s02-soot);
   --muted: var(--s02-charcoal);
-  --accent: var(--s02-charcoal);
+  --accent: var(--s02-graphite);
   --sidebar: var(--s02-abyss);
   --overlay: rgb(0 0 0 / 80%);
 }

@@ -59,10 +59,13 @@ export default function AgentSteeringDemo() {
 
 ## Motion
 
-- State morphs (pending → approved, running → complete) fade and shift a few pixels with ease-smooth.
-- Spinners and breathing dots are the only continuous motion, and they stop when the state settles.
-- prefers-reduced-motion is honoured globally, so motion collapses for users who request it.
-- Transitions are eased tweens only — never spring physics.
+- Notes and plan steps stagger in (`s02-list-in`, ≤300ms) as they are queued or applied; the queued counter and the state badge re-key with a 180ms fade.
+- Apply buttons keep a 44px touch target on small screens and rows tween their background in 200ms `--ease-snappy`.
+- `prefers-reduced-motion` collapses every stagger and fade to the end state.
+
+## Color
+
+- Note state badges carry the hue and the word: amber for `queued`, emerald for `applied`. The note text itself stays foreground.
 
 ## When to use
 

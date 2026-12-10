@@ -35,6 +35,7 @@ describe("PromptBar", () => {
     const root = container.querySelector('[data-slot="prompt-bar"]')
     expect(root?.getAttribute("data-state")).toBe("streaming")
     expect(root?.getAttribute("data-variant")).toBe("hero")
+    expect(root?.getAttribute("aria-busy")).toBe("true")
   })
 
   it("promptBarVariants maps compact/hero to shell padding", () => {

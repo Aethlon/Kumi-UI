@@ -21,6 +21,10 @@ The abandon path for a composer: a quiet cancel button plus an optional destruct
 | size | `"sm" \| "md"` | `"md"` | Density |
 | align | `"start" \| "end" \| "between"` | `"end"` | Row alignment |
 
+## Motion
+
+The status line is a polite live region whose text pops in (`s02-pop-in`) as it changes, and the discard label re-keys to `Confirm discard?` with the same pop when armed — the armed button also carries a destructive ring and `data-armed`, so state changes are visible, never instant swaps. Both buttons are 44px tall on touch screens (compact density returns at `sm`) with the shared press polish. Reduced motion collapses the pops. The example cycles status lines every 2.8s, pausing on hover/focus and handing over permanently on first interaction.
+
 ## Accessibility
 
 The row is a labelled `role="group"`. The armed discard button exposes `aria-pressed="true"` and renames itself to `Confirm discard?`, so the two-step intent is announced; both buttons are natively disabled together.

@@ -1,11 +1,9 @@
-import * as React from "react"
-
 import { Button } from "../button/button"
 import { Spinner } from "../spinner/spinner"
 import { CheckIcon } from "@kumi/icons"
 import { cn } from "@kumi/utils"
 
-type DraftState = "idle" | "saving" | "saved"
+import type { DraftState } from "./draft-indicator.types"
 
 function DraftIndicator({
   state = "idle",
@@ -23,6 +21,7 @@ function DraftIndicator({
   return (
     <span
       data-slot="draft-indicator"
+      data-state={state}
       role="status"
       aria-live="polite"
       aria-label={
@@ -33,41 +32,43 @@ function DraftIndicator({
             : "Draft"
       }
       className={cn(
-        "inline-flex items-center gap-1.5 rounded-full bg-muted px-2.5 py-1 text-xs font-normal text-muted-foreground",
+        "inline-flex items-center gap-1.5 rounded-full bg-muted px-2.5 py-1 text-xs font-normal text-muted-foreground transition-colors duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none",
         className,
       )}
     >
-      {state === "saving" ? (
-        <>
-          <Spinner className="size-3.5 shrink-0" />
-          <span>Saving…</span>
-        </>
-      ) : state === "saved" ? (
-        <>
-          <CheckIcon className="size-3.5 shrink-0 text-brand" aria-hidden />
-          <span>Saved</span>
-          {savedAt ? (
-            <span className="font-dotmatrix text-[0.65rem] tabular-nums">
-              {savedAt}
-            </span>
-          ) : null}
-        </>
-      ) : (
-        <>
-          <span
-            aria-hidden
-            className="size-1.5 shrink-0 rounded-full bg-muted-foreground/60"
-          />
-          <span>Draft</span>
-        </>
-      )}
+      <span key={state} className="s02-reveal inline-flex items-center gap-1.5">
+        {state === "saving" ? (
+          <>
+            <Spinner className="size-3.5 shrink-0" />
+            <span>Saving…</span>
+          </>
+        ) : state === "saved" ? (
+          <>
+            <CheckIcon className="s02-check-pop size-3.5 shrink-0 text-rx-emerald" aria-hidden />
+            <span>Saved</span>
+            {savedAt ? (
+              <span className="font-dotmatrix text-[0.65rem] tabular-nums">
+                {savedAt}
+              </span>
+            ) : null}
+          </>
+        ) : (
+          <>
+            <span
+              aria-hidden
+              className="size-1.5 shrink-0 rounded-full bg-muted-foreground/60"
+            />
+            <span>Draft</span>
+          </>
+        )}
+      </span>
       {state === "idle" && onSave ? (
         <Button
           variant="ghost"
           size="xs"
           aria-label="Save draft now"
           onClick={onSave}
-          className="h-5 px-1.5"
+          className="min-h-11 px-1.5 sm:min-h-6"
         >
           Save now
         </Button>
@@ -78,7 +79,7 @@ function DraftIndicator({
           size="xs"
           aria-label="Retry saving draft"
           onClick={onRetry}
-          className="h-5 px-1.5"
+          className="min-h-11 px-1.5 sm:min-h-6"
         >
           Retry
         </Button>
@@ -87,42 +88,4 @@ function DraftIndicator({
   )
 }
 
-function useDraftIndicator(initialState: DraftState = "idle") {
-  const [state, setState] = React.useState<DraftState>(initialState)
-  const [savedAt, setSavedAt] = React.useState<string | undefined>(undefined)
-  const timerRef = React.useRef<ReturnType<typeof setTimeout> | null>(null)
-
-  React.useEffect(
-    () => () => {
-      if (timerRef.current) clearTimeout(timerRef.current)
-    },
-    [],
-  )
-
-  const save = React.useCallback(() => {
-    if (timerRef.current) clearTimeout(timerRef.current)
-    setState("saving")
-    timerRef.current = setTimeout(() => {
-      setSavedAt(
-        new Date().toLocaleTimeString([], {
-          hour: "2-digit",
-          minute: "2-digit",
-          second: "2-digit",
-          hour12: false,
-        }),
-      )
-      setState("saved")
-    }, 900)
-  }, [])
-
-  const reset = React.useCallback(() => {
-    if (timerRef.current) clearTimeout(timerRef.current)
-    setState("idle")
-    setSavedAt(undefined)
-  }, [])
-
-  return { state, savedAt, save, reset, setState }
-}
-
-export { DraftIndicator, useDraftIndicator }
-export type { DraftState }
+export { DraftIndicator }

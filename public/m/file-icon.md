@@ -58,6 +58,11 @@ export default function FileIconDemo() {
 
 - For marketing pages — code surfaces belong in product UI.
 
+## Micro-interactions
+
+- The tile carries a 120ms `--ease-snappy` transition and a `data-ext` attribute; emphasis is driven by the parent row (hover/focus/press there), never by the decorative tile alone.
+- The example cycles a ring highlight across extensions every 2.4s, pausing on hover/focus and stopping permanently on first pointer interaction; it never runs under `prefers-reduced-motion`.
+
 ## Related
 
 - [`file-explorer`](#/docs/file-explorer) — File explorer

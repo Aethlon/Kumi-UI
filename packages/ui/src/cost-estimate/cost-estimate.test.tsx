@@ -1,7 +1,8 @@
 import { fireEvent, render, screen } from "@testing-library/react"
 import { describe, expect, it } from "vitest"
 
-import { CostEstimate, formatCost } from "./cost-estimate"
+import { CostEstimate } from "./cost-estimate"
+import { formatCost } from "./cost-estimate.utils"
 import Example from "./examples/cost-estimate"
 
 describe("cost-estimate", () => {
@@ -24,9 +25,11 @@ describe("cost-estimate", () => {
   })
 
   it("multiplies tokens by rate and flags budgets", () => {
-    render(<CostEstimate tokens={2000} ratePer1K={0.003} budget={0.005} />)
+    const { container } = render(<CostEstimate tokens={2000} ratePer1K={0.003} budget={0.005} />)
     expect(screen.getByText("$0.0060")).toBeTruthy()
     expect(screen.getByText(/over/)).toBeTruthy()
+    expect(container.querySelector('[data-slot="cost-estimate"]')?.getAttribute("data-over-budget")).toBe("true")
+    expect(container.querySelector(".bg-rx-rose")).toBeTruthy()
   })
 
   it("uses explicit tokens over text", () => {

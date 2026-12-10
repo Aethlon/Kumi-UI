@@ -1,6 +1,8 @@
 # Marquee
 
-Infinite ticker with edge-faded scrolling items. Core components are the everyday primitives other Kumi surfaces compose from.
+Continuous edge-faded ticker. The item row is repeated an even number of times
+and the track shifts by exactly half its width, so the loop is seamless; hover
+or focus pauses it.
 
 ## Installation
 
@@ -15,14 +17,18 @@ import { Marquee } from "@kumi/ui/marquee"
 
 export default function MarqueeDemo() {
   return (
-    <div className="w-full max-w-xl">
+    <div className="grid max-w-xl gap-3">
       <Marquee
         items={[
           <span key="a" className="font-dotmatrix text-xs text-foreground">RELAY-07 LIVE</span>,
           <span key="b" className="font-dotmatrix text-xs text-muted-foreground">128 RUNS TODAY</span>,
           <span key="c" className="font-dotmatrix text-xs text-foreground">EU-WEST-1 HEALTHY</span>,
-          <span key="d" className="font-dotmatrix text-xs text-muted-foreground">P95 840MS</span>,
         ]}
+      />
+      <Marquee
+        items={[<span key="a" className="font-dotmatrix text-xs">SHIPPED · 4K60</span>]}
+        direction="right"
+        speed={34}
       />
     </div>
   )
@@ -31,31 +37,48 @@ export default function MarqueeDemo() {
 
 ## API
 
-- `className` — string. Additional classes merged onto the root element.
-- `children` — ReactNode. Content rendered inside the component, where it accepts children.
-- Native props — standard HTML attributes for the underlying element (such as `id`, `aria-label`, and event handlers) are forwarded where the component renders a native element.
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `items` | `ReactNode[]` | required | Cells rendered in the ticker. |
+| `className` | `string` | - | Classes merged onto the root. |
+| `speed` | `number` | `30` | Seconds for one full loop. |
+| `direction` | `"left" \| "right"` | `"left"` | Travel direction. |
+| `repeat` | `number` | `4` | Copies of the row; rounded up to an even number so the -50% shift stays seamless. |
+| `fade` | `boolean` | `true` | Fade both edges with a mask. |
+| `label` | `string` | - | Accessible name. When set, every visual copy is hidden from assistive tech. |
 
 ## Accessibility
 
-- Every interactive element keeps a visible focus-visible ring (ring-3, ring/50) — never removed.
-- Icon-only controls need an aria-label; status must never be conveyed by color alone.
-- Keyboard: `Tab` — Move focus to the control; `Enter / Space` — Activate the focused control.
+- Without `label`, the first copy is ordinary readable content and every
+  duplicate copy is `aria-hidden`, so a screen reader reads the ticker once.
+- With `label`, the root carries the accessible name and all visual copies are
+  `aria-hidden` - use it when the cells are decorative or would read as noise.
+- The ticker is presentation only: nothing inside it is required for the task,
+  and the edge fade never hides an interactive target (the track pauses on
+  hover and focus-within).
+- `prefers-reduced-motion: reduce` stops the loop outright via the shared
+  choreography tokens; the content stays fully readable.
+- On viewports under 640px the shared mobile-stillness rule freezes ambient
+  tickers, so phones see a static row with no compositor work.
 
 ## Motion
 
-- Micro-interactions use ease-snappy (250ms); entrances use ease-smooth (550ms) — eased tweens only, never spring physics.
-- prefers-reduced-motion collapses animation globally; new motion must not fight it.
+- One CSS `translateX(-50%)` keyframe on a `w-max` track, linear and infinite:
+  constant velocity, no easing at the seam because there is no seam.
+- `animationDuration` and `animationDirection` are the only per-instance
+  knobs; the keyframe and the seamless geometry stay shared.
+- Pauses on hover (track and root) and on focus-within; resumes on leave.
+- Only `transform` animates; `min-height` on the track reserves the line box so
+  a late font load cannot shift the page.
 
 ## When to use
 
-- Everyday product actions and labels.
-- Compose primitives before reaching for a domain component.
+- A band of short, non-essential status phrases, logos or tags.
+- Editorial dividers between sections that should keep a low ambient motion.
 
 ## When not to use
 
-- For domain workflows — use the Conversation, Composer or Agents families.
-
-## Related
-
-- [`flip-card`](#/docs/flip-card) — Flip card
-- [`magnetic-button`](#/docs/magnetic-button) — Magnetic button
+- Anything a user must read completely, click, or that carries unique status -
+  a ticker hides content off-screen by design.
+- Long sentences; keep cells short so the loop reads in one pass.
+- On top of a busy animated background; one ambient motion per region.

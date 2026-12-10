@@ -39,6 +39,7 @@ export default function IconButtonDemo() {
 ## Accessibility
 
 - Every interactive element keeps a visible focus-visible ring (ring-3, ring/50) — never removed.
+- On touch screens the target grows to 44×44px (`max-sm:size-11`) while the glyph stays compact; the tooltip is supplementary because the button already carries `aria-label`.
 - Icon-only controls need an aria-label; status must never be conveyed by color alone.
 - Keyboard: `Tab` — Move focus to the control; `Enter / Space` — Activate the focused control.
 

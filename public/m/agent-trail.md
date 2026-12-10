@@ -55,10 +55,13 @@ export default function AgentTrailDemo() {
 
 ## Motion
 
-- State morphs (pending → approved, running → complete) fade and shift a few pixels with ease-smooth.
-- Spinners and breathing dots are the only continuous motion, and they stop when the state settles.
-- prefers-reduced-motion is honoured globally, so motion collapses for users who request it.
-- Transitions are eased tweens only — never spring physics.
+- Steps cascade in once with a 50ms stagger (≤300ms total), and substeps stage in the same way as they appear.
+- Status glyph colors tween in 200ms `--ease-snappy`; the approval hand is the only breathing element while it waits.
+- `prefers-reduced-motion` renders the plain list immediately (`data-motion="reduced"` on the root) with no loss of content.
+
+## Color
+
+- Glyph hues carry the state and the state word is always printed: emerald for done, sky for running, amber for approval, muted for pending. Text stays foreground/muted.
 
 ## When to use
 

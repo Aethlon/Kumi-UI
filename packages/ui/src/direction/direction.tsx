@@ -40,7 +40,11 @@ function DirectionProvider({
         data-slot="direction"
         data-dir={dir}
         dir={dir}
-        className={cn(directionVariants({ variant }), className)}
+        className={cn(
+          directionVariants({ variant }),
+          "transition-[color,background-color] duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none",
+          className,
+        )}
         {...props}
       >
         {children}

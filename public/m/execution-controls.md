@@ -1,6 +1,6 @@
 # Execution controls
 
-Pause, resume, retry and cancel for a live run. Agent components make execution visible: plans, tool calls, approvals, and handoffs.
+Pause, resume, retry and cancel for a live run. The control owns its run state after mount; the toolbar is labelled and every action is a native button.
 
 ## Installation
 
@@ -13,49 +13,36 @@ npx shadcn@latest add @kumi/execution-controls
 ```tsx
 import { ExecutionControls } from "@kumi/ui/execution-controls"
 
-export default function ExecutionControlsDemo() {
-  return (
-    <ExecutionControls
-      onPause={() => undefined}
-      onResume={() => undefined}
-      onCancel={() => undefined}
-      onRetry={() => undefined}
-    />
-  )
-}
+<ExecutionControls
+  initialState="running"
+  onPause={() => run.pause()}
+  onResume={() => run.resume()}
+  onCancel={() => run.cancel()}
+  onRetry={() => run.retry()}
+/>
 ```
 
 ## API
 
-- `className` — string. Additional classes merged onto the root element.
-- `children` — ReactNode. Content rendered inside the component, where it accepts children.
-- Native props — standard HTML attributes for the underlying element (such as `id`, `aria-label`, and event handlers) are forwarded where the component renders a native element.
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `initialState` | `"running" \| "paused"` | `"running"` | Initial state; Pause/Resume owns it after mount |
+| `onPause` / `onResume` | `() => void` | - | Fires when the toggle flips state |
+| `onRetry` / `onCancel` | `() => void` | - | When provided, renders the Retry / Cancel actions |
+| `className` | string | - | Merged after the component classes |
 
 ## Accessibility
 
-- Run state is written out in text (running, paused, blocked, done) — never color alone.
-- Approve / deny actions are real buttons reachable with Tab and operable with Enter or Space.
-- Interactive elements keep a visible focus-visible ring — it is never removed.
-- Icon-only controls carry an aria-label, and state is never conveyed by color alone.
-- Keyboard: `Tab` — Reach decision actions (approve, deny, undo).
+- `role="toolbar"` with `aria-label="Execution controls"`; the run state is printed next to the colored dot ("Running" / "Paused"), never color alone.
+- Pause/Resume, Retry and Cancel are native buttons with visible focus rings; Cancel's icon carries the rose destructive hue while its label stays neutral.
+- Touch targets are 44px on phones and 28px from `sm` up.
 
 ## Motion
 
-- State morphs (pending → approved, running → complete) fade and shift a few pixels with ease-smooth.
-- Spinners and breathing dots are the only continuous motion, and they stop when the state settles.
-- prefers-reduced-motion is honoured globally, so motion collapses for users who request it.
-- Transitions are eased tweens only — never spring physics.
-
-## When to use
-
-- Execution visibility: plans, tool calls, approvals and handoffs.
-- Every run state should be honest — running, paused, blocked, done.
-
-## When not to use
-
-- For decorative status — if nothing is executing, show a badge instead.
+- The status dot and the Pause/Resume label swap with a 240ms `s02-item-in` tween on `--ease-snappy`.
+- The example autoplays a calm running/paused cycle every ~2.6s, pauses on hover/focus, hands over on interaction, and parks under `prefers-reduced-motion`.
 
 ## Related
 
-- [`quality-gate`](#/docs/quality-gate) — Quality gate
-- [`stepper`](#/docs/stepper) — Stepper
+- [`status-indicator`](#/docs/status-indicator) - The state-dot presentation this control mirrors (a paused run shows an amber dot here, never the live brand hue)
+- [`executor-panel`](#/docs/executor-panel) - Tool runs the controls act on

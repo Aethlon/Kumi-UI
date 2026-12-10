@@ -35,6 +35,8 @@ function AttachmentPreview({
   const [open, setOpen] = React.useState(false)
   const [loaded, setLoaded] = React.useState(false)
   const [revealed, setRevealed] = React.useState(false)
+  // Keeps the hint mounted through its collapse so the reveal can animate out.
+  const [hintVisible, setHintVisible] = React.useState(false)
   const { name, src, meta } = attachment
 
   // Hold the card to reveal the remove action — a shortcut only. The visible
@@ -49,6 +51,15 @@ function AttachmentPreview({
   React.useEffect(() => {
     setLoaded(false)
   }, [src])
+
+  React.useEffect(() => {
+    if (revealed) {
+      setHintVisible(true)
+      return
+    }
+    const timer = window.setTimeout(() => setHintVisible(false), 200)
+    return () => window.clearTimeout(timer)
+  }, [revealed])
 
   return (
     <div
@@ -101,15 +112,28 @@ function AttachmentPreview({
             {meta}
           </span>
         ) : null}
-        {revealed ? (
-          <span
-            data-slot="attachment-preview-revealed-hint"
-            role="status"
-            className="block truncate text-xs font-normal text-rx-rose"
-          >
-            Remove ready — press Remove · Esc cancels
+        <span
+          data-slot="attachment-preview-reveal"
+          data-state={revealed ? "open" : "closed"}
+          aria-hidden={!revealed}
+          className={cn(
+            "grid transition-[grid-template-rows,opacity] duration-200 ease-[var(--ease-smooth)] motion-reduce:transition-none",
+            revealed ? "[grid-template-rows:1fr] opacity-100" : "[grid-template-rows:0fr] opacity-0",
+          )}
+        >
+          <span className="min-h-0 overflow-hidden">
+            {hintVisible ? (
+              <span
+                data-slot="attachment-preview-revealed-hint"
+                role="status"
+                className="flex items-center gap-1.5 truncate text-xs font-normal text-foreground"
+              >
+                <span aria-hidden className="size-1.5 shrink-0 rounded-full bg-rx-rose" />
+                Remove ready — press Remove · Esc cancels
+              </span>
+            ) : null}
           </span>
-        ) : null}
+        </span>
       </span>
       {src ? (
         <Dialog

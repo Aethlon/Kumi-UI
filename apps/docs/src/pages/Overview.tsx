@@ -1,8 +1,10 @@
 import { BentoArchitectureSection } from "./landing/BentoArchitectureSection"
 import { CanvasSpotlightSection } from "./landing/CanvasSpotlightSection"
+import { CatalogExplorerSection } from "./landing/CatalogExplorerSection"
 import { HeroSection } from "./landing/HeroSection"
 import { LandingFooter } from "./landing/LandingFooter"
 import { OpenSourceSection } from "./landing/OpenSourceSection"
+import { ProofStripSection } from "./landing/ProofStripSection"
 import { QuickstartSection } from "./landing/QuickstartSection"
 
 /*
@@ -13,7 +15,9 @@ export function Overview() {
   return (
     <div className="bg-background text-foreground">
       <HeroSection />
+      <ProofStripSection />
       <CanvasSpotlightSection />
+      <CatalogExplorerSection />
       <BentoArchitectureSection />
       <QuickstartSection />
       <OpenSourceSection />

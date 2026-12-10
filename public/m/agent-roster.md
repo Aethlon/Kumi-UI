@@ -45,9 +45,9 @@ export default function AgentRosterDemo() {
 
 ## Motion
 
-- State morphs (pending → approved, running → complete) fade and shift a few pixels with ease-smooth.
-- Spinners and breathing dots are the only continuous motion, and they stop when the state settles.
-- prefers-reduced-motion is honoured globally, so motion collapses for users who request it.
+- Rows stagger in once (`s02-list-in`); the filter pill slides between tabs with a `layoutId` tween (200ms `--ease-snappy`) and filtered rows animate out before unmount through `AnimatePresence`.
+- Selectable rows press with `active:scale-[0.995]` and tween their background; the trailing arrow slides in on selection instead of being hover-only.
+- `prefers-reduced-motion` swaps the sliding pill for a static highlight, drops layout/exit tweens and renders every row immediately.
 - Transitions are eased tweens only — never spring physics.
 
 ## When to use

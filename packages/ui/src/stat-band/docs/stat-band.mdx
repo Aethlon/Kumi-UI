@@ -40,6 +40,12 @@ import { StatBand, StatBandItem } from "@kumi/ui/stat-band"
 | `variant` | `"default" \| "card" \| "cells" \| "plain"` | `"default"` | Flat surface; `cells` tiles each stat |
 | `trend` (per stat) | `"up" \| "down" \| "flat"` | `"flat"` | Badge hue: emerald / rose / muted |
 
+## Motion
+
+- Cells stagger in once on mount (`s02-list-in`, ≤300ms total); selection rings and trend badges tween at 200ms `--ease-snappy`.
+- Selectable stats carry press feedback and a 44px target on coarse pointers.
+- The example autoplays the selected stat (~2.6s), pauses on hover or focus, hands over permanently on interaction, and stays static under `prefers-reduced-motion`.
+
 ## Accessibility
 
 Static stats render a real `dl` (`dt` label, `dd` value). Selectable stats

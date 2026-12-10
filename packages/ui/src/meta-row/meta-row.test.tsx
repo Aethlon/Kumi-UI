@@ -44,4 +44,17 @@ describe("MetaRowExample", () => {
     expect(screen.getByText(/Separator slash/)).toBeTruthy()
     expect(screen.getByText("12/12")).toBeTruthy()
   })
+
+  it("stagers pairs in and parks the living example under reduced motion", () => {
+    const { container } = render(<Example />)
+    expect(container.querySelector('[data-slot="meta-row"]')?.className).toContain("s02-list-in")
+    expect(container.querySelector('[data-slot="meta-row-separator"]')?.className).toContain(
+      "s02-pop-in",
+    )
+
+    const stage = container.querySelector("[data-autoplay]")
+    expect(stage?.getAttribute("data-autoplay")).toBe("static")
+    fireEvent.pointerDown(stage as Element)
+    expect(stage?.getAttribute("data-autoplay")).toBe("handed-over")
+  })
 })

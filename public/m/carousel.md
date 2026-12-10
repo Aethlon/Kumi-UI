@@ -50,8 +50,10 @@ export default function CarouselDemo() {
 
 ## Motion
 
+- Autoplay advances the deck on an eased tween; hovering or focusing pauses it, and any manual navigation (arrows, dots, keys) hands it over permanently. A Pause / Play control is always available.
+- Slide changes animate `transform` with ease-smooth; the active dot tweens its width and tone. Only the active slide is exposed (`aria-hidden` + `inert` on the rest).
 - Micro-interactions use ease-snappy (250ms); entrances use ease-smooth (550ms) — eased tweens only, never spring physics.
-- prefers-reduced-motion collapses animation globally; new motion must not fight it.
+- prefers-reduced-motion collapses animation globally and stops autoplay; new motion must not fight it.
 
 ## When to use
 

@@ -32,18 +32,31 @@ describe("ChatInput", () => {
 
   it("shows attachments and removes them from internal state", () => {
     vi.useFakeTimers()
-    render(
+    const { container } = render(
       <ChatInput
         defaultAttachments={[{ id: "a1", name: "photo.png", meta: "2 MB" }]}
       />
     )
     expect(screen.getByText("photo.png")).toBeTruthy()
+    const reveal = container.querySelector('[data-slot="chat-input-attachments"]') as HTMLElement
+    expect(reveal.className).toContain("[grid-template-rows:1fr]")
+    expect(reveal.getAttribute("aria-hidden")).toBe("false")
     fireEvent.click(screen.getByRole("button", { name: "Remove photo.png" }))
     act(() => {
       vi.advanceTimersByTime(250)
     })
     expect(screen.queryByText("photo.png")).toBeNull()
+    expect(reveal.className).toContain("[grid-template-rows:0fr]")
+    expect(reveal.getAttribute("aria-hidden")).toBe("true")
     vi.useRealTimers()
+  })
+
+  it("contains scrolling and keeps the field labelled", () => {
+    const { container } = render(<ChatInput />)
+    const field = screen.getByLabelText("Message")
+    expect(field.className).toContain("overscroll-contain")
+    const root = container.querySelector('[data-slot="chat-input"]') as HTMLElement
+    expect(root.getAttribute("data-attachments")).toBe("closed")
   })
 
   it("fires attach and mic handlers", () => {

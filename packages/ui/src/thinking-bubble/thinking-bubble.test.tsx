@@ -1,18 +1,76 @@
-import { render, screen } from "@testing-library/react"
+import { fireEvent, render, screen } from "@testing-library/react"
 import { describe, expect, it } from "vitest"
 
 import { ThinkingBubble } from "./thinking-bubble"
+import Example from "./examples/thinking-bubble"
 
 describe("ThinkingBubble", () => {
-  it("renders thinking label, role and dots", () => {
-    const { container } = render(<ThinkingBubble sender="Assistant" />)
+  it("renders one status region, three dots and the accessible label", () => {
+    const { container } = render(<ThinkingBubble sender="Assistant" avatarLabel="AI" />)
     expect(screen.getByRole("status")).toBeTruthy()
     expect(container.querySelectorAll("[data-typing-dot]").length).toBe(3)
-    expect(screen.getByText("Thinking")).toBeTruthy()
+    expect(container.querySelector(".sr-only")?.textContent).toBe("Thinking")
+    // With a sender header the visible label is suppressed; the sr-only text carries it.
+    expect(container.querySelector('[data-slot="thinking-bubble-label"]')).toBeNull()
   })
-  it("shows a custom phase label and elapsed time", () => {
-    render(<ThinkingBubble label="Reading sources" elapsedLabel="00:03" />)
-    expect(screen.getByText("Reading sources")).toBeTruthy()
-    expect(screen.getByText("00:03")).toBeTruthy()
+
+  it("settles the label statically under reduced motion (jsdom stub)", () => {
+    const { container } = render(<ThinkingBubble label="Reading sources" />)
+    const root = container.querySelector('[data-slot="thinking-bubble"]')
+    expect(root?.getAttribute("data-motion")).toBe("static")
+    const label = container.querySelector('[data-slot="thinking-bubble-label"]')
+    expect(label?.getAttribute("data-motion")).toBe("static")
+    expect(label?.getAttribute("aria-hidden")).toBe("true")
+    expect(label?.textContent).toContain("Reading sources")
+    expect(
+      container.querySelector('[data-slot="thinking-bubble-dots"]')?.getAttribute("data-motion"),
+    ).toBe("static")
+  })
+
+  it("keeps the sr-only final label as the only announced carrier", () => {
+    const { container } = render(<ThinkingBubble label="Reading sources" />)
+    const status = screen.getByRole("status")
+    expect(status.querySelector(".sr-only")?.textContent).toBe("Reading sources")
+    // Visible glyphs and dots are decoration behind the sr-only text.
+    expect(
+      container.querySelector('[data-slot="thinking-bubble-label"]')?.getAttribute("aria-hidden"),
+    ).toBe("true")
+    expect(
+      container.querySelector('[data-slot="thinking-bubble-dots"]')?.getAttribute("aria-hidden"),
+    ).toBe("true")
+  })
+
+  it("keeps elapsed time as a dotmatrix decoration", () => {
+    render(<ThinkingBubble elapsedLabel="00:03" />)
+    const elapsed = screen.getByText("00:03")
+    expect(elapsed.className).toContain("font-dotmatrix")
+    expect(elapsed.getAttribute("aria-hidden")).toBe("true")
+  })
+
+  it("marks the paused state and holds the dot wave", () => {
+    const { container } = render(<ThinkingBubble paused />)
+    const root = container.querySelector('[data-slot="thinking-bubble"]')
+    expect(root?.getAttribute("data-paused")).toBe("true")
+    expect(root?.getAttribute("data-motion")).toBe("paused")
+    expect(
+      container.querySelector('[data-slot="thinking-bubble-dots"]')?.getAttribute("data-motion"),
+    ).toBe("static")
+  })
+
+  it("hides the visible label when showLabel is false", () => {
+    const { container } = render(<ThinkingBubble sender="Assistant" showLabel={false} />)
+    expect(container.querySelector('[data-slot="thinking-bubble-label"]')).toBeNull()
+    expect(container.querySelector(".sr-only")?.textContent).toBe("Thinking")
+  })
+
+  it("hands the example loop over on interaction", () => {
+    const { container } = render(<Example />)
+    expect(container.querySelector("[data-example='thinking-bubble']")).toBeTruthy()
+    fireEvent.click(screen.getByRole("button", { name: "Advance phase" }))
+    expect(
+      container
+        .querySelector("[data-example='thinking-bubble']")
+        ?.getAttribute("data-handover"),
+    ).toBe("true")
   })
 })

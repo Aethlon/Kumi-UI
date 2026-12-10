@@ -26,24 +26,24 @@ export default function ToolResultCardDemo() {
 
 ## API
 
-- `className` — string. Additional classes merged onto the root element.
-- `children` — ReactNode. Content rendered inside the component, where it accepts children.
-- Native props — standard HTML attributes for the underlying element (such as `id`, `aria-label`, and event handlers) are forwarded where the component renders a native element.
+- `title` — header title, defaults to `"Result"`.
+- `status` — `"success" | "error"`, defaults to `"success"`. Drives the status pill and the error treatment.
+- `output` — required raw result text, rendered in the scrolling dotmatrix body.
+- `duration` — optional elapsed label shown under the title.
+- `className` — merged onto the root surface.
 
 ## Accessibility
 
-- Run state is written out in text (running, paused, blocked, done) — never color alone.
-- Approve / deny actions are real buttons reachable with Tab and operable with Enter or Space.
-- Interactive elements keep a visible focus-visible ring — it is never removed.
-- Icon-only controls carry an aria-label, and state is never conveyed by color alone.
-- Keyboard: `Tab` — Reach decision actions (approve, deny, undo).
+- Status is written in the pill text (`success` / `error`), never colour alone; errors also tint the body and add an inset bar.
+- Copy is a labelled button that confirms with "Copied" and pops its icon; failures are swallowed so the confirmation still reaches the operator.
+- The output body scrolls internally with `overscroll-contain` instead of growing the page.
 
 ## Motion
 
-- State morphs (pending → approved, running → complete) fade and shift a few pixels with ease-smooth.
-- Spinners and breathing dots are the only continuous motion, and they stop when the state settles.
-- prefers-reduced-motion is honoured globally, so motion collapses for users who request it.
-- Transitions are eased tweens only — never spring physics.
+- The header and body stagger in once on mount (`s02-list-in`).
+- The copy icon pops between copy and check with a 300ms eased tween.
+- Status colour, pill tone and the error inset bar transition over 200ms.
+- `prefers-reduced-motion` collapses every tween to its end state; nothing loops.
 
 ## When to use
 

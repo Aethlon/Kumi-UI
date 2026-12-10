@@ -31,20 +31,30 @@ function EmptyFrame({
   const actionNode =
     action ??
     (onAction ? (
-      <EmptyAction onClick={onAction}>{actionLabel ?? "Create a project"}</EmptyAction>
+      <EmptyAction onClick={onAction} className="max-sm:min-h-11">
+        {actionLabel ?? "Create a project"}
+      </EmptyAction>
     ) : null)
 
   return (
     <div
       data-slot="empty-frame"
+      data-variant={variant ?? "default"}
       role="note"
-      className={cn(emptyFrameVariants({ variant, size }), className)}
+      className={cn(
+        emptyFrameVariants({ variant, size }),
+        "s02-pop-in [animation-duration:var(--duration-menu)] motion-reduce:animate-none",
+        className,
+      )}
       {...props}
     >
       <Empty className="gap-3 p-0">
         <EmptyHeader className="gap-2.5">
           {glyph ? (
-            <EmptyMedia variant="icon" className="rounded-lg text-muted-foreground">
+            <EmptyMedia
+              variant="icon"
+              className="rounded-lg text-muted-foreground transition-[background-color,color,transform] duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none"
+            >
               {glyph}
             </EmptyMedia>
           ) : null}

@@ -39,4 +39,22 @@ describe("SuccessFrame", () => {
     expect(frame.className).toContain("border-border/35")
     expect(frame.className).toContain("bg-transparent")
   })
+
+  it("pops the check and breathes the signal dot", () => {
+    const { container } = render(<SuccessFrame>Body</SuccessFrame>)
+    const signal = container.querySelector('[data-slot="success-frame-signal"]') as HTMLElement
+    expect(signal.className).toContain("s02-breathe")
+    expect(container.querySelector(".s02-check-pop")).toBeTruthy()
+    expect(container.querySelector('[data-slot="success-frame-title"]')?.className).toContain(
+      "s02-list-in",
+    )
+  })
+
+  it("hands its living loop over after interaction", () => {
+    const { container } = render(<Example />)
+    const root = container.querySelector("[data-autoplay]")
+    expect(root?.getAttribute("data-autoplay")).toBe("static")
+    fireEvent.pointerDown(screen.getByRole("button", { name: "quiet" }))
+    expect(root?.getAttribute("data-autoplay")).toBe("handed-over")
+  })
 })

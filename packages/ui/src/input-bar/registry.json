@@ -15,7 +15,7 @@
   ],
   "tags": ["input", "bar", "search", "form", "submit"],
   "dependencies": [],
-  "registryDependencies": ["input", "send-button"],
+  "registryDependencies": ["utils", "icons", "input", "send-button"],
   "capabilities": {
     "ssr": true,
     "darkMode": true,

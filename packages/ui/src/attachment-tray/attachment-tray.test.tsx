@@ -50,6 +50,9 @@ describe("attachment-tray", () => {
     })
     expect(wrap.getAttribute("data-revealed")).toBe("true")
     expect(screen.getByText(/Remove revealed for reference\.png/)).toBeTruthy()
+    const reveal = container.querySelector('[data-slot="attachment-tray-reveal"]') as HTMLElement
+    expect(reveal.getAttribute("data-state")).toBe("open")
+    expect(reveal.className).toContain("[grid-template-rows:1fr]")
     expect(onRemove).not.toHaveBeenCalled()
 
     // A genuine second tap on Remove (pointerdown resets the hold flag).
@@ -73,6 +76,8 @@ describe("attachment-tray", () => {
     fireEvent.pointerDown(wrap, { button: 0, clientX: 100, clientY: 10 })
     fireEvent.pointerMove(wrap, { clientX: 80, clientY: 10 })
     expect(wrap.getAttribute("data-drag-x")).toBe("-20")
+    // While the finger is down position tracks 1:1, with no transition.
+    expect(wrap.className).toContain("transition-none")
     fireEvent.pointerUp(wrap, { clientX: 80, clientY: 10 })
     expect(wrap.getAttribute("data-drag-x")).toBeNull()
     expect(wrap.getAttribute("data-revealed")).toBeNull()

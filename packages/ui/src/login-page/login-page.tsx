@@ -40,7 +40,7 @@ function LoginPage({
         <div className="flex items-center gap-2.5">
           <span
             aria-hidden
-            className="grid size-8 place-items-center rounded-lg bg-rx-sky/12 text-rx-sky ring-1 ring-rx-sky/25"
+            className="s02-pop-in grid size-8 place-items-center rounded-lg bg-rx-sky/12 text-rx-sky ring-1 ring-rx-sky/25"
           >
             <Sparkle size={16} weight="light" />
           </span>
@@ -50,7 +50,9 @@ function LoginPage({
         </div>
 
         <div className="flex flex-col gap-1.5">
-          <h1 className="text-2xl font-normal tracking-tight text-foreground">{heading}</h1>
+          <h1 className="s02-pop-in text-2xl font-normal tracking-tight text-foreground">
+            {heading}
+          </h1>
           <p className="text-sm font-normal text-muted-foreground">{subheading}</p>
         </div>
 
@@ -60,7 +62,7 @@ function LoginPage({
           {footerText}{" "}
           <a
             href={footerHref}
-            className="font-normal text-foreground underline-offset-4 outline-none transition-colors duration-200 ease-[var(--ease-snappy)] hover:underline focus-visible:ring-3 focus-visible:ring-ring/50"
+            className="font-normal text-foreground underline-offset-4 outline-none transition-[color,opacity] duration-200 ease-[var(--ease-snappy)] hover:underline focus-visible:ring-3 focus-visible:ring-ring/50 active:opacity-70"
           >
             {footerLabel}
           </a>
@@ -91,10 +93,13 @@ function LoginPage({
                 {brandDescription}
               </p>
             </div>
-            <dl className="grid grid-cols-3 gap-3">
+            <dl className="s02-list-in grid grid-cols-3 gap-3">
               {stats.map((stat) => (
                 <div key={stat.label} className="flex min-w-0 flex-col gap-0.5">
-                  <dd className="truncate font-dotmatrix text-base text-foreground tabular-nums">
+                  <dd
+                    key={stat.value}
+                    className="s02-pop-in truncate font-dotmatrix text-base text-foreground tabular-nums"
+                  >
                     {stat.value}
                   </dd>
                   <dt className="truncate font-dotmatrix text-[0.65rem] tracking-wide text-muted-foreground uppercase">

@@ -35,24 +35,27 @@ export default function WizardDemo() {
 
 ## API
 
-- `className` — string. Additional classes merged onto the root element.
-- `children` — ReactNode. Content rendered inside the component, where it accepts children.
-- Native props — standard HTML attributes for the underlying element (such as `id`, `aria-label`, and event handlers) are forwarded where the component renders a native element.
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `steps` | `{ title: string; description?: string }[]` | — | Step list rendered in the progress header |
+| `step` | `number` | — | Controlled active step |
+| `defaultStep` | `number` | `0` | Initial step when uncontrolled |
+| `onStepChange` | `(step: number) => void` | — | Fired by Back/Next |
+| `onComplete` | `() => void` | — | Fired by Finish on the last step |
+| `children` | `(step: number) => ReactNode` | — | Render prop for the active step body |
+| `className` | `string` | — | Merged onto the root |
 
 ## Accessibility
 
-- Run state is written out in text (running, paused, blocked, done) — never color alone.
-- Approve / deny actions are real buttons reachable with Tab and operable with Enter or Space.
-- Interactive elements keep a visible focus-visible ring — it is never removed.
-- Icon-only controls carry an aria-label, and state is never conveyed by color alone.
-- Keyboard: `Tab` — Reach decision actions (approve, deny, undo).
+- The step list is an ordered list with `aria-current="step"` on the active item and the step counter restated in text.
+- Back/Next/Finish are native buttons with visible focus rings and disabled Back on the first step.
+- Step titles truncate instead of overflowing at 390px.
 
 ## Motion
 
-- State morphs (pending → approved, running → complete) fade and shift a few pixels with ease-smooth.
-- Spinners and breathing dots are the only continuous motion, and they stop when the state settles.
-- prefers-reduced-motion is honoured globally, so motion collapses for users who request it.
-- Transitions are eased tweens only — never spring physics.
+- The step panel swaps with a keyed 240ms item-in tween (fade + 3px rise), never an instant swap.
+- Completed dots pop their check in, the active dot gains a soft ring, connectors fade from border to brand, and the step counter rolls on change.
+- Buttons keep 44px touch targets below `sm`; all tweens collapse under `prefers-reduced-motion`.
 
 ## When to use
 

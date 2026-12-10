@@ -26,12 +26,12 @@ function EmptyState({
       data-slot="empty-state"
       data-variant={variant}
       className={cn(
-        "flex w-full max-w-md flex-col items-center gap-3 px-6 py-10 text-center",
+        "s02-pop-in flex w-full max-w-md flex-col items-center gap-3 px-6 py-10 text-center [animation-duration:var(--duration-menu)] motion-reduce:animate-none",
         variant === "framed" && "rounded-2xl bg-card shadow-[var(--shadow-card)]",
         className,
       )}
     >
-      <div className="grid size-11 place-items-center rounded-xl bg-muted/65 text-foreground shadow-[var(--shadow-surface)]">
+      <div className="grid size-11 place-items-center rounded-xl bg-muted/65 text-foreground shadow-[var(--shadow-surface)] transition-[background-color,color,transform] duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none">
         {icon ?? <Tray size={20} weight="light" aria-hidden />}
       </div>
       <div className="grid gap-1">
@@ -41,7 +41,12 @@ function EmptyState({
         </p>
       </div>
       {actionLabel ? (
-        <Button size="sm" variant="secondary" onClick={onAction} className="mt-1">
+        <Button
+          size="sm"
+          variant="secondary"
+          onClick={onAction}
+          className="mt-1 max-sm:min-h-11 active:scale-[0.98]"
+        >
           {actionLabel}
         </Button>
       ) : null}

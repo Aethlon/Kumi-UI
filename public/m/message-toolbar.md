@@ -32,6 +32,12 @@ import { MessageToolbar } from "@kumi/ui/message-toolbar"
 
 A labelled toolbar of real buttons with visible focus rings. Labels collapse to icon-only below the small breakpoint while keeping accessible names, so it stays usable at 390px.
 
+## Micro-interactions
+
+- Actions use 120ms press polish (scale 0.98 + tint) and 44px touch targets on small screens.
+- Copy success draws its check over 250ms and announces politely; a rejected clipboard write shakes the button once (200ms, never looping), shows a rose "Copy failed" label, and does not fire `onCopy`. No Clipboard API at all keeps the legacy `onCopy` behavior.
+- No long press: the toolbar is persistent and every action is already a visible button.
+
 ## When to use
 
 - Always-visible attached actions: reply, copy, react, forward.

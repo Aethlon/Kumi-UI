@@ -11,11 +11,46 @@ const STATUSES: { id: ReadingIndicatorStatus; label: string }[] = [
   { id: "typing", label: "Typing" },
 ]
 
+/* Living preview: advance the delivery state on a calm beat. It pauses on hover
+   or focus, hands over permanently on the first interaction, and stays static
+   under prefers-reduced-motion (the buttons still drive it by hand). */
+function useLivingLoop(step: () => void, intervalMs = 2600) {
+  const [paused, setPaused] = React.useState(false)
+  const [handedOver, setHandedOver] = React.useState(false)
+  const stepRef = React.useRef(step)
+  stepRef.current = step
+  const reduceMotion =
+    typeof window !== "undefined" &&
+    !!window.matchMedia?.("(prefers-reduced-motion: reduce)").matches
+
+  React.useEffect(() => {
+    if (paused || handedOver || reduceMotion) return
+    const timer = window.setInterval(() => stepRef.current(), intervalMs)
+    return () => window.clearInterval(timer)
+  }, [paused, handedOver, reduceMotion, intervalMs])
+
+  return {
+    "data-autoplay": handedOver ? "handed-over" : reduceMotion ? "static" : paused ? "paused" : "on",
+    onMouseEnter: () => setPaused(true),
+    onMouseLeave: () => setPaused(false),
+    onFocus: () => setPaused(true),
+    onBlur: () => setPaused(false),
+    onPointerDown: () => setHandedOver(true),
+    onKeyDown: () => setHandedOver(true),
+  }
+}
+
 export function ReadingIndicatorExample() {
   const [status, setStatus] = React.useState<ReadingIndicatorStatus>("seen")
+  const loop = useLivingLoop(() => {
+    setStatus((current) => {
+      const index = STATUSES.findIndex((entry) => entry.id === current)
+      return STATUSES[(index + 1) % STATUSES.length]?.id ?? "seen"
+    })
+  })
 
   return (
-    <div className="flex w-full min-w-0 max-w-md flex-1 flex-col gap-3">
+    <div {...loop} className="flex w-full min-w-0 max-w-md flex-1 flex-col gap-3">
       <div className="flex flex-col gap-3 rounded-2xl border border-border/35 bg-card p-4 shadow-[var(--shadow-surface)]">
         <p className="text-sm font-normal text-foreground">
           The patch is ready on the feature branch.

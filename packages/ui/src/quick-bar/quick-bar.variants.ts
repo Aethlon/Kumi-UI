@@ -7,7 +7,7 @@ export const quickBarVariants = cva(
       variant: {
         default: "border-border/35 bg-card",
         flush: "border-transparent bg-transparent p-0",
-        docked: "rounded-none border-x-0 border-b-0 bg-background",
+        docked: "rounded-none border-x-0 border-b-0 bg-background pb-[max(0.375rem,env(safe-area-inset-bottom))]",
       },
       size: {
         sm: "text-xs",

@@ -22,6 +22,12 @@ Aggregate counts for a swarm of agents: how many are running, waiting, done or f
 
 The aggregate status is exposed as an `AgentStatusPill` with text (never color alone), counts are plain text, and the meter carries an `aria-label` with done/total counts. Advance chips are native buttons with visible focus rings. Motion is color/opacity only and collapses under `prefers-reduced-motion`.
 
+## Motion
+
+- Count chips stagger once on mount and each reading rolls on change; the meter fill tweens with `--ease-smooth` and takes its tone from the aggregate status (brand running, amber waiting, emerald done, rose failed) while the pill prints the same meaning.
+- Advance chips keep a 44px touch target on small screens with `active:scale-95` press feedback.
+- `prefers-reduced-motion` collapses every tween to its end state.
+
 ## Do / Don't
 
 - Do pass real member statuses; the aggregate pill derives failed → waiting → running → done.

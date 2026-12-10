@@ -3,6 +3,26 @@ import { useState } from "react"
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest"
 
 import { Presence } from "./presence"
+import Example from "./examples/presence"
+
+/* jsdom has no real media query list; this stub lets a test choose whether the
+   user prefers reduced motion while autoplay is exercised. */
+function mockReducedMotion(reduced: boolean) {
+  const original = window.matchMedia
+  window.matchMedia = ((query: string) => ({
+    matches: reduced && query.includes("prefers-reduced-motion"),
+    media: query,
+    onchange: null,
+    addListener: () => undefined,
+    removeListener: () => undefined,
+    addEventListener: () => undefined,
+    removeEventListener: () => undefined,
+    dispatchEvent: () => false,
+  })) as typeof window.matchMedia
+  return () => {
+    window.matchMedia = original
+  }
+}
 
 afterEach(() => {
   cleanup()
@@ -117,6 +137,62 @@ describe("Presence", () => {
       vi.advanceTimersByTime(100)
     })
     expect(screen.queryByText("Toggleable")).toBeNull()
+  })
+
+  it("living example autoplays, pauses on hover and hands over on interaction", () => {
+    const restore = mockReducedMotion(false)
+    try {
+      const { container } = render(<Example />)
+      const root = container.firstElementChild as HTMLElement
+      expect(root.getAttribute("data-autoplay")).toBe("playing")
+      expect(screen.getByText("Presence panel")).toBeTruthy()
+
+      // One loop step: the panel exits (still mounted during the tween) and
+      // unmounts only after the exit duration elapses.
+      act(() => {
+        vi.advanceTimersByTime(2600)
+      })
+      expect(root.getAttribute("data-autoplay")).toBe("playing")
+      expect(screen.queryByText("Presence panel")).toBeTruthy()
+      act(() => {
+        vi.advanceTimersByTime(200)
+      })
+      expect(screen.queryByText("Presence panel")).toBeNull()
+
+      // Hover pauses the loop: nothing advances while the pointer rests.
+      fireEvent.pointerEnter(root)
+      expect(root.getAttribute("data-autoplay")).toBe("paused")
+      act(() => {
+        vi.advanceTimersByTime(5200)
+      })
+      expect(screen.queryByText("Presence panel")).toBeNull()
+
+      // The toggle hands the demo over permanently, even after the pointer leaves.
+      fireEvent.pointerLeave(root)
+      fireEvent.click(screen.getByRole("button", { name: "Mount panel" }))
+      expect(root.getAttribute("data-autoplay")).toBe("handed-over")
+      act(() => {
+        vi.advanceTimersByTime(5200)
+      })
+      expect(screen.getByText("Presence panel")).toBeTruthy()
+    } finally {
+      restore()
+    }
+  })
+
+  it("living example stays static under reduced motion", () => {
+    const restore = mockReducedMotion(true)
+    try {
+      const { container } = render(<Example />)
+      const root = container.firstElementChild as HTMLElement
+      expect(root.getAttribute("data-autoplay")).toBe("reduced")
+      act(() => {
+        vi.advanceTimersByTime(5200)
+      })
+      expect(screen.getByText("Presence panel")).toBeTruthy()
+    } finally {
+      restore()
+    }
   })
 
   it("reduced motion collapses durations to zero", () => {

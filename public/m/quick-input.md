@@ -37,7 +37,14 @@ export function Demo() {
 ## Accessibility
 
 - Field has a visually-hidden label; send arrow is labelled and disabled (not hidden) when empty.
-- Keyboard: `Enter` sends. Focus ring comes from the shared `Input`/`Button` primitives.
+- Keyboard: `Enter` sends (`enterKeyHint="send"` on mobile keyboards). Focus ring comes from the shared `Input`/`Button` primitives.
+- The arrow keeps a 44px touch target on phones.
+
+## Motion
+
+- The send arrow tweens between resting and ready states (opacity, a 0.95 → 1 scale, and brand ink) over 150ms `--ease-snappy`, and depresses to 0.98 while pressed.
+- The `boxed` variant eases its border toward `foreground/25` on focus-within; the shell respects the safe-area inset.
+- `prefers-reduced-motion` collapses every tween to its end state.
 
 ## Do / don't
 

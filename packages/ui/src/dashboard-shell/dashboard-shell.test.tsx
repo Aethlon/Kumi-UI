@@ -16,11 +16,17 @@ describe("DashboardShell", () => {
   })
 
   it("switches sections and the header title from the rail", () => {
-    render(<Example />)
+    const { container } = render(<Example />)
+    const root = container.querySelector('[data-slot="dashboard-shell"]') as HTMLElement
+    expect(root.getAttribute("data-autoplay")).toBe("static")
     fireEvent.click(screen.getByRole("button", { name: "Queue" }))
     expect(screen.getByRole("button", { name: "Queue" }).getAttribute("aria-current")).toBe("page")
     expect(screen.getByText("Queue panel")).toBeTruthy()
     expect(screen.getByText("Section / queue")).toBeTruthy()
+    expect(root.getAttribute("data-autoplay")).toBe("handed-over")
+    expect(
+      container.querySelector('[data-slot="dashboard-shell-nav-item"][data-active]'),
+    ).toBeTruthy()
   })
 
   it("collapses the composed sidebar rail", () => {

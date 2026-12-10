@@ -1,6 +1,12 @@
 # Blur text
 
-Word-by-word blur-to-clear heading reveal on entering view. Core components are the everyday primitives other Kumi surfaces compose from.
+Word- or character-level blur-to-clear reveal. Each unit rises inside its own
+overflow mask while its blur clears, staggered left to right on an eased tween.
+The mask reserves the final layout from the first frame, so nothing below the
+heading shifts.
+
+Built from the React Bits **Split Text** (words/chars granularity, capped
+stagger) and **Blur Text** (blur-to-clear) techniques, adapted to Kumi tokens.
 
 ## Installation
 
@@ -22,8 +28,13 @@ export default function BlurTextDemo() {
           className="text-2xl font-semibold tracking-tight text-foreground"
         />
       </h2>
-      <p className="text-sm font-normal text-muted-foreground">
-        Each word settles from a soft blur as the heading enters view.
+      <p>
+        <BlurText
+          text="Kinetic typography"
+          split="chars"
+          loop
+          className="font-dotmatrix text-xs tracking-[0.22em] text-muted-foreground uppercase"
+        />
       </p>
     </div>
   )
@@ -32,31 +43,52 @@ export default function BlurTextDemo() {
 
 ## API
 
-- `className` — string. Additional classes merged onto the root element.
-- `children` — ReactNode. Content rendered inside the component, where it accepts children.
-- Native props — standard HTML attributes for the underlying element (such as `id`, `aria-label`, and event handlers) are forwarded where the component renders a native element.
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `text` | `string` | required | Text to reveal. Whitespace is normalized for words and preserved for chars. |
+| `className` | `string` | - | Classes merged onto the root span. |
+| `delay` | `number` | `0` | Seconds before the first unit starts. |
+| `stagger` | `number` | `0.06` | Seconds between units. Compressed automatically so the whole line stays under ~0.72s of stagger. |
+| `split` | `"words" \| "chars"` | `"words"` | Reveal granularity. |
+| `loop` | `boolean` | `false` | Continuously enter and exit. |
+| `loopDelayMs` | `number` | `2200` | Hold time between loop cycles. |
 
 ## Accessibility
 
-- Every interactive element keeps a visible focus-visible ring (ring-3, ring/50) — never removed.
-- Icon-only controls need an aria-label; status must never be conveyed by color alone.
-- Keyboard: `Tab` — Move focus to the control; `Enter / Space` — Activate the focused control.
+- The root carries the final text as its accessible name (`aria-label`); every
+  animated unit and mask is `aria-hidden`, so assistive tech never hears the
+  scrambled intermediate state.
+- The reveal is decorative: the final text is always in the DOM and in the
+  accessibility tree from the first render.
+- `prefers-reduced-motion: reduce` renders the final state immediately, with no
+  blur, rise or loop.
+- The loop pauses on hover and on focus, and resumes when the pointer or focus
+  leaves.
 
 ## Motion
 
-- Micro-interactions use ease-snappy (250ms); entrances use ease-smooth (550ms) — eased tweens only, never spring physics.
-- prefers-reduced-motion collapses animation globally; new motion must not fight it.
+- Enter: `opacity 0 → 1`, `translateY(115% → 0)` inside an overflow mask,
+  `blur(6px) → 0`, on the shared `ease-smooth` tween.
+- Exit: the reverse with `ease-exit`, faster than the entrance.
+- Only `transform`, `opacity` and `filter` animate; the mask owns layout, so no
+  reflow occurs while the text moves.
+- Long strings compress the stagger and drop the blur past the unit limit
+  (32 words / 64 chars), so the reveal never drags.
 
 ## When to use
 
-- Everyday product actions and labels.
-- Compose primitives before reaching for a domain component.
+- Headings and hero lines that should resolve rather than pop in.
+- Short labels where a character-level settle reads as precision.
 
 ## When not to use
 
-- For domain workflows — use the Conversation, Composer or Agents families.
+- Body copy or anything a reader must start reading immediately.
+- Long paragraphs: the per-unit masks are for display type, not prose.
+- When the text is the only carrier of a live status update; use text-scramble
+  or streaming-text for that.
 
 ## Related
 
-- [`sparkles`](#/docs/sparkles) — Sparkles
-- [`copy-button`](#/docs/copy-button) — Copy button
+- [`text-scramble`](#/docs/text-scramble) - deterministic decode reveal
+- [`streaming-text`](#/docs/streaming-text) - incremental stream with a caret
+- [`marquee`](#/docs/marquee) - continuous ticker

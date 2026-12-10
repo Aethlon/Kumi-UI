@@ -53,6 +53,6 @@ Slots: `badge-row`, `badge-row-item`, `badge-row-overflow`. An empty `items` arr
 
 ## Micro-interactions
 
-- Badges pop in over 200ms when they mount (e.g. a tag is added).
-- The overflow `+N` count re-keys and pops over 250ms whenever the hidden count changes (`data-count`); the accessible name is always "N more".
+- Badges reveal (fade + 8px rise, `s02-reveal`) over 200ms when they mount (e.g. a tag is added).
+- The overflow `+N` count re-keys and reveals over 250ms whenever the hidden count changes (`data-count`); the accessible name is always "N more".
 - Count motion is decoration only: the folded count is text and is announced live by the example readout.

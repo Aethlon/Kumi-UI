@@ -25,15 +25,14 @@ export default function SkeletonTextDemo() {
 
 ## API
 
+- `lines` — number (3). Line count; negative or fractional values are clamped to a whole count.
 - `className` — string. Additional classes merged onto the root element.
-- `children` — ReactNode. Content rendered inside the component, where it accepts children.
-- Native props — standard HTML attributes for the underlying element (such as `id`, `aria-label`, and event handlers) are forwarded where the component renders a native element.
+- The root is `aria-hidden`; pair it with visible or screen-reader text that says what is loading.
 
 ## Accessibility
 
-- Every interactive element keeps a visible focus-visible ring (ring-3, ring/50) — never removed.
-- Icon-only controls need an aria-label; status must never be conveyed by color alone.
-- Keyboard: `Tab` — Move focus to the control; `Enter / Space` — Activate the focused control.
+- Decorative by design: the placeholder is hidden from assistive tech and the loading message lives in the surrounding text.
+- The shimmer stops under reduced motion and on phone viewports, leaving static matte lines.
 
 ## Motion
 

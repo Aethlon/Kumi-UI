@@ -4,6 +4,7 @@ import { afterEach, describe, expect, it } from "vitest"
 
 import { MasonryGrid } from "./masonry-grid"
 import { masonryGridVariants } from "./masonry-grid.variants"
+import Example from "./examples/masonry-grid"
 
 afterEach(cleanup)
 
@@ -67,5 +68,17 @@ describe("MasonryGrid", () => {
     expect(screen.queryByText("Card 2")).toBeNull()
     fireEvent.click(screen.getByRole("button", { name: "Add card" }))
     expect(screen.getByText("Card 2")).toBeTruthy()
+  })
+
+  it("staggers items in and parks the living example under reduced motion", () => {
+    const { container } = render(<Example />)
+    expect(container.querySelector('[data-slot="masonry-grid"]')?.className).toContain(
+      "s02-list-in",
+    )
+
+    const stage = container.querySelector("[data-autoplay]")
+    expect(stage?.getAttribute("data-autoplay")).toBe("static")
+    fireEvent.pointerDown(stage as Element)
+    expect(stage?.getAttribute("data-autoplay")).toBe("handed-over")
   })
 })

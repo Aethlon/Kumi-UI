@@ -72,12 +72,13 @@ function DashboardShell({
                 key={item.id}
                 type="button"
                 data-slot="dashboard-shell-nav-item"
+                data-active={selected || undefined}
                 aria-current={selected ? "page" : undefined}
                 onClick={() => select(item)}
                 className={cn(
-                  "flex items-center gap-2 rounded-lg px-2.5 py-1.5 text-left text-sm font-normal outline-none transition-[background-color,color] duration-200 ease-[var(--ease-snappy)] focus-visible:ring-3 focus-visible:ring-ring/50",
+                  "relative flex min-h-11 items-center gap-2 rounded-lg px-2.5 py-1.5 text-left text-sm font-normal outline-none transition-[background-color,color,transform] duration-200 ease-[var(--ease-snappy)] before:absolute before:inset-y-2 before:start-0 before:w-0.5 before:origin-center before:scale-y-0 before:rounded-full before:bg-brand before:transition-transform before:duration-200 before:ease-[var(--ease-snappy)] focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-[0.98] sm:min-h-0",
                   selected
-                    ? "bg-accent text-foreground"
+                    ? "bg-accent text-foreground before:scale-y-100"
                     : "text-muted-foreground hover:bg-accent/60 hover:text-foreground",
                 )}
               >
@@ -96,7 +97,10 @@ function DashboardShell({
 
   const defaultHeader = (
     <>
-      <span className="min-w-0 truncate text-sm font-normal text-foreground">
+      <span
+        key={activeId}
+        className="s02-pop-in min-w-0 truncate text-sm font-normal text-foreground [animation-duration:var(--duration-tooltip-in)] motion-reduce:animate-none"
+      >
         {activeItem?.label ?? "Dashboard"}
       </span>
       {headerMeta ? (

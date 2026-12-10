@@ -31,6 +31,12 @@ import { ChildRunRow } from "@kumi/ui/child-run-row"
 - Depth is also exposed as `data-depth` so assistive tech and tests can read nesting.
 - Motion is a snappy eased hover tween only, reduced-motion safe.
 
+## Motion
+
+- The progress meter grows from zero (`500ms`, `--ease-smooth`) and the percent readout re-reveals on change; status pills tween their tone.
+- Rows stagger in by depth (40ms per level, capped at 240ms).
+- The example rotates statuses and Builder progress every 2.4s, pauses on hover/focus, hands over on the first open, and never loops under `prefers-reduced-motion`.
+
 ## Do / Don't
 
 - Do keep sibling depths monotonic within each parent group.

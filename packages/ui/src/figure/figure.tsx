@@ -13,6 +13,8 @@ function Figure({
   return (
     <figure
       data-slot="figure"
+      data-variant={variant ?? "default"}
+      data-align={align ?? "start"}
       className={cn(figureVariants({ variant, align }), className)}
       {...props}
     >

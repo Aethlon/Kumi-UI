@@ -1,6 +1,8 @@
-import { AnimatePresence, motion } from "motion/react"
+import { AnimatePresence, motion, useReducedMotion } from "motion/react"
 import { Moon, Sun } from "@phosphor-icons/react"
 import type { VariantProps } from "class-variance-authority"
+
+import { cn } from "@kumi/utils"
 
 import { Button, buttonVariants } from "../button/button"
 import {
@@ -24,6 +26,9 @@ const LABELS: Record<Theme, string> = {
  * name next to the icon. A tooltip announces the action and the
  * current theme. Icons are Phosphor (light) — the lib icon wrappers
  * currently export no Moon/Sun equivalents.
+ *
+ * The icon swap is a 180ms rotate-and-fade tween (--ease-snappy). Under
+ * prefers-reduced-motion the swap is instant: no rotation, zero duration.
  */
 function ThemeToggle({
   variant = "icon",
@@ -35,6 +40,7 @@ function ThemeToggle({
   className?: string
 }) {
   const { theme, setTheme } = useTheme()
+  const reduceMotion = useReducedMotion()
 
   function cycle() {
     const next = ORDER[(ORDER.indexOf(theme) + 1) % ORDER.length]
@@ -57,26 +63,50 @@ function ThemeToggle({
       onClick={cycle}
       aria-label={tooltipLabel}
       data-slot="theme-toggle"
-      className={className}
+      data-theme={theme}
+      data-motion={reduceMotion ? "instant" : "animated"}
+      className={cn(
+        "max-sm:min-h-11 active:scale-[0.96] active:bg-accent",
+        variant === "icon" && "max-sm:min-w-11",
+        className,
+      )}
     >
       <span
+        data-slot="theme-toggle-icon"
         className="relative inline-flex size-4 shrink-0 items-center justify-center"
         aria-hidden
       >
-        <AnimatePresence mode="wait" initial={false}>
-          <motion.span
-            key={theme}
+        {reduceMotion ? (
+          <span
+            data-icon={theme}
             className="absolute inset-0 flex items-center justify-center"
-            initial={{ opacity: 0, scale: 0.6 }}
-            animate={{ opacity: 1, scale: 1 }}
-            exit={{ opacity: 0, scale: 0.6 }}
-            transition={{ duration: 0.15, ease: [0.25, 1, 0.5, 1] }}
           >
             {icon}
-          </motion.span>
-        </AnimatePresence>
+          </span>
+        ) : (
+          <AnimatePresence mode="wait" initial={false}>
+            <motion.span
+              key={theme}
+              data-icon={theme}
+              className="absolute inset-0 flex items-center justify-center"
+              initial={{ opacity: 0, rotate: -90, scale: 0.7 }}
+              animate={{ opacity: 1, rotate: 0, scale: 1 }}
+              exit={{ opacity: 0, rotate: 90, scale: 0.7 }}
+              transition={{ duration: 0.18, ease: [0.25, 1, 0.5, 1] }}
+            >
+              {icon}
+            </motion.span>
+          </AnimatePresence>
+        )}
       </span>
-      {variant === "labeled" ? <span>{LABELS[theme]}</span> : null}
+      {variant === "labeled" ? (
+        <span
+          data-slot="theme-toggle-label"
+          className="transition-opacity duration-150 ease-[var(--ease-snappy)] motion-reduce:transition-none"
+        >
+          {LABELS[theme]}
+        </span>
+      ) : null}
     </Button>
   )
 

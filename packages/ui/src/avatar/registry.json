@@ -9,7 +9,7 @@
   "status": "stable",
   "files": [
     {
-      "path": "packages/ui/src/core/avatar/avatar.tsx",
+      "path": "packages/ui/src/avatar/avatar.tsx",
       "type": "registry:ui"
     }
   ],
@@ -21,6 +21,10 @@
     "reducedMotion": true
   },
   "dependencies": [
-    "@base-ui/react"
-  ]
+    "@base-ui/react",
+    "class-variance-authority"
+  ],
+  "variants": {
+    "tone": ["default", "emerald", "amber", "rose", "sky", "violet"]
+  }
 }

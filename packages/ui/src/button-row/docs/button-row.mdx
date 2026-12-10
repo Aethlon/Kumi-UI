@@ -40,7 +40,13 @@ Slot: `button-row`.
 ## Accessibility
 
 - The row creates no focusables of its own; child buttons keep their focus rings.
-- Wraps at 390px so no button is pushed off-screen.
+- Wraps at 390px so no button is pushed off-screen; `wrap={false}` scrolls horizontally with `overscroll-x-contain`.
+- On coarse pointers, `Button` children grow to 44px targets through the row's `pointer-coarse` descendant rule.
+
+## Motion
+
+- The row itself only tweens color; child buttons own their press scale and eased transitions.
+- The living example autoplays the alignment every ~2.6s: it pauses on hover/focus, hands over permanently on the first interaction, and stays static under `prefers-reduced-motion`.
 
 ## Do / don't
 

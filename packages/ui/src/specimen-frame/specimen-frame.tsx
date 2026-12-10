@@ -31,19 +31,21 @@ function SpecimenFrame({
       {hasHeader ? (
         <header
           data-slot="specimen-frame-header"
-          className="flex min-w-0 items-center gap-3 border-b border-border/35 bg-muted/40 px-4 py-2.5"
+          className="s02-list-in flex min-w-0 items-center gap-3 border-b border-border/35 bg-muted/40 px-4 py-2.5"
         >
           {index ? (
             <span
+              key={index}
               data-slot="specimen-frame-index"
-              className="shrink-0 rounded-md border border-border/35 bg-background px-1.5 py-0.5 font-dotmatrix text-xs text-muted-foreground"
+              className="s02-check-pop shrink-0 rounded-md border border-border/35 bg-background px-1.5 py-0.5 font-dotmatrix text-xs text-muted-foreground tabular-nums"
             >
               {index}
             </span>
           ) : null}
-          <div className="flex min-w-0 flex-1 flex-col gap-0.5">
+          <div className="s02-list-in flex min-w-0 flex-1 flex-col gap-0.5">
             {label ? (
               <span
+                key={String(label)}
                 data-slot="specimen-frame-label"
                 className="truncate text-sm font-normal text-foreground"
               >
@@ -52,6 +54,7 @@ function SpecimenFrame({
             ) : null}
             {description ? (
               <span
+                key={String(description)}
                 data-slot="specimen-frame-description"
                 className="truncate text-xs font-normal text-muted-foreground"
               >
@@ -61,6 +64,7 @@ function SpecimenFrame({
           </div>
           {meta ? (
             <span
+              key={meta}
               data-slot="specimen-frame-meta"
               className="shrink-0 font-dotmatrix text-xs tracking-wider text-muted-foreground uppercase"
             >

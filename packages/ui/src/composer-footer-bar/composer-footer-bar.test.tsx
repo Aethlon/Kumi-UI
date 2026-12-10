@@ -37,4 +37,14 @@ describe("ComposerFooterBar", () => {
     expect(composerFooterBarVariants({ variant: "flush" })).toContain("border-t")
     expect(composerFooterBarVariants({ variant: "flush" })).toContain("border-border/35")
   })
+
+  it("marks the counter slot with an eased color tween and safe-area flush padding", () => {
+    const { container } = render(<ComposerFooterBar counter="42/280" />)
+    const counter = container.querySelector('[data-slot="composer-footer-bar-counter"]')
+    expect(counter?.textContent).toBe("42/280")
+    expect(counter?.className).toContain("tabular-nums")
+    expect(counter?.className).toContain("transition-colors")
+    expect(composerFooterBarVariants({ variant: "flush" })).toContain("safe-area-inset-bottom")
+    expect(composerFooterBarVariants({ variant: "default" })).toContain("motion-reduce:transition-none")
+  })
 })

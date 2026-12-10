@@ -50,6 +50,8 @@ export default function CodeComposerExample() {
 ## Motion
 
 - The surface lifts its shadow on focus-within (200ms, ease-smooth); the textarea auto-grows to its content.
+- The footer state line swaps with a keyed `s02-pop-in` when the composer becomes ready, and the language badge updates politely.
+- The example cycles its code preset and language every 3s, pausing on hover/focus and handing over permanently on first interaction; it stays static under reduced motion.
 - Send / stop states cross-fade in the same control — the bar never changes size.
 - prefers-reduced-motion is honoured globally, so motion collapses for users who request it.
 - Transitions are eased tweens only — never spring physics.

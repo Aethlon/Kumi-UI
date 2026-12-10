@@ -60,7 +60,7 @@ function FullComposer({
   const modeHint = MODE_HINT[currentMode]
 
   return (
-    <div id={id} data-slot="full-composer" className={cn(fullComposerVariants({ variant, size }), className)}>
+    <div id={id} data-slot="full-composer" data-mode={currentMode} data-streaming={streaming || undefined} className={cn(fullComposerVariants({ variant, size }), className)}>
       <div className="mb-2 flex min-w-0 flex-wrap items-center gap-2 px-0.5">
         <span className="truncate text-sm font-normal text-foreground">{title}</span>
         <span className="ml-auto flex min-w-0 shrink-0 items-center gap-1.5">
@@ -85,11 +85,24 @@ function FullComposer({
           ) : undefined
         }
         leftActions={
-          <Button type="button" variant="ghost" size="icon-sm" aria-label="Attach a file" disabled={disabled || streaming} onClick={attachNext} className="shrink-0 text-muted-foreground">
+          <Button type="button" variant="ghost" size="icon-sm" aria-label="Attach a file" disabled={disabled || streaming} onClick={attachNext} className="size-11 shrink-0 text-muted-foreground transition-[background-color,color,transform] duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none active:scale-[0.98] sm:size-8">
             <Paperclip size={15} weight="light" aria-hidden />
           </Button>
         }
-        footer={<span className="truncate">{streaming ? "AGENT IS RUNNING \u00b7 ENTER IS PAUSED" : modeHint}</span>}
+        footer={
+          <span
+            key={streaming ? "streaming" : currentMode}
+            data-streaming={streaming || undefined}
+            className="s02-pop-in inline-flex min-w-0 items-center gap-1.5 truncate"
+            aria-live="polite"
+          >
+            <span
+              aria-hidden
+              className={streaming ? "s02-breathe size-1.5 shrink-0 rounded-full bg-brand" : "size-1.5 shrink-0 rounded-full bg-muted-foreground/50"}
+            />
+            <span className="truncate">{streaming ? "AGENT IS RUNNING \u00b7 ENTER IS PAUSED" : modeHint}</span>
+          </span>
+        }
       />
     </div>
   )

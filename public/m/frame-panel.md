@@ -37,6 +37,7 @@ Slots: `frame-panel`, `frame-panel-body`, plus the nested `frame-header` / `fram
 
 - Renders a `<section>`; pass `aria-label` when the panel needs a landmark name distinct from its visible title.
 - Header/footer actions are real buttons with visible focus rings; body copy truncates/wraps at 390px.
+- Header and footer strips collapse and expand with an inline `grid-template-rows` reveal (320ms in, 200ms out); collapsed strips are `inert` while their exit finishes.
 - Transitions collapse under `prefers-reduced-motion`.
 
 ## Do / don't

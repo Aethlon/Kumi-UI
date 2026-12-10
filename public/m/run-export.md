@@ -33,3 +33,9 @@ import { RunExport } from "@kumi/ui/run-export"
 
 - Do pass explicit `payloads` from real run data — generated defaults are a demo scaffold.
 - Don't copy silently when the checkbox is off; preview-only is a deliberate, visible mode.
+
+## Motion
+
+- The format badge and preview swap with a short reveal when the format changes; copied feedback pops with its state word.
+- The format menu follows the overlay contract (staged menu enter/exit) and stays inside `max-w-[calc(100vw-2rem)]` at 390px.
+- Trigger and menu rows keep 44px touch targets on phones; reduced motion collapses menu and reveal motion.

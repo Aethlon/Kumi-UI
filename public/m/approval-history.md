@@ -16,7 +16,14 @@ npx shadcn@latest add @kumi/approval-history
 
 ## Accessibility
 
-Interactive rows and actions are real buttons with visible text labels and the standard `focus-visible:ring-3 focus-visible:ring-ring/50` ring, so the full flow is keyboard reachable without a custom key handler. Status is always written out in text (never colour-only) and times and IDs use `font-dotmatrix`. A status line uses `aria-live="polite"` where the component reports an outcome. Motion is limited to short eased colour/opacity transitions (`--ease-snappy`); there is no auto-playing animation to disable, and the global reduced-motion rules collapse what remains.
+Interactive rows and actions are real buttons with visible text labels and the standard `focus-visible:ring-3 focus-visible:ring-ring/50` ring, so the full flow is keyboard reachable without a custom key handler. Status is always written out in text (never colour-only) and times and IDs use `font-dotmatrix`. A status line uses `aria-live="polite"` where the component reports an outcome.
+
+## Motion
+
+- Changing the filter re-enters the list with a staggered entrance (`s02-list-in`, keyed by filter) instead of snapping rows.
+- Decision icons pop on mount (`s02-check-pop`) and carry emerald approved, rose denied, amber pending, muted expired - always beside the printed badge.
+- Filter chips tween background/color/scale over 200 ms with `--ease-snappy`, keep 44px touch targets, and the empty state pops in.
+- `prefers-reduced-motion` collapses every entrance to its end state.
 
 ## When to use
 

@@ -23,7 +23,14 @@ A split send control for composers: a primary send button plus a chevron that op
 
 ## Accessibility
 
-The chevron exposes `aria-haspopup="menu"` and `aria-expanded`; the popup is a `role="menu"` with `menuitem` children, closes on Escape and on outside pointer down, and every control keeps a visible focus ring.
+The chevron exposes `aria-haspopup="menu"` and `aria-expanded`; the popup is a `role="menu"` with `menuitem` children, closes on Escape and on outside pointer down, and every control keeps a visible focus ring. Arrow keys move focus between menu items once the menu is open, and the closed menu is `aria-hidden` + `inert` so it leaves the tab order. Items and the split controls keep 44px touch targets on phones.
+
+## Motion
+
+- The menu stages its entrance and exit with `s02-menu-in` / `s02-menu-out` driven by `data-open` / `data-closed` (the exit runs before the menu unmounts), and its items stagger with `s02-list-in`.
+- The chevron rotates 180° on open over 200ms `--ease-snappy`; items depress to 0.98 on press and ease their hover highlight (150ms).
+- `prefers-reduced-motion` collapses the staging, stagger, rotation and press tweens to their end state.
+- The living example opens the real menu and picks an option every ~2.6s, pauses on hover or focus, and hands over permanently once you interact.
 
 ## Do / don't
 

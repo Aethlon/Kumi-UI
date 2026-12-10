@@ -53,10 +53,11 @@ export default function ApprovalGatesDemo() {
 
 ## Motion
 
-- State morphs (pending → approved, running → complete) fade and shift a few pixels with ease-smooth.
-- Spinners and breathing dots are the only continuous motion, and they stop when the state settles.
-- prefers-reduced-motion is honoured globally, so motion collapses for users who request it.
-- Transitions are eased tweens only — never spring physics.
+- The top gate card pops in on every gate change (`s02-pop-in`, keyed by gate id) and the stacked deck layers settle with it.
+- Context and decided-entry details reveal inline with `grid-template-rows: 0fr → 1fr` plus opacity over `--duration-layout` with `--ease-smooth`; closed content is `inert`, so focus never enters it.
+- Pager, context and history controls tween hover/press states over 150–200 ms with `--ease-snappy`, keep 44px touch targets and focus-visible rings; history rows enter with one stagger.
+- Risk reads as a colored dot (emerald low / amber medium / rose high) beside the printed level, and decision icons carry emerald (approved) and rose (rejected).
+- prefers-reduced-motion is honoured globally, so every entrance collapses to its end state.
 
 ## When to use
 

@@ -4,6 +4,7 @@ import { afterEach, describe, expect, it } from "vitest"
 
 import { PageFooter } from "./page-footer"
 import { pageFooterVariants } from "./page-footer.variants"
+import Example from "./examples/page-footer"
 
 afterEach(cleanup)
 
@@ -65,5 +66,24 @@ describe("PageFooter", () => {
     expect(screen.getByText("Page 1 of 3")).toBeTruthy()
     fireEvent.click(screen.getByRole("button", { name: "Next page" }))
     expect(screen.getByText("Page 2 of 3")).toBeTruthy()
+  })
+
+  it("stages the secondary slot and parks the living example under reduced motion", () => {
+    const { container } = render(<Example />)
+    expect(container.querySelector('[data-slot="page-footer-content"]')?.className).toContain(
+      "s02-list-in",
+    )
+
+    const stage = container.querySelector("[data-autoplay]")
+    expect(stage?.getAttribute("data-autoplay")).toBe("static")
+    fireEvent.pointerDown(stage as Element)
+    expect(stage?.getAttribute("data-autoplay")).toBe("handed-over")
+  })
+
+  it("moves the page from the pagination controls", () => {
+    render(<Example />)
+    fireEvent.click(screen.getByRole("button", { name: "3" }))
+    expect(screen.getByText(/25-36 of 48 runs/)).toBeTruthy()
+    expect(screen.getByRole("button", { name: "3" }).getAttribute("aria-current")).toBe("page")
   })
 })

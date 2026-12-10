@@ -34,4 +34,26 @@ describe("edit-last-message", () => {
     expect(onSave).not.toHaveBeenCalled()
     expect(screen.getByText("Keep me")).toBeTruthy()
   })
+
+  it("swaps display and editing states with staged reveal classes", () => {
+    const { container } = render(<EditLastMessage defaultMessage="Original" />)
+    const root = () => container.querySelector('[data-slot="edit-last-message"]')
+
+    expect(root()?.getAttribute("data-state")).toBe("display")
+    expect(container.querySelector('[class*="motion-reduce:transition-none"]')).toBeTruthy()
+
+    fireEvent.click(screen.getByRole("button", { name: "Edit last message" }))
+    expect(root()?.getAttribute("data-state")).toBe("editing")
+    expect(root()?.className).toContain("s02-reveal")
+    expect(screen.getByText(/Enter save/)).toBeTruthy()
+  })
+
+  it("marks the edited badge with an amber dot after saving", () => {
+    const { container } = render(<EditLastMessage defaultMessage="Original" onSave={() => {}} />)
+    fireEvent.click(screen.getByRole("button", { name: "Edit last message" }))
+    fireEvent.change(screen.getByLabelText("Edit last message"), { target: { value: "Revised" } })
+    fireEvent.keyDown(screen.getByLabelText("Edit last message"), { key: "Enter" })
+    expect(screen.getByText("edited")).toBeTruthy()
+    expect(container.querySelector(".bg-rx-amber")).toBeTruthy()
+  })
 })

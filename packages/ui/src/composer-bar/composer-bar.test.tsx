@@ -42,4 +42,21 @@ describe("ComposerBar", () => {
     expect(classes).toContain("rounded-none")
     expect(classes).toContain("border-border/35")
   })
+
+  it("reveals the attachment row through the grid-rows tween", () => {
+    const { container, rerender } = render(<ComposerBar>content</ComposerBar>)
+    let reveal = container.querySelector(".grid-rows-\\[0fr\\]")
+    expect(reveal).toBeTruthy()
+    expect(reveal?.className).toContain("transition-[grid-template-rows,opacity]")
+    rerender(<ComposerBar attachments={<span>brief.md</span>}>content</ComposerBar>)
+    reveal = container.querySelector(".grid-rows-\\[1fr\\]")
+    expect(reveal).toBeTruthy()
+    expect(screen.getByText("brief.md")).toBeTruthy()
+    expect(screen.getByText("brief.md").closest(".s02-reveal")).toBeTruthy()
+    expect(container.querySelector(".s02-reveal")).toBeTruthy()
+  })
+
+  it("flush variant respects the safe-area inset", () => {
+    expect(composerBarVariants({ variant: "flush" })).toContain("safe-area-inset-bottom")
+  })
 })

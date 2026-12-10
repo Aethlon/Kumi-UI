@@ -60,3 +60,10 @@ export default function ToggleGroupDemo() {
 
 - [`badge`](#/docs/badge) — Badge
 - [`chip`](#/docs/chip) — Chip
+
+## Micro-interactions
+
+- Items press at scale(0.98) over 150ms `--ease-snappy`; background, border and color transition over the same token so the pressed tint animates instead of snapping.
+- A pressed item keeps a hairline ring and foreground text, so selection survives even when motion is off.
+- Items are 44px tall on touch widths.
+- State is carried by `aria-pressed` (plus the tint and ring), never by motion alone.

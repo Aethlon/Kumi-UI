@@ -33,20 +33,24 @@ export default function ResizableDemo() {
 
 ## API
 
+- `left` / `right` — ReactNode. Content for pane A and pane B.
+- `defaultSplit` — number (42). Uncontrolled initial size of pane A, as a percentage.
+- `split` / `onSplitChange` — controlled size of pane A and its change callback (drag, keyboard or collapse).
+- `minSplit` / `maxSplit` — number (20 / 80). Clamp for pane A.
 - `className` — string. Additional classes merged onto the root element.
-- `children` — ReactNode. Content rendered inside the component, where it accepts children.
-- Native props — standard HTML attributes for the underlying element (such as `id`, `aria-label`, and event handlers) are forwarded where the component renders a native element.
 
 ## Accessibility
 
-- Every interactive element keeps a visible focus-visible ring (ring-3, ring/50) — never removed.
-- Icon-only controls need an aria-label; status must never be conveyed by color alone.
-- Keyboard: `Tab` — Move focus to the control; `Enter / Space` — Activate the focused control.
+- The divider is a focusable `role="separator"` with `aria-valuenow`, `aria-valuemin`, `aria-valuemax` and `aria-valuetext`; its orientation follows the layout (vertical beside two columns, horizontal when stacked at 390px).
+- Keyboard: `ArrowLeft` / `ArrowRight` (or `ArrowUp` / `ArrowDown` when stacked) move the split, `Shift` moves in larger steps, `Home` / `End` jump to the limits, `Enter` collapses and restores pane A.
+- The divider carries a 44px invisible hit strip on touch screens; pane A is `inert` and hidden from assistive tech while collapsed.
+- Focus-visible ring (ring-3, ring/50) is never removed.
 
 ## Motion
 
-- Micro-interactions use ease-snappy (250ms); entrances use ease-smooth (550ms) — eased tweens only, never spring physics.
-- prefers-reduced-motion collapses animation globally; new motion must not fight it.
+- Dragging tracks the pointer 1:1 with no transition; keyboard moves and collapse tween on `--ease-smooth` (200ms).
+- Micro-interactions use ease-snappy (250ms) — eased tweens only, never spring physics.
+- prefers-reduced-motion collapses animation globally; the divider still works at its end state.
 
 ## When to use
 

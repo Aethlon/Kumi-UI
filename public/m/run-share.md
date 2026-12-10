@@ -28,6 +28,12 @@ import { RunShare } from "@kumi/ui/run-share"
 - Copied state is announced via `aria-live` text and a check icon, never colour alone.
 - Clipboard failures are guarded — feedback still shows, so assistive tech never hears silence.
 
+## Motion
+
+- Copy feedback tweens: the check icon pops in, the footnote crossfades, and the card border shifts to an emerald tint while `copied` is true.
+- The copy button transitions its tone, gives press feedback, and grows to a 44px touch target on phones.
+- Reduced motion collapses the tweens; the Copied text still updates immediately.
+
 ## Do / Don't
 
 - Do pass canonical URLs without tracking params or tokens.

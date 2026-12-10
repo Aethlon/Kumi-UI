@@ -13,17 +13,17 @@ describe("ClusterLayout", () => {
     expect(screen.getByText(/1 selected/i)).toBeTruthy()
   })
 
-  it("changes justification and toggles tags", () => {
+  it("toggles tags and hands the living loop over", () => {
     const { container } = render(<Example />)
-    fireEvent.click(screen.getByRole("button", { name: "Spread" }))
-    const cluster = container.querySelector('[data-slot="cluster-layout"]')
-    expect(cluster?.getAttribute("data-justify")).toBe("between")
+    const stage = container.firstElementChild as HTMLElement
+    expect(stage.getAttribute("data-autoplay")).toBe("static")
 
     const tag = screen.getByRole("button", { name: "Telemetry" })
     expect(tag.getAttribute("aria-pressed")).toBe("false")
     fireEvent.click(tag)
     expect(tag.getAttribute("aria-pressed")).toBe("true")
     expect(screen.getByText(/2 selected/i)).toBeTruthy()
+    expect(stage.getAttribute("data-autoplay")).toBe("handed-over")
   })
 
   it("applies alignment and gap classes", () => {

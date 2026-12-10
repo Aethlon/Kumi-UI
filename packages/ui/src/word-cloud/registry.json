@@ -20,7 +20,7 @@
     "responsive": true,
     "reducedMotion": true
   },
-  "dependencies": ["class-variance-authority"],
+  "dependencies": ["class-variance-authority", "motion"],
   "registryDependencies": ["@kumi/utils"],
   "tags": ["word-cloud", "frequency", "weighted", "text", "terms"],
   "variants": { "variant": ["default", "mono"], "size": ["sm", "md", "lg"] }

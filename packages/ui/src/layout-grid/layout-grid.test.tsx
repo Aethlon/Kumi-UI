@@ -11,18 +11,19 @@ describe("LayoutGrid", () => {
     expect(grid?.getAttribute("data-variant")).toBe("three")
     expect(screen.getByText("Alpha")).toBeTruthy()
     expect(screen.getAllByText(/Panel cell/)).toHaveLength(6)
+    expect(screen.getByText("Pattern three / Active Alpha")).toBeTruthy()
+    expect(container.querySelector('[data-autoplay="static"]')).toBeTruthy()
   })
 
-  it("switches pattern and marks the clicked cell active", () => {
+  it("marks the clicked cell active and hands the loop over", () => {
     const { container } = render(<Example />)
-    fireEvent.click(screen.getByRole("button", { name: "12-col" }))
-    const grid = container.querySelector('[data-slot="layout-grid"]')
-    expect(grid?.getAttribute("data-variant")).toBe("twelve")
-
-    fireEvent.click(screen.getByText("Charlie"))
-    expect(screen.getByText("Active / Charlie")).toBeTruthy()
+    fireEvent.click(screen.getByRole("button", { name: /Charlie/ }))
+    expect(screen.getByText("Pattern three / Active Charlie")).toBeTruthy()
     const active = container.querySelector('[data-active="true"]')
     expect(active?.textContent).toContain("Charlie")
+
+    fireEvent.pointerDown(container.querySelector("[data-autoplay]") as HTMLElement)
+    expect(container.querySelector('[data-autoplay="handed-over"]')).toBeTruthy()
   })
 
   it("applies a column span to items in the twelve-column pattern", () => {

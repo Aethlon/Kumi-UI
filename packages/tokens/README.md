@@ -56,7 +56,7 @@ In this repo (Stage 1, relative imports — no workspace/tsconfig alias yet):
 | Path | Contents |
 | --- | --- |
 | `src/primitives/colors.css` | `--s02-*` neutral/brand/aurora/reactive ramps |
-| `src/primitives/typography.css` | OpenMono `@font-face` (CDN) |
+| `src/primitives/typography.css` | Mono stack marker (system mono, no webfont) |
 | `src/primitives/spacing.css` | `--space-*` scale + layout measures |
 | `src/primitives/radius.css` | `--radius` + dark `--shadow-*` elevation |
 | `src/semantic/{surfaces,foregrounds,borders,states}.css` | Dark `:root` semantics, grouped |

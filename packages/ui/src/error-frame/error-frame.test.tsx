@@ -24,13 +24,14 @@ describe("ErrorFrame", () => {
     expect(onAction).toHaveBeenCalledTimes(1)
   })
 
-  it("switches frame variant and counts actions in the example", () => {
-    render(<Example />)
+  it("hands the living example over after a retry and counts it", () => {
+    const { container } = render(<Example />)
+    const stage = container.firstElementChild as HTMLElement
+    expect(stage.getAttribute("data-autoplay")).toBe("static")
     expect(screen.getByText("Frame default / Attempts 00")).toBeTruthy()
-    fireEvent.click(screen.getByRole("button", { name: "quiet" }))
-    expect(screen.getByText("Frame quiet / Attempts 00")).toBeTruthy()
     fireEvent.click(screen.getByRole("button", { name: "Try again" }))
-    expect(screen.getByText("Frame quiet / Attempts 01")).toBeTruthy()
+    expect(screen.getByText("Frame default / Attempts 01")).toBeTruthy()
+    expect(stage.getAttribute("data-autoplay")).toBe("handed-over")
   })
 
   it("renders the quiet variant without card chrome", () => {

@@ -1,6 +1,8 @@
 import {
   Children,
   isValidElement,
+  Suspense,
+  lazy,
   useCallback,
   useEffect,
   useLayoutEffect,
@@ -31,14 +33,16 @@ type MdxModule = {
   default: ComponentType<Record<string, unknown>>
 }
 
-const modules = import.meta.glob("../../../../packages/ui/src/*/docs/*.mdx", {
-  eager: true,
-}) as unknown as Record<string, MdxModule>
+/* Non-eager loaders: each guide ships as its own chunk, fetched only
+   when its page (or the Guide section on a component page) opens. */
+const guideLoaders = import.meta.glob(
+  "../../../../packages/ui/src/*/docs/*.mdx",
+) as unknown as Record<string, () => Promise<MdxModule>>
 
 /* ".../button/docs/button.mdx" -> "button" */
 const guideSlug = (path: string) => path.split("/").at(-3) ?? ""
 
-export const MDX_SLUGS: string[] = Object.keys(modules)
+export const MDX_SLUGS: string[] = Object.keys(guideLoaders)
   .map(guideSlug)
   .filter(Boolean)
   .sort()
@@ -52,6 +56,28 @@ export const MDX_TITLES: Record<string, string> = Object.fromEntries(
       .join(" "),
   ]),
 )
+
+type GuideComponent = ComponentType<Record<string, unknown>>
+
+/* Lazy guide components, cached per slug so React.lazy identity stays
+   stable across renders. */
+const guideComponents = new Map<string, GuideComponent>()
+
+function guideComponent(slug: string): GuideComponent | undefined {
+  let cached = guideComponents.get(slug)
+  if (!cached) {
+    const path = Object.keys(guideLoaders).find((candidate) =>
+      candidate.endsWith(`/${slug}.mdx`),
+    )
+    if (!path) return undefined
+    const load = guideLoaders[path]
+    cached = lazy(() =>
+      load().then((mod) => ({ default: mod.default })),
+    ) as unknown as GuideComponent
+    guideComponents.set(slug, cached)
+  }
+  return cached
+}
 
 /* -------------------------------------------------------------------------
    Section deep links.
@@ -475,6 +501,28 @@ function CopyPageAction({
   )
 }
 
+function GuideSkeleton() {
+  return (
+    <>
+      <div aria-hidden className="flex flex-col gap-3 pt-4">
+        <div className="h-8 w-2/3 animate-pulse rounded bg-muted motion-reduce:animate-none" />
+        <div className="h-4 w-full animate-pulse rounded bg-muted motion-reduce:animate-none" />
+        <div className="h-4 w-5/6 animate-pulse rounded bg-muted motion-reduce:animate-none" />
+      </div>
+      <span className="sr-only">Loading guide…</span>
+    </>
+  )
+}
+
+/* Fires once the lazy guide has mounted inside Suspense, so the TOC and
+   markdown snapshot build from the rendered guide, not the fallback. */
+function GuideReady({ onReady }: { onReady: () => void }) {
+  useLayoutEffect(() => {
+    onReady()
+  }, [onReady])
+  return null
+}
+
 export function MdxDoc({
   slug,
   showBackToTop = true,
@@ -482,10 +530,9 @@ export function MdxDoc({
   slug: string
   showBackToTop?: boolean
 }) {
-  const entry = Object.entries(modules).find(([path]) =>
-    path.endsWith(`/${slug}.mdx`),
-  )
-  const Content = entry?.[1].default
+  const Content = guideComponent(slug)
+  const [guideReadySlug, setGuideReadySlug] = useState("")
+  const markGuideReady = useCallback(() => setGuideReadySlug(slug), [slug])
 
   const components = useMemo(() => createComponents(slug), [slug])
   const contentRef = useRef<HTMLElement | null>(null)
@@ -500,10 +547,20 @@ export function MdxDoc({
     setActiveId(id)
   }, [])
 
+  /* A new slug clears the previous guide's TOC/markdown while its chunk
+     loads; stale headings must never point at the wrong page. */
+  useEffect(() => {
+    setHeadings([])
+    setMarkdown("")
+    setActiveId("")
+  }, [slug])
+
   /* Build the TOC and the markdown snapshot from the rendered guide.
-     Layout effect: both are ready before the first paint, so the sidebar
-     and the copy action never pop in late. */
+     Layout effect, gated on the lazy guide having mounted (GuideReady):
+     both are ready before the first paint of the loaded guide, so the
+     sidebar and the copy action never pop in late. */
   useLayoutEffect(() => {
+    if (guideReadySlug !== slug) return
     const root = contentRef.current
     if (!root) return
     const seen = new Set<string>()
@@ -526,7 +583,7 @@ export function MdxDoc({
     setHeadings(next)
     setActiveId((current) => current || next[0]?.id || "")
     setMarkdown(articleToMarkdown(root))
-  }, [slug])
+  }, [slug, guideReadySlug])
 
   /* Active-section highlighting: last heading above the sticky header. */
   useEffect(() => {
@@ -714,7 +771,10 @@ export function MdxDoc({
               <MDXProvider components={components}>
                 {/* With jsxImportSource "react" the compiled MDX reads
                     components from props, so pass the mapping explicitly. */}
-                <Content components={components} />
+                <Suspense fallback={<GuideSkeleton />}>
+                  <Content components={components} />
+                  <GuideReady onReady={markGuideReady} />
+                </Suspense>
               </MDXProvider>
             </article>
           </div>

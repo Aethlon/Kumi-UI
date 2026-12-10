@@ -83,13 +83,30 @@ function ChatInput({
     <div
       data-slot="chat-input"
       data-disabled={disabled || undefined}
-      className={cn(chatInputVariants({ variant }), disabled && "opacity-60", className)}
+      data-attachments={currentAttachments.length > 0 ? "open" : "closed"}
+      className={cn(
+        chatInputVariants({ variant }),
+        disabled && "opacity-60",
+        "pb-[max(0.5rem,env(safe-area-inset-bottom))]",
+        className,
+      )}
     >
-      {currentAttachments.length > 0 ? (
-        <div className="px-1.5 pt-1 pb-2">
-          <AttachmentTray attachments={currentAttachments} onRemove={removeAttachment} />
+      <div
+        data-slot="chat-input-attachments"
+        aria-hidden={currentAttachments.length === 0}
+        className={cn(
+          "grid transition-[grid-template-rows,opacity] duration-200 ease-[var(--ease-smooth)] motion-reduce:transition-none",
+          currentAttachments.length > 0
+            ? "[grid-template-rows:1fr] opacity-100"
+            : "[grid-template-rows:0fr] opacity-0",
+        )}
+      >
+        <div className="min-h-0 overflow-hidden">
+          <div className="px-1.5 pt-1 pb-2">
+            <AttachmentTray attachments={currentAttachments} onRemove={removeAttachment} />
+          </div>
         </div>
-      ) : null}
+      </div>
       <label htmlFor={fieldId} className="sr-only">
         {label}
       </label>
@@ -114,7 +131,7 @@ function ChatInput({
         maxLength={maxLength}
         autoFocus={autoFocus}
         rows={rows}
-        className="max-h-40 min-h-0 resize-none overflow-y-auto bg-transparent px-2.5 pt-1.5 pb-2 text-sm font-normal text-foreground shadow-none outline-none hover:bg-transparent focus-visible:bg-transparent focus-visible:text-foreground focus-visible:shadow-none focus-visible:outline-none"
+        className="max-h-40 min-h-0 resize-none overflow-y-auto overscroll-contain bg-transparent px-2.5 pt-1.5 pb-2 text-sm font-normal text-foreground shadow-none outline-none hover:bg-transparent focus-visible:bg-transparent focus-visible:text-foreground focus-visible:shadow-none focus-visible:outline-none"
       />
       <div className="flex flex-wrap items-center gap-x-2 gap-y-1 px-1 pt-1">
         {onAttach ? (

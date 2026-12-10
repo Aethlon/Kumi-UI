@@ -9,7 +9,7 @@
   "status": "stable",
   "files": [
     {
-      "path": "packages/ui/src/composer/model-selector/model-selector.tsx",
+      "path": "packages/ui/src/model-selector/model-selector.tsx",
       "type": "registry:ui"
     }
   ],

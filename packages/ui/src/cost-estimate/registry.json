@@ -9,7 +9,8 @@
   "status": "stable",
   "tags": ["composer", "cost", "tokens", "budget"],
   "files": [
-    { "path": "packages/ui/src/cost-estimate/cost-estimate.tsx", "type": "registry:ui" }
+    { "path": "packages/ui/src/cost-estimate/cost-estimate.tsx", "type": "registry:ui" },
+    { "path": "packages/ui/src/cost-estimate/cost-estimate.utils.ts", "type": "registry:ui" }
   ],
   "capabilities": {
     "ssr": true,

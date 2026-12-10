@@ -19,6 +19,18 @@ describe("PresetPicker", () => {
     expect(screen.queryByRole("radio", { name: /calm/i })).toBeNull()
   })
 
+  it("reveals the settings summary inline for the selected preset", () => {
+    const { container } = render(<PresetPicker />)
+    const panel = container.querySelector('[data-slot="preset-picker-settings"]')
+    expect(panel?.getAttribute("data-state")).toBe("open")
+    expect(panel?.getAttribute("aria-hidden")).toBe("false")
+    expect(panel?.className).toContain("[grid-template-rows:1fr]")
+    expect(panel?.className).toContain("motion-reduce:transition-none")
+
+    fireEvent.click(screen.getByRole("radio", { name: /print/i }))
+    expect(screen.getByText("settings · Print")).toBeTruthy()
+  })
+
   it("applies the selected preset and shows an applied badge", () => {
     const onPresetApply = vi.fn()
     render(<PresetPicker onPresetApply={onPresetApply} />)

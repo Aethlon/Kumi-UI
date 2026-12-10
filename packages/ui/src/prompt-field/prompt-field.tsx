@@ -55,7 +55,7 @@ function PromptField({
       data-state={streaming ? "streaming" : "idle"}
       data-lines={rows}
       aria-busy={streaming || undefined}
-      className="w-full min-w-0"
+      className="w-full min-w-0 rounded-lg transition-[opacity,box-shadow] duration-150 ease-[var(--ease-snappy)] focus-within:shadow-[var(--shadow-modal),0_0_0_1px_color-mix(in_srgb,var(--foreground)_22%,transparent)] motion-reduce:transition-none"
     >
       <label htmlFor={fieldId} className="sr-only">
         {label}

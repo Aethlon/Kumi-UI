@@ -37,6 +37,11 @@ Slots: `frame-layout`, `frame-layout-body`, plus the nested `frame-header` / `fr
 - Header/footer actions are real buttons with visible focus rings; body content wraps/truncates at 390px (panel grids stack).
 - Transitions collapse under `prefers-reduced-motion`.
 
+## Motion
+
+- Header and footer strips expand and collapse with an inline reveal (`grid-template-rows` `0fr → 1fr` plus opacity): 320ms decelerating in, 200ms accelerating out, reversible mid-tween.
+- A collapsed strip stays mounted but `inert`, so its exit has real content to collapse and nothing hidden stays reachable.
+
 ## Do / don't
 
 - Do nest at most one panel level: `FrameLayout` → `FramePanel`/`FrameSection` → content.

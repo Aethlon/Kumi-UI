@@ -32,6 +32,12 @@ import { MessageReactions } from "@kumi/ui/message-reactions"
 
 Each chip is a toggle button (`aria-pressed`) whose name includes the reaction label, the count, and `you reacted` when active. Chips keep the shared focus ring and wrap on narrow screens.
 
+## Micro-interactions
+
+- Chips press with scale 0.98 over 120ms and keep a 44px height on touch screens (dense `sm` sizes relax on larger viewports).
+- Activating a chip pops its glyph; whenever a count changes the number re-pops (keyed remount, 300ms check-pop) so the delta is never ambiguous. Reduced motion collapses both to the instant end state.
+- No long press: a click already toggles and there is no hidden action to reveal. Keyboard users Tab to a chip and press Space/Enter.
+
 ## When to use
 
 - Existing reaction counts on a message, controlled by your store or fully self-managed.

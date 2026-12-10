@@ -36,9 +36,15 @@ export default function Demo() {
 
 ## Accessibility
 
-- Each rule switch is a real `role="switch"` button with `aria-checked` and a rule-specific label; Tab reaches it, Space/Enter toggles.
-- Switch geometry follows the library lock: `h-5 w-9` track, `p-0.5`, `size-3.5` thumb, `translate-x-4`.
+- Each rule switch is the shared Base UI `Switch` (`role="switch"`, `aria-checked`) with a rule-specific label; Tab reaches it, Space/Enter toggles, and the thumb slides with an eased tween.
+- Switch geometry follows the library lock: `h-5 w-9` track, `p-0.5`, `size-3.5` thumb, `translate-x-4`, with a 44px touch hit area.
 - Disabled rules dim but stay readable, and the enabled count is written in text.
+
+## Motion
+
+- Rules stage in on mount (`s02-list-in`, ≤290ms total) and rows ease opacity/background over 200ms when a rule is disabled.
+- The enabled count rolls in on change (keyed 240ms tween) and the switch thumb slides on `--ease-snappy`.
+- `prefers-reduced-motion` collapses every transition and animation to its final state.
 
 ## When to use
 

@@ -9,9 +9,12 @@
   "status": "stable",
   "files": [
     {
-      "path": "packages/ui/src/composer/thinking-loader/thinking-loader.tsx",
+      "path": "packages/ui/src/thinking-loader/thinking-loader.tsx",
       "type": "registry:ui"
     }
+  ],
+  "dependencies": [
+    "motion"
   ],
   "capabilities": {
     "ssr": true,

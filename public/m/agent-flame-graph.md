@@ -52,6 +52,8 @@ export default function AgentFlameGraphDemo() {
 
 ## Motion
 
+- Bars grow from zero once on mount with a ≤300ms stagger; switching Time/Tokens/Cost pops the header total.
+
 - State morphs (pending → approved, running → complete) fade and shift a few pixels with ease-smooth.
 - Spinners and breathing dots are the only continuous motion, and they stop when the state settles.
 - prefers-reduced-motion is honoured globally, so motion collapses for users who request it.

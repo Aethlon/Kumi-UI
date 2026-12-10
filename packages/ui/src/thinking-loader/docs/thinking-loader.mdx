@@ -1,8 +1,8 @@
 # Thinking loader
 
-Pill spinner with rotating phase labels, elapsed time and phase dots. Composer components form the prompt-input surface and its slots.
+Pill spinner with rotating phase labels, elapsed time and phase dots. The active dot turns brand and scales up while the printed phase word carries the same meaning.
 
-## Installation
+## Install
 
 ```bash
 npx shadcn@latest add @kumi/thinking-loader
@@ -13,52 +13,34 @@ npx shadcn@latest add @kumi/thinking-loader
 ```tsx
 import { ThinkingLoader } from "@kumi/ui/thinking-loader"
 
-export default function ThinkingLoaderDemo() {
-  return (
-    <div className="flex flex-wrap items-start gap-3">
-      <ThinkingLoader
-        phases={[
-          "Reading the prompt",
-          "Planning the approach",
-          "Checking the sources",
-          "Drafting the reply",
-        ]}
-      />
-      <ThinkingLoader phases={["Compiling context"]} showElapsed={false} />
-    </div>
-  )
-}
+<ThinkingLoader phases={["Reading the prompt", "Drafting the reply"]} />
 ```
 
 ## API
 
-- `className` — string. Additional classes merged onto the root element.
-- `children` — ReactNode. Content rendered inside the component, where it accepts children.
-- Native props — standard HTML attributes for the underlying element (such as `id`, `aria-label`, and event handlers) are forwarded where the component renders a native element.
-
-## Accessibility
-
-- The textarea carries an aria-label; send state is disabled (not just dimmed) when empty.
-- Focus-within lifts the whole surface so keyboard users can see where they are.
-- Keyboard: `Enter` — Send the prompt; `Shift+Enter` — Insert a newline.
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `phases` | `string[]` | `["Thinking"]` | Labels cycled every `intervalMs` |
+| `intervalMs` | `number` | `1600` | Phase rotation interval |
+| `showElapsed` | `boolean` | `true` | Dotmatrix elapsed readout |
+| `paused` | `boolean` | `false` | Freezes phase and elapsed advance |
+| `className` | `string` | - | Merged onto the root pill |
 
 ## Motion
 
-- The surface lifts its shadow on focus-within (200ms, ease-smooth); the textarea auto-grows to its content.
-- Send / stop states cross-fade in the same control — the bar never changes size.
-- prefers-reduced-motion is honoured globally, so motion collapses for users who request it.
-- Transitions are eased tweens only — never spring physics.
+- **Phase swap**: the phase label re-settles with a short `s02-pop-in` (fade + 8px rise, `--duration-micro`) whenever the phase advances; the pill wraps long labels instead of overflowing.
+- The spinner and the elapsed readout are quiet; the dots tween background/transform over 200ms `--ease-snappy` (the active dot turns brand and scales up).
+- `paused` freezes both the phase rotation and the elapsed readout; the living example pauses on hover/focus and hands over on interaction.
+- Under `prefers-reduced-motion` the first phase renders as plain static text with elapsed held at `00:00` - no loop.
 
-## When to use
+## Accessibility
 
-- Prompt input is a system: tray, modes, model and send state.
-- Keep the bar under ~72px tall on mobile.
+- `role="status"` on the pill with `aria-label` set to the current phase, so the printed word and the announced word match.
+- The inner spinner is `aria-hidden` (it is decorative next to the printed phase) so the pill is the only status region.
+- Elapsed time and dots are `aria-hidden` decoration.
+- Long phase words truncate inside the pill (`min-w-0`) instead of overflowing at 390px.
 
-## When not to use
+## Do / don't
 
-- For plain comments between people — a simple textarea is enough.
-
-## Related
-
-- [`model-picker`](#/docs/model-picker) — Model picker
-- [`emoji-picker`](#/docs/emoji-picker) — Emoji picker
+- Do keep phase labels short and in plain language.
+- Don't use it as the only progress signal for long jobs - pair it with a real progress or status surface.

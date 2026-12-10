@@ -15,7 +15,8 @@
     "stack"
   ],
   "dependencies": [
-    "class-variance-authority"
+    "class-variance-authority",
+    "motion"
   ],
   "registryDependencies": [
     "@kumi/utils"

@@ -1,7 +1,7 @@
 import * as React from "react"
 
-import { Button } from "@kumi/ui/button"
 import { BadgeRow, type BadgeRowItem } from "@kumi/ui/badge-row"
+import { Button } from "@kumi/ui/button"
 
 const POOL: BadgeRowItem[] = [
   { id: "stable", label: "stable", variant: "default" },
@@ -25,34 +25,42 @@ const STAGES = [
    hover/focus, hands over permanently on the first user interaction, and
    stays static under prefers-reduced-motion. */
 function useLivingLoop(step: () => void, intervalMs = 2600) {
-  const [paused, setPaused] = React.useState(false)
-  const [handedOver, setHandedOver] = React.useState(false)
   const stepRef = React.useRef(step)
   stepRef.current = step
-  const reduceMotion =
-    typeof window !== "undefined" &&
-    !!window.matchMedia?.("(prefers-reduced-motion: reduce)").matches
+  const [paused, setPaused] = React.useState(false)
+  const [engaged, setEngaged] = React.useState(false)
+  const [reduced, setReduced] = React.useState(false)
 
   React.useEffect(() => {
-    if (paused || handedOver || reduceMotion) return
+    const query = window.matchMedia?.("(prefers-reduced-motion: reduce)")
+    if (!query) return
+    const sync = () => setReduced(query.matches)
+    sync()
+    query.addEventListener?.("change", sync)
+    return () => query.removeEventListener?.("change", sync)
+  }, [])
+
+  React.useEffect(() => {
+    if (paused || engaged || reduced) return
     const timer = window.setInterval(() => stepRef.current(), intervalMs)
     return () => window.clearInterval(timer)
-  }, [paused, handedOver, reduceMotion, intervalMs])
+  }, [paused, engaged, reduced, intervalMs])
+
+  const handOver = () => setEngaged(true)
 
   return {
-    "data-autoplay": handedOver
-      ? "handed-over"
-      : reduceMotion
-        ? "static"
-        : paused
-          ? "paused"
-          : "on",
-    onMouseEnter: () => setPaused(true),
-    onMouseLeave: () => setPaused(false),
-    onFocus: () => setPaused(true),
-    onBlur: () => setPaused(false),
-    onPointerDown: () => setHandedOver(true),
-    onKeyDown: () => setHandedOver(true),
+    handOver,
+    loopProps: {
+      "data-autoplay": engaged ? "handed-over" : reduced ? "static" : paused ? "paused" : "on",
+      onPointerEnter: () => setPaused(true),
+      onPointerLeave: () => setPaused(false),
+      onFocusCapture: () => setPaused(true),
+      onBlurCapture: () => setPaused(false),
+      onPointerDown: handOver,
+      onKeyDown: (event: React.KeyboardEvent) => {
+        if (event.key !== "Tab") handOver()
+      },
+    },
   }
 }
 
@@ -70,7 +78,7 @@ export default function BadgeRowExample() {
   const hidden = Math.max(0, items.length - max)
 
   return (
-    <div {...loop} className="flex w-full max-w-md flex-col gap-3">
+    <div {...loop.loopProps} className="flex w-full max-w-md flex-col gap-3">
       <div className="flex flex-wrap gap-1.5" role="group" aria-label="Visible badges">
         {[2, 3, 5].map((value) => (
           <Button

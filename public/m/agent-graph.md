@@ -51,6 +51,8 @@ export default function AgentGraphDemo() {
 
 ## Motion
 
+- Edges draw in once with stroke-dashoffset, nodes stagger in ≤300ms, and the live edge pulse parks under reduced motion.
+
 - State morphs (pending → approved, running → complete) fade and shift a few pixels with ease-smooth.
 - Spinners and breathing dots are the only continuous motion, and they stop when the state settles.
 - prefers-reduced-motion is honoured globally, so motion collapses for users who request it.

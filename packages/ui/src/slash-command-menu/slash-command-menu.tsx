@@ -41,13 +41,14 @@ function SlashCommandMenu({
       <Command label="Slash commands" shouldFilter={false}>
         <CommandInput
           placeholder={placeholder}
+          aria-label="Search commands"
           value={query}
           onValueChange={setQuery}
           className="font-dotmatrix"
         />
-        <CommandList>
+        <CommandList className="overscroll-contain">
           <CommandEmpty>No commands found.</CommandEmpty>
-          <CommandGroup heading="Commands">
+          <CommandGroup heading="Commands" className="s02-list-in">
             {visible.map((command) => (
               <CommandItem
                 key={command.id}
@@ -56,6 +57,7 @@ function SlashCommandMenu({
                   onSelect?.(command)
                   setQuery("")
                 }}
+                className="transition-[background-color,color,transform] duration-150 ease-[var(--ease-snappy)] active:scale-[0.98] motion-reduce:transition-none max-sm:min-h-11"
               >
                 <span className="font-dotmatrix text-brand">/{command.id}</span>
                 <span className="min-w-0 flex-1 truncate">

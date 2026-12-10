@@ -29,8 +29,8 @@ PromptActions is the prompt-specific action row: optional context controls (mode
 
 ## Accessibility
 
-Icon buttons carry `aria-label`s from the shipped primitives; the send/stop button announces `Send message` or `Stop generating`. While streaming, `aria-busy` is set on the row and stop remains enabled even when `canSend` is false.
+Icon buttons carry `aria-label`s from the shipped primitives; the send/stop button announces `Send message` or `Stop generating`. While streaming, `aria-busy` is set on the row and stop remains enabled even when `canSend` is false. A screen-reader status line announces "Agent running" / "Agent idle". Icon targets are 44px on touch and tighten on desktop.
 
 ## Motion
 
-Send↔stop morph is a 200ms smooth-ease opacity/translate tween in SendButton; row color transitions use the snappy ease.
+Send↔stop morph is a 200ms smooth-ease opacity/translate tween in SendButton; row color transitions use the snappy ease. `prefers-reduced-motion` collapses the morph to its end state.

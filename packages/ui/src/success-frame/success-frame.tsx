@@ -45,14 +45,16 @@ function SuccessFrame({
         <EmptyHeader className="gap-2.5">
           {glyph ? (
             <EmptyMedia variant="icon" className="rounded-lg text-rx-emerald">
-              {glyph}
+              <span key={String(title)} className="s02-check-pop inline-flex">
+                {glyph}
+              </span>
             </EmptyMedia>
           ) : null}
           <span className="flex items-center gap-2">
             <span
               aria-hidden="true"
               data-slot="success-frame-signal"
-              className="size-1.5 shrink-0 rounded-full bg-rx-emerald motion-safe:animate-pulse motion-reduce:animate-none"
+              className="s02-breathe size-1.5 shrink-0 rounded-full bg-rx-emerald"
             />
             <span className="font-dotmatrix text-xs tracking-wide text-muted-foreground uppercase">
               {label}
@@ -61,14 +63,24 @@ function SuccessFrame({
           {title ? (
             <h3
               data-slot="success-frame-title"
-              className="text-base font-semibold tracking-tight text-balance text-foreground"
+              className="s02-list-in text-base font-semibold tracking-tight text-balance text-foreground"
             >
-              {title}
+              <span key={String(title)} className="inline-block">
+                {title}
+              </span>
             </h3>
           ) : null}
         </EmptyHeader>
-        {copy ? <EmptyDescription className="max-w-sm">{copy}</EmptyDescription> : null}
-        {actionNode ? <EmptyContent>{actionNode}</EmptyContent> : null}
+        {copy ? (
+          <EmptyDescription className="s02-list-in max-w-sm">
+            <span key={String(copy)} className="inline-block">
+              {copy}
+            </span>
+          </EmptyDescription>
+        ) : null}
+        {actionNode ? (
+          <EmptyContent className="pointer-coarse:[&_button]:min-h-11">{actionNode}</EmptyContent>
+        ) : null}
       </Empty>
     </div>
   )

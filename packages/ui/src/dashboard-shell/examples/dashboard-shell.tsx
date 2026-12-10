@@ -1,4 +1,4 @@
-import { useState } from "react"
+import * as React from "react"
 import { Bell, ListBullets, Stack, User } from "@phosphor-icons/react"
 
 import { Avatar, AvatarFallback } from "@kumi/ui/avatar"
@@ -9,7 +9,7 @@ const NAV = [
     id: "overview",
     label: "Overview",
     icon: <Stack size={16} weight="light" aria-hidden />,
-    body: "Fleet health, spend, and the runs that need you — summarized in one column.",
+    body: "Fleet health, spend, and the runs that need you - summarized in one column.",
   },
   {
     id: "queue",
@@ -31,12 +31,53 @@ const NAV = [
   },
 ]
 
+/* Living preview: the active section walks the rail on a calm deterministic
+   loop. It pauses on hover/focus, hands over on the first interaction and
+   stays static under prefers-reduced-motion. */
+function useLivingLoop(step: () => void, delay = 2600) {
+  const [paused, setPaused] = React.useState(false)
+  const [handedOver, setHandedOver] = React.useState(false)
+  const stepRef = React.useRef(step)
+  stepRef.current = step
+  const reduced =
+    typeof window !== "undefined" &&
+    !!window.matchMedia?.("(prefers-reduced-motion: reduce)").matches
+
+  React.useEffect(() => {
+    if (paused || handedOver || reduced) return
+    const id = window.setInterval(() => stepRef.current(), delay)
+    return () => window.clearInterval(id)
+  }, [paused, handedOver, reduced, delay])
+
+  return {
+    "data-autoplay": handedOver
+      ? "handed-over"
+      : reduced
+        ? "static"
+        : paused
+          ? "paused"
+          : "running",
+    onMouseEnter: () => setPaused(true),
+    onMouseLeave: () => setPaused(false),
+    onFocus: () => setPaused(true),
+    onBlur: () => setPaused(false),
+    onPointerDown: () => setHandedOver(true),
+      onClick: () => setHandedOver(true),
+    onKeyDown: () => setHandedOver(true),
+  }
+}
+
 export default function DashboardShellDemo() {
-  const [active, setActive] = useState("overview")
+  const [active, setActive] = React.useState("overview")
+  const loop = useLivingLoop(() => {
+    const index = NAV.findIndex((item) => item.id === active)
+    setActive(NAV[(index + 1) % NAV.length].id)
+  })
   const current = NAV.find((item) => item.id === active) ?? NAV[0]
 
   return (
     <DashboardShell
+      {...loop}
       navItems={NAV}
       activeId={active}
       onActiveChange={setActive}
@@ -56,7 +97,7 @@ export default function DashboardShellDemo() {
         </span>
       }
     >
-      <div className="flex flex-col gap-2">
+      <div key={active} className="s02-pop-in flex flex-col gap-2 [animation-duration:var(--duration-tooltip-in)] motion-reduce:animate-none">
         <p className="text-sm font-normal text-foreground">{current.label} panel</p>
         <p className="max-w-md text-sm font-normal text-muted-foreground">{current.body}</p>
       </div>

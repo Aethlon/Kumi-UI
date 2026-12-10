@@ -51,7 +51,8 @@ import { HandoffPanel } from "@kumi/ui/handoff-panel"
 
 ## Motion
 
-- Button hover transitions are eased tweens (`--ease-snappy`); global `prefers-reduced-motion` handling collapses them.
+- The footer regions (actions, meta, accepted, declined) stay mounted and tween `grid-template-rows` 0fr→1fr with opacity; inactive regions are `inert` and `aria-hidden`. Confirmation icons pop and the connector arrow takes the emerald/rose state hue while the message text stays neutral.
+- The example autoplays a calm pending → accepted → declined cycle every ~2.8s, pauses on hover/focus, hands over on interaction (accept, decline or reset), and parks under `prefers-reduced-motion`.
 
 ## When to use
 

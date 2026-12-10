@@ -2,6 +2,7 @@ import { cleanup, render, screen } from "@testing-library/react"
 import { afterEach, describe, expect, it } from "vitest"
 
 import { WordCount } from "./word-count"
+import Example from "./examples/word-count"
 
 afterEach(cleanup)
 
@@ -37,5 +38,27 @@ describe("WordCount", () => {
     expect(screen.getByText("0 words")).toBeTruthy()
     expect(screen.getByText("0 chars")).toBeTruthy()
     expect(screen.getByText("0 sec read")).toBeTruthy()
+  })
+
+  it("exposes over-limit state with a printed word, not just colour", () => {
+    const { container } = render(<WordCount value="one two three four" maxWords={2} maxCharacters={5} />)
+    const root = screen.getByRole("status")
+    expect(root.getAttribute("data-state")).toBe("over")
+    expect(container.querySelector('[data-slot="word-count-words"]')?.getAttribute("data-over")).toBe("true")
+    expect(container.querySelector('[data-slot="word-count-dot"]')?.className).toContain("bg-rx-rose")
+    expect(screen.getAllByText("over limit").length).toBe(2)
+  })
+
+  it("re-settles changed figures with an eased pop", () => {
+    const { container, rerender } = render(<WordCount value="hello" />)
+    const number = container.querySelector('[data-slot="word-count-words"] span')
+    expect(number?.className).toContain("s02-pop-in")
+    rerender(<WordCount value="hello brave new world" />)
+    expect(screen.getByText("4 words")).toBeTruthy()
+  })
+
+  it("pins the living example under reduced motion (jsdom stub)", () => {
+    const { container } = render(<Example />)
+    expect(container.querySelector('[data-living="static"]')).toBeTruthy()
   })
 })

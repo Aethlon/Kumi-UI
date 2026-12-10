@@ -44,4 +44,22 @@ describe("SpecimenFrameExample", () => {
     fireEvent.click(screen.getByRole("button", { name: "muted" }))
     expect(screen.getByText(/variant muted/)).toBeTruthy()
   })
+
+  it("hands its living loop over after interaction", () => {
+    const { container } = render(<Example />)
+    const root = container.querySelector("[data-autoplay]")
+    expect(root?.getAttribute("data-autoplay")).toBe("static")
+    fireEvent.pointerDown(screen.getByRole("button", { name: "Next specimen" }))
+    expect(root?.getAttribute("data-autoplay")).toBe("handed-over")
+  })
+
+  it("stages the header and pops the index chip on change", () => {
+    const { container } = render(<Example />)
+    expect(container.querySelector('[data-slot="specimen-frame-header"]')?.className).toContain(
+      "s02-list-in",
+    )
+    expect(container.querySelector('[data-slot="specimen-frame-index"]')?.className).toContain(
+      "s02-check-pop",
+    )
+  })
 })

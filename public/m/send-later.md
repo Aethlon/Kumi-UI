@@ -37,8 +37,14 @@ export function Demo() {
 
 ## Accessibility
 
-- Undo and send-now are labelled buttons ≥28px; the scheduled time is plain text (dotmatrix), not colour-coded alone.
-- After Undo the row announces “Send later undone” in text with a Restore button.
+- Undo and send-now are labelled buttons ≥28px (44px on phones); the scheduled time is plain text (dotmatrix), not colour-coded alone.
+- After Undo the row morphs in place and prints “Send later undone” with a Restore button.
+
+## Motion
+
+- Undo/restore is one tweened state change on the same row: the shell eases to its dashed muted treatment, the icon pops (`s02-check-pop`), the subtitle staggers in (`s02-list-in`), and the badge label swaps without a layout jump (200ms `--ease-snappy`).
+- Actions depress to 0.98 on press; `prefers-reduced-motion` collapses every tween to its end state.
+- The living example alternates undo and restore every ~2.6s, pauses on hover or focus, and hands over permanently once you interact.
 
 ## Do / don't
 

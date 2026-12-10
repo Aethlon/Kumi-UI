@@ -34,9 +34,8 @@ export default function SkeletonDemo() {
 
 ## Accessibility
 
-- Every interactive element keeps a visible focus-visible ring (ring-3, ring/50) — never removed.
-- Icon-only controls need an aria-label; status must never be conveyed by color alone.
-- Keyboard: `Tab` — Move focus to the control; `Enter / Space` — Activate the focused control.
+- Skeletons are decorative: `aria-hidden="true"` by default. Pass `aria-hidden={undefined}` plus an `aria-label` (or a nearby text label) when the placeholder itself must be announced.
+- The shimmer stops under reduced motion and on phone viewports, leaving a static matte surface.
 
 ## Motion
 

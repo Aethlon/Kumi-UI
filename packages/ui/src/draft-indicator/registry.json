@@ -9,7 +9,15 @@
   "status": "stable",
   "files": [
     {
-      "path": "packages/ui/src/composer/draft-indicator/draft-indicator.tsx",
+      "path": "packages/ui/src/draft-indicator/draft-indicator.tsx",
+      "type": "registry:ui"
+    },
+    {
+      "path": "packages/ui/src/draft-indicator/draft-indicator.hooks.ts",
+      "type": "registry:ui"
+    },
+    {
+      "path": "packages/ui/src/draft-indicator/draft-indicator.types.ts",
       "type": "registry:ui"
     }
   ],
@@ -20,8 +28,11 @@
     "responsive": true,
     "reducedMotion": true
   },
+  "dependencies": [],
   "registryDependencies": [
     "button",
-    "spinner"
+    "icons",
+    "spinner",
+    "utils"
   ]
 }

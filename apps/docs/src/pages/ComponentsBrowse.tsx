@@ -1,41 +1,55 @@
 import { useMemo, useState } from "react"
-import { MagnifyingGlass } from "@phosphor-icons/react"
+import { ArrowUpRight, MagnifyingGlass } from "@phosphor-icons/react"
 
 import { Button } from "@kumi/ui/button"
 import { Input } from "@kumi/ui/input"
 import { XIcon } from "@kumi/icons"
 import { cn } from "@kumi/utils"
 
-import { NEW_COMPONENT_SLUGS } from "../catalog"
+import { NEW_COMPONENT_SLUGS, type Category } from "../catalog"
 import { DEMOS, NEW_DEMOS, demosByCategory } from "../demos"
 import { navigate } from "../route"
 
 /*
- * /components — the browse index. One search, flat category tabs, and a
- * hairline-top grid of borderless cells. Every row opens the component
- * preview at /components/<slug>.
+ * /components — the browse directory, shadcnblocks-style: one search,
+ * one chip row (All, New, then each family with its count), and simple
+ * cards. Every card opens the preview at /components/<slug>.
  */
 
-const NEW_TAB = `New (${NEW_DEMOS.length})`
+type CategoryFilter = "all" | "new" | Category
 
-const CATEGORIES: string[] = [
-  "All",
-  ...(NEW_DEMOS.length > 0 ? [NEW_TAB] : []),
-  ...demosByCategory().map((group) => group.category),
+interface ChipDef {
+  id: CategoryFilter
+  label: string
+  count: number
+}
+
+const CHIPS: ChipDef[] = [
+  { id: "all", label: "All", count: DEMOS.length },
+  ...(NEW_DEMOS.length > 0
+    ? [{ id: "new" as CategoryFilter, label: "New", count: NEW_DEMOS.length }]
+    : []),
+  ...demosByCategory().map((group) => ({
+    id: group.category as CategoryFilter,
+    label: group.category,
+    count: group.demos.length,
+  })),
 ]
+
+function matchesCategory(slug: string, category: Category, filter: CategoryFilter) {
+  if (filter === "all") return true
+  if (filter === "new") return NEW_COMPONENT_SLUGS.has(slug)
+  return category === filter
+}
 
 export function ComponentsBrowse() {
   const [query, setQuery] = useState("")
-  const [category, setCategory] = useState("All")
+  const [category, setCategory] = useState<CategoryFilter>("all")
 
   const filtered = useMemo(() => {
     const needle = query.trim().toLowerCase()
     return DEMOS.filter((demo) => {
-      if (category === NEW_TAB) {
-        if (!NEW_COMPONENT_SLUGS.has(demo.slug)) return false
-      } else if (category !== "All" && demo.category !== category) {
-        return false
-      }
+      if (!matchesCategory(demo.slug, demo.category, category)) return false
       if (!needle) return true
       return (
         demo.title.toLowerCase().includes(needle) ||
@@ -47,24 +61,30 @@ export function ComponentsBrowse() {
 
   function clearFilters() {
     setQuery("")
-    setCategory("All")
+    setCategory("all")
   }
+
+  const filtering = query.trim().length > 0 || category !== "all"
+  const activeLabel = CHIPS.find((chip) => chip.id === category)?.label ?? ""
 
   return (
     <article className="mx-auto w-full max-w-6xl pb-24">
       <header>
-        <p className="text-micro">Catalog</p>
-        <h1 className="mt-4 text-4xl leading-[1.05] font-semibold tracking-tighter text-foreground sm:text-5xl">
-          Components
-        </h1>
-        <p className="mt-4 max-w-[62ch] text-base leading-relaxed font-normal text-muted-foreground sm:text-lg">
-          Every component in the library. Search by name or description,
-          filter by category, open a preview.
+        <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+          <h1 className="text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
+            Components
+          </h1>
+          <span className="font-dotmatrix text-xs text-muted-foreground tabular-nums">
+            {DEMOS.length}
+          </span>
+        </div>
+        <p className="mt-2 max-w-[62ch] text-sm leading-relaxed font-normal text-muted-foreground sm:text-base">
+          Every component in the library. Search, filter by family, open a
+          preview.
         </p>
-        <div aria-hidden className="mt-10 h-px w-full bg-border/40" />
       </header>
 
-      <div className="mt-8 flex flex-col gap-5">
+      <div className="mt-8 flex flex-col gap-4">
         <div className="relative w-full sm:max-w-sm">
           <MagnifyingGlass
             aria-hidden
@@ -97,24 +117,30 @@ export function ComponentsBrowse() {
         <div
           role="group"
           aria-label="Filter by category"
-          className="flex gap-5 overflow-x-auto border-b border-border/40 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+          className="flex gap-2 overflow-x-auto pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
         >
-          {CATEGORIES.map((name) => {
-            const active = category === name
+          {CHIPS.map((chip) => {
+            const active = category === chip.id
             return (
               <button
-                key={name}
+                key={chip.id}
                 type="button"
                 aria-pressed={active}
-                onClick={() => setCategory(name)}
+                onClick={() => setCategory(chip.id)}
                 className={cn(
-                  "-mb-px flex min-h-11 shrink-0 items-end border-b-2 pb-2.5 text-sm font-normal whitespace-nowrap outline-none transition-colors duration-[var(--duration-micro)] ease-[var(--ease-snappy)] focus-visible:ring-3 focus-visible:ring-ring/50",
+                  "flex min-h-11 shrink-0 items-center gap-2 rounded-lg border px-3 text-sm font-normal whitespace-nowrap transition-[background-color,border-color,color] duration-[var(--duration-micro)] ease-[var(--ease-snappy)] outline-none focus-visible:ring-3 focus-visible:ring-ring/50",
                   active
-                    ? "border-foreground text-foreground"
-                    : "border-transparent text-muted-foreground hover:text-foreground",
+                    ? "border-foreground bg-foreground text-background"
+                    : "border-border/35 text-muted-foreground hover:border-border/60 hover:text-foreground",
                 )}
               >
-                {name}
+                {chip.id === "new" ? (
+                  <span aria-hidden className="size-1.5 shrink-0 rounded-full bg-rx-sky" />
+                ) : null}
+                {chip.label}
+                <span className="font-dotmatrix text-[0.65rem] tabular-nums opacity-70">
+                  {chip.count}
+                </span>
               </button>
             )
           })}
@@ -125,43 +151,52 @@ export function ComponentsBrowse() {
           aria-live="polite"
           className="font-dotmatrix text-xs text-muted-foreground"
         >
-          {filtered.length === DEMOS.length
-            ? `${DEMOS.length} components`
-            : `${filtered.length} of ${DEMOS.length} components`}
+          {filtering
+            ? `${filtered.length} of ${DEMOS.length} components`
+            : `${DEMOS.length} components`}
         </p>
       </div>
 
       {filtered.length > 0 ? (
-        <ul className="mt-2 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 sm:gap-x-8">
+        <ul className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {filtered.map((demo) => (
-            <li key={demo.slug} className="min-w-0 border-t border-border/40">
+            <li key={demo.slug} className="min-w-0">
               <a
                 href={`/components/${demo.slug}`}
                 onClick={(event) => {
                   event.preventDefault()
                   navigate(`components/${demo.slug}`)
                 }}
-                className="group block min-h-11 rounded-sm py-4 outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
+                className="group flex h-full flex-col rounded-2xl border border-border/35 bg-card p-5 outline-none transition-[background-color,border-color,transform] duration-[var(--duration-micro)] ease-[var(--ease-snappy)] hover:border-border/60 hover:bg-accent/30 active:scale-[0.99] focus-visible:ring-3 focus-visible:ring-ring/50"
               >
                 <span className="flex items-center justify-between gap-2">
-                  <span className="text-micro block truncate">
+                  <span className="font-dotmatrix text-[0.65rem] tracking-widest text-muted-foreground uppercase">
                     {demo.category}
                   </span>
-                  {NEW_COMPONENT_SLUGS.has(demo.slug) ? (
-                    <span className="shrink-0 font-dotmatrix text-[0.6rem] tracking-widest text-rx-sky uppercase">
-                      New
-                    </span>
-                  ) : null}
-                </span>
-                <span className="mt-1.5 flex items-baseline justify-between gap-3">
-                  <span className="min-w-0 truncate text-base font-normal text-foreground group-hover:underline group-hover:decoration-border group-hover:underline-offset-4">
-                    {demo.title}
+                  <span className="flex shrink-0 items-center gap-2">
+                    {NEW_COMPONENT_SLUGS.has(demo.slug) ? (
+                      <span className="font-dotmatrix text-[0.6rem] tracking-widest text-rx-sky uppercase">
+                        New
+                      </span>
+                    ) : null}
+                    <ArrowUpRight
+                      size={16}
+                      weight="light"
+                      aria-hidden
+                      className="text-muted-foreground transition-transform duration-[var(--duration-micro)] ease-[var(--ease-snappy)] group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-focus-visible:-translate-y-0.5 group-focus-visible:translate-x-0.5"
+                    />
                   </span>
-                  <span className="shrink-0 font-dotmatrix text-xs text-muted-foreground">
-                    {demo.slug}
-                  </span>
                 </span>
-                <span className="mt-1 block truncate text-sm font-normal text-muted-foreground">
+                <span
+                  title={demo.title}
+                  className="mt-3 block truncate text-base font-normal text-foreground"
+                >
+                  {demo.title}
+                </span>
+                <span
+                  title={demo.description}
+                  className="mt-1 block truncate text-sm font-normal text-muted-foreground"
+                >
                   {demo.description}
                 </span>
               </a>
@@ -172,7 +207,7 @@ export function ComponentsBrowse() {
         <div className="mt-10 max-w-[62ch]">
           <p className="text-sm font-normal text-foreground">
             {`Nothing matches “${query.trim()}”`}
-            {category !== "All" ? ` in ${category}` : ""}.
+            {category !== "all" ? ` in ${activeLabel}` : ""}.
           </p>
           <p className="mt-1.5 text-sm leading-relaxed font-normal text-muted-foreground">
             Try a component name, or clear the filters and browse the full

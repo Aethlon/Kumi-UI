@@ -1,47 +1,54 @@
-import { ArrowUpRight } from "@phosphor-icons/react"
+import { ArrowUpRight, Graph, MagnifyingGlass, Play } from "@phosphor-icons/react"
 
 import { Button } from "@kumi/ui/button"
 import { NodeCanvas } from "@kumi/ui/node-canvas"
+import { cn } from "@kumi/utils"
 
 import { navigate } from "../../route"
 import { SPOTLIGHT_EDGES, SPOTLIGHT_NODES } from "./landingData"
+import { LANDING_CONTAINER, LANDING_PAD, LANDING_SECTION, Reveal, SectionHeader } from "./shared"
+
+const CANVAS_FACTS = [
+  {
+    Icon: Graph,
+    title: "Typed ports, snap grid",
+    detail: "Wire output ports to inputs on a deterministic grid — no freehand spaghetti.",
+  },
+  {
+    Icon: MagnifyingGlass,
+    title: "Pan, zoom, inspect",
+    detail: "Every node carries its config and output preview in a built-in inspector.",
+  },
+  {
+    Icon: Play,
+    title: "Wave playback built in",
+    detail: "Execute runs the graph topologically so reviewers see order, not just structure.",
+  },
+] as const
 
 export function CanvasSpotlightSection() {
   return (
-    <section
-      aria-label="Node canvas showcase"
-      className="border-b border-border/30 bg-background py-20 lg:py-28"
-    >
-      <div className="mx-auto max-w-[1380px] px-5 sm:px-8 lg:px-12">
-        <div className="flex flex-wrap items-end justify-between gap-6">
-          <div className="max-w-2xl">
-            <p className="flex items-center gap-3 font-dotmatrix text-xs text-muted-foreground uppercase">
-              <span className="text-foreground">01</span>
-              <span aria-hidden className="h-px w-5 bg-border/60" />
-              <span>Spatial workflow canvas</span>
-            </p>
-            <h2 className="mt-4 text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
-              Visual pipelines like n8n, built natively in ash monochrome.
-            </h2>
-            <p className="mt-3 max-w-[58ch] text-base leading-relaxed font-normal text-muted-foreground">
-              Drag nodes onto a snap grid, wire typed output ports to inputs,
-              inspect node parameters, pan across the canvas, and simulate
-              topological waves without pulling in heavy external graph engines.
-            </p>
-          </div>
+    <section aria-label="Node canvas showcase" className={LANDING_SECTION}>
+      <div className={cn(LANDING_CONTAINER, LANDING_PAD)}>
+        <SectionHeader
+          index="01"
+          eyebrow="Spatial workflow canvas"
+          title="Pipelines you can drag, wire and run."
+          description="NodeCanvas ships pan and zoom, typed ports, an inspector and execution waves in one component — no external graph engine to adopt."
+          action={
+            <Button
+              variant="secondary"
+              size="sm"
+              onClick={() => navigate("components/node-canvas")}
+              className="min-h-11 gap-1.5"
+            >
+              NodeCanvas docs
+              <ArrowUpRight size={14} weight="light" aria-hidden />
+            </Button>
+          }
+        />
 
-          <Button
-            variant="secondary"
-            size="sm"
-            onClick={() => navigate("components/node-canvas")}
-            className="gap-1.5"
-          >
-            Inspect NodeCanvas docs
-            <ArrowUpRight size={14} weight="light" aria-hidden />
-          </Button>
-        </div>
-
-        <div className="mt-10">
+        <Reveal className="mt-10">
           <NodeCanvas
             title="RELAY-0420 Incident Remediation Flow"
             subtitle="Drag nodes · Click right port dot then left port dot to wire · Press Execute"
@@ -50,7 +57,31 @@ export function CanvasSpotlightSection() {
             height={460}
             className="max-w-none"
           />
-        </div>
+        </Reveal>
+
+        <Reveal delayMs={80}>
+          <ul className="mt-10 grid gap-8 border-t border-border/30 pt-8 sm:grid-cols-3 sm:gap-6">
+            {CANVAS_FACTS.map((fact) => {
+              const Icon = fact.Icon
+              return (
+                <li key={fact.title} className="flex gap-3">
+                  <Icon
+                    size={18}
+                    weight="light"
+                    className="mt-0.5 shrink-0 text-muted-foreground"
+                    aria-hidden
+                  />
+                  <div>
+                    <h3 className="text-base font-normal text-foreground">{fact.title}</h3>
+                    <p className="mt-1.5 text-sm leading-relaxed font-normal text-muted-foreground">
+                      {fact.detail}
+                    </p>
+                  </div>
+                </li>
+              )
+            })}
+          </ul>
+        </Reveal>
       </div>
     </section>
   )

@@ -49,6 +49,7 @@ export default function KbdDemo() {
 
 - Micro-interactions use ease-snappy (250ms); entrances use ease-smooth (550ms) — eased tweens only, never spring physics.
 - prefers-reduced-motion collapses animation globally; new motion must not fight it.
+- `data-pressed="true"` depresses the keycap (1px translate, accent fill, no shadow) with a 150ms ease-snappy tween, for showing a shortcut being held.
 
 ## When to use
 

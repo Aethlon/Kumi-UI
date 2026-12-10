@@ -1,12 +1,15 @@
-/* Generated smoke test: renders the canonical example from ./examples in
-   jsdom and checks that its aria references resolve. Regenerate with
-   node tooling/scripts/generate-contract-modules.mjs. */
-import { render } from "@testing-library/react"
+import { render, screen } from "@testing-library/react"
 import { describe, expect, it } from "vitest"
 
+import { ModelSelector } from "./model-selector"
 import Example from "./examples/model-selector"
 
 const Story = () => <Example />
+
+const MODELS = [
+  { value: "alpha-1", label: "Alpha 1", provider: "Alpha" },
+  { value: "beta-2", label: "Beta 2", provider: "Beta" },
+]
 
 describe("model-selector", () => {
   it("renders its canonical example", () => {
@@ -26,5 +29,19 @@ describe("model-selector", () => {
         }
       }
     }
+  })
+
+  it("labels the trigger and honours the disabled state", () => {
+    render(<ModelSelector models={MODELS} disabled />)
+    const trigger = screen.getByLabelText("Model") as HTMLButtonElement
+    expect(trigger.disabled).toBe(true)
+    expect(trigger.getAttribute("data-slot")).toBe("model-selector")
+  })
+
+  it("keeps the trigger usable when enabled", () => {
+    render(<ModelSelector models={MODELS} placeholder="Pick a model" />)
+    const trigger = screen.getByLabelText("Model") as HTMLButtonElement
+    expect(trigger.disabled).toBe(false)
+    expect(screen.getByText("Pick a model")).toBeTruthy()
   })
 })

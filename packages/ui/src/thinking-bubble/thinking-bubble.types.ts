@@ -12,5 +12,7 @@ export interface ThinkingBubbleProps extends Omit<React.HTMLAttributes<HTMLDivEl
   showLabel?: boolean
   /** Dotmatrix elapsed label, e.g. "00:03". */
   elapsedLabel?: string
+  /** Additive: freeze the dot wave and brain breathe (e.g. demo hover/handover). */
+  paused?: boolean
   children?: React.ReactNode
 }

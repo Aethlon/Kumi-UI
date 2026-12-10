@@ -16,7 +16,14 @@ npx shadcn@latest add @kumi/approval-flow
 
 ## Accessibility
 
-Interactive rows and actions are real buttons with visible text labels and the standard `focus-visible:ring-3 focus-visible:ring-ring/50` ring, so the full flow is keyboard reachable without a custom key handler. Status is always written out in text (never colour-only) and times and IDs use `font-dotmatrix`. A status line uses `aria-live="polite"` where the component reports an outcome. Motion is limited to short eased colour/opacity transitions (`--ease-snappy`); there is no auto-playing animation to disable, and the global reduced-motion rules collapse what remains.
+Interactive rows and actions are real buttons with visible text labels and the standard `focus-visible:ring-3 focus-visible:ring-ring/50` ring, so the full flow is keyboard reachable without a custom key handler. Status is always written out in text (never colour-only) and times and IDs use `font-dotmatrix`. A status line uses `aria-live="polite"` where the component reports an outcome.
+
+## Motion
+
+- Step glyphs and connectors tween their color over 200–300 ms; each state change re-pops the glyph (`s02-check-pop`) while the current clock breathes.
+- The percent readout re-pops on change and the progress fill tweens.
+- State is always printed (`DONE` / `CURRENT` / …) and the glyph hues are emerald done, brand current, amber blocked, rose failed, muted upcoming.
+- The list enters with one stagger; `prefers-reduced-motion` collapses everything to the end state.
 
 ## When to use
 

@@ -46,7 +46,10 @@ import { SourceList } from "@kumi/ui/source-list"
 
 ## Motion
 
-- Meter widths and hover states animate on eased tweens; reduced-motion is honoured globally.
+- Rows stagger in once on mount (`s02-list-in`, ≤ 290ms); the pin control replays a short eased entrance when it flips.
+- Pin, sort and row states tween background, ring and transform over 200ms with `--ease-snappy`; controls have `active:` press feedback.
+- Relevance meter widths tween with `--ease-smooth`; the source/pin counter rolls on change.
+- `prefers-reduced-motion` collapses every tween to its end state.
 
 ## When to use
 

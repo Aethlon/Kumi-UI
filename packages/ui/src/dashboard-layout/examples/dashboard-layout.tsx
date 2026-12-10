@@ -1,4 +1,4 @@
-﻿import { useState } from "react"
+import * as React from "react"
 
 import { DashboardLayout } from "@kumi/ui/dashboard-layout"
 import { Button } from "@kumi/ui/button"
@@ -12,12 +12,52 @@ const metrics = [
   { label: "Failed", value: "1", signal: "bg-rx-rose" },
 ]
 
+/* Living preview: the active view walks the rail on a calm deterministic
+   loop. It pauses on hover/focus, hands over on the first interaction and
+   stays static under prefers-reduced-motion. */
+function useLivingLoop(step: () => void, delay = 2600) {
+  const [paused, setPaused] = React.useState(false)
+  const [handedOver, setHandedOver] = React.useState(false)
+  const stepRef = React.useRef(step)
+  stepRef.current = step
+  const reduced =
+    typeof window !== "undefined" &&
+    !!window.matchMedia?.("(prefers-reduced-motion: reduce)").matches
+
+  React.useEffect(() => {
+    if (paused || handedOver || reduced) return
+    const id = window.setInterval(() => stepRef.current(), delay)
+    return () => window.clearInterval(id)
+  }, [paused, handedOver, reduced, delay])
+
+  return {
+    "data-autoplay": handedOver
+      ? "handed-over"
+      : reduced
+        ? "static"
+        : paused
+          ? "paused"
+          : "running",
+    onMouseEnter: () => setPaused(true),
+    onMouseLeave: () => setPaused(false),
+    onFocus: () => setPaused(true),
+    onBlur: () => setPaused(false),
+    onPointerDown: () => setHandedOver(true),
+      onClick: () => setHandedOver(true),
+    onKeyDown: () => setHandedOver(true),
+  }
+}
+
 export default function DashboardLayoutExample() {
-  const [open, setOpen] = useState(true)
-  const [active, setActive] = useState("Overview")
+  const [open, setOpen] = React.useState(true)
+  const [active, setActive] = React.useState("Overview")
+  const loop = useLivingLoop(() =>
+    setActive((current) => navItems[(navItems.indexOf(current) + 1) % navItems.length]),
+  )
 
   return (
     <DashboardLayout
+      {...loop}
       sidebarOpen={open}
       onSidebarOpenChange={setOpen}
       sidebarLabel="Dashboard navigation"
@@ -33,11 +73,18 @@ export default function DashboardLayoutExample() {
               onClick={() => setActive(item)}
               className={
                 active === item
-                  ? "flex items-center gap-2 rounded-lg bg-accent px-2.5 py-1.5 text-left text-sm font-normal text-accent-foreground outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
-                  : "flex items-center gap-2 rounded-lg px-2.5 py-1.5 text-left text-sm font-normal text-muted-foreground transition-colors duration-150 ease-[var(--ease-snappy)] outline-none hover:bg-muted hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50"
+                  ? "flex min-h-11 items-center gap-2 rounded-lg bg-accent px-2.5 py-1.5 text-left text-sm font-normal text-accent-foreground outline-none transition-[background-color,color,transform] duration-200 ease-[var(--ease-snappy)] active:scale-[0.98] focus-visible:ring-3 focus-visible:ring-ring/50 sm:min-h-0"
+                  : "flex min-h-11 items-center gap-2 rounded-lg px-2.5 py-1.5 text-left text-sm font-normal text-muted-foreground outline-none transition-[background-color,color,transform] duration-200 ease-[var(--ease-snappy)] hover:bg-muted hover:text-foreground active:scale-[0.98] focus-visible:ring-3 focus-visible:ring-ring/50 sm:min-h-0"
               }
             >
-              <span aria-hidden className={active === item ? "size-1.5 rounded-full bg-rx-emerald" : "size-1.5 rounded-full bg-border"} />
+              <span
+                aria-hidden
+                className={
+                  active === item
+                    ? "size-1.5 rounded-full bg-brand transition-colors duration-200"
+                    : "size-1.5 rounded-full bg-border transition-colors duration-200"
+                }
+              />
               {item}
             </button>
           ))}
@@ -50,7 +97,7 @@ export default function DashboardLayoutExample() {
             {open ? <PanelLeftCloseIcon aria-hidden /> : <PanelLeftOpenIcon aria-hidden />}
           </Button>
           <p className="text-sm font-normal text-foreground">{active}</p>
-          <Button variant="outline" size="sm" className="ml-auto">
+          <Button variant="outline" size="sm" className="ml-auto max-sm:min-h-11">
             <SearchIcon aria-hidden />
             Search
           </Button>

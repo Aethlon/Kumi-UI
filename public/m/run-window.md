@@ -11,7 +11,7 @@ npx shadcn@latest add @kumi/run-window
 ## Usage
 
 ```tsx
-import { RunWindow } from "@/components/ui/run-window"
+import { RunWindow } from "@kumi/ui/run-window"
 
 export default function RunWindowDemo() {
   return <RunWindow agent="Index compact worker" defaultStartHour={3} defaultEndHour={9} nowHour={5.5} />
@@ -20,24 +20,20 @@ export default function RunWindowDemo() {
 
 ## API
 
-- `className` — string. Additional classes merged onto the root element.
-- `children` — ReactNode. Content rendered inside the component, where it accepts children.
-- Native props — standard HTML attributes for the underlying element (such as `id`, `aria-label`, and event handlers) are forwarded where the component renders a native element.
+- `agent` / `nowHour` / `showTelemetry` / `className` — identity, current UTC hour and whether the telemetry strip renders.
+- `defaultStartHour` / `defaultEndHour` — initial window bounds (uncontrolled).
+- `onChange(startHour, endHour)` — fires after a shift.
 
 ## Accessibility
 
-- Run state is written out in text (running, paused, blocked, done) — never color alone.
-- Approve / deny actions are real buttons reachable with Tab and operable with Enter or Space.
-- Interactive elements keep a visible focus-visible ring — it is never removed.
-- Icon-only controls carry an aria-label, and state is never conveyed by color alone.
-- Keyboard: `Tab` — Reach decision actions (approve, deny, undo).
+- Shift controls are labelled buttons; window bounds and in/out-of-window state are printed as dotmatrix text.
+- Ruler ticks are decorative (`aria-hidden`) while the same hours are printed below.
 
 ## Motion
 
-- State morphs (pending → approved, running → complete) fade and shift a few pixels with ease-smooth.
-- Spinners and breathing dots are the only continuous motion, and they stop when the state settles.
-- prefers-reduced-motion is honoured globally, so motion collapses for users who request it.
-- Transitions are eased tweens only — never spring physics.
+- The allowed window and the now marker slide with a 300ms `--ease-smooth` transition as the window shifts.
+- The window bar carries `--brand` (the active allowed path), the now marker `--rx-sky` (live clock), and the in-window pill its status hue; each is labelled in text too.
+- Ruler ticks stagger in once; shift controls keep focus rings and grow to 44px on touch. Reduced motion removes the slide.
 
 ## When to use
 

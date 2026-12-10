@@ -51,7 +51,12 @@ export default function Demo() {
 
 - Renders a real `<article>` with `<header>`, `<h2>` and `<footer>` landmarks so assistive tech can navigate by region and heading.
 - Meta separators are `aria-hidden`; the words carry the meaning.
-- No interactive elements of its own — links and buttons inside keep their own focus rings.
+- No interactive elements of its own — links and buttons inside keep their own focus rings, and the default shell lifts its hairline on `focus-within`.
+
+## Motion
+
+- The shell tweens border and background over 250ms (`--ease-snappy`) when the variant changes or a child takes focus; `quiet` drops the chrome entirely.
+- The living example autoplays the shell variant every ~2.6s: it pauses on hover/focus, hands over permanently on the first interaction, and stays static under `prefers-reduced-motion`.
 
 ## When to use
 

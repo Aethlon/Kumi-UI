@@ -43,7 +43,7 @@ function QuickInput({
   }
 
   return (
-    <div data-slot="quick-input" className={cn(quickInputVariants({ variant, size }), className)}>
+    <div data-slot="quick-input" data-ready={text.trim() ? true : undefined} className={cn(quickInputVariants({ variant, size }), className)}>
       <label htmlFor={inputId} className="sr-only">
         {label}
       </label>
@@ -52,6 +52,8 @@ function QuickInput({
         value={text}
         disabled={disabled}
         autoFocus={autoFocus}
+        enterKeyHint="send"
+        autoComplete="off"
         placeholder={placeholder}
         onChange={(event) => {
           if (value === undefined) setInternal(event.target.value)
@@ -63,7 +65,7 @@ function QuickInput({
             submit()
           }
         }}
-        className="min-w-0 flex-1 bg-transparent pr-10 shadow-none hover:bg-transparent focus-visible:bg-transparent focus-visible:shadow-none"
+        className="min-w-0 flex-1 bg-transparent pr-12 shadow-none hover:bg-transparent focus-visible:bg-transparent focus-visible:shadow-none max-sm:min-h-11"
       />
       <Button
         type="button"
@@ -71,7 +73,10 @@ function QuickInput({
         disabled={disabled || !text.trim()}
         aria-label="Send quick message"
         onClick={submit}
-        className="absolute right-1.5 shrink-0 transition-[opacity,transform] duration-150 ease-[var(--ease-snappy)]"
+        className={cn(
+          "absolute right-1.5 shrink-0 transition-[opacity,transform,background-color,color] duration-150 ease-[var(--ease-snappy)] motion-reduce:transition-none active:scale-[0.98] max-sm:min-h-11 max-sm:min-w-11",
+          text.trim() ? "text-brand opacity-100 scale-100" : "opacity-40 scale-95",
+        )}
       >
         <ArrowUp size={14} weight="light" aria-hidden />
       </Button>

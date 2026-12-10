@@ -35,6 +35,12 @@ import { AppFooter } from "@kumi/ui/app-footer"
 - Landmark `<footer>`; link groups sit in a labelled `<nav>`.
 - Columns stack on a 390px viewport (single column) and widen at sm/lg.
 
+## Motion
+
+- The status slot collapses inline (`grid-template-rows: 1fr → 0fr` + opacity over 200ms `--ease-snappy`) when `status` is removed, instead of snapping out; `data-empty` reflects the state.
+- Footer links tween color over 150ms and grow to 44px rows on coarse pointers.
+- The living example autoplays the status on/off cycle every ~2.6s: it pauses on hover/focus, hands over permanently on the first interaction, and stays static under `prefers-reduced-motion`.
+
 ## Do / Don't
 
 - Do keep status to one live signal (e.g. a single health pill).

@@ -53,7 +53,6 @@ function LayoutGridItem({
       className={cn(
         layoutGridItemVariants({ variant }),
         span && SPAN_CLASSES[span],
-        active && "border-brand/60 bg-accent",
         className,
       )}
       {...props}

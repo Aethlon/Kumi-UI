@@ -9,7 +9,7 @@
   "files": [
     {
       "path": ".kumi-registry/layout-body.tsx",
-      "content": "import { cn } from \"@/lib/utils\"\n\nimport type { LayoutBodyProps } from \"./layout-body.types\"\nimport {\n  layoutBodyVariants,\n  type LayoutBodyVariantProps,\n} from \"./layout-body.variants\"\n\nfunction LayoutBody({\n  scroll = false,\n  variant,\n  density,\n  className,\n  children,\n  ...props\n}: LayoutBodyProps & LayoutBodyVariantProps) {\n  return (\n    <main\n      data-slot=\"layout-body\"\n      data-scroll={scroll || undefined}\n      className={cn(layoutBodyVariants({ variant, density }), className)}\n      {...props}\n    >\n      {children}\n    </main>\n  )\n}\n\nexport { LayoutBody }\n",
+      "content": "import { cn } from \"@/lib/utils\"\n\nimport type { LayoutBodyProps } from \"./layout-body.types\"\nimport {\n  layoutBodyVariants,\n  type LayoutBodyVariantProps,\n} from \"./layout-body.variants\"\n\nfunction LayoutBody({\n  scroll = false,\n  variant,\n  density,\n  className,\n  children,\n  ...props\n}: LayoutBodyProps & LayoutBodyVariantProps) {\n  return (\n    <main\n      data-slot=\"layout-body\"\n      data-scroll={scroll || undefined}\n      tabIndex={scroll ? 0 : undefined}\n      className={cn(layoutBodyVariants({ variant, density }), className)}\n      {...props}\n    >\n      {children}\n    </main>\n  )\n}\n\nexport { LayoutBody }\n",
       "type": "registry:ui"
     }
   ],

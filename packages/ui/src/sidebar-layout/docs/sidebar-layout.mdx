@@ -46,8 +46,10 @@ import { SidebarLayout } from "@kumi/ui/sidebar-layout"
 ## Accessibility
 
 The rail renders a real `aside` landmark with an accessible name. The toggle
-is a button with `aria-expanded`; when collapsed the rail content is removed
-from the tree. Mark the active nav item with `aria-current="page"`.
+is a button with `aria-expanded`; collapsing tweens the rail width and folds the
+content away through a `0fr` grid row plus opacity, marking the hidden controls
+`inert` and `aria-hidden` so focus never lands in the collapsed rail. Mark the
+active nav item with `aria-current="page"`.
 
 ## Do / Don't
 

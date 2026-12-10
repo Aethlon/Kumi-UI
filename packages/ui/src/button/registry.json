@@ -9,7 +9,7 @@
   "status": "stable",
   "files": [
     {
-      "path": "packages/ui/src/core/button/button.tsx",
+      "path": "packages/ui/src/button/button.tsx",
       "type": "registry:ui"
     }
   ],

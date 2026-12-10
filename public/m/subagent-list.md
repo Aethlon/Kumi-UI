@@ -28,7 +28,8 @@ import { SubagentList } from "@kumi/ui/subagent-list"
 
 - Rows are buttons with `aria-pressed` and a visible focus ring; keyboard users tab through them in order.
 - Progress is announced as plain dotmatrix text next to each row.
-- Motion is a snappy eased hover tween and collapses under `prefers-reduced-motion`.
+- The roster staggers in once on mount; selection, hover and press states tween over 200ms (`--ease-snappy`) and the status pill replays a short entrance on change.
+- Rows keep a 44px touch height; motion collapses under `prefers-reduced-motion`.
 
 ## Do / Don't
 

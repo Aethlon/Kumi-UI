@@ -15,7 +15,7 @@
   ],
   "tags": ["composer", "message", "direct-message", "single-line"],
   "dependencies": [],
-  "registryDependencies": ["input", "send-button"],
+  "registryDependencies": ["utils", "input", "send-button"],
   "capabilities": {
     "ssr": true,
     "darkMode": true,

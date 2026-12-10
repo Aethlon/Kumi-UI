@@ -1,6 +1,6 @@
 # Emoji picker
 
-Searchable emoji grid in a popover for the composer. Composer components form the prompt-input surface and its slots.
+A small emoji button that opens a searchable grid in a popover and reports the picked character. Built for composer toolbars, comment boxes and reaction rows.
 
 ## Installation
 
@@ -16,7 +16,7 @@ import { EmojiPicker } from "@kumi/ui/emoji-picker"
 export default function EmojiPickerDemo() {
   const [last, setLast] = useState<string>("")
   return (
-    <div className="flex flex-wrap items-center gap-3">
+    <div className="flex items-center gap-3">
       <EmojiPicker onSelect={setLast} />
       <span aria-hidden className="text-xl">
         {last || "🙂"}
@@ -31,33 +31,27 @@ export default function EmojiPickerDemo() {
 
 ## API
 
-- `className` — string. Additional classes merged onto the root element.
-- `children` — ReactNode. Content rendered inside the component, where it accepts children.
-- Native props — standard HTML attributes for the underlying element (such as `id`, `aria-label`, and event handlers) are forwarded where the component renders a native element.
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `emojis` | `EmojiEntry[]` | `DEFAULT_EMOJIS` | Entries to show; each is `{ char, name }` |
+| `onSelect` | `(char: string) => void` | — | Fires with the picked character; the popover closes |
+| `className` | `string` | — | Classes merged onto the inline root |
+
+`DEFAULT_EMOJIS` and the `EmojiEntry` type are exported for consumers that want to extend the starter set.
 
 ## Accessibility
 
-- The textarea carries an aria-label; send state is disabled (not just dimmed) when empty.
-- Focus-within lifts the whole surface so keyboard users can see where they are.
-- Keyboard: `Enter` — Send the prompt; `Shift+Enter` — Insert a newline.
+- The trigger is a named `Emoji` button; every grid cell is a button named by its emoji name (`rocket`), with the glyph itself hidden from assistive tech.
+- Searching announces the visible count through a polite live region, and an empty result prints `No emoji match.`
+- The grid scrolls inside the popover (`overscroll-contain`) instead of growing the page.
 
 ## Motion
 
-- The surface lifts its shadow on focus-within (200ms, ease-smooth); the textarea auto-grows to its content.
-- Send / stop states cross-fade in the same control — the bar never changes size.
-- prefers-reduced-motion is honoured globally, so motion collapses for users who request it.
-- Transitions are eased tweens only — never spring physics.
+- The popover is a floating surface: Base UI drives a staged `s02-menu-in` enter and a faster `s02-menu-out` exit on open/closed.
+- Grid cells stagger in with `s02-list-in` on open.
+- Hover, focus and press are eased tweens (200ms, `--ease-snappy`); cells press to `scale(0.98)` and every transition collapses under `prefers-reduced-motion`.
 
-## When to use
+## Do / Don't
 
-- Prompt input is a system: tray, modes, model and send state.
-- Keep the bar under ~72px tall on mobile.
-
-## When not to use
-
-- For plain comments between people — a simple textarea is enough.
-
-## Related
-
-- [`attachment-preview`](#/docs/attachment-preview) — Attachment preview
-- [`queued-message-bar`](#/docs/queued-message-bar) — Queued message bar
+- Do pass a stable `name` for custom emoji so screen readers and search both have words.
+- Don't use it as a full reaction manager; it reports one character and closes.

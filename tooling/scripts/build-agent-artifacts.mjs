@@ -12,12 +12,47 @@
  *   robots.txt            crawl policy + pointers
  */
 
-import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs"
+import {
+  existsSync,
+  mkdirSync,
+  readFileSync,
+  readdirSync,
+  statSync,
+  writeFileSync,
+} from "node:fs"
 import { join } from "node:path"
 
 const ROOT = process.cwd()
 const PUBLIC = join(ROOT, "public")
 const SITE = "https://kumi.aethlon.xyz"
+const GITHUB_REPO = "https://github.com/Aethlon/Kumi-UI"
+
+/* One-paragraph definition answer engines can quote verbatim. Keep it
+   truthful and in sync with the meta description in apps/docs/index.html;
+   the component count is interpolated from the parsed catalog. */
+function kumiDefinition(componentCount) {
+  return `Kumi (@kumi/ui) is an MIT-licensed, matte and borderless React 19 component library by Aethlon, built on Base UI primitives and distributed through a shadcn-compatible registry at ${SITE}/r/{name}.json. It combines design tokens with dark and light themes, accessible interactive components, live demos and documentation at ${SITE}, and the catalog currently lists ${componentCount} components.`
+}
+
+function entryPoints() {
+  return {
+    home: `${SITE}/`,
+    docs: `${SITE}/docs`,
+    components: `${SITE}/components`,
+    pages: `${SITE}/pages`,
+    request: `${SITE}/pages/request`,
+    tokens: `${SITE}/tokens`,
+    agents: `${SITE}/agents`,
+    installation: `${SITE}/installation`,
+    theming: `${SITE}/theming`,
+    create: `${SITE}/create`,
+    registry: `${SITE}/r/{name}.json`,
+    apiCatalog: `${SITE}/api/components.json`,
+    llms: `${SITE}/llms.txt`,
+    llmsFull: `${SITE}/llms-full.txt`,
+    github: GITHUB_REPO,
+  }
+}
 
 const read = (p) => (existsSync(p) ? readFileSync(p, "utf8") : "")
 
@@ -97,6 +132,8 @@ writeFileSync(
       license: "MIT",
       description:
         "Matte, borderless, motion-first React component library on Base UI with a shadcn-compatible registry.",
+      definition: kumiDefinition(components.length),
+      entryPoints: entryPoints(),
       site: SITE,
       llms: `${SITE}/llms.txt`,
       llmsFull: `${SITE}/llms-full.txt`,
@@ -128,6 +165,27 @@ const lines = [
   `Install: npx shadcn@latest add @kumi/<name>`,
   `Total: ${components.length} components`,
   "",
+  "## What is Kumi",
+  "",
+  kumiDefinition(components.length),
+  "",
+  "## Entry points",
+  "",
+  `- Docs: ${SITE}/docs`,
+  `- Components: ${SITE}/components`,
+  `- Pages (full-page screens): ${SITE}/pages`,
+  `- Request a component: ${SITE}/pages/request`,
+  `- Tokens: ${SITE}/tokens`,
+  `- Agents: ${SITE}/agents`,
+  `- Installation: ${SITE}/installation`,
+  `- Theming: ${SITE}/theming`,
+  `- Create (theme generator): ${SITE}/create`,
+  `- Registry (per component): ${SITE}/r/{name}.json`,
+  `- API catalog: ${SITE}/api/components.json`,
+  `- llms.txt: ${SITE}/llms.txt`,
+  `- This file (llms-full.txt): ${SITE}/llms-full.txt`,
+  `- GitHub: ${GITHUB_REPO}`,
+  "",
 ]
 
 let currentCategory = ""
@@ -149,44 +207,102 @@ for (const c of components) {
 writeFileSync(join(PUBLIC, "llms-full.txt"), lines.join("\n"))
 
 /* --------------------------------------------------------------- sitemap -- */
-const urls = [
-  `${SITE}/`,
-  `${SITE}/components`,
-  `${SITE}/docs`,
-  `${SITE}/tokens`,
-  `${SITE}/installation`,
-  `${SITE}/theming`,
-  `${SITE}/create`,
-  `${SITE}/agents`,
-  ...components.map((c) => `${SITE}/components/${c.name}`),
+/* Every public route from apps/docs/src/route.ts: /, /components, every
+   /components/<slug>, /pages, every /pages/<slug>, /tokens, /agents, /docs,
+   /installation, /theming, /create. Page slugs are parsed from
+   pagesCatalog.tsx so a new page (e.g. "request") is listed automatically.
+   lastmod is the source file's mtime — never the build date — so the
+   sitemap only changes when the underlying source changes. */
+const pagesCatalogSource = read(join(DOCS, "pagesCatalog.tsx"))
+const pageSlugs = [
+  ...new Set(
+    [...pagesCatalogSource.matchAll(/slug:\s*"([^"]+)"/g)].map((m) => m[1]).filter(Boolean),
+  ),
 ]
+
+const lastmodCache = new Map()
+function lastmodFor(sourcePath) {
+  if (!sourcePath) return new Date().toISOString().slice(0, 10)
+  if (lastmodCache.has(sourcePath)) return lastmodCache.get(sourcePath)
+  let value = null
+  try {
+    if (existsSync(sourcePath)) {
+      value = statSync(sourcePath).mtime.toISOString().slice(0, 10)
+    }
+  } catch {
+    value = null
+  }
+  if (!value) value = new Date().toISOString().slice(0, 10)
+  lastmodCache.set(sourcePath, value)
+  return value
+}
+
+const INDEX_HTML = join(ROOT, "apps/docs/index.html")
+const CATALOG_TS = join(DOCS, "catalog.ts")
+const PAGES_CATALOG_TSX = join(DOCS, "pagesCatalog.tsx")
+const pageSource = (name) => join(DOCS, "pages", name)
+
+const urlEntries = [
+  { path: "/", source: INDEX_HTML },
+  { path: "/components", source: CATALOG_TS },
+  ...components.map((c) => ({ path: `/components/${c.name}`, source: CATALOG_TS })),
+  { path: "/pages", source: PAGES_CATALOG_TSX },
+  ...pageSlugs.map((slug) => ({ path: `/pages/${slug}`, source: PAGES_CATALOG_TSX })),
+  { path: "/tokens", source: pageSource("Tokens.tsx") },
+  { path: "/agents", source: pageSource("AgentGallery.tsx") },
+  { path: "/docs", source: pageSource("DocsIndex.tsx") },
+  { path: "/installation", source: pageSource("Installation.tsx") },
+  { path: "/theming", source: pageSource("Theming.tsx") },
+  { path: "/create", source: pageSource("Create.tsx") },
+]
+
+const seenPaths = new Set()
+const sitemapUrls = []
+for (const entry of urlEntries) {
+  if (seenPaths.has(entry.path)) continue
+  seenPaths.add(entry.path)
+  sitemapUrls.push({ loc: `${SITE}${entry.path}`, lastmod: lastmodFor(entry.source) })
+}
+
+const xmlEscape = (value) =>
+  value
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&apos;")
+
 const sitemap = [
   '<?xml version="1.0" encoding="UTF-8"?>',
   '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
-  ...urls.map((u) => `  <url><loc>${u.replace(/&/g, "&amp;")}</loc></url>`),
+  ...sitemapUrls.map(
+    (u) =>
+      `  <url><loc>${xmlEscape(u.loc)}</loc><lastmod>${u.lastmod}</lastmod></url>`,
+  ),
   "</urlset>",
   "",
 ].join("\n")
 writeFileSync(join(PUBLIC, "sitemap.xml"), sitemap)
 
 /* ---------------------------------------------------------------- robots -- */
-writeFileSync(
-  join(PUBLIC, "robots.txt"),
-  [
-    "User-agent: *",
-    "Allow: /",
-    "",
-    "User-agent: GPTBot",
-    "Allow: /",
-    "",
-    `Sitemap: ${SITE}/sitemap.xml`,
-    `# Agent index: ${SITE}/llms.txt`,
-    `# Full reference: ${SITE}/llms-full.txt`,
-    `# Catalog: ${SITE}/api/components.json`,
-    "",
-  ].join("\n"),
+/* Written here and mirrored by the hand-checked public/robots.txt — keep
+   the two identical so running this script never reverts crawl policy.
+   AI crawlers are explicitly allowed; there is deliberately no Cloudflare
+   managed block (that is disabled separately at the edge). */
+const ROBOT_AGENTS = ["*", "GPTBot", "ClaudeBot", "Google-Extended", "PerplexityBot", "CCBot"]
+const robotsLines = []
+for (const agent of ROBOT_AGENTS) {
+  robotsLines.push(`User-agent: ${agent}`, "Allow: /", "")
+}
+robotsLines.push(
+  `Sitemap: ${SITE}/sitemap.xml`,
+  `# Agent index: ${SITE}/llms.txt`,
+  `# Full reference: ${SITE}/llms-full.txt`,
+  `# Catalog: ${SITE}/api/components.json`,
+  "",
 )
+writeFileSync(join(PUBLIC, "robots.txt"), robotsLines.join("\n"))
 
 console.log(
-  `agent artifacts · components=${components.length} guides=${guides.length} mirror=/m/*.md catalogs=/api/*.json sitemap+robots written`,
+  `agent artifacts · components=${components.length} pages=${pageSlugs.length} guides=${guides.length} mirror=/m/*.md catalogs=/api/*.json sitemapUrls=${sitemapUrls.length} sitemap+robots written`,
 )

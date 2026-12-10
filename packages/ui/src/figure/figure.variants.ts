@@ -1,7 +1,7 @@
 import { cva, type VariantProps } from "class-variance-authority"
 
 export const figureVariants = cva(
-  "flex w-full min-w-0 flex-col gap-2 transition-[border-color,background-color] duration-[var(--duration-micro)] ease-[var(--ease-snappy)] motion-reduce:transition-none",
+  "flex w-full min-w-0 flex-col gap-2 transition-[border-color,background-color,box-shadow] duration-[var(--duration-micro)] ease-[var(--ease-snappy)] motion-reduce:transition-none",
   {
     variants: {
       variant: {

@@ -46,6 +46,10 @@ Static tiles are plain text. Interactive tiles are buttons with
 `aria-pressed` and an accessible name equal to the logo name. Marks are
 decorative (`aria-hidden` icons) — the name always carries the meaning.
 
+- Tiles are at least 44px tall on touch screens and carry a pressed scale (`active:scale-[0.98]`) plus a visible focus ring.
+- Tiles stagger in on mount (`s02-list-in`); selection tweens its background and border.
+- The example autoplays a calm selection cycle that pauses on hover/focus, hands over on interaction and parks under `prefers-reduced-motion`.
+
 ## Do / Don't
 
 - Do keep names short; tiles truncate at 390px.

@@ -20,7 +20,7 @@ export const appHeaderVariants = cva(
 )
 
 export const appHeaderNavLinkVariants = cva(
-  "inline-flex h-8 shrink-0 items-center rounded-lg px-2.5 text-sm font-normal whitespace-nowrap text-muted-foreground transition-colors duration-200 ease-[var(--ease-snappy)] outline-none hover:bg-muted/60 hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 motion-reduce:transition-none [&[aria-current='page']]:bg-muted [&[aria-current='page']]:text-foreground",
+  "inline-flex h-8 shrink-0 touch-manipulation items-center rounded-lg px-2.5 text-sm font-normal whitespace-nowrap text-muted-foreground transition-[background-color,color,transform] duration-200 ease-[var(--ease-snappy)] outline-none pointer-coarse:min-h-11 hover:bg-muted/60 hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-[0.98] active:bg-accent active:text-foreground motion-reduce:transition-none [&[aria-current='page']]:bg-muted [&[aria-current='page']]:text-foreground",
   {
     variants: {
       active: {

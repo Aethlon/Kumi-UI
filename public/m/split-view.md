@@ -34,9 +34,15 @@ import { SplitView } from "@kumi/ui/split-view"
 
 ## A11y
 
-- Separator follows the window-splitter pattern: `role="separator"`, `aria-valuenow/min/max`, focusable with a visible ring.
+- Separator follows the window-splitter pattern: `role="separator"`, `aria-valuenow/min/max` and `aria-valuetext`, focusable with a visible ring.
 - Arrows resize by 1 (Shift: 10), PageUp/PageDown by 10, Home/End jump to bounds.
-- Pointer drag uses capture and `touch-none`; below 640px the horizontal layout stacks and drags on Y.
+- Pointer drag uses capture and `touch-none`; below 640px the horizontal layout stacks and drags on Y. On coarse pointers the divider expands its hit area to 44px.
+
+## Motion
+
+- Programmatic and keyboard ratio changes tween the pane basis (`--duration-layout`, `--ease-smooth`); while dragging the transition is removed so the divider tracks the pointer 1:1.
+- The grip thickens on hover and the divider takes an accent fill while pressed or dragged.
+- The example autoplays a ratio preset cycle (~2.6s), pauses on hover or focus, hands over permanently on interaction, and stays static under `prefers-reduced-motion`.
 
 ## Do / Don't
 

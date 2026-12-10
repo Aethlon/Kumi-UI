@@ -46,23 +46,24 @@ export default function RootCauseTreeDemo() {
 
 ## API
 
-- `className` — string. Additional classes merged onto the root element.
-- `children` — ReactNode. Content rendered inside the component, where it accepts children.
-- Native props — standard HTML attributes for the underlying element (such as `id`, `aria-label`, and event handlers) are forwarded where the component renders a native element.
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `hypotheses` | `RootCauseHypothesis[]` | — | `label`, `status` (`checking` / `ruled-out` / `confirmed`) and optional `detail` |
+| `failure` / `rootLabel` | `string` | `"Run failure"` | Root line at the top of the tree |
+| `title` | `string` | `"Root cause"` | Heading and accessible name |
+| `className` | `string` | — | Additional classes merged onto the root |
 
 ## Accessibility
 
-- Run state is written out in text (running, paused, blocked, done) — never color alone.
-- Approve / deny actions are real buttons reachable with Tab and operable with Enter or Space.
-- Interactive elements keep a visible focus-visible ring — it is never removed.
-- Icon-only controls carry an aria-label, and state is never conveyed by color alone.
-- Keyboard: `Tab` — Reach decision actions (approve, deny, undo).
+- Each hypothesis prints its status as text (`CHECKING`, `RULED OUT`, `CONFIRMED`), never color alone.
+- The confirmed path keeps the brand rail as reinforcement only; the footer names the cause in words.
+- The spinner is decorative; the section carries a heading-derived accessible name.
 
 ## Motion
 
-- State morphs (pending → approved, running → complete) fade and shift a few pixels with ease-smooth.
-- Spinners and breathing dots are the only continuous motion, and they stop when the state settles.
-- prefers-reduced-motion is honoured globally, so motion collapses for users who request it.
+- Hypotheses cascade in on mount (30ms stagger, capped at 300ms) and the confirmed rail grows from the top.
+- The confirmed check pops once, status tones tween at 200ms, and the cause readout pops when it changes.
+- prefers-reduced-motion is honoured: spinners stop and every reveal renders its end state.
 - Transitions are eased tweens only — never spring physics.
 
 ## When to use

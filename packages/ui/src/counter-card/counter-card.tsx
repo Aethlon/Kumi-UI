@@ -74,7 +74,9 @@ function CounterCard({
       </div>
       <p className="font-dotmatrix text-3xl text-foreground tabular-nums">
         {prefix ? <span className="text-muted-foreground">{prefix}</span> : null}
-        <CountUp value={value} decimals={decimals} duration={duration} />
+        {/* separator="" keeps CounterCard's established ungrouped format
+            (CountUp groups thousands by default). */}
+        <CountUp value={value} decimals={decimals} duration={duration} separator="" />
         {suffix ? <span className="text-base text-muted-foreground">{suffix}</span> : null}
       </p>
       {deltaLabel ? <p className="text-xs font-normal text-muted-foreground">{deltaLabel}</p> : null}

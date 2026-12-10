@@ -16,15 +16,49 @@ const SNIPPETS = {
 
 type SnippetKey = keyof typeof SNIPPETS
 
+const KEYS = Object.keys(SNIPPETS) as SnippetKey[]
+
+/* Living preview: re-stream the snippet on a calm beat. It pauses on hover or
+   focus, hands over permanently on the first interaction, and stays static
+   under prefers-reduced-motion (the buttons still drive it by hand). */
+function useLivingLoop(step: () => void, intervalMs = 3200) {
+  const [paused, setPaused] = React.useState(false)
+  const [handedOver, setHandedOver] = React.useState(false)
+  const stepRef = React.useRef(step)
+  stepRef.current = step
+  const reduceMotion =
+    typeof window !== "undefined" &&
+    !!window.matchMedia?.("(prefers-reduced-motion: reduce)").matches
+
+  React.useEffect(() => {
+    if (paused || handedOver || reduceMotion) return
+    const timer = window.setInterval(() => stepRef.current(), intervalMs)
+    return () => window.clearInterval(timer)
+  }, [paused, handedOver, reduceMotion, intervalMs])
+
+  return {
+    "data-autoplay": handedOver ? "handed-over" : reduceMotion ? "static" : paused ? "paused" : "on",
+    onMouseEnter: () => setPaused(true),
+    onMouseLeave: () => setPaused(false),
+    onFocus: () => setPaused(true),
+    onBlur: () => setPaused(false),
+    onPointerDown: () => setHandedOver(true),
+    onKeyDown: () => setHandedOver(true),
+  }
+}
+
 export function StreamingCodeExample() {
   const [key, setKey] = React.useState<SnippetKey>("typescript")
   const snippet = SNIPPETS[key]
+  const loop = useLivingLoop(() => {
+    setKey((current) => KEYS[(KEYS.indexOf(current) + 1) % KEYS.length] ?? "typescript")
+  })
 
   return (
-    <div className="flex w-full min-w-0 max-w-lg flex-1 flex-col gap-3">
+    <div {...loop} data-snippet={key} className="flex w-full min-w-0 max-w-lg flex-1 flex-col gap-3">
       <StreamingCode code={snippet.code} language={snippet.language} />
       <div className="flex flex-wrap gap-1.5" role="group" aria-label="Snippet language">
-        {(Object.keys(SNIPPETS) as SnippetKey[]).map((entry) => (
+        {KEYS.map((entry) => (
           <Button
             key={entry}
             size="sm"

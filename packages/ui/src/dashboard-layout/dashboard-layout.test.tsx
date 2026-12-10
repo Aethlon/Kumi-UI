@@ -1,10 +1,13 @@
-﻿import { cleanup, fireEvent, render, screen } from "@testing-library/react"
+﻿import { act, cleanup, fireEvent, render, screen } from "@testing-library/react"
 import { afterEach, describe, expect, it, vi } from "vitest"
 
 import { DashboardLayout } from "./dashboard-layout"
 import { dashboardLayoutVariants, dashboardSidebarVariants } from "./dashboard-layout.variants"
 
-afterEach(cleanup)
+afterEach(() => {
+  cleanup()
+  vi.useRealTimers()
+})
 
 describe("DashboardLayout", () => {
   it("renders sidebar, header, main and footer landmarks with slots", () => {
@@ -24,8 +27,9 @@ describe("DashboardLayout", () => {
     expect(screen.getByText("Shell footer")).toBeTruthy()
   })
 
-  it("built-in toggle hides and shows the sidebar (uncontrolled)", () => {
-    render(
+  it("built-in toggle stages the sidebar exit, then hides and shows it", () => {
+    vi.useFakeTimers()
+    const { container } = render(
       <DashboardLayout showSidebarToggle sidebar={<p>Nav</p>}>
         Body
       </DashboardLayout>,
@@ -33,8 +37,15 @@ describe("DashboardLayout", () => {
     const toggle = screen.getByRole("button", { name: "Toggle sidebar" })
     expect(toggle.getAttribute("aria-expanded")).toBe("true")
     fireEvent.click(toggle)
-    expect(screen.queryByRole("complementary")).toBeNull()
+    const aside = container.querySelector('[data-slot="dashboard-layout-sidebar"]') as HTMLElement
+    expect(aside.hasAttribute("data-closed")).toBe(true)
+    expect(aside.getAttribute("aria-hidden")).toBe("true")
     expect(screen.getByText(/SIDEBAR CLOSED/)).toBeTruthy()
+
+    act(() => {
+      vi.advanceTimersByTime(200)
+    })
+    expect(container.querySelector('[data-slot="dashboard-layout-sidebar"]')).toBeNull()
     fireEvent.click(toggle)
     expect(screen.getByRole("complementary", { name: "Sidebar" })).toBeTruthy()
   })

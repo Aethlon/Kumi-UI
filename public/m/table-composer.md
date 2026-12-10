@@ -27,6 +27,12 @@ const [text, setText] = React.useState("")
 | `defaultHeaderRow` | boolean | `true` | First row becomes the Markdown header |
 | `disabled` | boolean | `false` | Disables every control |
 
+## Motion & mobile
+
+- Steppers and the insert action are 44px targets on small screens, press with the shared button tween, and the size badge re-pops (`s02-pop-in`) when the grid resizes.
+- The header toggle carries a brand dot plus a check and the printed “Header row” word; inserting reveals an emerald check with “Table inserted · R × C” via a grid-rows tween.
+- The grid scrolls horizontally inside its own well (`overscroll-contain`); nothing overflows at 390px.
+
 ## Accessibility
 
 - Every cell input has a `Row N column M` label; steppers are named buttons.

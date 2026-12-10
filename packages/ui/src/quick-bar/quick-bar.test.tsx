@@ -24,10 +24,12 @@ describe("quick-bar", () => {
 
   it("toggles mic and hides it when no handler is passed", () => {
     const onMicToggle = vi.fn()
-    const { rerender } = render(<QuickBar onMicToggle={onMicToggle} />)
+    const { container, rerender } = render(<QuickBar onMicToggle={onMicToggle} />)
     fireEvent.click(screen.getByRole("button", { name: "Start voice input" }))
     expect(onMicToggle).toHaveBeenCalledWith(true)
     expect(screen.getByRole("button", { name: "Stop voice input" })).toBeTruthy()
+    expect(container.querySelector('[data-slot="quick-bar"]')?.getAttribute("data-recording")).toBe("true")
+    expect(screen.getByText("Recording")).toBeTruthy()
 
     rerender(<QuickBar />)
     expect(screen.queryByRole("button", { name: /voice input/ })).toBeNull()

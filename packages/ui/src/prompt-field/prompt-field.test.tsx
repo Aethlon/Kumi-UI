@@ -39,8 +39,15 @@ describe("PromptField", () => {
     expect(onSubmit).not.toHaveBeenCalled()
   })
 
+  it("reports the grown line count on the wrapper", () => {
+    const { container } = render(<PromptField defaultValue={"one\ntwo\nthree"} />)
+    expect(container.querySelector('[data-slot="prompt-field"]')?.getAttribute("data-lines")).toBe("3")
+  })
+
   it("promptFieldVariants defaults to the bare in-shell surface", () => {
     expect(promptFieldVariants()).toContain("bg-transparent")
     expect(promptFieldVariants()).toContain("max-h-50")
+    expect(promptFieldVariants()).toContain("min-h-11")
+    expect(promptFieldVariants()).toContain("overscroll-contain")
   })
 })

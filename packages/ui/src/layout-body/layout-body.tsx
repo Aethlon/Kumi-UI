@@ -18,6 +18,7 @@ function LayoutBody({
     <main
       data-slot="layout-body"
       data-scroll={scroll || undefined}
+      tabIndex={scroll ? 0 : undefined}
       className={cn(layoutBodyVariants({ variant, density }), className)}
       {...props}
     >

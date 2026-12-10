@@ -45,8 +45,10 @@ Slots: `note`, `note-icon`, `note-body`, `note-title`, `note-content`, `note-dis
 
 ## Accessibility
 
-- Renders `role="note"`; the dismiss control is a real button with a visible focus ring and an accessible label.
+- Renders `role="note"`; the dismiss control is a real button with a visible focus ring, an accessible label and a 44px touch target below `sm`.
 - Copy wraps at 390px; transitions collapse under `prefers-reduced-motion`.
+- The note stages its entrance (`s02-pop-in`) and keeps `data-state="closed"` while the exit (`s02-pop-out`) finishes before it unmounts - no snap.
+- The example autoplays a calm variant cycle that pauses on hover/focus, hands over on interaction and parks under `prefers-reduced-motion`.
 
 ## Do / don't
 

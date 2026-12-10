@@ -42,11 +42,15 @@ function AppFooter({
                 </p>
               ) : null}
             </div>
-            {status ? (
-              <div data-slot="app-footer-status" className="flex shrink-0 flex-wrap items-center gap-2">
+            <div
+              data-slot="app-footer-status"
+              data-empty={status ? undefined : "true"}
+              className="grid shrink-0 grid-rows-[1fr] opacity-100 transition-[grid-template-rows,opacity] duration-200 ease-[var(--ease-snappy)] data-[empty=true]:grid-rows-[0fr] data-[empty=true]:opacity-0 motion-reduce:transition-none"
+            >
+              <div className="flex min-h-0 flex-wrap items-center gap-2 overflow-hidden">
                 {status}
               </div>
-            ) : null}
+            </div>
           </div>
         ) : null}
         {children ? (

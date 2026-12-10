@@ -65,8 +65,9 @@ export default function MasonryGridExample() {
 
 ## Motion
 
-- Micro-interactions use ease-snappy (250ms); entrances use ease-smooth (550ms) — eased tweens only, never spring physics.
-- prefers-reduced-motion collapses animation globally; new motion must not fight it.
+- Items stagger in once on mount (`s02-list-in`, ≤300ms) and new items animate in as they are added; reduced motion renders the final state instantly.
+- Card hover tweens background and border only (150ms `--ease-snappy`); controls carry press feedback and focus rings.
+- The example autoplays a calm card-growth loop that pauses on hover/focus, hands over on interaction and parks under `prefers-reduced-motion`.
 
 ## When to use
 

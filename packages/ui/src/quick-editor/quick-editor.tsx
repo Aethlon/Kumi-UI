@@ -31,22 +31,31 @@ function QuickEditor({
   const reactId = React.useId()
   const inputId = id ?? `quick-editor-${reactId.replace(/:/g, "")}`
   const [internal, setInternal] = React.useState(defaultValue)
+  const [savedTick, setSavedTick] = React.useState(0)
   const text = value ?? internal
+  const hasText = text.trim().length > 0
 
   function save() {
     const clean = text.trim()
     if (!clean) return
     if (value === undefined) setInternal(clean)
+    setSavedTick((tick) => tick + 1)
     onSave?.(clean)
   }
 
   function cancel() {
     if (value === undefined) setInternal(defaultValue)
+    setSavedTick(0)
     onCancel?.()
   }
 
   return (
-    <div data-slot="quick-editor" className={cn(quickEditorVariants({ variant, size }), className)}>
+    <div
+      data-slot="quick-editor"
+      data-ready={hasText || undefined}
+      data-saved={savedTick > 0 || undefined}
+      className={cn(quickEditorVariants({ variant, size }), className)}
+    >
       {label ? (
         <label
           htmlFor={inputId}
@@ -64,6 +73,7 @@ function QuickEditor({
         aria-label={label ? undefined : "Quick edit"}
         onChange={(event) => {
           if (value === undefined) setInternal(event.target.value)
+          setSavedTick(0)
           onChange?.(event.target.value)
         }}
         onKeyDown={(event) => {
@@ -85,6 +95,7 @@ function QuickEditor({
         disabled={disabled}
         aria-label="Cancel editing"
         onClick={cancel}
+        className="shrink-0 transition-[background-color,color,transform] duration-150 ease-[var(--ease-snappy)] motion-reduce:transition-none active:scale-[0.98] max-sm:min-h-11 max-sm:min-w-11"
       >
         <X size={15} weight="light" aria-hidden />
       </Button>
@@ -94,10 +105,33 @@ function QuickEditor({
         disabled={disabled || !text.trim()}
         aria-label="Save"
         onClick={save}
-        className="shrink-0"
+        className={cn(
+          "shrink-0 transition-[background-color,color,transform] duration-150 ease-[var(--ease-snappy)] motion-reduce:transition-none active:scale-[0.98] max-sm:min-h-11 max-sm:min-w-11",
+          hasText && !disabled && "text-brand",
+        )}
       >
-        <Check size={15} weight="light" aria-hidden />
+        <span key={savedTick} aria-hidden className={cn("flex", savedTick > 0 && "s02-check-pop")}>
+          <Check size={15} weight="light" className={cn("transition-colors duration-200 ease-[var(--ease-snappy)]", hasText && "text-brand")} />
+        </span>
       </Button>
+      <div
+        data-reveal="saved"
+        aria-hidden={savedTick === 0}
+        className={cn(
+          "grid basis-full transition-[grid-template-rows,opacity] duration-200 ease-[var(--ease-smooth)] motion-reduce:transition-none",
+          savedTick > 0 ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0",
+        )}
+      >
+        <div className="min-h-0 overflow-hidden">
+          <p
+            role="status"
+            className="flex min-w-0 items-center gap-1.5 px-1.5 pt-1 font-dotmatrix text-[0.7rem] text-muted-foreground"
+          >
+            <span aria-hidden className="size-1.5 shrink-0 rounded-full bg-rx-emerald" />
+            <span className="truncate">SAVED · {text.trim()}</span>
+          </p>
+        </div>
+      </div>
     </div>
   )
 }

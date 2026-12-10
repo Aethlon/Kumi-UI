@@ -77,6 +77,13 @@ Subcomponents:
 - Nav, search, and meta collapse at small widths instead of overflowing (usable at 390px and 320px).
 - Color transitions use `--ease-snappy` and collapse under `motion-reduce`.
 
+## Motion
+
+- Nav links tween background, color and a `0.98` press scale over 200ms with `--ease-snappy`; the active pill keeps its `aria-current` state.
+- On coarse pointers nav links and the search field grow to 44px targets (`pointer-coarse:min-h-11`) without changing desktop geometry.
+- The living example autoplays the active item every ~2.6s: it pauses on hover/focus, hands over permanently on the first interaction, and stays static under `prefers-reduced-motion`.
+- All transitions collapse under the global reduced-motion rules.
+
 ## Do / Don't
 
 - Do keep actions to global concerns (search, account, notifications).

@@ -39,10 +39,10 @@ export default function AutonomyDialDemo() {
 
 ## Motion
 
-- State morphs (pending → approved, running → complete) fade and shift a few pixels with ease-smooth.
-- Spinners and breathing dots are the only continuous motion, and they stop when the state settles.
-- prefers-reduced-motion is honoured globally, so motion collapses for users who request it.
-- Transitions are eased tweens only — never spring physics.
+- The arc fill and needle tween over `--duration-layout` with `--ease-smooth`; tick marks transition their stroke and the active stop dot scales up.
+- Action lists enter and exit item by item (`AnimatePresence`, 350 ms smooth), skipped under `useReducedMotion`.
+- The stops are a keyboard radiogroup (arrows, Home/End) with 44px touch targets, press feedback and focus-visible rings.
+- Autonomous actions carry brand, actions that need you carry amber; both headings are printed.
 
 ## When to use
 

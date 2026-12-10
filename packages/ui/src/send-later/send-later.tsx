@@ -19,6 +19,11 @@ function formatWhen(when: Date | string): string {
   })
 }
 
+/*
+ * SendLater — the queued-state row after scheduling. Undo morphs the same row
+ * into its undone state (dashed muted shell, Restore action) instead of
+ * swapping in a different element, so the change can be followed by the eye.
+ */
 function SendLater({
   message,
   scheduledFor,
@@ -32,70 +37,90 @@ function SendLater({
 }: SendLaterProps & SendLaterVariantProps) {
   const [undone, setUndone] = React.useState(false)
 
-  if (undone) {
-    return (
-      <div
-        data-slot="send-later"
-        data-state="undone"
-        className={cn(sendLaterVariants({ variant, size }), "border-dashed bg-muted/45", className)}
-      >
-        <ArrowClockwise size={16} weight="light" aria-hidden className="shrink-0 text-muted-foreground" />
-        <p className="min-w-0 flex-1 font-normal text-muted-foreground">
-          <span>Send later undone.</span>{" "}
-          <span className="truncate">{message}</span>
-        </p>
-        <Button
-          type="button"
-          size="sm"
-          variant="secondary"
-          disabled={disabled}
-          onClick={() => {
-            setUndone(false)
-            onRestore?.()
-          }}
-        >
-          Restore
-        </Button>
-      </div>
-    )
-  }
-
   return (
-    <div data-slot="send-later" data-state="queued" className={cn(sendLaterVariants({ variant, size }), className)}>
-      <Clock size={16} weight="light" aria-hidden className="shrink-0 text-brand" />
+    <div
+      data-slot="send-later"
+      data-state={undone ? "undone" : "queued"}
+      className={cn(
+        sendLaterVariants({ variant, size }),
+        "transition-[background-color,border-color,opacity] duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none",
+        undone && "border-dashed bg-muted/45",
+        className,
+      )}
+    >
+      <span key={undone ? "undone" : "queued"} className="s02-check-pop flex shrink-0 motion-reduce:animate-none">
+        {undone ? (
+          <ArrowClockwise size={16} weight="light" aria-hidden className="text-muted-foreground" />
+        ) : (
+          <Clock size={16} weight="light" aria-hidden className="text-brand" />
+        )}
+      </span>
       <div className="min-w-0 flex-1">
         <p className="truncate font-normal text-foreground">{message}</p>
-        <p className="font-dotmatrix text-xs text-muted-foreground">
-          Scheduled · {formatWhen(scheduledFor)}
+        <p
+          key={undone ? "undone-label" : "queued-label"}
+          className="s02-list-in font-dotmatrix text-xs text-muted-foreground"
+        >
+          <span>
+            {undone
+              ? "Send later undone."
+              : `Scheduled · ${formatWhen(scheduledFor)}`}
+          </span>
         </p>
       </div>
-      <Badge variant="outline" className="hidden shrink-0 font-dotmatrix sm:inline-flex">
-        Queued
+      <Badge
+        variant="outline"
+        className={cn(
+          "hidden shrink-0 font-dotmatrix transition-[color,border-color] duration-200 ease-[var(--ease-snappy)] sm:inline-flex",
+          undone ? "text-muted-foreground" : "text-foreground",
+        )}
+      >
+        {undone ? "Undone" : "Queued"}
       </Badge>
       <div className="flex shrink-0 items-center gap-1">
-        <Button
-          type="button"
-          size="sm"
-          variant="ghost"
-          disabled={disabled}
-          aria-label="Undo scheduled send"
-          onClick={() => {
-            setUndone(true)
-            onUndo?.()
-          }}
-        >
-          Undo
-        </Button>
-        <Button
-          type="button"
-          size="icon-sm"
-          variant="secondary"
-          disabled={disabled}
-          aria-label="Send now instead"
-          onClick={onSendNow}
-        >
-          <PaperPlaneTilt size={15} weight="light" aria-hidden />
-        </Button>
+        {undone ? (
+          <Button
+            type="button"
+            size="sm"
+            variant="secondary"
+            disabled={disabled}
+            onClick={() => {
+              setUndone(false)
+              onRestore?.()
+            }}
+            className="max-sm:min-h-11"
+          >
+            Restore
+          </Button>
+        ) : (
+          <>
+            <Button
+              type="button"
+              size="sm"
+              variant="ghost"
+              disabled={disabled}
+              aria-label="Undo scheduled send"
+              onClick={() => {
+                setUndone(true)
+                onUndo?.()
+              }}
+              className="transition-[background-color,color,transform] duration-150 ease-[var(--ease-snappy)] motion-reduce:transition-none active:scale-[0.98] max-sm:min-h-11"
+            >
+              Undo
+            </Button>
+            <Button
+              type="button"
+              size="icon-sm"
+              variant="secondary"
+              disabled={disabled}
+              aria-label="Send now instead"
+              onClick={onSendNow}
+              className="max-sm:min-h-11 max-sm:min-w-11"
+            >
+              <PaperPlaneTilt size={15} weight="light" aria-hidden />
+            </Button>
+          </>
+        )}
       </div>
     </div>
   )

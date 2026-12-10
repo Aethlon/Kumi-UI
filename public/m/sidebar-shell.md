@@ -51,7 +51,9 @@ import { SidebarShell } from "@kumi/ui/sidebar-shell"
 
 The rail is a labelled complementary landmark with one `nav`. The active item
 carries `aria-current="page"`; collapsed items keep an `aria-label` so the
-icon rail stays fully nameable. The toggle announces `aria-expanded`.
+icon rail stays fully nameable (their visible labels fade out and are
+`aria-hidden`). The toggle announces `aria-expanded`, and items reach a 44px
+touch target on phones.
 
 ## Do / Don't
 

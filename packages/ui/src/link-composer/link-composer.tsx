@@ -85,7 +85,13 @@ function LinkComposer({
   ]
 
   return (
-    <div data-slot="link-composer" className={cn(linkComposerVariants({ variant, size }), className)} {...props}>
+    <div
+      data-slot="link-composer"
+      data-error={error ? "true" : undefined}
+      data-preview={url.trim() === "" ? "empty" : "url"}
+      className={cn(linkComposerVariants({ variant, size }), className)}
+      {...props}
+    >
       <div className="min-w-0">
         <label htmlFor={textId} className="text-sm font-normal text-foreground">
           {label}
@@ -103,6 +109,7 @@ function LinkComposer({
             disabled={disabled}
             aria-pressed={kind === button.kind}
             onClick={() => applyKind(button.kind)}
+            className="max-sm:min-h-11"
           >
             {button.icon}
             {button.label}
@@ -120,6 +127,7 @@ function LinkComposer({
             value={linkText}
             disabled={disabled}
             placeholder="Kumi UI"
+            className="max-sm:min-h-11"
             onChange={(event) => setLinkText(event.target.value)}
           />
         </div>
@@ -134,6 +142,7 @@ function LinkComposer({
             inputMode="url"
             aria-invalid={error !== ""}
             aria-describedby={error ? `${urlId}-error` : undefined}
+            className="max-sm:min-h-11"
             placeholder={
               kind === "email" ? "you@example.com" : kind === "anchor" ? "section-name" : "example.com/docs"
             }
@@ -148,20 +157,44 @@ function LinkComposer({
               }
             }}
           />
-          {error ? (
-            <p id={`${urlId}-error`} role="alert" className="text-xs font-normal text-destructive">
-              {error}
-            </p>
-          ) : null}
+          <div
+            data-slot="link-composer-error"
+            data-visible={error ? true : undefined}
+            className={cn(
+              "grid transition-[grid-template-rows,opacity] duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none",
+              error
+                ? "[grid-template-rows:1fr] opacity-100"
+                : "[grid-template-rows:0fr] opacity-0",
+            )}
+          >
+            <div className="min-h-0 overflow-hidden">
+              <p
+                id={`${urlId}-error`}
+                role={error ? "alert" : undefined}
+                className="pt-1 text-xs font-normal text-destructive"
+              >
+                {error}
+              </p>
+            </div>
+          </div>
         </div>
       </div>
 
-      <p className="truncate font-dotmatrix text-xs text-muted-foreground" aria-live="polite">
-        {url.trim() === ""
-          ? "no url yet"
-          : linkText.trim() === ""
-            ? url.trim()
-            : `[${linkText.trim()}](${url.trim()})`}
+      <p className="flex min-w-0 items-center gap-1.5 font-dotmatrix text-xs text-muted-foreground" aria-live="polite">
+        <span
+          aria-hidden
+          className={cn(
+            "size-1.5 shrink-0 rounded-full transition-colors duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none",
+            url.trim() ? "bg-brand" : "bg-muted-foreground/40",
+          )}
+        />
+        <span className="truncate">
+          {url.trim() === ""
+            ? "no url yet"
+            : linkText.trim() === ""
+              ? url.trim()
+              : `[${linkText.trim()}](${url.trim()})`}
+        </span>
       </p>
 
       <label htmlFor={textId} className="text-xs font-normal text-muted-foreground">
@@ -176,7 +209,7 @@ function LinkComposer({
       />
 
       <div className="flex justify-end">
-        <Button type="button" size="sm" disabled={disabled} onClick={insertLink}>
+        <Button type="button" size="sm" disabled={disabled} onClick={insertLink} className="max-sm:min-h-11">
           <Link weight="light" data-icon="inline-start" />
           Insert link
         </Button>

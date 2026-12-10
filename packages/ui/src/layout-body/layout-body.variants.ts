@@ -5,7 +5,7 @@ import { cva, type VariantProps } from "class-variance-authority"
    Density adds page padding when no LayoutWrapper gutters are present;
    scrolling is opt-in so app shells can pin header/footer. */
 export const layoutBodyVariants = cva(
-  "flex min-h-0 min-w-0 flex-1 flex-col text-foreground transition-colors duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none data-[scroll=true]:overflow-y-auto",
+  "s02-list-in flex min-h-0 min-w-0 flex-1 flex-col text-foreground outline-none transition-colors duration-200 ease-[var(--ease-snappy)] data-[scroll=true]:overflow-y-auto data-[scroll=true]:overscroll-contain data-[scroll=true]:focus-visible:ring-3 data-[scroll=true]:focus-visible:ring-ring/50 motion-reduce:transition-none",
   {
     variants: {
       variant: {

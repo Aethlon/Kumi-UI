@@ -48,7 +48,7 @@ Interactive rows are native `<button>` elements with an accessible name that inc
 
 ## Motion
 
-Width, colour, and height changes use eased tweens (`--ease-snappy` / `--ease-smooth`, 150–300ms) and collapse under `prefers-reduced-motion`. No spring physics, no looping animation.
+Status changes tween the dot's colour over 200ms; the running dot breathes with the calm eased loop (`s02-breathe`) and parks under `prefers-reduced-motion`. Token and duration cells roll with a 240ms item-in tween when their value changes. Interactive rows shift their background on hover and press, the selected ring fades in, and the chevron nudges 2px on hover/focus. No spring physics, no bounce.
 
 ## Do / Don't
 

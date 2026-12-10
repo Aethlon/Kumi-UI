@@ -6,7 +6,7 @@ import { cva, type VariantProps } from "class-variance-authority"
    landmarks. `fillHeight` (data-fill) stretches the shell to its parent
    so body/footer pin correctly in app shells. */
 export const layoutFrameVariants = cva(
-  "flex w-full min-w-0 flex-col text-foreground transition-colors duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none data-[fill=true]:min-h-full data-[fill=true]:flex-1",
+  "s02-list-in flex w-full min-w-0 flex-col text-foreground transition-colors duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none data-[fill=true]:min-h-full data-[fill=true]:flex-1",
   {
     variants: {
       variant: {

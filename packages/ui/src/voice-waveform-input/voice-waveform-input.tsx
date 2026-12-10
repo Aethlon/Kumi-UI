@@ -83,6 +83,7 @@ function VoiceWaveformInput({
         aria-pressed={isRecording}
         aria-label={isRecording ? "Stop recording" : "Start recording"}
         onClick={toggle}
+        className="max-sm:min-h-11 max-sm:min-w-11 shrink-0"
       >
         {isRecording ? (
           <Stop size={16} weight="light" aria-hidden />
@@ -101,8 +102,8 @@ function VoiceWaveformInput({
               key={index}
               data-slot="voice-bar"
               className={cn(
-                "w-[3px] shrink-0 rounded-lg transition-[height,background-color] duration-200 ease-[var(--ease-snappy)]",
-                isRecording ? "bg-brand" : "bg-muted-foreground/50",
+                "w-[3px] shrink-0 rounded-lg transition-[height,background-color] duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none",
+                isRecording ? "bg-rx-rose" : "bg-muted-foreground/50",
                 animateBars && "motion-safe:animate-pulse",
               )}
               style={{

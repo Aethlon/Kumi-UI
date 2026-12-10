@@ -26,6 +26,12 @@ Today's agent spend against a daily cap, with an hourly bucket chart and a day-o
 - Bucket bars are one labelled image (`role="img"`); individual values are in `title`s and the peak is restated in text.
 - Transitions collapse under `prefers-reduced-motion`.
 
+## Motion
+
+- The spend total and percentage roll on change; the cap meter fill tweens with `--ease-smooth` and its tone shifts brand → amber → rose as spend approaches and passes the cap.
+- Hourly bars stagger in once on mount and tween their height on updates; the peak segment is amber and restated in text.
+- Nothing loops; `prefers-reduced-motion` collapses every tween to its end state.
+
 ## Do / Don't
 
 - Do keep buckets in chronological order and the same unit as `todaySpend`.

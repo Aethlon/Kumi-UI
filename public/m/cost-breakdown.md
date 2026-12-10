@@ -44,7 +44,7 @@ Each row bar exposes `role="progressbar"` with the row's share percent and a hum
 
 ## Motion
 
-Width, colour, and height changes use eased tweens (`--ease-snappy` / `--ease-smooth`, 150–300ms) and collapse under `prefers-reduced-motion`. No spring physics, no looping animation.
+Bars grow from zero on mount with a 40ms-per-row stagger (capped at 240ms); width and colour changes use eased tweens (`--ease-smooth` / `--ease-snappy`) and collapse under `prefers-reduced-motion`. The example flips the cost ordering every 2.6s, pauses on hover/focus, hands over on the first sort, and never loops under reduced motion. No spring physics.
 
 ## Do / Don't
 

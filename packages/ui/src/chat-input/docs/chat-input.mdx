@@ -35,4 +35,4 @@ A screen-reader-only label is linked to the field; Enter submits outside IME com
 
 ## Motion
 
-Shell focus ring uses the smooth ease; attachment removal uses the tray's eased exit. Reduced-motion preferences collapse these via the token layer.
+Shell focus ring uses the smooth ease; the attachment strip opens on an inline `grid-template-rows: 0fr → 1fr` + opacity tween (200ms, `--ease-smooth`) and attachment removal uses the tray's eased exit. The field scrolls inside itself (`overscroll-contain`), the shell pads for the bottom safe area, and reduced-motion preferences collapse these via the token layer. The example cycles draft, attachment and mic states every 2.6s, pausing on hover/focus and handing over permanently on first interaction.

@@ -31,7 +31,9 @@ function LoadingFrame({
   const actionNode =
     action ??
     (onAction ? (
-      <EmptyAction onClick={onAction}>{actionLabel ?? "Cancel"}</EmptyAction>
+      <EmptyAction onClick={onAction} className="min-h-11 px-4 sm:min-h-7">
+        {actionLabel ?? "Cancel"}
+      </EmptyAction>
     ) : null)
 
   return (
@@ -44,7 +46,7 @@ function LoadingFrame({
       <Empty className="gap-3 p-0">
         <EmptyHeader className="gap-2.5">
           {glyph ? (
-            <EmptyMedia variant="icon" className="rounded-lg text-brand">
+            <EmptyMedia variant="icon" className="s02-pop-in rounded-lg text-brand">
               {glyph}
             </EmptyMedia>
           ) : null}
@@ -54,21 +56,30 @@ function LoadingFrame({
               data-slot="loading-frame-signal"
               className="size-1.5 shrink-0 rounded-full bg-brand motion-safe:animate-pulse motion-reduce:animate-none"
             />
-            <span className="font-dotmatrix text-xs tracking-wide text-muted-foreground uppercase">
+            <span
+              key={String(label)}
+              data-slot="loading-frame-label"
+              className="s02-pop-in font-dotmatrix text-xs tracking-wide text-muted-foreground uppercase"
+            >
               {label}
             </span>
           </span>
           {title ? (
             <h3
+              key={String(title)}
               data-slot="loading-frame-title"
-              className="text-base font-semibold tracking-tight text-balance text-foreground"
+              className="s02-pop-in text-base font-semibold tracking-tight text-balance text-foreground"
             >
               {title}
             </h3>
           ) : null}
         </EmptyHeader>
-        {copy ? <EmptyDescription className="max-w-sm">{copy}</EmptyDescription> : null}
-        {actionNode ? <EmptyContent>{actionNode}</EmptyContent> : null}
+        {copy ? (
+          <EmptyDescription key={String(copy)} className="s02-pop-in max-w-sm">
+            {copy}
+          </EmptyDescription>
+        ) : null}
+        {actionNode ? <EmptyContent className="s02-pop-in">{actionNode}</EmptyContent> : null}
       </Empty>
     </div>
   )

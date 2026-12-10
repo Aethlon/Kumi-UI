@@ -39,3 +39,8 @@ import { ImageCarousel } from "@kumi/ui/image-carousel"
 - Arrow keys move slides, `Home` / `End` jump to the ends; the region is labelled and slides announce `n of m`.
 - Inactive slides are inert, so hidden controls cannot be tabbed to.
 - Autoplay never runs under `prefers-reduced-motion` and pauses while the carousel is hovered or focused.
+
+## Micro-interactions
+
+- Drag the slides: the track follows the finger 1:1 (no transition while dragging, direction-locked after ~8px), commits past ~35% of the viewport width, and snaps back below threshold. Arrows, dots, and the play/pause button are 44px targets with press polish; the slide counter and caption crossfade on change.
+- Holding a slide for 500ms (filling brand bar; movement, release, or Escape cancels) toggles autoplay pause — the visible play/pause button is the equivalent control, and Shift+F10 on the carousel does the same from the keyboard. Autoplay already pauses on hover/focus and never runs under reduced motion.

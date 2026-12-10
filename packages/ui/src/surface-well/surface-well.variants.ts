@@ -1,7 +1,7 @@
 import { cva, type VariantProps } from "class-variance-authority"
 
 export const surfaceWellVariants = cva(
-  "w-full min-w-0 rounded-lg border border-border/35 text-foreground transition-[background-color,border-color] duration-200 ease-[var(--ease-snappy)]",
+  "w-full min-w-0 rounded-lg border border-border/35 text-foreground transition-[background-color,border-color,box-shadow] duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none",
   {
     variants: {
       variant: {

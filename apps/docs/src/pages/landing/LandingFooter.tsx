@@ -1,16 +1,16 @@
-import { ArrowRight, ArrowUpRight, GithubLogo } from "@phosphor-icons/react"
-
-import { Button } from "@kumi/ui/button"
+import { ArrowUpRight, GithubLogo } from "@phosphor-icons/react"
 
 import { DEMOS } from "../../demos"
 import { navigate } from "../../route"
 import { GITHUB_ISSUES_URL, GITHUB_REPO_URL } from "./landingData"
+import { LANDING_CONTAINER } from "./shared"
 
 const FOOTER_GROUPS = [
   {
     heading: "Library",
     links: [
       { label: "All components", route: "components", href: "/components" },
+      { label: "Full pages", route: "pages", href: "/pages" },
       { label: "Node canvas", route: "components/node-canvas", href: "/components/node-canvas" },
       { label: "Agent gallery", route: "agents", href: "/agents" },
       { label: "Design tokens", route: "tokens", href: "/tokens" },
@@ -38,82 +38,78 @@ const FOOTER_GROUPS = [
 
 export function LandingFooter() {
   return (
-    <footer className="bg-background py-20 lg:py-24">
-      <div className="mx-auto max-w-[1380px] px-5 sm:px-8 lg:px-12">
-        <div className="flex flex-col justify-between gap-8 border-b border-border/30 pb-16 md:flex-row md:items-end">
-          <div className="max-w-xl">
-            <p className="text-micro">Ready to compose</p>
-            <h2 className="mt-3 text-3xl font-semibold tracking-tight text-foreground sm:text-5xl">
-              Build calmer agent interfaces.
-            </h2>
-          </div>
-
-          <div className="flex flex-wrap items-center gap-3">
-            <Button size="lg" onClick={() => navigate("components")} className="gap-2">
-              Open /components catalog
-              <ArrowRight size={15} weight="light" aria-hidden />
-            </Button>
-            <a
-              href={GITHUB_REPO_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-border/35 bg-card px-4 text-sm font-normal text-foreground transition-colors duration-200 ease-[var(--ease-snappy)] hover:border-border/65 hover:bg-accent focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none"
-            >
-              <GithubLogo size={16} weight="light" aria-hidden />
-              GitHub · MIT
-              <ArrowUpRight size={14} weight="light" className="text-muted-foreground" aria-hidden />
-            </a>
-          </div>
-        </div>
-
-        <div className="mt-12 grid gap-10 md:grid-cols-[minmax(0,1.2fr)_repeat(3,minmax(0,1fr))]">
+    <footer className="bg-background">
+      <div className={LANDING_CONTAINER}>
+        <div className="grid gap-10 pt-16 pb-14 md:grid-cols-[minmax(0,1.4fr)_repeat(3,minmax(0,1fr))]">
           <div>
-            <p className="text-base font-semibold tracking-tight text-foreground">
-              kumi<span className="text-muted-foreground">.</span>
+            <a
+              href="/"
+              onClick={(event) => {
+                event.preventDefault()
+                navigate("")
+              }}
+              className="inline-flex rounded-md px-1 py-1 text-base font-semibold tracking-tight text-foreground outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
+            >
+              <span>
+                kumi<span className="text-muted-foreground">.</span>
+              </span>
+            </a>
+            <p className="mt-3 max-w-xs text-sm leading-relaxed font-normal text-muted-foreground">              Matte React components for agentic consoles, dashboards and spatial node
+              workflows. MIT, forever.
             </p>
-            <p className="mt-2 max-w-xs text-xs leading-relaxed text-muted-foreground">
-              Borderless, matte React component library for agentic consoles,
-              dashboards, and spatial node workflows.
-            </p>
-            <div className="mt-4 flex flex-wrap gap-3">
+            <div className="mt-5 flex flex-wrap items-center gap-4">
+              <a
+                href={GITHUB_REPO_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-11 items-center gap-1.5 font-dotmatrix text-xs tracking-wider text-muted-foreground uppercase transition-colors duration-200 ease-[var(--ease-snappy)] outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 motion-reduce:transition-none"
+              >
+                <GithubLogo size={14} weight="light" aria-hidden />
+                GitHub
+                <ArrowUpRight size={11} weight="light" aria-hidden />
+              </a>
               <a
                 href={GITHUB_ISSUES_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 font-dotmatrix text-[0.65rem] text-muted-foreground uppercase transition-colors hover:text-foreground"
+                className="inline-flex min-h-11 items-center gap-1.5 font-dotmatrix text-xs tracking-wider text-muted-foreground uppercase transition-colors duration-200 ease-[var(--ease-snappy)] outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 motion-reduce:transition-none"
               >
-                Request feature / component
+                Issues
                 <ArrowUpRight size={11} weight="light" aria-hidden />
               </a>
             </div>
           </div>
 
           {FOOTER_GROUPS.map((group) => (
-            <div key={group.heading}>
-              <p className="text-micro">{group.heading}</p>
-              <ul className="mt-3 grid gap-2">
+            <nav key={group.heading} aria-label={group.heading}>
+              <p className="font-dotmatrix text-xs tracking-wider text-muted-foreground uppercase">
+                {group.heading}
+              </p>
+              <ul className="mt-4 grid gap-1">
                 {group.links.map((link) => (
                   <li key={link.route}>
                     <a
                       href={link.href}
-                      onClick={(e) => {
-                        e.preventDefault()
+                      onClick={(event) => {
+                        event.preventDefault()
                         navigate(link.route)
                       }}
-                      className="text-xs text-muted-foreground transition-colors hover:text-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring/50"
+                      className="inline-flex min-h-11 items-center text-sm font-normal text-muted-foreground transition-colors duration-200 ease-[var(--ease-snappy)] outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 motion-reduce:transition-none sm:min-h-9"
                     >
                       {link.label}
                     </a>
                   </li>
                 ))}
               </ul>
-            </div>
+            </nav>
           ))}
         </div>
 
-        <div className="mt-14 flex flex-wrap items-center justify-between gap-4 border-t border-border/25 pt-6 font-dotmatrix text-[0.65rem] text-muted-foreground uppercase">
-          <span>KUMI UI · MIT LICENSE · AETHLON</span>
-          <span>{DEMOS.length} COMPONENTS · V0.1.0</span>
+        <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border/25 py-6 font-dotmatrix text-xs tracking-wider text-muted-foreground uppercase">
+          <span>Kumi UI · MIT License · Aethlon</span>
+          <span className="tabular-nums">
+            {DEMOS.length.toLocaleString("en-US")} components · v0.1.0
+          </span>
         </div>
       </div>
     </footer>

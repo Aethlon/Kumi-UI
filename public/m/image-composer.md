@@ -29,6 +29,12 @@ Every control is labelled, focus rings use `focus-visible:ring-ring/50`, and
 removal buttons name the item they remove. Motion is eased tweens only and
 collapses under `prefers-reduced-motion`. Previews wrap safely at 390px.
 
+## Motion
+
+- Previews stagger in with `s02-list-in`; the footer count pops on change and is a polite live region.
+- The Add image control keeps a 44px touch target (`max-sm:min-h-11`); overlay remove buttons keep their 24px visual but pad the hit area to 44px with a pseudo-element.
+- Every transition collapses under `prefers-reduced-motion`.
+
 ## Do / Don't
 
 - Do keep prompt text specific to the attached media.

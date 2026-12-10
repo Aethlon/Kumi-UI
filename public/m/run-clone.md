@@ -33,3 +33,9 @@ import { RunClone } from "@kumi/ui/run-clone"
 
 - Do wire `onClone` to create the copy server-side — this component owns only the interaction.
 - Don't stack a modal on top of it; the inline pattern is the point.
+
+## Motion
+
+- Phase changes (idle → naming → cloned) cross-fade through a staged presence swap instead of snapping; the cloned badge pops once.
+- The phase badge carries intent color with its printed word (`SOURCE`, `NAMING`, `CLONED`).
+- Buttons keep a visible press state and 44px touch targets on phones; reduced motion collapses the swap to the instant end state.

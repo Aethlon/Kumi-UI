@@ -1,6 +1,6 @@
 import * as React from "react"
 import { createPortal } from "react-dom"
-import { AnimatePresence, motion } from "motion/react"
+import { motion } from "motion/react"
 import { Code as CodeIcon, Copy, CornersIn, CornersOut, Eye } from "@phosphor-icons/react"
 
 import { Button } from "@kumi/ui/button"
@@ -11,18 +11,12 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@kumi/ui/select"
-import {
-  Popover,
-  PopoverContent,
-  PopoverTitle,
-  PopoverTrigger,
-} from "@kumi/ui/popover"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@kumi/ui/tabs"
-import { CheckIcon, MoreHorizontalIcon } from "@kumi/icons"
-import { easeSnappy, fadeUp, staggerContainer } from "@kumi/ui/motion"
+import { CheckIcon } from "@kumi/icons"
+import { fadeUp, staggerContainer } from "@kumi/ui/motion"
 import { cn } from "@kumi/utils"
 
-import { loadDemoComponent, type DemoEntry } from "./demos"
+import { loadDemoCode, loadDemoComponent, type DemoEntry } from "./demos"
 import { CodeBlock } from "./CodeBlock"
 import { DemoControls } from "./DemoControls"
 import {
@@ -33,20 +27,12 @@ import {
 } from "./playground"
 
 type PreviewTheme = "app" | "dark" | "light"
-type PreviewWidth = "compact" | "full"
-type PreviewDevice = "desktop" | "tablet" | "mobile"
 
 const PREVIEW_THEMES: { value: PreviewTheme; label: string; title: string }[] = [
   { value: "app", label: "App", title: "Use the app theme" },
   { value: "dark", label: "Dark", title: "Preview in dark, regardless of app theme" },
   { value: "light", label: "Light", title: "Preview in light" },
 ]
-
-const THEME_LABELS: Record<PreviewTheme, string> = {
-  app: "App",
-  dark: "Dark",
-  light: "Light",
-}
 
 /* Escape hatch for demos whose root is designed to fill the stage width
    instead of shrink-wrapping its content:
@@ -208,23 +194,6 @@ const FULL_WIDTH = new Set([
   "widget-block",
 ])
 
-const PREVIEW_WIDTHS: { value: PreviewWidth; label: string; title: string }[] = [
-  { value: "compact", label: "Compact", title: "Compact preview width" },
-  { value: "full", label: "Full", title: "Full preview width" },
-]
-
-const PREVIEW_DEVICES: { value: PreviewDevice; label: string; title: string }[] = [
-  { value: "desktop", label: "Desktop", title: "Desktop preview width" },
-  { value: "tablet", label: "Tablet", title: "Tablet preview width" },
-  { value: "mobile", label: "Mobile", title: "Mobile preview width" },
-]
-
-const DEVICE_LABELS: Record<PreviewDevice, string> = {
-  desktop: "Desktop",
-  tablet: "Tablet",
-  mobile: "Mobile",
-}
-
 /* Stage choreography kept local to the frame rather than the token sheet:
    — the Preview/Code panels crossfade with a 6px rise on the eased layout
      curve, and the outgoing panel leaves the flow (Base UI keeps it mounted
@@ -337,55 +306,6 @@ function PreviewSelect<T extends string>({
   )
 }
 
-/* Flat underline group used inside the "View" popover — mirrors the
-   Preview/Code line-tab treatment instead of nesting a second Select
-   portal inside the popover. */
-function ViewGroup<T extends string>({
-  label,
-  options,
-  value,
-  onChange,
-  disabled = false,
-}: {
-  label: string
-  options: { value: T; label: string }[]
-  value: T
-  onChange: (value: T) => void
-  disabled?: boolean
-}) {
-  return (
-    <div className={cn("grid gap-1.5", disabled && "opacity-40")}>
-      <span className="text-micro">{label}</span>
-      <div
-        role="group"
-        aria-label={label}
-        className="flex gap-4 border-b border-border/40"
-      >
-        {options.map((option) => {
-          const selected = option.value === value
-          return (
-            <button
-              key={option.value}
-              type="button"
-              aria-pressed={selected}
-              disabled={disabled}
-              onClick={() => onChange(option.value)}
-              className={cn(
-                "relative inline-flex min-h-10 flex-1 items-center justify-center px-1.5 py-2 text-xs font-normal whitespace-nowrap transition-colors duration-[var(--duration-micro)] ease-[var(--ease-snappy)] focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none disabled:pointer-events-none",
-                selected
-                  ? "text-foreground after:absolute after:inset-x-1.5 after:bottom-[-1px] after:h-0.5 after:bg-foreground after:content-['']"
-                  : "text-muted-foreground hover:text-foreground",
-              )}
-            >
-              {option.label}
-            </button>
-          )
-        })}
-      </div>
-    </div>
-  )
-}
-
 /* Entry animation for the demo itself. The page shell wraps every route in
    `AnimatePresence initial={false}`, whose presence context suppresses the
    `initial` prop on motion components mounted beneath it. So we start from
@@ -469,12 +389,37 @@ function LazyDemo({ slug, title }: { slug: string; title: string }) {
   )
 }
 
+/* Code source loads on first open of the Code tab (cached in demos.ts),
+   so a preview never pays for source text it does not show. */
+function DemoCodePanel({ slug }: { slug: string }) {
+  const [code, setCode] = React.useState<string | null>(null)
+
+  React.useEffect(() => {
+    let live = true
+    loadDemoCode(slug).then((source) => {
+      if (live) setCode(source)
+    })
+    return () => {
+      live = false
+    }
+  }, [slug])
+
+  if (code === null) {
+    return (
+      <div className="flex flex-col gap-3">
+        <div aria-hidden className="h-44 animate-pulse rounded-2xl bg-muted motion-reduce:animate-none" />
+        <span className="sr-only">Loading code…</span>
+      </div>
+    )
+  }
+  return <CodeBlock code={code} />
+}
+
 function DemoFrame({ entry }: { entry: DemoEntry }) {
   const [copied, setCopied] = React.useState(false)
+  const [activeTab, setActiveTab] = React.useState<"preview" | "code">("preview")
   const [fullscreen, setFullscreen] = React.useState(false)
   const [previewTheme, setPreviewTheme] = React.useState<PreviewTheme>("app")
-  const [previewWidth, setPreviewWidth] = React.useState<PreviewWidth>("full")
-  const [device, setDevice] = React.useState<PreviewDevice>("desktop")
   const [themeTransition, setThemeTransition] = React.useState(false)
   const themeTimer = React.useRef<number | null>(null)
   /* Playground values for this slug, seeded from PLAYGROUND defaults. The
@@ -527,14 +472,7 @@ function DemoFrame({ entry }: { entry: DemoEntry }) {
     [],
   )
 
-  const stageMaxWidth =
-    device === "mobile"
-      ? "24rem"
-      : device === "tablet"
-        ? "48rem"
-        : previewWidth === "compact"
-          ? "28rem"
-          : "42rem"
+  const stageMaxWidth = "42rem"
 
   React.useEffect(() => {
     if (!copied) return
@@ -544,7 +482,8 @@ function DemoFrame({ entry }: { entry: DemoEntry }) {
 
   async function copyCode() {
     try {
-      await navigator.clipboard.writeText(entry.code.trim())
+      const source = await loadDemoCode(entry.slug)
+      await navigator.clipboard.writeText(source.trim())
       setCopied(true)
     } catch {
       /* clipboard unavailable */
@@ -558,7 +497,11 @@ function DemoFrame({ entry }: { entry: DemoEntry }) {
   } as const
 
   return (
-    <Tabs defaultValue="preview" className="gap-4">
+    <Tabs
+      value={activeTab}
+      onValueChange={(value) => setActiveTab(value === "code" ? "code" : "preview")}
+      className="gap-4"
+    >
       <style>{STAGE_CSS}</style>
       <div className="flex flex-nowrap items-center justify-between gap-2">
         <div className="flex min-w-0 items-center gap-1.5 sm:gap-2">
@@ -600,37 +543,6 @@ function DemoFrame({ entry }: { entry: DemoEntry }) {
             value={previewTheme}
             onChange={changeTheme}
           />
-          <Popover>
-            <PopoverTrigger
-              render={
-                <Button
-                  variant="ghost"
-                  size="icon-sm"
-                  className="size-10 min-h-10 min-w-10"
-                  aria-label="View settings"
-                  title="View settings"
-                />
-              }
-            >
-              <MoreHorizontalIcon />
-            </PopoverTrigger>
-            <PopoverContent align="end" className="w-56 gap-3">
-              <PopoverTitle>View</PopoverTitle>
-              <ViewGroup
-                label="Device"
-                options={PREVIEW_DEVICES}
-                value={device}
-                onChange={setDevice}
-              />
-              <ViewGroup
-                label="Width"
-                options={PREVIEW_WIDTHS}
-                value={previewWidth}
-                onChange={setPreviewWidth}
-                disabled={device !== "desktop"}
-              />
-            </PopoverContent>
-          </Popover>
           <Button
             size="sm"
             onClick={copyCode}
@@ -659,26 +571,9 @@ function DemoFrame({ entry }: { entry: DemoEntry }) {
               previewTheme === "light" && "light",
             )}
           >
-            <div className="flex min-h-[280px] flex-col px-5 pt-4 pb-6 sm:min-h-[340px] sm:px-8 sm:pt-5 sm:pb-8">
-              <div className="flex items-center justify-end gap-3 font-dotmatrix text-[0.6rem] tracking-widest text-muted-foreground uppercase">
-                <AnimatePresence mode="wait" initial={false}>
-                  <motion.span
-                    key={`${previewTheme}-${device}-${previewWidth}`}
-                    initial={{ opacity: 0 }}
-                    animate={{ opacity: 1 }}
-                    exit={{ opacity: 0 }}
-                    transition={easeSnappy}
-                    className="inline-block text-right"
-                  >
-                    {THEME_LABELS[previewTheme]}
-                    {" · "}
-                    {DEVICE_LABELS[device]}
-                  </motion.span>
-                </AnimatePresence>
-              </div>
-
-              {/* Generous centered stage even for compact previews */}
-              <div className="flex flex-1 items-center justify-center py-4 sm:py-6">
+            {/* The stage shows only the component, centered. */}
+            <div className="flex min-h-[280px] flex-col px-5 py-8 sm:min-h-[340px] sm:px-8">
+              <div className="flex flex-1 items-center justify-center">
                 <StageDemo
                   key={entry.slug}
                   maxWidth={stageMaxWidth}
@@ -702,7 +597,7 @@ function DemoFrame({ entry }: { entry: DemoEntry }) {
         </TabsContent>
 
         <TabsContent value="code" className="stage-panel">
-          <CodeBlock code={entry.code} />
+          {activeTab === "code" ? <DemoCodePanel slug={entry.slug} /> : null}
         </TabsContent>
       </div>
 

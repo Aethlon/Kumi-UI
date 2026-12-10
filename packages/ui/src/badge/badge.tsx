@@ -5,7 +5,7 @@ import { cva, type VariantProps } from "class-variance-authority"
 import { cn } from "@kumi/utils"
 
 const badgeVariants = cva(
-  "group/badge inline-flex h-5 w-fit shrink-0 items-center justify-center gap-1 overflow-hidden rounded-md border border-transparent px-2 py-0.5 text-xs font-normal whitespace-nowrap transition-all duration-150 ease-[var(--ease-snappy)] focus-visible:ring-[3px] focus-visible:ring-ring/50 has-data-[icon=inline-end]:pr-1.5 has-data-[icon=inline-start]:pl-1.5 aria-invalid:border-destructive aria-invalid:ring-destructive/20 motion-reduce:transition-none [a]:min-h-11 [a]:touch-manipulation [a]:active:scale-[0.98] sm:[a]:min-h-5 [&>svg]:pointer-events-none [&>svg]:size-3!",
+  "group/badge inline-flex h-5 w-fit shrink-0 items-center justify-center gap-1 overflow-hidden rounded-md border border-transparent px-2 py-0.5 text-xs font-normal whitespace-nowrap transition-all duration-150 ease-[var(--ease-snappy)] focus-visible:ring-[3px] focus-visible:ring-ring/50 has-data-[icon=inline-end]:pr-1.5 has-data-[icon=inline-start]:pl-1.5 aria-invalid:border-destructive aria-invalid:ring-destructive/20 motion-reduce:transition-none [a]:min-h-11 [a]:touch-manipulation [a]:active:scale-[0.98] sm:[a]:min-h-5 [button]:min-h-11 [button]:touch-manipulation [button]:active:scale-[0.98] sm:[button]:min-h-5 [&>svg]:pointer-events-none [&>svg]:size-3!",
   {
     variants: {
       variant: {

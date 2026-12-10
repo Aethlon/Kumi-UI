@@ -43,11 +43,20 @@ describe("CommentBox", () => {
   })
 
   it("disables submit while empty and shows the counter at maxLength", () => {
-    const { rerender } = render(<CommentBox maxLength={10} value="" onValueChange={() => {}} />)
+    const { container, rerender } = render(<CommentBox maxLength={10} value="" onValueChange={() => {}} />)
+    const root = container.querySelector('[data-slot="comment-box"]') as HTMLElement
+    expect(root.getAttribute("data-state")).toBe("empty")
     expect((screen.getByRole("button", { name: "Comment" }) as HTMLButtonElement).disabled).toBe(true)
     rerender(<CommentBox maxLength={10} value="abc" onValueChange={() => {}} />)
+    expect(root.getAttribute("data-state")).toBe("ready")
     expect(screen.getByText("3/10")).toBeTruthy()
     expect((screen.getByRole("button", { name: "Comment" }) as HTMLButtonElement).disabled).toBe(false)
+
+    rerender(<CommentBox maxLength={10} value={"abcdefghij"} onValueChange={() => {}} />)
+    const counter = container.querySelector('[data-slot="comment-box-counter"]') as HTMLElement
+    expect(counter.getAttribute("data-state")).toBe("full")
+    expect(counter.className).toContain("text-destructive")
+    expect(screen.getByLabelText("Comment").className).toContain("overscroll-contain")
   })
 
   it("commentBoxVariants maps flush to a docked thread edge", () => {

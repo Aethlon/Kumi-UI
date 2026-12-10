@@ -34,6 +34,11 @@ npx shadcn@latest add @kumi/quoted-message
 - Interactive elements are real buttons with visible `focus-visible:ring-ring/50` rings and honour `prefers-reduced-motion` (`motion-reduce:transition-none` / reduced-motion motion checks).
 - Text truncates with `min-w-0` so layouts hold at 390px.
 
+## Micro-interactions
+
+- When `onJump` is set, holding the quote block for 500ms jumps to the original (progress hairline along the quote edge, quote tint deepens while pressing). The Jump button below is the visible equivalent and the keyboard path (Tab + Enter/Space); `Shift+F10` on the quote jumps too. Drift past 8px or Escape cancels.
+- The jump button is 44px tall on touch with 120ms press polish (scale 0.98).
+
 ## Do / Don't
 
 - Do use semantic tokens only; keep status meaning in words, not colour alone.

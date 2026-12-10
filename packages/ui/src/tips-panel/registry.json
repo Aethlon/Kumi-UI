@@ -6,7 +6,7 @@
   "description": "Actionable improvement cards that transition cleanly to done.",
   "category": "Core",
   "version": "0.1.0",
-  "status": "ready",
+  "status": "stable",
   "files": [
     {
       "path": "packages/ui/src/tips-panel/tips-panel.tsx",
@@ -19,5 +19,6 @@
     "keyboardNavigation": true,
     "responsive": true,
     "reducedMotion": true
-  }
+  },
+  "registryDependencies": ["@kumi/utils", "button"]
 }

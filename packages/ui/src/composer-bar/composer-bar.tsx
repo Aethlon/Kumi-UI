@@ -32,16 +32,36 @@ function ComposerBar({
       )}
       {...props}
     >
-      {attachments ? <div className="px-1 pt-1 pb-2">{attachments}</div> : null}
+      <div
+        aria-hidden={!attachments || undefined}
+        className={cn(
+          "grid transition-[grid-template-rows,opacity] duration-250 ease-[var(--ease-smooth)] motion-reduce:transition-none",
+          attachments ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0",
+        )}
+      >
+        <div className="min-h-0 overflow-hidden">
+          {attachments ? <div className="s02-reveal px-1 pt-1 pb-2">{attachments}</div> : null}
+        </div>
+      </div>
       {children ? <div className="min-w-0">{children}</div> : null}
-      {showActions ? (
-        <div className="flex flex-wrap items-center gap-x-2 gap-y-1 px-1 pt-1">
-          {leadingActions ? <div className="min-w-0">{leadingActions}</div> : null}
-          {trailingActions ? (
-            <div className="ml-auto flex shrink-0 items-center gap-1.5">{trailingActions}</div>
+      <div
+        aria-hidden={!showActions || undefined}
+        className={cn(
+          "grid transition-[grid-template-rows,opacity] duration-250 ease-[var(--ease-smooth)] motion-reduce:transition-none",
+          showActions ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0",
+        )}
+      >
+        <div className="min-h-0 overflow-hidden">
+          {showActions ? (
+            <div className="flex flex-wrap items-center gap-x-2 gap-y-1 px-1 pt-1">
+              {leadingActions ? <div className="min-w-0">{leadingActions}</div> : null}
+              {trailingActions ? (
+                <div className="ml-auto flex shrink-0 items-center gap-1.5">{trailingActions}</div>
+              ) : null}
+            </div>
           ) : null}
         </div>
-      ) : null}
+      </div>
       {footer}
     </div>
   )

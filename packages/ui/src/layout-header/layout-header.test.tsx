@@ -1,9 +1,33 @@
-import { fireEvent, render, screen } from "@testing-library/react"
-import { describe, expect, it } from "vitest"
+import { act, fireEvent, render, screen } from "@testing-library/react"
+import { describe, expect, it, vi } from "vitest"
 
 import { LayoutHeader } from "./layout-header"
 import { layoutHeaderVariants } from "./layout-header.variants"
 import Example from "./examples/layout-header"
+
+function allowMotion() {
+  const original = window.matchMedia
+  Object.defineProperty(window, "matchMedia", {
+    configurable: true,
+    writable: true,
+    value: (query: string) => ({
+      matches: false,
+      media: query,
+      onchange: null,
+      addListener: () => {},
+      removeListener: () => {},
+      addEventListener: () => {},
+      removeEventListener: () => {},
+      dispatchEvent: () => false,
+    }),
+  })
+  return () =>
+    Object.defineProperty(window, "matchMedia", {
+      configurable: true,
+      writable: true,
+      value: original,
+    })
+}
 
 describe("LayoutHeader", () => {
   it("renders title, description, meta and actions in a header element", () => {
@@ -49,19 +73,31 @@ describe("LayoutHeader", () => {
 })
 
 describe("LayoutHeaderExample", () => {
-  it("toggles sticky and hides the dotmatrix meta", () => {
-    const { container } = render(<Example />)
+  it("autoplays the meta chip and sticky state, then hands over", () => {
+    const restore = allowMotion()
+    vi.useFakeTimers()
+    try {
+      const { container } = render(<Example />)
+      expect(container.querySelector('[data-autoplay="on"]')).toBeTruthy()
+      expect(screen.getByText("#WS-01 | 08:42")).toBeTruthy()
+      expect(screen.getByText("Meta visible | sticky off")).toBeTruthy()
 
-    expect(screen.getByText("#WS-01 | 08:42")).toBeTruthy()
+      act(() => vi.advanceTimersByTime(2600))
+      expect(screen.queryByText("#WS-01 | 08:42")).toBeNull()
+      expect(screen.getByText("Meta hidden | sticky off")).toBeTruthy()
 
-    fireEvent.click(screen.getByRole("button", { name: "Hide header meta" }))
-    expect(screen.queryByText("#WS-01 | 08:42")).toBeNull()
-    expect(screen.getByText(/Meta hidden/)).toBeTruthy()
+      act(() => vi.advanceTimersByTime(2600))
+      expect(screen.getByText("#WS-01 | 08:42")).toBeTruthy()
+      expect(screen.getByText("Meta visible | sticky on")).toBeTruthy()
+      expect(
+        container.querySelector('[data-slot="layout-header"]')?.getAttribute("data-sticky"),
+      ).toBe("true")
 
-    fireEvent.click(screen.getByRole("button", { name: "Sticky" }))
-    expect(screen.getByText(/sticky on/)).toBeTruthy()
-    expect(container.querySelector('[data-slot="layout-header"]')?.getAttribute("data-sticky")).toBe(
-      "true",
-    )
+      fireEvent.pointerDown(container.querySelector("[data-autoplay]") as HTMLElement)
+      expect(container.querySelector('[data-autoplay="handed-over"]')).toBeTruthy()
+    } finally {
+      vi.useRealTimers()
+      restore()
+    }
   })
 })

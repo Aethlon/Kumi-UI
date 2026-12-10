@@ -34,4 +34,20 @@ describe("SurfaceWell", () => {
     fireEvent.click(screen.getByRole("button", { name: "Inside" }))
     expect(onClick).toHaveBeenCalledTimes(1)
   })
+
+  it("tweens the active state and stages its header", () => {
+    const { container } = render(<SurfaceWell active label="Well" />)
+    const well = container.querySelector('[data-slot="surface-well"]') as HTMLElement
+    expect(well.className).toContain("ring-brand/25")
+    expect(well.className).toContain("transition-[background-color,border-color,box-shadow]")
+    expect(container.querySelector(".s02-list-in")).toBeTruthy()
+  })
+
+  it("hands its living loop over after interaction", () => {
+    const { container } = render(<Example />)
+    const root = container.querySelector("[data-autoplay]")
+    expect(root?.getAttribute("data-autoplay")).toBe("static")
+    fireEvent.pointerDown(screen.getByRole("button", { name: "Deep" }))
+    expect(root?.getAttribute("data-autoplay")).toBe("handed-over")
+  })
 })

@@ -44,7 +44,9 @@ The segmented bar exposes `role="progressbar"` with percent values and a human-r
 
 ## Motion
 
-Width, colour, and height changes use eased tweens (`--ease-snappy` / `--ease-smooth`, 150–300ms) and collapse under `prefers-reduced-motion`. No spring physics, no looping animation.
+- The segmented bar grows from zero once on mount, staggered 40ms per segment (≤240ms total) with a 500ms `--ease-smooth` width tween; later changes tween the same way.
+- Stat values roll in on change (keyed 240ms tween) and the status dot eases between emerald/amber/rose.
+- The legend stages in with `s02-list-in`; `prefers-reduced-motion` renders the final widths and values immediately. No looping animation.
 
 ## Do / Don't
 

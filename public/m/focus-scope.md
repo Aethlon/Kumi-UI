@@ -26,12 +26,13 @@ import { FocusScope } from "@kumi/ui/focus-scope"
 | `autoFocus` | boolean | `true` | Focus first focusable descendant on activation |
 | `restoreFocus` | boolean | `true` | Return focus to the previously focused element on release |
 | `onEscape` | `() => void` | - | Escape pressed inside the scope |
-| `variant` | `"default" \| "contained"` | `"default"` | `contained` draws a bordered panel |
+| `variant` | `"default" \| "contained"` | `"default"` | `contained` draws a bordered panel that rings while the trap is enabled |
 
 ## A11y
 
 - Only trap while the scoped UI is genuinely modal; releasing must be one Escape or activation away.
 - Focusable descendants are queried live, so dynamically added/disabled controls are handled.
+- `data-enabled` exposes the trap state; the `contained` boundary settles with a 250ms tween when it engages, and the region itself keeps a visible `focus-visible` ring.
 
 ## Do / Don't
 

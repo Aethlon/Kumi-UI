@@ -23,7 +23,8 @@ Slot: `layout-wrapper` (with `data-width`).
 ## Variants
 
 - Width and gutter are independent cva axes, so `contained` + `flush` gives a centered column whose children own padding.
-- Width changes ease with `--ease-snappy` and collapse under `prefers-reduced-motion`.
+- Width is a layout property, so it snaps rather than tweens: key the column content and let it crossfade (`s02-pop-in` in the example) when the width changes.
+- The example autoplays a calm width loop that pauses on hover/focus, hands over on interaction and parks under `prefers-reduced-motion`.
 
 ## Accessibility
 

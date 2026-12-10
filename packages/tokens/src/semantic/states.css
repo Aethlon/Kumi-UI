@@ -1,7 +1,7 @@
 /* semantic/states.css — dark (:root) semantics, layer 2. See README.md layering rules. */
 :root {
   --primary: var(--s02-ghost);
-  --secondary: var(--s02-ash);
+  --secondary: var(--s02-graphite);
   --destructive: var(--s02-rx-rose);
   --chart-1: var(--s02-rx-sky);
   --chart-2: var(--s02-rx-emerald);
@@ -9,8 +9,8 @@
   --chart-4: var(--s02-rx-amber);
   --chart-5: var(--s02-rx-rose);
   --sidebar-primary: var(--s02-ghost);
-  --sidebar-accent: var(--s02-charcoal);
-  /* Ash-black obsidian surface + crisp electric blue primary brand & vibrant reactive hues */
+  --sidebar-accent: var(--s02-graphite);
+  /* Graphite surface + crisp electric blue primary brand & vibrant reactive hues */
   --brand: #3b82f6;
   --brand-foreground: #ffffff;
   --aurora-sky: #38bdf8;
