@@ -26,6 +26,7 @@ const ROOT = process.cwd()
 const PUBLIC = join(ROOT, "public")
 const SITE = "https://kumi.aethlon.xyz"
 const GITHUB_REPO = "https://github.com/Aethlon/Kumi-UI"
+const PACKAGE_VERSION = JSON.parse(readFileSync(join(ROOT, "package.json"), "utf8")).version
 
 /* One-paragraph definition answer engines can quote verbatim. Keep it
    truthful and in sync with the meta description in apps/docs/index.html;
@@ -128,7 +129,7 @@ writeFileSync(
   `${JSON.stringify(
     {
       name: "@aethlon/kumi-ui",
-      version: "0.1.0",
+      version: PACKAGE_VERSION,
       license: "MIT",
       description:
         "Matte, borderless, motion-first React component library on Base UI with a shadcn-compatible registry.",
