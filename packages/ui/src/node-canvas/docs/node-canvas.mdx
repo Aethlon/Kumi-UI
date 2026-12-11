@@ -4,8 +4,8 @@ Interactive n8n-style pan/zoom workflow node canvas with draggable nodes, typed 
 
 ## Motion
 
-- Nodes and edges enter on a staggered reveal; the add-node menu and pending-connection banner run staged `s02-menu-in` / `s02-menu-out` before unmounting.
-- The inspector fades out before it leaves the layout, the zoom readout pops on change, and edge highlights tween stroke width and opacity.
+- Nodes enter on a staggered reveal and edges draw in once over 1.5s (`stroke-dashoffset`, `--ease-smooth`; instant under reduced motion); the add-node menu and pending-connection banner run staged `s02-menu-in` / `s02-menu-out` before unmounting.
+- The zoom readout pops on change, and edge highlights tween stroke width and opacity.
 - Port handles keep a 44px touch hit area around their 12px dot; every transition collapses under `prefers-reduced-motion`.
 
 ## When to use
@@ -28,5 +28,5 @@ Interactive n8n-style pan/zoom workflow node canvas with draggable nodes, typed 
 | `onExecute` | `(nodes, edges) => void` | — | Callback fired when the user runs topological wave playback |
 | `readOnly` | `boolean` | `false` | Locks dragging, port wiring, adding, and editing |
 | `showMinimap` | `boolean` | `true` | Renders the miniature viewport overview radar |
-| `showInspector` | `boolean` | `true` | Opens the docked node & connection inspector |
+| `showInspector` | `boolean` | `false` | Opt-in docked node & connection inspector; embeds stay canvas-only by default |
 | `height` | `number` | `540` | Viewport canvas height in pixels |

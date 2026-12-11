@@ -56,7 +56,7 @@ export function LandingNavbar({
             <span className="text-base font-semibold tracking-tight text-foreground">
               kumi<span className="text-muted-foreground">.</span>
             </span>
-            <span className="hidden font-dotmatrix text-xs tracking-widest text-muted-foreground uppercase sm:inline">
+            <span className="hidden font-dotmatrix text-xs tracking-widest text-muted-foreground uppercase">
               {DEMOS.length} COMPONENTS · MIT
             </span>
           </a>

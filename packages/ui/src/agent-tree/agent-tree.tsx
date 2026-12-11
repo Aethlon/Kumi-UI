@@ -66,6 +66,18 @@ function toPillStatus(status: AgentNode["status"]): AgentPillStatus {
   return "idle"
 }
 
+/* One stroke tone per branch: the whole connector mirrors its parent's state,
+   so the trunk, rail and stubs always read as a single continuous line. */
+function branchTone(status: AgentNode["status"]) {
+  if (status === "error") {
+    return { line: "bg-rx-rose/65", edge: "border-rx-rose/65" }
+  }
+  if (status === "running" || status === "busy") {
+    return { line: "bg-rx-sky/65", edge: "border-rx-sky/65" }
+  }
+  return { line: "bg-border/50", edge: "border-border/50" }
+}
+
 function TreeBranchNode({
   node,
   collapsed,
@@ -88,11 +100,7 @@ function TreeBranchNode({
   const isFailed = node.status === "error"
   const pillStatus = toPillStatus(node.status)
 
-  const railColor = isFailed
-    ? "bg-rx-rose/65"
-    : isRunning
-      ? "bg-rx-sky/65"
-      : "bg-border/50"
+  const tone = branchTone(node.status)
 
   return (
     <div className="flex flex-col items-center">
@@ -163,42 +171,87 @@ function TreeBranchNode({
         >
           <div className="min-h-0 overflow-hidden">
             <div className="flex flex-col items-center">
+              {/* Trunk: parent bottom center down to the rail. It breathes only
+                  while the branch is live (motion collapses under reduced
+                  motion through the token guard). */}
               <span
                 aria-hidden
-                className={cn("h-5 w-[1.5px] transition-colors duration-200", railColor)}
+                className={cn(
+                  "h-5 w-px transition-colors duration-200",
+                  tone.line,
+                  isRunning && "s02-breathe",
+                )}
               />
               <div className="s02-list-in relative flex items-start">
                 {children.map((child, idx) => {
-                  const childLine =
-                    child.status === "error"
-                      ? "bg-rx-rose/65"
-                      : child.status === "running" || child.status === "busy"
-                        ? "bg-rx-sky/65"
-                        : "bg-border/50"
+                  const first = idx === 0
+                  const last = idx === children.length - 1
+                  const single = children.length === 1
                   return (
                     <div
                       key={child.id}
                       className="relative flex flex-col items-center px-2 pt-5"
                     >
-                      <span
-                        aria-hidden
-                        className={cn(
-                          "absolute top-0 left-1/2 h-5 w-[1.5px] -translate-x-1/2 transition-colors duration-200",
-                          childLine,
-                        )}
-                      />
-                      {children.length > 1 ? (
+                      {/* Rail: each child draws only its inner half (left half
+                          except the first, right half except the last), so
+                          segments never double up. The outer ends turn down
+                          through a rounded elbow that lands exactly on the
+                          child's stub. */}
+                      {!single && first ? (
+                        <>
+                          <span
+                            aria-hidden
+                            className={cn(
+                              "absolute top-0 left-1/2 size-2 rounded-tl-[4px] border-t border-l",
+                              tone.edge,
+                            )}
+                          />
+                          <span
+                            aria-hidden
+                            className={cn(
+                              "absolute top-0 right-0 left-[calc(50%+0.5rem)] h-px",
+                              tone.line,
+                            )}
+                          />
+                        </>
+                      ) : null}
+                      {!single && last ? (
+                        <>
+                          <span
+                            aria-hidden
+                            className={cn(
+                              "absolute top-0 right-1/2 size-2 rounded-tr-[4px] border-t border-r",
+                              tone.edge,
+                            )}
+                          />
+                          <span
+                            aria-hidden
+                            className={cn(
+                              "absolute top-0 right-[calc(50%+0.5rem)] left-0 h-px",
+                              tone.line,
+                            )}
+                          />
+                        </>
+                      ) : null}
+                      {!single && !first && !last ? (
                         <span
                           aria-hidden
                           className={cn(
-                            "absolute top-0 h-[1.5px] transition-colors duration-200",
-                            railColor,
-                            idx === 0 && "left-1/2 right-0",
-                            idx === children.length - 1 && "left-0 right-1/2",
-                            idx > 0 && idx < children.length - 1 && "left-0 right-0",
+                            "absolute top-0 right-0 left-0 h-px",
+                            tone.line,
                           )}
                         />
                       ) : null}
+                      {/* Stub: rail down to the child's top center. Under an
+                          elbow it starts where the corner ends. */}
+                      <span
+                        aria-hidden
+                        className={cn(
+                          "absolute left-1/2 w-px -translate-x-1/2",
+                          tone.line,
+                          single || (!first && !last) ? "top-0 h-5" : "top-2 h-3",
+                        )}
+                      />
                       <TreeBranchNode
                         node={child}
                         collapsed={collapsed}
@@ -249,7 +302,7 @@ function AgentTree({
     <AgentSurface
       data-slot="agent-tree"
       aria-label={title}
-      className={cn("max-w-4xl", className)}
+      className={className}
     >
       <AgentSurfaceHeader
         icon={<TreeStructure size={16} weight="light" className="text-rx-sky" aria-hidden />}

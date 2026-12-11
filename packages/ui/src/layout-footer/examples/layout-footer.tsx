@@ -4,7 +4,7 @@ import { Button } from "@kumi/ui/button"
 import { LayoutBody } from "@kumi/ui/layout-body"
 import { LayoutFooter } from "@kumi/ui/layout-footer"
 import { LayoutFrame } from "@kumi/ui/layout-frame"
-import { Plus } from "@phosphor-icons/react"
+import { PlusIcon } from "@kumi/icons"
 
 type Variant = "default" | "quiet" | "muted"
 
@@ -68,7 +68,7 @@ export default function LayoutFooterExample() {
                 aria-label="Add item"
                 onClick={() => setCount((value) => value + 1)}
               >
-                <Plus data-icon="inline-start" weight="light" />
+                <PlusIcon data-icon="inline-start" />
                 Add
               </Button>
             }

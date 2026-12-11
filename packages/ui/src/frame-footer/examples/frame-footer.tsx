@@ -2,7 +2,7 @@ import * as React from "react"
 
 import { Button } from "@kumi/ui/button"
 import { FrameFooter } from "@kumi/ui/frame-footer"
-import { Plus } from "@phosphor-icons/react"
+import { PlusIcon } from "@kumi/icons"
 
 /* Living preview: a calm autoplay of the primary state change. It pauses on
    hover/focus, hands over permanently on the first user interaction, and stays
@@ -59,7 +59,7 @@ export default function FrameFooterExample() {
               onClick={() => setCount((value) => value + 1)}
               className="min-h-11 sm:min-h-7"
             >
-              <Plus data-icon="inline-start" weight="light" />
+              <PlusIcon data-icon="inline-start" />
               Add
             </Button>
           }

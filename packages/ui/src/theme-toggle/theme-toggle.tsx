@@ -1,7 +1,7 @@
 import { AnimatePresence, motion, useReducedMotion } from "motion/react"
-import { Moon, Sun } from "@phosphor-icons/react"
 import type { VariantProps } from "class-variance-authority"
 
+import { resolveIcon, useIconPack } from "@kumi/icons"
 import { cn } from "@kumi/utils"
 
 import { Button, buttonVariants } from "../button/button"
@@ -24,8 +24,8 @@ const LABELS: Record<Theme, string> = {
  * ThemeToggle — toggles dark ↔ light through the theme context.
  * Icon-only by default; variant="labeled" shows the current theme
  * name next to the icon. A tooltip announces the action and the
- * current theme. Icons are Phosphor (light) — the lib icon wrappers
- * currently export no Moon/Sun equivalents.
+ * current theme. The moon/sun glyphs resolve through the active icon
+ * pack (default: Phosphor Light).
  *
  * The icon swap is a 180ms rotate-and-fade tween (--ease-snappy). Under
  * prefers-reduced-motion the swap is instant: no rotation, zero duration.
@@ -41,6 +41,9 @@ function ThemeToggle({
 }) {
   const { theme, setTheme } = useTheme()
   const reduceMotion = useReducedMotion()
+  const pack = useIconPack()
+  const MoonGlyph = resolveIcon("moon", pack)
+  const SunGlyph = resolveIcon("sun", pack)
 
   function cycle() {
     const next = ORDER[(ORDER.indexOf(theme) + 1) % ORDER.length]
@@ -49,9 +52,9 @@ function ThemeToggle({
 
   const icon =
     theme === "dark" ? (
-      <Moon size={16} weight="light" />
+      <MoonGlyph size={16} />
     ) : (
-      <Sun size={16} weight="light" />
+      <SunGlyph size={16} />
     )
 
   const tooltipLabel = `Toggle theme (${LABELS[theme]})`

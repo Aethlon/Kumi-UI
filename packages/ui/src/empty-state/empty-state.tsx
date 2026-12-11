@@ -1,6 +1,6 @@
 import type * as React from "react"
-import { Tray } from "@phosphor-icons/react"
 
+import { resolveIcon, useIconPack } from "@kumi/icons"
 import { Button } from "../button/button"
 import { cn } from "@kumi/utils"
 
@@ -21,6 +21,9 @@ function EmptyState({
   variant?: "framed" | "bare"
   className?: string
 }) {
+  const pack = useIconPack()
+  const InboxGlyph = resolveIcon("inbox", pack)
+
   return (
     <div
       data-slot="empty-state"
@@ -32,7 +35,7 @@ function EmptyState({
       )}
     >
       <div className="grid size-11 place-items-center rounded-xl bg-muted/65 text-foreground shadow-[var(--shadow-surface)] transition-[background-color,color,transform] duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none">
-        {icon ?? <Tray size={20} weight="light" aria-hidden />}
+        {icon ?? <InboxGlyph size={20} aria-hidden />}
       </div>
       <div className="grid gap-1">
         <p className="text-sm font-normal text-foreground">{title}</p>

@@ -1,6 +1,6 @@
 import * as React from "react"
-import { Check, SquaresFour } from "@phosphor-icons/react"
 
+import { resolveIcon, useIconPack } from "@kumi/icons"
 import { cn } from "@kumi/utils"
 
 import { canvasBoardVariants, type CanvasBoardVariantProps } from "./canvas-board.variants"
@@ -33,6 +33,8 @@ function CanvasBoard({
     defaultSelectedId,
   )
   const selectedId = selectedIdProp !== undefined ? selectedIdProp : internalSelectedId
+  const pack = useIconPack()
+  const LayoutGridGlyph = resolveIcon("layout-grid", pack)
 
   const selectNode = React.useCallback(
     (id: string) => {
@@ -62,7 +64,7 @@ function CanvasBoard({
           <div className="flex min-w-0 flex-wrap items-center justify-between gap-2 pb-3">
             <span className="flex min-w-0 items-center gap-2">
               <span className="inline-flex size-7 shrink-0 items-center justify-center rounded-lg border border-border/35 bg-muted/50 text-muted-foreground">
-                <SquaresFour size={16} weight="light" aria-hidden />
+                <LayoutGridGlyph size={16} aria-hidden />
               </span>
               {label ? (
                 <span className="truncate font-dotmatrix text-xs text-muted-foreground uppercase">
@@ -126,6 +128,8 @@ function CanvasBoardNode({
   ...props
 }: CanvasBoardNodeProps) {
   const context = React.useContext(CanvasBoardContext)
+  const pack = useIconPack()
+  const CheckGlyph = resolveIcon("check", pack)
   const selected = context?.selectedId === nodeId
   const positioned = x !== undefined && y !== undefined
 
@@ -157,9 +161,8 @@ function CanvasBoardNode({
         ) : null}
       </span>
       {selected ? (
-        <Check
+        <CheckGlyph
           size={16}
-          weight="light"
           aria-hidden
           className="s02-check-pop shrink-0 text-brand"
         />

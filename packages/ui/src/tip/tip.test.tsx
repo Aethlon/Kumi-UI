@@ -1,9 +1,21 @@
 import { act, fireEvent, render, screen } from "@testing-library/react"
 import { describe, expect, it, vi } from "vitest"
 
+import { defaultIconPack, IconProvider, type IconPack } from "@kumi/icons"
+
 import { Tip } from "./tip"
 import { tipVariants } from "./tip.variants"
 import Example from "./examples/tip"
+
+function CustomLightbulbGlyph() {
+  return <span data-testid="custom-lightbulb-icon" />
+}
+
+const customPack: IconPack = {
+  id: "tip-test",
+  name: "Tip Test Pack",
+  icons: { ...defaultIconPack.icons, lightbulb: CustomLightbulbGlyph },
+}
 
 describe("Tip", () => {
   it("renders the brand-tinted callout with title, body and action", () => {
@@ -21,6 +33,15 @@ describe("Tip", () => {
     expect(screen.getByText("Press cmd twice")).toBeTruthy()
     expect(screen.getByRole("button", { name: "Apply" })).toBeTruthy()
     expect(container.querySelector('[data-slot="tip-icon"]')).toBeTruthy()
+  })
+
+  it("resolves the default glyph through the active icon pack", () => {
+    render(
+      <IconProvider pack={customPack}>
+        <Tip title="Shortcut">Press cmd twice</Tip>
+      </IconProvider>,
+    )
+    expect(screen.getByTestId("custom-lightbulb-icon")).toBeTruthy()
   })
 
   it("dismisses instantly under reduced motion and calls onDismiss", () => {

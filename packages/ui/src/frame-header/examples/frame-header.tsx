@@ -2,7 +2,7 @@ import * as React from "react"
 
 import { Button } from "@kumi/ui/button"
 import { FrameHeader } from "@kumi/ui/frame-header"
-import { ArrowsClockwise } from "@phosphor-icons/react"
+import { RefreshCwIcon } from "@kumi/icons"
 
 const META_STAGES = ["#A013F · 08:42", "#A013F · 08:43", "#A013F · 08:44"] as const
 
@@ -64,7 +64,7 @@ export default function FrameHeaderExample() {
               onClick={() => setStage((current) => (current + 1) % META_STAGES.length)}
               className="min-h-11 sm:min-h-7"
             >
-              <ArrowsClockwise data-icon="inline-start" weight="light" />
+              <RefreshCwIcon data-icon="inline-start" />
               Meta
             </Button>
           }

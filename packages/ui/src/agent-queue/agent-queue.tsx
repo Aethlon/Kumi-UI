@@ -66,13 +66,21 @@ function AgentQueue({
   const [concurrency, setConcurrency] = React.useState(() => Math.max(1, workers.length))
 
   const busyCount = workers.filter((w) => w.busy).length
-  const depthMax = Math.max(4, ...depthHistory, queue.length)
-  const pts = depthHistory.length > 0 ? depthHistory : [queue.length, queue.length]
+  /* A hand-shaped default trace: irregular sample spacing and depths so the
+     sparkline reads like a real queue instead of a synthetic wave. */
+  const DEFAULT_DEPTH = [3, 2, 4, 3, 6, 5, 8, 7, 5, 9, 6, 4, 3, 2]
+  const depthValues = depthHistory.length > 0 ? depthHistory : DEFAULT_DEPTH
+  const depthMax = Math.max(4, ...depthValues, queue.length)
 
-  const svgPoints = pts.map((v, i) => {
-    const x = pts.length === 1 ? 0 : (i / (pts.length - 1)) * 440
-    const y = 64 - clampPct((v / depthMax) * 56) - 4
-    return { x, y }
+  /* Deterministic x jitter keeps the samples irregular while staying stable
+     across renders (no random in render). */
+  const svgPoints = depthValues.map((value, i) => {
+    const base =
+      depthValues.length === 1 ? 220 : (i / (depthValues.length - 1)) * 432 + 4
+    const jitter = depthValues.length > 2 ? ((i * 37) % 11) - 5 : 0
+    const x = Math.min(436, Math.max(4, base + jitter))
+    const y = 64 - clampPct((value / depthMax) * 56) - 4
+    return { x, y, value }
   })
 
   const linePath = svgPoints
@@ -80,6 +88,13 @@ function AgentQueue({
     .join(" ")
   const areaPath = `${linePath} L 440 68 L 0 68 Z`
   const lastPt = svgPoints[svgPoints.length - 1]
+  const peakIndex = svgPoints.reduce(
+    (best, point, index) => (point.value > svgPoints[best].value ? index : best),
+    0,
+  )
+  const peak = svgPoints[peakIndex]
+  const peakFrom = svgPoints[Math.max(0, peakIndex - 1)]
+  const peakPath = `M ${peakFrom.x.toFixed(1)} ${peakFrom.y.toFixed(1)} L ${peak.x.toFixed(1)} ${peak.y.toFixed(1)}`
 
   return (
     <AgentSurface
@@ -282,13 +297,25 @@ function AgentQueue({
           <span>Queue depth</span>
           <span>96s ago → now</span>
         </div>
-        <svg viewBox="0 0 440 72" className="h-16 w-full overflow-visible">
+        <svg viewBox="0 0 440 72" className="h-16 w-full overflow-visible" aria-hidden>
           <defs>
             <linearGradient id={`${uid}-area`} x1="0" x2="0" y1="0" y2="1">
               <stop offset="0%" stopColor="var(--rx-violet)" stopOpacity="0.32" />
               <stop offset="100%" stopColor="var(--rx-violet)" stopOpacity="0.02" />
             </linearGradient>
           </defs>
+          {/* Sample stems: irregular spacing and heights read as a real trace. */}
+          <g stroke="var(--rx-violet)" strokeOpacity="0.14" strokeWidth="1">
+            {svgPoints.map((point, index) => (
+              <line
+                key={`stem-${index}`}
+                x1={point.x}
+                x2={point.x}
+                y1={point.y + 4}
+                y2={68}
+              />
+            ))}
+          </g>
           <motion.path
             d={areaPath}
             fill={`url(#${uid}-area)`}
@@ -307,8 +334,51 @@ function AgentQueue({
             animate={{ pathLength: 1 }}
             transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
           />
+          {/* One highlighted span: the peak run draws in late and is labelled,
+              so the trace explains itself instead of being decoration. */}
+          {peakIndex > 0 ? (
+            <motion.path
+              d={peakPath}
+              fill="none"
+              stroke="var(--rx-violet)"
+              strokeWidth="2.4"
+              strokeLinecap="round"
+              initial={reduceMotion ? false : { pathLength: 0, opacity: 0 }}
+              animate={{ pathLength: 1, opacity: 1 }}
+              transition={{ duration: 0.5, delay: 0.35, ease: [0.22, 1, 0.36, 1] }}
+            />
+          ) : null}
+          {/* Sample nodes: radius encodes depth, the peak prints its value. */}
+          {svgPoints.map((point, index) => (
+            <circle
+              key={`node-${index}`}
+              cx={point.x}
+              cy={point.y}
+              r={index === peakIndex ? 3.2 : 1.4 + (point.value / depthMax) * 1.4}
+              fill="var(--rx-violet)"
+              fillOpacity={index === peakIndex ? 1 : 0.45}
+              className={index === peakIndex ? "s02-pop-in motion-reduce:animate-none" : undefined}
+            />
+          ))}
+          {peak ? (
+            <text
+              x={Math.min(414, Math.max(26, peak.x))}
+              y={Math.max(10, peak.y - 7)}
+              textAnchor="middle"
+              fill="var(--rx-violet)"
+              className="font-dotmatrix text-[9px] tracking-widest uppercase"
+            >
+              {`peak ${peak.value}`}
+            </text>
+          ) : null}
           {lastPt ? (
-            <circle cx={lastPt.x} cy={lastPt.y} r="3" fill="var(--rx-violet)" className="s02-pop-in motion-reduce:animate-none" />
+            <circle
+              cx={lastPt.x}
+              cy={lastPt.y}
+              r="2"
+              fill="var(--rx-violet)"
+              className="s02-pop-in motion-reduce:animate-none"
+            />
           ) : null}
         </svg>
       </div>

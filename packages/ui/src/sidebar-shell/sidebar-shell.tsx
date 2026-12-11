@@ -1,6 +1,6 @@
 import * as React from "react"
-import { SidebarSimple, Sparkle } from "@phosphor-icons/react"
 
+import { resolveIcon, useIconPack } from "@kumi/icons"
 import { cn } from "@kumi/utils"
 
 import { Button } from "../button/button"
@@ -34,6 +34,9 @@ function SidebarShell({
     defaultActiveId,
   )
   const [internalCollapsed, setInternalCollapsed] = React.useState(defaultCollapsed)
+  const pack = useIconPack()
+  const SparkleGlyph = resolveIcon("sparkle", pack)
+  const PanelLeftCloseGlyph = resolveIcon("panel-left-close", pack)
   const collapsed = collapsedProp ?? internalCollapsed
 
   const firstItem: SidebarShellItem | undefined = sections.find(
@@ -58,7 +61,7 @@ function SidebarShell({
         aria-hidden
         className="grid size-7 shrink-0 place-items-center rounded-lg bg-rx-sky/12 text-rx-sky ring-1 ring-rx-sky/25"
       >
-        <Sparkle size={16} weight="light" />
+        <SparkleGlyph size={16} />
       </span>
       <span
         aria-hidden={collapsed || undefined}
@@ -103,7 +106,7 @@ function SidebarShell({
               onClick={toggle}
               className="shrink-0 text-muted-foreground"
             >
-              <SidebarSimple size={16} weight="light" aria-hidden />
+              <PanelLeftCloseGlyph size={16} aria-hidden />
             </Button>
           ) : null}
         </div>

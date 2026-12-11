@@ -1,5 +1,5 @@
 import * as React from "react"
-import { ArrowRight } from "@phosphor-icons/react"
+import { ArrowRightIcon } from "@kumi/icons"
 
 import { Avatar, AvatarFallback } from "@kumi/ui/avatar"
 import { Badge } from "@kumi/ui/badge"
@@ -63,7 +63,7 @@ export default function HeroBandDemo() {
           <>
             <Button type="button" className="max-sm:min-h-11" onClick={() => setStarted(true)}>
               {started ? "Exploring" : "Start exploring"}
-              <ArrowRight size={16} weight="light" aria-hidden data-icon="inline-end" />
+              <ArrowRightIcon size={16} aria-hidden data-icon="inline-end" />
             </Button>
             <Button type="button" variant="outline" className="max-sm:min-h-11">
               Read the guide

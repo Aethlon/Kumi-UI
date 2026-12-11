@@ -1044,14 +1044,28 @@ function Header({
     (section) => route === section.id || route.startsWith(`${section.id}/`),
   )?.id
 
+  /* Primary-nav destinations, in reading order. */
+  const primaryNav = [
+    { id: "components", label: "Components" },
+    { id: "pages", label: "Pages" },
+    { id: "agents", label: "Agents" },
+    { id: "tokens", label: "Tokens" },
+    { id: "docs", label: "Docs" },
+  ] as const
+  const primaryNavEase = [0.25, 1, 0.5, 1] as const
+  const isPrimaryActive = (id: string) =>
+    route === id ||
+    route.startsWith(`${id}/`) ||
+    (id === "components" && route === "showcase")
+
   return (
-    <header className="sticky top-0 z-20 bg-card">
-      <div className="flex h-14 items-center gap-1 px-2 sm:px-4 md:gap-2 md:px-8">
+    <header className="sticky top-0 z-20 border-b border-border/35 bg-card">
+      <div className="flex h-14 items-center gap-2 px-2 sm:px-4 md:px-8">
         <Button
           id="nav-trigger"
           variant="ghost"
           size="icon"
-          className="size-11 shrink-0 md:hidden"
+          className="size-11 shrink-0 rounded-lg md:hidden"
           onClick={onOpenNav}
           aria-label="Open navigation"
           aria-expanded={navOpen}
@@ -1062,7 +1076,7 @@ function Header({
         <Button
           variant="ghost"
           size="icon"
-          className="hidden size-7 shrink-0 md:inline-flex"
+          className="hidden size-11 shrink-0 rounded-lg md:inline-flex"
           onClick={onToggleNav}
           aria-label={navCollapsed ? "Expand sidebar" : "Collapse sidebar"}
           aria-expanded={!navCollapsed}
@@ -1079,7 +1093,7 @@ function Header({
           aria-label="Breadcrumb"
           className="flex min-w-0 flex-1 items-center md:hidden"
         >
-          <ol className="flex min-w-0 flex-1 items-center gap-1.5">
+          <ol className="flex min-w-0 flex-1 items-center gap-2 whitespace-nowrap">
             {crumbs.map((crumb, index) => {
               const isLast = index === crumbs.length - 1
               const segmentRoute =
@@ -1087,7 +1101,7 @@ function Header({
               return (
                 <li
                   key={`${crumb}-${index}`}
-                  className="flex min-w-0 items-center gap-1.5"
+                  className="flex min-w-0 items-center gap-2"
                 >
                   {index > 0 ? (
                     <span aria-hidden className="shrink-0 text-muted-foreground/50">
@@ -1123,14 +1137,18 @@ function Header({
         {/* Desktop: breadcrumb — parent segments navigate back cleanly. */}
         <nav
           aria-label="Breadcrumb"
-          className="hidden min-w-0 items-center gap-1.5 font-dotmatrix text-xs text-muted-foreground md:flex"
+          className="hidden min-w-0 items-center gap-2 text-sm font-normal text-muted-foreground md:flex"
         >
           {crumbs.map((crumb, index) => {
             const isLast = index === crumbs.length - 1
             const parentRoute = !isLast && context.parent ? context.parent.route : null
             return (
-              <span key={crumb} className="flex min-w-0 items-center gap-1.5">
-                {index > 0 && <span className="text-muted-foreground/50">/</span>}
+              <span key={crumb} className="flex min-w-0 items-center gap-2">
+                {index > 0 && (
+                  <span aria-hidden className="shrink-0 text-muted-foreground/50">
+                    /
+                  </span>
+                )}
                 {index === 0 ? (
                   <DropdownMenu>
                     <DropdownMenuTrigger
@@ -1138,12 +1156,12 @@ function Header({
                         <button
                           type="button"
                           aria-label={`Switch section (currently ${crumb})`}
-                          className="flex min-w-0 items-center gap-1 rounded-md px-1 py-0.5 text-foreground outline-none transition-colors hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring/50"
+                          className="flex min-h-11 min-w-0 items-center gap-2 rounded-lg px-2 text-left text-foreground outline-none transition-colors duration-[var(--duration-micro)] ease-[var(--ease-snappy)] hover:bg-muted focus-visible:ring-3 focus-visible:ring-ring/50 motion-reduce:transition-none"
                         />
                       }
                     >
-                      <span className="truncate">{crumb}</span>
-                      <ChevronDownIcon className="size-3 shrink-0 text-muted-foreground" aria-hidden />
+                      <span className="min-w-0 truncate">{crumb}</span>
+                      <ChevronDownIcon className="size-3.5 shrink-0 text-muted-foreground" aria-hidden />
                     </DropdownMenuTrigger>
                     <DropdownMenuContent align="start" className="min-w-44">
                       {SECTIONS.filter((section) => section.id !== activeSection).map((section) => (
@@ -1160,16 +1178,19 @@ function Header({
                   <button
                     type="button"
                     onClick={() => onNavigate(parentRoute)}
-                    className="truncate transition-colors hover:text-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring/50"
+                    className="inline-flex min-h-11 min-w-0 items-center rounded-lg px-2 text-left outline-none transition-colors duration-[var(--duration-micro)] ease-[var(--ease-snappy)] hover:bg-muted hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 motion-reduce:transition-none"
                   >
-                    {crumb}
+                    <span className="min-w-0 truncate">{crumb}</span>
                   </button>
                 ) : (
                   <span
                     aria-current={isLast ? "page" : undefined}
-                    className={cn("truncate", isLast && "text-foreground")}
+                    className={cn(
+                      "inline-flex min-h-11 min-w-0 items-center px-2",
+                      isLast && "text-foreground",
+                    )}
                   >
-                    {crumb}
+                    <span className="min-w-0 truncate">{crumb}</span>
                   </span>
                 )}
               </span>
@@ -1177,12 +1198,58 @@ function Header({
           })}
         </nav>
 
-        <div className="ml-auto flex shrink-0 items-center gap-0.5 md:gap-1.5">
+        {/* Centered primary nav (xl screens only, where the header row has
+            room beside the sidebar — below xl the sidebar and the mobile
+            drawer carry navigation). The active item carries a sliding
+            pill plus a 2px brand underline; every target is 44px. */}
+        <nav
+          aria-label="Primary navigation"
+          className="hidden min-w-0 flex-1 items-center justify-center gap-2 xl:flex"
+        >
+          {primaryNav.map((item) => {
+            const active = isPrimaryActive(item.id)
+            return (
+              <button
+                key={item.id}
+                type="button"
+                onClick={() => onNavigate(item.id)}
+                aria-current={active ? "page" : undefined}
+                className={cn(
+                  "relative inline-flex min-h-11 items-center justify-center rounded-lg px-3 text-sm font-normal outline-none transition-colors duration-[var(--duration-micro)] ease-[var(--ease-snappy)] focus-visible:ring-3 focus-visible:ring-ring/50 motion-reduce:transition-none",
+                  active
+                    ? "text-foreground"
+                    : "text-muted-foreground hover:text-foreground",
+                )}
+              >
+                {active ? (
+                  <motion.span
+                    layoutId="header-primary-nav-pill"
+                    aria-hidden
+                    className="absolute inset-x-0.5 inset-y-1 rounded-lg bg-accent shadow-[var(--shadow-surface)]"
+                    transition={{ duration: 0.2, ease: primaryNavEase }}
+                  />
+                ) : null}
+                <span className="relative">{item.label}</span>
+                {active ? (
+                  <span
+                    aria-hidden
+                    className="absolute bottom-[5px] left-1/2 h-[2px] w-4 -translate-x-1/2 rounded-full bg-brand"
+                  />
+                ) : null}
+              </button>
+            )
+          })}
+        </nav>
+
+        {/* Utility cluster: hairline-separated, 8px rhythm. On mobile only
+            search + theme remain (the menu affordance is the List button at
+            the far left); Star joins from md up. */}
+        <div className="ml-auto flex shrink-0 items-center gap-2">
+          <span aria-hidden className="hidden h-6 w-px shrink-0 bg-border/35 md:block" />
           <Button
             variant="outline"
-            size="sm"
             onClick={onOpenSearch}
-            className="hidden w-44 justify-between text-muted-foreground md:flex"
+            className="hidden h-11 w-44 justify-between rounded-lg px-3 text-muted-foreground lg:inline-flex 2xl:w-52"
           >
             <span className="flex items-center gap-2">
               <SearchIcon />
@@ -1194,7 +1261,7 @@ function Header({
             variant="ghost"
             size="icon"
             onClick={onOpenSearch}
-            className="size-11 md:hidden"
+            className="size-11 shrink-0 rounded-lg lg:hidden"
             aria-label="Search components"
           >
             <SearchIcon />
@@ -1205,7 +1272,7 @@ function Header({
             rel="noopener noreferrer"
             aria-label="Give Kumi UI a star on GitHub"
             title="Give Kumi UI a star on GitHub (MIT)"
-            className="group inline-flex h-11 items-center gap-1.5 rounded-lg border border-border/40 px-2.5 text-xs font-normal text-muted-foreground transition-colors duration-[var(--duration-micro)] ease-[var(--ease-snappy)] outline-none hover:bg-accent hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 md:h-7"
+            className="group hidden h-11 items-center gap-2 rounded-lg border border-border/35 px-3 text-sm font-normal text-muted-foreground transition-colors duration-[var(--duration-micro)] ease-[var(--ease-snappy)] outline-none hover:bg-accent hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 motion-reduce:transition-none md:inline-flex"
           >
             <span className="relative grid size-3.5 shrink-0 place-items-center">
               <GithubLogo
@@ -1227,7 +1294,7 @@ function Header({
             variant="ghost"
             size="icon"
             onClick={toggleTheme}
-            className="size-11 md:size-7"
+            className="size-11 shrink-0 rounded-lg"
             aria-label={isDark ? "Switch to light theme" : "Switch to dark theme"}
           >
             {isDark ? <Sun weight="light" /> : <Moon weight="light" />}

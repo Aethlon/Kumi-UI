@@ -1,6 +1,6 @@
 import * as React from "react"
 
-import { Info } from "@phosphor-icons/react"
+import { InfoIcon } from "@kumi/icons"
 
 import { Hint } from "@kumi/ui/hint"
 
@@ -65,7 +65,7 @@ export default function HintExample() {
         <Hint
           id="hint-demo-note"
           variant={plain ? "plain" : "default"}
-          icon={withIcon ? <Info size={14} weight="light" aria-hidden /> : undefined}
+          icon={withIcon ? <InfoIcon size={14} aria-hidden /> : undefined}
         >
           Shown in citations and run headers. Keep it short - long names truncate
           in dense rows.

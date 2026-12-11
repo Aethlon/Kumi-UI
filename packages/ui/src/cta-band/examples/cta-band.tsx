@@ -1,5 +1,5 @@
 import * as React from "react"
-import { ArrowRight } from "@phosphor-icons/react"
+import { ArrowRightIcon } from "@kumi/icons"
 
 import { Button } from "@kumi/ui/button"
 import { CtaBand } from "@kumi/ui/cta-band"
@@ -70,7 +70,7 @@ export default function CtaBandDemo() {
             }}
           >
             Start free
-            <ArrowRight size={16} weight="light" aria-hidden data-icon="inline-end" />
+            <ArrowRightIcon size={16} aria-hidden data-icon="inline-end" />
           </Button>
         }
         secondaryAction={

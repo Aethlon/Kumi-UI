@@ -103,14 +103,14 @@ export function HeroSection() {
           transition={easeSmooth}
           className="max-w-3xl"
         >
-          <p className="flex items-center gap-3 font-dotmatrix text-xs tracking-wider text-muted-foreground uppercase">
+          <div className="flex items-center gap-3 font-dotmatrix text-xs tracking-wider text-muted-foreground uppercase">
             <LatticeLoader grid={3} size="sm" pattern="diagonal" tone="sky" />
             <span>Kumi · React component library</span>
-          </p>
+          </div>
 
-          <h1 className="mt-6 text-4xl leading-[1.02] font-semibold tracking-tight text-pretty text-foreground sm:text-6xl">
+          <h1 className="mt-6 text-5xl leading-[0.98] font-semibold tracking-[-0.03em] text-balance text-foreground sm:text-7xl">
             The interface layer for{" "}
-            <span className="font-emphasis text-foreground/85">agentic</span> software.
+            <span className="font-emphasis text-foreground">agentic software</span>.
           </h1>
 
           <p className="mt-5 max-w-[58ch] text-base leading-relaxed font-normal text-muted-foreground sm:text-lg">
@@ -207,7 +207,7 @@ export function HeroSection() {
                   subtitle="Drag nodes or click Execute to watch topological wave playback"
                   defaultNodes={HERO_WORKFLOW_NODES}
                   defaultEdges={HERO_WORKFLOW_EDGES}
-                  showInspector={true}
+                  showInspector={false}
                   height={360}
                   className="max-w-none shadow-none [&_*]:shadow-none"
                 />

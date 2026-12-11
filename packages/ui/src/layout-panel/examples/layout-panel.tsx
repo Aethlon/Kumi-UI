@@ -4,7 +4,7 @@ import { Button } from "@kumi/ui/button"
 import { LayoutBody } from "@kumi/ui/layout-body"
 import { LayoutFrame } from "@kumi/ui/layout-frame"
 import { LayoutPanel } from "@kumi/ui/layout-panel"
-import { CheckCircle, Pulse } from "@phosphor-icons/react"
+import { CircleCheckIcon, ActivityIcon } from "@kumi/icons"
 
 const VARIANTS = ["default", "quiet", "muted"] as const
 type PanelVariant = (typeof VARIANTS)[number]
@@ -73,7 +73,7 @@ export default function LayoutPanelExample() {
               footerMeta="auto-refresh | 30s"
               footer={
                 <span className="inline-flex items-center gap-1.5 text-xs font-normal text-muted-foreground">
-                  <Pulse size={14} weight="light" aria-hidden />
+                  <ActivityIcon size={14} aria-hidden />
                   Live
                 </span>
               }
@@ -104,7 +104,7 @@ export default function LayoutPanelExample() {
               footerMeta="updated 08:42"
             >
               <p className="flex items-center gap-2 text-sm font-normal">
-                <CheckCircle size={16} weight="light" className="text-rx-emerald" aria-hidden />
+                <CircleCheckIcon size={16} className="text-rx-emerald" aria-hidden />
                 Nightly eval passed
               </p>
               <p className="text-sm font-normal text-muted-foreground">

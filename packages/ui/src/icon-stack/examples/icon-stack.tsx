@@ -1,15 +1,15 @@
 import * as React from "react"
 
-import { CheckCircle, GitBranch, Lightning, Pulse, Star } from "@phosphor-icons/react"
+import { CircleCheckIcon, GitBranchIcon, ZapIcon, ActivityIcon, StarIcon } from "@kumi/icons"
 
 import { IconStack, type IconStackItem } from "@kumi/ui/icon-stack"
 
 const ITEMS: IconStackItem[] = [
-  { label: "Checks passed", tone: "emerald", icon: <CheckCircle size={16} weight="light" /> },
-  { label: "Branch main", tone: "sky", icon: <GitBranch size={16} weight="light" /> },
-  { label: "Latency nominal", tone: "brand", icon: <Pulse size={16} weight="light" /> },
-  { label: "Fast lane", tone: "amber", icon: <Lightning size={16} weight="light" /> },
-  { label: "Starred", tone: "violet", icon: <Star size={16} weight="light" /> },
+  { label: "Checks passed", tone: "emerald", icon: <CircleCheckIcon size={16} /> },
+  { label: "Branch main", tone: "sky", icon: <GitBranchIcon size={16} /> },
+  { label: "Latency nominal", tone: "brand", icon: <ActivityIcon size={16} /> },
+  { label: "Fast lane", tone: "amber", icon: <ZapIcon size={16} /> },
+  { label: "Starred", tone: "violet", icon: <StarIcon size={16} /> },
 ]
 
 const MAX_STAGES = [2, 3, 5] as const

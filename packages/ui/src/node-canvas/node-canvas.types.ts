@@ -83,7 +83,8 @@ export interface NodeCanvasProps {
   showControls?: boolean
   /** Show bottom-right viewport radar minimap. */
   showMinimap?: boolean
-  /** Show docked node & edge inspector panel. */
+  /** Show docked node & edge inspector panel. Opt-in — defaults to false
+   *  so embeds render the canvas and toolbar only. */
   showInspector?: boolean
   /** Snap dragged nodes onto a 16px grid. */
   snapToGrid?: boolean

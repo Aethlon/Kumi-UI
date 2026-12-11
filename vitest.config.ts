@@ -34,7 +34,11 @@ export default defineConfig({
     environment: "jsdom",
     globals: false,
     setupFiles: ["./tests/setup.ts"],
-    include: ["tests/**/*.test.tsx", "packages/ui/src/**/*.test.tsx"],
+    include: [
+      "tests/**/*.test.tsx",
+      "packages/ui/src/**/*.test.tsx",
+      "packages/icons/src/**/*.test.tsx",
+    ],
     exclude: [
       "**/node_modules/**",
       "**/dist/**",

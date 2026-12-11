@@ -4,7 +4,7 @@ import { Button } from "@kumi/ui/button"
 import { FrameBody } from "@kumi/ui/frame-body"
 import { FrameHeader } from "@kumi/ui/frame-header"
 import { FrameSection } from "@kumi/ui/frame-section"
-import { CaretDown, CaretUp } from "@phosphor-icons/react"
+import { ChevronDownIcon, ChevronUpIcon } from "@kumi/icons"
 
 /* Living preview: a calm autoplay of the primary state change. It pauses on
    hover/focus, hands over permanently on the first user interaction, and stays
@@ -66,9 +66,9 @@ export default function FrameSectionExample() {
                 className="min-h-11 sm:min-h-7"
               >
                 {open ? (
-                  <CaretUp data-icon="inline-end" weight="light" />
+                  <ChevronUpIcon data-icon="inline-end" />
                 ) : (
-                  <CaretDown data-icon="inline-end" weight="light" />
+                  <ChevronDownIcon data-icon="inline-end" />
                 )}
                 {open ? "Collapse" : "Expand"}
               </Button>

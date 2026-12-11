@@ -1,6 +1,6 @@
 import * as React from "react"
 
-import { Bell, Copy } from "@phosphor-icons/react"
+import { BellIcon, CopyIcon } from "@kumi/icons"
 
 import { IconButton } from "@kumi/ui/icon-button"
 
@@ -46,13 +46,13 @@ export default function IconButtonDemo() {
   return (
     <div {...loop} className="flex w-full min-w-0 flex-col items-center gap-3">
       <div className="flex items-center gap-2">
-        <IconButton label="Copy run link" icon={<Copy size={16} weight="light" />} />
+        <IconButton label="Copy run link" icon={<CopyIcon size={16} />} />
         <IconButton
           label={watching ? "Stop watching run" : "Watch run"}
           variant={watching ? "secondary" : "ghost"}
           pressed={watching}
           onClick={() => setWatching((value) => !value)}
-          icon={<Bell size={16} weight={watching ? "fill" : "light"} />}
+          icon={<BellIcon size={16} weight={watching ? "fill" : "light"} />}
         />
       </div>
       <p className="font-dotmatrix text-xs tracking-widest text-muted-foreground uppercase">

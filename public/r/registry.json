@@ -638,7 +638,8 @@
         }
       ],
       "dependencies": [
-        "@phosphor-icons/react"
+        "@phosphor-icons/react",
+        "motion"
       ],
       "registryDependencies": [
         "agent-ui",
@@ -3394,10 +3395,8 @@
           "type": "registry:ui"
         }
       ],
-      "dependencies": [
-        "@phosphor-icons/react"
-      ],
       "registryDependencies": [
+        "icons",
         "utils"
       ]
     },
@@ -5858,7 +5857,6 @@
         }
       ],
       "dependencies": [
-        "@phosphor-icons/react",
         "motion"
       ],
       "registryDependencies": [
@@ -6222,10 +6220,8 @@
           "type": "registry:ui"
         }
       ],
-      "dependencies": [
-        "@phosphor-icons/react"
-      ],
       "registryDependencies": [
+        "icons",
         "sidebar-layout",
         "utils"
       ]
@@ -7658,11 +7654,9 @@
           "type": "registry:ui"
         }
       ],
-      "dependencies": [
-        "@phosphor-icons/react"
-      ],
       "registryDependencies": [
         "empty",
+        "icons",
         "utils"
       ]
     },
@@ -7696,11 +7690,9 @@
           "type": "registry:ui"
         }
       ],
-      "dependencies": [
-        "@phosphor-icons/react"
-      ],
       "registryDependencies": [
         "button",
+        "icons",
         "utils"
       ]
     },
@@ -12205,10 +12197,8 @@
           "type": "registry:ui"
         }
       ],
-      "dependencies": [
-        "@phosphor-icons/react"
-      ],
       "registryDependencies": [
+        "icons",
         "login-form",
         "utils"
       ]
@@ -15420,11 +15410,11 @@
         }
       ],
       "dependencies": [
-        "@base-ui/react",
-        "@phosphor-icons/react"
+        "@base-ui/react"
       ],
       "registryDependencies": [
         "avatar",
+        "icons",
         "progress",
         "separator",
         "utils"
@@ -18739,11 +18729,9 @@
           "type": "registry:ui"
         }
       ],
-      "dependencies": [
-        "@phosphor-icons/react"
-      ],
       "registryDependencies": [
         "button",
+        "icons",
         "utils"
       ]
     },
@@ -18758,11 +18746,9 @@
           "type": "registry:ui"
         }
       ],
-      "dependencies": [
-        "@phosphor-icons/react"
-      ],
       "registryDependencies": [
         "button",
+        "icons",
         "utils"
       ]
     },
@@ -18911,10 +18897,8 @@
           "type": "registry:ui"
         }
       ],
-      "dependencies": [
-        "@phosphor-icons/react"
-      ],
       "registryDependencies": [
+        "icons",
         "signup-form",
         "utils"
       ]
@@ -19764,11 +19748,9 @@
           "type": "registry:ui"
         }
       ],
-      "dependencies": [
-        "@phosphor-icons/react"
-      ],
       "registryDependencies": [
         "button",
+        "icons",
         "utils"
       ]
     },
@@ -19873,11 +19855,9 @@
           "type": "registry:ui"
         }
       ],
-      "dependencies": [
-        "@phosphor-icons/react"
-      ],
       "registryDependencies": [
         "badge",
+        "icons",
         "utils"
       ]
     },
@@ -21428,12 +21408,12 @@
         }
       ],
       "dependencies": [
-        "@phosphor-icons/react",
         "class-variance-authority",
         "motion"
       ],
       "registryDependencies": [
         "button",
+        "icons",
         "theme",
         "tooltip",
         "utils"
@@ -21872,9 +21852,6 @@
           "type": "registry:ui"
         }
       ],
-      "dependencies": [
-        "@phosphor-icons/react"
-      ],
       "registryDependencies": [
         "button",
         "icons",
@@ -21892,11 +21869,9 @@
           "type": "registry:ui"
         }
       ],
-      "dependencies": [
-        "@phosphor-icons/react"
-      ],
       "registryDependencies": [
         "button",
+        "icons",
         "utils"
       ]
     },

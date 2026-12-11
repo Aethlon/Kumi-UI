@@ -1,5 +1,4 @@
-import { ArrowDownRight, ArrowUpRight, Minus } from "@phosphor-icons/react"
-
+import { resolveIcon, useIconPack, type SemanticIconName } from "@kumi/icons"
 import { cn } from "@kumi/utils"
 import { Badge } from "../badge/badge"
 
@@ -18,10 +17,10 @@ const COLUMN_CLASSES: Record<StatBandColumns, string> = {
   "4": "grid-cols-2 lg:grid-cols-4",
 }
 
-const TREND_ICON: Record<StatBandTrend, typeof ArrowUpRight> = {
-  up: ArrowUpRight,
-  down: ArrowDownRight,
-  flat: Minus,
+const TREND_ICON_NAME: Record<StatBandTrend, SemanticIconName> = {
+  up: "arrow-up-right",
+  down: "arrow-down-right",
+  flat: "minus",
 }
 
 const TREND_CLASS: Record<StatBandTrend, string> = {
@@ -31,7 +30,8 @@ const TREND_CLASS: Record<StatBandTrend, string> = {
 }
 
 function StatBandCellContent({ label, value, suffix, delta, trend = "flat", hint }: StatBandEntry) {
-  const TrendIcon = TREND_ICON[trend]
+  const pack = useIconPack()
+  const TrendIcon = resolveIcon(TREND_ICON_NAME[trend], pack)
   return (
     <>
       <dt className="font-dotmatrix text-xs text-muted-foreground uppercase">{label}</dt>
@@ -56,7 +56,6 @@ function StatBandCellContent({ label, value, suffix, delta, trend = "flat", hint
               key={trend}
               className="s02-check-pop"
               size={12}
-              weight="light"
               aria-hidden
             />
             {delta}

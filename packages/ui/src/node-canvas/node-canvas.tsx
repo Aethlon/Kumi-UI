@@ -12,7 +12,6 @@ import {
   PaperPlaneTilt,
   Play,
   Plus,
-  SlidersHorizontal,
   TerminalWindow,
 } from "@phosphor-icons/react"
 
@@ -40,6 +39,9 @@ import { nodeCanvasCardVariants, nodeCanvasVariants } from "./node-canvas.varian
 
 const EMPTY_NODES: NodeCanvasNode[] = []
 const EMPTY_EDGES: NodeCanvasEdge[] = []
+
+/* Edge connectors draw in once, slowly, on mount (instant under reduced motion). */
+const EDGE_DRAW_MS = 1500
 
 /* Keeps a surface mounted through its exit tween, then unmounts it.
    Re-toggling mid-animation flips the classes back and restarts cleanly. */
@@ -103,7 +105,9 @@ function NodeCanvas({
   readOnly = false,
   showControls = true,
   showMinimap = true,
-  showInspector = true,
+  /* Opt-in: embeds (hero stage, landing showcase) stay canvas-only unless
+     the inspector is explicitly requested. */
+  showInspector = false,
   snapToGrid = true,
   height = 540,
   title = "Workflow canvas",
@@ -128,7 +132,7 @@ function NodeCanvas({
     controlledSelectedId !== undefined ? controlledSelectedId : internalSelectedId
 
   const [viewport, setViewport] = React.useState({ x: 32, y: 40, zoom: 0.92 })
-  const [inspectorOpen, setInspectorOpen] = React.useState(showInspector)
+  const inspectorOpen = showInspector
   const [addMenuOpen, setAddMenuOpen] = React.useState(false)
   const [executing, setExecuting] = React.useState(false)
   const [liveStatuses, setLiveStatuses] = React.useState<
@@ -146,6 +150,23 @@ function NodeCanvas({
   const addMenuPresence = useStagedPresence(addMenuOpen, 140)
   const bannerPresence = useStagedPresence(Boolean(pendingSource), 140)
   const inspectorPresence = useStagedPresence(inspectorOpen, 200)
+
+  const [edgesDrawn, setEdgesDrawn] = React.useState(reduceMotion === true)
+  const [edgesSettled, setEdgesSettled] = React.useState(reduceMotion === true)
+
+  React.useEffect(() => {
+    if (reduceMotion) {
+      setEdgesDrawn(true)
+      setEdgesSettled(true)
+      return
+    }
+    const frame = window.requestAnimationFrame(() => setEdgesDrawn(true))
+    const timer = window.setTimeout(() => setEdgesSettled(true), EDGE_DRAW_MS)
+    return () => {
+      window.cancelAnimationFrame(frame)
+      window.clearTimeout(timer)
+    }
+  }, [reduceMotion])
 
   const stageRef = React.useRef<HTMLDivElement | null>(null)
   const timersRef = React.useRef<number[]>([])
@@ -626,21 +647,10 @@ function NodeCanvas({
             {executing ? (labels?.running ?? "Executing…") : (labels?.execute ?? "Execute")}
           </Button>
 
-          <Button
-            size="icon-xs"
-            variant={inspectorOpen ? "secondary" : "ghost"}
-            aria-label={inspectorOpen ? "Hide inspector" : "Show inspector"}
-            aria-pressed={inspectorOpen}
-            aria-expanded={inspectorOpen}
-            onClick={() => setInspectorOpen((o) => !o)}
-            className="max-sm:size-11"
-          >
-            <SlidersHorizontal size={13} weight="light" />
-          </Button>
         </div>
       </header>
 
-      {/* Main split: interactive canvas + collapsible inspector */}
+      {/* Main split: interactive canvas + docked inspector */}
       <div
         className={cn(
           "grid min-h-0 flex-1",
@@ -729,18 +739,23 @@ function NodeCanvas({
                     <path
                       d={d}
                       fill="none"
-                      markerEnd={`url(#${uid}-arrow)`}
+                      pathLength={1}
+                      strokeDasharray={1}
+                      strokeDashoffset={edgesDrawn ? 0 : 1}
+                      markerEnd={edgesSettled ? `url(#${uid}-arrow)` : undefined}
                       style={{
                         stroke: isLit || isSelected ? "var(--rx-sky)" : "var(--foreground)",
                         strokeOpacity: isSelected || isLit ? 0.92 : 0.28,
                         strokeWidth: isSelected || isLit ? 2.2 : 1.5,
-                        transition:
-                          "stroke 150ms var(--ease-snappy), stroke-opacity 150ms var(--ease-snappy), stroke-width 150ms var(--ease-snappy)",
+                        transition: reduceMotion
+                          ? "none"
+                          : `stroke-dashoffset ${EDGE_DRAW_MS}ms var(--ease-smooth), stroke 150ms var(--ease-snappy), stroke-opacity 150ms var(--ease-snappy), stroke-width 150ms var(--ease-snappy)`,
                       }}
+                      className="motion-reduce:transition-none"
                     />
                     {isLit && !reduceMotion ? (
                       <circle r="3.5" fill="var(--rx-sky)">
-                        <animateMotion dur="0.5s" repeatCount="indefinite" path={d} />
+                        <animateMotion dur="1.5s" repeatCount="indefinite" path={d} />
                       </circle>
                     ) : null}
                     {edge.label ? (
@@ -1060,7 +1075,7 @@ function NodeCanvas({
           ) : null}
         </div>
 
-        {/* Collapsible node & connection inspector */}
+        {/* Docked node & connection inspector */}
         {inspectorPresence.mounted ? (
           <aside
             aria-label="Node inspector"

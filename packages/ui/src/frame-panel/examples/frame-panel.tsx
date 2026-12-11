@@ -2,7 +2,7 @@ import * as React from "react"
 
 import { Button } from "@kumi/ui/button"
 import { FramePanel } from "@kumi/ui/frame-panel"
-import { CheckCircle, Pulse } from "@phosphor-icons/react"
+import { CircleCheckIcon, ActivityIcon } from "@kumi/icons"
 
 const VARIANTS = ["default", "quiet", "muted"] as const
 type Variant = (typeof VARIANTS)[number]
@@ -61,7 +61,7 @@ export default function FramePanelExample() {
           footerMeta="auto-refresh · 30s"
           footer={
             <span className="inline-flex items-center gap-1.5 text-xs font-normal text-muted-foreground">
-              <Pulse size={14} weight="light" aria-hidden />
+              <ActivityIcon size={14} aria-hidden />
               Live
             </span>
           }
@@ -92,7 +92,7 @@ export default function FramePanelExample() {
           footerMeta="updated 08:42"
         >
           <p className="flex items-center gap-2 text-sm font-normal">
-            <CheckCircle size={16} weight="light" className="text-rx-emerald" aria-hidden />
+            <CircleCheckIcon size={16} className="text-rx-emerald" aria-hidden />
             Nightly eval passed
           </p>
           <p className="text-sm font-normal text-muted-foreground">

@@ -1,6 +1,6 @@
 import * as React from "react"
-import { ArrowRight, Check } from "@phosphor-icons/react"
 
+import { resolveIcon, useIconPack } from "@kumi/icons"
 import { Button } from "../button/button"
 import { cn } from "@kumi/utils"
 import type { TipItem } from "./tips-panel.types"
@@ -17,6 +17,9 @@ function TipsPanel({
   className?: string
 }) {
   const [done, setDone] = React.useState<Record<string, boolean>>({})
+  const pack = useIconPack()
+  const CheckGlyph = resolveIcon("check", pack)
+  const ArrowRightGlyph = resolveIcon("arrow-right", pack)
   const total = tips.length
   const appliedCount = tips.reduce(
     (count, tip) => count + (done[tip.id] ? 1 : 0),
@@ -85,9 +88,8 @@ function TipsPanel({
               >
                 {applied ? (
                   <>
-                    <Check
+                    <CheckGlyph
                       size={12}
-                      weight="light"
                       aria-hidden
                       className="s02-check-pop"
                     />
@@ -96,9 +98,8 @@ function TipsPanel({
                 ) : (
                   <>
                     {tip.actionLabel}
-                    <ArrowRight
+                    <ArrowRightGlyph
                       size={12}
-                      weight="light"
                       aria-hidden
                       className="transition-transform duration-150 ease-[var(--ease-snappy)] group-hover/tip:translate-x-0.5 motion-reduce:transition-none"
                     />

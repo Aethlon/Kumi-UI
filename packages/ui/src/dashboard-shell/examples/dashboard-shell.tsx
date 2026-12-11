@@ -1,5 +1,5 @@
 import * as React from "react"
-import { Bell, ListBullets, Stack, User } from "@phosphor-icons/react"
+import { BellIcon, ListIcon, LayersIcon, UserIcon } from "@kumi/icons"
 
 import { Avatar, AvatarFallback } from "@kumi/ui/avatar"
 import { DashboardShell } from "@kumi/ui/dashboard-shell"
@@ -8,25 +8,25 @@ const NAV = [
   {
     id: "overview",
     label: "Overview",
-    icon: <Stack size={16} weight="light" aria-hidden />,
+    icon: <LayersIcon size={16} aria-hidden />,
     body: "Fleet health, spend, and the runs that need you - summarized in one column.",
   },
   {
     id: "queue",
     label: "Queue",
-    icon: <ListBullets size={16} weight="light" aria-hidden />,
+    icon: <ListIcon size={16} aria-hidden />,
     body: "Queued runs with their owners, budgets, and expected start windows.",
   },
   {
     id: "alerts",
     label: "Alerts",
-    icon: <Bell size={16} weight="light" aria-hidden />,
+    icon: <BellIcon size={16} aria-hidden />,
     body: "Alerts grouped by severity, newest first, with one-click acknowledgement.",
   },
   {
     id: "account",
     label: "Account",
-    icon: <User size={16} weight="light" aria-hidden />,
+    icon: <UserIcon size={16} aria-hidden />,
     body: "Workspace members, roles, and the keys your agents run with.",
   },
 ]

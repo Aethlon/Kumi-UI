@@ -5,7 +5,7 @@ import { LayoutBody } from "@kumi/ui/layout-body"
 import { LayoutFrame } from "@kumi/ui/layout-frame"
 import { LayoutSection } from "@kumi/ui/layout-section"
 import { cn } from "@kumi/utils"
-import { CaretDown, CaretUp } from "@phosphor-icons/react"
+import { ChevronDownIcon, ChevronUpIcon } from "@kumi/icons"
 
 /* Living preview: a calm autoplay of the primary state change. It pauses on
    hover/focus, hands over permanently on the first user interaction, and stays
@@ -75,9 +75,9 @@ export default function LayoutSectionExample() {
                   className="min-h-11 sm:min-h-7"
                 >
                   {open ? (
-                    <CaretUp data-icon="inline-end" weight="light" />
+                    <ChevronUpIcon data-icon="inline-end" />
                   ) : (
-                    <CaretDown data-icon="inline-end" weight="light" />
+                    <ChevronDownIcon data-icon="inline-end" />
                   )}
                   {open ? "Collapse" : "Expand"}
                 </Button>

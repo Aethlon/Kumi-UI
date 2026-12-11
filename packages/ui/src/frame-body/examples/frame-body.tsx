@@ -2,7 +2,7 @@ import * as React from "react"
 
 import { FrameBody } from "@kumi/ui/frame-body"
 import { FrameHeader } from "@kumi/ui/frame-header"
-import { CheckCircle, CircleNotch } from "@phosphor-icons/react"
+import { CircleCheckIcon, Loader2Icon } from "@kumi/icons"
 
 const ROWS = [
   { id: "#A013F", label: "Nightly eval passed", done: true },
@@ -68,16 +68,14 @@ export default function FrameBodyExample() {
                 className="flex items-center gap-2.5 rounded-lg border border-border/35 bg-background px-3 py-2"
               >
                 {row.done ? (
-                  <CheckCircle
+                  <CircleCheckIcon
                     size={16}
-                    weight="light"
                     className="shrink-0 text-rx-emerald"
                     aria-hidden
                   />
                 ) : (
-                  <CircleNotch
+                  <Loader2Icon
                     size={16}
-                    weight="light"
                     className="shrink-0 text-muted-foreground"
                     aria-hidden
                   />

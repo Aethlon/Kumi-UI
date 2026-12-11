@@ -1,5 +1,5 @@
 import "@testing-library/jest-dom/vitest"
-import { fireEvent, render, screen, waitFor } from "@testing-library/react"
+import { fireEvent, render, screen, waitFor, within } from "@testing-library/react"
 import { describe, expect, it, vi } from "vitest"
 
 import { NodeCanvas } from "./node-canvas"
@@ -20,6 +20,7 @@ describe("NodeCanvas", () => {
       <NodeCanvas
         defaultNodes={SAMPLE_NODES}
         defaultEdges={SAMPLE_EDGES}
+        showInspector
         onExecute={onExecute}
       />,
     )
@@ -36,6 +37,7 @@ describe("NodeCanvas", () => {
       <NodeCanvas
         defaultNodes={SAMPLE_NODES}
         defaultEdges={SAMPLE_EDGES}
+        showInspector
         onEdgesChange={onEdgesChange}
       />,
     )
@@ -55,8 +57,8 @@ describe("NodeCanvas", () => {
     )
   })
 
-  it("stages floating controls: menu and inspector exits finish before unmount", async () => {
-    render(<NodeCanvas defaultNodes={SAMPLE_NODES} defaultEdges={SAMPLE_EDGES} />)
+  it("stages floating controls: menu exit finishes before unmount", async () => {
+    render(<NodeCanvas defaultNodes={SAMPLE_NODES} defaultEdges={SAMPLE_EDGES} showInspector />)
 
     fireEvent.click(screen.getByRole("button", { name: /Add node/ }))
     const menu = screen.getByRole("menu", { name: "Add node kind" })
@@ -69,13 +71,67 @@ describe("NodeCanvas", () => {
     expect(closing.className).toContain("s02-menu-out")
     await waitFor(() => expect(screen.queryByRole("menu", { name: "Add node kind" })).toBeNull())
 
-    fireEvent.click(screen.getByRole("button", { name: "Hide inspector" }))
+    // The inspector is docked via `showInspector`; the header has no hide/show toggle.
+    expect(screen.queryByRole("button", { name: "Hide inspector" })).toBeNull()
+    expect(screen.queryByRole("button", { name: "Show inspector" })).toBeNull()
+    expect(document.querySelector('[aria-label="Node inspector"]')).toBeTruthy()
+  })
+
+  it("renders no inspector by default or when showInspector is false, even after selecting a node", () => {
+    const inspectorNodes = [
+      { id: "sp-in", kind: "trigger" as const, title: "Alert webhook", x: 32, y: 64, status: "done" as const, durationMs: 11, tokens: 940 },
+      { id: "sp-llm", kind: "llm" as const, title: "Planner agent", x: 320, y: 64, status: "idle" as const },
+    ]
+    const { container, rerender } = render(
+      <NodeCanvas defaultNodes={inspectorNodes} defaultEdges={SAMPLE_EDGES} />,
+    )
+    expect(document.querySelector('[aria-label="Node inspector"]')).toBeNull()
+    expect(screen.queryByText("Latency")).toBeNull()
+    expect(screen.queryByText("Tokens")).toBeNull()
+    expect(container.innerHTML).not.toContain("272px")
+
+    // Selecting a node must not resurrect the inspector.
+    fireEvent.click(screen.getByRole("button", { name: "Planner agent (Model)" }))
+    expect(screen.getByRole("button", { name: "Planner agent (Model)" }).getAttribute("aria-pressed")).toBe("true")
+    expect(document.querySelector('[aria-label="Node inspector"]')).toBeNull()
+
+    rerender(
+      <NodeCanvas defaultNodes={inspectorNodes} defaultEdges={SAMPLE_EDGES} showInspector={false} />,
+    )
+    expect(document.querySelector('[aria-label="Node inspector"]')).toBeNull()
+    expect(screen.queryByText("Latency")).toBeNull()
+  })
+
+  it("renders the docked inspector only when showInspector is true", () => {
+    const inspectorNodes = [
+      { id: "sp-in", kind: "trigger" as const, title: "Alert webhook", x: 32, y: 64, status: "done" as const, durationMs: 11, tokens: 940 },
+      { id: "sp-llm", kind: "llm" as const, title: "Planner agent", x: 320, y: 64, status: "idle" as const },
+    ]
+    render(
+      <NodeCanvas defaultNodes={inspectorNodes} defaultEdges={SAMPLE_EDGES} showInspector />,
+    )
     const aside = document.querySelector('[aria-label="Node inspector"]')
-    expect(aside?.getAttribute("data-closed")).toBe("")
-    expect(aside?.className).toContain("s02-pop-out")
+    expect(aside).toBeTruthy()
+    const inspector = within(aside as HTMLElement)
+    expect(inspector.getByText("Latency")).toBeInTheDocument()
+    expect(inspector.getByText("11ms")).toBeInTheDocument()
+    expect(inspector.getByText("Tokens")).toBeInTheDocument()
+    expect(inspector.getByText("940")).toBeInTheDocument()
+  })
+
+  it("unmounts the inspector after its staged exit when showInspector turns false", async () => {
+    const { rerender } = render(
+      <NodeCanvas defaultNodes={SAMPLE_NODES} defaultEdges={SAMPLE_EDGES} showInspector />,
+    )
+    expect(document.querySelector('[aria-label="Node inspector"]')).toBeTruthy()
+
+    rerender(<NodeCanvas defaultNodes={SAMPLE_NODES} defaultEdges={SAMPLE_EDGES} />)
+    const closing = document.querySelector('[aria-label="Node inspector"]')
+    expect(closing?.getAttribute("data-closed")).toBe("")
+    expect(closing?.className).toContain("s02-pop-out")
     await waitFor(() => expect(document.querySelector('[aria-label="Node inspector"]')).toBeNull())
 
-    fireEvent.click(screen.getByRole("button", { name: "Show inspector" }))
+    rerender(<NodeCanvas defaultNodes={SAMPLE_NODES} defaultEdges={SAMPLE_EDGES} showInspector />)
     expect(document.querySelector('[aria-label="Node inspector"]')?.className).toContain("s02-pop-in")
   })
 

@@ -73,6 +73,13 @@ function StepGlyph({
   )
 }
 
+const AGGREGATE_LABEL: Record<Aggregate, string> = {
+  blocked: "Blocked",
+  running: "Running",
+  done: "Complete",
+  pending: "Queued",
+}
+
 function TaskChecklist({
   title = "Execution plan",
   steps,
@@ -89,10 +96,11 @@ function TaskChecklist({
   className?: string
 }) {
   const done = steps.filter((step) => step.state === "done").length
+  const running = steps.filter((step) => step.state === "running").length
   const percent = steps.length > 0 ? Math.round((done / steps.length) * 100) : 0
   const aggregate: Aggregate = steps.some((step) => step.state === "blocked")
     ? "blocked"
-    : steps.some((step) => step.state === "running")
+    : running > 0
       ? "running"
       : steps.length > 0 && done === steps.length
         ? "done"
@@ -100,14 +108,31 @@ function TaskChecklist({
 
   const body = (
     <>
-      <div className="flex items-baseline justify-between gap-3">
-        <p className="min-w-0 truncate text-sm font-normal text-foreground">
-          {title}
-        </p>
+      <div className="flex items-start justify-between gap-3">
+        <div className="min-w-0">
+          <p className="truncate text-sm font-normal text-foreground">{title}</p>
+          <p className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 font-dotmatrix text-[0.6rem] tracking-wider text-muted-foreground uppercase">
+            <span className="inline-flex items-center gap-1.5">
+              <span
+                aria-hidden
+                className={cn("size-1.5 shrink-0 rounded-full", AGGREGATE_DOT[aggregate])}
+              />
+              <span>{AGGREGATE_LABEL[aggregate]}</span>
+            </span>
+            <span aria-hidden>·</span>
+            <span className="tabular-nums">
+              {running > 0 ? `${running} running` : `${done} done`}
+            </span>
+            <span aria-hidden>·</span>
+            <span className="tabular-nums">
+              {`step ${Math.min(steps.length, done + running + 1)}/${steps.length}`}
+            </span>
+          </p>
+        </div>
         <Badge
           variant="outline"
           className={cn(
-            "gap-1.5 font-dotmatrix text-[0.65rem] tabular-nums transition-colors duration-200 motion-reduce:transition-none",
+            "shrink-0 gap-1.5 font-dotmatrix text-[0.65rem] tabular-nums transition-colors duration-200 motion-reduce:transition-none",
             AGGREGATE_TONE[aggregate],
           )}
           aria-live="polite"
@@ -129,37 +154,57 @@ function TaskChecklist({
         className="gap-0 [&_[data-slot=progress-indicator]]:bg-brand"
       />
 
-      <ol className="s02-list-in grid gap-1.5">
+      {/* Compact timeline: a continuous rail with a state glyph per step, the
+          running step lifted onto its own surface, durations right-aligned in
+          dotmatrix. */}
+      <ol className="s02-list-in grid">
         {steps.map((step, index) => {
-          const toggleable = Boolean(onStepToggle) && (step.state === "done" || step.state === "pending")
+          const toggleable =
+            Boolean(onStepToggle) && (step.state === "done" || step.state === "pending")
+          const isRunning = step.state === "running"
+          const isLast = index === steps.length - 1
           return (
             <li
               key={`${step.label}-${index}`}
               data-step-state={step.state}
               className={cn(
-                "flex min-h-11 items-center gap-2.5 rounded-lg px-1.5 py-1 -mx-1.5 transition-[background-color,opacity] duration-[var(--duration-micro)] ease-[var(--ease-snappy)] motion-reduce:transition-none",
+                "relative -mx-1.5 flex min-h-11 items-stretch gap-3 rounded-lg px-1.5 py-1 transition-[background-color,box-shadow,opacity] duration-[var(--duration-micro)] ease-[var(--ease-snappy)] motion-reduce:transition-none",
                 toggleable && "hover:bg-muted/45 active:bg-muted/65",
+                isRunning && "bg-rx-sky/[0.05] ring-1 ring-rx-sky/20 ring-inset",
               )}
             >
-              <StepGlyph step={step} index={index} onToggle={onStepToggle} />
-              {/* Done steps stay readable: muted tone + the checked box carry
-                  the state — no strikethrough, which reads as disabled text. */}
-              <span
-                className={cn(
-                  "min-w-0 flex-1 truncate text-sm transition-[color,opacity] duration-[var(--duration-micro)] ease-[var(--ease-snappy)] motion-reduce:transition-none",
-                  step.state === "done" || step.state === "pending"
-                    ? "font-normal text-muted-foreground"
-                    : "font-normal text-foreground",
-                )}
-              >
-                {step.label}
-              </span>
-              {step.detail ? (
-                <span className="shrink-0 font-dotmatrix text-xs whitespace-nowrap text-muted-foreground">
-                  {step.detail}
+              <div className="relative flex w-4 shrink-0 justify-center pt-1.5">
+                {!isLast ? (
+                  <span
+                    aria-hidden
+                    className={cn(
+                      "absolute top-6 -bottom-1.5 w-px",
+                      step.state === "done" ? "bg-rx-emerald/30" : "bg-border/40",
+                    )}
+                  />
+                ) : null}
+                <span className="relative z-10">
+                  <StepGlyph step={step} index={index} onToggle={onStepToggle} />
                 </span>
-              ) : null}
-              <span className="sr-only">({step.state})</span>
+              </div>
+              <div className="flex min-w-0 flex-1 flex-wrap items-baseline justify-between gap-x-3 gap-y-0.5 py-1">
+                <span
+                  className={cn(
+                    "min-w-0 flex-1 truncate text-sm transition-[color,opacity] duration-[var(--duration-micro)] ease-[var(--ease-snappy)] motion-reduce:transition-none",
+                    isRunning
+                      ? "font-normal text-foreground"
+                      : step.state === "blocked"
+                        ? "font-normal text-rx-amber"
+                        : "font-normal text-muted-foreground",
+                  )}
+                >
+                  {step.label}
+                </span>
+                <span className="shrink-0 font-dotmatrix text-[0.65rem] whitespace-nowrap text-muted-foreground tabular-nums">
+                  {step.detail ?? (isRunning ? "running" : "")}
+                </span>
+                <span className="sr-only">({step.state})</span>
+              </div>
             </li>
           )
         })}

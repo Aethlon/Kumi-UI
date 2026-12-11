@@ -1,5 +1,5 @@
 import * as React from "react"
-import { FileText, FolderOpen, Trash } from "@phosphor-icons/react"
+import { FileTextIcon, FolderOpenIcon, TrashIcon } from "@kumi/icons"
 
 import { Button } from "@kumi/ui/button"
 import {
@@ -13,9 +13,9 @@ import {
 } from "@kumi/ui/item"
 
 const INITIAL = [
-  { id: "spec", title: "retry-policy-spec.md", description: "Shared by Miko Kato", meta: "48 KB · 2h", icon: FileText },
-  { id: "assets", title: "release-assets", description: "Folder · 12 files", meta: "840 KB · 1d", icon: FolderOpen },
-  { id: "notes", title: "oncall-handoff.md", description: "Edited by Ana Ruiz", meta: "9 KB · 3d", icon: FileText },
+  { id: "spec", title: "retry-policy-spec.md", description: "Shared by Miko Kato", meta: "48 KB · 2h", icon: FileTextIcon },
+  { id: "assets", title: "release-assets", description: "Folder · 12 files", meta: "840 KB · 1d", icon: FolderOpenIcon },
+  { id: "notes", title: "oncall-handoff.md", description: "Edited by Ana Ruiz", meta: "9 KB · 3d", icon: FileTextIcon },
 ]
 
 /* Living preview: a calm autoplay of the primary state change. It pauses on
@@ -76,7 +76,7 @@ export default function ItemDemo() {
             aria-current={activeId === item.id ? "true" : undefined}
           >
             <ItemIcon>
-              <Icon size={16} weight="light" />
+              <Icon size={16} />
             </ItemIcon>
             <ItemContent>
               <ItemTitle>{item.title}</ItemTitle>
@@ -92,7 +92,7 @@ export default function ItemDemo() {
                 onClick={() => remove(item.id)}
                 className="text-muted-foreground hover:text-destructive"
               >
-                <Trash size={16} weight="light" aria-hidden />
+                <TrashIcon size={16} aria-hidden />
               </Button>
             </ItemActions>
           </Item>

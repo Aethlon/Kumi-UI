@@ -1,16 +1,16 @@
 import * as React from "react"
-import { Anchor, Compass, Globe, Lightning, Rocket, Sun } from "@phosphor-icons/react"
+import { AnchorIcon, CompassIcon, GlobeIcon, ZapIcon, RocketIcon, SunIcon } from "@kumi/icons"
 
 import { Button } from "@kumi/ui/button"
 import { LogoStrip } from "@kumi/ui/logo-strip"
 
 const LOGOS = [
-  { id: "aethlon", name: "Aethlon", mark: <Globe size={16} weight="light" aria-hidden /> },
-  { id: "northwind", name: "Northwind", mark: <Compass size={16} weight="light" aria-hidden /> },
-  { id: "helios", name: "Helios", mark: <Sun size={16} weight="light" aria-hidden /> },
-  { id: "anchorline", name: "Anchorline", mark: <Anchor size={16} weight="light" aria-hidden /> },
-  { id: "orbital", name: "Orbital", mark: <Rocket size={16} weight="light" aria-hidden /> },
-  { id: "volt", name: "Volt", mark: <Lightning size={16} weight="light" aria-hidden /> },
+  { id: "aethlon", name: "Aethlon", mark: <GlobeIcon size={16} aria-hidden /> },
+  { id: "northwind", name: "Northwind", mark: <CompassIcon size={16} aria-hidden /> },
+  { id: "helios", name: "Helios", mark: <SunIcon size={16} aria-hidden /> },
+  { id: "anchorline", name: "Anchorline", mark: <AnchorIcon size={16} aria-hidden /> },
+  { id: "orbital", name: "Orbital", mark: <RocketIcon size={16} aria-hidden /> },
+  { id: "volt", name: "Volt", mark: <ZapIcon size={16} aria-hidden /> },
 ]
 
 /* Living preview: a calm autoplay of the primary state change. It pauses on

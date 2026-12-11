@@ -1,5 +1,5 @@
 import * as React from "react"
-import { Bell, Gear, ListBullets, Stack } from "@phosphor-icons/react"
+import { BellIcon, SettingsIcon, ListIcon, LayersIcon } from "@kumi/icons"
 
 import { SidebarShell } from "@kumi/ui/sidebar-shell"
 
@@ -11,13 +11,13 @@ const SECTIONS = [
       {
         id: "overview",
         label: "Overview",
-        icon: <Stack size={16} weight="light" aria-hidden />,
+        icon: <LayersIcon size={16} aria-hidden />,
       },
       {
         id: "queue",
         label: "Queue",
         badge: "3",
-        icon: <ListBullets size={16} weight="light" aria-hidden />,
+        icon: <ListIcon size={16} aria-hidden />,
       },
     ],
   },
@@ -29,12 +29,12 @@ const SECTIONS = [
         id: "alerts",
         label: "Alerts",
         badge: "12",
-        icon: <Bell size={16} weight="light" aria-hidden />,
+        icon: <BellIcon size={16} aria-hidden />,
       },
       {
         id: "settings",
         label: "Settings",
-        icon: <Gear size={16} weight="light" aria-hidden />,
+        icon: <SettingsIcon size={16} aria-hidden />,
       },
     ],
   },

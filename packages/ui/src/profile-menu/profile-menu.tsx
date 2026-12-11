@@ -1,12 +1,7 @@
 import * as React from "react"
 import { Menu as MenuPrimitive } from "@base-ui/react/menu"
-import {
-  CreditCard,
-  Gear,
-  SignOut,
-  UserPlus,
-} from "@phosphor-icons/react"
 
+import { resolveIcon, useIconPack, type IconPack } from "@kumi/icons"
 import { cn } from "@kumi/utils"
 
 import { Avatar, AvatarFallback, AvatarImage } from "../avatar/avatar"
@@ -29,35 +24,43 @@ interface ProfileMenuItem {
   onSelect?: () => void
 }
 
-function defaultItems(handlers: {
-  onSettings?: () => void
-  onBilling?: () => void
-  onInviteTeam?: () => void
-  onSignOut?: () => void
-}): ProfileMenuItem[] {
+function defaultItems(
+  handlers: {
+    onSettings?: () => void
+    onBilling?: () => void
+    onInviteTeam?: () => void
+    onSignOut?: () => void
+  },
+  pack: IconPack
+): ProfileMenuItem[] {
+  const SettingsGlyph = resolveIcon("settings", pack)
+  const CreditCardGlyph = resolveIcon("credit-card", pack)
+  const UserPlusGlyph = resolveIcon("user-plus", pack)
+  const LogOutGlyph = resolveIcon("log-out", pack)
+
   return [
     {
       id: "settings",
       label: "Settings",
-      icon: <Gear size={16} weight="light" />,
+      icon: <SettingsGlyph size={16} />,
       onSelect: handlers.onSettings,
     },
     {
       id: "billing",
       label: "Billing",
-      icon: <CreditCard size={16} weight="light" />,
+      icon: <CreditCardGlyph size={16} />,
       onSelect: handlers.onBilling,
     },
     {
       id: "invite-team",
       label: "Invite team",
-      icon: <UserPlus size={16} weight="light" />,
+      icon: <UserPlusGlyph size={16} />,
       onSelect: handlers.onInviteTeam,
     },
     {
       id: "sign-out",
       label: "Sign out",
-      icon: <SignOut size={16} weight="light" />,
+      icon: <LogOutGlyph size={16} />,
       destructive: true,
       onSelect: handlers.onSignOut,
     },
@@ -100,6 +103,7 @@ function ProfileMenu({
   className?: string
 }) {
   const [internalOpen, setInternalOpen] = React.useState(defaultOpen)
+  const pack = useIconPack()
   const isOpen = open ?? internalOpen
   const percent = Math.min(
     Math.max(Math.round(profileCompletion ?? completion ?? 60), 0),
@@ -108,7 +112,7 @@ function ProfileMenu({
 
   const resolvedItems =
     items ??
-    defaultItems({ onSettings, onBilling, onInviteTeam, onSignOut })
+    defaultItems({ onSettings, onBilling, onInviteTeam, onSignOut }, pack)
 
   function setOpen(next: boolean) {
     if (open === undefined) setInternalOpen(next)

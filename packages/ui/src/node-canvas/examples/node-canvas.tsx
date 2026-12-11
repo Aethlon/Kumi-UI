@@ -137,6 +137,7 @@ export default function NodeCanvasDemo() {
         defaultNodes={WORKFLOW_NODES}
         defaultEdges={WORKFLOW_EDGES}
         selectedNodeId={selected}
+        showInspector
         onSelectNode={(id) => {
           handOver()
           setSelected(id)

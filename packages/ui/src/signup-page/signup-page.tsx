@@ -1,5 +1,4 @@
-import { Brain, Sparkle } from "@phosphor-icons/react"
-
+import { resolveIcon, useIconPack } from "@kumi/icons"
 import { cn } from "@kumi/utils"
 
 import { SignupForm } from "../signup-form/signup-form"
@@ -30,6 +29,10 @@ function SignupPage({
   children,
   ...props
 }: SignupPageProps & SignupPageVariantProps) {
+  const pack = useIconPack()
+  const SparkleGlyph = resolveIcon("sparkle", pack)
+  const BrainGlyph = resolveIcon("brain", pack)
+
   return (
     <div
       data-slot="signup-page"
@@ -42,7 +45,7 @@ function SignupPage({
             aria-hidden
             className="grid size-8 place-items-center rounded-lg bg-rx-sky/12 text-rx-sky ring-1 ring-rx-sky/25"
           >
-            <Sparkle size={16} weight="light" />
+            <SparkleGlyph size={16} />
           </span>
           <span className="font-dotmatrix text-sm tracking-[0.2em] text-foreground">
             {brandName}
@@ -82,7 +85,7 @@ function SignupPage({
                 aria-hidden
                 className="grid size-12 place-items-center rounded-2xl bg-rx-emerald/12 text-rx-emerald ring-1 ring-rx-emerald/25"
               >
-                <Brain size={24} weight="light" />
+                <BrainGlyph size={24} />
               </span>
               <p className="text-xl leading-relaxed font-normal tracking-tight text-foreground">
                 {brandTagline}

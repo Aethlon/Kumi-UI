@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react"
-import { Stack } from "@phosphor-icons/react"
+import { LayersIcon } from "@kumi/icons"
 
 import { Avatar, AvatarFallback } from "@kumi/ui/avatar"
 import { Button } from "@kumi/ui/button"
@@ -81,7 +81,7 @@ export default function SurfaceWellDemo() {
       <SurfaceWell
         variant={tone}
         active
-        icon={<Stack size={16} weight="light" aria-hidden />}
+        icon={<LayersIcon size={16} aria-hidden />}
         label="Relay group"
         meta="INLET 02"
         footer={

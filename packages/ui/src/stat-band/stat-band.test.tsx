@@ -1,8 +1,20 @@
 import { fireEvent, render, screen } from "@testing-library/react"
 import { describe, expect, it } from "vitest"
 
+import { defaultIconPack, IconProvider, type IconPack } from "@kumi/icons"
+
 import { StatBand, StatBandItem } from "./stat-band"
 import Example from "./examples/stat-band"
+
+function CustomArrowUpRightGlyph() {
+  return <span data-testid="custom-arrow-up-right-icon" />
+}
+
+const customPack: IconPack = {
+  id: "stat-band-test",
+  name: "Stat Band Test Pack",
+  icons: { ...defaultIconPack.icons, "arrow-up-right": CustomArrowUpRightGlyph },
+}
 
 describe("StatBand", () => {
   it("renders the example stats with values and trend badges", () => {
@@ -29,6 +41,15 @@ describe("StatBand", () => {
     render(<StatBandItem label="Uptime" value="99.9" suffix="%" delta="+1%" trend="up" />)
     expect(screen.getByText("Uptime")).toBeTruthy()
     expect(screen.getByText("+1%")).toBeTruthy()
+  })
+
+  it("resolves the trend glyph through the active icon pack", () => {
+    render(
+      <IconProvider pack={customPack}>
+        <StatBandItem label="Uptime" value="99.9" suffix="%" delta="+1%" trend="up" />
+      </IconProvider>,
+    )
+    expect(screen.getByTestId("custom-arrow-up-right-icon")).toBeTruthy()
   })
 
   it("renders definition terms for accessible stat names", () => {

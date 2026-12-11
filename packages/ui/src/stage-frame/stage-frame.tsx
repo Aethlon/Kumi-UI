@@ -1,6 +1,6 @@
 import * as React from "react"
-import { FrameCorners, Minus, Plus } from "@phosphor-icons/react"
 
+import { resolveIcon, useIconPack } from "@kumi/icons"
 import { cn } from "@kumi/utils"
 import { Button } from "../button/button"
 
@@ -24,6 +24,10 @@ function StageFrame({
   ...props
 }: StageFrameProps & StageFrameVariantProps) {
   const [internalOpen, setInternalOpen] = React.useState(defaultOpen)
+  const pack = useIconPack()
+  const FrameGlyph = resolveIcon("frame", pack)
+  const MinusGlyph = resolveIcon("minus", pack)
+  const PlusGlyph = resolveIcon("plus", pack)
   const open = openProp !== undefined ? openProp : internalOpen
   const bodyId = React.useId()
 
@@ -52,7 +56,7 @@ function StageFrame({
         <div className="flex min-w-0 flex-wrap items-center justify-between gap-2 pb-3">
           <span className="flex min-w-0 items-center gap-2">
             <span className="inline-flex size-7 shrink-0 items-center justify-center rounded-lg border border-border/35 bg-muted/50 text-muted-foreground">
-              <FrameCorners size={16} weight="light" aria-hidden />
+              <FrameGlyph size={16} aria-hidden />
             </span>
             {label ? (
               <span className="truncate font-dotmatrix text-xs text-muted-foreground uppercase">
@@ -79,9 +83,9 @@ function StageFrame({
                 className="pointer-coarse:min-h-11 pointer-coarse:min-w-11 focus-visible:ring-3 focus-visible:ring-ring/50 motion-reduce:transition-none"
               >
                 {open ? (
-                  <Minus key="minus" className="s02-check-pop" size={16} weight="light" aria-hidden />
+                  <MinusGlyph key="minus" className="s02-check-pop" size={16} aria-hidden />
                 ) : (
-                  <Plus key="plus" className="s02-check-pop" size={16} weight="light" aria-hidden />
+                  <PlusGlyph key="plus" className="s02-check-pop" size={16} aria-hidden />
                 )}
               </Button>
             ) : null}

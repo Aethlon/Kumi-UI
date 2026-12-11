@@ -1,6 +1,6 @@
 import * as React from "react"
-import { Sparkle } from "@phosphor-icons/react"
 
+import { resolveIcon, useIconPack } from "@kumi/icons"
 import { cn } from "@kumi/utils"
 
 import { SidebarLayout } from "../sidebar-layout/sidebar-layout"
@@ -41,6 +41,8 @@ function DashboardShell({
   const activeItem: DashboardNavItem | undefined = navItems.find(
     (item) => item.id === activeId,
   )
+  const pack = useIconPack()
+  const SparkleGlyph = resolveIcon("sparkle", pack)
 
   function select(item: DashboardNavItem) {
     if (activeProp === undefined) setInternalActive(item.id)
@@ -54,7 +56,7 @@ function DashboardShell({
         aria-hidden
         className="grid size-7 shrink-0 place-items-center rounded-lg bg-rx-sky/12 text-rx-sky ring-1 ring-rx-sky/25"
       >
-        <Sparkle size={16} weight="light" />
+        <SparkleGlyph size={16} />
       </span>
       <span className="truncate text-sm font-normal text-foreground">{brandName}</span>
     </span>

@@ -1,14 +1,14 @@
 import * as React from "react"
-import { Bell, ListBullets, Stack, User } from "@phosphor-icons/react"
+import { BellIcon, ListIcon, LayersIcon, UserIcon } from "@kumi/icons"
 
 import { Avatar, AvatarFallback } from "@kumi/ui/avatar"
 import { SidebarLayout } from "@kumi/ui/sidebar-layout"
 
 const NAV = [
-  { id: "overview", label: "Overview", icon: Stack },
-  { id: "queue", label: "Queue", icon: ListBullets },
-  { id: "alerts", label: "Alerts", icon: Bell },
-  { id: "account", label: "Account", icon: User },
+  { id: "overview", label: "Overview", icon: LayersIcon },
+  { id: "queue", label: "Queue", icon: ListIcon },
+  { id: "alerts", label: "Alerts", icon: BellIcon },
+  { id: "account", label: "Account", icon: UserIcon },
 ] as const
 
 type NavId = (typeof NAV)[number]["id"]
@@ -114,7 +114,7 @@ export default function SidebarLayoutDemo() {
                       : "text-muted-foreground hover:text-foreground")
                   }
                 >
-                  <Icon size={16} weight="light" aria-hidden className="shrink-0" />
+                  <Icon size={16} aria-hidden className="shrink-0" />
                   <span className="truncate">{item.label}</span>
                 </button>
               )

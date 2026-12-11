@@ -1,9 +1,20 @@
 import { fireEvent, render, screen } from "@testing-library/react"
 import { beforeEach, describe, expect, it } from "vitest"
 
+import { defaultIconPack, IconProvider, type IconPack } from "@kumi/icons"
 import { ThemeProvider } from "@kumi/ui/theme"
 
 import Example from "./examples/theme-toggle"
+
+function CustomMoonGlyph() {
+  return <span data-testid="custom-moon-icon" />
+}
+
+const customPack: IconPack = {
+  id: "theme-toggle-test",
+  name: "Theme Toggle Test Pack",
+  icons: { ...defaultIconPack.icons, moon: CustomMoonGlyph },
+}
 
 const Story = () => (
   <ThemeProvider>
@@ -47,6 +58,15 @@ describe("theme-toggle", () => {
     expect(toggles[0].getAttribute("aria-label")).toBe("Toggle theme (Light)")
     expect(document.documentElement.dataset.theme).toBe("light")
     expect(document.documentElement.classList.contains("light")).toBe(true)
+  })
+
+  it("resolves the moon glyph through the active icon pack", () => {
+    render(
+      <IconProvider pack={customPack}>
+        <Story />
+      </IconProvider>,
+    )
+    expect(screen.getAllByTestId("custom-moon-icon").length).toBeGreaterThan(0)
   })
 
   it("keeps the icon swap instant under reduced motion", () => {

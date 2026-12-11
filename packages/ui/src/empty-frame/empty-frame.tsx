@@ -8,7 +8,7 @@ import {
   EmptyHeader,
   EmptyMedia,
 } from "../empty/empty"
-import { Tray } from "@phosphor-icons/react"
+import { resolveIcon, useIconPack } from "@kumi/icons"
 import { emptyFrameVariants, type EmptyFrameVariantProps } from "./empty-frame.variants"
 import type { EmptyFrameProps } from "./empty-frame.types"
 
@@ -26,8 +26,10 @@ function EmptyFrame({
   children,
   ...props
 }: EmptyFrameProps & EmptyFrameVariantProps) {
+  const pack = useIconPack()
+  const InboxGlyph = resolveIcon("inbox", pack)
   const copy = description ?? children
-  const glyph = icon === undefined ? <Tray size={16} weight="light" aria-hidden /> : icon
+  const glyph = icon === undefined ? <InboxGlyph size={16} aria-hidden /> : icon
   const actionNode =
     action ??
     (onAction ? (

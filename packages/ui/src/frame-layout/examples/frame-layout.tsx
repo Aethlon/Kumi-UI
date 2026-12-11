@@ -4,7 +4,7 @@ import { FrameBody } from "@kumi/ui/frame-body"
 import { FrameLayout } from "@kumi/ui/frame-layout"
 import { FramePanel } from "@kumi/ui/frame-panel"
 import { FrameSection } from "@kumi/ui/frame-section"
-import { CheckCircle } from "@phosphor-icons/react"
+import { CircleCheckIcon } from "@kumi/icons"
 
 const STAGES = [
   { variant: "default", footer: true },
@@ -73,7 +73,7 @@ export default function FrameLayoutExample() {
           <div className="grid gap-3 sm:grid-cols-2">
             <FramePanel title="Runs" meta="12" footerMeta="30s">
               <p className="flex items-center gap-2 text-sm font-normal">
-                <CheckCircle size={16} weight="light" className="text-rx-emerald" aria-hidden />
+                <CircleCheckIcon size={16} className="text-rx-emerald" aria-hidden />
                 Nightly eval passed
               </p>
             </FramePanel>

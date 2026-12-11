@@ -1,5 +1,5 @@
 import * as React from "react"
-import { TreeStructure } from "@phosphor-icons/react"
+import { ListTreeIcon } from "@kumi/icons"
 
 import { RegionLandmark } from "@kumi/ui/region-landmark"
 
@@ -69,7 +69,7 @@ export default function RegionLandmarkDemo() {
         key={element}
         as={element}
         eyebrow="Region"
-        icon={<TreeStructure size={16} weight="light" aria-hidden />}
+        icon={<ListTreeIcon size={16} aria-hidden />}
         title="Workspace overview"
         description="The same frame, announced correctly by assistive technology."
         footer={

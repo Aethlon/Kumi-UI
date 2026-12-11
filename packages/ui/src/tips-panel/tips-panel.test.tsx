@@ -1,8 +1,20 @@
 import { fireEvent, render, screen } from "@testing-library/react"
 import { describe, expect, it, vi } from "vitest"
 
+import { defaultIconPack, IconProvider, type IconPack } from "@kumi/icons"
+
 import { TipsPanel } from "./tips-panel"
 import Example from "./examples/tips-panel"
+
+function CustomArrowRightGlyph() {
+  return <span data-testid="custom-arrow-right-icon" />
+}
+
+const customPack: IconPack = {
+  id: "tips-panel-test",
+  name: "Tips Panel Test Pack",
+  icons: { ...defaultIconPack.icons, "arrow-right": CustomArrowRightGlyph },
+}
 
 const TIPS = [
   { id: "a", title: "Alpha", description: "First tip", actionLabel: "Apply alpha" },
@@ -34,6 +46,15 @@ describe("TipsPanel", () => {
     expect(progress.getAttribute("aria-valuenow")).toBe("0")
     expect(screen.getByRole("button", { name: "Apply alpha" })).toBeTruthy()
     expect(onApply).toHaveBeenCalledTimes(1)
+  })
+
+  it("resolves the action glyph through the active icon pack", () => {
+    render(
+      <IconProvider pack={customPack}>
+        <TipsPanel tips={TIPS} />
+      </IconProvider>,
+    )
+    expect(screen.getAllByTestId("custom-arrow-right-icon").length).toBeGreaterThan(0)
   })
 
   it("stagger-enters the cards and tweens the progress fill", () => {

@@ -1,17 +1,16 @@
 import * as React from "react"
 import { AnimatePresence, motion } from "motion/react"
-import { Copy } from "@phosphor-icons/react"
 
+import { resolveIcon, useIconPack } from "@kumi/icons"
 import { Button } from "../button/button"
-import { CheckIcon } from "@kumi/icons"
 import { cn } from "@kumi/utils"
 
 /*
  * CopyButton — clipboard write with a copy → check morph.
  * Icon crossfades/scales via AnimatePresence, label flips to the
  * copied label, then resets after 1600ms (same cadence as
- * MessageActions). Icons follow the current tree: Phosphor Copy
- * (weight="light") + the lib CheckIcon wrapper.
+ * MessageActions). Both glyphs resolve through the active icon pack
+ * ("copy" → "check"); the default pack is Phosphor Light.
  */
 function CopyButton({
   text,
@@ -29,6 +28,9 @@ function CopyButton({
   onCopy?: () => void
 }) {
   const [copied, setCopied] = React.useState(false)
+  const pack = useIconPack()
+  const CopyGlyph = resolveIcon("copy", pack)
+  const CheckGlyph = resolveIcon("check", pack)
 
   React.useEffect(() => {
     if (!copied) return
@@ -72,9 +74,9 @@ function CopyButton({
             transition={{ duration: 0.15, ease: [0.25, 1, 0.5, 1] }}
           >
             {copied ? (
-              <CheckIcon className="text-brand" />
+              <CheckGlyph className="text-brand" />
             ) : (
-              <Copy size={16} weight="light" />
+              <CopyGlyph size={16} />
             )}
           </motion.span>
         </AnimatePresence>

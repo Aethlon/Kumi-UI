@@ -1,8 +1,6 @@
 import * as React from "react"
 
-import { Lightbulb } from "@phosphor-icons/react"
-
-import { XIcon } from "@kumi/icons"
+import { resolveIcon, useIconPack } from "@kumi/icons"
 import { cn } from "@kumi/utils"
 
 import { Button } from "../button/button"
@@ -32,6 +30,9 @@ function Tip({
 }: TipProps & TipVariantProps) {
   const [dismissed, setDismissed] = React.useState(false)
   const [closing, setClosing] = React.useState(false)
+  const pack = useIconPack()
+  const LightbulbGlyph = resolveIcon("lightbulb", pack)
+  const XGlyph = resolveIcon("x", pack)
 
   // The exit animation owns the unmount: a fallback timer guarantees the tip
   // leaves even if animationend never fires (jsdom, interrupted animation).
@@ -45,7 +46,7 @@ function Tip({
 
   const glyph =
     icon === undefined ? (
-      <Lightbulb size={16} weight="light" aria-hidden className="text-brand" />
+      <LightbulbGlyph size={16} aria-hidden className="text-brand" />
     ) : (
       icon
     )
@@ -112,7 +113,7 @@ function Tip({
           className="-mt-0.5 shrink-0 max-sm:size-11 active:scale-[0.96] active:bg-accent"
           onClick={dismiss}
         >
-          <XIcon aria-hidden />
+          <XGlyph aria-hidden />
         </Button>
       ) : null}
     </div>

@@ -1,6 +1,6 @@
 import * as React from "react"
-import { SidebarSimple } from "@phosphor-icons/react"
 
+import { resolveIcon, useIconPack } from "@kumi/icons"
 import { cn } from "@kumi/utils"
 import { Button } from "../button/button"
 
@@ -30,6 +30,8 @@ function SidebarLayout({
   ...props
 }: SidebarLayoutProps & SidebarLayoutVariantProps) {
   const [internalCollapsed, setInternalCollapsed] = React.useState(defaultCollapsed)
+  const pack = useIconPack()
+  const PanelLeftCloseGlyph = resolveIcon("panel-left-close", pack)
   const collapsed = collapsedProp !== undefined ? collapsedProp : internalCollapsed
 
   function toggle() {
@@ -76,7 +78,7 @@ function SidebarLayout({
             onClick={toggle}
             className="focus-visible:ring-3 focus-visible:ring-ring/50"
           >
-            <SidebarSimple size={16} weight="light" aria-hidden />
+            <PanelLeftCloseGlyph size={16} aria-hidden />
           </Button>
         ) : null}
       </div>

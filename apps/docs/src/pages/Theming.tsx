@@ -2,6 +2,7 @@ import type { ReactNode } from "react"
 
 import { ArrowRight } from "@phosphor-icons/react"
 
+import { useTheme } from "@kumi/ui/theme"
 import { cn } from "@kumi/utils"
 
 import { CodeBlock } from "../CodeBlock"
@@ -58,20 +59,26 @@ const PAIRS = [
   ["--brand", "text-brand", "Live and data emphasis"],
 ] as const
 
+/* Display values only — hex strings render as caption text, never as styles.
+   Every swatch below resolves through var(<token>) inside its scoped panel. */
 const DARK_LADDER = [
   ["--background", "Background", "#101012"],
   ["--card", "Card", "#17171a"],
   ["--popover", "Popover", "#1a1a1e"],
   ["--muted", "Muted", "#212126"],
-  ["--accent", "Accent / secondary", "#26262c"],
+  ["--accent", "Accent", "#26262c"],
+  ["--border", "Border", "oklch(1 0 0 / 12%)"],
+  ["--foreground", "Foreground", "#f4f4f5"],
 ] as const
 
 const LIGHT_LADDER = [
   ["--background", "Background", "#fafaf8"],
   ["--card", "Card", "#ffffff"],
+  ["--popover", "Popover", "#ffffff"],
   ["--muted", "Muted", "#f1f1ee"],
   ["--accent", "Accent", "#eaeae5"],
   ["--border", "Border", "oklch(0 0 0 / 14%)"],
+  ["--foreground", "Foreground", "#0a0a0c"],
 ] as const
 
 const CUSTOM_STEPS = [
@@ -134,58 +141,107 @@ function DocSection({
   )
 }
 
-/* A real miniature: it carries the theme class, so every token inside it
-   resolves against that theme instead of the surrounding page. */
-function ThemeMiniature({ mode }: { mode: "dark" | "light" }) {
+/* A real miniature: a pressable token surface forced into its own theme, so
+   every token inside resolves against that theme instead of the page. Dark is
+   forced with [data-stage-theme="dark"] (even on a light page); light carries
+   both the .light class and [data-stage-theme="light"]. The active miniature
+   carries a brand ring and aria-pressed; clicking either one calls setTheme. */
+function ThemeMiniature({
+  mode,
+  active,
+  onSelect,
+}: {
+  mode: "dark" | "light"
+  active: boolean
+  onSelect: (mode: "dark" | "light") => void
+}) {
+  const label = mode === "dark" ? "Dark" : "Light"
+  const backgroundHex = mode === "dark" ? "#101012" : "#fafaf8"
+  const ladderTokens = [
+    "--background",
+    "--card",
+    "--popover",
+    "--muted",
+    "--accent",
+    "--foreground",
+  ] as const
+
   return (
-    <div
-      className={cn("rounded-xl p-4", mode === "light" && "light")}
+    <button
+      type="button"
+      onClick={() => onSelect(mode)}
+      aria-pressed={active}
+      aria-label={`Use ${label} theme (background ${backgroundHex})`}
+      data-stage-theme={mode}
+      className={cn(
+        "block w-full rounded-xl border border-border p-4 text-left outline-none transition-[transform,box-shadow] duration-200 ease-[var(--ease-snappy)] focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-[0.99] motion-reduce:transition-none motion-reduce:active:scale-100",
+        mode === "light" && "light",
+        active ? "ring-2 ring-brand" : "hover:ring-1 hover:ring-ring/40",
+      )}
       style={{
         backgroundColor: "var(--background)",
         color: "var(--foreground)",
-        boxShadow: "inset 0 0 0 1px var(--border)",
       }}
     >
-      <div className="flex items-center justify-between gap-3">
-        <span className="text-sm leading-none font-normal">Aa</span>
+      <div aria-hidden className="grid gap-2">
+        <div className="flex items-center justify-between gap-3">
+          <span className="text-sm leading-none font-normal">Aa</span>
+          <span
+            className="size-2.5 rounded-full"
+            style={{ backgroundColor: "var(--brand)" }}
+          />
+        </div>
+        <div className="grid grid-cols-2 gap-2">
+          {ladderTokens.map((token) => (
+            <span
+              key={token}
+              className="flex h-10 items-center rounded-lg px-2.5"
+              style={{
+                backgroundColor: `var(${token})`,
+                boxShadow: "inset 0 0 0 1px var(--border)",
+              }}
+            >
+              <span
+                className="font-dotmatrix text-[0.65rem]"
+                style={{
+                  color:
+                    token === "--foreground"
+                      ? "var(--background)"
+                      : "var(--foreground)",
+                }}
+              >
+                {token}
+              </span>
+            </span>
+          ))}
+        </div>
         <span
-          aria-hidden
-          className="size-2.5 rounded-full"
-          style={{ backgroundColor: "var(--brand)" }}
-        />
+          className="flex h-10 items-center gap-2 rounded-lg px-2.5"
+          style={{ boxShadow: "inset 0 0 0 1px var(--border)" }}
+        >
+          <span
+            className="h-px flex-1"
+            style={{ backgroundColor: "var(--border)" }}
+          />
+          <span
+            className="font-dotmatrix text-[0.65rem]"
+            style={{ color: "var(--foreground)" }}
+          >
+            --border
+          </span>
+          <span
+            className="h-px flex-1"
+            style={{ backgroundColor: "var(--border)" }}
+          />
+        </span>
       </div>
-      <div className="mt-4 grid gap-1.5">
-        <span
-          aria-hidden
-          className="block h-9 rounded-md"
-          style={{ backgroundColor: "var(--card)" }}
-        />
-        <span
-          aria-hidden
-          className="block h-7 rounded-md"
-          style={{ backgroundColor: "var(--muted)" }}
-        />
-      </div>
-      <div className="mt-3 flex gap-1.5">
-        <span
-          aria-hidden
-          className="block h-7 flex-1 rounded-md"
-          style={{ backgroundColor: "var(--primary)" }}
-        />
-        <span
-          aria-hidden
-          className="block h-7 flex-1 rounded-md"
-          style={{ backgroundColor: "var(--secondary)" }}
-        />
-      </div>
-      <p className="mt-4 font-dotmatrix text-[0.65rem]" style={{ color: "var(--muted-foreground)" }}>
-        128 online
-      </p>
-    </div>
+    </button>
   )
 }
 
 export function Theming() {
+  const { theme, setTheme } = useTheme()
+
   return (
     <article className="pb-24">
       <DocHeader
@@ -199,23 +255,31 @@ export function Theming() {
         <DocSection
           index="01"
           title="Dark and light"
-          description="Both miniatures below are real token surfaces. Nothing in a component knows which theme is active — only the token values change."
+          description="Both miniatures below are real token surfaces. Nothing in a component knows which theme is active — only the token values change. Click a miniature to make it the page theme."
         >
           <div className="grid gap-6 sm:grid-cols-2">
             <figure>
-              <ThemeMiniature mode="dark" />
+              <ThemeMiniature mode="dark" active={theme === "dark"} onSelect={setTheme} />
               <figcaption className="mt-3 flex items-baseline justify-between gap-3">
                 <span className="text-sm font-normal text-foreground">Dark</span>
-                <span className="font-dotmatrix text-xs text-muted-foreground">:root</span>
+                <span className="font-dotmatrix text-xs text-muted-foreground tabular-nums">
+                  #101012
+                </span>
               </figcaption>
               <p className="mt-1 text-sm leading-relaxed font-normal text-muted-foreground">
-                Graphite surfaces, ghost text. No class or attribute needed — the default block
-                already carries these values.
+                Graphite surfaces, ghost text. The :root default block already carries these
+                values; the miniature forces them with [data-stage-theme="dark"] so it stays
+                dark even on a light page.
               </p>
               <ul
                 data-stage-theme="dark"
                 aria-label="Dark graphite ladder"
-                className="mt-4 flex flex-wrap gap-x-4 gap-y-2"
+                className="mt-4 flex flex-wrap gap-x-4 gap-y-2 rounded-lg p-3"
+                style={{
+                  backgroundColor: "var(--background)",
+                  color: "var(--foreground)",
+                  boxShadow: "inset 0 0 0 1px var(--border)",
+                }}
               >
                 {DARK_LADDER.map(([token, label, value]) => (
                   <li key={token} className="flex items-center gap-2">
@@ -234,17 +298,18 @@ export function Theming() {
               </ul>
             </figure>
             <figure>
-              <ThemeMiniature mode="light" />
+              <ThemeMiniature mode="light" active={theme === "light"} onSelect={setTheme} />
               <figcaption className="mt-3 flex items-baseline justify-between gap-3">
                 <span className="text-sm font-normal text-foreground">Light</span>
-                <span className="font-dotmatrix text-xs text-muted-foreground">
-                  .light · [data-theme=light] · [data-stage-theme=light]
+                <span className="font-dotmatrix text-xs text-muted-foreground tabular-nums">
+                  #fafaf8
                 </span>
               </figcaption>
               <p className="mt-1 text-sm leading-relaxed font-normal text-muted-foreground">
                 Crisp paper-white surfaces — warm paper canvas, pure-white cards, a visible haze
                 ladder and graphite hairlines strong enough to read at 1px. The same token names,
-                remapped; the blue brand hue stays fixed.
+                remapped through .light / [data-stage-theme="light"]; the blue brand hue stays
+                fixed.
               </p>
               <ul
                 data-stage-theme="light"

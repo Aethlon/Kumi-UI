@@ -1,8 +1,20 @@
 import { act, fireEvent, render, screen } from "@testing-library/react"
 import { afterEach, describe, expect, it, vi } from "vitest"
 
+import { defaultIconPack, IconProvider, type IconPack } from "@kumi/icons"
+
 import { CopyButton } from "./copy-button"
 import Example from "./examples/copy-button"
+
+function CustomCopyGlyph() {
+  return <span data-testid="custom-copy-icon" />
+}
+
+const customPack: IconPack = {
+  id: "copy-button-test",
+  name: "Copy Button Test Pack",
+  icons: { ...defaultIconPack.icons, copy: CustomCopyGlyph },
+}
 
 afterEach(() => {
   vi.useRealTimers()
@@ -42,6 +54,15 @@ describe("copy-button", () => {
       vi.advanceTimersByTime(1600)
     })
     expect(screen.getByRole("button", { name: "Copy" }).getAttribute("data-copied")).toBeNull()
+  })
+
+  it("resolves the copy glyph through the active icon pack", () => {
+    render(
+      <IconProvider pack={customPack}>
+        <CopyButton text="hello" />
+      </IconProvider>,
+    )
+    expect(screen.getByTestId("custom-copy-icon")).toBeTruthy()
   })
 
   it("living example is static under reduced motion and hands over on copy", () => {
