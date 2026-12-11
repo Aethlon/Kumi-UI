@@ -1,14 +1,19 @@
 
+import { useState } from "react"
+
 import { Button } from "@kumi/ui/button"
 import { Kbd } from "@kumi/ui/kbd"
 import { useTheme } from "@kumi/ui/theme"
 import {
   SearchIcon,
   ArrowRightIcon as ArrowRight,
+  CheckIcon as Check,
+  CopyIcon as Copy,
   GithubLogoIcon as GithubLogo,
   PlainListIcon as List,
   MoonIcon as Moon,
   SunIcon as Sun,
+  XIcon as X,
 } from "@kumi/icons"
 
 import { DEMOS } from "../../demos"
@@ -35,9 +40,57 @@ export function LandingNavbar({
 }) {
   const { theme, toggleTheme } = useTheme()
   const isDark = theme === "dark"
+  const [announceOpen, setAnnounceOpen] = useState(true)
+  const [announceCopied, setAnnounceCopied] = useState(false)
+
+  function copyNpmInstall() {
+    navigator.clipboard?.writeText("npm install @aethlon/kumi-ui").catch(() => {})
+    setAnnounceCopied(true)
+    window.setTimeout(() => setAnnounceCopied(false), 1800)
+  }
 
   return (
     <header className="sticky top-0 z-30 border-b border-border/30 bg-background">
+      {announceOpen ? (
+        <div className="border-b border-brand/25 bg-brand/10">
+          <div
+            className={`${LANDING_CONTAINER} relative flex flex-wrap items-center justify-center gap-x-2.5 gap-y-1 py-1.5 pr-11 pl-4 text-center sm:pr-4`}
+          >
+            <span className="font-dotmatrix text-[0.65rem] tracking-widest text-brand uppercase">
+              New
+            </span>
+            <p className="text-xs font-normal text-foreground">
+              Kumi is on npm —{" "}
+              <code className="font-dotmatrix text-xs text-foreground">
+                npm install @aethlon/kumi-ui
+              </code>
+            </p>
+            <button
+              type="button"
+              onClick={copyNpmInstall}
+              aria-label="Copy npm install command"
+              className="inline-flex min-h-8 min-w-8 items-center justify-center gap-1.5 rounded-md text-muted-foreground outline-none transition-colors duration-150 ease-[var(--ease-snappy)] hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 motion-reduce:transition-none"
+            >
+              {announceCopied ? (
+                <Check size={13} weight="light" aria-hidden />
+              ) : (
+                <Copy size={13} weight="light" aria-hidden />
+              )}
+              <span className="sr-only" aria-live="polite">
+                {announceCopied ? "Install command copied" : ""}
+              </span>
+            </button>
+            <button
+              type="button"
+              onClick={() => setAnnounceOpen(false)}
+              aria-label="Dismiss announcement"
+              className="absolute top-1/2 right-2 inline-flex min-h-8 min-w-8 -translate-y-1/2 items-center justify-center rounded-md text-muted-foreground outline-none transition-colors duration-150 ease-[var(--ease-snappy)] hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 motion-reduce:transition-none sm:right-4"
+            >
+              <X size={13} weight="light" aria-hidden />
+            </button>
+          </div>
+        </div>
+      ) : null}
       <div className={`${LANDING_CONTAINER} flex h-14 items-center justify-between gap-4`}>
         <div className="flex items-center gap-3">
           {onOpenNav ? (

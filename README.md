@@ -1,4 +1,6 @@
-# @kumi/ui
+# Kumi UI
+
+[![npm](https://img.shields.io/npm/v/@aethlon/kumi-ui)](https://www.npmjs.com/package/@aethlon/kumi-ui)
 
 Kumi — a matte, monochrome, motion-first component library. Built on
 [Base UI](https://base-ui.com) with the shadcn component model.
@@ -6,7 +8,7 @@ Kumi — a matte, monochrome, motion-first component library. Built on
 - 1,289 components across 11 families - Core, Forms, Navigation, Overlays,
   Data display, Conversation, Composer, Agents, Developer, Intelligence,
   Generative
-- Inter + OpenMono, dark/light themes with one blue brand hue plus purposeful
+- Inter + OpenMono, dark/light themes with one violet brand hue plus purposeful
   telemetry hues (`--rx-*`) reserved for status and signals
 - Three-layer token system: primitives → semantics → system
 - Two ways to install: npm package or shadcn registry (copy-in source)
@@ -16,12 +18,12 @@ Kumi — a matte, monochrome, motion-first component library. Built on
 ### npm
 
 ```bash
-npm i @kumi/ui
+npm i @aethlon/kumi-ui
 ```
 
 ```tsx
-import "@kumi/ui/styles.css"
-import { Button, ThemeProvider } from "@kumi/ui"
+import "@aethlon/kumi-ui/styles.css"
+import { Button, ThemeProvider } from "@aethlon/kumi-ui"
 
 export default function App() {
   return (

@@ -18,9 +18,8 @@ const REGISTRY_JSON = `{
   }
 }`
 
-const NPM_USAGE = `import "@kumi/ui/styles.css"
-import { Button } from "@kumi/ui/button"
-import { ThemeProvider } from "@kumi/ui/theme"
+const NPM_USAGE = `import "@aethlon/kumi-ui/styles.css"
+import { Button, ThemeProvider } from "@aethlon/kumi-ui"
 
 export default function App() {
   return (
@@ -336,13 +335,14 @@ export function Installation() {
         >
           <div className="grid gap-6">
             <div className="divide-y divide-border/40 border-y border-border/40">
-              <CommandRow command="npm i @kumi/ui" detail="React 19 peer" />
+              <CommandRow command="npm i @aethlon/kumi-ui" detail="React 19 peer · now on npm" />
             </div>
             <CodeBlock label="main.tsx" code={NPM_USAGE} />
             <p className="max-w-[62ch] text-sm leading-relaxed font-normal text-muted-foreground">
               Import the stylesheet once, wrap the app in{" "}
               <code className="font-dotmatrix text-xs text-foreground">ThemeProvider</code>, and
-              import components from their subpaths. Dark is the default; the brand hue is fixed.
+              import components from the package root. Dark is the default; the brand hue is
+              violet.
             </p>
           </div>
         </DocSection>

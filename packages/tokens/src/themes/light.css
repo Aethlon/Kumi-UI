@@ -50,7 +50,7 @@
   --sidebar-ring: oklch(0.371 0 0);
 
   /* aethlon extensions · crisp readable accents on light */
-  --brand: #2563eb;
+  --brand: #7c3aed;
   --brand-foreground: var(--s02-white);
   --overlay: rgb(17 17 20 / 40%);
 

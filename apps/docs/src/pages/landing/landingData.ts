@@ -215,7 +215,7 @@ export const QUICKSTART_STEPS = [
     title: "Install the package",
     detail:
       "Tokens ship as CSS and components as tree-shakeable modules — import only what you render.",
-    command: "npm install @kumi/ui",
+    command: "npm install @aethlon/kumi-ui",
   },
   {
     code: "02",
@@ -233,10 +233,8 @@ export const QUICKSTART_STEPS = [
   },
 ] as const
 
-export const QUICKSTART_CODE = `import "@kumi/ui/styles.css"
-import { ThemeProvider } from "@kumi/ui/theme"
-import { NodeCanvas } from "@kumi/ui/node-canvas"
-import { ApprovalGates } from "@kumi/ui/approval-gates"
+export const QUICKSTART_CODE = `import "@aethlon/kumi-ui/styles.css"
+import { ThemeProvider, NodeCanvas, ApprovalGates } from "@aethlon/kumi-ui"
 
 export function AgentConsole({ nodes, edges, gates }) {
   return (

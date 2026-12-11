@@ -85,7 +85,7 @@ export const DEFAULT_DARK: ColorSet = {
   muted: "#212126",
   accent: "#26262c",
   foreground: "#f4f4f5",
-  brand: "#3b82f6",
+  brand: "#a78bfa",
   rxSky: "#38bdf8",
   rxEmerald: "#34d399",
   rxAmber: "#fbbf24",
@@ -101,7 +101,7 @@ export const DEFAULT_LIGHT: ColorSet = {
   muted: "#f1f1ee",
   accent: "#eaeae5",
   foreground: "#0a0a0c",
-  brand: "#2563eb",
+  brand: "#7c3aed",
   rxSky: "#0284c7",
   rxEmerald: "#059669",
   rxAmber: "#d97706",
@@ -220,9 +220,8 @@ export interface BrandTheme {
 }
 
 export const BRAND_THEMES: BrandTheme[] = [
-  { id: "kumi-blue", name: "Kumi blue", dark: "#3b82f6", light: "#2563eb" },
+  { id: "kumi-violet", name: "Kumi violet", dark: "#a78bfa", light: "#7c3aed" },
   { id: "emerald", name: "Emerald", dark: "#34d399", light: "#059669" },
-  { id: "violet", name: "Violet", dark: "#a78bfa", light: "#7c3aed" },
   { id: "cyan", name: "Cyan", dark: "#22d3ee", light: "#0891b2" },
   { id: "amber", name: "Amber", dark: "#fbbf24", light: "#d97706" },
   { id: "rose", name: "Rose", dark: "#fb7185", light: "#e11d48" },

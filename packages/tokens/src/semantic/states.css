@@ -10,8 +10,8 @@
   --chart-5: var(--s02-rx-rose);
   --sidebar-primary: var(--s02-ghost);
   --sidebar-accent: var(--s02-graphite);
-  /* Graphite surface + crisp electric blue primary brand & vibrant reactive hues */
-  --brand: #3b82f6;
+  /* Graphite surface + violet primary brand (rx-violet) & vibrant reactive hues */
+  --brand: #a78bfa;
   --brand-foreground: #ffffff;
   --aurora-sky: #38bdf8;
   --aurora-flamingo: #a78bfa;

@@ -21,7 +21,7 @@ import {
   HERO_WORKFLOW_EDGES,
   HERO_WORKFLOW_NODES,
 } from "./landingData"
-import { LANDING_CONTAINER } from "./shared"
+import { CopyCommand, LANDING_CONTAINER } from "./shared"
 
 const STAGE_DOTS = {
   backgroundImage:
@@ -135,8 +135,12 @@ export function HeroSection() {
             </Button>
           </div>
 
+          <div className="mt-5 max-w-md">
+            <CopyCommand command="npm install @aethlon/kumi-ui" label="Install Kumi from npm" />
+          </div>
+
           <p className="mt-6 font-dotmatrix text-xs tracking-wider text-muted-foreground tabular-nums uppercase">
-            {componentCount} components · {familyCount} families · MIT
+            {componentCount} components · {familyCount} families · MIT · now on npm
           </p>
         </motion.div>
 
