@@ -1,5 +1,5 @@
 import * as React from "react"
-import { CircleNotch, Sparkle } from "@phosphor-icons/react"
+import { Loader2Icon as CircleNotch, SparkleIcon as Sparkle } from "@kumi/icons"
 
 import { cn } from "@kumi/utils"
 

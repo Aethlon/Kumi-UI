@@ -1,6 +1,6 @@
 import * as React from "react"
 import { motion, useReducedMotion } from "motion/react"
-import { Brain } from "@phosphor-icons/react"
+import { BrainIcon as Brain } from "@kumi/icons"
 
 import { cn } from "@kumi/utils"
 

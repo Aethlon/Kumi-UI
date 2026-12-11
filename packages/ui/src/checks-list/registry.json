@@ -13,9 +13,19 @@
       "type": "registry:ui"
     }
   ],
-  "tags": ["checks-list", "checks", "ci", "status", "pipeline"],
-  "dependencies": ["@phosphor-icons/react", "class-variance-authority"],
-  "registryDependencies": [],
+  "tags": [
+    "checks-list",
+    "checks",
+    "ci",
+    "status",
+    "pipeline"
+  ],
+  "dependencies": [
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "@kumi/icons"
+  ],
   "capabilities": {
     "ssr": true,
     "darkMode": true,
@@ -24,7 +34,14 @@
     "reducedMotion": true
   },
   "variants": {
-    "variant": ["default", "plain"],
-    "size": ["sm", "default", "lg"]
+    "variant": [
+      "default",
+      "plain"
+    ],
+    "size": [
+      "sm",
+      "default",
+      "lg"
+    ]
   }
 }

@@ -1,4 +1,4 @@
-import { Gauge } from "@phosphor-icons/react"
+import { GaugeIcon as Gauge } from "@kumi/icons"
 
 import { AgentStatusPill, AgentSurfaceHeader, AgentTelemetryStrip } from "../agent-ui"
 import { cn } from "@kumi/utils"

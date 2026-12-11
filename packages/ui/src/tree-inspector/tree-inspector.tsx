@@ -1,5 +1,9 @@
 import * as React from "react"
-import { CaretRight, MagnifyingGlass, TreeStructure } from "@phosphor-icons/react"
+import {
+  ChevronRightIcon as CaretRight,
+  SearchIcon as MagnifyingGlass,
+  ListTreeIcon as TreeStructure,
+} from "@kumi/icons"
 
 import { cn } from "@kumi/utils"
 

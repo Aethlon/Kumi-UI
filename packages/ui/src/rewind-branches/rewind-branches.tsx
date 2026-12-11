@@ -1,5 +1,5 @@
 import * as React from "react"
-import { ArrowCounterClockwise } from "@phosphor-icons/react"
+import { ArrowCounterClockwiseIcon as ArrowCounterClockwise } from "@kumi/icons"
 import { motion, useReducedMotion } from "motion/react"
 
 import { cn } from "@kumi/utils"

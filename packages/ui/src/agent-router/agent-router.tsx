@@ -1,5 +1,5 @@
 import * as React from "react"
-import { Compass, User } from "@phosphor-icons/react"
+import { CompassIcon as Compass, UserIcon as User } from "@kumi/icons"
 
 import {
   AgentMark,

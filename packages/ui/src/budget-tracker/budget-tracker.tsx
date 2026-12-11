@@ -1,6 +1,11 @@
 import type * as React from "react"
 import { Progress as ProgressPrimitive } from "@base-ui/react/progress"
-import { Gauge, TrendDown, TrendUp, Warning } from "@phosphor-icons/react"
+import {
+  GaugeIcon as Gauge,
+  TrendDownIcon as TrendDown,
+  TrendUpIcon as TrendUp,
+  TriangleAlertIcon as Warning,
+} from "@kumi/icons"
 
 import { cn } from "@kumi/utils"
 

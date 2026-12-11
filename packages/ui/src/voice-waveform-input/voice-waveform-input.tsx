@@ -1,5 +1,5 @@
 import * as React from "react"
-import { Microphone, Stop } from "@phosphor-icons/react"
+import { MicrophoneIcon as Microphone, StopIcon as Stop } from "@kumi/icons"
 
 import { cn } from "@kumi/utils"
 

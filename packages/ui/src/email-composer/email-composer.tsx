@@ -1,5 +1,10 @@
 import * as React from "react"
-import { EnvelopeSimple, FloppyDisk, PaperPlaneTilt, Trash } from "@phosphor-icons/react"
+import {
+  EnvelopeSimpleIcon as EnvelopeSimple,
+  FloppyDiskIcon as FloppyDisk,
+  PaperPlaneTiltIcon as PaperPlaneTilt,
+  TrashIcon as Trash,
+} from "@kumi/icons"
 
 import { cn } from "@kumi/utils"
 

@@ -1,5 +1,5 @@
 import type * as React from "react"
-import { ArrowsClockwise, Pulse } from "@phosphor-icons/react"
+import { RefreshCwIcon as ArrowsClockwise, ActivityIcon as Pulse } from "@kumi/icons"
 import { cva, type VariantProps } from "class-variance-authority"
 
 import { cn } from "@kumi/utils"

@@ -1,5 +1,5 @@
 import * as React from "react"
-import { ArrowDown, ArrowUp, Minus } from "@phosphor-icons/react"
+import { ArrowDownIcon as ArrowDown, ArrowUpIcon as ArrowUp, MinusIcon as Minus } from "@kumi/icons"
 import { cva, type VariantProps } from "class-variance-authority"
 
 import { cn } from "@kumi/utils"

@@ -1,5 +1,10 @@
 import * as React from "react"
-import { ArrowClockwise, Pause, Play, Square } from "@phosphor-icons/react"
+import {
+  ArrowClockwiseIcon as ArrowClockwise,
+  PauseIcon as Pause,
+  PlayIcon as Play,
+  SquareIcon as Square,
+} from "@kumi/icons"
 
 import { AgentStatusPill, AgentSurfaceHeader } from "../agent-ui"
 import { Badge } from "../badge/badge"

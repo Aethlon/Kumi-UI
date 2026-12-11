@@ -20,11 +20,31 @@
     "responsive": true,
     "reducedMotion": true
   },
-  "dependencies": ["@phosphor-icons/react", "class-variance-authority"],
-  "registryDependencies": ["@kumi/utils", "@kumi/badge", "@kumi/button", "@kumi/input"],
-  "tags": ["semantic-search", "filters", "query", "intelligence"],
+  "dependencies": [
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "@kumi/badge",
+    "@kumi/button",
+    "@kumi/icons",
+    "@kumi/input",
+    "@kumi/utils"
+  ],
+  "tags": [
+    "semantic-search",
+    "filters",
+    "query",
+    "intelligence"
+  ],
   "variants": {
-    "variant": ["default", "quiet"],
-    "size": ["sm", "md", "lg"]
+    "variant": [
+      "default",
+      "quiet"
+    ],
+    "size": [
+      "sm",
+      "md",
+      "lg"
+    ]
   }
 }

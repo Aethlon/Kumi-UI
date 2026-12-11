@@ -22,13 +22,13 @@
   },
   "dependencies": [
     "@base-ui/react",
-    "class-variance-authority",
-    "@phosphor-icons/react"
+    "class-variance-authority"
   ],
   "registryDependencies": [
-    "dropdown-menu",
+    "@kumi/icons",
+    "badge",
     "button",
-    "badge"
+    "dropdown-menu"
   ],
   "variants": {
     "variant": [

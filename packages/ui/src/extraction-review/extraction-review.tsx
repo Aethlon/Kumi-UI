@@ -1,5 +1,5 @@
 import * as React from "react"
-import { Flag, MagnifyingGlass } from "@phosphor-icons/react"
+import { FlagIcon as Flag, SearchIcon as MagnifyingGlass } from "@kumi/icons"
 
 import {
   AgentStatusPill,

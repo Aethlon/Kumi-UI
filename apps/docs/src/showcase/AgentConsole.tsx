@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState } from "react"
 
-import { Play } from "@phosphor-icons/react"
 
 import { Badge } from "@kumi/ui/badge"
 import { Button } from "@kumi/ui/button"
@@ -11,7 +10,7 @@ import {
   MessageScrollerProvider,
   MessageScrollerViewport,
 } from "@kumi/ui/message-scroller"
-import { OctagonXIcon } from "@kumi/icons"
+import { OctagonXIcon, PlayIcon as Play } from "@kumi/icons"
 import { CountUp } from "@kumi/ui/count-up"
 
 type LogLevel = "INFO" | "DBG" | "WRN"

@@ -20,11 +20,29 @@
     "responsive": true,
     "reducedMotion": true
   },
-  "dependencies": ["@phosphor-icons/react", "class-variance-authority"],
-  "registryDependencies": ["agent-ui"],
+  "dependencies": [
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "@kumi/icons",
+    "agent-ui"
+  ],
   "variants": {
-    "variant": ["default", "single", "wide"],
-    "size": ["sm", "md", "lg"]
+    "variant": [
+      "default",
+      "single",
+      "wide"
+    ],
+    "size": [
+      "sm",
+      "md",
+      "lg"
+    ]
   },
-  "tags": ["swarm-grid", "agents", "swarm", "grid"]
+  "tags": [
+    "swarm-grid",
+    "agents",
+    "swarm",
+    "grid"
+  ]
 }

@@ -30,7 +30,8 @@
     "class-variance-authority"
   ],
   "registryDependencies": [
-    "button",
-    "assistant-message"
+    "@kumi/icons",
+    "assistant-message",
+    "button"
   ]
 }

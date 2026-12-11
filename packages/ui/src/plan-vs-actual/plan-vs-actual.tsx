@@ -1,5 +1,5 @@
 import * as React from "react"
-import { Gauge } from "@phosphor-icons/react"
+import { GaugeIcon as Gauge } from "@kumi/icons"
 
 import {
   AgentStatusPill,

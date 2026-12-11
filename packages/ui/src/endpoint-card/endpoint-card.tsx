@@ -1,5 +1,9 @@
 import * as React from "react"
-import { CaretRight, LockSimple, LockOpen } from "@phosphor-icons/react"
+import {
+  ChevronRightIcon as CaretRight,
+  LockSimpleIcon as LockSimple,
+  LockOpenIcon as LockOpen,
+} from "@kumi/icons"
 import { cva, type VariantProps } from "class-variance-authority"
 
 import { Badge } from "../badge/badge"

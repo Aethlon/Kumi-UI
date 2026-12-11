@@ -13,9 +13,22 @@
       "type": "registry:ui"
     }
   ],
-  "tags": ["bundle-size-card", "bundle", "gzip", "webpack", "vite"],
-  "dependencies": ["@base-ui/react", "@phosphor-icons/react", "class-variance-authority"],
-  "registryDependencies": ["badge", "progress"],
+  "tags": [
+    "bundle-size-card",
+    "bundle",
+    "gzip",
+    "webpack",
+    "vite"
+  ],
+  "dependencies": [
+    "@base-ui/react",
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "@kumi/icons",
+    "badge",
+    "progress"
+  ],
   "capabilities": {
     "ssr": true,
     "darkMode": true,
@@ -24,7 +37,14 @@
     "reducedMotion": true
   },
   "variants": {
-    "variant": ["default", "plain"],
-    "size": ["sm", "default", "lg"]
+    "variant": [
+      "default",
+      "plain"
+    ],
+    "size": [
+      "sm",
+      "default",
+      "lg"
+    ]
   }
 }

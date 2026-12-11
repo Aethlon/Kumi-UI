@@ -1,5 +1,9 @@
 import * as React from "react"
-import { ArrowLeft, ArrowRight, FileText } from "@phosphor-icons/react"
+import {
+  ArrowLeftIcon as ArrowLeft,
+  ArrowRightIcon as ArrowRight,
+  FileTextIcon as FileText,
+} from "@kumi/icons"
 
 import { cn } from "@kumi/utils"
 

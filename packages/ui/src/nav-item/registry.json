@@ -20,11 +20,27 @@
     "responsive": true,
     "reducedMotion": true
   },
-  "dependencies": ["@phosphor-icons/react", "class-variance-authority"],
-  "registryDependencies": ["badge"],
+  "dependencies": [
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "@kumi/icons",
+    "badge"
+  ],
   "variants": {
-    "variant": ["default", "quiet", "inset"],
-    "size": ["sm", "md", "lg"],
-    "active": [true, false]
+    "variant": [
+      "default",
+      "quiet",
+      "inset"
+    ],
+    "size": [
+      "sm",
+      "md",
+      "lg"
+    ],
+    "active": [
+      true,
+      false
+    ]
   }
 }

@@ -1,4 +1,8 @@
-import { ArrowRight, CheckCircle, Warning } from "@phosphor-icons/react"
+import {
+  ArrowRightIcon as ArrowRight,
+  CircleCheckIcon as CheckCircle,
+  TriangleAlertIcon as Warning,
+} from "@kumi/icons"
 
 import { Badge } from "../badge/badge"
 import { Button } from "../button/button"

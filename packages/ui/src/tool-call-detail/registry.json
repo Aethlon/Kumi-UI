@@ -20,10 +20,10 @@
     "audit"
   ],
   "dependencies": [
-    "@phosphor-icons/react",
     "class-variance-authority"
   ],
   "registryDependencies": [
+    "@kumi/icons",
     "button",
     "tool-arguments-view",
     "tool-call"

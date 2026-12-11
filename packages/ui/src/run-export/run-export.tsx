@@ -1,5 +1,10 @@
 import * as React from "react"
-import { Check, DownloadSimple, FileText, Table } from "@phosphor-icons/react"
+import {
+  CheckIcon as Check,
+  DownloadSimpleIcon as DownloadSimple,
+  FileTextIcon as FileText,
+  TableIcon as Table,
+} from "@kumi/icons"
 
 import { AgentSurfaceHeader } from "../agent-ui"
 import { Badge } from "../badge/badge"

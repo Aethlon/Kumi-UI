@@ -1,5 +1,8 @@
 import * as React from "react"
-import { ArrowsInSimple, ArrowsOutSimple } from "@phosphor-icons/react"
+import {
+  ArrowsInSimpleIcon as ArrowsInSimple,
+  ArrowsOutSimpleIcon as ArrowsOutSimple,
+} from "@kumi/icons"
 
 import { Button } from "../button/button"
 import { Kbd } from "../kbd/kbd"

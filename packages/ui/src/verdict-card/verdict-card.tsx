@@ -1,12 +1,12 @@
 import * as React from "react"
 import {
-  ArrowUpRight,
-  CheckCircle,
-  Clock,
-  Scales,
-  Warning,
-  XCircle,
-} from "@phosphor-icons/react"
+  ArrowUpRightIcon as ArrowUpRight,
+  CircleCheckIcon as CheckCircle,
+  ClockIcon as Clock,
+  ScalesIcon as Scales,
+  TriangleAlertIcon as Warning,
+  OctagonXIcon as XCircle,
+} from "@kumi/icons"
 
 import { Avatar, AvatarFallback } from "../avatar/avatar"
 import { Badge } from "../badge/badge"

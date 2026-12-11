@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type ReactNode } from "react"
 import { useReducedMotion } from "motion/react"
-import { Check, Copy } from "@phosphor-icons/react"
+import { CheckIcon as Check, CopyIcon as Copy } from "@kumi/icons"
 
 import { cn } from "@kumi/utils"
 

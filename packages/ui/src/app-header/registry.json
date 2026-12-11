@@ -7,7 +7,12 @@
   "category": "Core",
   "version": "0.1.0",
   "status": "stable",
-  "tags": ["header", "navigation", "layout", "shell"],
+  "tags": [
+    "header",
+    "navigation",
+    "layout",
+    "shell"
+  ],
   "files": [
     {
       "path": "packages/ui/src/app-header/app-header.tsx",
@@ -21,10 +26,22 @@
     "responsive": true,
     "reducedMotion": true
   },
-  "dependencies": ["class-variance-authority"],
-  "registryDependencies": ["input"],
+  "dependencies": [
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "@kumi/icons",
+    "input"
+  ],
   "variants": {
-    "variant": ["default", "bordered", "muted"],
-    "sticky": ["true", "false"]
+    "variant": [
+      "default",
+      "bordered",
+      "muted"
+    ],
+    "sticky": [
+      "true",
+      "false"
+    ]
   }
 }

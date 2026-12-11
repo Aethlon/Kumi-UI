@@ -20,7 +20,19 @@
     "responsive": true,
     "reducedMotion": true
   },
-  "dependencies": ["@phosphor-icons/react"],
-  "registryDependencies": ["@kumi/icons", "@kumi/utils", "badge", "button", "card", "empty"],
-  "tags": ["kanban", "board", "columns", "drag", "workflow"]
+  "registryDependencies": [
+    "@kumi/icons",
+    "@kumi/utils",
+    "badge",
+    "button",
+    "card",
+    "empty"
+  ],
+  "tags": [
+    "kanban",
+    "board",
+    "columns",
+    "drag",
+    "workflow"
+  ]
 }

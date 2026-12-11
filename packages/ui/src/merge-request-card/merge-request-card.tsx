@@ -1,5 +1,11 @@
 import * as React from "react"
-import { ArrowRight, CheckCircle, GitBranch, GitPullRequest, Stamp } from "@phosphor-icons/react"
+import {
+  ArrowRightIcon as ArrowRight,
+  CircleCheckIcon as CheckCircle,
+  GitBranchIcon as GitBranch,
+  GitPullRequestIcon as GitPullRequest,
+  StampIcon as Stamp,
+} from "@kumi/icons"
 
 import { cn } from "@kumi/utils"
 

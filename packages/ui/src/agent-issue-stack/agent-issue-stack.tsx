@@ -1,5 +1,11 @@
 import * as React from "react"
-import { ArrowCounterClockwise, CaretLeft, CaretRight, Stack, X } from "@phosphor-icons/react"
+import {
+  ArrowCounterClockwiseIcon as ArrowCounterClockwise,
+  ChevronLeftIcon as CaretLeft,
+  ChevronRightIcon as CaretRight,
+  LayersIcon as Stack,
+  XIcon as X,
+} from "@kumi/icons"
 
 import {
   AgentMark,

@@ -13,8 +13,10 @@
       "type": "registry:ui"
     }
   ],
-  "dependencies": ["@phosphor-icons/react"],
-  "registryDependencies": ["@kumi/utils"],
+  "registryDependencies": [
+    "@kumi/icons",
+    "@kumi/utils"
+  ],
   "capabilities": {
     "ssr": true,
     "darkMode": true,
@@ -22,9 +24,22 @@
     "responsive": true,
     "reducedMotion": true
   },
-  "tags": ["status", "service", "incidents", "strip", "telemetry"],
+  "tags": [
+    "status",
+    "service",
+    "incidents",
+    "strip",
+    "telemetry"
+  ],
   "variants": {
-    "variant": ["default", "quiet"],
-    "size": ["sm", "md", "lg"]
+    "variant": [
+      "default",
+      "quiet"
+    ],
+    "size": [
+      "sm",
+      "md",
+      "lg"
+    ]
   }
 }

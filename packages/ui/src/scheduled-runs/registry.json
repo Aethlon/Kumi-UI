@@ -20,6 +20,8 @@
     "responsive": true,
     "reducedMotion": true
   },
-  "dependencies": ["@phosphor-icons/react"],
-  "registryDependencies": ["agent-ui"]
+  "registryDependencies": [
+    "@kumi/icons",
+    "agent-ui"
+  ]
 }

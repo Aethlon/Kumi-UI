@@ -1,5 +1,9 @@
 import * as React from "react"
-import { ArrowCounterClockwise, ChatCircle, PaperPlaneTilt } from "@phosphor-icons/react"
+import {
+  ArrowCounterClockwiseIcon as ArrowCounterClockwise,
+  ChatCircleIcon as ChatCircle,
+  PaperPlaneTiltIcon as PaperPlaneTilt,
+} from "@kumi/icons"
 
 import { cn } from "@kumi/utils"
 

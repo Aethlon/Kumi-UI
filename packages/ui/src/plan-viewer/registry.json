@@ -20,6 +20,12 @@
     "responsive": true,
     "reducedMotion": true
   },
-  "dependencies": ["@phosphor-icons/react", "motion"],
-  "registryDependencies": ["button", "progress"]
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "@kumi/icons",
+    "button",
+    "progress"
+  ]
 }

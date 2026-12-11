@@ -1,5 +1,5 @@
 import * as React from "react"
-import { Hourglass } from "@phosphor-icons/react"
+import { HourglassIcon as Hourglass } from "@kumi/icons"
 
 import {
   AgentSurface,

@@ -20,10 +20,22 @@
     "responsive": true,
     "reducedMotion": true
   },
-  "dependencies": ["class-variance-authority"],
-  "registryDependencies": ["badge"],
+  "dependencies": [
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "@kumi/icons",
+    "badge"
+  ],
   "variants": {
-    "variant": ["default", "quiet"],
-    "size": ["sm", "md", "lg"]
+    "variant": [
+      "default",
+      "quiet"
+    ],
+    "size": [
+      "sm",
+      "md",
+      "lg"
+    ]
   }
 }

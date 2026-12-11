@@ -9,14 +9,14 @@ import {
   type ReactNode,
 } from "react"
 import {
-  ArrowRight,
-  ArrowUpRight,
-  ArrowsOutSimple,
-  List,
-  MagnifyingGlass,
-  SquaresFour,
-  X,
-} from "@phosphor-icons/react"
+  ArrowRightIcon as ArrowRight,
+  ArrowUpRightIcon as ArrowUpRight,
+  ArrowsOutSimpleIcon as ArrowsOutSimple,
+  PlainListIcon as List,
+  SearchIcon as MagnifyingGlass,
+  LayoutGridIcon as SquaresFour,
+  XIcon as X,
+} from "@kumi/icons"
 import { useReducedMotion } from "motion/react"
 
 import { AgentActivityLog } from "@kumi/ui/agent-activity-log"

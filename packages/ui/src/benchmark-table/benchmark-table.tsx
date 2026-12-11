@@ -1,4 +1,4 @@
-import { ChartBar } from "@phosphor-icons/react"
+import { ChartBarIcon as ChartBar } from "@kumi/icons"
 
 import { cn } from "@kumi/utils"
 

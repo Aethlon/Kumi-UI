@@ -24,6 +24,7 @@
     "cmdk"
   ],
   "registryDependencies": [
+    "@kumi/icons",
     "dialog"
   ]
 }

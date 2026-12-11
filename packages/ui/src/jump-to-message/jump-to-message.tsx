@@ -1,5 +1,5 @@
 import * as React from "react"
-import { ArrowDown, Crosshair } from "@phosphor-icons/react"
+import { ArrowDownIcon as ArrowDown, CrosshairIcon as Crosshair } from "@kumi/icons"
 
 import { cn } from "@kumi/utils"
 

@@ -7,9 +7,24 @@
   "category": "Data display",
   "version": "0.1.0",
   "status": "stable",
-  "tags": ["timeline", "scrubber", "playhead", "ruler", "slider"],
-  "dependencies": ["@base-ui/react", "@phosphor-icons/react", "class-variance-authority"],
-  "registryDependencies": ["@kumi/utils", "@kumi/slider", "@kumi/button", "@kumi/badge"],
+  "tags": [
+    "timeline",
+    "scrubber",
+    "playhead",
+    "ruler",
+    "slider"
+  ],
+  "dependencies": [
+    "@base-ui/react",
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "@kumi/badge",
+    "@kumi/button",
+    "@kumi/icons",
+    "@kumi/slider",
+    "@kumi/utils"
+  ],
   "files": [
     {
       "path": "packages/ui/src/timeline-scrubber/timeline-scrubber.tsx",
@@ -24,7 +39,14 @@
     "reducedMotion": true
   },
   "variants": {
-    "variant": ["default", "quiet"],
-    "size": ["sm", "md", "lg"]
+    "variant": [
+      "default",
+      "quiet"
+    ],
+    "size": [
+      "sm",
+      "md",
+      "lg"
+    ]
   }
 }

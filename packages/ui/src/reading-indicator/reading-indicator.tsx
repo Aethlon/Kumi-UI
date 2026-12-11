@@ -1,5 +1,5 @@
 import { motion, useReducedMotion } from "motion/react"
-import { Check, Checks } from "@phosphor-icons/react"
+import { CheckIcon as Check, ChecksIcon as Checks } from "@kumi/icons"
 
 import { cn } from "@kumi/utils"
 

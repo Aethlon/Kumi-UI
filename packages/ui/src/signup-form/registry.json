@@ -20,10 +20,27 @@
     "responsive": true,
     "reducedMotion": true
   },
-  "dependencies": ["@phosphor-icons/react", "class-variance-authority"],
-  "registryDependencies": ["button", "checkbox", "input", "label", "password-input"],
-  "tags": ["form", "signup", "auth", "password"],
+  "dependencies": [
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "@kumi/icons",
+    "button",
+    "checkbox",
+    "input",
+    "label",
+    "password-input"
+  ],
+  "tags": [
+    "form",
+    "signup",
+    "auth",
+    "password"
+  ],
   "variants": {
-    "variant": ["default", "quiet"]
+    "variant": [
+      "default",
+      "quiet"
+    ]
   }
 }

@@ -1,5 +1,5 @@
 import * as React from "react"
-import { CheckCircle } from "@phosphor-icons/react"
+import { CircleCheckIcon as CheckCircle } from "@kumi/icons"
 
 import { Avatar, AvatarFallback } from "../avatar/avatar"
 import { Badge } from "../badge/badge"

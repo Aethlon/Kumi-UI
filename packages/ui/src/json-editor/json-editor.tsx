@@ -1,5 +1,5 @@
 import * as React from "react"
-import { CheckCircle, WarningCircle } from "@phosphor-icons/react"
+import { CircleCheckIcon as CheckCircle, WarningCircleIcon as WarningCircle } from "@kumi/icons"
 
 import { cn } from "@kumi/utils"
 

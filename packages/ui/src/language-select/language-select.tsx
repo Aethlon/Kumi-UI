@@ -5,7 +5,7 @@ import * as React from "react"
 import { cva, type VariantProps } from "class-variance-authority"
 
 import { cn } from "@kumi/utils"
-import { TranslateIcon } from "@phosphor-icons/react"
+import { TranslateIcon } from "@kumi/icons"
 import { Label } from "../label/label"
 import {
   Select,

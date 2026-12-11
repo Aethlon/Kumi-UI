@@ -13,8 +13,14 @@
       "type": "registry:ui"
     }
   ],
-  "dependencies": ["@phosphor-icons/react", "motion"],
-  "registryDependencies": ["@kumi/utils", "button"],
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "@kumi/icons",
+    "@kumi/utils",
+    "button"
+  ],
   "capabilities": {
     "ssr": true,
     "darkMode": true,

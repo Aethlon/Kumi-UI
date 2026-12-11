@@ -1,5 +1,5 @@
 import * as React from "react"
-import { SquaresFour } from "@phosphor-icons/react"
+import { LayoutGridIcon as SquaresFour } from "@kumi/icons"
 
 import { Badge } from "../../badge/badge"
 import { SiteFooter, type SiteFooterColumn, type SiteFooterLink } from "@kumi/ui/site-footer"

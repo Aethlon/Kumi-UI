@@ -1,6 +1,12 @@
 import * as React from "react"
 import { Progress as ProgressPrimitive } from "@base-ui/react/progress"
-import { CheckCircle, CircleNotch, Clock, Rocket, XCircle } from "@phosphor-icons/react"
+import {
+  CircleCheckIcon as CheckCircle,
+  Loader2Icon as CircleNotch,
+  ClockIcon as Clock,
+  RocketIcon as Rocket,
+  OctagonXIcon as XCircle,
+} from "@kumi/icons"
 
 import { cn } from "@kumi/utils"
 

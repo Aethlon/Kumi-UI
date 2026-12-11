@@ -24,10 +24,17 @@
     "class-variance-authority"
   ],
   "registryDependencies": [
+    "@kumi/icons",
     "button"
   ],
   "variants": {
-    "variant": ["default", "quiet"],
-    "size": ["sm", "md"]
+    "variant": [
+      "default",
+      "quiet"
+    ],
+    "size": [
+      "sm",
+      "md"
+    ]
   }
 }

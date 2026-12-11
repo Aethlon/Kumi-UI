@@ -1,5 +1,11 @@
 import * as React from "react"
-import { CheckCircle, Clock, Hourglass, ListChecks, XCircle } from "@phosphor-icons/react"
+import {
+  CircleCheckIcon as CheckCircle,
+  ClockIcon as Clock,
+  HourglassIcon as Hourglass,
+  ListChecksIcon as ListChecks,
+  OctagonXIcon as XCircle,
+} from "@kumi/icons"
 
 import { AgentSurface, AgentSurfaceHeader } from "../agent-ui"
 import { Avatar, AvatarFallback } from "../avatar/avatar"

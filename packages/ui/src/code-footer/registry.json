@@ -13,8 +13,13 @@
       "type": "registry:ui"
     }
   ],
-  "dependencies": ["@phosphor-icons/react", "class-variance-authority"],
-  "registryDependencies": ["@kumi/utils"],
+  "dependencies": [
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "@kumi/icons",
+    "@kumi/utils"
+  ],
   "capabilities": {
     "ssr": true,
     "darkMode": true,
@@ -22,9 +27,21 @@
     "responsive": true,
     "reducedMotion": true
   },
-  "tags": ["code", "footer", "status", "editor"],
+  "tags": [
+    "code",
+    "footer",
+    "status",
+    "editor"
+  ],
   "variants": {
-    "variant": ["bar", "plain", "card"],
-    "density": ["default", "compact"]
+    "variant": [
+      "bar",
+      "plain",
+      "card"
+    ],
+    "density": [
+      "default",
+      "compact"
+    ]
   }
 }

@@ -7,7 +7,12 @@
   "category": "Overlays",
   "version": "0.1.0",
   "status": "stable",
-  "tags": ["tooltip", "overlay", "hint", "hover"],
+  "tags": [
+    "tooltip",
+    "overlay",
+    "hint",
+    "hover"
+  ],
   "files": [
     {
       "path": "packages/ui/src/rich-tooltip/rich-tooltip.tsx",
@@ -21,7 +26,23 @@
     "responsive": true,
     "reducedMotion": true
   },
-  "dependencies": ["@base-ui/react", "class-variance-authority"],
-  "registryDependencies": ["button", "tooltip"],
-  "variants": { "variant": ["default", "accent"], "size": ["sm", "md"] }
+  "dependencies": [
+    "@base-ui/react",
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "@kumi/icons",
+    "button",
+    "tooltip"
+  ],
+  "variants": {
+    "variant": [
+      "default",
+      "accent"
+    ],
+    "size": [
+      "sm",
+      "md"
+    ]
+  }
 }

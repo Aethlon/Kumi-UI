@@ -1,5 +1,9 @@
 import * as React from "react"
-import { ArrowsLeftRight, TrendDown, TrendUp } from "@phosphor-icons/react"
+import {
+  ArrowsLeftRightIcon as ArrowsLeftRight,
+  TrendDownIcon as TrendDown,
+  TrendUpIcon as TrendUp,
+} from "@kumi/icons"
 
 import { AgentMark, AgentSurfaceHeader } from "../agent-ui"
 import { Badge } from "../badge/badge"

@@ -1,5 +1,10 @@
 import * as React from "react"
-import { CheckCircle, Flask, MinusCircle, XCircle } from "@phosphor-icons/react"
+import {
+  CircleCheckIcon as CheckCircle,
+  FlaskIcon as Flask,
+  MinusCircleIcon as MinusCircle,
+  OctagonXIcon as XCircle,
+} from "@kumi/icons"
 
 import { cn } from "@kumi/utils"
 

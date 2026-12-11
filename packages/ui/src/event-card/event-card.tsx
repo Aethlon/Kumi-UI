@@ -1,5 +1,11 @@
 import * as React from "react"
-import { CheckCircle, Info, Lightning, Warning, XCircle } from "@phosphor-icons/react"
+import {
+  CircleCheckIcon as CheckCircle,
+  InfoIcon as Info,
+  ZapIcon as Lightning,
+  TriangleAlertIcon as Warning,
+  OctagonXIcon as XCircle,
+} from "@kumi/icons"
 import { cva, type VariantProps } from "class-variance-authority"
 
 import { cn } from "@kumi/utils"

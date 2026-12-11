@@ -14,8 +14,9 @@
     }
   ],
   "registryDependencies": [
-    "native-select",
-    "icons"
+    "@kumi/icons",
+    "icons",
+    "native-select"
   ],
   "capabilities": {
     "ssr": true,

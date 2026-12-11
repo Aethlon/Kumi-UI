@@ -1,7 +1,6 @@
 import * as React from "react"
-import { Code } from "@phosphor-icons/react"
 
-import { CheckIcon, CopyIcon, XIcon } from "@kumi/icons"
+import { CheckIcon, CopyIcon, XIcon, CodeIcon as Code } from "@kumi/icons"
 import { cn } from "@kumi/utils"
 
 import { Badge } from "../badge/badge"

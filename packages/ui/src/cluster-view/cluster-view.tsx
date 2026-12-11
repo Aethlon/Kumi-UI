@@ -1,5 +1,5 @@
 import * as React from "react"
-import { Hash } from "@phosphor-icons/react"
+import { HashIcon as Hash } from "@kumi/icons"
 
 import { cn } from "@kumi/utils"
 

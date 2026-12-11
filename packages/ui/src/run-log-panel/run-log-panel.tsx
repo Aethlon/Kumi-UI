@@ -1,5 +1,5 @@
 import * as React from "react"
-import { ListBullets } from "@phosphor-icons/react"
+import { ListIcon as ListBullets } from "@kumi/icons"
 
 import { AgentSurfaceHeader } from "../agent-ui"
 import { Badge } from "../badge/badge"

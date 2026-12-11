@@ -1,6 +1,6 @@
 import * as React from "react"
 import { cva, type VariantProps } from "class-variance-authority"
-import { Check, Cpu, Lightning } from "@phosphor-icons/react"
+import { CheckIcon as Check, CpuIcon as Cpu, ZapIcon as Lightning } from "@kumi/icons"
 
 import { cn } from "@kumi/utils"
 

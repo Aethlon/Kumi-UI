@@ -1,5 +1,10 @@
 import * as React from "react"
-import { ChartLine, Lightning, ShieldCheck, Stack } from "@phosphor-icons/react"
+import {
+  ChartLineIcon as ChartLine,
+  ZapIcon as Lightning,
+  ShieldCheckIcon as ShieldCheck,
+  LayersIcon as Stack,
+} from "@kumi/icons"
 
 import { FeatureBlock, type FeatureBlockItem } from "@kumi/ui/feature-block"
 

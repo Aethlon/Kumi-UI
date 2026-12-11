@@ -1,4 +1,10 @@
-import { CheckCircle, Clock, Question, Warning, XCircle } from "@phosphor-icons/react"
+import {
+  CircleCheckIcon as CheckCircle,
+  ClockIcon as Clock,
+  QuestionIcon as Question,
+  TriangleAlertIcon as Warning,
+  OctagonXIcon as XCircle,
+} from "@kumi/icons"
 
 import { Badge } from "../badge/badge"
 import { Button } from "../button/button"

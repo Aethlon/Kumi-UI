@@ -1,7 +1,11 @@
 import * as React from "react"
 import { Progress as ProgressPrimitive } from "@base-ui/react/progress"
 import { cva, type VariantProps } from "class-variance-authority"
-import { Lightning, TrendDown, TrendUp } from "@phosphor-icons/react"
+import {
+  ZapIcon as Lightning,
+  TrendDownIcon as TrendDown,
+  TrendUpIcon as TrendUp,
+} from "@kumi/icons"
 
 import { cn } from "@kumi/utils"
 

@@ -7,10 +7,30 @@
   "category": "Agents",
   "version": "0.1.0",
   "status": "stable",
-  "files": [{ "path": "packages/ui/src/model-card/model-card.tsx", "type": "registry:ui" }],
-  "tags": ["model-card", "model", "context-window", "pricing", "latency"],
-  "dependencies": ["@base-ui/react", "@phosphor-icons/react", "class-variance-authority"],
-  "registryDependencies": ["@kumi/utils", "progress", "badge", "button"],
+  "files": [
+    {
+      "path": "packages/ui/src/model-card/model-card.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "tags": [
+    "model-card",
+    "model",
+    "context-window",
+    "pricing",
+    "latency"
+  ],
+  "dependencies": [
+    "@base-ui/react",
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "@kumi/icons",
+    "@kumi/utils",
+    "badge",
+    "button",
+    "progress"
+  ],
   "capabilities": {
     "ssr": true,
     "darkMode": true,
@@ -19,7 +39,14 @@
     "reducedMotion": true
   },
   "variants": {
-    "variant": ["default", "plain"],
-    "size": ["sm", "default", "lg"]
+    "variant": [
+      "default",
+      "plain"
+    ],
+    "size": [
+      "sm",
+      "default",
+      "lg"
+    ]
   }
 }

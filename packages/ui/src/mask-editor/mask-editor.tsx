@@ -1,5 +1,5 @@
 import * as React from "react"
-import { Circle, Eye, Stack } from "@phosphor-icons/react"
+import { CircleIcon as Circle, EyeIcon as Eye, LayersIcon as Stack } from "@kumi/icons"
 
 import { cn } from "@kumi/utils"
 import { Badge } from "../badge/badge"

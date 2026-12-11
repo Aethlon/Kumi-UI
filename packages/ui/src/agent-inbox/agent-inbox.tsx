@@ -1,5 +1,4 @@
 import * as React from "react"
-import { ArrowClockwise, ListBullets, SquaresFour } from "@phosphor-icons/react"
 
 import {
   AgentMark,
@@ -12,7 +11,14 @@ import { Badge } from "../badge/badge"
 import { Button } from "../button/button"
 import { Empty, EmptyDescription, EmptyHeader, EmptyTitle } from "../empty/empty"
 import { Progress } from "../progress/progress"
-import { CheckIcon, ChevronLeftIcon, OctagonXIcon } from "@kumi/icons"
+import {
+  CheckIcon,
+  ChevronLeftIcon,
+  OctagonXIcon,
+  ArrowClockwiseIcon as ArrowClockwise,
+  ListIcon as ListBullets,
+  LayoutGridIcon as SquaresFour,
+} from "@kumi/icons"
 import { cn } from "@kumi/utils"
 
 type AgentInboxKind = "approval" | "question" | "error"

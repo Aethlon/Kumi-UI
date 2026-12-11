@@ -1,13 +1,13 @@
 import * as React from "react"
 import {
-  ArrowSquareOut,
-  CheckCircle,
-  Database,
-  Eye,
-  FileText,
-  Globe,
-  Quotes,
-} from "@phosphor-icons/react"
+  ArrowSquareOutIcon as ArrowSquareOut,
+  CircleCheckIcon as CheckCircle,
+  DatabaseIcon as Database,
+  EyeIcon as Eye,
+  FileTextIcon as FileText,
+  GlobeIcon as Globe,
+  QuotesIcon as Quotes,
+} from "@kumi/icons"
 
 import { Badge } from "../badge/badge"
 import { Button } from "../button/button"

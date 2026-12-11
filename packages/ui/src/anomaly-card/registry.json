@@ -7,15 +7,30 @@
   "category": "Intelligence",
   "version": "0.1.0",
   "status": "stable",
-  "tags": ["anomaly", "deviation", "banner", "sparkline", "card", "intelligence"],
+  "tags": [
+    "anomaly",
+    "deviation",
+    "banner",
+    "sparkline",
+    "card",
+    "intelligence"
+  ],
   "files": [
     {
       "path": "packages/ui/src/anomaly-card/anomaly-card.tsx",
       "type": "registry:ui"
     }
   ],
-  "dependencies": ["@phosphor-icons/react", "class-variance-authority"],
-  "registryDependencies": ["@kumi/badge", "@kumi/button", "@kumi/sparkline", "@kumi/utils"],
+  "dependencies": [
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "@kumi/badge",
+    "@kumi/button",
+    "@kumi/icons",
+    "@kumi/sparkline",
+    "@kumi/utils"
+  ],
   "capabilities": {
     "ssr": true,
     "darkMode": true,
@@ -24,7 +39,13 @@
     "reducedMotion": true
   },
   "variants": {
-    "variant": ["default", "quiet"],
-    "density": ["comfortable", "compact"]
+    "variant": [
+      "default",
+      "quiet"
+    ],
+    "density": [
+      "comfortable",
+      "compact"
+    ]
   }
 }

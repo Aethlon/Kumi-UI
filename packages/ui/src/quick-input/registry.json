@@ -7,9 +7,17 @@
   "category": "Composer",
   "version": "0.1.0",
   "status": "stable",
-  "tags": ["composer", "one-line", "quick-reply", "send"],
+  "tags": [
+    "composer",
+    "one-line",
+    "quick-reply",
+    "send"
+  ],
   "files": [
-    { "path": "packages/ui/src/quick-input/quick-input.tsx", "type": "registry:ui" }
+    {
+      "path": "packages/ui/src/quick-input/quick-input.tsx",
+      "type": "registry:ui"
+    }
   ],
   "capabilities": {
     "ssr": true,
@@ -18,7 +26,23 @@
     "responsive": true,
     "reducedMotion": true
   },
-  "variants": { "variant": ["default", "boxed"], "size": ["sm", "md"] },
-  "dependencies": ["@phosphor-icons/react", "class-variance-authority"],
-  "registryDependencies": ["button", "input", "@kumi/utils"]
+  "variants": {
+    "variant": [
+      "default",
+      "boxed"
+    ],
+    "size": [
+      "sm",
+      "md"
+    ]
+  },
+  "dependencies": [
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "@kumi/icons",
+    "@kumi/utils",
+    "button",
+    "input"
+  ]
 }

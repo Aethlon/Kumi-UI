@@ -1,5 +1,5 @@
 import type * as React from "react"
-import type { Icon as PhosphorIcon } from "@phosphor-icons/react"
+import type { IconComponent as PhosphorIcon } from "@kumi/icons"
 
 export interface IconOption {
   value: string

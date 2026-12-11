@@ -1,4 +1,9 @@
-import { ArrowsOutSimple, DownloadSimple, ImageSquare, Shuffle } from "@phosphor-icons/react"
+import {
+  ArrowsOutSimpleIcon as ArrowsOutSimple,
+  DownloadSimpleIcon as DownloadSimple,
+  ImageSquareIcon as ImageSquare,
+  ShuffleIcon as Shuffle,
+} from "@kumi/icons"
 
 import { cn } from "@kumi/utils"
 import { Badge } from "../badge/badge"

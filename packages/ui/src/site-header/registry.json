@@ -7,7 +7,13 @@
   "category": "Navigation",
   "version": "0.1.0",
   "status": "stable",
-  "tags": ["header", "navigation", "sticky", "brand", "responsive"],
+  "tags": [
+    "header",
+    "navigation",
+    "sticky",
+    "brand",
+    "responsive"
+  ],
   "files": [
     {
       "path": "packages/ui/src/site-header/site-header.tsx",
@@ -21,11 +27,27 @@
     "responsive": true,
     "reducedMotion": true
   },
-  "dependencies": ["@phosphor-icons/react", "class-variance-authority"],
-  "registryDependencies": ["button"],
+  "dependencies": [
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "@kumi/icons",
+    "button"
+  ],
   "variants": {
-    "variant": ["default", "bordered", "bare"],
-    "sticky": [true, false],
-    "size": ["sm", "md", "lg"]
+    "variant": [
+      "default",
+      "bordered",
+      "bare"
+    ],
+    "sticky": [
+      true,
+      false
+    ],
+    "size": [
+      "sm",
+      "md",
+      "lg"
+    ]
   }
 }

@@ -1,5 +1,10 @@
 import * as React from "react"
-import { ChartLine, Gear, Pulse, Sparkle } from "@phosphor-icons/react"
+import {
+  ChartLineIcon as ChartLine,
+  SettingsIcon as Gear,
+  ActivityIcon as Pulse,
+  SparkleIcon as Sparkle,
+} from "@kumi/icons"
 
 import { StarterPrompt, StarterPromptGroup } from "@kumi/ui/starter-prompt"
 

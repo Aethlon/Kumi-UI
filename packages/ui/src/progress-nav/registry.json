@@ -24,10 +24,17 @@
     "class-variance-authority"
   ],
   "registryDependencies": [
+    "@kumi/icons",
     "progress"
   ],
   "variants": {
-    "orientation": ["vertical", "horizontal"],
-    "size": ["sm", "md"]
+    "orientation": [
+      "vertical",
+      "horizontal"
+    ],
+    "size": [
+      "sm",
+      "md"
+    ]
   }
 }

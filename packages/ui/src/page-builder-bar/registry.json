@@ -7,7 +7,12 @@
   "category": "Generative",
   "version": "0.1.0",
   "status": "stable",
-  "tags": ["page-builder-bar", "builder", "toolbar", "generative"],
+  "tags": [
+    "page-builder-bar",
+    "builder",
+    "toolbar",
+    "generative"
+  ],
   "files": [
     {
       "path": "packages/ui/src/page-builder-bar/page-builder-bar.tsx",
@@ -21,10 +26,26 @@
     "responsive": true,
     "reducedMotion": true
   },
-  "dependencies": ["@phosphor-icons/react", "class-variance-authority"],
-  "registryDependencies": ["badge", "button", "select", "separator", "switch", "toggle-group"],
+  "dependencies": [
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "@kumi/icons",
+    "badge",
+    "button",
+    "select",
+    "separator",
+    "switch",
+    "toggle-group"
+  ],
   "variants": {
-    "variant": ["default", "plain"],
-    "size": ["default", "sm"]
+    "variant": [
+      "default",
+      "plain"
+    ],
+    "size": [
+      "default",
+      "sm"
+    ]
   }
 }

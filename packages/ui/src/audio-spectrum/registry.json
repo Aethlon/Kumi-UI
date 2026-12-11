@@ -13,8 +13,11 @@
       "type": "registry:ui"
     }
   ],
-  "dependencies": ["@phosphor-icons/react"],
-  "registryDependencies": ["@kumi/utils", "button"],
+  "registryDependencies": [
+    "@kumi/icons",
+    "@kumi/utils",
+    "button"
+  ],
   "capabilities": {
     "ssr": true,
     "darkMode": true,
@@ -22,9 +25,22 @@
     "responsive": true,
     "reducedMotion": true
   },
-  "tags": ["audio", "spectrum", "frequency", "bars", "media"],
+  "tags": [
+    "audio",
+    "spectrum",
+    "frequency",
+    "bars",
+    "media"
+  ],
   "variants": {
-    "variant": ["default", "quiet"],
-    "size": ["sm", "md", "lg"]
+    "variant": [
+      "default",
+      "quiet"
+    ],
+    "size": [
+      "sm",
+      "md",
+      "lg"
+    ]
   }
 }

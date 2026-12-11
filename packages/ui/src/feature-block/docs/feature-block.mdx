@@ -18,7 +18,7 @@ npx shadcn@latest add @kumi/feature-block
 ## Usage
 
 ```tsx
-import { Lightning, ShieldCheck } from "@phosphor-icons/react"
+import { ZapIcon, ShieldCheckIcon } from "@kumi/icons"
 import { FeatureBlock } from "@kumi/ui/feature-block"
 
 <FeatureBlock
@@ -29,13 +29,13 @@ import { FeatureBlock } from "@kumi/ui/feature-block"
   features={[
     {
       id: "streaming",
-      icon: <Lightning size={20} weight="light" aria-hidden />,
+      icon: <ZapIcon size={20} weight="light" aria-hidden />,
       title: "Streaming-ready",
       description: "Runs stream in real time with no polling delay.",
     },
     {
       id: "guarded",
-      icon: <ShieldCheck size={20} weight="light" aria-hidden />,
+      icon: <ShieldCheckIcon size={20} weight="light" aria-hidden />,
       title: "Guarded by default",
       description: "Every run passes approval gates before it ships.",
     },

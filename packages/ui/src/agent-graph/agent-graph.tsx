@@ -1,5 +1,5 @@
 import * as React from "react"
-import { ShareNetwork } from "@phosphor-icons/react"
+import { ShareNetworkIcon as ShareNetwork } from "@kumi/icons"
 import { useReducedMotion } from "motion/react"
 
 import {

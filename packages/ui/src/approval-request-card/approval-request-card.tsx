@@ -1,4 +1,4 @@
-import { Hand } from "@phosphor-icons/react"
+import { HandIcon as Hand } from "@kumi/icons"
 
 import { AgentSurface, AgentSurfaceHeader } from "../agent-ui"
 import { ApprovalCard } from "../approval-card/approval-card"

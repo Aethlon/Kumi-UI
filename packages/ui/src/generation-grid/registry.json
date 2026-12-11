@@ -7,9 +7,33 @@
   "category": "Generative",
   "version": "0.1.0",
   "status": "stable",
-  "files": [{ "path": "packages/ui/src/generation-grid/generation-grid.tsx", "type": "registry:ui" }],
-  "capabilities": { "ssr": true, "darkMode": true, "keyboardNavigation": true, "responsive": true, "reducedMotion": true },
-  "dependencies": ["@phosphor-icons/react"],
-  "registryDependencies": ["badge", "button", "generation-card", "progress"],
-  "variants": { "variant": ["default", "quiet"], "size": ["sm", "md"] }
+  "files": [
+    {
+      "path": "packages/ui/src/generation-grid/generation-grid.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "registryDependencies": [
+    "badge",
+    "button",
+    "generation-card",
+    "progress"
+  ],
+  "variants": {
+    "variant": [
+      "default",
+      "quiet"
+    ],
+    "size": [
+      "sm",
+      "md"
+    ]
+  }
 }

@@ -3,18 +3,16 @@
   "name": "command-trigger-bar",
   "title": "Command Trigger Bar",
   "description": "A command-palette trigger bar with a ⌘K hint.",
-  "dependencies": [
-    "@phosphor-icons/react"
-  ],
   "registryDependencies": [
     "badge",
+    "icons",
     "kbd",
     "utils"
   ],
   "files": [
     {
       "path": ".kumi-registry/command-trigger-bar.tsx",
-      "content": "import * as React from \"react\"\nimport { ArrowUpRight } from \"@phosphor-icons/react\"\n\nimport { cn } from \"@/lib/utils\"\n\nimport { Badge } from \"@/components/ui/badge\"\nimport { Kbd, KbdGroup } from \"@/components/ui/kbd\"\nimport { commandTriggerBarVariants, type CommandTriggerBarVariantProps } from \"./command-trigger-bar.variants\"\nimport type { CommandTriggerBarProps } from \"./command-trigger-bar.types\"\n\nfunction CommandTriggerBar({\n  placeholder = \"Search or run a command\",\n  shortcut,\n  badge,\n  onOpen,\n  onClick,\n  className,\n  variant,\n  size,\n  type = \"button\",\n  ...props\n}: CommandTriggerBarProps & CommandTriggerBarVariantProps) {\n  return (\n    <button\n      type={type}\n      data-slot=\"command-trigger-bar\"\n      aria-label=\"Open command palette\"\n      className={cn(commandTriggerBarVariants({ variant, size }), className)}\n      onClick={(event) => {\n        onClick?.(event)\n        onOpen?.()\n      }}\n      {...props}\n    >\n      <span aria-hidden=\"true\" className=\"font-dotmatrix text-muted-foreground\">\n        ⌘\n      </span>\n      <span className=\"min-w-0 flex-1 truncate text-left text-muted-foreground\">{placeholder}</span>\n      {badge ? <Badge variant=\"secondary\">{badge}</Badge> : null}\n      {shortcut ?? (\n        <KbdGroup>\n          <Kbd>⌘</Kbd>\n          <Kbd>K</Kbd>\n        </KbdGroup>\n      )}\n      <ArrowUpRight weight=\"light\" aria-hidden=\"true\" className=\"shrink-0 text-muted-foreground\" />\n    </button>\n  )\n}\n\nexport { CommandTriggerBar }\n",
+      "content": "import * as React from \"react\"\nimport { ArrowUpRightIcon as ArrowUpRight } from \"@/lib/icons\"\n\nimport { cn } from \"@/lib/utils\"\n\nimport { Badge } from \"@/components/ui/badge\"\nimport { Kbd, KbdGroup } from \"@/components/ui/kbd\"\nimport { commandTriggerBarVariants, type CommandTriggerBarVariantProps } from \"./command-trigger-bar.variants\"\nimport type { CommandTriggerBarProps } from \"./command-trigger-bar.types\"\n\nfunction CommandTriggerBar({\n  placeholder = \"Search or run a command\",\n  shortcut,\n  badge,\n  onOpen,\n  onClick,\n  className,\n  variant,\n  size,\n  type = \"button\",\n  ...props\n}: CommandTriggerBarProps & CommandTriggerBarVariantProps) {\n  return (\n    <button\n      type={type}\n      data-slot=\"command-trigger-bar\"\n      aria-label=\"Open command palette\"\n      className={cn(commandTriggerBarVariants({ variant, size }), className)}\n      onClick={(event) => {\n        onClick?.(event)\n        onOpen?.()\n      }}\n      {...props}\n    >\n      <span aria-hidden=\"true\" className=\"font-dotmatrix text-muted-foreground\">\n        ⌘\n      </span>\n      <span className=\"min-w-0 flex-1 truncate text-left text-muted-foreground\">{placeholder}</span>\n      {badge ? <Badge variant=\"secondary\">{badge}</Badge> : null}\n      {shortcut ?? (\n        <KbdGroup>\n          <Kbd>⌘</Kbd>\n          <Kbd>K</Kbd>\n        </KbdGroup>\n      )}\n      <ArrowUpRight weight=\"light\" aria-hidden=\"true\" className=\"shrink-0 text-muted-foreground\" />\n    </button>\n  )\n}\n\nexport { CommandTriggerBar }\n",
       "type": "registry:ui"
     }
   ],

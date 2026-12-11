@@ -13,9 +13,19 @@
       "type": "registry:ui"
     }
   ],
-  "tags": ["conversation", "prompts", "follow-up", "chips"],
-  "dependencies": ["@phosphor-icons/react", "class-variance-authority"],
-  "registryDependencies": ["@kumi/utils"],
+  "tags": [
+    "conversation",
+    "prompts",
+    "follow-up",
+    "chips"
+  ],
+  "dependencies": [
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "@kumi/icons",
+    "@kumi/utils"
+  ],
   "capabilities": {
     "ssr": true,
     "darkMode": true,
@@ -24,7 +34,13 @@
     "reducedMotion": true
   },
   "variants": {
-    "variant": ["default", "quiet"],
-    "size": ["sm", "md"]
+    "variant": [
+      "default",
+      "quiet"
+    ],
+    "size": [
+      "sm",
+      "md"
+    ]
   }
 }

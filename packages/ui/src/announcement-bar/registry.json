@@ -7,7 +7,12 @@
   "category": "Overlays",
   "version": "0.1.0",
   "status": "stable",
-  "tags": ["announcement-bar", "strip", "link", "dismissible"],
+  "tags": [
+    "announcement-bar",
+    "strip",
+    "link",
+    "dismissible"
+  ],
   "files": [
     {
       "path": "packages/ui/src/announcement-bar/announcement-bar.tsx",
@@ -21,10 +26,27 @@
     "responsive": true,
     "reducedMotion": true
   },
-  "dependencies": ["@base-ui/react", "@phosphor-icons/react", "class-variance-authority"],
-  "registryDependencies": ["@kumi/icons", "@kumi/utils", "badge", "button"],
+  "dependencies": [
+    "@base-ui/react",
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "@kumi/icons",
+    "@kumi/utils",
+    "badge",
+    "button"
+  ],
   "variants": {
-    "variant": ["default", "brand", "success", "warning", "error"],
-    "size": ["sm", "default"]
+    "variant": [
+      "default",
+      "brand",
+      "success",
+      "warning",
+      "error"
+    ],
+    "size": [
+      "sm",
+      "default"
+    ]
   }
 }

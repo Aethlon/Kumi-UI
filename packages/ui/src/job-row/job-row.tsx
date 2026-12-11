@@ -1,5 +1,12 @@
 import * as React from "react"
-import { ArrowClockwise, CheckCircle, CircleNotch, Clock, Warning, XCircle } from "@phosphor-icons/react"
+import {
+  ArrowClockwiseIcon as ArrowClockwise,
+  CircleCheckIcon as CheckCircle,
+  Loader2Icon as CircleNotch,
+  ClockIcon as Clock,
+  TriangleAlertIcon as Warning,
+  OctagonXIcon as XCircle,
+} from "@kumi/icons"
 
 import { cn } from "@kumi/utils"
 

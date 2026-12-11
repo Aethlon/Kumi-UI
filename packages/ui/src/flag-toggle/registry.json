@@ -20,11 +20,30 @@
     "responsive": true,
     "reducedMotion": true
   },
-  "dependencies": ["class-variance-authority", "@phosphor-icons/react"],
-  "registryDependencies": ["@kumi/utils", "@kumi/switch", "@kumi/badge"],
+  "dependencies": [
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "@kumi/badge",
+    "@kumi/icons",
+    "@kumi/switch",
+    "@kumi/utils"
+  ],
   "variants": {
-    "variant": ["default", "plain"],
-    "size": ["sm", "md", "lg"]
+    "variant": [
+      "default",
+      "plain"
+    ],
+    "size": [
+      "sm",
+      "md",
+      "lg"
+    ]
   },
-  "tags": ["flag-toggle", "developer", "feature-flag", "switch"]
+  "tags": [
+    "flag-toggle",
+    "developer",
+    "feature-flag",
+    "switch"
+  ]
 }

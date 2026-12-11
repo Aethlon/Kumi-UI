@@ -7,7 +7,13 @@
   "category": "Developer",
   "version": "0.1.0",
   "status": "stable",
-  "tags": ["schedule", "week", "calendar", "jobs", "developer"],
+  "tags": [
+    "schedule",
+    "week",
+    "calendar",
+    "jobs",
+    "developer"
+  ],
   "files": [
     {
       "path": "packages/ui/src/schedule-view/schedule-view.tsx",
@@ -21,10 +27,22 @@
     "responsive": true,
     "reducedMotion": true
   },
-  "dependencies": ["@phosphor-icons/react", "class-variance-authority"],
-  "registryDependencies": ["@kumi/utils"],
+  "dependencies": [
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "@kumi/icons",
+    "@kumi/utils"
+  ],
   "variants": {
-    "variant": ["default", "quiet"],
-    "size": ["sm", "md", "lg"]
+    "variant": [
+      "default",
+      "quiet"
+    ],
+    "size": [
+      "sm",
+      "md",
+      "lg"
+    ]
   }
 }

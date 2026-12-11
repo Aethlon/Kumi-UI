@@ -1,7 +1,7 @@
 "use client"
 
 import * as React from "react"
-import { ArrowDown } from "@phosphor-icons/react"
+import { ArrowDownIcon as ArrowDown } from "@kumi/icons"
 
 import { cn } from "@kumi/utils"
 

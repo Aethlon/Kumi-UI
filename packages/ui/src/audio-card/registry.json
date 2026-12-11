@@ -13,9 +13,20 @@
       "type": "registry:ui"
     }
   ],
-  "tags": ["audio", "card", "waveform", "player", "generative"],
-  "dependencies": ["@phosphor-icons/react"],
-  "registryDependencies": ["button", "badge", "progress", "utils"],
+  "tags": [
+    "audio",
+    "card",
+    "waveform",
+    "player",
+    "generative"
+  ],
+  "registryDependencies": [
+    "@kumi/icons",
+    "badge",
+    "button",
+    "progress",
+    "utils"
+  ],
   "capabilities": {
     "ssr": true,
     "darkMode": true,
@@ -24,7 +35,15 @@
     "reducedMotion": true
   },
   "variants": {
-    "variant": ["default", "quiet", "muted"],
-    "size": ["sm", "md", "lg"]
+    "variant": [
+      "default",
+      "quiet",
+      "muted"
+    ],
+    "size": [
+      "sm",
+      "md",
+      "lg"
+    ]
   }
 }

@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react"
-import { Clock } from "@phosphor-icons/react"
+import { ClockIcon as Clock } from "@kumi/icons"
 
 import { cn } from "@kumi/utils"
 

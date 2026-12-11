@@ -1,5 +1,10 @@
 import * as React from "react"
-import { ArrowRight, CheckCircle, Sparkle, XCircle } from "@phosphor-icons/react"
+import {
+  ArrowRightIcon as ArrowRight,
+  CircleCheckIcon as CheckCircle,
+  SparkleIcon as Sparkle,
+  OctagonXIcon as XCircle,
+} from "@kumi/icons"
 
 import { Badge } from "../badge/badge"
 import { Button } from "../button/button"

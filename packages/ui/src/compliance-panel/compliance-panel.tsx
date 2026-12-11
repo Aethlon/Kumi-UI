@@ -1,11 +1,11 @@
 import * as React from "react"
 import {
-  CheckCircle,
-  Clock,
-  ShieldCheck,
-  ShieldWarning,
-  XCircle,
-} from "@phosphor-icons/react"
+  CircleCheckIcon as CheckCircle,
+  ClockIcon as Clock,
+  ShieldCheckIcon as ShieldCheck,
+  ShieldWarningIcon as ShieldWarning,
+  OctagonXIcon as XCircle,
+} from "@kumi/icons"
 
 import { Badge } from "../badge/badge"
 import { Button } from "../button/button"

@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react"
-import { Minus, Plus } from "@phosphor-icons/react"
+import { MinusIcon as Minus, PlusIcon as Plus } from "@kumi/icons"
 
 import { CostPanel } from "@kumi/ui/cost-panel"
 

@@ -1,5 +1,4 @@
 import * as React from "react"
-import { Timer } from "@phosphor-icons/react"
 import { motion, useReducedMotion } from "motion/react"
 
 import { ApprovalCard } from "../approval-card/approval-card"
@@ -11,7 +10,7 @@ import { Stat } from "../stat/stat"
 import { StatusIndicator, type Status } from "../status-indicator/status-indicator"
 import { TaskChecklist } from "../task-checklist/task-checklist"
 import { easeSnappy } from "@kumi/ui/motion"
-import { TriangleAlertIcon } from "@kumi/icons"
+import { TriangleAlertIcon, TimerIcon as Timer } from "@kumi/icons"
 import { cn } from "@kumi/utils"
 
 interface AgentMonitorFinishedStep {

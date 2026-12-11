@@ -13,8 +13,15 @@
       "type": "registry:ui"
     }
   ],
-  "dependencies": ["@phosphor-icons/react", "class-variance-authority"],
-  "registryDependencies": ["@kumi/icons", "@kumi/utils", "badge", "button"],
+  "dependencies": [
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "@kumi/icons",
+    "@kumi/utils",
+    "badge",
+    "button"
+  ],
   "capabilities": {
     "ssr": true,
     "darkMode": true,
@@ -22,9 +29,21 @@
     "responsive": true,
     "reducedMotion": true
   },
-  "tags": ["code", "header", "filename", "editor"],
+  "tags": [
+    "code",
+    "header",
+    "filename",
+    "editor"
+  ],
   "variants": {
-    "variant": ["bar", "plain", "card"],
-    "density": ["default", "compact"]
+    "variant": [
+      "bar",
+      "plain",
+      "card"
+    ],
+    "density": [
+      "default",
+      "compact"
+    ]
   }
 }

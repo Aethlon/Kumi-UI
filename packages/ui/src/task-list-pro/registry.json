@@ -13,8 +13,13 @@
       "type": "registry:ui"
     }
   ],
-  "dependencies": ["@phosphor-icons/react", "class-variance-authority"],
-  "registryDependencies": ["checkbox"],
+  "dependencies": [
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "@kumi/icons",
+    "checkbox"
+  ],
   "capabilities": {
     "ssr": true,
     "darkMode": true,
@@ -23,7 +28,15 @@
     "reducedMotion": true
   },
   "variants": {
-    "variant": ["card", "plain"],
-    "priority": ["low", "normal", "high", "urgent"]
+    "variant": [
+      "card",
+      "plain"
+    ],
+    "priority": [
+      "low",
+      "normal",
+      "high",
+      "urgent"
+    ]
   }
 }

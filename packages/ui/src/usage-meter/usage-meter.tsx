@@ -1,4 +1,4 @@
-import { Warning } from "@phosphor-icons/react"
+import { TriangleAlertIcon as Warning } from "@kumi/icons"
 
 import { Sparkline } from "../sparkline/sparkline"
 import { cn } from "@kumi/utils"

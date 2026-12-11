@@ -1,5 +1,5 @@
 import * as React from "react"
-import { Heart } from "@phosphor-icons/react"
+import { HeartIcon as Heart } from "@kumi/icons"
 
 import { cn } from "@kumi/utils"
 

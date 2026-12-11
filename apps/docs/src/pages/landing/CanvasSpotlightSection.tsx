@@ -1,4 +1,9 @@
-import { ArrowUpRight, Graph, MagnifyingGlass, Play } from "@phosphor-icons/react"
+import {
+  ArrowUpRightIcon as ArrowUpRight,
+  GraphIcon as Graph,
+  SearchIcon as MagnifyingGlass,
+  PlayIcon as Play,
+} from "@kumi/icons"
 
 import { Button } from "@kumi/ui/button"
 import { NodeCanvas } from "@kumi/ui/node-canvas"

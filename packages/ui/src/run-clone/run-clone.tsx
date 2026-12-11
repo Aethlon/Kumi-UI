@@ -1,5 +1,5 @@
 import * as React from "react"
-import { Check, CopySimple, X } from "@phosphor-icons/react"
+import { CheckIcon as Check, CopySimpleIcon as CopySimple, XIcon as X } from "@kumi/icons"
 import { AnimatePresence, motion, useReducedMotion } from "motion/react"
 
 import { AgentSurfaceHeader } from "../agent-ui"

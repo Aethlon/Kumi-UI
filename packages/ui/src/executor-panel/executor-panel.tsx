@@ -1,4 +1,8 @@
-import { ArrowRight, TerminalWindow, Wrench } from "@phosphor-icons/react"
+import {
+  ArrowRightIcon as ArrowRight,
+  TerminalWindowIcon as TerminalWindow,
+  WrenchIcon as Wrench,
+} from "@kumi/icons"
 
 import {
   AgentStatusPill,

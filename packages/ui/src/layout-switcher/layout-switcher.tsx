@@ -1,6 +1,10 @@
 import * as React from "react"
-import { List, SidebarSimple, Square } from "@phosphor-icons/react"
-import type { Icon as PhosphorIcon } from "@phosphor-icons/react"
+import {
+  PlainListIcon as List,
+  PanelLeftCloseIcon as SidebarSimple,
+  SquareIcon as Square,
+  type IconComponent as PhosphorIcon,
+} from "@kumi/icons"
 
 import { cn } from "@kumi/utils"
 import { ToggleGroup, ToggleGroupItem } from "../toggle-group/toggle-group"

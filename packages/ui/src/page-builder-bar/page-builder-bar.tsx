@@ -1,15 +1,15 @@
 import * as React from "react"
 import {
-  ArrowClockwise,
-  ArrowCounterClockwise,
-  Check,
-  CircleNotch,
-  Desktop,
-  DeviceMobile,
-  DeviceTablet,
-  UploadSimple,
-} from "@phosphor-icons/react"
-import type { Icon as PhosphorIcon } from "@phosphor-icons/react"
+  ArrowClockwiseIcon as ArrowClockwise,
+  ArrowCounterClockwiseIcon as ArrowCounterClockwise,
+  CheckIcon as Check,
+  Loader2Icon as CircleNotch,
+  DesktopIcon as Desktop,
+  DeviceMobileIcon as DeviceMobile,
+  DeviceTabletIcon as DeviceTablet,
+  UploadSimpleIcon as UploadSimple,
+  type IconComponent as PhosphorIcon,
+} from "@kumi/icons"
 
 import { cn } from "@kumi/utils"
 import { Badge } from "../badge/badge"

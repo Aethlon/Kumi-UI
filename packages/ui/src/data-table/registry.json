@@ -21,6 +21,7 @@
     "reducedMotion": true
   },
   "registryDependencies": [
+    "@kumi/icons",
     "button",
     "search-input",
     "table"

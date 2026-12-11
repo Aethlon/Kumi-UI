@@ -1,11 +1,11 @@
 import * as React from "react"
 import {
-  CornersOut,
-  Pause,
-  Play,
-  SpeakerHigh,
-  SpeakerSlash,
-} from "@phosphor-icons/react"
+  CornersOutIcon as CornersOut,
+  PauseIcon as Pause,
+  PlayIcon as Play,
+  SpeakerHighIcon as SpeakerHigh,
+  SpeakerSlashIcon as SpeakerSlash,
+} from "@kumi/icons"
 
 import { cn } from "@kumi/utils"
 

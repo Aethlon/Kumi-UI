@@ -1,7 +1,6 @@
 import * as React from "react"
-import { PencilSimple } from "@phosphor-icons/react"
 
-import { CheckIcon } from "@kumi/icons"
+import { CheckIcon, PencilSimpleIcon as PencilSimple } from "@kumi/icons"
 import { cn } from "@kumi/utils"
 
 import { Avatar, AvatarFallback, AvatarImage } from "../avatar/avatar"

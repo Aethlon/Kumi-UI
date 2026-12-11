@@ -1,5 +1,5 @@
 import * as React from "react"
-import { ArrowRight, Sparkle } from "@phosphor-icons/react"
+import { ArrowRightIcon as ArrowRight, SparkleIcon as Sparkle } from "@kumi/icons"
 
 import { cn } from "@kumi/utils"
 

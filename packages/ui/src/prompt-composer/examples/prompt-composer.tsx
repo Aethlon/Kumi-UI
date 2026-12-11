@@ -1,5 +1,5 @@
 import * as React from "react"
-import { Paperclip } from "@phosphor-icons/react"
+import { PaperclipIcon as Paperclip } from "@kumi/icons"
 
 import { AgentModeSelector } from "@kumi/ui/agent-mode-selector"
 import { AttachmentTray, type Attachment } from "@kumi/ui/attachment-tray"

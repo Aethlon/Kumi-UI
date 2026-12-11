@@ -1,5 +1,9 @@
 import * as React from "react"
-import { BookOpen, CaretLeft, CaretRight } from "@phosphor-icons/react"
+import {
+  BookOpenIcon as BookOpen,
+  ChevronLeftIcon as CaretLeft,
+  ChevronRightIcon as CaretRight,
+} from "@kumi/icons"
 
 import {
   AgentStatusPill,

@@ -1,14 +1,14 @@
 import * as React from "react"
 import {
-  CheckCircle,
-  FileText,
-  MinusCircle,
-  Question,
-  Scales,
-  ThumbsDown,
-  ThumbsUp,
-  XCircle,
-} from "@phosphor-icons/react"
+  CircleCheckIcon as CheckCircle,
+  FileTextIcon as FileText,
+  MinusCircleIcon as MinusCircle,
+  QuestionIcon as Question,
+  ScalesIcon as Scales,
+  ThumbsDownIcon as ThumbsDown,
+  ThumbsUpIcon as ThumbsUp,
+  OctagonXIcon as XCircle,
+} from "@kumi/icons"
 
 import { Badge } from "../badge/badge"
 import { Button } from "../button/button"

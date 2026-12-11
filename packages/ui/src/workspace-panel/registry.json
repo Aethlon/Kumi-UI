@@ -21,13 +21,31 @@
     "reducedMotion": true
   },
   "dependencies": [
-    "class-variance-authority",
-    "@phosphor-icons/react"
+    "class-variance-authority"
   ],
-  "registryDependencies": ["@kumi/utils", "avatar", "badge", "button"],
+  "registryDependencies": [
+    "@kumi/icons",
+    "@kumi/utils",
+    "avatar",
+    "badge",
+    "button"
+  ],
   "variants": {
-    "variant": ["default", "quiet"],
-    "size": ["sm", "md", "lg"]
+    "variant": [
+      "default",
+      "quiet"
+    ],
+    "size": [
+      "sm",
+      "md",
+      "lg"
+    ]
   },
-  "tags": ["workspace-panel", "agents", "members", "telemetry", "storage-meter"]
+  "tags": [
+    "workspace-panel",
+    "agents",
+    "members",
+    "telemetry",
+    "storage-meter"
+  ]
 }

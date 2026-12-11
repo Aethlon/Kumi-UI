@@ -1,5 +1,12 @@
 import * as React from "react"
-import { CheckCircle, CircleNotch, Clock, Hammer, Minus, XCircle } from "@phosphor-icons/react"
+import {
+  CircleCheckIcon as CheckCircle,
+  Loader2Icon as CircleNotch,
+  ClockIcon as Clock,
+  HammerIcon as Hammer,
+  MinusIcon as Minus,
+  OctagonXIcon as XCircle,
+} from "@kumi/icons"
 
 import { Badge } from "../badge/badge"
 import { Button } from "../button/button"

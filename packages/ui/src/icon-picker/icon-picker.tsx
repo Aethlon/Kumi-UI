@@ -1,19 +1,19 @@
 import * as React from "react"
 import {
-  Bell,
-  Bookmark,
-  Calendar,
-  CaretDown,
-  ChatCircle,
-  Clock,
-  Gear,
-  Heart,
-  House,
-  MagnifyingGlass,
-  Star,
-  User,
-  type Icon as PhosphorIcon,
-} from "@phosphor-icons/react"
+  BellIcon as Bell,
+  BookmarkIcon as Bookmark,
+  CalendarIcon as Calendar,
+  ChevronDownIcon as CaretDown,
+  ChatCircleIcon as ChatCircle,
+  ClockIcon as Clock,
+  SettingsIcon as Gear,
+  HeartIcon as Heart,
+  HouseIcon as House,
+  SearchIcon as MagnifyingGlass,
+  StarIcon as Star,
+  UserIcon as User,
+  type IconComponent as PhosphorIcon,
+} from "@kumi/icons"
 
 import { cn } from "@kumi/utils"
 

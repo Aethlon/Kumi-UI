@@ -21,13 +21,25 @@
     "reducedMotion": true
   },
   "dependencies": [
-    "class-variance-authority",
-    "@phosphor-icons/react"
+    "class-variance-authority"
   ],
-  "registryDependencies": [],
+  "registryDependencies": [
+    "@kumi/icons"
+  ],
   "variants": {
-    "variant": ["default", "quiet"],
-    "size": ["sm", "md", "lg"]
+    "variant": [
+      "default",
+      "quiet"
+    ],
+    "size": [
+      "sm",
+      "md",
+      "lg"
+    ]
   },
-  "tags": ["delegation-chain", "agents", "runs"]
+  "tags": [
+    "delegation-chain",
+    "agents",
+    "runs"
+  ]
 }

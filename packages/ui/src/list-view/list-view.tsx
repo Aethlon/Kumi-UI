@@ -1,4 +1,4 @@
-import { List } from "@phosphor-icons/react"
+import { PlainListIcon as List } from "@kumi/icons"
 
 import { cn } from "@kumi/utils"
 

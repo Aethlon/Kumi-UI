@@ -1,5 +1,5 @@
 import * as React from "react"
-import { BookOpen } from "@phosphor-icons/react"
+import { BookOpenIcon as BookOpen } from "@kumi/icons"
 
 import {
   AgentStatusPill,

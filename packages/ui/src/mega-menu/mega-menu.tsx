@@ -1,5 +1,4 @@
 import * as React from "react"
-import { ArrowRight } from "@phosphor-icons/react"
 
 import { Button } from "../button/button"
 import {
@@ -7,7 +6,7 @@ import {
   PopoverContent,
   PopoverTrigger,
 } from "../popover/popover"
-import { ChevronDownIcon } from "@kumi/icons"
+import { ChevronDownIcon, ArrowRightIcon as ArrowRight } from "@kumi/icons"
 import { cn } from "@kumi/utils"
 
 interface MegaMenuLink {

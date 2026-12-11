@@ -1,16 +1,16 @@
-import {
-  ArrowCounterClockwise,
-  Copy,
-  DotsThree,
-  Export,
-  Eye,
-  Pause,
-  Play,
-  Square,
-} from "@phosphor-icons/react"
 
 import { cn } from "@kumi/utils"
-import { ChevronDownIcon } from "@kumi/icons"
+import {
+  ChevronDownIcon,
+  ArrowCounterClockwiseIcon as ArrowCounterClockwise,
+  CopyIcon as Copy,
+  MoreHorizontalIcon as DotsThree,
+  ExportIcon as Export,
+  EyeIcon as Eye,
+  PauseIcon as Pause,
+  PlayIcon as Play,
+  SquareIcon as Square,
+} from "@kumi/icons"
 
 import {
   DropdownMenu,

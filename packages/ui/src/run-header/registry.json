@@ -7,9 +7,22 @@
   "category": "Agents",
   "version": "0.1.0",
   "status": "stable",
-  "tags": ["agent", "run", "header", "status", "controls"],
-  "dependencies": ["@phosphor-icons/react", "class-variance-authority"],
-  "registryDependencies": ["@kumi/utils", "button", "worker-status"],
+  "tags": [
+    "agent",
+    "run",
+    "header",
+    "status",
+    "controls"
+  ],
+  "dependencies": [
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "@kumi/icons",
+    "@kumi/utils",
+    "button",
+    "worker-status"
+  ],
   "files": [
     {
       "path": "packages/ui/src/run-header/run-header.tsx",
@@ -24,6 +37,10 @@
     "reducedMotion": true
   },
   "variants": {
-    "variant": ["default", "plain", "quiet"]
+    "variant": [
+      "default",
+      "plain",
+      "quiet"
+    ]
   }
 }

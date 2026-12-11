@@ -1,15 +1,15 @@
 import * as React from "react"
 import { motion, useMotionValue, useReducedMotion, useTransform } from "motion/react"
 import {
-  ArrowCounterClockwise,
-  CaretDown,
-  CaretLeft,
-  CaretRight,
-  Check,
-  PencilSimple,
-  ShieldCheck,
-  X,
-} from "@phosphor-icons/react"
+  ArrowCounterClockwiseIcon as ArrowCounterClockwise,
+  ChevronDownIcon as CaretDown,
+  ChevronLeftIcon as CaretLeft,
+  ChevronRightIcon as CaretRight,
+  CheckIcon as Check,
+  PencilSimpleIcon as PencilSimple,
+  ShieldCheckIcon as ShieldCheck,
+  XIcon as X,
+} from "@kumi/icons"
 
 import {
   AgentMark,

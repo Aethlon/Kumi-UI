@@ -7,9 +7,20 @@
   "category": "Agents",
   "version": "0.1.0",
   "status": "stable",
-  "tags": ["agent", "steering", "notes", "interrupt", "plan"],
-  "dependencies": ["@phosphor-icons/react"],
-  "registryDependencies": ["@kumi/utils", "agent-ui", "button", "input"],
+  "tags": [
+    "agent",
+    "steering",
+    "notes",
+    "interrupt",
+    "plan"
+  ],
+  "registryDependencies": [
+    "@kumi/icons",
+    "@kumi/utils",
+    "agent-ui",
+    "button",
+    "input"
+  ],
   "files": [
     {
       "path": "packages/ui/src/agent-steering/agent-steering.tsx",

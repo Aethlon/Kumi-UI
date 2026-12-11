@@ -3,7 +3,7 @@
   "name": "checkpoint-detail",
   "type": "registry:ui",
   "title": "Checkpoint detail",
-  "description": "One checkpoint in full \u2014 identity, step, branch and author \u2014 with a restore action.",
+  "description": "One checkpoint in full — identity, step, branch and author — with a restore action.",
   "category": "Agents",
   "version": "0.1.0",
   "status": "stable",
@@ -21,13 +21,13 @@
     "reducedMotion": true
   },
   "dependencies": [
-    "@phosphor-icons/react",
     "class-variance-authority"
   ],
   "registryDependencies": [
-    "button",
+    "@kumi/icons",
+    "avatar",
     "badge",
-    "avatar"
+    "button"
   ],
   "variants": {
     "density": [
@@ -35,5 +35,11 @@
       "compact"
     ]
   },
-  "tags": ["checkpoint-detail", "agents", "checkpoint", "restore", "snapshot"]
+  "tags": [
+    "checkpoint-detail",
+    "agents",
+    "checkpoint",
+    "restore",
+    "snapshot"
+  ]
 }

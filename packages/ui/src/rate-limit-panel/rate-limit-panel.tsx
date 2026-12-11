@@ -1,6 +1,6 @@
 import * as React from "react"
 import { Progress as ProgressPrimitive } from "@base-ui/react/progress"
-import { Clock, Timer } from "@phosphor-icons/react"
+import { ClockIcon as Clock, TimerIcon as Timer } from "@kumi/icons"
 
 import { cn } from "@kumi/utils"
 

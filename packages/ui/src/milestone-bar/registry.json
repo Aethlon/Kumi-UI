@@ -7,9 +7,22 @@
   "category": "Data display",
   "version": "0.1.0",
   "status": "stable",
-  "tags": ["milestone", "timeline", "roadmap", "progress", "diamond"],
-  "dependencies": ["@phosphor-icons/react", "class-variance-authority"],
-  "registryDependencies": ["@kumi/utils", "@kumi/progress", "@kumi/badge"],
+  "tags": [
+    "milestone",
+    "timeline",
+    "roadmap",
+    "progress",
+    "diamond"
+  ],
+  "dependencies": [
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "@kumi/badge",
+    "@kumi/icons",
+    "@kumi/progress",
+    "@kumi/utils"
+  ],
   "files": [
     {
       "path": "packages/ui/src/milestone-bar/milestone-bar.tsx",
@@ -24,7 +37,14 @@
     "reducedMotion": true
   },
   "variants": {
-    "variant": ["default", "quiet"],
-    "size": ["sm", "md", "lg"]
+    "variant": [
+      "default",
+      "quiet"
+    ],
+    "size": [
+      "sm",
+      "md",
+      "lg"
+    ]
   }
 }

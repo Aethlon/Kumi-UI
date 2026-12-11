@@ -1,5 +1,10 @@
 import * as React from "react"
-import { BellRinging, Check, Warning, WarningOctagon } from "@phosphor-icons/react"
+import {
+  BellRingingIcon as BellRinging,
+  CheckIcon as Check,
+  TriangleAlertIcon as Warning,
+  WarningOctagonIcon as WarningOctagon,
+} from "@kumi/icons"
 
 import { Badge } from "../badge/badge"
 import { Button } from "../button/button"

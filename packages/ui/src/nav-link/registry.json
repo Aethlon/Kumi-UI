@@ -20,11 +20,26 @@
     "responsive": true,
     "reducedMotion": true
   },
-  "dependencies": ["@phosphor-icons/react", "class-variance-authority"],
-  "registryDependencies": [],
+  "dependencies": [
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "@kumi/icons"
+  ],
   "variants": {
-    "variant": ["default", "underline", "pill"],
-    "size": ["sm", "md", "lg"],
-    "active": [true, false]
+    "variant": [
+      "default",
+      "underline",
+      "pill"
+    ],
+    "size": [
+      "sm",
+      "md",
+      "lg"
+    ],
+    "active": [
+      true,
+      false
+    ]
   }
 }

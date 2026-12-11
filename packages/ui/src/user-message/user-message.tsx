@@ -1,6 +1,5 @@
-import { Checks } from "@phosphor-icons/react"
 
-import { CheckIcon, Loader2Icon } from "@kumi/icons"
+import { CheckIcon, Loader2Icon, ChecksIcon as Checks } from "@kumi/icons"
 import { cn } from "@kumi/utils"
 
 import { ChatBubble } from "../chat-bubble/chat-bubble"

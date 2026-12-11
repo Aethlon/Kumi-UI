@@ -1,6 +1,10 @@
 import type * as React from "react"
 import { cva, type VariantProps } from "class-variance-authority"
-import { CurrencyDollar, TrendDown, TrendUp } from "@phosphor-icons/react"
+import {
+  CurrencyDollarIcon as CurrencyDollar,
+  TrendDownIcon as TrendDown,
+  TrendUpIcon as TrendUp,
+} from "@kumi/icons"
 
 import { cn } from "@kumi/utils"
 

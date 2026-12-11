@@ -1,5 +1,8 @@
 import * as React from "react"
-import { ArrowBendDownRight, TreeStructure } from "@phosphor-icons/react"
+import {
+  ArrowBendDownRightIcon as ArrowBendDownRight,
+  ListTreeIcon as TreeStructure,
+} from "@kumi/icons"
 
 import { AgentMark, AgentStatusPill, AgentSurfaceHeader } from "../agent-ui"
 import { cn } from "@kumi/utils"

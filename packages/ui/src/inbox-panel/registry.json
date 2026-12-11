@@ -21,14 +21,14 @@
     "reducedMotion": true
   },
   "dependencies": [
-    "class-variance-authority",
-    "@phosphor-icons/react"
+    "class-variance-authority"
   ],
   "registryDependencies": [
+    "@kumi/icons",
     "@kumi/utils",
-    "button",
+    "avatar",
     "badge",
-    "avatar"
+    "button"
   ],
   "variants": {
     "variant": [

@@ -1,5 +1,5 @@
 import * as React from "react"
-import { LinkSimple } from "@phosphor-icons/react"
+import { LinkSimpleIcon as LinkSimple } from "@kumi/icons"
 
 import { CitationCard } from "../citation-card/citation-card"
 import { cn } from "@kumi/utils"

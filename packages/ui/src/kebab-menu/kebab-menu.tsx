@@ -1,4 +1,10 @@
-import { Archive, DotsThreeVertical, PencilSimple, ShareNetwork, Trash } from "@phosphor-icons/react"
+import {
+  ArchiveIcon as Archive,
+  DotsThreeVerticalIcon as DotsThreeVertical,
+  PencilSimpleIcon as PencilSimple,
+  ShareNetworkIcon as ShareNetwork,
+  TrashIcon as Trash,
+} from "@kumi/icons"
 
 import { cn } from "@kumi/utils"
 import { Button } from "../button/button"

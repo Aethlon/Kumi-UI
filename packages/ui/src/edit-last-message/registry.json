@@ -7,9 +7,17 @@
   "category": "Composer",
   "version": "0.1.0",
   "status": "stable",
-  "tags": ["composer", "edit", "message", "inline"],
+  "tags": [
+    "composer",
+    "edit",
+    "message",
+    "inline"
+  ],
   "files": [
-    { "path": "packages/ui/src/edit-last-message/edit-last-message.tsx", "type": "registry:ui" }
+    {
+      "path": "packages/ui/src/edit-last-message/edit-last-message.tsx",
+      "type": "registry:ui"
+    }
   ],
   "capabilities": {
     "ssr": true,
@@ -18,7 +26,24 @@
     "responsive": true,
     "reducedMotion": true
   },
-  "variants": { "variant": ["default", "compact"], "size": ["sm", "md"] },
-  "dependencies": ["@phosphor-icons/react", "class-variance-authority"],
-  "registryDependencies": ["badge", "button", "textarea", "@kumi/utils"]
+  "variants": {
+    "variant": [
+      "default",
+      "compact"
+    ],
+    "size": [
+      "sm",
+      "md"
+    ]
+  },
+  "dependencies": [
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "@kumi/icons",
+    "@kumi/utils",
+    "badge",
+    "button",
+    "textarea"
+  ]
 }

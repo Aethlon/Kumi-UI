@@ -7,7 +7,13 @@
   "category": "Overlays",
   "version": "0.1.0",
   "status": "stable",
-  "tags": ["popover", "overlay", "tour", "onboarding", "steps"],
+  "tags": [
+    "popover",
+    "overlay",
+    "tour",
+    "onboarding",
+    "steps"
+  ],
   "files": [
     {
       "path": "packages/ui/src/tour-popover/tour-popover.tsx",
@@ -21,7 +27,23 @@
     "responsive": true,
     "reducedMotion": true
   },
-  "dependencies": ["@base-ui/react", "class-variance-authority"],
-  "registryDependencies": ["button", "popover"],
-  "variants": { "variant": ["default", "tinted"], "size": ["sm", "md"] }
+  "dependencies": [
+    "@base-ui/react",
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "@kumi/icons",
+    "button",
+    "popover"
+  ],
+  "variants": {
+    "variant": [
+      "default",
+      "tinted"
+    ],
+    "size": [
+      "sm",
+      "md"
+    ]
+  }
 }

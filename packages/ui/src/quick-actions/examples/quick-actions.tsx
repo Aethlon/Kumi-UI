@@ -1,5 +1,10 @@
 import * as React from "react"
-import { FileText, PaperPlaneTilt, Plus, UploadSimple } from "@phosphor-icons/react"
+import {
+  FileTextIcon as FileText,
+  PaperPlaneTiltIcon as PaperPlaneTilt,
+  PlusIcon as Plus,
+  UploadSimpleIcon as UploadSimple,
+} from "@kumi/icons"
 
 import { QuickActions } from "@kumi/ui/quick-actions"
 

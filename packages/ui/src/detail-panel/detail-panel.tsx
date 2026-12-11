@@ -1,4 +1,4 @@
-import { Copy } from "@phosphor-icons/react"
+import { CopyIcon as Copy } from "@kumi/icons"
 
 import { cn } from "@kumi/utils"
 

@@ -1,5 +1,10 @@
 import { useEffect, useState } from "react"
-import { WifiHigh, WifiLow, WifiNone, WifiX } from "@phosphor-icons/react"
+import {
+  WifiHighIcon as WifiHigh,
+  WifiLowIcon as WifiLow,
+  WifiNoneIcon as WifiNone,
+  WifiXIcon as WifiX,
+} from "@kumi/icons"
 
 import { cn } from "@kumi/utils"
 

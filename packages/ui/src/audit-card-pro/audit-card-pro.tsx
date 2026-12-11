@@ -1,5 +1,9 @@
 import * as React from "react"
-import { CheckCircle, Fingerprint, Warning } from "@phosphor-icons/react"
+import {
+  CircleCheckIcon as CheckCircle,
+  FingerprintIcon as Fingerprint,
+  TriangleAlertIcon as Warning,
+} from "@kumi/icons"
 
 import { Avatar, AvatarFallback, AvatarImage } from "../avatar/avatar"
 import { Badge } from "../badge/badge"

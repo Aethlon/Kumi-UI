@@ -22,13 +22,13 @@
   },
   "dependencies": [
     "@base-ui/react",
-    "class-variance-authority",
-    "@phosphor-icons/react"
+    "class-variance-authority"
   ],
   "registryDependencies": [
+    "@kumi/icons",
     "@kumi/utils",
-    "hover-card",
-    "button"
+    "button",
+    "hover-card"
   ],
   "variants": {
     "variant": [

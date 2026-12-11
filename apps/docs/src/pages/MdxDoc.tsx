@@ -16,10 +16,9 @@ import {
 } from "react"
 import { createPortal } from "react-dom"
 import { MDXProvider } from "@mdx-js/react"
-import { Copy } from "@phosphor-icons/react"
 
 import { Button } from "@kumi/ui/button"
-import { CheckIcon, ChevronDownIcon } from "@kumi/icons"
+import { CheckIcon, ChevronDownIcon, CopyIcon as Copy } from "@kumi/icons"
 import { cn } from "@kumi/utils"
 
 import { CodeBlock } from "../CodeBlock"

@@ -20,11 +20,28 @@
     "responsive": true,
     "reducedMotion": true
   },
-  "dependencies": ["@phosphor-icons/react", "class-variance-authority"],
-  "registryDependencies": ["button"],
-  "tags": ["smart", "panel", "insight", "confidence", "ai"],
+  "dependencies": [
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "@kumi/icons",
+    "button"
+  ],
+  "tags": [
+    "smart",
+    "panel",
+    "insight",
+    "confidence",
+    "ai"
+  ],
   "variants": {
-    "variant": ["default", "quiet"],
-    "size": ["default", "sm"]
+    "variant": [
+      "default",
+      "quiet"
+    ],
+    "size": [
+      "default",
+      "sm"
+    ]
   }
 }

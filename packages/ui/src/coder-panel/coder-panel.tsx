@@ -1,4 +1,8 @@
-import { ArrowRight, Code, FileCode } from "@phosphor-icons/react"
+import {
+  ArrowRightIcon as ArrowRight,
+  CodeIcon as Code,
+  FileCodeIcon as FileCode,
+} from "@kumi/icons"
 
 import {
   AgentStatusPill,

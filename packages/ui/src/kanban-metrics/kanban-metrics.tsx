@@ -1,7 +1,7 @@
 "use client"
 
 import * as React from "react"
-import { Timer, Warning } from "@phosphor-icons/react"
+import { TimerIcon as Timer, TriangleAlertIcon as Warning } from "@kumi/icons"
 
 import { cn } from "@kumi/utils"
 

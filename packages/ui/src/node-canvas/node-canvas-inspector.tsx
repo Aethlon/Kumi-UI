@@ -1,4 +1,8 @@
-import { ArrowRight, LinkBreak, Trash } from "@phosphor-icons/react"
+import {
+  ArrowRightIcon as ArrowRight,
+  LinkBreakIcon as LinkBreak,
+  TrashIcon as Trash,
+} from "@kumi/icons"
 
 import { AgentMark, AgentStatusPill } from "../agent-ui"
 import { Button } from "../button/button"

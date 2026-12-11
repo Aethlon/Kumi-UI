@@ -2,7 +2,7 @@
 
 import * as React from "react"
 import { Toast as ToastPrimitive } from "@base-ui/react/toast"
-import { Check, CircleNotch, Info } from "@phosphor-icons/react"
+import { CheckIcon as Check, Loader2Icon as CircleNotch, InfoIcon as Info } from "@kumi/icons"
 
 import { cn } from "@kumi/utils"
 import { Button } from "../button/button"

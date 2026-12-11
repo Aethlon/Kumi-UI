@@ -12,9 +12,9 @@ npx shadcn@latest add @kumi/nav-item
 
 ```tsx
 import { NavItem } from "@kumi/ui/nav-item"
-import { Bell } from "@phosphor-icons/react"
+import { BellIcon } from "@kumi/icons"
 
-<NavItem href="/inbox" icon={<Bell weight="light" />} badge={3} description="3 unread">
+<NavItem href="/inbox" icon={<BellIcon weight="light" />} badge={3} description="3 unread">
   Inbox
 </NavItem>
 ```

@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react"
-import { CheckCircle, Hand } from "@phosphor-icons/react"
+import { CircleCheckIcon as CheckCircle, HandIcon as Hand } from "@kumi/icons"
 
 import { AgentMark, AgentSurface, AgentSurfaceHeader } from "../agent-ui"
 import { Badge } from "../badge/badge"

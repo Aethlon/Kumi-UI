@@ -1,5 +1,5 @@
 import * as React from "react"
-import { ClockCounterClockwise } from "@phosphor-icons/react"
+import { ClockCounterClockwiseIcon as ClockCounterClockwise } from "@kumi/icons"
 
 import { AuditCardPro } from "../audit-card-pro/audit-card-pro"
 import { Button } from "../button/button"

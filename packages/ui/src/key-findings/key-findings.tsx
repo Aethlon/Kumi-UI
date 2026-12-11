@@ -1,4 +1,11 @@
-import { Flag, Info, ListNumbers, Minus, Sparkle, WarningCircle } from "@phosphor-icons/react"
+import {
+  FlagIcon as Flag,
+  InfoIcon as Info,
+  ListNumbersIcon as ListNumbers,
+  MinusIcon as Minus,
+  SparkleIcon as Sparkle,
+  WarningCircleIcon as WarningCircle,
+} from "@kumi/icons"
 
 import { cn } from "@kumi/utils"
 

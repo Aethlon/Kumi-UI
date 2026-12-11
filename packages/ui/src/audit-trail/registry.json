@@ -20,11 +20,31 @@
     "responsive": true,
     "reducedMotion": true
   },
-  "dependencies": ["@phosphor-icons/react", "class-variance-authority"],
-  "registryDependencies": ["audit-card-pro", "button"],
+  "dependencies": [
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "@kumi/icons",
+    "audit-card-pro",
+    "button"
+  ],
   "variants": {
-    "variant": ["default", "muted", "quiet"],
-    "size": ["sm", "default", "lg"]
+    "variant": [
+      "default",
+      "muted",
+      "quiet"
+    ],
+    "size": [
+      "sm",
+      "default",
+      "lg"
+    ]
   },
-  "tags": ["audit-trail", "intelligence", "audit", "timeline", "provenance"]
+  "tags": [
+    "audit-trail",
+    "intelligence",
+    "audit",
+    "timeline",
+    "provenance"
+  ]
 }

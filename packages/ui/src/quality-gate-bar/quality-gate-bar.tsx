@@ -1,7 +1,12 @@
 import type * as React from "react"
 import { Progress as ProgressPrimitive } from "@base-ui/react/progress"
 import { cva, type VariantProps } from "class-variance-authority"
-import { CheckCircle, ListChecks, Minus, XCircle } from "@phosphor-icons/react"
+import {
+  CircleCheckIcon as CheckCircle,
+  ListChecksIcon as ListChecks,
+  MinusIcon as Minus,
+  OctagonXIcon as XCircle,
+} from "@kumi/icons"
 
 import { cn } from "@kumi/utils"
 

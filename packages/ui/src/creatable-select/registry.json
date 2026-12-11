@@ -13,13 +13,13 @@
     "form"
   ],
   "dependencies": [
-    "class-variance-authority",
-    "@phosphor-icons/react"
+    "class-variance-authority"
   ],
   "registryDependencies": [
-    "utils",
+    "@kumi/icons",
+    "icons",
     "input",
-    "icons"
+    "utils"
   ],
   "capabilities": {
     "ssr": true,

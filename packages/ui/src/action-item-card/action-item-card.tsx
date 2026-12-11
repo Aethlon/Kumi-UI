@@ -1,5 +1,5 @@
 import * as React from "react"
-import { CalendarBlank, User } from "@phosphor-icons/react"
+import { CalendarBlankIcon as CalendarBlank, UserIcon as User } from "@kumi/icons"
 
 import { cn } from "@kumi/utils"
 

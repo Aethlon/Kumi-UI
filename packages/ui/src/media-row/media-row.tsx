@@ -1,5 +1,9 @@
 import * as React from "react"
-import { CaretLeft, CaretRight, VideoCamera } from "@phosphor-icons/react"
+import {
+  ChevronLeftIcon as CaretLeft,
+  ChevronRightIcon as CaretRight,
+  VideoCameraIcon as VideoCamera,
+} from "@kumi/icons"
 
 import { useLongPress } from "@kumi/hooks"
 import { cn } from "@kumi/utils"

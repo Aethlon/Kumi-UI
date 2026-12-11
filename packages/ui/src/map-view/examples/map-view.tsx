@@ -1,5 +1,5 @@
 import * as React from "react"
-import { Crosshair } from "@phosphor-icons/react"
+import { CrosshairIcon as Crosshair } from "@kumi/icons"
 
 import { MapView, type MapPin } from "@kumi/ui/map-view"
 

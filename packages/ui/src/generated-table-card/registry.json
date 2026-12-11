@@ -20,10 +20,24 @@
     "responsive": true,
     "reducedMotion": true
   },
-  "dependencies": ["@phosphor-icons/react", "class-variance-authority"],
-  "registryDependencies": ["badge", "button", "table", "utils"],
+  "dependencies": [
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "@kumi/icons",
+    "badge",
+    "button",
+    "table",
+    "utils"
+  ],
   "variants": {
-    "variant": ["default", "quiet"],
-    "size": ["sm", "md"]
+    "variant": [
+      "default",
+      "quiet"
+    ],
+    "size": [
+      "sm",
+      "md"
+    ]
   }
 }

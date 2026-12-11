@@ -20,11 +20,28 @@
     "responsive": true,
     "reducedMotion": true
   },
-  "dependencies": ["@phosphor-icons/react", "class-variance-authority"],
-  "registryDependencies": ["agent-roster-item"],
+  "dependencies": [
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "agent-roster-item"
+  ],
   "variants": {
-    "variant": ["default", "panel", "quiet"],
-    "size": ["sm", "md", "lg"]
+    "variant": [
+      "default",
+      "panel",
+      "quiet"
+    ],
+    "size": [
+      "sm",
+      "md",
+      "lg"
+    ]
   },
-  "tags": ["swarm-view", "agents", "swarm", "roster"]
+  "tags": [
+    "swarm-view",
+    "agents",
+    "swarm",
+    "roster"
+  ]
 }

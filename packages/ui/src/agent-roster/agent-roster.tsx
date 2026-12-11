@@ -1,6 +1,6 @@
 import * as React from "react"
 import { AnimatePresence, motion, useReducedMotion } from "motion/react"
-import { ArrowRight } from "@phosphor-icons/react"
+import { ArrowRightIcon as ArrowRight } from "@kumi/icons"
 
 import { AgentMark, AgentStatusPill, type AgentPillStatus } from "../agent-ui"
 import { easeSnappy } from "@kumi/ui/motion"

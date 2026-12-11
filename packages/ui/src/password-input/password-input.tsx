@@ -1,5 +1,5 @@
 import * as React from "react"
-import { Eye, EyeSlash } from "@phosphor-icons/react"
+import { EyeIcon as Eye, EyeSlashIcon as EyeSlash } from "@kumi/icons"
 
 import {
   InputGroup,

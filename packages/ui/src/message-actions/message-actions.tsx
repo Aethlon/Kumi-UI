@@ -1,10 +1,10 @@
 import * as React from "react"
 import {
-  ArrowClockwise,
-  CopySimple,
-  ThumbsDown,
-  ThumbsUp,
-} from "@phosphor-icons/react"
+  ArrowClockwiseIcon as ArrowClockwise,
+  CopySimpleIcon as CopySimple,
+  ThumbsDownIcon as ThumbsDown,
+  ThumbsUpIcon as ThumbsUp,
+} from "@kumi/icons"
 
 import { cn } from "@kumi/utils"
 

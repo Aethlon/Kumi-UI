@@ -1,5 +1,5 @@
 import * as React from "react"
-import { Check, CircleNotch, GitFork } from "@phosphor-icons/react"
+import { CheckIcon as Check, Loader2Icon as CircleNotch, GitForkIcon as GitFork } from "@kumi/icons"
 
 import { AgentSurface, AgentSurfaceHeader, AgentTelemetryStrip } from "../agent-ui"
 import { Badge } from "../badge/badge"

@@ -14,15 +14,15 @@
     }
   ],
   "dependencies": [
-    "@phosphor-icons/react",
     "class-variance-authority"
   ],
   "registryDependencies": [
-    "utils",
+    "@kumi/icons",
     "agent-mode-selector",
     "attachment-tray",
     "button",
-    "prompt-composer"
+    "prompt-composer",
+    "utils"
   ],
   "capabilities": {
     "ssr": true,

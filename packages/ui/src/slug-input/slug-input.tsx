@@ -1,5 +1,9 @@
 import * as React from "react"
-import { Check, Hash, WarningCircle } from "@phosphor-icons/react"
+import {
+  CheckIcon as Check,
+  HashIcon as Hash,
+  WarningCircleIcon as WarningCircle,
+} from "@kumi/icons"
 
 import { InputGroup, InputGroupAddon, InputGroupInput, InputGroupText } from "../input-group/input-group"
 import { cn } from "@kumi/utils"

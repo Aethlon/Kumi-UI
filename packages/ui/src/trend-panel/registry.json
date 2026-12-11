@@ -7,15 +7,29 @@
   "category": "Intelligence",
   "version": "0.1.0",
   "status": "stable",
-  "tags": ["trend", "table", "sort", "delta", "panel", "intelligence"],
+  "tags": [
+    "trend",
+    "table",
+    "sort",
+    "delta",
+    "panel",
+    "intelligence"
+  ],
   "files": [
     {
       "path": "packages/ui/src/trend-panel/trend-panel.tsx",
       "type": "registry:ui"
     }
   ],
-  "dependencies": ["@phosphor-icons/react", "class-variance-authority"],
-  "registryDependencies": ["@kumi/badge", "@kumi/sparkline", "@kumi/utils"],
+  "dependencies": [
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "@kumi/badge",
+    "@kumi/icons",
+    "@kumi/sparkline",
+    "@kumi/utils"
+  ],
   "capabilities": {
     "ssr": true,
     "darkMode": true,
@@ -24,6 +38,9 @@
     "reducedMotion": true
   },
   "variants": {
-    "variant": ["default", "quiet"]
+    "variant": [
+      "default",
+      "quiet"
+    ]
   }
 }

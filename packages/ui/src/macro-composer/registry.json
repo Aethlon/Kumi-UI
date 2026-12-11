@@ -13,8 +13,17 @@
       "type": "registry:ui"
     }
   ],
-  "dependencies": ["class-variance-authority", "@phosphor-icons/react"],
-  "registryDependencies": ["badge", "button", "input", "textarea", "utils"],
+  "dependencies": [
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "@kumi/icons",
+    "badge",
+    "button",
+    "input",
+    "textarea",
+    "utils"
+  ],
   "capabilities": {
     "ssr": true,
     "darkMode": true,
@@ -22,9 +31,20 @@
     "responsive": true,
     "reducedMotion": true
   },
-  "tags": ["composer", "macro", "automation", "editor"],
+  "tags": [
+    "composer",
+    "macro",
+    "automation",
+    "editor"
+  ],
   "variants": {
-    "variant": ["default", "quiet"],
-    "size": ["sm", "md"]
+    "variant": [
+      "default",
+      "quiet"
+    ],
+    "size": [
+      "sm",
+      "md"
+    ]
   }
 }

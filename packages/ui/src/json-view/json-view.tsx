@@ -1,5 +1,5 @@
 import * as React from "react"
-import { CaretRight, Check, Copy } from "@phosphor-icons/react"
+import { ChevronRightIcon as CaretRight, CheckIcon as Check, CopyIcon as Copy } from "@kumi/icons"
 import { cva, type VariantProps } from "class-variance-authority"
 
 import { Badge } from "../badge/badge"

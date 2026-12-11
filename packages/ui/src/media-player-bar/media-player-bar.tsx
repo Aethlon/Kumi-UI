@@ -1,15 +1,15 @@
 import * as React from "react"
 import {
-  FastForward,
-  Pause,
-  Play,
-  Rewind,
-  SkipBack,
-  SkipForward,
-  SpeakerHigh,
-  SpeakerLow,
-  SpeakerSlash,
-} from "@phosphor-icons/react"
+  FastForwardIcon as FastForward,
+  PauseIcon as Pause,
+  PlayIcon as Play,
+  RewindIcon as Rewind,
+  SkipBackIcon as SkipBack,
+  SkipForwardIcon as SkipForward,
+  SpeakerHighIcon as SpeakerHigh,
+  SpeakerLowIcon as SpeakerLow,
+  SpeakerSlashIcon as SpeakerSlash,
+} from "@kumi/icons"
 
 import { cn } from "@kumi/utils"
 

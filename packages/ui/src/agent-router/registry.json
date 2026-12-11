@@ -7,9 +7,19 @@
   "category": "Agents",
   "version": "0.1.0",
   "status": "stable",
-  "tags": ["agent", "router", "routing", "confidence", "fallback"],
-  "dependencies": ["@phosphor-icons/react"],
-  "registryDependencies": ["@kumi/utils", "agent-ui", "progress"],
+  "tags": [
+    "agent",
+    "router",
+    "routing",
+    "confidence",
+    "fallback"
+  ],
+  "registryDependencies": [
+    "@kumi/icons",
+    "@kumi/utils",
+    "agent-ui",
+    "progress"
+  ],
   "files": [
     {
       "path": "packages/ui/src/agent-router/agent-router.tsx",

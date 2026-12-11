@@ -20,11 +20,30 @@
     "responsive": true,
     "reducedMotion": true
   },
-  "dependencies": ["@phosphor-icons/react", "class-variance-authority"],
-  "registryDependencies": ["@kumi/icons", "@kumi/utils", "button", "input", "memory-card"],
+  "dependencies": [
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "@kumi/icons",
+    "@kumi/utils",
+    "button",
+    "input",
+    "memory-card"
+  ],
   "variants": {
-    "variant": ["default", "quiet"],
-    "size": ["sm", "md"]
+    "variant": [
+      "default",
+      "quiet"
+    ],
+    "size": [
+      "sm",
+      "md"
+    ]
   },
-  "tags": ["memory-panel-pro", "agents", "memory", "search"]
+  "tags": [
+    "memory-panel-pro",
+    "agents",
+    "memory",
+    "search"
+  ]
 }

@@ -1,5 +1,5 @@
 import * as React from "react"
-import { Lightning, Minus, Plus } from "@phosphor-icons/react"
+import { ZapIcon as Lightning, MinusIcon as Minus, PlusIcon as Plus } from "@kumi/icons"
 
 import { BatteryMeter } from "@kumi/ui/battery-meter"
 

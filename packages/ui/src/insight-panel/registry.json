@@ -7,15 +7,27 @@
   "category": "Intelligence",
   "version": "0.1.0",
   "status": "stable",
-  "tags": ["insight", "panel", "filter", "scroll", "intelligence"],
+  "tags": [
+    "insight",
+    "panel",
+    "filter",
+    "scroll",
+    "intelligence"
+  ],
   "files": [
     {
       "path": "packages/ui/src/insight-panel/insight-panel.tsx",
       "type": "registry:ui"
     }
   ],
-  "dependencies": ["@phosphor-icons/react", "class-variance-authority"],
-  "registryDependencies": ["@kumi/badge", "@kumi/utils"],
+  "dependencies": [
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "@kumi/badge",
+    "@kumi/icons",
+    "@kumi/utils"
+  ],
   "capabilities": {
     "ssr": true,
     "darkMode": true,
@@ -24,6 +36,9 @@
     "reducedMotion": true
   },
   "variants": {
-    "variant": ["default", "quiet"]
+    "variant": [
+      "default",
+      "quiet"
+    ]
   }
 }

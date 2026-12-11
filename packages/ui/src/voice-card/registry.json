@@ -20,10 +20,23 @@
     "responsive": true,
     "reducedMotion": true
   },
-  "dependencies": ["@phosphor-icons/react", "class-variance-authority"],
-  "registryDependencies": ["avatar", "badge", "button"],
+  "dependencies": [
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "@kumi/icons",
+    "avatar",
+    "badge",
+    "button"
+  ],
   "variants": {
-    "variant": ["default", "quiet"],
-    "selected": [true, false]
+    "variant": [
+      "default",
+      "quiet"
+    ],
+    "selected": [
+      true,
+      false
+    ]
   }
 }

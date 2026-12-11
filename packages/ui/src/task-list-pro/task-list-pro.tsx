@@ -1,4 +1,4 @@
-import { Clock, Flag } from "@phosphor-icons/react"
+import { ClockIcon as Clock, FlagIcon as Flag } from "@kumi/icons"
 
 import { Checkbox } from "../checkbox/checkbox"
 import { cn } from "@kumi/utils"

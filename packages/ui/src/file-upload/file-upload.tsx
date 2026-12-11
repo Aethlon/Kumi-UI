@@ -1,7 +1,6 @@
 import * as React from "react"
-import { UploadSimple } from "@phosphor-icons/react"
 
-import { XIcon } from "@kumi/icons"
+import { XIcon, UploadSimpleIcon as UploadSimple } from "@kumi/icons"
 import { cn } from "@kumi/utils"
 
 function formatSize(bytes: number) {

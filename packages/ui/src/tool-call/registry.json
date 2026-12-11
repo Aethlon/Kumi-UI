@@ -20,8 +20,15 @@
     "responsive": true,
     "reducedMotion": true
   },
-  "tags": ["tool-call", "agents", "trace", "collapsible"],
-  "dependencies": ["@base-ui/react", "@phosphor-icons/react"],
+  "tags": [
+    "tool-call",
+    "agents",
+    "trace",
+    "collapsible"
+  ],
+  "dependencies": [
+    "@base-ui/react"
+  ],
   "registryDependencies": [
     "@kumi/icons",
     "@kumi/utils",

@@ -7,7 +7,12 @@
   "category": "Forms",
   "version": "0.1.0",
   "status": "stable",
-  "tags": ["form", "error", "validation", "accessibility"],
+  "tags": [
+    "form",
+    "error",
+    "validation",
+    "accessibility"
+  ],
   "files": [
     {
       "path": "packages/ui/src/field-error/field-error.tsx",
@@ -21,9 +26,16 @@
     "responsive": true,
     "reducedMotion": true
   },
-  "dependencies": ["class-variance-authority"],
-  "registryDependencies": [],
+  "dependencies": [
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "@kumi/icons"
+  ],
   "variants": {
-    "size": ["sm", "default"]
+    "size": [
+      "sm",
+      "default"
+    ]
   }
 }

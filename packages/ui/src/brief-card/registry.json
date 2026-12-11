@@ -7,9 +7,22 @@
   "category": "Intelligence",
   "version": "0.1.0",
   "status": "stable",
-  "tags": ["brief", "executive", "headline", "decision", "status"],
-  "dependencies": ["@phosphor-icons/react", "class-variance-authority"],
-  "registryDependencies": ["@kumi/utils", "badge", "button"],
+  "tags": [
+    "brief",
+    "executive",
+    "headline",
+    "decision",
+    "status"
+  ],
+  "dependencies": [
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "@kumi/icons",
+    "@kumi/utils",
+    "badge",
+    "button"
+  ],
   "files": [
     {
       "path": "packages/ui/src/brief-card/brief-card.tsx",
@@ -24,6 +37,9 @@
     "reducedMotion": true
   },
   "variants": {
-    "variant": ["card", "plain"]
+    "variant": [
+      "card",
+      "plain"
+    ]
   }
 }

@@ -14,7 +14,6 @@
     "message"
   ],
   "dependencies": [
-    "@phosphor-icons/react",
     "@base-ui/react",
     "class-variance-authority"
   ],

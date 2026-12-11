@@ -1,5 +1,5 @@
 import * as React from "react"
-import { Gear } from "@phosphor-icons/react"
+import { SettingsIcon as Gear } from "@kumi/icons"
 
 import { cn } from "@kumi/utils"
 

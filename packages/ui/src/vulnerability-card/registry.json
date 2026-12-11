@@ -21,7 +21,6 @@
   ],
   "dependencies": [
     "class-variance-authority",
-    "@phosphor-icons/react",
     "@base-ui/react"
   ],
   "registryDependencies": [

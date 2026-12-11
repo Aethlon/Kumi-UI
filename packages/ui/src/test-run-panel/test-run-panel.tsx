@@ -1,4 +1,4 @@
-import { ArrowsClockwise, CircleNotch } from "@phosphor-icons/react"
+import { RefreshCwIcon as ArrowsClockwise, Loader2Icon as CircleNotch } from "@kumi/icons"
 
 import { cn } from "@kumi/utils"
 

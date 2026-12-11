@@ -7,7 +7,13 @@
   "category": "Generative",
   "version": "0.1.0",
   "status": "stable",
-  "tags": ["ai", "form", "builder", "generative", "palette"],
+  "tags": [
+    "ai",
+    "form",
+    "builder",
+    "generative",
+    "palette"
+  ],
   "files": [
     {
       "path": "packages/ui/src/ai-form-builder/ai-form-builder.tsx",
@@ -21,10 +27,25 @@
     "responsive": true,
     "reducedMotion": true
   },
-  "dependencies": ["@phosphor-icons/react", "class-variance-authority"],
-  "registryDependencies": ["badge", "button", "input", "select", "switch"],
+  "dependencies": [
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "@kumi/icons",
+    "badge",
+    "button",
+    "input",
+    "select",
+    "switch"
+  ],
   "variants": {
-    "variant": ["default", "quiet"],
-    "size": ["sm", "md"]
+    "variant": [
+      "default",
+      "quiet"
+    ],
+    "size": [
+      "sm",
+      "md"
+    ]
   }
 }

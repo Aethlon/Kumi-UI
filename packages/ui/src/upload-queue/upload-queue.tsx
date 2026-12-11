@@ -1,15 +1,15 @@
 import * as React from "react"
-import {
-  ArrowCounterClockwise,
-  Check,
-  File,
-  FileImage,
-  FilePdf,
-  FileText,
-  UploadSimple,
-} from "@phosphor-icons/react"
 import { useLongPress } from "@kumi/hooks"
-import { XIcon } from "@kumi/icons"
+import {
+  XIcon,
+  ArrowCounterClockwiseIcon as ArrowCounterClockwise,
+  CheckIcon as Check,
+  FileIcon as File,
+  FileImageIcon as FileImage,
+  FilePdfIcon as FilePdf,
+  FileTextIcon as FileText,
+  UploadSimpleIcon as UploadSimple,
+} from "@kumi/icons"
 import { cn } from "@kumi/utils"
 
 import { Badge } from "../badge/badge"

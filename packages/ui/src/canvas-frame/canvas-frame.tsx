@@ -1,5 +1,5 @@
 import * as React from "react"
-import { FrameCorners, Minus, Plus } from "@phosphor-icons/react"
+import { FrameIcon as FrameCorners, MinusIcon as Minus, PlusIcon as Plus } from "@kumi/icons"
 
 import { cn } from "@kumi/utils"
 import { Badge } from "../badge/badge"

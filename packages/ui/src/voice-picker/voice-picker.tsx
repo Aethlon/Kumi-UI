@@ -1,5 +1,5 @@
 import * as React from "react"
-import { MagnifyingGlass, Pause, Play } from "@phosphor-icons/react"
+import { SearchIcon as MagnifyingGlass, PauseIcon as Pause, PlayIcon as Play } from "@kumi/icons"
 
 import { cn } from "@kumi/utils"
 

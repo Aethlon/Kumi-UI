@@ -1,4 +1,10 @@
-import { ArrowCounterClockwise, Check, Play, User, X } from "@phosphor-icons/react"
+import {
+  ArrowCounterClockwiseIcon as ArrowCounterClockwise,
+  CheckIcon as Check,
+  PlayIcon as Play,
+  UserIcon as User,
+  XIcon as X,
+} from "@kumi/icons"
 
 import { Badge } from "../badge/badge"
 import { cn } from "@kumi/utils"

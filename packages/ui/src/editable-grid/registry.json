@@ -14,13 +14,13 @@
     }
   ],
   "dependencies": [
-    "@phosphor-icons/react",
     "class-variance-authority"
   ],
   "registryDependencies": [
-    "table",
-    "input",
+    "@kumi/icons",
     "badge",
+    "input",
+    "table",
     "utils"
   ],
   "capabilities": {

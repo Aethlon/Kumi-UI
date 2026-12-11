@@ -12,9 +12,9 @@ npx shadcn@latest add @kumi/nav-group
 
 ```tsx
 import { NavGroup } from "@kumi/ui/nav-group"
-import { Folder } from "@phosphor-icons/react"
+import { FolderIcon } from "@kumi/icons"
 
-<NavGroup label="Library" icon={<Folder weight="light" />} badge={3} defaultOpen>
+<NavGroup label="Library" icon={<FolderIcon weight="light" />} badge={3} defaultOpen>
   {/* link rows */}
 </NavGroup>
 ```

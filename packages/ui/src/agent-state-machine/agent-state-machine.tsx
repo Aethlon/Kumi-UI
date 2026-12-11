@@ -1,5 +1,5 @@
 import * as React from "react"
-import { Graph } from "@phosphor-icons/react"
+import { GraphIcon as Graph } from "@kumi/icons"
 
 import {
   AgentStatusPill,

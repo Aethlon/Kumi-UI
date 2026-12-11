@@ -1,5 +1,5 @@
 import type * as React from "react"
-import { ArrowRight, Flask } from "@phosphor-icons/react"
+import { ArrowRightIcon as ArrowRight, FlaskIcon as Flask } from "@kumi/icons"
 
 import {
   AgentStatusPill,

@@ -1,7 +1,7 @@
 "use client"
 
 import { Fragment, useEffect, useMemo, useRef, useState } from "react"
-import { CaretDown } from "@phosphor-icons/react"
+import { ChevronDownIcon as CaretDown } from "@kumi/icons"
 
 import { cn } from "@kumi/utils"
 

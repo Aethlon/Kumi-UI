@@ -14,14 +14,14 @@
     }
   ],
   "dependencies": [
-    "@phosphor-icons/react",
     "class-variance-authority",
     "motion"
   ],
   "registryDependencies": [
-    "utils",
+    "@kumi/icons",
     "bubble",
-    "message"
+    "message",
+    "utils"
   ],
   "capabilities": {
     "ssr": true,

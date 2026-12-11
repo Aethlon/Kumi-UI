@@ -13,9 +13,20 @@
       "type": "registry:ui"
     }
   ],
-  "tags": ["composer", "chat", "message", "attachments"],
-  "dependencies": ["@phosphor-icons/react"],
-  "registryDependencies": ["textarea", "icon-button", "send-button", "attachment-tray", "composer-footer-bar"],
+  "tags": [
+    "composer",
+    "chat",
+    "message",
+    "attachments"
+  ],
+  "registryDependencies": [
+    "@kumi/icons",
+    "attachment-tray",
+    "composer-footer-bar",
+    "icon-button",
+    "send-button",
+    "textarea"
+  ],
   "capabilities": {
     "ssr": true,
     "darkMode": true,
@@ -24,6 +35,10 @@
     "reducedMotion": true
   },
   "variants": {
-    "variant": ["default", "compact", "flush"]
+    "variant": [
+      "default",
+      "compact",
+      "flush"
+    ]
   }
 }

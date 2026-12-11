@@ -1,14 +1,14 @@
 import * as React from "react"
 import { Progress as ProgressPrimitive } from "@base-ui/react/progress"
 import {
-  ArrowClockwise,
-  CheckCircle,
-  CircleNotch,
-  Clock,
-  Stack,
-  Warning,
-  XCircle,
-} from "@phosphor-icons/react"
+  ArrowClockwiseIcon as ArrowClockwise,
+  CircleCheckIcon as CheckCircle,
+  Loader2Icon as CircleNotch,
+  ClockIcon as Clock,
+  LayersIcon as Stack,
+  TriangleAlertIcon as Warning,
+  OctagonXIcon as XCircle,
+} from "@kumi/icons"
 
 import { cn } from "@kumi/utils"
 

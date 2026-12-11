@@ -13,8 +13,13 @@
       "type": "registry:ui"
     }
   ],
-  "dependencies": ["@phosphor-icons/react"],
-  "registryDependencies": ["badge", "button", "slider", "switch"],
+  "registryDependencies": [
+    "@kumi/icons",
+    "badge",
+    "button",
+    "slider",
+    "switch"
+  ],
   "capabilities": {
     "ssr": true,
     "darkMode": true,
@@ -22,9 +27,23 @@
     "responsive": true,
     "reducedMotion": true
   },
-  "tags": ["audio", "player", "media", "queue", "transport", "slider"],
+  "tags": [
+    "audio",
+    "player",
+    "media",
+    "queue",
+    "transport",
+    "slider"
+  ],
   "variants": {
-    "variant": ["default", "quiet"],
-    "size": ["sm", "md", "lg"]
+    "variant": [
+      "default",
+      "quiet"
+    ],
+    "size": [
+      "sm",
+      "md",
+      "lg"
+    ]
   }
 }

@@ -7,10 +7,45 @@
   "category": "Overlays",
   "version": "0.1.0",
   "status": "stable",
-  "files": [{ "path": "packages/ui/src/theme-menu/theme-menu.tsx", "type": "registry:ui" }],
-  "capabilities": { "ssr": true, "darkMode": true, "keyboardNavigation": true, "responsive": true, "reducedMotion": true },
-  "dependencies": ["@base-ui/react", "class-variance-authority", "@phosphor-icons/react"],
-  "registryDependencies": ["dropdown-menu", "button"],
-  "variants": { "variant": ["default", "quiet"], "size": ["sm", "md", "lg"] },
-  "tags": ["theme-menu", "dropdown", "radio", "theme", "dark-mode", "overlays"]
+  "files": [
+    {
+      "path": "packages/ui/src/theme-menu/theme-menu.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "dependencies": [
+    "@base-ui/react",
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "@kumi/icons",
+    "button",
+    "dropdown-menu"
+  ],
+  "variants": {
+    "variant": [
+      "default",
+      "quiet"
+    ],
+    "size": [
+      "sm",
+      "md",
+      "lg"
+    ]
+  },
+  "tags": [
+    "theme-menu",
+    "dropdown",
+    "radio",
+    "theme",
+    "dark-mode",
+    "overlays"
+  ]
 }

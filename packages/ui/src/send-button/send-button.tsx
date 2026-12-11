@@ -1,4 +1,4 @@
-import { ArrowUp } from "@phosphor-icons/react"
+import { ArrowUpIcon as ArrowUp } from "@kumi/icons"
 
 import { cn } from "@kumi/utils"
 

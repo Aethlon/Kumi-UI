@@ -1,4 +1,4 @@
-import { DotsThree } from "@phosphor-icons/react"
+import { MoreHorizontalIcon as DotsThree } from "@kumi/icons"
 
 import { cn } from "@kumi/utils"
 

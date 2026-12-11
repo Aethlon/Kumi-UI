@@ -1,5 +1,9 @@
 import * as React from "react"
-import { CaretLeft, CaretRight, Clock } from "@phosphor-icons/react"
+import {
+  ChevronLeftIcon as CaretLeft,
+  ChevronRightIcon as CaretRight,
+  ClockIcon as Clock,
+} from "@kumi/icons"
 
 import {
   AgentMark,

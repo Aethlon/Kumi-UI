@@ -1,5 +1,5 @@
 import * as React from "react"
-import { ArrowSquareOut, LinkSimple } from "@phosphor-icons/react"
+import { ArrowSquareOutIcon as ArrowSquareOut, LinkSimpleIcon as LinkSimple } from "@kumi/icons"
 
 import { Badge } from "../badge/badge"
 import { Button } from "../button/button"

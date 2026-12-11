@@ -1,4 +1,4 @@
-import { GitBranch, Terminal, X } from "@phosphor-icons/react"
+import { GitBranchIcon as GitBranch, TerminalIcon as Terminal, XIcon as X } from "@kumi/icons"
 
 import { cn } from "@kumi/utils"
 

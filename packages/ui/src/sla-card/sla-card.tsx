@@ -1,5 +1,5 @@
 import { Progress as ProgressPrimitive } from "@base-ui/react/progress"
-import { Target, Warning } from "@phosphor-icons/react"
+import { TargetIcon as Target, TriangleAlertIcon as Warning } from "@kumi/icons"
 
 import { cn } from "@kumi/utils"
 

@@ -1,5 +1,5 @@
 import * as React from "react"
-import { GitBranch, GitFork } from "@phosphor-icons/react"
+import { GitBranchIcon as GitBranch, GitForkIcon as GitFork } from "@kumi/icons"
 
 import { AgentMark, AgentStatusPill, AgentSurface, AgentSurfaceHeader } from "../agent-ui"
 import { Badge } from "../badge/badge"

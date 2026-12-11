@@ -1,4 +1,7 @@
-import { ArrowClockwise, WarningCircle } from "@phosphor-icons/react"
+import {
+  ArrowClockwiseIcon as ArrowClockwise,
+  WarningCircleIcon as WarningCircle,
+} from "@kumi/icons"
 
 import { cn } from "@kumi/utils"
 

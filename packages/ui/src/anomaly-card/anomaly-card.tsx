@@ -1,4 +1,4 @@
-import { Check, Info, Warning } from "@phosphor-icons/react"
+import { CheckIcon as Check, InfoIcon as Info, TriangleAlertIcon as Warning } from "@kumi/icons"
 
 import { Badge } from "../badge/badge"
 import { Button } from "../button/button"

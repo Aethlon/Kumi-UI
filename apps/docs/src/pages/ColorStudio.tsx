@@ -1,6 +1,6 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react"
 
-import { ArrowRight, Check, Copy } from "@phosphor-icons/react"
+import { ArrowRightIcon as ArrowRight, CheckIcon as Check, CopyIcon as Copy } from "@kumi/icons"
 
 import { Alert, AlertDescription, AlertTitle } from "@kumi/ui/alert"
 import { Badge } from "@kumi/ui/badge"

@@ -20,10 +20,10 @@
     "insight"
   ],
   "dependencies": [
-    "@phosphor-icons/react",
     "class-variance-authority"
   ],
   "registryDependencies": [
+    "@kumi/icons",
     "@kumi/utils"
   ],
   "capabilities": {

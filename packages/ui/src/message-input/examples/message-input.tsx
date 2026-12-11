@@ -1,5 +1,5 @@
 import * as React from "react"
-import { Smiley } from "@phosphor-icons/react"
+import { SmileyIcon as Smiley } from "@kumi/icons"
 
 import { IconButton } from "@kumi/ui/icon-button"
 import { MessageInput } from "@kumi/ui/message-input"

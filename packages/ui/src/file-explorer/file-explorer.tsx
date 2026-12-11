@@ -1,9 +1,8 @@
 import * as React from "react"
-import { Folder } from "@phosphor-icons/react"
 
 import { useLongPress } from "@kumi/hooks"
 import { FileIcon } from "../file-icon/file-icon"
-import { ChevronRightIcon } from "@kumi/icons"
+import { ChevronRightIcon, FolderIcon as Folder } from "@kumi/icons"
 import { cn } from "@kumi/utils"
 
 interface FileNode {

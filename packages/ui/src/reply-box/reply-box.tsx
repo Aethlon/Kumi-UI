@@ -1,4 +1,4 @@
-import { ArrowBendUpLeft, X } from "@phosphor-icons/react"
+import { ArrowBendUpLeftIcon as ArrowBendUpLeft, XIcon as X } from "@kumi/icons"
 
 import { cn } from "@kumi/utils"
 

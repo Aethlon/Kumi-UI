@@ -20,11 +20,24 @@
     "responsive": true,
     "reducedMotion": true
   },
-  "dependencies": ["@phosphor-icons/react"],
-  "registryDependencies": ["@kumi/utils"],
-  "tags": ["chart", "brush", "range", "telemetry"],
+  "registryDependencies": [
+    "@kumi/icons",
+    "@kumi/utils"
+  ],
+  "tags": [
+    "chart",
+    "brush",
+    "range",
+    "telemetry"
+  ],
   "variants": {
-    "variant": ["default", "quiet"],
-    "size": ["sm", "md"]
+    "variant": [
+      "default",
+      "quiet"
+    ],
+    "size": [
+      "sm",
+      "md"
+    ]
   }
 }

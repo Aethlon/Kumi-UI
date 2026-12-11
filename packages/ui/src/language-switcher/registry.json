@@ -20,11 +20,28 @@
     "responsive": true,
     "reducedMotion": true
   },
-  "dependencies": ["@phosphor-icons/react", "class-variance-authority"],
-  "registryDependencies": ["button", "dropdown-menu"],
+  "dependencies": [
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "@kumi/icons",
+    "button",
+    "dropdown-menu"
+  ],
   "variants": {
-    "variant": ["default", "quiet"],
-    "size": ["sm", "default"]
+    "variant": [
+      "default",
+      "quiet"
+    ],
+    "size": [
+      "sm",
+      "default"
+    ]
   },
-  "tags": ["language-switcher", "navigation", "dropdown-menu", "i18n"]
+  "tags": [
+    "language-switcher",
+    "navigation",
+    "dropdown-menu",
+    "i18n"
+  ]
 }

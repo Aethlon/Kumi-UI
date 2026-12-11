@@ -1,5 +1,10 @@
 import * as React from "react"
-import { Bell, Compass, House, User } from "@phosphor-icons/react"
+import {
+  BellIcon as Bell,
+  CompassIcon as Compass,
+  HouseIcon as House,
+  UserIcon as User,
+} from "@kumi/icons"
 
 import { TabBar } from "@kumi/ui/tab-bar"
 

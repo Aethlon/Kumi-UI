@@ -13,8 +13,13 @@
       "type": "registry:ui"
     }
   ],
-  "dependencies": ["@phosphor-icons/react", "class-variance-authority"],
-  "registryDependencies": ["@kumi/utils"],
+  "dependencies": [
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "@kumi/icons",
+    "@kumi/utils"
+  ],
   "capabilities": {
     "ssr": true,
     "darkMode": true,
@@ -23,7 +28,13 @@
     "reducedMotion": true
   },
   "variants": {
-    "variant": ["card", "plain"],
-    "density": ["default", "compact"]
+    "variant": [
+      "card",
+      "plain"
+    ],
+    "density": [
+      "default",
+      "compact"
+    ]
   }
 }

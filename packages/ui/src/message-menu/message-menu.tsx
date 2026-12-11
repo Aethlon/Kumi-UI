@@ -1,5 +1,12 @@
 import * as React from "react"
-import { ArrowBendUpLeft, CopySimple, DotsThree, PencilSimple, PushPin, Trash } from "@phosphor-icons/react"
+import {
+  ArrowBendUpLeftIcon as ArrowBendUpLeft,
+  CopySimpleIcon as CopySimple,
+  MoreHorizontalIcon as DotsThree,
+  PencilSimpleIcon as PencilSimple,
+  PushPinIcon as PushPin,
+  TrashIcon as Trash,
+} from "@kumi/icons"
 
 import { useLongPress } from "@kumi/hooks"
 import { cn } from "@kumi/utils"

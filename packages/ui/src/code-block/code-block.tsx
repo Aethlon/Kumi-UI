@@ -1,8 +1,7 @@
 import * as React from "react"
-import { Copy } from "@phosphor-icons/react"
 
 import { Button } from "../button/button"
-import { CheckIcon } from "@kumi/icons"
+import { CheckIcon, CopyIcon as Copy } from "@kumi/icons"
 import { cn } from "@kumi/utils"
 
 function CodeBlock({

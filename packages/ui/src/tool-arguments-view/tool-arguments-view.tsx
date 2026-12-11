@@ -1,6 +1,6 @@
 import { useId, useState } from "react"
 import type * as React from "react"
-import { BracketsCurly, CaretDown } from "@phosphor-icons/react"
+import { BracketsCurlyIcon as BracketsCurly, ChevronDownIcon as CaretDown } from "@kumi/icons"
 
 import { cn } from "@kumi/utils"
 

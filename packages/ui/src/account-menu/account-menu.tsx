@@ -1,7 +1,14 @@
-import { Bell, CreditCard, Gear, Lifebuoy, Palette, SignOut } from "@phosphor-icons/react"
 
 import { cn } from "@kumi/utils"
-import { ChevronDownIcon } from "@kumi/icons"
+import {
+  ChevronDownIcon,
+  BellIcon as Bell,
+  CreditCardIcon as CreditCard,
+  SettingsIcon as Gear,
+  LifebuoyIcon as Lifebuoy,
+  PaletteIcon as Palette,
+  LogOutIcon as SignOut,
+} from "@kumi/icons"
 
 import { Button } from "../button/button"
 import {

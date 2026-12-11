@@ -25,6 +25,7 @@
   ],
   "registryDependencies": [
     "@kumi/hooks",
+    "@kumi/icons",
     "@kumi/utils"
   ]
 }

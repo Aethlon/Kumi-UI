@@ -13,9 +13,22 @@
       "type": "registry:ui"
     }
   ],
-  "tags": ["conversation", "messages", "starred", "favorites"],
-  "dependencies": ["@phosphor-icons/react", "class-variance-authority"],
-  "registryDependencies": ["@kumi/utils", "badge", "button", "@kumi/hooks"],
+  "tags": [
+    "conversation",
+    "messages",
+    "starred",
+    "favorites"
+  ],
+  "dependencies": [
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "@kumi/hooks",
+    "@kumi/icons",
+    "@kumi/utils",
+    "badge",
+    "button"
+  ],
   "capabilities": {
     "ssr": true,
     "darkMode": true,
@@ -24,7 +37,13 @@
     "reducedMotion": true
   },
   "variants": {
-    "variant": ["default", "quiet"],
-    "size": ["sm", "md"]
+    "variant": [
+      "default",
+      "quiet"
+    ],
+    "size": [
+      "sm",
+      "md"
+    ]
   }
 }

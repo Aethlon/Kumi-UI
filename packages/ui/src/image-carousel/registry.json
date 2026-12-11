@@ -21,12 +21,12 @@
     "reducedMotion": true
   },
   "dependencies": [
-    "@phosphor-icons/react",
     "class-variance-authority"
   ],
   "registryDependencies": [
-    "button",
+    "@kumi/icons",
     "badge",
+    "button",
     "progress"
   ]
 }

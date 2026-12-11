@@ -2,28 +2,6 @@ import { useEffect, useMemo, useRef, useState } from "react"
 import { AnimatePresence, motion } from "motion/react"
 import { Bar, BarChart, CartesianGrid, Cell, XAxis } from "recharts"
 
-import {
-  ArrowClockwise,
-  ArrowRight,
-  Bell,
-  ChartLine,
-  ChatCircle,
-  Command as PhosphorCommand,
-  Compass,
-  Copy,
-  Layout,
-  Lightning,
-  Moon,
-  PencilSimple,
-  Pulse,
-  Radio,
-  RocketLaunch,
-  Sparkle,
-  SquaresFour,
-  Stack,
-  Sun,
-  Table as PhosphorTable,
-} from "@phosphor-icons/react"
 
 import { useTheme } from "@kumi/ui/theme"
 import { fadeUp, staggerContainer } from "@kumi/ui/motion"
@@ -35,6 +13,26 @@ import {
   SearchIcon,
   TriangleAlertIcon,
   XIcon,
+  ArrowClockwiseIcon as ArrowClockwise,
+  ArrowRightIcon as ArrowRight,
+  BellIcon as Bell,
+  ChartLineIcon as ChartLine,
+  ChatCircleIcon as ChatCircle,
+  CommandIcon as PhosphorCommand,
+  CompassIcon as Compass,
+  CopyIcon as Copy,
+  LayoutIcon as Layout,
+  ZapIcon as Lightning,
+  MoonIcon as Moon,
+  PencilSimpleIcon as PencilSimple,
+  ActivityIcon as Pulse,
+  RadioIcon as Radio,
+  RocketLaunchIcon as RocketLaunch,
+  SparkleIcon as Sparkle,
+  LayoutGridIcon as SquaresFour,
+  LayersIcon as Stack,
+  SunIcon as Sun,
+  TableIcon as PhosphorTable,
 } from "@kumi/icons"
 
 import type { ChartConfig } from "@kumi/ui/chart"

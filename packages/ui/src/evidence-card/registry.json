@@ -20,11 +20,31 @@
     "responsive": true,
     "reducedMotion": true
   },
-  "dependencies": ["@phosphor-icons/react", "class-variance-authority"],
-  "registryDependencies": ["badge", "button"],
+  "dependencies": [
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "@kumi/icons",
+    "badge",
+    "button"
+  ],
   "variants": {
-    "variant": ["default", "muted", "quiet"],
-    "size": ["sm", "default", "lg"]
+    "variant": [
+      "default",
+      "muted",
+      "quiet"
+    ],
+    "size": [
+      "sm",
+      "default",
+      "lg"
+    ]
   },
-  "tags": ["evidence-card", "intelligence", "evidence", "confidence", "grounding"]
+  "tags": [
+    "evidence-card",
+    "intelligence",
+    "evidence",
+    "confidence",
+    "grounding"
+  ]
 }

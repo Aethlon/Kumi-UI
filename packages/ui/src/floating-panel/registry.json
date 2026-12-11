@@ -20,8 +20,25 @@
     "responsive": true,
     "reducedMotion": true
   },
-  "dependencies": ["class-variance-authority"],
-  "registryDependencies": ["button", "popover"],
-  "tags": ["floating", "panel", "popover", "overlay"],
-  "variants": { "size": ["sm", "default", "lg"] }
+  "dependencies": [
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "@kumi/icons",
+    "button",
+    "popover"
+  ],
+  "tags": [
+    "floating",
+    "panel",
+    "popover",
+    "overlay"
+  ],
+  "variants": {
+    "size": [
+      "sm",
+      "default",
+      "lg"
+    ]
+  }
 }

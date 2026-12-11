@@ -3,7 +3,7 @@
   "name": "human-in-the-loop",
   "type": "registry:ui",
   "title": "Human in the loop",
-  "description": "The panel of tasks waiting on a person \u2014 questions, confirmations and blockers \u2014 with an action per task.",
+  "description": "The panel of tasks waiting on a person — questions, confirmations and blockers — with an action per task.",
   "category": "Agents",
   "version": "0.1.0",
   "status": "stable",
@@ -21,13 +21,13 @@
     "reducedMotion": true
   },
   "dependencies": [
-    "@phosphor-icons/react",
     "class-variance-authority"
   ],
   "registryDependencies": [
+    "@kumi/icons",
     "@kumi/utils",
-    "button",
-    "badge"
+    "badge",
+    "button"
   ],
   "variants": {
     "density": [

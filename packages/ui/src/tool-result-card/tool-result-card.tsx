@@ -1,9 +1,13 @@
 import * as React from "react"
-import { Copy, TerminalWindow, Warning } from "@phosphor-icons/react"
 
 import { AgentStatusPill, AgentSurface, AgentSurfaceHeader } from "../agent-ui"
 import { Button } from "../button/button"
-import { CheckIcon } from "@kumi/icons"
+import {
+  CheckIcon,
+  CopyIcon as Copy,
+  TerminalWindowIcon as TerminalWindow,
+  TriangleAlertIcon as Warning,
+} from "@kumi/icons"
 import { cn } from "@kumi/utils"
 
 function ToolResultCard({

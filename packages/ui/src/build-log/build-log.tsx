@@ -1,4 +1,10 @@
-import { CheckCircle, Circle, CircleNotch, Minus, XCircle } from "@phosphor-icons/react"
+import {
+  CircleCheckIcon as CheckCircle,
+  CircleIcon as Circle,
+  Loader2Icon as CircleNotch,
+  MinusIcon as Minus,
+  OctagonXIcon as XCircle,
+} from "@kumi/icons"
 
 import { cn } from "@kumi/utils"
 

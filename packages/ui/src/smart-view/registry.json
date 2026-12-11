@@ -20,10 +20,23 @@
     "responsive": true,
     "reducedMotion": true
   },
-  "dependencies": ["@phosphor-icons/react", "class-variance-authority"],
-  "registryDependencies": [],
-  "tags": ["smart", "summary", "highlights", "digest", "ai"],
+  "dependencies": [
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "@kumi/icons"
+  ],
+  "tags": [
+    "smart",
+    "summary",
+    "highlights",
+    "digest",
+    "ai"
+  ],
   "variants": {
-    "variant": ["default", "quiet"]
+    "variant": [
+      "default",
+      "quiet"
+    ]
   }
 }

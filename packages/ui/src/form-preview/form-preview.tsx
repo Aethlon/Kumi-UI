@@ -1,10 +1,9 @@
 "use client"
 
 import * as React from "react"
-import { ArrowCounterClockwise } from "@phosphor-icons/react"
 
 import { cn } from "@kumi/utils"
-import { CheckIcon } from "@kumi/icons"
+import { CheckIcon, ArrowCounterClockwiseIcon as ArrowCounterClockwise } from "@kumi/icons"
 
 import { Badge } from "../badge/badge"
 import { Button } from "../button/button"

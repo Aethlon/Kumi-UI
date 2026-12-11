@@ -1,8 +1,7 @@
 import * as React from "react"
-import { ArrowUpRight } from "@phosphor-icons/react"
 
 import { cn } from "@kumi/utils"
-import { ChevronDownIcon } from "@kumi/icons"
+import { ChevronDownIcon, ArrowUpRightIcon as ArrowUpRight } from "@kumi/icons"
 
 import { Button } from "../button/button"
 import {

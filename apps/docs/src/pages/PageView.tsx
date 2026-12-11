@@ -1,4 +1,4 @@
-import { ArrowLeft } from "@phosphor-icons/react"
+import { ArrowLeftIcon as ArrowLeft } from "@kumi/icons"
 
 import { Button } from "@kumi/ui/button"
 

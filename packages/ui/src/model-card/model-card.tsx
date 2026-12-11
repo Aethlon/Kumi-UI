@@ -1,7 +1,7 @@
 import type * as React from "react"
 import { Progress as ProgressPrimitive } from "@base-ui/react/progress"
 import { cva, type VariantProps } from "class-variance-authority"
-import { Check, Cpu, Lightning } from "@phosphor-icons/react"
+import { CheckIcon as Check, CpuIcon as Cpu, ZapIcon as Lightning } from "@kumi/icons"
 
 import { cn } from "@kumi/utils"
 

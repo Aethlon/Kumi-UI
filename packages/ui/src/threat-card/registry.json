@@ -20,8 +20,7 @@
     "intelligence"
   ],
   "dependencies": [
-    "class-variance-authority",
-    "@phosphor-icons/react"
+    "class-variance-authority"
   ],
   "registryDependencies": [
     "@kumi/utils",

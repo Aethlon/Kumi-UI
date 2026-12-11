@@ -1,6 +1,10 @@
 import * as React from "react"
 import { AnimatePresence, motion, useReducedMotion } from "motion/react"
-import { ArrowCounterClockwise, Check, ListChecks } from "@phosphor-icons/react"
+import {
+  ArrowCounterClockwiseIcon as ArrowCounterClockwise,
+  CheckIcon as Check,
+  ListChecksIcon as ListChecks,
+} from "@kumi/icons"
 
 import {
   AgentStatusPill,

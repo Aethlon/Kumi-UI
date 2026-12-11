@@ -21,9 +21,16 @@
     "reducedMotion": true
   },
   "dependencies": [
-    "@phosphor-icons/react",
     "class-variance-authority"
   ],
-  "registryDependencies": ["button"],
-  "tags": ["sidebar", "shell", "layout", "responsive"]
+  "registryDependencies": [
+    "@kumi/icons",
+    "button"
+  ],
+  "tags": [
+    "sidebar",
+    "shell",
+    "layout",
+    "responsive"
+  ]
 }

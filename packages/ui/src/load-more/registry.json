@@ -22,10 +22,23 @@
   },
   "dependencies": [],
   "registryDependencies": [
+    "@kumi/icons",
     "button"
   ],
   "variants": {
-    "variant": ["default", "outline", "secondary", "ghost", "destructive", "link"],
-    "size": ["default", "xs", "sm", "lg"]
+    "variant": [
+      "default",
+      "outline",
+      "secondary",
+      "ghost",
+      "destructive",
+      "link"
+    ],
+    "size": [
+      "default",
+      "xs",
+      "sm",
+      "lg"
+    ]
   }
 }

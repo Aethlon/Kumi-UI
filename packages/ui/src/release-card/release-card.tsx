@@ -1,4 +1,4 @@
-import { ArrowUpRight, Package } from "@phosphor-icons/react"
+import { ArrowUpRightIcon as ArrowUpRight, PackageIcon as Package } from "@kumi/icons"
 
 import { Badge } from "../badge/badge"
 import { cn } from "@kumi/utils"

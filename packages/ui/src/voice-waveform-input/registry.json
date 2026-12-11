@@ -7,9 +7,17 @@
   "category": "Composer",
   "version": "0.1.0",
   "status": "stable",
-  "tags": ["composer", "voice", "waveform", "recording"],
+  "tags": [
+    "composer",
+    "voice",
+    "waveform",
+    "recording"
+  ],
   "files": [
-    { "path": "packages/ui/src/voice-waveform-input/voice-waveform-input.tsx", "type": "registry:ui" }
+    {
+      "path": "packages/ui/src/voice-waveform-input/voice-waveform-input.tsx",
+      "type": "registry:ui"
+    }
   ],
   "capabilities": {
     "ssr": true,
@@ -18,7 +26,22 @@
     "responsive": true,
     "reducedMotion": true
   },
-  "variants": { "variant": ["default", "compact"], "size": ["sm", "md"] },
-  "dependencies": ["@phosphor-icons/react", "class-variance-authority"],
-  "registryDependencies": ["button", "@kumi/utils"]
+  "variants": {
+    "variant": [
+      "default",
+      "compact"
+    ],
+    "size": [
+      "sm",
+      "md"
+    ]
+  },
+  "dependencies": [
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "@kumi/icons",
+    "@kumi/utils",
+    "button"
+  ]
 }

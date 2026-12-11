@@ -13,9 +13,20 @@
       "type": "registry:ui"
     }
   ],
-  "tags": ["conversation", "prompts", "history", "list"],
-  "dependencies": ["@phosphor-icons/react", "class-variance-authority"],
-  "registryDependencies": ["@kumi/utils", "button"],
+  "tags": [
+    "conversation",
+    "prompts",
+    "history",
+    "list"
+  ],
+  "dependencies": [
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "@kumi/icons",
+    "@kumi/utils",
+    "button"
+  ],
   "capabilities": {
     "ssr": true,
     "darkMode": true,
@@ -24,7 +35,13 @@
     "reducedMotion": true
   },
   "variants": {
-    "variant": ["default", "quiet"],
-    "size": ["sm", "md"]
+    "variant": [
+      "default",
+      "quiet"
+    ],
+    "size": [
+      "sm",
+      "md"
+    ]
   }
 }

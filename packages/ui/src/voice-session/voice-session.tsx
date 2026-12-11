@@ -1,5 +1,5 @@
 import * as React from "react"
-import { PhoneDisconnect } from "@phosphor-icons/react"
+import { PhoneDisconnectIcon as PhoneDisconnect } from "@kumi/icons"
 
 import { AudioWaveform } from "../audio-waveform/audio-waveform"
 import { Button } from "../button/button"

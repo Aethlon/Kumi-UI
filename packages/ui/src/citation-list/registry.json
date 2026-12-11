@@ -20,11 +20,30 @@
     "responsive": true,
     "reducedMotion": true
   },
-  "dependencies": ["@phosphor-icons/react", "class-variance-authority"],
-  "registryDependencies": ["citation-card"],
+  "dependencies": [
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "@kumi/icons",
+    "citation-card"
+  ],
   "variants": {
-    "variant": ["default", "muted", "quiet"],
-    "size": ["sm", "default", "lg"]
+    "variant": [
+      "default",
+      "muted",
+      "quiet"
+    ],
+    "size": [
+      "sm",
+      "default",
+      "lg"
+    ]
   },
-  "tags": ["citation-list", "intelligence", "citation", "claim", "sources"]
+  "tags": [
+    "citation-list",
+    "intelligence",
+    "citation",
+    "claim",
+    "sources"
+  ]
 }

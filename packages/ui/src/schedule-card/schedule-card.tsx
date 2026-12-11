@@ -1,4 +1,4 @@
-import { CalendarBlank, Play } from "@phosphor-icons/react"
+import { CalendarBlankIcon as CalendarBlank, PlayIcon as Play } from "@kumi/icons"
 
 import { cn } from "@kumi/utils"
 

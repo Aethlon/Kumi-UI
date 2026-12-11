@@ -9,31 +9,6 @@ import {
   type TouchEvent as ReactTouchEvent,
 } from "react"
 import { AnimatePresence, motion } from "motion/react"
-import {
-  BookOpen,
-  Brain,
-  ChatsCircle,
-  Code,
-  Compass,
-  Cube,
-  GithubLogo,
-  House,
-  List,
-  MagnifyingGlass,
-  Moon,
-  Package,
-  Palette,
-  PaperPlaneTilt,
-  Robot,
-  SidebarSimple,
-  SlidersHorizontal,
-  Sparkle,
-  SquaresFour,
-  Stack,
-  Star,
-  Sun,
-  Table,
-} from "@phosphor-icons/react"
 
 import { Button } from "@kumi/ui/button"
 import { Input } from "@kumi/ui/input"
@@ -59,6 +34,29 @@ import {
   ChevronDownIcon,
   SearchIcon,
   XIcon,
+  BookOpenIcon as BookOpen,
+  BrainIcon as Brain,
+  ChatsCircleIcon as ChatsCircle,
+  CodeIcon as Code,
+  CompassIcon as Compass,
+  CubeIcon as Cube,
+  GithubLogoIcon as GithubLogo,
+  HouseIcon as House,
+  PlainListIcon as List,
+  SearchIcon as MagnifyingGlass,
+  MoonIcon as Moon,
+  PackageIcon as Package,
+  PaletteIcon as Palette,
+  PaperPlaneTiltIcon as PaperPlaneTilt,
+  RobotIcon as Robot,
+  PanelLeftCloseIcon as SidebarSimple,
+  SlidersHorizontalIcon as SlidersHorizontal,
+  SparkleIcon as Sparkle,
+  LayoutGridIcon as SquaresFour,
+  LayersIcon as Stack,
+  StarIcon as Star,
+  SunIcon as Sun,
+  TableIcon as Table,
 } from "@kumi/icons"
 import { useTheme } from "@kumi/ui/theme"
 import { cn } from "@kumi/utils"

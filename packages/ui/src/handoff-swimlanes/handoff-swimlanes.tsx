@@ -1,5 +1,5 @@
 import * as React from "react"
-import { Check, FlowArrow } from "@phosphor-icons/react"
+import { CheckIcon as Check, FlowArrowIcon as FlowArrow } from "@kumi/icons"
 
 import {
   AgentMark,

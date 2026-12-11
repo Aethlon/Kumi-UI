@@ -1,5 +1,5 @@
 import * as React from "react"
-import { Check, ImageSquare } from "@phosphor-icons/react"
+import { CheckIcon as Check, ImageSquareIcon as ImageSquare } from "@kumi/icons"
 
 import { cn } from "@kumi/utils"
 import { variantGridVariants, type VariantGridVariantProps } from "./variant-grid.variants"

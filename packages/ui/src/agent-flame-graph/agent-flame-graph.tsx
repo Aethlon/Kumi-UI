@@ -1,5 +1,10 @@
 import * as React from "react"
-import { Coins, Flame, Stack, Timer } from "@phosphor-icons/react"
+import {
+  CoinsIcon as Coins,
+  FlameIcon as Flame,
+  LayersIcon as Stack,
+  TimerIcon as Timer,
+} from "@kumi/icons"
 
 import { SegmentedControl } from "../segmented-control/segmented-control"
 import { cn } from "@kumi/utils"

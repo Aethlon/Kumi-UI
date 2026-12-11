@@ -1,6 +1,6 @@
 import type { HTMLAttributes } from "react"
 import { Progress as ProgressPrimitive } from "@base-ui/react/progress"
-import { Globe } from "@phosphor-icons/react"
+import { GlobeIcon as Globe } from "@kumi/icons"
 import { cva, type VariantProps } from "class-variance-authority"
 
 import { cn } from "@kumi/utils"

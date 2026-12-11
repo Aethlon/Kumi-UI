@@ -1,5 +1,5 @@
 import * as React from "react"
-import { Terminal } from "@phosphor-icons/react"
+import { TerminalIcon as Terminal } from "@kumi/icons"
 
 import { cn } from "@kumi/utils"
 

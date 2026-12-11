@@ -20,11 +20,27 @@
     "responsive": true,
     "reducedMotion": true
   },
-  "dependencies": ["@phosphor-icons/react", "class-variance-authority"],
-  "registryDependencies": ["confidence-indicator"],
+  "dependencies": [
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "@kumi/icons",
+    "confidence-indicator"
+  ],
   "variants": {
-    "variant": ["default", "quiet"],
-    "size": ["sm", "md"]
+    "variant": [
+      "default",
+      "quiet"
+    ],
+    "size": [
+      "sm",
+      "md"
+    ]
   },
-  "tags": ["evidence-panel", "agents", "evidence", "confidence"]
+  "tags": [
+    "evidence-panel",
+    "agents",
+    "evidence",
+    "confidence"
+  ]
 }

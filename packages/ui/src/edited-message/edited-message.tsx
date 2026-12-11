@@ -1,5 +1,8 @@
 import * as React from "react"
-import { CaretDown, ClockCounterClockwise } from "@phosphor-icons/react"
+import {
+  ChevronDownIcon as CaretDown,
+  ClockCounterClockwiseIcon as ClockCounterClockwise,
+} from "@kumi/icons"
 
 import { useLongPress } from "@kumi/hooks"
 import { cn } from "@kumi/utils"

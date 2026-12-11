@@ -1,5 +1,5 @@
 import * as React from "react"
-import { ArrowClockwise } from "@phosphor-icons/react"
+import { ArrowClockwiseIcon as ArrowClockwise } from "@kumi/icons"
 
 import { Button } from "@kumi/ui/button"
 import { WidgetCard } from "@kumi/ui/widget-card"

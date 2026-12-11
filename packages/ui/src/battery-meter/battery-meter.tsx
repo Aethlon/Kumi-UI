@@ -1,4 +1,4 @@
-import { Lightning } from "@phosphor-icons/react"
+import { ZapIcon as Lightning } from "@kumi/icons"
 
 import { cn } from "@kumi/utils"
 

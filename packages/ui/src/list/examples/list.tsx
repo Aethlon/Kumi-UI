@@ -1,5 +1,9 @@
 import * as React from "react"
-import { Gear, Pulse, RocketLaunch } from "@phosphor-icons/react"
+import {
+  SettingsIcon as Gear,
+  ActivityIcon as Pulse,
+  RocketLaunchIcon as RocketLaunch,
+} from "@kumi/icons"
 
 import { List, ListItem } from "@kumi/ui/list"
 import { StatusIndicator } from "@kumi/ui/status-indicator"

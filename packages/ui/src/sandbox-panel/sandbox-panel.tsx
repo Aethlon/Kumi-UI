@@ -1,4 +1,4 @@
-import { ShieldCheck } from "@phosphor-icons/react"
+import { ShieldCheckIcon as ShieldCheck } from "@kumi/icons"
 
 import { AgentStatusPill, AgentSurfaceHeader, AgentTelemetryStrip } from "../agent-ui"
 import { Badge } from "../badge/badge"

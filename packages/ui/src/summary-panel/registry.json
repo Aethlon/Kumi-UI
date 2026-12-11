@@ -7,9 +7,21 @@
   "category": "Intelligence",
   "version": "0.1.0",
   "status": "stable",
-  "tags": ["summary", "sections", "tabs", "panel", "highlights"],
-  "dependencies": ["@phosphor-icons/react", "class-variance-authority"],
-  "registryDependencies": ["@kumi/utils", "badge"],
+  "tags": [
+    "summary",
+    "sections",
+    "tabs",
+    "panel",
+    "highlights"
+  ],
+  "dependencies": [
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "@kumi/icons",
+    "@kumi/utils",
+    "badge"
+  ],
   "files": [
     {
       "path": "packages/ui/src/summary-panel/summary-panel.tsx",
@@ -24,6 +36,9 @@
     "reducedMotion": true
   },
   "variants": {
-    "variant": ["card", "plain"]
+    "variant": [
+      "card",
+      "plain"
+    ]
   }
 }

@@ -1,6 +1,6 @@
 import type * as React from "react"
 import { useState } from "react"
-import { Eye, EyeSlash } from "@phosphor-icons/react"
+import { EyeIcon as Eye, EyeSlashIcon as EyeSlash } from "@kumi/icons"
 import { cva, type VariantProps } from "class-variance-authority"
 
 import { cn } from "@kumi/utils"

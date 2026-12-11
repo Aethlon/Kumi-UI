@@ -7,7 +7,12 @@
   "category": "Overlays",
   "version": "0.1.0",
   "status": "stable",
-  "tags": ["popover", "overlay", "help", "support"],
+  "tags": [
+    "popover",
+    "overlay",
+    "help",
+    "support"
+  ],
   "files": [
     {
       "path": "packages/ui/src/help-popover/help-popover.tsx",
@@ -21,7 +26,23 @@
     "responsive": true,
     "reducedMotion": true
   },
-  "dependencies": ["@base-ui/react", "@phosphor-icons/react", "class-variance-authority"],
-  "registryDependencies": ["button", "popover"],
-  "variants": { "variant": ["default", "tinted"], "size": ["sm", "md"] }
+  "dependencies": [
+    "@base-ui/react",
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "@kumi/icons",
+    "button",
+    "popover"
+  ],
+  "variants": {
+    "variant": [
+      "default",
+      "tinted"
+    ],
+    "size": [
+      "sm",
+      "md"
+    ]
+  }
 }

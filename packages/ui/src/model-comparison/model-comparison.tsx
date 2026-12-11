@@ -1,6 +1,6 @@
 import type * as React from "react"
 import { cva, type VariantProps } from "class-variance-authority"
-import { ArrowsLeftRight, Check } from "@phosphor-icons/react"
+import { ArrowsLeftRightIcon as ArrowsLeftRight, CheckIcon as Check } from "@kumi/icons"
 
 import { cn } from "@kumi/utils"
 

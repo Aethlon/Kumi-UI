@@ -1,5 +1,5 @@
 import * as React from "react"
-import { Compass, House } from "@phosphor-icons/react"
+import { CompassIcon as Compass, HouseIcon as House } from "@kumi/icons"
 
 import { NavLink } from "@kumi/ui/nav-link"
 

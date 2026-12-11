@@ -1,5 +1,12 @@
 import * as React from "react"
-import { CheckCircle, CircleNotch, Clock, GitBranch, SkipForward, XCircle } from "@phosphor-icons/react"
+import {
+  CircleCheckIcon as CheckCircle,
+  Loader2Icon as CircleNotch,
+  ClockIcon as Clock,
+  GitBranchIcon as GitBranch,
+  SkipForwardIcon as SkipForward,
+  OctagonXIcon as XCircle,
+} from "@kumi/icons"
 
 import { cn } from "@kumi/utils"
 

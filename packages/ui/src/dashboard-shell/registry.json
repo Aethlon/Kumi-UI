@@ -20,10 +20,25 @@
     "responsive": true,
     "reducedMotion": true
   },
-  "dependencies": ["@phosphor-icons/react", "class-variance-authority"],
-  "registryDependencies": ["sidebar-layout", "button"],
-  "tags": ["shell", "dashboard", "sidebar", "layout"],
+  "dependencies": [
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "@kumi/icons",
+    "button",
+    "sidebar-layout"
+  ],
+  "tags": [
+    "shell",
+    "dashboard",
+    "sidebar",
+    "layout"
+  ],
   "variants": {
-    "variant": ["default", "quiet", "framed"]
+    "variant": [
+      "default",
+      "quiet",
+      "framed"
+    ]
   }
 }

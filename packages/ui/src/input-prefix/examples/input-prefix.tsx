@@ -1,6 +1,6 @@
 import * as React from "react"
 
-import { At } from "@phosphor-icons/react"
+import { AtIcon as At } from "@kumi/icons"
 
 import { FieldLabel } from "@kumi/ui/field-label"
 import { Input } from "@kumi/ui/input"

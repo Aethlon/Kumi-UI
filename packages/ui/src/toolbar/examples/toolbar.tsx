@@ -1,9 +1,8 @@
 import * as React from "react"
-import { ArrowClockwise, Copy } from "@phosphor-icons/react"
 
 import { Button } from "@kumi/ui/button"
 import { Toolbar, ToolbarSeparator } from "@kumi/ui/toolbar"
-import { CheckIcon } from "@kumi/icons"
+import { CheckIcon, ArrowClockwiseIcon as ArrowClockwise, CopyIcon as Copy } from "@kumi/icons"
 
 const ACTIONS = [
   { id: "approve", label: "Approve" },

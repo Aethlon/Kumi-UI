@@ -1,4 +1,4 @@
-import { TrendDown, TrendUp, Minus } from "@phosphor-icons/react"
+import { TrendDownIcon as TrendDown, TrendUpIcon as TrendUp, MinusIcon as Minus } from "@kumi/icons"
 
 import { cn } from "@kumi/utils"
 

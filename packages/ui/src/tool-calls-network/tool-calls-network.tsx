@@ -1,5 +1,10 @@
 import * as React from "react"
-import { ArrowsDownUp, Check, Copy, Globe } from "@phosphor-icons/react"
+import {
+  ArrowsDownUpIcon as ArrowsDownUp,
+  CheckIcon as Check,
+  CopyIcon as Copy,
+  GlobeIcon as Globe,
+} from "@kumi/icons"
 
 import {
   AgentStatusPill,

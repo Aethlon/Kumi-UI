@@ -26,13 +26,13 @@
     "reducedMotion": true
   },
   "dependencies": [
-    "@phosphor-icons/react",
     "class-variance-authority"
   ],
   "registryDependencies": [
+    "@kumi/icons",
     "button",
+    "separator",
     "slider",
-    "switch",
-    "separator"
+    "switch"
   ]
 }

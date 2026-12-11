@@ -22,5 +22,8 @@
   },
   "dependencies": [
     "motion"
+  ],
+  "registryDependencies": [
+    "@kumi/icons"
   ]
 }

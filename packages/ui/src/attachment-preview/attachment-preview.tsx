@@ -1,8 +1,7 @@
 import * as React from "react"
-import { ArrowsOutSimple } from "@phosphor-icons/react"
 
 import { useLongPress } from "@kumi/hooks"
-import { XIcon } from "@kumi/icons"
+import { XIcon, ArrowsOutSimpleIcon as ArrowsOutSimple } from "@kumi/icons"
 import { cn } from "@kumi/utils"
 
 import { Button } from "../button/button"

@@ -21,12 +21,13 @@
     "reducedMotion": true
   },
   "registryDependencies": [
-    "utils",
-    "icons",
+    "@kumi/icons",
     "button",
+    "icons",
     "label",
     "popover",
     "separator",
-    "switch"
+    "switch",
+    "utils"
   ]
 }

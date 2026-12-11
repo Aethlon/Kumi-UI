@@ -20,11 +20,28 @@
     "responsive": true,
     "reducedMotion": true
   },
-  "dependencies": ["@phosphor-icons/react"],
-  "registryDependencies": ["badge", "button", "input", "radio-group"],
-  "tags": ["voice", "tts", "picker", "generative", "radio"],
+  "registryDependencies": [
+    "@kumi/icons",
+    "badge",
+    "button",
+    "input",
+    "radio-group"
+  ],
+  "tags": [
+    "voice",
+    "tts",
+    "picker",
+    "generative",
+    "radio"
+  ],
   "variants": {
-    "variant": ["default", "quiet"],
-    "size": ["sm", "md"]
+    "variant": [
+      "default",
+      "quiet"
+    ],
+    "size": [
+      "sm",
+      "md"
+    ]
   }
 }

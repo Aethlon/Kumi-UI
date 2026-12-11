@@ -7,8 +7,15 @@
   "category": "Agents",
   "version": "0.1.0",
   "status": "stable",
-  "dependencies": ["@phosphor-icons/react", "motion"],
-  "registryDependencies": ["button", "input", "progress"],
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "@kumi/icons",
+    "button",
+    "input",
+    "progress"
+  ],
   "files": [
     {
       "path": "packages/ui/src/agent-plan/agent-plan.tsx",

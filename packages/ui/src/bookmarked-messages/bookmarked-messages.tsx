@@ -1,5 +1,5 @@
 import * as React from "react"
-import { Bookmark, X } from "@phosphor-icons/react"
+import { BookmarkIcon as Bookmark, XIcon as X } from "@kumi/icons"
 
 import { useLongPress } from "@kumi/hooks"
 import { cn } from "@kumi/utils"

@@ -1,7 +1,6 @@
 import * as React from "react"
 import { createPortal } from "react-dom"
 import { motion } from "motion/react"
-import { Code as CodeIcon, Copy, CornersIn, CornersOut, Eye } from "@phosphor-icons/react"
 
 import { Button } from "@kumi/ui/button"
 import {
@@ -12,7 +11,14 @@ import {
   SelectValue,
 } from "@kumi/ui/select"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@kumi/ui/tabs"
-import { CheckIcon } from "@kumi/icons"
+import {
+  CheckIcon,
+  CodeIcon,
+  CopyIcon as Copy,
+  CornersInIcon as CornersIn,
+  CornersOutIcon as CornersOut,
+  EyeIcon as Eye,
+} from "@kumi/icons"
 import { fadeUp, staggerContainer } from "@kumi/ui/motion"
 import { cn } from "@kumi/utils"
 

@@ -1,4 +1,4 @@
-import { ArrowRight, ShieldCheck } from "@phosphor-icons/react"
+import { ArrowRightIcon as ArrowRight, ShieldCheckIcon as ShieldCheck } from "@kumi/icons"
 
 import {
   AgentMark,

@@ -1,5 +1,10 @@
 import * as React from "react"
-import { Check, Pause, Play, VideoCamera } from "@phosphor-icons/react"
+import {
+  CheckIcon as Check,
+  PauseIcon as Pause,
+  PlayIcon as Play,
+  VideoCameraIcon as VideoCamera,
+} from "@kumi/icons"
 
 import { cn } from "@kumi/utils"
 

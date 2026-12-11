@@ -20,11 +20,30 @@
     "responsive": true,
     "reducedMotion": true
   },
-  "dependencies": ["class-variance-authority"],
-  "registryDependencies": ["badge", "button", "dropdown-menu"],
-  "tags": ["widget", "dashboard", "tile", "card"],
+  "dependencies": [
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "@kumi/icons",
+    "badge",
+    "button",
+    "dropdown-menu"
+  ],
+  "tags": [
+    "widget",
+    "dashboard",
+    "tile",
+    "card"
+  ],
   "variants": {
-    "variant": ["default", "muted"],
-    "size": ["compact", "default", "wide"]
+    "variant": [
+      "default",
+      "muted"
+    ],
+    "size": [
+      "compact",
+      "default",
+      "wide"
+    ]
   }
 }

@@ -7,7 +7,13 @@
   "category": "Developer",
   "version": "0.1.0",
   "status": "stable",
-  "tags": ["worker", "load", "fleet", "developer", "presence"],
+  "tags": [
+    "worker",
+    "load",
+    "fleet",
+    "developer",
+    "presence"
+  ],
   "files": [
     {
       "path": "packages/ui/src/worker-view/worker-view.tsx",
@@ -21,10 +27,24 @@
     "responsive": true,
     "reducedMotion": true
   },
-  "dependencies": ["@phosphor-icons/react", "class-variance-authority"],
-  "registryDependencies": ["@kumi/utils", "badge", "progress"],
+  "dependencies": [
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "@kumi/icons",
+    "@kumi/utils",
+    "badge",
+    "progress"
+  ],
   "variants": {
-    "variant": ["default", "quiet"],
-    "size": ["sm", "md", "lg"]
+    "variant": [
+      "default",
+      "quiet"
+    ],
+    "size": [
+      "sm",
+      "md",
+      "lg"
+    ]
   }
 }

@@ -7,15 +7,28 @@
   "category": "Generative",
   "version": "0.1.0",
   "status": "stable",
-  "tags": ["pricing", "billing", "plans", "subscription"],
+  "tags": [
+    "pricing",
+    "billing",
+    "plans",
+    "subscription"
+  ],
   "files": [
     {
       "path": "packages/ui/src/pricing-block/pricing-block.tsx",
       "type": "registry:ui"
     }
   ],
-  "dependencies": ["class-variance-authority", "motion"],
-  "registryDependencies": ["badge", "button", "switch"],
+  "dependencies": [
+    "class-variance-authority",
+    "motion"
+  ],
+  "registryDependencies": [
+    "@kumi/icons",
+    "badge",
+    "button",
+    "switch"
+  ],
   "capabilities": {
     "ssr": true,
     "darkMode": true,
@@ -23,5 +36,10 @@
     "responsive": true,
     "reducedMotion": true
   },
-  "variants": { "variant": ["default", "panel"] }
+  "variants": {
+    "variant": [
+      "default",
+      "panel"
+    ]
+  }
 }

@@ -1,6 +1,6 @@
 import type { ReactNode } from "react"
 
-import { ArrowRight } from "@phosphor-icons/react"
+import { ArrowRightIcon as ArrowRight } from "@kumi/icons"
 
 import { useTheme } from "@kumi/ui/theme"
 import { cn } from "@kumi/utils"

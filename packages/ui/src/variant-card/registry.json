@@ -20,11 +20,33 @@
     "responsive": true,
     "reducedMotion": true
   },
-  "dependencies": ["class-variance-authority", "@phosphor-icons/react", "@base-ui/react"],
-  "registryDependencies": ["@kumi/utils", "@kumi/button", "@kumi/badge", "@kumi/progress"],
+  "dependencies": [
+    "class-variance-authority",
+    "@base-ui/react"
+  ],
+  "registryDependencies": [
+    "@kumi/badge",
+    "@kumi/button",
+    "@kumi/icons",
+    "@kumi/progress",
+    "@kumi/utils"
+  ],
   "variants": {
-    "variant": ["default", "plain", "selected"],
-    "size": ["sm", "md", "lg"]
+    "variant": [
+      "default",
+      "plain",
+      "selected"
+    ],
+    "size": [
+      "sm",
+      "md",
+      "lg"
+    ]
   },
-  "tags": ["variant-card", "developer", "experiment", "allocation"]
+  "tags": [
+    "variant-card",
+    "developer",
+    "experiment",
+    "allocation"
+  ]
 }

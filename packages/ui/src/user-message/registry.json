@@ -27,11 +27,11 @@
     ]
   },
   "dependencies": [
-    "@phosphor-icons/react",
     "class-variance-authority"
   ],
   "registryDependencies": [
-    "message",
-    "chat-bubble"
+    "@kumi/icons",
+    "chat-bubble",
+    "message"
   ]
 }

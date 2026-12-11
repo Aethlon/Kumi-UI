@@ -1,5 +1,12 @@
 import * as React from "react"
-import { CaretDown, CaretUp, ListBullets, ListNumbers, Plus, X } from "@phosphor-icons/react"
+import {
+  ChevronDownIcon as CaretDown,
+  ChevronUpIcon as CaretUp,
+  ListIcon as ListBullets,
+  ListNumbersIcon as ListNumbers,
+  PlusIcon as Plus,
+  XIcon as X,
+} from "@kumi/icons"
 
 import { cn } from "@kumi/utils"
 

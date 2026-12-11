@@ -1,4 +1,4 @@
-import { Robot } from "@phosphor-icons/react"
+import { RobotIcon as Robot } from "@kumi/icons"
 
 import { cn } from "@kumi/utils"
 

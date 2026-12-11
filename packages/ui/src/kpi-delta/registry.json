@@ -20,8 +20,30 @@
     "responsive": true,
     "reducedMotion": true
   },
-  "dependencies": ["@phosphor-icons/react", "class-variance-authority"],
-  "registryDependencies": ["@kumi/badge", "@kumi/utils"],
-  "tags": ["kpi", "delta", "card", "metric", "trend"],
-  "variants": { "variant": ["default", "quiet"], "size": ["sm", "md", "lg"] }
+  "dependencies": [
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "@kumi/badge",
+    "@kumi/icons",
+    "@kumi/utils"
+  ],
+  "tags": [
+    "kpi",
+    "delta",
+    "card",
+    "metric",
+    "trend"
+  ],
+  "variants": {
+    "variant": [
+      "default",
+      "quiet"
+    ],
+    "size": [
+      "sm",
+      "md",
+      "lg"
+    ]
+  }
 }

@@ -1,4 +1,9 @@
-import { ArrowRight, CheckCircle, MinusCircle, XCircle } from "@phosphor-icons/react"
+import {
+  ArrowRightIcon as ArrowRight,
+  CircleCheckIcon as CheckCircle,
+  MinusCircleIcon as MinusCircle,
+  OctagonXIcon as XCircle,
+} from "@kumi/icons"
 
 import { cn } from "@kumi/utils"
 

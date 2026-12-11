@@ -1,9 +1,11 @@
 import * as React from "react"
-import { Bell, Gear, House } from "@phosphor-icons/react"
 
 import {
   PanelLeftCloseIcon,
   PanelLeftOpenIcon,
+  BellIcon as Bell,
+  SettingsIcon as Gear,
+  HouseIcon as House,
 } from "@kumi/icons"
 import { SideNav, SideNavItem, SideNavSection } from "@kumi/ui/side-nav"
 

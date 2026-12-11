@@ -7,9 +7,21 @@
   "category": "Agents",
   "version": "0.1.0",
   "status": "stable",
-  "tags": ["agent", "run", "list", "history", "status"],
-  "dependencies": ["@phosphor-icons/react", "class-variance-authority"],
-  "registryDependencies": ["@kumi/utils", "worker-status"],
+  "tags": [
+    "agent",
+    "run",
+    "list",
+    "history",
+    "status"
+  ],
+  "dependencies": [
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "@kumi/icons",
+    "@kumi/utils",
+    "worker-status"
+  ],
   "files": [
     {
       "path": "packages/ui/src/run-list/run-list.tsx",
@@ -24,6 +36,9 @@
     "reducedMotion": true
   },
   "variants": {
-    "variant": ["default", "quiet"]
+    "variant": [
+      "default",
+      "quiet"
+    ]
   }
 }

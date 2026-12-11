@@ -1,14 +1,14 @@
 import * as React from "react"
 import {
-  ArrowSquareOut,
-  Article,
-  At,
-  Check,
-  Code,
-  Copy,
-  Globe,
-  VideoCamera,
-} from "@phosphor-icons/react"
+  ArrowSquareOutIcon as ArrowSquareOut,
+  ArticleIcon as Article,
+  AtIcon as At,
+  CheckIcon as Check,
+  CodeIcon as Code,
+  CopyIcon as Copy,
+  GlobeIcon as Globe,
+  VideoCameraIcon as VideoCamera,
+} from "@kumi/icons"
 
 import { cn } from "@kumi/utils"
 

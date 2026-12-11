@@ -1,5 +1,9 @@
 import * as React from "react"
-import { ArrowSquareOut, Pause, Play } from "@phosphor-icons/react"
+import {
+  ArrowSquareOutIcon as ArrowSquareOut,
+  PauseIcon as Pause,
+  PlayIcon as Play,
+} from "@kumi/icons"
 
 import { cn } from "@kumi/utils"
 

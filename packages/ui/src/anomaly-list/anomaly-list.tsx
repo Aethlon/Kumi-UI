@@ -1,4 +1,4 @@
-import { CaretRight } from "@phosphor-icons/react"
+import { ChevronRightIcon as CaretRight } from "@kumi/icons"
 
 import { cn } from "@kumi/utils"
 

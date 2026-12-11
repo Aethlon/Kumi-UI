@@ -3,18 +3,16 @@
   "name": "connection-status-card",
   "title": "Connection status",
   "description": "Provider or integration health with latency and reconnect.",
-  "dependencies": [
-    "@phosphor-icons/react"
-  ],
   "registryDependencies": [
     "button",
+    "icons",
     "status-indicator",
     "utils"
   ],
   "files": [
     {
       "path": ".kumi-registry/connection-status-card.tsx",
-      "content": "import { ArrowClockwise } from \"@phosphor-icons/react\"\n\nimport { Button } from \"@/components/ui/button\"\nimport { StatusIndicator, type Status } from \"@/components/ui/status-indicator\"\nimport { cn } from \"@/lib/utils\"\n\nfunction ConnectionStatusCard({\n  name,\n  status = \"online\",\n  latencyMs,\n  detail,\n  onReconnect,\n  className,\n}: {\n  name: string\n  status?: Status\n  latencyMs?: number\n  detail?: string\n  onReconnect?: () => void\n  className?: string\n}) {\n  return (\n    <div\n      data-slot=\"connection-status-card\"\n      data-status={status}\n      className={cn(\n        \"flex w-full max-w-sm items-center gap-3 rounded-2xl border border-border/35 bg-card p-4 shadow-[var(--shadow-card)] transition-colors duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none\",\n        className,\n      )}\n    >\n      <div className=\"min-w-0 flex-1\">\n        <p className=\"truncate text-sm font-normal text-foreground\">{name}</p>\n        <p className=\"mt-0.5 truncate font-dotmatrix text-[0.65rem] text-muted-foreground tabular-nums\">\n          {[detail, latencyMs !== undefined ? `${latencyMs}MS` : undefined]\n            .filter(Boolean)\n            .join(\" · \")}\n        </p>\n      </div>\n      <StatusIndicator status={status} />\n      {onReconnect ? (\n        <Button\n          variant=\"ghost\"\n          size=\"icon-sm\"\n          onClick={onReconnect}\n          aria-label=\"Reconnect\"\n          className=\"max-sm:min-h-11 max-sm:min-w-11\"\n        >\n          <ArrowClockwise size={16} weight=\"light\" />\n        </Button>\n      ) : null}\n    </div>\n  )\n}\n\nexport { ConnectionStatusCard }\n",
+      "content": "import { ArrowClockwiseIcon as ArrowClockwise } from \"@/lib/icons\"\n\nimport { Button } from \"@/components/ui/button\"\nimport { StatusIndicator, type Status } from \"@/components/ui/status-indicator\"\nimport { cn } from \"@/lib/utils\"\n\nfunction ConnectionStatusCard({\n  name,\n  status = \"online\",\n  latencyMs,\n  detail,\n  onReconnect,\n  className,\n}: {\n  name: string\n  status?: Status\n  latencyMs?: number\n  detail?: string\n  onReconnect?: () => void\n  className?: string\n}) {\n  return (\n    <div\n      data-slot=\"connection-status-card\"\n      data-status={status}\n      className={cn(\n        \"flex w-full max-w-sm items-center gap-3 rounded-2xl border border-border/35 bg-card p-4 shadow-[var(--shadow-card)] transition-colors duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none\",\n        className,\n      )}\n    >\n      <div className=\"min-w-0 flex-1\">\n        <p className=\"truncate text-sm font-normal text-foreground\">{name}</p>\n        <p className=\"mt-0.5 truncate font-dotmatrix text-[0.65rem] text-muted-foreground tabular-nums\">\n          {[detail, latencyMs !== undefined ? `${latencyMs}MS` : undefined]\n            .filter(Boolean)\n            .join(\" · \")}\n        </p>\n      </div>\n      <StatusIndicator status={status} />\n      {onReconnect ? (\n        <Button\n          variant=\"ghost\"\n          size=\"icon-sm\"\n          onClick={onReconnect}\n          aria-label=\"Reconnect\"\n          className=\"max-sm:min-h-11 max-sm:min-w-11\"\n        >\n          <ArrowClockwise size={16} weight=\"light\" />\n        </Button>\n      ) : null}\n    </div>\n  )\n}\n\nexport { ConnectionStatusCard }\n",
       "type": "registry:ui"
     }
   ],

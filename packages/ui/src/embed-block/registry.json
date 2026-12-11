@@ -7,9 +7,22 @@
   "category": "Generative",
   "version": "0.1.0",
   "status": "stable",
-  "tags": ["embed", "video", "media", "frame", "provider", "generative"],
-  "dependencies": ["@phosphor-icons/react", "class-variance-authority"],
-  "registryDependencies": ["button", "badge"],
+  "tags": [
+    "embed",
+    "video",
+    "media",
+    "frame",
+    "provider",
+    "generative"
+  ],
+  "dependencies": [
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "@kumi/icons",
+    "badge",
+    "button"
+  ],
   "capabilities": {
     "ssr": true,
     "darkMode": true,
@@ -24,7 +37,14 @@
     }
   ],
   "variants": {
-    "variant": ["default", "quiet"],
-    "aspect": ["16/9", "4/3", "21/9"]
+    "variant": [
+      "default",
+      "quiet"
+    ],
+    "aspect": [
+      "16/9",
+      "4/3",
+      "21/9"
+    ]
   }
 }

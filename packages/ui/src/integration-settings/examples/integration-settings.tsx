@@ -1,5 +1,5 @@
 import * as React from "react"
-import { SlackLogo } from "@phosphor-icons/react"
+import { SlackLogoIcon as SlackLogo } from "@kumi/icons"
 
 import {
   IntegrationSettings,

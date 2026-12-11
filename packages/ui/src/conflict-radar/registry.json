@@ -20,7 +20,15 @@
     "responsive": true,
     "reducedMotion": true
   },
-  "dependencies": ["@phosphor-icons/react"],
-  "registryDependencies": ["button"],
-  "tags": ["conflict-radar", "agents", "merge", "conflicts", "worktree"]
+  "registryDependencies": [
+    "@kumi/icons",
+    "button"
+  ],
+  "tags": [
+    "conflict-radar",
+    "agents",
+    "merge",
+    "conflicts",
+    "worktree"
+  ]
 }

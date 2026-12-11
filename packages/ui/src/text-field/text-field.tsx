@@ -1,6 +1,11 @@
 import * as React from "react"
-import { Check, Copy, Eye, EyeSlash } from "@phosphor-icons/react"
-import { XIcon } from "@kumi/icons"
+import {
+  XIcon,
+  CheckIcon as Check,
+  CopyIcon as Copy,
+  EyeIcon as Eye,
+  EyeSlashIcon as EyeSlash,
+} from "@kumi/icons"
 
 import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput, InputGroupText } from "../input-group/input-group"
 import { Label } from "../label/label"

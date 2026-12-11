@@ -1,4 +1,9 @@
-import { Check, Clock, Warning, X } from "@phosphor-icons/react"
+import {
+  CheckIcon as Check,
+  ClockIcon as Clock,
+  TriangleAlertIcon as Warning,
+  XIcon as X,
+} from "@kumi/icons"
 
 import { AgentSurface, AgentSurfaceHeader } from "../agent-ui"
 import { Button } from "../button/button"

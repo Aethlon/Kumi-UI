@@ -20,11 +20,32 @@
     "responsive": true,
     "reducedMotion": true
   },
-  "tags": ["waveform", "audio", "editor", "selection", "generative"],
-  "dependencies": ["@phosphor-icons/react", "class-variance-authority"],
-  "registryDependencies": ["badge", "button", "slider", "switch"],
+  "tags": [
+    "waveform",
+    "audio",
+    "editor",
+    "selection",
+    "generative"
+  ],
+  "dependencies": [
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "@kumi/icons",
+    "badge",
+    "button",
+    "slider",
+    "switch"
+  ],
   "variants": {
-    "variant": ["default", "plain"],
-    "size": ["sm", "default", "lg"]
+    "variant": [
+      "default",
+      "plain"
+    ],
+    "size": [
+      "sm",
+      "default",
+      "lg"
+    ]
   }
 }

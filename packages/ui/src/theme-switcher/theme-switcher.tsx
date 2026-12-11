@@ -1,6 +1,10 @@
 import * as React from "react"
-import { CaretDown, Moon, Sun } from "@phosphor-icons/react"
-import type { Icon as PhosphorIcon } from "@phosphor-icons/react"
+import {
+  ChevronDownIcon as CaretDown,
+  MoonIcon as Moon,
+  SunIcon as Sun,
+  type IconComponent as PhosphorIcon,
+} from "@kumi/icons"
 
 import { cn } from "@kumi/utils"
 import { Button } from "../button/button"

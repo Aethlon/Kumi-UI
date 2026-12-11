@@ -1,19 +1,19 @@
 import * as React from "react"
 import { useReducedMotion } from "motion/react"
 import {
-  ArrowCounterClockwise,
-  ArrowsOutSimple,
-  Cpu,
-  FlowArrow,
-  GitBranch,
-  Hand,
-  Lightning,
-  Minus,
-  PaperPlaneTilt,
-  Play,
-  Plus,
-  TerminalWindow,
-} from "@phosphor-icons/react"
+  ArrowCounterClockwiseIcon as ArrowCounterClockwise,
+  ArrowsOutSimpleIcon as ArrowsOutSimple,
+  CpuIcon as Cpu,
+  FlowArrowIcon as FlowArrow,
+  GitBranchIcon as GitBranch,
+  HandIcon as Hand,
+  ZapIcon as Lightning,
+  MinusIcon as Minus,
+  PaperPlaneTiltIcon as PaperPlaneTilt,
+  PlayIcon as Play,
+  PlusIcon as Plus,
+  TerminalWindowIcon as TerminalWindow,
+} from "@kumi/icons"
 
 import { AgentMark, AgentStatusPill } from "../agent-ui"
 import { Button } from "../button/button"

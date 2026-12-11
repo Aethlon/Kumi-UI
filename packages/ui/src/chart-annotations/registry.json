@@ -8,7 +8,10 @@
   "version": "0.1.0",
   "status": "stable",
   "files": [
-    { "path": "packages/ui/src/chart-annotations/chart-annotations.tsx", "type": "registry:ui" }
+    {
+      "path": "packages/ui/src/chart-annotations/chart-annotations.tsx",
+      "type": "registry:ui"
+    }
   ],
   "capabilities": {
     "ssr": true,
@@ -17,11 +20,26 @@
     "responsive": true,
     "reducedMotion": true
   },
-  "dependencies": ["class-variance-authority", "@phosphor-icons/react"],
-  "registryDependencies": [],
+  "dependencies": [
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "@kumi/icons"
+  ],
   "variants": {
-    "variant": ["default", "quiet"],
-    "size": ["sm", "md", "lg"]
+    "variant": [
+      "default",
+      "quiet"
+    ],
+    "size": [
+      "sm",
+      "md",
+      "lg"
+    ]
   },
-  "tags": ["chart", "annotations", "data-display"]
+  "tags": [
+    "chart",
+    "annotations",
+    "data-display"
+  ]
 }

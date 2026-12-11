@@ -1,4 +1,4 @@
-import { Keyboard } from "@phosphor-icons/react"
+import { KeyboardIcon as Keyboard } from "@kumi/icons"
 
 import { cn } from "@kumi/utils"
 

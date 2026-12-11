@@ -20,11 +20,25 @@
     "responsive": true,
     "reducedMotion": true
   },
-  "dependencies": ["@phosphor-icons/react"],
-  "registryDependencies": ["@kumi/utils"],
-  "tags": ["kpi", "number", "delta", "metric"],
+  "registryDependencies": [
+    "@kumi/icons",
+    "@kumi/utils"
+  ],
+  "tags": [
+    "kpi",
+    "number",
+    "delta",
+    "metric"
+  ],
   "variants": {
-    "variant": ["default", "quiet"],
-    "size": ["sm", "md", "lg"]
+    "variant": [
+      "default",
+      "quiet"
+    ],
+    "size": [
+      "sm",
+      "md",
+      "lg"
+    ]
   }
 }

@@ -1,5 +1,5 @@
 import * as React from "react"
-import { ArrowUpRight, FileText } from "@phosphor-icons/react"
+import { ArrowUpRightIcon as ArrowUpRight, FileTextIcon as FileText } from "@kumi/icons"
 
 import { cn } from "@kumi/utils"
 

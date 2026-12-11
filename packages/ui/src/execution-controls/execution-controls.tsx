@@ -1,8 +1,12 @@
 import * as React from "react"
-import { ArrowClockwise, Pause, Play } from "@phosphor-icons/react"
 
 import { Button } from "../button/button"
-import { OctagonXIcon } from "@kumi/icons"
+import {
+  OctagonXIcon,
+  ArrowClockwiseIcon as ArrowClockwise,
+  PauseIcon as Pause,
+  PlayIcon as Play,
+} from "@kumi/icons"
 import { cn } from "@kumi/utils"
 
 type ExecutionState = "running" | "paused" | "done"

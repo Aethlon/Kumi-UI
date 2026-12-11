@@ -1,5 +1,5 @@
 import { Progress as ProgressPrimitive } from "@base-ui/react/progress"
-import { Gauge } from "@phosphor-icons/react"
+import { GaugeIcon as Gauge } from "@kumi/icons"
 
 import { cn } from "@kumi/utils"
 

@@ -22,5 +22,8 @@
   },
   "dependencies": [
     "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "@kumi/icons"
   ]
 }

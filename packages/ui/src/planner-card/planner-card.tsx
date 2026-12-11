@@ -1,4 +1,4 @@
-import { ArrowRight, ListChecks } from "@phosphor-icons/react"
+import { ArrowRightIcon as ArrowRight, ListChecksIcon as ListChecks } from "@kumi/icons"
 
 import { AgentStatusPill, type AgentPillStatus } from "../agent-ui"
 import { Button } from "../button/button"

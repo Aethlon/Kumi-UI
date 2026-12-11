@@ -1,7 +1,12 @@
 import * as React from "react"
-import { CornersIn, CornersOut, TextAlignJustify } from "@phosphor-icons/react"
 
-import { CheckIcon, CopyIcon } from "@kumi/icons"
+import {
+  CheckIcon,
+  CopyIcon,
+  CornersInIcon as CornersIn,
+  CornersOutIcon as CornersOut,
+  TextAlignJustifyIcon as TextAlignJustify,
+} from "@kumi/icons"
 import { cn } from "@kumi/utils"
 
 import { Button } from "../button/button"

@@ -1,6 +1,5 @@
-import { Brain } from "@phosphor-icons/react"
 
-import { ChevronDownIcon, Loader2Icon } from "@kumi/icons"
+import { ChevronDownIcon, Loader2Icon, BrainIcon as Brain } from "@kumi/icons"
 import { cn } from "@kumi/utils"
 
 import { Badge } from "../badge/badge"

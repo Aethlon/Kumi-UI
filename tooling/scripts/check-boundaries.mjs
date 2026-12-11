@@ -68,7 +68,6 @@ const RULES = {
       /^react-dom(\/|$)/,
       /^motion(\/|$)/,
       /^@base-ui\//,
-      /^@phosphor-icons\//,
       /^class-variance-authority$/,
       /^cmdk(\/|$)/,
       /^recharts(\/|$)/,

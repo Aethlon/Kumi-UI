@@ -1,9 +1,8 @@
 import { useMemo, useState } from "react"
-import { ArrowUpRight, MagnifyingGlass } from "@phosphor-icons/react"
 
 import { Button } from "@kumi/ui/button"
 import { Input } from "@kumi/ui/input"
-import { XIcon } from "@kumi/icons"
+import { XIcon, ArrowUpRightIcon as ArrowUpRight, SearchIcon as MagnifyingGlass } from "@kumi/icons"
 import { cn } from "@kumi/utils"
 
 import { NEW_COMPONENT_SLUGS, type Category } from "../catalog"

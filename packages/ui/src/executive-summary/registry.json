@@ -7,9 +7,22 @@
   "category": "Intelligence",
   "version": "0.1.0",
   "status": "stable",
-  "tags": ["executive", "summary", "metrics", "headline", "kpi"],
-  "dependencies": ["@phosphor-icons/react", "class-variance-authority"],
-  "registryDependencies": ["@kumi/utils", "badge", "button"],
+  "tags": [
+    "executive",
+    "summary",
+    "metrics",
+    "headline",
+    "kpi"
+  ],
+  "dependencies": [
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "@kumi/icons",
+    "@kumi/utils",
+    "badge",
+    "button"
+  ],
   "files": [
     {
       "path": "packages/ui/src/executive-summary/executive-summary.tsx",
@@ -24,7 +37,13 @@
     "reducedMotion": true
   },
   "variants": {
-    "variant": ["card", "plain"],
-    "density": ["comfortable", "compact"]
+    "variant": [
+      "card",
+      "plain"
+    ],
+    "density": [
+      "comfortable",
+      "compact"
+    ]
   }
 }

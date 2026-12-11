@@ -13,9 +13,20 @@
       "type": "registry:ui"
     }
   ],
-  "tags": ["code-review-bar", "review", "approve", "verdict"],
-  "dependencies": ["@phosphor-icons/react", "class-variance-authority"],
-  "registryDependencies": ["badge", "button"],
+  "tags": [
+    "code-review-bar",
+    "review",
+    "approve",
+    "verdict"
+  ],
+  "dependencies": [
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "@kumi/icons",
+    "badge",
+    "button"
+  ],
   "capabilities": {
     "ssr": true,
     "darkMode": true,
@@ -24,7 +35,14 @@
     "reducedMotion": true
   },
   "variants": {
-    "variant": ["default", "plain"],
-    "size": ["sm", "default", "lg"]
+    "variant": [
+      "default",
+      "plain"
+    ],
+    "size": [
+      "sm",
+      "default",
+      "lg"
+    ]
   }
 }

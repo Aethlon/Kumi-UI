@@ -1,5 +1,9 @@
 import * as React from "react"
-import { LockSimple, NotePencil, UsersThree } from "@phosphor-icons/react"
+import {
+  LockSimpleIcon as LockSimple,
+  NotePencilIcon as NotePencil,
+  UsersThreeIcon as UsersThree,
+} from "@kumi/icons"
 
 import { cn } from "@kumi/utils"
 

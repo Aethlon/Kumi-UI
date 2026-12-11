@@ -1,5 +1,9 @@
 import * as React from "react"
-import { ArrowCounterClockwise, CircleNotch, Rocket } from "@phosphor-icons/react"
+import {
+  ArrowCounterClockwiseIcon as ArrowCounterClockwise,
+  Loader2Icon as CircleNotch,
+  RocketIcon as Rocket,
+} from "@kumi/icons"
 
 import { Badge } from "../badge/badge"
 import { Button } from "../button/button"

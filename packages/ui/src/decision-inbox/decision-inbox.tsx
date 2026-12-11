@@ -1,5 +1,5 @@
 import * as React from "react"
-import { Check, Scales } from "@phosphor-icons/react"
+import { CheckIcon as Check, ScalesIcon as Scales } from "@kumi/icons"
 
 import {
   AgentStatusPill,

@@ -1,9 +1,15 @@
-import { ArrowRight, GithubLogo, List, Moon, Sun } from "@phosphor-icons/react"
 
 import { Button } from "@kumi/ui/button"
 import { Kbd } from "@kumi/ui/kbd"
 import { useTheme } from "@kumi/ui/theme"
-import { SearchIcon } from "@kumi/icons"
+import {
+  SearchIcon,
+  ArrowRightIcon as ArrowRight,
+  GithubLogoIcon as GithubLogo,
+  PlainListIcon as List,
+  MoonIcon as Moon,
+  SunIcon as Sun,
+} from "@kumi/icons"
 
 import { DEMOS } from "../../demos"
 import { navigate } from "../../route"

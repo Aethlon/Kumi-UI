@@ -1,4 +1,8 @@
-import { ArrowDownRight, ArrowUpRight, Minus } from "@phosphor-icons/react"
+import {
+  ArrowDownRightIcon as ArrowDownRight,
+  ArrowUpRightIcon as ArrowUpRight,
+  MinusIcon as Minus,
+} from "@kumi/icons"
 import { cn } from "@kumi/utils"
 
 interface ChangeSummaryRow {

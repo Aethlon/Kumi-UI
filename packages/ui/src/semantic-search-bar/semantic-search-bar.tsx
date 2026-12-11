@@ -1,5 +1,5 @@
 import * as React from "react"
-import { FunnelSimple, MagnifyingGlass } from "@phosphor-icons/react"
+import { FunnelSimpleIcon as FunnelSimple, SearchIcon as MagnifyingGlass } from "@kumi/icons"
 
 import { cn } from "@kumi/utils"
 

@@ -1,4 +1,8 @@
-import { ClockCountdown, Pause, Play } from "@phosphor-icons/react"
+import {
+  ClockCountdownIcon as ClockCountdown,
+  PauseIcon as Pause,
+  PlayIcon as Play,
+} from "@kumi/icons"
 
 import { cn } from "@kumi/utils"
 

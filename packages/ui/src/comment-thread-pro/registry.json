@@ -13,9 +13,21 @@
       "type": "registry:ui"
     }
   ],
-  "tags": ["comment-thread-pro", "comments", "nested", "reply", "thread"],
-  "dependencies": ["@phosphor-icons/react", "class-variance-authority"],
-  "registryDependencies": ["avatar", "button"],
+  "tags": [
+    "comment-thread-pro",
+    "comments",
+    "nested",
+    "reply",
+    "thread"
+  ],
+  "dependencies": [
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "@kumi/icons",
+    "avatar",
+    "button"
+  ],
   "capabilities": {
     "ssr": true,
     "darkMode": true,
@@ -24,7 +36,14 @@
     "reducedMotion": true
   },
   "variants": {
-    "variant": ["default", "plain"],
-    "size": ["sm", "default", "lg"]
+    "variant": [
+      "default",
+      "plain"
+    ],
+    "size": [
+      "sm",
+      "default",
+      "lg"
+    ]
   }
 }

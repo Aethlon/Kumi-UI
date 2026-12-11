@@ -1,5 +1,11 @@
 import * as React from "react"
-import { ArrowUpRight, CaretLeft, Check, Siren, Warning } from "@phosphor-icons/react"
+import {
+  ArrowUpRightIcon as ArrowUpRight,
+  ChevronLeftIcon as CaretLeft,
+  CheckIcon as Check,
+  SirenIcon as Siren,
+  TriangleAlertIcon as Warning,
+} from "@kumi/icons"
 
 import { AgentSurface, AgentSurfaceHeader, AgentTelemetryStrip } from "../agent-ui"
 import { Button } from "../button/button"

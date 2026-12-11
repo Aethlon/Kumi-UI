@@ -21,10 +21,15 @@
     "reducedMotion": true
   },
   "dependencies": [
-    "@phosphor-icons/react",
     "class-variance-authority"
   ],
   "variants": {
-    "size": ["default", "sm"]
-  }
+    "size": [
+      "default",
+      "sm"
+    ]
+  },
+  "registryDependencies": [
+    "@kumi/icons"
+  ]
 }

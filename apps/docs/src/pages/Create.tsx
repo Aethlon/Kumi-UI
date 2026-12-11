@@ -1,6 +1,12 @@
 import { useEffect, useMemo, useRef, useState } from "react"
 
-import { ArrowCounterClockwise, Check, Copy, Link, Shuffle } from "@phosphor-icons/react"
+import {
+  ArrowCounterClockwiseIcon as ArrowCounterClockwise,
+  CheckIcon as Check,
+  CopyIcon as Copy,
+  LinkIcon as Link,
+  ShuffleIcon as Shuffle,
+} from "@kumi/icons"
 
 import { Button } from "@kumi/ui/button"
 import { cn } from "@kumi/utils"

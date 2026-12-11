@@ -1,5 +1,5 @@
 import * as React from "react"
-import { Sparkle } from "@phosphor-icons/react"
+import { SparkleIcon as Sparkle } from "@kumi/icons"
 
 import { useDemoValues } from "@kumi/ui/playground"
 import { TemplateCard } from "@kumi/ui/template-card"

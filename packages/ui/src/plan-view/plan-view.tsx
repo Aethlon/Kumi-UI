@@ -1,4 +1,4 @@
-import { ListChecks } from "@phosphor-icons/react"
+import { ListChecksIcon as ListChecks } from "@kumi/icons"
 
 import { Badge } from "../badge/badge"
 import { TaskChecklist } from "../task-checklist/task-checklist"

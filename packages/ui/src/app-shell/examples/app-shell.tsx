@@ -2,7 +2,7 @@ import * as React from "react"
 
 import { AppShell } from "@kumi/ui/app-shell"
 import { NavigationRail } from "@kumi/ui/navigation-rail"
-import { Gear, House, Pulse } from "@phosphor-icons/react"
+import { SettingsIcon as Gear, HouseIcon as House, ActivityIcon as Pulse } from "@kumi/icons"
 
 const SECTIONS = [
   { id: "home", label: "Home", icon: <House weight="light" /> },

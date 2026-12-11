@@ -20,13 +20,11 @@
     "responsive": true,
     "reducedMotion": true
   },
-  "dependencies": [
-    "@phosphor-icons/react"
-  ],
   "registryDependencies": [
-    "utils",
+    "@kumi/icons",
     "button",
     "input",
-    "popover"
+    "popover",
+    "utils"
   ]
 }

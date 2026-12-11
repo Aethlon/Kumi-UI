@@ -1,12 +1,12 @@
 import * as React from "react"
 import {
-  ArrowCounterClockwise,
-  Check,
-  Pause,
-  PencilSimple,
-  Play,
-  X,
-} from "@phosphor-icons/react"
+  ArrowCounterClockwiseIcon as ArrowCounterClockwise,
+  CheckIcon as Check,
+  PauseIcon as Pause,
+  PencilSimpleIcon as PencilSimple,
+  PlayIcon as Play,
+  XIcon as X,
+} from "@kumi/icons"
 
 import { Button } from "../button/button"
 import { Input } from "../input/input"

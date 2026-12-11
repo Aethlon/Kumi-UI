@@ -1,5 +1,5 @@
 import * as React from "react"
-import { Code as CodeIcon, LinkSimple, ListBullets } from "@phosphor-icons/react"
+import { CodeIcon, LinkSimpleIcon as LinkSimple, ListIcon as ListBullets } from "@kumi/icons"
 
 import { cn } from "@kumi/utils"
 

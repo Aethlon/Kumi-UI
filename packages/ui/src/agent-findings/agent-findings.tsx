@@ -1,5 +1,5 @@
 import * as React from "react"
-import { Info, Warning, X } from "@phosphor-icons/react"
+import { InfoIcon as Info, TriangleAlertIcon as Warning, XIcon as X } from "@kumi/icons"
 
 import {
   AgentMark,

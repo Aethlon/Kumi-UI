@@ -1,4 +1,4 @@
-import { ArrowClockwise } from "@phosphor-icons/react"
+import { ArrowClockwiseIcon as ArrowClockwise } from "@kumi/icons"
 
 import { Button } from "../button/button"
 import { StatusIndicator, type Status } from "../status-indicator/status-indicator"

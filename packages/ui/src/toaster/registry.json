@@ -7,7 +7,13 @@
   "category": "Overlays",
   "version": "0.1.0",
   "status": "stable",
-  "tags": ["toaster", "toast", "notification", "stack", "promise"],
+  "tags": [
+    "toaster",
+    "toast",
+    "notification",
+    "stack",
+    "promise"
+  ],
   "files": [
     {
       "path": "packages/ui/src/toaster/toaster.tsx",
@@ -21,6 +27,13 @@
     "responsive": true,
     "reducedMotion": true
   },
-  "dependencies": ["@base-ui/react", "@phosphor-icons/react"],
-  "registryDependencies": ["@kumi/utils", "button", "toast"]
+  "dependencies": [
+    "@base-ui/react"
+  ],
+  "registryDependencies": [
+    "@kumi/icons",
+    "@kumi/utils",
+    "button",
+    "toast"
+  ]
 }

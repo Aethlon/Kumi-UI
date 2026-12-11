@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react"
 import type * as React from "react"
 import { cva, type VariantProps } from "class-variance-authority"
-import { Check, Copy } from "@phosphor-icons/react"
+import { CheckIcon as Check, CopyIcon as Copy } from "@kumi/icons"
 
 import { cn } from "@kumi/utils"
 

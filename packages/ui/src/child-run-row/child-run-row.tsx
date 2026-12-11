@@ -1,5 +1,8 @@
 import * as React from "react"
-import { ArrowBendDownRight, ArrowUpRight } from "@phosphor-icons/react"
+import {
+  ArrowBendDownRightIcon as ArrowBendDownRight,
+  ArrowUpRightIcon as ArrowUpRight,
+} from "@kumi/icons"
 
 import { AgentMark, AgentStatusPill } from "../agent-ui"
 import { Button } from "../button/button"

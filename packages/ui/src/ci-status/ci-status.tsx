@@ -1,13 +1,13 @@
 import type * as React from "react"
 import {
-  ArrowSquareOut,
-  CheckCircle,
-  CircleNotch,
-  Clock,
-  Gear,
-  GitBranch,
-  XCircle,
-} from "@phosphor-icons/react"
+  ArrowSquareOutIcon as ArrowSquareOut,
+  CircleCheckIcon as CheckCircle,
+  Loader2Icon as CircleNotch,
+  ClockIcon as Clock,
+  SettingsIcon as Gear,
+  GitBranchIcon as GitBranch,
+  OctagonXIcon as XCircle,
+} from "@kumi/icons"
 
 import { cn } from "@kumi/utils"
 

@@ -1,5 +1,9 @@
 import * as React from "react"
-import { MagnifyingGlass, WarningCircle, X } from "@phosphor-icons/react"
+import {
+  SearchIcon as MagnifyingGlass,
+  WarningCircleIcon as WarningCircle,
+  XIcon as X,
+} from "@kumi/icons"
 
 import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput } from "../input-group/input-group"
 import { cn } from "@kumi/utils"

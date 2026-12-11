@@ -20,11 +20,29 @@
     "responsive": true,
     "reducedMotion": true
   },
-  "dependencies": ["@phosphor-icons/react", "motion"],
-  "registryDependencies": ["@kumi/utils", "sparkline"],
-  "tags": ["kpi", "sparkline", "metric", "hero"],
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "@kumi/icons",
+    "@kumi/utils",
+    "sparkline"
+  ],
+  "tags": [
+    "kpi",
+    "sparkline",
+    "metric",
+    "hero"
+  ],
   "variants": {
-    "variant": ["default", "quiet"],
-    "size": ["sm", "md", "lg"]
+    "variant": [
+      "default",
+      "quiet"
+    ],
+    "size": [
+      "sm",
+      "md",
+      "lg"
+    ]
   }
 }

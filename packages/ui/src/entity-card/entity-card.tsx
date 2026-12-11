@@ -1,12 +1,12 @@
 import {
-  Buildings,
-  CalendarBlank,
-  Lightbulb,
-  MapPin,
-  Package,
-  Tag,
-  User,
-} from "@phosphor-icons/react"
+  BuildingsIcon as Buildings,
+  CalendarBlankIcon as CalendarBlank,
+  LightbulbIcon as Lightbulb,
+  MapPinIcon as MapPin,
+  PackageIcon as Package,
+  TagIcon as Tag,
+  UserIcon as User,
+} from "@kumi/icons"
 
 import { cn } from "@kumi/utils"
 

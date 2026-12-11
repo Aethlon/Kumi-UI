@@ -7,8 +7,11 @@
   "category": "Conversation",
   "version": "0.1.0",
   "status": "stable",
-  "dependencies": ["@phosphor-icons/react"],
-  "registryDependencies": ["button", "textarea"],
+  "registryDependencies": [
+    "@kumi/icons",
+    "button",
+    "textarea"
+  ],
   "files": [
     {
       "path": "packages/ui/src/email-draft/email-draft.tsx",

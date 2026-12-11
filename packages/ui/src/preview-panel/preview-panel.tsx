@@ -1,4 +1,11 @@
-import { ArrowUpRight, DownloadSimple, FileText, Folder, Image as ImageIcon, Link } from "@phosphor-icons/react"
+import {
+  ArrowUpRightIcon as ArrowUpRight,
+  DownloadSimpleIcon as DownloadSimple,
+  FileTextIcon as FileText,
+  FolderIcon as Folder,
+  ImageIcon,
+  LinkIcon as Link,
+} from "@kumi/icons"
 
 import { cn } from "@kumi/utils"
 

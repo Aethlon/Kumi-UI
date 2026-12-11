@@ -7,10 +7,46 @@
   "category": "Overlays",
   "version": "0.1.0",
   "status": "stable",
-  "files": [{ "path": "packages/ui/src/command-sheet/command-sheet.tsx", "type": "registry:ui" }],
-  "capabilities": { "ssr": true, "darkMode": true, "keyboardNavigation": true, "responsive": true, "reducedMotion": true },
-  "dependencies": ["@base-ui/react", "class-variance-authority", "@phosphor-icons/react", "cmdk"],
-  "registryDependencies": ["sheet", "command", "button"],
-  "variants": { "variant": ["default", "quiet"], "size": ["sm", "md", "lg"] },
-  "tags": ["command-sheet", "palette", "sheet", "search", "overlays"]
+  "files": [
+    {
+      "path": "packages/ui/src/command-sheet/command-sheet.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "dependencies": [
+    "@base-ui/react",
+    "class-variance-authority",
+    "cmdk"
+  ],
+  "registryDependencies": [
+    "@kumi/icons",
+    "button",
+    "command",
+    "sheet"
+  ],
+  "variants": {
+    "variant": [
+      "default",
+      "quiet"
+    ],
+    "size": [
+      "sm",
+      "md",
+      "lg"
+    ]
+  },
+  "tags": [
+    "command-sheet",
+    "palette",
+    "sheet",
+    "search",
+    "overlays"
+  ]
 }

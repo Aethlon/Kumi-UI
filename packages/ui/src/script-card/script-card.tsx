@@ -1,4 +1,8 @@
-import { ArrowRight, Clock, FilmSlate } from "@phosphor-icons/react"
+import {
+  ArrowRightIcon as ArrowRight,
+  ClockIcon as Clock,
+  FilmSlateIcon as FilmSlate,
+} from "@kumi/icons"
 
 import { cn } from "@kumi/utils"
 import { Button } from "../button/button"

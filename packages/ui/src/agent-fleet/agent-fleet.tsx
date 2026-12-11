@@ -1,5 +1,5 @@
 import * as React from "react"
-import { ArrowRight, CaretDown } from "@phosphor-icons/react"
+import { ArrowRightIcon as ArrowRight, ChevronDownIcon as CaretDown } from "@kumi/icons"
 import { useReducedMotion } from "motion/react"
 
 import {

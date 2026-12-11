@@ -1,5 +1,5 @@
 import * as React from "react"
-import { Train } from "@phosphor-icons/react"
+import { TrainIcon as Train } from "@kumi/icons"
 import { useReducedMotion } from "motion/react"
 
 import { cn } from "@kumi/utils"

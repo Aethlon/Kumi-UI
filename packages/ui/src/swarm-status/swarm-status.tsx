@@ -1,5 +1,5 @@
 import type * as React from "react"
-import { Users } from "@phosphor-icons/react"
+import { UsersIcon as Users } from "@kumi/icons"
 
 import { AgentMark, AgentStatusPill, AgentSurface } from "../agent-ui"
 import { Button } from "../button/button"

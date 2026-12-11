@@ -1,4 +1,4 @@
-import { PushPin, PushPinSlash } from "@phosphor-icons/react"
+import { PushPinIcon as PushPin, PushPinSlashIcon as PushPinSlash } from "@kumi/icons"
 
 import { cn } from "@kumi/utils"
 

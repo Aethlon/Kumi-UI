@@ -7,10 +7,28 @@
   "category": "Agents",
   "version": "0.1.0",
   "status": "stable",
-  "files": [{ "path": "packages/ui/src/model-selector-pro/model-selector-pro.tsx", "type": "registry:ui" }],
-  "tags": ["model-selector-pro", "model", "select", "search", "provider"],
-  "dependencies": ["@phosphor-icons/react", "class-variance-authority"],
-  "registryDependencies": ["select", "input", "badge"],
+  "files": [
+    {
+      "path": "packages/ui/src/model-selector-pro/model-selector-pro.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "tags": [
+    "model-selector-pro",
+    "model",
+    "select",
+    "search",
+    "provider"
+  ],
+  "dependencies": [
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "@kumi/icons",
+    "badge",
+    "input",
+    "select"
+  ],
   "capabilities": {
     "ssr": true,
     "darkMode": true,
@@ -19,7 +37,14 @@
     "reducedMotion": true
   },
   "variants": {
-    "variant": ["default", "plain"],
-    "size": ["sm", "default", "lg"]
+    "variant": [
+      "default",
+      "plain"
+    ],
+    "size": [
+      "sm",
+      "default",
+      "lg"
+    ]
   }
 }

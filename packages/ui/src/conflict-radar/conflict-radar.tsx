@@ -1,5 +1,9 @@
 import * as React from "react"
-import { Check, GitMerge, Warning } from "@phosphor-icons/react"
+import {
+  CheckIcon as Check,
+  GitMergeIcon as GitMerge,
+  TriangleAlertIcon as Warning,
+} from "@kumi/icons"
 
 import {
   AgentMark,

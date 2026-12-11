@@ -1,13 +1,13 @@
 import * as React from "react"
 import {
-  EnvelopeSimple,
-  Hash,
-  List,
-  Sparkle,
-  TextAa,
-  ToggleLeft,
-  Trash,
-} from "@phosphor-icons/react"
+  EnvelopeSimpleIcon as EnvelopeSimple,
+  HashIcon as Hash,
+  PlainListIcon as List,
+  SparkleIcon as Sparkle,
+  TextAaIcon as TextAa,
+  ToggleLeftIcon as ToggleLeft,
+  TrashIcon as Trash,
+} from "@kumi/icons"
 
 import { cn } from "@kumi/utils"
 

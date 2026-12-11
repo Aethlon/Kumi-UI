@@ -1,5 +1,9 @@
 import * as React from "react"
-import { ArrowUp, CaretDown, Clock } from "@phosphor-icons/react"
+import {
+  ArrowUpIcon as ArrowUp,
+  ChevronDownIcon as CaretDown,
+  ClockIcon as Clock,
+} from "@kumi/icons"
 
 import { cn } from "@kumi/utils"
 

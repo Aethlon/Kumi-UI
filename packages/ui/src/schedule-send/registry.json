@@ -7,9 +7,17 @@
   "category": "Composer",
   "version": "0.1.0",
   "status": "stable",
-  "tags": ["composer", "schedule", "datetime", "popover"],
+  "tags": [
+    "composer",
+    "schedule",
+    "datetime",
+    "popover"
+  ],
   "files": [
-    { "path": "packages/ui/src/schedule-send/schedule-send.tsx", "type": "registry:ui" }
+    {
+      "path": "packages/ui/src/schedule-send/schedule-send.tsx",
+      "type": "registry:ui"
+    }
   ],
   "capabilities": {
     "ssr": true,
@@ -18,7 +26,25 @@
     "responsive": true,
     "reducedMotion": true
   },
-  "variants": { "variant": ["default", "quiet"], "size": ["sm", "md"] },
-  "dependencies": ["@base-ui/react", "@phosphor-icons/react", "class-variance-authority"],
-  "registryDependencies": ["button", "input", "popover", "@kumi/utils"]
+  "variants": {
+    "variant": [
+      "default",
+      "quiet"
+    ],
+    "size": [
+      "sm",
+      "md"
+    ]
+  },
+  "dependencies": [
+    "@base-ui/react",
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "@kumi/icons",
+    "@kumi/utils",
+    "button",
+    "input",
+    "popover"
+  ]
 }

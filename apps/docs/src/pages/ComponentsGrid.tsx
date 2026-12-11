@@ -1,6 +1,6 @@
 import { Suspense, useMemo, useState } from "react"
 import { motion } from "motion/react"
-import { ArrowUpRight, MagnifyingGlass } from "@phosphor-icons/react"
+import { ArrowUpRightIcon as ArrowUpRight, SearchIcon as MagnifyingGlass } from "@kumi/icons"
 
 import { Button } from "@kumi/ui/button"
 import { Input } from "@kumi/ui/input"

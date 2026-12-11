@@ -7,15 +7,28 @@
   "category": "Intelligence",
   "version": "0.1.0",
   "status": "stable",
-  "tags": ["finding", "severity", "evidence", "card", "intelligence"],
+  "tags": [
+    "finding",
+    "severity",
+    "evidence",
+    "card",
+    "intelligence"
+  ],
   "files": [
     {
       "path": "packages/ui/src/finding-card/finding-card.tsx",
       "type": "registry:ui"
     }
   ],
-  "dependencies": ["@phosphor-icons/react", "class-variance-authority"],
-  "registryDependencies": ["@kumi/badge", "@kumi/button", "@kumi/utils"],
+  "dependencies": [
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "@kumi/badge",
+    "@kumi/button",
+    "@kumi/icons",
+    "@kumi/utils"
+  ],
   "capabilities": {
     "ssr": true,
     "darkMode": true,
@@ -24,7 +37,14 @@
     "reducedMotion": true
   },
   "variants": {
-    "variant": ["default", "accent", "quiet"],
-    "density": ["comfortable", "compact"]
+    "variant": [
+      "default",
+      "accent",
+      "quiet"
+    ],
+    "density": [
+      "comfortable",
+      "compact"
+    ]
   }
 }

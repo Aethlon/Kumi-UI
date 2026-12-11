@@ -7,9 +7,19 @@
   "category": "Generative",
   "version": "0.1.0",
   "status": "stable",
-  "tags": ["section", "layout", "wrapper", "generative"],
-  "dependencies": ["@phosphor-icons/react", "class-variance-authority"],
-  "registryDependencies": ["@kumi/utils"],
+  "tags": [
+    "section",
+    "layout",
+    "wrapper",
+    "generative"
+  ],
+  "dependencies": [
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "@kumi/icons",
+    "@kumi/utils"
+  ],
   "files": [
     {
       "path": "packages/ui/src/section-block/section-block.tsx",
@@ -24,7 +34,14 @@
     "reducedMotion": true
   },
   "variants": {
-    "align": ["start", "center"],
-    "surface": ["default", "muted", "accent"]
+    "align": [
+      "start",
+      "center"
+    ],
+    "surface": [
+      "default",
+      "muted",
+      "accent"
+    ]
   }
 }

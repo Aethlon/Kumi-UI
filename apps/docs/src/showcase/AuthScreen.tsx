@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react"
 
-import { GithubLogo } from "@phosphor-icons/react"
+import { GithubLogoIcon as GithubLogo } from "@kumi/icons"
 
 import { Button } from "@kumi/ui/button"
 import { Checkbox } from "@kumi/ui/checkbox"

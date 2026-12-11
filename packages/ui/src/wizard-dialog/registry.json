@@ -20,8 +20,26 @@
     "responsive": true,
     "reducedMotion": true
   },
-  "dependencies": ["class-variance-authority"],
-  "registryDependencies": ["button", "dialog"],
-  "tags": ["wizard", "steps", "multi-step", "dialog", "overlay"],
-  "variants": { "size": ["sm", "default", "lg"] }
+  "dependencies": [
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "@kumi/icons",
+    "button",
+    "dialog"
+  ],
+  "tags": [
+    "wizard",
+    "steps",
+    "multi-step",
+    "dialog",
+    "overlay"
+  ],
+  "variants": {
+    "size": [
+      "sm",
+      "default",
+      "lg"
+    ]
+  }
 }

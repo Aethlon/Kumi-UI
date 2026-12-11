@@ -1,4 +1,4 @@
-import { CheckCircle } from "@phosphor-icons/react"
+import { CircleCheckIcon as CheckCircle } from "@kumi/icons"
 
 import {
   AgentStatusPill,

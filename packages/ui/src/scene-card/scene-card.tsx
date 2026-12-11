@@ -1,5 +1,11 @@
-import { ArrowRight, MapPin, Moon, Sun, SunHorizon } from "@phosphor-icons/react"
-import type { Icon as PhosphorIcon } from "@phosphor-icons/react"
+import {
+  ArrowRightIcon as ArrowRight,
+  MapPinIcon as MapPin,
+  MoonIcon as Moon,
+  SunIcon as Sun,
+  SunHorizonIcon as SunHorizon,
+  type IconComponent as PhosphorIcon,
+} from "@kumi/icons"
 
 import { cn } from "@kumi/utils"
 import { Avatar, AvatarFallback, AvatarGroup, AvatarGroupCount, AvatarImage } from "../avatar/avatar"

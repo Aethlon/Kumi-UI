@@ -13,10 +13,8 @@
       "type": "registry:ui"
     }
   ],
-  "dependencies": [
-    "@phosphor-icons/react"
-  ],
   "registryDependencies": [
+    "@kumi/icons",
     "@kumi/utils"
   ],
   "capabilities": {

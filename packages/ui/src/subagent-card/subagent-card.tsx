@@ -1,4 +1,4 @@
-import { ArrowUpRight, Stop } from "@phosphor-icons/react"
+import { ArrowUpRightIcon as ArrowUpRight, StopIcon as Stop } from "@kumi/icons"
 
 import { AgentMark, AgentStatusPill } from "../agent-ui"
 import { Badge } from "../badge/badge"

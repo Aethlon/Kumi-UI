@@ -1,5 +1,9 @@
 import * as React from "react"
-import { DownloadSimple, Printer, ShareNetwork } from "@phosphor-icons/react"
+import {
+  DownloadSimpleIcon as DownloadSimple,
+  PrinterIcon as Printer,
+  ShareNetworkIcon as ShareNetwork,
+} from "@kumi/icons"
 
 import { cn } from "@kumi/utils"
 

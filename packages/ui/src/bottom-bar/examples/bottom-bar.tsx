@@ -1,5 +1,10 @@
 import * as React from "react"
-import { Bell, Gear, House, MagnifyingGlass } from "@phosphor-icons/react"
+import {
+  BellIcon as Bell,
+  SettingsIcon as Gear,
+  HouseIcon as House,
+  SearchIcon as MagnifyingGlass,
+} from "@kumi/icons"
 
 import { BottomBar, BottomBarItem } from "@kumi/ui/bottom-bar"
 

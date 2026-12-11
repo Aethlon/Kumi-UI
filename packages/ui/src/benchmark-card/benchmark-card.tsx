@@ -1,4 +1,9 @@
-import { ArrowDown, ArrowRight, ArrowUp, Gauge } from "@phosphor-icons/react"
+import {
+  ArrowDownIcon as ArrowDown,
+  ArrowRightIcon as ArrowRight,
+  ArrowUpIcon as ArrowUp,
+  GaugeIcon as Gauge,
+} from "@kumi/icons"
 
 import { cn } from "@kumi/utils"
 

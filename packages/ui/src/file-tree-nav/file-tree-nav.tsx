@@ -1,6 +1,14 @@
 import * as React from "react"
-import { CaretRight, File, FileCode, FileText, Folder, FolderOpen, Image } from "@phosphor-icons/react"
-import type { Icon as PhosphorIcon } from "@phosphor-icons/react"
+import {
+  ChevronRightIcon as CaretRight,
+  FileIcon as File,
+  FileCodeIcon as FileCode,
+  FileTextIcon as FileText,
+  FolderIcon as Folder,
+  FolderOpenIcon as FolderOpen,
+  ImageIcon as Image,
+  type IconComponent as PhosphorIcon,
+} from "@kumi/icons"
 
 import { useLongPress } from "@kumi/hooks"
 import { cn } from "@kumi/utils"

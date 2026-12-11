@@ -1,5 +1,11 @@
 import * as React from "react"
-import { Minus, PaperPlaneTilt, Pause, Play, Plus } from "@phosphor-icons/react"
+import {
+  MinusIcon as Minus,
+  PaperPlaneTiltIcon as PaperPlaneTilt,
+  PauseIcon as Pause,
+  PlayIcon as Play,
+  PlusIcon as Plus,
+} from "@kumi/icons"
 
 import { cn } from "@kumi/utils"
 import { AgentStatusPill } from "../agent-ui"

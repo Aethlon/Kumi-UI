@@ -13,8 +13,16 @@
       "type": "registry:ui"
     }
   ],
-  "dependencies": ["@phosphor-icons/react", "class-variance-authority"],
-  "registryDependencies": ["utils", "bubble", "button", "message"],
+  "dependencies": [
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "@kumi/icons",
+    "bubble",
+    "button",
+    "message",
+    "utils"
+  ],
   "capabilities": {
     "ssr": true,
     "darkMode": true,
@@ -23,7 +31,13 @@
     "reducedMotion": true
   },
   "variants": {
-    "tone": ["destructive", "muted"],
-    "size": ["sm", "md"]
+    "tone": [
+      "destructive",
+      "muted"
+    ],
+    "size": [
+      "sm",
+      "md"
+    ]
   }
 }

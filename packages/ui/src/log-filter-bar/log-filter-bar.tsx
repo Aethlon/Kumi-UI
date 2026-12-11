@@ -1,4 +1,4 @@
-import { MagnifyingGlass } from "@phosphor-icons/react"
+import { SearchIcon as MagnifyingGlass } from "@kumi/icons"
 
 import { Input } from "../input/input"
 import { cn } from "@kumi/utils"

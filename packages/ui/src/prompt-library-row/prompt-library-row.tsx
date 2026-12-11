@@ -1,5 +1,5 @@
 import * as React from "react"
-import { Tray } from "@phosphor-icons/react"
+import { InboxIcon as Tray } from "@kumi/icons"
 
 import { cn } from "@kumi/utils"
 

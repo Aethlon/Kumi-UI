@@ -1,5 +1,5 @@
 import * as React from "react"
-import { Pause, Play } from "@phosphor-icons/react"
+import { PauseIcon as Pause, PlayIcon as Play } from "@kumi/icons"
 
 import { ClockDisplay } from "@kumi/ui/clock-display"
 

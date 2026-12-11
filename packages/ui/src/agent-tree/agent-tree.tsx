@@ -1,5 +1,5 @@
 import * as React from "react"
-import { CaretDown, TreeStructure } from "@phosphor-icons/react"
+import { ChevronDownIcon as CaretDown, ListTreeIcon as TreeStructure } from "@kumi/icons"
 
 import {
   AgentMark,

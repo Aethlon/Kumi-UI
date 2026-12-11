@@ -1,5 +1,5 @@
 import type { HTMLAttributes } from "react"
-import { ChartLine } from "@phosphor-icons/react"
+import { ChartLineIcon as ChartLine } from "@kumi/icons"
 import { cva, type VariantProps } from "class-variance-authority"
 
 import { cn } from "@kumi/utils"

@@ -1,5 +1,5 @@
 import * as React from "react"
-import { Pulse, Stack } from "@phosphor-icons/react"
+import { ActivityIcon as Pulse, LayersIcon as Stack } from "@kumi/icons"
 
 import {
   Sidebar,

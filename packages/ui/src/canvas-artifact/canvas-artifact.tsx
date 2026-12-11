@@ -1,5 +1,5 @@
 import * as React from "react"
-import { DownloadSimple, Eraser } from "@phosphor-icons/react"
+import { DownloadSimpleIcon as DownloadSimple, EraserIcon as Eraser } from "@kumi/icons"
 
 import { Artifact } from "../artifact/artifact"
 import { Button } from "../button/button"

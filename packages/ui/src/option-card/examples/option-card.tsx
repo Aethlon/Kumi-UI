@@ -1,5 +1,5 @@
 import * as React from "react"
-import { ChartBar, ShieldCheck } from "@phosphor-icons/react"
+import { ChartBarIcon as ChartBar, ShieldCheckIcon as ShieldCheck } from "@kumi/icons"
 
 import { OptionCard } from "../option-card"
 

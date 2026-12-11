@@ -1,7 +1,6 @@
 import { NumberField as NumberFieldPrimitive } from "@base-ui/react/number-field"
-import { Plus } from "@phosphor-icons/react"
 
-import { MinusIcon } from "@kumi/icons"
+import { MinusIcon, PlusIcon as Plus } from "@kumi/icons"
 import { cn } from "@kumi/utils"
 
 const stepperClass =

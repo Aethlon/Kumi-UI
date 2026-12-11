@@ -1,4 +1,4 @@
-import { Gear, Users } from "@phosphor-icons/react"
+import { SettingsIcon as Gear, UsersIcon as Users } from "@kumi/icons"
 import { cn } from "@kumi/utils"
 
 import {

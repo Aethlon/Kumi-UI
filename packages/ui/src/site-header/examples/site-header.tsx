@@ -1,5 +1,5 @@
 import * as React from "react"
-import { SquaresFour } from "@phosphor-icons/react"
+import { LayoutGridIcon as SquaresFour } from "@kumi/icons"
 
 import { Avatar, AvatarFallback } from "../../avatar/avatar"
 import { Button } from "../../button/button"

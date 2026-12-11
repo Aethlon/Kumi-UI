@@ -7,9 +7,20 @@
   "category": "Agents",
   "version": "0.1.0",
   "status": "stable",
-  "tags": ["agent", "row", "dense", "selectable", "status"],
-  "dependencies": ["@phosphor-icons/react", "class-variance-authority"],
-  "registryDependencies": ["@kumi/utils", "button"],
+  "tags": [
+    "agent",
+    "row",
+    "dense",
+    "selectable",
+    "status"
+  ],
+  "dependencies": [
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "@kumi/utils",
+    "button"
+  ],
   "files": [
     {
       "path": "packages/ui/src/agent-row/agent-row.tsx",
@@ -24,9 +35,22 @@
     "reducedMotion": true
   },
   "variants": {
-    "variant": ["default", "plain"],
-    "size": ["sm", "md", "lg"],
-    "state": ["default", "selected"],
-    "interactive": ["true", "false"]
+    "variant": [
+      "default",
+      "plain"
+    ],
+    "size": [
+      "sm",
+      "md",
+      "lg"
+    ],
+    "state": [
+      "default",
+      "selected"
+    ],
+    "interactive": [
+      "true",
+      "false"
+    ]
   }
 }

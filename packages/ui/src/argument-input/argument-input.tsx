@@ -1,5 +1,5 @@
 import * as React from "react"
-import { Plus, Trash } from "@phosphor-icons/react"
+import { PlusIcon as Plus, TrashIcon as Trash } from "@kumi/icons"
 
 import { cn } from "@kumi/utils"
 

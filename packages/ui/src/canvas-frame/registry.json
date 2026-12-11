@@ -28,17 +28,28 @@
     "reducedMotion": true
   },
   "dependencies": [
-    "@phosphor-icons/react",
     "class-variance-authority"
   ],
   "registryDependencies": [
+    "@kumi/icons",
     "badge",
     "button",
     "switch"
   ],
   "variants": {
-    "variant": ["default", "plain"],
-    "size": ["default", "sm"],
-    "aspect": ["16/9", "4/3", "1/1", "9/16"]
+    "variant": [
+      "default",
+      "plain"
+    ],
+    "size": [
+      "default",
+      "sm"
+    ],
+    "aspect": [
+      "16/9",
+      "4/3",
+      "1/1",
+      "9/16"
+    ]
   }
 }

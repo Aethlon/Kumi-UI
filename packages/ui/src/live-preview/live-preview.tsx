@@ -1,13 +1,13 @@
 import * as React from "react"
 import {
-  ArrowClockwise,
-  ArrowLeft,
-  ArrowRight,
-  ArrowSquareOut,
-  Desktop,
-  DeviceMobile,
-  Lock,
-} from "@phosphor-icons/react"
+  ArrowClockwiseIcon as ArrowClockwise,
+  ArrowLeftIcon as ArrowLeft,
+  ArrowRightIcon as ArrowRight,
+  ArrowSquareOutIcon as ArrowSquareOut,
+  DesktopIcon as Desktop,
+  DeviceMobileIcon as DeviceMobile,
+  LockIcon as Lock,
+} from "@kumi/icons"
 
 import { Button } from "../button/button"
 import { cn } from "@kumi/utils"

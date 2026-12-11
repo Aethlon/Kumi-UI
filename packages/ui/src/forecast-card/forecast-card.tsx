@@ -1,4 +1,4 @@
-import { TrendUp } from "@phosphor-icons/react"
+import { TrendUpIcon as TrendUp } from "@kumi/icons"
 
 import { Badge } from "../badge/badge"
 import { Progress } from "../progress/progress"

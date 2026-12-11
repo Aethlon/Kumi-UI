@@ -1,6 +1,6 @@
 import * as React from "react"
 import { motion, useReducedMotion } from "motion/react"
-import { Graph, Play } from "@phosphor-icons/react"
+import { GraphIcon as Graph, PlayIcon as Play } from "@kumi/icons"
 
 import { Button } from "../button/button"
 import { easeSmooth } from "@kumi/ui/motion"

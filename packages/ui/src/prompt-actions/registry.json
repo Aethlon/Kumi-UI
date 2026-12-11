@@ -13,9 +13,18 @@
       "type": "registry:ui"
     }
   ],
-  "tags": ["composer", "prompt", "actions", "streaming", "send"],
-  "dependencies": ["@phosphor-icons/react"],
-  "registryDependencies": ["icon-button", "send-button"],
+  "tags": [
+    "composer",
+    "prompt",
+    "actions",
+    "streaming",
+    "send"
+  ],
+  "registryDependencies": [
+    "@kumi/icons",
+    "icon-button",
+    "send-button"
+  ],
   "capabilities": {
     "ssr": true,
     "darkMode": true,
@@ -24,7 +33,13 @@
     "reducedMotion": true
   },
   "variants": {
-    "variant": ["default", "compact"],
-    "size": ["sm", "md"]
+    "variant": [
+      "default",
+      "compact"
+    ],
+    "size": [
+      "sm",
+      "md"
+    ]
   }
 }

@@ -1,18 +1,18 @@
 import * as React from "react"
 import { AnimatePresence, motion, useReducedMotion } from "motion/react"
 import {
-  ArrowClockwise,
-  ArrowDown,
-  ArrowUp,
-  Check,
-  DotsSixVertical,
-  ListChecks,
-  Pause,
-  Play,
-  Plus,
-  Trash,
-  Warning,
-} from "@phosphor-icons/react"
+  ArrowClockwiseIcon as ArrowClockwise,
+  ArrowDownIcon as ArrowDown,
+  ArrowUpIcon as ArrowUp,
+  CheckIcon as Check,
+  DotsSixVerticalIcon as DotsSixVertical,
+  ListChecksIcon as ListChecks,
+  PauseIcon as Pause,
+  PlayIcon as Play,
+  PlusIcon as Plus,
+  TrashIcon as Trash,
+  TriangleAlertIcon as Warning,
+} from "@kumi/icons"
 
 import {
   AgentStatusPill,

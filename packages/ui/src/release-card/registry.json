@@ -20,11 +20,25 @@
     "responsive": true,
     "reducedMotion": true
   },
-  "dependencies": ["@phosphor-icons/react"],
-  "registryDependencies": ["@kumi/utils", "badge"],
-  "tags": ["release", "version", "changelog", "notes"],
+  "registryDependencies": [
+    "@kumi/icons",
+    "@kumi/utils",
+    "badge"
+  ],
+  "tags": [
+    "release",
+    "version",
+    "changelog",
+    "notes"
+  ],
   "variants": {
-    "variant": ["default", "quiet"],
-    "size": ["sm", "md"]
+    "variant": [
+      "default",
+      "quiet"
+    ],
+    "size": [
+      "sm",
+      "md"
+    ]
   }
 }

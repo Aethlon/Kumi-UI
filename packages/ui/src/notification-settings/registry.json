@@ -7,9 +7,22 @@
   "category": "Conversation",
   "version": "0.1.0",
   "status": "stable",
-  "tags": ["conversation", "notifications", "settings", "mentions"],
-  "dependencies": ["@base-ui/react", "@phosphor-icons/react", "class-variance-authority"],
-  "registryDependencies": ["@kumi/utils", "button", "switch"],
+  "tags": [
+    "conversation",
+    "notifications",
+    "settings",
+    "mentions"
+  ],
+  "dependencies": [
+    "@base-ui/react",
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "@kumi/icons",
+    "@kumi/utils",
+    "button",
+    "switch"
+  ],
   "files": [
     {
       "path": "packages/ui/src/notification-settings/notification-settings.tsx",
@@ -24,7 +37,13 @@
     "reducedMotion": true
   },
   "variants": {
-    "variant": ["default", "plain"],
-    "size": ["sm", "md"]
+    "variant": [
+      "default",
+      "plain"
+    ],
+    "size": [
+      "sm",
+      "md"
+    ]
   }
 }

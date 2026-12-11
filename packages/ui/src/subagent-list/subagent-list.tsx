@@ -1,5 +1,5 @@
 import * as React from "react"
-import { CaretRight, Robot } from "@phosphor-icons/react"
+import { ChevronRightIcon as CaretRight, RobotIcon as Robot } from "@kumi/icons"
 
 import { AgentMark, AgentStatusPill, AgentSurfaceHeader } from "../agent-ui"
 import { Badge } from "../badge/badge"

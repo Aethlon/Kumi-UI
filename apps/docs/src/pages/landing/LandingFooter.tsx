@@ -1,4 +1,4 @@
-import { ArrowUpRight, GithubLogo } from "@phosphor-icons/react"
+import { ArrowUpRightIcon as ArrowUpRight, GithubLogoIcon as GithubLogo } from "@kumi/icons"
 
 import { DEMOS } from "../../demos"
 import { navigate } from "../../route"

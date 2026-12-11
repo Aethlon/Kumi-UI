@@ -1,5 +1,5 @@
 import * as React from "react"
-import { Lightbulb } from "@phosphor-icons/react"
+import { LightbulbIcon as Lightbulb } from "@kumi/icons"
 
 import { Badge } from "../badge/badge"
 import { cn } from "@kumi/utils"

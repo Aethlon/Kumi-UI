@@ -1,8 +1,12 @@
 import { useEffect, useRef, useState, type ReactNode } from "react"
 import { createPortal } from "react-dom"
-import { ArrowRight, Copy, TextAlignLeft } from "@phosphor-icons/react"
 
-import { CheckIcon } from "@kumi/icons"
+import {
+  CheckIcon,
+  ArrowRightIcon as ArrowRight,
+  CopyIcon as Copy,
+  TextAlignLeftIcon as TextAlignLeft,
+} from "@kumi/icons"
 import { Button } from "@kumi/ui/button"
 import { cn } from "@kumi/utils"
 import {

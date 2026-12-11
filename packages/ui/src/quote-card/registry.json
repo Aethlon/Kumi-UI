@@ -20,11 +20,31 @@
     "responsive": true,
     "reducedMotion": true
   },
-  "dependencies": ["@phosphor-icons/react", "class-variance-authority"],
-  "registryDependencies": ["avatar", "button"],
+  "dependencies": [
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "@kumi/icons",
+    "avatar",
+    "button"
+  ],
   "variants": {
-    "variant": ["default", "muted", "quiet"],
-    "size": ["sm", "default", "lg"]
+    "variant": [
+      "default",
+      "muted",
+      "quiet"
+    ],
+    "size": [
+      "sm",
+      "default",
+      "lg"
+    ]
   },
-  "tags": ["quote-card", "intelligence", "quote", "attribution", "testimonial"]
+  "tags": [
+    "quote-card",
+    "intelligence",
+    "quote",
+    "attribution",
+    "testimonial"
+  ]
 }

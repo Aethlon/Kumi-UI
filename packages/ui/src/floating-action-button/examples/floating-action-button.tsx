@@ -1,5 +1,9 @@
 import * as React from "react"
-import { NotePencil, Play, UploadSimple } from "@phosphor-icons/react"
+import {
+  NotePencilIcon as NotePencil,
+  PlayIcon as Play,
+  UploadSimpleIcon as UploadSimple,
+} from "@kumi/icons"
 
 import { FloatingActionButton } from "@kumi/ui/floating-action-button"
 

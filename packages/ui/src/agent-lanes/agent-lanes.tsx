@@ -1,5 +1,5 @@
 import * as React from "react"
-import { Timer } from "@phosphor-icons/react"
+import { TimerIcon as Timer } from "@kumi/icons"
 
 import {
   AgentMark,

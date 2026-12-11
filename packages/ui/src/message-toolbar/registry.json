@@ -13,8 +13,13 @@
       "type": "registry:ui"
     }
   ],
-  "dependencies": ["class-variance-authority", "@phosphor-icons/react"],
-  "registryDependencies": ["button"],
+  "dependencies": [
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "@kumi/icons",
+    "button"
+  ],
   "capabilities": {
     "ssr": true,
     "darkMode": true,
@@ -22,5 +27,15 @@
     "responsive": true,
     "reducedMotion": true
   },
-  "variants": { "variant": ["default", "muted", "quiet"], "size": ["sm", "md"] }
+  "variants": {
+    "variant": [
+      "default",
+      "muted",
+      "quiet"
+    ],
+    "size": [
+      "sm",
+      "md"
+    ]
+  }
 }

@@ -1,8 +1,7 @@
 import { useEffect, useState, type ReactNode } from "react"
-import { Copy } from "@phosphor-icons/react"
 
 import { Button } from "@kumi/ui/button"
-import { CheckIcon } from "@kumi/icons"
+import { CheckIcon, CopyIcon as Copy } from "@kumi/icons"
 
 import { CodeBlock } from "../CodeBlock"
 

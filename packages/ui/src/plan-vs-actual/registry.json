@@ -20,7 +20,13 @@
     "responsive": true,
     "reducedMotion": true
   },
-  "dependencies": ["@phosphor-icons/react"],
-  "registryDependencies": [],
-  "tags": ["plan-vs-actual", "agents", "timing", "variance"]
+  "registryDependencies": [
+    "@kumi/icons"
+  ],
+  "tags": [
+    "plan-vs-actual",
+    "agents",
+    "timing",
+    "variance"
+  ]
 }

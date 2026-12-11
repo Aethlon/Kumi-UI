@@ -13,9 +13,21 @@
       "type": "registry:ui"
     }
   ],
-  "tags": ["size-meter", "bundle", "budget", "size", "meter"],
-  "dependencies": ["@base-ui/react", "@phosphor-icons/react", "class-variance-authority"],
-  "registryDependencies": ["progress"],
+  "tags": [
+    "size-meter",
+    "bundle",
+    "budget",
+    "size",
+    "meter"
+  ],
+  "dependencies": [
+    "@base-ui/react",
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "@kumi/icons",
+    "progress"
+  ],
   "capabilities": {
     "ssr": true,
     "darkMode": true,
@@ -24,6 +36,9 @@
     "reducedMotion": true
   },
   "variants": {
-    "variant": ["default", "plain"]
+    "variant": [
+      "default",
+      "plain"
+    ]
   }
 }

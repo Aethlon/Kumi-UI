@@ -1,15 +1,15 @@
 import * as React from "react"
 import {
-  CaretLeft,
-  CaretRight,
-  Crop,
-  Eraser,
-  MagnifyingGlass,
-  Scissors,
-  Trash,
-  Waveform,
-  X,
-} from "@phosphor-icons/react"
+  ChevronLeftIcon as CaretLeft,
+  ChevronRightIcon as CaretRight,
+  CropIcon as Crop,
+  EraserIcon as Eraser,
+  SearchIcon as MagnifyingGlass,
+  ScissorsIcon as Scissors,
+  TrashIcon as Trash,
+  WaveformIcon as Waveform,
+  XIcon as X,
+} from "@kumi/icons"
 
 import { cn } from "@kumi/utils"
 

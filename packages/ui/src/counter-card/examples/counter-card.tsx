@@ -1,5 +1,5 @@
 import * as React from "react"
-import { Minus, Plus } from "@phosphor-icons/react"
+import { MinusIcon as Minus, PlusIcon as Plus } from "@kumi/icons"
 
 import { CounterCard } from "@kumi/ui/counter-card"
 

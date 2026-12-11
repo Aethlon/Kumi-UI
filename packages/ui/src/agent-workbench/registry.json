@@ -24,9 +24,10 @@
     "reducedMotion": true
   },
   "registryDependencies": [
+    "@kumi/icons",
     "avatar",
-    "chip",
     "card",
+    "chip",
     "separator",
     "status-indicator"
   ]

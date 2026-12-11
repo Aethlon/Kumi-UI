@@ -1,5 +1,9 @@
 import * as React from "react"
-import { ArrowBendDownRight, Question, TerminalWindow } from "@phosphor-icons/react"
+import {
+  ArrowBendDownRightIcon as ArrowBendDownRight,
+  QuestionIcon as Question,
+  TerminalWindowIcon as TerminalWindow,
+} from "@kumi/icons"
 
 import {
   AgentMark,

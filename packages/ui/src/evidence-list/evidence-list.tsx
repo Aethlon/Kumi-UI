@@ -1,5 +1,5 @@
 import * as React from "react"
-import { ListChecks } from "@phosphor-icons/react"
+import { ListChecksIcon as ListChecks } from "@kumi/icons"
 
 import { EvidenceCard } from "../evidence-card/evidence-card"
 import { Button } from "../button/button"

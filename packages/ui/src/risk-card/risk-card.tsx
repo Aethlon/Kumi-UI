@@ -1,5 +1,5 @@
 import type { HTMLAttributes } from "react"
-import { Check, ShieldWarning } from "@phosphor-icons/react"
+import { CheckIcon as Check, ShieldWarningIcon as ShieldWarning } from "@kumi/icons"
 import { cva, type VariantProps } from "class-variance-authority"
 
 import { cn } from "@kumi/utils"

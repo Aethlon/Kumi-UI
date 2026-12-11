@@ -1,5 +1,5 @@
 import * as React from "react"
-import { CaretDown, Globe } from "@phosphor-icons/react"
+import { ChevronDownIcon as CaretDown, GlobeIcon as Globe } from "@kumi/icons"
 
 import { cn } from "@kumi/utils"
 import { Button } from "../button/button"

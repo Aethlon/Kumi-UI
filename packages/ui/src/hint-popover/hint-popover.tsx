@@ -1,10 +1,9 @@
 "use client"
 
 import * as React from "react"
-import { Lightbulb } from "@phosphor-icons/react"
 import { Popover as PopoverPrimitive } from "@base-ui/react/popover"
 
-import { XIcon } from "@kumi/icons"
+import { XIcon, LightbulbIcon as Lightbulb } from "@kumi/icons"
 import { cn } from "@kumi/utils"
 
 import { Button } from "../button/button"

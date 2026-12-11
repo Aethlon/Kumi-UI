@@ -14,10 +14,10 @@
     }
   ],
   "dependencies": [
-    "@phosphor-icons/react",
     "class-variance-authority"
   ],
   "registryDependencies": [
+    "@kumi/icons",
     "avatar",
     "badge",
     "button",
@@ -32,7 +32,16 @@
     "reducedMotion": true
   },
   "variants": {
-    "layout": ["default", "compact"],
-    "mood": ["cheerful", "calm", "focused", "weary", "mischievous"]
+    "layout": [
+      "default",
+      "compact"
+    ],
+    "mood": [
+      "cheerful",
+      "calm",
+      "focused",
+      "weary",
+      "mischievous"
+    ]
   }
 }

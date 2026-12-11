@@ -1,4 +1,4 @@
-import { BookmarkSimple, Trash } from "@phosphor-icons/react"
+import { BookmarkSimpleIcon as BookmarkSimple, TrashIcon as Trash } from "@kumi/icons"
 
 import { cn } from "@kumi/utils"
 

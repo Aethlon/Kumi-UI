@@ -7,9 +7,22 @@
   "category": "Agents",
   "version": "0.1.0",
   "status": "stable",
-  "tags": ["agent", "task", "queue", "priority", "dispatch"],
-  "dependencies": ["@phosphor-icons/react", "class-variance-authority"],
-  "registryDependencies": ["@kumi/utils", "badge", "button"],
+  "tags": [
+    "agent",
+    "task",
+    "queue",
+    "priority",
+    "dispatch"
+  ],
+  "dependencies": [
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "@kumi/icons",
+    "@kumi/utils",
+    "badge",
+    "button"
+  ],
   "files": [
     {
       "path": "packages/ui/src/task-queue-panel/task-queue-panel.tsx",
@@ -24,6 +37,9 @@
     "reducedMotion": true
   },
   "variants": {
-    "variant": ["default", "quiet"]
+    "variant": [
+      "default",
+      "quiet"
+    ]
   }
 }

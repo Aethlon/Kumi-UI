@@ -24,7 +24,17 @@
     "class-variance-authority"
   ],
   "variants": {
-    "variant": ["default", "quiet"],
-    "size": ["sm", "md", "lg"]
-  }
+    "variant": [
+      "default",
+      "quiet"
+    ],
+    "size": [
+      "sm",
+      "md",
+      "lg"
+    ]
+  },
+  "registryDependencies": [
+    "@kumi/icons"
+  ]
 }

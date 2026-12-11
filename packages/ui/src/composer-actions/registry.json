@@ -13,9 +13,18 @@
       "type": "registry:ui"
     }
   ],
-  "tags": ["composer", "actions", "attach", "mic", "send"],
-  "dependencies": ["@phosphor-icons/react"],
-  "registryDependencies": ["icon-button", "send-button"],
+  "tags": [
+    "composer",
+    "actions",
+    "attach",
+    "mic",
+    "send"
+  ],
+  "registryDependencies": [
+    "@kumi/icons",
+    "icon-button",
+    "send-button"
+  ],
   "capabilities": {
     "ssr": true,
     "darkMode": true,
@@ -24,7 +33,13 @@
     "reducedMotion": true
   },
   "variants": {
-    "variant": ["default", "quiet"],
-    "size": ["sm", "md"]
+    "variant": [
+      "default",
+      "quiet"
+    ],
+    "size": [
+      "sm",
+      "md"
+    ]
   }
 }

@@ -7,9 +7,22 @@
   "category": "Agents",
   "version": "0.1.0",
   "status": "stable",
-  "tags": ["agent", "trail", "steps", "substeps", "approval"],
-  "dependencies": ["@phosphor-icons/react", "motion"],
-  "registryDependencies": ["@kumi/utils", "agent-ui", "lattice-loader"],
+  "tags": [
+    "agent",
+    "trail",
+    "steps",
+    "substeps",
+    "approval"
+  ],
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "@kumi/icons",
+    "@kumi/utils",
+    "agent-ui",
+    "lattice-loader"
+  ],
   "files": [
     {
       "path": "packages/ui/src/agent-trail/agent-trail.tsx",

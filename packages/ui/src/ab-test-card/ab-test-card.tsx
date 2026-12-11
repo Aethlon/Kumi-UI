@@ -1,6 +1,10 @@
 import * as React from "react"
 import { Progress as ProgressPrimitive } from "@base-ui/react/progress"
-import { CheckCircle, Trophy, Warning } from "@phosphor-icons/react"
+import {
+  CircleCheckIcon as CheckCircle,
+  TrophyIcon as Trophy,
+  TriangleAlertIcon as Warning,
+} from "@kumi/icons"
 
 import { cn } from "@kumi/utils"
 

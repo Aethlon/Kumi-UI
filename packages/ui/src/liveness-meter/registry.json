@@ -20,11 +20,29 @@
     "responsive": true,
     "reducedMotion": true
   },
-  "dependencies": ["@base-ui/react", "@phosphor-icons/react"],
-  "registryDependencies": ["@kumi/utils", "progress"],
-  "tags": ["liveness", "meter", "probe", "slo", "health"],
+  "dependencies": [
+    "@base-ui/react"
+  ],
+  "registryDependencies": [
+    "@kumi/icons",
+    "@kumi/utils",
+    "progress"
+  ],
+  "tags": [
+    "liveness",
+    "meter",
+    "probe",
+    "slo",
+    "health"
+  ],
   "variants": {
-    "variant": ["default", "quiet"],
-    "size": ["sm", "md"]
+    "variant": [
+      "default",
+      "quiet"
+    ],
+    "size": [
+      "sm",
+      "md"
+    ]
   }
 }

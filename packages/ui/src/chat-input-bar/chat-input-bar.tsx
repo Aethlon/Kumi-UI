@@ -1,5 +1,5 @@
 import * as React from "react"
-import { Paperclip, PaperPlaneTilt } from "@phosphor-icons/react"
+import { PaperclipIcon as Paperclip, PaperPlaneTiltIcon as PaperPlaneTilt } from "@kumi/icons"
 
 import { cn } from "@kumi/utils"
 

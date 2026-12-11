@@ -1,5 +1,5 @@
 import * as React from "react"
-import { CaretDown } from "@phosphor-icons/react"
+import { ChevronDownIcon as CaretDown } from "@kumi/icons"
 
 import { Button } from "../button/button"
 import { SegmentedControl } from "../segmented-control/segmented-control"

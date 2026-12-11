@@ -1,4 +1,4 @@
-import { GitPullRequest } from "@phosphor-icons/react"
+import { GitPullRequestIcon as GitPullRequest } from "@kumi/icons"
 
 import { cn } from "@kumi/utils"
 

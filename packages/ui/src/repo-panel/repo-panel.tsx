@@ -1,5 +1,5 @@
 import * as React from "react"
-import { ArrowUpRight, GitBranch } from "@phosphor-icons/react"
+import { ArrowUpRightIcon as ArrowUpRight, GitBranchIcon as GitBranch } from "@kumi/icons"
 
 import { AgentSurfaceHeader, AgentTelemetryStrip } from "../agent-ui"
 import { Badge } from "../badge/badge"

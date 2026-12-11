@@ -7,7 +7,13 @@
   "category": "Developer",
   "version": "0.1.0",
   "status": "stable",
-  "tags": ["queue", "jobs", "throughput", "developer", "backlog"],
+  "tags": [
+    "queue",
+    "jobs",
+    "throughput",
+    "developer",
+    "backlog"
+  ],
   "files": [
     {
       "path": "packages/ui/src/queue-view/queue-view.tsx",
@@ -21,10 +27,25 @@
     "responsive": true,
     "reducedMotion": true
   },
-  "dependencies": ["@phosphor-icons/react", "class-variance-authority"],
-  "registryDependencies": ["@kumi/utils", "badge", "button", "progress"],
+  "dependencies": [
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "@kumi/icons",
+    "@kumi/utils",
+    "badge",
+    "button",
+    "progress"
+  ],
   "variants": {
-    "variant": ["default", "quiet"],
-    "size": ["sm", "md", "lg"]
+    "variant": [
+      "default",
+      "quiet"
+    ],
+    "size": [
+      "sm",
+      "md",
+      "lg"
+    ]
   }
 }

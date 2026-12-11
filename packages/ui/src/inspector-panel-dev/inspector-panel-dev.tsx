@@ -1,5 +1,9 @@
 import * as React from "react"
-import { CaretDown, SlidersHorizontal, X } from "@phosphor-icons/react"
+import {
+  ChevronDownIcon as CaretDown,
+  SlidersHorizontalIcon as SlidersHorizontal,
+  XIcon as X,
+} from "@kumi/icons"
 
 import { cn } from "@kumi/utils"
 

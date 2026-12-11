@@ -1,19 +1,4 @@
 import type * as React from "react"
-import type { Icon as PhosphorIcon } from "@phosphor-icons/react"
-import {
-  Atom,
-  BookOpen,
-  ChartLine,
-  Database,
-  Gear,
-  Heartbeat,
-  Play,
-  Pulse,
-  RocketLaunch,
-  SignOut,
-  SquaresFour,
-  User,
-} from "@phosphor-icons/react"
 
 import { Avatar, AvatarFallback } from "@kumi/ui/avatar"
 import {
@@ -38,7 +23,22 @@ import {
 } from "@kumi/ui/sidebar"
 import { NavGroup } from "./NavGroup"
 import { SidebarBrand } from "./SidebarBrand"
-import { ChevronDownIcon } from "@kumi/icons"
+import {
+  ChevronDownIcon,
+  type IconComponent as PhosphorIcon,
+  AtomIcon as Atom,
+  BookOpenIcon as BookOpen,
+  ChartLineIcon as ChartLine,
+  DatabaseIcon as Database,
+  SettingsIcon as Gear,
+  HeartbeatIcon as Heartbeat,
+  PlayIcon as Play,
+  ActivityIcon as Pulse,
+  RocketLaunchIcon as RocketLaunch,
+  LogOutIcon as SignOut,
+  LayoutGridIcon as SquaresFour,
+  UserIcon as User,
+} from "@kumi/icons"
 
 type NavIcon = PhosphorIcon
 

@@ -1,5 +1,5 @@
 import * as React from "react"
-import { ArrowSquareOut, LockSimple } from "@phosphor-icons/react"
+import { ArrowSquareOutIcon as ArrowSquareOut, LockSimpleIcon as LockSimple } from "@kumi/icons"
 import { cva, type VariantProps } from "class-variance-authority"
 
 import { Badge } from "../badge/badge"

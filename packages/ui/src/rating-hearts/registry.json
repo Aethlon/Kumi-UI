@@ -13,14 +13,14 @@
       "type": "registry:ui"
     }
   ],
-  "dependencies": [
-    "@phosphor-icons/react"
-  ],
   "capabilities": {
     "ssr": true,
     "darkMode": true,
     "keyboardNavigation": true,
     "responsive": true,
     "reducedMotion": true
-  }
+  },
+  "registryDependencies": [
+    "@kumi/icons"
+  ]
 }

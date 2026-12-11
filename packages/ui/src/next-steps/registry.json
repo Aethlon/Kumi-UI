@@ -7,9 +7,23 @@
   "category": "Intelligence",
   "version": "0.1.0",
   "status": "stable",
-  "tags": ["next-steps", "checklist", "numbered", "progress", "complete"],
-  "dependencies": ["@base-ui/react", "@phosphor-icons/react", "class-variance-authority"],
-  "registryDependencies": ["@kumi/utils", "checkbox", "progress"],
+  "tags": [
+    "next-steps",
+    "checklist",
+    "numbered",
+    "progress",
+    "complete"
+  ],
+  "dependencies": [
+    "@base-ui/react",
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "@kumi/icons",
+    "@kumi/utils",
+    "checkbox",
+    "progress"
+  ],
   "files": [
     {
       "path": "packages/ui/src/next-steps/next-steps.tsx",
@@ -24,6 +38,9 @@
     "reducedMotion": true
   },
   "variants": {
-    "variant": ["card", "plain"]
+    "variant": [
+      "card",
+      "plain"
+    ]
   }
 }

@@ -16,8 +16,9 @@
     "class-variance-authority"
   ],
   "registryDependencies": [
-    "utils",
-    "icons"
+    "@kumi/icons",
+    "icons",
+    "utils"
   ],
   "capabilities": {
     "ssr": true,

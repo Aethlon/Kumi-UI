@@ -1,7 +1,5 @@
 import { useMemo, useState } from "react"
 import { motion } from "motion/react"
-import type { Icon as PhosphorIcon } from "@phosphor-icons/react"
-import { Gear, Moon, SignOut, Sun, User } from "@phosphor-icons/react"
 
 import { Avatar, AvatarFallback } from "@kumi/ui/avatar"
 import {
@@ -29,7 +27,15 @@ import {
 import { NavGroup } from "./NavGroup"
 import { SidebarBrand } from "./SidebarBrand"
 import { useTheme } from "@kumi/ui/theme"
-import { ChevronDownIcon } from "@kumi/icons"
+import {
+  ChevronDownIcon,
+  type IconComponent as PhosphorIcon,
+  SettingsIcon as Gear,
+  MoonIcon as Moon,
+  LogOutIcon as SignOut,
+  SunIcon as Sun,
+  UserIcon as User,
+} from "@kumi/icons"
 import { Kbd } from "@kumi/ui/kbd"
 
 export type NavItem = {

@@ -1,13 +1,13 @@
 import * as React from "react"
 import {
-  DownloadSimple,
-  Eye,
-  File,
-  Image,
-  MusicNote,
-  Trash,
-  VideoCamera,
-} from "@phosphor-icons/react"
+  DownloadSimpleIcon as DownloadSimple,
+  EyeIcon as Eye,
+  FileIcon as File,
+  ImageIcon as Image,
+  MusicNoteIcon as MusicNote,
+  TrashIcon as Trash,
+  VideoCameraIcon as VideoCamera,
+} from "@kumi/icons"
 
 import { cn } from "@kumi/utils"
 

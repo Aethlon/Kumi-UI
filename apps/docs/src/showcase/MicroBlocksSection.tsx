@@ -1,5 +1,4 @@
 import { useEffect, useState } from "react"
-import { Database, Gear, Play, SignOut } from "@phosphor-icons/react"
 
 import { Section } from "./Section"
 import { DemoCard } from "./DemoCard"
@@ -48,7 +47,13 @@ import { Stat } from "@kumi/ui/stat"
 import { Stepper } from "@kumi/ui/stepper"
 import { Toggle } from "@kumi/ui/toggle"
 import { ToggleGroup, ToggleGroupItem } from "@kumi/ui/toggle-group"
-import { ChevronDownIcon } from "@kumi/icons"
+import {
+  ChevronDownIcon,
+  DatabaseIcon as Database,
+  SettingsIcon as Gear,
+  PlayIcon as Play,
+  LogOutIcon as SignOut,
+} from "@kumi/icons"
 
 const runLogs = [
   "08:41:32 / DISPATCH PB-09",

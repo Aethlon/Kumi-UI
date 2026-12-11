@@ -20,11 +20,25 @@
     "responsive": true,
     "reducedMotion": true
   },
-  "dependencies": ["@phosphor-icons/react"],
-  "registryDependencies": ["@kumi/utils"],
-  "tags": ["telemetry", "live", "meter", "card"],
+  "registryDependencies": [
+    "@kumi/icons",
+    "@kumi/utils"
+  ],
+  "tags": [
+    "telemetry",
+    "live",
+    "meter",
+    "card"
+  ],
   "variants": {
-    "variant": ["default", "quiet"],
-    "size": ["sm", "md", "lg"]
+    "variant": [
+      "default",
+      "quiet"
+    ],
+    "size": [
+      "sm",
+      "md",
+      "lg"
+    ]
   }
 }

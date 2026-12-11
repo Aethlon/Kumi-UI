@@ -1,5 +1,4 @@
 import { useState } from "react"
-import { Cube, Moon, Sun } from "@phosphor-icons/react"
 import { CartesianGrid, Line, LineChart, XAxis } from "recharts"
 
 import type { ChartConfig } from "@kumi/ui/chart"
@@ -29,7 +28,7 @@ import {
   CommandList,
 } from "@kumi/ui/command"
 import { Kbd } from "@kumi/ui/kbd"
-import { SearchIcon } from "@kumi/icons"
+import { SearchIcon, CubeIcon as Cube, MoonIcon as Moon, SunIcon as Sun } from "@kumi/icons"
 import {
   SidebarInset,
   SidebarProvider,

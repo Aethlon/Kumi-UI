@@ -1,5 +1,5 @@
 import type * as React from "react"
-import { GitCommit, SealCheck } from "@phosphor-icons/react"
+import { GitCommitIcon as GitCommit, SealCheckIcon as SealCheck } from "@kumi/icons"
 
 import { cn } from "@kumi/utils"
 

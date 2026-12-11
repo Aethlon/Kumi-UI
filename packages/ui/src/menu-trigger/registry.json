@@ -25,8 +25,9 @@
     "class-variance-authority"
   ],
   "registryDependencies": [
-    "dropdown-menu",
-    "button"
+    "@kumi/icons",
+    "button",
+    "dropdown-menu"
   ],
   "variants": {
     "variant": [

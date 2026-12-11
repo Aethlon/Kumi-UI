@@ -1,4 +1,4 @@
-import { Siren } from "@phosphor-icons/react"
+import { SirenIcon as Siren } from "@kumi/icons"
 
 import { Avatar, AvatarFallback, AvatarGroup } from "../avatar/avatar"
 import { Badge } from "../badge/badge"

@@ -1,8 +1,13 @@
 import * as React from "react"
-import { Gear, Keyboard, SignOut, User } from "@phosphor-icons/react"
 
 import { cn } from "@kumi/utils"
-import { ChevronDownIcon } from "@kumi/icons"
+import {
+  ChevronDownIcon,
+  SettingsIcon as Gear,
+  KeyboardIcon as Keyboard,
+  LogOutIcon as SignOut,
+  UserIcon as User,
+} from "@kumi/icons"
 
 import { Avatar, AvatarFallback, AvatarImage } from "../avatar/avatar"
 import { Badge } from "../badge/badge"

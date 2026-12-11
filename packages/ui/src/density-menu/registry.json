@@ -7,10 +7,44 @@
   "category": "Overlays",
   "version": "0.1.0",
   "status": "stable",
-  "files": [{ "path": "packages/ui/src/density-menu/density-menu.tsx", "type": "registry:ui" }],
-  "capabilities": { "ssr": true, "darkMode": true, "keyboardNavigation": true, "responsive": true, "reducedMotion": true },
-  "dependencies": ["@base-ui/react", "class-variance-authority", "@phosphor-icons/react"],
-  "registryDependencies": ["dropdown-menu", "button"],
-  "variants": { "variant": ["default", "quiet"], "size": ["sm", "md", "lg"] },
-  "tags": ["density-menu", "dropdown", "radio", "table", "overlays"]
+  "files": [
+    {
+      "path": "packages/ui/src/density-menu/density-menu.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "dependencies": [
+    "@base-ui/react",
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "@kumi/icons",
+    "button",
+    "dropdown-menu"
+  ],
+  "variants": {
+    "variant": [
+      "default",
+      "quiet"
+    ],
+    "size": [
+      "sm",
+      "md",
+      "lg"
+    ]
+  },
+  "tags": [
+    "density-menu",
+    "dropdown",
+    "radio",
+    "table",
+    "overlays"
+  ]
 }

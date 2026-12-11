@@ -7,10 +7,44 @@
   "category": "Agents",
   "version": "0.1.0",
   "status": "stable",
-  "files": [{ "path": "packages/ui/src/run-replay/run-replay.tsx", "type": "registry:ui" }],
-  "capabilities": { "ssr": true, "darkMode": true, "keyboardNavigation": true, "responsive": true, "reducedMotion": true },
-  "dependencies": ["@phosphor-icons/react", "class-variance-authority"],
-  "registryDependencies": ["@kumi/utils", "button", "badge"],
-  "variants": { "variant": ["default", "quiet", "inset"], "size": ["sm", "md", "lg"] },
-  "tags": ["run-replay", "agents", "scrubber", "playback"]
+  "files": [
+    {
+      "path": "packages/ui/src/run-replay/run-replay.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "dependencies": [
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "@kumi/icons",
+    "@kumi/utils",
+    "badge",
+    "button"
+  ],
+  "variants": {
+    "variant": [
+      "default",
+      "quiet",
+      "inset"
+    ],
+    "size": [
+      "sm",
+      "md",
+      "lg"
+    ]
+  },
+  "tags": [
+    "run-replay",
+    "agents",
+    "scrubber",
+    "playback"
+  ]
 }

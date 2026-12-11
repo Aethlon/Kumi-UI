@@ -7,9 +7,22 @@
   "category": "Intelligence",
   "version": "0.1.0",
   "status": "stable",
-  "tags": ["summary", "tldr", "bullets", "expandable", "condensed"],
-  "dependencies": ["@phosphor-icons/react", "class-variance-authority"],
-  "registryDependencies": ["@kumi/utils", "badge", "button"],
+  "tags": [
+    "summary",
+    "tldr",
+    "bullets",
+    "expandable",
+    "condensed"
+  ],
+  "dependencies": [
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "@kumi/icons",
+    "@kumi/utils",
+    "badge",
+    "button"
+  ],
   "files": [
     {
       "path": "packages/ui/src/summary-card/summary-card.tsx",
@@ -24,6 +37,9 @@
     "reducedMotion": true
   },
   "variants": {
-    "variant": ["card", "plain"]
+    "variant": [
+      "card",
+      "plain"
+    ]
   }
 }

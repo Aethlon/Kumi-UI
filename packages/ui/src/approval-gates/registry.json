@@ -14,7 +14,6 @@
     }
   ],
   "dependencies": [
-    "@phosphor-icons/react",
     "motion"
   ],
   "capabilities": {
@@ -25,6 +24,7 @@
     "reducedMotion": true
   },
   "registryDependencies": [
+    "@kumi/icons",
     "badge",
     "button",
     "textarea"

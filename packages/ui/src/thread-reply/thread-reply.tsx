@@ -1,5 +1,5 @@
 import * as React from "react"
-import { ArrowBendUpLeft, CaretDown } from "@phosphor-icons/react"
+import { ArrowBendUpLeftIcon as ArrowBendUpLeft, ChevronDownIcon as CaretDown } from "@kumi/icons"
 
 import { cn } from "@kumi/utils"
 

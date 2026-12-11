@@ -7,10 +7,47 @@
   "category": "Agents",
   "version": "0.1.0",
   "status": "stable",
-  "files": [{ "path": "packages/ui/src/run-export/run-export.tsx", "type": "registry:ui" }],
-  "capabilities": { "ssr": true, "darkMode": true, "keyboardNavigation": true, "responsive": true, "reducedMotion": true },
-  "dependencies": ["@base-ui/react", "@phosphor-icons/react", "class-variance-authority"],
-  "registryDependencies": ["button", "badge", "checkbox", "dropdown-menu"],
-  "variants": { "variant": ["default", "quiet", "inset"], "size": ["sm", "md", "lg"] },
-  "tags": ["run-export", "agents", "csv", "json", "clipboard"]
+  "files": [
+    {
+      "path": "packages/ui/src/run-export/run-export.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "dependencies": [
+    "@base-ui/react",
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "@kumi/icons",
+    "badge",
+    "button",
+    "checkbox",
+    "dropdown-menu"
+  ],
+  "variants": {
+    "variant": [
+      "default",
+      "quiet",
+      "inset"
+    ],
+    "size": [
+      "sm",
+      "md",
+      "lg"
+    ]
+  },
+  "tags": [
+    "run-export",
+    "agents",
+    "csv",
+    "json",
+    "clipboard"
+  ]
 }

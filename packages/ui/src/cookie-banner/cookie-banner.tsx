@@ -1,7 +1,7 @@
 import * as React from "react"
 import { Collapsible as CollapsiblePrimitive } from "@base-ui/react/collapsible"
 
-import { Cookie } from "@phosphor-icons/react"
+import { CookieIcon as Cookie } from "@kumi/icons"
 
 import { cn } from "@kumi/utils"
 

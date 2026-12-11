@@ -20,8 +20,29 @@
     "responsive": true,
     "reducedMotion": true
   },
-  "dependencies": ["@phosphor-icons/react", "class-variance-authority"],
-  "registryDependencies": ["@kumi/badge", "@kumi/utils"],
-  "tags": ["tree", "chart", "hierarchy", "expandable", "dendrogram"],
-  "variants": { "variant": ["default", "quiet"], "size": ["sm", "md"] }
+  "dependencies": [
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "@kumi/badge",
+    "@kumi/icons",
+    "@kumi/utils"
+  ],
+  "tags": [
+    "tree",
+    "chart",
+    "hierarchy",
+    "expandable",
+    "dendrogram"
+  ],
+  "variants": {
+    "variant": [
+      "default",
+      "quiet"
+    ],
+    "size": [
+      "sm",
+      "md"
+    ]
+  }
 }

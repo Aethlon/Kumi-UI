@@ -1,4 +1,4 @@
-import { Heartbeat } from "@phosphor-icons/react"
+import { HeartbeatIcon as Heartbeat } from "@kumi/icons"
 
 import { cn } from "@kumi/utils"
 

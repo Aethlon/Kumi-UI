@@ -1,5 +1,5 @@
 import * as React from "react"
-import { Pause, Play } from "@phosphor-icons/react"
+import { PauseIcon as Pause, PlayIcon as Play } from "@kumi/icons"
 
 import { Button } from "../button/button"
 import { Sparkline } from "../sparkline/sparkline"

@@ -1,5 +1,5 @@
 import { Progress as ProgressPrimitive } from "@base-ui/react/progress"
-import { ArrowsLeftRight } from "@phosphor-icons/react"
+import { ArrowsLeftRightIcon as ArrowsLeftRight } from "@kumi/icons"
 
 import { cn } from "@kumi/utils"
 

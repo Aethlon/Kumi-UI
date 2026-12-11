@@ -1,7 +1,12 @@
 import { useEffect, useRef, useState } from "react"
 import type * as React from "react"
 import { cva, type VariantProps } from "class-variance-authority"
-import { Pause, PencilSimple, Play, Stop } from "@phosphor-icons/react"
+import {
+  PauseIcon as Pause,
+  PencilSimpleIcon as PencilSimple,
+  PlayIcon as Play,
+  StopIcon as Stop,
+} from "@kumi/icons"
 
 import { cn } from "@kumi/utils"
 

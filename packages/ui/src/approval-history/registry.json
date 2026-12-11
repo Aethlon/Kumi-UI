@@ -3,7 +3,7 @@
   "name": "approval-history",
   "type": "registry:ui",
   "title": "Approval history",
-  "description": "A filterable log of past approval decisions \u2014 who decided, when, and what happened next.",
+  "description": "A filterable log of past approval decisions — who decided, when, and what happened next.",
   "category": "Agents",
   "version": "0.1.0",
   "status": "stable",
@@ -21,13 +21,13 @@
     "reducedMotion": true
   },
   "dependencies": [
-    "@phosphor-icons/react",
     "class-variance-authority"
   ],
   "registryDependencies": [
+    "@kumi/icons",
+    "@kumi/utils",
     "avatar",
-    "badge",
-    "@kumi/utils"
+    "badge"
   ],
   "variants": {
     "density": [

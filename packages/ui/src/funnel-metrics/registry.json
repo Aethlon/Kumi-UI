@@ -7,9 +7,21 @@
   "category": "Data display",
   "version": "0.1.0",
   "status": "stable",
-  "tags": ["funnel", "conversion", "drop-off", "stages"],
-  "dependencies": ["@phosphor-icons/react", "class-variance-authority"],
-  "registryDependencies": ["@kumi/utils", "@kumi/progress", "@kumi/badge"],
+  "tags": [
+    "funnel",
+    "conversion",
+    "drop-off",
+    "stages"
+  ],
+  "dependencies": [
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "@kumi/badge",
+    "@kumi/icons",
+    "@kumi/progress",
+    "@kumi/utils"
+  ],
   "files": [
     {
       "path": "packages/ui/src/funnel-metrics/funnel-metrics.tsx",
@@ -24,7 +36,14 @@
     "reducedMotion": true
   },
   "variants": {
-    "variant": ["default", "quiet"],
-    "size": ["sm", "md", "lg"]
+    "variant": [
+      "default",
+      "quiet"
+    ],
+    "size": [
+      "sm",
+      "md",
+      "lg"
+    ]
   }
 }

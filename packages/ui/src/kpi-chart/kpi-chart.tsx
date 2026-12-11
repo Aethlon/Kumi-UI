@@ -1,5 +1,5 @@
 import * as React from "react"
-import { TrendDown, TrendUp } from "@phosphor-icons/react"
+import { TrendDownIcon as TrendDown, TrendUpIcon as TrendUp } from "@kumi/icons"
 
 import { cn } from "@kumi/utils"
 

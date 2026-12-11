@@ -1,5 +1,5 @@
 import { useState } from "react"
-import { ArrowRight, Check, Copy } from "@phosphor-icons/react"
+import { ArrowRightIcon as ArrowRight, CheckIcon as Check, CopyIcon as Copy } from "@kumi/icons"
 
 import { Button } from "@kumi/ui/button"
 import { cn } from "@kumi/utils"

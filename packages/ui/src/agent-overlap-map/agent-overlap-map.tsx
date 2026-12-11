@@ -1,6 +1,6 @@
 import * as React from "react"
 import { AnimatePresence, motion, useReducedMotion } from "motion/react"
-import { Intersect, Warning } from "@phosphor-icons/react"
+import { IntersectIcon as Intersect, TriangleAlertIcon as Warning } from "@kumi/icons"
 
 import {
   AgentMark,

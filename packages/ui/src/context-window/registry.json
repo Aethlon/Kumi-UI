@@ -3,7 +3,7 @@
   "name": "context-window",
   "type": "registry:ui",
   "title": "Context window",
-  "description": "Token window as a 216-cell field \u2014 isolate a segment from the legend, compact conversation to free cells.",
+  "description": "Token window as a 216-cell field — isolate a segment from the legend, compact conversation to free cells.",
   "category": "Intelligence",
   "version": "0.1.0",
   "status": "stable",
@@ -21,6 +21,7 @@
     "reducedMotion": true
   },
   "registryDependencies": [
+    "@kumi/icons",
     "button"
   ]
 }

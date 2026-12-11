@@ -2,9 +2,8 @@
 
 import * as React from "react"
 import { Dialog as DialogPrimitive } from "@base-ui/react/dialog"
-import { Sparkle } from "@phosphor-icons/react"
 
-import { CheckIcon, XIcon } from "@kumi/icons"
+import { CheckIcon, XIcon, SparkleIcon as Sparkle } from "@kumi/icons"
 import { cn } from "@kumi/utils"
 
 import { Button } from "../button/button"

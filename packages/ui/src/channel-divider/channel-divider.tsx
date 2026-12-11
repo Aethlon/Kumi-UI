@@ -1,4 +1,4 @@
-import { Hash } from "@phosphor-icons/react"
+import { HashIcon as Hash } from "@kumi/icons"
 import { cn } from "@kumi/utils"
 
 import { Badge } from "../badge/badge"

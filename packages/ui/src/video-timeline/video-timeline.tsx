@@ -1,5 +1,13 @@
 import * as React from "react"
-import { FilmStrip, Minus, Pause, Play, Plus, SkipBack, SkipForward } from "@phosphor-icons/react"
+import {
+  FilmStripIcon as FilmStrip,
+  MinusIcon as Minus,
+  PauseIcon as Pause,
+  PlayIcon as Play,
+  PlusIcon as Plus,
+  SkipBackIcon as SkipBack,
+  SkipForwardIcon as SkipForward,
+} from "@kumi/icons"
 
 import { cn } from "@kumi/utils"
 

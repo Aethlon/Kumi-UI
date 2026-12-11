@@ -1,5 +1,5 @@
 import { motion, useReducedMotion } from "motion/react"
-import { Check, Hand, ListChecks } from "@phosphor-icons/react"
+import { CheckIcon as Check, HandIcon as Hand, ListChecksIcon as ListChecks } from "@kumi/icons"
 
 import {
   AgentStatusPill,

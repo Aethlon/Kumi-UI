@@ -1,5 +1,9 @@
 import * as React from "react"
-import { CheckCircle, Percent, WarningCircle } from "@phosphor-icons/react"
+import {
+  CircleCheckIcon as CheckCircle,
+  PercentIcon as Percent,
+  WarningCircleIcon as WarningCircle,
+} from "@kumi/icons"
 
 import { InputGroup, InputGroupAddon, InputGroupInput } from "../input-group/input-group"
 import { cn } from "@kumi/utils"

@@ -1,5 +1,10 @@
 import * as React from "react"
-import { Bell, Folder, Gear, House } from "@phosphor-icons/react"
+import {
+  BellIcon as Bell,
+  FolderIcon as Folder,
+  SettingsIcon as Gear,
+  HouseIcon as House,
+} from "@kumi/icons"
 
 import { Avatar, AvatarFallback } from "../../avatar/avatar"
 import { DrawerNav, type DrawerNavGroup } from "@kumi/ui/drawer-nav"

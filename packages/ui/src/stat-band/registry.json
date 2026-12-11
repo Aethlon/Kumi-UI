@@ -21,9 +21,16 @@
     "reducedMotion": true
   },
   "dependencies": [
-    "@phosphor-icons/react",
     "class-variance-authority"
   ],
-  "registryDependencies": ["badge"],
-  "tags": ["stats", "metrics", "band", "data"]
+  "registryDependencies": [
+    "@kumi/icons",
+    "badge"
+  ],
+  "tags": [
+    "stats",
+    "metrics",
+    "band",
+    "data"
+  ]
 }

@@ -20,11 +20,24 @@
     "responsive": true,
     "reducedMotion": true
   },
-  "dependencies": ["@phosphor-icons/react"],
-  "registryDependencies": ["@kumi/utils"],
-  "tags": ["chart", "zoom", "pan", "bars"],
+  "registryDependencies": [
+    "@kumi/icons",
+    "@kumi/utils"
+  ],
+  "tags": [
+    "chart",
+    "zoom",
+    "pan",
+    "bars"
+  ],
   "variants": {
-    "variant": ["default", "quiet"],
-    "size": ["sm", "md"]
+    "variant": [
+      "default",
+      "quiet"
+    ],
+    "size": [
+      "sm",
+      "md"
+    ]
   }
 }

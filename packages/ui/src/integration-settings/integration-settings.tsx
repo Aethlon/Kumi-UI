@@ -1,5 +1,5 @@
 import * as React from "react"
-import { Check, Eye, EyeSlash } from "@phosphor-icons/react"
+import { CheckIcon as Check, EyeIcon as Eye, EyeSlashIcon as EyeSlash } from "@kumi/icons"
 
 import { Button } from "../button/button"
 import { Field } from "../field/field"

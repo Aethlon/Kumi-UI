@@ -1,6 +1,6 @@
 import * as React from "react"
 import { Progress as ProgressPrimitive } from "@base-ui/react/progress"
-import { Minus, Plus, Rocket } from "@phosphor-icons/react"
+import { MinusIcon as Minus, PlusIcon as Plus, RocketIcon as Rocket } from "@kumi/icons"
 
 import { cn } from "@kumi/utils"
 

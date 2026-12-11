@@ -1,5 +1,10 @@
 import * as React from "react"
-import { Kanban, List, SquaresFour, Table } from "@phosphor-icons/react"
+import {
+  KanbanIcon as Kanban,
+  PlainListIcon as List,
+  LayoutGridIcon as SquaresFour,
+  TableIcon as Table,
+} from "@kumi/icons"
 
 import { cn } from "@kumi/utils"
 import { Button } from "../button/button"

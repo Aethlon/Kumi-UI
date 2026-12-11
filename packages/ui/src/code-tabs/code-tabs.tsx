@@ -1,7 +1,6 @@
 import * as React from "react"
-import { FileCode } from "@phosphor-icons/react"
 
-import { XIcon } from "@kumi/icons"
+import { XIcon, FileCodeIcon as FileCode } from "@kumi/icons"
 import { cn } from "@kumi/utils"
 
 import { Button } from "../button/button"

@@ -1,4 +1,4 @@
-import { ArrowsOut } from "@phosphor-icons/react"
+import { ArrowsOutIcon as ArrowsOut } from "@kumi/icons"
 
 import { cn } from "@kumi/utils"
 import { Button } from "../button/button"

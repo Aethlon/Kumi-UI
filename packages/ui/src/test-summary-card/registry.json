@@ -13,9 +13,18 @@
       "type": "registry:ui"
     }
   ],
-  "tags": ["test-summary-card", "tests", "pass-rate", "ci"],
-  "dependencies": ["@phosphor-icons/react", "class-variance-authority"],
-  "registryDependencies": [],
+  "tags": [
+    "test-summary-card",
+    "tests",
+    "pass-rate",
+    "ci"
+  ],
+  "dependencies": [
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "@kumi/icons"
+  ],
   "capabilities": {
     "ssr": true,
     "darkMode": true,
@@ -24,7 +33,14 @@
     "reducedMotion": true
   },
   "variants": {
-    "variant": ["default", "plain"],
-    "size": ["sm", "default", "lg"]
+    "variant": [
+      "default",
+      "plain"
+    ],
+    "size": [
+      "sm",
+      "default",
+      "lg"
+    ]
   }
 }

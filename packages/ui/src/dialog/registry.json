@@ -24,7 +24,13 @@
     "@base-ui/react"
   ],
   "registryDependencies": [
+    "@kumi/icons",
     "button"
   ],
-  "tags": ["dialog", "modal", "overlay", "focus-trap"]
+  "tags": [
+    "dialog",
+    "modal",
+    "overlay",
+    "focus-trap"
+  ]
 }

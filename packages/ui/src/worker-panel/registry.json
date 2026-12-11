@@ -7,9 +7,24 @@
   "category": "Agents",
   "version": "0.1.0",
   "status": "stable",
-  "tags": ["agent", "worker", "detail", "task", "progress"],
-  "dependencies": ["@phosphor-icons/react", "class-variance-authority"],
-  "registryDependencies": ["@kumi/utils", "badge", "button", "progress", "worker-status"],
+  "tags": [
+    "agent",
+    "worker",
+    "detail",
+    "task",
+    "progress"
+  ],
+  "dependencies": [
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "@kumi/icons",
+    "@kumi/utils",
+    "badge",
+    "button",
+    "progress",
+    "worker-status"
+  ],
   "files": [
     {
       "path": "packages/ui/src/worker-panel/worker-panel.tsx",
@@ -24,6 +39,9 @@
     "reducedMotion": true
   },
   "variants": {
-    "variant": ["default", "quiet"]
+    "variant": [
+      "default",
+      "quiet"
+    ]
   }
 }

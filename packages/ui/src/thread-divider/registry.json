@@ -7,9 +7,22 @@
   "category": "Conversation",
   "version": "0.1.0",
   "status": "stable",
-  "tags": ["conversation", "divider", "thread", "replies"],
-  "dependencies": ["@base-ui/react", "@phosphor-icons/react", "class-variance-authority"],
-  "registryDependencies": ["@kumi/utils", "avatar", "button"],
+  "tags": [
+    "conversation",
+    "divider",
+    "thread",
+    "replies"
+  ],
+  "dependencies": [
+    "@base-ui/react",
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "@kumi/icons",
+    "@kumi/utils",
+    "avatar",
+    "button"
+  ],
   "files": [
     {
       "path": "packages/ui/src/thread-divider/thread-divider.tsx",
@@ -24,8 +37,22 @@
     "reducedMotion": true
   },
   "variants": {
-    "variant": ["default", "quiet"],
-    "size": ["sm", "md"],
-    "tone": ["neutral", "brand", "emerald", "amber", "rose", "sky", "violet"]
+    "variant": [
+      "default",
+      "quiet"
+    ],
+    "size": [
+      "sm",
+      "md"
+    ],
+    "tone": [
+      "neutral",
+      "brand",
+      "emerald",
+      "amber",
+      "rose",
+      "sky",
+      "violet"
+    ]
   }
 }

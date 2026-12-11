@@ -1,6 +1,14 @@
 import * as React from "react"
 import { AnimatePresence, motion, useReducedMotion } from "motion/react"
-import { Check, Minus, Pause, Play, Plus, Queue, Warning } from "@phosphor-icons/react"
+import {
+  CheckIcon as Check,
+  MinusIcon as Minus,
+  PauseIcon as Pause,
+  PlayIcon as Play,
+  PlusIcon as Plus,
+  QueueIcon as Queue,
+  TriangleAlertIcon as Warning,
+} from "@kumi/icons"
 
 import {
   AgentMark,

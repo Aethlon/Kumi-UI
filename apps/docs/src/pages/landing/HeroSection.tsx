@@ -1,6 +1,6 @@
 import { useState, type KeyboardEvent } from "react"
 import { motion, useReducedMotion } from "motion/react"
-import { ArrowRight, ArrowUpRight } from "@phosphor-icons/react"
+import { ArrowRightIcon as ArrowRight, ArrowUpRightIcon as ArrowUpRight } from "@kumi/icons"
 
 import { ApprovalGates } from "@kumi/ui/approval-gates"
 import { CitedAnswer } from "@kumi/ui/cited-answer"

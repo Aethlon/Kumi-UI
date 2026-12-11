@@ -1,4 +1,4 @@
-import { ChatsCircle } from "@phosphor-icons/react"
+import { ChatsCircleIcon as ChatsCircle } from "@kumi/icons"
 import { cn } from "@kumi/utils"
 
 import {

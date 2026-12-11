@@ -1,5 +1,5 @@
 import { fireEvent, render, screen } from "@testing-library/react"
-import { Lightning } from "@phosphor-icons/react"
+import { ZapIcon as Lightning } from "@kumi/icons"
 import { vi, describe, expect, it } from "vitest"
 
 import { FeatureBlock } from "./feature-block"

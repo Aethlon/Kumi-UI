@@ -17,9 +17,10 @@
     "class-variance-authority"
   ],
   "registryDependencies": [
-    "utils",
+    "@kumi/icons",
+    "icons",
     "radio-group",
-    "icons"
+    "utils"
   ],
   "capabilities": {
     "ssr": true,

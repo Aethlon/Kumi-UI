@@ -1,4 +1,10 @@
-import { CheckCircle, Stethoscope, Warning, Wrench, XCircle } from "@phosphor-icons/react"
+import {
+  CircleCheckIcon as CheckCircle,
+  StethoscopeIcon as Stethoscope,
+  TriangleAlertIcon as Warning,
+  WrenchIcon as Wrench,
+  OctagonXIcon as XCircle,
+} from "@kumi/icons"
 
 import { Badge } from "../badge/badge"
 import { cn } from "@kumi/utils"

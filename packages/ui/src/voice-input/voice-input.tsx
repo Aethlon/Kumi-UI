@@ -1,5 +1,5 @@
 import * as React from "react"
-import { Microphone, Square } from "@phosphor-icons/react"
+import { MicrophoneIcon as Microphone, SquareIcon as Square } from "@kumi/icons"
 
 import { AudioWaveform } from "../audio-waveform/audio-waveform"
 import { Button } from "../button/button"

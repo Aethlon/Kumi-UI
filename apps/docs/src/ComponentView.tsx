@@ -1,9 +1,16 @@
 import { Fragment, memo, useEffect, useState, type MouseEvent } from "react"
 import { createPortal } from "react-dom"
-import { ArrowDown, ArrowUpRight, Copy, GithubLogo } from "@phosphor-icons/react"
 
 import { Button } from "@kumi/ui/button"
-import { CheckIcon, ChevronLeftIcon, ChevronRightIcon } from "@kumi/icons"
+import {
+  CheckIcon,
+  ChevronLeftIcon,
+  ChevronRightIcon,
+  ArrowDownIcon as ArrowDown,
+  ArrowUpRightIcon as ArrowUpRight,
+  CopyIcon as Copy,
+  GithubLogoIcon as GithubLogo,
+} from "@kumi/icons"
 import { cn } from "@kumi/utils"
 
 import { componentDocSections, ComponentDocs } from "./ComponentDocs.tsx"

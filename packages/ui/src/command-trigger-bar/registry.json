@@ -3,7 +3,7 @@
   "name": "command-trigger-bar",
   "type": "registry:ui",
   "title": "Command Trigger Bar",
-  "description": "A command-palette trigger bar with a \u2318K hint.",
+  "description": "A command-palette trigger bar with a ⌘K hint.",
   "category": "Navigation",
   "version": "0.1.0",
   "status": "stable",
@@ -21,10 +21,10 @@
     "reducedMotion": true
   },
   "dependencies": [
-    "class-variance-authority",
-    "@phosphor-icons/react"
+    "class-variance-authority"
   ],
   "registryDependencies": [
+    "@kumi/icons",
     "badge",
     "kbd"
   ],

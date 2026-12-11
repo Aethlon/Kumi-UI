@@ -1,6 +1,6 @@
 import type * as React from "react"
 import { Progress as ProgressPrimitive } from "@base-ui/react/progress"
-import { Flame } from "@phosphor-icons/react"
+import { FlameIcon as Flame } from "@kumi/icons"
 import { cva, type VariantProps } from "class-variance-authority"
 
 import { cn } from "@kumi/utils"

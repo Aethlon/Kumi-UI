@@ -1,7 +1,11 @@
 import * as React from "react"
-import { MagnifyingGlassMinus, MagnifyingGlassPlus } from "@phosphor-icons/react"
 
-import { ChevronLeftIcon, ChevronRightIcon } from "@kumi/icons"
+import {
+  ChevronLeftIcon,
+  ChevronRightIcon,
+  MagnifyingGlassMinusIcon as MagnifyingGlassMinus,
+  MagnifyingGlassPlusIcon as MagnifyingGlassPlus,
+} from "@kumi/icons"
 import { cn } from "@kumi/utils"
 
 import { Badge } from "../badge/badge"

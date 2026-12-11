@@ -24,6 +24,7 @@
     "reducedMotion": true
   },
   "registryDependencies": [
+    "@kumi/icons",
     "badge",
     "button",
     "empty"

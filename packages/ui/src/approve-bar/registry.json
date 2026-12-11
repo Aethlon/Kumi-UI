@@ -13,9 +13,21 @@
       "type": "registry:ui"
     }
   ],
-  "tags": ["approve-bar", "approvals", "review", "merge"],
-  "dependencies": ["@base-ui/react", "@phosphor-icons/react", "class-variance-authority"],
-  "registryDependencies": ["avatar", "progress"],
+  "tags": [
+    "approve-bar",
+    "approvals",
+    "review",
+    "merge"
+  ],
+  "dependencies": [
+    "@base-ui/react",
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "@kumi/icons",
+    "avatar",
+    "progress"
+  ],
   "capabilities": {
     "ssr": true,
     "darkMode": true,
@@ -24,7 +36,14 @@
     "reducedMotion": true
   },
   "variants": {
-    "variant": ["default", "plain"],
-    "size": ["sm", "default", "lg"]
+    "variant": [
+      "default",
+      "plain"
+    ],
+    "size": [
+      "sm",
+      "default",
+      "lg"
+    ]
   }
 }

@@ -7,9 +7,21 @@
   "category": "Conversation",
   "version": "0.1.0",
   "status": "stable",
-  "tags": ["conversation", "viewers", "seen", "read-receipts"],
-  "dependencies": ["@base-ui/react", "@phosphor-icons/react", "class-variance-authority"],
-  "registryDependencies": ["@kumi/utils", "avatar"],
+  "tags": [
+    "conversation",
+    "viewers",
+    "seen",
+    "read-receipts"
+  ],
+  "dependencies": [
+    "@base-ui/react",
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "@kumi/icons",
+    "@kumi/utils",
+    "avatar"
+  ],
   "files": [
     {
       "path": "packages/ui/src/viewer-list/viewer-list.tsx",
@@ -24,8 +36,22 @@
     "reducedMotion": true
   },
   "variants": {
-    "variant": ["default", "plain"],
-    "size": ["sm", "md"],
-    "tone": ["neutral", "brand", "emerald", "amber", "rose", "sky", "violet"]
+    "variant": [
+      "default",
+      "plain"
+    ],
+    "size": [
+      "sm",
+      "md"
+    ],
+    "tone": [
+      "neutral",
+      "brand",
+      "emerald",
+      "amber",
+      "rose",
+      "sky",
+      "violet"
+    ]
   }
 }

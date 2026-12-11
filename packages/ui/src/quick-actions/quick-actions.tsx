@@ -1,4 +1,4 @@
-import { Plus } from "@phosphor-icons/react"
+import { PlusIcon as Plus } from "@kumi/icons"
 
 import { cn } from "@kumi/utils"
 

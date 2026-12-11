@@ -1,6 +1,6 @@
 import * as React from "react"
 
-import { Bell, BellSlash } from "@phosphor-icons/react"
+import { BellIcon as Bell, BellSlashIcon as BellSlash } from "@kumi/icons"
 import { cn } from "@kumi/utils"
 
 import { Button } from "../button/button"

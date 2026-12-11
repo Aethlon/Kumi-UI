@@ -20,6 +20,8 @@
     "responsive": true,
     "reducedMotion": true
   },
-  "dependencies": ["@phosphor-icons/react"],
-  "registryDependencies": ["@kumi/utils"]
+  "registryDependencies": [
+    "@kumi/icons",
+    "@kumi/utils"
+  ]
 }

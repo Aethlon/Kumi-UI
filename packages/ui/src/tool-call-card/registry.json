@@ -20,7 +20,16 @@
     "responsive": true,
     "reducedMotion": true
   },
-  "tags": ["tool-call-card", "agents", "invocations", "copy"],
-  "dependencies": ["@phosphor-icons/react"],
-  "registryDependencies": ["@kumi/icons", "@kumi/utils", "button", "spinner"]
+  "tags": [
+    "tool-call-card",
+    "agents",
+    "invocations",
+    "copy"
+  ],
+  "registryDependencies": [
+    "@kumi/icons",
+    "@kumi/utils",
+    "button",
+    "spinner"
+  ]
 }

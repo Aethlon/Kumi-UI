@@ -1,5 +1,5 @@
 import * as React from "react"
-import { VideoCamera } from "@phosphor-icons/react"
+import { VideoCameraIcon as VideoCamera } from "@kumi/icons"
 
 import { useLongPress } from "@kumi/hooks"
 import { cn } from "@kumi/utils"

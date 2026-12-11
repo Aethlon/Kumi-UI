@@ -1,5 +1,5 @@
 import * as React from "react"
-import { ArrowUpRight, TreeStructure } from "@phosphor-icons/react"
+import { ArrowUpRightIcon as ArrowUpRight, ListTreeIcon as TreeStructure } from "@kumi/icons"
 
 import {
   AgentMark,

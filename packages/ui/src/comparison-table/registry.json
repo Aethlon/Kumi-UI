@@ -7,9 +7,21 @@
   "category": "Data display",
   "version": "0.1.0",
   "status": "stable",
-  "tags": ["comparison", "features", "plans", "checks"],
-  "dependencies": ["@phosphor-icons/react", "class-variance-authority"],
-  "registryDependencies": ["@kumi/utils", "@kumi/table", "@kumi/badge"],
+  "tags": [
+    "comparison",
+    "features",
+    "plans",
+    "checks"
+  ],
+  "dependencies": [
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "@kumi/badge",
+    "@kumi/icons",
+    "@kumi/table",
+    "@kumi/utils"
+  ],
   "files": [
     {
       "path": "packages/ui/src/comparison-table/comparison-table.tsx",
@@ -24,7 +36,14 @@
     "reducedMotion": true
   },
   "variants": {
-    "variant": ["default", "quiet"],
-    "size": ["sm", "md", "lg"]
+    "variant": [
+      "default",
+      "quiet"
+    ],
+    "size": [
+      "sm",
+      "md",
+      "lg"
+    ]
   }
 }

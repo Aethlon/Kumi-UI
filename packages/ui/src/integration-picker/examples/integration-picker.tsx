@@ -1,12 +1,12 @@
 import * as React from "react"
 import {
-  ChatsCircle,
-  FolderOpen,
-  GithubLogo,
-  Kanban,
-  NotionLogo,
-  SlackLogo,
-} from "@phosphor-icons/react"
+  ChatsCircleIcon as ChatsCircle,
+  FolderOpenIcon as FolderOpen,
+  GithubLogoIcon as GithubLogo,
+  KanbanIcon as Kanban,
+  NotionLogoIcon as NotionLogo,
+  SlackLogoIcon as SlackLogo,
+} from "@kumi/icons"
 
 import {
   IntegrationPicker,

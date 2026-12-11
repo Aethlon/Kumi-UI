@@ -1,5 +1,13 @@
 import * as React from "react"
-import { CheckCircle, Info, Lightning, Pause, Play, Warning, XCircle } from "@phosphor-icons/react"
+import {
+  CircleCheckIcon as CheckCircle,
+  InfoIcon as Info,
+  ZapIcon as Lightning,
+  PauseIcon as Pause,
+  PlayIcon as Play,
+  TriangleAlertIcon as Warning,
+  OctagonXIcon as XCircle,
+} from "@kumi/icons"
 import { cva, type VariantProps } from "class-variance-authority"
 import { useReducedMotion } from "motion/react"
 

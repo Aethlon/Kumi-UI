@@ -7,10 +7,26 @@
   "category": "Agents",
   "version": "0.1.0",
   "status": "stable",
-  "files": [{ "path": "packages/ui/src/context-viewer/context-viewer.tsx", "type": "registry:ui" }],
-  "tags": ["context-viewer", "context", "tokens", "usage", "legend"],
-  "dependencies": ["@phosphor-icons/react", "class-variance-authority"],
-  "registryDependencies": ["badge"],
+  "files": [
+    {
+      "path": "packages/ui/src/context-viewer/context-viewer.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "tags": [
+    "context-viewer",
+    "context",
+    "tokens",
+    "usage",
+    "legend"
+  ],
+  "dependencies": [
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "@kumi/icons",
+    "badge"
+  ],
   "capabilities": {
     "ssr": true,
     "darkMode": true,
@@ -19,7 +35,14 @@
     "reducedMotion": true
   },
   "variants": {
-    "variant": ["default", "plain"],
-    "size": ["sm", "default", "lg"]
+    "variant": [
+      "default",
+      "plain"
+    ],
+    "size": [
+      "sm",
+      "default",
+      "lg"
+    ]
   }
 }

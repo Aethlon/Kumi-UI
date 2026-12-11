@@ -20,11 +20,32 @@
     "responsive": true,
     "reducedMotion": true
   },
-  "dependencies": ["@phosphor-icons/react", "class-variance-authority"],
-  "registryDependencies": ["badge", "button", "avatar"],
+  "dependencies": [
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "@kumi/icons",
+    "avatar",
+    "badge",
+    "button"
+  ],
   "variants": {
-    "variant": ["default", "muted", "quiet"],
-    "size": ["sm", "default", "lg"]
+    "variant": [
+      "default",
+      "muted",
+      "quiet"
+    ],
+    "size": [
+      "sm",
+      "default",
+      "lg"
+    ]
   },
-  "tags": ["verdict-card", "intelligence", "verdict", "decision", "outcome"]
+  "tags": [
+    "verdict-card",
+    "intelligence",
+    "verdict",
+    "decision",
+    "outcome"
+  ]
 }

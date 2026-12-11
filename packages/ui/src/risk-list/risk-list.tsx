@@ -1,5 +1,5 @@
 import type { HTMLAttributes } from "react"
-import { Warning } from "@phosphor-icons/react"
+import { TriangleAlertIcon as Warning } from "@kumi/icons"
 import { cva, type VariantProps } from "class-variance-authority"
 
 import { cn } from "@kumi/utils"

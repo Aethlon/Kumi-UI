@@ -1,5 +1,5 @@
 import * as React from "react"
-import { CircleDashed, Queue, X } from "@phosphor-icons/react"
+import { CircleDashedIcon as CircleDashed, QueueIcon as Queue, XIcon as X } from "@kumi/icons"
 
 import { cn } from "@kumi/utils"
 import { AgentMark } from "../agent-ui"

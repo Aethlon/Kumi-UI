@@ -20,10 +20,27 @@
     "responsive": true,
     "reducedMotion": true
   },
-  "dependencies": ["@phosphor-icons/react", "class-variance-authority"],
-  "registryDependencies": ["badge", "button", "input"],
-  "tags": ["form", "signup", "newsletter", "email", "validation"],
+  "dependencies": [
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "@kumi/icons",
+    "badge",
+    "button",
+    "input"
+  ],
+  "tags": [
+    "form",
+    "signup",
+    "newsletter",
+    "email",
+    "validation"
+  ],
   "variants": {
-    "surface": ["card", "flat", "tonal"]
+    "surface": [
+      "card",
+      "flat",
+      "tonal"
+    ]
   }
 }

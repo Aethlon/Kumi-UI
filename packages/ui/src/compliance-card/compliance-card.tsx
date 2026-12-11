@@ -1,6 +1,6 @@
 import type { HTMLAttributes } from "react"
 import { Progress as ProgressPrimitive } from "@base-ui/react/progress"
-import { Check, ShieldCheck } from "@phosphor-icons/react"
+import { CheckIcon as Check, ShieldCheckIcon as ShieldCheck } from "@kumi/icons"
 import { cva, type VariantProps } from "class-variance-authority"
 
 import { cn } from "@kumi/utils"

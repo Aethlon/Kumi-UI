@@ -1,6 +1,6 @@
 import type * as React from "react"
 import { cva, type VariantProps } from "class-variance-authority"
-import { FileText } from "@phosphor-icons/react"
+import { FileTextIcon as FileText } from "@kumi/icons"
 
 import { cn } from "@kumi/utils"
 

@@ -1,7 +1,6 @@
 import * as React from "react"
-import { Plus, Trash } from "@phosphor-icons/react"
 
-import { ChevronDownIcon, ChevronUpIcon } from "@kumi/icons"
+import { ChevronDownIcon, ChevronUpIcon, PlusIcon as Plus, TrashIcon as Trash } from "@kumi/icons"
 import { cn } from "@kumi/utils"
 
 import { Badge } from "../badge/badge"

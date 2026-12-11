@@ -1,5 +1,5 @@
 import * as React from "react"
-import { Bell } from "@phosphor-icons/react"
+import { BellIcon as Bell } from "@kumi/icons"
 
 import { TopBar } from "@kumi/ui/top-bar"
 

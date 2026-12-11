@@ -7,9 +7,22 @@
   "category": "Agents",
   "version": "0.1.0",
   "status": "stable",
-  "tags": ["agent", "task", "routing", "rules", "dispatch"],
-  "dependencies": ["@phosphor-icons/react", "class-variance-authority"],
-  "registryDependencies": ["@kumi/utils", "badge", "switch"],
+  "tags": [
+    "agent",
+    "task",
+    "routing",
+    "rules",
+    "dispatch"
+  ],
+  "dependencies": [
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "@kumi/icons",
+    "@kumi/utils",
+    "badge",
+    "switch"
+  ],
   "files": [
     {
       "path": "packages/ui/src/task-router/task-router.tsx",
@@ -24,6 +37,9 @@
     "reducedMotion": true
   },
   "variants": {
-    "variant": ["default", "quiet"]
+    "variant": [
+      "default",
+      "quiet"
+    ]
   }
 }

@@ -1,5 +1,5 @@
 import * as React from "react"
-import { Info } from "@phosphor-icons/react"
+import { InfoIcon as Info } from "@kumi/icons"
 import { Popover as PopoverPrimitive } from "@base-ui/react/popover"
 
 import { cn } from "@kumi/utils"

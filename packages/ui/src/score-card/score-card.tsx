@@ -1,6 +1,10 @@
 import type { HTMLAttributes } from "react"
 import { Progress as ProgressPrimitive } from "@base-ui/react/progress"
-import { Trophy, TrendDown, TrendUp } from "@phosphor-icons/react"
+import {
+  TrophyIcon as Trophy,
+  TrendDownIcon as TrendDown,
+  TrendUpIcon as TrendUp,
+} from "@kumi/icons"
 import { cva, type VariantProps } from "class-variance-authority"
 
 import { cn } from "@kumi/utils"

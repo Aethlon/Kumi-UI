@@ -1,5 +1,5 @@
 import * as React from "react"
-import { CaretDown, Pause, Play } from "@phosphor-icons/react"
+import { ChevronDownIcon as CaretDown, PauseIcon as Pause, PlayIcon as Play } from "@kumi/icons"
 
 import { AgentMark, AgentStatusPill } from "../agent-ui"
 import { Button } from "../button/button"

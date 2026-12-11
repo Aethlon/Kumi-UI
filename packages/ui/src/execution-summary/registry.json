@@ -20,5 +20,7 @@
     "responsive": true,
     "reducedMotion": true
   },
-  "registryDependencies": []
+  "registryDependencies": [
+    "@kumi/icons"
+  ]
 }

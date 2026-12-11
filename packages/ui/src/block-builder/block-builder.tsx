@@ -1,13 +1,13 @@
 import * as React from "react"
 import {
-  CaretDown,
-  CaretUp,
-  Desktop,
-  DeviceMobile,
-  DotsSixVertical,
-  Plus,
-  X,
-} from "@phosphor-icons/react"
+  ChevronDownIcon as CaretDown,
+  ChevronUpIcon as CaretUp,
+  DesktopIcon as Desktop,
+  DeviceMobileIcon as DeviceMobile,
+  DotsSixVerticalIcon as DotsSixVertical,
+  PlusIcon as Plus,
+  XIcon as X,
+} from "@kumi/icons"
 
 import { cn } from "@kumi/utils"
 import { Badge } from "../badge/badge"

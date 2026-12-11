@@ -1,12 +1,13 @@
 import * as React from "react"
 
-import { ArrowRight, Megaphone } from "@phosphor-icons/react"
 
 import {
   CircleCheckIcon,
   OctagonXIcon,
   TriangleAlertIcon,
   XIcon,
+  ArrowRightIcon as ArrowRight,
+  MegaphoneIcon as Megaphone,
 } from "@kumi/icons"
 import { cn } from "@kumi/utils"
 

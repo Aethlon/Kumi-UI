@@ -1,5 +1,10 @@
 import * as React from "react"
-import { ArrowCounterClockwise, BookmarkSimple, Check, CircleNotch } from "@phosphor-icons/react"
+import {
+  ArrowCounterClockwiseIcon as ArrowCounterClockwise,
+  BookmarkSimpleIcon as BookmarkSimple,
+  CheckIcon as Check,
+  Loader2Icon as CircleNotch,
+} from "@kumi/icons"
 
 import { AgentSurface, AgentSurfaceHeader, AgentTelemetryStrip } from "../agent-ui"
 import { Avatar, AvatarFallback } from "../avatar/avatar"

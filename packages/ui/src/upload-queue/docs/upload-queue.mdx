@@ -8,7 +8,7 @@ Per-file upload list: file glyph by type, size, status badge, determinate progre
 import { UploadQueue } from "@kumi/ui/upload-queue"
 ```
 
-Registry dependencies: `badge`, `button`, `progress` (plus `@phosphor-icons/react` for file glyphs).
+Registry dependencies: `badge`, `button`, `progress` (plus `@kumi/icons` for file glyphs).
 
 ## Usage
 

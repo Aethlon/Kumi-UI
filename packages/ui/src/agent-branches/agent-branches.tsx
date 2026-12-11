@@ -1,5 +1,9 @@
 import * as React from "react"
-import { ArrowCounterClockwise, GitBranch, Play } from "@phosphor-icons/react"
+import {
+  ArrowCounterClockwiseIcon as ArrowCounterClockwise,
+  GitBranchIcon as GitBranch,
+  PlayIcon as Play,
+} from "@kumi/icons"
 
 import {
   AgentMark,

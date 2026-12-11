@@ -1,5 +1,10 @@
 import * as React from "react"
-import { CaretRight, ListBullets, Pause, Play } from "@phosphor-icons/react"
+import {
+  ChevronRightIcon as CaretRight,
+  ListIcon as ListBullets,
+  PauseIcon as Pause,
+  PlayIcon as Play,
+} from "@kumi/icons"
 
 import { cn } from "@kumi/utils"
 

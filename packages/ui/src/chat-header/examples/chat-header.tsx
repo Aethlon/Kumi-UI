@@ -1,5 +1,9 @@
 import * as React from "react"
-import { MagnifyingGlass, Phone, VideoCamera } from "@phosphor-icons/react"
+import {
+  SearchIcon as MagnifyingGlass,
+  PhoneIcon as Phone,
+  VideoCameraIcon as VideoCamera,
+} from "@kumi/icons"
 
 import { ChatHeader, type ChatPresence } from "@kumi/ui/chat-header"
 import { IconButton } from "@kumi/ui/icon-button"

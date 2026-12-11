@@ -13,8 +13,16 @@
       "type": "registry:ui"
     }
   ],
-  "dependencies": ["@phosphor-icons/react", "class-variance-authority"],
-  "registryDependencies": ["badge", "button", "progress", "@kumi/utils"],
+  "dependencies": [
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "@kumi/icons",
+    "@kumi/utils",
+    "badge",
+    "button",
+    "progress"
+  ],
   "capabilities": {
     "ssr": true,
     "darkMode": true,
@@ -23,7 +31,13 @@
     "reducedMotion": true
   },
   "variants": {
-    "variant": ["card", "plain"],
-    "density": ["default", "compact"]
+    "variant": [
+      "card",
+      "plain"
+    ],
+    "density": [
+      "default",
+      "compact"
+    ]
   }
 }

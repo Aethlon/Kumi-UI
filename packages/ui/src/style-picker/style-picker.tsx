@@ -1,5 +1,13 @@
 import * as React from "react"
-import { Camera, Cube, FilmSlate, Palette, Sparkle, SquaresFour, Check } from "@phosphor-icons/react"
+import {
+  CameraIcon as Camera,
+  CubeIcon as Cube,
+  FilmSlateIcon as FilmSlate,
+  PaletteIcon as Palette,
+  SparkleIcon as Sparkle,
+  LayoutGridIcon as SquaresFour,
+  CheckIcon as Check,
+} from "@kumi/icons"
 
 import { cn } from "@kumi/utils"
 import { stylePickerVariants, type StylePickerVariantProps } from "./style-picker.variants"

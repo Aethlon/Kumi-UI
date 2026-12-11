@@ -1,5 +1,5 @@
 import * as React from "react"
-import { MagnifyingGlass, Smiley } from "@phosphor-icons/react"
+import { SearchIcon as MagnifyingGlass, SmileyIcon as Smiley } from "@kumi/icons"
 
 import { cn } from "@kumi/utils"
 

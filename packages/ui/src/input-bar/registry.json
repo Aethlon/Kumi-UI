@@ -13,9 +13,21 @@
       "type": "registry:ui"
     }
   ],
-  "tags": ["input", "bar", "search", "form", "submit"],
+  "tags": [
+    "input",
+    "bar",
+    "search",
+    "form",
+    "submit"
+  ],
   "dependencies": [],
-  "registryDependencies": ["utils", "icons", "input", "send-button"],
+  "registryDependencies": [
+    "@kumi/icons",
+    "icons",
+    "input",
+    "send-button",
+    "utils"
+  ],
   "capabilities": {
     "ssr": true,
     "darkMode": true,
@@ -24,7 +36,15 @@
     "reducedMotion": true
   },
   "variants": {
-    "variant": ["default", "search", "inline"],
-    "size": ["sm", "md", "lg"]
+    "variant": [
+      "default",
+      "search",
+      "inline"
+    ],
+    "size": [
+      "sm",
+      "md",
+      "lg"
+    ]
   }
 }

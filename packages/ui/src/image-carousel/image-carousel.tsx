@@ -1,8 +1,12 @@
 import * as React from "react"
-import { Pause, Play } from "@phosphor-icons/react"
 
 import { useLongPress } from "@kumi/hooks"
-import { ChevronLeftIcon, ChevronRightIcon } from "@kumi/icons"
+import {
+  ChevronLeftIcon,
+  ChevronRightIcon,
+  PauseIcon as Pause,
+  PlayIcon as Play,
+} from "@kumi/icons"
 import { cn } from "@kumi/utils"
 
 import { Badge } from "../badge/badge"

@@ -1,5 +1,10 @@
 import * as React from "react"
-import { Check, Code, Copy, MagnifyingGlass } from "@phosphor-icons/react"
+import {
+  CheckIcon as Check,
+  CodeIcon as Code,
+  CopyIcon as Copy,
+  SearchIcon as MagnifyingGlass,
+} from "@kumi/icons"
 
 import { cn } from "@kumi/utils"
 

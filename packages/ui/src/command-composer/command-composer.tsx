@@ -1,5 +1,5 @@
 import * as React from "react"
-import { MagnifyingGlass, Terminal } from "@phosphor-icons/react"
+import { SearchIcon as MagnifyingGlass, TerminalIcon as Terminal } from "@kumi/icons"
 
 import { cn } from "@kumi/utils"
 

@@ -1,5 +1,11 @@
 import * as React from "react"
-import { ArrowClockwise, Check, ClockCounterClockwise, Hand, Warning } from "@phosphor-icons/react"
+import {
+  ArrowClockwiseIcon as ArrowClockwise,
+  CheckIcon as Check,
+  ClockCounterClockwiseIcon as ClockCounterClockwise,
+  HandIcon as Hand,
+  TriangleAlertIcon as Warning,
+} from "@kumi/icons"
 import { useReducedMotion } from "motion/react"
 
 import {

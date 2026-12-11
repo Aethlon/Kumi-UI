@@ -1,6 +1,6 @@
 import * as React from "react"
 import { cva, type VariantProps } from "class-variance-authority"
-import { Database, Warning } from "@phosphor-icons/react"
+import { DatabaseIcon as Database, TriangleAlertIcon as Warning } from "@kumi/icons"
 
 import { cn } from "@kumi/utils"
 

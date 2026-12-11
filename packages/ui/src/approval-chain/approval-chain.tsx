@@ -1,4 +1,4 @@
-import { Check, Users, XCircle } from "@phosphor-icons/react"
+import { CheckIcon as Check, UsersIcon as Users, OctagonXIcon as XCircle } from "@kumi/icons"
 
 import { AgentSurface, AgentSurfaceHeader } from "../agent-ui"
 import { Avatar, AvatarFallback } from "../avatar/avatar"

@@ -1,14 +1,14 @@
 import * as React from "react"
 import { AnimatePresence, motion, useReducedMotion } from "motion/react"
 import {
-  ArrowClockwise,
-  ArrowCounterClockwise,
-  PaperPlaneTilt,
-  Play,
-  Square,
-  Warning,
-  X,
-} from "@phosphor-icons/react"
+  ArrowClockwiseIcon as ArrowClockwise,
+  ArrowCounterClockwiseIcon as ArrowCounterClockwise,
+  PaperPlaneTiltIcon as PaperPlaneTilt,
+  PlayIcon as Play,
+  SquareIcon as Square,
+  TriangleAlertIcon as Warning,
+  XIcon as X,
+} from "@kumi/icons"
 
 import { Button } from "../button/button"
 import { Input } from "../input/input"

@@ -1,4 +1,4 @@
-import { PaperPlaneTilt } from "@phosphor-icons/react"
+import { PaperPlaneTiltIcon as PaperPlaneTilt } from "@kumi/icons"
 
 import { Avatar, AvatarFallback } from "@kumi/ui/avatar"
 import { Badge } from "@kumi/ui/badge"

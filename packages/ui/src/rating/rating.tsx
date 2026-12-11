@@ -1,5 +1,9 @@
 import * as React from "react"
-import { Star, ThumbsDown, ThumbsUp } from "@phosphor-icons/react"
+import {
+  StarIcon as Star,
+  ThumbsDownIcon as ThumbsDown,
+  ThumbsUpIcon as ThumbsUp,
+} from "@kumi/icons"
 
 import { cn } from "@kumi/utils"
 

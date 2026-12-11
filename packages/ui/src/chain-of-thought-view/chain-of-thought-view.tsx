@@ -1,7 +1,6 @@
 import * as React from "react"
-import { Brain, GitBranch } from "@phosphor-icons/react"
 
-import { ChevronDownIcon } from "@kumi/icons"
+import { ChevronDownIcon, BrainIcon as Brain, GitBranchIcon as GitBranch } from "@kumi/icons"
 import { cn } from "@kumi/utils"
 
 import { Button } from "../button/button"

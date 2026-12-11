@@ -1,5 +1,5 @@
 import * as React from "react"
-import { GitBranch } from "@phosphor-icons/react"
+import { GitBranchIcon as GitBranch } from "@kumi/icons"
 
 import { cn } from "@kumi/utils"
 

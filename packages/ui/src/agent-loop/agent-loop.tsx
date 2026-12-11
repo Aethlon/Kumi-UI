@@ -1,5 +1,5 @@
 import * as React from "react"
-import { ArrowsClockwise, FileCode } from "@phosphor-icons/react"
+import { RefreshCwIcon as ArrowsClockwise, FileCodeIcon as FileCode } from "@kumi/icons"
 
 import {
   AgentMark,

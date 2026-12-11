@@ -13,7 +13,9 @@
       "type": "registry:ui"
     }
   ],
-  "dependencies": ["@phosphor-icons/react", "class-variance-authority"],
+  "dependencies": [
+    "class-variance-authority"
+  ],
   "capabilities": {
     "ssr": true,
     "darkMode": true,
@@ -21,10 +23,25 @@
     "responsive": true,
     "reducedMotion": true
   },
-  "registryDependencies": ["utils", "button"],
-  "tags": ["composer", "microphone", "voice", "press-and-hold"],
+  "registryDependencies": [
+    "@kumi/icons",
+    "button",
+    "utils"
+  ],
+  "tags": [
+    "composer",
+    "microphone",
+    "voice",
+    "press-and-hold"
+  ],
   "variants": {
-    "variant": ["default", "quiet"],
-    "size": ["sm", "md"]
+    "variant": [
+      "default",
+      "quiet"
+    ],
+    "size": [
+      "sm",
+      "md"
+    ]
   }
 }

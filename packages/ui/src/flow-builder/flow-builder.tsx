@@ -1,13 +1,13 @@
 import * as React from "react"
 import { useReducedMotion } from "motion/react"
 import {
-  GitBranch,
-  Lightning,
-  Play,
-  Plus,
-  Sparkle,
-  X,
-} from "@phosphor-icons/react"
+  GitBranchIcon as GitBranch,
+  ZapIcon as Lightning,
+  PlayIcon as Play,
+  PlusIcon as Plus,
+  SparkleIcon as Sparkle,
+  XIcon as X,
+} from "@kumi/icons"
 
 import { Button } from "../button/button"
 import { cn } from "@kumi/utils"

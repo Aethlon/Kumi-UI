@@ -1,4 +1,4 @@
-import { Eye } from "@phosphor-icons/react"
+import { EyeIcon as Eye } from "@kumi/icons"
 import { cn } from "@kumi/utils"
 
 import { Avatar, AvatarFallback, AvatarImage } from "../avatar/avatar"

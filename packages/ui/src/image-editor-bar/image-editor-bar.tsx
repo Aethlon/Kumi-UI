@@ -1,17 +1,17 @@
 import * as React from "react"
 import {
-  ArrowCounterClockwise,
-  ArrowClockwise,
-  Check,
-  CircleHalf,
-  CloudFog,
-  Crop,
-  Drop,
-  FlipHorizontal,
-  FlipVertical,
-  Sparkle,
-  Sun,
-} from "@phosphor-icons/react"
+  ArrowCounterClockwiseIcon as ArrowCounterClockwise,
+  ArrowClockwiseIcon as ArrowClockwise,
+  CheckIcon as Check,
+  CircleHalfIcon as CircleHalf,
+  CloudFogIcon as CloudFog,
+  CropIcon as Crop,
+  DropIcon as Drop,
+  FlipHorizontalIcon as FlipHorizontal,
+  FlipVerticalIcon as FlipVertical,
+  SparkleIcon as Sparkle,
+  SunIcon as Sun,
+} from "@kumi/icons"
 
 import { cn } from "@kumi/utils"
 

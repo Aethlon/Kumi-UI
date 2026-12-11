@@ -20,11 +20,26 @@
     "responsive": true,
     "reducedMotion": true
   },
-  "dependencies": ["@phosphor-icons/react"],
-  "registryDependencies": ["@kumi/utils", "avatar", "badge"],
-  "tags": ["incident", "severity", "oncall", "responders"],
+  "registryDependencies": [
+    "@kumi/icons",
+    "@kumi/utils",
+    "avatar",
+    "badge"
+  ],
+  "tags": [
+    "incident",
+    "severity",
+    "oncall",
+    "responders"
+  ],
   "variants": {
-    "variant": ["default", "quiet"],
-    "size": ["sm", "md"]
+    "variant": [
+      "default",
+      "quiet"
+    ],
+    "size": [
+      "sm",
+      "md"
+    ]
   }
 }

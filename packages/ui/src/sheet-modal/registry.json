@@ -20,8 +20,27 @@
     "responsive": true,
     "reducedMotion": true
   },
-  "dependencies": ["class-variance-authority"],
-  "registryDependencies": ["button", "drawer"],
-  "tags": ["sheet", "modal", "bottom-sheet", "snap-points", "drag-to-dismiss", "overlay"],
-  "variants": { "size": ["sm", "default", "lg"] }
+  "dependencies": [
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "@kumi/icons",
+    "button",
+    "drawer"
+  ],
+  "tags": [
+    "sheet",
+    "modal",
+    "bottom-sheet",
+    "snap-points",
+    "drag-to-dismiss",
+    "overlay"
+  ],
+  "variants": {
+    "size": [
+      "sm",
+      "default",
+      "lg"
+    ]
+  }
 }

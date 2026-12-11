@@ -1,5 +1,5 @@
 import * as React from "react"
-import { Check, Circle } from "@phosphor-icons/react"
+import { CheckIcon as Check, CircleIcon as Circle } from "@kumi/icons"
 
 import { AgentStatusPill, AgentSurfaceHeader } from "../agent-ui"
 import { Progress } from "../progress/progress"

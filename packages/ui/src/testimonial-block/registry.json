@@ -13,8 +13,14 @@
       "type": "registry:ui"
     }
   ],
-  "dependencies": ["@phosphor-icons/react", "class-variance-authority"],
-  "registryDependencies": ["avatar", "badge"],
+  "dependencies": [
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "@kumi/icons",
+    "avatar",
+    "badge"
+  ],
   "capabilities": {
     "ssr": true,
     "darkMode": true,
@@ -23,7 +29,14 @@
     "reducedMotion": true
   },
   "variants": {
-    "layout": ["grid", "list"],
-    "columns": ["1", "2", "3"]
+    "layout": [
+      "grid",
+      "list"
+    ],
+    "columns": [
+      "1",
+      "2",
+      "3"
+    ]
   }
 }

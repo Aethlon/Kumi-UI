@@ -1,6 +1,11 @@
 import { useEffect, useMemo, useState, type ReactNode } from "react"
 
-import { LockSimple, LockSimpleOpen, Moon, Sun } from "@phosphor-icons/react"
+import {
+  LockSimpleIcon as LockSimple,
+  LockSimpleOpenIcon as LockSimpleOpen,
+  MoonIcon as Moon,
+  SunIcon as Sun,
+} from "@kumi/icons"
 
 import { Input } from "@kumi/ui/input"
 import { Switch } from "@kumi/ui/switch"

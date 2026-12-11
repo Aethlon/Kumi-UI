@@ -1,4 +1,4 @@
-import { Check, Image, Images } from "@phosphor-icons/react"
+import { CheckIcon as Check, ImageIcon as Image, ImagesIcon as Images } from "@kumi/icons"
 
 import { cn } from "@kumi/utils"
 

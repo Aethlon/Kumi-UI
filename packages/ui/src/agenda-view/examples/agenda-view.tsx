@@ -1,5 +1,5 @@
 import * as React from "react"
-import { Clock } from "@phosphor-icons/react"
+import { ClockIcon as Clock } from "@kumi/icons"
 
 import { AgendaView, type AgendaDay } from "@kumi/ui/agenda-view"
 

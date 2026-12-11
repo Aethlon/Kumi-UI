@@ -1,6 +1,6 @@
 import type * as React from "react"
 import { useState } from "react"
-import { Eye, MagnifyingGlass } from "@phosphor-icons/react"
+import { EyeIcon as Eye, SearchIcon as MagnifyingGlass } from "@kumi/icons"
 import { cva, type VariantProps } from "class-variance-authority"
 
 import { cn } from "@kumi/utils"

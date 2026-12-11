@@ -7,7 +7,13 @@
   "category": "Developer",
   "version": "0.1.0",
   "status": "stable",
-  "tags": ["countdown", "deadline", "timer", "developer", "launch"],
+  "tags": [
+    "countdown",
+    "deadline",
+    "timer",
+    "developer",
+    "launch"
+  ],
   "files": [
     {
       "path": "packages/ui/src/countdown-card/countdown-card.tsx",
@@ -21,10 +27,25 @@
     "responsive": true,
     "reducedMotion": true
   },
-  "dependencies": ["@phosphor-icons/react", "class-variance-authority"],
-  "registryDependencies": ["@kumi/utils", "badge", "button", "progress"],
+  "dependencies": [
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "@kumi/icons",
+    "@kumi/utils",
+    "badge",
+    "button",
+    "progress"
+  ],
   "variants": {
-    "variant": ["default", "quiet"],
-    "size": ["sm", "md", "lg"]
+    "variant": [
+      "default",
+      "quiet"
+    ],
+    "size": [
+      "sm",
+      "md",
+      "lg"
+    ]
   }
 }

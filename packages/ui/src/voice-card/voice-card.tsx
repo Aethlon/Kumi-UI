@@ -1,5 +1,5 @@
 import * as React from "react"
-import { Check, Pause, Play } from "@phosphor-icons/react"
+import { CheckIcon as Check, PauseIcon as Pause, PlayIcon as Play } from "@kumi/icons"
 
 import { Avatar, AvatarBadge, AvatarFallback, AvatarImage } from "../avatar/avatar"
 import { Badge } from "../badge/badge"

@@ -1,5 +1,5 @@
 import * as React from "react"
-import { CaretRight } from "@phosphor-icons/react"
+import { ChevronRightIcon as CaretRight } from "@kumi/icons"
 
 import { cn } from "@kumi/utils"
 import { treeNavVariants, type TreeNavVariantProps } from "./tree-nav.variants"

@@ -1,5 +1,5 @@
 import * as React from "react"
-import { File, GitDiff } from "@phosphor-icons/react"
+import { FileIcon as File, GitDiffIcon as GitDiff } from "@kumi/icons"
 
 import { AgentSurfaceHeader, AgentTelemetryStrip } from "../agent-ui"
 import { Badge } from "../badge/badge"

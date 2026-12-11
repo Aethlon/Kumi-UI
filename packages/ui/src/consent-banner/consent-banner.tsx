@@ -1,6 +1,6 @@
 import * as React from "react"
 
-import { ShieldCheck } from "@phosphor-icons/react"
+import { ShieldCheckIcon as ShieldCheck } from "@kumi/icons"
 
 import { cn } from "@kumi/utils"
 

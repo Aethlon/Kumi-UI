@@ -1,5 +1,5 @@
 import { Progress as ProgressPrimitive } from "@base-ui/react/progress"
-import { ListNumbers } from "@phosphor-icons/react"
+import { ListNumbersIcon as ListNumbers } from "@kumi/icons"
 
 import { cn } from "@kumi/utils"
 

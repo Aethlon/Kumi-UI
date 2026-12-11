@@ -1,5 +1,5 @@
 import * as React from "react"
-import { Check, Eye } from "@phosphor-icons/react"
+import { CheckIcon as Check, EyeIcon as Eye } from "@kumi/icons"
 
 import { cn } from "@kumi/utils"
 import { AgentMark, AgentStatusPill, AgentTelemetryStrip, type AgentPillStatus } from "../agent-ui"

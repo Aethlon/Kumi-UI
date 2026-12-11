@@ -20,7 +20,15 @@
     "responsive": true,
     "reducedMotion": true
   },
-  "dependencies": ["@phosphor-icons/react"],
-  "registryDependencies": ["button", "spinner"],
-  "tags": ["quality-gate", "agents", "checks", "verification"]
+  "registryDependencies": [
+    "@kumi/icons",
+    "button",
+    "spinner"
+  ],
+  "tags": [
+    "quality-gate",
+    "agents",
+    "checks",
+    "verification"
+  ]
 }

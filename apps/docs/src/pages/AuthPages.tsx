@@ -1,18 +1,18 @@
 import * as React from "react"
 import { AnimatePresence, motion, useReducedMotion } from "motion/react"
 import {
-  AppleLogo,
-  ArrowLeft,
-  ArrowRight,
-  Check,
-  CheckCircle,
-  EnvelopeSimple,
-  Fingerprint,
-  GithubLogo,
-  GoogleLogo,
-  LockKey,
-  ShieldCheck,
-} from "@phosphor-icons/react"
+  AppleLogoIcon as AppleLogo,
+  ArrowLeftIcon as ArrowLeft,
+  ArrowRightIcon as ArrowRight,
+  CheckIcon as Check,
+  CircleCheckIcon as CheckCircle,
+  EnvelopeSimpleIcon as EnvelopeSimple,
+  FingerprintIcon as Fingerprint,
+  GithubLogoIcon as GithubLogo,
+  GoogleLogoIcon as GoogleLogo,
+  LockKeyIcon as LockKey,
+  ShieldCheckIcon as ShieldCheck,
+} from "@kumi/icons"
 
 import { Badge } from "@kumi/ui/badge"
 import { Button } from "@kumi/ui/button"

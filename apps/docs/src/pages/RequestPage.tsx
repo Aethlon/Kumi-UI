@@ -1,12 +1,12 @@
 import { useEffect, useMemo, useState } from "react"
 import {
-  ArrowSquareOut,
-  Check,
-  CheckCircle,
-  Copy,
-  ListChecks,
-  PaperPlaneTilt,
-} from "@phosphor-icons/react"
+  ArrowSquareOutIcon as ArrowSquareOut,
+  CheckIcon as Check,
+  CircleCheckIcon as CheckCircle,
+  CopyIcon as Copy,
+  ListChecksIcon as ListChecks,
+  PaperPlaneTiltIcon as PaperPlaneTilt,
+} from "@kumi/icons"
 
 import { Button } from "@kumi/ui/button"
 import { Field } from "@kumi/ui/field"

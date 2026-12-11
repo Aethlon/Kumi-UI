@@ -1,5 +1,8 @@
 import * as React from "react"
-import { PaperPlaneTilt, SlidersHorizontal } from "@phosphor-icons/react"
+import {
+  PaperPlaneTiltIcon as PaperPlaneTilt,
+  SlidersHorizontalIcon as SlidersHorizontal,
+} from "@kumi/icons"
 
 import {
   AgentStatusPill,

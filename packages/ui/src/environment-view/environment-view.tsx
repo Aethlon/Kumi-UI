@@ -1,5 +1,12 @@
 import * as React from "react"
-import { Check, Copy, Eye, EyeSlash, Key, TerminalWindow } from "@phosphor-icons/react"
+import {
+  CheckIcon as Check,
+  CopyIcon as Copy,
+  EyeIcon as Eye,
+  EyeSlashIcon as EyeSlash,
+  KeyIcon as Key,
+  TerminalWindowIcon as TerminalWindow,
+} from "@kumi/icons"
 
 import { AgentSurfaceHeader } from "../agent-ui"
 import { Badge } from "../badge/badge"

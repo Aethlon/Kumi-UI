@@ -1,6 +1,6 @@
 import type * as React from "react"
 import { Progress as ProgressPrimitive } from "@base-ui/react/progress"
-import { Package } from "@phosphor-icons/react"
+import { PackageIcon as Package } from "@kumi/icons"
 
 import { cn } from "@kumi/utils"
 

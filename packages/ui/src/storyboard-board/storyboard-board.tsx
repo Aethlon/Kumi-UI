@@ -1,5 +1,9 @@
 import * as React from "react"
-import { ArrowRight, FilmStrip, Plus } from "@phosphor-icons/react"
+import {
+  ArrowRightIcon as ArrowRight,
+  FilmStripIcon as FilmStrip,
+  PlusIcon as Plus,
+} from "@kumi/icons"
 
 import { cn } from "@kumi/utils"
 import { Badge } from "../badge/badge"

@@ -1,4 +1,4 @@
-import { Clock, Flag, Kanban } from "@phosphor-icons/react"
+import { ClockIcon as Clock, FlagIcon as Flag, KanbanIcon as Kanban } from "@kumi/icons"
 
 import { cn } from "@kumi/utils"
 

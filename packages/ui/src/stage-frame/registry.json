@@ -21,9 +21,16 @@
     "reducedMotion": true
   },
   "dependencies": [
-    "@phosphor-icons/react",
     "class-variance-authority"
   ],
-  "registryDependencies": ["button"],
-  "tags": ["stage", "frame", "surface", "layout"]
+  "registryDependencies": [
+    "@kumi/icons",
+    "button"
+  ],
+  "tags": [
+    "stage",
+    "frame",
+    "surface",
+    "layout"
+  ]
 }

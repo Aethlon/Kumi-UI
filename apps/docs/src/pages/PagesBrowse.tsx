@@ -1,4 +1,4 @@
-import { ArrowUpRight } from "@phosphor-icons/react"
+import { ArrowUpRightIcon as ArrowUpRight } from "@kumi/icons"
 
 import { PAGES_CATALOG, PAGE_FAMILIES } from "../pagesCatalog"
 import { navigate } from "../route"

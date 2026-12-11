@@ -1,5 +1,5 @@
 import * as React from "react"
-import { Stack } from "@phosphor-icons/react"
+import { LayersIcon as Stack } from "@kumi/icons"
 
 import { Button } from "@kumi/ui/button"
 import {

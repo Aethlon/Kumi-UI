@@ -13,8 +13,11 @@
       "type": "registry:ui"
     }
   ],
-  "dependencies": ["@phosphor-icons/react"],
-  "registryDependencies": ["@kumi/utils", "slider"],
+  "registryDependencies": [
+    "@kumi/icons",
+    "@kumi/utils",
+    "slider"
+  ],
   "capabilities": {
     "ssr": true,
     "darkMode": true,
@@ -22,9 +25,23 @@
     "responsive": true,
     "reducedMotion": true
   },
-  "tags": ["video", "scrubber", "seek", "slider", "thumbnails", "timeline"],
+  "tags": [
+    "video",
+    "scrubber",
+    "seek",
+    "slider",
+    "thumbnails",
+    "timeline"
+  ],
   "variants": {
-    "variant": ["default", "quiet"],
-    "size": ["sm", "md", "lg"]
+    "variant": [
+      "default",
+      "quiet"
+    ],
+    "size": [
+      "sm",
+      "md",
+      "lg"
+    ]
   }
 }

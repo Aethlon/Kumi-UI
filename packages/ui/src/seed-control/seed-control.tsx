@@ -1,5 +1,9 @@
 import * as React from "react"
-import { DiceSix, LockSimple, LockSimpleOpen } from "@phosphor-icons/react"
+import {
+  DiceSixIcon as DiceSix,
+  LockSimpleIcon as LockSimple,
+  LockSimpleOpenIcon as LockSimpleOpen,
+} from "@kumi/icons"
 
 import { cn } from "@kumi/utils"
 import { Button } from "../button/button"

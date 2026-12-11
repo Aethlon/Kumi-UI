@@ -7,7 +7,12 @@
   "category": "Forms",
   "version": "0.1.0",
   "status": "stable",
-  "tags": ["form", "layout", "section", "heading"],
+  "tags": [
+    "form",
+    "layout",
+    "section",
+    "heading"
+  ],
   "files": [
     {
       "path": "packages/ui/src/form-section/form-section.tsx",
@@ -21,10 +26,20 @@
     "responsive": true,
     "reducedMotion": true
   },
-  "dependencies": ["class-variance-authority"],
-  "registryDependencies": [],
+  "dependencies": [
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "@kumi/icons"
+  ],
   "variants": {
-    "variant": ["default", "quiet"],
-    "size": ["sm", "default"]
+    "variant": [
+      "default",
+      "quiet"
+    ],
+    "size": [
+      "sm",
+      "default"
+    ]
   }
 }

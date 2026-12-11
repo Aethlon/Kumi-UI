@@ -21,16 +21,16 @@
     "reducedMotion": true
   },
   "dependencies": [
-    "@phosphor-icons/react",
     "class-variance-authority"
   ],
   "registryDependencies": [
-    "@kumi/input",
-    "@kumi/textarea",
-    "@kumi/switch",
-    "@kumi/select",
-    "@kumi/button",
     "@kumi/badge",
+    "@kumi/button",
+    "@kumi/icons",
+    "@kumi/input",
+    "@kumi/select",
+    "@kumi/switch",
+    "@kumi/textarea",
     "@kumi/utils"
   ],
   "tags": [
@@ -41,6 +41,9 @@
     "generative"
   ],
   "variants": {
-    "density": ["default", "compact"]
+    "density": [
+      "default",
+      "compact"
+    ]
   }
 }

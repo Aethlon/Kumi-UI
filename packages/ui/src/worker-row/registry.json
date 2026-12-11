@@ -7,9 +7,20 @@
   "category": "Agents",
   "version": "0.1.0",
   "status": "stable",
-  "tags": ["agent", "worker", "row", "status", "progress"],
-  "dependencies": ["@phosphor-icons/react", "class-variance-authority"],
-  "registryDependencies": ["@kumi/utils", "worker-status"],
+  "tags": [
+    "agent",
+    "worker",
+    "row",
+    "status",
+    "progress"
+  ],
+  "dependencies": [
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "@kumi/utils",
+    "worker-status"
+  ],
   "files": [
     {
       "path": "packages/ui/src/worker-row/worker-row.tsx",
@@ -24,7 +35,14 @@
     "reducedMotion": true
   },
   "variants": {
-    "variant": ["default", "boxed", "quiet"],
-    "size": ["compact", "default"]
+    "variant": [
+      "default",
+      "boxed",
+      "quiet"
+    ],
+    "size": [
+      "compact",
+      "default"
+    ]
   }
 }

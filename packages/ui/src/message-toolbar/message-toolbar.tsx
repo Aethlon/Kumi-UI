@@ -1,5 +1,10 @@
 import * as React from "react"
-import { ArrowBendUpLeft, CopySimple, Share, Smiley } from "@phosphor-icons/react"
+import {
+  ArrowBendUpLeftIcon as ArrowBendUpLeft,
+  CopySimpleIcon as CopySimple,
+  ShareIcon as Share,
+  SmileyIcon as Smiley,
+} from "@kumi/icons"
 
 import { cn } from "@kumi/utils"
 

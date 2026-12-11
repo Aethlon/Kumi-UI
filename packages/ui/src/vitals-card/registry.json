@@ -20,11 +20,25 @@
     "responsive": true,
     "reducedMotion": true
   },
-  "dependencies": ["@phosphor-icons/react"],
-  "registryDependencies": ["@kumi/utils", "ecg-line"],
-  "tags": ["vitals", "bpm", "ecg", "health"],
+  "registryDependencies": [
+    "@kumi/icons",
+    "@kumi/utils",
+    "ecg-line"
+  ],
+  "tags": [
+    "vitals",
+    "bpm",
+    "ecg",
+    "health"
+  ],
   "variants": {
-    "variant": ["default", "quiet"],
-    "size": ["sm", "md"]
+    "variant": [
+      "default",
+      "quiet"
+    ],
+    "size": [
+      "sm",
+      "md"
+    ]
   }
 }

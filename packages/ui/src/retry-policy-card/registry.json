@@ -24,6 +24,7 @@
     "motion"
   ],
   "registryDependencies": [
+    "@kumi/icons",
     "button",
     "field",
     "number-input",

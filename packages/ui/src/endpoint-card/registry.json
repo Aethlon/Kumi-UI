@@ -21,15 +21,24 @@
     "reducedMotion": true
   },
   "dependencies": [
-    "@phosphor-icons/react",
     "class-variance-authority"
   ],
   "registryDependencies": [
+    "@kumi/icons",
     "badge"
   ],
   "variants": {
-    "interactive": [true, false],
-    "selected": [true, false],
-    "deprecated": [true, false]
+    "interactive": [
+      true,
+      false
+    ],
+    "selected": [
+      true,
+      false
+    ],
+    "deprecated": [
+      true,
+      false
+    ]
   }
 }

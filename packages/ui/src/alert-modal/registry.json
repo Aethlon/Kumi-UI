@@ -20,8 +20,26 @@
     "responsive": true,
     "reducedMotion": true
   },
-  "dependencies": ["class-variance-authority"],
-  "registryDependencies": ["button", "dialog"],
-  "tags": ["alert", "modal", "notice", "overlay"],
-  "variants": { "tone": ["info", "success", "warning", "destructive"] }
+  "dependencies": [
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "@kumi/icons",
+    "button",
+    "dialog"
+  ],
+  "tags": [
+    "alert",
+    "modal",
+    "notice",
+    "overlay"
+  ],
+  "variants": {
+    "tone": [
+      "info",
+      "success",
+      "warning",
+      "destructive"
+    ]
+  }
 }

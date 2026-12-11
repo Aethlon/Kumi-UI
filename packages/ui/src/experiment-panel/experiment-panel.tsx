@@ -1,5 +1,5 @@
 import * as React from "react"
-import { Flask, Minus, Plus } from "@phosphor-icons/react"
+import { FlaskIcon as Flask, MinusIcon as Minus, PlusIcon as Plus } from "@kumi/icons"
 
 import { cn } from "@kumi/utils"
 

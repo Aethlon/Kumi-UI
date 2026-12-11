@@ -7,10 +7,43 @@
   "category": "Agents",
   "version": "0.1.0",
   "status": "stable",
-  "files": [{ "path": "packages/ui/src/run-compare/run-compare.tsx", "type": "registry:ui" }],
-  "capabilities": { "ssr": true, "darkMode": true, "keyboardNavigation": true, "responsive": true, "reducedMotion": true },
-  "dependencies": ["@phosphor-icons/react", "class-variance-authority"],
-  "registryDependencies": ["badge", "checkbox"],
-  "variants": { "variant": ["default", "quiet", "inset"], "size": ["sm", "md", "lg"] },
-  "tags": ["run-compare", "agents", "delta", "baseline"]
+  "files": [
+    {
+      "path": "packages/ui/src/run-compare/run-compare.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "dependencies": [
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "@kumi/icons",
+    "badge",
+    "checkbox"
+  ],
+  "variants": {
+    "variant": [
+      "default",
+      "quiet",
+      "inset"
+    ],
+    "size": [
+      "sm",
+      "md",
+      "lg"
+    ]
+  },
+  "tags": [
+    "run-compare",
+    "agents",
+    "delta",
+    "baseline"
+  ]
 }

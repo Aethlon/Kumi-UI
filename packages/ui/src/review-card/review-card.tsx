@@ -1,5 +1,10 @@
 import type * as React from "react"
-import { ChatCircle, CheckCircle, Clock, XCircle } from "@phosphor-icons/react"
+import {
+  ChatCircleIcon as ChatCircle,
+  CircleCheckIcon as CheckCircle,
+  ClockIcon as Clock,
+  OctagonXIcon as XCircle,
+} from "@kumi/icons"
 
 import { cn } from "@kumi/utils"
 

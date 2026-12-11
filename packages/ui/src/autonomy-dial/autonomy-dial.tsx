@@ -1,6 +1,6 @@
 import * as React from "react"
 import { AnimatePresence, motion, useReducedMotion } from "motion/react"
-import { Check } from "@phosphor-icons/react"
+import { CheckIcon as Check } from "@kumi/icons"
 
 import { easeSmooth } from "@kumi/ui/motion"
 import { cn } from "@kumi/utils"

@@ -1,4 +1,10 @@
-import { DownloadSimple, FileCsv, FileImage, FilePdf, FileText } from "@phosphor-icons/react"
+import {
+  DownloadSimpleIcon as DownloadSimple,
+  FileCsvIcon as FileCsv,
+  FileImageIcon as FileImage,
+  FilePdfIcon as FilePdf,
+  FileTextIcon as FileText,
+} from "@kumi/icons"
 
 import { cn } from "@kumi/utils"
 import { Button } from "../button/button"

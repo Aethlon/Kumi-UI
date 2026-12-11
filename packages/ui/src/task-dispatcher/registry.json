@@ -7,9 +7,22 @@
   "category": "Agents",
   "version": "0.1.0",
   "status": "stable",
-  "tags": ["agent", "task", "dispatch", "queue", "capacity"],
-  "dependencies": ["@phosphor-icons/react", "class-variance-authority"],
-  "registryDependencies": ["@kumi/utils", "button", "progress"],
+  "tags": [
+    "agent",
+    "task",
+    "dispatch",
+    "queue",
+    "capacity"
+  ],
+  "dependencies": [
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "@kumi/icons",
+    "@kumi/utils",
+    "button",
+    "progress"
+  ],
   "files": [
     {
       "path": "packages/ui/src/task-dispatcher/task-dispatcher.tsx",
@@ -24,6 +37,9 @@
     "reducedMotion": true
   },
   "variants": {
-    "variant": ["default", "quiet"]
+    "variant": [
+      "default",
+      "quiet"
+    ]
   }
 }

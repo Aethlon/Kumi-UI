@@ -7,9 +7,45 @@
   "category": "Generative",
   "version": "0.1.0",
   "status": "stable",
-  "files": [{ "path": "packages/ui/src/generated-list-card/generated-list-card.tsx", "type": "registry:ui" }],
-  "capabilities": { "ssr": true, "darkMode": true, "keyboardNavigation": true, "responsive": true, "reducedMotion": true },
-  "dependencies": ["@phosphor-icons/react", "class-variance-authority"],
-  "registryDependencies": ["badge", "button", "checkbox"],
-  "variants": { "variant": ["default", "quiet"], "size": ["sm", "md"], "tone": ["sky", "emerald", "amber", "violet", "cyan", "rose", "orange"] }
+  "files": [
+    {
+      "path": "packages/ui/src/generated-list-card/generated-list-card.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "dependencies": [
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "@kumi/icons",
+    "badge",
+    "button",
+    "checkbox"
+  ],
+  "variants": {
+    "variant": [
+      "default",
+      "quiet"
+    ],
+    "size": [
+      "sm",
+      "md"
+    ],
+    "tone": [
+      "sky",
+      "emerald",
+      "amber",
+      "violet",
+      "cyan",
+      "rose",
+      "orange"
+    ]
+  }
 }

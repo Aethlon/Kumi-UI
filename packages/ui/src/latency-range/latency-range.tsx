@@ -1,5 +1,5 @@
 import * as React from "react"
-import { Pulse } from "@phosphor-icons/react"
+import { ActivityIcon as Pulse } from "@kumi/icons"
 
 import {
   AgentStatusPill,

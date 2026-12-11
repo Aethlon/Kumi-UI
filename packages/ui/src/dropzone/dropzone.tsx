@@ -1,5 +1,10 @@
 import * as React from "react"
-import { ArrowClockwise, FileText, UploadSimple, X } from "@phosphor-icons/react"
+import {
+  ArrowClockwiseIcon as ArrowClockwise,
+  FileTextIcon as FileText,
+  UploadSimpleIcon as UploadSimple,
+  XIcon as X,
+} from "@kumi/icons"
 
 import { Button } from "../button/button"
 import { Progress } from "../progress/progress"

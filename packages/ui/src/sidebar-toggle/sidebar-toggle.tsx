@@ -1,5 +1,5 @@
 import * as React from "react"
-import { Sidebar, SidebarSimple } from "@phosphor-icons/react"
+import { PanelLeftOpenIcon as Sidebar, PanelLeftCloseIcon as SidebarSimple } from "@kumi/icons"
 
 import { cn } from "@kumi/utils"
 import { Button } from "../button/button"

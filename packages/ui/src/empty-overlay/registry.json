@@ -7,7 +7,11 @@
   "category": "Overlays",
   "version": "0.1.0",
   "status": "stable",
-  "tags": ["overlay", "empty-state", "placeholder"],
+  "tags": [
+    "overlay",
+    "empty-state",
+    "placeholder"
+  ],
   "files": [
     {
       "path": "packages/ui/src/empty-overlay/empty-overlay.tsx",
@@ -21,7 +25,21 @@
     "responsive": true,
     "reducedMotion": true
   },
-  "dependencies": ["@phosphor-icons/react", "class-variance-authority"],
-  "registryDependencies": ["button"],
-  "variants": { "variant": ["default", "quiet"], "size": ["sm", "md"] }
+  "dependencies": [
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "@kumi/icons",
+    "button"
+  ],
+  "variants": {
+    "variant": [
+      "default",
+      "quiet"
+    ],
+    "size": [
+      "sm",
+      "md"
+    ]
+  }
 }

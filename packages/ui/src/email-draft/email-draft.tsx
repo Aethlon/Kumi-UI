@@ -1,5 +1,10 @@
 import * as React from "react"
-import { EnvelopeSimple, Paperclip, PaperPlaneTilt, X } from "@phosphor-icons/react"
+import {
+  EnvelopeSimpleIcon as EnvelopeSimple,
+  PaperclipIcon as Paperclip,
+  PaperPlaneTiltIcon as PaperPlaneTilt,
+  XIcon as X,
+} from "@kumi/icons"
 
 import { AgentStatusPill, AgentSurface, AgentSurfaceHeader } from "../agent-ui"
 import { Button } from "../button/button"

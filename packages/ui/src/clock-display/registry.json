@@ -7,7 +7,12 @@
   "category": "Data display",
   "version": "0.1.0",
   "status": "stable",
-  "tags": ["clock-display", "clock", "time", "wall-clock"],
+  "tags": [
+    "clock-display",
+    "clock",
+    "time",
+    "wall-clock"
+  ],
   "files": [
     {
       "path": "packages/ui/src/clock-display/clock-display.tsx",
@@ -21,10 +26,22 @@
     "responsive": true,
     "reducedMotion": true
   },
-  "dependencies": ["@phosphor-icons/react", "class-variance-authority"],
-  "registryDependencies": ["@kumi/utils"],
+  "dependencies": [
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "@kumi/icons",
+    "@kumi/utils"
+  ],
   "variants": {
-    "variant": ["default", "quiet"],
-    "size": ["sm", "md", "lg"]
+    "variant": [
+      "default",
+      "quiet"
+    ],
+    "size": [
+      "sm",
+      "md",
+      "lg"
+    ]
   }
 }

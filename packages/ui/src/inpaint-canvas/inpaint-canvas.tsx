@@ -1,5 +1,10 @@
 import * as React from "react"
-import { Check, Eraser, ImageSquare, PaintBrush } from "@phosphor-icons/react"
+import {
+  CheckIcon as Check,
+  EraserIcon as Eraser,
+  ImageSquareIcon as ImageSquare,
+  PaintBrushIcon as PaintBrush,
+} from "@kumi/icons"
 
 import { cn } from "@kumi/utils"
 import { Badge } from "../badge/badge"

@@ -1,7 +1,12 @@
 "use client"
 
 import { Fragment, useEffect, useRef, useState } from "react"
-import { Check, CircleNotch, PencilSimple, X } from "@phosphor-icons/react"
+import {
+  CheckIcon as Check,
+  Loader2Icon as CircleNotch,
+  PencilSimpleIcon as PencilSimple,
+  XIcon as X,
+} from "@kumi/icons"
 
 import { cn } from "@kumi/utils"
 

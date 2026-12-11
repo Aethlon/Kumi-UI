@@ -3,7 +3,7 @@
   "name": "approval-flow",
   "type": "registry:ui",
   "title": "Approval flow",
-  "description": "The stages a request passes through \u2014 requested, checked, approved, executing \u2014 with each stage's state.",
+  "description": "The stages a request passes through — requested, checked, approved, executing — with each stage's state.",
   "category": "Agents",
   "version": "0.1.0",
   "status": "stable",
@@ -21,10 +21,10 @@
     "reducedMotion": true
   },
   "dependencies": [
-    "@phosphor-icons/react",
     "class-variance-authority"
   ],
   "registryDependencies": [
+    "@kumi/icons",
     "button",
     "progress"
   ],

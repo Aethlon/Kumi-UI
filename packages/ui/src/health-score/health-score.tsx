@@ -1,6 +1,6 @@
 import * as React from "react"
 import { Progress as ProgressPrimitive } from "@base-ui/react/progress"
-import { Heartbeat } from "@phosphor-icons/react"
+import { HeartbeatIcon as Heartbeat } from "@kumi/icons"
 
 import { cn } from "@kumi/utils"
 

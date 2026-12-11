@@ -13,8 +13,10 @@
       "type": "registry:ui"
     }
   ],
-  "dependencies": ["@phosphor-icons/react"],
-  "registryDependencies": ["button"],
+  "registryDependencies": [
+    "@kumi/icons",
+    "button"
+  ],
   "capabilities": {
     "ssr": true,
     "darkMode": true,

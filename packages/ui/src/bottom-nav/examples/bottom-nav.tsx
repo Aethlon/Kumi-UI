@@ -1,6 +1,11 @@
 import * as React from "react"
 
-import { Gear, House, Pulse, User } from "@phosphor-icons/react"
+import {
+  SettingsIcon as Gear,
+  HouseIcon as House,
+  ActivityIcon as Pulse,
+  UserIcon as User,
+} from "@kumi/icons"
 
 import { BottomNav } from "@kumi/ui/bottom-nav"
 

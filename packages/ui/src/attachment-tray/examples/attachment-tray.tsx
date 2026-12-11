@@ -1,5 +1,5 @@
 import * as React from "react"
-import { Plus } from "@phosphor-icons/react"
+import { PlusIcon as Plus } from "@kumi/icons"
 
 import { AttachmentTray } from "@kumi/ui/attachment-tray"
 import { Button } from "@kumi/ui/button"

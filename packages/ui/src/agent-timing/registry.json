@@ -7,9 +7,18 @@
   "category": "Agents",
   "version": "0.1.0",
   "status": "stable",
-  "tags": ["agent", "timing", "waveform", "signal", "handoff"],
-  "dependencies": ["@phosphor-icons/react"],
-  "registryDependencies": ["@kumi/utils", "agent-ui"],
+  "tags": [
+    "agent",
+    "timing",
+    "waveform",
+    "signal",
+    "handoff"
+  ],
+  "registryDependencies": [
+    "@kumi/icons",
+    "@kumi/utils",
+    "agent-ui"
+  ],
   "files": [
     {
       "path": "packages/ui/src/agent-timing/agent-timing.tsx",

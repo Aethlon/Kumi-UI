@@ -1,5 +1,11 @@
 import * as React from "react"
-import { Check, Code, EnvelopeSimple, LinkSimple, ShareNetwork } from "@phosphor-icons/react"
+import {
+  CheckIcon as Check,
+  CodeIcon as Code,
+  EnvelopeSimpleIcon as EnvelopeSimple,
+  LinkSimpleIcon as LinkSimple,
+  ShareNetworkIcon as ShareNetwork,
+} from "@kumi/icons"
 
 import { cn } from "@kumi/utils"
 import { Button } from "../button/button"

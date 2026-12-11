@@ -1,5 +1,10 @@
 import * as React from "react"
-import { ChartLine, Gear, House, Pulse } from "@phosphor-icons/react"
+import {
+  ChartLineIcon as ChartLine,
+  SettingsIcon as Gear,
+  HouseIcon as House,
+  ActivityIcon as Pulse,
+} from "@kumi/icons"
 
 import { NavigationRail } from "@kumi/ui/navigation-rail"
 

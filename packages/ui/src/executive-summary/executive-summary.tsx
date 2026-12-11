@@ -1,5 +1,10 @@
 import * as React from "react"
-import { ArrowRight, ChartBar, TrendDown, TrendUp } from "@phosphor-icons/react"
+import {
+  ArrowRightIcon as ArrowRight,
+  ChartBarIcon as ChartBar,
+  TrendDownIcon as TrendDown,
+  TrendUpIcon as TrendUp,
+} from "@kumi/icons"
 
 import { cn } from "@kumi/utils"
 

@@ -13,7 +13,11 @@
       "type": "registry:ui"
     }
   ],
-  "registryDependencies": ["button", "textarea"],
+  "registryDependencies": [
+    "@kumi/icons",
+    "button",
+    "textarea"
+  ],
   "capabilities": {
     "ssr": true,
     "darkMode": true,

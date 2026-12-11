@@ -1,5 +1,13 @@
 import * as React from "react"
-import { ArrowCounterClockwise, CaretLeft, CaretRight, Pause, Play, SkipBack, SkipForward } from "@phosphor-icons/react"
+import {
+  ArrowCounterClockwiseIcon as ArrowCounterClockwise,
+  ChevronLeftIcon as CaretLeft,
+  ChevronRightIcon as CaretRight,
+  PauseIcon as Pause,
+  PlayIcon as Play,
+  SkipBackIcon as SkipBack,
+  SkipForwardIcon as SkipForward,
+} from "@kumi/icons"
 
 import { AgentSurface, AgentSurfaceHeader } from "../agent-ui"
 import { Button } from "../button/button"

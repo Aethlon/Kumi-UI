@@ -20,11 +20,27 @@
     "responsive": true,
     "reducedMotion": true
   },
-  "dependencies": ["@phosphor-icons/react", "class-variance-authority"],
-  "registryDependencies": ["toggle-group"],
+  "dependencies": [
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "@kumi/icons",
+    "toggle-group"
+  ],
   "variants": {
-    "variant": ["default", "quiet"],
-    "size": ["sm", "default"]
+    "variant": [
+      "default",
+      "quiet"
+    ],
+    "size": [
+      "sm",
+      "default"
+    ]
   },
-  "tags": ["layout-switcher", "navigation", "segmented", "toggle-group"]
+  "tags": [
+    "layout-switcher",
+    "navigation",
+    "segmented",
+    "toggle-group"
+  ]
 }

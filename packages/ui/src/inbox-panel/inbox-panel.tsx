@@ -1,5 +1,9 @@
 import * as React from "react"
-import { Archive, Checks, PaperPlaneTilt } from "@phosphor-icons/react"
+import {
+  ArchiveIcon as Archive,
+  ChecksIcon as Checks,
+  PaperPlaneTiltIcon as PaperPlaneTilt,
+} from "@kumi/icons"
 
 import { cn } from "@kumi/utils"
 

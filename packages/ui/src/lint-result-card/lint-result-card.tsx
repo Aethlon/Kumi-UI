@@ -1,5 +1,9 @@
 import { useState } from "react"
-import { Info, Warning, XCircle } from "@phosphor-icons/react"
+import {
+  InfoIcon as Info,
+  TriangleAlertIcon as Warning,
+  OctagonXIcon as XCircle,
+} from "@kumi/icons"
 
 import { cn } from "@kumi/utils"
 

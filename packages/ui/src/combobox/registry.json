@@ -22,5 +22,8 @@
   },
   "dependencies": [
     "@base-ui/react"
+  ],
+  "registryDependencies": [
+    "@kumi/icons"
   ]
 }

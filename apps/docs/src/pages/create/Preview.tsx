@@ -1,6 +1,6 @@
 import { useState, type CSSProperties } from "react"
 
-import { Warning } from "@phosphor-icons/react"
+import { TriangleAlertIcon as Warning } from "@kumi/icons"
 
 import { Alert, AlertDescription, AlertTitle } from "@kumi/ui/alert"
 import { Badge } from "@kumi/ui/badge"

@@ -1,9 +1,8 @@
 import { useEffect, useRef, useState } from "react"
 import { motion } from "motion/react"
-import { Copy } from "@phosphor-icons/react"
 
 import { Button } from "@kumi/ui/button"
-import { CheckIcon } from "@kumi/icons"
+import { CheckIcon, CopyIcon as Copy } from "@kumi/icons"
 import { cn } from "@kumi/utils"
 
 const COPY_FEEDBACK_MS = 1600

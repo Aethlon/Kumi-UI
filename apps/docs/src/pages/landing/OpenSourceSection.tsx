@@ -1,11 +1,11 @@
 import {
-  ArrowUpRight,
-  ChatCenteredText,
-  GitPullRequest,
-  GithubLogo,
-  ShieldCheck,
-  Sparkle,
-} from "@phosphor-icons/react"
+  ArrowUpRightIcon as ArrowUpRight,
+  ChatCenteredTextIcon as ChatCenteredText,
+  GitPullRequestIcon as GitPullRequest,
+  GithubLogoIcon as GithubLogo,
+  ShieldCheckIcon as ShieldCheck,
+  SparkleIcon as Sparkle,
+} from "@kumi/icons"
 
 import { DEMOS } from "../../demos"
 import { GITHUB_ISSUES_URL, GITHUB_REPO_URL } from "./landingData"

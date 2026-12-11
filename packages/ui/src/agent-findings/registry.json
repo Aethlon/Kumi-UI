@@ -21,6 +21,7 @@
     "reducedMotion": true
   },
   "registryDependencies": [
+    "@kumi/icons",
     "progress",
     "status-indicator"
   ]

@@ -1,9 +1,9 @@
 import {
-  ChatCircle,
-  MapTrifold,
-  PencilSimple,
-  Robot,
-} from "@phosphor-icons/react"
+  ChatCircleIcon as ChatCircle,
+  MapTrifoldIcon as MapTrifold,
+  PencilSimpleIcon as PencilSimple,
+  RobotIcon as Robot,
+} from "@kumi/icons"
 import * as React from "react"
 import type { ReactNode } from "react"
 

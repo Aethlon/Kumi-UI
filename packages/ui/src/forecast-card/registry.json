@@ -7,15 +7,29 @@
   "category": "Intelligence",
   "version": "0.1.0",
   "status": "stable",
-  "tags": ["forecast", "prediction", "range", "confidence", "card", "intelligence"],
+  "tags": [
+    "forecast",
+    "prediction",
+    "range",
+    "confidence",
+    "card",
+    "intelligence"
+  ],
   "files": [
     {
       "path": "packages/ui/src/forecast-card/forecast-card.tsx",
       "type": "registry:ui"
     }
   ],
-  "dependencies": ["@phosphor-icons/react", "class-variance-authority"],
-  "registryDependencies": ["@kumi/badge", "@kumi/progress", "@kumi/utils"],
+  "dependencies": [
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "@kumi/badge",
+    "@kumi/icons",
+    "@kumi/progress",
+    "@kumi/utils"
+  ],
   "capabilities": {
     "ssr": true,
     "darkMode": true,
@@ -24,7 +38,14 @@
     "reducedMotion": true
   },
   "variants": {
-    "variant": ["default", "accent", "quiet"],
-    "density": ["comfortable", "compact"]
+    "variant": [
+      "default",
+      "accent",
+      "quiet"
+    ],
+    "density": [
+      "comfortable",
+      "compact"
+    ]
   }
 }

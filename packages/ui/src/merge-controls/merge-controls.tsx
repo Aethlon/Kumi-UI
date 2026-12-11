@@ -1,5 +1,9 @@
 import * as React from "react"
-import { CaretDown, Check, GitMerge } from "@phosphor-icons/react"
+import {
+  ChevronDownIcon as CaretDown,
+  CheckIcon as Check,
+  GitMergeIcon as GitMerge,
+} from "@kumi/icons"
 
 import { cn } from "@kumi/utils"
 

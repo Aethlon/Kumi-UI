@@ -1,4 +1,4 @@
-import { Check, Lightbulb } from "@phosphor-icons/react"
+import { CheckIcon as Check, LightbulbIcon as Lightbulb } from "@kumi/icons"
 
 import { Badge } from "../badge/badge"
 import { Button } from "../button/button"

@@ -22,11 +22,11 @@
   },
   "dependencies": [
     "@base-ui/react",
-    "@phosphor-icons/react",
     "class-variance-authority",
     "cmdk"
   ],
   "registryDependencies": [
+    "@kumi/icons",
     "button",
     "checkbox",
     "chip",

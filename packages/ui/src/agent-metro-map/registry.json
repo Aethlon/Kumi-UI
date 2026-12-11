@@ -21,7 +21,9 @@
     "reducedMotion": true
   },
   "dependencies": [
-    "@phosphor-icons/react",
     "motion"
+  ],
+  "registryDependencies": [
+    "@kumi/icons"
   ]
 }

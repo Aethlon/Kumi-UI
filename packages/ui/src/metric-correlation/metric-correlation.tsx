@@ -1,6 +1,6 @@
 import type * as React from "react"
 import { useState } from "react"
-import { Graph } from "@phosphor-icons/react"
+import { GraphIcon as Graph } from "@kumi/icons"
 import { cva, type VariantProps } from "class-variance-authority"
 
 import { cn } from "@kumi/utils"

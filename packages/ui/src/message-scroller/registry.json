@@ -24,6 +24,7 @@
     "@shadcn/react"
   ],
   "registryDependencies": [
+    "@kumi/icons",
     "button"
   ]
 }

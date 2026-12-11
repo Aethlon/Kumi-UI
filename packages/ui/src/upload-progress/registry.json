@@ -7,7 +7,12 @@
   "category": "Forms",
   "version": "0.1.0",
   "status": "stable",
-  "tags": ["form", "upload", "progress", "file"],
+  "tags": [
+    "form",
+    "upload",
+    "progress",
+    "file"
+  ],
   "files": [
     {
       "path": "packages/ui/src/upload-progress/upload-progress.tsx",
@@ -21,10 +26,23 @@
     "responsive": true,
     "reducedMotion": true
   },
-  "dependencies": ["class-variance-authority"],
-  "registryDependencies": ["badge", "button", "progress"],
+  "dependencies": [
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "@kumi/icons",
+    "badge",
+    "button",
+    "progress"
+  ],
   "variants": {
-    "variant": ["default", "quiet"],
-    "size": ["sm", "default"]
+    "variant": [
+      "default",
+      "quiet"
+    ],
+    "size": [
+      "sm",
+      "default"
+    ]
   }
 }

@@ -1,5 +1,9 @@
 import * as React from "react"
-import { CaretDown, FolderOpen, UserPlus } from "@phosphor-icons/react"
+import {
+  ChevronDownIcon as CaretDown,
+  FolderOpenIcon as FolderOpen,
+  UserPlusIcon as UserPlus,
+} from "@kumi/icons"
 
 import { AgentSurfaceHeader, AgentTelemetryStrip } from "../agent-ui"
 import { Avatar, AvatarFallback, AvatarGroup, AvatarGroupCount } from "../avatar/avatar"

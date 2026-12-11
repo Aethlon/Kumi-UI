@@ -1,5 +1,10 @@
 import * as React from "react"
-import { CaretDown, CaretUp, MagnifyingGlass, X } from "@phosphor-icons/react"
+import {
+  ChevronDownIcon as CaretDown,
+  ChevronUpIcon as CaretUp,
+  SearchIcon as MagnifyingGlass,
+  XIcon as X,
+} from "@kumi/icons"
 
 import { Input } from "../input/input"
 import { cn } from "@kumi/utils"

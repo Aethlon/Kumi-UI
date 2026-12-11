@@ -1,8 +1,7 @@
-import { PencilSimple } from "@phosphor-icons/react"
 
 import { Badge } from "../badge/badge"
 import { Button } from "../button/button"
-import { XIcon } from "@kumi/icons"
+import { XIcon, PencilSimpleIcon as PencilSimple } from "@kumi/icons"
 import { cn } from "@kumi/utils"
 
 type MemoryType = "episodic" | "semantic" | "procedural"

@@ -1,5 +1,5 @@
 import * as React from "react"
-import { Pause, Play, Trash } from "@phosphor-icons/react"
+import { PauseIcon as Pause, PlayIcon as Play, TrashIcon as Trash } from "@kumi/icons"
 
 import { Button } from "../button/button"
 import { LogRow } from "../log-row/log-row"

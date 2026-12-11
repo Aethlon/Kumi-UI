@@ -1,19 +1,19 @@
 import * as React from "react"
 import {
-  ArrowClockwise,
-  ArrowCounterClockwise,
-  Cursor,
-  DownloadSimple,
-  Eraser,
-  FloppyDisk,
-  Hand,
-  Minus,
-  PaintBrush,
-  Plus,
-  Square,
-  TextT,
-} from "@phosphor-icons/react"
-import type { Icon as PhosphorIcon } from "@phosphor-icons/react"
+  ArrowClockwiseIcon as ArrowClockwise,
+  ArrowCounterClockwiseIcon as ArrowCounterClockwise,
+  CursorIcon as Cursor,
+  DownloadSimpleIcon as DownloadSimple,
+  EraserIcon as Eraser,
+  FloppyDiskIcon as FloppyDisk,
+  HandIcon as Hand,
+  MinusIcon as Minus,
+  PaintBrushIcon as PaintBrush,
+  PlusIcon as Plus,
+  SquareIcon as Square,
+  TextTIcon as TextT,
+  type IconComponent as PhosphorIcon,
+} from "@kumi/icons"
 
 import { cn } from "@kumi/utils"
 import { Button } from "../button/button"

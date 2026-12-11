@@ -1,5 +1,5 @@
 import * as React from "react"
-import { FolderOpen } from "@phosphor-icons/react"
+import { FolderOpenIcon as FolderOpen } from "@kumi/icons"
 
 import {
   AgentMark,

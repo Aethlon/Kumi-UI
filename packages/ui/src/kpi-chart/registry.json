@@ -7,8 +7,10 @@
   "category": "Data display",
   "version": "0.1.0",
   "status": "stable",
-  "dependencies": ["@phosphor-icons/react"],
-  "registryDependencies": ["@kumi/utils"],
+  "registryDependencies": [
+    "@kumi/icons",
+    "@kumi/utils"
+  ],
   "files": [
     {
       "path": "packages/ui/src/kpi-chart/kpi-chart.tsx",

@@ -7,8 +7,14 @@
   "category": "Agents",
   "version": "0.1.0",
   "status": "stable",
-  "dependencies": ["@phosphor-icons/react", "motion"],
-  "registryDependencies": ["badge", "button"],
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "@kumi/icons",
+    "badge",
+    "button"
+  ],
   "files": [
     {
       "path": "packages/ui/src/agent-overlap-map/agent-overlap-map.tsx",

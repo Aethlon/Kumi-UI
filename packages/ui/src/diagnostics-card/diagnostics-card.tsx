@@ -1,5 +1,10 @@
 import * as React from "react"
-import { CheckCircle, CircleNotch, Warning, XCircle } from "@phosphor-icons/react"
+import {
+  CircleCheckIcon as CheckCircle,
+  Loader2Icon as CircleNotch,
+  TriangleAlertIcon as Warning,
+  OctagonXIcon as XCircle,
+} from "@kumi/icons"
 
 import { cn } from "@kumi/utils"
 

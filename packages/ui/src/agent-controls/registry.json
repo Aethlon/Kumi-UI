@@ -20,11 +20,28 @@
     "responsive": true,
     "reducedMotion": true
   },
-  "dependencies": ["@phosphor-icons/react", "class-variance-authority"],
-  "registryDependencies": ["button"],
+  "dependencies": [
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "@kumi/icons",
+    "button"
+  ],
   "variants": {
-    "variant": ["default", "panel", "quiet"],
-    "size": ["sm", "md", "lg"]
+    "variant": [
+      "default",
+      "panel",
+      "quiet"
+    ],
+    "size": [
+      "sm",
+      "md",
+      "lg"
+    ]
   },
-  "tags": ["agent-controls", "agents", "run-controls"]
+  "tags": [
+    "agent-controls",
+    "agents",
+    "run-controls"
+  ]
 }

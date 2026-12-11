@@ -1,5 +1,5 @@
 import * as React from "react"
-import { FilmStrip } from "@phosphor-icons/react"
+import { FilmStripIcon as FilmStrip } from "@kumi/icons"
 
 import { cn } from "@kumi/utils"
 

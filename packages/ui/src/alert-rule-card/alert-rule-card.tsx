@@ -1,6 +1,6 @@
 import type * as React from "react"
 import { useState } from "react"
-import { BellRinging } from "@phosphor-icons/react"
+import { BellRingingIcon as BellRinging } from "@kumi/icons"
 import { cva, type VariantProps } from "class-variance-authority"
 
 import { cn } from "@kumi/utils"

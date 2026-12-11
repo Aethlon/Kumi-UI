@@ -1,5 +1,10 @@
 import * as React from "react"
-import { Check, Minus, Plus, Table } from "@phosphor-icons/react"
+import {
+  CheckIcon as Check,
+  MinusIcon as Minus,
+  PlusIcon as Plus,
+  TableIcon as Table,
+} from "@kumi/icons"
 
 import { cn } from "@kumi/utils"
 

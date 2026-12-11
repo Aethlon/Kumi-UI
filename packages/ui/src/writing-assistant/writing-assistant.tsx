@@ -1,5 +1,5 @@
 import * as React from "react"
-import { Microphone, PencilSimple } from "@phosphor-icons/react"
+import { MicrophoneIcon as Microphone, PencilSimpleIcon as PencilSimple } from "@kumi/icons"
 
 import { AgentStatusPill, AgentSurface, AgentSurfaceHeader } from "../agent-ui"
 import { Button } from "../button/button"

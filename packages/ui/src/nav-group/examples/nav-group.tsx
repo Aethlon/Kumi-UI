@@ -1,5 +1,5 @@
 import * as React from "react"
-import { Folder } from "@phosphor-icons/react"
+import { FolderIcon as Folder } from "@kumi/icons"
 
 import { NavGroup } from "@kumi/ui/nav-group"
 import { NavItem } from "@kumi/ui/nav-item"
