@@ -41,7 +41,7 @@ const EMPTY_NODES: NodeCanvasNode[] = []
 const EMPTY_EDGES: NodeCanvasEdge[] = []
 
 /* Edge connectors draw in once, slowly, on mount (instant under reduced motion). */
-const EDGE_DRAW_MS = 1500
+const EDGE_DRAW_MS = 2700
 
 /* Keeps a surface mounted through its exit tween, then unmounts it.
    Re-toggling mid-animation flips the classes back and restarts cleanly. */
@@ -755,7 +755,7 @@ function NodeCanvas({
                     />
                     {isLit && !reduceMotion ? (
                       <circle r="3.5" fill="var(--rx-sky)">
-                        <animateMotion dur="1.5s" repeatCount="indefinite" path={d} />
+                        <animateMotion dur="2.7s" repeatCount="indefinite" path={d} />
                       </circle>
                     ) : null}
                     {edge.label ? (

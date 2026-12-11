@@ -19,18 +19,19 @@ import { LANDING_CONTAINER } from "./shared"
 const TOP_LINKS = [
   { label: "Components", route: "components", href: "/components" },
   { label: "Pages", route: "pages", href: "/pages" },
-  { label: "Canvas", route: "components/node-canvas", href: "/components/node-canvas" },
   { label: "Agents", route: "agents", href: "/agents" },
-  { label: "Tokens", route: "tokens", href: "/tokens" },
-  { label: "Docs", route: "docs", href: "/docs" },
+  { label: "Skills", route: "skills", href: "/skills" },
 ] as const
 
 export function LandingNavbar({
   onOpenSearch,
   onOpenNav,
+  currentRoute,
 }: {
   onOpenSearch?: () => void
   onOpenNav?: () => void
+  /* Active top-level section, highlighted in the primary nav. */
+  currentRoute?: string
 }) {
   const { theme, toggleTheme } = useTheme()
   const isDark = theme === "dark"
@@ -69,19 +70,30 @@ export function LandingNavbar({
         </div>
 
         <nav aria-label="Primary navigation" className="hidden items-center gap-1 md:flex">
-          {TOP_LINKS.map((item) => (
-            <a
-              key={item.route}
-              href={item.href}
-              onClick={(e) => {
-                e.preventDefault()
-                navigate(item.route)
-              }}
-              className="rounded-md px-3 py-1.5 text-sm font-normal text-muted-foreground transition-colors duration-[var(--duration-micro)] ease-[var(--ease-snappy)] hover:text-foreground outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
-            >
-              {item.label}
-            </a>
-          ))}
+          {TOP_LINKS.map((item) => {
+            const active =
+              currentRoute === item.route ||
+              currentRoute?.startsWith(`${item.route}/`) ||
+              (item.route === "components" && currentRoute === "showcase")
+            return (
+              <a
+                key={item.route}
+                href={item.href}
+                aria-current={active ? "page" : undefined}
+                onClick={(e) => {
+                  e.preventDefault()
+                  navigate(item.route)
+                }}
+                className={`rounded-md px-3 py-1.5 text-sm font-normal transition-colors duration-[var(--duration-micro)] ease-[var(--ease-snappy)] outline-none focus-visible:ring-3 focus-visible:ring-ring/50 ${
+                  active
+                    ? "bg-accent text-foreground"
+                    : "text-muted-foreground hover:text-foreground"
+                }`}
+              >
+                {item.label}
+              </a>
+            )
+          })}
         </nav>
 
         <div className="flex items-center gap-1.5">

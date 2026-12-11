@@ -13,6 +13,7 @@ import {
 } from "@kumi/icons"
 import { cn } from "@kumi/utils"
 
+import { COMPONENT_CREDITS } from "./changelog-data"
 import { componentDocSections, ComponentDocs } from "./ComponentDocs.tsx"
 import { getComponentDoc } from "./componentDocsData.ts"
 import { DEMO_BY_SLUG, type DemoEntry } from "./demos"
@@ -154,6 +155,59 @@ function ComponentView({ entry, previous, next, installCommand, onNavigate }: Co
   const related = (doc.related ?? []).filter((next) => next !== entry.slug).slice(0, 4)
   const hasGuide = MDX_SLUGS.includes(entry.slug)
   const sections = componentDocSections(doc, related.length, hasGuide)
+  const [activeSectionId, setActiveSectionId] = useState("")
+
+  /* Stable effect identity for the section list: componentDocSections()
+     returns a new array every render, so key on the joined ids (kebab-case,
+     no commas) rather than array identity. entry.slug is included so a
+     navigation to a page with identical section ids still recomputes. */
+  const sectionIdsKey = sections.map((section) => section.id).join(",")
+
+  /* Active-section highlighting (mirrors MdxDoc): the last section whose top
+     has passed the sticky-header offset (top-24 = 96px, matching the
+     sections' scroll-mt-24), defaulting to the first at the top and forcing
+     the last at the bottom of the page. */
+  useEffect(() => {
+    const ids = sectionIdsKey ? sectionIdsKey.split(",") : []
+    if (ids.length === 0) {
+      setActiveSectionId("")
+      return
+    }
+    let frame = 0
+
+    const update = () => {
+      frame = 0
+      const offset = 96
+      let current = ids[0]
+      for (const id of ids) {
+        const element = document.getElementById(id)
+        if (!element) continue
+        if (element.getBoundingClientRect().top <= offset) current = id
+        else break
+      }
+      if (
+        window.innerHeight + window.scrollY >=
+        document.documentElement.scrollHeight - 8
+      ) {
+        current = ids[ids.length - 1]
+      }
+      setActiveSectionId(current)
+    }
+
+    const schedule = () => {
+      if (frame) return
+      frame = window.requestAnimationFrame(update)
+    }
+
+    update()
+    window.addEventListener("scroll", schedule, { passive: true })
+    window.addEventListener("resize", schedule)
+    return () => {
+      if (frame) window.cancelAnimationFrame(frame)
+      window.removeEventListener("scroll", schedule)
+      window.removeEventListener("resize", schedule)
+    }
+  }, [entry.slug, sectionIdsKey])
 
   /* The hash is the router's state, so in-page jumps scroll programmatically
      instead of assigning location.hash (which would re-route). The hrefs stay
@@ -184,6 +238,9 @@ function ComponentView({ entry, previous, next, installCommand, onNavigate }: Co
             eyebrow above), keeping the xl rail to navigation only. */}
         <p className="mt-2 font-dotmatrix text-[0.65rem] break-all text-muted-foreground">
           {`src/components/ui/${entry.slug}.tsx · React 19 · Base UI · tokens`}
+          {COMPONENT_CREDITS[entry.slug]?.length
+            ? ` · by ${COMPONENT_CREDITS[entry.slug].join(", ")}`
+            : null}
         </p>
       </header>
 
@@ -236,16 +293,33 @@ function ComponentView({ entry, previous, next, installCommand, onNavigate }: Co
         >
           <p className="text-micro">On this page</p>
           <nav aria-label="On this page" className="mt-2 flex flex-col">
-            {sections.map((section) => (
-              <a
-                key={section.id}
-                href={`#${section.id}`}
-                onClick={jumpToId(section.id)}
-                className="flex min-h-11 items-center rounded-md px-2 text-sm font-normal text-muted-foreground outline-none transition-colors duration-[var(--duration-micro)] ease-[var(--ease-snappy)] hover:bg-muted/60 hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 active:bg-muted motion-reduce:transition-none"
-              >
-                {section.title}
-              </a>
-            ))}
+            {sections.map((section) => {
+              const isActiveSection = activeSectionId === section.id
+              return (
+                <a
+                  key={section.id}
+                  href={`#${section.id}`}
+                  aria-current={isActiveSection ? "true" : undefined}
+                  onClick={(event) => {
+                    jumpToId(section.id)(event)
+                    setActiveSectionId(section.id)
+                  }}
+                  className={cn(
+                    "relative flex min-h-11 items-center rounded-md px-2 text-sm font-normal outline-none transition-colors duration-[var(--duration-micro)] ease-[var(--ease-snappy)] hover:bg-muted/60 hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 active:bg-muted motion-reduce:transition-none",
+                    isActiveSection ? "text-foreground" : "text-muted-foreground",
+                  )}
+                >
+                  <span
+                    aria-hidden
+                    className={cn(
+                      "absolute top-1/2 left-0 h-4 w-px -translate-y-1/2 bg-foreground transition-opacity duration-[var(--duration-micro)] ease-[var(--ease-snappy)] motion-reduce:transition-none",
+                      isActiveSection ? "opacity-100" : "opacity-0",
+                    )}
+                  />
+                  {section.title}
+                </a>
+              )
+            })}
           </nav>
 
           {related.length > 0 ? (

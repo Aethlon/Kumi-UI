@@ -82,9 +82,9 @@ const WORKFLOW_EDGES: NodeCanvasEdge[] = [
 ]
 
 const NODE_IDS = WORKFLOW_NODES.map((node) => node.id)
-const LOOP_MS = 2600
+const LOOP_MS = 4680
 
-/* Living demo loop: walks the selection across the graph every 2.6s so the
+/* Living demo loop: walks the selection across the graph every 4.68s so the
    inspector follows. Hover/focus pauses it, any canvas action hands over for
    good, and reduced motion never starts it. */
 function useLivingLoop(tick: () => void, intervalMs = LOOP_MS) {

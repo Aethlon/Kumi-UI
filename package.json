@@ -51,6 +51,7 @@
     "test": "vitest run",
     "check": "npm run typecheck && npm run lint && npm test && npm run boundaries",
     "boundaries": "node tooling/scripts/check-boundaries.mjs",
+    "changelog": "node tooling/scripts/build-changelog.mjs",
     "scaffold": "node tooling/scripts/scaffold-component.mjs",
     "components": "node tooling/scripts/build-agent-artifacts.mjs",
     "registry": "node tooling/scripts/build-registry.mjs && shadcn build && node tooling/scripts/build-llms.mjs && node tooling/scripts/build-mdx-docs.mjs && node tooling/scripts/build-agent-artifacts.mjs",

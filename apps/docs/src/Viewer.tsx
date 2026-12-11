@@ -71,6 +71,8 @@ import { Overview } from "./pages/Overview"
 import { Theming } from "./pages/Theming"
 import { Create } from "./pages/Create"
 import { AgentGallery } from "./pages/AgentGallery"
+import { Skills } from "./pages/Skills"
+import { Changelog } from "./pages/Changelog"
 import { Tokens } from "./pages/Tokens"
 import { DocsIndex } from "./pages/DocsIndex"
 import { MdxDoc } from "./pages/MdxDoc"
@@ -98,6 +100,8 @@ const PAGES: NavItem[] = [
   { id: "docs", label: "Docs" },
   { id: "create", label: "Theme generator" },
   { id: "agents", label: "Agent gallery" },
+  { id: "skills", label: "Skills" },
+  { id: "changelog", label: "Changelog" },
 ]
 
 /* Destinations for the header's section switcher. */
@@ -108,6 +112,8 @@ const SECTIONS: NavItem[] = [
   { id: "theming", label: "Theming" },
   { id: "create", label: "Theme generator" },
   { id: "agents", label: "Agent gallery" },
+  { id: "skills", label: "Skills" },
+  { id: "changelog", label: "Changelog" },
   { id: "docs", label: "Docs" },
   { id: "installation", label: "Installation" },
 ]
@@ -943,6 +949,10 @@ function routeTitle(route: string) {
       return "Theme generator"
     case "agents":
       return "Agent gallery"
+    case "skills":
+      return "Skills"
+    case "changelog":
+      return "Changelog"
     case "showcase":
       return "Components"
     default:
@@ -1411,6 +1421,14 @@ function CommandPalette({
               <BookOpen aria-hidden size={16} weight="light" />
               <span className="truncate">Docs</span>
               <ShortcutHint keys={["G", "D"]} />
+            </CommandItem>
+            <CommandItem value="Skills" onSelect={() => go("skills")}>
+              <Sparkle aria-hidden size={16} weight="light" />
+              <span className="truncate">Skills</span>
+            </CommandItem>
+            <CommandItem value="Changelog" onSelect={() => go("changelog")}>
+              <List aria-hidden size={16} weight="light" />
+              <span className="truncate">Changelog</span>
             </CommandItem>
           </CommandGroup>
           <CommandGroup heading="Components">
@@ -1996,6 +2014,20 @@ export default function Viewer() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [navOpen])
 
+  /* Top-level sections get the dedicated landing layout (landing navbar,
+     full-bleed main, no docs sidebar): landing, component/page browsing,
+     agents, skills, changelog. Component detail and guides keep the shell. */
+  const dedicatedLayout =
+    route === "" ||
+    route === "components" ||
+    route === "showcase" ||
+    route === "pages" ||
+    route.startsWith("pages/") ||
+    route === "agents" ||
+    route === "skills" ||
+    route.startsWith("skills/") ||
+    route === "changelog"
+
   const page =
     route === "components" || route === "showcase" ? (
       <ComponentsBrowse />
@@ -2021,6 +2053,12 @@ export default function Viewer() {
       <Create />
     ) : route === "agents" ? (
       <AgentGallery />
+    ) : route === "skills" ? (
+      <Skills />
+    ) : route.startsWith("skills/") ? (
+      <Skills domain={route.replace("skills/", "")} />
+    ) : route === "changelog" ? (
+      <Changelog />
     ) : route === "" ? (
       <Overview />
     ) : (
@@ -2099,16 +2137,17 @@ export default function Viewer() {
         {routeTitle(route)}
       </span>
 
-      {route === "" ? (
+      {dedicatedLayout ? (
         <div className="flex min-h-svh flex-col">
           <LandingNavbar
             onOpenSearch={() => setCommandOpen(true)}
             onOpenNav={openNav}
+            currentRoute={route}
           />
           <main ref={mainRef} tabIndex={-1} className="w-full flex-1 outline-none">
             <AnimatePresence mode="wait" initial={false}>
               <motion.div
-                key="landing"
+                key={route || "landing"}
                 initial={{ opacity: 0, y: 6 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -4 }}
