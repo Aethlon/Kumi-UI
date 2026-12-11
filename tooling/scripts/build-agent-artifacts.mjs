@@ -31,7 +31,7 @@ const GITHUB_REPO = "https://github.com/Aethlon/Kumi-UI"
    truthful and in sync with the meta description in apps/docs/index.html;
    the component count is interpolated from the parsed catalog. */
 function kumiDefinition(componentCount) {
-  return `Kumi (@kumi/ui) is an MIT-licensed, matte and borderless React 19 component library by Aethlon, built on Base UI primitives and distributed through a shadcn-compatible registry at ${SITE}/r/{name}.json. It combines design tokens with dark and light themes, accessible interactive components, live demos and documentation at ${SITE}, and the catalog currently lists ${componentCount} components.`
+  return `Kumi (@aethlon/kumi-ui) is an MIT-licensed, matte and borderless React 19 component library by Aethlon, built on Base UI primitives and distributed through a shadcn-compatible registry at ${SITE}/r/{name}.json. It combines design tokens with dark and light themes, accessible interactive components, live demos and documentation at ${SITE}, and the catalog currently lists ${componentCount} components.`
 }
 
 function entryPoints() {
@@ -127,7 +127,7 @@ writeFileSync(
   join(PUBLIC, "api/components.json"),
   `${JSON.stringify(
     {
-      name: "@kumi/ui",
+      name: "@aethlon/kumi-ui",
       version: "0.1.0",
       license: "MIT",
       description:
