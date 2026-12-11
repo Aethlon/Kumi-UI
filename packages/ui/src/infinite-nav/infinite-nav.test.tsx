@@ -2,6 +2,7 @@ import { fireEvent, render, screen } from "@testing-library/react"
 import { describe, expect, it, vi } from "vitest"
 
 import { InfiniteNav } from "./infinite-nav"
+import Example from "./examples/infinite-nav"
 
 describe("InfiniteNav", () => {
   it("fires onLoadMore from the fallback button", () => {
@@ -23,7 +24,17 @@ describe("InfiniteNav", () => {
   it("renders the end label and no button when hasMore is false", () => {
     render(<InfiniteNav onLoadMore={vi.fn()} hasMore={false} />)
     expect(screen.queryByRole("button")).toBeNull()
-    expect(screen.getByText("End of results")).toBeTruthy()
+    const end = screen.getByText("End of results")
+    expect(end).toBeTruthy()
+    expect(end.className).toContain("s02-pop-in")
+    expect(end.className).toContain("motion-reduce:animate-none")
+  })
+
+  it("renders the living example statically under reduced motion", () => {
+    const { container } = render(<Example />)
+    // jsdom reports prefers-reduced-motion, so the loop must stay parked.
+    expect(container.querySelector('[data-autoplay="static"]')).toBeTruthy()
+    expect(container.textContent).toContain("4 / 16 LOADED")
   })
 
   it("falls back to the button when the observer never fires", () => {

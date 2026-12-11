@@ -108,7 +108,7 @@ function FieldBuilder({
     >
       <div className="flex flex-wrap items-center justify-between gap-2">
         <span className="text-sm font-normal text-foreground">{title}</span>
-        <Badge variant="secondary" className="font-dotmatrix uppercase">
+        <Badge key={config.type} variant="secondary" className="font-dotmatrix uppercase s02-pop-in motion-reduce:animate-none">
           {config.type}
         </Badge>
       </div>
@@ -160,7 +160,7 @@ function FieldBuilder({
         </div>
 
         <div className="grid gap-2 sm:grid-cols-2">
-          <div className="flex items-center justify-between gap-3 rounded-lg border border-border/35 bg-muted/30 px-3 py-2.5">
+          <div className="flex min-h-11 items-center justify-between gap-3 rounded-lg border border-border/35 bg-muted/30 px-3 py-2.5">
             <span className="min-w-0">
               <label htmlFor={requiredId} className="block cursor-pointer text-sm font-normal text-foreground">
                 Required
@@ -176,7 +176,7 @@ function FieldBuilder({
               onCheckedChange={(checked) => update({ required: checked === true })}
             />
           </div>
-          <div className="flex items-center justify-between gap-3 rounded-lg border border-border/35 bg-muted/30 px-3 py-2.5">
+          <div className="flex min-h-11 items-center justify-between gap-3 rounded-lg border border-border/35 bg-muted/30 px-3 py-2.5">
             <span className="min-w-0">
               <label htmlFor={fieldDisabledId} className="block cursor-pointer text-sm font-normal text-foreground">
                 Disabled
@@ -195,7 +195,7 @@ function FieldBuilder({
         </div>
 
         {config.type === "select" ? (
-          <div data-slot="field-builder-options" className="grid min-w-0 gap-1.5">
+          <div data-slot="field-builder-options" className="s02-list-in grid min-w-0 gap-1.5 motion-reduce:[&>*]:animate-none motion-reduce:[&>*]:opacity-100">
             <div className="flex items-baseline justify-between gap-2">
               <span className="text-sm font-normal text-foreground">Options</span>
               <span aria-live="polite" className="font-dotmatrix text-xs text-muted-foreground">
@@ -233,7 +233,7 @@ function FieldBuilder({
                         aria-label={`Remove option ${index + 1}`}
                         disabled={disabled}
                         onClick={() => removeOption(index)}
-                        className="shrink-0 focus-visible:ring-3 focus-visible:ring-ring/50"
+                        className="min-h-11 min-w-11 shrink-0 focus-visible:ring-3 focus-visible:ring-ring/50"
                       >
                         <X size={16} weight="light" aria-hidden />
                       </Button>
@@ -248,7 +248,7 @@ function FieldBuilder({
               variant="secondary"
               disabled={disabled}
               onClick={addOption}
-              className="mt-1 justify-self-start focus-visible:ring-3 focus-visible:ring-ring/50"
+              className="mt-1 min-h-11 justify-self-start focus-visible:ring-3 focus-visible:ring-ring/50"
             >
               <Plus size={16} weight="light" aria-hidden data-icon="inline-start" />
               Add option
@@ -286,7 +286,7 @@ function FieldBuilder({
               </span>
             </div>
 
-            <div className="mt-3 grid min-w-0 gap-1.5">
+            <div key={config.type} className="s02-pop-in mt-3 grid min-w-0 gap-1.5 motion-reduce:animate-none">
               <label htmlFor={previewId} className="text-sm font-normal text-foreground">
                 {displayLabel}
                 {requiredMark}

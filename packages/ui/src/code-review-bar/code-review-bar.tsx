@@ -65,7 +65,7 @@ function CodeReviewBar({
           <span className="truncate">{title}</span>
         </p>
         {verdict ? (
-          <Badge variant="outline" className={cn("shrink-0 gap-1", VERDICT_TEXT[verdict].textClass)}>
+          <Badge key={verdict} variant="outline" className={cn("s02-pop-in shrink-0 gap-1 transition-colors duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none", VERDICT_TEXT[verdict].textClass)}>
             {VERDICT_TEXT[verdict].icon}
             <span className="font-normal">{VERDICT_TEXT[verdict].label}</span>
           </Badge>
@@ -75,7 +75,7 @@ function CodeReviewBar({
       </div>
 
       <div className="flex flex-wrap items-center gap-2">
-        <Button type="button" size="sm" disabled={disabled} aria-pressed={verdict === "approve"} onClick={approve}>
+        <Button type="button" size="sm" className="min-h-11 px-3" disabled={disabled} aria-pressed={verdict === "approve"} onClick={approve}>
           <CheckCircle data-icon="inline-start" size={14} weight="light" aria-hidden />
           Approve
         </Button>
@@ -84,19 +84,20 @@ function CodeReviewBar({
           size="sm"
           variant="destructive"
           disabled={disabled}
+          className="min-h-11 px-3"
           aria-pressed={verdict === "request-changes"}
           onClick={requestChanges}
         >
           <XCircle data-icon="inline-start" size={14} weight="light" aria-hidden />
           Request changes
         </Button>
-        <Button type="button" size="sm" variant="ghost" disabled={disabled} onClick={() => onComment?.()}>
+        <Button type="button" size="sm" variant="ghost" className="min-h-11 px-3" disabled={disabled} onClick={() => onComment?.()}>
           <ChatCircle data-icon="inline-start" size={14} weight="light" aria-hidden />
           Comment
         </Button>
       </div>
 
-      <p className="text-xs font-normal text-muted-foreground" role="status">
+      <p key={verdict ?? "none"} className="s02-overlay-in text-xs font-normal text-muted-foreground transition-opacity duration-150 ease-[var(--ease-snappy)] motion-reduce:transition-none" role="status">
         {disabled
           ? "Review actions are unavailable right now."
           : verdict === "approve"

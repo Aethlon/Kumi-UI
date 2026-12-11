@@ -127,7 +127,17 @@ function TimerCard({
           <Timer size={16} weight="light" aria-hidden="true" className="shrink-0 text-brand" />
           <span className="truncate">{label}</span>
         </p>
-        <Badge variant="outline" className={cn("font-dotmatrix text-xs", statusTone)}>
+        <Badge
+          variant="outline"
+          className={cn("gap-1.5 font-dotmatrix text-xs transition-colors duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none", statusTone)}
+        >
+          <span
+            aria-hidden
+            className={cn(
+              "size-1.5 shrink-0 rounded-full",
+              complete ? "bg-rx-emerald" : running ? "s02-breathe bg-brand" : "bg-muted-foreground/60",
+            )}
+          />
           {status}
         </Badge>
       </div>
@@ -142,7 +152,7 @@ function TimerCard({
       <Progress
         value={percent}
         aria-label={`${label} progress ${percent} percent`}
-        className="motion-reduce:[&_[data-slot=progress-indicator]]:transition-none [&_[data-slot=progress-indicator]]:bg-brand"
+        className="[&_[data-slot=progress-indicator]]:duration-300 [&_[data-slot=progress-indicator]]:bg-brand motion-reduce:[&_[data-slot=progress-indicator]]:transition-none"
       />
 
       {showControls ? (

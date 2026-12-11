@@ -59,6 +59,14 @@ describe("SegmentedControl micro-interactions", () => {
     expect(screen.getByRole("button", { name: "Day" }).getAttribute("aria-pressed")).toBe("false")
   })
 
+  it("example is static under reduced motion and hands over on interaction", () => {
+    const { container } = render(<Example />)
+    const loop = container.querySelector("[data-autoplay]") as HTMLElement
+    expect(loop.getAttribute("data-autoplay")).toBe("static")
+    fireEvent.pointerDown(screen.getByRole("button", { name: "Week" }))
+    expect(loop.getAttribute("data-autoplay")).toBe("handed-over")
+  })
+
   it("glides the indicator with the snappy tween token, not overshoot", () => {
     const { container } = render(
       <SegmentedControl options={OPTIONS} defaultValue="day" />,

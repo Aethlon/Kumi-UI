@@ -41,6 +41,10 @@ export default function MaskInputDemo() {
 - prefers-reduced-motion is honoured globally, so motion collapses for users who request it.
 - Transitions are eased tweens only — never spring physics.
 
+## Interaction
+
+- The field inherits the Input hover/focus tween and is at least 44px tall on touch pointers; invalid state is carried by `aria-invalid` plus the printed error from the surrounding field, never colour alone.
+
 ## When to use
 
 - Settings, auth, agent configuration and search.

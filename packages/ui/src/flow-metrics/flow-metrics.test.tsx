@@ -26,7 +26,9 @@ describe("FlowMetrics", () => {
     render(<FlowMetrics label="Onboarding" steps={STEPS} onSelect={onSelect} />)
     fireEvent.click(screen.getByRole("button", { name: /Paid, 200/ }))
     expect(onSelect).toHaveBeenCalledWith(STEPS[2], 2)
-    expect(screen.getByRole("status").textContent).toContain("25% of verified")
+    const status = screen.getByRole("status")
+    expect(status.textContent).toContain("25% of verified")
+    expect(status.className).toContain("s02-pop-in")
   })
 
   it("handles a zero first step without dividing by zero", () => {
@@ -47,10 +49,19 @@ describe("FlowMetrics", () => {
     expect(screen.getByText("No flow steps yet.")).toBeTruthy()
   })
 
-  it("renders its interactive example and switches periods", () => {
-    render(<Example />)
-    expect(screen.getByText("640 subscribed")).toBeTruthy()
-    fireEvent.click(screen.getByRole("button", { name: "Last week" }))
-    expect(screen.getByText("572 subscribed")).toBeTruthy()
+  it("renders its living example and hands over on interaction", () => {
+    const { container } = render(<Example />)
+    const stage = container.querySelector("[data-autoplay]")
+    expect(["on", "static"]).toContain(stage?.getAttribute("data-autoplay"))
+    const signup = screen.getByRole("button", { name: /Signup, 4,200/ })
+    expect(signup.getAttribute("aria-pressed")).toBe("true")
+    expect(screen.getByRole("button", { name: /Subscribed, 640/ })).toBeTruthy()
+
+    const subscribed = screen.getByRole("button", { name: /Subscribed, 640/ })
+    fireEvent.pointerDown(subscribed)
+    fireEvent.click(subscribed)
+    expect(subscribed.getAttribute("aria-pressed")).toBe("true")
+    expect(screen.getByRole("status").textContent).toContain("36.4% of activated")
+    expect(stage?.getAttribute("data-autoplay")).toBe("handed-over")
   })
 })

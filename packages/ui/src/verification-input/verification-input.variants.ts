@@ -18,9 +18,9 @@ export const verificationInputBoxVariants = cva(
   {
     variants: {
       size: {
-        sm: "h-10 w-10 text-sm",
-        default: "h-11 w-10 text-base sm:w-11",
-        lg: "h-12 w-11 text-lg sm:w-12",
+        sm: "h-11 w-11 text-sm sm:h-10 sm:w-10",
+        default: "h-11 w-11 text-base sm:w-11",
+        lg: "h-12 w-12 text-lg sm:w-12",
       },
     },
     defaultVariants: { size: "default" },

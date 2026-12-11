@@ -21,42 +21,84 @@ function phasesFor(currentIndex: number, currentProgress: number): PhaseItem[] {
   }))
 }
 
-function PhaseBarExample() {
-  const [currentIndex, setCurrentIndex] = React.useState(1)
-  const [currentProgress, setCurrentProgress] = React.useState(40)
-  const done = currentIndex >= LABELS.length - 1 && currentProgress >= 100
+/* Deterministic stage cycle the living loop walks through. */
+const STAGES = [
+  { index: 1, progress: 40 },
+  { index: 1, progress: 70 },
+  { index: 2, progress: 20 },
+  { index: 2, progress: 80 },
+  { index: 3, progress: 40 },
+  { index: 3, progress: 100 },
+] as const
 
-  const advance = () => {
-    if (done) {
-      setCurrentIndex(0)
-      setCurrentProgress(0)
-      return
-    }
-    if (currentProgress >= 75) {
-      setCurrentIndex((index) => Math.min(index + 1, LABELS.length - 1))
-      setCurrentProgress(0)
-    } else {
-      setCurrentProgress((p) => p + 25)
-    }
+/* Living preview: a calm autoplay of the primary state change. It pauses on
+   hover/focus, hands over permanently on the first user interaction, and
+   stays static under prefers-reduced-motion. */
+function useLivingLoop(step: () => void, intervalMs = 2600) {
+  const stepRef = React.useRef(step)
+  stepRef.current = step
+  const [paused, setPaused] = React.useState(false)
+  const [engaged, setEngaged] = React.useState(false)
+  const [reduced, setReduced] = React.useState(false)
+
+  React.useEffect(() => {
+    const query = window.matchMedia?.("(prefers-reduced-motion: reduce)")
+    if (!query) return
+    const sync = () => setReduced(query.matches)
+    sync()
+    query.addEventListener?.("change", sync)
+    return () => query.removeEventListener?.("change", sync)
+  }, [])
+
+  React.useEffect(() => {
+    if (paused || engaged || reduced) return
+    const timer = window.setInterval(() => stepRef.current(), intervalMs)
+    return () => window.clearInterval(timer)
+  }, [paused, engaged, reduced, intervalMs])
+
+  const handOver = () => setEngaged(true)
+
+  return {
+    handOver,
+    loopProps: {
+      "data-autoplay": engaged ? "handed-over" : reduced ? "static" : paused ? "paused" : "on",
+      onPointerEnter: () => setPaused(true),
+      onPointerLeave: () => setPaused(false),
+      onFocusCapture: () => setPaused(true),
+      onBlurCapture: () => setPaused(false),
+      onPointerDown: handOver,
+      onKeyDown: (event: React.KeyboardEvent) => {
+        if (event.key !== "Tab") handOver()
+      },
+    },
   }
+}
+
+function PhaseBarExample() {
+  const [stage, setStage] = React.useState(0)
+  const current = STAGES[stage % STAGES.length]
+  const done = current.index >= LABELS.length - 1 && current.progress >= 100
+
+  const loop = useLivingLoop(() => {
+    setStage((value) => (value + 1) % STAGES.length)
+  })
 
   return (
-    <div className="grid w-full max-w-2xl gap-4">
-      <PhaseBar label="Redesign project" phases={phasesFor(currentIndex, currentProgress)} />
-      <div className="flex flex-wrap items-center gap-2">
-        <button
-          type="button"
-          onClick={advance}
-          className="rounded-lg border border-border/35 bg-foreground px-3 py-1.5 text-xs font-normal text-background transition-colors duration-150 ease-[var(--ease-snappy)] outline-none hover:bg-foreground/85 focus-visible:ring-3 focus-visible:ring-ring/50"
-        >
-          {done ? "Restart project" : "Advance phase"}
-        </button>
-        <span className="ml-auto font-dotmatrix text-xs text-muted-foreground tabular-nums">
-          {done
-            ? "All phases complete"
-            : `${LABELS[currentIndex]} at ${currentProgress}%`}
-        </span>
-      </div>
+    <div {...loop.loopProps} className="grid w-full max-w-2xl gap-3">
+      <PhaseBar
+        label="Redesign project"
+        phases={phasesFor(current.index, current.progress)}
+        onSelect={(_phase, index) => {
+          loop.handOver()
+          setStage(STAGES.findIndex((entry) => entry.index === index))
+        }}
+      />
+      <p
+        aria-live="polite"
+        className="font-dotmatrix text-xs text-muted-foreground tabular-nums"
+      >
+        {done ? "All phases complete" : `${LABELS[current.index]} at ${current.progress}%`}
+      </p>
     </div>
   )
 }

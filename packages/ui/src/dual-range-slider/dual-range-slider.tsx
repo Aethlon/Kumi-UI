@@ -66,7 +66,8 @@ function DualRangeSlider({
     <div data-slot="dual-range-slider" className={cn(dualRangeSliderVariants({ variant, size }), className)} {...props}>
       <div className="flex items-baseline justify-between gap-2">
         <span id={`${baseId}-label`} className="text-xs font-normal text-muted-foreground">{label}</span>
-        <span aria-live="polite" className="font-dotmatrix text-xs text-muted-foreground">
+        <span aria-live="polite" className="inline-flex items-center gap-1.5 font-dotmatrix text-xs text-muted-foreground">
+          <span aria-hidden className="size-1.5 shrink-0 rounded-full bg-rx-sky" />
           {lo} – {hi}
         </span>
       </div>
@@ -90,7 +91,7 @@ function DualRangeSlider({
             type="number" inputMode="numeric" min={min} max={hi} step={step}
             value={lo} disabled={disabled}
             onChange={(e) => handleNumber("lo", e.target.value)}
-            className="w-full text-center font-dotmatrix"
+            className="min-h-11 w-full text-center font-dotmatrix sm:min-h-9"
           />
         </div>
         <span aria-hidden className="pt-5 font-dotmatrix text-xs text-muted-foreground">–</span>
@@ -101,7 +102,7 @@ function DualRangeSlider({
             type="number" inputMode="numeric" min={lo} max={max} step={step}
             value={hi} disabled={disabled}
             onChange={(e) => handleNumber("hi", e.target.value)}
-            className="w-full text-center font-dotmatrix"
+            className="min-h-11 w-full text-center font-dotmatrix sm:min-h-9"
           />
         </div>
       </div>

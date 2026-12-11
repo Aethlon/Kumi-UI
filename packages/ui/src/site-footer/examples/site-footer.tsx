@@ -40,8 +40,58 @@ const legal: SiteFooterLink[] = [
   { id: "cookies", label: "Cookies", href: "/cookies" },
 ]
 
+const LINK_IDS = columns.flatMap((column) => column.links.map((link) => link.id))
+
+/* Living preview: a calm autoplay of the active footer link. It pauses on
+   hover/focus, hands over permanently on the first user interaction, and
+   stays static under prefers-reduced-motion. */
+function useLivingLoop(step: () => void, intervalMs = 2600) {
+  const stepRef = React.useRef(step)
+  stepRef.current = step
+  const [paused, setPaused] = React.useState(false)
+  const [engaged, setEngaged] = React.useState(false)
+  const [reduced, setReduced] = React.useState(false)
+
+  React.useEffect(() => {
+    const query = window.matchMedia?.("(prefers-reduced-motion: reduce)")
+    if (!query) return
+    const sync = () => setReduced(query.matches)
+    sync()
+    query.addEventListener?.("change", sync)
+    return () => query.removeEventListener?.("change", sync)
+  }, [])
+
+  React.useEffect(() => {
+    if (paused || engaged || reduced) return
+    const timer = window.setInterval(() => stepRef.current(), intervalMs)
+    return () => window.clearInterval(timer)
+  }, [paused, engaged, reduced, intervalMs])
+
+  const handOver = () => setEngaged(true)
+
+  return {
+    handOver,
+    loopProps: {
+      "data-autoplay": engaged ? "handed-over" : reduced ? "static" : paused ? "paused" : "on",
+      onPointerEnter: () => setPaused(true),
+      onPointerLeave: () => setPaused(false),
+      onFocusCapture: () => setPaused(true),
+      onBlurCapture: () => setPaused(false),
+      onPointerDown: handOver,
+      onKeyDown: (event: React.KeyboardEvent) => {
+        if (event.key !== "Tab") handOver()
+      },
+    },
+  }
+}
+
 export function SiteFooterExample() {
   const [current, setCurrent] = React.useState("pricing")
+  const currentRef = React.useRef(1)
+  const loop = useLivingLoop(() => {
+    currentRef.current = (currentRef.current + 1) % LINK_IDS.length
+    setCurrent(LINK_IDS[currentRef.current])
+  })
 
   const withActive = columns.map((column) => ({
     ...column,
@@ -49,7 +99,7 @@ export function SiteFooterExample() {
   }))
 
   return (
-    <div className="grid w-full gap-3">
+    <div {...loop.loopProps} className="grid w-full gap-3">
       <SiteFooter
         brandHref="/"
         brandLabel="Acme"
@@ -64,6 +114,7 @@ export function SiteFooterExample() {
         onNavigate={(link, event) => {
           event.preventDefault()
           setCurrent(link.id)
+          currentRef.current = LINK_IDS.indexOf(link.id)
         }}
       />
       <p className="font-dotmatrix text-xs font-normal text-muted-foreground">

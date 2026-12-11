@@ -48,6 +48,38 @@ body {
   min-height: 100svh;
 }
 
+/* Reading-progress hairline retired. ScrollProgress is mounted by
+   pages/MdxDoc.tsx (outside this shell's owned files) as a body-level
+   portal: an aria-hidden fixed inset-x-0 top-0 h-px bar whose inner div
+   carries the inline scaleX transform. Hiding that exact structure here
+   removes the visual indicator on every route; the rule matches nothing
+   once MdxDoc stops mounting it, so it can be deleted with the follow-up
+   one-line removal of <ScrollProgress /> (and its scroll listener) there. */
+body > div[aria-hidden]:has(> div[style*="scaleX"]) {
+  display: none;
+}
+
+/* Duplicate TOC suppression on component pages. MdxDoc renders its own
+   xl "On this page" <aside> (carrying Tailwind's xl:block token, with its
+   own scrollable nav) whenever a guide is embedded, and ComponentView's
+   docs rail already provides the one TOC at xl. MdxDoc is outside this
+   shell's owned files and has no showToc prop, so its aside is hidden
+   here: it is the aside NESTED inside the prose column's divs, whereas
+   the rail is a direct child of #component-docs and stays visible.
+   Standalone /docs/* guides keep their TOC. The aside's scrollable nav
+   (and its dark scrollbar line) goes with it. */
+@media (min-width: 1280px) {
+  #component-docs div aside[class~="xl:block"] {
+    display: none;
+  }
+
+  /* With that aside gone its grid track would stay reserved and squeeze
+     the guide prose; collapse MdxDoc's guide grid to the one column. */
+  #component-docs div[class~="xl:grid-cols-[minmax(0,62ch)_12rem]"] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
 /* Overscroll containment lives in the token layer (base.css, `pointer:
    coarse`): the document scroller is the app shell and must not rubber-band
    past its ends. */

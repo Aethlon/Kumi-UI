@@ -42,7 +42,7 @@ function Stat({
   valueClassName,
 }: StatProps) {
   return (
-    <div data-slot="stat" className={cn("min-w-0", className)}>
+    <div data-slot="stat" data-live={live || undefined} data-trend={trend} className={cn("min-w-0", className)}>
       <div className="flex items-center gap-2">
         {live ? (
           <span
@@ -75,13 +75,20 @@ function Stat({
         </span>
         {delta ? (
           <span
+            data-slot="stat-delta"
+            data-trend={trend}
             className={cn(
-              "inline-flex items-center gap-0.5 font-dotmatrix text-xs tabular-nums transition-colors duration-[var(--duration-micro)] ease-[var(--ease-snappy)]",
+              "inline-flex items-center gap-0.5 font-dotmatrix text-xs tabular-nums transition-[color,opacity] duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none",
               trend === "up" ? "text-foreground" : "text-muted-foreground",
             )}
           >
-            {trend === "up" ? <ChevronUpIcon className="size-3" /> : null}
-            {trend === "down" ? <ChevronDownIcon className="size-3" /> : null}
+            <span className="sr-only">
+              {trend === "up" ? "increased " : trend === "down" ? "decreased " : "unchanged "}
+            </span>
+            <span aria-hidden="true" className="inline-flex">
+              {trend === "up" ? <ChevronUpIcon className="size-3" /> : null}
+              {trend === "down" ? <ChevronDownIcon className="size-3" /> : null}
+            </span>
             {delta}
           </span>
         ) : null}

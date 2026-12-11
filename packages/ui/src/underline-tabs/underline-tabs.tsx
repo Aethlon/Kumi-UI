@@ -49,7 +49,7 @@ function UnderlineTabsTrigger({
 
 function UnderlineTabsContent({ className, ...props }: UnderlineTabsContentProps) {
   return (
-    <TabsContent data-slot="underline-tabs-content" className={className} {...props} />
+    <TabsContent data-slot="underline-tabs-content" className={cn("s02-list-in", className)} {...props} />
   )
 }
 

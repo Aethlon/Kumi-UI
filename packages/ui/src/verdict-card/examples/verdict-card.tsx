@@ -1,7 +1,6 @@
 import * as React from "react"
 
 import { VerdictCard, type VerdictOutcome } from "@kumi/ui/verdict-card"
-import { Button } from "@kumi/ui/button"
 
 const OUTCOMES: VerdictOutcome[] = ["approved", "needs-review", "escalated", "rejected"]
 
@@ -24,13 +23,55 @@ const COPY: Record<VerdictOutcome, { title: string; summary: string }> = {
   },
 }
 
+const LOOP_MS = 2600
+
+/* Living demo loop: cycles the outcome tile, badge tone and copy every
+   2.6s. Hover/focus pauses it, any user interaction (including hiding the
+   reasons) hands over for good, and reduced motion never starts it (the
+   approved verdict stays). */
+function useLivingLoop(tick: () => void, intervalMs = LOOP_MS) {
+  const tickRef = React.useRef(tick)
+  tickRef.current = tick
+  const [engaged, setEngaged] = React.useState(false)
+  const [paused, setPaused] = React.useState(false)
+  const [reduced, setReduced] = React.useState(false)
+
+  React.useEffect(() => {
+    const query = window.matchMedia?.("(prefers-reduced-motion: reduce)")
+    if (!query) return
+    const sync = () => setReduced(query.matches)
+    sync()
+    query.addEventListener?.("change", sync)
+    return () => query.removeEventListener?.("change", sync)
+  }, [])
+
+  React.useEffect(() => {
+    if (engaged || paused || reduced) return
+    const timer = window.setInterval(() => tickRef.current(), intervalMs)
+    return () => window.clearInterval(timer)
+  }, [engaged, paused, reduced, intervalMs])
+
+  return {
+    pauseProps: {
+      onPointerEnter: () => setPaused(true),
+      onPointerLeave: () => setPaused(false),
+      onFocusCapture: () => setPaused(true),
+      onBlurCapture: () => setPaused(false),
+      onPointerDownCapture: () => setEngaged(true),
+    },
+  }
+}
+
 export function VerdictCardExample() {
   const [index, setIndex] = React.useState(0)
+  const { pauseProps } = useLivingLoop(() => {
+    setIndex((prev) => prev + 1)
+  })
   const outcome = OUTCOMES[index % OUTCOMES.length]
   const copy = COPY[outcome]
 
   return (
-    <div className="flex w-full min-w-0 max-w-md flex-col gap-3">
+    <div className="flex w-full min-w-0 max-w-md flex-col gap-3" {...pauseProps}>
       <VerdictCard
         key={outcome}
         title={copy.title}
@@ -45,15 +86,6 @@ export function VerdictCardExample() {
           "Destination bucket is inside the EU region",
         ]}
       />
-      <Button
-        type="button"
-        size="sm"
-        variant="secondary"
-        onClick={() => setIndex((prev) => prev + 1)}
-        className="w-fit"
-      >
-        Next outcome
-      </Button>
     </div>
   )
 }

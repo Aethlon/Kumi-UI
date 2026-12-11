@@ -18,9 +18,27 @@ describe("MergeControls", () => {
     expect(container.querySelector('[data-slot="merge-controls"]')).toBeTruthy()
     const toggle = screen.getByRole("button", { name: "Merge options" })
     expect(toggle.getAttribute("aria-expanded")).toBe("false")
+    const panel = container.querySelector('[role="menu"]')
+    expect(panel?.getAttribute("data-closed")).toBeTruthy()
+    expect(panel?.hasAttribute("inert")).toBe(true)
     fireEvent.click(toggle)
     expect(screen.getByRole("button", { name: "Merge options" }).getAttribute("aria-expanded")).toBe("true")
+    expect(panel?.getAttribute("data-open")).toBeTruthy()
+    expect(panel?.hasAttribute("data-closed")).toBe(false)
+    expect(panel?.hasAttribute("inert")).toBe(false)
+    expect(panel?.className).toContain("opacity-100")
     expect(screen.getByRole("menuitemradio", { name: /Squash and merge/ }).getAttribute("aria-checked")).toBe("false")
+    fireEvent.keyDown(container.querySelector('[data-slot="merge-controls"]') as Element, { key: "Escape" })
+    expect(panel?.getAttribute("data-closed")).toBeTruthy()
+    expect(panel?.className).toContain("opacity-0")
+  })
+
+  it("keeps the blocked reason printed with colour only on its dot", () => {
+    render(<MergeControls canMerge={false} blockedReason="1 check is still running" />)
+    const status = screen.getByText("1 check is still running")
+    expect(status.textContent).toBe("1 check is still running")
+    expect(status.parentElement?.className).toContain("text-muted-foreground")
+    expect(status.parentElement?.querySelector("span.bg-rx-amber")).toBeTruthy()
   })
 
   it("selects a strategy and merges from the interactive example", () => {
@@ -32,10 +50,18 @@ describe("MergeControls", () => {
     expect(screen.getByText(/LAST MERGE: MERGE REQUESTED: SQUASH/)).toBeTruthy()
   })
 
-  it("blocks merging from the interactive example", () => {
-    render(<MergeControlsExample />)
-    fireEvent.click(screen.getByRole("button", { name: "Check running" }))
+  it("blocks merging when canMerge is false", () => {
+    render(<MergeControls canMerge={false} blockedReason="1 check is still running" />)
     expect((screen.getByRole("button", { name: "Merge pull request" }) as HTMLButtonElement).disabled).toBe(true)
     expect(screen.getByText("1 check is still running")).toBeTruthy()
+  })
+
+  it("example stays static under reduced motion and hands over on interaction", () => {
+    const { container } = render(<MergeControlsExample />)
+    const stage = container.querySelector("[data-autoplay]")
+    expect(stage?.getAttribute("data-autoplay")).toBe("static")
+    expect(screen.getByText("Ready to merge.")).toBeTruthy()
+    fireEvent.pointerDown(stage as Element)
+    expect(stage?.getAttribute("data-autoplay")).toBe("handed-over")
   })
 })

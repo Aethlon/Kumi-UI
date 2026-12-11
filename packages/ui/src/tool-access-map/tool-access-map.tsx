@@ -135,8 +135,8 @@ function ToolAccessMap({
                       strokeDasharray={meta.dasharray}
                       opacity={hoveredName && !isHovered ? 0.25 : 0.85}
                       className={cn(
-                        "transition-opacity duration-200 ease-[var(--ease-snappy)]",
-                        isActiveState && "animate-pulse",
+                        "transition-opacity duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none",
+                        isActiveState && "s02-breathe",
                       )}
                     />
                     {isActiveState ? (
@@ -146,7 +146,7 @@ function ToolAccessMap({
                         r={10}
                         fill="var(--brand)"
                         opacity={0.18}
-                        className="animate-pulse"
+                        className="s02-breathe"
                       />
                     ) : null}
                     <circle cx={x} cy={y} r={4} fill={meta.stroke} />
@@ -165,7 +165,10 @@ function ToolAccessMap({
                   {agent.role}
                 </p>
               ) : null}
-              <p className="mt-1.5 font-dotmatrix text-[0.6rem] text-brand tabular-nums">
+              <p
+                key={`${activeCount}/${usedCount}`}
+                className="mt-1.5 font-dotmatrix text-[0.6rem] text-brand tabular-nums motion-safe:animate-[s02-pop-in_200ms_var(--ease-smooth)] motion-reduce:animate-none"
+              >
                 {activeCount} ACTIVE · {usedCount} USED
               </p>
             </div>
@@ -188,7 +191,7 @@ function ToolAccessMap({
                   onFocus={() => setHoveredName(tool.name)}
                   onBlur={() => setHoveredName(null)}
                   className={cn(
-                    "absolute inline-flex max-w-[42%] -translate-x-1/2 -translate-y-1/2 items-center gap-1.5 rounded-full bg-popover px-2.5 py-1.5 shadow-[var(--shadow-surface)] transition-[transform,color] duration-200 ease-[var(--ease-snappy)] outline-none hover:scale-[1.04] focus-visible:ring-3 focus-visible:ring-ring/50",
+                    "absolute inline-flex min-h-11 min-w-11 max-w-[42%] -translate-x-1/2 -translate-y-1/2 items-center justify-center gap-1.5 rounded-full bg-popover px-2.5 py-1.5 shadow-[var(--shadow-surface)] transition-[transform,color] duration-200 ease-[var(--ease-snappy)] outline-none hover:scale-[1.04] focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-[0.98] motion-reduce:transition-none",
                     isHovered && "scale-[1.04] text-foreground",
                   )}
                   style={{
@@ -201,7 +204,7 @@ function ToolAccessMap({
                     className={cn(
                       "size-1.5 shrink-0 rounded-full",
                       meta.dotClassName,
-                      tool.state === "active" && "animate-pulse",
+                      tool.state === "active" && "s02-breathe",
                     )}
                   />
                   <span className="truncate text-xs font-normal text-foreground">
@@ -219,11 +222,13 @@ function ToolAccessMap({
             <span className="min-w-0 truncate text-sm font-normal text-foreground">
               {hoveredTool ? hoveredTool.name : "Tool detail"}
             </span>
-            <span className="shrink-0 font-dotmatrix text-xs text-muted-foreground tabular-nums">
+            <span
+              key={hoveredTool ? `${hoveredTool.name}-${hoveredTool.state}` : "none"}
+              className="shrink-0 font-dotmatrix text-xs text-muted-foreground tabular-nums transition-colors duration-200 ease-[var(--ease-snappy)] motion-safe:animate-[s02-pop-in_200ms_var(--ease-snappy)] motion-reduce:transition-none motion-reduce:animate-none"
+            >
               {hoveredTool
-                ? (hoveredTool.lastCall ??
-                  `${STATE_META[hoveredTool.state].label.toUpperCase()} · NO CALL RECORDED`)
-                : "HOVER A TOOL"}
+                ? `${STATE_META[hoveredTool.state].label.toUpperCase()} · ${hoveredTool.lastCall ?? "NO CALL RECORDED"}`
+                : "HOVER OR FOCUS A TOOL"}
             </span>
           </div>
 
@@ -246,7 +251,7 @@ function ToolAccessMap({
                       className={cn(
                         "h-px w-5",
                         meta.dotClassName,
-                        state === "active" && "animate-pulse",
+                        state === "active" && "s02-breathe",
                       )}
                     />
                   )}

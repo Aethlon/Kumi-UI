@@ -4745,6 +4745,9 @@
       ],
       "dependencies": [
         "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "utils"
       ]
     },
     {
@@ -7869,8 +7872,7 @@
       ],
       "dependencies": [
         "@base-ui/react",
-        "@phosphor-icons/react",
-        "class-variance-authority"
+        "@phosphor-icons/react"
       ],
       "registryDependencies": [
         "progress",
@@ -9212,6 +9214,9 @@
           "type": "registry:ui"
         }
       ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
       "registryDependencies": [
         "utils"
       ]
@@ -9901,8 +9906,7 @@
       ],
       "dependencies": [
         "@base-ui/react",
-        "@phosphor-icons/react",
-        "class-variance-authority"
+        "@phosphor-icons/react"
       ],
       "registryDependencies": [
         "progress",
@@ -10480,7 +10484,8 @@
       ],
       "registryDependencies": [
         "button",
-        "dialog"
+        "dialog",
+        "utils"
       ]
     },
     {
@@ -11406,6 +11411,9 @@
           "path": ".kumi-registry/kpi-chart.tsx",
           "type": "registry:ui"
         }
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
       ],
       "registryDependencies": [
         "utils"
@@ -14358,10 +14366,8 @@
           "type": "registry:ui"
         }
       ],
-      "dependencies": [
-        "@phosphor-icons/react"
-      ],
       "registryDependencies": [
+        "icons",
         "utils"
       ]
     },
@@ -19052,8 +19058,7 @@
       ],
       "dependencies": [
         "@base-ui/react",
-        "@phosphor-icons/react",
-        "class-variance-authority"
+        "@phosphor-icons/react"
       ],
       "registryDependencies": [
         "badge",
@@ -19184,8 +19189,7 @@
       ],
       "dependencies": [
         "@base-ui/react",
-        "@phosphor-icons/react",
-        "class-variance-authority"
+        "@phosphor-icons/react"
       ],
       "registryDependencies": [
         "badge",
@@ -19965,7 +19969,6 @@
         }
       ],
       "dependencies": [
-        "@phosphor-icons/react",
         "class-variance-authority"
       ],
       "registryDependencies": [
@@ -20807,6 +20810,21 @@
       ],
       "registryDependencies": [
         "chip",
+        "utils"
+      ]
+    },
+    {
+      "name": "tap-reveal",
+      "type": "registry:ui",
+      "title": "Tap reveal",
+      "description": "Press or tap a surface to reveal a second layer through a soft circular mask that follows the pointer.",
+      "files": [
+        {
+          "path": ".kumi-registry/tap-reveal.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
         "utils"
       ]
     },
@@ -22718,7 +22736,7 @@
       "name": "treemap",
       "type": "registry:ui",
       "title": "Treemap",
-      "description": "Kumi Treemap component.",
+      "description": "Area-proportional treemap with printed tile values and a screen-reader summary per tile.",
       "files": [
         {
           "path": ".kumi-registry/treemap.tsx",

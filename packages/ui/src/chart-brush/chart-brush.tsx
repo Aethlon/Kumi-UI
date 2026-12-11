@@ -160,7 +160,7 @@ function ChartBrush({
   const selectedCount = length === 0 ? 0 : end - start + 1
 
   const handleClass =
-    "absolute inset-y-0 z-10 flex w-5 -translate-x-1/2 cursor-ew-resize touch-none items-center justify-center rounded-md focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-ring/50 disabled:cursor-not-allowed"
+    "absolute inset-y-0 z-10 flex min-h-11 w-11 -translate-x-1/2 cursor-ew-resize touch-none items-center justify-center rounded-md transition-[background-color] duration-150 ease-[var(--ease-snappy)] focus-visible:bg-accent focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-ring/50 active:bg-accent disabled:cursor-not-allowed motion-reduce:transition-none"
 
   return (
     <div
@@ -182,13 +182,20 @@ function ChartBrush({
         </p>
       ) : (
         <>
-          <div aria-hidden="true" className="flex h-20 items-end gap-px rounded-lg border border-border/35 bg-muted/40 px-2 pt-2 pb-0">
+          <div
+            aria-hidden="true"
+            className="flex h-20 items-end gap-px overflow-hidden rounded-lg border border-border/35 bg-muted/40 px-2 pt-2 pb-0 [animation:s02-fade-in_240ms_var(--ease-smooth)_both] motion-reduce:[animation:none]"
+          >
             {values.map((value, index) => (
               <div
                 key={index}
                 data-brush-bar={index >= start && index <= end ? "selected" : undefined}
-                className="min-w-px flex-1 rounded-t-sm bg-brand transition-opacity duration-200 ease-[var(--ease-snappy)]"
-                style={{ height: barHeight(value), opacity: index >= start && index <= end ? 0.95 : 0.22 }}
+                className="min-w-px flex-1 rounded-t-sm bg-brand transition-opacity duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none"
+                style={{
+                  height: barHeight(value),
+                  opacity: index >= start && index <= end ? 0.95 : 0.22,
+                  transitionDelay: `${Math.min(index * 4, 120)}ms`,
+                }}
               />
             ))}
           </div>
@@ -262,7 +269,7 @@ function ChartBrush({
               type="button"
               disabled={disabled || isFull}
               onClick={() => applyBrush(fullBrush)}
-              className="inline-flex items-center gap-1.5 rounded-md px-2 py-1 text-sm text-muted-foreground transition-colors duration-200 ease-[var(--ease-snappy)] hover:bg-accent hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none disabled:pointer-events-none disabled:opacity-50"
+              className="inline-flex min-h-11 items-center gap-1.5 rounded-md px-2 py-1 text-sm text-muted-foreground transition-[background-color,color,transform] duration-200 ease-[var(--ease-snappy)] hover:bg-accent hover:text-foreground focus-visible:bg-accent focus-visible:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none active:scale-[0.98] disabled:pointer-events-none disabled:opacity-50 motion-reduce:transition-none"
             >
               <ArrowsCounterClockwise size={16} weight="light" aria-hidden="true" />
               Reset

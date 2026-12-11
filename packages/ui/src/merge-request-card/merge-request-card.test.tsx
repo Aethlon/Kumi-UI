@@ -36,10 +36,24 @@ describe("MergeRequestCard", () => {
     expect(root?.getAttribute("data-status")).toBe("closed")
   })
 
-  it("switches status from the interactive example", () => {
-    render(<MergeRequestCardExample />)
-    fireEvent.click(screen.getByRole("button", { name: "Merged" }))
-    expect(screen.getByRole("button", { name: "Merged" }).getAttribute("aria-pressed")).toBe("true")
-    expect(screen.getAllByText("Merged").length).toBeGreaterThan(0)
+  it("shows the checks bar at the passed share", () => {
+    const { container } = render(
+      <MergeRequestCard title="Bump icons" authorName="Leo Chen" sourceBranch="chore/icons" targetBranch="main" checksPassed={3} checksTotal={6} />,
+    )
+    const bar = container.querySelector("[data-checks-bar] > span")
+    expect(bar).toBeTruthy()
+    expect(bar?.className).toContain("transition-[width]")
+    expect(bar?.className).toContain("duration-300")
+    expect(bar?.className).toContain("bg-rx-amber")
+  })
+
+  it("example stays static under reduced motion with the open status", () => {
+    const { container } = render(<MergeRequestCardExample />)
+    const stage = container.querySelector("[data-autoplay]")
+    expect(stage?.getAttribute("data-autoplay")).toBe("static")
+    expect(screen.getAllByText("Open").length).toBeGreaterThan(0)
+    expect(screen.getByText(/5\/6 checks/)).toBeTruthy()
+    fireEvent.pointerDown(stage as Element)
+    expect(stage?.getAttribute("data-autoplay")).toBe("handed-over")
   })
 })

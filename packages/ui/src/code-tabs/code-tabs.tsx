@@ -91,7 +91,7 @@ function CodeTabs({
                   <FileCode size={14} weight="light" aria-hidden className="shrink-0 text-muted-foreground" />
                   <span className="max-w-36 truncate">{file.label}</span>
                   {file.dirty ? (
-                    <span aria-hidden className="size-1.5 shrink-0 rounded-full bg-rx-amber" />
+                    <span aria-hidden className="size-1.5 shrink-0 rounded-full bg-rx-amber transition-colors duration-150 ease-[var(--ease-snappy)] motion-reduce:transition-none" />
                   ) : null}
                 </button>
                 {closeVisible(file) ? (
@@ -100,7 +100,7 @@ function CodeTabs({
                     variant="ghost"
                     size="icon-xs"
                     aria-label={`Close ${file.label}`}
-                    className="mr-0.5 shrink-0 text-muted-foreground opacity-70 transition-opacity duration-150 ease-[var(--ease-snappy)] group-hover:opacity-100 hover:text-foreground"
+                    className="mr-0.5 min-h-11 min-w-11 shrink-0 text-muted-foreground transition-[background-color,color,transform,opacity] duration-150 ease-[var(--ease-snappy)] hover:text-foreground focus-visible:opacity-100 active:scale-[0.95] motion-reduce:transition-none"
                     onClick={(event) => {
                       event.stopPropagation()
                       onClose?.(file.id)

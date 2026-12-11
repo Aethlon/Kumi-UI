@@ -69,9 +69,9 @@ function WorkspaceSwitcher({
           ) : (
             <span className="text-muted-foreground">Select workspace</span>
           )}
-          <CaretUpDown weight="light" aria-hidden="true" className="ml-auto text-muted-foreground" />
+          <CaretUpDown weight="light" aria-hidden="true" className="ml-auto text-muted-foreground transition-transform duration-200 ease-[var(--ease-snappy)] group-data-popup-open:rotate-180 motion-reduce:transition-none" />
         </DropdownMenuTrigger>
-        <DropdownMenuContent align={align} className="min-w-60 w-60">
+        <DropdownMenuContent align={align} className="min-w-60 w-60 max-w-[calc(100vw-1.5rem)] pointer-coarse:[&_[data-slot=dropdown-menu-item]]:min-h-11 pointer-coarse:[&_[data-slot=dropdown-menu-radio-item]]:min-h-11">
           <DropdownMenuLabel>Workspaces</DropdownMenuLabel>
           <DropdownMenuRadioGroup
             value={current ?? ""}

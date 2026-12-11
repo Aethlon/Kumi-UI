@@ -62,3 +62,8 @@ export default function EndpointCardDemo() {
 
 - [`api-card`](#/docs/api-card) — API card
 - [`api-playground`](#/docs/api-playground) — API playground
+
+## Interaction notes
+
+- Interactive cards are 44px targets with hover, focus-visible, and press (active scale/background) states; selection prints a selected word alongside aria-pressed. The example moves selection between endpoints every 2.6s.
+- Living example: a calm deterministic 2.6s loop of the primary state change, paused on hover/focus, handed over permanently on interaction, timers cleaned up on unmount, and static under prefers-reduced-motion.

@@ -406,7 +406,7 @@ function WaveformEditor({
       <div className="mt-3 min-w-0 overflow-x-auto rounded-lg border border-border/35 bg-muted/40">
         <div
           data-slot="waveform-editor-track"
-          className="w-full"
+          className="w-full transition-[min-width] duration-300 ease-[var(--ease-smooth)] motion-reduce:transition-none"
           style={{ minWidth: isZoomed ? `${zoomLevel * 100}%` : "100%" }}
         >
           <div
@@ -444,10 +444,13 @@ function WaveformEditor({
                       data-selected={inSelection || undefined}
                       aria-hidden
                       className={cn(
-                        "w-1 flex-1 shrink-0 rounded-full transition-colors duration-150 ease-[var(--ease-snappy)] motion-reduce:transition-none",
+                        "w-1 flex-1 shrink-0 rounded-full transition-colors duration-150 ease-[var(--ease-snappy)] motion-safe:s02-overlay-in motion-reduce:transition-none",
                         inSelection ? "bg-brand" : "bg-muted-foreground/45",
                       )}
-                      style={{ height: `${Math.max(8, (value / maxAmplitude) * 100)}%` }}
+                      style={{
+                        height: `${Math.max(8, (value / maxAmplitude) * 100)}%`,
+                        animationDelay: `${Math.min(index * 12, 240)}ms`,
+                      }}
                     />
                   )
                 })}
@@ -529,6 +532,7 @@ function WaveformEditor({
             variant="secondary"
             disabled={disabled || !effectiveSelection}
             aria-label="Nudge in point earlier"
+            className="min-h-11 min-w-11 sm:min-h-9 sm:min-w-9"
             onClick={() => nudge("start", -1)}
           >
             <CaretLeft size={16} weight="light" aria-hidden />
@@ -539,6 +543,7 @@ function WaveformEditor({
             variant="secondary"
             disabled={disabled || !effectiveSelection}
             aria-label="Nudge in point later"
+            className="min-h-11 min-w-11 sm:min-h-9 sm:min-w-9"
             onClick={() => nudge("start", 1)}
           >
             <CaretRight size={16} weight="light" aria-hidden />
@@ -552,6 +557,7 @@ function WaveformEditor({
             variant="secondary"
             disabled={disabled || !effectiveSelection}
             aria-label="Nudge out point earlier"
+            className="min-h-11 min-w-11 sm:min-h-9 sm:min-w-9"
             onClick={() => nudge("end", -1)}
           >
             <CaretLeft size={16} weight="light" aria-hidden />
@@ -562,6 +568,7 @@ function WaveformEditor({
             variant="secondary"
             disabled={disabled || !effectiveSelection}
             aria-label="Nudge out point later"
+            className="min-h-11 min-w-11 sm:min-h-9 sm:min-w-9"
             onClick={() => nudge("end", 1)}
           >
             <CaretRight size={16} weight="light" aria-hidden />
@@ -575,6 +582,7 @@ function WaveformEditor({
           disabled={disabled || !canTrim}
           onClick={trimEnds}
           aria-label="Trim silent ends"
+          className="min-h-11 sm:min-h-9"
         >
           <Scissors size={16} weight="light" aria-hidden />
           Trim ends
@@ -586,6 +594,7 @@ function WaveformEditor({
           disabled={disabled || !effectiveSelection}
           onClick={cropToSelection}
           aria-label="Crop to selection"
+          className="min-h-11 sm:min-h-9"
         >
           <Crop size={16} weight="light" aria-hidden />
           Crop
@@ -597,6 +606,7 @@ function WaveformEditor({
           disabled={disabled || !hasSilence}
           onClick={deleteSilence}
           aria-label="Delete silence"
+          className="min-h-11 sm:min-h-9"
         >
           <Eraser size={16} weight="light" aria-hidden />
           Delete silence
@@ -608,6 +618,7 @@ function WaveformEditor({
           disabled={disabled || !effectiveSelection}
           onClick={deleteSelection}
           aria-label="Delete selection"
+          className="min-h-11 sm:min-h-9"
         >
           <Trash size={16} weight="light" aria-hidden />
           Delete
@@ -619,6 +630,7 @@ function WaveformEditor({
           disabled={disabled || !effectiveSelection}
           onClick={clearSelection}
           aria-label="Clear selection"
+          className="min-h-11 sm:min-h-9"
         >
           <X size={16} weight="light" aria-hidden />
           Clear
@@ -626,7 +638,11 @@ function WaveformEditor({
       </div>
 
       {lastAction ? (
-        <p className="mt-2 text-xs font-normal text-muted-foreground" aria-live="polite">
+        <p
+          key={lastAction}
+          className="s02-overlay-in mt-2 text-xs font-normal text-muted-foreground"
+          aria-live="polite"
+        >
           {lastAction}
         </p>
       ) : null}

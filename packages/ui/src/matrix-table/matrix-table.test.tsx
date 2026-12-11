@@ -52,10 +52,19 @@ describe("MatrixTable", () => {
     expect(screen.getByText("No matrix data yet.")).toBeTruthy()
   })
 
-  it("renders its interactive example and switches scaling", () => {
-    render(<Example />)
+  it("renders its living example and hands over on cell selection", () => {
+    const { container } = render(<Example />)
     expect(screen.getByText("Weekly active usage by feature and plan (%)")).toBeTruthy()
-    fireEvent.click(screen.getByRole("button", { name: "Scale: per row" }))
-    expect(screen.getByText("Scaled per row")).toBeTruthy()
+    expect(["on", "static"]).toContain(container.querySelector("[data-autoplay]")?.getAttribute("data-autoplay"))
+    fireEvent.click(screen.getByRole("button", { name: "Search, Enterprise, 100%" }))
+    expect(screen.getByRole("status").textContent).toContain("Search / Enterprise")
+    expect(container.querySelector("[data-autoplay]")?.getAttribute("data-autoplay")).toBe("handed-over")
+  })
+
+  it("gives cells a 44px touch target and a press state", () => {
+    render(<MatrixTable {...PROPS} />)
+    const cell = screen.getByRole("button", { name: "Search, Free, 10" })
+    expect(cell.className).toContain("min-h-11")
+    expect(cell.className).toContain("active:scale-[0.96]")
   })
 })

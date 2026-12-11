@@ -72,8 +72,9 @@ function Dropzone({
             inputRef.current?.click()
           }
         }}
+        data-drag-over={dragOver || undefined}
         className={cn(
-          "flex cursor-pointer flex-col items-center gap-2 rounded-2xl border border-dashed border-border/50 bg-card px-5 py-7 text-center shadow-[var(--shadow-card)] transition-colors outline-none focus-visible:ring-3 focus-visible:ring-ring/50",
+          "flex cursor-pointer flex-col items-center gap-2 rounded-2xl border border-dashed border-border/50 bg-card px-5 py-7 text-center shadow-[var(--shadow-card)] transition-[background-color,border-color,transform] duration-200 ease-[var(--ease-snappy)] outline-none hover:bg-muted/35 focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-[0.99] motion-reduce:transition-none",
           dragOver ? "border-foreground bg-muted/65" : "hover:bg-muted/35",
         )}
       >
@@ -99,7 +100,8 @@ function Dropzone({
           {files.map((file) => (
             <li
               key={file.id}
-              className="flex flex-col gap-1.5 rounded-xl bg-card p-3 shadow-[var(--shadow-surface)]"
+              data-status={file.status}
+              className="s02-list-in flex flex-col gap-1.5 rounded-xl bg-card p-3 shadow-[var(--shadow-surface)]"
             >
               <div className="flex items-center gap-2.5">
                 <span className="grid size-7 shrink-0 place-items-center rounded-md bg-muted font-dotmatrix text-[0.6rem] text-foreground">
@@ -107,16 +109,34 @@ function Dropzone({
                 </span>
                 <div className="min-w-0 flex-1">
                   <p className="truncate text-xs text-foreground">{file.name}</p>
-                  <p className="font-dotmatrix text-[0.65rem] text-muted-foreground">
-                    {file.size}
-                    {file.eta ? ` · ${file.eta}` : ""}
-                    {file.status === "error" ? " · FAILED" : ""}
+                  <p className="flex flex-wrap items-center gap-x-1.5 font-dotmatrix text-[0.65rem] text-muted-foreground">
+                    <span>
+                      {file.size}
+                      {file.eta ? ` · ${file.eta}` : ""}
+                    </span>
+                    <span className="inline-flex items-center gap-1">
+                      <span
+                        aria-hidden
+                        className={cn(
+                          "size-1.5 shrink-0 rounded-full transition-colors duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none",
+                          file.status === "done" && "bg-rx-emerald",
+                          file.status === "uploading" && "bg-rx-sky",
+                          file.status === "error" && "bg-rx-rose",
+                        )}
+                      />
+                      {file.status === "done"
+                        ? "DONE"
+                        : file.status === "uploading"
+                          ? `UPLOADING ${file.progress}%`
+                          : "FAILED"}
+                    </span>
                   </p>
                 </div>
                 {file.status === "error" ? (
                   <Button
                     size="icon-xs"
                     variant="secondary"
+                    className="min-h-11 min-w-11 sm:min-h-6 sm:min-w-6"
                     aria-label={`Retry ${file.name}`}
                     onClick={() =>
                       setFiles((prev) =>
@@ -134,6 +154,7 @@ function Dropzone({
                 <Button
                   size="icon-xs"
                   variant="ghost"
+                  className="min-h-11 min-w-11 sm:min-h-6 sm:min-w-6"
                   aria-label={`Remove ${file.name}`}
                   onClick={() => setFiles((prev) => prev.filter((f) => f.id !== file.id))}
                 >

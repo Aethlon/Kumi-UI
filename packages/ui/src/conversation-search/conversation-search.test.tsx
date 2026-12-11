@@ -46,4 +46,31 @@ describe("ConversationSearch", () => {
     render(<ConversationSearch conversations={[]} emptyLabel="No chats yet." />)
     expect(screen.getByText("No chats yet.")).toBeTruthy()
   })
+
+  it("reveals a 44px clear button while filtering and clears on activation", () => {
+    render(<ConversationSearch conversations={CONVERSATIONS} />)
+    const input = screen.getByLabelText(/search conversations/i)
+
+    expect(screen.queryByRole("button", { name: "Clear search" })).toBeNull()
+    fireEvent.change(input, { target: { value: "launch" } })
+    const clear = screen.getByRole("button", { name: "Clear search" })
+    expect(clear.className).toContain("min-h-11")
+
+    fireEvent.click(clear)
+    expect((input as HTMLInputElement).value).toBe("")
+    expect(screen.getByText("2 CHATS")).toBeTruthy()
+    expect(screen.queryByRole("button", { name: "Clear search" })).toBeNull()
+  })
+
+  it("announces the live result count and stages result rows", () => {
+    const { container } = render(<ConversationSearch conversations={CONVERSATIONS} />)
+    const badge = screen.getByText("2 CHATS")
+    expect(badge.getAttribute("aria-live")).toBe("polite")
+    expect(container.querySelector('[data-slot="conversation-search-results"]')?.className).toContain(
+      "s02-list-in",
+    )
+    const row = screen.getByRole("button", { name: /open conversation: launch planning/i })
+    expect(row.className).toContain("active:scale-[0.99]")
+    expect(row.className).toContain("min-h-11")
+  })
 })

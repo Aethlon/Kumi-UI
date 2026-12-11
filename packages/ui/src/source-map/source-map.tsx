@@ -198,10 +198,10 @@ function SourceMap({
                 aria-pressed={selected}
                 onClick={() => setActiveId(field.id)}
                 className={cn(
-                  "flex min-h-10 items-center justify-between gap-2 rounded-lg px-3 py-2 text-left text-xs transition-colors outline-none focus-visible:ring-3 focus-visible:ring-ring/50",
+                  "flex min-h-10 items-center justify-between gap-2 rounded-lg px-3 py-2 text-left text-xs transition-[background-color,color,box-shadow,transform] duration-200 ease-[var(--ease-snappy)] outline-none pointer-coarse:min-h-11 active:scale-[0.99] focus-visible:ring-3 focus-visible:ring-ring/50 motion-reduce:transition-none motion-reduce:active:scale-100",
                   selected
                     ? "bg-muted/85 shadow-[var(--shadow-surface)]"
-                    : "bg-muted/30 hover:bg-muted/50",
+                    : "bg-muted/30 hover:bg-muted/50 focus-visible:bg-muted/60",
                 )}
               >
                 <span className="font-dotmatrix text-[0.65rem] text-muted-foreground uppercase">
@@ -227,7 +227,10 @@ function SourceMap({
               {active?.snippet ? "Span matched" : "No citation span"}
             </span>
           </div>
-          <p className="mt-2.5 text-xs leading-relaxed text-muted-foreground">
+          <p
+            key={active?.id ?? "none"}
+            className="mt-2.5 text-xs leading-relaxed text-muted-foreground animate-[s02-fade-in_180ms_var(--ease-snappy)] motion-reduce:animate-none"
+          >
             {highlighted}
           </p>
         </div>

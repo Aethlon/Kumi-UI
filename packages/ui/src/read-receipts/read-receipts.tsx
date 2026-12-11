@@ -106,6 +106,12 @@ function ReadReceipts({
           />
         )}
       </span>
+      <span
+        data-slot="read-receipts-status-word"
+        className="shrink-0 text-xs font-normal text-muted-foreground capitalize"
+      >
+        {status}
+      </span>
     </span>
   )
 }

@@ -9,9 +9,15 @@
   "status": "stable",
   "files": [
     {
-      "path": "packages/ui/src/conversation/typing-indicator/typing-indicator.tsx",
+      "path": "packages/ui/src/typing-indicator/typing-indicator.tsx",
       "type": "registry:ui"
     }
+  ],
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "utils"
   ],
   "capabilities": {
     "ssr": true,

@@ -1,9 +1,10 @@
-import { useMemo, useState } from "react"
+import * as React from "react"
 
 import { VirtualGrid, type VirtualGridRowData } from "@kumi/ui/virtual-grid"
-import { cn } from "@kumi/utils"
 
-const COUNTS = [100, 1000, 5000]
+const ROW_COUNT = 1000
+const ROW_HEIGHT = 37
+const VIEWPORT_HEIGHT = 320
 
 function makeRows(count: number): VirtualGridRowData[] {
   return Array.from({ length: count }, (_, index) => {
@@ -20,27 +21,67 @@ function makeRows(count: number): VirtualGridRowData[] {
   })
 }
 
+/* Living preview: a calm autoplay of the primary state change. It pauses on
+   hover/focus, hands over permanently on the first user interaction, and
+   stays static under prefers-reduced-motion. */
+function useLivingLoop(step: () => void, intervalMs = 2600) {
+  const stepRef = React.useRef(step)
+  stepRef.current = step
+  const [paused, setPaused] = React.useState(false)
+  const [engaged, setEngaged] = React.useState(false)
+  const [reduced, setReduced] = React.useState(false)
+
+  React.useEffect(() => {
+    const query = window.matchMedia?.("(prefers-reduced-motion: reduce)")
+    if (!query) return
+    const sync = () => setReduced(query.matches)
+    sync()
+    query.addEventListener?.("change", sync)
+    return () => query.removeEventListener?.("change", sync)
+  }, [])
+
+  React.useEffect(() => {
+    if (paused || engaged || reduced) return
+    const timer = window.setInterval(() => stepRef.current(), intervalMs)
+    return () => window.clearInterval(timer)
+  }, [paused, engaged, reduced, intervalMs])
+
+  const handOver = () => setEngaged(true)
+
+  return {
+    handOver,
+    loopProps: {
+      "data-autoplay": engaged ? "handed-over" : reduced ? "static" : paused ? "paused" : "on",
+      onPointerEnter: () => setPaused(true),
+      onPointerLeave: () => setPaused(false),
+      onFocusCapture: () => setPaused(true),
+      onBlurCapture: () => setPaused(false),
+      onPointerDown: handOver,
+      onWheelCapture: handOver,
+      onKeyDown: (event: React.KeyboardEvent) => {
+        if (event.key !== "Tab") handOver()
+      },
+    },
+  }
+}
+
 export function VirtualGridExample() {
-  const [count, setCount] = useState(1000)
-  const rows = useMemo(() => makeRows(count), [count])
+  const rootRef = React.useRef<HTMLDivElement>(null)
+  const rows = React.useMemo(() => makeRows(ROW_COUNT), [])
+  const loop = useLivingLoop(() => {
+    const viewport = rootRef.current?.querySelector<HTMLElement>('[data-slot="virtual-grid-viewport"]')
+    if (!viewport) return
+    const maxScroll = Math.max(0, ROW_COUNT * ROW_HEIGHT - VIEWPORT_HEIGHT)
+    const next = viewport.scrollTop + VIEWPORT_HEIGHT
+    viewport.scrollTop = next > maxScroll ? 0 : next
+    // jsdom (and some embedded webviews) do not fire a scroll event for a
+    // programmatic jump; dispatching the same state change is harmless in
+    // browsers, where the native event would carry the identical value.
+    viewport.dispatchEvent(new Event("scroll", { bubbles: true }))
+  })
+
   return (
-    <div className="flex w-full max-w-full flex-col gap-3">
-      <div className="flex flex-wrap gap-1.5" role="group" aria-label="Row count">
-        {COUNTS.map((value) => (
-          <button
-            key={value}
-            type="button"
-            aria-pressed={count === value}
-            onClick={() => setCount(value)}
-            className={cn(
-              "rounded-md px-2.5 py-1.5 font-dotmatrix text-sm font-normal transition-colors duration-150 ease-[var(--ease-snappy)] focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none motion-reduce:transition-none",
-              count === value ? "bg-muted text-foreground" : "text-muted-foreground hover:bg-muted/60 hover:text-foreground",
-            )}
-          >
-            {value.toLocaleString("en-US")} rows
-          </button>
-        ))}
-      </div>
+    <div {...loop.loopProps} ref={rootRef} className="flex w-full max-w-full flex-col gap-3">
       <VirtualGrid
         caption="Relay telemetry \u00b7 scroll the grid"
         columns={[

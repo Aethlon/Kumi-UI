@@ -73,7 +73,7 @@ function FlowMetrics({
         <p className="py-2 text-sm font-normal text-muted-foreground">No flow steps yet.</p>
       ) : (
         <>
-          <div className="flex min-w-0 items-stretch gap-2 overflow-x-auto overscroll-x-contain pb-1">
+          <div className="s02-list-in flex min-w-0 items-stretch gap-2 overflow-x-auto overscroll-x-contain pb-1">
             {steps.map((step, index) => {
               const previous = steps[index - 1]
               const conversion = previous ? percent(step.value, previous.value) : null
@@ -96,7 +96,7 @@ function FlowMetrics({
                       onSelect?.(step, index)
                     }}
                     className={cn(
-                      "flex w-40 shrink-0 flex-col gap-1 rounded-xl border border-border/35 bg-muted/30 p-3 text-left outline-none transition-colors duration-150 ease-[var(--ease-snappy)] hover:bg-muted/55 focus-visible:ring-3 focus-visible:ring-ring/50",
+                      "flex min-h-11 w-40 shrink-0 flex-col gap-1 rounded-xl border border-border/35 bg-muted/30 p-3 text-left outline-none transition-[background-color,box-shadow,transform] duration-150 ease-[var(--ease-snappy)] hover:bg-muted/55 focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-[0.98] motion-reduce:transition-none",
                       isSelected && "bg-accent/50 ring-2 ring-brand/60 ring-inset",
                     )}
                   >
@@ -147,7 +147,8 @@ function FlowMetrics({
 
           {selected ? (
             <p
-              className="rounded-lg border border-border/35 bg-muted/30 px-3 py-2 text-xs font-normal text-foreground"
+              key={selected.id}
+              className="s02-pop-in rounded-lg border border-border/35 bg-muted/30 px-3 py-2 text-xs font-normal text-foreground motion-reduce:animate-none"
               role="status"
             >
               {selected.label}:{" "}

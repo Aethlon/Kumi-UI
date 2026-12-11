@@ -1,57 +1,85 @@
 import * as React from "react"
 
-import { Button } from "@kumi/ui/button"
-import { EmbedBlock, type EmbedBlockAspect } from "@kumi/ui/embed-block"
+import { EmbedBlock } from "@kumi/ui/embed-block"
 import { useDemoValues } from "@kumi/ui/playground"
 
-const ASPECTS: EmbedBlockAspect[] = ["16/9", "4/3", "21/9"]
-
-export function EmbedBlockExample() {
-  const v = useDemoValues<{ aspect: EmbedBlockAspect; variant: "default" | "quiet" }>("embed-block")
-  const [aspect, setAspect] = React.useState<EmbedBlockAspect>(v.aspect)
-  const [readout, setReadout] = React.useState(`READY · ${v.aspect.replace("/", ":")}`)
+/* Living preview: a calm autoplay of the primary state change. It pauses on
+   hover/focus, hands over permanently on the first user interaction, and
+   stays static under prefers-reduced-motion. */
+function useLivingLoop(step: () => void, intervalMs = 2600) {
+  const stepRef = React.useRef(step)
+  stepRef.current = step
+  const [paused, setPaused] = React.useState(false)
+  const [engaged, setEngaged] = React.useState(false)
+  const [reduced, setReduced] = React.useState(false)
 
   React.useEffect(() => {
-    setAspect(v.aspect)
-    setReadout(`READY · ${v.aspect.replace("/", ":")}`)
-  }, [v.aspect])
+    const query = window.matchMedia?.("(prefers-reduced-motion: reduce)")
+    if (!query) return
+    const sync = () => setReduced(query.matches)
+    sync()
+    query.addEventListener?.("change", sync)
+    return () => query.removeEventListener?.("change", sync)
+  }, [])
+
+  React.useEffect(() => {
+    if (paused || engaged || reduced) return
+    const timer = window.setInterval(() => stepRef.current(), intervalMs)
+    return () => window.clearInterval(timer)
+  }, [paused, engaged, reduced, intervalMs])
+
+  const handOver = () => setEngaged(true)
+
+  return {
+    handOver,
+    loopProps: {
+      "data-autoplay": engaged ? "handed-over" : reduced ? "static" : paused ? "paused" : "on",
+      onPointerEnter: () => setPaused(true),
+      onPointerLeave: () => setPaused(false),
+      onFocusCapture: () => setPaused(true),
+      onBlurCapture: () => setPaused(false),
+      onPointerDown: handOver,
+      onKeyDown: (event: React.KeyboardEvent) => {
+        if (event.key !== "Tab") handOver()
+      },
+    },
+  }
+}
+
+export function EmbedBlockExample() {
+  const v = useDemoValues<{ aspect: "16/9" | "4/3" | "21/9"; variant: "default" | "quiet" }>("embed-block")
+  const [playing, setPlaying] = React.useState(false)
+  const loop = useLivingLoop(() => setPlaying((current) => !current))
+
+  /* A playground change is a user interaction too: hand over so the loop
+     never fights the Customize dock below the stage. */
+  const seen = React.useRef(`${v.aspect}:${v.variant}`)
+  React.useEffect(() => {
+    const next = `${v.aspect}:${v.variant}`
+    if (seen.current !== next) {
+      seen.current = next
+      loop.handOver()
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [v.aspect, v.variant])
+
+  const readout = playing ? "PLAYING" : `READY · ${v.aspect.replace("/", ":")}`
 
   return (
-    <div className="flex w-full min-w-0 flex-1 flex-col gap-3">
-      <div
-        role="group"
-        aria-label="Embed aspect ratio"
-        className="flex flex-wrap items-center gap-1.5"
-      >
-        {ASPECTS.map((value) => (
-          <Button
-            key={value}
-            type="button"
-            size="sm"
-            variant={aspect === value ? "secondary" : "ghost"}
-            aria-pressed={aspect === value}
-            onClick={() => {
-              setAspect(value)
-              setReadout(`READY · ${value.replace("/", ":")}`)
-            }}
-            className="font-dotmatrix tabular-nums focus-visible:ring-3 focus-visible:ring-ring/50"
-          >
-            {value.replace("/", ":")}
-          </Button>
-        ))}
-      </div>
-
+    <div {...loop.loopProps} className="flex w-full min-w-0 flex-1 flex-col gap-3">
       <EmbedBlock
         variant={v.variant}
-        aspect={aspect}
+        aspect={v.aspect}
         title="Agent run walkthrough — embeds at section scale"
         host="youtube.com"
         meta="12:04"
         provider="YouTube"
-        onPlayingChange={(playing) =>
-          setReadout(playing ? "PLAYING" : "PAUSED")
-        }
-        onOpen={() => setReadout("OPEN · youtube.com")}
+        playing={playing}
+        onPlayingChange={(next) => {
+          loop.handOver()
+          setPlaying(next)
+        }}
+        onOpen={() => loop.handOver()}
       />
 
       <p
@@ -61,14 +89,14 @@ export function EmbedBlockExample() {
         {readout}
       </p>
       <p className="px-1 text-xs font-normal text-muted-foreground">
-        Switch the aspect chips to resize the frame (16:9, 4:3, 21:9), press
-        play to toggle the embed state, or use Open in the caption row.
+        Press play to toggle the embed state, or use Open in the caption row.
+        Change the aspect in the Customize dock below the stage.
       </p>
 
       <EmbedBlock
         variant="quiet"
         aspect="4/3"
-        title="Motion study — quiet frame, link open"
+        title="Motion study · quiet frame, link open"
         host="vimeo.com"
         provider="Vimeo"
         href="https://example.com/vimeo/motion-study"

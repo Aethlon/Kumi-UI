@@ -55,7 +55,7 @@ Slots: `recommendation-list`, `recommendation-list-item`. Rows carry `data-impac
 
 - Checkboxes are labelled with the recommendation title; the selected/applied counts are announced via `aria-live`.
 - Confidence bars expose `aria-label` with the title and render their value as dotmatrix text.
-- Wraps cleanly at 390px; buttons keep a 40px touch target on small screens.
+- Wraps cleanly at 390px; buttons keep a 44px touch target on small screens.
 
 ## Do / don't
 

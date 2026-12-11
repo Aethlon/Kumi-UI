@@ -105,12 +105,12 @@ function EventLog({ entries, title = "Event log", density, className, ...props }
       <ul
         role="log"
         aria-label={title}
-        className="max-h-72 overflow-y-auto rounded-lg border border-border/35 bg-muted/40 px-3 py-1.5"
+        className="s02-list-in max-h-72 overflow-x-auto overflow-y-auto overscroll-contain rounded-lg border border-border/35 bg-muted/40 px-3 py-1.5"
       >
         {visible.map((entry) => (
           <li
             key={entry.id}
-            className="flex items-baseline gap-2.5 border-t border-border/35 py-1.5 first:border-t-0"
+            className="flex min-w-0 items-baseline gap-2.5 border-t border-border/35 py-1.5 transition-colors duration-150 ease-[var(--ease-snappy)] first:border-t-0 motion-reduce:transition-none"
           >
             <span
               className={cn(
@@ -126,7 +126,7 @@ function EventLog({ entries, title = "Event log", density, className, ...props }
                 {entry.source}
               </span>
             ) : null}
-            <span className="min-w-0 flex-1 truncate text-sm font-normal text-foreground">
+            <span className="min-w-0 flex-1 text-sm font-normal break-words text-foreground line-clamp-2">
               {entry.message}
             </span>
           </li>

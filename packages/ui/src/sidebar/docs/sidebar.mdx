@@ -104,3 +104,8 @@ import { Sidebar, SidebarContent, SidebarGroup, SidebarGroupContent, SidebarGrou
 - In-page tabs and local wayfinding — use Tabs or NavigationRail.
 - Header-level menus and marketing nav — use Navbar or NavigationMenu.
 - A second sidebar inside a panel — one provider per app frame.
+
+
+## Motion and touch
+
+Menu buttons carry 44px touch targets (pointer-coarse), eased hover/focus fill, press scale, and a brand bar on the active item plus data-active; the mobile variant is a Sheet with its own staged motion.

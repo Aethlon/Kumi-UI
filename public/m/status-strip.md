@@ -2,6 +2,10 @@
 
 A day-per-cell service status strip (`operational`, `degraded`, `outage`, `maintenance`, `paused`, `unknown`) with an operational percentage, total incident count, hover readout and legend.
 
+## Interaction
+
+- Day cells are 44px tall on touch widths with press feedback, focus highlight and a polite readout. The strip scrolls inside its own container on narrow screens so it never widens the page at 390px.
+
 ## When to use
 
 - Use it on status pages and service cards where the state per day is the story.

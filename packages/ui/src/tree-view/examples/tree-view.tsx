@@ -16,41 +16,53 @@ const NODES: TreeNode[] = [
 
 const IDS = ["app", "utils", "lib", "pkg", "src"]
 
-function prefersReducedMotion() {
-  return (
+/* Living preview: a calm autoplay of the primary state change. It pauses on
+   hover/focus, hands over permanently on the first user interaction, and
+   stays static under prefers-reduced-motion. */
+function useLivingLoop(step: () => void, intervalMs = 2600) {
+  const [paused, setPaused] = React.useState(false)
+  const [handedOver, setHandedOver] = React.useState(false)
+  const stepRef = React.useRef(step)
+  stepRef.current = step
+  const reduceMotion =
     typeof window !== "undefined" &&
-    typeof window.matchMedia === "function" &&
-    window.matchMedia("(prefers-reduced-motion: reduce)").matches
-  )
+    !!window.matchMedia?.("(prefers-reduced-motion: reduce)").matches
+
+  React.useEffect(() => {
+    if (paused || handedOver || reduceMotion) return
+    const timer = window.setInterval(() => stepRef.current(), intervalMs)
+    return () => window.clearInterval(timer)
+  }, [paused, handedOver, reduceMotion, intervalMs])
+
+  return {
+    "data-autoplay": handedOver
+      ? "handed-over"
+      : reduceMotion
+        ? "static"
+        : paused
+          ? "paused"
+          : "on",
+    onMouseEnter: () => setPaused(true),
+    onMouseLeave: () => setPaused(false),
+    onFocus: () => setPaused(true),
+    onBlur: (event: React.FocusEvent) => {
+      if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setPaused(false)
+    },
+    onPointerDownCapture: () => setHandedOver(true),
+    onKeyDownCapture: () => setHandedOver(true),
+  }
 }
 
 export default function TreeViewDemo() {
   const [selected, setSelected] = React.useState("app")
-  const [paused, setPaused] = React.useState(false)
-  const [stopped, setStopped] = React.useState(false)
-
-  React.useEffect(() => {
-    if (paused || stopped || prefersReducedMotion()) return
-    const timer = window.setInterval(() => {
-      setSelected((current) => {
-        const index = IDS.indexOf(current)
-        return IDS[(index + 1) % IDS.length]
-      })
-    }, 2600)
-    return () => window.clearInterval(timer)
-  }, [paused, stopped])
+  const stageRef = React.useRef(0)
+  const loop = useLivingLoop(() => {
+    stageRef.current = (stageRef.current + 1) % IDS.length
+    setSelected(IDS[stageRef.current]!)
+  })
 
   return (
-    <div
-      onMouseEnter={() => setPaused(true)}
-      onMouseLeave={() => setPaused(false)}
-      onFocus={() => setPaused(true)}
-      onBlur={(event) => {
-        if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setPaused(false)
-      }}
-      onPointerDownCapture={() => setStopped(true)}
-      onKeyDownCapture={() => setStopped(true)}
-    >
+    <div {...loop} className="w-full min-w-0">
       <TreeView
         defaultExpanded={["src", "lib"]}
         selected={selected}

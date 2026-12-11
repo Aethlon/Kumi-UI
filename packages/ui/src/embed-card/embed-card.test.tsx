@@ -42,11 +42,24 @@ describe("embed-card", () => {
     expect(screen.getByText(/Copied https:\/\/github\.com\/Aethlon\/Kumi-UI/)).toBeTruthy()
   })
 
-  it("filters cards by provider", () => {
-    render(<Example />)
-    fireEvent.click(screen.getByRole("button", { name: "Video" }))
+  it("renders the example in the autoplay state and hands over on interaction", () => {
+    const { container } = render(<Example />)
+    const stage = container.querySelector("[data-autoplay]") as HTMLElement
+    expect(stage?.getAttribute("data-autoplay")).toBe("static")
     expect(screen.getByText("Relay walkthrough (03:12)")).toBeTruthy()
-    expect(screen.queryByText("Aethlon/Kumi-UI")).toBeNull()
+    expect(screen.getByText("Aethlon/Kumi-UI")).toBeTruthy()
+    fireEvent.pointerDown(stage)
+    expect(stage.getAttribute("data-autoplay")).toBe("handed-over")
+  })
+
+  it("keeps copy and open actions at 44px on coarse pointers", () => {
+    render(<EmbedCard link={LINK} onOpen={() => undefined} />)
+    expect(screen.getByRole("button", { name: /Open Aethlon\/Kumi-UI$/ }).className).toContain(
+      "pointer-coarse:min-h-11",
+    )
+    expect(screen.getByRole("button", { name: /Copy link to Aethlon\/Kumi-UI/ }).className).toContain(
+      "pointer-coarse:min-h-11",
+    )
   })
 
   it("fires onOpen through the external-open button", () => {

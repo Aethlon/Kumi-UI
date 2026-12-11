@@ -24,6 +24,13 @@ describe("WaveformEditor", () => {
 
     expect(container.querySelector('[data-slot="waveform-editor"]')).toBeTruthy()
     expect(container.querySelectorAll('[data-slot="waveform-editor-bar"]')).toHaveLength(DATA.length)
+    const firstBar = container.querySelector('[data-slot="waveform-editor-bar"]')
+    expect(firstBar?.className).toContain("s02-overlay-in")
+    const lastBar = container.querySelectorAll('[data-slot="waveform-editor-bar"]')[DATA.length - 1]
+    expect(Number((lastBar as HTMLElement).style.animationDelay.replace("ms", ""))).toBeLessThanOrEqual(240)
+    expect(screen.getByRole("button", { name: "Nudge out point later" }).className).toContain(
+      "min-h-11",
+    )
     expect(readout()).toContain("IN 00:02.0")
     expect(readout()).toContain("OUT 00:05.0")
     expect(readout()).toContain("00:03.0")
@@ -86,6 +93,7 @@ describe("WaveformEditor", () => {
     expect(onAction.mock.calls[0]?.[0]).toBe("trim")
     expect(onAction.mock.calls[0]?.[2]).toEqual([0.8, 0.9])
     expect(screen.getByText("2 BARS")).toBeTruthy()
+    expect(screen.getByText(/Trimmed silent ends/).className).toContain("s02-overlay-in")
     expect(readout()).toContain("IN 00:00.0")
     expect(readout()).toContain("OUT 00:02.0")
   })
@@ -175,9 +183,14 @@ describe("WaveformEditor", () => {
     ).toBe(true)
   })
 
-  it("renders the canonical interactive example", () => {
+  it("renders the canonical interactive example in the reduced-motion static state", () => {
     const { container } = render(<Example />)
     expect(container.querySelectorAll('[data-slot="waveform-editor"]').length).toBe(2)
     expect(screen.getAllByRole("button", { name: "Crop to selection" }).length).toBeGreaterThan(0)
+    const shell = container.querySelector("[data-autoplay]") as HTMLElement
+    expect(shell.getAttribute("data-autoplay")).toBe("static")
+
+    fireEvent.pointerDown(shell)
+    expect(shell.getAttribute("data-autoplay")).toBe("handed-over")
   })
 })

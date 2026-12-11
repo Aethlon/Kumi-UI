@@ -10,7 +10,7 @@
   "registryDependencies": ["@kumi/hooks"],
   "files": [
     {
-      "path": "packages/ui/src/conversation/message/message.tsx",
+      "path": "packages/ui/src/message/message.tsx",
       "type": "registry:ui"
     }
   ],

@@ -90,7 +90,7 @@ function CommentRow({ comment, depth, replyOpenId, draft, onToggleReply, onDraft
               aria-expanded={open}
               aria-label={open ? `Cancel reply to ${comment.authorName}` : `Reply to ${comment.authorName}`}
               onClick={() => onToggleReply(comment.id)}
-              className="mt-1 inline-flex h-6 items-center gap-1 rounded-md px-1 text-xs font-normal text-muted-foreground transition-colors duration-150 ease-[var(--ease-snappy)] hover:bg-accent hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none"
+              className="mt-1 inline-flex min-h-11 items-center gap-1 rounded-md px-2 text-xs font-normal text-muted-foreground transition-[background-color,color,transform] duration-150 ease-[var(--ease-snappy)] hover:bg-accent hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none active:scale-[0.98] motion-reduce:transition-none"
             >
               {open ? <ArrowCounterClockwise size={12} weight="light" aria-hidden /> : <ChatCircle size={12} weight="light" aria-hidden />}
               {open ? "Cancel" : "Reply"}
@@ -99,9 +99,21 @@ function CommentRow({ comment, depth, replyOpenId, draft, onToggleReply, onDraft
         </div>
       </div>
 
-      {open ? (
+      <div
+        data-open={open || undefined}
+        data-slot="comment-reply-composer"
+        className={cn(
+          "grid transition-[grid-template-rows,opacity] duration-300 ease-[var(--ease-smooth)] motion-reduce:transition-none",
+          open ? "[grid-template-rows:1fr] opacity-100" : "[grid-template-rows:0fr] opacity-0",
+        )}
+      >
+        <div className="min-h-0 overflow-hidden">
         <form
-          className="ml-8 flex flex-col gap-2"
+          aria-hidden={!open || undefined}
+          ref={(node) => {
+            if (node) node.inert = !open
+          }}
+          className="ml-8 flex flex-col gap-2 pt-1"
           onSubmit={(event) => {
             event.preventDefault()
             onSubmit(comment.id)
@@ -126,10 +138,11 @@ function CommentRow({ comment, depth, replyOpenId, draft, onToggleReply, onDraft
             <span className="font-dotmatrix text-xs tabular-nums text-muted-foreground">{draft.trim().length} CHARS</span>
           </div>
         </form>
-      ) : null}
+        </div>
+      </div>
 
       {comment.children && comment.children.length > 0 ? (
-        <ul className="ml-4 flex flex-col gap-3 border-l border-border/35 pl-3">
+        <ul className="s02-list-in ml-4 flex flex-col gap-3 border-l border-border/35 pl-3">
           {comment.children.map((child) => (
             <CommentRow
               key={child.id}
@@ -194,12 +207,12 @@ function CommentThreadPro({
           <span className="truncate">{title}</span>
         </p>
         <p className="shrink-0 font-dotmatrix text-xs whitespace-nowrap tabular-nums text-muted-foreground">
-          {countComments(comments)} COMMENTS
+          <span key={countComments(comments)} className="s02-overlay-in inline-block">{countComments(comments)} COMMENTS</span>
         </p>
       </div>
 
       {comments.length > 0 ? (
-        <ul className="flex flex-col gap-4">
+        <ul className="s02-list-in flex flex-col gap-4">
           {comments.map((comment) => (
             <CommentRow
               key={comment.id}

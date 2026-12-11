@@ -3,6 +3,7 @@ import { describe, expect, it, vi } from "vitest"
 
 import { HeaderNav } from "./header-nav"
 import type { HeaderNavItem } from "./header-nav.types"
+import { headerNavLinkVariants } from "./header-nav.variants"
 
 const items: HeaderNavItem[] = [
   { id: "home", label: "Home", href: "/" },
@@ -45,6 +46,16 @@ describe("HeaderNav", () => {
     expect(screen.getByRole("link", { name: "Docs" }).getAttribute("aria-current")).toBe(
       "page",
     )
+  })
+
+  it("gives links a 44px coarse-pointer target, a focus ring and a non-colour active cue", () => {
+    expect(headerNavLinkVariants({})).toContain("pointer-coarse:min-h-11")
+    expect(headerNavLinkVariants({})).toContain("focus-visible:ring-3")
+    expect(headerNavLinkVariants({ variant: "quiet", active: true })).toContain("underline")
+    render(<HeaderNav items={items} />)
+    const active = screen.getByRole("link", { name: "Home" })
+    expect(active.getAttribute("data-active")).toBe("true")
+    expect(active.className).toContain("focus-visible:ring-3")
   })
 
   it("renders children instead of items when provided", () => {

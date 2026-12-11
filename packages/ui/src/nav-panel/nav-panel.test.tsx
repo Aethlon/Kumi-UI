@@ -31,6 +31,8 @@ describe("NavPanel", () => {
   it("applies variant and size classes", () => {
     const { container } = render(<NavPanel variant="inset" size="lg">x</NavPanel>)
     const panel = container.querySelector('[data-slot="nav-panel"]')
+    expect(panel?.getAttribute("data-variant")).toBe("inset")
+    expect(panel?.getAttribute("data-size")).toBe("lg")
     expect(panel?.className).toContain("bg-muted/40")
     expect(panel?.className).toContain("p-4")
   })

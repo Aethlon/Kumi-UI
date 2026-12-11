@@ -32,6 +32,32 @@ type SignupErrors = {
   terms?: string
 }
 
+/** Inline field message that reveals/collapses with a grid-rows tween instead
+ *  of snapping in or out when validation state changes. */
+function FieldMessage({ id, message }: { id: string; message?: string }) {
+  const open = Boolean(message)
+  return (
+    <div
+      data-slot="signup-form-message"
+      data-open={open || undefined}
+      className={cn(
+        "grid transition-[grid-template-rows,opacity] duration-200 ease-[var(--ease-smooth)] motion-reduce:transition-none",
+        open ? "[grid-template-rows:1fr] opacity-100" : "[grid-template-rows:0fr] opacity-0",
+      )}
+    >
+      <div className="min-h-0 overflow-hidden">
+        {message ? (
+          <p id={id} role="alert" className="text-xs font-normal text-destructive">
+            {message}
+          </p>
+        ) : (
+          <span aria-hidden className="block text-xs">&nbsp;</span>
+        )}
+      </div>
+    </div>
+  )
+}
+
 function SignupForm({
   onSubmit,
   termsHref = "#terms",
@@ -92,10 +118,10 @@ function SignupForm({
       <div
         data-slot="signup-form"
         data-state="success"
-        className={cn("flex w-full min-w-0 flex-col gap-4 text-sm font-normal", className)}
+        className={cn("s02-pop-in flex w-full min-w-0 flex-col gap-4 text-sm font-normal", className)}
       >
         <div className="flex flex-col items-center gap-2 py-4 text-center">
-          <CheckCircle size={32} weight="light" aria-hidden className="text-rx-emerald" />
+          <CheckCircle size={32} weight="light" aria-hidden className="s02-check-pop text-rx-emerald" />
           <p className="text-base font-normal text-foreground">Account created</p>
           <p className="text-sm font-normal text-muted-foreground">
             Welcome, {name.trim()}. We sent a confirmation to{" "}
@@ -133,11 +159,7 @@ function SignupForm({
             aria-invalid={errors.name ? true : undefined}
             aria-describedby={errors.name ? `${nameId}-error` : undefined}
           />
-          {errors.name ? (
-            <p id={`${nameId}-error`} role="alert" className="text-xs font-normal text-destructive">
-              {errors.name}
-            </p>
-          ) : null}
+          <FieldMessage id={`${nameId}-error`} message={errors.name} />
         </div>
 
         <div className="flex flex-col gap-1.5">
@@ -155,11 +177,7 @@ function SignupForm({
             aria-invalid={errors.email ? true : undefined}
             aria-describedby={errors.email ? `${emailId}-error` : undefined}
           />
-          {errors.email ? (
-            <p id={`${emailId}-error`} role="alert" className="text-xs font-normal text-destructive">
-              {errors.email}
-            </p>
-          ) : null}
+          <FieldMessage id={`${emailId}-error`} message={errors.email} />
         </div>
 
         <div className="flex flex-col gap-1.5">
@@ -185,6 +203,8 @@ function SignupForm({
               aria-valuemin={0}
               aria-valuemax={4}
               aria-valuenow={strength}
+              aria-valuetext={STRENGTH_LABELS[strength]}
+              data-strength={strength}
               className="flex min-w-0 flex-1 gap-1"
             >
               {[0, 1, 2, 3].map((segment) => (
@@ -192,7 +212,7 @@ function SignupForm({
                   key={segment}
                   aria-hidden
                   className={cn(
-                    "h-1 flex-1 rounded-full transition-[background-color] duration-200 ease-[var(--ease-snappy)]",
+                    "h-1 flex-1 rounded-full transition-[background-color,transform] duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none",
                     segment < strength ? STRENGTH_BAR[strength] : "bg-muted",
                   )}
                 />
@@ -202,15 +222,7 @@ function SignupForm({
               {STRENGTH_LABELS[strength]}
             </span>
           </div>
-          {errors.password ? (
-            <p
-              id={`${passwordId}-error`}
-              role="alert"
-              className="text-xs font-normal text-destructive"
-            >
-              {errors.password}
-            </p>
-          ) : null}
+          <FieldMessage id={`${passwordId}-error`} message={errors.password} />
         </div>
 
         <div className="flex flex-col gap-1.5">
@@ -228,15 +240,7 @@ function SignupForm({
             aria-describedby={errors.confirm ? `${confirmId}-error` : undefined}
             className="w-full max-w-none"
           />
-          {errors.confirm ? (
-            <p
-              id={`${confirmId}-error`}
-              role="alert"
-              className="text-xs font-normal text-destructive"
-            >
-              {errors.confirm}
-            </p>
-          ) : null}
+          <FieldMessage id={`${confirmId}-error`} message={errors.confirm} />
         </div>
 
         <div className="flex flex-col gap-1.5">
@@ -261,11 +265,7 @@ function SignupForm({
               and privacy policy
             </Label>
           </span>
-          {errors.terms ? (
-            <p id={`${termsId}-error`} role="alert" className="text-xs font-normal text-destructive">
-              {errors.terms}
-            </p>
-          ) : null}
+          <FieldMessage id={`${termsId}-error`} message={errors.terms} />
         </div>
 
         {children}

@@ -9,7 +9,7 @@
   "status": "stable",
   "files": [
     {
-      "path": "packages/ui/src/intelligence/retrieval-result/retrieval-result.tsx",
+      "path": "packages/ui/src/retrieval-result/retrieval-result.tsx",
       "type": "registry:ui"
     }
   ],

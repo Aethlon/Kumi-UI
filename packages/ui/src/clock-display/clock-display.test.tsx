@@ -48,4 +48,34 @@ describe("ClockDisplay", () => {
     expect(screen.getByRole("button", { name: /resume live clock/i })).toBeTruthy()
     unmount()
   })
+
+  it("prints a Live/Fixed word beside its indicator dot", () => {
+    const { rerender } = render(
+      <ClockDisplay label="Ops" locale="en-GB" timeZone="UTC" showDate={false} />,
+    )
+    const root = screen.getByRole("timer")
+    expect(root).toHaveAttribute("data-live", "true")
+    expect(screen.getByText("Live")).toBeTruthy()
+
+    rerender(
+      <ClockDisplay
+        label="Ops"
+        locale="en-GB"
+        timeZone="UTC"
+        showDate={false}
+        now={new Date("2026-01-15T08:42:30Z")}
+      />,
+    )
+    expect(root).toHaveAttribute("data-fixed", "true")
+    expect(root).not.toHaveAttribute("data-live")
+    expect(screen.getByText("Fixed")).toBeTruthy()
+  })
+
+  it("living example hands over permanently on freeze", () => {
+    const { container, unmount } = render(<Example />)
+    const stage = container.querySelector("[data-autoplay]")
+    fireEvent.click(screen.getByRole("button", { name: /freeze/i }))
+    expect(stage).toHaveAttribute("data-autoplay", "handed-over")
+    unmount()
+  })
 })

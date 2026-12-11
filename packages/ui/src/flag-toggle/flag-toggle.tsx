@@ -42,7 +42,10 @@ function FlagToggle({
           size={16}
           weight="light"
           aria-hidden
-          className={cn("mt-0.5 shrink-0", isOn ? "text-rx-emerald" : "text-muted-foreground")}
+          className={cn(
+            "mt-0.5 shrink-0 transition-colors duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none",
+            isOn ? "text-rx-emerald" : "text-muted-foreground",
+          )}
         />
         <div className="min-w-0">
           <p className="flex flex-wrap items-center gap-2 text-sm font-normal text-foreground">
@@ -70,11 +73,13 @@ function FlagToggle({
               <span
                 aria-hidden
                 className={cn(
-                  "mr-1 inline-block size-1.5 rounded-full align-middle",
+                  "mr-1 inline-block size-1.5 rounded-full align-middle transition-colors duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none",
                   isOn ? "bg-rx-emerald" : "bg-muted-foreground/50",
                 )}
               />
-              {isOn ? "ON" : "OFF"}
+              <span key={isOn ? "on" : "off"} className="s02-pop-in inline-block motion-reduce:animate-none">
+                {isOn ? "ON" : "OFF"}
+              </span>
             </span>
           </p>
         </div>

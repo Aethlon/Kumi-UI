@@ -97,6 +97,11 @@ function KpiDelta({
   const valueSize =
     size === "sm" ? "text-2xl" : size === "lg" ? "text-4xl" : "text-3xl"
 
+  const [trendMounted, setTrendMounted] = React.useState(false)
+  React.useEffect(() => {
+    setTrendMounted(true)
+  }, [])
+
   const trendMax = trend?.length ? Math.max(...trend, 0) : 0
 
   return (
@@ -116,16 +121,19 @@ function KpiDelta({
         ) : null}
       </div>
       <p className={cn("font-dotmatrix font-normal text-foreground tabular-nums", valueSize)}>
-        {value}
+        <span key={value} className="s02-pop-in inline-block motion-reduce:animate-none">
+          {value}
+        </span>
       </p>
       {hasDelta || caption ? (
         <div className="flex flex-wrap items-center gap-2">
           {hasDelta ? (
             <Badge
+              key={`${tone}-${pillText}`}
               variant="outline"
               data-tone={tone}
               data-direction={direction}
-              className={cn("font-dotmatrix tabular-nums", tonePill[tone])}
+              className={cn("s02-pop-in font-dotmatrix tabular-nums motion-reduce:animate-none", tonePill[tone])}
             >
               <span className="sr-only">{directionWord} </span>
               <Icon size={12} weight="light" aria-hidden />
@@ -151,9 +159,10 @@ function KpiDelta({
               <span
                 key={index}
                 data-trend-bar={index}
-                className="min-w-0 flex-1 rounded-sm transition-[height] duration-[var(--duration-micro)] ease-[var(--ease-snappy)]"
+                className="min-w-0 flex-1 rounded-sm transition-[height] duration-[var(--duration-micro)] ease-[var(--ease-snappy)] motion-reduce:transition-none"
                 style={{
-                  height: `${heightPct}%`,
+                  height: `${trendMounted ? heightPct : 8}%`,
+                  transitionDelay: `${Math.min(index * 20, 160)}ms`,
                   backgroundColor: isLast
                     ? toneVar[tone]
                     : "var(--muted-foreground)",

@@ -81,7 +81,7 @@ function ReviewThreads({
               key={thread.id}
               data-resolved={thread.resolved ? "true" : "false"}
               className={cn(
-                "flex flex-col gap-2 rounded-lg border border-border/35 bg-muted/30 p-3 transition-opacity duration-200 ease-[var(--ease-snappy)]",
+                "flex flex-col gap-2 rounded-lg border border-border/35 bg-muted/30 p-3 transition-[background-color,opacity] duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none",
                 thread.resolved && "opacity-60",
               )}
             >
@@ -123,7 +123,7 @@ function ReviewThreads({
                   aria-pressed={thread.resolved}
                   aria-label={`${thread.resolved ? "Reopen" : "Resolve"} thread by ${thread.authorName}`}
                   onClick={() => toggle(thread.id, !thread.resolved)}
-                  className="inline-flex h-7 items-center gap-1 rounded-md border border-border/35 bg-card px-2 text-xs font-normal text-foreground transition-[background-color,color,transform] duration-150 ease-[var(--ease-snappy)] hover:bg-accent hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none active:scale-[0.98]"
+                  className="inline-flex min-h-11 items-center gap-1 rounded-md border border-border/35 bg-card px-3 text-xs font-normal text-foreground transition-[background-color,color,transform] duration-200 ease-[var(--ease-snappy)] hover:bg-accent hover:text-foreground focus-visible:bg-accent focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none active:scale-[0.98] motion-reduce:transition-none motion-reduce:active:scale-100"
                 >
                   <CheckCircle size={14} weight="light" aria-hidden />
                   {thread.resolved ? "Reopen" : "Resolve"}

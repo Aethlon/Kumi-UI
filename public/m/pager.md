@@ -29,6 +29,10 @@ Numbered pagination composed from the Pagination primitive, with a collapsing pa
 - Previous/Next disable at the bounds; ellipses expose "More pages" to assistive tech.
 - At 390px the window stays compact: Previous/Next labels hide and the page window collapses to at most seven slots at the default sibling count.
 
+## Motion
+
+- The `showInfo` readout is a polite live region whose value crossfades on a 250ms reveal whenever the page changes.
+
 ## Do / Don't
 
 - Do keep `siblingCount` at 1 unless the surface is wide.

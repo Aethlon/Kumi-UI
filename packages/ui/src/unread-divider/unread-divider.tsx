@@ -44,12 +44,14 @@ function UnreadDivider({
       <span aria-hidden className={unreadDividerLineVariants({ variant: variant as UnreadDividerLineVariantProps["variant"] })} />
       <span
         data-slot="unread-divider-pill"
-        className="inline-flex min-w-0 shrink-0 items-center gap-1.5 rounded-full border border-border/35 bg-card px-2.5 py-1 transition-colors duration-200 ease-[var(--ease-snappy)] group-hover/unread-divider:border-border/60 motion-reduce:transition-none"
+        className="inline-flex min-w-0 shrink-0 items-center gap-1.5 rounded-full border border-border/35 bg-card px-2.5 py-1 transition-colors duration-200 ease-[var(--ease-snappy)] group-hover/unread-divider:border-border/60 group-focus-within/unread-divider:border-border/60 motion-reduce:transition-none"
       >
         {safeCount > 0 ? (
-          <Badge variant="secondary" className="font-dotmatrix text-rx-rose" aria-hidden>
-            {safeCount}
-          </Badge>
+          <span key={safeCount} data-slot="unread-divider-count" className="s02-pop-in inline-flex">
+            <Badge variant="secondary" className="font-dotmatrix text-rx-rose" aria-hidden>
+              {safeCount}
+            </Badge>
+          </span>
         ) : null}
         <span className="truncate">{text}</span>
         {safeCount > 0 && onMarkRead ? (
@@ -59,7 +61,7 @@ function UnreadDivider({
             variant="ghost"
             aria-label={markReadLabel}
             onClick={onMarkRead}
-            className="shrink-0"
+            className="min-h-11 shrink-0 transition-[background-color,color,transform] duration-200 ease-[var(--ease-snappy)] active:scale-[0.98] motion-reduce:transition-none sm:min-h-6"
           >
             {markReadLabel}
           </Button>

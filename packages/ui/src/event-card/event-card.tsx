@@ -5,7 +5,7 @@ import { cva, type VariantProps } from "class-variance-authority"
 import { cn } from "@kumi/utils"
 
 const eventCardVariants = cva(
-  "flex w-full max-w-xl items-start gap-3 rounded-2xl border border-border/35 bg-card text-left text-foreground shadow-[var(--shadow-card)] transition-colors duration-200 ease-[var(--ease-snappy)]",
+  "flex min-h-11 w-full max-w-xl items-start gap-3 rounded-2xl border border-border/35 bg-card text-left text-foreground shadow-[var(--shadow-card)] transition-[background-color,box-shadow,transform,color] duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none",
   {
     variants: {
       density: {
@@ -13,7 +13,7 @@ const eventCardVariants = cva(
         compact: "px-3 py-2.5",
       },
       interactive: {
-        true: "cursor-pointer outline-none hover:bg-muted/50 focus-visible:ring-3 focus-visible:ring-ring/50",
+        true: "cursor-pointer outline-none hover:bg-muted/50 focus-visible:ring-3 focus-visible:ring-ring/50 active:bg-muted active:scale-[0.99]",
         false: "",
       },
       selected: {
@@ -96,8 +96,9 @@ function EventCard({
           </span>
         </span>
         {description ? (
-          <span className="truncate text-sm font-normal text-muted-foreground">{description}</span>
+          <span className="line-clamp-2 text-sm font-normal break-words text-muted-foreground">{description}</span>
         ) : null}
+        {selected ? <span className="sr-only">selected</span> : null}
         {meta ? (
           <span className="truncate font-dotmatrix text-xs text-muted-foreground">{meta}</span>
         ) : null}

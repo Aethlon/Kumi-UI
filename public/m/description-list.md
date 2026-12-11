@@ -63,3 +63,7 @@ export default function DescriptionListDemo() {
 
 - [`banner`](#/docs/banner) — Banner
 - [`notification-center`](#/docs/notification-center) — Notification center
+
+## Interaction upgrade
+
+- Items tween colours on hover and wrap safely at 390px (`min-w-0`, `break-words`). The example autoplays a 2.6s state/throttle snapshot cycle, pauses on hover/focus, and stays static under reduced motion.

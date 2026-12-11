@@ -19,7 +19,7 @@ export const newMessagesDividerVariants = cva(
 )
 
 export const newMessagesDividerPillVariants = cva(
-  "inline-flex shrink-0 items-center gap-1.5 rounded-lg border px-2.5 py-1 font-dotmatrix text-[0.65rem] tracking-wider uppercase tabular-nums",
+  "inline-flex shrink-0 items-center gap-1.5 rounded-lg border px-2.5 py-1 font-dotmatrix text-[0.65rem] tracking-wider uppercase tabular-nums transition-colors duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none",
   {
     variants: {
       variant: {

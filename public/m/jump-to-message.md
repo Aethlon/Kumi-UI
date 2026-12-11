@@ -42,9 +42,17 @@ import { JumpToMessage } from "@kumi/ui/jump-to-message"
 ## Accessibility
 
 The trigger reports `aria-haspopup="menu"` and `aria-expanded`. Items are
-`menuitem` buttons reachable by Tab with visible focus rings; Escape closes
-the menu and restores focus. Menu entry animates with an eased pop that
-collapses under `prefers-reduced-motion`.
+`menuitem` buttons reachable by Tab with visible focus rings; inside the menu,
+Arrow Down/Up move focus between items and Home/End jump to the ends
+(Arrow Down on the closed trigger opens the menu and focuses the first item).
+Escape closes the menu and restores focus. At 390px the menu is capped at
+`calc(100vw - 2rem)` and items are 44px tall on touch.
+
+The menu is a floating surface: the backdrop fades with
+`data-open:s02-overlay-in`/`data-closed:s02-overlay-out` and the panel stages
+with `data-open:s02-menu-in`/`data-closed:s02-menu-out`, staying mounted
+(inert, `aria-hidden`) through its 200ms exit before unmounting — closing
+never snaps. Reduced motion collapses both to the end state.
 
 ## Do / Don't
 

@@ -1,32 +1,61 @@
-import { useState } from "react"
-import { Minus, Plus } from "@phosphor-icons/react"
+import * as React from "react"
 
 import { SizeMeter } from "@kumi/ui/size-meter"
 
+const SIZES = [184, 140, 205, 160] as const
+
+/* Living preview: a calm autoplay of the primary state change. It pauses on
+   hover/focus, hands over permanently on the first user interaction, and
+   stays static under prefers-reduced-motion. */
+function useLivingLoop(step: () => void, intervalMs = 2600) {
+  const stepRef = React.useRef(step)
+  stepRef.current = step
+  const [paused, setPaused] = React.useState(false)
+  const [engaged, setEngaged] = React.useState(false)
+  const [reduced, setReduced] = React.useState(false)
+
+  React.useEffect(() => {
+    const query = window.matchMedia?.("(prefers-reduced-motion: reduce)")
+    if (!query) return
+    const sync = () => setReduced(query.matches)
+    sync()
+    query.addEventListener?.("change", sync)
+    return () => query.removeEventListener?.("change", sync)
+  }, [])
+
+  React.useEffect(() => {
+    if (paused || engaged || reduced) return
+    const timer = window.setInterval(() => stepRef.current(), intervalMs)
+    return () => window.clearInterval(timer)
+  }, [paused, engaged, reduced, intervalMs])
+
+  const handOver = () => setEngaged(true)
+
+  return {
+    handOver,
+    loopProps: {
+      "data-autoplay": engaged ? "handed-over" : reduced ? "static" : paused ? "paused" : "on",
+      onPointerEnter: () => setPaused(true),
+      onPointerLeave: () => setPaused(false),
+      onFocusCapture: () => setPaused(true),
+      onBlurCapture: () => setPaused(false),
+      onPointerDown: handOver,
+      onKeyDown: (event: React.KeyboardEvent) => {
+        if (event.key !== "Tab") handOver()
+      },
+    },
+  }
+}
+
 export function SizeMeterExample() {
-  const [size, setSize] = useState(184)
+  const [index, setIndex] = React.useState(0)
+  const loop = useLivingLoop(() => {
+    setIndex((value) => (value + 1) % SIZES.length)
+  })
+
   return (
-    <div className="grid w-full max-w-md gap-4">
-      <SizeMeter size={size} budget={250} />
-      <div className="flex items-center gap-2">
-        <button
-          type="button"
-          aria-label="Decrease size"
-          onClick={() => setSize((value) => Math.max(0, value - 20))}
-          className="inline-flex size-8 items-center justify-center rounded-lg border border-border/35 bg-card text-foreground transition-colors duration-150 ease-[var(--ease-snappy)] hover:bg-accent focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none"
-        >
-          <Minus size={14} weight="light" aria-hidden />
-        </button>
-        <button
-          type="button"
-          aria-label="Increase size"
-          onClick={() => setSize((value) => Math.min(320, value + 20))}
-          className="inline-flex size-8 items-center justify-center rounded-lg border border-border/35 bg-card text-foreground transition-colors duration-150 ease-[var(--ease-snappy)] hover:bg-accent focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none"
-        >
-          <Plus size={14} weight="light" aria-hidden />
-        </button>
-        <span className="text-xs font-normal text-muted-foreground">Simulate bundle growth</span>
-      </div>
+    <div {...loop.loopProps} className="grid w-full max-w-md gap-4">
+      <SizeMeter size={SIZES[index]} budget={250} />
       <SizeMeter label="Initial JS" size={96} budget={120} unit="KB" />
     </div>
   )

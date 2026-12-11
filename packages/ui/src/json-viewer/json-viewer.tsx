@@ -20,13 +20,22 @@ function JsonValue({ value, depth }: { value: unknown; depth: number }) {
           type="button"
           aria-expanded={open}
           onClick={() => setOpen((v) => !v)}
-          className="inline-flex items-center gap-1 outline-none focus-visible:ring-2 focus-visible:ring-ring/50 rounded"
+          className="inline-flex items-center gap-1 rounded px-0.5 outline-none transition-[background-color,color] duration-200 ease-[var(--ease-snappy)] hover:bg-muted/60 focus-visible:bg-muted/60 focus-visible:ring-3 focus-visible:ring-ring/50 active:bg-muted motion-reduce:transition-none"
         >
-          <ChevronRightIcon className={cn("size-3.5 text-muted-foreground transition-transform duration-300 ease-[var(--ease-smooth)]", open && "rotate-90")} />
+          <ChevronRightIcon className={cn("size-3.5 text-muted-foreground transition-transform duration-300 ease-[var(--ease-smooth)] motion-reduce:transition-none", open && "rotate-90")} />
           <span className="text-muted-foreground">[{value.length}]</span>
         </button>
-        {open ? (
-          <span className="block pl-5">
+        <span
+          inert={!open}
+          data-open={open || undefined}
+          className={cn(
+            "grid transition-[grid-template-rows,opacity] duration-[var(--duration-layout)] ease-[var(--ease-smooth)] motion-reduce:transition-none",
+            open
+              ? "opacity-100 [grid-template-rows:1fr] [visibility:visible]"
+              : "pointer-events-none opacity-0 [grid-template-rows:0fr] [visibility:hidden]",
+          )}
+        >
+          <span className="block min-h-0 overflow-hidden pl-5">
             {value.map((item, index) => (
               <span key={index} className="block">
                 <JsonValue value={item} depth={depth + 1} />
@@ -34,7 +43,7 @@ function JsonValue({ value, depth }: { value: unknown; depth: number }) {
               </span>
             ))}
           </span>
-        ) : null}
+        </span>
       </span>
     )
   }
@@ -48,13 +57,22 @@ function JsonValue({ value, depth }: { value: unknown; depth: number }) {
           type="button"
           aria-expanded={open}
           onClick={() => setOpen((v) => !v)}
-          className="inline-flex items-center gap-1 outline-none focus-visible:ring-2 focus-visible:ring-ring/50 rounded"
+          className="inline-flex items-center gap-1 rounded px-0.5 outline-none transition-[background-color,color] duration-200 ease-[var(--ease-snappy)] hover:bg-muted/60 focus-visible:bg-muted/60 focus-visible:ring-3 focus-visible:ring-ring/50 active:bg-muted motion-reduce:transition-none"
         >
-          <ChevronRightIcon className={cn("size-3.5 text-muted-foreground transition-transform duration-300 ease-[var(--ease-smooth)]", open && "rotate-90")} />
+          <ChevronRightIcon className={cn("size-3.5 text-muted-foreground transition-transform duration-300 ease-[var(--ease-smooth)] motion-reduce:transition-none", open && "rotate-90")} />
           <span className="text-muted-foreground">{"{...}"}</span>
         </button>
-        {open ? (
-          <span className="block pl-5">
+        <span
+          inert={!open}
+          data-open={open || undefined}
+          className={cn(
+            "grid transition-[grid-template-rows,opacity] duration-[var(--duration-layout)] ease-[var(--ease-smooth)] motion-reduce:transition-none",
+            open
+              ? "opacity-100 [grid-template-rows:1fr] [visibility:visible]"
+              : "pointer-events-none opacity-0 [grid-template-rows:0fr] [visibility:hidden]",
+          )}
+        >
+          <span className="block min-h-0 overflow-hidden pl-5">
             {entries.map(([entryKey, entryValue], index) => (
               <span key={entryKey} className="block">
                 <span className="text-foreground">"{entryKey}"</span>
@@ -64,7 +82,7 @@ function JsonValue({ value, depth }: { value: unknown; depth: number }) {
               </span>
             ))}
           </span>
-        ) : null}
+        </span>
       </span>
     )
   }
@@ -89,7 +107,7 @@ function JsonViewer({
       {title ? (
         <p className="px-4 pt-3 text-sm font-normal text-foreground">{title}</p>
       ) : null}
-      <pre className="max-h-80 overflow-auto px-4 py-3 font-dotmatrix text-xs leading-relaxed">
+      <pre className="max-h-80 overflow-auto overscroll-contain px-4 py-3 font-dotmatrix text-xs leading-relaxed">
         <JsonValue value={data} depth={0} />
       </pre>
     </div>

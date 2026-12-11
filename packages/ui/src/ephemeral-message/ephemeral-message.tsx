@@ -224,7 +224,10 @@ function EphemeralMessage({
       data-slot="ephemeral-message"
       data-swiping={dragging || undefined}
       data-held={held || undefined}
+      data-expiring={fading || undefined}
+      tabIndex={0}
       role="status"
+
       onMouseEnter={() => {
         hoverRef.current = true
         pause()
@@ -242,11 +245,11 @@ function EphemeralMessage({
       style={{
         transform: `translateX(${dragX}px)`,
         transition: dragging
-          ? "opacity 300ms var(--ease-snappy)"
-          : "transform 180ms var(--ease-snappy), opacity 300ms var(--ease-snappy)",
+          ? "opacity 300ms var(--ease-exit)"
+          : "transform 180ms var(--ease-snappy), opacity 300ms var(--ease-exit)",
       }}
       className={cn(
-        "relative overflow-hidden rounded-lg bg-secondary px-3 py-2.5 text-sm font-normal text-foreground shadow-[var(--shadow-surface)] [touch-action:pan-y]",
+        "relative overflow-hidden rounded-lg bg-secondary px-3 py-2.5 text-sm font-normal text-foreground shadow-[var(--shadow-surface)] outline-none [touch-action:pan-y] focus-visible:ring-3 focus-visible:ring-ring/50 motion-reduce:transition-none",
         fading ? "opacity-0" : "opacity-100",
         className,
       )}

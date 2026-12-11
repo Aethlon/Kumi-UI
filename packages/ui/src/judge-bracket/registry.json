@@ -6,7 +6,7 @@
   "description": "Head-to-head LLM judge bracket with side-by-side comparison.",
   "category": "Intelligence",
   "version": "0.1.0",
-  "status": "ready",
+  "status": "stable",
   "files": [
     {
       "path": "packages/ui/src/judge-bracket/judge-bracket.tsx",
@@ -19,5 +19,7 @@
     "keyboardNavigation": true,
     "responsive": true,
     "reducedMotion": true
-  }
+  },
+  "dependencies": ["@phosphor-icons/react"],
+  "registryDependencies": ["@kumi/utils", "@kumi/badge"]
 }

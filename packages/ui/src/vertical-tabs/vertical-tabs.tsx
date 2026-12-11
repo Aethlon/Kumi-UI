@@ -66,7 +66,7 @@ function VerticalTabsTrigger({
 
 function VerticalTabsContent({ className, ...props }: VerticalTabsContentProps) {
   return (
-    <TabsContent data-slot="vertical-tabs-content" className={className} {...props} />
+    <TabsContent data-slot="vertical-tabs-content" className={cn("s02-list-in", className)} {...props} />
   )
 }
 

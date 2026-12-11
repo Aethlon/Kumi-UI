@@ -32,4 +32,18 @@ describe("DensityTable", () => {
     expect(onDensityChange).toHaveBeenLastCalledWith("compact")
     expect(screen.getByText("Reflow oven M2")).toBeTruthy()
   })
+
+  it("gives density switches a 44px target and pairs status colour with a printed word", () => {
+    render(
+      <DensityTable
+        columns={[{ key: "status", label: "Status", kind: "status" }]}
+        rows={[{ id: "r1", status: "Live" }]}
+      />,
+    )
+    expect(screen.getByRole("button", { name: "Compact" }).className).toContain("min-h-11")
+    const badge = screen.getByText("Live")
+    expect(badge.textContent).toContain("Live")
+    expect(badge.querySelector("span")).toBeTruthy()
+    expect(badge.querySelector("span")?.className).toContain("bg-rx-emerald")
+  })
 })

@@ -75,7 +75,7 @@ function SecretInput({
   const toggleName = toggleLabel ?? (visible ? "Hide secret" : "Show secret")
 
   return (
-    <div data-slot="secret-input" className={cn(secretInputVariants({ size }), className)}>
+    <div data-slot="secret-input" data-strength={score} data-visible={visible || undefined} data-invalid={error ? true : undefined} className={cn(secretInputVariants({ size }), className)}>
       {label ? (
         <Label htmlFor={id}>
           {label}
@@ -114,12 +114,16 @@ function SecretInput({
           type="button"
           variant="ghost"
           size="icon-sm"
-          className="mr-1 shrink-0 text-muted-foreground hover:text-foreground"
+          className="mr-1 min-h-11 min-w-11 shrink-0 touch-manipulation text-muted-foreground transition-[background-color,color,transform] duration-150 ease-[var(--ease-snappy)] hover:text-foreground focus-visible:text-foreground active:scale-[0.98] motion-reduce:transition-none sm:min-h-9 sm:min-w-9"
           aria-label={toggleName}
           aria-pressed={visible}
           onClick={() => setVisible((current) => !current)}
         >
-          {visible ? <EyeSlash size={16} weight="light" /> : <Eye size={16} weight="light" />}
+          {visible ? (
+            <EyeSlash key="hide" size={16} weight="light" className="s02-pop-in" />
+          ) : (
+            <Eye key="show" size={16} weight="light" className="s02-pop-in" />
+          )}
         </Button>
       </div>
       {showStrength ? (
@@ -128,20 +132,33 @@ function SecretInput({
           aria-label={"Secret strength: " + strengthLabel}
           className={cn("mt-1 gap-0", indicatorClasses[score])}
         >
-          <ProgressLabel className="font-dotmatrix text-xs text-muted-foreground">
+          <ProgressLabel key={strengthLabel} className="s02-pop-in font-dotmatrix text-xs text-muted-foreground transition-colors duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none">
             {"Strength · " + strengthLabel}
           </ProgressLabel>
         </Progress>
       ) : null}
-      {error ? (
-        <p id={errorId} role="alert" className="text-xs font-normal text-destructive">
-          {error}
-        </p>
-      ) : hint ? (
-        <p id={hintId} className="text-xs font-normal text-muted-foreground">
-          {hint}
-        </p>
-      ) : null}
+      <div
+        data-slot="secret-input-message"
+        data-open={error || hint ? true : undefined}
+        className={cn(
+          "grid transition-[grid-template-rows,opacity] duration-200 ease-[var(--ease-smooth)] motion-reduce:transition-none",
+          error || hint ? "[grid-template-rows:1fr] opacity-100" : "[grid-template-rows:0fr] opacity-0",
+        )}
+      >
+        <div className="min-h-0 overflow-hidden">
+          {error ? (
+            <p id={errorId} role="alert" className="text-xs font-normal text-destructive">
+              {error}
+            </p>
+          ) : hint ? (
+            <p id={hintId} className="text-xs font-normal text-muted-foreground">
+              {hint}
+            </p>
+          ) : (
+            <span aria-hidden className="block text-xs">&nbsp;</span>
+          )}
+        </div>
+      </div>
     </div>
   )
 }

@@ -97,7 +97,7 @@ function UptimeStrip({
 
   const activeIndex = hovered ?? selected ?? cells.length - 1
   const activeDay = cells[activeIndex]
-  const cellHeight = size === "sm" ? "h-6" : size === "lg" ? "h-10" : "h-8"
+  const cellHeight = size === "sm" ? "h-11 sm:h-6" : size === "lg" ? "h-11 sm:h-10" : "h-11 sm:h-8"
 
   const describe = (day: UptimeStripDay, index: number) => {
     const fallback = new Date(end.getTime() - (cells.length - 1 - index) * DAY_MS)
@@ -132,7 +132,8 @@ function UptimeStrip({
       <div
         role="group"
         aria-label={`${title}: ${summary} over ${cells.length} days`}
-        className="flex gap-[3px]"
+        onMouseLeave={() => setHovered(null)}
+        className="s02-overlay-in flex gap-[3px]"
       >
         {cells.map((day, index) => (
           <button
@@ -157,7 +158,7 @@ function UptimeStrip({
               onDaySelect?.(day, index)
             }}
             className={cn(
-              "min-w-0 flex-1 rounded-sm transition-[opacity,transform] duration-150 ease-[var(--ease-snappy)] hover:-translate-y-0.5 hover:opacity-80 focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none motion-reduce:transform-none",
+              "min-h-11 min-w-0 flex-1 rounded-sm transition-[opacity,transform] duration-150 ease-[var(--ease-snappy)] hover:-translate-y-0.5 hover:opacity-80 focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none active:scale-95 motion-reduce:transition-none motion-reduce:transform-none sm:min-h-0",
               STATUS_CLASS[day.status],
               cellHeight,
               selected === index && "ring-2 ring-ring/70 ring-offset-1 ring-offset-card",

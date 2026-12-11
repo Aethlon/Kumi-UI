@@ -36,6 +36,11 @@ function SignalChart({
   ...props
 }: SignalChartProps & SignalChartVariantProps) {
   const [activeIndex, setActiveIndex] = React.useState<number | null>(null)
+  const [mounted, setMounted] = React.useState(false)
+
+  React.useEffect(() => {
+    setMounted(true)
+  }, [])
 
   const { minValue, maxValue } = React.useMemo(() => {
     const values = data.map((point) => point.value)
@@ -65,6 +70,7 @@ function SignalChart({
   return (
     <div
       data-slot="signal-chart"
+      data-mounted={mounted || undefined}
       className={cn(signalChartVariants({ variant, size }), className)}
       {...props}
     >
@@ -79,7 +85,10 @@ function SignalChart({
         <p className="py-2 text-sm font-normal text-muted-foreground">{emptyLabel}</p>
       ) : (
         <>
-          <div className="overflow-x-auto" onMouseLeave={() => setActiveIndex(null)}>
+          <div
+            className="overflow-x-auto overscroll-contain"
+            onMouseLeave={() => setActiveIndex(null)}
+          >
             <svg
               viewBox={`0 0 ${WIDTH} ${HEIGHT}`}
               role="img"
@@ -144,6 +153,13 @@ function SignalChart({
                   strokeWidth={2}
                   strokeLinejoin="round"
                   strokeLinecap="round"
+                  pathLength={1}
+                  strokeDasharray={1}
+                  style={{
+                    strokeDashoffset: mounted ? 0 : 1,
+                    transition: "stroke-dashoffset 300ms var(--ease-smooth)",
+                  }}
+                  className="motion-reduce:transition-none"
                 />
               ) : null}
 
@@ -160,7 +176,7 @@ function SignalChart({
                       tabIndex={0}
                       role="button"
                       aria-label={`${point.label}: ${formatValue(point.value)}${unit}, ${above ? "above" : "below"} threshold`}
-                      className="cursor-pointer outline-none"
+                      className="cursor-pointer outline-none focus-visible:outline-2 focus-visible:outline-ring"
                       onMouseEnter={() => setActiveIndex(index)}
                       onFocus={() => setActiveIndex(index)}
                       onBlur={() => setActiveIndex(null)}
@@ -175,7 +191,7 @@ function SignalChart({
                       stroke="var(--card)"
                       strokeWidth={1.5}
                       pointerEvents="none"
-                      className="transition-all duration-200 ease-[var(--ease-snappy)]"
+                      className="transition-all duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none"
                     />
                     <text
                       x={xFor(index)}
@@ -197,7 +213,11 @@ function SignalChart({
           <div aria-live="polite" className="min-h-10">
             {active ? (
               <p className="flex flex-wrap items-baseline gap-x-2.5 gap-y-0.5">
-                <span className="text-sm font-normal text-foreground">{active.label}</span>
+                <span
+                  key={`${active.label}-${active.value}`}
+                  className="inline-flex items-baseline gap-x-2.5 animate-[s02-fade-in_180ms_var(--ease-snappy)] motion-reduce:animate-none"
+                >
+                  <span className="text-sm font-normal text-foreground">{active.label}</span>
                 <span className="font-dotmatrix text-xs text-muted-foreground tabular-nums">
                   {formatValue(active.value)}
                   {unit ? ` ${unit.toUpperCase()}` : ""}
@@ -209,11 +229,12 @@ function SignalChart({
                   )}
                 >
                   {active.value > threshold ? "Above" : "Below"} threshold
+                  </span>
                 </span>
               </p>
             ) : (
               <p className="text-xs font-normal text-muted-foreground">
-                Hover a point to check it against the threshold.
+                Hover or focus a point to check it against the threshold.
               </p>
             )}
           </div>

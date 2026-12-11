@@ -11,28 +11,71 @@ const MILESTONES: MilestoneItem[] = [
   { id: "review", label: "Launch review", date: "30 May", status: "upcoming", position: 100 },
 ]
 
+/* Living preview: walks the selected milestone every 2.6s so the detail
+   panel follows. Pauses on hover/focus, hands over permanently on the first
+   diamond interaction, static under prefers-reduced-motion. */
+function useLivingLoop(step: () => void, intervalMs = 2600) {
+  const stepRef = React.useRef(step)
+  stepRef.current = step
+  const [paused, setPaused] = React.useState(false)
+  const [engaged, setEngaged] = React.useState(false)
+  const [reduced, setReduced] = React.useState(false)
+
+  React.useEffect(() => {
+    const query = window.matchMedia?.("(prefers-reduced-motion: reduce)")
+    if (!query) return
+    const sync = () => setReduced(query.matches)
+    sync()
+    query.addEventListener?.("change", sync)
+    return () => query.removeEventListener?.("change", sync)
+  }, [])
+
+  React.useEffect(() => {
+    if (paused || engaged || reduced) return
+    const timer = window.setInterval(() => stepRef.current(), intervalMs)
+    return () => window.clearInterval(timer)
+  }, [paused, engaged, reduced, intervalMs])
+
+  const handOver = () => setEngaged(true)
+
+  return {
+    handOver,
+    loopProps: {
+      "data-autoplay": engaged ? "handed-over" : reduced ? "static" : paused ? "paused" : "on",
+      onPointerEnter: () => setPaused(true),
+      onPointerLeave: () => setPaused(false),
+      onFocusCapture: () => setPaused(true),
+      onBlurCapture: () => setPaused(false),
+      onPointerDown: handOver,
+      onKeyDown: (event: React.KeyboardEvent) => {
+        if (event.key !== "Tab") handOver()
+      },
+    },
+  }
+}
+
 function MilestoneBarExample() {
-  const [showDates, setShowDates] = React.useState(true)
-  const milestones = showDates
-    ? MILESTONES
-    : MILESTONES.map((milestone) => ({ ...milestone, date: undefined }))
+  const [selectedId, setSelectedId] = React.useState<string>("beta")
+  const indexRef = React.useRef(MILESTONES.findIndex((m) => m.id === "beta"))
+  const loop = useLivingLoop(() => {
+    indexRef.current = (indexRef.current + 1) % MILESTONES.length
+    setSelectedId(MILESTONES[indexRef.current].id)
+  })
 
   return (
-    <div className="grid w-full max-w-2xl gap-4">
-      <MilestoneBar label="Product launch" milestones={milestones} />
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <button
-          type="button"
-          aria-pressed={showDates}
-          onClick={() => setShowDates((s) => !s)}
-          className="rounded-lg border border-border/35 bg-muted/50 px-2.5 py-1.5 text-xs font-normal text-foreground transition-colors duration-150 ease-[var(--ease-snappy)] outline-none hover:bg-muted focus-visible:ring-3 focus-visible:ring-ring/50"
-        >
-          {showDates ? "Dates shown" : "Dates hidden"}
-        </button>
-        <span className="font-dotmatrix text-xs text-muted-foreground tabular-nums">
-          Select a diamond for detail
-        </span>
-      </div>
+    <div {...loop.loopProps} className="grid w-full max-w-2xl gap-4">
+      <MilestoneBar
+        label="Product launch"
+        milestones={MILESTONES}
+        selectedId={selectedId}
+        onSelect={(milestone) => {
+          loop.handOver()
+          setSelectedId(milestone.id)
+        }}
+      />
+      <p className="font-dotmatrix text-xs text-muted-foreground tabular-nums">
+        SELECT A DIAMOND FOR DETAIL
+      </p>
     </div>
   )
 }

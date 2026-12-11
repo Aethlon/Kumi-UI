@@ -2,6 +2,7 @@ import { cleanup, fireEvent, render, screen } from "@testing-library/react"
 import { afterEach, describe, expect, it, vi } from "vitest"
 
 import { PulseGraph } from "./pulse-graph"
+import Example from "./examples/pulse-graph"
 
 afterEach(cleanup)
 
@@ -24,6 +25,20 @@ describe("PulseGraph", () => {
 
     fireEvent.click(screen.getByRole("button", { name: "Run pulse" }))
     expect(onRunningChange).toHaveBeenCalledWith(true)
+  })
+
+  it("gives the run toggle a 44px target", () => {
+    render(<PulseGraph bpm={72} running />)
+    expect(screen.getByRole("button", { name: "Pause pulse" }).className).toContain("min-h-11")
+  })
+
+  it("hands the living example over on first pointer interaction", () => {
+    const { container } = render(<Example />)
+    const stage = container.firstElementChild as HTMLElement
+    expect(stage.getAttribute("data-autoplay")).toBe("static")
+    expect(screen.getByText(/84 BPM - Alert/)).toBeTruthy()
+    fireEvent.pointerDown(stage)
+    expect(stage.getAttribute("data-autoplay")).toBe("handed-over")
   })
 
   it("renders static when animated is false", () => {

@@ -2,7 +2,7 @@ import { cva, type VariantProps } from "class-variance-authority"
 
 /* Tokens only: matte result surface, hairline ring, no palette utilities. */
 export const messageSearchVariants = cva(
-  "flex min-h-11 w-full min-w-0 items-start gap-2.5 rounded-lg px-3 py-2.5 text-left transition-[background-color,color] duration-200 ease-[var(--ease-snappy)] outline-none focus-visible:ring-3 focus-visible:ring-ring/50 motion-reduce:transition-none sm:min-h-0",
+  "flex min-h-11 w-full min-w-0 items-start gap-2.5 rounded-lg px-3 py-2.5 text-left transition-[background-color,color,transform] duration-[120ms] ease-[var(--ease-snappy)] outline-none focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-[0.99] motion-reduce:transition-none motion-reduce:active:scale-100 sm:min-h-0",
   {
     variants: {
       variant: {

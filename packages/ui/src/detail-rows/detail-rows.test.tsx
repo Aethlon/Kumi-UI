@@ -42,6 +42,19 @@ describe("DetailRows", () => {
     expect(screen.getByText("Belt swap due Friday")).toBeTruthy()
   })
 
+  it("stages the detail reveal with grid-rows and a 44px Details target", () => {
+    const { container } = render(<DetailRows columns={COLUMNS} rows={ROWS} renderDetail={renderDetail} />)
+    const section = container.querySelector('[data-slot="detail-rows-detail"]')
+    const reveal = container.querySelector('[data-slot="detail-rows-reveal"]')
+    expect(section?.hasAttribute("data-open")).toBe(false)
+    expect(reveal?.className).toContain("grid-rows-[0fr]")
+    const button = screen.getByRole("button", { name: "Show details for Conveyor belt 4" })
+    expect(button.className).toContain("min-h-11")
+    fireEvent.click(button)
+    expect(section?.getAttribute("data-open")).toBe("true")
+    expect(reveal?.className).toContain("grid-rows-[1fr]")
+  })
+
   it("renders the empty message for no rows", () => {
     render(<DetailRows columns={COLUMNS} rows={[]} renderDetail={renderDetail} />)
     expect(screen.getByText("No rows to show.")).toBeTruthy()

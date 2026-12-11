@@ -38,6 +38,7 @@ npx shadcn@latest add @kumi/reply-chain
 
 - Holding a row for 500ms selects it (enter selection) with a progress hairline along the row edge — the same outcome as a click, and the click after a committed hold is swallowed so `onSelect` never fires twice. Drift past 8px or Escape cancels; `Shift+F10` / ContextMenu on a focused row selects too.
 - Rows are at least 44px tall with 120ms press polish (scale 0.98); the current-step highlight transitions its colors when selection moves.
+- The example walks the current highlight down the chain every 2.6s, pauses on hover/focus, hands over permanently on selection, and stays static under `prefers-reduced-motion` (`data-autoplay`).
 
 ## Do / Don't
 

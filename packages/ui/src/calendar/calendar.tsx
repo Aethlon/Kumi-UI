@@ -4,15 +4,16 @@ import { DayPicker } from "react-day-picker"
 import { cn } from "@kumi/utils"
 
 /*
- * Calendar primitive on react-day-picker, tightened to 32px cells:
- * brand fill marks the selected day / range endpoints, a brand/10 tint
- * fills the range middle, today carries a small dot, and outside days
- * sit muted. `DatePicker` now lives in ./date-picker and is re-exported
- * here so existing imports from "./calendar" keep working.
+ * Calendar primitive on react-day-picker: 44px touch cells on small
+ * screens (32px from sm up), brand fill marks the selected day / range
+ * endpoints, a brand/10 tint fills the range middle, today carries a
+ * small dot plus the word-free "today" aria-current from DayPicker, and
+ * outside days sit muted. `DatePicker` now lives in ./date-picker and
+ * is re-exported here so existing imports from "./calendar" keep working.
  */
 
 const navButtonStyles =
-  "flex size-7 items-center justify-center rounded-lg text-muted-foreground outline-hidden transition-colors duration-200 ease-[var(--ease-snappy)] hover:bg-accent hover:text-accent-foreground focus-visible:ring-3 focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-40"
+  "flex size-11 items-center justify-center rounded-lg text-muted-foreground outline-hidden transition-[background-color,color,transform] duration-150 ease-[var(--ease-snappy)] motion-reduce:transition-none hover:bg-accent hover:text-accent-foreground active:scale-[0.98] focus-visible:ring-3 focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-40 sm:size-7"
 
 function Calendar({
   className,
@@ -29,22 +30,22 @@ function Calendar({
         months: "flex flex-row flex-wrap gap-x-6 gap-y-4",
         month: "min-w-56 space-y-3",
         month_caption: "relative flex h-7 items-center justify-center",
-        caption_label: "text-sm font-medium text-foreground",
+        caption_label: "text-sm font-normal text-foreground",
         nav: "pointer-events-none absolute inset-x-0 top-3 flex items-center justify-between",
         button_previous: cn(navButtonStyles, "pointer-events-auto"),
         button_next: cn(navButtonStyles, "pointer-events-auto"),
         month_grid: "w-full border-collapse",
         weekdays: "flex",
-        weekday: "flex h-7 w-8 items-center justify-center text-micro",
+        weekday: "flex h-11 w-11 items-center justify-center text-micro sm:h-7 sm:w-8",
         week: "flex w-full",
-        day: "relative flex size-8 items-center justify-center p-0 text-center",
+        day: "relative flex size-11 items-center justify-center p-0 text-center sm:size-8",
         day_button: cn(
-          "flex size-8 items-center justify-center rounded-lg text-sm font-normal text-foreground outline-hidden transition-colors duration-200 ease-[var(--ease-snappy)] hover:bg-accent hover:text-accent-foreground focus-visible:ring-3 focus-visible:ring-ring/50",
+          "flex size-11 touch-manipulation items-center justify-center rounded-lg text-sm font-normal text-foreground outline-hidden transition-[background-color,color,transform] duration-150 ease-[var(--ease-snappy)] motion-reduce:transition-none hover:bg-accent hover:text-accent-foreground active:scale-[0.98] focus-visible:ring-3 focus-visible:ring-ring/50 sm:size-8",
         ),
         selected:
           "[&>button]:bg-brand [&>button]:text-brand-foreground [&>button:hover]:bg-brand [&>button:hover]:text-brand-foreground",
         today:
-          "font-medium text-foreground after:absolute after:bottom-0.5 after:left-1/2 after:size-1 after:-translate-x-1/2 after:rounded-full after:bg-brand after:content-[''] [&>button]:font-medium",
+          "text-foreground after:absolute after:bottom-0.5 after:left-1/2 after:size-1 after:-translate-x-1/2 after:rounded-full after:bg-brand after:content-['']",
         outside: "opacity-40 [&>button]:text-muted-foreground",
         disabled: "pointer-events-none opacity-30",
         hidden: "invisible",

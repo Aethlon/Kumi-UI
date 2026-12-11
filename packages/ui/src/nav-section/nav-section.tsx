@@ -28,6 +28,8 @@ function NavSection({
   return (
     <div
       data-slot="nav-section"
+      data-variant={variant}
+      data-size={size}
       id={id}
       role="group"
       aria-labelledby={label ? labelId : undefined}

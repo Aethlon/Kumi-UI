@@ -42,11 +42,17 @@ describe("PulseCard", () => {
 })
 
 describe("PulseCard example", () => {
-  it("cycles statuses", async () => {
+  it("starts live and hands over permanently when the pulse toggle is used", async () => {
     const { default: Example } = await import("./examples/pulse-card")
-    render(<Example />)
+    const { container } = render(<Example />)
+    const stage = container.firstElementChild as HTMLElement
+    expect(stage.getAttribute("data-autoplay")).toBe("static")
     expect(screen.getByText(/STATUS LIVE/)).toBeTruthy()
-    fireEvent.click(screen.getByRole("button", { name: "Next status" }))
-    expect(screen.getByText(/STATUS OK/)).toBeTruthy()
+    const toggle = screen.getByRole("button", { name: "Stop pulse" })
+    expect(toggle.className).toContain("size-11")
+    fireEvent.click(toggle)
+    expect(screen.getByText(/STATUS LIVE/)).toBeTruthy()
+    expect(screen.getByText(/PULSE OFF/)).toBeTruthy()
+    expect(stage.getAttribute("data-autoplay")).toBe("handed-over")
   })
 })

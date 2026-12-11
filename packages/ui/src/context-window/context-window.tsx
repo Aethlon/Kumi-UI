@@ -138,7 +138,7 @@ function ContextWindow({
           <Button
             variant="secondary"
             size="sm"
-            className="ml-auto"
+            className="ml-auto max-sm:min-h-11"
             disabled={compacted || effective[targetIndex].tokens === 0}
             onClick={compact}
             aria-label={`Compact ${effective[targetIndex].label} by 60%`}
@@ -170,13 +170,13 @@ function ContextWindow({
               key={index}
               aria-hidden
               className={cn(
-                "s02-pop-in aspect-square rounded-[2px] transition-[background-color,opacity] duration-[var(--duration-layout)] ease-[var(--ease-smooth)]",
+                "s02-overlay-in aspect-square rounded-[2px] transition-[background-color,opacity] duration-[var(--duration-layout)] ease-[var(--ease-smooth)] motion-reduce:transition-none",
                 dimmed && "opacity-30",
                 segmentKey === null && "bg-muted",
               )}
               style={{
                 background: segmentKey ? colorById.get(segmentKey) : undefined,
-                animationDelay: `${(index % CELLS_PER_ROW) * 18}ms`,
+                animationDelay: `${(index % CELLS_PER_ROW) * 8}ms`,
               }}
             />
           )
@@ -203,8 +203,8 @@ function ContextWindow({
                     )
                   }
                   className={cn(
-                    "inline-flex items-center gap-1.5 rounded-md text-xs font-normal text-muted-foreground transition-colors duration-200 ease-[var(--ease-snappy)] outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50",
-                    (isolated || hoveredId === segment.id) && "text-foreground",
+                    "inline-flex min-h-11 items-center gap-1.5 rounded-md px-2 text-xs font-normal text-muted-foreground transition-[color,background-color,transform] duration-200 ease-[var(--ease-snappy)] outline-none hover:bg-accent/60 hover:text-foreground active:scale-[0.98] focus-visible:ring-3 focus-visible:ring-ring/50 motion-reduce:transition-none motion-reduce:active:scale-100",
+                    (isolated || hoveredId === segment.id) && "bg-accent/50 text-foreground",
                   )}
                 >
                   <span

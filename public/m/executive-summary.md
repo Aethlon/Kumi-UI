@@ -53,6 +53,12 @@ Slots: `executive-summary`, `executive-summary-metric` (`data-trend`), `executiv
 - Values are dotmatrix tabular text; labels truncate safely at 390px.
 - The open count is a `role="status"` readout.
 
+## Motion & touch
+
+- Metric tiles and highlight bullets stage in once with `s02-list-in` (≤300ms stagger); the CTA keeps the shared Button press/focus treatment with a 44px touch target (`min-h-11`), and the open count fades in with `s02-overlay-in`.
+- Trend hues (`--rx-emerald` up, `--rx-rose` down) sit on the glyph beside the printed delta and an sr-only "Trend up/down/flat" word — never colour alone. Everything collapses to the end state under `prefers-reduced-motion`.
+- The example autoplays a calm 2.6s cycle of headline/metric scenarios, pauses on hover/focus, hands over permanently on interaction, and stays static under reduced motion.
+
 ## Do / don't
 
 - Do cap metrics at four — a fifth number dilutes the hero.

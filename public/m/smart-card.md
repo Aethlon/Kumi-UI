@@ -46,6 +46,10 @@ The meter is a `progressbar` with an announced value. Apply, dismiss, and undo
 are real buttons with visible focus rings. The status after an action is text,
 not color alone.
 
+## Motion
+
+- Confidence fill tweens width; the applied/dismissed footer cross-fades in and is announced politely. All motion collapses under `prefers-reduced-motion`.
+
 ## Do / Don't
 
 - Do pass a real, evidence-based confidence.

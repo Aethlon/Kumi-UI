@@ -3,6 +3,8 @@ import * as React from "react"
 import { DeployProgress } from "@kumi/ui/deploy-progress"
 import type { DeployStep } from "@kumi/ui/deploy-progress"
 
+const LOOP_MS = 2600
+
 const INITIAL_STEPS: DeployStep[] = [
   { id: "build", label: "Build", status: "complete", duration: "2m 14s", detail: "Image built and cached" },
   { id: "test", label: "Test", status: "complete", duration: "4m 02s", detail: "312 passed, 0 failed" },
@@ -21,12 +23,47 @@ function advance(steps: DeployStep[]): DeployStep[] {
   })
 }
 
+function useReducedMotion() {
+  const [reduced, setReduced] = React.useState<boolean>(() =>
+    typeof window !== "undefined" && typeof window.matchMedia === "function"
+      ? window.matchMedia("(prefers-reduced-motion: reduce)").matches
+      : false,
+  )
+  React.useEffect(() => {
+    if (typeof window.matchMedia !== "function") return
+    const mq = window.matchMedia("(prefers-reduced-motion: reduce)")
+    const onChange = (event: MediaQueryListEvent) => setReduced(event.matches)
+    mq.addEventListener?.("change", onChange)
+    return () => mq.removeEventListener?.("change", onChange)
+  }, [])
+  return reduced
+}
+
 function DeployProgressExample() {
   const [steps, setSteps] = React.useState<DeployStep[]>(INITIAL_STEPS)
   const [selected, setSelected] = React.useState("none")
+  const [auto, setAuto] = React.useState(true)
+  const [paused, setPaused] = React.useState(false)
+  const reduced = useReducedMotion()
   const done = steps.filter((step) => step.status === "complete").length
+
+  React.useEffect(() => {
+    if (!auto || paused || reduced) return
+    const id = window.setInterval(() => {
+      setSteps((prev) => (prev.every((step) => step.status === "complete") ? INITIAL_STEPS : advance(prev)))
+    }, LOOP_MS)
+    return () => window.clearInterval(id)
+  }, [auto, paused, reduced])
+
   return (
-    <div className="flex w-full max-w-md flex-col gap-3">
+    <div
+      className="flex w-full max-w-md flex-col gap-3"
+      onPointerEnter={() => setPaused(true)}
+      onPointerLeave={() => setPaused(false)}
+      onFocusCapture={() => setPaused(true)}
+      onBlurCapture={() => setPaused(false)}
+      onClickCapture={() => setAuto(false)}
+    >
       <DeployProgress
         steps={steps}
         onAdvance={() => setSteps((prev) => advance(prev))}

@@ -33,6 +33,7 @@ function MemoryCard({
   return (
     <div
       data-slot="memory-card"
+      data-type={type}
       className={cn(
         "flex w-full max-w-md flex-col gap-2.5 rounded-2xl bg-card p-4 shadow-[var(--shadow-card)]",
         className,
@@ -49,12 +50,24 @@ function MemoryCard({
           {[source, updated].filter(Boolean).join(" · ")}
         </p>
         {onEdit ? (
-          <Button variant="ghost" size="icon-xs" onClick={onEdit} aria-label="Edit memory">
+          <Button
+            variant="ghost"
+            size="icon-xs"
+            onClick={onEdit}
+            aria-label="Edit memory"
+            className="min-h-11 min-w-11 touch-manipulation transition-[background-color,color,transform] duration-150 ease-[var(--ease-snappy)] active:scale-[0.98] motion-reduce:transition-none motion-reduce:active:scale-100"
+          >
             <PencilSimple size={14} weight="light" />
           </Button>
         ) : null}
         {onForget ? (
-          <Button variant="ghost" size="icon-xs" onClick={onForget} aria-label="Forget memory">
+          <Button
+            variant="ghost"
+            size="icon-xs"
+            onClick={onForget}
+            aria-label="Forget memory"
+            className="min-h-11 min-w-11 touch-manipulation transition-[background-color,color,transform] duration-150 ease-[var(--ease-snappy)] active:scale-[0.98] motion-reduce:transition-none motion-reduce:active:scale-100"
+          >
             <XIcon className="size-3.5" />
           </Button>
         ) : null}

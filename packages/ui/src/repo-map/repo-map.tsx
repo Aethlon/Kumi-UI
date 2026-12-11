@@ -22,21 +22,26 @@ function RepoMap({
   title = "Repository map",
   subtitle,
   showTelemetry = true,
+  selectedPath,
+  onSelectPath,
   className,
 }: {
   files: RepoMapFile[]
   title?: string
   subtitle?: string
   showTelemetry?: boolean
+  selectedPath?: string | null
+  onSelectPath?: (path: string) => void
   className?: string
 }) {
-  const [selectedPath, setSelectedPath] = React.useState<string | null>(
+  const [internalSelectedPath, setInternalSelectedPath] = React.useState<string | null>(
     () => files.find((f) => f.agent)?.path ?? files[0]?.path ?? null,
   )
+  const activePath = selectedPath ?? internalSelectedPath
   const totalLines = Math.max(1, files.reduce((sum, f) => sum + f.lines, 0))
   const editedCount = files.filter((f) => f.edited).length
   const activeAgents = new Set(files.map((f) => f.agent).filter(Boolean)).size
-  const selected = files.find((f) => f.path === selectedPath)
+  const selected = files.find((f) => f.path === activePath)
 
   return (
     <AgentSurface
@@ -70,16 +75,19 @@ function RepoMap({
       <div className="flex min-h-36 flex-wrap gap-1.5">
         {files.map((file) => {
           const pct = Math.max(14, (file.lines / totalLines) * 100)
-          const active = file.path === selectedPath
+          const active = file.path === activePath
           return (
             <button
               key={file.path}
               type="button"
               aria-pressed={active}
-              onClick={() => setSelectedPath(file.path)}
+              onClick={() => {
+                setInternalSelectedPath(file.path)
+                onSelectPath?.(file.path)
+              }}
               style={{ flex: `${pct} 1 ${Math.max(96, pct * 2)}px` }}
               className={cn(
-                "flex min-h-16 flex-col justify-between rounded-lg p-2.5 text-left transition-all duration-200 outline-none focus-visible:ring-3 focus-visible:ring-ring/50",
+                "flex min-h-16 flex-col justify-between rounded-lg p-2.5 text-left transition-[background-color,color,transform,box-shadow] duration-200 ease-[var(--ease-snappy)] outline-none hover:bg-muted/55 focus-visible:bg-muted/55 focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-[0.99] motion-reduce:transition-none motion-reduce:active:scale-100",
                 file.edited
                   ? "bg-muted/85 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--foreground)_28%,transparent)]"
                   : "bg-muted/35 hover:bg-muted/55",
@@ -106,7 +114,11 @@ function RepoMap({
       </div>
 
       {selected ? (
-        <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg bg-muted/40 px-3 py-2 text-xs">
+        <div
+          aria-live="polite"
+          data-selected-path={selected.path}
+          className="flex flex-wrap items-center justify-between gap-2 rounded-lg bg-muted/40 px-3 py-2 text-xs transition-[background-color,opacity] duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none"
+        >
           <span className="truncate font-dotmatrix text-foreground">{selected.path}</span>
           <span className="font-dotmatrix text-muted-foreground tabular-nums">
             {selected.lines} LINES{selected.agent ? ` · ACTIVE: ${selected.agent}` : ""}

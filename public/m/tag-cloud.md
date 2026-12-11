@@ -39,6 +39,10 @@ import { TagCloud } from "@kumi/ui/tag-cloud"
 
 - Chip hover lift is an eased snappy tween, disabled under reduced motion.
 
+## Interaction
+
+- Tags are 44px tall on touch widths with press feedback and a focus ring. Selection is exposed with aria-pressed on buttons and aria-current on links, never by colour alone.
+
 ## When to use
 
 - Taxonomies, topic browsing, filter facets where every tag is a destination.

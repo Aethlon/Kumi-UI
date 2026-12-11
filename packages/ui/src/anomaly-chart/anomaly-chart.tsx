@@ -34,6 +34,12 @@ function AnomalyChart({
   ...props
 }: AnomalyChartProps & AnomalyChartVariantProps) {
   const [activeIndex, setActiveIndex] = React.useState<number | null>(null)
+  const [drawn, setDrawn] = React.useState(false)
+
+  React.useEffect(() => {
+    const frame = window.requestAnimationFrame(() => setDrawn(true))
+    return () => window.cancelAnimationFrame(frame)
+  }, [])
 
   const { minValue, maxValue, mean } = React.useMemo(() => {
     const values = data.map((point) => point.value)
@@ -79,7 +85,10 @@ function AnomalyChart({
         <p className="py-2 text-sm font-normal text-muted-foreground">{emptyLabel}</p>
       ) : (
         <>
-          <div className="overflow-x-auto" onMouseLeave={() => setActiveIndex(null)}>
+          <div
+            className="overflow-x-auto overscroll-contain"
+            onMouseLeave={() => setActiveIndex(null)}
+          >
             <svg
               viewBox={`0 0 ${WIDTH} ${HEIGHT}`}
               role="img"
@@ -143,6 +152,10 @@ function AnomalyChart({
                   strokeWidth={2}
                   strokeLinejoin="round"
                   strokeLinecap="round"
+                  pathLength={1}
+                  strokeDasharray={1}
+                  strokeDashoffset={drawn ? 0 : 1}
+                  className="transition-[stroke-dashoffset] duration-300 ease-[var(--ease-smooth)] motion-reduce:transition-none"
                 />
               ) : null}
 
@@ -151,16 +164,21 @@ function AnomalyChart({
                 const x = xFor(index)
                 const y = yFor(point.value)
                 return (
-                  <g key={`${point.label}-${index}`}>
+                  <g
+                    key={`${point.label}-${index}`}
+                    className="s02-overlay-in"
+                    style={{ animationDelay: `${Math.min(index * 30, 240)}ms` }}
+                  >
                     <circle
                       cx={x}
                       cy={y}
-                      r={12}
+                      r={22}
                       fill="transparent"
+                      stroke="transparent"
                       tabIndex={0}
                       role="button"
                       aria-label={`${point.label}: ${formatValue(point.value)}${unit}, ${point.anomaly ? "anomaly" : "normal"}`}
-                      className="cursor-pointer outline-none"
+                      className="cursor-pointer outline-none focus-visible:[stroke:var(--brand)]"
                       onMouseEnter={() => setActiveIndex(index)}
                       onFocus={() => setActiveIndex(index)}
                       onBlur={() => setActiveIndex(null)}
@@ -177,7 +195,7 @@ function AnomalyChart({
                           stroke="var(--rx-rose)"
                           strokeWidth={1.6}
                           pointerEvents="none"
-                          className="transition-all duration-200 ease-[var(--ease-snappy)]"
+                          className="transition-[r,opacity] duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none"
                         />
                         <path
                           d={`M ${x} ${y - 26} L ${x + 6} ${y - 19} L ${x} ${y - 12} L ${x - 6} ${y - 19} Z`}
@@ -194,7 +212,7 @@ function AnomalyChart({
                       stroke="var(--card)"
                       strokeWidth={1.5}
                       pointerEvents="none"
-                      className="transition-all duration-200 ease-[var(--ease-snappy)]"
+                      className="transition-[r,opacity] duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none"
                     />
                     <text
                       x={x}
@@ -215,7 +233,10 @@ function AnomalyChart({
 
           <div aria-live="polite" className="min-h-10">
             {active ? (
-              <div className="flex flex-wrap items-baseline gap-x-2.5 gap-y-0.5">
+              <div
+                key={`${active.label}-${active.value}`}
+                className="s02-overlay-in flex flex-wrap items-baseline gap-x-2.5 gap-y-0.5"
+              >
                 <p className="text-sm font-normal text-foreground">{active.label}</p>
                 <p className="font-dotmatrix text-xs text-muted-foreground tabular-nums">
                   {formatValue(active.value)}

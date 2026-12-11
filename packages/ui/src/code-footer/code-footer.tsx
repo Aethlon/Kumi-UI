@@ -37,16 +37,16 @@ function CodeFooter({
       className={cn(codeFooterVariants({ variant, density }), className)}
       {...props}
     >
-      <span aria-label={`Line ${cursorLine}, column ${cursorColumn}`}>
+      <span key={`${cursorLine}:${cursorColumn}`} className="s02-overlay-in" aria-label={`Line ${cursorLine}, column ${cursorColumn}`}>
         Ln {cursorLine}, Col {cursorColumn}
       </span>
       {lines !== undefined ? (
-        <span aria-label={`${lines} lines`}>
+        <span key={`lines-${lines}`} className="s02-overlay-in" aria-label={`${lines} lines`}>
           {lines} {lines === 1 ? "line" : "lines"}
         </span>
       ) : null}
       {chars !== undefined ? (
-        <span aria-label={`${chars} characters`}>
+        <span key={`chars-${chars}`} className="s02-overlay-in" aria-label={`${chars} characters`}>
           {chars} chars
         </span>
       ) : null}

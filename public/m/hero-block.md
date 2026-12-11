@@ -71,6 +71,11 @@ When `heading` is a plain string, the first occurrence of `accentWord` is wrappe
 - Inline page banners or card headers — use `Banner` or `Card`.
 - Heroes needing media, carousels or interactive stages below the fold — compose a custom section around `HeroBlock`.
 
+## Motion & examples
+
+- The hero reveals once on mount (reduced motion collapses to the end state); CTAs are 44px targets with press polish, including on mobile where they stack full-width.
+- The example cycles alignment/accent scenes every 2.6s, pausing on hover/focus and handing over permanently on first interaction; it stays static under reduced motion.
+
 ## Do / Don't
 
 - Do emphasize at most one or two accent words.

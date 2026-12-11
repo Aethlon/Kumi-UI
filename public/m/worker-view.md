@@ -40,7 +40,7 @@ export function WorkersDemo() {
 
 ## Motion
 
-- Bar fills ease with the snappy token; under `prefers-reduced-motion` the fill transition is removed.
+- Bar fills ease with the smooth token; worker rows stagger in once (`s02-list-in`, ≤300ms); the online count, load readout and status badge re-key with a check pop when they change, and a busy worker's dot pulses (motion-safe only) beside its printed status word. Under `prefers-reduced-motion` every transition is removed.
 
 ## When to use
 

@@ -60,3 +60,8 @@ export default function EditorTabsDemo() {
 
 - [`log-viewer`](#/docs/log-viewer) — Log viewer
 - [`diagnostics-panel`](#/docs/diagnostics-panel) — Diagnostics panel
+
+## Interaction notes
+
+- Tabs are 44px on touch, the close button is always visible on touch (fade-in on hover/focus only on larger screens), dirty tabs print an unsaved-changes word, and Arrow/Home/End keys move selection with focus. The example cycles the active tab every 2.6s.
+- Living example: a calm deterministic 2.6s loop of the primary state change, paused on hover/focus, handed over permanently on interaction, timers cleaned up on unmount, and static under prefers-reduced-motion.

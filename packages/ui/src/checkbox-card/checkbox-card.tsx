@@ -62,7 +62,10 @@ function CheckboxCard({
         />
       </span>
       <span className="grid min-w-0 flex-1 gap-0.5">
-        <span className="text-sm font-normal text-foreground">{title}</span>
+        <span className="text-sm font-normal text-foreground">
+          {title}
+          {isChecked ? <span className="sr-only"> (selected)</span> : null}
+        </span>
         {description ? (
           <span className="text-sm font-normal text-muted-foreground">{description}</span>
         ) : null}

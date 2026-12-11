@@ -30,6 +30,49 @@ const initialBlocks: PageBlock[] = [
   },
 ]
 
+/* Living preview: a calm autoplay of the primary state change. It pauses on
+   hover/focus, hands over permanently on the first user interaction, and
+   stays static under prefers-reduced-motion. */
+function useLivingLoop(step: () => void, intervalMs = 2600) {
+  const stepRef = React.useRef(step)
+  stepRef.current = step
+  const [paused, setPaused] = React.useState(false)
+  const [engaged, setEngaged] = React.useState(false)
+  const [reduced, setReduced] = React.useState(false)
+
+  React.useEffect(() => {
+    const query = window.matchMedia?.("(prefers-reduced-motion: reduce)")
+    if (!query) return
+    const sync = () => setReduced(query.matches)
+    sync()
+    query.addEventListener?.("change", sync)
+    return () => query.removeEventListener?.("change", sync)
+  }, [])
+
+  React.useEffect(() => {
+    if (paused || engaged || reduced) return
+    const timer = window.setInterval(() => stepRef.current(), intervalMs)
+    return () => window.clearInterval(timer)
+  }, [paused, engaged, reduced, intervalMs])
+
+  const handOver = () => setEngaged(true)
+
+  return {
+    handOver,
+    loopProps: {
+      "data-autoplay": engaged ? "handed-over" : reduced ? "static" : paused ? "paused" : "on",
+      onPointerEnter: () => setPaused(true),
+      onPointerLeave: () => setPaused(false),
+      onFocusCapture: () => setPaused(true),
+      onBlurCapture: () => setPaused(false),
+      onPointerDown: handOver,
+      onKeyDown: (event: React.KeyboardEvent) => {
+        if (event.key !== "Tab") handOver()
+      },
+    },
+  }
+}
+
 function PreviewCopy({ block }: { block: PageBlock }) {
   return (
     <div className="flex flex-col gap-2">
@@ -45,8 +88,21 @@ function PreviewCopy({ block }: { block: PageBlock }) {
 export function BlockCardExample() {
   const [blocks, setBlocks] = React.useState<PageBlock[]>(initialBlocks)
   const [duplicateCount, setDuplicateCount] = React.useState(0)
+  const [dimmedId, setDimmedId] = React.useState<string | null>(null)
+  const stepRef = React.useRef(0)
+  const loop = useLivingLoop(() => {
+    const cycle: Array<string | null> = [null, "hero", "intro", "cta"]
+    stepRef.current = (stepRef.current + 1) % cycle.length
+    setDimmedId(cycle[stepRef.current] ?? null)
+  })
+
+  function handleVisibleChange(block: PageBlock, visible: boolean) {
+    loop.handOver()
+    setDimmedId(visible ? null : block.id)
+  }
 
   function duplicateBlock(block: PageBlock) {
+    loop.handOver()
     setBlocks((current) => [
       ...current,
       {
@@ -59,11 +115,13 @@ export function BlockCardExample() {
   }
 
   function deleteBlock(id: string) {
+    loop.handOver()
     setBlocks((current) => current.filter((block) => block.id !== id))
+    setDimmedId((current) => (current === id ? null : current))
   }
 
   return (
-    <div className="flex w-full max-w-md flex-col gap-3 p-2">
+    <div {...loop.loopProps} className="flex w-full max-w-md flex-col gap-3 p-2">
       <p className="font-dotmatrix text-xs text-muted-foreground">
         {blocks.length} blocks · {duplicateCount} duplicated
       </p>
@@ -74,6 +132,8 @@ export function BlockCardExample() {
             title={block.title}
             blockType={block.blockType}
             blockId={`#${block.id.toUpperCase()}`}
+            visible={dimmedId !== block.id}
+            onVisibleChange={(visible) => handleVisibleChange(block, visible)}
             onDuplicate={() => duplicateBlock(block)}
             onDelete={() => deleteBlock(block.id)}
           >

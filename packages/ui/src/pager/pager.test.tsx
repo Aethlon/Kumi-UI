@@ -44,4 +44,19 @@ describe("Pager", () => {
     render(<Pager page={2} totalPages={9} showInfo />)
     expect(screen.getByText("02 / 09")).toBeTruthy()
   })
+
+  it("announces readout changes and reveals the new value", () => {
+    const { container, rerender } = render(<Pager page={2} totalPages={9} showInfo />)
+    const readout = container.querySelector('[data-slot="pager-readout"]')
+    expect(readout?.getAttribute("aria-live")).toBe("polite")
+    expect(container.querySelector('[data-slot="pager-readout-value"]')?.className).toContain(
+      "s02-reveal",
+    )
+    rerender(<Pager page={4} totalPages={9} showInfo />)
+    expect(screen.getByText("04 / 09")).toBeTruthy()
+    expect(screen.getByRole("button", { name: /go to page 4/i })).toHaveAttribute(
+      "aria-current",
+      "page",
+    )
+  })
 })

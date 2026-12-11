@@ -68,36 +68,39 @@ function MarkdownEditor({
         <label htmlFor={fieldId} className="text-xs font-normal text-muted-foreground">
           {label}
         </label>
-        <span aria-live="polite" className="font-dotmatrix text-xs text-muted-foreground">
-          {words} {words === 1 ? "word" : "words"} / {current.length} chars
+        <span aria-live="polite" className="flex items-center gap-1.5 font-dotmatrix text-xs text-muted-foreground">
+          <span aria-hidden className={cn("size-1.5 shrink-0 rounded-full transition-colors duration-150 ease-[var(--ease-snappy)] motion-reduce:transition-none", words > 0 ? "bg-brand" : "bg-muted-foreground")} />
+          <span key={words} className="animate-[s02-fade-in_150ms_var(--ease-snappy)] motion-reduce:animate-none">
+            {words} {words === 1 ? "word" : "words"} / {current.length} chars
+          </span>
         </span>
       </div>
 
       <div id={toolbarId} role="toolbar" aria-label="Markdown formatting" className="flex flex-wrap items-center gap-1">
-        <Button type="button" variant="ghost" size="xs" disabled={disabled} aria-label="Bold" onClick={() => wrap("**", "**", "bold text")}>
+        <Button type="button" variant="ghost" size="xs" disabled={disabled} className="pointer-coarse:min-h-11 pointer-coarse:min-w-11 sm:min-h-6 sm:min-w-6 active:scale-[0.98]" aria-label="Bold" onClick={() => wrap("**", "**", "bold text")}>
           B
         </Button>
-        <Button type="button" variant="ghost" size="xs" disabled={disabled} aria-label="Italic" onClick={() => wrap("*", "*", "italic text")} className="italic">
+        <Button type="button" variant="ghost" size="xs" disabled={disabled} aria-label="Italic" onClick={() => wrap("*", "*", "italic text")} className="italic pointer-coarse:min-h-11 pointer-coarse:min-w-11 sm:min-h-6 sm:min-w-6 active:scale-[0.98]">
           I
         </Button>
-        <Button type="button" variant="ghost" size="xs" disabled={disabled} aria-label="Heading 1" onClick={() => prefix("# ", "Heading")}>
+        <Button type="button" variant="ghost" size="xs" disabled={disabled} className="pointer-coarse:min-h-11 pointer-coarse:min-w-11 sm:min-h-6 sm:min-w-6 active:scale-[0.98]" aria-label="Heading 1" onClick={() => prefix("# ", "Heading")}>
           H1
         </Button>
-        <Button type="button" variant="ghost" size="xs" disabled={disabled} aria-label="Heading 2" onClick={() => prefix("## ", "Heading")}>
+        <Button type="button" variant="ghost" size="xs" disabled={disabled} className="pointer-coarse:min-h-11 pointer-coarse:min-w-11 sm:min-h-6 sm:min-w-6 active:scale-[0.98]" aria-label="Heading 2" onClick={() => prefix("## ", "Heading")}>
           H2
         </Button>
-        <Button type="button" variant="ghost" size="xs" disabled={disabled} aria-label="Bulleted list" onClick={() => prefix("- ", "List item")}>
+        <Button type="button" variant="ghost" size="xs" disabled={disabled} className="pointer-coarse:min-h-11 pointer-coarse:min-w-11 sm:min-h-6 sm:min-w-6 active:scale-[0.98]" aria-label="Bulleted list" onClick={() => prefix("- ", "List item")}>
           <ListBullets data-icon="inline-start" aria-hidden />
           List
         </Button>
-        <Button type="button" variant="ghost" size="xs" disabled={disabled} aria-label="Blockquote" onClick={() => prefix("> ", "Quote")}>
+        <Button type="button" variant="ghost" size="xs" disabled={disabled} className="pointer-coarse:min-h-11 pointer-coarse:min-w-11 sm:min-h-6 sm:min-w-6 active:scale-[0.98]" aria-label="Blockquote" onClick={() => prefix("> ", "Quote")}>
           Quote
         </Button>
-        <Button type="button" variant="ghost" size="xs" disabled={disabled} aria-label="Inline code" onClick={() => wrap("`", "`", "code")}>
+        <Button type="button" variant="ghost" size="xs" disabled={disabled} className="pointer-coarse:min-h-11 pointer-coarse:min-w-11 sm:min-h-6 sm:min-w-6 active:scale-[0.98]" aria-label="Inline code" onClick={() => wrap("`", "`", "code")}>
           <CodeIcon data-icon="inline-start" aria-hidden />
           Code
         </Button>
-        <Button type="button" variant="ghost" size="xs" disabled={disabled} aria-label="Link" onClick={() => wrap("[", "](https://)", "link text")}>
+        <Button type="button" variant="ghost" size="xs" disabled={disabled} className="pointer-coarse:min-h-11 pointer-coarse:min-w-11 sm:min-h-6 sm:min-w-6 active:scale-[0.98]" aria-label="Link" onClick={() => wrap("[", "](https://)", "link text")}>
           <LinkSimple data-icon="inline-start" aria-hidden />
           Link
         </Button>

@@ -96,7 +96,7 @@ function KanbanMetrics({
         <p className="py-2 text-sm font-normal text-muted-foreground">No columns yet.</p>
       ) : (
         <>
-          <div className="flex min-w-0 gap-3 overflow-x-auto overscroll-x-contain pb-1">
+          <div className="s02-list-in flex min-w-0 gap-3 overflow-x-auto overscroll-x-contain pb-1">
             {columns.map((column, index) => {
               const state = wipState(column, showWipLimit)
               const isSelected = column.id === activeId
@@ -122,7 +122,7 @@ function KanbanMetrics({
                       setInternalSelected(column.id)
                       onSelect?.(column, index)
                     }}
-                    className="flex min-w-0 items-center gap-2 rounded-md text-left outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
+                    className="flex min-h-11 min-w-0 items-center gap-2 rounded-md text-left transition-[background-color,transform] duration-150 ease-[var(--ease-snappy)] outline-none hover:bg-accent/70 focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-[0.98] motion-reduce:transition-none"
                   >
                     <span className="min-w-0 flex-1 truncate text-sm font-normal text-foreground">
                       {column.label}
@@ -133,7 +133,10 @@ function KanbanMetrics({
                   </button>
 
                   <span className="flex items-baseline gap-2">
-                    <span className="font-dotmatrix text-2xl leading-none text-foreground tabular-nums">
+                    <span
+                      key={column.count}
+                      className="s02-pop-in inline-block font-dotmatrix text-2xl leading-none text-foreground tabular-nums motion-reduce:animate-none"
+                    >
                       {column.count}
                     </span>
                     <span className="text-xs font-normal text-muted-foreground">cards</span>
@@ -189,7 +192,11 @@ function KanbanMetrics({
           </div>
 
           {selected ? (
-            <p className="rounded-lg border border-border/35 bg-muted/30 px-3 py-2 text-xs font-normal text-foreground" role="status">
+            <p
+              key={selected.id}
+              className="s02-pop-in rounded-lg border border-border/35 bg-muted/30 px-3 py-2 text-xs font-normal text-foreground motion-reduce:animate-none"
+              role="status"
+            >
               {selected.label}:{" "}
               <span className="font-dotmatrix tabular-nums">{selected.count} cards</span>
               {selected.wipLimit !== undefined && showWipLimit ? (

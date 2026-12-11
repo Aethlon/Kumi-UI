@@ -70,6 +70,18 @@ describe("StepNav", () => {
     }
   })
 
+  it("marks the current step with a brand border and expands clickable hit areas to 44px", () => {
+    const { container } = render(<StepNav steps={steps} current={1} onStepClick={() => {}} />)
+    const nodes = container.querySelectorAll('[data-slot="step-nav-step"]')
+    // Current indicator carries --brand; the printed state word stays in the aria label.
+    expect(nodes[1]?.className).toContain("border-brand/60")
+    expect(nodes[1]?.getAttribute("aria-label")).toContain("current step")
+    // Clickable (complete) node: press feedback plus an expanded hit area.
+    const complete = screen.getByRole("button", { name: /account, completed/i })
+    expect(complete.className).toContain("active:scale-[0.92]")
+    expect(complete.className).toContain("after:-inset-2")
+  })
+
   it("hides labels in compact mode", () => {
     const { container } = render(<StepNav steps={steps} current={0} showLabels={false} />)
     expect(container.querySelector('[data-slot="step-nav-label"]')).toBeNull()

@@ -44,6 +44,12 @@ All other `<nav>` attributes pass through. A per-item `active: true` wins over s
 - Badge counts are plain text inside the link, so they are announced with the label.
 - When `collapse` is on, the whole bar leaves the tab order at `md` and up — pair it with a desktop `HeaderNav` so there is always exactly one primary navigation visible.
 
+## Motion
+
+- Items tween background/colour over 200ms `--ease-snappy`, with an `active:` background tint as the touch equivalent of hover (no hover-only affordances).
+- The active route uses `--brand` on the icon pill and label, always paired with the printed label and `aria-current="page"` — never colour alone.
+- Links reach 44px tall on coarse pointers; the `fixed` variant keeps safe-area bottom padding. Under `prefers-reduced-motion` tweens collapse to the end state.
+
 ## Do / Don't
 
 - Do keep bottom bars to 3–5 destinations; overflow belongs in a drawer (`DrawerNav`).

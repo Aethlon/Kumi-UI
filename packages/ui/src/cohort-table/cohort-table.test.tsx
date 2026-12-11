@@ -53,4 +53,18 @@ describe("CohortTable", () => {
     fireEvent.click(screen.getByRole("button", { name: "Users retained" }))
     expect(screen.getByRole("button", { name: "Jan 2026 cohort, Week 1, 1,141 retained" })).toBeTruthy()
   })
+
+  it("marks the selected cell and stages the status readout in", () => {
+    const { container } = render(
+      <CohortTable label="Retention" rows={ROWS} periods={["W0", "W1", "W2"]} />,
+    )
+    const reveal = container.querySelector('[data-slot="cohort-table-status-reveal"]')
+    expect(reveal?.className).toContain("grid-rows-[0fr]")
+    const cell = screen.getByRole("button", { name: "Feb 2026 cohort, W2, 55% retained" })
+    expect(cell.className).toContain("min-h-11")
+    fireEvent.click(cell)
+    expect(cell).toHaveAttribute("data-selected", "true")
+    expect(cell).toHaveAttribute("aria-pressed", "true")
+    expect(reveal?.className).toContain("grid-rows-[1fr]")
+  })
 })

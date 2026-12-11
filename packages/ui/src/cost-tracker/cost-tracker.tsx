@@ -64,6 +64,7 @@ function CostTracker({
   return (
     <div
       data-slot="cost-tracker"
+      data-over={over || undefined}
       className={cn(
         "flex w-full max-w-sm flex-col gap-3 rounded-2xl bg-card p-4 shadow-[var(--shadow-card)]",
         className,
@@ -88,7 +89,7 @@ function CostTracker({
         <div className="grid gap-1.5">
           <div
             role="progressbar"
-            aria-valuenow={Math.round(actualPercent)}
+            aria-valuenow={Math.min(100, Math.round(actualPercent))}
             aria-valuemin={0}
             aria-valuemax={100}
             aria-label="Budget used"
@@ -105,12 +106,13 @@ function CostTracker({
                 >
                   <span
                     className={cn(
-                      "block h-full w-full transition-opacity duration-500 ease-[var(--ease-smooth)]",
+                      "block h-full w-full transition-opacity duration-500 ease-[var(--ease-smooth)] motion-reduce:transition-none",
                       over ? "bg-rx-rose" : "bg-brand",
                     )}
                     style={{
                       opacity: mounted ? cellOpacity(col, row) : 0,
-                      transitionDelay: `${col * 16 + row * 24}ms`,
+                      /* Chart stagger stays within the 300ms budget. */
+                      transitionDelay: `${Math.min(240, col * 8 + row * 12)}ms`,
                     }}
                   />
                 </span>

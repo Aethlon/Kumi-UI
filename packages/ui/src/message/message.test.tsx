@@ -4,7 +4,7 @@
 import { act, fireEvent, render } from "@testing-library/react"
 import { afterEach, describe, expect, it, vi } from "vitest"
 
-import { Message } from "./message"
+import { Message, MessageHeader } from "./message"
 import Example from "./examples/message"
 
 const Story = () => <Example />
@@ -27,6 +27,22 @@ describe("message", () => {
         }
       }
     }
+  })
+})
+
+describe("message focus and hover equivalents", () => {
+  it("gives a long-press row a visible focus ring and focus-within header/avatar states", () => {
+    const { container } = render(
+      <Message onLongPress={() => undefined}>
+        <MessageHeader>Assistant</MessageHeader>
+      </Message>,
+    )
+    const row = container.querySelector('[data-slot="message"]')
+    expect(row?.className).toContain("focus-visible:ring-3")
+    expect(row?.className).toContain("focus-visible:ring-ring/50")
+    expect(container.querySelector('[data-slot="message-header"]')?.className).toContain(
+      "group-focus-within/message:text-foreground/70",
+    )
   })
 })
 

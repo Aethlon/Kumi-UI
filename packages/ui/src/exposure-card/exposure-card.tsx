@@ -37,7 +37,7 @@ export interface ExposureCardProps extends HTMLAttributes<HTMLDivElement> {
 function levelFor(percent: number) {
   if (percent >= 25) return { label: "High", className: "border-border/35 bg-muted/50 text-rx-rose", fill: "bg-rx-rose" }
   if (percent >= 10) return { label: "Moderate", className: "border-border/35 bg-muted/50 text-rx-amber", fill: "bg-rx-amber" }
-  return { label: "Low", className: "border-border/35 bg-muted/50 text-rx-emerald", fill: "bg-brand" }
+  return { label: "Low", className: "border-border/35 bg-muted/50 text-rx-emerald", fill: "bg-rx-emerald" }
 }
 
 function ExposureCard({
@@ -102,7 +102,7 @@ function ExposureCard({
       </p>
 
       {breakdown && breakdown.length > 0 ? (
-        <ul className="grid gap-1.5 border-t border-border/35 pt-3">
+        <ul className="s02-list-in grid gap-1.5 border-t border-border/35 pt-3">
           {breakdown.map((item) => (
             <li key={item.label} className="flex min-w-0 items-center justify-between gap-3">
               <span className="min-w-0 truncate font-normal text-muted-foreground">{item.label}</span>

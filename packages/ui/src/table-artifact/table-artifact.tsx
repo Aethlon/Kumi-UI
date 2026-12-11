@@ -30,37 +30,49 @@ function TableArtifact({
 }) {
   return (
     <Artifact title={title} version={version} className={className}>
-      <Table>
-        <TableHeader>
-          <TableRow>
-            {columns.map((column) => (
-              <TableHead key={column.key} className="text-micro">
-                {column.label}
-              </TableHead>
-            ))}
-          </TableRow>
-        </TableHeader>
-        <TableBody>
-          {rows.map((row, rowIndex) => (
-            <TableRow key={rowIndex}>
-              {columns.map((column, columnIndex) => (
-                <TableCell
-                  key={column.key}
-                  className={
-                    columnIndex === 0
-                      ? "font-normal text-foreground"
-                      : typeof row[column.key] === "number"
-                        ? "font-dotmatrix"
-                        : undefined
-                  }
-                >
-                  {String(row[column.key] ?? "")}
-                </TableCell>
+      <div className="min-w-0 overflow-x-auto overscroll-contain">
+        <Table>
+          <TableHeader>
+            <TableRow>
+              {columns.map((column) => (
+                <TableHead key={column.key} scope="col" className="text-micro">
+                  {column.label}
+                </TableHead>
               ))}
             </TableRow>
-          ))}
-        </TableBody>
-      </Table>
+          </TableHeader>
+          <TableBody className="s02-list-in">
+            {rows.map((row, rowIndex) => (
+              <TableRow key={rowIndex}>
+                {columns.map((column, columnIndex) => (
+                  <TableCell
+                    key={column.key}
+                    className={
+                      columnIndex === 0
+                        ? "font-normal text-foreground"
+                        : typeof row[column.key] === "number"
+                          ? "font-dotmatrix"
+                          : undefined
+                    }
+                  >
+                    {String(row[column.key] ?? "")}
+                  </TableCell>
+                ))}
+              </TableRow>
+            ))}
+            {rows.length === 0 ? (
+              <TableRow>
+                <TableCell
+                  colSpan={Math.max(1, columns.length)}
+                  className="text-center font-normal text-muted-foreground"
+                >
+                  No rows yet.
+                </TableCell>
+              </TableRow>
+            ) : null}
+          </TableBody>
+        </Table>
+      </div>
     </Artifact>
   )
 }

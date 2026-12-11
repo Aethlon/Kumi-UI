@@ -48,7 +48,7 @@ return (
 
 ## Motion
 
-- Bar widths transition with `--ease-smooth` and collapse under reduced motion. No looping animation.
+- Bars grow from zero on mount and tween width with `--ease-smooth` (300ms, staggered per row up to 240ms); new turns fade in. Everything collapses under reduced motion. No looping animation in the component itself.
 
 ## When to use
 

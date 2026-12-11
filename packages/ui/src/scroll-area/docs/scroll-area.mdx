@@ -65,3 +65,8 @@ export default function ScrollAreaDemo() {
 
 - [`sidebar`](#/docs/sidebar) — Sidebar
 - [`tabs`](#/docs/tabs) — Tabs
+
+## Interaction
+
+- The viewport contains its own scrolling (`overscroll-contain`) with a visible `focus-visible:ring-3` ring; the thumb tweens its tone on hover over 150ms `--ease-snappy`.
+- The example autoplays a calm scroll through TOP / MIDDLE / BOTTOM every 2.6s (smooth scrolling, instant under reduced motion), pauses on hover/focus, and hands over permanently on the first pointer, key or wheel interaction.

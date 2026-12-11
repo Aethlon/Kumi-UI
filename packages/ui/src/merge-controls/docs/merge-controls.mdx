@@ -29,10 +29,10 @@ Merge button with a simple strategy options menu (merge commit / squash / rebase
 
 ## Accessibility
 
-- The options toggle uses `aria-haspopup="menu"`, `aria-expanded`, and `aria-controls`; options are `menuitemradio` with `aria-checked`. `Escape` closes the menu.
-- Menu highlights use `data-highlighted:` (plus `:hover`) per the Base UI contract, with eased snappy transitions.
-- When blocked, both buttons disable and the reason is announced via `role="status"`; the selected strategy is always printed as text.
-- The panel is capped to the viewport width so it stays usable at 390px.
+- The options toggle uses `aria-haspopup="menu"`, `aria-expanded`, and `aria-controls`; options are `menuitemradio` with `aria-checked`. `Escape` and an outside press close the menu.
+- Menu highlights use `data-highlighted:` (plus `:hover` and a focus equivalent) per the Base UI contract, with eased snappy transitions; items are at least 44px tall on touch screens.
+- When blocked, both buttons disable and the reason is announced via `role="status"` (amber dot, printed words, muted text); the selected strategy is always printed as text and pops when it changes.
+- The panel is capped to the viewport width so it stays usable at 390px, and it animates on `data-open`/`data-closed` (scale-and-settle in with `--ease-spring`, faster `--ease-exit` out) while staying mounted but `inert` when closed, so the exit tween finishes before it leaves interaction.
 
 ## Do / Don't
 

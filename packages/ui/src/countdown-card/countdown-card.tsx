@@ -116,6 +116,7 @@ function CountdownCard({
     <div
       data-slot="countdown-card"
       data-expired={expired || undefined}
+      data-paused={paused || undefined}
       role="timer"
       aria-label={summary}
       className={cn(countdownCardVariants({ variant, size }), className)}
@@ -127,9 +128,10 @@ function CountdownCard({
           <span className="truncate">{label}</span>
         </p>
         <Badge
+          key={expired ? "complete" : paused ? "paused" : "remaining"}
           variant="outline"
           className={cn(
-            "font-dotmatrix text-xs",
+            "s02-pop-in font-dotmatrix text-xs transition-colors duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none",
             expired ? "text-rx-emerald" : "text-muted-foreground",
           )}
         >
@@ -146,7 +148,7 @@ function CountdownCard({
               </span>
             ) : null}
             <div className="flex min-w-0 flex-1 flex-col items-center gap-0.5 rounded-lg border border-border/35 bg-muted/50 px-1 py-2.5">
-              <span data-countdown-value="" className="font-dotmatrix text-3xl text-foreground tabular-nums">
+              <span key={unit.value} data-countdown-value="" className="s02-overlay-in font-dotmatrix text-3xl text-foreground tabular-nums">
                 {unit.value}
               </span>
               <span className="text-xs text-muted-foreground">{unit.label}</span>
@@ -169,6 +171,8 @@ function CountdownCard({
             type="button"
             size="sm"
             variant="outline"
+            className="min-h-11 px-3"
+            aria-pressed={paused}
             disabled={expired}
             onClick={() => setPaused(!paused)}
           >
@@ -184,7 +188,7 @@ function CountdownCard({
               </>
             )}
           </Button>
-          <Button type="button" size="sm" variant="ghost" onClick={handleReset}>
+          <Button type="button" size="sm" variant="ghost" className="min-h-11 px-3" onClick={handleReset}>
             <ArrowCounterClockwise
               size={16}
               weight="light"

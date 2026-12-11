@@ -85,7 +85,14 @@ function UserMessage({
             <MessageFooter>
               {status ? (
                 <>
-                  <StatusIcon status={status} />
+                  <span
+                    key={status}
+                    data-slot="user-message-status-icon"
+                    data-status={status}
+                    className="s02-pop-in inline-flex items-center"
+                  >
+                    <StatusIcon status={status} />
+                  </span>
                   <span className="sr-only">{statusLabels[status]}</span>
                 </>
               ) : null}

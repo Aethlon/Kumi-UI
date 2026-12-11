@@ -129,8 +129,10 @@ function EmbedBlock({
             )}
           </Button>
           <span
+            key={playing ? "playing" : resolvedPosterLabel}
             aria-hidden
-            className="font-dotmatrix text-[0.7rem] tracking-widest text-muted-foreground uppercase tabular-nums"
+            className="s02-reveal font-dotmatrix text-[0.7rem] tracking-widest text-muted-foreground uppercase tabular-nums"
+            style={{ animationDuration: "200ms" }}
           >
             {playing ? "Playing" : resolvedPosterLabel}
           </span>
@@ -157,7 +159,7 @@ function EmbedBlock({
             size="sm"
             aria-label={openLabel}
             render={<a href={href} target="_blank" rel="noreferrer" />}
-            className="shrink-0 self-start focus-visible:ring-3 focus-visible:ring-ring/50 sm:self-center"
+            className="shrink-0 self-start focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-[0.98] pointer-coarse:min-h-11 sm:self-center"
           >
             Open
             <ArrowSquareOut size={14} weight="light" aria-hidden />
@@ -170,7 +172,7 @@ function EmbedBlock({
             aria-label={openLabel}
             disabled={disabled}
             onClick={() => onOpen?.()}
-            className="shrink-0 self-start focus-visible:ring-3 focus-visible:ring-ring/50 sm:self-center"
+            className="shrink-0 self-start focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-[0.98] pointer-coarse:min-h-11 sm:self-center"
           >
             Open
             <ArrowSquareOut size={14} weight="light" aria-hidden />

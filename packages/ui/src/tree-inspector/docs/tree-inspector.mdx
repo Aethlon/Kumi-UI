@@ -30,7 +30,7 @@ import { TreeInspector } from "@kumi/ui/tree-inspector"
 - Rows are buttons in a `role="tree"`; selection is exposed with `aria-selected` and expansion with `aria-expanded`.
 - Keyboard: ArrowDown/ArrowUp move between visible rows, ArrowRight expands or moves to the first child, ArrowLeft collapses or moves to the parent.
 - The tree scrolls internally (`max-h-72` + overflow) so it stays usable at 390px; labels truncate instead of widening the panel.
-- Motion is a 150ms eased color/chevron tween and collapses under `prefers-reduced-motion`.
+- Motion is a 150ms eased color tween; the chevron rotates 90° over 200ms `--ease-snappy`; newly revealed rows stagger in with `s02-list-in` (≤300ms) without remounting focused rows. Rows are 44px tall on touch screens. All motion collapses under `prefers-reduced-motion`.
 
 ## Do / Don't
 

@@ -1,31 +1,11 @@
-import type * as React from "react"
+import * as React from "react"
 import { Progress as ProgressPrimitive } from "@base-ui/react/progress"
 import { Timer } from "@phosphor-icons/react"
-import { cva, type VariantProps } from "class-variance-authority"
 
 import { cn } from "@kumi/utils"
 
 import { ProgressIndicator, ProgressTrack } from "../progress/progress"
-
-export const errorBudgetCardVariants = cva(
-  "flex w-full max-w-md flex-col gap-3 rounded-2xl border border-border/35 bg-card p-4 text-sm font-normal text-foreground shadow-[var(--shadow-card)]",
-  {
-    variants: {
-      variant: {
-        default: "",
-        plain: "border-transparent bg-transparent p-0 shadow-none",
-      },
-      size: {
-        sm: "gap-2 text-xs",
-        default: "",
-        lg: "gap-4",
-      },
-    },
-    defaultVariants: { variant: "default", size: "default" },
-  },
-)
-
-export type ErrorBudgetCardVariantProps = VariantProps<typeof errorBudgetCardVariants>
+import { errorBudgetCardVariants, type ErrorBudgetCardVariantProps } from "./error-budget-card.variants"
 
 export interface ErrorBudgetCardProps extends React.HTMLAttributes<HTMLDivElement> {
   label?: string
@@ -43,6 +23,12 @@ const FILL_CLASS: Record<ErrorBudgetTone, string> = {
   brand: "bg-brand",
   amber: "bg-rx-amber",
   rose: "bg-rx-rose",
+}
+
+const TONE_LABEL: Record<ErrorBudgetTone, string> = {
+  brand: "Within budget",
+  amber: "Low budget",
+  rose: "Budget critical",
 }
 
 function toneFor(remaining: number): ErrorBudgetTone {
@@ -68,6 +54,38 @@ function ErrorBudgetCard({
   const minutesLeft =
     totalMinutes !== undefined ? Math.round(Math.max(0, totalMinutes) * (remaining / 100)) : undefined
 
+  /* The headline number rolls to a new value over 300ms instead of
+     snapping; the meter itself stays bound to the prop value. */
+  const [displayRemaining, setDisplayRemaining] = React.useState(remaining)
+  const displayRef = React.useRef(remaining)
+  const firstRenderRef = React.useRef(true)
+  React.useEffect(() => {
+    if (firstRenderRef.current) {
+      firstRenderRef.current = false
+      return
+    }
+    const from = displayRef.current
+    const to = remaining
+    if (from === to) return
+    if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) {
+      displayRef.current = to
+      setDisplayRemaining(to)
+      return
+    }
+    let frame = 0
+    const started = performance.now()
+    const tick = (now: number) => {
+      const progress = Math.min(1, (now - started) / 300)
+      const eased = 1 - (1 - progress) * (1 - progress)
+      const value = from + (to - from) * eased
+      displayRef.current = value
+      setDisplayRemaining(value)
+      if (progress < 1) frame = window.requestAnimationFrame(tick)
+    }
+    frame = window.requestAnimationFrame(tick)
+    return () => window.cancelAnimationFrame(frame)
+  }, [remaining])
+
   return (
     <div
       data-slot="error-budget-card"
@@ -89,10 +107,14 @@ function ErrorBudgetCard({
 
       <div className="flex min-w-0 flex-wrap items-baseline gap-x-2.5 gap-y-0.5">
         <p className="font-dotmatrix text-2xl tabular-nums text-foreground">
-          {remaining.toFixed(0)}
+          {displayRemaining.toFixed(0)}
           <span className="text-base text-muted-foreground">%</span>
         </p>
         <p className="text-xs font-normal whitespace-nowrap text-muted-foreground">remaining</p>
+        <p className="flex items-center gap-1.5 text-xs font-normal whitespace-nowrap text-foreground">
+          <span aria-hidden className={cn("size-2 shrink-0 rounded-full", FILL_CLASS[tone])} />
+          {TONE_LABEL[tone]}
+        </p>
         <p className="ml-auto font-dotmatrix text-xs whitespace-nowrap text-muted-foreground tabular-nums">
           {consumed.toFixed(0)}% CONSUMED
         </p>

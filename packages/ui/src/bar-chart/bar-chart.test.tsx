@@ -30,6 +30,15 @@ describe("BarChart", () => {
     expect(container.querySelector('[data-slot="bar-chart"]')?.getAttribute("data-highlighted-index")).toBe("1")
   })
 
+  it("highlights a bar from the legend with a 44px target", () => {
+    const { container } = render(<BarChart data={DATA} title="Runs per day" />)
+    const legend = container.querySelectorAll('[data-slot="bar-chart"] button')
+    expect(legend[1].className).toContain("min-h-11")
+    fireEvent.mouseEnter(legend[1])
+    expect(container.querySelector('[data-slot="bar-chart"]')?.getAttribute("data-highlighted-index")).toBe("1")
+    expect(legend[1].getAttribute("aria-pressed")).toBe("true")
+  })
+
   it("renders an empty state without points", () => {
     const { container } = render(<BarChart data={[]} />)
     expect(screen.getByText("No data to chart yet.")).toBeTruthy()

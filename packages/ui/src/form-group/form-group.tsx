@@ -24,9 +24,14 @@ function FormGroup({
     ? (descriptionId ?? `form-group-${generatedId}-description`)
     : undefined
 
+  const descriptionKey = typeof description === "string" || typeof description === "number" ? String(description) : undefined
+
   return (
     <div
       data-slot="form-group"
+      data-has-legend={legend ? true : undefined}
+      data-has-description={description ? true : undefined}
+      data-variant={variant ?? "default"}
       role="group"
       aria-labelledby={ariaLabelledBy ?? resolvedLegendId}
       aria-describedby={ariaDescribedBy ?? resolvedDescriptionId}
@@ -40,7 +45,9 @@ function FormGroup({
       ) : null}
       {description ? (
         <p id={resolvedDescriptionId} className="-mt-1.5 text-sm font-normal text-muted-foreground">
-          {description}
+          <span key={descriptionKey} className="s02-pop-in inline-block">
+            {description}
+          </span>
         </p>
       ) : null}
       {children}

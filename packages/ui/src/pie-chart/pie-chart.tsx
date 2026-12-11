@@ -1,4 +1,4 @@
-import { useState } from "react"
+import { useEffect, useState } from "react"
 
 import { cn } from "@kumi/utils"
 
@@ -59,6 +59,17 @@ function PieChart({
   ...props
 }: PieChartProps & PieChartVariantProps) {
   const [highlighted, setHighlighted] = useState<number | null>(null)
+  /* Mount reveal: slices fade in once, staggered <=250ms, then track the
+     highlighted state with the same eased opacity tween. */
+  const [mounted, setMounted] = useState(false)
+  useEffect(() => {
+    if (typeof window.requestAnimationFrame !== "function") {
+      setMounted(true)
+      return undefined
+    }
+    const frame = window.requestAnimationFrame(() => setMounted(true))
+    return () => window.cancelAnimationFrame(frame)
+  }, [])
 
   const total = data.reduce((sum, datum) => sum + Math.max(0, datum.value), 0)
   const pctOf = (value: number) => (total > 0 ? (Math.max(0, value) / total) * 100 : 0)
@@ -124,7 +135,10 @@ function PieChart({
                   onBlur={() => setActive(null)}
                   onClick={() => setActive(index)}
                   className="cursor-pointer transition-opacity duration-200 ease-[var(--ease-snappy)] outline-none focus-visible:outline-2 focus-visible:outline-ring motion-reduce:transition-none"
-                  opacity={dimmed ? 0.45 : 1}
+                  style={{
+                    opacity: mounted ? (dimmed ? 0.45 : 1) : 0,
+                    transitionDelay: `${Math.min(index * 50, 250)}ms`,
+                  }}
                 >
                   <path
                     d={slicePath(slice.start, slice.end)}
@@ -177,7 +191,10 @@ function PieChart({
                   onFocus={() => setActive(index)}
                   onBlur={() => setActive(null)}
                   onClick={() => setActive(index)}
-                  className="inline-flex max-w-full items-center gap-1.5 rounded-md px-1.5 py-1 text-xs font-normal text-muted-foreground transition-colors duration-150 ease-[var(--ease-snappy)] outline-none hover:bg-accent hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 motion-reduce:transition-none"
+                  className={cn(
+                    "inline-flex min-h-11 max-w-full items-center gap-1.5 rounded-md px-2.5 py-2 text-xs font-normal text-muted-foreground transition-[background-color,color,transform] duration-150 ease-[var(--ease-snappy)] outline-none hover:bg-accent hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-[0.98] motion-reduce:transition-none motion-reduce:active:scale-100",
+                    highlighted === index && "bg-accent/60 text-foreground",
+                  )}
                 >
                   <span
                     aria-hidden

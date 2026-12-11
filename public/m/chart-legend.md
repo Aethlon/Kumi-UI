@@ -40,3 +40,7 @@ Default swatches cycle `--chart-1` … `--chart-5`, then `--rx-cyan`.
 
 - Do pass stable ids and keep chart colours in sync via `color`.
 - Don't hide a series without also dimming its chart marks.
+
+## Interaction
+
+- Chips are 44px targets with hover, focus-visible and press feedback; hidden series are struck through and muted, never colour alone. The example cycles visibility deterministically, pauses on hover/focus, and hands over permanently on the first toggle.

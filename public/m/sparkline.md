@@ -43,6 +43,10 @@ export default function SparklineDemo() {
 - prefers-reduced-motion is honoured globally, so motion collapses for users who request it.
 - Transitions are eased tweens only — never spring physics.
 
+## Interaction
+
+- The line draws once on mount (area fade staggered within 300ms) and the latest point carries a brand marker paired with the accessible label. Under reduced motion the final line and marker render statically.
+
 ## When to use
 
 - Dashboards, tables and status readouts.

@@ -201,9 +201,11 @@ function ScatterInsight({
                 strokeWidth={1.5}
                 strokeDasharray="5 4"
                 opacity={0.75}
+                style={{ animationDelay: "80ms" }}
+                className="motion-safe:animate-[s02-fade-in_180ms_var(--ease-smooth)_both]"
               />
             ) : null}
-            {points.map((point) => {
+            {points.map((point, index) => {
               const cx = xAt(point.x)
               const cy = yAt(point.y)
               const isSelected = selected?.id === point.id
@@ -218,7 +220,14 @@ function ScatterInsight({
                   aria-label={`${label}: x ${point.x}, y ${point.y}`}
                   onClick={() => setSelectedId(point.id)}
                   onFocus={() => setSelectedId(point.id)}
-                  className="cursor-pointer outline-none focus-visible:outline-2 focus-visible:outline-ring"
+                  onKeyDown={(event) => {
+                    if (event.key === "Enter" || event.key === " ") {
+                      event.preventDefault()
+                      setSelectedId(point.id)
+                    }
+                  }}
+                  style={{ animationDelay: `${Math.min(index * 20, 120)}ms` }}
+                  className="cursor-pointer outline-none motion-safe:animate-[s02-fade-in_150ms_var(--ease-snappy)_both] focus-visible:outline-2 focus-visible:outline-ring"
                 >
                   <circle cx={cx} cy={cy} r={11} fill="transparent" />
                   <circle
@@ -258,7 +267,7 @@ function ScatterInsight({
                   aria-pressed={isSelected}
                   onClick={() => setSelectedId(point.id)}
                   className={cn(
-                    "inline-flex h-7 max-w-full items-center gap-1.5 rounded-lg border border-border/35 px-2.5 text-xs font-normal transition-colors duration-150 ease-[var(--ease-snappy)] outline-none focus-visible:ring-3 focus-visible:ring-ring/50 motion-reduce:transition-none",
+                    "inline-flex min-h-11 max-w-full items-center gap-1.5 rounded-lg border border-border/35 px-2.5 text-xs font-normal transition-[background-color,color,transform] duration-150 ease-[var(--ease-snappy)] outline-none focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-[0.98] motion-reduce:transition-none motion-reduce:active:scale-100",
                     isSelected
                       ? "border-transparent bg-foreground text-background"
                       : "bg-transparent text-muted-foreground hover:bg-accent hover:text-foreground",

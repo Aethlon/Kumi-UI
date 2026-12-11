@@ -8,6 +8,7 @@ import { cn } from "@kumi/utils"
 import { Badge } from "../badge/badge"
 import { ProgressIndicator, ProgressTrack } from "../progress/progress"
 
+// oxlint-disable-next-line react/only-export-components -- the cva map is part of the public contract; the variants module re-exports it from here.
 export const confidencePanelVariants = cva(
   "flex w-full max-w-md flex-col gap-3 rounded-2xl border border-border/35 bg-card p-4 text-sm font-normal text-foreground shadow-[var(--shadow-card)]",
   {
@@ -62,8 +63,8 @@ function ConfidencePanel({
       {items.length === 0 ? (
         <p className="font-normal text-muted-foreground">No confidence distribution yet.</p>
       ) : (
-        <ul className="grid gap-3">
-          {items.map((item) => {
+        <ul className="s02-list-in grid gap-3">
+          {items.map((item, index) => {
             const clamped = Math.min(100, Math.max(0, item.value))
             const isTop = clamped === topValue && topValue > 0
             return (
@@ -72,7 +73,7 @@ function ConfidencePanel({
                   <span className="flex min-w-0 items-center gap-1.5">
                     <span className="truncate font-normal text-foreground">{item.label}</span>
                     {isTop ? (
-                      <Badge variant="outline" className="border-border/35 bg-muted/50 text-muted-foreground">
+                      <Badge variant="outline" className="s02-overlay-in border-border/35 bg-muted/50 text-muted-foreground">
                         Top
                       </Badge>
                     ) : null}
@@ -95,6 +96,7 @@ function ConfidencePanel({
                 >
                   <ProgressTrack className="h-2">
                     <ProgressIndicator
+                      style={{ transitionDelay: `${Math.min(index * 60, 240)}ms` }}
                       className={cn(
                         "motion-reduce:transition-none [&>span]:hidden",
                         isTop ? "bg-brand" : "bg-muted-foreground/60",

@@ -120,6 +120,7 @@ function MediaPlayerBar({
   return (
     <div
       data-slot="media-player-bar"
+      data-playing={playing || undefined}
       aria-label="Media player"
       className={cn(mediaPlayerBarVariants({ variant, size }), className)}
       {...props}
@@ -204,7 +205,7 @@ function MediaPlayerBar({
         </div>
 
         {showVolume ? (
-          <div className="hidden shrink-0 items-center gap-1.5 min-[520px]:flex">
+          <div className="flex shrink-0 items-center gap-1.5">
             <Button
               type="button"
               variant="ghost"
@@ -223,10 +224,10 @@ function MediaPlayerBar({
               step={1}
               disabled={disabled}
               aria-label="Volume"
-              className="w-20"
+              className="hidden w-20 min-[520px]:block"
               onValueChange={(value) => setVolume(sliderValue(value))}
             />
-            <span className="w-9 shrink-0 font-dotmatrix text-xs text-muted-foreground tabular-nums">
+            <span className="hidden w-9 shrink-0 font-dotmatrix text-xs text-muted-foreground tabular-nums min-[520px]:block">
               {muted ? "0%" : `${Math.round(volume)}%`}
             </span>
           </div>
@@ -235,7 +236,15 @@ function MediaPlayerBar({
 
       <div className="flex items-center justify-between font-dotmatrix text-xs text-muted-foreground tabular-nums">
         <span aria-label={`Elapsed ${formatTime(position)}`}>{formatTime(position)}</span>
-        <span aria-hidden>{playing ? "PLAYING" : "PAUSED"}</span>
+        <span aria-hidden className="inline-flex items-center gap-1.5">
+          <span
+            className={cn(
+              "size-1.5 rounded-full bg-brand transition-opacity duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none",
+              playing ? "s02-breathe opacity-100" : "opacity-35",
+            )}
+          />
+          {playing ? "PLAYING" : "PAUSED"}
+        </span>
         <span aria-label={`Remaining ${formatTime(Math.max(safeDuration - position, 0))}`}>
           -{formatTime(Math.max(safeDuration - position, 0))}
         </span>

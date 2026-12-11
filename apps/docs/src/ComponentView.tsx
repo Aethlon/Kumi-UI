@@ -1,4 +1,4 @@
-import { useEffect, useState, type MouseEvent } from "react"
+import { Fragment, memo, useEffect, useState, type MouseEvent } from "react"
 import { createPortal } from "react-dom"
 import { ArrowDown, ArrowUpRight, Copy, GithubLogo } from "@phosphor-icons/react"
 
@@ -6,10 +6,11 @@ import { Button } from "@kumi/ui/button"
 import { CheckIcon, ChevronLeftIcon, ChevronRightIcon } from "@kumi/icons"
 import { cn } from "@kumi/utils"
 
-import { ComponentDocs } from "./ComponentDocs.tsx"
+import { componentDocSections, ComponentDocs } from "./ComponentDocs.tsx"
 import { getComponentDoc } from "./componentDocsData.ts"
-import type { DemoEntry } from "./demos"
+import { DEMO_BY_SLUG, type DemoEntry } from "./demos"
 import { DemoFrame } from "./DemoFrame"
+import { MDX_SLUGS } from "./pages/MdxDoc"
 
 /* Linear component page: title, preview, one compact install row, docs,
    pagination. Metadata is stated once — the category line above the
@@ -25,9 +26,20 @@ interface ComponentViewProps {
 }
 
 /* Copyable install bar. The command may be longer than the viewport at
-   390px, so it breaks anywhere on phones and ellipsises on wider rows —
-   it never pushes the page sideways. */
+   390px, so the <code> stays one line and scrolls horizontally inside its
+   row — it never wraps and never pushes the page sideways. Rendering is
+   tokenized for signal only (runner muted, package emerald, verb amber,
+   @kumi target in brand); the copy button still writes the raw command. */
+function installTokenClass(token: string, index: number) {
+  if (index === 0) return "text-muted-foreground"
+  if (token.startsWith("shadcn")) return "text-rx-emerald"
+  if (token === "add") return "text-rx-amber"
+  if (token.startsWith("@kumi/")) return "text-brand"
+  return "text-foreground"
+}
+
 function InstallBar({ command, className }: { command: string; className?: string }) {
+  const tokens = command.trim().split(/\s+/)
   const [copied, setCopied] = useState(false)
 
   useEffect(() => {
@@ -57,9 +69,14 @@ function InstallBar({ command, className }: { command: string; className?: strin
       </span>
       <code
         title={command}
-        className="min-w-0 flex-1 overflow-hidden font-dotmatrix text-xs break-all text-foreground sm:whitespace-nowrap sm:text-ellipsis"
+        className="min-w-0 flex-1 overflow-x-auto overscroll-x-contain font-dotmatrix text-xs whitespace-nowrap text-foreground"
       >
-        {command}
+        {tokens.map((token, index) => (
+          <Fragment key={`${token}-${index}`}>
+            {index > 0 ? " " : null}
+            <span className={installTokenClass(token, index)}>{token}</span>
+          </Fragment>
+        ))}
       </code>
       <Button
         variant="ghost"
@@ -75,7 +92,7 @@ function InstallBar({ command, className }: { command: string; className?: strin
 }
 
 const UTILITY_LINK =
-  "inline-flex min-h-10 items-center gap-1.5 text-sm font-normal text-muted-foreground transition-colors duration-[var(--duration-micro)] ease-[var(--ease-snappy)] hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none"
+  "inline-flex min-h-11 items-center gap-1.5 text-sm font-normal text-muted-foreground transition-colors duration-[var(--duration-micro)] ease-[var(--ease-snappy)] hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none"
 
 /* One compact arrow + title cell used by both the in-flow footer nav and
    the sticky mobile bar, so the two never drift apart. */
@@ -126,14 +143,22 @@ function PageStep({
 }
 
 function ComponentView({ entry, previous, next, installCommand, onNavigate }: ComponentViewProps) {
-  /* The hash is the router's state, so the Docs jump scrolls in-page
-     instead of assigning location.hash (which would re-route). */
-  function jumpToDocs(event: MouseEvent<HTMLAnchorElement>) {
-    event.preventDefault()
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches
-    document
-      .getElementById("component-docs")
-      ?.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "start" })
+  const doc = getComponentDoc(entry.slug, entry.category)
+  const related = (doc.related ?? []).filter((next) => next !== entry.slug).slice(0, 4)
+  const hasGuide = MDX_SLUGS.includes(entry.slug)
+  const sections = componentDocSections(doc, related.length, hasGuide)
+
+  /* The hash is the router's state, so in-page jumps scroll programmatically
+     instead of assigning location.hash (which would re-route). The hrefs stay
+     real anchors for open-in-new-tab and no-JS fallback. */
+  function jumpToId(id: string) {
+    return (event: MouseEvent<HTMLAnchorElement>) => {
+      event.preventDefault()
+      const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches
+      document
+        .getElementById(id)
+        ?.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "start" })
+    }
   }
 
   return (
@@ -148,6 +173,11 @@ function ComponentView({ entry, previous, next, installCommand, onNavigate }: Co
         <p className="mt-3 max-w-[62ch] text-[0.95rem] leading-relaxed font-normal text-muted-foreground">
           {entry.description}
         </p>
+        {/* Meta lives here as one compact telemetry line (category is the
+            eyebrow above), keeping the xl rail to navigation only. */}
+        <p className="mt-2 font-dotmatrix text-[0.65rem] break-all text-muted-foreground">
+          {`src/components/ui/${entry.slug}.tsx · React 19 · Base UI · tokens`}
+        </p>
       </header>
 
       {/* Preview first: the stage is the page's primary content. */}
@@ -160,7 +190,7 @@ function ComponentView({ entry, previous, next, installCommand, onNavigate }: Co
       <div className="mt-6 flex max-w-2xl flex-col gap-2">
         <InstallBar command={installCommand} className="w-full" />
         <div className="flex flex-wrap items-center gap-x-6">
-          <a href="#component-docs" onClick={jumpToDocs} className={UTILITY_LINK}>
+          <a href="#component-docs" onClick={jumpToId("component-docs")} className={UTILITY_LINK}>
             Guidance
             <ArrowDown size={14} weight="light" aria-hidden />
           </a>
@@ -177,16 +207,69 @@ function ComponentView({ entry, previous, next, installCommand, onNavigate }: Co
         </div>
       </div>
 
+      {/* Docs layout. Below xl this is the original single column capped at
+          max-w-4xl. At xl the prose column holds a readable 72ch measure
+          (the Usage code block stretches to that full column width) and a
+          sticky right rail carries navigation only: the On-this-page
+          anchors and the Related links (hidden inline at xl in
+          ComponentDocs). It is the ONE toc at xl — MdxDoc's own guide TOC
+          aside is suppressed inside #component-docs by a scoped rule in
+          index.css. Meta is the compact line under the page header. */}
       <div
         id="component-docs"
-        className="min-w-0 max-w-4xl scroll-mt-24"
+        className="min-w-0 scroll-mt-24 xl:grid xl:grid-cols-[minmax(0,72ch)_17rem] xl:items-start xl:justify-between xl:gap-10"
       >
-        <ComponentDocs
-          slug={entry.slug}
-          entry={entry}
-          doc={getComponentDoc(entry.slug, entry.category)}
-          onNavigate={onNavigate}
-        />
+        <div className="min-w-0 max-w-4xl xl:max-w-none">
+          <ComponentDocs slug={entry.slug} entry={entry} doc={doc} onNavigate={onNavigate} />
+        </div>
+
+        <aside
+          aria-label="Component documentation rail"
+          className="sticky top-24 hidden max-h-[calc(100svh-8rem)] min-w-0 overflow-y-auto border-l border-border/30 pb-2 pl-5 xl:block"
+        >
+          <p className="text-micro">On this page</p>
+          <nav aria-label="On this page" className="mt-2 flex flex-col">
+            {sections.map((section) => (
+              <a
+                key={section.id}
+                href={`#${section.id}`}
+                onClick={jumpToId(section.id)}
+                className="flex min-h-11 items-center rounded-md px-2 text-sm font-normal text-muted-foreground outline-none transition-colors duration-[var(--duration-micro)] ease-[var(--ease-snappy)] hover:bg-muted/60 hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 active:bg-muted motion-reduce:transition-none"
+              >
+                {section.title}
+              </a>
+            ))}
+          </nav>
+
+          {related.length > 0 ? (
+            <>
+              <p className="text-micro mt-8">Related</p>
+              <nav aria-label="Related components" className="mt-2 flex flex-col">
+                {related.map((slug) => {
+                  const relatedEntry = DEMO_BY_SLUG.get(slug)
+                  return (
+                    <a
+                      key={slug}
+                      href={`/components/${slug}`}
+                      onClick={(event) => {
+                        event.preventDefault()
+                        onNavigate(slug)
+                      }}
+                      className="group flex min-h-11 flex-col justify-center rounded-md px-2 py-1.5 outline-none transition-colors duration-[var(--duration-micro)] ease-[var(--ease-snappy)] hover:bg-muted/60 focus-visible:ring-3 focus-visible:ring-ring/50 active:bg-muted motion-reduce:transition-none"
+                    >
+                      <span className="text-sm font-normal text-foreground">
+                        {relatedEntry?.title ?? slug}
+                      </span>
+                      <span className="font-dotmatrix text-[0.65rem] text-muted-foreground">
+                        {relatedEntry?.category ?? slug}
+                      </span>
+                    </a>
+                  )
+                })}
+              </nav>
+            </>
+          ) : null}
+        </aside>
       </div>
 
       {/* End-of-page pagination for large screens. Phones get the sticky bar
@@ -236,4 +319,10 @@ function ComponentView({ entry, previous, next, installCommand, onNavigate }: Co
   )
 }
 
-export { ComponentView }
+/* Memoized: every prop is a stable object/string from the catalog maps
+   except onNavigate, which Viewer now passes as a stable useCallback.
+   Shell state (sheet drag, palette, sidebar) re-renders Viewer often and
+   must not re-render the whole component page each time. */
+const MemoComponentView = memo(ComponentView)
+
+export { MemoComponentView as ComponentView }

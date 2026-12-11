@@ -52,6 +52,14 @@ describe("AgendaView", () => {
     expect(container.querySelector('[data-slot="agenda-view"]')).toBeTruthy()
   })
 
+  it("marks the selected row and gives rows 44px press targets", () => {
+    render(<AgendaView days={DAYS} selectedId="a2" onSelect={() => undefined} />)
+    const selected = screen.getByRole("button", { name: /Review/ })
+    expect(selected.className).toContain("min-h-11")
+    expect(selected.className).toContain("active:scale-[0.99]")
+    expect(selected.className).toContain("bg-accent")
+  })
+
   it("example selection readout follows clicks", () => {
     render(<Example />)
     expect(screen.getByText(/SELECTED \/ DESIGN REVIEW/)).toBeTruthy()

@@ -38,3 +38,7 @@ import { CodeToolbar } from "@kumi/ui/code-toolbar"
 
 - Do pair it with a code surface that honours `wrap`/`expanded` — the toolbar only owns the toggles.
 - Don't put destructive actions here; this bar is for view/clipboard affordances.
+
+## Motion & interaction
+
+Wrap/expand/copy expose data-wrap, data-expanded and data-copied; targets are at least 44px. The example stages the expanded code region with a grid-rows tween. All motion is eased tweens only and collapses to the instant end state under prefers-reduced-motion. The example autoplays its primary state change on a calm 2.6s loop, pauses on hover/focus, hands over permanently on interaction, and stays static under reduced motion.

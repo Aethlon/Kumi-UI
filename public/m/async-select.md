@@ -35,6 +35,12 @@ Typing debounces for `debounceMs`, then a Searching row with spinner appears (`a
 - Do: pair every instance with a visible label and keep selections announced by the control itself.
 - Do not: remove the focus-visible ring, or rely on color alone to convey the selected state.
 
+## Motion & touch
+
+- The results popup is a floating surface: it stages in with `data-open:s02-menu-in` and out with `data-closed:s02-menu-out` (presence keeps it mounted through the 200ms exit), capped at `max-w-[calc(100vw-1.5rem)]` with `overscroll-contain`.
+- Rows are 44px on touch widths (`min-h-11 sm:min-h-9`), press at `active:scale-[0.98]`, and highlight with the snappy glide; the chevron rotates while open. The selected check pops with `s02-check-pop`.
+- A controlled `value` resolves its label from `options`, so the closed input and readout show the selection immediately. The example autoplays a 2.6s selection cycle and hands over on first interaction.
+
 ## Do / Don't
 
 - Do keep `options` short enough to scan on a 390px viewport, or filter them.

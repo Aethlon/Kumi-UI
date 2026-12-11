@@ -159,8 +159,13 @@ function IntegrationPicker({
           {title}
         </h3>
         <span className="font-dotmatrix text-xs text-muted-foreground">
-          {integrations.filter((item) => isConnected(item)).length}/
-          {integrations.length} connected
+          <span
+            key={integrations.filter((item) => isConnected(item)).length}
+            className="s02-pop-in inline-block tabular-nums motion-reduce:animate-none"
+          >
+            {integrations.filter((item) => isConnected(item)).length}
+          </span>
+          /{integrations.length} connected
         </span>
       </div>
 
@@ -183,7 +188,7 @@ function IntegrationPicker({
               onClick={() => setCategory(cat)}
               className={cn(
                 chipVariants({ variant: active ? "default" : "muted" }),
-                "cursor-pointer outline-none focus-visible:ring-3 focus-visible:ring-ring/50",
+                "min-h-11 cursor-pointer touch-manipulation transition-[transform,background-color,color] duration-150 ease-[var(--ease-snappy)] outline-none active:scale-[0.98] focus-visible:ring-3 focus-visible:ring-ring/50 motion-reduce:transition-none sm:min-h-9",
               )}
             >
               {cat}
@@ -193,7 +198,7 @@ function IntegrationPicker({
       </div>
 
       {filtered.length > 0 ? (
-        <ul className="flex flex-col">
+        <ul className="s02-list-in flex flex-col">
           {filtered.map((item) => {
             const connected = isConnected(item)
             const isSelected = selected !== undefined && selected.id === item.id
@@ -201,15 +206,17 @@ function IntegrationPicker({
               <li
                 key={item.id}
                 className={cn(
-                  "flex items-center gap-2 rounded-xl px-2 py-2 transition-colors duration-200 ease-[var(--ease-snappy)]",
-                  isSelected ? "bg-muted/70" : "hover:bg-muted/50",
+                  "flex items-center gap-2 rounded-xl px-2 py-2 transition-colors duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none",
+                  isSelected
+                    ? "bg-muted/70"
+                    : "hover:bg-muted/50 focus-within:bg-muted/50",
                 )}
               >
                 <button
                   type="button"
                   aria-pressed={isSelected}
                   onClick={() => select(item)}
-                  className="flex min-w-0 flex-1 cursor-pointer items-center gap-3 rounded-lg text-left outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
+                  className="flex min-h-11 min-w-0 flex-1 cursor-pointer touch-manipulation items-center gap-3 rounded-lg text-left transition-transform duration-150 ease-[var(--ease-snappy)] outline-none active:scale-[0.99] focus-visible:ring-3 focus-visible:ring-ring/50 motion-reduce:transition-none"
                 >
                   <LogoTile item={item} />
                   <span className="min-w-0 flex-1">
@@ -224,8 +231,9 @@ function IntegrationPicker({
                 <Button
                   variant={connected ? "secondary" : "default"}
                   size="sm"
+                  aria-pressed={connected}
                   onClick={() => toggleConnection(item)}
-                  className="shrink-0"
+                  className="min-h-11 shrink-0 sm:min-h-9"
                 >
                   {connected ? (
                     <Check size={14} weight="light" />
@@ -237,7 +245,7 @@ function IntegrationPicker({
           })}
         </ul>
       ) : (
-        <p className="py-4 text-center text-sm font-normal text-muted-foreground">
+        <p className="s02-pop-in py-4 text-center text-sm font-normal text-muted-foreground motion-reduce:animate-none">
           No integrations match your search.
         </p>
       )}
@@ -246,8 +254,9 @@ function IntegrationPicker({
         <>
           <Separator />
           <div
+            key={selected.id}
             data-slot="integration-detail"
-            className="flex items-start gap-3 rounded-xl bg-muted/40 p-3"
+            className="s02-pop-in flex items-start gap-3 rounded-xl bg-muted/40 p-3 motion-reduce:animate-none"
           >
             <LogoTile item={selected} size="lg" />
             <div className="min-w-0 flex-1">
@@ -261,8 +270,8 @@ function IntegrationPicker({
                 <span
                   aria-hidden
                   className={cn(
-                    "size-1.5 shrink-0 rounded-full",
-                    isConnected(selected) ? "bg-brand" : "bg-muted-foreground/50",
+                    "size-1.5 shrink-0 rounded-full transition-colors duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none",
+                    isConnected(selected) ? "bg-rx-emerald" : "bg-muted-foreground/50",
                   )}
                 />
                 {isConnected(selected) ? "Connected" : "Not connected"}
@@ -275,7 +284,7 @@ function IntegrationPicker({
             </div>
             <a
               href={selected.docsUrl ?? "#"}
-              className="inline-flex shrink-0 items-center gap-1 rounded-sm text-sm font-normal text-muted-foreground outline-none transition-colors duration-200 ease-[var(--ease-snappy)] hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 [&_svg]:size-3.5"
+              className="inline-flex min-h-11 shrink-0 items-center gap-1 rounded-sm px-1 text-sm font-normal text-muted-foreground outline-none transition-colors duration-200 ease-[var(--ease-snappy)] hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 motion-reduce:transition-none [&_svg]:size-3.5"
             >
               Docs
               <ArrowUpRight size={14} weight="light" />

@@ -116,7 +116,7 @@ function AssetList({
       ) : null}
 
       {assets.length === 0 ? (
-        <div data-slot="asset-list-empty" className="flex flex-col items-center gap-2 px-4 py-10 text-center">
+        <div data-slot="asset-list-empty" className="s02-pop-in flex flex-col items-center gap-2 px-4 py-10 text-center motion-reduce:animate-none">
           <span className="flex size-10 items-center justify-center rounded-xl bg-muted text-muted-foreground">
             <Image size={20} weight="light" aria-hidden />
           </span>
@@ -124,7 +124,7 @@ function AssetList({
           <p className="max-w-xs text-sm font-normal text-muted-foreground">{emptyDescription}</p>
         </div>
       ) : (
-        <ul className="divide-y divide-border/35">
+        <ul className="s02-list-in divide-y divide-border/35">
           {assets.map((asset) => {
             const isSelected = selected.includes(asset.id)
             const rowSize: AssetListRowVariantProps["size"] = size
@@ -136,12 +136,14 @@ function AssetList({
                 className={cn(assetListRowVariants({ size: rowSize }))}
               >
                 {selectable ? (
-                  <Checkbox
-                    checked={isSelected}
-                    aria-label={`Select ${asset.name}`}
-                    onCheckedChange={(checked) => toggle(asset, checked)}
-                    className="shrink-0"
-                  />
+                  <span className="inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center">
+                    <Checkbox
+                      checked={isSelected}
+                      aria-label={`Select ${asset.name}`}
+                      onCheckedChange={(checked) => toggle(asset, checked)}
+                      className="shrink-0"
+                    />
+                  </span>
                 ) : null}
                 <AssetListThumb asset={asset} />
                 <span className="min-w-0 flex-1">
@@ -178,6 +180,7 @@ function AssetList({
                         size="icon-sm"
                         aria-label={`Preview ${asset.name}`}
                         onClick={() => onPreview(asset)}
+                        className="min-h-11 min-w-11 focus-visible:ring-3 focus-visible:ring-ring/50"
                       >
                         <Eye size={15} weight="light" aria-hidden />
                       </Button>
@@ -188,6 +191,7 @@ function AssetList({
                         size="icon-sm"
                         aria-label={`Download ${asset.name}`}
                         onClick={() => onDownload(asset)}
+                        className="min-h-11 min-w-11 focus-visible:ring-3 focus-visible:ring-ring/50"
                       >
                         <DownloadSimple size={15} weight="light" aria-hidden />
                       </Button>
@@ -198,7 +202,7 @@ function AssetList({
                         size="icon-sm"
                         aria-label={`Delete ${asset.name}`}
                         onClick={() => onDelete(asset)}
-                        className="text-destructive hover:text-destructive"
+                        className="min-h-11 min-w-11 text-destructive hover:text-destructive focus-visible:ring-3 focus-visible:ring-ring/50"
                       >
                         <Trash size={15} weight="light" aria-hidden />
                       </Button>

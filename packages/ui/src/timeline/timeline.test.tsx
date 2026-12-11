@@ -29,6 +29,16 @@ describe("timeline", () => {
     expect(marker?.className).toContain("z-10")
   })
 
+  it("staggers items in on mount and mirrors hover on focus-within", () => {
+    const { container } = render(<Story />)
+    const list = container.querySelector('[data-slot="timeline"]')
+    expect(list?.className).toContain("s02-list-in")
+    const marker = container.querySelector('[data-slot="timeline-marker"]')
+    expect(marker?.className).toContain("group-focus-within/item:scale-110")
+    const title = container.querySelector('[data-slot="timeline-title"]')
+    expect(title?.className).toContain("group-focus-within/item:text-foreground")
+  })
+
   it("keeps aria references resolvable", () => {
     const { container } = render(<Story />)
     const attrs = ["aria-labelledby", "aria-describedby"]

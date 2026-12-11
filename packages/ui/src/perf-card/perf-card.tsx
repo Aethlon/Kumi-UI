@@ -1,3 +1,4 @@
+import * as React from "react"
 import { Gauge } from "@phosphor-icons/react"
 
 import { cn } from "@kumi/utils"
@@ -34,6 +35,13 @@ function PerfCard({
       ? clampScore(metrics.reduce((sum, metric) => sum + clampScore(metric.score), 0) / metrics.length)
       : 0
   const grade = gradeFor(overall)
+  /* Bars grow from zero once on mount, then tween with value changes;
+     reduced motion collapses the transition to the end state. */
+  const [mounted, setMounted] = React.useState(false)
+  React.useEffect(() => {
+    const frame = window.requestAnimationFrame(() => setMounted(true))
+    return () => window.cancelAnimationFrame(frame)
+  }, [])
 
   return (
     <div
@@ -61,18 +69,20 @@ function PerfCard({
 
       <div className="flex flex-wrap items-end justify-between gap-x-3 gap-y-1">
         <p className="flex items-baseline gap-2">
-          <span data-perf-score="" className="font-dotmatrix text-4xl text-foreground tabular-nums">
+          <span key={overall} data-perf-score="" className="s02-pop-in inline-block font-dotmatrix text-4xl text-foreground tabular-nums motion-reduce:animate-none">
             {overall}
           </span>
           <span className="font-dotmatrix text-xs text-muted-foreground">/ 100</span>
         </p>
         <Badge variant="outline" className={cn("font-dotmatrix text-xs", grade.tone)}>
-          {grade.label}
+          <span key={grade.label} className="s02-pop-in inline-block motion-reduce:animate-none">
+            {grade.label}
+          </span>
         </Badge>
       </div>
 
       <Progress
-        value={overall}
+        value={mounted ? overall : 0}
         aria-label={`${title} overall score ${overall} of 100, ${grade.label}`}
         className={cn(
           "motion-reduce:[&_[data-slot=progress-indicator]]:transition-none",
@@ -83,7 +93,7 @@ function PerfCard({
       {metrics.length === 0 ? (
         <p className="text-xs text-muted-foreground">{emptyLabel}</p>
       ) : (
-        <ul className="flex flex-col gap-2.5">
+        <ul className="s02-list-in flex flex-col gap-2.5 motion-reduce:animate-none">
           {metrics.map((metric) => {
             const score = clampScore(metric.score)
             const metricGrade = gradeFor(score)
@@ -108,7 +118,7 @@ function PerfCard({
                   </span>
                 </div>
                 <Progress
-                  value={score}
+                  value={mounted ? score : 0}
                   aria-label={`${metric.label} score ${score}`}
                   className={cn(
                     "motion-reduce:[&_[data-slot=progress-indicator]]:transition-none",

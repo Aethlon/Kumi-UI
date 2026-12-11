@@ -28,7 +28,9 @@ describe("FunnelMetrics", () => {
     render(<FunnelMetrics label="Activation funnel" stages={STAGES} onSelect={onSelect} />)
     fireEvent.click(screen.getByRole("button", { name: /Signups, 400/ }))
     expect(onSelect).toHaveBeenCalledWith(STAGES[1], 1)
-    expect(screen.getByRole("status").textContent).toContain("40% of visits")
+    const status = screen.getByRole("status")
+    expect(status.textContent).toContain("40% of visits")
+    expect(status.className).toContain("s02-pop-in")
   })
 
   it("hides drop-off rows when showDropOff is false", () => {
@@ -37,16 +39,33 @@ describe("FunnelMetrics", () => {
     expect(screen.getByText("40% of top")).toBeTruthy()
   })
 
+  it("grows stage bars to their final widths on mount", () => {
+    const { container } = render(<FunnelMetrics label="Activation funnel" stages={STAGES} />)
+    const bars = container.querySelectorAll('[data-slot="funnel-metrics-bar"]')
+    expect(bars.length).toBe(3)
+    expect((bars[0] as HTMLElement).style.width).toBe("100%")
+    expect((bars[1] as HTMLElement).style.width).toBe("40%")
+    expect((bars[2] as HTMLElement).style.width).toBe("10%")
+  })
+
   it("renders an empty state", () => {
     render(<FunnelMetrics label="Activation funnel" stages={[]} />)
     expect(screen.getByText("No funnel stages yet.")).toBeTruthy()
   })
 
-  it("renders its interactive example and toggles drop-off", () => {
-    render(<Example />)
-    expect(screen.getByText("5.3% visit-to-paid")).toBeTruthy()
-    fireEvent.click(screen.getByRole("button", { name: "Drop-off shown" }))
-    expect(screen.getByRole("button", { name: "Drop-off hidden" })).toBeTruthy()
-    expect(screen.queryByText(/dropped/)).toBeNull()
+  it("renders its living example and hands over on interaction", () => {
+    const { container } = render(<Example />)
+    const stage = container.querySelector("[data-autoplay]")
+    expect(["on", "static"]).toContain(stage?.getAttribute("data-autoplay"))
+    expect(screen.getByText("5.3%")).toBeTruthy()
+    const visits = screen.getByRole("button", { name: /Visits, 12,000/ })
+    expect(visits.getAttribute("aria-pressed")).toBe("true")
+
+    const paid = screen.getByRole("button", { name: /Paid, 640/ })
+    fireEvent.pointerDown(paid)
+    fireEvent.click(paid)
+    expect(paid.getAttribute("aria-pressed")).toBe("true")
+    expect(screen.getByRole("status").textContent).toContain("Paid:")
+    expect(stage?.getAttribute("data-autoplay")).toBe("handed-over")
   })
 })

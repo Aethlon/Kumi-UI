@@ -78,3 +78,16 @@ The TSV payload joins labels with tabs, one row per line, and collapses embedded
 - **Do** keep cell values free of tabs/newlines when possible; they are collapsed in TSV but shown verbatim on screen.
 - **Don't** use it for interactive grids that need sorting or selection — use `data-table`.
 - **Don't** rely on Regenerate with a single dataset; the button hides itself instead of cycling onto itself.
+
+## Interaction
+
+- State changes are eased tweens (150–300ms); nothing snaps and no animation
+  blocks input.
+- Interactive targets are at least 44px tall with focus-equivalent states —
+  no hover-only affordances, and nothing overflows horizontally at 390px.
+- Status and kind colours sit on indicators only and always pair with a
+  printed word.
+- The example is a living demo: it autoplays its primary state roughly every
+  2.6s, pauses on hover/focus, hands over permanently on first interaction,
+  cleans up its timers on unmount, and renders a static representative state
+  under `prefers-reduced-motion`.

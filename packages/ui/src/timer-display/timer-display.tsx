@@ -25,7 +25,7 @@ function formatElapsed(ms: number, showCentiseconds: boolean) {
 }
 
 const controlClass =
-  "inline-flex h-8 items-center gap-1.5 rounded-lg border border-border/35 bg-card px-3 text-sm font-normal text-foreground transition-colors duration-150 ease-[var(--ease-snappy)] hover:bg-accent focus-visible:ring-[3px] focus-visible:ring-ring/50 active:translate-y-px"
+  "inline-flex min-h-11 items-center gap-1.5 rounded-lg border border-border/35 bg-card px-3 text-sm font-normal text-foreground transition-[background-color,color,transform] duration-[var(--duration-micro)] ease-[var(--ease-snappy)] hover:bg-accent focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none active:scale-[0.98] motion-reduce:transition-none motion-reduce:active:scale-100"
 
 function TimerDisplay({
   label = "Timer",
@@ -110,7 +110,10 @@ function TimerDisplay({
         <p className="flex items-center gap-1.5 font-dotmatrix text-xs tracking-widest text-muted-foreground uppercase tabular-nums">
           <span
             aria-hidden
-            className={cn("size-1.5 rounded-full", running ? "bg-rx-emerald" : "bg-muted-foreground/50")}
+            className={cn(
+              "size-1.5 rounded-full transition-[background-color] duration-[var(--duration-micro)] ease-[var(--ease-snappy)] motion-reduce:transition-none",
+              running ? "bg-rx-emerald s02-breathe motion-reduce:animate-none" : "bg-muted-foreground/50",
+            )}
           />
           {running ? "Running" : "Paused"}
         </p>

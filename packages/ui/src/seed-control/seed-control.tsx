@@ -59,7 +59,18 @@ function SeedControl({
     <div data-slot="seed-control" className={cn(seedControlVariants({ variant, size }), className)} {...props}>
       <div className="flex items-center justify-between gap-2">
         <label htmlFor={inputId} className="text-sm font-normal text-foreground">{label}</label>
-        <span aria-live="polite" className="font-dotmatrix text-[0.65rem] text-muted-foreground tabular-nums">
+        <span
+          data-slot="seed-control-state"
+          aria-live="polite"
+          className="inline-flex items-center gap-1.5 font-dotmatrix text-[0.65rem] text-muted-foreground tabular-nums"
+        >
+          <span
+            aria-hidden="true"
+            className={cn(
+              "size-1.5 rounded-full transition-colors duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none",
+              isLocked ? "bg-rx-amber" : "bg-rx-sky",
+            )}
+          />
           {isLocked ? "LOCKED" : "FREE"}
         </span>
       </div>

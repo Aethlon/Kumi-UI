@@ -6,7 +6,7 @@ import { CodeBlock } from "../code-block/code-block"
 import { cn } from "@kumi/utils"
 
 const tomlViewVariants = cva(
-  "flex w-full max-w-xl flex-col gap-3 rounded-2xl border border-border/35 bg-card p-4 text-foreground shadow-[var(--shadow-card)]",
+  "flex w-full min-w-0 max-w-xl flex-col gap-3 rounded-2xl border border-border/35 bg-card p-4 text-foreground shadow-[var(--shadow-card)] transition-colors duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none",
   {
     variants: {
       density: {
@@ -86,22 +86,30 @@ function TomlView({
   ...props
 }: TomlViewProps) {
   const text = formatToml(data, code)
+  const lineCount = text === "" ? 0 : text.split("\n").length
 
   return (
-    <div data-slot="toml-view" className={cn(tomlViewVariants({ density }), className)} {...props}>
+    <div data-slot="toml-view" data-lines={lineCount} className={cn(tomlViewVariants({ density }), className)} {...props}>
       <div className="flex flex-wrap items-center gap-2.5">
-        <p className="truncate text-sm font-normal text-foreground">{title ?? filename}</p>
-        <Badge variant="outline" className="font-dotmatrix">
+        <p className="min-w-0 flex-1 truncate text-sm font-normal text-foreground">{title ?? filename}</p>
+        <Badge variant="outline" className="shrink-0 font-dotmatrix">
           TOML
         </Badge>
+        <span aria-live="polite" className="shrink-0 font-dotmatrix text-xs text-muted-foreground tabular-nums">
+          <span key={lineCount} className="s02-check-pop inline-block">
+            {lineCount} LINES
+          </span>
+        </span>
       </div>
-      <CodeBlock
-        code={text}
-        filename={filename}
-        language="toml"
-        showLineNumbers={false}
-        className="max-w-none overflow-hidden rounded-lg border border-border/35 bg-muted/40 shadow-none"
-      />
+      <div key={text} data-slot="toml-view-body" className="s02-pop-in min-w-0 overflow-x-auto overscroll-contain">
+        <CodeBlock
+          code={text}
+          filename={filename}
+          language="toml"
+          showLineNumbers={false}
+          className="max-w-none overflow-hidden rounded-lg border border-border/35 bg-muted/40 shadow-none"
+        />
+      </div>
     </div>
   )
 }

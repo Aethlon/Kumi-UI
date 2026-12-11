@@ -13,7 +13,7 @@ import type { ProgressNavProps } from "./progress-nav.types"
  */
 
 const itemBase =
-  "inline-flex min-w-0 items-center gap-2.5 rounded-lg px-2.5 py-2 text-left font-normal outline-none transition-[background-color,color] duration-200 ease-[var(--ease-snappy)] focus-visible:ring-3 focus-visible:ring-ring/50"
+  "inline-flex min-h-11 min-w-0 items-center gap-2.5 rounded-lg px-2.5 py-2 text-left font-normal outline-none transition-[background-color,color,transform] duration-200 ease-[var(--ease-snappy)] hover:bg-accent/60 hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-[0.98] motion-reduce:transition-none"
 
 function ProgressNav({
   items,
@@ -43,7 +43,7 @@ function ProgressNav({
     >
       <Progress
         value={percent}
-        className="w-full gap-2 [&_[data-slot=progress-indicator]]:bg-brand"
+        className="w-full gap-2 [&_[data-slot=progress-indicator]]:bg-brand [&_[data-slot=progress-indicator]]:duration-500 [&_[data-slot=progress-indicator]]:ease-[var(--ease-smooth)] [&_[data-slot=progress-indicator]]:motion-reduce:transition-none"
       >
         <div className="flex w-full items-baseline justify-between gap-3">
           <span className="min-w-0 truncate text-sm font-normal text-foreground">
@@ -85,11 +85,11 @@ function ProgressNav({
                 <span
                   aria-hidden
                   className={cn(
-                    "inline-flex size-5 shrink-0 items-center justify-center rounded-full border font-dotmatrix text-[0.65rem] tabular-nums",
+                    "inline-flex size-5 shrink-0 items-center justify-center rounded-full border font-dotmatrix text-[0.65rem] transition-[background-color,color,border-color,transform] duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none tabular-nums",
                     complete
-                      ? "border-border/35 bg-muted text-foreground"
+                      ? "border-rx-emerald/60 bg-rx-emerald/10 text-rx-emerald"
                       : isCurrent
-                        ? "border-border/60 bg-card text-foreground"
+                        ? "scale-110 border-brand/70 bg-card text-foreground"
                         : "border-border/35 text-muted-foreground/60",
                   )}
                 >
@@ -99,6 +99,8 @@ function ProgressNav({
                     String(index + 1).padStart(2, "0")
                   )}
                 </span>
+                {complete ? <span className="sr-only">complete,</span> : null}
+                {isCurrent ? <span className="sr-only">current step,</span> : null}
                 <span className="flex min-w-0 flex-col">
                   <span className="truncate leading-tight">{item.label}</span>
                   {item.description && orientation === "vertical" ? (

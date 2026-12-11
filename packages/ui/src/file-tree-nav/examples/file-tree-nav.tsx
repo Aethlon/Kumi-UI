@@ -54,7 +54,7 @@ export default function FileTreeNavExample() {
         setActive(node)
         return next
       })
-    }, 2800)
+    }, 2600)
     return () => window.clearInterval(timer)
   }, [paused, stopped])
 

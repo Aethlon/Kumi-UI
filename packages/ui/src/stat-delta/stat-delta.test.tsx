@@ -25,6 +25,22 @@ describe("StatDelta", () => {
     expect(screen.getByText(/decreased/)).toBeTruthy()
   })
 
+  it("mirrors tone and direction on the root and tweens the pill", () => {
+    const { container, rerender } = render(
+      <StatDelta label="Signups" value="1,204" delta={6.3} />,
+    )
+    const root = container.querySelector('[data-slot="stat-delta"]')
+    expect(root?.getAttribute("data-tone")).toBe("positive")
+    expect(root?.getAttribute("data-direction")).toBe("up")
+    const pill = [...container.querySelectorAll("[data-tone]")].find((el) =>
+      el.className.includes("transition-[background-color,border-color,color]"),
+    )
+    expect(pill).toBeTruthy()
+    rerender(<StatDelta label="Signups" value="1,100" delta={-6.3} />)
+    expect(root?.getAttribute("data-tone")).toBe("negative")
+    expect(root?.getAttribute("data-direction")).toBe("down")
+  })
+
   it("supports custom delta text and a flat reading", () => {
     render(<StatDelta label="Deploy time" value="3.2m" deltaText="−12s" />)
     expect(screen.getByText("−12s")).toBeTruthy()

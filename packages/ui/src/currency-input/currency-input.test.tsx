@@ -38,4 +38,21 @@ describe("CurrencyInput", () => {
     fireEvent.focus(input)
     expect(input.value).toBe("1234.5")
   })
+
+  it("stages the hint reveal, keeps a 44px group, and names the valid state in text", () => {
+    const { container } = render(<CurrencyInput label="Budget" defaultValue={42} hint="Formatted on blur." />)
+    const message = container.querySelector('[data-slot="currency-input-message"]') as HTMLElement
+    expect(message.getAttribute("data-open")).toBe("true")
+    expect(message.className).toContain("[grid-template-rows:1fr]")
+    expect(container.innerHTML).toContain("min-h-11")
+    expect(screen.getByText("Valid amount")).toBeTruthy()
+    expect(container.querySelector(".s02-pop-in")).toBeTruthy()
+  })
+
+  it("collapses the message region with neither hint nor shown error", () => {
+    const { container } = render(<CurrencyInput label="Budget" />)
+    const message = container.querySelector('[data-slot="currency-input-message"]') as HTMLElement
+    expect(message.getAttribute("data-open")).toBeNull()
+    expect(message.className).toContain("[grid-template-rows:0fr]")
+  })
 })

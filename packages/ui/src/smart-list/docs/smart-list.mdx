@@ -44,6 +44,10 @@ import { SmartList } from "@kumi/ui/smart-list"
 Rows are buttons with `aria-pressed` for the selected row and visible focus
 rings. The rank and percent are text, so the order survives without color.
 
+## Motion
+
+- Row backgrounds ease on hover/focus/press; the score fill tweens width when scores change. All motion collapses under `prefers-reduced-motion`.
+
 ## Do / Don't
 
 - Do pass scores from one consistent model.

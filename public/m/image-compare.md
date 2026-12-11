@@ -34,6 +34,11 @@ import { ImageCompare } from "@kumi/ui/image-compare"
 | `showLabels` | `boolean` | `true` | Before / after badges on the stage. |
 | `aspect` | `"video" \| "standard" \| "square"` | `"video"` | Stage ratio. |
 
+## Motion & examples
+
+- Dragging tracks the pointer 1:1 (no transition); the handle lifts while dragging and settles with a 150ms snappy tween. The stage exposes `data-position` / `data-dragging` state.
+- The example cycles the divider every 2.6s, pausing on hover/focus and handing over permanently on first interaction; it stays static under reduced motion.
+
 ## Accessibility
 
 - Dragging on the stage and the slider below it share one value; the slider is fully keyboard operable (arrows, Home, End).

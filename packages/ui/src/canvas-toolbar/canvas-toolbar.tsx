@@ -105,7 +105,7 @@ function CanvasToolbar({
                 value={value}
                 aria-label={label}
                 title={label}
-                className="px-1.5 focus-visible:ring-3 focus-visible:ring-ring/50"
+                className="px-1.5 transition-[background-color,color,transform] duration-150 ease-[var(--ease-snappy)] outline-none focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-[0.98] pointer-coarse:min-h-11 pointer-coarse:min-w-11 motion-reduce:transition-none"
               >
                 <Icon size={16} weight="light" aria-hidden />
               </ToggleGroupItem>
@@ -122,7 +122,7 @@ function CanvasToolbar({
               aria-label="Undo"
               disabled={disabled || !canUndo}
               onClick={onUndo}
-              className="focus-visible:ring-3 focus-visible:ring-ring/50"
+              className="focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-[0.98] pointer-coarse:min-h-11 pointer-coarse:min-w-11"
             >
               <ArrowCounterClockwise size={16} weight="light" aria-hidden />
             </Button>
@@ -133,7 +133,7 @@ function CanvasToolbar({
               aria-label="Redo"
               disabled={disabled || !canRedo}
               onClick={onRedo}
-              className="focus-visible:ring-3 focus-visible:ring-ring/50"
+              className="focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-[0.98] pointer-coarse:min-h-11 pointer-coarse:min-w-11"
             >
               <ArrowClockwise size={16} weight="light" aria-hidden />
             </Button>
@@ -148,7 +148,7 @@ function CanvasToolbar({
             aria-label="Zoom out"
             disabled={disabled || currentZoom <= 25}
             onClick={() => selectZoom(nextZoom(currentZoom, -1))}
-            className="focus-visible:ring-3 focus-visible:ring-ring/50"
+            className="focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-[0.98] pointer-coarse:min-h-11 pointer-coarse:min-w-11"
           >
             <Minus size={16} weight="light" aria-hidden />
           </Button>
@@ -165,7 +165,7 @@ function CanvasToolbar({
             aria-label="Zoom in"
             disabled={disabled || currentZoom >= 400}
             onClick={() => selectZoom(nextZoom(currentZoom, 1))}
-            className="focus-visible:ring-3 focus-visible:ring-ring/50"
+            className="focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-[0.98] pointer-coarse:min-h-11 pointer-coarse:min-w-11"
           >
             <Plus size={16} weight="light" aria-hidden />
           </Button>
@@ -175,7 +175,7 @@ function CanvasToolbar({
             variant="ghost"
             disabled={disabled || currentZoom === 100}
             onClick={() => selectZoom(100)}
-            className="font-dotmatrix text-xs focus-visible:ring-3 focus-visible:ring-ring/50"
+            className="font-dotmatrix text-xs focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-[0.98] pointer-coarse:min-h-11"
           >
             FIT
           </Button>
@@ -188,7 +188,7 @@ function CanvasToolbar({
             variant="ghost"
             disabled={disabled}
             onClick={onSave}
-            className="focus-visible:ring-3 focus-visible:ring-ring/50"
+            className="focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-[0.98] pointer-coarse:min-h-11"
           >
             <FloppyDisk size={16} weight="light" aria-hidden />
             Save
@@ -199,7 +199,7 @@ function CanvasToolbar({
             variant="secondary"
             disabled={disabled}
             onClick={onExport}
-            className="focus-visible:ring-3 focus-visible:ring-ring/50"
+            className="focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-[0.98] pointer-coarse:min-h-11"
           >
             <DownloadSimple size={16} weight="light" aria-hidden />
             Export

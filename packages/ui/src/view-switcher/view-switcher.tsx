@@ -40,6 +40,7 @@ function ViewSwitcher({
   return (
     <div
       data-slot="view-switcher"
+      data-mode={current}
       id={id}
       className={cn(viewSwitcherVariants({ variant, size }), className)}
     >

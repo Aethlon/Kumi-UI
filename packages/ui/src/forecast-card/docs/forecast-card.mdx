@@ -50,7 +50,13 @@ export function Example() {
 
 ## Motion
 
-- No animation by design; colour transitions only, reduced-motion safe. The band repositions instantly when values change.
+- The band and marker tween `left`/`width` 500ms `--ease-smooth` when values change, reduced-motion safe (see Motion & touch).
+
+## Motion & touch
+
+- The likely-range band and prediction marker tween `left`/`width` 500ms `--ease-smooth` when values change (the confidence meter tweens via the shared `Progress`), collapsing to the end state under `prefers-reduced-motion`; data is never gated behind the animation.
+- `--brand` lives only on the band/marker/trend glyph beside the printed low/predicted/high numbers and the range sentence. The card fits 390px with no horizontal overflow.
+- The example autoplays a calm 2.6s cycle through base/upside/downside scenarios, pauses on hover/focus, hands over permanently on interaction, and stays static under reduced motion.
 
 ## When to use
 

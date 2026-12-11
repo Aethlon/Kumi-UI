@@ -11,15 +11,23 @@ function FormActions({
   children,
   ...props
 }: FormActionsProps & FormActionsVariantProps) {
+  const statusKey = typeof status === "string" || typeof status === "number" ? String(status) : undefined
   return (
     <div
       data-slot="form-actions"
+      data-has-status={status ? true : undefined}
+      data-variant={variant ?? "default"}
       className={cn(formActionsVariants({ align, variant }), className)}
       {...props}
     >
       {status ? (
-        <span data-slot="form-actions-status" className="min-w-0 flex-1 basis-full text-sm font-normal text-muted-foreground sm:basis-auto">
-          {status}
+        <span
+          data-slot="form-actions-status"
+          className="min-w-0 flex-1 basis-full text-sm font-normal text-muted-foreground sm:basis-auto"
+        >
+          <span key={statusKey} className="s02-pop-in inline-block">
+            {status}
+          </span>
         </span>
       ) : null}
       {children}

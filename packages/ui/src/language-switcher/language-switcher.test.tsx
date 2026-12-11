@@ -8,7 +8,7 @@ describe("LanguageSwitcher", () => {
   it("renders the example trigger with the default language code", () => {
     render(<Example />)
     expect(screen.getAllByRole("button", { name: "Switch language" }).length).toBeGreaterThan(0)
-    expect(screen.getByText("LANG · EN")).toBeTruthy()
+    expect(screen.getByText("LANG / EN")).toBeTruthy()
   })
 
   it("opens the menu, checks the active language and emits the selection", () => {
@@ -22,6 +22,19 @@ describe("LanguageSwitcher", () => {
       "de",
       expect.objectContaining({ id: "de", code: "DE" }),
     )
+  })
+
+  it("expands the trigger, rotates the caret and gives items 44px touch rows", () => {
+    render(<LanguageSwitcher />)
+    const trigger = screen.getByRole("button", { name: "Switch language" })
+    fireEvent.click(trigger)
+    expect(trigger.getAttribute("aria-expanded")).toBe("true")
+    const rotated = Array.from(trigger.querySelectorAll("svg")).some((icon) =>
+      icon.getAttribute("class")?.includes("rotate-180"),
+    )
+    expect(rotated).toBe(true)
+    expect(screen.getByRole("menuitemradio", { name: /Deutsch/ }).className).toContain("min-h-11")
+    expect(trigger.className).toContain("pointer-coarse:min-h-11")
   })
 
   it("honors a controlled value and disabled trigger", () => {

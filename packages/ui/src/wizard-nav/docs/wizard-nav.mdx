@@ -30,6 +30,8 @@ StepNav plus a Back / Continue / Finish footer for linear wizard flows, with the
 - Step state semantics come from StepNav (`aria-current="step"`, completed steps clickable).
 - The `STEP 02 / 04` readout is a polite live region; Back is disabled on the first step and Continue is disabled while the current step is in error or disabled.
 - Footer actions are Button primitives with the shared focus ring.
+- The root exposes `data-current`; `children` render inside a keyed panel wrapper (`data-slot="wizard-nav-panel"`) that restages with `s02-list-in` on every step change, so panels never swap instantly.
+- The example advances steps every 2.6s, pausing on hover/focus and handing over on first interaction; static under reduced motion.
 
 ## Do / Don't
 

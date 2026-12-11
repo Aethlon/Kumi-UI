@@ -20,7 +20,7 @@ export const sideNavVariants = cva(
 )
 
 export const sideNavItemVariants = cva(
-  "relative inline-flex w-full items-center gap-2 rounded-lg px-2.5 py-1.5 text-sm font-normal whitespace-nowrap text-muted-foreground transition-colors duration-200 ease-[var(--ease-snappy)] outline-none hover:bg-muted/60 hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 motion-reduce:transition-none [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+  "relative inline-flex w-full items-center gap-2 rounded-lg px-2.5 py-1.5 text-sm font-normal whitespace-nowrap text-muted-foreground transition-[background-color,color,transform] duration-200 ease-[var(--ease-snappy)] outline-none pointer-coarse:min-h-11 hover:bg-muted/60 hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-[0.98] active:bg-muted motion-reduce:transition-none motion-reduce:active:scale-100 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 [&_svg]:transition-transform [&_svg]:duration-200 [&_svg]:ease-[var(--ease-snappy)] hover:[&_svg]:scale-110",
   {
     variants: {
       active: {

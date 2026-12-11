@@ -14,6 +14,13 @@ describe("StylePicker", () => {
     expect(anime.getAttribute("aria-checked")).toBe("true")
   })
 
+  it("marks the default option checked with a 44px touch target", () => {
+    render(<StylePicker />)
+    const photographic = screen.getByRole("radio", { name: "Photographic" })
+    expect(photographic.getAttribute("aria-checked")).toBe("true")
+    expect(photographic.className).toContain("min-h-11")
+  })
+
   it("renders its canonical example", () => {
     const { container } = render(<Example />)
     expect(container.querySelector('[data-slot="style-picker"]')).toBeTruthy()

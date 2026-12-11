@@ -36,6 +36,8 @@ function InsightCard({
   const clamped =
     confidence === undefined ? undefined : Math.min(100, Math.max(0, Math.round(confidence)))
   const badgeText = clamped === undefined ? level.toUpperCase() : `${level.toUpperCase()} ${clamped}%`
+  const badgeTextClass =
+    level === "high" ? "text-rx-emerald" : level === "medium" ? "text-rx-sky" : "text-rx-amber"
 
   return (
     <article
@@ -62,7 +64,10 @@ function InsightCard({
         </div>
         <Badge
           variant="outline"
-          className="shrink-0 border-border/35 font-dotmatrix text-[0.62rem] tracking-wide text-muted-foreground uppercase"
+          className={cn(
+            "shrink-0 border-border/35 font-dotmatrix text-[0.62rem] tracking-wide uppercase",
+            badgeTextClass,
+          )}
         >
           {badgeText}
         </Badge>
@@ -93,11 +98,11 @@ function InsightCard({
               variant={acknowledged ? "secondary" : "outline"}
               aria-pressed={acknowledged}
               onClick={onAcknowledge}
-              className="ml-auto"
+              className="ml-auto min-h-11"
             >
               {acknowledged ? (
                 <>
-                  <Check size={12} weight="light" aria-hidden />
+                  <Check size={12} weight="light" aria-hidden className="s02-check-pop" />
                   Acknowledged
                 </>
               ) : (

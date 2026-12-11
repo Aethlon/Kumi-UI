@@ -46,6 +46,13 @@ export default function Demo() {
 - A visually hidden list repeats every label and value.
 - Motion respects `prefers-reduced-motion`.
 
+## Motion
+
+- The line draws once on mount (300ms `stroke-dashoffset` tween, `--ease-smooth`); the full path is the instant end state under reduced motion and data is never gated behind the animation.
+- Points highlight on hover **and** focus with an eased opacity/radius tween, and the printed readout restages with `s02-pop-in` as the highlighted point changes.
+- Legend buttons are 44px touch targets with hover/focus tints, an `aria-pressed` selected state and a `0.98` press.
+- The example alternates monthly/weekly datasets every 2.6s, pauses on hover/focus, and hands over permanently on first interaction.
+
 ## Do / Don't
 
 - Do order points along the axis — the line connects them in array order.

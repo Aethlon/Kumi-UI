@@ -39,3 +39,9 @@ The card is a real button with `aria-pressed`, so Space and Enter toggle it and 
 
 - Do keep `options` short enough to scan on a 390px viewport, or filter them.
 - Don't use this control for free-form long text; use a text field instead.
+
+## Micro-interactions
+
+- Cards are at least 44px tall, press at scale(0.98) over 150ms (`--ease-snappy`), and tween border/background/box-shadow on hover, focus and selection.
+- The selected state stacks a brand ring, a brand-tinted icon well, a check that pops in (`s02-check-pop`), and a screen-reader-only "Selected"/"Not selected" word — color is never the only signal.
+- The example autoplays a calm 2.6s loop moving selection between add-ons; it pauses on hover/focus, hands over permanently on interaction, and stays static under `prefers-reduced-motion`.

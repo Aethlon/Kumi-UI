@@ -6,7 +6,7 @@
   "description": "Labeled input with prefix, suffix, reveal, clear, and copy actions.",
   "category": "Forms",
   "version": "0.1.0",
-  "status": "ready",
+  "status": "stable",
   "files": [
     {
       "path": "packages/ui/src/text-field/text-field.tsx",

@@ -1,3 +1,5 @@
+import * as React from "react"
+
 import { cn } from "@kumi/utils"
 
 import { Avatar, AvatarFallback } from "../avatar/avatar"
@@ -17,34 +19,39 @@ function MessageGroup({
   ...props
 }: MessageGroupProps & MessageGroupVariantProps) {
   const showDivider = divider || variant === "divided"
+  const count = React.Children.count(children)
 
   return (
     <section
       data-slot="message-group"
       data-align={align}
+      data-divider={showDivider || undefined}
+      data-count={count}
       className={cn(messageGroupVariants({ variant, align }), className)}
       {...props}
     >
       {showDivider ? (
-        <div className="mb-3 flex items-center gap-3 px-1">
+        /* Keyed header swap: switching sender/divider remounts through the
+           fade instead of snapping. Reduced motion collapses it instantly. */
+        <div key="divider" className="mb-3 flex min-w-0 items-center gap-3 px-1 s02-overlay-in">
           <span aria-hidden className="h-px flex-1 bg-border/35" />
-          <span className="font-dotmatrix text-[0.7rem] tracking-wide text-muted-foreground uppercase">
+          <span className="min-w-0 truncate font-dotmatrix text-[0.7rem] tracking-wide text-muted-foreground uppercase">
             {label ?? time ?? "Conversation"}
           </span>
           <span aria-hidden className="h-px flex-1 bg-border/35" />
         </div>
       ) : label || time ? (
-        <div className="mb-2 flex items-center gap-2 px-1">
+        <div key="sender" className="mb-2 flex min-w-0 items-center gap-2 px-1 s02-overlay-in">
           {initials ? (
-            <Avatar size="sm" className="rounded-lg">
+            <Avatar size="sm" className="shrink-0 rounded-lg">
               <AvatarFallback className="rounded-lg bg-muted font-dotmatrix text-[0.65rem] text-muted-foreground">
                 {initials}
               </AvatarFallback>
             </Avatar>
           ) : null}
-          {label ? <span className="truncate text-sm font-normal text-foreground/80">{label}</span> : null}
+          {label ? <span className="min-w-0 truncate text-sm font-normal text-foreground/80">{label}</span> : null}
           {time ? (
-            <span className="shrink-0 font-dotmatrix text-[0.7rem] text-muted-foreground">{time}</span>
+            <span className="shrink-0 font-dotmatrix text-[0.7rem] text-muted-foreground tabular-nums">{time}</span>
           ) : null}
         </div>
       ) : null}

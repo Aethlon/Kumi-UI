@@ -35,3 +35,20 @@ describe("JsonEditor", () => {
     expect(onValueChange).toHaveBeenCalledWith("{}")
   })
 })
+describe("JsonEditor status feedback", () => {
+  it("exposes the invalid state and staged error reveal", () => {
+    const { container } = render(<JsonEditor label="Config" defaultValue="{ broken" />)
+    expect(container.querySelector('[data-slot="json-editor-status"]')?.getAttribute("data-state")).toBe("invalid")
+    const feedback = container.querySelector('[data-slot="json-editor-feedback"]')
+    expect(feedback?.getAttribute("data-open")).toBe("true")
+    expect(feedback?.className).toContain("[grid-template-rows:1fr]")
+    expect(container.querySelector('[data-slot="json-editor-clean"]')?.className).toContain("opacity-0")
+  })
+
+  it("opens the parses-cleanly indicator for valid JSON", () => {
+    const { container } = render(<JsonEditor label="Config" defaultValue='{"ok":true}' />)
+    expect(container.querySelector('[data-slot="json-editor-status"]')?.getAttribute("data-state")).toBe("valid")
+    expect(container.querySelector('[data-slot="json-editor-clean"]')?.getAttribute("data-open")).toBe("true")
+    expect(container.querySelector('[data-slot="json-editor-feedback"]')?.getAttribute("data-closed")).toBe("true")
+  })
+})

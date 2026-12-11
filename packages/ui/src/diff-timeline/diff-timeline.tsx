@@ -90,11 +90,12 @@ function DiffTimeline({
                   aria-controls={edits.length > 0 ? panelId : undefined}
                   disabled={edits.length === 0}
                   onClick={() => toggle(index)}
+                  data-open={edits.length > 0 ? isOpen || undefined : undefined}
                   className={cn(
-                    "flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left transition-colors duration-200 ease-[var(--ease-snappy)]",
+                    "flex min-h-11 w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left transition-[background-color,color,transform] duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none",
                     "focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none",
                     edits.length > 0 &&
-                      "hover:bg-accent/60 disabled:hover:bg-transparent",
+                      "hover:bg-accent/60 active:bg-accent disabled:hover:bg-transparent",
                   )}
                 >
                   <FileIcon filename={file.path} />
@@ -107,11 +108,11 @@ function DiffTimeline({
                     className="flex h-1.5 w-24 shrink-0 overflow-hidden rounded-full bg-muted sm:w-32"
                   >
                     <span
-                      className="h-full bg-rx-emerald transition-[width] duration-[var(--duration-layout)] ease-[var(--ease-smooth)]"
+                      className="h-full bg-rx-emerald transition-[width] duration-[var(--duration-layout)] ease-[var(--ease-smooth)] motion-reduce:transition-none"
                       style={{ width: `${addWidth}%` }}
                     />
                     <span
-                      className="h-full bg-rx-rose transition-[width] duration-[var(--duration-layout)] ease-[var(--ease-smooth)]"
+                      className="h-full bg-rx-rose transition-[width] duration-[var(--duration-layout)] ease-[var(--ease-smooth)] motion-reduce:transition-none"
                       style={{ width: `${delWidth}%` }}
                     />
                   </span>
@@ -135,10 +136,18 @@ function DiffTimeline({
                   )}
                 </button>
 
-                {edits.length > 0 && isOpen ? (
-                  <ul
+                {edits.length > 0 ? (
+                  <div
                     id={panelId}
-                    className="s02-pop-in mt-1 mb-2 ml-9 flex flex-col gap-0.5 border-l border-border/30 pl-4"
+                    data-open={isOpen || undefined}
+                    aria-hidden={!isOpen}
+                    className={cn(
+                      "grid transition-[grid-template-rows,opacity] duration-200 ease-[var(--ease-smooth)] motion-reduce:transition-none",
+                      isOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0",
+                    )}
+                  >
+                  <ul
+                    className="mt-1 mb-2 ml-9 flex min-h-0 flex-col gap-0.5 overflow-hidden border-l border-border/30 pl-4"
                   >
                     {edits.map((edit, editIndex) => (
                       <li
@@ -165,6 +174,7 @@ function DiffTimeline({
                       </li>
                     ))}
                   </ul>
+                  </div>
                 ) : null}
               </li>
             )

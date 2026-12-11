@@ -33,3 +33,7 @@ import { DeployProgress } from "@kumi/ui/deploy-progress"
 
 - Do let the parent own advancement — the component only presents steps.
 - Don't mark a step complete without a duration; the empty duration slot reads as "not measured".
+
+## Motion & interaction
+
+Step targets are at least 44px with press feedback; the selected-step detail crossfades on selection/status change. Root exposes data-percent. All motion is eased tweens only and collapses to the instant end state under prefers-reduced-motion. The example autoplays its primary state change on a calm 2.6s loop, pauses on hover/focus, hands over permanently on interaction, and stays static under reduced motion.

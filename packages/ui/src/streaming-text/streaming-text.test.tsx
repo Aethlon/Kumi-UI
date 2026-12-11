@@ -63,6 +63,16 @@ describe("streaming-text", () => {
     expect(root.querySelector("[data-newest-chunk]")).toBeNull()
   })
 
+  it("example autoplay is static under reduced motion and hands over on interaction", () => {
+    const { container } = render(<Example />)
+    const stage = container.querySelector("[data-autoplay]")
+    expect(stage?.getAttribute("data-autoplay")).toBe("static")
+    expect(screen.getByText(/streaming · loop/i)).toBeTruthy()
+    fireEvent.pointerDown(stage as Element)
+    expect(stage?.getAttribute("data-autoplay")).toBe("handed-over")
+    expect(screen.getByText(/streaming · handed over/i)).toBeTruthy()
+  })
+
   it("marks itself paused on pointer enter and focus, resuming on leave and blur", () => {
     render(<StreamingText text="Hold" loop />)
     const root = screen.getByLabelText("Hold")

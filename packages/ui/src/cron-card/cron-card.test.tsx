@@ -33,6 +33,8 @@ describe("CronCard", () => {
     render(<Example />)
     fireEvent.click(screen.getByRole("button", { name: "Pause nightly-report" }))
     expect(screen.getByText("PAUSED")).toBeTruthy()
+    expect(screen.getByRole("button", { name: "Resume nightly-report" }).getAttribute("aria-pressed")).toBe("true")
+    expect(screen.getByRole("button", { name: "Resume nightly-report" }).className).toContain("min-h-11")
     fireEvent.click(screen.getByRole("button", { name: "Resume nightly-report" }))
     expect(screen.getByText("ENABLED")).toBeTruthy()
   })

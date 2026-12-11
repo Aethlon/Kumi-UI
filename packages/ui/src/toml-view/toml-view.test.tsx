@@ -33,4 +33,28 @@ describe("toml-view", () => {
     const { container } = render(<TomlView code={'mode = "prod"'} />)
     expect(container.textContent).toContain('mode = "prod"')
   })
+
+  it("announces the line count and re-enters the body when the document changes", () => {
+    const { container, rerender } = render(<TomlView data={data} />)
+    const root = container.querySelector('[data-slot="toml-view"]')
+    const body = container.querySelector('[data-slot="toml-view-body"]')
+    expect(root?.getAttribute("data-lines")).toBe("7")
+    expect(screen.getByText("7 LINES")).toBeTruthy()
+    expect(body?.className).toContain("s02-pop-in")
+    expect(body?.className).toContain("overflow-x-auto")
+    expect(body?.className).toContain("overscroll-contain")
+
+    rerender(<TomlView data={{ title: "kumi-web", database: { host: "db.prod.internal" } }} />)
+    expect(container.querySelector('[data-slot="toml-view"]')?.getAttribute("data-lines")).toBe("4")
+    expect(screen.getByText("4 LINES")).toBeTruthy()
+    expect(container.textContent).toContain("db.prod.internal")
+  })
+
+  it("root carries the eased focus-safe chrome and compact density", () => {
+    const { container } = render(<TomlView data={data} density="compact" />)
+    const root = container.querySelector('[data-slot="toml-view"]')
+    expect(root?.className).toContain("transition-colors")
+    expect(root?.className).toContain("ease-[var(--ease-snappy)]")
+    expect(root?.className).toContain("p-3")
+  })
 })

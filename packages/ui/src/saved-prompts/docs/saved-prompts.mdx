@@ -47,6 +47,17 @@ Rows and remove buttons are native buttons with visible focus rings and
 explicit `aria-label`s; the count badge is plain text. Touch targets are at
 least 44px tall on small screens.
 
+## Micro-interactions
+
+- Rows and the remove button are 44px touch targets with a 120ms
+  `--ease-snappy` press (`active:scale-[0.98]`); hover tints always have a
+  focus/active equivalent and rows reveal with `s02-reveal` on mount.
+- The count badge is keyed by total so a save/remove re-pops
+  (`s02-check-pop`) instead of silently changing.
+- The example uses the next saved prompt every 2.6s, pauses on hover/focus,
+  hands over permanently on the first pointer/click interaction, and stays
+  static under `prefers-reduced-motion`.
+
 ## Do / Don't
 
 - Do remove the item in the parent when `onRemove` fires.

@@ -55,6 +55,7 @@ function InsightPanel({
   return (
     <section
       data-slot="insight-panel"
+      data-active-filter={activeFilter}
       aria-label={title}
       className={cn(insightPanelVariants({ variant }), className)}
       {...props}
@@ -101,7 +102,10 @@ function InsightPanel({
       ) : null}
 
       {visible.length > 0 ? (
-        <ul className="grid max-h-80 gap-2 overflow-y-auto pr-0.5">
+        <ul
+          key={activeFilter}
+          className="grid max-h-80 gap-2 overflow-y-auto overscroll-contain pr-0.5 motion-safe:s02-list-in"
+        >
           {visible.map((item) => {
             const selected = selectedId !== undefined && item.id === selectedId
             const clamped =
@@ -115,7 +119,7 @@ function InsightPanel({
                   aria-pressed={onSelect ? selected : undefined}
                   onClick={() => onSelect?.(item)}
                   className={cn(
-                    "flex w-full min-w-0 items-start gap-2.5 rounded-lg border border-border/35 px-3 py-2.5 text-left transition-colors duration-150 ease-[var(--ease-snappy)] outline-none focus-visible:ring-3 focus-visible:ring-ring/50 motion-reduce:transition-none",
+                    "flex min-h-11 w-full min-w-0 items-start gap-2.5 rounded-lg border border-border/35 px-3 py-2.5 text-left transition-[background-color,color,border-color,transform] duration-150 ease-[var(--ease-snappy)] outline-none focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-[0.98] motion-reduce:transition-none motion-reduce:active:scale-100",
                     selected
                       ? "border-brand/40 bg-accent"
                       : "bg-muted/35 hover:bg-accent/70",
@@ -124,7 +128,10 @@ function InsightPanel({
                 >
                   <span
                     aria-hidden
-                    className="mt-0.5 inline-flex shrink-0 text-brand"
+                    className={cn(
+                      "mt-0.5 inline-flex shrink-0",
+                      selected ? "text-brand" : "text-muted-foreground",
+                    )}
                   >
                     <Lightbulb size={14} weight="light" />
                   </span>

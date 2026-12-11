@@ -87,6 +87,7 @@ function ImagePreview({
     >
       <div
         data-slot="image-preview-media"
+        data-zoomed={zoomed || undefined}
         className="relative w-full min-w-0 overflow-hidden rounded-lg border border-border/35 bg-muted"
       >
         {current ? (
@@ -114,7 +115,12 @@ function ImagePreview({
 
       {showCaption && current?.caption ? (
         <div className="flex min-w-0 items-start justify-between gap-3 px-0.5">
-          <p className="min-w-0 text-sm font-normal text-foreground">{current.caption}</p>
+          <p
+            key={current.id ?? current.src}
+            className="s02-overlay-in min-w-0 text-sm font-normal text-foreground motion-reduce:animate-none"
+          >
+            {current.caption}
+          </p>
           {current.meta ? (
             <Badge variant="outline" className="shrink-0 font-dotmatrix">
               {current.meta}
@@ -124,16 +130,17 @@ function ImagePreview({
       ) : null}
 
       {images.length > 1 ? (
-        <div className="flex min-w-0 items-center gap-1.5 px-0.5">
+        <div className="flex min-w-0 flex-wrap items-center gap-1.5 px-0.5">
           <Button
             variant="outline"
             size="icon-sm"
             aria-label="Previous image"
             onClick={() => go(safeIndex - 1)}
+            className="min-h-11 min-w-11 shrink-0 active:scale-[0.98] motion-reduce:active:scale-100"
           >
             <ChevronLeftIcon />
           </Button>
-          <div className="flex min-w-0 flex-1 items-center justify-center gap-1">
+          <div className="flex min-w-0 flex-1 flex-wrap items-center justify-center gap-1">
             {images.map((image, dotIndex) => (
               <Button
                 key={image.id ?? image.src}
@@ -142,7 +149,7 @@ function ImagePreview({
                 aria-label={`Go to image ${dotIndex + 1}`}
                 aria-current={dotIndex === safeIndex ? "true" : undefined}
                 onClick={() => go(dotIndex)}
-                className="shrink-0"
+                className="min-h-11 min-w-11 shrink-0 active:scale-[0.98] motion-reduce:active:scale-100"
               >
                 <span
                   aria-hidden="true"
@@ -159,6 +166,7 @@ function ImagePreview({
             size="icon-sm"
             aria-label="Next image"
             onClick={() => go(safeIndex + 1)}
+            className="min-h-11 min-w-11 shrink-0 active:scale-[0.98] motion-reduce:active:scale-100"
           >
             <ChevronRightIcon />
           </Button>
@@ -169,7 +177,7 @@ function ImagePreview({
               aria-pressed={zoomed}
               aria-label={zoomed ? "Zoom out" : "Zoom in"}
               onClick={() => setZoomed((value) => !value)}
-              className="ml-1 shrink-0"
+              className="ml-1 min-h-11 shrink-0 active:scale-[0.98] motion-reduce:active:scale-100"
             >
               {zoomed ? (
                 <MagnifyingGlassMinus size={16} weight="light" />
@@ -180,7 +188,10 @@ function ImagePreview({
             </Button>
           ) : null}
           {showCounter ? (
-            <span className="ml-auto shrink-0 font-dotmatrix text-xs text-muted-foreground tabular-nums">
+            <span
+              key={safeIndex}
+              className="s02-pop-in ml-auto inline-block shrink-0 font-dotmatrix text-xs text-muted-foreground tabular-nums motion-reduce:animate-none"
+            >
               {safeIndex + 1} / {images.length}
             </span>
           ) : null}
@@ -193,6 +204,7 @@ function ImagePreview({
             aria-pressed={zoomed}
             aria-label={zoomed ? "Zoom out" : "Zoom in"}
             onClick={() => setZoomed((value) => !value)}
+            className="min-h-11 active:scale-[0.98] motion-reduce:active:scale-100"
           >
             {zoomed ? (
               <MagnifyingGlassMinus size={16} weight="light" />

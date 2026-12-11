@@ -52,9 +52,11 @@ function AssetCard({
   ...props
 }: AssetCardProps & AssetCardVariantProps) {
   const [imgError, setImgError] = React.useState(false)
+  const [imgLoaded, setImgLoaded] = React.useState(false)
 
   React.useEffect(() => {
     setImgError(false)
+    setImgLoaded(false)
   }, [asset.src])
 
   const meta = [asset.size, asset.dimensions, asset.duration].filter(Boolean).join(" · ")
@@ -83,13 +85,17 @@ function AssetCard({
             alt=""
             loading="lazy"
             decoding="async"
+            onLoad={() => setImgLoaded(true)}
             onError={() => setImgError(true)}
-            className="absolute inset-0 size-full object-cover"
+            className={cn(
+              "absolute inset-0 size-full object-cover transition-opacity duration-300 ease-[var(--ease-smooth)] motion-reduce:transition-none",
+              imgLoaded ? "opacity-100" : "opacity-0",
+            )}
           />
         ) : null}
 
         {showCheckbox ? (
-          <span className="absolute top-2 left-2 z-10 inline-flex rounded-md border border-border/35 bg-card p-0.5 shadow-[var(--shadow-surface)]">
+          <span className="absolute top-2 left-2 z-10 inline-flex min-h-11 min-w-11 items-center justify-center rounded-md border border-border/35 bg-card p-1 shadow-[var(--shadow-surface)]">
             <Checkbox
               checked={selected}
               aria-label={`Select ${asset.name}`}
@@ -111,7 +117,7 @@ function AssetCard({
                 size="icon-sm"
                 aria-label={`Preview ${asset.name}`}
                 onClick={() => onPreview(asset)}
-                className="bg-card text-foreground shadow-[var(--shadow-surface)]"
+                className="min-h-11 min-w-11 bg-card text-foreground shadow-[var(--shadow-surface)] focus-visible:ring-3 focus-visible:ring-ring/50"
               >
                 <Eye size={14} weight="light" aria-hidden />
               </Button>
@@ -122,7 +128,7 @@ function AssetCard({
                 size="icon-sm"
                 aria-label={`Download ${asset.name}`}
                 onClick={() => onDownload(asset)}
-                className="bg-card text-foreground shadow-[var(--shadow-surface)]"
+                className="min-h-11 min-w-11 bg-card text-foreground shadow-[var(--shadow-surface)] focus-visible:ring-3 focus-visible:ring-ring/50"
               >
                 <DownloadSimple size={14} weight="light" aria-hidden />
               </Button>
@@ -133,7 +139,7 @@ function AssetCard({
                 size="icon-sm"
                 aria-label={`Delete ${asset.name}`}
                 onClick={() => onDelete(asset)}
-                className="bg-card shadow-[var(--shadow-surface)]"
+                className="min-h-11 min-w-11 bg-card shadow-[var(--shadow-surface)] focus-visible:ring-3 focus-visible:ring-ring/50"
               >
                 <Trash size={14} weight="light" aria-hidden />
               </Button>

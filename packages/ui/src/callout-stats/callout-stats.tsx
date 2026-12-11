@@ -46,7 +46,12 @@ function CalloutStats({
           No callout stats to show.
         </p>
       ) : (
-        <div className={cn("grid grid-cols-1 gap-5 min-[420px]:grid-cols-2", columnsClass)}>
+        <div
+          className={cn(
+            "s02-list-in grid grid-cols-1 gap-5 min-[420px]:grid-cols-2",
+            columnsClass,
+          )}
+        >
           {stats.map((stat, index) => {
             const DirectionIcon =
               stat.deltaDirection === "up"
@@ -67,7 +72,10 @@ function CalloutStats({
                   {stat.label}
                 </p>
                 <div className="mt-1 flex flex-wrap items-baseline gap-x-2 gap-y-1">
-                  <span className="font-dotmatrix text-3xl text-foreground tabular-nums sm:text-4xl">
+                  <span
+                    key={String(stat.value)}
+                    className="s02-overlay-in font-dotmatrix text-3xl text-foreground tabular-nums sm:text-4xl"
+                  >
                     {formatValue(stat.value)}
                   </span>
                   {stat.unit ? (
@@ -78,7 +86,7 @@ function CalloutStats({
                   {stat.delta ? (
                     <Badge
                       variant="secondary"
-                      className="gap-0.5 font-dotmatrix text-[0.65rem] tabular-nums"
+                      className="gap-0.5 font-dotmatrix text-[0.65rem] tabular-nums transition-colors duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none"
                     >
                       <DirectionIcon size={12} weight="light" aria-hidden />
                       {stat.delta}

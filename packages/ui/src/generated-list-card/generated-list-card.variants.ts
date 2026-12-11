@@ -34,7 +34,7 @@ export const generatedListCardToneVariants = cva("", {
 })
 
 export const generatedListCardRowVariants = cva(
-  "flex min-w-0 items-center gap-2.5 rounded-lg border border-border/35 bg-background/60 px-2.5 py-2 transition-[background-color,border-color,color] duration-150 ease-[var(--ease-snappy)] hover:bg-accent/60 focus-within:border-border/60",
+  "flex min-h-11 min-w-0 items-center gap-2.5 rounded-lg border border-border/35 bg-background/60 px-2.5 py-2 transition-[background-color,border-color,color] duration-150 ease-[var(--ease-snappy)] hover:bg-accent/60 focus-within:border-border/60 motion-reduce:transition-none",
   {
     variants: {
       checked: {

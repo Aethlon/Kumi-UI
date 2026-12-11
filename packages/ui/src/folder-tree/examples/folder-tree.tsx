@@ -61,7 +61,7 @@ export default function FolderTreeExample() {
         setActive(ORDER.find((entry) => entry.id === next) ?? null)
         return next
       })
-    }, 2800)
+    }, 2600)
     return () => window.clearInterval(timer)
   }, [paused, stopped])
 

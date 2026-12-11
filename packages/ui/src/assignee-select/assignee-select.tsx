@@ -182,6 +182,7 @@ function AssigneeSelect({
                       aria-hidden="true"
                       className={cn("ml-auto size-2 shrink-0 rounded-full", presenceClasses[option.presence ?? "offline"])}
                     />
+                    <span className="sr-only">{option.presence ?? "offline"}</span>
                   </span>
                 </SelectItem>
               ))}
@@ -190,7 +191,12 @@ function AssigneeSelect({
         </SelectContent>
       </Select>
       {showReadout && selectedOption ? (
-        <p data-slot="assignee-select-readout" className="font-dotmatrix text-xs text-muted-foreground">
+        <p
+          key={selectedOption.value}
+          data-slot="assignee-select-readout"
+          className="s02-pop-in flex items-center gap-1.5 font-dotmatrix text-xs text-muted-foreground motion-reduce:animate-none"
+        >
+          <span aria-hidden="true" className={cn("size-1.5 shrink-0 rounded-full", presenceClasses[selectedOption.presence ?? "offline"])} />
           {selectedOption.label.toUpperCase()} / {(selectedOption.presence ?? 'offline').toUpperCase()}
         </p>
       ) : null}

@@ -46,7 +46,11 @@ function SegmentedTabsTrigger({
 
 function SegmentedTabsContent({ className, ...props }: SegmentedTabsContentProps) {
   return (
-    <TabsContent data-slot="segmented-tabs-content" className={className} {...props} />
+    <TabsContent
+      data-slot="segmented-tabs-content"
+      className={cn("s02-list-in", className)}
+      {...props}
+    />
   )
 }
 

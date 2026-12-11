@@ -46,6 +46,8 @@ export default function ExperimentCardDemo() {
 - prefers-reduced-motion is honoured globally, so motion collapses for users who request it.
 - Transitions are eased tweens only — never spring physics.
 
+- Variant bars grow from zero on mount with a capped stagger, rates restage with a pop when the metric switches, and picking a winner turns its indicator emerald beside the printed Winner label. All collapse under `prefers-reduced-motion`.
+
 ## When to use
 
 - Dashboards, tables and status readouts.

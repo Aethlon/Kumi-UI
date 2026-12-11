@@ -62,6 +62,11 @@ function JobCard({
   size,
   ...props
 }: JobCardProps & JobCardVariantProps) {
+  const [mounted, setMounted] = React.useState(false)
+  React.useEffect(() => {
+    setMounted(true)
+  }, [])
+
   const meta = STATUS_META[status]
   const percent = clampPercent(progress)
   const showProgress = status === "running"
@@ -81,14 +86,18 @@ function JobCard({
           </div>
         </div>
         <Badge variant="outline" className="h-5 shrink-0 rounded-md px-1.5 py-0">
-          <StatusIcon status={status} />
-          <span className={cn("font-dotmatrix text-[0.65rem] leading-none", meta.text)}>{meta.label.toUpperCase()}</span>
+          <span key={status} className="s02-pop-in inline-flex shrink-0 motion-reduce:animate-none">
+            <StatusIcon status={status} />
+          </span>
+          <span key={`label-${status}`} className={cn("s02-pop-in inline-block font-dotmatrix text-[0.65rem] leading-none motion-reduce:animate-none", meta.text)}>
+            {meta.label.toUpperCase()}
+          </span>
         </Badge>
       </div>
 
       {showProgress ? (
         <ProgressPrimitive.Root
-          value={percent}
+          value={mounted ? percent : 0}
           min={0}
           max={100}
           aria-label={`${name} progress`}
@@ -104,7 +113,14 @@ function JobCard({
       <div className="flex min-w-0 flex-wrap items-center justify-between gap-x-3 gap-y-1">
         <p aria-live="polite" className="min-w-0 truncate text-xs font-normal text-muted-foreground">
           {detail}
-          {showProgress ? <span className="font-dotmatrix tabular-nums"> · {percent}%</span> : null}
+          {showProgress ? (
+            <span className="font-dotmatrix tabular-nums">
+              {" · "}
+              <span key={percent} className="s02-pop-in inline-block motion-reduce:animate-none">
+                {percent}%
+              </span>
+            </span>
+          ) : null}
         </p>
         <p className="shrink-0 font-dotmatrix text-xs whitespace-nowrap text-muted-foreground tabular-nums">
           {duration}
@@ -114,13 +130,13 @@ function JobCard({
       {showRetry || showCancel ? (
         <div className="flex flex-wrap items-center gap-2">
           {showRetry ? (
-            <Button type="button" size="sm" variant="secondary" onClick={onRetry} className="gap-1.5">
+            <Button type="button" size="sm" variant="secondary" onClick={onRetry} className="min-h-11 gap-1.5">
               <ArrowClockwise size={14} weight="light" aria-hidden />
               Retry job
             </Button>
           ) : null}
           {showCancel ? (
-            <Button type="button" size="sm" variant="ghost" onClick={onCancel}>
+            <Button type="button" size="sm" variant="ghost" className="min-h-11" onClick={onCancel}>
               Cancel job
             </Button>
           ) : null}

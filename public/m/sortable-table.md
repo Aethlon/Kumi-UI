@@ -36,6 +36,12 @@ Numbers sort numerically; other values sort with locale, numeric-aware compariso
 - The active header shows a chevron and full-strength text; inactive sortable headers are dimmed.
 - Focus rings are always visible.
 
+## Motion
+
+- Sort headers are 44px targets with hover, focus and press (`active:scale-[0.98]`) states on a 150ms `--ease-snappy` tween; the chevron rotates between directions instead of swapping instantly.
+- Status tones sit on a dot beside the printed word, never colour alone.
+- `prefers-reduced-motion` collapses every transition to the instant end state.
+
 ## Do / Don't
 
 - Do mark only genuinely sortable columns `sortable`.

@@ -37,5 +37,23 @@ describe("InsightList", () => {
   it("row variants include the selected treatment", () => {
     expect(insightListRowVariants({ selected: true })).toContain("bg-accent")
     expect(insightListRowVariants({ selected: false })).toContain("hover:bg-accent/60")
+    expect(insightListRowVariants({ selected: false })).toContain("min-h-11")
+    expect(insightListRowVariants({ selected: false })).toContain("active:scale-[0.98]")
+  })
+
+  it("pairs the confidence dot with a printed percentage and sr-only label", () => {
+    render(<InsightList items={ITEMS} />)
+    expect(screen.getAllByText(/confidence/).length).toBe(ITEMS.length)
+    expect(screen.getByText("87%")).toBeTruthy()
+  })
+
+  it("living example is static under reduced motion and hands over on pointer interaction", async () => {
+    const { default: Example } = await import("./examples/insight-list")
+    const { container } = render(<Example />)
+    const stage = container.querySelector("[data-autoplay]")
+    expect(stage?.getAttribute("data-autoplay")).toBe("static")
+    fireEvent.pointerDown(stage as Element)
+    expect(stage?.getAttribute("data-autoplay")).toBe("handed-over")
+    expect(screen.getByText(/SELECTED:/i)).toBeTruthy()
   })
 })

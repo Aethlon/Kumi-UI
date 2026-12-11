@@ -45,6 +45,10 @@ import { SmartView } from "@kumi/ui/smart-view"
 Highlights are buttons with `aria-pressed`; the selected detail is plain text
 in the reading order. The confidence meter announces its value.
 
+## Motion
+
+- The selected highlight detail fades in; row presses settle with a scale tween. All motion collapses under `prefers-reduced-motion`.
+
 ## Do / Don't
 
 - Do write details that add information beyond the title.

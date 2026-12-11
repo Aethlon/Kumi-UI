@@ -36,4 +36,13 @@ describe("DualRangeSlider", () => {
     fireEvent.change(screen.getByLabelText("Minimum value"), { target: { value: "30" } })
     expect(onValueChange).not.toHaveBeenCalled()
   })
+
+  it("gives the number inputs 44px mobile targets and pairs the readout dot with printed values", () => {
+    const { container } = render(<DualRangeSlider label="Price range" defaultValue={[20, 80]} />)
+    for (const label of ["Minimum value", "Maximum value"]) {
+      expect((screen.getByLabelText(label) as HTMLInputElement).className).toContain("min-h-11")
+    }
+    expect(container.innerHTML).toContain("bg-rx-sky")
+    expect(screen.getByText("20 – 80").textContent).toContain("20")
+  })
 })

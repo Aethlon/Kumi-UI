@@ -121,7 +121,7 @@ function ForecastChart({
               viewBox={`0 0 ${WIDTH} ${HEIGHT}`}
               role="img"
               aria-label={`${title}: ${actual.length} actual points then ${forecast.length} forecast points${nextForecast ? `, next forecast ${nextForecast.label} at ${formatValue(nextForecast.value)}${unit}` : ""}`}
-              className="h-auto min-w-[30rem] w-full"
+              className="s02-list-in h-auto min-w-[30rem] w-full"
             >
               {[0, 0.5, 1].map((fraction) => {
                 const value = minValue + (maxValue - minValue) * fraction
@@ -206,7 +206,7 @@ function ForecastChart({
                     <circle
                       cx={xFor(index)}
                       cy={yFor(point.value)}
-                      r={11}
+                      r={16}
                       fill="transparent"
                       tabIndex={0}
                       role="button"
@@ -251,7 +251,7 @@ function ForecastChart({
                     <circle
                       cx={xFor(index)}
                       cy={yFor(point.value)}
-                      r={11}
+                      r={16}
                       fill="transparent"
                       tabIndex={0}
                       role="button"
@@ -292,7 +292,7 @@ function ForecastChart({
 
           <div aria-live="polite" className="min-h-10">
             {activeForecast ? (
-              <p className="flex flex-wrap items-baseline gap-x-2.5 gap-y-0.5">
+              <p key={`f:${activeForecast.label}`} className="s02-overlay-in flex flex-wrap items-baseline gap-x-2.5 gap-y-0.5">
                 <span className="text-sm font-normal text-foreground">{activeForecast.label}</span>
                 <span className="font-dotmatrix text-xs text-muted-foreground tabular-nums">
                   {formatValue(activeForecast.value)}
@@ -305,7 +305,7 @@ function ForecastChart({
                 </span>
               </p>
             ) : activeActual ? (
-              <p className="flex flex-wrap items-baseline gap-x-2.5 gap-y-0.5">
+              <p key={`a:${activeActual.label}`} className="s02-overlay-in flex flex-wrap items-baseline gap-x-2.5 gap-y-0.5">
                 <span className="text-sm font-normal text-foreground">{activeActual.label}</span>
                 <span className="font-dotmatrix text-xs text-muted-foreground tabular-nums">
                   {formatValue(activeActual.value)}

@@ -28,7 +28,12 @@ function ChatBubble({
       {...props}
     >
       <Bubble variant={bubble.variant} align={bubble.align}>
-        <BubbleContent>{children}</BubbleContent>
+        <BubbleContent>
+          {/* Tone is carried by alignment and tint; this printed word keeps
+              color from being the only signal for assistive tech. */}
+          <span className="sr-only">{resolvedTone} message: </span>
+          {children}
+        </BubbleContent>
       </Bubble>
     </div>
   )

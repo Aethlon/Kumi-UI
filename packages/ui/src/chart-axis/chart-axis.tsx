@@ -50,7 +50,12 @@ function ChartAxis({
         {resolvedTicks.map((tick, index) => {
           const y = bottom - (clamp(tick.position) / 100) * (bottom - top)
           return (
-            <g key={`${tick.label}-${index}`} data-axis-tick="">
+            <g
+              key={`${tick.label}-${index}`}
+              data-axis-tick=""
+              style={{ animationDelay: `${Math.min(index * 30, 240)}ms` }}
+              className="[animation:s02-item-in_240ms_var(--ease-snappy)_both] motion-reduce:[animation:none]"
+            >
               <line x1="59" y1={y} x2="64" y2={y} stroke="var(--border)" strokeWidth="1" />
               <text x="55" y={y} textAnchor="end" dominantBaseline="central" fontSize="10" className="fill-muted-foreground">
                 {tick.label}
@@ -82,7 +87,12 @@ function ChartAxis({
         const x = left + (position / 100) * (right - left)
         const anchor = position <= 4 ? "start" : position >= 96 ? "end" : "middle"
         return (
-          <g key={`${tick.label}-${index}`} data-axis-tick="">
+          <g
+            key={`${tick.label}-${index}`}
+            data-axis-tick=""
+            style={{ animationDelay: `${Math.min(index * 30, 240)}ms` }}
+            className="[animation:s02-item-in_240ms_var(--ease-snappy)_both] motion-reduce:[animation:none]"
+          >
             <line x1={x} y1="8" x2={x} y2="13" stroke="var(--border)" strokeWidth="1" />
             <text x={x} y="27" textAnchor={anchor} fontSize="10" className="fill-muted-foreground">
               {tick.label}

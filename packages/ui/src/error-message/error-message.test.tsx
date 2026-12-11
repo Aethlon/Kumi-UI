@@ -30,6 +30,20 @@ describe("ErrorMessage", () => {
     expect(screen.queryByRole("button")).toBeNull()
   })
 
+  it("prints the severity word for assistive tech and sizes retry for touch", () => {
+    render(<ErrorMessage message="Failed" onRetry={() => undefined} />)
+    expect(screen.getByText("Error:")).toBeTruthy()
+    const retry = screen.getByRole("button", { name: /retry/i })
+    expect(retry.className).toContain("min-h-11")
+    expect(retry.className).toContain("transition-colors")
+  })
+
+  it("marks the muted tone on the root with its own printed word", () => {
+    const { container } = render(<ErrorMessage tone="muted" message="Heads up" />)
+    expect(container.querySelector('[data-slot="error-message"]')?.getAttribute("data-tone")).toBe("muted")
+    expect(screen.getByText("Heads up:")).toBeTruthy()
+  })
+
   it("prefers children over the message prop", () => {
     render(<ErrorMessage message="fallback">inline copy</ErrorMessage>)
     expect(screen.getByText("inline copy")).toBeTruthy()

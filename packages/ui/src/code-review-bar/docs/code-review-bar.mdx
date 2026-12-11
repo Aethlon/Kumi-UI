@@ -35,3 +35,7 @@ Approve / request-changes / comment actions with local verdict state. Pressing A
 
 - Do wire callbacks to the review submission endpoint; local state updates first so the UI feels instant.
 - Don't present this bar to the PR author — it is a reviewer control, not a summary.
+
+## Motion & interaction
+
+Verdict pill and status line crossfade on change (keyed s02-pop-in / s02-overlay-in); actions are at least 44px tall with aria-pressed state. All motion is eased tweens only and collapses to the instant end state under prefers-reduced-motion. The example autoplays its primary state change on a calm 2.6s loop, pauses on hover/focus, hands over permanently on interaction, and stays static under reduced motion.

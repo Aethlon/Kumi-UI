@@ -73,7 +73,7 @@ function ExtractionReview({
         />
       ) : null}
 
-      <ul className="grid gap-1.5">
+      <ul className="s02-list-in grid gap-1.5">
         {fields.map((item) => {
           const isSelected = item.id === active?.id
           const isFlagged = Boolean(flagged[item.id])
@@ -85,7 +85,7 @@ function ExtractionReview({
                 aria-pressed={isSelected}
                 onClick={() => setSelectedId(item.id)}
                 className={cn(
-                  "flex w-full flex-col gap-1.5 rounded-lg px-3 py-2 text-left transition-colors outline-none focus-visible:ring-3 focus-visible:ring-ring/50",
+                  "flex min-h-11 w-full flex-col gap-1.5 rounded-lg px-3 py-2 text-left transition-[background-color,transform] duration-150 ease-[var(--ease-snappy)] outline-none focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-[0.995] motion-reduce:transition-none",
                   isSelected
                     ? "bg-muted/80 shadow-[var(--shadow-surface)]"
                     : "bg-muted/35 hover:bg-muted/55",
@@ -117,7 +117,10 @@ function ExtractionReview({
       </ul>
 
       {active ? (
-        <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl bg-muted/40 p-3">
+        <div
+          key={active.id}
+          className="s02-overlay-in flex flex-wrap items-center justify-between gap-3 rounded-xl bg-muted/40 p-3"
+        >
           <div className="min-w-0 flex-1">
             <p className="text-micro">Source span</p>
             <p className="mt-1 font-dotmatrix text-xs leading-relaxed text-foreground">
@@ -132,7 +135,7 @@ function ExtractionReview({
               setFlagged((prev) => ({ ...prev, [active.id]: next }))
               onFlag?.(active.id, next)
             }}
-            className="gap-1.5"
+            className="min-h-11 gap-1.5"
           >
             <Flag size={12} weight="light" aria-hidden />
             {flagged[active.id] ? "Flagged for training" : "Flag mismatch"}

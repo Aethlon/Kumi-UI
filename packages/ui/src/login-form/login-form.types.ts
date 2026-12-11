@@ -14,5 +14,11 @@ export interface LoginFormProps
   forgotHref?: string
   forgotLabel?: string
   submitLabel?: string
+  /** Initial email for uncontrolled use (e.g. remembered account). */
+  defaultEmail?: string
+  /** Initial password for uncontrolled use. */
+  defaultPassword?: string
+  /** Initial remember-me state. Defaults to `true`. */
+  defaultRemember?: boolean
   children?: React.ReactNode
 }

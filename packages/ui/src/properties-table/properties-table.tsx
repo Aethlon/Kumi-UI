@@ -11,7 +11,7 @@ import { propertiesTableVariants, type PropertiesTableVariantProps } from "./pro
 import type { PropertiesTableProps, PropertyRow } from "./properties-table.types"
 
 const iconButtonClass =
-  "inline-flex size-7 shrink-0 items-center justify-center rounded-md text-muted-foreground transition-colors duration-150 ease-[var(--ease-snappy)] hover:bg-muted hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none motion-reduce:transition-none"
+  "inline-flex size-11 min-h-11 min-w-11 shrink-0 items-center justify-center rounded-md text-muted-foreground transition-[background-color,color,transform] duration-150 ease-[var(--ease-snappy)] hover:bg-muted hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none active:scale-[0.98] motion-reduce:transition-none motion-reduce:active:scale-100"
 
 /**
  * PropertiesTable — entity attributes as label/value rows. Editable values
@@ -92,7 +92,7 @@ function PropertiesTable({
                           if (event.key === "Enter") commit(row.id)
                           if (event.key === "Escape") cancel()
                         }}
-                        className="h-8 min-h-8 py-1"
+                        className="s02-pop-in h-11 min-h-11 py-1"
                       />
                     ) : (
                       <>

@@ -149,6 +149,7 @@ function ConfigViewer({
   return (
     <div
       data-slot="config-viewer"
+      data-count={visible.length}
       className={cn(configViewerVariants({ density }), className)}
       {...props}
     >
@@ -168,12 +169,13 @@ function ConfigViewer({
           <Button
             variant="ghost"
             size="sm"
+            className="min-h-11 px-3"
             onClick={() => void copyAll()}
             aria-label={copiedAll ? "Copied config JSON" : "Copy config JSON"}
             disabled={visible.length === 0}
           >
             {copiedAll ? (
-              <Check size={14} weight="light" aria-hidden className="text-brand" />
+              <Check size={14} weight="light" aria-hidden className="s02-check-pop text-brand" />
             ) : (
               <Copy size={14} weight="light" aria-hidden />
             )}
@@ -195,14 +197,14 @@ function ConfigViewer({
         />
       ) : null}
 
-      <ul className="flex flex-col rounded-lg border border-border/35 bg-muted/40 px-3 py-1">
+      <ul className="s02-list-in flex flex-col rounded-lg border border-border/35 bg-muted/40 px-3 py-1">
         {visible.map((entry) => {
           const type = entry.type ?? inferType(entry.value)
           const copied = copiedKey === entry.key
           return (
             <li
               key={entry.key}
-              className="flex items-center gap-2.5 border-t border-border/35 py-2 first:border-t-0"
+              className="flex min-h-11 items-center gap-2.5 border-t border-border/35 py-2 transition-colors duration-150 ease-[var(--ease-snappy)] first:border-t-0 motion-reduce:transition-none"
             >
               <span className="flex min-w-0 flex-1 flex-col">
                 <span className="truncate font-dotmatrix text-xs text-foreground" title={entry.key}>
@@ -231,12 +233,12 @@ function ConfigViewer({
               <Button
                 variant="ghost"
                 size="icon-xs"
-                className="shrink-0"
+                className="min-h-11 min-w-11 shrink-0"
                 onClick={() => void copyEntry(entry)}
                 aria-label={copied ? `Copied ${entry.key}` : `Copy ${entry.key}`}
               >
                 {copied ? (
-                  <Check size={14} weight="light" aria-hidden className="text-brand" />
+                  <Check size={14} weight="light" aria-hidden className="s02-check-pop text-brand" />
                 ) : (
                   <Copy size={14} weight="light" aria-hidden />
                 )}

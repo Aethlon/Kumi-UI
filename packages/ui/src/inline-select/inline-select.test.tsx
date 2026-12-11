@@ -2,6 +2,7 @@ import { cleanup, fireEvent, render, screen } from "@testing-library/react"
 import { afterEach, describe, expect, it, vi } from "vitest"
 
 import { InlineSelect } from "./inline-select"
+import Example from "./examples/inline-select"
 
 const options = [
   { value: "low", label: "Low" },
@@ -23,6 +24,31 @@ describe("InlineSelect", () => {
     fireEvent.keyDown(select, { key: "Enter" })
     expect(onSave).toHaveBeenCalledWith("high")
     expect(screen.getByRole("button", { name: /High/ })).toBeTruthy()
+  })
+
+  it("gives the trigger and edit controls 44px touch targets and marks the editing state", () => {
+    const { container } = render(<InlineSelect label="Priority" options={options} defaultValue="normal" />)
+    const root = container.querySelector('[data-slot="inline-select"]') as HTMLElement
+    const trigger = screen.getByRole("button", { name: /Normal/ })
+    expect(trigger.className).toContain("min-h-11")
+    expect(trigger.className).toContain("active:scale-[0.98]")
+    expect(root.getAttribute("data-editing")).toBeNull()
+
+    fireEvent.click(trigger)
+    expect(root.getAttribute("data-editing")).toBe("true")
+    const select = screen.getByLabelText("Priority") as HTMLSelectElement
+    expect(select.className).toContain("min-h-11")
+    expect(select.parentElement?.className).toContain("s02-dialog-in")
+    expect(screen.getByRole("button", { name: "Save" }).className).toContain("min-h-11")
+    expect(screen.getByRole("button", { name: "Cancel" }).className).toContain("min-h-11")
+  })
+
+  it("hands the living example over on interaction", () => {
+    const { container } = render(<Example />)
+    const stage = container.querySelector("[data-autoplay]") as HTMLElement
+    expect(stage.getAttribute("data-autoplay")).toBe("static")
+    fireEvent.pointerDown(stage)
+    expect(stage.getAttribute("data-autoplay")).toBe("handed-over")
   })
 
   it("cancels on Escape and keeps string options working", () => {

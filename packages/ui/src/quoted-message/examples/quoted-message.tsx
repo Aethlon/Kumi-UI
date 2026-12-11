@@ -13,23 +13,28 @@ export default function QuotedMessageExample() {
   const [paused, setPaused] = React.useState(false)
   const [stopped, setStopped] = React.useState(false)
 
-  // Calm autoplay: count a jump every 2.8s (same handler the button and
+  // Calm autoplay: count a jump every 2.6s (same handler the button and
   // the quote-block long press call). Pauses on hover/focus, hands over
-  // permanently on the first pointer interaction.
+  // permanently on the first pointer/click interaction, and stays static
+  // under prefers-reduced-motion.
   React.useEffect(() => {
     if (paused || stopped || reduced) return
-    const timer = window.setTimeout(() => setJumps((value) => value + 1), 2800)
+    const timer = window.setTimeout(() => setJumps((value) => value + 1), 2600)
     return () => window.clearTimeout(timer)
   }, [paused, stopped, reduced])
 
   return (
     <div
+      data-autoplay={
+        stopped ? "handed-over" : reduced ? "static" : paused ? "paused" : "on"
+      }
       className="flex w-full max-w-md flex-col gap-3"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
       onFocusCapture={() => setPaused(true)}
       onBlurCapture={() => setPaused(false)}
       onPointerDownCapture={() => setStopped(true)}
+      onClickCapture={() => setStopped(true)}
     >
       <QuotedMessage sender="You" time="09:14" avatarLabel="YO" quotedAuthor="Mira" quotedTime="09:10"
         quotedText="The relay dropped the last packet, so the board is stale."

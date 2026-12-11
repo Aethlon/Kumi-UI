@@ -37,3 +37,7 @@ import { CodeHeader } from "@kumi/ui/code-header"
 
 - Do use `code-header` for the top chrome of one file; use `code-tabs` when several files are open and `code-toolbar` for view actions.
 - Don't bury primary navigation in `actions` — keep them to per-file utilities.
+
+## Motion & interaction
+
+Copy feedback swaps icon with a check-pop tween and exposes data-copied; the copy target is at least 44px. Truncated filename/path carry a title for full text. All motion is eased tweens only and collapses to the instant end state under prefers-reduced-motion. The example autoplays its primary state change on a calm 2.6s loop, pauses on hover/focus, hands over permanently on interaction, and stays static under reduced motion.

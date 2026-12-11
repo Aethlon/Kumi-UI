@@ -8,6 +8,14 @@ import { Label } from "../label/label"
 import { verificationInputBoxVariants, verificationInputVariants, type VerificationInputVariantProps } from "./verification-input.variants"
 import type { VerificationInputProps, VerificationStatus } from "./verification-input.types"
 
+function prefersReducedMotion() {
+  return (
+    typeof window !== "undefined" &&
+    typeof window.matchMedia === "function" &&
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches
+  )
+}
+
 function VerificationInput({
   className,
   inputClassName,
@@ -178,8 +186,48 @@ function VerificationInput({
   const statusMessage =
     status === "verifying" ? verifyingMessage : status === "success" ? successMessage : status === "error" ? errorMessage : ""
 
+  // One error shake (≤4px, ~200ms) when verification enters the error state.
+  // Never loops; skipped under reduced motion (rose tone + message carry it).
+  const [shakeX, setShakeX] = React.useState(0)
+  const [shaking, setShaking] = React.useState(false)
+  const prevStatus = React.useRef<VerificationStatus | undefined>(undefined)
+  React.useEffect(() => {
+    const enteredError = status === "error" && prevStatus.current !== "error"
+    prevStatus.current = status
+    if (!enteredError || prefersReducedMotion()) return
+    setShaking(true)
+    const timers: number[] = []
+    const steps: Array<[number, number]> = [
+      [-4, 0],
+      [3, 50],
+      [-2, 100],
+      [1, 150],
+      [0, 200],
+    ]
+    for (const [offset, at] of steps) {
+      timers.push(
+        window.setTimeout(() => {
+          setShakeX(offset)
+          if (offset === 0) setShaking(false)
+        }, at),
+      )
+    }
+    return () => timers.forEach((timer) => window.clearTimeout(timer))
+  }, [status])
+
   return (
-    <div data-slot="verification-input" className={cn(verificationInputVariants({ size }), className)} {...props}>
+    <div
+      data-slot="verification-input"
+      data-status={status}
+      data-shaking={shaking || undefined}
+      style={{ transform: shakeX !== 0 ? `translateX(${shakeX}px)` : undefined }}
+      className={cn(
+        verificationInputVariants({ size }),
+        "transition-transform duration-50 ease-linear motion-reduce:transition-none",
+        className,
+      )}
+      {...props}
+    >
       {label ? (
         <Label id={labelId} htmlFor={id + "-1"}>
           {label}
@@ -203,6 +251,7 @@ function VerificationInput({
               }}
               id={id + "-" + (index + 1)}
               data-slot="verification-input-box"
+              data-filled={char ? true : undefined}
               value={char}
               inputMode="text"
               autoComplete={index === 0 ? "one-time-code" : "off"}
@@ -217,6 +266,7 @@ function VerificationInput({
               aria-invalid={error || status === "error" ? true : undefined}
               className={cn(
                 verificationInputBoxVariants({ size }),
+                char ? "bg-card" : null,
                 status === "error" ? "border-destructive/60 text-destructive" : null,
                 status === "success" ? "border-rx-emerald/60 text-rx-emerald" : null,
                 inputClassName
@@ -245,7 +295,9 @@ function VerificationInput({
           status === "verifying" ? "text-muted-foreground" : null
         )}
       >
-        {statusMessage}
+        <span key={status} className="s02-pop-in inline-block motion-reduce:animate-none">
+          {statusMessage}
+        </span>
       </p>
       {onVerify && showVerifyButton !== false || onResend ? (
         <div className="flex flex-wrap items-center gap-2">
@@ -253,6 +305,7 @@ function VerificationInput({
             <Button
               type="button"
               size="sm"
+              className="min-h-11 transition-[transform,background-color,color] duration-[120ms] ease-[var(--ease-snappy)] active:scale-[0.98] motion-reduce:active:scale-100 sm:min-h-8"
               disabled={!complete || status === "verifying" || disabled}
               aria-busy={status === "verifying" || undefined}
               onClick={() => {
@@ -268,7 +321,7 @@ function VerificationInput({
               type="button"
               variant="ghost"
               size="sm"
-              className="text-muted-foreground hover:text-foreground"
+              className="min-h-11 text-muted-foreground transition-[transform,background-color,color] duration-[120ms] ease-[var(--ease-snappy)] hover:text-foreground active:scale-[0.98] motion-reduce:active:scale-100 sm:min-h-8"
               disabled={disabled}
               onClick={onResend}
             >

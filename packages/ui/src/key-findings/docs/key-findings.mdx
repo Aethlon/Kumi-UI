@@ -49,6 +49,12 @@ return (
 - Row hover is a colour transition eased with `--ease-snappy`; nothing animates layout.
 - Static under `prefers-reduced-motion`.
 
+## Motion & touch
+
+- Findings stage in once with `s02-list-in` (≤300ms stagger) and re-stage when the `findings` set changes; rows are display-only, so they carry no hover affordance.
+- Severity is always a printed badge word plus its icon; `--rx-*` hues live only on those indicators.
+- The example autoplays a severity filter every 2.6s (no in-stage controls), pauses on hover/focus, hands over permanently on interaction, and stays static under `prefers-reduced-motion`.
+
 ## When to use
 
 - Surfacing the few signals a reader must act on first.

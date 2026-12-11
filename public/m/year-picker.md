@@ -40,8 +40,10 @@ Native attributes are forwarded to the underlying control. `className` merges on
 
 ## Motion
 
-- Hover/focus transitions use `duration-200` with `var(--ease-snappy)`; pop-in uses the token `s02-pop-in` keyframe.
-- No layout shift on state change beyond the hint/error line the consumer opts into.
+- The panel is a floating surface with staged motion: it enters with `s02-menu-in` on `data-open` and exits with the faster `s02-menu-out` on `data-closed`, unmounting only after the exit finishes (instant under reduced motion).
+- Hover/focus transitions use `duration-200` with `var(--ease-snappy)`; the committed year on the trigger and the decade label pop on change, and the hint/error line reveals with a staged `grid-template-rows: 0fr → 1fr` tween.
+- Trigger, decade arrows, year cells and the Clear/This year actions are 44px touch targets with press feedback; nothing overflows at 390px.
+- The example is a living demo: a deterministic ~2.6s loop cycling the committed year that pauses on hover/focus, hands over permanently on your first pick, and stays static under reduced motion.
 
 ## When to use
 

@@ -33,7 +33,9 @@ return <HeartbeatLine beats={4} tone="rose" />
 
 ## Motion
 
-- Scoped CSS keyframe sweep (2.2 s linear loop), motion-safe only.
+- Scoped CSS keyframe sweep (2.2 s linear loop), motion-safe only; the full trace underneath is always the final state.
+- The base trace eases opacity (300ms `--ease-smooth`) when the sweep stops, and a screen-reader-only printed word carries the beat count and sweep state.
+- The example cycles beat counts every 2.6s, pauses on hover/focus, and hands over permanently on first interaction; it stays static under `prefers-reduced-motion`.
 
 ## When to use
 

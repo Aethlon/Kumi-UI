@@ -34,4 +34,13 @@ describe("DatetimeField", () => {
     expect(input.getAttribute("aria-invalid")).toBeFalsy()
     expect(onValueChange).toHaveBeenCalledWith("2026-12-10T09:30")
   })
+
+  it("stages the hint reveal, keeps a 44px group, and names the valid state in text", () => {
+    const { container } = render(<DatetimeField label="Starts at" defaultValue="2026-12-10T09:30" hint="Local time." />)
+    const message = container.querySelector('[data-slot="datetime-field-message"]') as HTMLElement
+    expect(message.getAttribute("data-open")).toBe("true")
+    expect(message.className).toContain("[grid-template-rows:1fr]")
+    expect(container.innerHTML).toContain("min-h-11")
+    expect(screen.getByText("Valid date and time")).toBeTruthy()
+  })
 })

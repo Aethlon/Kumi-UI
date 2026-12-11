@@ -5,6 +5,7 @@ import { render } from "@testing-library/react"
 import { describe, expect, it } from "vitest"
 
 import Example from "./examples/sparkline"
+import { Sparkline } from "./sparkline"
 
 const Story = () => <Example />
 
@@ -26,5 +27,26 @@ describe("sparkline", () => {
         }
       }
     }
+  })
+
+  it("exposes trend and point count as state", () => {
+    const rising = render(<Sparkline data={[2, 5, 9]} label="Rising trend" />)
+    const svg = rising.container.querySelector('[data-slot="sparkline"]')
+    expect(svg?.getAttribute("data-trend")).toBe("up")
+    expect(svg?.getAttribute("data-points")).toBe("3")
+    expect(svg?.getAttribute("aria-label")).toBe("Rising trend")
+    rising.unmount()
+    const falling = render(<Sparkline data={[9, 5, 2]} />)
+    expect(falling.container.querySelector('[data-slot="sparkline"]')?.getAttribute("data-trend")).toBe("down")
+    falling.unmount()
+    const flat = render(<Sparkline data={[4, 4]} />)
+    expect(flat.container.querySelector('[data-slot="sparkline"]')?.getAttribute("data-trend")).toBe("flat")
+  })
+
+  it("renders the living example with a printed latest reading", () => {
+    const { container } = render(<Story />)
+    expect(container.querySelector("[data-autoplay]")).toBeTruthy()
+    expect(container.textContent).toContain("Rising")
+    expect(container.textContent).toContain("latest 14")
   })
 })

@@ -39,6 +39,12 @@ import { CountrySelect } from "@kumi/ui/country-select"
 
 `size` (`sm`, `default`) via `countrySelectVariants` and the trigger density of the underlying Select.
 
+## Motion & touch
+
+- The popup opens/closes with the staged `s02-menu-in` / `s02-menu-out` tween on `data-open` / `data-closed`; highlighted rows glide with `data-highlighted:translate-x-0.5`; the code/dial readout reveals via `grid-template-rows: 0fr → 1fr` with a `--rx-sky` dot beside the printed code.
+- Trigger and rows are at least 44px tall on touch widths; the popup is capped at `100vw` so nothing overflows at 390px.
+- The example autoplays a calm 2.6s loop through selected countries, pauses on hover/focus, hands over permanently on first interaction, cleans up its timers, and stays static under `prefers-reduced-motion`.
+
 ## Accessibility
 
 - The trigger is a combobox named by `label` (or `aria-label`); arrows, typeahead, `Enter`/`Space`, and `Escape` follow the Base UI select contract.

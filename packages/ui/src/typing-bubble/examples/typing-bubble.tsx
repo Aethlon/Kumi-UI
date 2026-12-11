@@ -7,7 +7,7 @@ const PEOPLE = [
   { sender: "Jonas", avatarLabel: "JO" },
   { sender: "Ops bot", avatarLabel: "OP" },
 ]
-const LOOP_MS = 2800
+const LOOP_MS = 2600
 
 function usePrefersReducedMotion(): boolean {
   const [reduced, setReduced] = React.useState(false)
@@ -22,9 +22,9 @@ function usePrefersReducedMotion(): boolean {
   return reduced
 }
 
-/* Living example: the typer changes on a calm 2.8s loop; hover/focus pauses
+/* Living example: the typer changes on a calm 2.6s loop; hover/focus pauses
    it, and any click or key press hands the demo over to the user for good.
-   Reduced motion pins the first typer with no loop. */
+   Reduced motion pins the first typer with no loop and static dots. */
 export default function TypingBubbleExample() {
   const [index, setIndex] = React.useState(0)
   const [paused, setPaused] = React.useState(false)
@@ -46,8 +46,10 @@ export default function TypingBubbleExample() {
       data-handover={handedOver || undefined}
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
-      onFocus={() => setPaused(true)}
-      onBlur={() => setPaused(false)}
+      onFocusCapture={() => setPaused(true)}
+      onBlurCapture={(event) => {
+        if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setPaused(false)
+      }}
       className="flex w-full max-w-md flex-col gap-3"
     >
       <TypingBubble
@@ -55,6 +57,7 @@ export default function TypingBubbleExample() {
         sender={person.sender}
         avatarLabel={person.avatarLabel}
         time="09:20"
+        label={`${person.sender} is typing`}
         paused={paused}
       />
       <div className="flex flex-wrap items-center gap-2">
@@ -64,7 +67,7 @@ export default function TypingBubbleExample() {
             setHandedOver(true)
             setIndex((value) => value + 1)
           }}
-          className="w-fit rounded-lg border border-border/35 bg-card px-2.5 py-1 text-xs font-normal text-foreground outline-none transition-colors duration-200 ease-[var(--ease-snappy)] hover:bg-accent focus-visible:ring-3 focus-visible:ring-ring/50 motion-reduce:transition-none"
+          className="min-h-11 w-fit rounded-lg border border-border/35 bg-card px-3 py-1 text-xs font-normal text-foreground outline-none transition-[background-color,color,transform] duration-200 ease-[var(--ease-snappy)] hover:bg-accent focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-[0.98] motion-reduce:transition-none sm:min-h-7"
         >
           Next typer
         </button>

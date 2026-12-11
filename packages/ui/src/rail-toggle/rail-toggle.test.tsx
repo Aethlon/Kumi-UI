@@ -34,4 +34,25 @@ describe("RailToggle", () => {
     render(<RailToggle showLabel />)
     expect(screen.getByText("Expand rail")).toBeTruthy()
   })
+
+  it("exposes data-state and a 44px coarse-pointer target", () => {
+    render(<RailToggle />)
+    const toggle = screen.getByRole("button", { name: "Toggle rail" })
+    expect(toggle.getAttribute("data-state")).toBe("collapsed")
+    expect(toggle.className).toContain("pointer-coarse:min-h-11")
+    fireEvent.click(toggle)
+    expect(toggle.getAttribute("data-state")).toBe("expanded")
+    expect(toggle.getAttribute("aria-expanded")).toBe("true")
+  })
+
+  it("example rail follows the toggle state and hands over on interaction", () => {
+    const { container } = render(<Example />)
+    const loop = container.querySelector("[data-autoplay]") as HTMLElement
+    expect(loop.getAttribute("data-autoplay")).toBe("static")
+    expect(container.querySelector("#demo-rail")?.getAttribute("data-state")).toBe("collapsed")
+    fireEvent.click(screen.getAllByRole("button", { name: "Toggle rail" })[0])
+    expect(screen.getByText("RAIL · EXPANDED")).toBeTruthy()
+    expect(container.querySelector("#demo-rail")?.getAttribute("data-state")).toBe("expanded")
+    expect(loop.getAttribute("data-autoplay")).toBe("handed-over")
+  })
 })

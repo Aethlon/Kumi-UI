@@ -63,10 +63,18 @@ function FormField({
 
   const counterVisible = (showCounter ?? maxLength !== undefined) && maxLength !== undefined
 
+  const state = error ? "error" : hint ? "hint" : "default"
+  const overLimit = count !== undefined && maxLength !== undefined && count > maxLength
+
   return (
-    <div data-slot="form-field" className={cn("grid gap-2", className)}>
+    <div
+      data-slot="form-field"
+      data-state={state}
+      data-required={required || undefined}
+      className={cn("grid min-w-0 gap-2", className)}
+    >
       {label ? (
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5">
           <Label htmlFor={inputId}>{label}</Label>
           {required ? (
             <span aria-hidden className="text-sm text-rx-rose">
@@ -99,37 +107,45 @@ function FormField({
         )
       })}
       {error || hint || counterVisible ? (
-        <div className="flex items-start gap-3">
-          <div className="min-w-0 flex-1">
-            {error ? (
-              <p
-                id={errorId}
-                role="alert"
-                className="text-sm font-normal text-destructive"
+        <div
+          data-slot="form-field-message"
+          className={cn(
+            "grid transition-[grid-template-rows,opacity] duration-250 ease-[var(--ease-smooth)] motion-reduce:transition-none",
+            error || hint || counterVisible ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0",
+          )}
+        >
+          <div className="flex min-h-0 items-start gap-3 overflow-hidden">
+            <div className="min-w-0 flex-1">
+              {error ? (
+                <p
+                  id={errorId}
+                  role="alert"
+                  className="s02-pop-in text-sm font-normal text-destructive"
+                >
+                  {error}
+                </p>
+              ) : hint ? (
+                <p
+                  id={hintId}
+                  className="text-xs font-normal text-muted-foreground"
+                >
+                  {hint}
+                </p>
+              ) : null}
+            </div>
+            {counterVisible ? (
+              <span
+                key={`${count ?? 0}/${maxLength}`}
+                data-over-limit={overLimit || undefined}
+                className={cn(
+                  "s02-pop-in inline-block shrink-0 font-dotmatrix text-xs tabular-nums transition-colors duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none",
+                  overLimit ? "text-rx-rose" : "text-muted-foreground",
+                )}
               >
-                {error}
-              </p>
-            ) : hint ? (
-              <p
-                id={hintId}
-                className="text-xs font-normal text-muted-foreground"
-              >
-                {hint}
-              </p>
+                {count ?? 0}/{maxLength}
+              </span>
             ) : null}
           </div>
-          {counterVisible ? (
-            <span
-              className={cn(
-                "shrink-0 font-dotmatrix text-xs tabular-nums",
-                count !== undefined && maxLength !== undefined && count > maxLength
-                  ? "text-destructive"
-                  : "text-muted-foreground",
-              )}
-            >
-              {count ?? 0}/{maxLength}
-            </span>
-          ) : null}
         </div>
       ) : null}
     </div>

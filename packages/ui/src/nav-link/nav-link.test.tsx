@@ -49,6 +49,22 @@ describe("NavLink", () => {
     expect(onClick).not.toHaveBeenCalled()
   })
 
+  it("carries the active state on a brand indicator, not on the label text", () => {
+    const { container } = render(
+      <NavLink href="/docs" active>
+        Docs
+      </NavLink>,
+    )
+    const link = screen.getByRole("link", { name: "Docs" })
+    expect(link.getAttribute("data-active")).toBe("true")
+    expect(link.className).toContain("min-h-11")
+    expect(link.className).not.toContain("text-brand")
+    const indicator = container.querySelector('[data-slot="nav-link-indicator"]')
+    expect(indicator?.className).toContain("bg-brand")
+    expect(indicator?.className).toContain("scale-x-100")
+    expect(indicator?.className).toContain("opacity-100")
+  })
+
   it("fires onClick for enabled links", () => {
     const onClick = vi.fn()
     render(

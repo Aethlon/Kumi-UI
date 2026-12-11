@@ -94,6 +94,7 @@ function LivePreview({
             size="icon-xs"
             aria-label="Reload preview"
             onClick={() => setReloadKey((key) => key + 1)}
+            className="min-h-11 min-w-11 sm:min-h-0 sm:min-w-0"
           >
             <span
               aria-hidden
@@ -141,7 +142,7 @@ function LivePreview({
                 aria-pressed={active}
                 onClick={() => setDevice(item.value)}
                 className={cn(
-                  "inline-flex items-center gap-1.5 rounded-full px-2 py-1 text-xs font-normal outline-none transition-colors duration-200 ease-[var(--ease-snappy)] focus-visible:ring-3 focus-visible:ring-ring/50",
+                  "inline-flex min-h-11 items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-normal outline-none transition-[background-color,color,transform] duration-200 ease-[var(--ease-snappy)] focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-[0.98] motion-reduce:active:scale-100 sm:min-h-0",
                   active
                     ? "bg-card text-foreground shadow-[var(--shadow-surface)]"
                     : "text-muted-foreground hover:text-foreground",
@@ -160,6 +161,7 @@ function LivePreview({
             size="icon-xs"
             aria-label="Open in new tab"
             render={<a href={url} target="_blank" rel="noreferrer" />}
+            className="min-h-11 min-w-11 sm:min-h-0 sm:min-w-0"
           >
             <ArrowSquareOut size={14} weight="light" />
           </Button>
@@ -176,12 +178,12 @@ function LivePreview({
               srcDoc={srcDoc}
               sandbox="allow-scripts allow-same-origin"
               style={frameStyle}
-              className="h-56 rounded-lg bg-background shadow-[var(--shadow-surface)] transition-[width]"
+              className="h-56 rounded-lg bg-background shadow-[var(--shadow-surface)] transition-[width] motion-reduce:transition-none"
             />
           ) : (
             <div
               style={frameStyle}
-              className="flex h-56 items-center justify-center overflow-hidden rounded-lg bg-background p-4 shadow-[var(--shadow-surface)] transition-[width]"
+              className="flex h-56 items-center justify-center overflow-hidden rounded-lg bg-background p-4 shadow-[var(--shadow-surface)] transition-[width] motion-reduce:transition-none"
             >
               {children ?? (
                 <p className="font-dotmatrix text-xs text-muted-foreground">
@@ -191,6 +193,10 @@ function LivePreview({
             </div>
           )}
         </div>
+
+        <span role="status" className="sr-only">
+          {loading ? "Loading preview" : "Preview loaded"}
+        </span>
 
         <div
           aria-hidden

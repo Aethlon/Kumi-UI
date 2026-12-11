@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "license": "MIT",
   "description": "Matte, borderless, motion-first React component library on Base UI with a shadcn-compatible registry.",
-  "definition": "Kumi (@kumi/ui) is an MIT-licensed, matte and borderless React 19 component library by Aethlon, built on Base UI primitives and distributed through a shadcn-compatible registry at https://kumi.aethlon.xyz/r/{name}.json. It combines design tokens with dark and light themes, accessible interactive components, live demos and documentation at https://kumi.aethlon.xyz, and the catalog currently lists 1289 components.",
+  "definition": "Kumi (@kumi/ui) is an MIT-licensed, matte and borderless React 19 component library by Aethlon, built on Base UI primitives and distributed through a shadcn-compatible registry at https://kumi.aethlon.xyz/r/{name}.json. It combines design tokens with dark and light themes, accessible interactive components, live demos and documentation at https://kumi.aethlon.xyz, and the catalog currently lists 1290 components.",
   "entryPoints": {
     "home": "https://kumi.aethlon.xyz/",
     "docs": "https://kumi.aethlon.xyz/docs",
@@ -26,7 +26,7 @@
   "llmsFull": "https://kumi.aethlon.xyz/llms-full.txt",
   "registryBase": "https://kumi.aethlon.xyz/r/{name}.json",
   "install": "npx shadcn@latest add @kumi/<name>",
-  "total": 1289,
+  "total": 1290,
   "components": [
     {
       "name": "ab-test-card",
@@ -29990,6 +29990,33 @@
       "docs": "https://kumi.aethlon.xyz/components/tag-input",
       "guide": "https://kumi.aethlon.xyz/m/tag-input.md",
       "example": "https://kumi.aethlon.xyz/components/tag-input",
+      "capabilities": {
+        "ssr": true,
+        "darkMode": true,
+        "keyboardNavigation": true,
+        "responsive": true,
+        "reducedMotion": true
+      }
+    },
+    {
+      "name": "tap-reveal",
+      "title": "Tap reveal",
+      "description": "Press or tap a surface to reveal a second layer through a circular mask that follows the pointer.",
+      "category": "Core",
+      "variants": [],
+      "status": "stable",
+      "tags": [
+        "core",
+        "kumi",
+        "base-ui"
+      ],
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registry": "https://kumi.aethlon.xyz/r/tap-reveal.json",
+      "docs": "https://kumi.aethlon.xyz/components/tap-reveal",
+      "guide": "https://kumi.aethlon.xyz/m/tap-reveal.md",
+      "example": "https://kumi.aethlon.xyz/components/tap-reveal",
       "capabilities": {
         "ssr": true,
         "darkMode": true,

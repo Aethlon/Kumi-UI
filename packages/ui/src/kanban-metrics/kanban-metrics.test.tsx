@@ -20,6 +20,10 @@ describe("KanbanMetrics", () => {
     expect(screen.getByText("1 over WIP")).toBeTruthy()
     expect(screen.getByRole("button", { name: /In progress, 9 cards, WIP 9 of 8, over limit/ })).toBeTruthy()
     expect(screen.getByText("Over limit 100%")).toBeTruthy()
+    const headerButton = screen.getByRole("button", { name: /In progress, 9 cards/ })
+    expect(headerButton.className).toContain("min-h-11")
+    expect(headerButton.className).toContain("active:scale-[0.98]")
+    expect(headerButton.className).toContain("hover:bg-accent/70")
   })
 
   it("selects a column and reports it", () => {
@@ -27,7 +31,9 @@ describe("KanbanMetrics", () => {
     render(<KanbanMetrics label="Sprint board" columns={COLUMNS} onSelect={onSelect} />)
     fireEvent.click(screen.getByRole("button", { name: /Review, 6 cards/ }))
     expect(onSelect).toHaveBeenCalledWith(COLUMNS[2], 2)
-    expect(screen.getByRole("status").textContent).toContain("Review")
+    const detail = screen.getByRole("status")
+    expect(detail.textContent).toContain("Review")
+    expect(detail.className).toContain("s02-pop-in")
   })
 
   it("hides WIP meters when showWipLimit is false", () => {
@@ -41,11 +47,15 @@ describe("KanbanMetrics", () => {
     expect(screen.getByText("No columns yet.")).toBeTruthy()
   })
 
-  it("renders its interactive example and toggles WIP limits", () => {
-    render(<Example />)
-    expect(screen.getByText("75 cards total")).toBeTruthy()
-    fireEvent.click(screen.getByRole("button", { name: "WIP limits shown" }))
-    expect(screen.getByRole("button", { name: "WIP limits hidden" })).toBeTruthy()
-    expect(screen.queryByText(/Over limit 100%/)).toBeNull()
+  it("renders its living example static under reduced motion and hands over on select", () => {
+    const { container } = render(<Example />)
+    expect(screen.getByText("75 cards")).toBeTruthy()
+    expect(screen.getByRole("status").textContent).toContain("In progress")
+    const stage = container.querySelector("[data-autoplay]") as HTMLElement
+    expect(stage.getAttribute("data-autoplay")).toBe("static")
+    expect(container.querySelector(".s02-list-in")).toBeTruthy()
+    fireEvent.click(screen.getByRole("button", { name: /Review, 6 cards/ }))
+    expect(stage.getAttribute("data-autoplay")).toBe("handed-over")
+    expect(screen.getByRole("status").textContent).toContain("Review")
   })
 })

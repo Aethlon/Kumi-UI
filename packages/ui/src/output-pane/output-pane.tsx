@@ -56,7 +56,7 @@ function OutputPane({
               variant="ghost"
               onClick={onClear}
               disabled={normalized.length === 0}
-              className="min-h-9 shrink-0 sm:min-h-7"
+              className="min-h-11 shrink-0 sm:min-h-7"
             >
               <Trash aria-hidden size={14} weight="light" data-icon="inline-start" />
               {clearLabel}
@@ -67,15 +67,17 @@ function OutputPane({
       <div
         ref={bodyRef}
         data-slot="output-pane-body"
-        className="max-h-56 overflow-y-auto px-3.5 py-3 [scrollbar-color:var(--border)_transparent] [scrollbar-width:thin]"
+        className="max-h-56 overflow-y-auto overscroll-contain px-3.5 py-3 [scrollbar-color:var(--border)_transparent] [scrollbar-width:thin]"
       >
         <div role="log" aria-label={title ?? "Output"} aria-live="polite" className="flex flex-col gap-1 font-dotmatrix text-xs leading-relaxed">
           {normalized.map((line) => (
-            <p key={line.id} className={cn("whitespace-pre-wrap [overflow-wrap:anywhere]", TONE_CLASS[line.tone])}>
+            /* New lines mount with a short pop-in; existing lines keep their
+               key, so the entrance only plays for the line that just arrived. */
+            <p key={line.id} className={cn("s02-pop-in whitespace-pre-wrap transition-colors duration-150 ease-[var(--ease-snappy)] [overflow-wrap:anywhere] motion-reduce:animate-none motion-reduce:transition-none", TONE_CLASS[line.tone])}>
               {line.text}
             </p>
           ))}
-          {normalized.length === 0 ? <p className="text-muted-foreground">{emptyText}</p> : null}
+          {normalized.length === 0 ? <p className="s02-pop-in text-muted-foreground motion-reduce:animate-none">{emptyText}</p> : null}
         </div>
       </div>
     </div>

@@ -42,6 +42,14 @@ describe("NetworkGraph", () => {
     render(<NetworkGraph nodes={nodes} edges={edges} selectedId="api" />)
     expect(screen.getByText("JWT")).toBeTruthy()
     expect(screen.getByText("enqueue")).toBeTruthy()
+    expect(screen.getByText("JWT").className).toContain("animate-[s02-fade-in_180ms_var(--ease-snappy)]")
+  })
+
+  it("gives node buttons a 44px touch target with a press state", () => {
+    render(<NetworkGraph nodes={nodes} edges={edges} />)
+    const node = screen.getByRole("button", { name: /API gateway/ })
+    expect(node.className).toContain("min-h-11")
+    expect(node.className).toContain("active:scale-[0.97]")
   })
 
   it("renders an empty state with no nodes", () => {

@@ -9,7 +9,7 @@
   "status": "stable",
   "files": [
     {
-      "path": "packages/ui/src/intelligence/token-flow/token-flow.tsx",
+      "path": "packages/ui/src/token-flow/token-flow.tsx",
       "type": "registry:ui"
     }
   ],

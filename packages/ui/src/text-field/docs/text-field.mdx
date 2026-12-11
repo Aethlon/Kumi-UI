@@ -41,10 +41,9 @@ export default function TextFieldDemo() {
 
 ## Motion
 
-- Focus and hover transitions run at duration-micro with ease-snappy; invalid state swaps the ring, not the layout.
-- No layout shift on state change — color and shadow only.
-- prefers-reduced-motion is honoured globally, so motion collapses for users who request it.
-- Transitions are eased tweens only — never spring physics.
+- Hint/error reveal in a staged `grid-template-rows: 0fr → 1fr` tween (`text-field-message`, 200ms `--ease-snappy`); errors are `role="alert"`, destructive-toned, and wired via `aria-describedby`/`aria-invalid`.
+- Clear/copy buttons pop in over 200ms with 44px touch targets and press scale; copy sets `data-copied`, tints the check `--rx-emerald`, and announces "Copied to clipboard" in a polite live region (timer cleaned up on unmount). The password toggle carries `aria-pressed`/`data-revealed`.
+- The count readout turns amber at 90% of `maxLength`. Everything collapses under `prefers-reduced-motion`.
 
 ## When to use
 

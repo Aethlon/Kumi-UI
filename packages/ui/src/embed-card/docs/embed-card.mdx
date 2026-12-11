@@ -30,6 +30,8 @@ The host + path line is derived from `link.url` (leading `www.` stripped); pass 
 ## Motion
 
 - Hover lift and border/shadow shifts are eased tweens (`--ease-snappy`, 200ms) gated behind `motion-safe`, collapsing under `prefers-reduced-motion`.
+- Copy success swaps the icon with a short check-pop (the printed `Copied` word always accompanies the brand check). Open/copy actions grow to 44px targets on coarse pointers.
+- The example autoplays a deterministic provider-filter cycle every ~2.6s, pauses on hover/focus, hands over permanently on copy/open, and stays static under reduced motion.
 
 ## Do / don't
 

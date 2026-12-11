@@ -161,7 +161,8 @@ function BarChart({
                     height={h}
                     rx={Math.min(4, barW / 2)}
                     fill={colorAt(datum, index)}
-                    className="motion-safe:transition-[height,y] motion-safe:duration-[550ms] motion-safe:ease-[var(--ease-smooth)] motion-reduce:transition-none"
+                    style={{ transitionDelay: `${Math.min(index * 24, 240)}ms` }}
+                    className="motion-safe:transition-[height,y] motion-safe:duration-300 motion-safe:ease-[var(--ease-smooth)] motion-reduce:transition-none"
                   />
                   {data.length <= 8 ? (
                     <text
@@ -210,7 +211,7 @@ function BarChart({
                   onFocus={() => setActive(index)}
                   onBlur={() => setActive(null)}
                   onClick={() => setActive(index)}
-                  className="inline-flex max-w-full items-center gap-1.5 rounded-md px-1.5 py-1 text-xs font-normal text-muted-foreground transition-colors duration-150 ease-[var(--ease-snappy)] outline-none hover:bg-accent hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 motion-reduce:transition-none"
+                  className="inline-flex min-h-11 max-w-full items-center gap-1.5 rounded-md px-2 py-1 text-xs font-normal text-muted-foreground transition-[background-color,color,transform] duration-150 ease-[var(--ease-snappy)] outline-none hover:bg-accent hover:text-foreground focus-visible:bg-accent focus-visible:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-[0.98] motion-reduce:transition-none"
                 >
                   <span
                     aria-hidden

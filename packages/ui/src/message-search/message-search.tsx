@@ -79,14 +79,20 @@ function MessageSearch({
               data-slot="message-search-clear"
               aria-label="Clear search"
               onClick={() => setQuery("")}
-              className="absolute top-1/2 right-2 -translate-y-1/2 text-muted-foreground hover:text-foreground"
+              className="absolute top-1/2 right-1 size-11 -translate-y-1/2 text-muted-foreground transition-[background-color,color,transform] duration-[120ms] ease-[var(--ease-snappy)] hover:text-foreground active:scale-[0.98] motion-reduce:transition-none sm:size-8"
             >
               <X size={14} weight="light" aria-hidden />
             </Button>
           ) : null}
         </div>
 
-        <Badge variant="outline" className="shrink-0 font-dotmatrix text-[0.65rem] tabular-nums">
+        {/* Keyed by count: a changed total re-pops so the delta is never
+            left ambiguous; reduced motion collapses it instantly. */}
+        <Badge
+          key={results.length}
+          variant="outline"
+          className="shrink-0 font-dotmatrix text-[0.65rem] tabular-nums s02-check-pop"
+        >
           {results.length} {filtering ? (results.length === 1 ? "RESULT" : "RESULTS") : "MESSAGES"}
         </Badge>
       </div>
@@ -94,7 +100,7 @@ function MessageSearch({
       {messages.length === 0 ? (
         <p
           data-slot="message-search-empty"
-          className="rounded-2xl border border-border/35 bg-background/85 px-4 py-6 text-center text-sm font-normal text-muted-foreground"
+          className="rounded-2xl border border-border/35 bg-background/85 px-4 py-6 text-center text-sm font-normal text-muted-foreground s02-overlay-in"
         >
           {emptyLabel}
         </p>
@@ -102,12 +108,12 @@ function MessageSearch({
         <p
           data-slot="message-search-no-results"
           role="status"
-          className="rounded-2xl border border-border/35 bg-background/85 px-4 py-6 text-center text-sm font-normal text-muted-foreground"
+          className="rounded-2xl border border-border/35 bg-background/85 px-4 py-6 text-center text-sm font-normal text-muted-foreground s02-overlay-in"
         >
           {noResultsLabel}
         </p>
       ) : (
-        <ul data-slot="message-search-results" className="flex flex-col gap-1.5">
+        <ul data-slot="message-search-results" className="flex flex-col gap-1.5 s02-list-in">
           {results.map((message) => (
             <li key={message.id}>
               <button

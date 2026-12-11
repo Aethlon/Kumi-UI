@@ -6,7 +6,7 @@ export const mobileNavVariants = cva(
     variants: {
       variant: {
         bar: "border-t border-border/35 bg-background",
-        floating: "rounded-2xl border border-border/35 bg-card",
+        floating: "rounded-2xl border border-border/35 bg-card shadow-[var(--shadow-surface)]",
         bare: "bg-transparent",
       },
       fixed: {
@@ -23,7 +23,7 @@ export const mobileNavVariants = cva(
 )
 
 export const mobileNavLinkVariants = cva(
-  "relative flex min-w-0 flex-1 flex-col items-center justify-center rounded-lg font-normal whitespace-nowrap outline-none transition-[background-color,color,transform] duration-200 ease-[var(--ease-snappy)] focus-visible:ring-3 focus-visible:ring-ring/50 motion-reduce:transition-none [&_svg]:shrink-0",
+  "relative flex min-w-0 flex-1 flex-col items-center justify-center rounded-lg font-normal whitespace-nowrap outline-none transition-[background-color,color,transform] duration-200 ease-[var(--ease-snappy)] pointer-coarse:min-h-11 active:bg-muted/70 focus-visible:ring-3 focus-visible:ring-ring/50 motion-reduce:transition-none [&_svg]:shrink-0",
   {
     variants: {
       size: {

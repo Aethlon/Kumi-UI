@@ -69,7 +69,7 @@ function ConversationSearch({
                 setQuery("")
               }
             }}
-            className="min-h-11 pr-10 pl-9 sm:min-h-9"
+            className="min-h-11 pr-12 pl-9 sm:min-h-9"
           />
           {query ? (
             <Button
@@ -79,14 +79,14 @@ function ConversationSearch({
               data-slot="conversation-search-clear"
               aria-label="Clear search"
               onClick={() => setQuery("")}
-              className="absolute top-1/2 right-2 -translate-y-1/2 text-muted-foreground hover:text-foreground"
+              className="absolute top-1/2 right-1 min-h-11 min-w-11 -translate-y-1/2 text-muted-foreground hover:text-foreground sm:min-h-9 sm:min-w-9"
             >
               <X size={14} weight="light" aria-hidden />
             </Button>
           ) : null}
         </div>
 
-        <Badge variant="outline" className="shrink-0 font-dotmatrix text-[0.65rem] tabular-nums">
+        <Badge variant="outline" aria-live="polite" className="shrink-0 font-dotmatrix text-[0.65rem] tabular-nums">
           {results.length} {filtering ? (results.length === 1 ? "RESULT" : "RESULTS") : "CHATS"}
         </Badge>
       </div>
@@ -94,7 +94,7 @@ function ConversationSearch({
       {conversations.length === 0 ? (
         <p
           data-slot="conversation-search-empty"
-          className="rounded-2xl border border-border/35 bg-background/85 px-4 py-6 text-center text-sm font-normal text-muted-foreground"
+          className="rounded-2xl border border-border/35 bg-background/85 px-4 py-6 text-center text-sm font-normal text-muted-foreground motion-safe:s02-dialog-in"
         >
           {emptyLabel}
         </p>
@@ -102,12 +102,12 @@ function ConversationSearch({
         <p
           data-slot="conversation-search-no-results"
           role="status"
-          className="rounded-2xl border border-border/35 bg-background/85 px-4 py-6 text-center text-sm font-normal text-muted-foreground"
+          className="rounded-2xl border border-border/35 bg-background/85 px-4 py-6 text-center text-sm font-normal text-muted-foreground motion-safe:s02-dialog-in"
         >
           {noResultsLabel}
         </p>
       ) : (
-        <ul data-slot="conversation-search-results" className="flex flex-col gap-1.5">
+        <ul data-slot="conversation-search-results" className="s02-list-in flex flex-col gap-1.5">
           {results.map((conversation) => (
             <li key={conversation.id}>
               <button

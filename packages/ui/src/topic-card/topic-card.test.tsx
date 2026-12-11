@@ -56,6 +56,31 @@ describe("TopicCard", () => {
     expect(screen.queryByRole("button")).toBeNull()
   })
 
+  it("tweens sentiment state on rerender and exposes data-sentiment", () => {
+    const { container, rerender } = render(
+      <TopicCard
+        topic={{ id: "E1", label: "Pricing", mentions: 10, size: 30, sentiment: 0.5, trend: "up" }}
+        selected
+        onSelect={() => {}}
+      />,
+    )
+    const card = container.querySelector('[data-slot="topic-card"]')
+    expect(card?.getAttribute("data-sentiment")).toBe("positive")
+    expect(card?.getAttribute("aria-pressed")).toBe("true")
+    expect(screen.getByText(/POSITIVE/)).toBeTruthy()
+
+    rerender(
+      <TopicCard
+        topic={{ id: "E1", label: "Pricing", mentions: 10, size: 30, sentiment: -0.5, trend: "down" }}
+        selected
+        onSelect={() => {}}
+      />,
+    )
+    expect(card?.getAttribute("data-sentiment")).toBe("negative")
+    expect(screen.getByText(/NEGATIVE/)).toBeTruthy()
+    expect(screen.getByText(/-0\.50/)).toBeTruthy()
+  })
+
   it("renders the interactive example and updates the live readout on select", () => {
     const { container } = render(<Example />)
     expect(container.querySelector('[data-slot="topic-card"]')).toBeTruthy()

@@ -51,6 +51,12 @@ The field has an `aria-label`; the clear button appears only while a query is
 present. Pressing **Escape** in the field clears the query. Results are native
 buttons with visible focus rings, and match counts are plain text badges.
 
+## Interaction
+
+- Result rows carry 120ms press feedback (scale 0.99) with reduced-motion collapsing transforms; they keep a 44px minimum height on touch screens. The clear button is a 44px touch target with the same press polish.
+- The count badge re-keys on change so totals pop when they move; empty and no-results notices fade in (`s02-overlay-in`) instead of snapping.
+- The docs example autoplays cycling queries (`"" → priya → freeze → zzz-no-match`) every 2.6s, pauses on hover/focus, hands over permanently on first keypress or pointer interaction, and is static under `prefers-reduced-motion`.
+
 ## Do / Don't
 
 - Do jump to and highlight the message on result click; don't navigate away.

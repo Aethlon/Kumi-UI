@@ -144,6 +144,26 @@ function SunburstDiagram({
 }: SunburstDiagramProps & SunburstDiagramVariantProps) {
   const [internalId, setInternalId] = React.useState(defaultActiveId ?? "")
   const activeId = activeIdProp ?? internalId
+  /* Segments fade in once on mount (stagger capped at 240ms); cleared after
+     the entrance so dimming on activate stays immediate. */
+  const [reducedOnMount] = React.useState(
+    () =>
+      typeof window !== "undefined" &&
+      typeof window.matchMedia === "function" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches,
+  )
+  const [entered, setEntered] = React.useState(reducedOnMount)
+  const [settled, setSettled] = React.useState(reducedOnMount)
+  React.useEffect(() => {
+    if (entered) return
+    const frame = window.requestAnimationFrame(() => setEntered(true))
+    return () => window.cancelAnimationFrame(frame)
+  }, [entered])
+  React.useEffect(() => {
+    if (!entered || settled) return
+    const timer = window.setTimeout(() => setSettled(true), 520)
+    return () => window.clearTimeout(timer)
+  }, [entered, settled])
 
   const segments = React.useMemo<Segment[]>(() => {
     const total = nodeValue(root)
@@ -268,7 +288,7 @@ function SunburstDiagram({
           viewBox="0 0 200 200"
           className="h-auto w-full"
         >
-          {segments.map((segment) => {
+          {segments.map((segment, segmentIndex) => {
             const ring = rings[Math.min(segment.depth, rings.length - 1)]
             const pct = total ? Math.round((segment.value / total) * 100) : 0
             return (
@@ -284,13 +304,24 @@ function SunburstDiagram({
                 aria-label={`${segment.label}, ${segment.value.toLocaleString()}, ${pct}%`}
                 data-segment={segment.id}
                 data-active={segment.id === active?.id || undefined}
+                style={{
+                  opacity: entered ? undefined : 0,
+                  transitionDelay:
+                    entered && !settled ? `${Math.min(segmentIndex * 30, 240)}ms` : undefined,
+                }}
                 className={cn(
-                  "cursor-pointer transition-[opacity] duration-[var(--duration-micro)] ease-[var(--ease-snappy)] focus-visible:outline-2 focus-visible:outline-ring focus-visible:outline-offset-1",
+                  "cursor-pointer transition-[opacity] duration-[var(--duration-micro)] ease-[var(--ease-snappy)] focus-visible:outline-2 focus-visible:outline-ring focus-visible:outline-offset-1 motion-reduce:transition-none",
                   isDimmed(segment) ? "opacity-30" : "opacity-100 hover:opacity-80",
                 )}
                 onMouseEnter={() => activate(segment)}
                 onClick={() => activate(segment)}
                 onFocus={() => activate(segment)}
+                onKeyDown={(event) => {
+                  if (event.key === "Enter" || event.key === " ") {
+                    event.preventDefault()
+                    activate(segment)
+                  }
+                }}
               />
             )
           })}
@@ -329,7 +360,7 @@ function SunburstDiagram({
                   onMouseEnter={() => activate(segment)}
                   onFocus={() => activate(segment)}
                   className={cn(
-                    "flex w-full items-center gap-2 rounded-md px-2 py-1.5 text-left font-normal transition-[background-color,color] duration-[var(--duration-micro)] ease-[var(--ease-snappy)] focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-none",
+                    "flex min-h-11 w-full items-center gap-2 rounded-md px-2 py-1.5 text-left font-normal transition-[background-color,color,transform] duration-[var(--duration-micro)] ease-[var(--ease-snappy)] focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-none active:scale-[0.99] motion-reduce:transition-none",
                     selected
                       ? "bg-accent text-foreground"
                       : "text-foreground hover:bg-accent/60",

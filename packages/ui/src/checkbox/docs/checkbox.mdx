@@ -45,6 +45,10 @@ export default function CheckboxDemo() {
 
 ## Motion
 
+- The box keeps a 44px hit area on touch (`after:-inset-3.5` around the 16px box), tints its border on hover, presses at `active:scale-[0.98]` over 150ms `--ease-snappy`, and draws the check via `s02-check-pop`.
+- Checked state is `data-checked` fill plus the check icon �?" never colour alone; indeterminate is passed through from Base UI unchanged.
+- The example autoplays checked/unchecked every 2.6s (still honouring the playground `checked`/`disabled` values), pauses on hover/focus, and hands over on first interaction.
+
 - Focus and hover transitions run at duration-micro with ease-snappy; invalid state swaps the ring, not the layout.
 - No layout shift on state change — color and shadow only.
 - prefers-reduced-motion is honoured globally, so motion collapses for users who request it.

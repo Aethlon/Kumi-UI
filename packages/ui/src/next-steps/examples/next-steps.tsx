@@ -1,7 +1,51 @@
 import * as React from "react"
 
-import { Button } from "@kumi/ui/button"
 import { NextSteps, type NextStep } from "@kumi/ui/next-steps"
+
+/* Living preview: a calm autoplay of the primary state change. It pauses on
+   hover/focus, hands over permanently on the first user interaction, and
+   stays static under prefers-reduced-motion. */
+function useLivingLoop(step: () => void, intervalMs = 2600) {
+  const stepRef = React.useRef(step)
+  stepRef.current = step
+  const [paused, setPaused] = React.useState(false)
+  const [engaged, setEngaged] = React.useState(false)
+  const [reduced, setReduced] = React.useState(false)
+
+  React.useEffect(() => {
+    const query = window.matchMedia?.("(prefers-reduced-motion: reduce)")
+    if (!query) return undefined
+    const sync = () => setReduced(query.matches)
+    sync()
+    query.addEventListener?.("change", sync)
+    return () => query.removeEventListener?.("change", sync)
+  }, [])
+
+  React.useEffect(() => {
+    if (paused || engaged || reduced) return undefined
+    const timer = window.setInterval(() => stepRef.current(), intervalMs)
+    return () => window.clearInterval(timer)
+  }, [paused, engaged, reduced, intervalMs])
+
+  const handOver = () => setEngaged(true)
+
+  return {
+    handOver,
+    loopProps: {
+      "data-autoplay": engaged ? "handed-over" : reduced ? "static" : paused ? "paused" : "on",
+      onPointerEnter: () => setPaused(true),
+      onPointerLeave: () => setPaused(false),
+      onFocusCapture: () => setPaused(true),
+      onBlurCapture: (event: React.FocusEvent) => {
+        if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setPaused(false)
+      },
+      onPointerDown: handOver,
+      onKeyDown: (event: React.KeyboardEvent) => {
+        if (event.key !== "Tab") handOver()
+      },
+    },
+  }
+}
 
 const STEPS: NextStep[] = [
   {
@@ -28,43 +72,42 @@ const STEPS: NextStep[] = [
   },
 ]
 
+const STAGES: string[][] = [
+  [],
+  ["owner"],
+  ["owner", "note"],
+  ["owner", "note", "flag"],
+  ["owner", "note", "flag", "review"],
+]
+
 export default function NextStepsExample() {
   const [completed, setCompleted] = React.useState<string[]>([])
-  const [runId, setRunId] = React.useState(0)
+  const loop = useLivingLoop(() =>
+    setCompleted((current) => {
+      const index = STAGES.findIndex(
+        (stage) =>
+          stage.length === current.length &&
+          stage.every((id) => current.includes(id)),
+      )
+      return STAGES[(index + 1) % STAGES.length] ?? []
+    }),
+  )
 
   return (
-    <div className="flex w-full max-w-xl flex-col gap-3">
+    <div {...loop.loopProps} className="flex w-full max-w-xl flex-col gap-3">
       <NextSteps
-        key={runId}
         title="Next steps"
         subtitle="From the launch review — tick steps off as they land."
         steps={STEPS}
-        onToggle={(_step, done, ids) => {
-          void done
-          setCompleted(ids)
-        }}
+        completedIds={completed}
+        onToggle={(_step, _done, ids) => setCompleted(ids)}
       />
-      <div className="flex flex-wrap items-center gap-2">
-        <Button
-          type="button"
-          size="sm"
-          variant="secondary"
-          disabled={completed.length === 0}
-          onClick={() => {
-            setCompleted([])
-            setRunId((value) => value + 1)
-          }}
-          className="min-h-10 sm:min-h-7"
-        >
-          Reset steps
-        </Button>
-        <p
-          aria-live="polite"
-          className="font-dotmatrix text-xs tracking-widest text-muted-foreground uppercase"
-        >
-          {completed.length} of {STEPS.length} complete
-        </p>
-      </div>
+      <p
+        aria-live="polite"
+        className="font-dotmatrix text-xs tracking-widest text-muted-foreground uppercase"
+      >
+        {completed.length} of {STEPS.length} complete
+      </p>
     </div>
   )
 }

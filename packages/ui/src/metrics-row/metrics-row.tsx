@@ -44,7 +44,7 @@ function MetricsRow({
   return (
     <ul
       data-slot="metrics-row"
-      className={cn(metricsRowVariants({ variant, size }), className)}
+      className={cn("s02-list-in", metricsRowVariants({ variant, size }), className)}
       {...props}
     >
       {metrics.map((item) => {
@@ -53,14 +53,18 @@ function MetricsRow({
           <li
             key={item.id}
             data-metrics-row-item={item.id}
-            className="flex items-center justify-between gap-3 border-b border-border/35 py-2.5 last:border-b-0"
+            className="-mx-2 flex min-h-11 items-center justify-between gap-3 rounded-md border-b border-border/35 px-2 py-2.5 transition-colors duration-150 ease-[var(--ease-snappy)] motion-reduce:transition-none last:border-b-0 hover:bg-muted/40 focus-within:bg-muted/40"
           >
             <span className="flex min-w-0 items-center gap-2">
               {status ? (
                 <span
                   aria-hidden="true"
                   data-metrics-row-dot={item.status}
-                  className={cn("size-2 shrink-0 rounded-full", status.dot)}
+                  className={cn(
+                    "size-2 shrink-0 rounded-full transition-colors duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none",
+                    status.dot,
+                    item.status === "fail" && "s02-breathe",
+                  )}
                 />
               ) : null}
               <span className="min-w-0">
@@ -74,11 +78,13 @@ function MetricsRow({
               {status ? <span className="text-xs text-muted-foreground">{status.label}</span> : null}
               {item.delta !== undefined && item.delta !== 0 ? (
                 <span
+                  data-delta-direction={item.delta > 0 ? "up" : "down"}
                   className={cn(
-                    "inline-flex items-center gap-0.5 font-dotmatrix text-xs tabular-nums",
+                    "inline-flex items-center gap-0.5 font-dotmatrix text-xs tabular-nums transition-colors duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none",
                     item.delta > 0 ? "text-rx-emerald" : "text-rx-rose",
                   )}
                 >
+                  <span className="sr-only">{item.delta > 0 ? "increased " : "decreased "}</span>
                   {item.delta > 0 ? (
                     <TrendUp size={16} weight="light" aria-hidden="true" />
                   ) : (

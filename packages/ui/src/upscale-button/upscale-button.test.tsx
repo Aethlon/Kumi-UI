@@ -14,8 +14,24 @@ describe("UpscaleButton", () => {
     expect(screen.getByText(/WORKING/)).toBeTruthy()
   })
 
-  it("renders its canonical example", () => {
+  it("gives the trigger and scale options 44px touch targets on touch screens", () => {
+    render(<UpscaleButton />)
+    const trigger = screen.getByRole("button", { name: /Upscale/ })
+    expect(trigger.className).toContain("min-h-11")
+
+    fireEvent.click(trigger)
+    const option = screen.getByRole("button", { name: /2× upscale/ })
+    expect(option.className).toContain("min-h-11")
+    expect(option.className).toContain("active:scale-[0.98]")
+  })
+
+  it("renders its canonical example in the reduced-motion static state", () => {
     const { container } = render(<Example />)
     expect(container.querySelector('[data-slot="upscale-button"]')).toBeTruthy()
+    const shell = container.querySelector("[data-autoplay]")
+    expect(shell?.getAttribute("data-autoplay")).toBe("static")
+
+    fireEvent.pointerDown(shell as HTMLElement)
+    expect(shell?.getAttribute("data-autoplay")).toBe("handed-over")
   })
 })

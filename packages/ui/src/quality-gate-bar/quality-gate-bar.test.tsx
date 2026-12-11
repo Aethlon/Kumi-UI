@@ -22,7 +22,11 @@ describe("QualityGateBar", () => {
 
   it("turns rose when a gate fails and lists gate states", () => {
     const { container } = render(<QualityGateBar label="Quality gates" gates={[{ id: "a", label: "Unit tests", status: "pass" }, { id: "b", label: "A11y scan", status: "fail" }]} />)
-    expect(container.querySelector('[data-slot="quality-gate-bar"]')?.getAttribute("data-tone")).toBe("rose")
+    const slot = container.querySelector('[data-slot="quality-gate-bar"]')
+    expect(slot?.getAttribute("data-tone")).toBe("rose")
+    expect(slot?.getAttribute("data-passed")).toBe("1")
+    expect(slot?.getAttribute("data-failed")).toBe("1")
+    expect(container.querySelector('li[data-status="fail"]')).toBeTruthy()
     expect(screen.getByText("Fail")).toBeTruthy()
   })
 
@@ -31,11 +35,14 @@ describe("QualityGateBar", () => {
     expect(screen.getByText("No quality gates configured.")).toBeTruthy()
   })
 
-  it("updates the meter from the interactive example", () => {
-    render(<QualityGateBarExample />)
-    const meters = screen.getAllByRole("meter")
-    const before = meters[0]?.getAttribute("aria-valuenow")
-    fireEvent.click(screen.getByRole("button", { name: "Increase value" }))
-    expect(screen.getAllByRole("meter")[0]?.getAttribute("aria-valuenow")).not.toBe(before)
+  it("starts the living example at 2 of 4 and hands over on interaction", () => {
+    const { container } = render(<QualityGateBarExample />)
+    const stage = container.firstElementChild as HTMLElement
+    expect(stage.getAttribute("data-autoplay")).toBe("static")
+    expect(screen.getAllByRole("meter")[0]?.getAttribute("aria-valuenow")).toBe("2")
+    expect(container.querySelector('li[data-status="fail"]')).toBeTruthy()
+    fireEvent.pointerDown(stage)
+    expect(stage.getAttribute("data-autoplay")).toBe("handed-over")
+    expect(screen.getAllByRole("meter")[0]?.getAttribute("aria-valuenow")).toBe("2")
   })
 })

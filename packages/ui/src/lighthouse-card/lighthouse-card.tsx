@@ -1,4 +1,4 @@
-import type * as React from "react"
+import * as React from "react"
 import { Progress as ProgressPrimitive } from "@base-ui/react/progress"
 import { Gauge } from "@phosphor-icons/react"
 
@@ -54,6 +54,11 @@ function LighthouseCard({
   className,
   ...props
 }: LighthouseCardProps & LighthouseCardVariantProps) {
+  const [mounted, setMounted] = React.useState(false)
+  React.useEffect(() => {
+    setMounted(true)
+  }, [])
+
   const clamped = scores.map((entry) => ({ ...entry, score: clampScore(entry.score) }))
   const average =
     clamped.length > 0 ? Math.round(clamped.reduce((sum, entry) => sum + entry.score, 0) / clamped.length) : 0
@@ -70,24 +75,34 @@ function LighthouseCard({
           {url ? <p className="mt-0.5 truncate font-dotmatrix text-xs text-muted-foreground">{url}</p> : null}
         </div>
         <p className={cn("shrink-0 font-dotmatrix text-lg leading-none tabular-nums", TONE_TEXT[averageTone])} aria-label={`Average score ${average} out of 100`}>
-          {average}
+          <span key={average} className="s02-pop-in inline-block motion-reduce:animate-none">
+            {average}
+          </span>
           <span className="text-xs text-muted-foreground"> /100</span>
         </p>
       </div>
 
       {clamped.length > 0 ? (
         <ul className="flex flex-col gap-3">
-          {clamped.map((entry) => {
+          {clamped.map((entry, index) => {
             const tone = toneFor(entry.score)
             return (
               <li key={entry.label} className="flex flex-col gap-1.5">
                 <span className="flex items-center justify-between gap-3">
                   <span className="truncate text-xs font-normal text-muted-foreground">{entry.label}</span>
-                  <span className={cn("font-dotmatrix text-xs tabular-nums", TONE_TEXT[tone])}>{entry.score}</span>
+                  <span
+                    key={entry.score}
+                    className={cn(
+                      "s02-pop-in inline-block font-dotmatrix text-xs tabular-nums motion-reduce:animate-none",
+                      TONE_TEXT[tone],
+                    )}
+                  >
+                    {entry.score}
+                  </span>
                 </span>
                 <ProgressPrimitive.Root
                   role="meter"
-                  value={entry.score}
+                  value={mounted ? entry.score : 0}
                   min={0}
                   max={100}
                   aria-label={entry.label}
@@ -95,7 +110,10 @@ function LighthouseCard({
                   className="w-full"
                 >
                   <ProgressTrack className="h-1.5">
-                    <ProgressIndicator className={cn(TONE_FILL[tone], "motion-reduce:transition-none [&>span]:hidden")} />
+                    <ProgressIndicator
+                      style={{ transitionDelay: `${Math.min(index * 50, 250)}ms` }}
+                      className={cn(TONE_FILL[tone], "motion-reduce:transition-none [&>span]:hidden")}
+                    />
                   </ProgressTrack>
                 </ProgressPrimitive.Root>
               </li>

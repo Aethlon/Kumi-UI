@@ -43,11 +43,11 @@ function CodeHeader({
   }
 
   return (
-    <div data-slot="code-header" className={cn(codeHeaderVariants({ variant, density }), className)} {...props}>
+    <div data-slot="code-header" data-copied={copied || undefined} className={cn(codeHeaderVariants({ variant, density }), className)} {...props}>
       <FileCode size={16} weight="light" aria-hidden className="shrink-0 text-muted-foreground" />
       <span className="flex min-w-0 items-baseline gap-1.5">
         {filename ? (
-          <span className="max-w-44 truncate font-dotmatrix text-xs text-foreground sm:max-w-64">{filename}</span>
+          <span title={filename} className="max-w-44 truncate font-dotmatrix text-xs text-foreground sm:max-w-64">{filename}</span>
         ) : null}
         {path ? <span className="hidden max-w-40 truncate font-dotmatrix text-xs text-muted-foreground sm:block">{path}</span> : null}
       </span>
@@ -65,10 +65,11 @@ function CodeHeader({
             type="button"
             variant="ghost"
             size="icon-sm"
+            className="min-h-11 min-w-11 transition-[transform,opacity] duration-150 ease-[var(--ease-snappy)] motion-reduce:transition-none"
             aria-label={copied ? "Copied" : "Copy code"}
             onClick={copy}
           >
-            {copied ? <CheckIcon size={14} className="text-rx-emerald" /> : <CopyIcon size={14} />}
+            {copied ? <CheckIcon size={14} className="s02-check-pop text-rx-emerald" /> : <CopyIcon size={14} />}
           </Button>
         ) : null}
       </span>

@@ -25,7 +25,7 @@ export const testimonialBlockGridVariants = cva("grid w-full items-stretch gap-4
 })
 
 export const testimonialBlockCardVariants = cva(
-  "m-0 flex h-full flex-col gap-4 rounded-2xl border border-border/35 bg-card p-5 text-sm font-normal text-foreground shadow-[var(--shadow-surface)] transition-[background-color,border-color,transform] duration-200 ease-[var(--ease-snappy)] motion-safe:hover:-translate-y-0.5 motion-reduce:transition-none",
+  "m-0 flex h-full flex-col gap-4 rounded-2xl border border-border/35 bg-card p-5 text-sm font-normal text-foreground shadow-[var(--shadow-surface)] transition-[background-color,border-color] duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none",
   {
     variants: {
       highlighted: {

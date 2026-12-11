@@ -42,6 +42,18 @@ function MergeControls({
   const [strategy, setStrategy] = React.useState<MergeStrategy>("merge-commit")
   const selected = STRATEGIES.find((entry) => entry.value === strategy) ?? STRATEGIES[0]
   const panelId = React.useId()
+  const rootRef = React.useRef<HTMLDivElement>(null)
+
+  /* Outside press closes the floating strategy menu (§5 of the overlay
+     contract); toggling and Escape remain as equivalent paths. */
+  React.useEffect(() => {
+    if (!open) return
+    function onPointerDown(event: PointerEvent) {
+      if (rootRef.current && !rootRef.current.contains(event.target as Node)) setOpen(false)
+    }
+    document.addEventListener("pointerdown", onPointerDown)
+    return () => document.removeEventListener("pointerdown", onPointerDown)
+  }, [open])
 
   const choose = (value: MergeStrategy) => {
     setStrategy(value)
@@ -50,6 +62,7 @@ function MergeControls({
 
   return (
     <div
+      ref={rootRef}
       data-slot="merge-controls"
       data-can-merge={canMerge ? "true" : "false"}
       className={cn(mergeControlsVariants({ variant, size }), className)}
@@ -92,12 +105,22 @@ function MergeControls({
           />
         </Button>
 
-        {open ? (
-          <div
+        {/* Floating surface: stays mounted so the exit tween finishes before
+            it leaves interaction; data-open/data-closed drive the motion and
+            `inert` removes the closed panel from tab order / AT. */}
+        <div
             id={panelId}
             role="menu"
             aria-label="Merge strategy"
-            className="absolute top-full right-0 z-20 mt-2 flex w-64 max-w-[calc(100vw-2rem)] flex-col gap-1 rounded-xl border border-border/35 bg-popover p-1.5 text-popover-foreground shadow-[var(--shadow-modal)]"
+            data-open={open || undefined}
+            data-closed={!open || undefined}
+            inert={!open}
+            className={cn(
+              "absolute top-full right-0 z-20 mt-2 flex w-64 max-w-[calc(100vw-2rem)] flex-col gap-1 rounded-xl border border-border/35 bg-popover p-1.5 text-popover-foreground shadow-[var(--shadow-modal)] transition-[opacity,transform,visibility] duration-200 ease-[var(--ease-spring)] motion-reduce:transition-none",
+              open
+                ? "visible translate-y-0 scale-100 opacity-100"
+                : "invisible pointer-events-none translate-y-1 scale-[0.97] opacity-0 duration-[130ms] ease-[var(--ease-exit)]",
+            )}
           >
             {STRATEGIES.map((entry) => {
               const active = entry.value === strategy
@@ -108,7 +131,7 @@ function MergeControls({
                   role="menuitemradio"
                   aria-checked={active}
                   onClick={() => choose(entry.value)}
-                  className="flex w-full items-start gap-2 rounded-lg px-2 py-1.5 text-left transition-[background-color,color,transform] duration-150 ease-[var(--ease-snappy)] hover:bg-accent hover:text-accent-foreground focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none data-highlighted:bg-accent data-highlighted:text-accent-foreground"
+                  className="flex min-h-11 w-full items-start gap-2 rounded-lg px-2 py-1.5 text-left transition-[background-color,color,transform] duration-150 ease-[var(--ease-snappy)] outline-none hover:bg-accent hover:text-accent-foreground focus-visible:bg-accent focus-visible:text-accent-foreground focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-[0.98] motion-reduce:transition-none data-highlighted:bg-accent data-highlighted:text-accent-foreground sm:min-h-9"
                   data-highlighted={active || undefined}
                 >
                   <span className="mt-0.5 flex size-4 shrink-0 items-center justify-center" aria-hidden>
@@ -121,24 +144,28 @@ function MergeControls({
                 </button>
               )
             })}
-          </div>
-        ) : null}
+        </div>
       </div>
 
       <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-normal text-muted-foreground">
         <span>
-          Strategy: <span className="text-foreground">{selected.label}</span>
+          Strategy:{" "}
+          <span key={selected.value} className="s02-pop-in inline-block text-foreground motion-reduce:animate-none">
+            {selected.label}
+          </span>
         </span>
         {checksLabel ? <span className="font-dotmatrix tabular-nums">{checksLabel}</span> : null}
       </div>
 
       {!canMerge ? (
-        <p className="text-xs font-normal text-rx-amber" role="status">
-          {blockedReason ?? "This pull request cannot be merged right now."}
+        <p className="flex items-start gap-1.5 text-xs font-normal text-muted-foreground" role="status">
+          <span aria-hidden className="mt-1 size-1.5 shrink-0 rounded-full bg-rx-amber" />
+          <span>{blockedReason ?? "This pull request cannot be merged right now."}</span>
         </p>
       ) : (
-        <p className="text-xs font-normal text-muted-foreground" role="status">
-          Ready to merge.
+        <p className="flex items-start gap-1.5 text-xs font-normal text-muted-foreground" role="status">
+          <span aria-hidden className="mt-1 size-1.5 shrink-0 rounded-full bg-rx-emerald" />
+          <span>Ready to merge.</span>
         </p>
       )}
     </div>

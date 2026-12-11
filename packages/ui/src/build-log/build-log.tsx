@@ -73,22 +73,29 @@ function BuildLog({
     <div data-slot="build-log" className={cn(buildLogVariants({ variant, size }), className)} {...props}>
       <div className="flex items-center gap-2 border-b border-border/35 px-3.5 py-2.5">
         <p className="min-w-0 flex-1 truncate text-sm font-normal text-foreground">{title}</p>
-        <span className="shrink-0 font-dotmatrix text-[0.65rem] text-muted-foreground tabular-nums">
+        <span aria-live="polite" className="shrink-0 font-dotmatrix text-[0.65rem] text-muted-foreground tabular-nums">
           {done}/{steps.length} · {formatDuration(total)}
         </span>
       </div>
-      <div aria-hidden className="h-1 w-full bg-muted">
+      <div
+        role="progressbar"
+        aria-label="Build progress"
+        aria-valuenow={progress}
+        aria-valuemin={0}
+        aria-valuemax={100}
+        className="h-1 w-full bg-muted"
+      >
         <div
           className={cn("h-full transition-[width] duration-300 ease-[var(--ease-smooth)] motion-reduce:transition-none", failed ? "bg-rx-rose" : "bg-rx-emerald")}
           style={{ width: String(progress) + "%" }}
         />
       </div>
       {steps.length > 0 ? (
-        <ol className="flex flex-col">
+        <ol className="s02-list-in flex flex-col">
           {steps.map((step) => (
             <li key={step.id}>
               {onStepClick ? (
-                <button type="button" onClick={() => onStepClick(step)} className={cn(rowClass, "hover:bg-accent/60 focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:ring-inset outline-none")}>
+                <button type="button" onClick={() => onStepClick(step)} className={cn(rowClass, "min-h-11 hover:bg-accent/60 focus-visible:bg-accent/60 focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:ring-inset active:bg-accent/80 outline-none")}>
                   {renderRow(step)}
                 </button>
               ) : (

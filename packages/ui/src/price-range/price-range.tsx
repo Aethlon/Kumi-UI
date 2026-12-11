@@ -33,7 +33,12 @@ function PriceRange({
   }
 
   return (
-    <div data-slot="price-range" className={cn(priceRangeVariants({ variant, size }), className)}>
+    <div
+      data-slot="price-range"
+      role="group"
+      aria-label={label}
+      className={cn(priceRangeVariants({ variant, size }), className)}
+    >
       <span className="text-sm font-normal text-foreground">{label}</span>
       <div className="grid grid-cols-[1fr_auto_1fr] items-end gap-2">
         <div className="grid gap-1">
@@ -53,7 +58,7 @@ function PriceRange({
               const n = Number(e.target.value)
               if (Number.isFinite(n)) update({ ...current, min: clamp(n, minLimit, current.max) })
             }}
-            className="font-dotmatrix"
+            className="min-h-11 font-dotmatrix sm:min-h-9"
           />
         </div>
         <span aria-hidden className="pb-2.5 text-muted-foreground">
@@ -76,17 +81,24 @@ function PriceRange({
               const n = Number(e.target.value)
               if (Number.isFinite(n)) update({ ...current, max: clamp(n, current.min, maxLimit) })
             }}
-            className="font-dotmatrix"
+            className="min-h-11 font-dotmatrix sm:min-h-9"
           />
         </div>
       </div>
       <div aria-hidden className="relative h-1 rounded-full bg-muted">
         <div
-          className="absolute top-0 h-full rounded-full bg-brand transition-[left,width] duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none"
+          data-slot="price-range-fill"
+          className="absolute top-0 h-full rounded-full bg-brand transition-[left,width] duration-300 ease-[var(--ease-smooth)] motion-reduce:transition-none"
           style={{ left: `${fillLeft}%`, width: `${fillWidth}%` }}
         />
       </div>
-      <p role="status" className="font-dotmatrix text-xs text-muted-foreground">
+      <p
+        key={`${current.min}-${current.max}`}
+        role="status"
+        data-slot="price-range-readout"
+        className="s02-pop-in w-fit font-dotmatrix text-xs text-muted-foreground"
+        style={{ animationDuration: "150ms" }}
+      >
         {currency}
         {current.min.toLocaleString("en-US")} – {currency}
         {current.max.toLocaleString("en-US")}

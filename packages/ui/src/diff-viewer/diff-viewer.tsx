@@ -42,7 +42,7 @@ function DiffViewer({
     <div
       data-slot="diff-viewer"
       className={cn(
-        "w-full max-w-xl overflow-hidden rounded-2xl bg-card shadow-[var(--shadow-card)]",
+        "w-full max-w-xl overflow-hidden rounded-2xl bg-card shadow-[var(--shadow-card)] motion-safe:s02-dialog-in",
         className,
       )}
     >
@@ -50,22 +50,23 @@ function DiffViewer({
         <div className="flex items-center gap-3 px-4 pt-3">
           <span className="truncate text-sm font-normal text-foreground">{filename}</span>
           <span className="ml-auto font-dotmatrix text-xs">
-            <span className="text-rx-emerald">+{added}</span>{" "}
-            <span className="text-rx-rose">−{removed}</span>
+            <span className="text-rx-emerald">+{added}<span className="sr-only"> added</span></span>{" "}
+            <span className="text-rx-rose">−{removed}<span className="sr-only"> removed</span></span>
           </span>
         </div>
       ) : null}
-      <pre className="overflow-x-auto px-2 py-3 font-dotmatrix text-xs leading-relaxed">
+      <pre className="s02-list-in overflow-x-auto overscroll-x-contain px-2 py-3 font-dotmatrix text-xs leading-relaxed">
         {rows.map((row) =>
           row.kind === "hunk" ? (
-            <div key={row.key} className="px-2 py-1 text-brand">
+            <div key={row.key} data-kind="hunk" className="px-2 py-1 text-muted-foreground">
               {row.text}
             </div>
           ) : (
             <div
               key={row.key}
+              data-kind={row.kind}
               className={cn(
-                "flex items-center gap-2 rounded px-2",
+                "flex items-center gap-2 rounded px-2 transition-colors duration-150 ease-[var(--ease-snappy)] motion-reduce:transition-none",
                 row.kind === "add" && "bg-rx-emerald/10",
                 row.kind === "del" && "bg-rx-rose/10",
               )}

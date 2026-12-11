@@ -43,3 +43,8 @@ Escape to close, visible focus ring, menu capped to the viewport.
 
 - Do mount it inside `ThemeProvider` for app-wide switching.
 - Don't add a "System" option — Kumi themes are explicit light/dark only.
+
+
+## Motion and touch
+
+The trigger icon crossfades between sun and moon with an eased tween and the label reveals on change; the menu itself stages via the dropdown-menu overlay contract.

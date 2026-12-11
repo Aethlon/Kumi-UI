@@ -102,7 +102,7 @@ function MeasurementInput({
           value={unit}
           disabled={disabled}
           className={cn(
-            "h-auto w-auto shrink-0 cursor-pointer self-stretch rounded-r-lg border-l border-border/35 bg-transparent pr-2 pl-3 font-dotmatrix text-xs text-foreground outline-none transition-colors duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none hover:bg-accent/60 focus-visible:bg-accent/60 focus-visible:ring-3 focus-visible:ring-ring/50 disabled:cursor-not-allowed disabled:opacity-50 [&>option]:bg-popover [&>option]:text-foreground",
+            "pointer-coarse:min-h-11 h-auto w-auto shrink-0 cursor-pointer self-stretch rounded-r-lg border-l border-border/35 bg-transparent pr-2 pl-3 font-dotmatrix text-xs text-foreground outline-none transition-colors duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none hover:bg-accent/60 focus-visible:bg-accent/60 focus-visible:ring-3 focus-visible:ring-ring/50 active:bg-accent disabled:cursor-not-allowed disabled:opacity-50 [&>option]:bg-popover [&>option]:text-foreground",
             selectClassName
           )}
           onChange={(event) => {
@@ -119,15 +119,30 @@ function MeasurementInput({
           ))}
         </select>
       </div>
-      {error ? (
-        <p id={errorId} role="alert" className="text-xs font-normal text-destructive">
-          {error}
-        </p>
-      ) : hint ? (
-        <p id={hintId} className="text-xs font-normal text-muted-foreground">
-          {hint}
-        </p>
-      ) : null}
+      <div
+        data-slot="measurement-input-feedback"
+        data-open={error || hint ? true : undefined}
+        data-closed={!error && !hint ? true : undefined}
+        aria-hidden={!error && !hint || undefined}
+        inert={!error && !hint || undefined}
+        className={cn(
+          "grid transition-[grid-template-rows,opacity] duration-200 ease-[var(--ease-smooth)] motion-reduce:transition-none",
+          error || hint ? "[grid-template-rows:1fr] opacity-100" : "[grid-template-rows:0fr] opacity-0",
+        )}
+      >
+        <div className="min-h-0 overflow-hidden">
+          {error ? (
+            <p id={errorId} role="alert" className="flex items-center gap-1.5 text-xs font-normal text-destructive">
+              <span aria-hidden className="size-1.5 shrink-0 rounded-full bg-rx-rose" />
+              {error}
+            </p>
+          ) : hint ? (
+            <p id={hintId} className="text-xs font-normal text-muted-foreground">
+              {hint}
+            </p>
+          ) : null}
+        </div>
+      </div>
     </div>
   )
 }

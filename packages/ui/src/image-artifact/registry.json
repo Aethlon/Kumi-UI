@@ -9,7 +9,7 @@
   "status": "stable",
   "files": [
     {
-      "path": "packages/ui/src/generative/image-artifact/image-artifact.tsx",
+      "path": "packages/ui/src/image-artifact/image-artifact.tsx",
       "type": "registry:ui"
     }
   ],

@@ -13,18 +13,32 @@ describe("CanvasFrame", () => {
     expect(screen.getByText("100%")).toBeTruthy()
   })
 
-  it("shows guides by default and hides them when the Guides switch is off", () => {
+  it("shows guides by default and fades them out when the Guides switch is off", () => {
     const { container } = render(<CanvasFrame>Content</CanvasFrame>)
-    expect(container.querySelector('[data-slot="canvas-frame-guides"]')).toBeTruthy()
+    const guides = container.querySelector('[data-slot="canvas-frame-guides"]')
+    expect(guides?.getAttribute("data-state")).toBe("open")
     fireEvent.click(screen.getByRole("switch", { name: /guides/i }))
-    expect(container.querySelector('[data-slot="canvas-frame-guides"]')).toBeNull()
+    expect(guides?.getAttribute("data-state")).toBe("closed")
+    expect(guides?.className).toContain("opacity-0")
     fireEvent.click(screen.getByRole("switch", { name: /guides/i }))
-    expect(container.querySelector('[data-slot="canvas-frame-guides"]')).toBeTruthy()
+    expect(guides?.getAttribute("data-state")).toBe("open")
+    expect(guides?.className).toContain("opacity-100")
   })
 
-  it("does not render guides when guides is false", () => {
+  it("renders guides in the closed state when guides is false", () => {
     const { container } = render(<CanvasFrame guides={false}>Content</CanvasFrame>)
-    expect(container.querySelector('[data-slot="canvas-frame-guides"]')).toBeNull()
+    const guides = container.querySelector('[data-slot="canvas-frame-guides"]')
+    expect(guides?.getAttribute("data-state")).toBe("closed")
+  })
+
+  it("keeps zoom controls at 44px on coarse pointers", () => {
+    render(<CanvasFrame>Content</CanvasFrame>)
+    expect(screen.getByRole("button", { name: "Zoom canvas frame in" }).className).toContain(
+      "pointer-coarse:min-h-11",
+    )
+    expect(screen.getByRole("button", { name: "Zoom canvas frame out" }).className).toContain(
+      "pointer-coarse:min-w-11",
+    )
   })
 
   it("zooms the inner content and updates the readout", () => {
@@ -45,9 +59,17 @@ describe("CanvasFrame", () => {
     expect(surface.className).toContain("aspect-square")
   })
 
-  it("switches aspect from the example controls", () => {
+  it("renders the example in the autoplay state and hands over on zoom", () => {
     const { container } = render(<CanvasFrameDemo />)
-    fireEvent.click(screen.getByRole("button", { name: "4/3" }))
+    expect(container.querySelector('[data-autoplay="static"]')).toBeTruthy()
+    fireEvent.click(screen.getByRole("button", { name: "Zoom canvas frame in" }))
+    expect(screen.getByText("125%")).toBeTruthy()
+    expect(container.querySelector('[data-autoplay="handed-over"]')).toBeTruthy()
+  })
+
+  it("switches aspect when the aspect prop changes", () => {
+    const { container, rerender } = render(<CanvasFrame aspect="16/9">Square</CanvasFrame>)
+    rerender(<CanvasFrame aspect="4/3">Square</CanvasFrame>)
     const surface = container.querySelector('[data-slot="canvas-frame-surface"]') as HTMLElement
     expect(surface.className).toContain("aspect-[4/3]")
     expect(screen.getByText("1600 × 1200")).toBeTruthy()

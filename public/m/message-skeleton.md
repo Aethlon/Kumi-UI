@@ -26,7 +26,9 @@ import { MessageSkeleton } from "@kumi/ui/message-skeleton"
 
 ## Accessibility
 
-The root is a polite status region labelled `Loading message`; the blocks themselves are hidden from assistive tech. Shimmer motion is handled globally and collapses under `prefers-reduced-motion`.
+The root is a polite status region labelled `Loading message` with `aria-busy="true"`; the blocks themselves are hidden from assistive tech. Shimmer motion is handled globally and collapses under `prefers-reduced-motion`, and the placeholder fades in on mount (instant end state under reduced motion) instead of popping.
+
+The docs example autoplays loading (2 lines → 3 lines) → loaded → loading (1 line) every 2.6s with a printed `LOADING MESSAGE` / `LOADED` status word beside its indicator dot, pauses on hover/focus, hands over permanently on first interaction, and is static under `prefers-reduced-motion`.
 
 ## When to use
 

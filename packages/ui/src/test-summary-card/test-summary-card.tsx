@@ -1,4 +1,4 @@
-import type * as React from "react"
+import * as React from "react"
 import { CheckCircle, Flask, MinusCircle, XCircle } from "@phosphor-icons/react"
 
 import { cn } from "@kumi/utils"
@@ -57,9 +57,26 @@ function TestSummaryCard({
   const total = safePassed + safeFailed + safeSkipped
   const passRate = total > 0 ? Math.round((safePassed / total) * 100) : 0
   const share = (value: number) => (total > 0 ? `${(value / total) * 100}%` : "0%")
+  const state = total === 0 ? "empty" : safeFailed > 0 ? "failing" : "passing"
+
+  // Segments grow from zero once on mount (<=300ms total, staggered 60ms);
+  // reduced motion collapses the transition, so the final widths land at once.
+  const [mounted, setMounted] = React.useState(false)
+  React.useEffect(() => {
+    setMounted(true)
+  }, [])
+  const segmentStyle = (value: number, delayMs: number): React.CSSProperties => ({
+    width: mounted ? share(value) : "0%",
+    transitionDelay: `${delayMs}ms`,
+  })
 
   return (
-    <div data-slot="test-summary-card" className={cn(testSummaryCardVariants({ variant, size }), className)} {...props}>
+    <div
+      data-slot="test-summary-card"
+      data-state={state}
+      className={cn(testSummaryCardVariants({ variant, size }), className)}
+      {...props}
+    >
       <div className="flex min-w-0 items-start justify-between gap-3">
         <p className="flex min-w-0 items-center gap-1.5 text-sm font-normal text-foreground">
           <Flask size={16} weight="light" aria-hidden className="shrink-0 text-muted-foreground" />
@@ -79,9 +96,9 @@ function TestSummaryCard({
         aria-valuetext={`${safePassed} passed, ${safeFailed} failed, ${safeSkipped} skipped of ${total} tests`}
         className="flex h-2 w-full gap-0.5 overflow-hidden rounded-full bg-muted"
       >
-        {safePassed > 0 ? <span aria-hidden className="h-full shrink-0 bg-rx-emerald transition-[width] duration-500 ease-[var(--ease-smooth)] motion-reduce:transition-none" style={{ width: share(safePassed) }} /> : null}
-        {safeFailed > 0 ? <span aria-hidden className="h-full shrink-0 bg-rx-rose transition-[width] duration-500 ease-[var(--ease-smooth)] motion-reduce:transition-none" style={{ width: share(safeFailed) }} /> : null}
-        {safeSkipped > 0 ? <span aria-hidden className="h-full shrink-0 bg-muted-foreground/40 transition-[width] duration-500 ease-[var(--ease-smooth)] motion-reduce:transition-none" style={{ width: share(safeSkipped) }} /> : null}
+        {safePassed > 0 ? <span aria-hidden className="h-full shrink-0 bg-rx-emerald transition-[width] duration-300 ease-[var(--ease-smooth)] motion-reduce:transition-none" style={segmentStyle(safePassed, 0)} /> : null}
+        {safeFailed > 0 ? <span aria-hidden className="h-full shrink-0 bg-rx-rose transition-[width] duration-300 ease-[var(--ease-smooth)] motion-reduce:transition-none" style={segmentStyle(safeFailed, 60)} /> : null}
+        {safeSkipped > 0 ? <span aria-hidden className="h-full shrink-0 bg-muted-foreground/40 transition-[width] duration-300 ease-[var(--ease-smooth)] motion-reduce:transition-none" style={segmentStyle(safeSkipped, 120)} /> : null}
       </div>
 
       <ul className="flex flex-col gap-2">

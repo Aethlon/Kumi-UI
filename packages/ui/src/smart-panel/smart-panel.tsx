@@ -100,11 +100,21 @@ function SmartPanel({
         </Button>
       </div>
 
-      {expanded ? (
-        <div id={bodyId} data-slot="smart-panel-body" className="flex min-w-0 flex-col gap-3">
-          <p className="text-sm leading-relaxed font-normal text-muted-foreground">{insight}</p>
-          {points.length > 0 ? (
-            <ul className="flex flex-col gap-1.5">
+      <div
+        id={bodyId}
+        data-slot="smart-panel-body"
+        data-state={expanded ? "open" : "closed"}
+        inert={!expanded}
+        className={cn(
+          "grid transition-[grid-template-rows,opacity] duration-300 ease-[var(--ease-smooth)] motion-reduce:transition-none",
+          expanded ? "[grid-template-rows:1fr] opacity-100" : "[grid-template-rows:0fr] opacity-0",
+        )}
+      >
+        <div className="min-h-0 overflow-hidden">
+          <div className="flex min-w-0 flex-col gap-3 pt-1">
+            <p className="text-sm leading-relaxed font-normal text-muted-foreground">{insight}</p>
+            {points.length > 0 ? (
+              <ul className="s02-list-in flex flex-col gap-1.5">
               {points.map((point) => (
                 <li key={point} className="flex min-w-0 items-start gap-2">
                   <Check
@@ -132,20 +142,24 @@ function SmartPanel({
             >
               <div
                 className={cn(
-                  "h-full rounded-full transition-[width] duration-300 ease-[var(--ease-smooth)]",
+                  "h-full rounded-full transition-[width] duration-300 ease-[var(--ease-smooth)] motion-reduce:transition-none",
                   barClass,
                 )}
                 style={{ width: `${pct}%` }}
               />
             </div>
             <span className="font-dotmatrix text-xs text-foreground tabular-nums">{pct}%</span>
+            </div>
+            {children}
           </div>
-          {children}
         </div>
-      ) : null}
+      </div>
 
       {state === "suggested" ? (
-        <div className="flex items-center gap-2">
+        <div
+          key="suggested"
+          className="flex items-center gap-2 animate-[s02-fade-in_180ms_var(--ease-snappy)] motion-reduce:animate-none"
+        >
           <Button variant="secondary" size="sm" onClick={() => { transition("dismissed"); onDismiss?.() }} className="flex-1">
             {dismissLabel}
           </Button>
@@ -154,13 +168,16 @@ function SmartPanel({
           </Button>
         </div>
       ) : (
-        <div className="flex items-center gap-2.5 rounded-lg bg-muted/40 px-3 py-2">
+        <div
+          key={state}
+          className="flex items-center gap-2.5 rounded-lg bg-muted/40 px-3 py-2 animate-[s02-fade-in_180ms_var(--ease-snappy)] motion-reduce:animate-none"
+        >
           {state === "applied" ? (
             <Check size={16} weight="light" aria-hidden className="shrink-0 text-rx-emerald" />
           ) : (
             <X size={16} weight="light" aria-hidden className="shrink-0 text-muted-foreground" />
           )}
-          <p className="min-w-0 flex-1 truncate text-sm font-normal text-muted-foreground">
+          <p aria-live="polite" className="min-w-0 flex-1 truncate text-sm font-normal text-muted-foreground">
             {state === "applied" ? "Applied" : "Dismissed"} · {title}
           </p>
           <Button

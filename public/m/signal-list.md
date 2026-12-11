@@ -55,7 +55,7 @@ Rows without `data` simply omit the sparkline; the sparkline column hides below 
 
 ## Motion
 
-- Background transitions only (`--ease-snappy`); sparkline animation collapses under reduced motion.
+- Background transitions ease (`--ease-snappy`) with a press tint and settle; sparkline animation collapses under reduced motion. Status is also spelled out for assistive tech, not colour alone.
 
 ## When to use
 

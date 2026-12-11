@@ -27,4 +27,14 @@ describe("endpoint-card", () => {
     render(<EndpointCard method="GET" path="/v1/public/status" auth="public" />)
     expect(screen.getByText("Public")).toBeTruthy()
   })
+
+  it("prints the selected word and carries press/touch states", () => {
+    render(<EndpointCard method="GET" path="/v1/invoices" selected onSelect={vi.fn()} />)
+    const button = screen.getByRole("button", { name: /GET \/v1\/invoices/ })
+    expect(button.getAttribute("aria-pressed")).toBe("true")
+    expect(screen.getByText("selected")).toBeTruthy()
+    expect(button.className).toContain("min-h-11")
+    expect(button.className).toContain("active:scale-[0.99]")
+    expect(button.className).toContain("motion-reduce:transition-none")
+  })
 })

@@ -2,6 +2,7 @@ import { cleanup, fireEvent, render, screen } from "@testing-library/react"
 import { afterEach, describe, expect, it, vi } from "vitest"
 
 import { IconPicker } from "./icon-picker"
+import Example from "./examples/icon-picker"
 
 afterEach(cleanup)
 
@@ -11,6 +12,25 @@ describe("IconPicker", () => {
     expect(screen.getByRole("radiogroup", { name: "Pick an icon" })).toBeTruthy()
     expect(screen.getByRole("radio", { name: "Star" }).getAttribute("aria-checked")).toBe("true")
     expect(screen.getByText("star")).toBeTruthy()
+  })
+
+  it("gives cells a 44px touch target with press feedback and stages the grid entrance", () => {
+    const { container } = render(<IconPicker label="Pick an icon" defaultValue="star" />)
+    const cell = screen.getByRole("radio", { name: "Star" })
+    expect(cell.className).toContain("size-11")
+    expect(cell.className).toContain("active:scale-[0.94]")
+    expect(cell.className).toContain("ring-1")
+    const group = container.querySelector('[role="radiogroup"]')
+    expect(group?.className).toContain("s02-list-in")
+    expect(group?.className).toContain("overscroll-contain")
+  })
+
+  it("hands the living example over on interaction", () => {
+    const { container } = render(<Example />)
+    const stage = container.querySelector("[data-autoplay]") as HTMLElement
+    expect(stage.getAttribute("data-autoplay")).toBe("static")
+    fireEvent.pointerDown(stage)
+    expect(stage.getAttribute("data-autoplay")).toBe("handed-over")
   })
 
   it("emits the picked icon value on click", () => {

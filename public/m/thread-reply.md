@@ -30,9 +30,13 @@ npx shadcn@latest add @kumi/thread-reply
 | `expanded` / `defaultExpanded` / `onExpandedChange` | `boolean` / callback | `true` | Controlled / uncontrolled nesting |
 | `children` | `ReactNode` | — | Nested replies |
 
+## Motion
+
+- Nested replies stay mounted and reveal on a `grid-template-rows: 0fr → 1fr` + opacity tween (`--duration-layout`, `--ease-smooth`), keyed by `data-state` on `[data-slot="thread-reply-nested"]`; collapsed content is `inert` and `aria-hidden`, so focus and screen readers never enter it. The toggle is at least 44px tall on touch screens and presses with a slight scale.
+
 ## Accessibility
 
-- The replies toggle is a real button with `aria-expanded`; nested content stays in the accessibility tree only while open.
+- The replies toggle is a real button with `aria-expanded`/`aria-controls`; nested content leaves the accessibility tree while closed.
 - Interactive elements are real buttons with visible `focus-visible:ring-ring/50` rings and honour `prefers-reduced-motion` (`motion-reduce:transition-none` / reduced-motion motion checks).
 - Text truncates with `min-w-0` so layouts hold at 390px.
 

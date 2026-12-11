@@ -39,18 +39,28 @@ function RangePresets({
                 onValueChange?.(preset)
                 onChange?.(preset)
               }}
-              className={cn("rounded-full px-3", isSelected && "bg-brand/10 text-brand ring-1 ring-brand/40 hover:bg-brand/10")}
+              className={cn(
+                "pointer-coarse:min-h-11 rounded-full px-3 transition-[background-color,color,box-shadow,transform] duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none",
+                isSelected && "bg-brand/10 text-brand ring-1 ring-brand/40 hover:bg-brand/10",
+              )}
             >
               {preset.label}
             </Button>
           )
         })}
       </div>
-      {selected ? (
-        <p role="status" className="font-dotmatrix text-xs text-muted-foreground">
-          {selected.min.toLocaleString("en-US")} – {selected.max.toLocaleString("en-US")}
+      <div
+        data-slot="range-presets-readout-reveal"
+        aria-hidden={!selected || undefined}
+        className={cn(
+          "grid transition-[grid-template-rows,opacity] duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none",
+          selected ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0",
+        )}
+      >
+        <p role="status" className="min-h-0 overflow-hidden font-dotmatrix text-xs text-muted-foreground">
+          {selected ? `${selected.min.toLocaleString("en-US")} – ${selected.max.toLocaleString("en-US")}` : " "}
         </p>
-      ) : null}
+      </div>
     </div>
   )
 }

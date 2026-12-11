@@ -3,6 +3,7 @@ import { afterEach, describe, expect, it, vi } from "vitest"
 
 import { TrendPanel } from "./trend-panel"
 import { trendPanelChipVariants } from "./trend-panel.variants"
+import Example from "./examples/trend-panel"
 
 const TRENDS = [
   { id: "t1", label: "Active trials", value: "1,284", direction: "up" as const, deltaPercent: 12.4 },
@@ -56,8 +57,17 @@ describe("TrendPanel", () => {
     expect(screen.getByText("Nothing moving.")).toBeTruthy()
   })
 
-  it("chip variants carry selected styling", () => {
+  it("renders the living example and moves selection on row click", () => {
+    render(<Example />)
+    const churn = screen.getByRole("button", { name: /churn/i })
+    fireEvent.click(churn)
+    expect(churn.getAttribute("aria-pressed")).toBe("true")
+    expect(screen.getByText(/Selected: t4/)).toBeTruthy()
+  })
+
+  it("chip variants carry selected styling and a 44px touch target", () => {
     expect(trendPanelChipVariants({ selected: true })).toContain("bg-foreground")
     expect(trendPanelChipVariants({ selected: false })).toContain("hover:bg-accent")
+    expect(trendPanelChipVariants()).toContain("min-h-11")
   })
 })

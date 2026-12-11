@@ -9,7 +9,7 @@
   "status": "stable",
   "files": [
     {
-      "path": "packages/ui/src/generative/generative-form/generative-form.tsx",
+      "path": "packages/ui/src/generative-form/generative-form.tsx",
       "type": "registry:ui"
     }
   ],

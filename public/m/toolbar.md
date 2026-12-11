@@ -58,3 +58,8 @@ export default function ToolbarDemo() {
 
 - [`navigation-menu`](#/docs/navigation-menu) — Navigation menu
 - [`dock`](#/docs/dock) — Dock
+
+
+## Motion and touch
+
+The bar scrolls inside its own container (overflow-x-auto, overscroll-contain) at 390px; it has no hover-only lift.

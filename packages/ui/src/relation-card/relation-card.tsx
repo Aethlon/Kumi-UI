@@ -37,7 +37,7 @@ function RelationCard({
       aria-pressed={interactive ? selected : undefined}
       role={interactive ? "button" : undefined}
       tabIndex={interactive ? 0 : undefined}
-      aria-label={`${subject} ${predicate} ${objectLabel}`}
+      aria-label={`${subject} ${predicate} ${objectLabel}${interactive && selected ? ", selected" : ""}`}
       onClick={
         interactive ? () => onSelect({ subject, predicate, objectLabel }) : undefined
       }
@@ -54,7 +54,7 @@ function RelationCard({
       className={cn(
         relationCardVariants({ variant, size, selected }),
         interactive &&
-          "cursor-pointer focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none",
+          "min-h-11 cursor-pointer active:scale-[0.99] focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none motion-reduce:active:scale-100",
         className,
       )}
       {...props}
@@ -79,7 +79,7 @@ function RelationCard({
             className="h-1.5 w-16 overflow-hidden rounded-full bg-muted"
           >
             <span
-              className="block h-full rounded-full bg-brand transition-[width] duration-300 ease-[var(--ease-smooth)]"
+              className="block h-full rounded-full bg-brand transition-[width] duration-300 ease-[var(--ease-smooth)] motion-reduce:transition-none"
               style={{ width: `${clampPct(confidence)}%` }}
             />
           </span>

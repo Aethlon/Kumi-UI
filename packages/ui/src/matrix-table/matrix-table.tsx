@@ -139,7 +139,7 @@ function MatrixTable({
                             onCellSelect?.(selection)
                           }}
                           className={cn(
-                            "block w-full min-w-14 rounded-md px-2 py-2 text-center font-dotmatrix text-xs tabular-nums transition-[box-shadow,background-color] duration-150 ease-[var(--ease-snappy)] motion-reduce:transition-none outline-none hover:ring-2 hover:ring-brand/60 focus-visible:ring-3 focus-visible:ring-ring/50",
+                            "block min-h-11 w-full min-w-14 rounded-md px-2 py-2 text-center font-dotmatrix text-xs tabular-nums transition-[box-shadow,background-color,transform] duration-150 ease-[var(--ease-snappy)] motion-reduce:transition-none outline-none hover:ring-2 hover:ring-brand/60 focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-[0.96]",
                             value === null
                               ? "bg-muted/40 text-muted-foreground"
                               : alpha >= 55
@@ -185,20 +185,27 @@ function MatrixTable({
             </span>
           </div>
 
-          {selected ? (
-            <p
-              className="rounded-lg border border-border/35 bg-muted/30 px-3 py-2 text-xs font-normal text-foreground"
-              role="status"
-            >
-              {selected.rowLabel} / {selected.columnLabel}:{" "}
-              {selected.value === null ? (
-                "no data"
-              ) : (
-                <span className="font-dotmatrix tabular-nums">{formatValue(selected.value)}</span>
-              )}
-              .
-            </p>
-          ) : null}
+          <div
+            className="grid transition-[grid-template-rows] duration-200 ease-[var(--ease-smooth)] motion-reduce:transition-none"
+            style={{ gridTemplateRows: selected ? "1fr" : "0fr" }}
+          >
+            <div className="overflow-hidden">
+              {selected ? (
+                <p
+                  className="rounded-lg border border-border/35 bg-muted/30 px-3 py-2 text-xs font-normal text-foreground"
+                  role="status"
+                >
+                  {selected.rowLabel} / {selected.columnLabel}:{" "}
+                  {selected.value === null ? (
+                    "no data"
+                  ) : (
+                    <span className="font-dotmatrix tabular-nums">{formatValue(selected.value)}</span>
+                  )}
+                  .
+                </p>
+              ) : null}
+            </div>
+          </div>
         </>
       )}
     </div>

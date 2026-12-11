@@ -67,3 +67,7 @@ Each control can be controlled or left to the bar's own state:
 ## When not to use
 
 - General app navigation — use the app shell or navbar. Canvas drawing tools — use `canvas-toolbar`.
+
+## Interaction
+
+The example runs a deterministic editing loop every 2.6s — edit, saving, preview on — and hands over permanently on the first interaction. Save-state dots tween color beside their printed labels, and publish state changes pop their label in.

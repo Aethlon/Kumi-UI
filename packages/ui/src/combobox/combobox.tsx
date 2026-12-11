@@ -186,7 +186,7 @@ function Combobox({
         aria-busy={loading || undefined}
         data-loading={loading || undefined}
         className={cn(
-          "inline-flex min-h-11 w-full max-w-xs items-center gap-1 rounded-lg bg-muted/40 pr-1 pl-3 transition-[background-color,box-shadow] duration-[120ms] ease-[var(--ease-snappy)] outline-none motion-reduce:transition-none hover:bg-muted/60 focus-within:bg-muted focus-within:ring-2 focus-within:ring-ring/50 data-disabled:opacity-50 sm:min-h-9",
+          "inline-flex min-h-11 w-full max-w-xs items-center gap-1 rounded-lg bg-muted/40 pr-1 pl-3 transition-[background-color,box-shadow] duration-[120ms] ease-[var(--ease-snappy)] outline-none motion-reduce:transition-none hover:bg-muted/60 focus-within:bg-muted focus-within:ring-3 focus-within:ring-ring/50 data-disabled:opacity-50 sm:min-h-9",
           className,
         )}
       >
@@ -196,20 +196,20 @@ function Combobox({
         />
         <ComboboxPrimitive.Clear
           aria-label="Clear"
-          className="inline-flex size-10 shrink-0 touch-manipulation items-center justify-center rounded-md text-muted-foreground outline-none transition-[background-color,color,transform] duration-[120ms] ease-[var(--ease-snappy)] motion-reduce:transition-none hover:bg-accent hover:text-accent-foreground active:scale-[0.98] focus-visible:ring-2 focus-visible:ring-ring/60 sm:size-6 [&_svg]:size-3.5"
+          className="inline-flex size-11 shrink-0 touch-manipulation items-center justify-center rounded-md text-muted-foreground outline-none transition-[background-color,color,transform] duration-[120ms] ease-[var(--ease-snappy)] motion-reduce:transition-none hover:bg-accent hover:text-accent-foreground active:scale-[0.98] focus-visible:ring-3 focus-visible:ring-ring/50 sm:size-6 [&_svg]:size-3.5"
         >
           <XIcon />
         </ComboboxPrimitive.Clear>
         <ComboboxPrimitive.Trigger
           aria-label="Open list"
-          className="inline-flex size-10 shrink-0 touch-manipulation items-center justify-center rounded-md text-muted-foreground outline-none transition-[background-color,color,transform] duration-[120ms] ease-[var(--ease-snappy)] motion-reduce:transition-none hover:bg-accent hover:text-accent-foreground active:scale-[0.98] focus-visible:ring-2 focus-visible:ring-ring/60 sm:size-6 [&_svg]:size-4"
+          className="inline-flex size-11 shrink-0 touch-manipulation items-center justify-center rounded-md text-muted-foreground outline-none transition-[background-color,color,transform] duration-[120ms] ease-[var(--ease-snappy)] motion-reduce:transition-none hover:bg-accent hover:text-accent-foreground active:scale-[0.98] focus-visible:ring-3 focus-visible:ring-ring/50 sm:size-6 [&_svg]:size-4"
         >
           <ChevronDownIcon />
         </ComboboxPrimitive.Trigger>
       </ComboboxPrimitive.Group>
       <ComboboxPrimitive.Portal>
         <ComboboxPrimitive.Positioner sideOffset={6} className="z-50 outline-none">
-          <ComboboxPrimitive.Popup className="max-h-64 w-(--anchor-width) min-w-40 overflow-y-auto rounded-lg bg-popover p-1 shadow-[var(--shadow-surface)] outline-none s02-menu-in">
+          <ComboboxPrimitive.Popup className="max-h-64 w-(--anchor-width) min-w-40 max-w-[calc(100vw-1.5rem)] overflow-y-auto overscroll-contain rounded-lg bg-popover p-1 shadow-[var(--shadow-surface)] outline-none data-open:s02-menu-in data-closed:s02-menu-out motion-reduce:animate-none">
             {loading ? (
               <div className="flex items-center gap-2 px-2 py-1.5 text-sm font-normal text-muted-foreground">
                 <Spinner />

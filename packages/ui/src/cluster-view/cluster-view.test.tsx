@@ -35,6 +35,12 @@ describe("ClusterView", () => {
     expect(billingGroup?.getAttribute("opacity")).toBe("1")
   })
 
+  it("stages the card list reveal", () => {
+    const { container } = render(<ClusterView clusters={CLUSTERS} />)
+    expect(container.querySelector(".s02-list-in")).toBeTruthy()
+    expect(container.querySelector('[data-slot="cluster-view-readout"]')).toBeTruthy()
+  })
+
   it("shows an empty message without clusters", () => {
     render(<ClusterView clusters={[]} emptyMessage="No clusters yet." />)
     expect(screen.getByText("No clusters yet.")).toBeTruthy()

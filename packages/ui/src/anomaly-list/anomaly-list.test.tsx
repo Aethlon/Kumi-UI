@@ -47,4 +47,26 @@ describe("AnomalyList", () => {
     expect(anomalyListRowVariants({ selected: false })).toContain("hover:bg-accent/60")
     expect(anomalyListRowVariants({ selected: true })).toContain("bg-accent")
   })
+
+  it("sizes rows for touch and names the tone in words", () => {
+    const { container } = render(<AnomalyList items={ITEMS} />)
+    const row = screen.getByRole("button", { name: /latency above baseline/i })
+    expect(row.className).toContain("min-h-11")
+    expect(row.className).toContain("active:scale-[0.99]")
+    expect(screen.getByText("warning anomaly.")).toBeTruthy()
+    expect(container.querySelector('[data-slot="anomaly-list"]')?.className).toContain(
+      "s02-list-in",
+    )
+  })
+
+  it("example hands over the selection loop on row activation", async () => {
+    const { default: Example } = await import("./examples/anomaly-list")
+    const { container } = render(<Example />)
+    expect(screen.getByText(/Selected: a1/)).toBeTruthy()
+    fireEvent.click(screen.getByRole("button", { name: /error rate spiked/i }))
+    expect(screen.getByText(/Selected: a2/)).toBeTruthy()
+    expect(container.querySelector("[data-autoplay]")?.getAttribute("data-autoplay")).toBe(
+      "handed-over",
+    )
+  })
 })

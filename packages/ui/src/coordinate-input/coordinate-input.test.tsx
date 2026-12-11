@@ -48,4 +48,27 @@ describe("CoordinateInput", () => {
     expect(formatCoordinatePair({ x: "1", y: "2" })).toBe("1, 2")
     expect(coordinateInputVariants({ size: "sm" })).toContain("gap-1")
   })
+
+  it("stages the readout reveal and keeps a 44px swap target with a rotating glyph", () => {
+    const { container } = render(<CoordinateInput label="Canvas point" defaultValue={{ x: "1", y: "2" }} />)
+    const message = container.querySelector('[data-slot="coordinate-input-message"]') as HTMLElement
+    expect(message.getAttribute("data-open")).toBe("true")
+    expect(message.className).toContain("[grid-template-rows:1fr]")
+    expect(message.className).toContain("transition-[grid-template-rows,opacity]")
+    expect(message.className).toContain("ease-[var(--ease-smooth)]")
+    const swap = screen.getByRole("button", { name: "Swap X and Y" })
+    expect(swap.className).toContain("min-h-11")
+    expect(swap.className).toContain("active:scale-[0.98]")
+    expect(swap.innerHTML).toContain("group-hover/button:rotate-180")
+    expect(container.querySelector('[data-slot="coordinate-input-readout"]')?.innerHTML).toContain("bg-rx-emerald")
+    expect((screen.getByLabelText("X") as HTMLInputElement).className).toContain("min-h-11")
+  })
+
+  it("collapses the message region when the pair is empty and untouched", () => {
+    const { container } = render(<CoordinateInput label="Canvas point" />)
+    const message = container.querySelector('[data-slot="coordinate-input-message"]') as HTMLElement
+    expect(message.getAttribute("data-open")).toBeNull()
+    expect(message.className).toContain("[grid-template-rows:0fr]")
+    expect(message.className).toContain("opacity-0")
+  })
 })

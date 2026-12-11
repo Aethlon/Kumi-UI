@@ -1,6 +1,5 @@
 import * as React from "react"
 
-import { Button } from "@kumi/ui/button"
 import { VideoCard, type VideoItem } from "@kumi/ui/video-card"
 
 function frameThumb(c1: string, c2: string, orb: string) {
@@ -41,21 +40,77 @@ const INITIAL: VideoItem[] = [
   },
 ]
 
+const PROGRESS_STEPS = [64, 82, 100, 64] as const
+
+/* Living preview: a calm autoplay of the primary state change. It pauses on
+   hover/focus, hands over permanently on the first user interaction, and
+   stays static under prefers-reduced-motion. */
+function useLivingLoop(step: () => void, intervalMs = 2600) {
+  const stepRef = React.useRef(step)
+  stepRef.current = step
+  const [paused, setPaused] = React.useState(false)
+  const [engaged, setEngaged] = React.useState(false)
+  const [reduced, setReduced] = React.useState(false)
+
+  React.useEffect(() => {
+    const query = window.matchMedia?.("(prefers-reduced-motion: reduce)")
+    if (!query) return
+    const sync = () => setReduced(query.matches)
+    sync()
+    query.addEventListener?.("change", sync)
+    return () => query.removeEventListener?.("change", sync)
+  }, [])
+
+  React.useEffect(() => {
+    if (paused || engaged || reduced) return
+    const timer = window.setInterval(() => stepRef.current(), intervalMs)
+    return () => window.clearInterval(timer)
+  }, [paused, engaged, reduced, intervalMs])
+
+  const handOver = () => setEngaged(true)
+
+  return {
+    loopProps: {
+      "data-autoplay": engaged
+        ? "handed-over"
+        : reduced
+          ? "static"
+          : paused
+            ? "paused"
+            : "on",
+      onPointerEnter: () => setPaused(true),
+      onPointerLeave: () => setPaused(false),
+      onFocusCapture: () => setPaused(true),
+      onBlurCapture: () => setPaused(false),
+      onPointerDown: handOver,
+      onKeyDown: (event: React.KeyboardEvent) => {
+        if (event.key !== "Tab") handOver()
+      },
+    },
+  }
+}
+
 export default function VideoCardDemo() {
   const [items, setItems] = React.useState(INITIAL)
   const [status, setStatus] = React.useState("Resume where you left off")
-
-  function bump() {
-    setItems((current) =>
-      current.map((item) =>
-        item.id === "v1" ? { ...item, progress: Math.min(100, (item.progress ?? 0) + 18) } : item
-      )
+  const stageRef = React.useRef(0)
+  const loop = useLivingLoop(() => {
+    stageRef.current = (stageRef.current + 1) % PROGRESS_STEPS.length
+    const progress = PROGRESS_STEPS[stageRef.current] ?? 64
+    setItems((currentItems) =>
+      currentItems.map((item) =>
+        item.id === "v1" ? { ...item, progress } : item,
+      ),
     )
-    setStatus("Progress advanced on the first video")
-  }
+    setStatus(
+      progress >= 100
+        ? "Walkthrough finished — marked watched"
+        : "Progress advanced on the first video",
+    )
+  })
 
   return (
-    <div className="flex w-full min-w-0 max-w-4xl flex-col gap-3">
+    <div {...loop.loopProps} className="flex w-full min-w-0 max-w-4xl flex-col gap-3">
       <div className="grid grid-cols-1 gap-4 min-[520px]:grid-cols-2 lg:grid-cols-3">
         {items.map((video) => (
           <VideoCard
@@ -67,14 +122,14 @@ export default function VideoCardDemo() {
           />
         ))}
       </div>
-      <div className="flex flex-wrap items-center gap-2 px-1">
-        <Button variant="secondary" size="sm" onClick={bump}>
-          Advance progress
-        </Button>
-        <p aria-live="polite" className="min-w-0 flex-1 truncate font-dotmatrix text-[0.7rem] tracking-wide text-muted-foreground uppercase">
+      <p
+        aria-live="polite"
+        className="min-w-0 truncate px-1 font-dotmatrix text-[0.7rem] tracking-wide text-muted-foreground uppercase"
+      >
+        <span key={status} className="s02-overlay-in">
           {status}
-        </p>
-      </div>
+        </span>
+      </p>
     </div>
   )
 }

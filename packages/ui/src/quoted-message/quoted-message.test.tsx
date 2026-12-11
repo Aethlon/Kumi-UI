@@ -2,6 +2,7 @@ import { act, fireEvent, render, screen } from "@testing-library/react"
 import { afterEach, describe, expect, it, vi } from "vitest"
 
 import { QuotedMessage } from "./quoted-message"
+import Example from "./examples/quoted-message"
 
 describe("QuotedMessage", () => {
   it("renders quote block and reply body", () => {
@@ -74,5 +75,25 @@ describe("QuotedMessage long press jump", () => {
     const btn = screen.getByRole("button", { name: /jump to original/i })
     expect(btn.className).toContain("active:scale-[0.98]")
     expect(btn.className).toContain("min-h-11")
+  })
+
+  it("quote block deepens its tint while pressing", () => {
+    vi.useFakeTimers()
+    const onJump = vi.fn()
+    const { container } = render(
+      <QuotedMessage quotedText="Hi" onJump={onJump}>Reply</QuotedMessage>
+    )
+    const quote = container.querySelector('[data-slot="quoted-message-quote"]') as HTMLElement
+    fireEvent.pointerDown(quote, { clientX: 0, clientY: 0, button: 0 })
+    expect(quote.getAttribute("data-pressing")).toBe("true")
+    expect(quote.className).toContain("bg-muted/80")
+  })
+
+  it("example stays static under reduced motion (jsdom default)", () => {
+    const { container } = render(<Example />)
+    expect(container.querySelector("[data-autoplay]")?.getAttribute("data-autoplay")).toBe(
+      "static"
+    )
+    expect(screen.getByText(/jumps: 00/i)).toBeTruthy()
   })
 })

@@ -50,7 +50,7 @@ function EnvViewer({
   return (
     <div
       data-slot="env-viewer"
-      className={cn("flex w-full max-w-xl flex-col gap-3 rounded-2xl bg-card p-4 shadow-[var(--shadow-card)]", className)}
+      className={cn("flex w-full max-w-xl flex-col gap-3 rounded-2xl bg-card p-4 shadow-[var(--shadow-card)] motion-safe:s02-dialog-in", className)}
     >
       <div className="flex flex-wrap items-center gap-3">
         <p className="text-sm font-normal text-foreground">{title}</p>
@@ -75,15 +75,16 @@ function EnvViewer({
             const isRevealed = !variable.secret || revealed.has(variable.key)
             return (
               <TableRow key={variable.key}>
-                <TableCell className="font-dotmatrix text-xs text-foreground">{variable.key}</TableCell>
+                <TableCell className="font-dotmatrix text-xs text-foreground">{variable.key}{variable.secret ? <span className="sr-only"> secret</span> : null}</TableCell>
                 <TableCell className="max-w-48 truncate font-dotmatrix text-xs text-muted-foreground">
-                  {isRevealed ? variable.value : maskValue(variable.value)}
+                  <span key={isRevealed ? "revealed" : "masked"} className="inline-block transition-opacity duration-150 ease-[var(--ease-snappy)] motion-reduce:transition-none motion-safe:s02-overlay-in">{isRevealed ? variable.value : maskValue(variable.value)}</span>
                 </TableCell>
                 <TableCell className="w-10">
                   {variable.secret ? (
                     <Button
                       variant="ghost"
                       size="icon-xs"
+                      className="min-h-11 min-w-11 sm:min-h-9 sm:min-w-9"
                       onClick={() => toggle(variable.key)}
                       aria-label={revealed.has(variable.key) ? `Hide ${variable.key}` : `Reveal ${variable.key}`}
                       aria-pressed={revealed.has(variable.key)}

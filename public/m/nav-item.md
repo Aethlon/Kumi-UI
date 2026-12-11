@@ -42,6 +42,10 @@ import { Bell } from "@phosphor-icons/react"
 - Icon is `aria-hidden` — the label (or `aria-label`) names the link.
 - Eased hover tween collapses under `prefers-reduced-motion`.
 
+## Motion
+
+- The active row carries a brand edge indicator that scales in on a 200ms snappy tween; label text stays foreground/muted and rows are 44px targets.
+
 ## Do / Don't
 
 - Do keep one active item per list.

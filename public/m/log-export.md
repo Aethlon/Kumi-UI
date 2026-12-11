@@ -40,6 +40,11 @@ Slot: `log-export`.
 - Both actions are labelled buttons; the Copied state is text plus a check icon, not colour alone, and resets after 1600ms.
 - Buttons stay at least 36px tall on touch viewports and wrap at 390px.
 
+## Motion
+
+- The copy action pops between Copy and Copied (icon plus printed word) with a brief copied state on the root; both actions are 44px targets with native press feedback. The example cycles log payloads every 2.6s until an export is pressed.
+
+
 ## Do / don't
 
 - Do pass the lines the user currently sees (post-filter), not the full raw log.

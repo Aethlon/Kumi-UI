@@ -242,7 +242,7 @@ function VideoPreview({
             <span
               aria-hidden
               className={cn(
-                "size-1.5 shrink-0 rounded-full transition-colors duration-200 ease-[var(--ease-snappy)]",
+                "size-1.5 shrink-0 rounded-full transition-colors duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none",
                 playing ? "bg-rx-emerald" : "bg-muted-foreground/60",
                 playing && !reduceMotion && "s02-breathe",
               )}
@@ -265,7 +265,7 @@ function VideoPreview({
             aria-pressed={playing}
             onClick={handleTogglePlay}
             className={cn(
-              "size-12 rounded-full shadow-[var(--shadow-card)] focus-visible:ring-3 focus-visible:ring-ring/50",
+              "size-12 rounded-full shadow-[var(--shadow-card)] transition-[transform,opacity] duration-150 ease-[var(--ease-snappy)] focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-95 motion-reduce:transition-none",
               playing && "opacity-90 hover:opacity-100",
             )}
           >
@@ -308,7 +308,7 @@ function VideoPreview({
             aria-valuetext={`${formatTime(elapsed)} of ${formatTime(durationSeconds)}`}
             onClick={handleSeekClick}
             onKeyDown={handleSeekKeyDown}
-            className="flex h-6 min-w-0 flex-1 cursor-pointer items-center rounded-full outline-none transition-shadow duration-150 ease-[var(--ease-snappy)] focus-visible:ring-3 focus-visible:ring-ring/50 [&_[data-slot='progress-indicator']]:bg-brand"
+            className="flex h-11 min-w-0 flex-1 cursor-pointer items-center rounded-full outline-none transition-shadow duration-150 ease-[var(--ease-snappy)] focus-visible:ring-3 focus-visible:ring-ring/50 sm:h-7 [&_[data-slot='progress-indicator']]:bg-brand"
           >
             <Progress
               value={percent}
@@ -324,7 +324,7 @@ function VideoPreview({
             aria-label={muted ? "Unmute preview" : "Mute preview"}
             aria-pressed={muted}
             onClick={handleToggleMute}
-            className="size-9 shrink-0 focus-visible:ring-3 focus-visible:ring-ring/50 sm:size-7"
+            className="size-11 shrink-0 focus-visible:ring-3 focus-visible:ring-ring/50 sm:size-9"
           >
             {muted ? (
               <SpeakerSlash size={16} weight="light" aria-hidden />
@@ -339,7 +339,7 @@ function VideoPreview({
             size="icon-sm"
             aria-label="Fullscreen preview"
             onClick={handleFullscreen}
-            className="size-9 shrink-0 focus-visible:ring-3 focus-visible:ring-ring/50 sm:size-7"
+            className="size-11 shrink-0 focus-visible:ring-3 focus-visible:ring-ring/50 sm:size-9"
           >
             <CornersOut size={16} weight="light" aria-hidden />
           </Button>

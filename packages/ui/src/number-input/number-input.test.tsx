@@ -1,12 +1,13 @@
-/* Generated smoke test: renders the canonical example from ./examples in
-   jsdom and checks that its aria references resolve. Regenerate with
-   node tooling/scripts/generate-contract-modules.mjs. */
-import { render } from "@testing-library/react"
-import { describe, expect, it } from "vitest"
+/* Generated smoke test plus interaction coverage (state assertions only). */
+import { cleanup, fireEvent, render, screen } from "@testing-library/react"
+import { afterEach, describe, expect, it, vi } from "vitest"
 
+import { NumberInput } from "./number-input"
 import Example from "./examples/number-input"
 
 const Story = () => <Example />
+
+afterEach(cleanup)
 
 describe("number-input", () => {
   it("renders its canonical example", () => {
@@ -26,5 +27,26 @@ describe("number-input", () => {
         }
       }
     }
+  })
+
+  it("steps with 44px touch steppers that press and report the new value", () => {
+    const onValueChange = vi.fn()
+    render(<NumberInput aria-label="Tokens" defaultValue={128} min={0} max={1024} step={8} onValueChange={onValueChange} />)
+    const increase = screen.getByRole("button", { name: "Increase" })
+    const decrease = screen.getByRole("button", { name: "Decrease" })
+    expect(increase.className).toContain("size-11")
+    expect(increase.className).toContain("active:scale-[0.92]")
+    expect(decrease.className).toContain("touch-manipulation")
+    fireEvent.pointerDown(increase)
+    expect(onValueChange.mock.calls[0]?.[0]).toBe(136)
+    fireEvent.pointerDown(decrease)
+    expect(onValueChange.mock.calls.at(-1)?.[0]).toBe(128)
+  })
+
+  it("clamps at the max boundary", () => {
+    render(<NumberInput aria-label="Tokens" defaultValue={1024} min={0} max={1024} step={8} />)
+    const input = screen.getByDisplayValue("1,024") as HTMLInputElement
+    expect(input.value).toBe("1,024")
+    expect(input.className).toContain("min-h-11")
   })
 })

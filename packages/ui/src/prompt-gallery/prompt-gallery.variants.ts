@@ -16,7 +16,7 @@ export const promptGalleryVariants = cva("flex w-full min-w-0 flex-col gap-3", {
 })
 
 export const promptGalleryChipVariants = cva(
-  "inline-flex h-7 shrink-0 cursor-pointer items-center rounded-full border px-2.5 text-xs font-normal whitespace-nowrap transition-[background-color,color,border-color,transform] duration-150 ease-[var(--ease-snappy)] outline-none focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-95",
+  "inline-flex h-7 min-h-11 shrink-0 cursor-pointer items-center rounded-full border px-2.5 text-xs font-normal whitespace-nowrap transition-[background-color,color,border-color,transform] duration-150 ease-[var(--ease-snappy)] outline-none focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-95 motion-reduce:active:scale-100 sm:min-h-0",
   {
     variants: {
       selected: {

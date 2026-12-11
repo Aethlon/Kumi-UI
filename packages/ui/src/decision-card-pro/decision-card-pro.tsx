@@ -49,6 +49,7 @@ function DecisionCardPro({
   ...props
 }: DecisionCardProProps & DecisionCardProVariantProps) {
   const [alternativesOpen, setAlternativesOpen] = React.useState(defaultAlternativesOpen)
+  const alternativesId = React.useId()
   const meta = STATUS_META[status]
 
   return (
@@ -76,8 +77,8 @@ function DecisionCardPro({
         </Badge>
       </div>
 
-      <div className="rounded-xl bg-brand/[0.06] px-3.5 py-3 ring-1 ring-brand/25">
-        <p className="font-dotmatrix text-[0.65rem] tracking-wide text-brand uppercase">Decision</p>
+      <div className="rounded-xl bg-muted/40 px-3.5 py-3 ring-1 ring-border/35">
+        <p className="font-dotmatrix text-[0.65rem] tracking-wide text-muted-foreground uppercase">Decision</p>
         <p className="mt-1 text-sm font-normal text-foreground">{chosen}</p>
       </div>
 
@@ -93,13 +94,24 @@ function DecisionCardPro({
             size="xs"
             variant="ghost"
             aria-expanded={alternativesOpen}
+            aria-controls={alternativesId}
             onClick={() => setAlternativesOpen((prev) => !prev)}
-            className="px-0 font-dotmatrix text-[0.7rem] text-brand"
+            className="min-h-11 px-0 font-dotmatrix text-[0.7rem] text-foreground"
           >
             {alternativesOpen ? "HIDE ALTERNATIVES" : `SHOW ${alternatives.length} ALTERNATIVES CONSIDERED`}
           </Button>
-          {alternativesOpen ? (
-            <ul className="mt-2 flex flex-col gap-1.5">
+          <div
+            id={alternativesId}
+            data-slot="decision-card-pro-alternatives"
+            data-state={alternativesOpen ? "open" : "closed"}
+            aria-hidden={!alternativesOpen}
+            inert={!alternativesOpen}
+            className={cn(
+              "grid transition-[grid-template-rows,opacity] duration-300 ease-[var(--ease-smooth)] motion-reduce:transition-none",
+              alternativesOpen ? "[grid-template-rows:1fr] opacity-100" : "[grid-template-rows:0fr] opacity-0",
+            )}
+          >
+            <ul className="flex min-h-0 flex-col gap-1.5 overflow-hidden pt-2">
               {alternatives.map((alternative) => (
                 <li
                   key={alternative.id}
@@ -130,7 +142,7 @@ function DecisionCardPro({
                 </li>
               ))}
             </ul>
-          ) : null}
+          </div>
         </div>
       ) : null}
 
@@ -142,7 +154,7 @@ function DecisionCardPro({
           <ul className="mt-1.5 flex flex-col gap-1">
             {consequences.map((item) => (
               <li key={item} className="flex min-w-0 items-start gap-2 text-xs font-normal leading-relaxed text-muted-foreground">
-                <span aria-hidden className="mt-[7px] size-1 shrink-0 rounded-full bg-brand" />
+                <span aria-hidden className="mt-[7px] size-1 shrink-0 rounded-full bg-muted-foreground" />
                 <span className="min-w-0">{item}</span>
               </li>
             ))}

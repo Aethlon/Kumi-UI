@@ -55,11 +55,11 @@ function CollaborationStream({
       data-slot="collaboration-stream"
       aria-label="Collaboration stream"
       className={cn(
-        "flex w-full max-w-xl flex-col gap-4 rounded-2xl bg-card p-4 shadow-[var(--shadow-card)]",
+        "flex w-full max-w-xl flex-col gap-4 rounded-2xl bg-card p-4 shadow-[var(--shadow-card)] motion-safe:s02-dialog-in",
         className,
       )}
     >
-      <div className="flex flex-col gap-3">
+      <div aria-live="polite" className="s02-list-in flex flex-col gap-3">
         {messages.map((message, index) => {
           const kind = message.kind ?? "message"
           const tinted = kind === "handoff" || kind === "question"
@@ -69,8 +69,9 @@ function CollaborationStream({
               data-slot="collaboration-stream-row"
               data-kind={kind}
               className={cn(
-                "flex flex-col gap-1.5",
-                tinted && "rounded-xl bg-brand/10 px-3 py-2.5",
+                "flex flex-col gap-1.5 transition-colors duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none",
+                kind === "handoff" && "rounded-xl bg-brand/10 px-3 py-2.5",
+                kind === "question" && "rounded-xl bg-rx-amber/[0.07] px-3 py-2.5",
               )}
             >
               <div className="flex flex-wrap items-center gap-1.5">
@@ -83,7 +84,12 @@ function CollaborationStream({
                 />
                 <AgentChip name={message.to} muted />
                 {tinted ? (
-                  <span className="ml-auto shrink-0 font-dotmatrix text-[0.6rem] tracking-wide text-brand uppercase">
+                  <span
+                    className={cn(
+                      "ml-auto shrink-0 font-dotmatrix text-[0.6rem] tracking-wide uppercase",
+                      kind === "question" ? "text-rx-amber" : "text-brand",
+                    )}
+                  >
                     {kind}
                   </span>
                 ) : null}

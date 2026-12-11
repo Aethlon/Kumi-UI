@@ -35,6 +35,16 @@ describe("LogFilterBar", () => {
     expect(logFilterBarVariants({ variant: "default" })).toContain("border-border/35")
     expect(logFilterBarVariants({ variant: "flush" })).toContain("bg-transparent")
   })
+
+  it("gives chips 44px touch targets, press feedback and a selected marker", () => {
+    render(<LogFilterBar selectedLevels={["info"]} />)
+    const info = screen.getByRole("button", { name: /info/i })
+    expect(info.className).toContain("min-h-11")
+    expect(info.className).toContain("active:scale-[0.97]")
+    expect(info.className).toContain("ease-[var(--ease-snappy)]")
+    expect(info.getAttribute("data-selected")).toBe("true")
+    expect(screen.getByRole("button", { name: /warn/i }).hasAttribute("data-selected")).toBe(false)
+  })
 })
 
 describe("LogFilterBarExample", () => {
@@ -42,5 +52,13 @@ describe("LogFilterBarExample", () => {
     render(<Example />)
     fireEvent.click(screen.getByRole("button", { name: /info/i }))
     expect(screen.getByText(/Showing: success/)).toBeTruthy()
+  })
+
+  it("stays static under reduced motion and hands over on interaction", () => {
+    const { container } = render(<Example />)
+    const stage = container.querySelector("[data-autoplay]")
+    expect(stage?.getAttribute("data-autoplay")).toBe("static")
+    fireEvent.pointerDown(stage as Element)
+    expect(stage?.getAttribute("data-autoplay")).toBe("handed-over")
   })
 })

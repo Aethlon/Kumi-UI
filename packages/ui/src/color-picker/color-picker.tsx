@@ -32,6 +32,7 @@ function ColorPicker({
   className?: string
 }) {
   const [internal, setInternal] = React.useState(defaultValue)
+  const [open, setOpen] = React.useState(false)
   const current = (value ?? internal).toLowerCase()
 
   function select(next: string) {
@@ -41,10 +42,17 @@ function ColorPicker({
   }
 
   return (
-    <Popover>
+    <Popover open={open} onOpenChange={setOpen}>
       <PopoverTrigger
         render={
-          <Button variant="outline" className={cn("gap-2.5", className)} aria-label="Pick a color" />
+          <Button
+            variant="outline"
+            className={cn(
+              "min-h-11 gap-2.5 touch-manipulation transition-transform duration-150 ease-[var(--ease-snappy)] motion-reduce:transition-none active:scale-[0.98] sm:min-h-9",
+              className,
+            )}
+            aria-label="Pick a color"
+          />
         }
       >
         <span
@@ -55,7 +63,13 @@ function ColorPicker({
         <span className="font-dotmatrix text-xs text-muted-foreground uppercase">
           {current}
         </span>
-        <ChevronDownIcon />
+        <ChevronDownIcon
+          aria-hidden
+          className={cn(
+            "transition-transform duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none",
+            open && "rotate-180",
+          )}
+        />
       </PopoverTrigger>
       <PopoverContent align="start" className="w-64">
         <div className="grid grid-cols-6 gap-2">
@@ -68,17 +82,21 @@ function ColorPicker({
                 aria-label={`Preset ${preset}`}
                 aria-pressed={active}
                 onClick={() => select(preset)}
-                className="flex size-8 items-center justify-center rounded-lg outline-none transition-transform duration-200 ease-[var(--ease-snappy)] hover:scale-110 focus-visible:ring-3 focus-visible:ring-ring/50"
+                className="flex size-8 touch-manipulation items-center justify-center rounded-lg outline-none transition-transform duration-150 ease-[var(--ease-snappy)] motion-reduce:transition-none hover:scale-110 active:scale-[0.98] focus-visible:ring-3 focus-visible:ring-ring/50"
                 style={{ background: preset }}
               >
-                {active ? <CheckIcon className="size-3.5 text-white drop-shadow" /> : null}
+                {active ? (
+                  <span className="s02-pop-in flex motion-reduce:animate-none">
+                    <CheckIcon aria-hidden className="size-3.5 text-white drop-shadow" />
+                  </span>
+                ) : null}
               </button>
             )
           })}
         </div>
         <div className="flex items-center gap-2 pt-3">
           <label
-            className="relative flex size-9 shrink-0 cursor-pointer items-center justify-center rounded-lg shadow-[inset_0_0_0_1px_var(--border)] outline-none focus-within:ring-3 focus-within:ring-ring/50"
+            className="relative flex size-11 shrink-0 cursor-pointer touch-manipulation items-center justify-center rounded-lg shadow-[inset_0_0_0_1px_var(--border)] transition-transform duration-150 ease-[var(--ease-snappy)] outline-none motion-reduce:transition-none active:scale-[0.98] focus-within:ring-3 focus-within:ring-ring/50 sm:size-9"
             style={{ background: current }}
             aria-label="Custom color"
           >

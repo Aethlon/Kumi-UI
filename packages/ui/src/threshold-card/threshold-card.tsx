@@ -51,7 +51,7 @@ const STATE_LABEL: Record<ThresholdCardState, string> = {
 }
 
 const STATE_CLASS: Record<ThresholdCardState, string> = {
-  ok: "text-muted-foreground",
+  ok: "text-rx-emerald",
   warning: "text-rx-amber",
   breached: "text-rx-rose",
 }
@@ -116,13 +116,23 @@ function ThresholdCard({
           <Crosshair size={16} weight="light" aria-hidden className="shrink-0 text-muted-foreground" />
           <span className="truncate">{label}</span>
         </p>
-        <Badge variant="outline" className={cn("shrink-0 font-dotmatrix", STATE_CLASS[resolved])}>
+        <Badge
+          key={resolved}
+          variant="outline"
+          className={cn(
+            "shrink-0 font-dotmatrix transition-colors duration-200 ease-[var(--ease-snappy)] motion-safe:animate-[s02-pop-in_200ms_var(--ease-snappy)] motion-reduce:transition-none motion-reduce:animate-none",
+            STATE_CLASS[resolved],
+          )}
+        >
           {STATE_LABEL[resolved]}
         </Badge>
       </div>
 
       <div className="flex min-w-0 flex-wrap items-baseline gap-x-2.5 gap-y-0.5">
-        <p className="font-dotmatrix text-2xl tabular-nums text-foreground">
+        <p
+          key={formattedValue}
+          className="font-dotmatrix text-2xl tabular-nums text-foreground motion-safe:animate-[s02-pop-in_200ms_var(--ease-smooth)] motion-reduce:animate-none"
+        >
           {formattedValue}
           {unit ? <span className="text-base text-muted-foreground"> {unit}</span> : null}
         </p>
@@ -143,11 +153,14 @@ function ThresholdCard({
       >
         <ProgressTrack className="h-2">
           <ProgressIndicator
-            className={cn(FILL_CLASS[resolved], "motion-reduce:transition-none [&>span]:hidden")}
+            className={cn(
+              FILL_CLASS[resolved],
+              "duration-[400ms] motion-reduce:transition-none [&>span]:hidden",
+            )}
           />
           <span
             aria-hidden
-            className="absolute inset-y-0 z-10 w-px -translate-x-1/2 bg-foreground/80"
+            className="absolute inset-y-0 z-10 w-px -translate-x-1/2 bg-foreground/80 transition-[left] duration-[400ms] ease-[var(--ease-smooth)] motion-reduce:transition-none"
             style={{ left: `${thresholdPct}%` }}
           />
         </ProgressTrack>

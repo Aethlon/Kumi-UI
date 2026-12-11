@@ -67,8 +67,27 @@ describe("SuggestionCardExample", () => {
     render(<Example />)
     fireEvent.click(screen.getAllByRole("button", { name: "Apply suggestion" })[0])
     expect(screen.getByText(/Applied: 1/)).toBeTruthy()
-    fireEvent.click(screen.getByRole("button", { name: "Reset suggestions" }))
+    fireEvent.click(screen.getByRole("button", { name: "Undo suggestion decision" }))
     fireEvent.click(screen.getAllByRole("button", { name: "Dismiss" })[0])
     expect(screen.getByText(/Dismissed: 1/)).toBeTruthy()
+  })
+
+  it("keeps 44px action targets and a staged outcome state", () => {
+    const { container } = render(<SuggestionCard title="Batch notifications" />)
+    const apply = screen.getByRole("button", { name: "Apply suggestion" })
+    expect(apply.className).toContain("min-h-11")
+    fireEvent.click(apply)
+    const outcome = container.querySelector('[role="status"]')
+    expect(outcome?.className).toContain("s02-pop-in")
+    expect(outcome?.className).toContain("motion-reduce:animate-none")
+  })
+
+  it("living example is static under reduced motion and hands over on pointer interaction", () => {
+    const { container } = render(<Example />)
+    const stage = container.querySelector("[data-autoplay]")
+    // tests/setup.ts reports prefers-reduced-motion in jsdom, so the loop is static there.
+    expect(stage?.getAttribute("data-autoplay")).toBe("static")
+    fireEvent.pointerDown(stage as Element)
+    expect(stage?.getAttribute("data-autoplay")).toBe("handed-over")
   })
 })

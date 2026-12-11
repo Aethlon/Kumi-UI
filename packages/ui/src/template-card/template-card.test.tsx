@@ -92,13 +92,11 @@ describe("TemplateCard", () => {
     ).toBe(true)
   })
 
-  it("example cycles variables and increments the use count on apply", () => {
+  it("example substitutes the initial variables and increments the use count on apply", () => {
     const { container } = render(<Example />)
 
     expect(screen.getByText("signup webhooks")).toBeTruthy()
-
-    fireEvent.click(screen.getByRole("button", { name: /Cycle variables/ }))
-    expect(screen.getByText("invoice retries")).toBeTruthy()
+    expect(screen.getByText("backend engineers")).toBeTruthy()
 
     fireEvent.click(screen.getByRole("button", { name: "Use template: Incident explainer" }))
     const counts = [...container.querySelectorAll('[data-slot="template-card-use-count"]')].map(

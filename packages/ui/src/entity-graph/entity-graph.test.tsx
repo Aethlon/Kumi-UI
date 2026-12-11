@@ -52,4 +52,12 @@ describe("EntityGraph", () => {
     render(<Example />)
     expect(screen.getByText(/Connected to/)).toBeTruthy()
   })
+
+  it("example hands over permanently on pointer interaction", () => {
+    const { container } = render(<Example />)
+    const stage = container.querySelector("[data-autoplay]")
+    expect(stage?.getAttribute("data-autoplay")).toBe("static")
+    fireEvent.pointerDown(stage as Element)
+    expect(stage?.getAttribute("data-autoplay")).toBe("handed-over")
+  })
 })

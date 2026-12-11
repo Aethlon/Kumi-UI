@@ -93,7 +93,7 @@ function FindingCard({
             <a
               href={evidenceHref}
               onClick={onEvidenceClick}
-              className="inline-flex items-center gap-1 rounded-md text-xs font-normal text-brand transition-colors duration-150 ease-[var(--ease-snappy)] outline-none hover:underline hover:underline-offset-2 focus-visible:ring-3 focus-visible:ring-ring/50 motion-reduce:transition-none"
+              className="inline-flex min-h-11 items-center gap-1 rounded-md px-1 text-xs font-normal text-brand transition-colors duration-150 ease-[var(--ease-snappy)] outline-none hover:underline hover:underline-offset-2 focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-[0.98] motion-reduce:transition-none"
             >
               {evidenceLabel}
               <ArrowUpRight size={12} weight="light" aria-hidden />
@@ -104,7 +104,7 @@ function FindingCard({
               size="xs"
               variant="ghost"
               onClick={onEvidenceClick}
-              className="text-brand hover:text-brand"
+              className="min-h-11 text-brand hover:text-brand"
             >
               {evidenceLabel}
               <ArrowUpRight size={12} weight="light" aria-hidden />
@@ -122,11 +122,11 @@ function FindingCard({
               variant={acknowledged ? "secondary" : "outline"}
               aria-pressed={acknowledged}
               onClick={onAcknowledge}
-              className="ml-auto"
+              className="ml-auto min-h-11"
             >
               {acknowledged ? (
                 <>
-                  <Check size={12} weight="light" aria-hidden />
+                  <Check size={12} weight="light" aria-hidden className="s02-check-pop" />
                   Acknowledged
                 </>
               ) : (

@@ -9,7 +9,7 @@
   "status": "stable",
   "files": [
     {
-      "path": "packages/ui/src/conversation/markdown-renderer/markdown-renderer.tsx",
+      "path": "packages/ui/src/markdown-renderer/markdown-renderer.tsx",
       "type": "registry:ui"
     }
   ],

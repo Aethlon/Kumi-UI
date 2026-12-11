@@ -3,6 +3,7 @@ import { afterEach, describe, expect, it, vi } from "vitest"
 
 import { SecretInput } from "./secret-input"
 import { secretInputControlVariants } from "./secret-input.variants"
+import Example from "./examples/secret-input"
 
 afterEach(cleanup)
 
@@ -36,5 +37,31 @@ describe("SecretInput", () => {
 
   it("size variants expose compact heights", () => {
     expect(secretInputControlVariants({ size: "sm" })).toContain("min-h-9")
+  })
+
+  it("exposes strength/visible state and a 44px toggle with press feedback", () => {
+    const { container } = render(<SecretInput label="Passphrase" />)
+    const root = container.querySelector('[data-slot="secret-input"]') as HTMLElement
+    expect(root.getAttribute("data-strength")).toBe("0")
+    expect(root.getAttribute("data-visible")).toBeNull()
+    const toggle = screen.getByRole("button", { name: "Show secret" })
+    expect(toggle.className).toContain("min-h-11")
+    expect(toggle.className).toContain("active:scale-[0.98]")
+    fireEvent.change(screen.getByLabelText("Passphrase"), { target: { value: "Abcdef1!" } })
+    expect(root.getAttribute("data-strength")).toBe("4")
+    fireEvent.click(toggle)
+    expect(root.getAttribute("data-visible")).toBe("true")
+  })
+
+  it("reveals the error message container when an error is present", () => {
+    const { container } = render(<SecretInput label="Passphrase" error="Too short." />)
+    const message = container.querySelector('[data-slot="secret-input-message"]') as HTMLElement
+    expect(message.getAttribute("data-open")).toBe("true")
+    expect(screen.getByRole("alert").textContent).toContain("Too short.")
+  })
+
+  it("renders the living example with an autoplay state", () => {
+    const { container } = render(<Example />)
+    expect(container.querySelector("[data-autoplay]")).toBeTruthy()
   })
 })

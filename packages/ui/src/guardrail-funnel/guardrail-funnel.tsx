@@ -18,7 +18,7 @@ function GuardrailFunnel({
   return (
     <div
       data-slot="guardrail-funnel"
-      className={cn("flex w-full max-w-md flex-col gap-1.5", className)}
+      className={cn("s02-list-in flex w-full max-w-md flex-col gap-1.5", className)}
     >
       {stages.map((stage, index) => {
         const incoming = Math.max(0, stage.incoming)
@@ -50,15 +50,16 @@ function GuardrailFunnel({
               className="mx-auto h-7 transition-[width] duration-500 ease-[var(--ease-smooth)]"
               style={{
                 width: `${width}%`,
-                transitionDelay: `${index * 60}ms`,
+                transitionDelay: `${Math.min(index * 60, 240)}ms`,
               }}
             >
               <div className="flex h-full w-full overflow-hidden rounded-md bg-muted/40">
                 <div
                   aria-hidden
-                  className="h-full transition-[width] duration-500 ease-[var(--ease-smooth)]"
+                  className="h-full transition-[width] duration-500 ease-[var(--ease-smooth)] motion-reduce:transition-none"
                   style={{
                     width: `${passedPct}%`,
+                    transitionDelay: `${Math.min(index * 60, 240)}ms`,
                     backgroundColor: `color-mix(in srgb, var(--brand) ${Math.max(24, 88 - index * 13)}%, transparent)`,
                   }}
                 />

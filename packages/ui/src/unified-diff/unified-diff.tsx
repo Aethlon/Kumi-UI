@@ -48,24 +48,39 @@ function UnifiedDiff({
   const compact = density === "compact"
 
   return (
-    <div data-slot="unified-diff" className={cn(unifiedDiffVariants({ variant, density }), className)} {...props}>
+    <div
+      data-slot="unified-diff"
+      data-added={added}
+      data-removed={removed}
+      className={cn(unifiedDiffVariants({ variant, density }), className)}
+      {...props}
+    >
       {filename ? (
         <div className="flex min-w-0 items-center gap-3 border-b border-border/35 px-4 py-2.5">
           <span className="min-w-0 flex-1 truncate font-dotmatrix text-xs text-foreground">{filename}</span>
           <span className="flex shrink-0 items-center gap-1">
             <Badge variant="outline" className="bg-rx-emerald/15 font-dotmatrix text-[0.65rem] tabular-nums">
-              +{added}
+              <span key={added} className="s02-check-pop inline-block" aria-label={`${added} lines added`}>
+                +{added}
+              </span>
             </Badge>
             <Badge variant="outline" className="bg-rx-rose/15 font-dotmatrix text-[0.65rem] tabular-nums">
-              −{removed}
+              <span key={removed} className="s02-check-pop inline-block" aria-label={`${removed} lines removed`}>
+                −{removed}
+              </span>
             </Badge>
           </span>
         </div>
       ) : null}
-      <div className="max-h-96 overflow-auto">
+      <div className="max-h-96 min-w-0 overflow-auto overscroll-contain">
         <div
+          key={`${filename ?? "diff"}:${rows.length}:${added}:${removed}`}
+          data-slot="unified-diff-body"
           aria-label={filename ? `Unified diff for ${filename}` : "Unified diff"}
-          className={cn("py-2 font-dotmatrix text-xs leading-relaxed", wrap ? "whitespace-pre-wrap break-all" : "whitespace-pre")}
+          className={cn(
+            "s02-list-in py-2 font-dotmatrix text-xs leading-relaxed",
+            wrap ? "whitespace-pre-wrap break-all" : "whitespace-pre",
+          )}
         >
           {rows.map((row, index) =>
             row.kind === "hunk" ? (
@@ -77,10 +92,10 @@ function UnifiedDiff({
                 key={index}
                 data-kind={row.kind}
                 className={cn(
-                  "flex items-center gap-2 px-3 transition-colors duration-150 ease-[var(--ease-snappy)]",
+                  "flex items-center gap-2 px-3 transition-colors duration-150 ease-[var(--ease-snappy)] hover:bg-accent/60 focus-within:bg-accent/60 motion-reduce:transition-none",
                   compact ? "py-px" : "py-0.5",
-                  row.kind === "add" && "bg-rx-emerald/10",
-                  row.kind === "del" && "bg-rx-rose/10",
+                  row.kind === "add" && "bg-rx-emerald/10 hover:bg-rx-emerald/20 focus-within:bg-rx-emerald/20",
+                  row.kind === "del" && "bg-rx-rose/10 hover:bg-rx-rose/20 focus-within:bg-rx-rose/20",
                 )}
               >
                 {showGutter ? (

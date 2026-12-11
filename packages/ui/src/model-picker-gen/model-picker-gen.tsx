@@ -43,14 +43,14 @@ function ModelPickerGen({
               data-slot="model-picker-gen-option"
               onClick={() => choose(option.id)}
               className={cn(
-                "flex min-w-0 cursor-pointer flex-wrap items-center gap-x-2.5 gap-y-1 rounded-lg border px-3 py-2.5 text-left transition-[border-color,background-color,transform] duration-150 ease-[var(--ease-snappy)] outline-none focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-[0.99] disabled:pointer-events-none disabled:opacity-50",
+                "flex min-h-11 min-w-0 cursor-pointer flex-wrap items-center gap-x-2.5 gap-y-1 rounded-lg border px-3 py-2.5 text-left transition-[border-color,background-color,transform] duration-150 ease-[var(--ease-snappy)] outline-none focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-[0.99] disabled:pointer-events-none disabled:opacity-50",
                 selected ? "border-brand/60 bg-accent/60" : "border-border/35 bg-card hover:border-border hover:bg-accent/40",
               )}
             >
               <span className="min-w-0 flex-1 basis-40">
                 <span className="flex min-w-0 items-center gap-1.5">
                   <span className="truncate text-sm font-normal text-foreground">{option.label}</span>
-                  {selected ? <Check size={16} weight="light" aria-hidden className="shrink-0 text-brand" /> : null}
+                  {selected ? <Check size={16} weight="light" aria-hidden className="s02-check-pop shrink-0 text-brand motion-reduce:animate-none" /> : null}
                 </span>
                 {option.provider ? (
                   <span className="block truncate text-xs font-normal text-muted-foreground">{option.provider}</span>

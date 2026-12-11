@@ -55,7 +55,10 @@ function CitationList({
         >
           {claim}{" "}
           {focusedIndex !== null ? (
-            <span className="ml-1 inline-flex translate-y-[-1px] items-center rounded bg-brand px-1.5 py-0.5 align-baseline font-dotmatrix text-[0.65rem] text-brand-foreground tabular-nums">
+            <span
+              key={focusedIndex}
+              className="s02-overlay-in ml-1 inline-flex translate-y-[-1px] items-center rounded bg-brand px-1.5 py-0.5 align-baseline font-dotmatrix text-[0.65rem] text-brand-foreground tabular-nums"
+            >
               {focusedIndex + 1}
             </span>
           ) : null}

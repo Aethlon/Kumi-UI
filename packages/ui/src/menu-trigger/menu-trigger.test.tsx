@@ -24,6 +24,18 @@ describe("MenuTrigger", () => {
     expect(onSelect).toHaveBeenCalledWith("duplicate", expect.objectContaining({ label: "Duplicate" }))
   })
 
+  it("expands the trigger, rotates the chevron and gives items 44px touch rows", () => {
+    render(<MenuTrigger label="Actions" items={ITEMS} />)
+    const trigger = screen.getByRole("button", { name: "Actions" })
+    fireEvent.click(trigger)
+    expect(trigger.getAttribute("aria-expanded")).toBe("true")
+    const rotated = Array.from(trigger.querySelectorAll("svg")).some((icon) =>
+      icon.getAttribute("class")?.includes("rotate-180"),
+    )
+    expect(rotated).toBe(true)
+    expect(screen.getByRole("menuitem", { name: /Duplicate/ }).className).toContain("min-h-11")
+  })
+
   it("supports ghost variant classes and disabled state", () => {
     render(<MenuTrigger label="Actions" items={ITEMS} variant="ghost" disabled />)
     expect(screen.getByRole("button", { name: "Actions" }).hasAttribute("disabled")).toBe(true)
@@ -34,6 +46,6 @@ describe("MenuTrigger", () => {
     render(<Example />)
     fireEvent.click(screen.getByRole("button", { name: "Document actions" }))
     fireEvent.click(screen.getByRole("menuitem", { name: /Rename/ }))
-    expect(screen.getByText("LAST ACTION / RENAME")).toBeTruthy()
+    expect(screen.getByText(/LAST ACTION \/ RENAME/)).toBeTruthy()
   })
 })

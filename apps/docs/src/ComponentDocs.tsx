@@ -1,7 +1,10 @@
-import { useEffect, useState } from "react"
-import { ArrowRight } from "@phosphor-icons/react"
+import { useEffect, useRef, useState, type ReactNode } from "react"
+import { createPortal } from "react-dom"
+import { ArrowRight, Copy, TextAlignLeft } from "@phosphor-icons/react"
 
+import { CheckIcon } from "@kumi/icons"
 import { Button } from "@kumi/ui/button"
+import { cn } from "@kumi/utils"
 import {
   Table,
   TableBody,
@@ -15,15 +18,38 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@kumi/ui/tabs"
 
 import { CATALOG } from "./catalog"
 import { CodeBlock } from "./CodeBlock"
+import { SyntaxCode } from "./SyntaxCode"
+import { BackToTop } from "./components/BackToTop"
+import { copyShortcut, useCopyFeedback } from "./components/useCopy"
 import { getComponentDoc, type ComponentDoc } from "./componentDocsData.ts"
 import { DEMO_BY_SLUG, loadDemoCode, type DemoEntry } from "./demos"
 import { MDX_SLUGS, MdxDoc } from "./pages/MdxDoc"
 import { navigate } from "./route"
 
+function selectUsageCode(node: HTMLElement | null) {
+  if (!node) return
+  const pre = node.querySelector("pre")
+  const selection = window.getSelection()
+  if (!pre || !selection) return
+  const range = document.createRange()
+  range.selectNodeContents(pre)
+  selection.removeAllRanges()
+  selection.addRange(range)
+}
+
 /* Usage source loads on demand via demos.ts (per-slug promise cache) and
-   shows the first 40 lines, so the main bundle carries no example text. */
+   shows the first 40 lines, so the main bundle carries no example text.
+   The chrome mirrors CodeBlock (same copy contract, same fallback select)
+   because the mobile-only wrap toggle must sit in this header row; the
+   toggle is hidden at md and up, where the <pre> is forced back to
+   whitespace-pre so desktop keeps its single-line horizontal scroll. */
 function UsageCode({ slug }: { slug: string }) {
   const [code, setCode] = useState<string | null>(null)
+  /* Wrapped ON by default for small screens (the only place the toggle
+     renders); md:whitespace-pre below keeps desktop unwrapped. */
+  const [wrapped, setWrapped] = useState(true)
+  const surfaceRef = useRef<HTMLDivElement | null>(null)
+  const { state, copy } = useCopyFeedback()
 
   useEffect(() => {
     let live = true
@@ -39,6 +65,12 @@ function UsageCode({ slug }: { slug: string }) {
     }
   }, [slug])
 
+  async function handleCopy() {
+    if (!code) return
+    const ok = await copy(code)
+    if (!ok) selectUsageCode(surfaceRef.current)
+  }
+
   if (code === null) {
     return (
       <div className="flex flex-col gap-3">
@@ -47,7 +79,72 @@ function UsageCode({ slug }: { slug: string }) {
       </div>
     )
   }
-  return <CodeBlock code={code} label="example.tsx" />
+
+  const actionLabel =
+    state === "copied"
+      ? "Copied"
+      : state === "failed"
+        ? `Press ${copyShortcut()}`
+        : "Copy"
+
+  return (
+    <div
+      ref={surfaceRef}
+      className="group/code relative min-w-0 max-w-full overflow-hidden rounded-2xl border-t border-border/40 bg-card"
+    >
+      <div className="flex min-w-0 items-center justify-between gap-3 px-5 pt-3 pb-2">
+        <span className="text-micro min-w-0 flex-1 truncate">example.tsx</span>
+        <div className="flex shrink-0 items-center gap-1">
+          <Button
+            variant="ghost"
+            size="xs"
+            aria-pressed={wrapped}
+            onClick={() => setWrapped((value) => !value)}
+            className={cn(
+              "min-h-11 min-w-11 shrink-0 text-muted-foreground transition-colors duration-[var(--duration-micro)] ease-[var(--ease-snappy)] motion-reduce:transition-none md:hidden",
+              wrapped && "text-foreground",
+            )}
+          >
+            <TextAlignLeft aria-hidden size={14} weight="light" />
+            <span className="sr-only">Toggle line wrap</span>
+          </Button>
+          <Button
+            variant="ghost"
+            size="sm"
+            onClick={handleCopy}
+            aria-label={state === "copied" ? "Copied to clipboard" : "Copy code"}
+            className={cn(
+              "h-11 shrink-0 gap-1.5 px-2 text-xs text-muted-foreground sm:h-8",
+              state === "copied" && "text-foreground",
+            )}
+          >
+            {state === "copied" ? (
+              <CheckIcon aria-hidden className="size-3.5" />
+            ) : (
+              <Copy aria-hidden size={14} weight="light" />
+            )}
+            <span
+              aria-live="polite"
+              className={cn(
+                "min-w-11 text-right tabular-nums",
+                state === "failed" && "text-foreground",
+              )}
+            >
+              {actionLabel}
+            </span>
+          </Button>
+        </div>
+      </div>
+      <SyntaxCode
+        code={code}
+        language="tsx"
+        className={cn(
+          "max-h-96 min-w-0 max-w-full overflow-auto px-5 pt-2 pb-5",
+          wrapped && "whitespace-pre-wrap break-words md:whitespace-pre",
+        )}
+      />
+    </div>
+  )
 }
 
 type PackageManager = "pnpm" | "npm" | "yarn" | "bun"
@@ -74,17 +171,63 @@ function cliCommand(manager: PackageManager, slug: string) {
 
 function Section({
   title,
+  id,
+  className,
   children,
 }: {
   title: string
-  children: React.ReactNode
+  id: string
+  className?: string
+  children: ReactNode
 }) {
   return (
-    <section className="mt-12 first:mt-0" aria-label={title}>
+    <section
+      id={id}
+      className={cn("mt-12 scroll-mt-24 first:mt-0", className)}
+      aria-label={title}
+    >
       <h2 className="text-2xl font-semibold tracking-tight text-foreground">{title}</h2>
       <div className="mt-4">{children}</div>
     </section>
   )
+}
+
+export interface DocSectionLink {
+  id: string
+  title: string
+}
+
+/* Single source of truth for the docs section anchors: ComponentDocs stamps
+   these ids on its Sections, and ComponentView's wide-screen right rail
+   ("On this page") links to exactly the sections that render for a slug. */
+export function componentDocSections(
+  doc: ComponentDoc,
+  relatedCount: number,
+  hasGuide: boolean,
+): DocSectionLink[] {
+  return [
+    { id: "when-to-use", title: "When to use" },
+    { id: "when-not-to-use", title: "When not to use" },
+    { id: "installation", title: "Installation" },
+    { id: "usage", title: "Usage" },
+    ...(doc.api && doc.api.length > 0
+      ? [{ id: "api-reference", title: "API reference" }]
+      : []),
+    ...(doc.keyboard && doc.keyboard.length > 0
+      ? [{ id: "keyboard-interactions", title: "Keyboard interactions" }]
+      : []),
+    ...(doc.a11y && doc.a11y.length > 0
+      ? [{ id: "accessibility", title: "Accessibility" }]
+      : []),
+    ...(doc.motion && doc.motion.length > 0
+      ? [{ id: "motion", title: "Motion" }]
+      : []),
+    ...(doc.responsive && doc.responsive.length > 0
+      ? [{ id: "responsive-behavior", title: "Responsive behavior" }]
+      : []),
+    ...(relatedCount > 0 ? [{ id: "related", title: "Related" }] : []),
+    ...(hasGuide ? [{ id: "guide", title: "Guide" }] : []),
+  ]
 }
 
 function BulletList({ items, tone }: { items: string[]; tone: "brand" | "rose" }) {
@@ -147,25 +290,342 @@ function RelatedCard({
   const title = demo?.title ?? meta?.title ?? slug
   const description = demo?.description ?? meta?.description ?? ""
 
+  /* The whole card is a real anchor: href carries the destination for
+     open-in-new-tab / copy-link, and the click is intercepted into the
+     router callback so in-app navigation stays client-side. */
   return (
-    <div className="flex flex-col rounded-2xl bg-card p-5">
+    <a
+      href={`/components/${slug}`}
+      onClick={(event) => {
+        event.preventDefault()
+        onOpen(slug)
+      }}
+      className="group flex min-h-11 flex-col rounded-2xl bg-card p-5 outline-none transition-[background-color,color] duration-[var(--duration-micro)] ease-[var(--ease-snappy)] hover:bg-muted/60 focus-visible:ring-3 focus-visible:ring-ring/50 active:bg-muted motion-reduce:transition-none"
+    >
       <p className="text-base font-normal text-foreground">{title}</p>
       {description ? (
         <p className="mt-1.5 line-clamp-2 text-sm font-normal text-muted-foreground">
           {description}
         </p>
       ) : null}
-      <div className="mt-auto pt-4">
-        <Button
-          variant="ghost"
-          size="sm"
-          className="text-muted-foreground"
-          onClick={() => onOpen(slug)}
-        >
-          Open
-          <ArrowRight size={14} weight="light" aria-hidden />
-        </Button>
-      </div>
+      <span className="mt-auto inline-flex items-center gap-1.5 pt-4 text-sm font-normal text-muted-foreground transition-colors duration-[var(--duration-micro)] ease-[var(--ease-snappy)] group-hover:text-foreground">
+        Open
+        <ArrowRight
+          size={14}
+          weight="light"
+          aria-hidden
+          className="transition-transform duration-[var(--duration-micro)] ease-[var(--ease-snappy)] group-hover:translate-x-0.5 motion-reduce:transition-none"
+        />
+      </span>
+    </a>
+  )
+}
+
+/* -------------------------------------------------------------------------
+   Guide pipe tables. The MDX guides in packages/ui/src/<slug>/docs/*.mdx
+   write API tables in Markdown pipe syntax, but the docs Vite config
+   compiles MDX without remark-gfm, so those tables arrive as one paragraph
+   of raw "| Prop | Type | …" text instead of a <table>. The proper fix is
+   remark-gfm in apps/docs/vite.config.ts (outside this file's owned set);
+   until that lands, this wrapper converts such paragraphs — read-only —
+   into semantic tables rendered by portal into a placeholder inserted
+   after the (hidden, never removed) source paragraph, so React's own DOM
+   ownership is never disturbed. Once GFM compiles real tables, no
+   paragraph matches the pipe pattern and this wrapper is inert.
+   ------------------------------------------------------------------------- */
+
+/* Cells keep their inline segments: splitting happens only inside text
+   nodes, so <code> spans (whose contents may contain literal or escaped
+   pipes, e.g. `1 \| 2 \| 3`) and links survive conversion intact. */
+type PipeSeg =
+  | { kind: "text"; text: string }
+  | { kind: "code"; text: string }
+  | { kind: "link"; text: string; href: string }
+
+type PipeCell = PipeSeg[]
+
+interface PipeTableData {
+  key: string
+  placeholder: HTMLElement
+  header: PipeCell[]
+  rows: PipeCell[][]
+}
+
+function collectPipeSegs(node: Node, out: PipeSeg[]) {
+  if (node.nodeType === Node.TEXT_NODE) {
+    out.push({ kind: "text", text: node.textContent ?? "" })
+    return
+  }
+  if (!(node instanceof HTMLElement)) return
+  if (node.tagName === "BR") {
+    out.push({ kind: "text", text: "\n" })
+    return
+  }
+  if (node.tagName === "CODE") {
+    out.push({
+      kind: "code",
+      text: (node.textContent ?? "").replace(/\\\|/g, "|"),
+    })
+    return
+  }
+  if (node.tagName === "A") {
+    out.push({
+      kind: "link",
+      text: node.textContent ?? "",
+      href: node.getAttribute("href") ?? "",
+    })
+    return
+  }
+  node.childNodes.forEach((child) => collectPipeSegs(child, out))
+}
+
+function pipeCellText(cell: PipeCell): string {
+  return cell.map((seg) => seg.text).join("")
+}
+
+function trimPipeCell(cell: PipeCell): PipeCell {
+  const segs = cell.slice()
+  while (segs.length > 0 && segs[0].kind === "text") {
+    const first = segs[0]
+    if (first.kind !== "text") break
+    const trimmed = first.text.replace(/^\s+/, "")
+    if (trimmed) {
+      segs[0] = { ...first, text: trimmed }
+      break
+    }
+    segs.shift()
+  }
+  while (segs.length > 0) {
+    const last = segs[segs.length - 1]
+    if (!last || last.kind !== "text") break
+    const trimmed = last.text.replace(/\s+$/, "")
+    if (trimmed) {
+      segs[segs.length - 1] = { ...last, text: trimmed }
+      break
+    }
+    segs.pop()
+  }
+  return segs
+}
+
+function parsePipeParagraph(
+  paragraph: HTMLElement,
+): { header: PipeCell[]; rows: PipeCell[][] } | null {
+  /* Gate on plain text first: every non-empty line must be a pipe line.
+     This is what keeps ordinary prose (including "|" union text that
+     does not span whole lines) out of the conversion. */
+  const textLines = (paragraph.textContent ?? "")
+    .split("\n")
+    .map((line) => line.trim())
+    .filter(Boolean)
+  if (textLines.length < 3 || !textLines.every((line) => line.startsWith("|"))) {
+    return null
+  }
+
+  const segs: PipeSeg[] = []
+  paragraph.childNodes.forEach((child) => collectPipeSegs(child, segs))
+
+  const lines: PipeCell[][] = []
+  let line: PipeCell[] = [[]]
+  const pushText = (text: string) => {
+    /* Escaped pipes \| are cell content, not delimiters: park them behind
+       a placeholder char while splitting, then restore. */
+    const parked = text.replace(/\\\|/g, "\u0000")
+    parked.split("\n").forEach((chunk, chunkIndex) => {
+      if (chunkIndex > 0) {
+        lines.push(line)
+        line = [[]]
+      }
+      chunk.split("|").forEach((part, partIndex) => {
+        if (partIndex > 0) line.push([])
+        const clean = part.replace(/\u0000/g, "|")
+        if (clean) line[line.length - 1].push({ kind: "text", text: clean })
+      })
+    })
+  }
+  for (const seg of segs) {
+    if (seg.kind === "text") pushText(seg.text)
+    else line[line.length - 1].push(seg)
+  }
+  lines.push(line)
+
+  /* Drop the empty delimiter cells at each line's edges, trim, and drop
+     lines that are entirely empty (e.g. after a trailing newline). */
+  const normLines = lines
+    .map((cells) => {
+      const trimmed = cells.map(trimPipeCell)
+      if (trimmed.length > 0 && pipeCellText(trimmed[0]).trim() === "") {
+        trimmed.shift()
+      }
+      if (
+        trimmed.length > 0 &&
+        pipeCellText(trimmed[trimmed.length - 1]).trim() === ""
+      ) {
+        trimmed.pop()
+      }
+      return trimmed
+    })
+    .filter((cells) => cells.some((cell) => pipeCellText(cell).trim() !== ""))
+
+  if (normLines.length < 3) return null
+  const separatorIndex = normLines.findIndex(
+    (cells) =>
+      cells.length > 0 &&
+      cells.every((cell) => /^:?-+:?$/.test(pipeCellText(cell).trim())),
+  )
+  if (separatorIndex < 1) return null
+  const header = normLines[0]
+  if (!header || header.length < 2) return null
+  const rows = normLines
+    .slice(separatorIndex + 1)
+    .map((cells) =>
+      Array.from({ length: header.length }, (_, index) => cells[index] ?? []),
+    )
+    .filter((row) => row.some((cell) => pipeCellText(cell).trim() !== ""))
+  if (rows.length === 0) return null
+  return { header, rows }
+}
+
+const PIPE_CODE_HEADERS = new Set(["prop", "type", "default"])
+const PIPE_CODE_CLASS =
+  "rounded-md bg-muted px-1.5 py-0.5 font-dotmatrix text-xs break-words text-foreground"
+
+function PipeSegs({ cell }: { cell: PipeCell }) {
+  return (
+    <>
+      {cell.map((seg, index) => {
+        if (seg.kind === "code") {
+          return (
+            <code key={index} className={PIPE_CODE_CLASS}>
+              {seg.text}
+            </code>
+          )
+        }
+        if (seg.kind === "link" && seg.href) {
+          return (
+            <a
+              key={index}
+              href={seg.href}
+              className="text-brand underline underline-offset-4 outline-none transition-colors duration-[var(--duration-micro)] ease-[var(--ease-snappy)] hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50"
+            >
+              {seg.text}
+            </a>
+          )
+        }
+        return <span key={index}>{seg.text}</span>
+      })}
+    </>
+  )
+}
+
+function PipeTable({ header, rows }: { header: PipeCell[]; rows: PipeCell[][] }) {
+  return (
+    <div className="mt-4 overflow-hidden rounded-2xl bg-card">
+      <Table>
+        <TableHeader>
+          <TableRow>
+            {header.map((cell, index) => (
+              <TableHead key={index} className="whitespace-normal break-words">
+                <PipeSegs cell={cell} />
+              </TableHead>
+            ))}
+          </TableRow>
+        </TableHeader>
+        <TableBody>
+          {rows.map((row, rowIndex) => (
+            <TableRow key={rowIndex}>
+              {row.map((cell, cellIndex) => {
+                const headerText = pipeCellText(header[cellIndex] ?? [])
+                  .trim()
+                  .toLowerCase()
+                /* Prop/Type/Default columns read as code even when the
+                   source cell was plain text; genuine <code> segments
+                   keep their own pill instead of nesting. */
+                const wrapAsCode =
+                  PIPE_CODE_HEADERS.has(headerText) &&
+                  !cell.some((seg) => seg.kind === "code")
+                return (
+                  <TableCell key={cellIndex} className="whitespace-normal break-words">
+                    {wrapAsCode ? (
+                      <code className={PIPE_CODE_CLASS}>
+                        <PipeSegs cell={cell} />
+                      </code>
+                    ) : (
+                      <PipeSegs cell={cell} />
+                    )}
+                  </TableCell>
+                )
+              })}
+            </TableRow>
+          ))}
+        </TableBody>
+      </Table>
+    </div>
+  )
+}
+
+export function PipeTableFix({
+  resetKey,
+  children,
+}: {
+  resetKey: string
+  children: ReactNode
+}) {
+  const rootRef = useRef<HTMLDivElement | null>(null)
+  const [tables, setTables] = useState<PipeTableData[]>([])
+
+  useEffect(() => {
+    const root = rootRef.current
+    if (!root) return
+    const seen = new WeakSet<HTMLElement>()
+    const created: { paragraph: HTMLElement; placeholder: HTMLElement }[] = []
+    let counter = 0
+    let disposed = false
+
+    const scan = () => {
+      if (disposed) return
+      const found: PipeTableData[] = []
+      root.querySelectorAll<HTMLElement>("p").forEach((paragraph) => {
+        /* Any all-pipe paragraph in the docs container converts, whatever
+           wrapper MDX put it in; the all-lines-pipe gate in
+           parsePipeParagraph is what keeps prose out. */
+        if (seen.has(paragraph)) return
+        seen.add(paragraph)
+        const parsed = parsePipeParagraph(paragraph)
+        if (!parsed || !paragraph.parentNode) return
+        const placeholder = document.createElement("div")
+        paragraph.parentNode.insertBefore(placeholder, paragraph.nextSibling)
+        paragraph.style.display = "none"
+        created.push({ paragraph, placeholder })
+        found.push({ key: `pipe-table-${counter++}`, placeholder, ...parsed })
+      })
+      if (found.length > 0) setTables((prev) => [...prev, ...found])
+    }
+
+    scan()
+    const observer = new MutationObserver(scan)
+    observer.observe(root, { childList: true, subtree: true })
+    return () => {
+      disposed = true
+      observer.disconnect()
+      for (const { paragraph, placeholder } of created) {
+        paragraph.style.display = ""
+        placeholder.remove()
+      }
+      setTables([])
+    }
+  }, [resetKey])
+
+  return (
+    <div ref={rootRef}>
+      {children}
+      {tables.map((table) =>
+        createPortal(
+          <PipeTable header={table.header} rows={table.rows} />,
+          table.placeholder,
+          table.key,
+        ),
+      )}
     </div>
   )
 }
@@ -184,16 +644,17 @@ function ComponentDocs({ slug, entry, doc, onNavigate }: ComponentDocsProps) {
   const related = (resolved.related ?? []).filter((next) => next !== slug).slice(0, 4)
 
   return (
+    <>
     <div className="mt-14">
-      <Section title="When to use">
+      <Section title="When to use" id="when-to-use">
         <BulletList items={resolved.whenToUse} tone="brand" />
       </Section>
 
-      <Section title="When not to use">
+      <Section title="When not to use" id="when-not-to-use">
         <BulletList items={resolved.whenNotToUse} tone="rose" />
       </Section>
 
-      <Section title="Installation">
+      <Section title="Installation" id="installation">
         <Tabs defaultValue="cli" className="gap-4">
           <TabsList>
             <TabsTrigger value="cli">CLI</TabsTrigger>
@@ -224,7 +685,7 @@ function ComponentDocs({ slug, entry, doc, onNavigate }: ComponentDocsProps) {
                 <code className="rounded-md bg-muted px-1.5 py-0.5 font-dotmatrix text-xs text-foreground">
                   src/components/ui/{slug}.tsx
                 </code>{" "}
-                and its registry dependencies (see the Meta card) into your project,
+                and its registry dependencies into your project,
                 then import it from there.
               </p>
               <p className="mt-3 text-sm font-normal text-muted-foreground">
@@ -232,7 +693,7 @@ function ComponentDocs({ slug, entry, doc, onNavigate }: ComponentDocsProps) {
               </p>
               <div className="mt-4">
                 <CodeBlock
-                  code={`src/components/ui/${slug}.tsx\n// + registry dependencies (see the Meta card)`}
+                  code={`src/components/ui/${slug}.tsx\n// + registry dependencies`}
                   label="manual"
                 />
               </div>
@@ -241,36 +702,45 @@ function ComponentDocs({ slug, entry, doc, onNavigate }: ComponentDocsProps) {
         </Tabs>
       </Section>
 
-      <Section title="Usage">
+      <Section title="Usage" id="usage">
         <UsageCode slug={slug} />
       </Section>
 
       {resolved.api && resolved.api.length > 0 ? (
-        <Section title="API reference">
+        <Section title="API reference" id="api-reference">
+          {/* The Table primitive's container owns horizontal scrolling, so
+              at 390px a wide API table scrolls inside its card instead of
+              widening the page; cells wrap so short tables fit outright. */}
           <div className="overflow-hidden rounded-2xl bg-card">
             <Table>
               <TableCaption>Props for {entry.title}.</TableCaption>
               <TableHeader>
                 <TableRow>
-                  <TableHead>Prop</TableHead>
-                  <TableHead>Type</TableHead>
-                  <TableHead>Default</TableHead>
-                  <TableHead>Description</TableHead>
+                  <TableHead className="whitespace-normal break-words">Prop</TableHead>
+                  <TableHead className="whitespace-normal break-words">Type</TableHead>
+                  <TableHead className="whitespace-normal break-words">Default</TableHead>
+                  <TableHead className="whitespace-normal break-words">Description</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
                 {resolved.api.map((row) => (
                   <TableRow key={row.prop}>
-                    <TableCell className="font-dotmatrix text-xs text-foreground">
-                      {row.prop}
+                    <TableCell className="whitespace-normal break-words">
+                      <code className="rounded-md bg-muted px-1.5 py-0.5 font-dotmatrix text-xs break-words text-foreground">
+                        {row.prop}
+                      </code>
                     </TableCell>
-                    <TableCell className="font-dotmatrix text-xs whitespace-normal">
-                      {row.type}
+                    <TableCell className="whitespace-normal break-words">
+                      <code className="font-dotmatrix text-xs break-words text-foreground">
+                        {row.type}
+                      </code>
                     </TableCell>
-                    <TableCell className="font-dotmatrix text-xs whitespace-normal">
+                    <TableCell className="font-dotmatrix text-xs whitespace-normal break-words text-foreground">
                       {row.default ?? "—"}
                     </TableCell>
-                    <TableCell className="whitespace-normal">{row.description}</TableCell>
+                    <TableCell className="whitespace-normal break-words">
+                      {row.description}
+                    </TableCell>
                   </TableRow>
                 ))}
               </TableBody>
@@ -280,7 +750,7 @@ function ComponentDocs({ slug, entry, doc, onNavigate }: ComponentDocsProps) {
       ) : null}
 
       {resolved.keyboard && resolved.keyboard.length > 0 ? (
-        <Section title="Keyboard interactions">
+        <Section title="Keyboard interactions" id="keyboard-interactions">
           <div className="rounded-2xl bg-card p-5">
             <KeyboardList items={resolved.keyboard} />
           </div>
@@ -288,7 +758,7 @@ function ComponentDocs({ slug, entry, doc, onNavigate }: ComponentDocsProps) {
       ) : null}
 
       {resolved.a11y && resolved.a11y.length > 0 ? (
-        <Section title="Accessibility">
+        <Section title="Accessibility" id="accessibility">
           <div className="rounded-2xl bg-card p-5">
             <BulletList items={resolved.a11y} tone="brand" />
           </div>
@@ -296,7 +766,7 @@ function ComponentDocs({ slug, entry, doc, onNavigate }: ComponentDocsProps) {
       ) : null}
 
       {resolved.motion && resolved.motion.length > 0 ? (
-        <Section title="Motion">
+        <Section title="Motion" id="motion">
           <div className="rounded-2xl bg-card p-5">
             <BulletList items={resolved.motion} tone="brand" />
           </div>
@@ -304,7 +774,7 @@ function ComponentDocs({ slug, entry, doc, onNavigate }: ComponentDocsProps) {
       ) : null}
 
       {resolved.responsive && resolved.responsive.length > 0 ? (
-        <Section title="Responsive behavior">
+        <Section title="Responsive behavior" id="responsive-behavior">
           <div className="rounded-2xl bg-card p-5">
             <BulletList items={resolved.responsive} tone="brand" />
           </div>
@@ -312,7 +782,10 @@ function ComponentDocs({ slug, entry, doc, onNavigate }: ComponentDocsProps) {
       ) : null}
 
       {related.length > 0 ? (
-        <Section title="Related">
+        /* Inline cards serve the single-column layout; on xl the right
+           rail carries the Related links instead (ComponentView), so the
+           inline section steps aside there rather than duplicating. */
+        <Section title="Related" id="related" className="xl:hidden">
           <div className="grid gap-4 sm:grid-cols-2">
             {related.map((next) => (
               <RelatedCard key={next} slug={next} onOpen={goRelated} />
@@ -322,11 +795,32 @@ function ComponentDocs({ slug, entry, doc, onNavigate }: ComponentDocsProps) {
       ) : null}
 
       {hasGuide ? (
-        <Section title="Guide">
-          <MdxDoc slug={slug} showBackToTop={slug !== "back-to-top"} />
+        <Section title="Guide" id="guide">
+          <PipeTableFix resetKey={slug}>
+            <MdxDoc slug={slug} showBackToTop={false} />
+          </PipeTableFix>
         </Section>
       ) : null}
     </div>
+
+    {/* Back-to-top for component pages, portalled like the sticky mobile
+        pagination bar in ComponentView (a transformed ancestor would break
+        position:fixed). MdxDoc's own instance is suppressed above: its
+        bottom-4/z-30 sits under ComponentView's fixed next/prev bar
+        (min-h-14 = 3.5rem + safe-area, z-30, below lg). Here the control
+        clears that bar by 1rem on small screens and returns to the
+        standard 1.5rem offset at lg, where the bar no longer renders.
+        At 390px: button bottom = 3.5rem bar + safe-area + 1rem gap,
+        z-40 above the bar's z-30, fully tappable. Tailwind-merge in cn()
+        lets these utilities override the component's bottom-4/sm:bottom-6,
+        and shadow-none drops the pill's shadow on component pages. */}
+    {hasGuide && slug !== "back-to-top"
+      ? createPortal(
+          <BackToTop className="z-40 shadow-none bottom-[calc(3.5rem_+_1rem_+_env(safe-area-inset-bottom))] sm:bottom-[calc(3.5rem_+_1rem_+_env(safe-area-inset-bottom))] lg:bottom-6" />,
+          document.body,
+        )
+      : null}
+    </>
   )
 }
 

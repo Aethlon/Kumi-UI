@@ -50,12 +50,14 @@ function FileReview({
           {label}
         </span>
         <span aria-live="polite" className="font-dotmatrix text-xs text-muted-foreground">
-          {approved} approved / {rejected} rejected / {pending} pending
+          <span key={`${approved}-${rejected}-${pending}`} className="s02-pop-in inline-block">
+            {approved} approved / {rejected} rejected / {pending} pending
+          </span>
         </span>
       </div>
 
       {items.length === 0 ? (
-        <p className="text-xs font-normal text-muted-foreground">No files waiting for review.</p>
+        <p className="s02-pop-in text-xs font-normal text-muted-foreground">No files waiting for review.</p>
       ) : (
         <ul className="grid gap-2" aria-labelledby={`${groupId}-label`}>
           {items.map((item) => {
@@ -63,26 +65,29 @@ function FileReview({
             return (
               <li
                 key={item.id}
-                className="flex flex-wrap items-center gap-2 rounded-lg border border-border/35 bg-background px-3 py-2 transition-colors duration-150 ease-[var(--ease-snappy)] motion-reduce:transition-none"
+                data-status={status}
+                className="flex flex-wrap items-center gap-2 rounded-lg border border-border/35 bg-background px-3 py-2 transition-[background-color,border-color] duration-150 ease-[var(--ease-snappy)] motion-reduce:transition-none hover:border-border/60 hover:bg-muted/30 focus-within:border-border/60"
               >
                 <FileText size={16} weight="light" aria-hidden className="shrink-0 text-muted-foreground" />
                 <span className="min-w-0 flex-1">
                   <span className="block truncate text-sm font-normal text-foreground">{item.name}</span>
                   {item.meta ? <span className="block font-dotmatrix text-xs text-muted-foreground">{item.meta}</span> : null}
                 </span>
-                {status === "approved" ? (
-                  <Badge variant="secondary" className="font-dotmatrix text-rx-emerald">
-                    approved
-                  </Badge>
-                ) : status === "rejected" ? (
-                  <Badge variant="destructive" className="font-dotmatrix">
-                    rejected
-                  </Badge>
-                ) : (
-                  <Badge variant="outline" className="font-dotmatrix">
-                    pending
-                  </Badge>
-                )}
+                <span key={status} className="s02-pop-in inline-flex">
+                  {status === "approved" ? (
+                    <Badge variant="secondary" className="font-dotmatrix text-rx-emerald">
+                      approved
+                    </Badge>
+                  ) : status === "rejected" ? (
+                    <Badge variant="destructive" className="font-dotmatrix">
+                      rejected
+                    </Badge>
+                  ) : (
+                    <Badge variant="outline" className="font-dotmatrix">
+                      pending
+                    </Badge>
+                  )}
+                </span>
                 <span className="flex items-center gap-1">
                   <Button
                     type="button"
@@ -90,6 +95,7 @@ function FileReview({
                     size="xs"
                     aria-label={`Approve ${item.name}`}
                     aria-pressed={status === "approved"}
+                    className="min-h-11"
                     disabled={disabled}
                     onClick={() => decide(item, "approved")}
                   >
@@ -102,6 +108,7 @@ function FileReview({
                     size="xs"
                     aria-label={`Reject ${item.name}`}
                     aria-pressed={status === "rejected"}
+                    className="min-h-11"
                     disabled={disabled}
                     onClick={() => decide(item, "rejected")}
                   >

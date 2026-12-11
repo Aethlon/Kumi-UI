@@ -161,14 +161,20 @@ function MultiSelectField({
                   ? `${label}: ${selected.length > 0 ? `${selected.length} selected` : placeholder}`
                   : undefined
               }
-              className="h-9 w-full justify-between font-normal"
+              className="min-h-11 w-full touch-manipulation justify-between font-normal duration-[120ms] active:scale-[0.98]"
             />
           }
         >
           <span className="truncate">
             {selected.length > 0 ? `${selected.length} selected` : placeholder}
           </span>
-          <ChevronDownIcon className="shrink-0" aria-hidden="true" />
+          <ChevronDownIcon
+            className={cn(
+              "shrink-0 transition-transform duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none",
+              open && "rotate-180",
+            )}
+            aria-hidden="true"
+          />
         </PopoverTrigger>
         <PopoverContent className="w-64 max-w-[calc(100vw-2rem)] p-0" align="start">
           <Command>
@@ -185,7 +191,7 @@ function MultiSelectField({
                         value={option.label}
                         disabled={option.disabled || (atMax && !checked)}
                         onSelect={() => toggle(option.value)}
-                        className="data-highlighted:bg-accent data-highlighted:text-foreground data-highlighted:translate-x-0.5 hover:bg-accent/80 hover:text-foreground transition-[background-color,color,transform] duration-150 ease-[var(--ease-snappy)]"
+                        className="min-h-11 touch-manipulation transition-[background-color,color,transform] duration-150 ease-[var(--ease-snappy)] motion-reduce:transition-none data-highlighted:bg-accent data-highlighted:text-foreground data-highlighted:translate-x-0.5 hover:bg-accent/80 hover:text-foreground active:scale-[0.98]"
                       >
                         <Checkbox
                           checked={checked}
@@ -209,6 +215,8 @@ function MultiSelectField({
             <Chip
               key={option.value}
               variant="secondary"
+              className="s02-pop-in"
+              style={{ animationDuration: "200ms" }}
               onRemove={disabled ? undefined : () => remove(option.value)}
               removeLabel={`Remove ${option.label}`}
             >
@@ -216,14 +224,27 @@ function MultiSelectField({
             </Chip>
           ))}
           {!disabled ? (
-            <Button type="button" variant="ghost" size="xs" onClick={() => commit([])}>
+            <Button
+              type="button"
+              variant="ghost"
+              size="xs"
+              className="min-h-11 touch-manipulation duration-[120ms] active:scale-[0.98] sm:min-h-8"
+              onClick={() => commit([])}
+            >
               Clear all
             </Button>
           ) : null}
         </div>
       ) : null}
       {selected.length > 0 ? (
-        <p data-slot="multi-select-field-readout" aria-live="polite" className="font-dotmatrix text-xs text-muted-foreground">
+        <p
+          key={selected.length}
+          data-slot="multi-select-field-readout"
+          data-count={selected.length}
+          aria-live="polite"
+          className="s02-pop-in w-fit font-dotmatrix text-xs text-muted-foreground"
+          style={{ animationDuration: "200ms" }}
+        >
           {selected.length}
           {maxSelected !== undefined ? `/${maxSelected}` : ""} SELECTED
         </p>

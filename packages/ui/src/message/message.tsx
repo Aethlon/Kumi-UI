@@ -93,7 +93,7 @@ function Message({
       className={cn(
         "group/message s02-reveal relative flex w-full min-w-0 items-start gap-2.5 text-sm font-normal data-[align=end]:flex-row-reverse",
         onLongPress &&
-          "transition-[background-color] duration-[120ms] ease-[var(--ease-snappy)] motion-reduce:transition-none data-[pressing=true]:bg-accent/40",
+          "transition-[background-color] duration-[120ms] ease-[var(--ease-snappy)] outline-none focus-visible:ring-3 focus-visible:ring-ring/50 motion-reduce:transition-none data-[pressing=true]:bg-accent/40",
         className
       )}
       {...props}
@@ -136,7 +136,7 @@ function MessageAvatar({
     >
       <Avatar
         size="sm"
-        className="size-8 rounded-lg ring-1 ring-border/40 transition-[box-shadow,transform] duration-200 ease-[var(--ease-snappy)] group-hover/message:ring-ring/40"
+        className="size-8 rounded-lg ring-1 ring-border/40 transition-[box-shadow,transform] duration-200 ease-[var(--ease-snappy)] group-hover/message:ring-ring/40 group-focus-visible/message:ring-ring/40 group-focus-within/message:ring-ring/40"
       >
         <AvatarFallback className="rounded-lg bg-muted font-dotmatrix text-[0.7rem] tracking-wide text-muted-foreground">
           {children}
@@ -175,7 +175,7 @@ function MessageHeader({ className, ...props }: React.ComponentProps<"div">) {
     <div
       data-slot="message-header"
       className={cn(
-        "flex max-w-full min-w-0 items-center gap-1.5 px-3 text-xs font-normal text-muted-foreground transition-colors duration-200 ease-[var(--ease-snappy)] group-hover/message:text-foreground/70 group-has-data-[variant=ghost]/message:px-0",
+        "flex max-w-full min-w-0 items-center gap-1.5 px-3 text-xs font-normal text-muted-foreground transition-colors duration-200 ease-[var(--ease-snappy)] group-hover/message:text-foreground/70 group-focus-within/message:text-foreground/70 group-has-data-[variant=ghost]/message:px-0",
         className
       )}
       {...props}

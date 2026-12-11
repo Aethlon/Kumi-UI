@@ -37,6 +37,12 @@ export function RenderDemo() {
 
 - The bar is a labelled `Progress` (`"<label> is <n> percent better/worse than baseline"`), and the verdict is spelled out (`FASTER` / `SLOWER` / `ON BASELINE`), never colour alone.
 
+## Motion & touch
+
+- The relative bar tweens `width` 500ms `--ease-smooth`; the value and delta badge fade (`s02-overlay-in`) when the trend changes, with emerald/rose beside the printed FASTER/SLOWER words.
+- The card fits 390px with no horizontal overflow and has no hover-only affordance.
+- The example autoplays a calm 2.6s cycle of run values across the baseline, pauses on hover/focus, hands over permanently on interaction, and stays static under `prefers-reduced-motion`.
+
 ## Motion
 
 - Bar fill eases with the snappy token and is static under `prefers-reduced-motion`.

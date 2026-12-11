@@ -70,18 +70,38 @@ function DatePresets({
                 onValueChange?.(preset)
                 onChange?.(preset)
               }}
-              className={cn("rounded-full px-3", isSelected && "bg-brand/10 text-brand ring-1 ring-brand/40 hover:bg-brand/10")}
+              className={cn(
+                "min-h-11 rounded-full px-3 transition-[background-color,color,box-shadow,transform] duration-150 ease-[var(--ease-snappy)] motion-reduce:transition-none active:scale-[0.98] sm:min-h-8",
+                isSelected && "bg-brand/10 text-brand ring-1 ring-brand/40 hover:bg-brand/10",
+              )}
             >
+              {isSelected ? (
+                <span aria-hidden className="size-1.5 shrink-0 rounded-full bg-brand" />
+              ) : null}
               {preset.label}
             </Button>
           )
         })}
       </div>
-      {selected ? (
-        <p role="status" className="font-dotmatrix text-xs text-muted-foreground">
-          {formatter.format(selected.start).toUpperCase()} – {formatter.format(selected.end).toUpperCase()}
-        </p>
-      ) : null}
+      <div
+        data-slot="date-presets-message"
+        data-open={selected ? true : undefined}
+        className={cn(
+          "grid transition-[grid-template-rows,opacity] duration-200 ease-[var(--ease-smooth)] motion-reduce:transition-none",
+          selected ? "[grid-template-rows:1fr] opacity-100" : "[grid-template-rows:0fr] opacity-0",
+        )}
+      >
+        <div className="min-h-0 overflow-hidden">
+          {selected ? (
+            <p role="status" className="flex items-center gap-1.5 font-dotmatrix text-xs text-muted-foreground">
+              <span aria-hidden className="size-1.5 shrink-0 rounded-full bg-rx-emerald" />
+              {formatter.format(selected.start).toUpperCase()} – {formatter.format(selected.end).toUpperCase()}
+            </p>
+          ) : (
+            <span aria-hidden className="block text-xs">&nbsp;</span>
+          )}
+        </div>
+      </div>
     </div>
   )
 }

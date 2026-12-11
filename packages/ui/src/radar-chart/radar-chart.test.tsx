@@ -2,6 +2,7 @@ import { fireEvent, render, screen } from "@testing-library/react"
 import { describe, expect, it } from "vitest"
 
 import { RadarChart } from "./radar-chart"
+import Example from "./examples/radar-chart"
 
 const DATA = [
   { label: "Speed", value: 80 },
@@ -30,6 +31,25 @@ describe("RadarChart", () => {
     fireEvent.mouseLeave(points[3])
     fireEvent.focus(points[0])
     expect(container.querySelector('[data-slot="radar-chart"]')?.getAttribute("data-highlighted-index")).toBe("0")
+  })
+
+  it("gives legend buttons a 44px target and a pressed highlight state", () => {
+    const { container } = render(<RadarChart data={DATA} title="Agent profile" max={100} />)
+    const legend = container.querySelector('[aria-label="Radar chart legend"]') as HTMLElement
+    const buttons = legend.querySelectorAll("button")
+    expect(buttons[1]?.className).toContain("min-h-11")
+    fireEvent.click(buttons[1])
+    expect(buttons[1]?.getAttribute("aria-pressed")).toBe("true")
+    expect(container.querySelector('[data-slot="radar-chart"]')?.getAttribute("data-highlighted-index")).toBe("1")
+  })
+
+  it("hands the living example over on first pointer interaction", () => {
+    const { container } = render(<Example />)
+    const stage = container.firstElementChild as HTMLElement
+    expect(stage.getAttribute("data-autoplay")).toBe("static")
+    expect(screen.getByText("Speed: 80")).toBeTruthy()
+    fireEvent.pointerDown(stage)
+    expect(stage.getAttribute("data-autoplay")).toBe("handed-over")
   })
 
   it("renders an empty state without points", () => {

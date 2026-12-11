@@ -39,12 +39,26 @@ describe("KeyFindings", () => {
 })
 
 describe("KeyFindings example", () => {
-  it("filters findings by severity", async () => {
+  it("shows every finding in the static representative state", async () => {
     const { default: Example } = await import("./examples/key-findings")
     render(<Example />)
     expect(screen.getByText(/Checkout conversion dropped/)).toBeTruthy()
-    fireEvent.click(screen.getByRole("button", { name: "Info" }))
-    expect(screen.queryByText(/Checkout conversion dropped/)).toBeNull()
     expect(screen.getByText(/Search latency improved/)).toBeTruthy()
+    expect(screen.getByText(/SHOWING: ALL/i)).toBeTruthy()
+  })
+
+  it("living example is static under reduced motion and hands over on pointer interaction", async () => {
+    const { default: Example } = await import("./examples/key-findings")
+    const { container } = render(<Example />)
+    const stage = container.querySelector("[data-autoplay]")
+    expect(stage?.getAttribute("data-autoplay")).toBe("static")
+    fireEvent.pointerDown(stage as Element)
+    expect(stage?.getAttribute("data-autoplay")).toBe("handed-over")
+  })
+
+  it("rows stage in on mount", async () => {
+    const { container } = render(<KeyFindings findings={[{ id: "F-1", title: "One", severity: "info" }]} />)
+    const list = container.querySelector("ol")
+    expect(list?.className).toContain("s02-list-in")
   })
 })

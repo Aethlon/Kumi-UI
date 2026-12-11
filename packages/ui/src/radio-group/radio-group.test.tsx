@@ -40,6 +40,8 @@ describe("RadioGroup micro-interactions", () => {
       </RadioGroup>,
     )
     const mirror = screen.getByRole("radio", { name: "Mirror" })
+    expect(mirror.className).toContain("hover:border-foreground/60")
+    expect(mirror.className).toContain("focus-visible:bg-accent/60")
     expect(mirror.className).toContain("active:scale-[0.98]")
     expect(mirror.className).toContain("after:-inset-y-3.5")
     expect(mirror.className).toContain("duration-[120ms]")

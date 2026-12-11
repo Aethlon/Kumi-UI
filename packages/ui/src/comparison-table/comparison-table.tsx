@@ -157,7 +157,11 @@ function ComparisonTable({
                 }
                 const row = rows[entry.rowIndex]
                 return (
-                  <TableRow key={row.id}>
+                  <TableRow
+                    key={row.id}
+                    className="s02-overlay-in motion-reduce:animate-none"
+                    style={{ animationDelay: `${Math.min(entryIndex * 24, 264)}ms` }}
+                  >
                     <TableHead scope="row" className="text-foreground normal-case tracking-normal whitespace-normal">
                       {row.label}
                     </TableHead>
@@ -175,6 +179,7 @@ function ComparisonTable({
                         >
                           <button
                             type="button"
+                            data-selected={isSelected || undefined}
                             aria-pressed={isSelected}
                             aria-label={`${row.label}, ${column.label}: ${valueText(value)}`}
                             onClick={() => {
@@ -188,7 +193,7 @@ function ComparisonTable({
                               onCellSelect?.(selection)
                             }}
                             className={cn(
-                              "inline-flex min-w-16 items-center justify-center rounded-md px-2 py-1.5 outline-none transition-[background-color] duration-150 ease-[var(--ease-snappy)] motion-reduce:transition-none hover:bg-accent/70 focus-visible:ring-3 focus-visible:ring-ring/50",
+                              "inline-flex min-h-11 min-w-16 items-center justify-center rounded-md px-2 py-1.5 outline-none transition-[background-color,transform] duration-150 ease-[var(--ease-snappy)] motion-reduce:transition-none hover:bg-accent/70 focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-[0.98]",
                               isSelected && "bg-brand/15 ring-2 ring-brand/60",
                             )}
                           >
@@ -203,15 +208,25 @@ function ComparisonTable({
             </TableBody>
           </Table>
 
-          {selected ? (
-            <p
-              className="rounded-lg border border-border/35 bg-muted/30 px-3 py-2 text-xs font-normal text-foreground"
-              role="status"
-            >
-              {selected.rowLabel} on {selected.columnLabel}:{" "}
-              <span className="font-dotmatrix tabular-nums">{valueText(selected.value)}</span>.
-            </p>
-          ) : null}
+          <div
+            data-slot="comparison-table-status-reveal"
+            className={cn(
+              "grid transition-[grid-template-rows,opacity] duration-200 ease-[var(--ease-smooth)] motion-reduce:transition-none",
+              selected ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0",
+            )}
+          >
+            <div className="min-h-0 overflow-hidden">
+              {selected ? (
+                <p
+                  className="rounded-lg border border-border/35 bg-muted/30 px-3 py-2 text-xs font-normal text-foreground"
+                  role="status"
+                >
+                  {selected.rowLabel} on {selected.columnLabel}:{" "}
+                  <span className="font-dotmatrix tabular-nums">{valueText(selected.value)}</span>.
+                </p>
+              ) : null}
+            </div>
+          </div>
         </>
       )}
     </div>

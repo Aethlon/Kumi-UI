@@ -38,3 +38,7 @@ Default swatches cycle `--chart-1` … `--chart-5`.
 
 - Do format values (units, grouping) before passing them in.
 - Don't put interactive controls inside the tooltip content.
+
+## Interaction
+
+- The surface stages in with `data-open:s02-tooltip-in` (exit: `data-closed:s02-tooltip-out`), entries stagger in, and the total re-pops when it changes — all instant under reduced motion. The example cycles chart points every 2.6s until the reader picks one.

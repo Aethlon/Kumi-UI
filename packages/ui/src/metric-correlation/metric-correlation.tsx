@@ -82,7 +82,7 @@ function matches(pair: MetricCorrelationPair, filter: MetricCorrelationFilter) {
 }
 
 const CHIP =
-  "inline-flex h-7 items-center rounded-lg border border-border/35 px-2.5 text-xs font-normal transition-colors duration-150 ease-[var(--ease-snappy)] outline-none focus-visible:ring-3 focus-visible:ring-ring/50 motion-reduce:transition-none"
+  "inline-flex min-h-11 items-center rounded-lg border border-border/35 px-3 text-xs font-normal transition-[background-color,color,transform] duration-150 ease-[var(--ease-snappy)] outline-none focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-[0.98] motion-reduce:transition-none motion-reduce:active:scale-100"
 
 function MetricCorrelation({
   title = "Metric correlation",
@@ -116,7 +116,10 @@ function MetricCorrelation({
           <Graph size={16} weight="light" aria-hidden className="shrink-0 text-muted-foreground" />
           <span className="truncate">{title}</span>
         </p>
-        <p className="shrink-0 font-dotmatrix text-xs whitespace-nowrap text-muted-foreground tabular-nums">
+        <p
+          aria-live="polite"
+          className="shrink-0 font-dotmatrix text-xs whitespace-nowrap text-muted-foreground tabular-nums"
+        >
           {visible.length} OF {pairs.length} PAIRS
         </p>
       </div>
@@ -145,7 +148,7 @@ function MetricCorrelation({
           No pairs match this filter.
         </p>
       ) : (
-        <ul className="flex flex-col gap-2">
+        <ul key={activeFilter} className="flex flex-col gap-2 motion-safe:s02-list-in">
           {visible.map((pair) => {
             const r = clampR(pair.r)
             const strength = strengthOf(r)

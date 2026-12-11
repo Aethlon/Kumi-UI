@@ -1,7 +1,6 @@
 import * as React from "react"
 import { Bell, Gear, House, Pulse } from "@phosphor-icons/react"
 
-import { Button } from "../../button/button"
 import { MobileNav, type MobileNavItem } from "@kumi/ui/mobile-nav"
 
 const items: MobileNavItem[] = [
@@ -16,16 +15,56 @@ const items: MobileNavItem[] = [
   },
   { id: "settings", label: "Settings", href: "/settings", icon: <Gear weight="light" /> },
 ]
+const ORDER = ["home", "runs", "inbox", "settings"] as const
+
+/* Living preview: a calm autoplay of the primary state change. It pauses on
+   hover/focus, hands over permanently on the first user interaction, and
+   stays static under prefers-reduced-motion. */
+function useLivingLoop(step: () => void, intervalMs = 2600) {
+  const [paused, setPaused] = React.useState(false)
+  const [handedOver, setHandedOver] = React.useState(false)
+  const stepRef = React.useRef(step)
+  stepRef.current = step
+  const reduceMotion =
+    typeof window !== "undefined" &&
+    !!window.matchMedia?.("(prefers-reduced-motion: reduce)").matches
+
+  React.useEffect(() => {
+    if (paused || handedOver || reduceMotion) return
+    const timer = window.setInterval(() => stepRef.current(), intervalMs)
+    return () => window.clearInterval(timer)
+  }, [paused, handedOver, reduceMotion, intervalMs])
+
+  return {
+    "data-autoplay": handedOver
+      ? "handed-over"
+      : reduceMotion
+        ? "static"
+        : paused
+          ? "paused"
+          : "on",
+    onMouseEnter: () => setPaused(true),
+    onMouseLeave: () => setPaused(false),
+    onFocus: () => setPaused(true),
+    onBlur: () => setPaused(false),
+    onPointerDown: () => setHandedOver(true),
+    onKeyDown: () => setHandedOver(true),
+  }
+}
 
 export function MobileNavExample() {
   const [current, setCurrent] = React.useState("runs")
-  const [variant, setVariant] = React.useState<"bar" | "floating">("floating")
+  const indexRef = React.useRef(1)
+  const loop = useLivingLoop(() => {
+    indexRef.current = (indexRef.current + 1) % ORDER.length
+    setCurrent(ORDER[indexRef.current] ?? "runs")
+  })
 
   return (
-    <div className="grid w-full max-w-md gap-3">
+    <div {...loop} className="grid w-full max-w-md gap-3">
       <MobileNav
         items={items}
-        variant={variant}
+        variant="floating"
         fixed={false}
         collapse={false}
         activeId={current}
@@ -34,27 +73,9 @@ export function MobileNavExample() {
           setCurrent(item.id)
         }}
       />
-      <div className="flex flex-wrap items-center gap-2">
-        <Button
-          variant={variant === "bar" ? "secondary" : "ghost"}
-          size="sm"
-          aria-pressed={variant === "bar"}
-          onClick={() => setVariant("bar")}
-        >
-          Bar
-        </Button>
-        <Button
-          variant={variant === "floating" ? "secondary" : "ghost"}
-          size="sm"
-          aria-pressed={variant === "floating"}
-          onClick={() => setVariant("floating")}
-        >
-          Floating
-        </Button>
-        <span className="font-dotmatrix text-xs font-normal text-muted-foreground">
-          ACTIVE / {current.toUpperCase()} · DEFAULT HIDES AT MD+
-        </span>
-      </div>
+      <p className="font-dotmatrix text-xs font-normal text-muted-foreground" aria-live="polite">
+        ACTIVE / {current.toUpperCase()}
+      </p>
     </div>
   )
 }

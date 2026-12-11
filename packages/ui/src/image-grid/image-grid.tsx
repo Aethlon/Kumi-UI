@@ -158,7 +158,7 @@ function ImageGrid({
         <div
           role="group"
           aria-label={label}
-          className={cn(imageGridVariants({ columns, aspect }))}
+          className={cn("s02-list-in motion-reduce:animate-none", imageGridVariants({ columns, aspect }))}
         >
           {images.map((image) => (
             <ImageGridTile

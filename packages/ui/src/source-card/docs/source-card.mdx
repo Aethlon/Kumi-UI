@@ -63,6 +63,21 @@ export default function SourceCardDemo() {
 
 - For system-to-user notices that are not part of the thread — use Banner.
 
+## Micro-interactions
+
+- The card is an eased hover/focus/press surface (`--ease-snappy`,
+  `active:scale-[0.98]`, focus tint mirroring hover) and reveals with
+  `s02-reveal` when a source arrives; there is no hover-only affordance.
+- The inline citation trigger is a 44px touch target on coarse pointers
+  (shrinking inline on fine pointers), and its popover uses the staged
+  floating tiers (`s02-menu-in` / `s02-menu-out` on `data-open` /
+  `data-closed`), capped to the viewport width. The `--brand` tint always
+  sits beside the printed index number.
+- The example retrieves the next source every 2.6s (count printed in
+  dotmatrix), pauses on hover/focus, hands over permanently on interaction
+  — including opening a citation popover — and shows all sources statically
+  under `prefers-reduced-motion`.
+
 ## Related
 
 - [`starter-prompt`](#/docs/starter-prompt) — Starter prompt

@@ -79,7 +79,7 @@ function AuditTrail({
               setFilter(item.value)
               setShowAll(false)
             }}
-            className="font-dotmatrix text-[0.7rem]"
+            className="min-h-11 font-dotmatrix text-[0.7rem] transition-[background-color,color,transform] duration-150 ease-[var(--ease-snappy)] active:scale-[0.98] motion-reduce:transition-none sm:min-h-8"
           >
             {item.label.toUpperCase()}
           </Button>
@@ -87,7 +87,7 @@ function AuditTrail({
       </div>
 
       {visible.length > 0 ? (
-        <ol className="relative flex flex-col gap-3">
+        <ol className="s02-list-in relative flex flex-col gap-3">
           {visible.map((entry: AuditTrailEntry, index: number) => (
             <li key={entry.id} className="relative flex min-w-0 gap-3 pl-0">
               {/* Center-to-center connector: dot is mt-4 size-[11px], so its center is 21.5px down / 5.5px right of the row edge; +0.75rem crosses the gap-3 row gap. */}
@@ -97,7 +97,7 @@ function AuditTrail({
               <span
                 aria-hidden
                 className={cn(
-                  "relative z-10 mt-4 size-[11px] shrink-0 rounded-full ring-2 ring-card",
+                  "relative z-10 mt-4 size-[11px] shrink-0 rounded-full ring-2 ring-card transition-colors duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none",
                   KIND_DOT[entry.kind ?? "change"],
                 )}
               />
@@ -129,7 +129,7 @@ function AuditTrail({
           size="sm"
           variant="ghost"
           onClick={() => setShowAll(true)}
-          className="w-fit font-dotmatrix text-[0.7rem]"
+          className="min-h-11 w-fit font-dotmatrix text-[0.7rem] transition-[background-color,color,transform] duration-150 ease-[var(--ease-snappy)] active:scale-[0.98] motion-reduce:transition-none sm:min-h-9"
         >
           SHOW {hiddenCount} MORE
         </Button>

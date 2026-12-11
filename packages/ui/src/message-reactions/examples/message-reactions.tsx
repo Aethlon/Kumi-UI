@@ -9,17 +9,55 @@ const INITIAL: MessageReaction[] = [
   { id: "celebrate", emoji: "\u{1F389}", label: "celebrate", count: 2 },
 ]
 
+/* Living preview: a calm autoplay of the primary state change. It pauses on
+   hover/focus, hands over permanently on the first user interaction, and
+   stays static under prefers-reduced-motion. */
+function useLivingLoop(step: () => void, intervalMs = 2600) {
+  const stepRef = React.useRef(step)
+  stepRef.current = step
+  const [paused, setPaused] = React.useState(false)
+  const [engaged, setEngaged] = React.useState(false)
+  const [reduced, setReduced] = React.useState(false)
+
+  React.useEffect(() => {
+    const query = window.matchMedia?.("(prefers-reduced-motion: reduce)")
+    if (!query) return
+    const sync = () => setReduced(query.matches)
+    sync()
+    query.addEventListener?.("change", sync)
+    return () => query.removeEventListener?.("change", sync)
+  }, [])
+
+  React.useEffect(() => {
+    if (paused || engaged || reduced) return
+    const timer = window.setInterval(() => stepRef.current(), intervalMs)
+    return () => window.clearInterval(timer)
+  }, [paused, engaged, reduced, intervalMs])
+
+  const handOver = () => setEngaged(true)
+
+  return {
+    handOver,
+    engaged,
+    paused,
+    reduced,
+    loopProps: {
+      "data-autoplay": engaged ? "handed-over" : reduced ? "static" : paused ? "paused" : "on",
+      onPointerEnter: () => setPaused(true),
+      onPointerLeave: () => setPaused(false),
+      onFocusCapture: () => setPaused(true),
+      onBlurCapture: () => setPaused(false),
+      onPointerDown: handOver,
+      onKeyDown: (event: React.KeyboardEvent) => {
+        if (event.key !== "Tab") handOver()
+      },
+    },
+  }
+}
+
 export function MessageReactionsExample() {
   const [reactions, setReactions] = React.useState(INITIAL)
-  const [reduced] = React.useState(
-    () =>
-      typeof window !== "undefined" &&
-      typeof window.matchMedia === "function" &&
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches
-  )
-  const [paused, setPaused] = React.useState(false)
-  const [stopped, setStopped] = React.useState(false)
-  const [step, setStep] = React.useState(0)
+  const indexRef = React.useRef(0)
 
   function applyToggle(id: string, nextActive: boolean) {
     setReactions((previous) =>
@@ -31,30 +69,17 @@ export function MessageReactionsExample() {
     )
   }
 
-  // Calm autoplay: walk the chips in order every 2.6s so counts roll and
-  // the active pop shows itself. Pauses on hover/focus, hands over on the
-  // first pointer interaction, never runs under reduced motion.
-  React.useEffect(() => {
-    if (paused || stopped || reduced) return
-    const timer = window.setTimeout(() => {
-      const target = INITIAL[step % INITIAL.length]
-      const current = reactions.find((entry) => entry.id === target.id)
-      applyToggle(target.id, !(current?.active ?? false))
-      setStep((value) => value + 1)
-    }, 2600)
-    return () => window.clearTimeout(timer)
-    // reactions read fresh each tick via the step dep; toggle is stable here
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [paused, stopped, reduced, step])
+  const loop = useLivingLoop(() => {
+    const target = INITIAL[indexRef.current % INITIAL.length]
+    indexRef.current += 1
+    const current = reactions.find((entry) => entry.id === target.id)
+    applyToggle(target.id, !(current?.active ?? false))
+  })
 
   return (
     <div
+      {...loop.loopProps}
       className="flex w-full min-w-0 max-w-md flex-1 flex-col gap-3"
-      onMouseEnter={() => setPaused(true)}
-      onMouseLeave={() => setPaused(false)}
-      onFocusCapture={() => setPaused(true)}
-      onBlurCapture={() => setPaused(false)}
-      onPointerDownCapture={() => setStopped(true)}
     >
       <div className="rounded-2xl border border-border/35 bg-card px-3.5 py-3 shadow-[var(--shadow-surface)]">
         <p className="text-sm font-normal text-foreground">Release notes are published.</p>

@@ -29,6 +29,11 @@ import { JobCard } from "@kumi/ui/job-card"
 - Retry/Cancel are real buttons with visible focus rings and only render in valid states.
 - The running spinner stops under `prefers-reduced-motion`; text truncates so the card fits 390px.
 
+## Motion
+
+- The progress bar grows from zero on mount and tweens width on change, status icon/label pop on every status flip, and the percent readout pops when it ticks. The example advances the job to success on a 2.6s loop, pausing on hover/focus.
+
+
 ## Do / Don't
 
 - Do wire `onCancel`/`onRetry` to real job controls and reflect the new status back in.

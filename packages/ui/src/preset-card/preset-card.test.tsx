@@ -161,6 +161,19 @@ describe("PresetCard", () => {
     expect(screen.queryByText("Portrait soft deleted")).toBeNull()
   })
 
+  it("keeps 44px targets and pops the applied badge in with its word", () => {
+    const { container } = render(<PresetCard name="Portrait soft" />)
+
+    const apply = screen.getByRole("button", { name: /apply portrait soft preset/i })
+    expect(apply.className).toContain("min-h-11")
+
+    fireEvent.click(apply)
+
+    const badge = container.querySelector('[data-slot="preset-card-applied-badge"]')
+    expect(badge?.textContent).toContain("Applied")
+    expect(badge?.className).toContain("s02-pop-in")
+  })
+
   it("applies a preset from the example", () => {
     render(<PresetCardExample />)
 

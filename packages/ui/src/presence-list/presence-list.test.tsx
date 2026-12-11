@@ -48,9 +48,23 @@ describe("PresenceList", () => {
 })
 
 describe("PresenceListExample", () => {
-  it("cycles a person's status on click", () => {
-    render(<Example />)
-    fireEvent.click(screen.getByRole("button", { name: "Miko: online" }))
-    expect(screen.getByRole("button", { name: "Miko: away" })).toBeTruthy()
+  it("renders every person with their status dots", () => {
+    const { container } = render(<Example />)
+    expect(container.querySelectorAll('[data-slot="presence-list-item"]')).toHaveLength(4)
+    expect(container.querySelectorAll('[data-slot="presence-list-dot"]')).toHaveLength(4)
+    expect(screen.getByText(/1 ONLINE/)).toBeTruthy()
+  })
+
+  it("rows settle in with the list stagger", () => {
+    const { container } = render(<PresenceList people={PEOPLE} />)
+    expect(container.querySelector("ul")?.className).toContain("s02-list-in")
+  })
+
+  it("autoplay is static under reduced motion and hands over on interaction", () => {
+    const { container } = render(<Example />)
+    const stage = container.querySelector("[data-autoplay]") as Element
+    expect(stage.getAttribute("data-autoplay")).toBe("static")
+    fireEvent.pointerDown(stage)
+    expect(stage.getAttribute("data-autoplay")).toBe("handed-over")
   })
 })

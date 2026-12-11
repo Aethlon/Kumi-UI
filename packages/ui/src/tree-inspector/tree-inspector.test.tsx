@@ -31,6 +31,30 @@ describe("TreeInspector", () => {
     expect(document.activeElement?.textContent).toContain("RootLayout")
   })
 
+  it("renders 44px rows with rotating caret, kind tags and a staggered list", () => {
+    const { container } = render(<TreeInspector nodes={NODES} defaultExpandedIds={["root"]} />)
+    const rootRow = screen.getByRole("treeitem", { name: /RootLayout/ })
+    expect(rootRow.className).toContain("min-h-11")
+    expect(rootRow.getAttribute("data-kind")).toBe("server")
+    expect(rootRow.getAttribute("data-open")).toBe("true")
+    expect(rootRow.getAttribute("aria-expanded")).toBe("true")
+    expect(container.querySelector(".s02-list-in")).toBeTruthy()
+    expect(container.querySelector('[role="tree"]')?.className).toContain("overscroll-contain")
+
+    fireEvent.click(rootRow)
+    expect(rootRow.getAttribute("aria-expanded")).toBe("false")
+    expect(rootRow.querySelector("span")?.className).not.toContain("rotate-90")
+  })
+
+  it("search filters rows and the empty state names the query miss", () => {
+    render(<TreeInspector nodes={NODES} defaultExpandedIds={["root"]} emptyLabel="No matching nodes." />)
+    fireEvent.change(screen.getByLabelText("Filter tree nodes"), { target: { value: "dashboard" } })
+    expect(screen.getByText("DashboardPage")).toBeTruthy()
+    expect(screen.queryByText("RootLayout")).toBeTruthy()
+    fireEvent.change(screen.getByLabelText("Filter tree nodes"), { target: { value: "zzz-no-match" } })
+    expect(screen.getByText("No matching nodes.")).toBeTruthy()
+  })
+
   it("example and variants are wired", () => {
     render(<Example />)
     fireEvent.click(screen.getByRole("treeitem", { name: /Providers/ }))

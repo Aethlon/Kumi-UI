@@ -84,7 +84,7 @@ function ReportPanel({
           <div className="flex min-w-0 flex-col gap-3 sm:flex-row">
             <nav
               aria-label="Report sections"
-              className="flex shrink-0 flex-wrap gap-1.5 sm:w-44 sm:flex-col sm:flex-nowrap"
+              className="s02-list-in flex shrink-0 flex-wrap gap-1.5 sm:w-44 sm:flex-col sm:flex-nowrap"
             >
               {sections.map((section, index) => {
                 const isActive = section.id === activeSection.id
@@ -97,7 +97,7 @@ function ReportPanel({
                     data-active={isActive || undefined}
                     onClick={() => select(section.id)}
                     className={cn(
-                      "inline-flex min-h-10 min-w-0 items-center gap-2 rounded-lg px-2.5 py-1.5 text-left text-sm font-normal transition-colors duration-200 ease-[var(--ease-snappy)] outline-none focus-visible:ring-3 focus-visible:ring-ring/50 motion-reduce:transition-none sm:min-h-7 sm:w-full",
+                      "inline-flex min-h-11 min-w-0 items-center gap-2 rounded-lg px-2.5 py-1.5 text-left text-sm font-normal transition-[background-color,color,transform] duration-200 ease-[var(--ease-snappy)] outline-none focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-[0.98] motion-reduce:transition-none motion-reduce:active:scale-100 sm:min-h-7 sm:w-full",
                       isActive
                         ? "bg-primary text-primary-foreground"
                         : "bg-muted/40 text-muted-foreground hover:bg-accent hover:text-foreground",
@@ -120,7 +120,7 @@ function ReportPanel({
               data-slot="report-panel-body"
               tabIndex={0}
               aria-label={`${activeSection.title} section content`}
-              className="max-h-80 min-w-0 flex-1 overflow-y-auto rounded-lg bg-muted/35 px-4 py-3 outline-none focus-visible:ring-3 focus-visible:ring-ring/50 motion-safe:animate-[s02-list-in_220ms_var(--ease-snappy)] motion-reduce:animate-none sm:max-h-96"
+              className="max-h-80 min-w-0 flex-1 overflow-y-auto overscroll-contain rounded-lg bg-muted/35 px-4 py-3 outline-none focus-visible:ring-3 focus-visible:ring-ring/50 motion-safe:animate-[s02-list-in_220ms_var(--ease-snappy)] motion-reduce:animate-none sm:max-h-96"
             >
               <p className="text-sm font-semibold text-foreground">
                 {activeSection.title}
@@ -143,7 +143,7 @@ function ReportPanel({
               variant="ghost"
               disabled={!hasPrev}
               onClick={() => step(-1)}
-              className="min-h-10 gap-1.5 sm:min-h-7"
+              className="min-h-11 gap-1.5 sm:min-h-7"
             >
               <ArrowLeft size={12} weight="light" aria-hidden data-icon="inline-start" />
               Previous section
@@ -154,7 +154,7 @@ function ReportPanel({
               variant="secondary"
               disabled={!hasNext}
               onClick={() => step(1)}
-              className="min-h-10 gap-1.5 sm:min-h-7"
+              className="min-h-11 gap-1.5 sm:min-h-7"
             >
               Next section
               <ArrowRight size={12} weight="light" aria-hidden data-icon="inline-end" />

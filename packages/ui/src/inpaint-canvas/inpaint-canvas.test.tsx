@@ -33,6 +33,25 @@ describe("InpaintCanvas", () => {
     expect(screen.getByText("MASK READY")).toBeTruthy()
   })
 
+  it("paints a continuous stroke with arrow keys on the focused surface", () => {
+    const { container } = render(<InpaintCanvas title="Sky" />)
+    const surface = container.querySelector(
+      '[data-slot="inpaint-canvas-surface"]',
+    ) as HTMLElement
+    fireEvent.keyDown(surface, { key: "ArrowRight" })
+    fireEvent.keyDown(surface, { key: "ArrowDown" })
+    fireEvent.keyDown(surface, { key: "ArrowRight" })
+    expect(screen.getByText("1 STROKE")).toBeTruthy()
+    const mask = container.querySelector('[data-slot="inpaint-canvas-mask"]')
+    expect(mask?.querySelectorAll("polyline").length).toBe(1)
+  })
+
+  it("gives Clear and Apply 44px targets", () => {
+    render(<InpaintCanvas title="Sky" />)
+    expect(screen.getByRole("button", { name: /clear/i }).className).toContain("min-h-11")
+    expect(screen.getByRole("button", { name: /apply mask/i }).className).toContain("min-h-11")
+  })
+
   it("clears painted strokes", () => {
     const { container } = render(<InpaintCanvas title="Sky" />)
     paint(container)

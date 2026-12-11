@@ -74,8 +74,10 @@ position; pressing play at the end restarts from zero.
 - The slim `Progress` mirror is `aria-hidden`; the slider is the source of
   truth for assistive tech.
 - Focus rings use `focus-visible:ring-3 focus-visible:ring-ring/50`.
-- Bar/cursor transitions collapse under `prefers-reduced-motion`
+- The waveform is at least 44px tall and the play control is 44px, so seeking and toggling stay touch-friendly at 390px.
+- Bars enter once as a staged list (`s02-list-in`, ≤300ms total); bar/cursor transitions collapse under `prefers-reduced-motion`
   (`motion-reduce:transition-none`); the track still seeks and plays.
+- The live state is the printed word (`Playing` / `Paused` / `Ended` / `Ready`) beside an emerald dot while playing — never colour alone.
 
 ## Do / Don't
 

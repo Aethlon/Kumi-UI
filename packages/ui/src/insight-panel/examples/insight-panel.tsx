@@ -2,6 +2,51 @@ import * as React from "react"
 
 import { InsightPanel, type InsightPanelItem } from "@kumi/ui/insight-panel"
 
+/* Living preview: a calm autoplay of the primary state change. It pauses on
+   hover/focus, hands over permanently on the first user interaction, and
+   stays static under prefers-reduced-motion. */
+function useLivingLoop(step: () => void, intervalMs = 2600) {
+  const stepRef = React.useRef(step)
+  stepRef.current = step
+  const [paused, setPaused] = React.useState(false)
+  const [engaged, setEngaged] = React.useState(false)
+  const [reduced, setReduced] = React.useState(false)
+
+  React.useEffect(() => {
+    const query = window.matchMedia?.("(prefers-reduced-motion: reduce)")
+    if (!query) return undefined
+    const sync = () => setReduced(query.matches)
+    sync()
+    query.addEventListener?.("change", sync)
+    return () => query.removeEventListener?.("change", sync)
+  }, [])
+
+  React.useEffect(() => {
+    if (paused || engaged || reduced) return undefined
+    const timer = window.setInterval(() => stepRef.current(), intervalMs)
+    return () => window.clearInterval(timer)
+  }, [paused, engaged, reduced, intervalMs])
+
+  const handOver = () => setEngaged(true)
+
+  return {
+    handOver,
+    loopProps: {
+      "data-autoplay": engaged ? "handed-over" : reduced ? "static" : paused ? "paused" : "on",
+      onPointerEnter: () => setPaused(true),
+      onPointerLeave: () => setPaused(false),
+      onFocusCapture: () => setPaused(true),
+      onBlurCapture: (event: React.FocusEvent) => {
+        if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setPaused(false)
+      },
+      onPointerDown: handOver,
+      onKeyDown: (event: React.KeyboardEvent) => {
+        if (event.key !== "Tab") handOver()
+      },
+    },
+  }
+}
+
 const ITEMS: InsightPanelItem[] = [
   {
     id: "i1",
@@ -50,21 +95,40 @@ const ITEMS: InsightPanelItem[] = [
   },
 ]
 
+const STAGES = [
+  { filter: "all", selectedId: "i1" },
+  { filter: "growth", selectedId: "i2" },
+  { filter: "risk", selectedId: "i5" },
+  { filter: "all", selectedId: "i3" },
+] as const
+
 export default function InsightPanelDemo() {
-  const [selectedId, setSelectedId] = React.useState<string | undefined>("i1")
+  const [stage, setStage] = React.useState(0)
+  const [filterOverride, setFilterOverride] = React.useState<string | null>(null)
+  const [selectedOverride, setSelectedOverride] = React.useState<string | null>(null)
+  const loop = useLivingLoop(() => {
+    setFilterOverride(null)
+    setSelectedOverride(null)
+    setStage((value) => (value + 1) % STAGES.length)
+  })
+  const current = STAGES[stage] ?? STAGES[0]
+  const filter = filterOverride ?? current.filter
+  const selectedId = selectedOverride ?? current.selectedId
   const selected = ITEMS.find((item) => item.id === selectedId)
 
   return (
-    <div className="grid w-full max-w-xl gap-3">
+    <div {...loop.loopProps} className="grid w-full max-w-xl gap-3">
       <InsightPanel
         title="Insights"
         subtitle="Generated from the latest run"
         items={ITEMS}
+        filter={filter}
+        onFilterChange={(next) => setFilterOverride(next)}
         selectedId={selectedId}
-        onSelect={(item) => setSelectedId(item.id)}
+        onSelect={(item) => setSelectedOverride(item.id)}
       />
-      <p className="font-dotmatrix text-[0.65rem] text-muted-foreground uppercase">
-        Selected: {selected ? selected.id : "none"}
+      <p aria-live="polite" className="font-dotmatrix text-[0.65rem] text-muted-foreground uppercase">
+        Selected: {selected ? selected.id : "none"} · Filter: {filter}
       </p>
     </div>
   )

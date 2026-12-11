@@ -59,18 +59,20 @@ export function ThemeProvider({
       theme,
       setTheme: setThemeState,
       toggleTheme: () => {
+        setThemeState((t) => (t === "dark" ? "light" : "dark"))
         // Suppress per-element color transitions for two frames so the flip
         // is instant instead of animating hundreds of elements at once.
-        if (typeof document !== "undefined") {
-          const root = document.documentElement
-          root.dataset.themeSwitching = "true"
-          window.requestAnimationFrame(() => {
-            window.requestAnimationFrame(() => {
-              delete root.dataset.themeSwitching
-            })
-          })
+        if (typeof document === "undefined") return
+        const root = document.documentElement
+        root.dataset.themeSwitching = "true"
+        const clear = () => {
+          delete root.dataset.themeSwitching
         }
-        setThemeState((t) => (t === "dark" ? "light" : "dark"))
+        if (typeof window !== "undefined" && typeof window.requestAnimationFrame === "function") {
+          window.requestAnimationFrame(() => window.requestAnimationFrame(clear))
+        } else {
+          clear()
+        }
       },
     }),
     [theme],

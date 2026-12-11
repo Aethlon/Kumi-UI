@@ -1,7 +1,4 @@
-/* Generated smoke test: renders the canonical example from ./examples in
-   jsdom and checks that its aria references resolve. Regenerate with
-   node tooling/scripts/generate-contract-modules.mjs. */
-import { render } from "@testing-library/react"
+import { fireEvent, render, screen } from "@testing-library/react"
 import { describe, expect, it } from "vitest"
 
 import Example from "./examples/toolbar"
@@ -12,6 +9,9 @@ describe("toolbar", () => {
   it("renders its canonical example", () => {
     const { container } = render(<Story />)
     expect(container).toBeTruthy()
+    const toolbar = screen.getByRole("toolbar", { name: "Selection actions" })
+    expect(toolbar).toBeTruthy()
+    expect(toolbar.getAttribute("aria-orientation")).toBe("horizontal")
   })
 
   it("keeps aria references resolvable", () => {
@@ -26,5 +26,29 @@ describe("toolbar", () => {
         }
       }
     }
+  })
+
+  it("scrolls inside its own container at 390px without a hover-only lift", () => {
+    render(<Story />)
+    const toolbar = screen.getByRole("toolbar", { name: "Selection actions" })
+    expect(toolbar.className).toContain("overflow-x-auto")
+    expect(toolbar.className).toContain("overscroll-contain")
+    expect(toolbar.className).not.toContain("hover:-translate-y-px")
+    expect(screen.getByRole("separator")).toBeTruthy()
+  })
+
+  it("moves the pressed action on click (state, not timing)", () => {
+    render(<Story />)
+    expect(screen.getByRole("button", { name: /approve/i })).toHaveAttribute("aria-pressed", "true")
+    fireEvent.click(screen.getByRole("button", { name: /duplicate/i }))
+    expect(screen.getByRole("button", { name: /duplicate/i })).toHaveAttribute(
+      "aria-pressed",
+      "true",
+    )
+    expect(screen.getByRole("button", { name: /approve/i })).toHaveAttribute(
+      "aria-pressed",
+      "false",
+    )
+    expect(screen.getByText("ACTION / DUPLICATE")).toBeTruthy()
   })
 })

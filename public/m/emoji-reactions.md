@@ -33,7 +33,8 @@ The add button exposes `aria-haspopup`/`aria-expanded`; picker entries are menu 
 ## Micro-interactions
 
 - Holding an existing reaction chip for 500ms opens the picker instead of toggling (brand progress hairline under the chips; the following click is swallowed). Clicking still toggles, the Add reaction button is the visible/keyboard path, and `Shift+F10` on a focused chip opens the picker too. Drift past 8px or Escape cancels a hold.
-- Escape closes an open picker. Picker entries and the Add button are 44px on touch with 120ms press polish; the panel pops in on open and counts/glyphs animate as in `MessageReactions`.
+- Escape closes an open picker (from the picker or anywhere in the component). Picker entries and the Add button are 44px on touch with 120ms press polish.
+- The picker is a floating surface: it stages in with `data-open:s02-menu-in` and out with `data-closed:s02-menu-out`, staying mounted (inert and `aria-hidden`) through its 200ms exit before unmounting, so closing never snaps. Reduced motion collapses both to the end state.
 
 ## When to use
 

@@ -35,6 +35,10 @@ export default function FileUploadDemo() {
 - Focus rings stay visible; placeholder text is never the only label.
 - Keyboard: `Tab` — Move between fields; `↑ ↓` — Step values in numeric and list controls.
 
+## Motion & touch
+
+The dropzone carries `data-dragging` while a drag is over it (brand-tinted border, icon lifts, eased `--ease-snappy` press), the queued-file count is a polite live region that pops on change, and the file list reveals through a staged `grid-rows 0fr -> 1fr` container with an `s02-list-in` stagger. Remove buttons are 44px targets with hover/focus equivalents. An optional controlled `files` prop (paired with the existing `onFilesChange`) lets consumers own the queue; omitting it keeps the built-in uncontrolled list. Motion collapses under `prefers-reduced-motion`. The example autoplays a calm 2.6s cycle adding files, pauses on hover/focus, and hands over permanently on first interaction.
+
 ## Motion
 
 - Focus and hover transitions run at duration-micro with ease-snappy; invalid state swaps the ring, not the layout.

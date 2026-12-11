@@ -84,11 +84,28 @@ describe("tree-view", () => {
     expect(onLongPress).toHaveBeenCalledTimes(1)
   })
 
+  it("marks the selected row with data-selected and a brand indicator", () => {
+    const { container } = render(<TreeView nodes={NODES} defaultExpanded={["src"]} defaultSelected="app" />)
+    const row = screen.getByRole("treeitem", { name: /App\.tsx/ })
+    expect(row.getAttribute("data-selected")).toBe("true")
+    expect(row.className).toContain("focus-visible:ring-3")
+    expect(container.querySelector('[data-slot="tree-view-selection-indicator"]')?.className).toContain(
+      "bg-brand",
+    )
+    expect(screen.getByRole("treeitem", { name: /^src/ }).getAttribute("data-selected")).toBeNull()
+  })
+
+  it("living example carries the autoplay hook", () => {
+    const { container } = render(<Story />)
+    expect(container.querySelector('[data-autoplay]')).toBeTruthy()
+  })
+
   it("expands a folder on click with an animated group", () => {
     const { container } = render(<TreeView nodes={NODES} />)
     expect(screen.queryByRole("treeitem", { name: /App\.tsx/ })).toBeNull()
     fireEvent.click(screen.getByRole("treeitem", { name: /^src/ }))
     expect(screen.getByRole("treeitem", { name: /App\.tsx/ })).toBeTruthy()
     expect(container.querySelector('[data-slot="tree-view"] .s02-list-in')).toBeTruthy()
+    expect(container.querySelector('[data-slot="tree-view"] [role="group"]')?.getAttribute("data-open")).toBe("")
   })
 })

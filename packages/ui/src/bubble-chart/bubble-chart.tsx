@@ -181,10 +181,16 @@ function BubbleChart({
                   onFocus={() => setActive(index)}
                   onBlur={() => setActive(null)}
                   onClick={() => setActive(index)}
+                  onKeyDown={(event) => {
+                    if (event.key === "Enter" || event.key === " ") {
+                      event.preventDefault()
+                      setActive(index)
+                    }
+                  }}
                   className="cursor-pointer transition-opacity duration-200 ease-[var(--ease-snappy)] outline-none focus-visible:outline-2 focus-visible:outline-ring motion-reduce:transition-none"
                   opacity={dimmed ? 0.4 : 1}
                 >
-                  <circle cx={cx} cy={cy} r={radiusFor(datum.size) + 6} fill="transparent" />
+                  <circle cx={cx} cy={cy} r={radiusFor(datum.size) + 10} fill="transparent" />
                   <circle
                     cx={cx}
                     cy={cy}
@@ -193,7 +199,8 @@ function BubbleChart({
                     fillOpacity={isActive ? 0.9 : 0.65}
                     stroke={colorAt(datum, index)}
                     strokeWidth={1.5}
-                    className="motion-safe:transition-[r] motion-safe:duration-200 motion-safe:ease-[var(--ease-snappy)] motion-reduce:transition-none"
+                    style={{ transitionDelay: `${Math.min(index * 24, 240)}ms` }}
+                    className="motion-safe:transition-[r] motion-safe:duration-300 motion-safe:ease-[var(--ease-smooth)] motion-reduce:transition-none"
                   />
                   {isActive || data.length <= 6 ? (
                     <text
@@ -234,7 +241,7 @@ function BubbleChart({
                   onFocus={() => setActive(index)}
                   onBlur={() => setActive(null)}
                   onClick={() => setActive(index)}
-                  className="inline-flex max-w-full items-center gap-1.5 rounded-md px-1.5 py-1 text-xs font-normal text-muted-foreground transition-colors duration-150 ease-[var(--ease-snappy)] outline-none hover:bg-accent hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 motion-reduce:transition-none"
+                  className="inline-flex min-h-11 max-w-full items-center gap-1.5 rounded-md px-2 py-1 text-xs font-normal text-muted-foreground transition-[background-color,color,transform] duration-150 ease-[var(--ease-snappy)] outline-none hover:bg-accent hover:text-foreground focus-visible:bg-accent focus-visible:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-[0.98] motion-reduce:transition-none"
                 >
                   <span
                     aria-hidden

@@ -32,6 +32,11 @@ import { UnifiedDiff } from "@kumi/ui/unified-diff"
 - Gutter numbers and `+`/`−` glyphs are `aria-hidden`; row tone is always paired with the sign glyph, never colour alone.
 - The body is labelled ("Unified diff for `<filename>`") and scrolls internally, so 390px stages never widen.
 
+## Motion
+
+- Rows stagger in once per file (`s02-list-in`, ≤300ms, keyed by filename and change counts); the `+n` / `−n` badges re-key with a check pop when counts change.
+- Row hover/focus-within tones are 150ms `--ease-snappy` tweens and collapse under `prefers-reduced-motion`.
+
 ## Do / Don't
 
 - Do reach for `unified-diff` when you have raw patch text and want the classic stacked layout.

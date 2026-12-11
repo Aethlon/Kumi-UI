@@ -36,10 +36,16 @@ function JobRow({
   const status = job.status ?? "scheduled"
   const interactive = Boolean(onJobClick)
   const classes =
-    "flex w-full min-w-0 items-start gap-1.5 rounded-md border border-border/35 bg-muted/40 px-1.5 py-1 text-left transition-colors duration-150 ease-[var(--ease-snappy)] hover:bg-accent focus-visible:ring-3 focus-visible:ring-ring/50 motion-reduce:transition-none"
+    "flex min-h-11 w-full min-w-0 items-start gap-1.5 rounded-md border border-border/35 bg-muted/40 px-1.5 py-1 text-left transition-[background-color,color,transform] duration-200 ease-[var(--ease-snappy)] hover:bg-accent focus-visible:bg-accent focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none active:scale-[0.98] motion-reduce:transition-none motion-reduce:active:scale-100"
   const inner = (
     <>
-      <span aria-hidden="true" className={cn("mt-1 size-1.5 shrink-0 rounded-full", STATUS_DOT[status])} />
+      <span
+        aria-hidden="true"
+        className={cn(
+          "mt-1 size-1.5 shrink-0 rounded-full transition-[background-color] duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none",
+          STATUS_DOT[status],
+        )}
+      />
       <span className="flex min-w-0 flex-1 flex-col">
         <span className="truncate text-xs text-foreground">{job.title}</span>
         <span className="font-dotmatrix text-xs text-muted-foreground tabular-nums">

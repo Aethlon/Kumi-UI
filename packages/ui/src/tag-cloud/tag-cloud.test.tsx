@@ -30,6 +30,16 @@ describe("TagCloud", () => {
     expect(link.getAttribute("href")).toBe("/tags/a11y")
   })
 
+  it("marks the selected link tag current and sizes tags for touch", () => {
+    render(<TagCloud tags={tags} defaultSelectedId="a11y" />)
+    const link = screen.getByRole("link", { name: /a11y/ })
+    expect(link.getAttribute("aria-current")).toBe("true")
+    expect(link.className).toContain("min-h-11")
+    const button = screen.getByRole("button", { name: /react, 42 items/ })
+    expect(button.className).toContain("min-h-11")
+    expect(button.className).toContain("active:scale-[0.98]")
+  })
+
   it("renders an empty state with no tags", () => {
     render(<TagCloud tags={[]} />)
     expect(screen.getByText("No tags yet.")).toBeTruthy()

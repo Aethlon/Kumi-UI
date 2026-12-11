@@ -29,21 +29,24 @@ export const characterPortraitVariants = cva(
   },
 )
 
-export const characterMoodDotVariants = cva("size-2 shrink-0 rounded-full", {
-  variants: {
-    mood: {
-      cheerful: "bg-rx-emerald",
-      calm: "bg-rx-sky",
-      focused: "bg-brand",
-      weary: "bg-rx-amber",
-      mischievous: "bg-rx-violet",
+export const characterMoodDotVariants = cva(
+  "size-2 shrink-0 rounded-full transition-[background-color] duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none",
+  {
+    variants: {
+      mood: {
+        cheerful: "bg-rx-emerald",
+        calm: "bg-rx-sky",
+        focused: "bg-brand",
+        weary: "bg-rx-amber",
+        mischievous: "bg-rx-violet",
+      },
     },
+    defaultVariants: { mood: "calm" },
   },
-  defaultVariants: { mood: "calm" },
-})
+)
 
 export const characterTraitChipVariants = cva(
-  "inline-flex h-7 items-center gap-1 rounded-lg border px-2 text-xs font-normal whitespace-nowrap transition-[background-color,color,border-color,transform] duration-200 ease-[var(--ease-snappy)] outline-none hover:-translate-y-px focus-visible:ring-3 focus-visible:ring-ring/50 motion-reduce:transform-none",
+  "inline-flex h-7 items-center gap-1 rounded-lg border px-2 text-xs font-normal whitespace-nowrap transition-[background-color,color,border-color,transform] duration-200 ease-[var(--ease-snappy)] outline-none pointer-coarse:min-h-11 hover:-translate-y-px focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-[0.98] motion-reduce:transform-none",
   {
     variants: {
       active: {

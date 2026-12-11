@@ -47,4 +47,25 @@ describe("ChartZoom", () => {
     render(<ChartZoom data={[]} />)
     expect(screen.getByText(/No data to zoom/)).toBeTruthy()
   })
+
+  it("grows bars from zero on mount and gives controls a 44px press target", () => {
+    render(<ChartZoom data={DATA} />)
+    const zoomIn = screen.getByRole("button", { name: "Zoom in" })
+    expect(zoomIn.className).toContain("size-11")
+    expect(zoomIn.className).toContain("active:scale-[0.98]")
+    const bars = document.querySelectorAll("[data-chart-zoom-bar]")
+    expect(bars.length).toBe(DATA.length)
+    expect((bars[0] as HTMLElement).style.transitionDelay).toBe("0ms")
+    expect((bars[bars.length - 1] as HTMLElement).style.transitionDelay).toBe(
+      `${Math.min((DATA.length - 1) * 20, 240)}ms`,
+    )
+  })
+
+  it("reveals pan controls with a staged pop once zoomed", () => {
+    render(<ChartZoom data={DATA} />)
+    expect(screen.queryByRole("group", { name: "Pan controls" })).toBeNull()
+    fireEvent.click(screen.getByRole("button", { name: "Zoom in" }))
+    const pan = screen.getByRole("group", { name: "Pan controls" })
+    expect(pan.className).toContain("s02-pop-in")
+  })
 })

@@ -138,6 +138,7 @@ function BlockBuilder({
             size="sm"
             aria-pressed={device === "desktop"}
             onClick={() => updateDevice("desktop")}
+            className="min-h-11 focus-visible:ring-3 focus-visible:ring-ring/50"
           >
             <Desktop size={14} weight="light" aria-hidden />
             Desktop
@@ -148,6 +149,7 @@ function BlockBuilder({
             size="sm"
             aria-pressed={device === "mobile"}
             onClick={() => updateDevice("mobile")}
+            className="min-h-11 focus-visible:ring-3 focus-visible:ring-ring/50"
           >
             <DeviceMobile size={14} weight="light" aria-hidden />
             Mobile
@@ -171,7 +173,7 @@ function BlockBuilder({
               type="button"
               variant="secondary"
               size="sm"
-              className="justify-start sm:w-full"
+              className="min-h-11 justify-start focus-visible:ring-3 focus-visible:ring-ring/50 sm:w-full"
               onClick={() => handleAdd(item.type)}
             >
               <Plus size={14} weight="light" aria-hidden />
@@ -187,11 +189,11 @@ function BlockBuilder({
             className={blockBuilderCanvasVariants({ device })}
           >
             {blocks.length === 0 ? (
-              <p className="px-2 py-8 text-center text-sm font-normal text-muted-foreground">
+              <p className="s02-pop-in px-2 py-8 text-center text-sm font-normal text-muted-foreground motion-reduce:animate-none">
                 No blocks yet. Add one from the palette.
               </p>
             ) : (
-              <ul aria-label="Page blocks" className="flex flex-col gap-2">
+              <ul aria-label="Page blocks" className="s02-list-in flex flex-col gap-2">
                 {blocks.map((block, index) => {
                   const label = BLOCK_LABEL[block.type]
                   return (
@@ -200,7 +202,7 @@ function BlockBuilder({
                       data-slot="block-builder-block"
                       data-type={block.type}
                       data-visible={block.visible}
-                      className="flex items-center gap-1.5 rounded-lg border border-border/35 bg-card px-2 py-2 sm:gap-2"
+                      className="flex items-center gap-1.5 rounded-lg border border-border/35 bg-card px-2 py-2 transition-colors duration-200 ease-[var(--ease-snappy)] hover:bg-muted/40 focus-within:bg-muted/40 motion-reduce:transition-none sm:gap-2"
                     >
                       <span
                         aria-hidden
@@ -222,6 +224,14 @@ function BlockBuilder({
                           visible: block.visible,
                         })}
                       >
+                        <span
+                          aria-hidden
+                          data-slot="block-builder-visibility-dot"
+                          className={cn(
+                            "size-1.5 shrink-0 rounded-full transition-colors duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none",
+                            block.visible ? "bg-rx-emerald" : "bg-muted-foreground/40",
+                          )}
+                        />
                         <span className="min-w-0 truncate text-sm font-normal text-foreground">
                           {label}
                           {block.visible ? null : <span className="sr-only"> (hidden)</span>}
@@ -239,6 +249,7 @@ function BlockBuilder({
                           aria-label={`Move ${label} block up`}
                           disabled={index === 0}
                           onClick={() => handleMove(index, -1)}
+                          className="min-h-11 min-w-11 focus-visible:ring-3 focus-visible:ring-ring/50"
                         >
                           <CaretUp size={14} weight="light" aria-hidden />
                         </Button>
@@ -249,17 +260,20 @@ function BlockBuilder({
                           aria-label={`Move ${label} block down`}
                           disabled={index === blocks.length - 1}
                           onClick={() => handleMove(index, 1)}
+                          className="min-h-11 min-w-11 focus-visible:ring-3 focus-visible:ring-ring/50"
                         >
                           <CaretDown size={14} weight="light" aria-hidden />
                         </Button>
                       </span>
 
-                      <Switch
-                        size="sm"
-                        checked={block.visible}
-                        aria-label={`Show ${label} block`}
-                        onCheckedChange={(checked) => handleToggleVisible(block.id, checked)}
-                      />
+                      <span className="inline-flex min-h-11 shrink-0 items-center">
+                        <Switch
+                          size="sm"
+                          checked={block.visible}
+                          aria-label={`Show ${label} block`}
+                          onCheckedChange={(checked) => handleToggleVisible(block.id, checked)}
+                        />
+                      </span>
 
                       <Button
                         type="button"
@@ -267,6 +281,7 @@ function BlockBuilder({
                         size="icon-sm"
                         aria-label={`Remove ${label} block`}
                         onClick={() => handleRemove(block.id)}
+                        className="min-h-11 min-w-11 focus-visible:ring-3 focus-visible:ring-ring/50"
                       >
                         <X size={14} weight="light" aria-hidden />
                       </Button>

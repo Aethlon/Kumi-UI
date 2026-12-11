@@ -27,7 +27,7 @@ Dense asset rows: checkbox, thumbnail, name, kind badge, and dotmatrix size / mo
 
 ## Motion
 
-- Row hover is a colour tween (`--ease-snappy`), collapsed under `prefers-reduced-motion`.
+- Rows enter once as a staged list (`s02-list-in`, ≤300ms total); row hover/focus-within is a colour tween (`--ease-snappy`), collapsed under `prefers-reduced-motion`. Checkboxes sit in 44px hit areas even though the glyph stays small.
 
 ## Do / don't
 

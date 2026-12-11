@@ -71,3 +71,16 @@ Items without `src` (or whose thumb fails to load) render a matte `bg-muted` pla
 - Do keep `kind` values consistent if you filter by kind in your own chrome (as the example does).
 - Don't put interactive controls inside a tile button; report selection through `onSelectedIdChange` and render actions beside the gallery.
 - Don't rely on the caption bar alone for essential copy — it is hover/focus-revealed by design.
+
+## Interaction
+
+- State changes are eased tweens (150–300ms); nothing snaps and no animation
+  blocks input.
+- Interactive targets are at least 44px tall with focus-equivalent states —
+  no hover-only affordances, and nothing overflows horizontally at 390px.
+- Status and kind colours sit on indicators only and always pair with a
+  printed word.
+- The example is a living demo: it autoplays its primary state roughly every
+  2.6s, pauses on hover/focus, hands over permanently on first interaction,
+  cleans up its timers on unmount, and renders a static representative state
+  under `prefers-reduced-motion`.

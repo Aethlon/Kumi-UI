@@ -32,3 +32,9 @@ Navigation list with a determinate progress bar header (step readout in dotmatri
 
 - Do pass `value` when completion is not purely index-based.
 - Don't hide the current item label; it anchors the header readout.
+
+## Interaction
+
+- The progress fill tweens its width over 500ms `--ease-smooth` in `--brand`; complete steps show an emerald check (a colored indicator always paired with the SR-only printed words "complete," / "current step,").
+- Clickable items are 44px tall, press to `scale(0.98)`, and tween background/color over 200ms `--ease-snappy` with a visible focus ring.
+- The example autoplays the current step every 2.6s, pauses on hover/focus, and hands over permanently on first interaction; reduced motion renders the static end state.

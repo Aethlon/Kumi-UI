@@ -31,6 +31,11 @@ import { FlagToggle } from "@kumi/ui/flag-toggle"
 - State is never colour alone: the dotmatrix `ON`/`OFF` text sits beside the switch and updates politely (`aria-live`).
 - Matte hairline row (`border-border/35`) stays usable at 390px; truncate long labels/keys rather than overflowing.
 
+## Motion
+
+- The flag glyph, status dot and printed ON/OFF word tween together on every flip, and the row tints on hover/focus-within. The example toggles the flag every 2.6s, pauses on hover/focus, and hands over on the first press.
+
+
 ## Do / Don't
 
 - Do set `label` to the human flag name and `flagKey` to the stable machine key.

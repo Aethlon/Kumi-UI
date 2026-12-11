@@ -37,8 +37,8 @@ export interface WordCloudProps extends Omit<
    other, ordered by weight (heaviest first) and capped so large clouds never
    drag. Transform/opacity/filter only - the flex layout is reserved from the
    first frame. */
-const ENTER_STAGGER_SECONDS = 0.035
-const ENTER_STAGGER_CAP_SECONDS = 0.4
+const ENTER_STAGGER_SECONDS = 0.03
+const ENTER_STAGGER_CAP_SECONDS = 0.24
 const SHEEN_SECONDS = 1.1
 
 /* Count Up for the readout weight: a 320ms eased tween between the previous
@@ -181,10 +181,11 @@ function WordCloud({
               animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
               transition={{
                 ...easeSmooth,
+                duration: 0.3,
                 delay: Math.min(rank * ENTER_STAGGER_SECONDS, ENTER_STAGGER_CAP_SECONDS),
               }}
               className={cn(
-                "group leading-none font-normal transition-[color] duration-[var(--duration-micro)] ease-[var(--ease-snappy)] focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-none",
+                "group inline-flex min-h-11 items-center justify-center px-2 leading-none font-normal transition-[color,transform] duration-[var(--duration-micro)] ease-[var(--ease-snappy)] focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-none active:scale-[0.98] motion-reduce:active:scale-100",
                 variant === "mono" && "font-dotmatrix",
                 isSelected
                   ? "text-brand underline decoration-brand underline-offset-4"
@@ -195,7 +196,7 @@ function WordCloud({
                       : "text-muted-foreground hover:text-foreground",
               )}
             >
-              <span className="inline-block transition-transform duration-[var(--duration-micro)] ease-[var(--ease-snappy)] motion-safe:group-hover:-translate-y-px motion-reduce:transition-none">
+              <span className="inline-block transition-transform duration-[var(--duration-micro)] ease-[var(--ease-snappy)] motion-safe:group-hover:-translate-y-px motion-safe:group-focus-visible:-translate-y-px motion-reduce:transition-none">
                 {sheen ? (
                   <motion.span
                     data-word-sheen

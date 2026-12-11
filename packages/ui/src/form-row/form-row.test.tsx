@@ -28,6 +28,12 @@ describe("FormRow", () => {
     expect(slot?.getAttribute("data-columns")).toBe("three")
   })
 
+  it("keeps every child shrinkable so long content cannot overflow at 390px", () => {
+    const { container } = render(<FormRow>cell</FormRow>)
+    const slot = container.querySelector('[data-slot="form-row"]')
+    expect(slot?.className).toContain("[&>*]:min-w-0")
+  })
+
   it("merges a custom className after the variants", () => {
     const { container } = render(<FormRow className="mt-2">x</FormRow>)
     expect(container.querySelector('[data-slot="form-row"]')?.className).toContain("mt-2")

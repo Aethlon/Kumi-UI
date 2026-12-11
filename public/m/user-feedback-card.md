@@ -25,6 +25,8 @@ export default function UserFeedbackCardDemo() {
 
 ## API
 
+- `defaultRating` — number (0–5). Initial star rating when uncontrolled; submit stays disabled at 0.
+- `defaultComment` — string. Initial comment text when uncontrolled.
 - `className` — string. Additional classes merged onto the root element.
 - `children` — ReactNode. Content rendered inside the component, where it accepts children.
 - Native props — standard HTML attributes for the underlying element (such as `id`, `aria-label`, and event handlers) are forwarded where the component renders a native element.

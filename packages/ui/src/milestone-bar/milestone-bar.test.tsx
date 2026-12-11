@@ -42,10 +42,18 @@ describe("MilestoneBar", () => {
     expect(screen.getByText("No milestones yet.")).toBeTruthy()
   })
 
-  it("renders its interactive example", () => {
-    render(<Example />)
+  it("gives diamonds a 44px touch target", () => {
+    render(<MilestoneBar label="Launch plan" milestones={MILESTONES} />)
+    const diamond = screen.getByRole("button", { name: "Beta, current, 20 Mar" })
+    expect(diamond.className).toContain("size-11")
+  })
+
+  it("renders its living example and follows diamond clicks", () => {
+    const { container } = render(<Example />)
     expect(screen.getByRole("button", { name: "Closed beta, current, 20 Mar" })).toBeTruthy()
-    fireEvent.click(screen.getByRole("button", { name: "Dates shown" }))
-    expect(screen.getByRole("button", { name: "Dates hidden" })).toBeTruthy()
+    expect(screen.getByRole("button", { name: "Closed beta, current, 20 Mar" }).getAttribute("aria-pressed")).toBe("true")
+    fireEvent.click(screen.getByRole("button", { name: "Public launch, upcoming, 02 May" }))
+    expect(screen.getByRole("button", { name: "Public launch, upcoming, 02 May" }).getAttribute("aria-pressed")).toBe("true")
+    expect(container.querySelector("[data-autoplay]")?.getAttribute("data-autoplay")).toBe("handed-over")
   })
 })

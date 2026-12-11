@@ -1,3 +1,4 @@
+import * as React from "react"
 import {
   Area,
   AreaChart,
@@ -147,6 +148,27 @@ function TokenForecast({
 
   const isEmpty = history.length === 0 && forecast.length === 0
 
+  /* Charts animate once on mount (§4): a short eased draw, off entirely
+     under prefers-reduced-motion (final values render immediately). */
+  const [reduceMotion, setReduceMotion] = React.useState(
+    () =>
+      typeof window !== "undefined" &&
+      typeof window.matchMedia === "function" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches,
+  )
+  React.useEffect(() => {
+    if (typeof window.matchMedia !== "function") return
+    const query = window.matchMedia("(prefers-reduced-motion: reduce)")
+    const onChange = (event: MediaQueryListEvent) => setReduceMotion(event.matches)
+    query.addEventListener?.("change", onChange)
+    return () => query.removeEventListener?.("change", onChange)
+  }, [])
+  const chartAnimation = {
+    isAnimationActive: !reduceMotion,
+    animationDuration: 300,
+    animationEasing: "ease-out" as const,
+  }
+
   return (
     <div
       data-slot="token-forecast"
@@ -157,7 +179,10 @@ function TokenForecast({
     >
       <div className="flex flex-wrap items-baseline justify-between gap-3">
         <p className="text-sm font-normal text-foreground">{title}</p>
-        <p className="font-dotmatrix text-xs text-muted-foreground tabular-nums">
+        <p
+          key={Math.round(pace)}
+          className="font-dotmatrix text-xs text-muted-foreground tabular-nums motion-safe:animate-[s02-pop-in_200ms_var(--ease-smooth)] motion-reduce:animate-none"
+        >
           AT THIS PACE: {formatCompact(pace)}/WEEK
         </p>
       </div>
@@ -208,6 +233,8 @@ function TokenForecast({
               legendType="none"
               dot={false}
               activeDot={false}
+              {...chartAnimation}
+              animationBegin={0}
             />
             <Area
               type="monotone"
@@ -219,6 +246,8 @@ function TokenForecast({
               legendType="none"
               dot={false}
               activeDot={false}
+              {...chartAnimation}
+              animationBegin={60}
             />
             <Area
               type="monotone"
@@ -228,6 +257,8 @@ function TokenForecast({
               fill="var(--brand)"
               fillOpacity={0.08}
               dot={false}
+              {...chartAnimation}
+              animationBegin={120}
             />
             <Area
               type="monotone"
@@ -239,6 +270,8 @@ function TokenForecast({
               fillOpacity={0}
               dot={false}
               activeDot={{ r: 3, strokeWidth: 0 }}
+              {...chartAnimation}
+              animationBegin={180}
             />
           </AreaChart>
         </ChartContainer>

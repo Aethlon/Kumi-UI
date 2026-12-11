@@ -1,8 +1,11 @@
 import * as React from "react"
 
-import { Button } from "@kumi/ui/button"
-
 import { UploadProgress } from "@kumi/ui/upload-progress"
+
+const STAGES = [0, 25, 50, 75, 100] as const
+/* 5 stages × 520ms = one calm, deterministic ~2.6s loop of the primary
+   state change (the upload advancing to completion, then restarting). */
+const STEP_MS = 520
 
 function prefersReducedMotion() {
   return (
@@ -13,18 +16,20 @@ function prefersReducedMotion() {
 }
 
 export function UploadProgressExample() {
-  const [value, setValue] = React.useState(() => (prefersReducedMotion() ? 42 : 0))
-  const [cancelled, setCancelled] = React.useState(false)
+  const [stage, setStage] = React.useState(() => (prefersReducedMotion() ? 2 : 0))
   const [paused, setPaused] = React.useState(false)
+  const [stopped, setStopped] = React.useState(false)
+  const [cancelled, setCancelled] = React.useState(false)
 
   React.useEffect(() => {
-    if (cancelled || paused || value >= 100 || prefersReducedMotion()) return
+    if (paused || stopped || cancelled || prefersReducedMotion()) return
     const timer = window.setInterval(() => {
-      setValue((current) => Math.min(100, current + 4))
-    }, 140)
+      setStage((current) => (current + 1) % STAGES.length)
+    }, STEP_MS)
     return () => window.clearInterval(timer)
-  }, [cancelled, value, paused])
+  }, [paused, stopped, cancelled])
 
+  const value = STAGES[stage] ?? 0
   const done = value >= 100
 
   return (
@@ -36,6 +41,7 @@ export function UploadProgressExample() {
       onBlur={(event) => {
         if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setPaused(false)
       }}
+      onPointerDownCapture={() => setStopped(true)}
     >
       <UploadProgress
         value={value}
@@ -45,27 +51,19 @@ export function UploadProgressExample() {
         onCancel={
           cancelled || done
             ? undefined
-            : () => setCancelled(true)
+            : () => {
+                setCancelled(true)
+                setStopped(true)
+              }
         }
       >
         <span className="font-dotmatrix text-xs text-muted-foreground">
-          {done ? "DONE · 48.2 MB" : cancelled ? "PAUSED AT " + String(value) + "%" : "12.4 MB/S · ETA 8S"}
+          {done ? "DONE · 48.2 MB" : cancelled ? `PAUSED AT ${value}%` : "12.4 MB/S · ETA 8S"}
         </span>
       </UploadProgress>
-      {(cancelled || done) && (
-        <Button
-          type="button"
-          size="sm"
-          variant="outline"
-          className="min-h-11 w-fit sm:min-h-8"
-          onClick={() => {
-            setValue(0)
-            setCancelled(false)
-          }}
-        >
-          Upload again
-        </Button>
-      )}
+      <p className="text-xs font-normal text-muted-foreground">
+        The upload advances on its own; hovering pauses it and the first touch hands the demo over to you.
+      </p>
     </div>
   )
 }

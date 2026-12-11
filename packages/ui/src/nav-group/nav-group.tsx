@@ -35,6 +35,7 @@ function NavGroup({
     <div
       data-slot="nav-group"
       data-open={isOpen || undefined}
+      data-closed={!isOpen || undefined}
       className={cn(navGroupVariants({ variant, size }), className)}
       {...props}
     >
@@ -45,7 +46,7 @@ function NavGroup({
         aria-expanded={isOpen}
         aria-controls={contentId}
         onClick={toggle}
-        className="flex w-full items-center gap-2 rounded-lg py-1.5 text-left outline-none transition-colors duration-200 ease-[var(--ease-snappy)] focus-visible:ring-3 focus-visible:ring-ring/50 motion-reduce:transition-none"
+        className="flex min-h-11 w-full touch-manipulation items-center gap-2 rounded-lg py-1.5 text-left outline-none transition-[background-color,color,transform] duration-200 ease-[var(--ease-snappy)] hover:bg-accent/60 active:bg-accent active:scale-[0.99] focus-visible:ring-3 focus-visible:ring-ring/50 motion-reduce:transition-none motion-reduce:active:scale-100"
       >
         {icon ? (
           <span aria-hidden="true" className="inline-flex shrink-0 items-center text-muted-foreground">
@@ -68,16 +69,22 @@ function NavGroup({
           )}
         />
       </button>
-      {isOpen ? (
-        <div
-          id={contentId}
-          data-slot="nav-group-content"
-          role="region"
-          aria-labelledby={triggerId}
-        >
+      <div
+        id={contentId}
+        data-slot="nav-group-content"
+        data-open={isOpen || undefined}
+        data-closed={!isOpen || undefined}
+        role="region"
+        aria-labelledby={triggerId}
+        className={cn(
+          "grid transition-[grid-template-rows,opacity] duration-300 ease-[var(--ease-smooth)] motion-reduce:transition-none",
+          isOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0",
+        )}
+      >
+        <div className="min-h-0 overflow-hidden" inert={!isOpen} aria-hidden={!isOpen || undefined}>
           {children}
         </div>
-      ) : null}
+      </div>
     </div>
   )
 }

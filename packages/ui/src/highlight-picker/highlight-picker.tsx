@@ -52,7 +52,7 @@ function HighlightPicker({
         </span>
         {selected ? (
           <Badge variant="secondary" className="font-dotmatrix">
-            {selected.value}
+            {selected.label}
           </Badge>
         ) : (
           <Badge variant="outline" className="font-dotmatrix">
@@ -72,7 +72,7 @@ function HighlightPicker({
               disabled={disabled}
               onClick={() => select(mark.value)}
               className={cn(
-                "inline-flex h-8 items-center gap-1.5 rounded-lg px-2 text-xs font-normal outline-none transition-[background-color,color,transform] duration-150 ease-[var(--ease-snappy)] motion-reduce:transition-none focus-visible:ring-3 focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50",
+                "inline-flex min-h-11 touch-manipulation items-center gap-1.5 rounded-lg px-2.5 text-xs font-normal outline-none transition-[background-color,color,transform] duration-150 ease-[var(--ease-snappy)] motion-reduce:transition-none focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-[0.98] disabled:pointer-events-none disabled:opacity-50 sm:min-h-8",
                 active ? "bg-accent text-foreground shadow-[var(--shadow-surface)]" : "text-muted-foreground hover:bg-muted hover:text-foreground",
               )}
             >
@@ -83,7 +83,7 @@ function HighlightPicker({
             </button>
           )
         })}
-        <Button type="button" variant="ghost" size="sm" disabled={disabled || !current} onClick={() => select("")}>
+        <Button type="button" variant="ghost" size="sm" className="min-h-11 touch-manipulation active:scale-[0.98] sm:min-h-9" disabled={disabled || !current} onClick={() => select("")}>
           Clear
         </Button>
       </div>
@@ -91,7 +91,7 @@ function HighlightPicker({
         {at >= 0 && selected ? (
           <>
             {text.slice(0, at)}
-            <mark className={cn("rounded-sm px-0.5 text-foreground", selected.className)}>{highlightText}</mark>
+            <mark data-mark={selected.value} className={cn("rounded-sm px-0.5 text-foreground transition-[background-color] duration-200 ease-[var(--ease-smooth)] motion-reduce:transition-none", selected.className)}>{highlightText}</mark>
             {text.slice(at + highlightText.length)}
           </>
         ) : (

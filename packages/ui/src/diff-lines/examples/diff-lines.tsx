@@ -13,14 +13,49 @@ const LINES: DiffLine[] = [
   { kind: "ctx", text: "export const radius = 8", oldNo: 3, newNo: 4 },
 ]
 
+const SEQUENCE = [1, 3, 4, 2]
+
 export default function DiffLinesDemo() {
-  const [selected, setSelected] = React.useState<number | undefined>(undefined)
+  const [selected, setSelected] = React.useState<number | undefined>(1)
+  const [paused, setPaused] = React.useState(false)
+  const [handedOver, setHandedOver] = React.useState(false)
+  const [reducedMotion, setReducedMotion] = React.useState(false)
+
+  React.useEffect(() => {
+    if (typeof window === "undefined" || typeof window.matchMedia !== "function") return undefined
+    const query = window.matchMedia("(prefers-reduced-motion: reduce)")
+    setReducedMotion(query.matches)
+    const onChange = (event: MediaQueryListEvent) => setReducedMotion(event.matches)
+    query.addEventListener?.("change", onChange)
+    return () => query.removeEventListener?.("change", onChange)
+  }, [])
+
+  React.useEffect(() => {
+    if (paused || handedOver || reducedMotion) return undefined
+    const id = window.setInterval(() => {
+      setSelected((value) => {
+        const index = SEQUENCE.indexOf(value ?? -1)
+        return SEQUENCE[(index + 1) % SEQUENCE.length]
+      })
+    }, 2600)
+    return () => window.clearInterval(id)
+  }, [paused, handedOver, reducedMotion])
 
   return (
-    <div className="flex w-full max-w-2xl flex-col gap-3">
+    <div
+      className="flex w-full max-w-2xl flex-col gap-3"
+      onMouseEnter={() => setPaused(true)}
+      onMouseLeave={() => setPaused(false)}
+      onFocusCapture={() => setPaused(true)}
+      onBlurCapture={(event) => {
+        if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setPaused(false)
+      }}
+      onPointerDownCapture={() => setHandedOver(true)}
+      onClickCapture={() => setHandedOver(true)}
+    >
       <DiffLines variant="card" lines={LINES} selectedIndex={selected} onRowClick={(_line, index) => setSelected(index)} />
       <div className="flex items-center gap-2">
-        <Button size="sm" variant="secondary" disabled={selected === undefined} onClick={() => setSelected(undefined)}>
+        <Button size="sm" variant="secondary" className="min-h-11 sm:min-h-9" disabled={selected === undefined} onClick={() => setSelected(undefined)}>
           Clear selection
         </Button>
         <span aria-live="polite" className="font-dotmatrix text-[0.65rem] tracking-widest text-muted-foreground uppercase">

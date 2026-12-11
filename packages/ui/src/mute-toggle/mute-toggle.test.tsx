@@ -54,11 +54,46 @@ describe("MuteToggle", () => {
 })
 
 describe("MuteToggleExample", () => {
-  it("cycles durations and mutes from the example", () => {
+  it("mutes and unmutes from the example itself", () => {
     render(<Example />)
-    fireEvent.click(screen.getByRole("button", { name: /Cycle duration: 1h/ }))
-    expect(screen.getByRole("button", { name: /Cycle duration: 8h/ })).toBeTruthy()
+    expect(screen.getByText(/Not muted/)).toBeTruthy()
     fireEvent.click(screen.getByRole("button", { name: "Mute Design crit" }))
-    expect(screen.getByText(/Muted for 8h/)).toBeTruthy()
+    expect(screen.getByText(/Muted for 1h/)).toBeTruthy()
+    fireEvent.click(screen.getByRole("button", { name: "Unmute Design crit" }))
+    expect(screen.getByText(/Not muted/)).toBeTruthy()
+  })
+
+  it("keeps the muted pill and unmute target touch-safe", () => {
+    render(<Example />)
+    fireEvent.click(screen.getByRole("button", { name: "Mute Design crit" }))
+    const unmute = screen.getByRole("button", { name: "Unmute Design crit" })
+    expect(unmute.className).toContain("min-h-11")
+    expect(unmute.className).toContain("active:scale-[0.98]")
+    expect(screen.getByText(/MUTED/).className).toContain("s02-item-in")
+  })
+
+  it("autoplay stays static under reduced motion (jsdom default)", () => {
+    const { container } = render(<Example />)
+    expect(container.querySelector("[data-autoplay]")?.getAttribute("data-autoplay")).toBe("static")
+  })
+
+  it("autoplay pauses on hover and hands over on interaction", () => {
+    const original = window.matchMedia
+    window.matchMedia = ((query: string) => ({
+      ...original(query),
+      matches: false,
+    })) as typeof window.matchMedia
+    try {
+      const { container } = render(<Example />)
+      const stage = container.querySelector("[data-autoplay]") as Element
+      expect(stage.getAttribute("data-autoplay")).toBe("on")
+      fireEvent.mouseEnter(stage)
+      expect(stage.getAttribute("data-autoplay")).toBe("paused")
+      fireEvent.mouseLeave(stage)
+      fireEvent.pointerDown(stage)
+      expect(stage.getAttribute("data-autoplay")).toBe("handed-over")
+    } finally {
+      window.matchMedia = original
+    }
   })
 })

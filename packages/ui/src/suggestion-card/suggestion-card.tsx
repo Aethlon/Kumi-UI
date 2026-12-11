@@ -80,7 +80,14 @@ function SuggestionCard({
       <div className="flex min-w-0 items-start gap-3">
         <span
           aria-hidden
-          className="flex size-9 shrink-0 items-center justify-center rounded-lg border border-border/35 bg-muted/50 text-muted-foreground"
+          className={cn(
+            "flex size-9 shrink-0 items-center justify-center rounded-lg border bg-muted/50 transition-colors duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none",
+            tone === "opportunity"
+              ? "border-brand/40 text-brand"
+              : tone === "caution"
+                ? "border-destructive/40 text-destructive"
+                : "border-border/35 text-muted-foreground",
+          )}
         >
           <Sparkle size={16} weight="light" />
         </span>
@@ -112,7 +119,10 @@ function SuggestionCard({
                   <ProgressIndicator className="bg-brand motion-reduce:transition-none" />
                 </ProgressTrack>
               </Progress>
-              <span className="shrink-0 font-dotmatrix text-[0.65rem] tracking-widest text-muted-foreground uppercase">
+              <span
+                key={clamped}
+                className="shrink-0 font-dotmatrix text-[0.65rem] tracking-widest text-muted-foreground uppercase motion-safe:animate-[s02-pop-in_200ms_var(--ease-smooth)] motion-reduce:animate-none"
+              >
                 {clamped}% confidence
               </span>
             </div>
@@ -132,7 +142,7 @@ function SuggestionCard({
             size="sm"
             disabled={disabled}
             onClick={apply}
-            className="min-h-10 gap-1.5 sm:min-h-7"
+            className="min-h-11 gap-1.5"
           >
             <Check size={12} weight="light" aria-hidden data-icon="inline-start" />
             {applyLabel}
@@ -143,7 +153,7 @@ function SuggestionCard({
             variant="ghost"
             disabled={disabled}
             onClick={dismiss}
-            className="min-h-10 gap-1.5 sm:min-h-7"
+            className="min-h-11 gap-1.5"
           >
             <X size={12} weight="light" aria-hidden data-icon="inline-start" />
             {dismissLabel}
@@ -152,10 +162,10 @@ function SuggestionCard({
       ) : (
         <div
           role="status"
-          className="flex flex-wrap items-center gap-2 rounded-lg bg-muted/35 px-3 py-2"
+          className="flex flex-wrap items-center gap-2 rounded-lg bg-muted/35 px-3 py-2 motion-safe:animate-[s02-pop-in_220ms_var(--ease-snappy)] motion-reduce:animate-none"
         >
           {state === "applied" ? (
-            <Check size={14} weight="light" aria-hidden className="shrink-0 text-foreground" />
+            <Check size={14} weight="light" aria-hidden className="shrink-0 text-rx-emerald" />
           ) : (
             <X size={14} weight="light" aria-hidden className="shrink-0 text-muted-foreground" />
           )}
@@ -167,7 +177,7 @@ function SuggestionCard({
             size="sm"
             variant="ghost"
             onClick={undo}
-            className="min-h-10 gap-1.5 sm:min-h-7"
+            className="min-h-11 gap-1.5"
             aria-label="Undo suggestion decision"
           >
             <ArrowCounterClockwise

@@ -2,6 +2,7 @@ import { render, screen } from "@testing-library/react"
 import { describe, expect, it } from "vitest"
 
 import { SectionBlock } from "./section-block"
+import Example from "./examples/section-block"
 
 describe("SectionBlock", () => {
   it("renders its children in the content area", () => {
@@ -80,5 +81,14 @@ describe("SectionBlock", () => {
     const { container } = render(<SectionBlock>only content</SectionBlock>)
     expect(container.querySelector('[data-slot="section-block-header"]')).toBeNull()
     expect(container.querySelector('[data-slot="section-block-content"]')).toBeTruthy()
+  })
+
+  it("renders its living example with the default stage", () => {
+    const { container } = render(<Example />)
+    expect(screen.getByRole("heading", { name: "A page section, composed" })).toBeTruthy()
+    expect(container.querySelector('[data-slot="section-block"]')?.getAttribute("data-align")).toBe(
+      "start",
+    )
+    expect(screen.getByText(/ALIGN \/ START/)).toBeTruthy()
   })
 })

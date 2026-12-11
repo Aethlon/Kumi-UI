@@ -58,7 +58,7 @@ function PaginationLink({
   ...props
 }: PaginationLinkProps) {
   const classes = cn(
-    "font-dotmatrix text-xs tabular-nums",
+    "font-dotmatrix text-xs tabular-nums transition-[background-color,color,transform] duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none",
     isActive
       ? "bg-muted text-foreground shadow-[var(--shadow-surface)] hover:bg-muted hover:text-foreground"
       : "text-muted-foreground hover:text-foreground",

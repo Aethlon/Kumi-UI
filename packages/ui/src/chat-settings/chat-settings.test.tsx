@@ -1,11 +1,35 @@
-import { cleanup, fireEvent, render, screen } from "@testing-library/react"
+import { act, cleanup, fireEvent, render, screen } from "@testing-library/react"
 import { afterEach, describe, expect, it, vi } from "vitest"
 
 import { ChatSettings } from "./chat-settings"
 import { chatSettingsRowVariants, chatSettingsVariants } from "./chat-settings.variants"
 import Example from "./examples/chat-settings"
 
-afterEach(cleanup)
+/* jsdom reports prefers-reduced-motion: reduce by default (tests/setup.ts),
+   which parks every autoplay loop; this helper observes the motion-allowed
+   states instead. */
+function motionEnabled() {
+  return vi.spyOn(window, "matchMedia").mockImplementation(
+    (query: string) =>
+      ({
+        matches: false,
+        media: query,
+        onchange: null,
+        addListener: vi.fn(),
+        removeListener: vi.fn(),
+        addEventListener: vi.fn(),
+        removeEventListener: vi.fn(),
+        dispatchEvent: vi.fn(() => false),
+      }) as unknown as MediaQueryList,
+  )
+}
+
+
+afterEach(() => {
+  cleanup()
+  vi.restoreAllMocks()
+  vi.useRealTimers()
+})
 
 describe("ChatSettings", () => {
   it("renders labelled switches with sensible defaults", () => {
@@ -50,11 +74,40 @@ describe("ChatSettings", () => {
   })
 })
 
+describe("ChatSettings density readout", () => {
+  it("re-pops the readout when density changes", () => {
+    const { container, rerender } = render(<ChatSettings density="comfortable" />)
+    rerender(<ChatSettings density="compact" />)
+    const pop = Array.from(container.querySelectorAll("span")).find((el) =>
+      el.className.includes("s02-check-pop"),
+    )
+    expect(pop?.textContent).toContain("TIGHT ROWS")
+  })
+})
+
 describe("ChatSettingsExample", () => {
   it("reflects switch and density changes in the readout", async () => {
     render(<Example />)
     expect(screen.getByText(/Alerts on - comfortable/)).toBeTruthy()
     fireEvent.click(screen.getByRole("switch", { name: "Notifications" }))
     expect(screen.getByText(/Alerts off/)).toBeTruthy()
+  })
+
+  it("turns alerts off as the loop steps and hands over on interaction", () => {
+    motionEnabled()
+    vi.useFakeTimers()
+    const { container } = render(<Example />)
+    expect(screen.getByText(/Alerts on - comfortable/)).toBeTruthy()
+
+    act(() => {
+      vi.advanceTimersByTime(2600)
+    })
+    expect(screen.getByText(/Alerts off - comfortable/)).toBeTruthy()
+    expect(screen.getByRole("switch", { name: "Notifications" }).getAttribute("aria-checked")).toBe("false")
+
+    const host = container.querySelector("[data-autoplay]")
+    fireEvent.pointerDown(host as Element)
+    expect(host?.getAttribute("data-autoplay")).toBe("handed-over")
+    vi.useRealTimers()
   })
 })

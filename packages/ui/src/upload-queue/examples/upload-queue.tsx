@@ -1,16 +1,32 @@
 import * as React from "react"
 
-import { Button } from "@kumi/ui/button"
-
 import { UploadQueue, type UploadQueueItem } from "@kumi/ui/upload-queue"
 
-const INITIAL: UploadQueueItem[] = [
-  { id: "a1", name: "release-notes.pdf", size: 2_400_000, progress: 38, status: "uploading" },
-  { id: "a2", name: "hero-banner.png", size: 840_000, progress: 0, status: "queued" },
-  { id: "a3", name: "changelog.md", size: 12_000, progress: 0, status: "queued" },
+/* Four deterministic snapshots of the queue advancing; 4 × 650ms ≈ one
+   calm 2.6s loop of the primary state change, then it restarts. */
+const STAGES: UploadQueueItem[][] = [
+  [
+    { id: "a1", name: "release-notes.pdf", size: 2_400_000, progress: 38, status: "uploading" },
+    { id: "a2", name: "hero-banner.png", size: 840_000, progress: 0, status: "queued" },
+    { id: "a3", name: "changelog.md", size: 12_000, progress: 0, status: "queued" },
+  ],
+  [
+    { id: "a1", name: "release-notes.pdf", size: 2_400_000, progress: 100, status: "complete" },
+    { id: "a2", name: "hero-banner.png", size: 840_000, progress: 46, status: "uploading" },
+    { id: "a3", name: "changelog.md", size: 12_000, progress: 0, status: "queued" },
+  ],
+  [
+    { id: "a1", name: "release-notes.pdf", size: 2_400_000, progress: 100, status: "complete" },
+    { id: "a2", name: "hero-banner.png", size: 840_000, progress: 100, status: "complete" },
+    { id: "a3", name: "changelog.md", size: 12_000, progress: 72, status: "uploading" },
+  ],
+  [
+    { id: "a1", name: "release-notes.pdf", size: 2_400_000, progress: 100, status: "complete" },
+    { id: "a2", name: "hero-banner.png", size: 840_000, progress: 100, status: "complete" },
+    { id: "a3", name: "changelog.md", size: 12_000, progress: 100, status: "complete" },
+  ],
 ]
-
-let counter = 4
+const STEP_MS = 650
 
 function prefersReducedMotion() {
   return (
@@ -21,46 +37,32 @@ function prefersReducedMotion() {
 }
 
 export function UploadQueueExample() {
-  const [items, setItems] = React.useState<UploadQueueItem[]>(INITIAL)
+  const [stage, setStage] = React.useState(0)
+  /* Once the user acts on a row the demo hands over permanently and the
+     queue becomes their own list instead of the loop's snapshot. */
+  const [override, setOverride] = React.useState<UploadQueueItem[] | null>(null)
   const [paused, setPaused] = React.useState(false)
   const [stopped, setStopped] = React.useState(false)
+
+  const items = override ?? STAGES[stage] ?? []
+  const setItems = React.useCallback(
+    (updater: UploadQueueItem[] | ((current: UploadQueueItem[]) => UploadQueueItem[])) => {
+      setOverride((current) => {
+        const base = current ?? STAGES[stage] ?? []
+        return typeof updater === "function" ? updater(base) : updater
+      })
+      setStopped(true)
+    },
+    [stage],
+  )
 
   React.useEffect(() => {
     if (paused || stopped || prefersReducedMotion()) return
     const timer = window.setInterval(() => {
-      setItems((current) => {
-        const activeIndex = current.findIndex((item) => item.status === "uploading")
-        const next = current.map((item, index) => {
-          if (index !== activeIndex) return item
-          const progress = Math.min(100, (item.progress ?? 0) + 9)
-          return { ...item, progress, status: progress >= 100 ? ("complete" as const) : ("uploading" as const) }
-        })
-        if (activeIndex === -1 || (next[activeIndex]?.progress ?? 0) >= 100) {
-          const queuedIndex = next.findIndex((item) => item.status === "queued")
-          if (queuedIndex >= 0) {
-            next[queuedIndex] = { ...next[queuedIndex], status: "uploading" }
-          }
-        }
-        return next
-      })
-    }, 180)
+      setStage((current) => (current + 1) % STAGES.length)
+    }, STEP_MS)
     return () => window.clearInterval(timer)
   }, [paused, stopped])
-
-  function addFile() {
-    const id = `a${counter}`
-    counter += 1
-    setItems((current) => [
-      ...current,
-      {
-        id,
-        name: `asset-${id}.zip`,
-        size: 5_200_000,
-        progress: 0,
-        status: current.some((item) => item.status === "uploading") ? "queued" : "uploading",
-      },
-    ])
-  }
 
   const doneCount = items.filter((item) => item.status === "complete").length
 
@@ -95,28 +97,14 @@ export function UploadQueueExample() {
           )
         }
       />
-      <div className="flex flex-wrap items-center gap-2">
-        <Button type="button" size="sm" variant="outline" onClick={addFile} className="min-h-11 sm:min-h-8">
-          Add a file
-        </Button>
-        <Button
-          type="button"
-          size="sm"
-          variant="ghost"
-          className="min-h-11 sm:min-h-8"
-          onClick={() => {
-            setItems(INITIAL)
-            setStopped(false)
-          }}
-        >
-          Reset queue
-        </Button>
-        <span key={doneCount} className="s02-pop-in inline-block font-dotmatrix text-xs text-muted-foreground tabular-nums motion-reduce:animate-none">
+      <p aria-live="polite" className="font-dotmatrix text-xs text-muted-foreground tabular-nums">
+        <span key={doneCount} className="s02-pop-in inline-block motion-reduce:animate-none">
           {doneCount}/{items.length} COMPLETE
         </span>
-      </div>
+      </p>
       <p className="text-xs font-normal text-muted-foreground">
-        Hold a row to reveal its actions; the buttons themselves always stay reachable.
+        Files finish one after another on their own; hold a row to reveal its actions, and the buttons always stay
+        reachable.
       </p>
     </div>
   )

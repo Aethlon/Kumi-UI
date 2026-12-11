@@ -24,11 +24,20 @@ describe("ProgressRing", () => {
     expect(meter).toHaveAttribute("aria-valuetext", "75%")
   })
 
-  it("example steppers move the ring", () => {
-    render(<Example />)
+  it("tweens the arc with a reduced-motion-safe stroke transition", () => {
+    const { container } = render(<ProgressRing value={72} label="Uptime" tone="emerald" />)
+    const arc = container.querySelector("circle[stroke-dashoffset]") as SVGCircleElement
+    expect(arc.getAttribute("class") ?? "").toContain("transition-[stroke-dashoffset]")
+    expect(arc.getAttribute("class") ?? "").toContain("motion-reduce:transition-none")
+  })
+
+  it("hands the living example over on first pointer interaction", () => {
+    const { container } = render(<Example />)
+    const stage = container.firstElementChild as HTMLElement
+    expect(stage.getAttribute("data-autoplay")).toBe("static")
     expect(screen.getByRole("meter", { name: "Uptime" })).toHaveAttribute("aria-valuenow", "72")
-    fireEvent.click(screen.getByRole("button", { name: /increase progress/i }))
-    expect(screen.getByRole("meter", { name: "Uptime" })).toHaveAttribute("aria-valuenow", "82")
-    expect(screen.getByText("82%")).toBeTruthy()
+    fireEvent.pointerDown(stage)
+    expect(stage.getAttribute("data-autoplay")).toBe("handed-over")
+    expect(screen.getByRole("meter", { name: "Uptime" })).toHaveAttribute("aria-valuenow", "72")
   })
 })

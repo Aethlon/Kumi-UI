@@ -1,7 +1,7 @@
 import { cva, type VariantProps } from "class-variance-authority"
 
 export const radioCardVariants = cva(
-  "flex w-full cursor-pointer items-start gap-3 rounded-2xl border border-border/35 p-4 text-left transition-[background-color,border-color,color,box-shadow] duration-200 ease-[var(--ease-snappy)]",
+  "flex w-full min-h-11 cursor-pointer touch-manipulation items-start gap-3 rounded-2xl border border-border/35 p-4 text-left transition-[background-color,border-color,color,box-shadow,transform] duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none focus-within:ring-3 focus-within:ring-ring/50 active:scale-[0.99]",
   {
     variants: {
       variant: {

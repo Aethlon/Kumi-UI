@@ -64,3 +64,9 @@ export default function InputGroupDemo() {
 
 - [`input-otp`](#/docs/input-otp) — Input OTP
 - [`checkbox`](#/docs/checkbox) — Checkbox
+
+## Interaction
+
+- The group is a 44px touch target that lifts on hover and shows a \ocus-within\ ring (destructive tint when a child is \ria-invalid\) on eased 200ms tweens; addons tint with focus, and in-group buttons grow to 44px on touch screens with press feedback.
+- Clicking an addon body focuses its control; clicking its button does not.
+- The example autoplays the search field filling in every 2.6s, pausing on hover/focus and handing over permanently on interaction.

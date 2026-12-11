@@ -40,6 +40,12 @@ export default function Demo() {
 - The divider label is real text (not `aria-hidden`); the rule lines are decorative.
 - Group only consecutive turns from one sender so SR users hear a coherent run.
 
+## Interaction
+
+- The root reports `data-divider` (when the centered divider header shows) and `data-count` (grouped rows).
+- Switching between the sender header and the divider header fades the header in (keyed remount, instant under reduced motion) instead of snapping; long labels truncate at 390px.
+- The docs example autoplays the header swap every 2.6s, pauses on hover/focus, hands over permanently on first interaction, and is static under `prefers-reduced-motion`.
+
 ## Do / Don't
 
 - Use `divider` for day boundaries and channel milestones.

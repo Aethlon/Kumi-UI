@@ -97,15 +97,31 @@ describe("EmbedBlock", () => {
     )
   })
 
-  it("changes the frame aspect from the example chips", () => {
+  it("renders the example in the autoplay state and hands over on play", () => {
     const { container } = render(<Example />)
-    const frames = container.querySelectorAll(
-      '[data-slot="embed-block-frame"]',
-    )
+    expect(container.querySelector('[data-autoplay="static"]')).toBeTruthy()
+    const frames = container.querySelectorAll('[data-slot="embed-block-frame"]')
     expect(frames[0]?.className).toContain("aspect-video")
 
-    fireEvent.click(screen.getByRole("button", { name: "21:9" }))
+    fireEvent.click(screen.getAllByRole("button", { name: "Play embed" })[0])
 
-    expect(frames[0]?.className).toContain("aspect-[21/9]")
+    expect(screen.getAllByRole("button", { name: "Pause embed" }).length).toBeGreaterThan(0)
+    expect(screen.getByText("PLAYING")).toBeTruthy()
+    expect(container.querySelector('[data-autoplay="handed-over"]')).toBeTruthy()
+  })
+
+  it("keeps the caption Open action at 44px on coarse pointers", () => {
+    render(<EmbedBlock title="Clip" onOpen={() => undefined} />)
+    expect(screen.getByRole("button", { name: "Open Clip" }).className).toContain(
+      "pointer-coarse:min-h-11",
+    )
+  })
+
+  it("stages the playing label swap", () => {
+    const { container } = render(<EmbedBlock title="Clip" />)
+    fireEvent.click(screen.getByRole("button", { name: "Play embed" }))
+    const label = container.querySelector(".s02-reveal") as HTMLElement
+    expect(label?.style.animationDuration).toBe("200ms")
+    expect(screen.getByText("Playing")).toBeTruthy()
   })
 })

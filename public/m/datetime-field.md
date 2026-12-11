@@ -43,8 +43,9 @@ Native input attributes (`id`, `name`, `disabled`, `placeholder`, `autoComplete`
 
 ## Motion
 
-- Hover/focus background transitions use `duration-200` with `var(--ease-snappy)`; the valid-state icon uses the token `s02-pop-in` keyframe.
-- No layout shift on state change beyond the hint/error line the consumer opts into.
+- Hover/focus background transitions use `duration-200` with `var(--ease-snappy)`; the valid-state icon uses `s02-pop-in`, and the hint/error line reveals with a staged `grid-template-rows: 0fr → 1fr` + opacity tween (`--ease-smooth`) on `data-open`.
+- The field group is at least 44px tall on touch widths and stays inside 390px; valid/error state is a printed word/message plus its icon/dot, never colour alone.
+- The example autoplays a calm 2.6s loop through moments, pauses on hover/focus, hands over permanently on first interaction, cleans up its timers, and stays static under `prefers-reduced-motion`.
 
 ## When to use
 

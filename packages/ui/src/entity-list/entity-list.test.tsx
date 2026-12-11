@@ -44,4 +44,12 @@ describe("EntityList", () => {
     const { container } = render(<Example />)
     expect(container.querySelectorAll('[data-slot="entity-card"]').length).toBe(5)
   })
+
+  it("example hands over permanently on pointer interaction", () => {
+    const { container } = render(<Example />)
+    const stage = container.querySelector("[data-autoplay]")
+    expect(stage?.getAttribute("data-autoplay")).toBe("static")
+    fireEvent.pointerDown(stage as Element)
+    expect(stage?.getAttribute("data-autoplay")).toBe("handed-over")
+  })
 })

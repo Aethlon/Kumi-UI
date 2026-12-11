@@ -212,22 +212,23 @@ function DateRangePicker(props: {
         render={
           <Button
             variant="outline"
-            className={cn("gap-2", className)}
+            className={cn("min-h-11 gap-2 sm:min-h-8", className)}
             aria-label="Select date range"
           />
         }
       >
-        <CalendarIcon size={16} weight="light" />
+        <CalendarIcon size={16} weight="light" aria-hidden />
         <span
+          key={label}
           className={cn(
-            "font-dotmatrix text-xs",
+            "s02-pop-in font-dotmatrix text-xs",
             current?.from ? "text-foreground" : "text-muted-foreground",
           )}
         >
           {label}
         </span>
       </PopoverTrigger>
-      <PopoverContent align="start" sideOffset={8} className="w-auto p-0">
+      <PopoverContent align="start" sideOffset={8} className="data-open:s02-menu-in data-closed:s02-menu-out w-auto max-w-[calc(100vw-1.5rem)] p-0 motion-reduce:animate-none">
         <div className="flex flex-col sm:flex-row">
           <div className="flex flex-row flex-wrap items-center gap-1 border-b border-border/30 p-2 sm:w-44 sm:flex-col sm:flex-nowrap sm:items-stretch sm:border-r sm:border-b-0 sm:p-2.5">
             <p className="text-micro hidden px-2 pt-1 pb-1.5 sm:block">
@@ -240,12 +241,15 @@ function DateRangePicker(props: {
                 size="sm"
                 aria-pressed={sameRange(draft, preset.range)}
                 className={cn(
-                  "justify-start",
+                  "min-h-11 justify-start transition-[background-color,transform] duration-150 ease-[var(--ease-snappy)] motion-reduce:transition-none active:scale-[0.98] sm:min-h-8",
                   sameRange(draft, preset.range) &&
                     "bg-brand/10 text-foreground hover:bg-brand/10",
                 )}
                 onClick={() => applyPreset(preset.range)}
               >
+                {sameRange(draft, preset.range) ? (
+                  <span aria-hidden className="size-1.5 shrink-0 rounded-full bg-brand" />
+                ) : null}
                 {preset.label}
               </Button>
             ))}
@@ -273,16 +277,20 @@ function DateRangePicker(props: {
           />
         </div>
         <div className="flex items-center justify-between gap-3 border-t border-border/30 px-3 py-2">
-          <span className="font-dotmatrix text-xs text-muted-foreground">
+          <span
+            key={summary}
+            className="s02-pop-in inline-flex items-center gap-1.5 font-dotmatrix text-xs text-muted-foreground"
+          >
+            <span aria-hidden className="size-1.5 shrink-0 rounded-full bg-brand" />
             {summary}
           </span>
           <div className="flex items-center gap-1">
             {draft?.from ? (
-              <Button variant="ghost" size="sm" onClick={clear}>
+              <Button variant="ghost" size="sm" className="min-h-11 sm:min-h-8" onClick={clear}>
                 Clear
               </Button>
             ) : null}
-            <Button size="sm" onClick={done}>
+            <Button size="sm" className="min-h-11 sm:min-h-8" onClick={done}>
               Done
             </Button>
           </div>

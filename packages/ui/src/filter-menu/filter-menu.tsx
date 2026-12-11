@@ -127,6 +127,7 @@ function FilterMenu({
                     data-slot="filter-menu-group-options"
                     data-expanded={expanded || undefined}
                     aria-hidden={!expanded || undefined}
+                    inert={!expanded || undefined}
                     className={cn(
                       "grid transition-[grid-template-rows,opacity] duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none",
                       expanded

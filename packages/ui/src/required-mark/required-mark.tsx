@@ -14,10 +14,13 @@ function RequiredMark({
   return (
     <span
       data-slot="required-mark"
+      data-tone={tone ?? "default"}
       className={cn(requiredMarkVariants({ tone, size }), className)}
       {...props}
     >
-      <span aria-hidden="true">{children}</span>
+      <span aria-hidden="true" className="s02-dialog-in inline-block motion-reduce:animate-none">
+        {children}
+      </span>
       <span className="sr-only">({label})</span>
     </span>
   )

@@ -8,6 +8,10 @@ A numeric value field with a unit select pinned to the inline-end (`mm`, `cm`, `
 import { MeasurementInput } from "@kumi/ui/measurement-input"
 ```
 
+## Interaction
+
+- Hint and error lines reveal and collapse on a staged grid-rows tween; the unit select has a 44px touch target with hover/focus/active backgrounds and an eased colour transition.
+
 ## When to use
 
 - Use for dimensions, distances, and weights where the unit is part of the value.

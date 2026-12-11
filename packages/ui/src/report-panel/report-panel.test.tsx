@@ -61,4 +61,23 @@ describe("ReportPanelExample", () => {
     fireEvent.click(screen.getByRole("button", { name: /Next section/ }))
     expect(screen.getByText(/Section 2 of 3/)).toBeTruthy()
   })
+
+  it("living example is static under reduced motion and hands over on pointer interaction", () => {
+    const { container } = render(<Example />)
+    const stage = container.querySelector("[data-autoplay]")
+    expect(stage?.getAttribute("data-autoplay")).toBe("static")
+    expect(screen.getByText(/Section 1 of 3/)).toBeTruthy()
+    fireEvent.pointerDown(stage as Element)
+    expect(stage?.getAttribute("data-autoplay")).toBe("handed-over")
+  })
+
+  it("reading pane contains its own scroll and nav items keep 44px targets on touch", () => {
+    const { container } = render(<ReportPanel sections={SECTIONS} />)
+    const pane = container.querySelector('[data-slot="report-panel-body"]')
+    expect(pane?.className).toContain("overscroll-contain")
+    expect(screen.getByRole("button", { name: /Findings/ }).className).toContain("min-h-11")
+    expect(container.querySelector('nav[aria-label="Report sections"]')?.className).toContain(
+      "s02-list-in",
+    )
+  })
 })

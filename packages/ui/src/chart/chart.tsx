@@ -68,7 +68,7 @@ function ChartContainer({
         data-slot="chart"
         data-chart={chartId}
         className={cn(
-          "flex aspect-video justify-center text-xs [&_.recharts-cartesian-axis-tick_text]:fill-muted-foreground [&_.recharts-cartesian-grid_line[stroke='#ccc']]:stroke-border/50 [&_.recharts-curve.recharts-tooltip-cursor]:stroke-border [&_.recharts-dot[stroke='#fff']]:stroke-transparent [&_.recharts-layer]:outline-hidden [&_.recharts-polar-grid_[stroke='#ccc']]:stroke-border [&_.recharts-radial-bar-background-sector]:fill-muted [&_.recharts-rectangle.recharts-tooltip-cursor]:fill-muted [&_.recharts-reference-line_[stroke='#ccc']]:stroke-border [&_.recharts-sector]:outline-hidden [&_.recharts-sector[stroke='#fff']]:stroke-transparent [&_.recharts-surface]:outline-hidden",
+          "flex aspect-video w-full min-w-0 justify-center text-xs [&_.recharts-cartesian-axis-tick_text]:fill-muted-foreground [&_.recharts-cartesian-grid_line[stroke='#ccc']]:stroke-border/50 [&_.recharts-curve.recharts-tooltip-cursor]:stroke-border [&_.recharts-dot[stroke='#fff']]:stroke-transparent [&_.recharts-layer]:outline-hidden [&_.recharts-polar-grid_[stroke='#ccc']]:stroke-border [&_.recharts-radial-bar-background-sector]:fill-muted [&_.recharts-rectangle.recharts-tooltip-cursor]:fill-muted [&_.recharts-reference-line_[stroke='#ccc']]:stroke-border [&_.recharts-sector]:outline-hidden [&_.recharts-sector[stroke='#fff']]:stroke-transparent [&_.recharts-surface]:outline-hidden",
           className
         )}
         {...props}
@@ -203,8 +203,9 @@ function ChartTooltipContent({
 
   return (
     <div
+      data-open={active || undefined}
       className={cn(
-        "grid min-w-32 items-start gap-1.5 rounded-lg border border-border/50 bg-background px-2.5 py-1.5 text-xs shadow-[var(--shadow-modal)] s02-pop-in",
+        "grid min-w-32 max-w-[calc(100vw-2rem)] items-start gap-1.5 overflow-hidden rounded-lg border border-border/50 bg-background px-2.5 py-1.5 text-xs shadow-[var(--shadow-modal)] s02-pop-in motion-reduce:[animation:none]",
         className
       )}
     >
@@ -235,7 +236,7 @@ function ChartTooltipContent({
                       !hideIndicator && (
                         <div
                           className={cn(
-                            "shrink-0 rounded-[2px] border-(--color-border) bg-(--color-bg) transition-transform duration-200 ease-[var(--ease-spring)]",
+                            "shrink-0 rounded-[2px] border-(--color-border) bg-(--color-bg) transition-transform duration-200 ease-[var(--ease-smooth)]",
                             {
                               "h-2.5 w-2.5 group-hover/chart-tooltip-row:scale-125":
                                 indicator === "dot",
@@ -327,7 +328,7 @@ function ChartLegendContent({
                 <itemConfig.icon />
               ) : (
                 <div
-                  className="h-2 w-2 shrink-0 rounded-[2px] transition-transform duration-200 ease-[var(--ease-spring)] group-hover/chart-legend-item:scale-125"
+                  className="h-2 w-2 shrink-0 rounded-[2px] transition-transform duration-200 ease-[var(--ease-smooth)] group-hover/chart-legend-item:scale-125"
                   style={{
                     backgroundColor: item.color,
                   }}

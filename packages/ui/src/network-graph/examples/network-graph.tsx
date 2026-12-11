@@ -1,3 +1,5 @@
+import * as React from "react"
+
 import { NetworkGraph, type NetworkEdge, type NetworkNode } from "@kumi/ui/network-graph"
 
 const nodes: NetworkNode[] = [
@@ -20,10 +22,68 @@ const edges: NetworkEdge[] = [
   { source: "api", target: "cache", label: "reads" },
 ]
 
+/* Living preview: walks node selection every 2.6s so connected edges and
+   labels highlight in turn. Pauses on hover/focus, hands over permanently
+   on the first node interaction, static under reduced motion. */
+function useLivingLoop(step: () => void, intervalMs = 2600) {
+  const stepRef = React.useRef(step)
+  stepRef.current = step
+  const [paused, setPaused] = React.useState(false)
+  const [engaged, setEngaged] = React.useState(false)
+  const [reduced, setReduced] = React.useState(false)
+
+  React.useEffect(() => {
+    const query = window.matchMedia?.("(prefers-reduced-motion: reduce)")
+    if (!query) return
+    const sync = () => setReduced(query.matches)
+    sync()
+    query.addEventListener?.("change", sync)
+    return () => query.removeEventListener?.("change", sync)
+  }, [])
+
+  React.useEffect(() => {
+    if (paused || engaged || reduced) return
+    const timer = window.setInterval(() => stepRef.current(), intervalMs)
+    return () => window.clearInterval(timer)
+  }, [paused, engaged, reduced, intervalMs])
+
+  const handOver = () => setEngaged(true)
+
+  return {
+    handOver,
+    loopProps: {
+      "data-autoplay": engaged ? "handed-over" : reduced ? "static" : paused ? "paused" : "on",
+      onPointerEnter: () => setPaused(true),
+      onPointerLeave: () => setPaused(false),
+      onFocusCapture: () => setPaused(true),
+      onBlurCapture: () => setPaused(false),
+      onPointerDown: handOver,
+      onKeyDown: (event: React.KeyboardEvent) => {
+        if (event.key !== "Tab") handOver()
+      },
+    },
+  }
+}
+
 export default function NetworkGraphDemo() {
+  const [selectedId, setSelectedId] = React.useState<string>("api")
+  const indexRef = React.useRef(nodes.findIndex((node) => node.id === "api"))
+  const loop = useLivingLoop(() => {
+    indexRef.current = (indexRef.current + 1) % nodes.length
+    setSelectedId(nodes[indexRef.current].id)
+  })
+
   return (
-    <div className="w-full max-w-2xl">
-      <NetworkGraph nodes={nodes} edges={edges} defaultSelectedId="api" />
+    <div {...loop.loopProps} className="w-full max-w-2xl">
+      <NetworkGraph
+        nodes={nodes}
+        edges={edges}
+        selectedId={selectedId}
+        onSelectionChange={(id) => {
+          loop.handOver()
+          setSelectedId(id)
+        }}
+      />
     </div>
   )
 }

@@ -11,7 +11,7 @@ export const headerNavVariants = cva("items-center", {
 })
 
 export const headerNavLinkVariants = cva(
-  "inline-flex items-center justify-center gap-1.5 rounded-lg text-sm font-normal whitespace-nowrap transition-[background-color,color,transform] duration-200 ease-[var(--ease-snappy)] outline-none focus-visible:ring-3 focus-visible:ring-ring/50 motion-reduce:transition-none [&_svg]:size-4 [&_svg]:shrink-0",
+  "inline-flex items-center justify-center gap-1.5 rounded-lg text-sm font-normal whitespace-nowrap transition-[background-color,color,text-decoration-color] duration-200 ease-[var(--ease-snappy)] outline-none pointer-coarse:min-h-11 focus-visible:ring-3 focus-visible:ring-ring/50 active:underline motion-reduce:transition-none [&_svg]:size-4 [&_svg]:shrink-0",
   {
     variants: {
       variant: {
@@ -33,7 +33,11 @@ export const headerNavLinkVariants = cva(
     compoundVariants: [
       { variant: "pill", active: true, class: "bg-muted text-brand hover:text-brand" },
       { variant: "underline", active: true, class: "text-brand underline hover:text-brand" },
-      { variant: "quiet", active: true, class: "text-brand hover:text-brand" },
+      {
+        variant: "quiet",
+        active: true,
+        class: "text-brand underline underline-offset-4 hover:text-brand",
+      },
     ],
     defaultVariants: { variant: "underline", size: "md", active: false },
   },

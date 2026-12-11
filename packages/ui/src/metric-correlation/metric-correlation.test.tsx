@@ -42,4 +42,23 @@ describe("MetricCorrelation", () => {
     expect(screen.getByText("+0.84")).toBeTruthy()
     expect(screen.queryByText("+0.28")).toBeNull()
   })
+
+  it("marks the active filter and keeps chips at touch size", () => {
+    const { container } = render(<MetricCorrelation />)
+    const chip = screen.getByRole("button", { name: "Negative" })
+    expect(chip.className).toContain("min-h-11")
+    fireEvent.click(chip)
+    expect(
+      container.querySelector('[data-slot="metric-correlation"]')?.getAttribute("data-filter"),
+    ).toBe("negative")
+  })
+
+  it("living example is static under reduced motion and hands over on pointer interaction", () => {
+    const { container } = render(<MetricCorrelationExample />)
+    const stage = container.querySelector("[data-autoplay]")
+    expect(stage?.getAttribute("data-autoplay")).toBe("static")
+    fireEvent.pointerDown(stage as Element)
+    expect(stage?.getAttribute("data-autoplay")).toBe("handed-over")
+    expect(screen.getByText(/FILTER: ALL/i)).toBeTruthy()
+  })
 })

@@ -44,7 +44,7 @@ function PromptLibraryRow({
       ) : (
         <div
           data-slot="prompt-library-strip"
-          className="-mx-1 flex snap-x snap-mandatory gap-2 overflow-x-auto px-1 pt-0.5 pb-1"
+          className="-mx-1 flex snap-x snap-mandatory gap-2 overflow-x-auto overscroll-x-contain px-1 pt-0.5 pb-1"
         >
           {items.map((item) => {
             const active = activeId === item.id
@@ -53,17 +53,32 @@ function PromptLibraryRow({
                 key={item.id}
                 type="button"
                 data-slot="prompt-library-item"
+                data-active={active || undefined}
                 aria-pressed={active}
                 onClick={() => select(item)}
-                className={cn(promptLibraryRowVariants({ variant, size }), active && "bg-accent")}
+                className={cn(
+                  promptLibraryRowVariants({ variant, size }),
+                  active && "border-brand/50 bg-accent",
+                )}
               >
                 <span className="flex w-full items-center justify-between gap-2">
                   <Tray size={16} weight="light" aria-hidden className="shrink-0 text-brand" />
-                  {item.category ? (
-                    <span className="shrink-0 font-dotmatrix text-[0.6rem] tracking-wider text-muted-foreground uppercase">
-                      {item.category}
-                    </span>
-                  ) : null}
+                  <span className="flex shrink-0 items-center gap-1.5">
+                    {active ? (
+                      <>
+                        <span
+                          aria-hidden
+                          className="size-1.5 rounded-full bg-brand animate-[s02-item-in_200ms_var(--ease-snappy)_both] motion-reduce:animate-none"
+                        />
+                        <span className="sr-only">selected</span>
+                      </>
+                    ) : null}
+                    {item.category ? (
+                      <span className="shrink-0 font-dotmatrix text-[0.6rem] tracking-wider text-muted-foreground uppercase">
+                        {item.category}
+                      </span>
+                    ) : null}
+                  </span>
                 </span>
                 <span data-slot="prompt-library-label" className="text-sm font-normal text-foreground">
                   {item.label}

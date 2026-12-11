@@ -9,7 +9,7 @@
   "status": "stable",
   "files": [
     {
-      "path": "packages/ui/src/data-display/trend-chart/trend-chart.tsx",
+      "path": "packages/ui/src/trend-chart/trend-chart.tsx",
       "type": "registry:ui"
     }
   ],

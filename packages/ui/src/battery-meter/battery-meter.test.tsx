@@ -31,6 +31,13 @@ describe("BatteryMeter", () => {
     expect(screen.getByRole("meter", { name: "Over" })).toHaveAttribute("aria-valuenow", "100")
   })
 
+  it("example charging toggle updates the meter text", () => {
+    const { container } = render(<Example />)
+    fireEvent.click(screen.getByRole("button", { name: /charging/i }))
+    expect(screen.getByRole("meter", { name: "Gateway battery" })).toHaveAttribute("aria-valuetext", "72%, charging")
+    expect(container.querySelector('[data-slot="battery-meter"]')?.getAttribute("data-charging")).toBe("true")
+  })
+
   it("example steppers move the charge", () => {
     render(<Example />)
     expect(screen.getByRole("meter", { name: "Gateway battery" })).toHaveAttribute("aria-valuenow", "72")

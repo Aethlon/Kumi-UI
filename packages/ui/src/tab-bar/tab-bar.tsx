@@ -13,7 +13,7 @@ import type { TabBarItem, TabBarProps } from "./tab-bar.types"
  */
 
 const itemBase =
-  "relative inline-flex min-w-0 flex-1 flex-col items-center justify-center gap-1 rounded-lg font-normal outline-none transition-[background-color,color,transform] duration-200 ease-[var(--ease-snappy)] focus-visible:ring-3 focus-visible:ring-ring/50 [&_svg]:shrink-0"
+  "relative inline-flex min-w-0 flex-1 flex-col items-center justify-center gap-1 rounded-lg font-normal outline-none pointer-coarse:min-h-11 transition-[background-color,color,transform] duration-200 ease-[var(--ease-snappy)] focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-[0.97] motion-reduce:transition-none motion-reduce:active:scale-100 [&_svg]:shrink-0 [&_svg]:transition-transform [&_svg]:duration-200 [&_svg]:ease-[var(--ease-snappy)]"
 
 function TabBar({
   items,
@@ -57,8 +57,8 @@ function TabBar({
           itemBase,
           itemSize,
           active
-            ? "bg-muted text-foreground"
-            : "text-muted-foreground hover:bg-accent/60 hover:text-foreground",
+            ? "bg-muted text-foreground before:absolute before:inset-x-3 before:top-0 before:h-0.5 before:rounded-full before:bg-brand before:content-['']"
+            : "text-muted-foreground hover:bg-accent/60 hover:text-foreground focus-visible:bg-accent/60 focus-visible:text-foreground active:bg-accent active:text-foreground",
           item.disabled && "pointer-events-none opacity-50",
         )
         const content = (

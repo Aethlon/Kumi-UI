@@ -30,7 +30,7 @@ function UtilityBar({
       {...props}
     >
       <div className={cn(utilityBarInnerVariants({ size }))}>
-        <div className="flex min-w-0 flex-1 items-center gap-4 overflow-x-auto">
+        <div className="flex min-w-0 flex-1 items-center gap-4 overflow-x-auto overscroll-contain">
           {start ?? children}
         </div>
         {end ? (

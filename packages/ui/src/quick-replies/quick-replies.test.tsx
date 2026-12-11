@@ -45,9 +45,27 @@ describe("QuickReplies", () => {
     expect(quickRepliesVariants({ size: "sm" })).not.toContain("font-bold")
   })
 
+  it("chips are 44px touch targets with press polish and a brand selected edge", () => {
+    render(<QuickReplies replies={["Yes, ship it", "Show the diff"]} />)
+    const chip = screen.getByRole("button", { name: "Yes, ship it" })
+    expect(chip.className).toContain("min-h-11")
+    expect(chip.className).toContain("active:scale-[0.98]")
+    fireEvent.click(chip)
+    expect(chip.className).toContain("border-brand/60")
+    expect(chip.getAttribute("data-selected")).toBe("true")
+  })
+
   it("example appends the chosen reply to the transcript", () => {
     render(<Example />)
     fireEvent.click(screen.getByRole("button", { name: "Show the diff" }))
     expect(screen.getByText("You: Show the diff")).toBeTruthy()
+  })
+
+  it("example autoplay is static under reduced motion and hands over on interaction", () => {
+    const { container } = render(<Example />)
+    const stage = container.querySelector("[data-autoplay]") as Element
+    expect(stage.getAttribute("data-autoplay")).toBe("static")
+    fireEvent.pointerDown(stage)
+    expect(stage.getAttribute("data-autoplay")).toBe("handed-over")
   })
 })

@@ -64,22 +64,33 @@ function VitalsCard({
     <div
       data-slot="vitals-card"
       data-running={running || undefined}
+      data-bpm={Math.round(bpm)}
+      data-in-range={inRange || undefined}
       className={cn(vitalsCardVariants({ variant, size }), className)}
       {...props}
     >
       <div className="flex items-start justify-between gap-3">
         <span className="flex items-center gap-2 text-sm text-foreground">
-          <Heartbeat size={16} weight="light" aria-hidden="true" className="text-rx-rose" />
+          <Heartbeat
+            size={16}
+            weight="light"
+            aria-hidden="true"
+            className={cn("text-rx-rose", running && "s02-breathe")}
+          />
           {label}
         </span>
         <span className="flex items-center gap-2">
           <span
             data-vitals-status=""
             className={cn(
-              "rounded-md border border-border/35 px-1.5 py-0.5 font-dotmatrix text-xs tabular-nums",
+              "inline-flex items-center gap-1.5 rounded-md border border-border/35 px-1.5 py-0.5 font-dotmatrix text-xs tabular-nums transition-colors duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none",
               inRange ? "bg-rx-emerald/15 text-rx-emerald" : "bg-rx-amber/15 text-rx-amber",
             )}
           >
+            <span
+              aria-hidden
+              className={cn("size-1.5 rounded-full", inRange ? "bg-rx-emerald" : "bg-rx-amber")}
+            />
             {inRange ? "RESTING RANGE" : "ELEVATED"}
           </span>
           <button
@@ -87,7 +98,7 @@ function VitalsCard({
             aria-label={running ? "Pause monitoring" : "Resume monitoring"}
             aria-pressed={running}
             onClick={toggle}
-            className="inline-flex size-8 items-center justify-center rounded-md text-muted-foreground transition-colors duration-200 ease-[var(--ease-snappy)] hover:bg-accent hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none"
+            className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-md text-muted-foreground transition-[background-color,color,transform] duration-200 ease-[var(--ease-snappy)] hover:bg-accent hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none active:scale-[0.98] motion-reduce:transition-none motion-reduce:active:scale-100"
           >
             {running ? (
               <Pause size={16} weight="light" aria-hidden="true" />
@@ -100,16 +111,25 @@ function VitalsCard({
 
       <EcgLine animated={running} label="ECG trace" size="sm" />
 
-      <dl className="grid grid-cols-3 gap-2">
+      <dl className={cn("grid gap-2", cells.length === 3 ? "grid-cols-3" : "grid-cols-2")}>
         {cells.map((cell) => (
           <div
             key={cell.id}
             data-vitals-cell={cell.id}
-            className="rounded-lg border border-border/35 bg-muted/40 px-2.5 py-2"
+            className="min-w-0 rounded-lg border border-border/35 bg-muted/40 px-2.5 py-2"
           >
             <dt className="text-xs text-muted-foreground">{cell.label}</dt>
-            <dd className="mt-0.5 font-dotmatrix text-xl text-foreground tabular-nums">
-              {cell.value}
+            <dd className="mt-0.5 truncate font-dotmatrix text-xl text-foreground tabular-nums">
+              {cell.id === "bpm" ? (
+                <span
+                  key={cell.value}
+                  className="inline-block motion-safe:[animation:s02-item-in_200ms_var(--ease-snappy)_both] motion-reduce:animate-none"
+                >
+                  {cell.value}
+                </span>
+              ) : (
+                cell.value
+              )}
               <span className="ml-1 text-xs text-muted-foreground">{cell.unit}</span>
             </dd>
           </div>

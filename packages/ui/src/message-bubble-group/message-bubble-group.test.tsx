@@ -34,12 +34,44 @@ describe("MessageBubbleGroup", () => {
     expect(messageBubbleGroupVariants({ variant: "compact" })).toContain("gap-1.5")
     expect(messageBubbleGroupVariants({ align: "end" })).toContain("items-end")
   })
+
+  it("reports the bubble count and tracks appended bubbles", () => {
+    const { container, rerender } = render(
+      <MessageBubbleGroup label="Assistant">
+        <ChatBubble tone="assistant">Only bubble</ChatBubble>
+      </MessageBubbleGroup>,
+    )
+    const root = container.querySelector('[data-slot="message-bubble-group"]')
+    expect(root?.getAttribute("data-count")).toBe("1")
+    rerender(
+      <MessageBubbleGroup label="Assistant">
+        <ChatBubble tone="assistant">Only bubble</ChatBubble>
+        <ChatBubble tone="assistant">Appended bubble</ChatBubble>
+      </MessageBubbleGroup>,
+    )
+    expect(root?.getAttribute("data-count")).toBe("2")
+  })
+
+  it("truncates a long label and keeps the timestamp tabular at narrow widths", () => {
+    const { container } = render(
+      <MessageBubbleGroup label="A very long sender name that must truncate" time="08:41">
+        <ChatBubble tone="assistant">Bubble</ChatBubble>
+      </MessageBubbleGroup>,
+    )
+    expect(screen.getByText("A very long sender name that must truncate").className).toContain("truncate")
+    expect(screen.getByText("08:41").className).toContain("tabular-nums")
+    expect(container.querySelector('[data-slot="message-bubble-group"]')?.className).toContain("min-w-0")
+  })
 })
 
 describe("MessageBubbleGroupExample", () => {
-  it("appends a bubble from the button", () => {
-    render(<Example />)
-    fireEvent.click(screen.getByRole("button", { name: "Add bubble" }))
-    expect(screen.getByText("Scored 128 chunks, kept the top 10.")).toBeTruthy()
+  it("starts with one bubble and hands over on first pointer interaction", () => {
+    const { container } = render(<Example />)
+    const host = container.firstElementChild as HTMLElement
+    expect(container.querySelector('[data-slot="message-bubble-group"]')?.getAttribute("data-count")).toBe("1")
+    expect(screen.getByText("Indexed the telemetry handbook.")).toBeTruthy()
+    expect(host.getAttribute("data-autoplay")).toBe("static")
+    fireEvent.pointerDown(host)
+    expect(host.getAttribute("data-autoplay")).toBe("handed-over")
   })
 })

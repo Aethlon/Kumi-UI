@@ -53,7 +53,7 @@ function NotificationStack({
       </div>
 
       {items.length === 0 ? (
-        <div className="rounded-2xl bg-card px-4 py-6 shadow-[var(--shadow-card)]">
+        <div className="animate-[s02-fade-in_180ms_var(--ease-snappy)] rounded-2xl bg-card px-4 py-6 shadow-[var(--shadow-card)] motion-reduce:animate-none">
           <p className="text-center text-sm font-normal text-muted-foreground">
             {emptyLabel}
           </p>
@@ -102,7 +102,7 @@ function NotificationStack({
                         size="icon-sm"
                         aria-label={`Dismiss ${item.title}`}
                         onClick={() => dismiss(item)}
-                        className="shrink-0 text-muted-foreground"
+                        className="min-h-11 min-w-11 shrink-0 text-muted-foreground"
                       >
                         <XIcon aria-hidden />
                       </Button>

@@ -14,8 +14,20 @@ function CellValue({ column, row }: { column: SelectableRowsColumn; row: Selecta
   const value = row[column.key]
   const content = column.format ? column.format(value, row) : (value ?? "-")
   if (column.kind === "status") {
+    const word = String(content ?? "").toLowerCase()
+    const dot = /(live|pass|ok|done|healthy|complete)/.test(word)
+      ? "bg-rx-emerald"
+      : /(paused|warn|pending|flaky|degraded)/.test(word)
+        ? "bg-rx-amber"
+        : /(fail|error|down|breach|critical)/.test(word)
+          ? "bg-rx-rose"
+          : "bg-muted-foreground"
     return (
-      <Badge variant="outline" className="font-dotmatrix">
+      <Badge
+        variant="outline"
+        className="gap-1.5 font-dotmatrix transition-colors duration-150 ease-[var(--ease-snappy)] motion-reduce:transition-none"
+      >
+        <span aria-hidden data-status-dot className={cn("size-1.5 shrink-0 rounded-full", dot)} />
         {content}
       </Badge>
     )
@@ -79,13 +91,24 @@ function SelectableRows({
   }
 
   return (
-    <div data-slot="selectable-rows" className={cn(selectableRowsVariants({ variant, size }), className)} {...props}>
+    <div
+      data-slot="selectable-rows"
+      data-selected-count={activeIds.length}
+      className={cn(selectableRowsVariants({ variant, size }), className)}
+      {...props}
+    >
       <div className="flex flex-wrap items-center justify-between gap-2 px-4 py-3">
         <p aria-live="polite" className="font-dotmatrix text-[0.7rem] tracking-wide text-muted-foreground uppercase">
           {pad(activeIds.length)} selected
         </p>
         {activeIds.length > 0 ? (
-          <Button type="button" variant="ghost" size="sm" onClick={clear}>
+          <Button
+            type="button"
+            variant="ghost"
+            size="sm"
+            onClick={clear}
+            className="s02-overlay-in min-h-11 active:scale-[0.98]"
+          >
             Clear selection
           </Button>
         ) : null}
@@ -123,7 +146,11 @@ function SelectableRows({
                 const checked = active.has(row.id)
                 const name = rowLabel?.(row) ?? String(row.name ?? row.id)
                 return (
-                  <TableRow key={row.id} data-state={checked ? "selected" : undefined}>
+                  <TableRow
+                    key={row.id}
+                    data-state={checked ? "selected" : undefined}
+                    className="h-11 transition-[background-color,color] duration-150 ease-[var(--ease-snappy)] motion-reduce:transition-none"
+                  >
                     <TableCell className="w-10 pr-0">
                       <Checkbox
                         checked={checked}

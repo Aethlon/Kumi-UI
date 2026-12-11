@@ -1,9 +1,10 @@
 /* Generated smoke test: renders the canonical example from ./examples in
    jsdom and checks that its aria references resolve. Regenerate with
    node tooling/scripts/generate-contract-modules.mjs. */
-import { render } from "@testing-library/react"
+import { fireEvent, render, screen } from "@testing-library/react"
 import { describe, expect, it } from "vitest"
 
+import { RequestInspector } from "./request-inspector"
 import Example from "./examples/request-inspector"
 
 const Story = () => <Example />
@@ -26,5 +27,30 @@ describe("request-inspector", () => {
         }
       }
     }
+  })
+})
+
+describe("request-inspector interaction", () => {
+  it("tabs are 44px targets, response panel swaps, and bodies scroll internally", () => {
+    const { container } = render(
+      <RequestInspector
+        method="POST"
+        url="https://api.kumi.dev/v1/runs"
+        status={201}
+        durationMs={184}
+        requestHeaders={{ "content-type": "application/json" }}
+        requestBody='{"task":"fetch"}'
+        responseBody='{"run_id":"RUN_013"}'
+        responseHeaders={{ location: "https://api.kumi.dev/v1/runs/RUN_013" }}
+      />,
+    )
+    const responseTab = screen.getByRole("tab", { name: "Response" })
+    expect(responseTab.className).toContain("min-h-11")
+    expect(screen.getByText("201")).toBeTruthy()
+    expect(container.querySelector("pre")?.className).toContain("overscroll-contain")
+    expect(container.querySelector(".overflow-x-auto")?.className).toContain("overscroll-contain")
+    fireEvent.click(responseTab)
+    expect(responseTab.getAttribute("aria-selected")).toBe("true")
+    expect(screen.getAllByText(/RUN_013/).length).toBeGreaterThan(0)
   })
 })

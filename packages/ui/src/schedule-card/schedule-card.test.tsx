@@ -30,6 +30,13 @@ describe("ScheduleCard", () => {
     expect(onRunNow).toHaveBeenCalledTimes(1)
   })
 
+  it("Run now is a 44px target and status is printed beside its tone", () => {
+    render(<ScheduleCard status="failed" onRunNow={vi.fn()} />)
+    const button = screen.getByRole("button", { name: /run now/i })
+    expect(button.className).toContain("min-h-11")
+    expect(screen.getByText("Failed")).toBeTruthy()
+  })
+
   it("example Run now marks the schedule done", () => {
     render(<Example />)
     expect(screen.getByText("Scheduled")).toBeTruthy()

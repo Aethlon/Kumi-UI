@@ -38,6 +38,10 @@ All other `<div>` attributes pass through.
 - Focus rings live on the links inside — never remove them.
 - No motion is introduced, so reduced-motion is honoured by construction.
 
+## Motion
+
+- Panel variant/size are exposed as `data-variant`/`data-size`; contained rows keep their eased hover and active states.
+
 ## Do / Don't
 
 - Do use one panel per titled link group.

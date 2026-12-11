@@ -41,9 +41,9 @@ function KindIcon({ kind }: { kind: EvidenceKind }) {
 }
 
 function confidenceTone(confidence: number) {
-  if (confidence >= 75) return { label: "High", bar: "bg-rx-emerald", text: "text-rx-emerald" }
-  if (confidence >= 45) return { label: "Medium", bar: "bg-rx-amber", text: "text-rx-amber" }
-  return { label: "Low", bar: "bg-rx-rose", text: "text-rx-rose" }
+  if (confidence >= 75) return { label: "High", bar: "bg-rx-emerald" }
+  if (confidence >= 45) return { label: "Medium", bar: "bg-rx-amber" }
+  return { label: "Low", bar: "bg-rx-rose" }
 }
 
 function EvidenceCard({
@@ -109,10 +109,10 @@ function EvidenceCard({
       {excerpt ? (
         <div>
           <p
-            className={cn(
-              "text-sm font-normal leading-relaxed text-muted-foreground",
-              isLong && !expanded && "line-clamp-3",
-            )}
+            className="overflow-hidden text-sm font-normal leading-relaxed text-muted-foreground transition-[max-height] duration-300 ease-[var(--ease-smooth)] motion-reduce:transition-none"
+            style={{
+              maxHeight: isLong && !expanded ? "4.875rem" : isLong ? "40rem" : undefined,
+            }}
           >
             {excerpt}
           </p>
@@ -123,7 +123,7 @@ function EvidenceCard({
               variant="ghost"
               aria-expanded={expanded}
               onClick={() => setExpanded((prev) => !prev)}
-              className="mt-1 px-0 font-dotmatrix text-[0.7rem] text-brand"
+              className="mt-1 min-h-11 px-0 font-dotmatrix text-[0.7rem] text-foreground active:scale-[0.98] motion-reduce:active:scale-100"
             >
               {expanded ? "SHOW LESS" : "SHOW FULL EXCERPT"}
             </Button>
@@ -136,7 +136,7 @@ function EvidenceCard({
           <span className="font-dotmatrix text-[0.65rem] tracking-wide text-muted-foreground uppercase">
             Confidence · {tone.label}
           </span>
-          <span className={cn("font-dotmatrix text-xs tabular-nums", tone.text)}>{clamped}%</span>
+          <span className="font-dotmatrix text-xs text-foreground tabular-nums">{clamped}%</span>
         </div>
         <div
           className="h-1.5 w-full overflow-hidden rounded-full bg-muted"
@@ -163,7 +163,7 @@ function EvidenceCard({
           variant={verified ? "secondary" : "outline"}
           aria-pressed={verified}
           onClick={toggleVerified}
-          className="gap-1.5"
+          className="min-h-11 gap-1.5 active:scale-[0.98] motion-reduce:active:scale-100"
         >
           {verified ? (
             <CheckCircle size={14} weight="light" aria-hidden className="text-rx-emerald" />
@@ -175,7 +175,7 @@ function EvidenceCard({
             href={source.url}
             target="_blank"
             rel="noreferrer"
-            className="inline-flex items-center gap-1 rounded-lg px-2 py-1 font-dotmatrix text-[0.7rem] text-brand outline-none transition-colors duration-150 ease-[var(--ease-snappy)] hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50"
+            className="inline-flex min-h-11 items-center gap-1 rounded-lg px-2 py-1 font-dotmatrix text-[0.7rem] text-brand outline-none transition-colors duration-150 ease-[var(--ease-snappy)] hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50"
           >
             OPEN SOURCE
             <ArrowSquareOut size={13} weight="light" aria-hidden />

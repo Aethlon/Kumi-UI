@@ -72,7 +72,7 @@ export interface PrioritySelectProps extends VariantProps<typeof prioritySelectV
 }
 
 const selectItemClassName =
-  "data-highlighted:bg-accent data-highlighted:text-foreground data-highlighted:translate-x-0.5 hover:bg-accent/80 hover:text-foreground transition-[background-color,color,transform] duration-150 ease-[var(--ease-snappy)]"
+  "pointer-coarse:min-h-11 data-highlighted:bg-accent data-highlighted:text-foreground data-highlighted:translate-x-0.5 hover:bg-accent/80 hover:text-foreground active:scale-[0.99] transition-[background-color,color,transform] duration-150 ease-[var(--ease-snappy)] motion-reduce:transition-none"
 
 function PrioritySelect({
   options = DEFAULT_PRIORITY_OPTIONS,
@@ -133,7 +133,7 @@ function PrioritySelect({
           id={triggerId}
           size={size === "sm" ? "sm" : "default"}
           className="w-full min-w-0"
-          aria-label={ariaLabel ?? label ?? "Priority@"}
+          aria-label={ariaLabel ?? label ?? "Priority"}
         >
           <FlagIcon size={16} weight="light" aria-hidden="true" className="shrink-0 text-muted-foreground" />
           <SelectValue placeholder={placeholder} />
@@ -147,10 +147,11 @@ function PrioritySelect({
                   key={option.value}
                   value={option.value}
                   disabled={option.disabled}
+                  data-tone={option.tone ?? "brand"}
                   className={selectItemClassName}
                 >
                   <span className="flex min-w-0 items-center gap-2">
-                    <span aria-hidden="true" className={cn("size-2 shrink-0 rounded-full", priorityToneClasses[option.tone ?? "brand"])} />
+                    <span aria-hidden="true" className={cn("size-2 shrink-0 rounded-full transition-transform duration-150 ease-[var(--ease-snappy)] motion-reduce:transition-none", priorityToneClasses[option.tone ?? "brand"])} />
                     <span className="truncate">{option.label}</span>
                     <Badge variant="outline" className="font-dotmatrix">{option.code}</Badge>
                   </span>
@@ -160,10 +161,23 @@ function PrioritySelect({
           ))}
         </SelectContent>
       </Select>
-      {showReadout && selectedOption ? (
-        <p data-slot="priority-select-readout" className="font-dotmatrix text-xs text-muted-foreground">
-          {selectedOption.code} / {selectedOption.label.toUpperCase()}
-        </p>
+      {showReadout ? (
+        <div
+          data-slot="priority-select-readout-reveal"
+          aria-hidden={!selectedOption || undefined}
+          className={cn(
+            "grid transition-[grid-template-rows,opacity] duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none",
+            selectedOption ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0",
+          )}
+        >
+          <p
+            data-slot="priority-select-readout"
+            aria-live="polite"
+            className="min-h-0 overflow-hidden font-dotmatrix text-xs text-muted-foreground"
+          >
+            {selectedOption ? `${selectedOption.code} / ${selectedOption.label.toUpperCase()}` : " "}
+          </p>
+        </div>
       ) : null}
     </div>
   )

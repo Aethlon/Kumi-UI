@@ -29,6 +29,7 @@ System health score with a computed grade and a per-area breakdown of sub-scores
 - The bar exposes `role="meter"` with `aria-valuemin`, `aria-valuemax`, `aria-valuenow`, `aria-label`, and a human-readable `aria-valuetext` (rolled-up counts are included in listening/target contexts).
 - Threshold ticks and fills are decorative (`aria-hidden`); their meaning is carried by the footer text.
 - Width transitions use an eased tween and collapse under `prefers-reduced-motion` (`motion-reduce:transition-none`).
+- The score number rolls to a new value over 350ms instead of jumping, breakdown bars grow on mount with a capped stagger, and the grade chip pops when the grade changes. Reduced motion settles instantly.
 - Values use `font-dotmatrix` with tabular numbers; body text stays `font-normal`.
 
 ## Do / Don't

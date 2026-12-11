@@ -1,9 +1,10 @@
-import { render, screen } from "@testing-library/react"
+import { fireEvent, render, screen } from "@testing-library/react"
 import { Lightning } from "@phosphor-icons/react"
-import { describe, expect, it } from "vitest"
+import { vi, describe, expect, it } from "vitest"
 
 import { FeatureBlock } from "./feature-block"
 import type { FeatureBlockItem } from "./feature-block.types"
+import Example from "./examples/feature-block"
 
 const FEATURES: readonly FeatureBlockItem[] = [
   {
@@ -116,5 +117,58 @@ describe("FeatureBlock", () => {
 
     expect(screen.getByText("Custom cell")).toBeTruthy()
     expect(container.querySelector('[data-slot="feature-block-grid"]')).toBeTruthy()
+  })
+})
+
+/* jsdom reports prefers-reduced-motion: reduce by default; this helper lets a
+   test observe the motion-allowed states without touching wall-clock timers. */
+function motionEnabled() {
+  return vi.spyOn(window, "matchMedia").mockImplementation(
+    (query: string) =>
+      ({
+        matches: false,
+        media: query,
+        onchange: null,
+        addListener: vi.fn(),
+        removeListener: vi.fn(),
+        addEventListener: vi.fn(),
+        removeEventListener: vi.fn(),
+        dispatchEvent: vi.fn(() => false),
+      }) as unknown as MediaQueryList,
+  )
+}
+
+describe("Feature Block living example", () => {
+  it("stays static under reduced motion and hands over on interaction", () => {
+    const { container } = render(<Example />)
+    const stage = container.querySelector("[data-autoplay]")
+    expect(stage?.getAttribute("data-autoplay")).toBe("static")
+
+    fireEvent.pointerDown(stage as Element)
+    expect(stage?.getAttribute("data-autoplay")).toBe("handed-over")
+  })
+
+  it("pauses on hover when motion is allowed", () => {
+    const spy = motionEnabled()
+    const { container } = render(<Example />)
+    spy.mockRestore()
+
+    const stage = container.querySelector("[data-autoplay]")
+    expect(stage?.getAttribute("data-autoplay")).toBe("on")
+
+    fireEvent.pointerEnter(stage as Element)
+    expect(stage?.getAttribute("data-autoplay")).toBe("paused")
+
+    fireEvent.pointerLeave(stage as Element)
+    expect(stage?.getAttribute("data-autoplay")).toBe("on")
+  })
+})
+
+describe("FeatureBlock interaction upgrade", () => {
+  it("stages the cell grid entrance with reduced-motion collapse classes", () => {
+    const { container } = render(<Example />)
+    const grid = container.querySelector('[data-slot="feature-block-grid"]')
+    expect(grid?.className).toContain("s02-list-in")
+    expect(grid?.className).toContain("motion-reduce:[&>*]:animate-none")
   })
 })

@@ -1,7 +1,4 @@
-/* Generated smoke test: renders the canonical example from ./examples in
-   jsdom and checks that its aria references resolve. Regenerate with
-   node tooling/scripts/generate-contract-modules.mjs. */
-import { render } from "@testing-library/react"
+import { fireEvent, render, screen } from "@testing-library/react"
 import { describe, expect, it } from "vitest"
 
 import Example from "./examples/sidebar"
@@ -26,5 +23,26 @@ describe("sidebar", () => {
         }
       }
     }
+  })
+
+  it("toggles expanded/collapsed state through the trigger", () => {
+    const { container } = render(<Story />)
+    const trigger = screen.getByRole("button", { name: "Collapse sidebar" })
+    fireEvent.click(trigger)
+    expect(screen.getByRole("button", { name: "Expand sidebar" })).toBeTruthy()
+    const root = container.querySelector('[data-slot="sidebar"]')
+    expect(root?.getAttribute("data-state")).toBe("collapsed")
+    fireEvent.click(screen.getByRole("button", { name: "Expand sidebar" }))
+    expect(screen.getByRole("button", { name: "Collapse sidebar" })).toBeTruthy()
+  })
+
+  it("marks the active menu item and gives menu buttons touch targets and press feedback", () => {
+    render(<Story />)
+    const active = screen.getByRole("button", { name: /telemetry/i })
+    expect(active.getAttribute("data-active")).not.toBeNull()
+    expect(active.className).toContain("data-active:before:scale-y-100")
+    expect(active.className).toContain("pointer-coarse:min-h-11")
+    expect(active.className).toContain("active:scale-[0.98]")
+    expect(active.className).toContain("focus-visible:ring-3")
   })
 })

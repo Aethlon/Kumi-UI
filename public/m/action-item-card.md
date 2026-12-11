@@ -47,6 +47,7 @@ Slot: `action-item-card` with `data-checked` and `data-priority`.
 
 - The checkbox is labelled `Mark complete: <title>`; a visually-hidden status announces Completed / Not completed.
 - Completed titles use a line-through plus reduced opacity — never color alone.
+- Checking a task tweens the card fade (`--ease-snappy`, 200ms) and stages the Done badge in; everything collapses to the end state under `prefers-reduced-motion`.
 - Wraps at 390px.
 
 ## Do / don't

@@ -49,6 +49,7 @@ function ChatInputBar({
   return (
     <form
       data-slot="chat-input-bar"
+      data-can-send={canSend || undefined}
       className={cn(chatInputBarVariants({ variant, size }), className)}
       onSubmit={handleSubmit}
       {...props}

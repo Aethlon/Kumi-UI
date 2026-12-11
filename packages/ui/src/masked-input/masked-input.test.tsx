@@ -31,3 +31,21 @@ describe("MaskedInput", () => {
     expect(input.value).toBe("ab-2")
   })
 })
+describe("MaskedInput feedback reveal", () => {
+  it("stages the error reveal open and keeps it closed without a message", () => {
+    const { rerender } = render(<MaskedInput label="Expiry" mask="##/##" error="Enter a date" />)
+    const open = document.querySelector('[data-slot="masked-input-feedback"]')
+    expect(open?.getAttribute("data-open")).toBe("true")
+    expect(open?.className).toContain("[grid-template-rows:1fr]")
+    rerender(<MaskedInput label="Expiry" mask="##/##" />)
+    const closed = document.querySelector('[data-slot="masked-input-feedback"]')
+    expect(closed?.getAttribute("data-closed")).toBe("true")
+    expect(closed?.className).toContain("[grid-template-rows:0fr]")
+  })
+
+  it("gives the control a pointer-coarse 44px height in every size", async () => {
+    const { maskedInputControlVariants } = await import("./masked-input.variants")
+    expect(maskedInputControlVariants({ size: "sm" })).toContain("pointer-coarse:min-h-11")
+    expect(maskedInputControlVariants({ size: "lg" })).toContain("pointer-coarse:min-h-11")
+  })
+})

@@ -274,7 +274,14 @@ function VideoTimeline({
           </span>
         </Badge>
         {playing ? (
-          <Badge variant="secondary" className="font-dotmatrix text-xs uppercase">
+          <Badge
+            variant="secondary"
+            className="s02-overlay-in gap-1.5 font-dotmatrix text-xs uppercase"
+          >
+            <span
+              aria-hidden
+              className="size-1.5 shrink-0 rounded-full bg-rx-emerald motion-reduce:animate-none s02-breathe"
+            />
             Playing
           </Badge>
         ) : null}
@@ -285,6 +292,7 @@ function VideoTimeline({
             size="icon-sm"
             variant="ghost"
             aria-label="Go to start"
+            className="min-h-11 min-w-11 sm:min-h-9 sm:min-w-9"
             disabled={disabled || atStart}
             onClick={() => {
               setPlaying(false)
@@ -298,6 +306,7 @@ function VideoTimeline({
             size="sm"
             variant="default"
             aria-label={playing ? "Pause" : "Play"}
+            className="min-h-11 sm:min-h-9"
             disabled={disabled}
             onClick={togglePlay}
           >
@@ -313,6 +322,7 @@ function VideoTimeline({
             size="icon-sm"
             variant="ghost"
             aria-label="Go to end"
+            className="min-h-11 min-w-11 sm:min-h-9 sm:min-w-9"
             disabled={disabled || atEnd}
             onClick={() => {
               setPlaying(false)
@@ -328,6 +338,7 @@ function VideoTimeline({
             size="icon-sm"
             variant="secondary"
             aria-label="Zoom out"
+            className="min-h-11 min-w-11 sm:min-h-9 sm:min-w-9"
             disabled={disabled || zoom <= MIN_ZOOM}
             onClick={() => setZoom(zoom / ZOOM_STEP)}
           >
@@ -341,6 +352,7 @@ function VideoTimeline({
             size="icon-sm"
             variant="secondary"
             aria-label="Zoom in"
+            className="min-h-11 min-w-11 sm:min-h-9 sm:min-w-9"
             disabled={disabled || zoom >= MAX_ZOOM}
             onClick={() => setZoom(zoom * ZOOM_STEP)}
           >
@@ -373,7 +385,7 @@ function VideoTimeline({
       {/* Timeline canvas: scrolls horizontally inside its own container */}
       <div
         data-slot="video-timeline-scroll"
-        className="mt-2.5 max-w-full overflow-x-auto rounded-lg border border-border/35 bg-background/60 pb-1"
+        className="mt-2.5 max-w-full overflow-x-auto overscroll-x-contain rounded-lg border border-border/35 bg-background/60 pb-1"
       >
         <div ref={contentRef} className="relative" style={{ width: contentWidth }}>
           {/* Ruler */}
@@ -484,8 +496,9 @@ function VideoTimeline({
       {/* Selected clip inspector: in/out handles as sliders */}
       {selectedClip ? (
         <div
+          key={selectedClip.id}
           data-slot="video-timeline-inspector"
-          className="mt-2.5 rounded-lg border border-border/35 bg-muted/40 p-2.5"
+          className="mt-2.5 rounded-lg border border-border/35 bg-muted/40 p-2.5 motion-safe:s02-dialog-in"
         >
           <div className="flex flex-wrap items-center gap-2">
             <span className="text-sm font-normal text-foreground">{selectedClip.label}</span>

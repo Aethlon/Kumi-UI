@@ -9,7 +9,7 @@
   "status": "stable",
   "files": [
     {
-      "path": "packages/ui/src/intelligence/memory-panel/memory-panel.tsx",
+      "path": "packages/ui/src/memory-panel/memory-panel.tsx",
       "type": "registry:ui"
     }
   ],

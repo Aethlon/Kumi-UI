@@ -20,9 +20,23 @@ describe("SloCard", () => {
     expect(screen.getByText("Missed")).toBeTruthy()
   })
 
-  it("slips to at-risk from the interactive example", () => {
-    render(<SloCardExample />)
-    fireEvent.click(screen.getByRole("button", { name: "Decrease value" }))
+  it("living example is static under reduced motion and hands over on pointer interaction", () => {
+    const { container } = render(<SloCardExample />)
+    const stage = container.querySelector("[data-autoplay]")
+    // tests/setup.ts reports prefers-reduced-motion in jsdom, so the loop is static there.
+    expect(stage?.getAttribute("data-autoplay")).toBe("static")
+    expect(container.querySelector('[data-slot="slo-card"]')?.getAttribute("data-tone")).toBe(
+      "on-track",
+    )
+    fireEvent.pointerDown(stage as Element)
+    expect(stage?.getAttribute("data-autoplay")).toBe("handed-over")
+  })
+
+  it("transitions states as actual crosses the objective", () => {
+    const { container, rerender } = render(<SloCard actual={99.88} target={99.95} />)
+    expect(container.querySelector('[data-slot="slo-card"]')?.getAttribute("data-tone")).toBe("at-risk")
     expect(screen.getByText("At risk")).toBeTruthy()
+    rerender(<SloCard actual={99.6} target={99.95} />)
+    expect(container.querySelector('[data-slot="slo-card"]')?.getAttribute("data-tone")).toBe("missed")
   })
 })

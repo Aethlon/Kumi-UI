@@ -3,6 +3,10 @@
 An email and password sign-in form with validation, a show-password toggle,
 a remember-me checkbox, and a success state after a valid submit.
 
+## Interaction
+
+- Field errors reveal and collapse on staged grid-rows tweens with a rose dot plus the printed message; the success surface enters with `s02-dialog-in` and a check pop, and `defaultEmail`/`defaultPassword`/`defaultRemember` seed the uncontrolled fields.
+
 ## When to use
 
 - Use it for authentication screens and compact sign-in blocks.

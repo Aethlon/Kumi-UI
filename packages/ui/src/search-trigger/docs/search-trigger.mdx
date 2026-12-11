@@ -63,3 +63,8 @@ export default function SearchTriggerDemo() {
 
 - [`secondary-nav`](#/docs/secondary-nav) — Secondary Nav
 - [`section-nav`](#/docs/section-nav) — Section Nav
+
+## Interaction
+
+- The trigger is 44px tall on touch widths, presses to `scale(0.98)`, and tweens background/color/transform over 150ms `--ease-snappy` across hover, focus and active states — the search icon, printed placeholder, meta badge and shortcut hint all stay visible (never hover-only).
+- The example autoplays the open/closed readout every 2.6s, pauses on hover/focus, and hands over permanently on first activation; reduced motion keeps it static and user-driven.

@@ -72,8 +72,17 @@ describe("file-icon", () => {
       container.querySelector("[data-active]")?.textContent ?? ""
     expect(activeText()).toContain("settings.tsx")
     act(() => {
-      vi.advanceTimersByTime(2400)
+      vi.advanceTimersByTime(2600)
     })
     expect(activeText()).toContain("tokens.ts")
+  })
+
+  it("stays on the first tile under reduced motion (setup default)", () => {
+    vi.useFakeTimers()
+    const { container } = render(<Story />)
+    act(() => {
+      vi.advanceTimersByTime(2600)
+    })
+    expect(container.querySelector("[data-active]")?.textContent ?? "").toContain("settings.tsx")
   })
 })

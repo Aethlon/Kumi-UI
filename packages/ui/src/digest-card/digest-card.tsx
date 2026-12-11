@@ -96,7 +96,7 @@ function DigestCard({
                     data-unread={isUnread || undefined}
                     aria-label={`${isUnread ? "Unread: " : ""}${typeof item.title === "string" ? item.title : "digest item"}. Open item`}
                     onClick={() => openItem(item)}
-                    className="flex w-full min-w-0 items-start gap-2.5 rounded-lg bg-muted/35 px-3 py-2.5 text-left transition-colors duration-200 ease-[var(--ease-snappy)] outline-none focus-visible:ring-3 focus-visible:ring-ring/50 hover:bg-accent motion-reduce:transition-none"
+                    className="flex min-h-11 w-full min-w-0 items-start gap-2.5 rounded-lg bg-muted/35 px-3 py-2.5 text-left transition-[background-color,transform] duration-200 ease-[var(--ease-snappy)] outline-none focus-visible:ring-3 focus-visible:ring-ring/50 hover:bg-accent active:scale-[0.98] motion-reduce:transition-none motion-reduce:active:scale-100"
                   >
                     <span
                       aria-hidden
@@ -131,7 +131,7 @@ function DigestCard({
               variant="ghost"
               disabled={unreadCount === 0}
               onClick={markAllRead}
-              className="min-h-10 gap-1.5 sm:min-h-7"
+              className="min-h-11 gap-1.5"
             >
               <Checks size={12} weight="light" aria-hidden data-icon="inline-start" />
               {markAllReadLabel}

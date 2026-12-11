@@ -74,7 +74,7 @@ function ChatHeader({
           <span
             aria-hidden
             className={cn(
-              "absolute right-0 bottom-0 size-2.5 rounded-full ring-2 ring-card",
+              "absolute right-0 bottom-0 size-2.5 rounded-full ring-2 ring-card transition-[background-color] duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none",
               presenceDot[presence],
             )}
           />

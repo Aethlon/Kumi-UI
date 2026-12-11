@@ -27,9 +27,13 @@ export default function ChartWidgetDemo() {
 
 ## API
 
-- `className` — string. Additional classes merged onto the root element.
-- `children` — ReactNode. Content rendered inside the component, where it accepts children.
-- Native props — standard HTML attributes for the underlying element (such as `id`, `aria-label`, and event handlers) are forwarded where the component renders a native element.
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `title` | string | — | Widget heading and sparkline label |
+| `data` | `number[]` | — | Seed series; a changed `data` prop reseeds the stream |
+| `intervalMs` | number | `2000` | Tick interval; `<= 0` disables live updates |
+| `maxPoints` | number | `24` | Rolling window size |
+| `className` | string | — | Additional classes merged onto the root |
 
 ## Accessibility
 
@@ -41,9 +45,9 @@ export default function ChartWidgetDemo() {
 
 ## Motion
 
-- Artifacts enter once with ease-smooth; interactive widgets keep state changes to opacity and color.
-- Playing / breathing states are slow alive cues, disabled under reduced-motion.
-- Transitions are eased tweens only — never spring physics.
+- Live ticks are deterministic (a fixed wave from the tick count, no randomness), so the same seed always walks the same path. Each new value re-reveals over 200ms, the delta gains an emerald/rose dot always paired with its printed signed percent, and the live stream stops entirely under `prefers-reduced-motion` (the printed state then reads `PAUSED`).
+- The pause control grows to a 44px target on coarse pointers.
+- The example ticks every ~2.6s, pauses ticks on hover/focus, hands over permanently on interaction (the widget's own pause button then owns the stream), and stays static under reduced motion.
 
 ## When to use
 

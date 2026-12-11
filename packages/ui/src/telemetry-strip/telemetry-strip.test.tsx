@@ -52,6 +52,15 @@ describe("TelemetryStrip", () => {
     expect(screen.getByText("TICK 0001")).toBeTruthy()
   })
 
+  it("gives the toggle a 44px press target and fades ticked values in", () => {
+    const { container } = render(<TelemetryStrip channels={CHANNELS} intervalMs={1000} />)
+    const toggleButton = screen.getByRole("button", { name: "Pause updates" })
+    expect(toggleButton.className).toContain("min-h-11")
+    expect(toggleButton.className).toContain("active:scale-[0.98]")
+    const value = container.querySelector('[data-telemetry-channel="cpu"] .s02-overlay-in')
+    expect(value?.textContent).toBe("42")
+  })
+
   it("clears its interval on unmount", () => {
     const clearSpy = vi.spyOn(globalThis, "clearInterval")
     const { unmount } = render(<TelemetryStrip channels={CHANNELS} intervalMs={1000} />)

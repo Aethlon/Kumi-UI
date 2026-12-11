@@ -26,6 +26,12 @@ describe("SeedControl", () => {
     expect(onValueChange).toHaveBeenCalledWith(123)
   })
 
+  it("announces locked state with a printed word and indicator", () => {
+    const { container } = render(<SeedControl value={7} locked />)
+    const state = container.querySelector('[data-slot="seed-control-state"]')
+    expect(state?.textContent).toContain("LOCKED")
+  })
+
   it("renders its canonical example", () => {
     const { container } = render(<Example />)
     expect(container.querySelector('[data-slot="seed-control"]')).toBeTruthy()

@@ -1,35 +1,52 @@
-import { useState } from "react"
-import { Minus, Plus } from "@phosphor-icons/react"
+import * as React from "react"
 
 import { Thermometer } from "@kumi/ui/thermometer"
 
-const buttonClass =
-  "inline-flex h-8 items-center gap-1.5 rounded-lg border border-border/35 bg-card px-3 text-sm font-normal text-foreground transition-colors duration-150 ease-[var(--ease-snappy)] hover:bg-accent focus-visible:ring-[3px] focus-visible:ring-ring/50"
+const STAGES = [18, 24, 31, 42]
+
+function prefersReducedMotion() {
+  return (
+    typeof window !== "undefined" &&
+    typeof window.matchMedia === "function" &&
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches
+  )
+}
+
+/* Living preview: a calm autoplay cycles the temperature through its tone
+   bands. It pauses on hover/focus, hands over permanently on the first
+   interaction, and stays static under prefers-reduced-motion. */
+function useLivingLoop(step: () => void, intervalMs = 2600) {
+  const [paused, setPaused] = React.useState(false)
+  const [handedOver, setHandedOver] = React.useState(false)
+  const stepRef = React.useRef(step)
+  stepRef.current = step
+
+  React.useEffect(() => {
+    if (paused || handedOver || prefersReducedMotion()) return
+    const timer = window.setInterval(() => stepRef.current(), intervalMs)
+    return () => window.clearInterval(timer)
+  }, [paused, handedOver, intervalMs])
+
+  const loopProps = {
+    "data-autoplay": handedOver ? "handed-over" : paused ? "paused" : prefersReducedMotion() ? "static" : "on",
+    onMouseEnter: () => setPaused(true),
+    onMouseLeave: () => setPaused(false),
+    onFocus: () => setPaused(true),
+    onBlur: (event: React.FocusEvent) => {
+      if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setPaused(false)
+    },
+    onPointerDownCapture: () => setHandedOver(true),
+  }
+  return { loopProps, handOver: () => setHandedOver(true) }
+}
 
 export default function ThermometerDemo() {
-  const [value, setValue] = useState(21.5)
+  const [index, setIndex] = React.useState(0)
+  const { loopProps } = useLivingLoop(() => setIndex((current) => (current + 1) % STAGES.length))
 
   return (
-    <div className="flex flex-col items-start gap-4">
-      <Thermometer value={value} label="Ambient" variant="boxed" />
-      <div className="flex gap-2">
-        <button
-          type="button"
-          aria-label="Decrease temperature"
-          onClick={() => setValue((v) => Math.max(-10, Math.round((v - 1) * 10) / 10))}
-          className={buttonClass}
-        >
-          <Minus size={14} weight="light" aria-hidden /> 1°
-        </button>
-        <button
-          type="button"
-          aria-label="Increase temperature"
-          onClick={() => setValue((v) => Math.min(50, Math.round((v + 1) * 10) / 10))}
-          className={buttonClass}
-        >
-          <Plus size={14} weight="light" aria-hidden /> 1°
-        </button>
-      </div>
+    <div {...loopProps} className="flex flex-col items-start gap-4">
+      <Thermometer value={STAGES[index]} label="Ambient" variant="boxed" />
     </div>
   )
 }

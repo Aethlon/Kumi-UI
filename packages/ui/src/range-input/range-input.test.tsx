@@ -26,6 +26,18 @@ describe("RangeInput", () => {
     expect(onValueChange).toHaveBeenCalledWith(100)
   })
 
+  it("exposes the value on the root, animates the readout, and widens touch targets", () => {
+    const { container } = render(<RangeInput label="Threshold" defaultValue={42} />)
+    const root = container.querySelector('[data-slot="range-input"]')
+    expect(root?.getAttribute("data-value")).toBe("42")
+    expect(root?.querySelector('[data-slot="slider"]')?.className).toContain(
+      "[&_[data-slot=slider-thumb]]:after:-inset-4",
+    )
+    const input = screen.getByLabelText("Threshold") as HTMLInputElement
+    expect(input.className).toContain("pointer-coarse:min-h-11")
+    expect(screen.getByText("42").parentElement?.className).toContain("s02-list-in")
+  })
+
   it("blocks edits while disabled", () => {
     const onValueChange = vi.fn()
     render(<RangeInput label="Threshold" defaultValue={42} disabled onValueChange={onValueChange} />)

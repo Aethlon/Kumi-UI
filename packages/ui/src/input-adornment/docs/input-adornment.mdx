@@ -45,3 +45,8 @@ All native `<div>` attributes are forwarded.
 
 - Do keep adornments to one icon or a short unit ("USD", "%").
 - Don't put essential instructions only in an adornment.
+
+## Interaction
+
+- Adornments tint to the foreground while the field is focused (\group-focus-within\), so state is never hover-only; slot buttons keep their own 44px touch targets (the inline-end reserves room for them on touch screens).
+- The example autoplays the search value cycling (count ↔ clear button), pausing on hover/focus and handing over permanently on interaction; the clear button pops in when it appears.

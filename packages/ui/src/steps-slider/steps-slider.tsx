@@ -14,6 +14,15 @@ function bandFor(value: number, min: number, max: number): string {
   return "Finest · slowest"
 }
 
+function bandSlugFor(value: number, min: number, max: number): string {
+  const span = max - min
+  const ratio = span > 0 ? (value - min) / span : 0
+  if (ratio <= 0.15) return "fast"
+  if (ratio <= 0.4) return "balanced"
+  if (ratio <= 0.7) return "detailed"
+  return "finest"
+}
+
 function StepsSlider({
   className,
   variant,
@@ -39,7 +48,7 @@ function StepsSlider({
   }
 
   return (
-    <div data-slot="steps-slider" className={cn(stepsSliderVariants({ variant, size }), className)} {...props}>
+    <div data-slot="steps-slider" data-band={bandSlugFor(clamped, min, max)} className={cn(stepsSliderVariants({ variant, size }), className)} {...props}>
       <div className="flex items-baseline justify-between gap-2">
         <span className="text-sm font-normal text-foreground">{label}</span>
         <span aria-live="polite" className="font-dotmatrix text-sm text-foreground tabular-nums">{clamped}</span>

@@ -2,6 +2,7 @@ import { fireEvent, render, screen } from "@testing-library/react"
 import { describe, expect, it } from "vitest"
 
 import { CitationCard } from "./citation-card"
+import Example from "./examples/citation-card"
 
 const base = {
   index: 3,
@@ -23,14 +24,37 @@ describe("CitationCard", () => {
   })
 
   it("expands the excerpt context on toggle", () => {
-    render(<CitationCard {...base} />)
-    fireEvent.click(screen.getByRole("button", { name: "SHOW CONTEXT" }))
+    const { container } = render(<CitationCard {...base} />)
+    const toggle = screen.getByRole("button", { name: "SHOW CONTEXT" })
+    expect(toggle.className).toContain("min-h-11")
+    const region = container.querySelector('[data-slot="citation-excerpt-region"]')
+    expect(region?.className).toContain("transition-[max-height]")
+    expect(region?.className).toContain("max-h-[3.4rem]")
+    expect(toggle.getAttribute("aria-controls")).toBe(region?.id)
+    fireEvent.click(toggle)
     expect(screen.getByRole("button", { name: "SHOW LESS" })).toBeTruthy()
+    expect(region?.className).toContain("max-h-64")
+    expect(
+      container
+        .querySelector('[data-slot="citation-card"]')
+        ?.getAttribute("data-expanded"),
+    ).toBe("true")
   })
 
   it("marks highlighted citations", () => {
     const { container } = render(<CitationCard {...base} highlighted />)
     expect(container.querySelector('[data-slot="citation-card"][data-highlighted]')).toBeTruthy()
+  })
+
+  it("example hands over when the excerpt is expanded", () => {
+    const { container } = render(<Example />)
+    expect(screen.getByText("NOT FOCUSED")).toBeTruthy()
+    fireEvent.pointerDown(container.querySelector("[data-autoplay]") as Element)
+    expect(container.querySelector("[data-autoplay]")?.getAttribute("data-autoplay")).toBe(
+      "handed-over",
+    )
+    fireEvent.click(screen.getByRole("button", { name: "SHOW CONTEXT" }))
+    expect(screen.getByRole("button", { name: "SHOW LESS" })).toBeTruthy()
   })
 
   it("omits the open link when no url is given", () => {

@@ -111,6 +111,29 @@ describe("CtaBlock", () => {
     )
   })
 
+  it("disables href actions without a navigable link when disabled", () => {
+    const { container } = render(
+      <CtaBlock
+        title="Linked disabled"
+        disabled
+        primaryLabel="Get started"
+        primaryHref="/start"
+      />,
+    )
+    const anchor = container.querySelector('a[data-slot="button"]') as HTMLElement
+    expect(anchor?.getAttribute("href")).toBeNull()
+    expect(anchor?.getAttribute("aria-disabled")).toBe("true")
+    expect(anchor?.className).toContain("pointer-events-none")
+    expect(screen.queryByRole("link", { name: /get started/i })).toBeNull()
+  })
+
+  it("keeps href actions navigable and 44px on coarse pointers when enabled", () => {
+    render(<CtaBlock title="Linked" primaryLabel="Get started" primaryHref="/start" />)
+    const link = screen.getByRole("link", { name: /get started/i })
+    expect(link.getAttribute("href")).toBe("/start")
+    expect(link.className).toContain("pointer-coarse:min-h-11")
+  })
+
   it("omits actions and copy blocks that were not provided", () => {
     const { container } = render(<CtaBlock title="Bare" />)
     expect(screen.queryByRole("button")).toBeNull()

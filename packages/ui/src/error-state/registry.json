@@ -9,7 +9,7 @@
   "status": "stable",
   "files": [
     {
-      "path": "packages/ui/src/data-display/error-state/error-state.tsx",
+      "path": "packages/ui/src/error-state/error-state.tsx",
       "type": "registry:ui"
     }
   ],

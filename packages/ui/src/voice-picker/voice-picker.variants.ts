@@ -19,7 +19,7 @@ export const voicePickerVariants = cva(
 )
 
 export const voicePickerRowVariants = cva(
-  "flex min-w-0 items-center gap-3 rounded-lg px-2.5 outline-none transition-colors duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none",
+  "flex min-h-11 min-w-0 items-center gap-3 rounded-lg px-2.5 outline-none transition-colors duration-200 ease-[var(--ease-snappy)] focus-within:ring-3 focus-within:ring-ring/50 motion-reduce:transition-none",
   {
     variants: {
       selected: {

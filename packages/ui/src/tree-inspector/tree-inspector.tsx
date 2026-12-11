@@ -1,5 +1,5 @@
 import * as React from "react"
-import { CaretDown, CaretRight, MagnifyingGlass, TreeStructure } from "@phosphor-icons/react"
+import { CaretRight, MagnifyingGlass, TreeStructure } from "@phosphor-icons/react"
 
 import { cn } from "@kumi/utils"
 
@@ -111,21 +111,38 @@ function TreeInspector({
       <div className="flex flex-wrap items-center gap-2 px-4 pt-3.5">
         <TreeStructure size={16} weight="light" aria-hidden="true" className="shrink-0 text-muted-foreground" />
         <span className="min-w-0 flex-1 truncate text-sm font-normal text-foreground">{title}</span>
-        <Button type="button" variant="ghost" size="sm" onClick={expandAll}>Expand all</Button>
-        <Button type="button" variant="ghost" size="sm" onClick={() => setOpenMap({})}>Collapse</Button>
+        <Button
+          type="button"
+          variant="ghost"
+          size="sm"
+          onClick={expandAll}
+          className="min-h-11 transition-[transform,background-color,color] duration-150 ease-[var(--ease-snappy)] active:scale-[0.98] motion-reduce:transition-none sm:min-h-8"
+        >
+          Expand all
+        </Button>
+        <Button
+          type="button"
+          variant="ghost"
+          size="sm"
+          onClick={() => setOpenMap({})}
+          className="min-h-11 transition-[transform,background-color,color] duration-150 ease-[var(--ease-snappy)] active:scale-[0.98] motion-reduce:transition-none sm:min-h-8"
+        >
+          Collapse
+        </Button>
       </div>
       <div className="px-4">
         <div className="relative">
           <MagnifyingGlass size={14} weight="light" aria-hidden="true" className="pointer-events-none absolute top-1/2 left-2.5 -translate-y-1/2 text-muted-foreground" />
-          <Input value={query} onChange={(e) => setQuery(e.target.value)} placeholder={searchPlaceholder} aria-label="Filter tree nodes" className="pl-8" />
+          <Input value={query} onChange={(e) => setQuery(e.target.value)} placeholder={searchPlaceholder} aria-label="Filter tree nodes" className="min-h-11 pl-8 transition-[background-color,color] duration-150 ease-[var(--ease-snappy)] motion-reduce:transition-none sm:min-h-9" />
         </div>
       </div>
       <div className="px-3">
-        <div ref={rootRef} role="tree" aria-label={`${title} tree`} onKeyDown={onKeyDown} className="max-h-72 overflow-auto rounded-lg border border-border/35 bg-background/60 p-1.5">
+        <div ref={rootRef} role="tree" aria-label={`${title} tree`} onKeyDown={onKeyDown} className="max-h-72 overflow-auto overscroll-contain rounded-lg border border-border/35 bg-background/60 p-1.5">
           {rows.length === 0 ? (
             <p className="px-2 py-3 text-sm font-normal text-muted-foreground">{emptyLabel}</p>
           ) : (
-            rows.map(({ node, depth, hasChildren }) => {
+            <div className="s02-list-in">
+            {rows.map(({ node, depth, hasChildren }) => {
               const open = isOpen(node.id)
               const isSelected = selected === node.id
               return (
@@ -137,23 +154,33 @@ function TreeInspector({
                   aria-expanded={hasChildren ? open : undefined}
                   data-tree-row=""
                   data-depth={depth}
+                  data-kind={node.kind}
+                  data-open={!hasChildren ? undefined : open}
                   onClick={() => { setSelected(node.id); onSelectNode?.(node); toggle(node) }}
                   style={{ paddingLeft: `${depth * 16 + 6}px` }}
                   className={cn(
-                    "flex w-full items-center gap-1.5 rounded-md py-1 pr-2 text-left transition-colors duration-150 ease-[var(--ease-snappy)] outline-none hover:bg-accent/80 focus-visible:ring-3 focus-visible:ring-ring/50",
+                    "flex min-h-11 w-full items-center gap-1.5 rounded-md py-1 pr-2 text-left transition-[background-color,color] duration-150 ease-[var(--ease-snappy)] outline-none hover:bg-accent/80 focus-visible:ring-3 focus-visible:ring-ring/50 active:bg-accent motion-reduce:transition-none sm:min-h-7",
                     isSelected && "bg-accent text-accent-foreground",
                   )}
                 >
                   {hasChildren ? (
-                    open ? <CaretDown size={13} weight="light" aria-hidden="true" className="shrink-0 text-muted-foreground" />
-                      : <CaretRight size={13} weight="light" aria-hidden="true" className="shrink-0 text-muted-foreground" />
+                    <span
+                      aria-hidden="true"
+                      className={cn(
+                        "grid shrink-0 place-items-center text-muted-foreground transition-transform duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none",
+                        open && "rotate-90",
+                      )}
+                    >
+                      <CaretRight size={13} weight="light" aria-hidden="true" />
+                    </span>
                   ) : <span aria-hidden="true" className="w-[13px] shrink-0" />}
                   <span className="min-w-0 flex-1 truncate text-sm font-normal text-foreground">{node.label}</span>
-                  {node.kind ? <span className={cn("shrink-0 font-dotmatrix text-xs uppercase", KIND_TONE[node.kind] ?? "text-muted-foreground")}>{node.kind}</span> : null}
+                  {node.kind ? <span className={cn("shrink-0 font-dotmatrix text-xs uppercase transition-colors duration-200 ease-[var(--ease-snappy)]", KIND_TONE[node.kind] ?? "text-muted-foreground")}>{node.kind}</span> : null}
                   {node.meta ? <span className="max-w-[40%] shrink-0 truncate font-dotmatrix text-xs text-muted-foreground">{node.meta}</span> : null}
                 </button>
               )
-            })
+            })}
+            </div>
           )}
         </div>
       </div>

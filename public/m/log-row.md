@@ -36,6 +36,11 @@ Slot: `log-row` (with `data-level`).
 
 - Level is text plus a dot, never colour alone; the timestamp is tabular dotmatrix so columns stay aligned.
 - Truncation is the mobile default: a 390px row never forces horizontal page scroll. Set `wrap` when the full line must be readable.
+- Highlighted rows carry `data-highlighted="true"` and each match is a `<mark>`; the highlight colour is never the only signal — the level word and timestamp stay printed.
+
+## Motion
+
+- The hover wash and highlight tint tween colour only (`--ease-snappy`, 150ms) and collapse under `prefers-reduced-motion`.
 
 ## Do / don't
 

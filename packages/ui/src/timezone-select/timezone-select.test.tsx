@@ -26,3 +26,29 @@ describe("TimezoneSelect", () => {
     expect(screen.getByText("Pick one")).toBeTruthy()
   })
 })
+
+describe("TimezoneSelect readout motion", () => {
+  it("pops the offset readout on value change and announces it politely", () => {
+    const { container, rerender } = render(<TimezoneSelect label="Timezone" value="Asia/Tokyo" />)
+    const root = () => container.querySelector('[data-slot="timezone-select"]')
+    expect(root()?.getAttribute("data-value")).toBe("Asia/Tokyo")
+    const readout = () => container.querySelector('[data-slot="timezone-select-readout"]')
+    expect(readout()?.getAttribute("data-value")).toBe("Asia/Tokyo")
+    expect(readout()?.getAttribute("aria-live")).toBe("polite")
+    expect(readout()?.textContent).toContain("UTC+09:00")
+    expect(readout()?.firstElementChild?.firstElementChild?.className).toContain("bg-rx-emerald")
+
+    rerender(<TimezoneSelect label="Timezone" value="America/New_York" />)
+    expect(root()?.getAttribute("data-value")).toBe("America/New_York")
+    expect(readout()?.getAttribute("data-value")).toBe("America/New_York")
+    expect(readout()?.textContent).toContain("UTC-05:00")
+    expect(readout()?.querySelector(".s02-pop-in")).toBeTruthy()
+  })
+
+  it("styles items with data-highlighted hover/focus", async () => {
+    render(<TimezoneSelect label="Timezone" />)
+    fireEvent.click(screen.getByRole("combobox", { name: "Timezone" }))
+    const option = await screen.findByRole("option", { name: /Tokyo/ })
+    expect(option.className).toContain("data-highlighted:bg-accent")
+  })
+})

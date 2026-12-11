@@ -30,6 +30,11 @@ Lighthouse audit card with per-category score bars and an overall average. Score
 - Bar width transitions collapse under `prefers-reduced-motion`.
 - Numerals use `font-dotmatrix` with tabular numbers; body text stays `font-normal`.
 
+## Motion
+
+- Score bars grow from zero on mount (staggered, capped at 250ms) and tween width when scores change; score and average numbers pop on change, with the tone word/number never colour alone. The example cycles the performance score every 2.6s until touched.
+
+
 ## Do / Don't
 
 - Do keep category labels short so rows stay scannable at 390px.

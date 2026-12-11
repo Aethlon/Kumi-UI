@@ -1,7 +1,50 @@
-import { useState } from "react"
+import * as React from "react"
 
 import { SpecTable, type SpecTableRow } from "@kumi/ui/spec-table"
 import { cn } from "@kumi/utils"
+
+/* Living preview: a calm autoplay of the primary state change. It pauses on
+   hover/focus, hands over permanently on the first user interaction, and
+   stays static under prefers-reduced-motion. */
+function useLivingLoop(step: () => void, intervalMs = 2600) {
+  const stepRef = React.useRef(step)
+  stepRef.current = step
+  const [paused, setPaused] = React.useState(false)
+  const [engaged, setEngaged] = React.useState(false)
+  const [reduced, setReduced] = React.useState(false)
+
+  React.useEffect(() => {
+    const query = window.matchMedia?.("(prefers-reduced-motion: reduce)")
+    if (!query) return
+    const sync = () => setReduced(query.matches)
+    sync()
+    query.addEventListener?.("change", sync)
+    return () => query.removeEventListener?.("change", sync)
+  }, [])
+
+  React.useEffect(() => {
+    if (paused || engaged || reduced) return
+    const timer = window.setInterval(() => stepRef.current(), intervalMs)
+    return () => window.clearInterval(timer)
+  }, [paused, engaged, reduced, intervalMs])
+
+  const handOver = () => setEngaged(true)
+
+  return {
+    handOver,
+    loopProps: {
+      "data-autoplay": engaged ? "handed-over" : reduced ? "static" : paused ? "paused" : "on",
+      onPointerEnter: () => setPaused(true),
+      onPointerLeave: () => setPaused(false),
+      onFocusCapture: () => setPaused(true),
+      onBlurCapture: () => setPaused(false),
+      onPointerDown: handOver,
+      onKeyDown: (event: React.KeyboardEvent) => {
+        if (event.key !== "Tab") handOver()
+      },
+    },
+  }
+}
 
 const PRODUCTS: Record<string, { label: string; rows: SpecTableRow[] }> = {
   oven: {
@@ -23,19 +66,31 @@ const PRODUCTS: Record<string, { label: string; rows: SpecTableRow[] }> = {
   },
 }
 
+const KEYS = Object.keys(PRODUCTS)
+
 export function SpecTableExample() {
-  const [active, setActive] = useState<keyof typeof PRODUCTS>("oven")
+  const [active, setActive] = React.useState<keyof typeof PRODUCTS>("oven")
+  const loop = useLivingLoop(() => {
+    setActive((current) => {
+      const next = KEYS[(KEYS.indexOf(current) + 1) % KEYS.length]
+      return next as keyof typeof PRODUCTS
+    })
+  })
+
   return (
-    <div className="flex w-full max-w-full flex-col gap-3">
+    <div {...loop.loopProps} className="flex w-full max-w-full flex-col gap-3">
       <div className="flex flex-wrap gap-1.5" role="group" aria-label="Product">
         {Object.entries(PRODUCTS).map(([key, product]) => (
           <button
             key={key}
             type="button"
             aria-pressed={active === key}
-            onClick={() => setActive(key as keyof typeof PRODUCTS)}
+            onClick={() => {
+              loop.handOver()
+              setActive(key as keyof typeof PRODUCTS)
+            }}
             className={cn(
-              "rounded-md px-2.5 py-1.5 text-sm font-normal transition-colors duration-150 ease-[var(--ease-snappy)] focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none motion-reduce:transition-none",
+              "inline-flex min-h-11 items-center rounded-md px-3 py-1.5 text-sm font-normal transition-[background-color,color,transform] duration-150 ease-[var(--ease-snappy)] focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none active:scale-[0.98] motion-reduce:transition-none sm:min-h-9",
               active === key ? "bg-muted text-foreground" : "text-muted-foreground hover:bg-muted/60 hover:text-foreground",
             )}
           >

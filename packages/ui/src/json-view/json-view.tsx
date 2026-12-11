@@ -1,5 +1,5 @@
 import * as React from "react"
-import { CaretDown, CaretRight, Check, Copy } from "@phosphor-icons/react"
+import { CaretRight, Check, Copy } from "@phosphor-icons/react"
 import { cva, type VariantProps } from "class-variance-authority"
 
 import { Badge } from "../badge/badge"
@@ -95,35 +95,50 @@ function TreeNode({ label, value, path, collapsed, onToggle }: TreeNodeProps) {
         aria-expanded={isOpen}
         aria-label={`${isOpen ? "Collapse" : "Expand"} ${label ?? "root"}`}
         onClick={() => onToggle(path)}
-        className="flex items-baseline gap-1.5 rounded px-0.5 py-0.5 outline-none transition-colors duration-200 ease-[var(--ease-snappy)] hover:bg-muted/60 focus-visible:ring-3 focus-visible:ring-ring/50"
+        className="flex items-baseline gap-1.5 rounded px-0.5 py-0.5 outline-none transition-[background-color,color] duration-200 ease-[var(--ease-snappy)] hover:bg-muted/60 focus-visible:bg-muted/60 focus-visible:ring-3 focus-visible:ring-ring/50 active:bg-muted motion-reduce:transition-none"
       >
-        {isOpen ? (
-          <CaretDown size={12} weight="light" aria-hidden className="shrink-0 translate-y-0.5 text-muted-foreground" />
-        ) : (
-          <CaretRight size={12} weight="light" aria-hidden className="shrink-0 translate-y-0.5 text-muted-foreground" />
-        )}
+        <CaretRight
+          size={12}
+          weight="light"
+          aria-hidden
+          className={cn(
+            "shrink-0 translate-y-0.5 text-muted-foreground transition-transform duration-200 ease-[var(--ease-smooth)] motion-reduce:transition-none",
+            isOpen && "rotate-90",
+          )}
+        />
         {label !== null ? (
           <span className="font-dotmatrix text-xs text-foreground/80">{JSON.stringify(label)}:</span>
         ) : null}
         <span className="font-dotmatrix text-xs text-muted-foreground">{summary}</span>
       </button>
-      {isOpen ? (
-        <div className="ml-3 border-l border-border/35 pl-3">
-          {entries.map(([key, child]) => (
-            <TreeNode
-              key={key}
-              label={key}
-              value={child}
-              path={path ? `${path}.${key}` : key}
-              collapsed={collapsed}
-              onToggle={onToggle}
-            />
-          ))}
-          {entries.length === 0 ? (
-            <p className="py-0.5 font-dotmatrix text-xs text-muted-foreground">empty</p>
-          ) : null}
+      <div
+        inert={!isOpen}
+        data-open={isOpen || undefined}
+        className={cn(
+          "grid transition-[grid-template-rows,opacity] duration-[var(--duration-layout)] ease-[var(--ease-smooth)] motion-reduce:transition-none",
+          isOpen
+            ? "opacity-100 [grid-template-rows:1fr] [visibility:visible]"
+            : "pointer-events-none opacity-0 [grid-template-rows:0fr] [visibility:hidden]",
+        )}
+      >
+        <div className="min-h-0 overflow-hidden">
+          <div className="ml-3 border-l border-border/35 pl-3">
+            {entries.map(([key, child]) => (
+              <TreeNode
+                key={key}
+                label={key}
+                value={child}
+                path={path ? `${path}.${key}` : key}
+                collapsed={collapsed}
+                onToggle={onToggle}
+              />
+            ))}
+            {entries.length === 0 ? (
+              <p className="py-0.5 font-dotmatrix text-xs text-muted-foreground">empty</p>
+            ) : null}
+          </div>
         </div>
-      ) : null}
+      </div>
     </div>
   )
 }
@@ -190,29 +205,33 @@ function JsonView({
         <Button
           variant="ghost"
           size="icon-xs"
-          className="ml-auto"
+          className="ml-auto min-h-11 min-w-11"
           onClick={() => void copyJson()}
           aria-label={copied ? "Copied JSON" : "Copy JSON"}
         >
-          {copied ? (
-            <Check size={14} weight="light" aria-hidden className="text-brand" />
-          ) : (
-            <Copy size={14} weight="light" aria-hidden />
-          )}
+          <span key={copied ? "copied" : "copy"} className="s02-pop-in inline-flex motion-reduce:animate-none">
+            {copied ? (
+              <Check size={14} weight="light" aria-hidden className="text-brand" />
+            ) : (
+              <Copy size={14} weight="light" aria-hidden />
+            )}
+          </span>
         </Button>
       </div>
 
-      {mode === "tree" && hasData ? (
-        <div className="overflow-x-auto rounded-lg border border-border/35 bg-muted/40 px-3 py-2.5 font-dotmatrix">
-          <TreeNode label={null} value={data} path="" collapsed={collapsed} onToggle={toggle} />
-        </div>
-      ) : (
-        <CodeBlock
-          code={text}
-          showLineNumbers={false}
-          className="max-w-none overflow-hidden rounded-lg border border-border/35 bg-muted/40 shadow-none"
-        />
-      )}
+      <div key={mode} data-mode={mode} className="s02-pop-in motion-reduce:animate-none">
+        {mode === "tree" && hasData ? (
+          <div className="overflow-x-auto overscroll-contain rounded-lg border border-border/35 bg-muted/40 px-3 py-2.5 font-dotmatrix">
+            <TreeNode label={null} value={data} path="" collapsed={collapsed} onToggle={toggle} />
+          </div>
+        ) : (
+          <CodeBlock
+            code={text}
+            showLineNumbers={false}
+            className="max-w-none overflow-hidden rounded-lg border border-border/35 bg-muted/40 shadow-none"
+          />
+        )}
+      </div>
     </div>
   )
 }

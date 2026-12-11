@@ -43,3 +43,8 @@ All native `<div>` attributes are forwarded.
 
 - Do keep prefixes to one glyph or a short unit.
 - Don't repeat information the label already states, and don't make the prefix interactive — use the `end` slot of `InputAdornment` for buttons.
+
+## Interaction
+
+- The prefix slot tints to the foreground while the field is focused (\group-focus-within\) on a 150ms snappy tween — visible on keyboard focus, not hover-only.
+- The example autoplays handle ↔ USD-amount modes every 2.6s (prefix pops on swap, fee total is a printed live readout), pausing on hover/focus and handing over permanently on interaction.

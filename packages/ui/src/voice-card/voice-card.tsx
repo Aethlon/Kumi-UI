@@ -112,6 +112,7 @@ function VoiceCard({
           aria-pressed={isPlaying}
           aria-label={isPlaying ? `Pause preview of ${name}` : `Play preview of ${name}`}
           onClick={togglePreview}
+          className="min-h-11 sm:min-h-9"
         >
           {isPlaying ? (
             <Pause size={14} weight="light" aria-hidden />
@@ -142,7 +143,7 @@ function VoiceCard({
           aria-pressed={isSelected}
           aria-label={isSelected ? `${name} selected` : `Select ${name}`}
           onClick={toggleSelect}
-          className="ml-auto shrink-0"
+          className="ml-auto min-h-11 shrink-0 sm:min-h-9"
         >
           {isSelected ? <Check size={14} weight="light" aria-hidden /> : null}
           {isSelected ? "Selected" : "Select"}

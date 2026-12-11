@@ -52,11 +52,27 @@ function JobRow({
     <div
       data-slot="job-row"
       data-status={status}
-      className={cn(jobRowVariants({ variant, size }), className)}
+      tabIndex={onSelect ? 0 : undefined}
+      className={cn(
+        jobRowVariants({ variant, size }),
+        onSelect &&
+          "cursor-pointer outline-none focus-visible:bg-accent/70 focus-visible:ring-3 focus-visible:ring-ring/50 active:bg-accent",
+        className,
+      )}
       {...props}
       onClick={onSelect}
+      onKeyDown={(event) => {
+        props.onKeyDown?.(event)
+        if (!onSelect) return
+        if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault()
+          onSelect()
+        }
+      }}
     >
-      <StatusIcon status={status} />
+      <span key={status} className="s02-pop-in inline-flex shrink-0 motion-reduce:animate-none">
+        <StatusIcon status={status} />
+      </span>
       <div className="min-w-0 flex-1">
         <p className="truncate text-sm font-normal text-foreground">{name}</p>
         {jobId ? (
@@ -64,7 +80,15 @@ function JobRow({
         ) : null}
       </div>
       <Badge variant="outline" className="hidden h-5 shrink-0 rounded-md px-1.5 py-0 min-[420px]:inline-flex">
-        <span className={cn("font-dotmatrix text-[0.65rem] leading-none", meta.text)}>{meta.label.toUpperCase()}</span>
+        <span
+          key={status}
+          className={cn(
+            "s02-pop-in inline-block font-dotmatrix text-[0.65rem] leading-none motion-reduce:animate-none",
+            meta.text,
+          )}
+        >
+          {meta.label.toUpperCase()}
+        </span>
       </Badge>
       {/* Text status for narrow widths where the badge hides: never colour alone. */}
       <span className="sr-only">{meta.label}</span>
@@ -83,7 +107,7 @@ function JobRow({
             event.stopPropagation()
             onRetry?.()
           }}
-          className="shrink-0"
+          className="min-h-11 min-w-11 shrink-0"
         >
           <ArrowClockwise size={14} weight="light" aria-hidden />
         </Button>

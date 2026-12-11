@@ -36,10 +36,9 @@ export default function TimePickerDemo() {
 
 ## Motion
 
-- Focus and hover transitions run at duration-micro with ease-snappy; invalid state swaps the ring, not the layout.
-- No layout shift on state change — color and shadow only.
-- prefers-reduced-motion is honoured globally, so motion collapses for users who request it.
-- Transitions are eased tweens only — never spring physics.
+- The popover is the shared Base UI surface: it enters/exits with `s02-menu-in`/`s02-menu-out` on `data-open`/`data-closed` (menu tier, `--ease-spring` overshoot bezier reserved for popovers) and caps at `100vw − 1.5rem` with safe-area padding on phones.
+- The trigger (44px touch height, press scale) carries `data-value`; the draft readout pops on change (`time-picker-draft`); preset chips are 44px targets with press scale, a brand dot indicator, and `aria-pressed` as the printed state. Cancel/Select discard/commit the draft.
+- All tweens collapse under `prefers-reduced-motion`.
 
 ## When to use
 

@@ -27,6 +27,18 @@ describe("JumpTo", () => {
     expect(onJump).toHaveBeenCalledTimes(1)
   })
 
+  it("expands the trigger, rotates the chevron and gives items 44px touch rows", () => {
+    render(<JumpTo items={ITEMS} label="Jump to" />)
+    const trigger = screen.getByRole("button", { name: "Jump to" })
+    fireEvent.click(trigger)
+    expect(trigger.getAttribute("aria-expanded")).toBe("true")
+    const rotated = Array.from(trigger.querySelectorAll("svg")).some((icon) =>
+      icon.getAttribute("class")?.includes("rotate-180"),
+    )
+    expect(rotated).toBe(true)
+    expect(screen.getByRole("menuitemradio", { name: /Billing/ }).className).toContain("min-h-11")
+  })
+
   it("supports controlled value and panel variant", () => {
     render(<JumpTo items={ITEMS} label="Jump to" value="team" variant="panel" />)
     expect(screen.getByRole("button", { name: "Jump to" }).textContent).toContain("Team members")

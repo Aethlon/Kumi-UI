@@ -39,3 +39,7 @@ This is the **component** data model: PascalCase names, files, and render counts
 - Use it to inspect the rendered component tree (React DevTools style).
 - Pair selection with `props-inspector` to show the selected component's props.
 - Do not use it for DOM markup (use `dom-tree`) or store state (use `state-inspector`).
+
+## Motion & interaction
+
+Rows are at least 44px tall with press feedback; the caret rotates on expand and newly revealed rows cascade in. Rows expose data-open alongside aria-expanded. All motion is eased tweens only and collapses to the instant end state under prefers-reduced-motion. The example autoplays its primary state change on a calm 2.6s loop, pauses on hover/focus, hands over permanently on interaction, and stays static under reduced motion.

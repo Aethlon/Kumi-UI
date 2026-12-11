@@ -41,7 +41,7 @@ function TabList({
         className={cn(
           "min-w-0",
           orientation === "vertical" ? "flex-row items-start" : "flex-col",
-          "[&_[data-slot=panels]]:min-w-0",
+          "[&_[data-slot=tabs-content]]:min-w-0",
         )}
       >
         <TabsList variant={variant} aria-label={props["aria-label"]}>

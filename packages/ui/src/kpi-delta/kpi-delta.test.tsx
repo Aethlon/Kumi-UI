@@ -1,7 +1,8 @@
-import { render, screen } from "@testing-library/react"
+import { fireEvent, render, screen } from "@testing-library/react"
 import { describe, expect, it } from "vitest"
 
 import { KpiDelta } from "./kpi-delta"
+import Example from "./examples/kpi-delta"
 
 describe("KpiDelta", () => {
   it("renders a KPI card with value, pill and caption", () => {
@@ -18,6 +19,11 @@ describe("KpiDelta", () => {
     expect(screen.getByText("+8.6%")).toBeTruthy()
     expect(screen.getByText("vs last quarter")).toBeTruthy()
     expect(container.querySelector('[data-slot="kpi-delta"]')).toBeTruthy()
+    // Value and pill restage with a pop tween when they change.
+    expect(screen.getByText("$1.24M").className).toContain("s02-pop-in")
+    const pill = container.querySelector("[data-tone]")
+    expect(pill?.className).toContain("s02-pop-in")
+    expect(pill?.textContent).toContain("increased")
   })
 
   it("colors a decline rose unless polarity is inverted", () => {
@@ -36,10 +42,24 @@ describe("KpiDelta", () => {
     expect(container.querySelectorAll("[data-trend-bar]").length).toBe(5)
     const last = container.querySelector('[data-trend-bar="4"]') as HTMLElement
     expect(last.style.opacity).toBe("1")
+    // Bars grow in once on mount with a capped stagger (<=160ms of delay).
+    expect(last.style.transitionDelay).toBe("80ms")
+    const first = container.querySelector('[data-trend-bar="0"]') as HTMLElement
+    expect(first.style.transitionDelay).toBe("0ms")
   })
 
   it("renders without a pill when no delta is given", () => {
     const { container } = render(<KpiDelta label="Uptime" value="99.98%" />)
     expect(container.querySelector("[data-tone]")).toBeNull()
+  })
+
+  it("living example starts static under reduced motion and hands over on interaction", () => {
+    const { container } = render(<Example />)
+    expect(screen.getByText("$1.24M")).toBeTruthy()
+    const stage = container.querySelector("[data-autoplay]") as HTMLElement
+    expect(stage.getAttribute("data-autoplay")).toBe("static")
+    fireEvent.pointerDown(stage)
+    expect(stage.getAttribute("data-autoplay")).toBe("handed-over")
+    expect(screen.queryByRole("button")).toBeNull()
   })
 })

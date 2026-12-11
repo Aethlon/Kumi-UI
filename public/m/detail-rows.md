@@ -40,3 +40,7 @@ Row fields are `string | number` values keyed by column `key`; `kind: "mono" | "
 
 - Do keep detail content short — it sits below the table, not in a modal.
 - Don't nest interactive tables inside `renderDetail`.
+
+## Interaction upgrade
+
+- The detail panel reveals with a staged `grid-rows: 0fr -> 1fr` + opacity tween (300ms, `--ease-smooth`) and exposes `data-open`; the Details button is a 44px target. Status badges pair a reactive dot with the printed word. The example autoplays row selection every 2.6s until interacted with.

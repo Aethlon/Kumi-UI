@@ -33,7 +33,7 @@ export default function MediaGridDemo() {
         if (next) setStatus(`Playing — ${next.title}`)
         return next?.id ?? null
       })
-    }, 3000)
+    }, 2600)
     return () => window.clearInterval(timer)
   }, [paused, stopped])
 

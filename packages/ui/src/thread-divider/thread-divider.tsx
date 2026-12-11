@@ -67,6 +67,8 @@ function ThreadDivider({
   return (
     <div
       data-slot="thread-divider"
+      data-replies={safeReplies}
+      data-participants={participants?.length ?? undefined}
       role="separator"
       aria-label={accessible}
       className={cn(threadDividerVariants({ variant, size }), className)}
@@ -83,7 +85,12 @@ function ThreadDivider({
           <span aria-hidden className="shrink-0 text-muted-foreground">
             ·
           </span>
-          <span className="shrink-0 text-muted-foreground">{replyText}</span>
+          <span
+            key={replyText}
+            className="shrink-0 text-muted-foreground tabular-nums animate-[s02-item-in_240ms_var(--ease-snappy)_both] motion-reduce:animate-none"
+          >
+            {replyText}
+          </span>
         </span>
         {visible && visible.length > 0 ? (
           <AvatarGroup aria-label={`${participants?.length ?? 0} participants`} className="shrink-0">

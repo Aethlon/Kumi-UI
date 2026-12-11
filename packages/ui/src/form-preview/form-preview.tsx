@@ -200,7 +200,7 @@ function FormPreview({
           No fields in this schema yet.
         </p>
       ) : (
-        <div className="grid gap-4">
+        <div key={signature} className="s02-list-in grid gap-4 motion-reduce:[&>*]:animate-none motion-reduce:[&>*]:opacity-100">
           {fields.map((field) => {
             const controlId = `${baseId}-${field.id}`
             const labelId = `${controlId}-label`
@@ -318,6 +318,7 @@ function FormPreview({
 
                 {hasError ? (
                   <p
+                    key={error}
                     id={errorId}
                     role="alert"
                     className={cn(
@@ -338,7 +339,7 @@ function FormPreview({
         <Button
           type="button"
           variant="outline"
-          className="w-full sm:w-auto"
+          className="min-h-11 w-full sm:w-auto"
           disabled={disabled}
           onClick={handleReset}
         >
@@ -347,7 +348,7 @@ function FormPreview({
         </Button>
         <Button
           type="submit"
-          className="w-full sm:w-auto"
+          className="min-h-11 w-full sm:w-auto"
           disabled={disabled}
         >
           {submitLabel}
@@ -358,10 +359,10 @@ function FormPreview({
         <div
           data-slot="form-preview-success"
           role="status"
-          className={cn(formPreviewSuccessVariants(), "mt-4")}
+          className={cn(formPreviewSuccessVariants(), "s02-pop-in mt-4 motion-reduce:animate-none")}
         >
           <div className="flex items-center gap-3">
-            <span className="grid size-8 shrink-0 place-items-center rounded-full bg-rx-emerald/15 text-rx-emerald">
+            <span className="s02-check-pop grid size-8 shrink-0 place-items-center rounded-full bg-rx-emerald/15 text-rx-emerald motion-reduce:animate-none">
               <CheckIcon size={16} aria-hidden />
             </span>
             <div className="min-w-0">

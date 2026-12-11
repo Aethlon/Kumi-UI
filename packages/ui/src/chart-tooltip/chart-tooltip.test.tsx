@@ -39,4 +39,20 @@ describe("ChartTooltip", () => {
     expect(screen.getByText(/POINT \/ WED 09/)).toBeTruthy()
     expect(screen.getByText("998")).toBeTruthy()
   })
+
+  it("stages in as an open floating surface with staggered entries", () => {
+    const { container } = render(<ChartTooltip label="Mon 09" entries={ENTRIES} total="1,326" />)
+    const tooltip = screen.getByRole("tooltip")
+    expect(tooltip).toHaveAttribute("data-open")
+    expect(tooltip.className).toContain("data-open:s02-tooltip-in")
+    expect(tooltip.className).toContain("data-closed:s02-tooltip-out")
+    expect(container.querySelector("ul")?.className).toContain("s02-list-in")
+  })
+
+  it("living example hands over permanently on selection", () => {
+    const { container } = render(<Example />)
+    const stage = container.querySelector("[data-autoplay]")
+    fireEvent.click(screen.getByRole("button", { name: "Mon 09" }))
+    expect(stage).toHaveAttribute("data-autoplay", "handed-over")
+  })
 })

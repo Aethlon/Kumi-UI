@@ -40,4 +40,14 @@ describe("ActivityGraph", () => {
     expect(screen.getByRole("button", { name: "Day 2: 9" })).toBeTruthy()
     expect(container.querySelector("polygon")).toBeNull()
   })
+
+  it("clears the hovered point on mouse-out back to the peak and uses 44px targets", () => {
+    render(<ActivityGraph data={DATA} />)
+    const point = screen.getByRole("button", { name: "Mon: 42" })
+    expect(point.className).toContain("size-11")
+    fireEvent.mouseEnter(point)
+    expect(screen.getByText("Mon: 42")).toBeTruthy()
+    fireEvent.mouseOut(point)
+    expect(screen.getByText("Tue: 71")).toBeTruthy()
+  })
 })

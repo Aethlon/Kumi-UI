@@ -91,6 +91,23 @@ describe("LayoutCard", () => {
     expect(onSelect).toHaveBeenCalledWith("split")
   })
 
+  it("toggles back off on a second press and keeps a 44px target", () => {
+    const { container } = render(<LayoutCard name="Landing hero" pattern="hero-left" />)
+    const root = container.querySelector('[data-slot="layout-card"]')
+    const button = screen.getByRole("button", { name: "Select Landing hero layout" })
+
+    expect(button.className).toContain("min-h-11")
+
+    fireEvent.click(button)
+    expect(root?.getAttribute("data-selected")).toBe("true")
+
+    fireEvent.click(screen.getByRole("button", { name: "Landing hero layout selected" }))
+    expect(root?.getAttribute("data-selected")).toBe("false")
+    expect(screen.getByRole("button", { name: "Select Landing hero layout" }).getAttribute("aria-pressed")).toBe(
+      "false",
+    )
+  })
+
   it("disables selection while disabled", () => {
     const onSelect = vi.fn()
     render(<LayoutCard name="Locked" pattern="grid" disabled onSelect={onSelect} />)
@@ -112,19 +129,15 @@ describe("LayoutCard", () => {
 })
 
 describe("LayoutCardExample", () => {
-  it("switches the wireframe when a pattern chip is activated", () => {
+  it("starts on the hero-left wireframe with a not-selected status", () => {
     const { container } = render(<Example />)
     const firstCard = container.querySelector('[data-slot="layout-card"]')
 
     expect(firstCard?.getAttribute("data-pattern")).toBe("hero-left")
     expect(screen.getByText("Landing hero")).toBeTruthy()
-
-    fireEvent.click(screen.getByRole("button", { name: "Grid" }))
-
-    expect(firstCard?.getAttribute("data-pattern")).toBe("grid")
-    expect(screen.getByText("Card grid")).toBeTruthy()
-    expect(screen.getByRole("img", { name: "Card grid layout preview" })).toBeTruthy()
-    expect(firstCard?.querySelectorAll('[data-block="cell"]').length).toBe(6)
+    expect(screen.getByRole("img", { name: "Landing hero layout preview" })).toBeTruthy()
+    expect(screen.getByText(/Not selected/)).toBeTruthy()
+    expect(screen.queryByText("Card grid")).toBeNull()
   })
 
   it("marks the card selected from the example status line", () => {

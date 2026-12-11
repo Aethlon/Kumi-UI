@@ -50,12 +50,13 @@ export function TreeTableExample() {
         const index = STAGES.findIndex((stage) => stage.join(",") === current.join(","))
         return STAGES[(index + 1) % STAGES.length]
       })
-    }, 2800)
+    }, 2600)
     return () => window.clearInterval(timer)
   }, [paused, stopped])
 
   return (
     <div
+      data-autoplay={stopped ? "handed-over" : paused ? "paused" : prefersReducedMotion() ? "static" : "on"}
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
       onFocus={() => setPaused(true)}

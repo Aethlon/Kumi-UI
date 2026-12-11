@@ -47,7 +47,7 @@ function CommitTrail({
       ) : (
         <ol
           className={cn(
-            "relative flex flex-col",
+            "s02-list-in relative flex flex-col",
             "after:absolute after:top-2 after:bottom-2 after:left-[5px] after:w-px",
             "after:bg-[linear-gradient(to_bottom,transparent,var(--border)_14%,var(--border)_86%,transparent)]",
           )}
@@ -63,9 +63,9 @@ function CommitTrail({
                   aria-hidden
                   data-latest={isLatest}
                   className={cn(
-                    "relative z-10 mt-1 size-[11px] shrink-0 rounded-full border-2 border-card transition-colors duration-200 ease-[var(--ease-snappy)]",
+                    "relative z-10 mt-1 size-[11px] shrink-0 rounded-full border-2 border-card transition-[background-color,transform] duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none",
                     isLatest
-                      ? "bg-brand"
+                      ? "s02-breathe bg-brand motion-reduce:animate-none"
                       : "bg-muted-foreground/40",
                   )}
                 />
@@ -77,7 +77,7 @@ function CommitTrail({
                   {commit.tag ? (
                     <span
                       className={cn(
-                        "shrink-0 rounded-full px-2 py-0.5 font-dotmatrix text-xs",
+                        "shrink-0 rounded-full px-2 py-0.5 font-dotmatrix text-xs transition-colors duration-150 ease-[var(--ease-snappy)] motion-reduce:transition-none",
                         tagClassName(commit.tag),
                       )}
                     >

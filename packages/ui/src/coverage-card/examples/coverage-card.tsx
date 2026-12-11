@@ -1,5 +1,4 @@
-import { useState } from "react"
-import { ArrowDown, ArrowUp } from "@phosphor-icons/react"
+import * as React from "react"
 
 import { CoverageCard } from "@kumi/ui/coverage-card"
 
@@ -10,21 +9,47 @@ const FILES = [
   { name: "src/util/format.ts", percent: 100 },
 ]
 
+const LOOP_MS = 2600
+
+function useReducedMotion() {
+  const [reduced, setReduced] = React.useState<boolean>(() =>
+    typeof window !== "undefined" && typeof window.matchMedia === "function"
+      ? window.matchMedia("(prefers-reduced-motion: reduce)").matches
+      : false,
+  )
+  React.useEffect(() => {
+    if (typeof window.matchMedia !== "function") return
+    const mq = window.matchMedia("(prefers-reduced-motion: reduce)")
+    const onChange = (event: MediaQueryListEvent) => setReduced(event.matches)
+    mq.addEventListener?.("change", onChange)
+    return () => mq.removeEventListener?.("change", onChange)
+  }, [])
+  return reduced
+}
+
 export function CoverageCardExample() {
-  const [worstFirst, setWorstFirst] = useState(false)
+  const [worstFirst, setWorstFirst] = React.useState(false)
+  const [auto, setAuto] = React.useState(true)
+  const [paused, setPaused] = React.useState(false)
+  const reduced = useReducedMotion()
+
+  React.useEffect(() => {
+    if (!auto || paused || reduced) return
+    const id = window.setInterval(() => setWorstFirst((value) => !value), LOOP_MS)
+    return () => window.clearInterval(id)
+  }, [auto, paused, reduced])
+
   const sorted = [...FILES].sort((a, b) => (worstFirst ? a.percent - b.percent : b.percent - a.percent))
   return (
-    <div className="grid w-full max-w-md gap-4">
+    <div
+      className="grid w-full max-w-md gap-4"
+      onPointerEnter={() => setPaused(true)}
+      onPointerLeave={() => setPaused(false)}
+      onFocusCapture={() => setPaused(true)}
+      onBlurCapture={() => setPaused(false)}
+      onClickCapture={() => setAuto(false)}
+    >
       <CoverageCard coveredLines={1240} totalLines={1476} files={sorted} />
-      <button
-        type="button"
-        aria-pressed={worstFirst}
-        onClick={() => setWorstFirst((value) => !value)}
-        className="inline-flex h-8 w-fit items-center gap-1.5 rounded-lg border border-border/35 bg-card px-2.5 text-xs font-normal text-foreground transition-colors duration-150 ease-[var(--ease-snappy)] hover:bg-accent focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none"
-      >
-        {worstFirst ? <ArrowDown size={14} weight="light" aria-hidden /> : <ArrowUp size={14} weight="light" aria-hidden />}
-        {worstFirst ? "Worst first" : "Best first"}
-      </button>
       <CoverageCard title="No data yet" files={[]} />
     </div>
   )

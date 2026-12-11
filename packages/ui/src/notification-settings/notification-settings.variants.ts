@@ -19,7 +19,7 @@ export const notificationSettingsVariants = cva(
 )
 
 export const notificationSettingsRowVariants = cva(
-  "flex min-w-0 items-center justify-between gap-3 px-2 py-2.5 transition-colors duration-150 ease-[var(--ease-snappy)] motion-reduce:transition-none [&:not(:first-child)]:border-t [&:not(:first-child)]:border-border/35",
+  "flex min-w-0 items-center justify-between gap-3 px-2 py-2.5 transition-[background-color,color,opacity] duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none [&:not(:first-child)]:border-t [&:not(:first-child)]:border-border/35",
   {
     variants: {
       size: { sm: "py-2", md: "" },

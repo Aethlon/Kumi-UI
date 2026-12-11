@@ -2,6 +2,7 @@ import { act, fireEvent, render, screen } from "@testing-library/react"
 import { afterEach, describe, expect, it, vi } from "vitest"
 
 import { ReplyChain } from "./reply-chain"
+import Example from "./examples/reply-chain"
 
 const ITEMS = [
   { id: "a", author: "Mira", text: "First", time: "09:10" },
@@ -41,6 +42,18 @@ describe("ReplyChain", () => {
   it("renders children when no items are given", () => {
     render(<ReplyChain><p>Fallback chain</p></ReplyChain>)
     expect(screen.getByText("Fallback chain")).toBeTruthy()
+  })
+  it("example stays static under reduced motion and hands over on select", () => {
+    const { container } = render(<Example />)
+    expect(container.querySelector("[data-autoplay]")?.getAttribute("data-autoplay")).toBe(
+      "static"
+    )
+    expect(container.querySelector('[data-current="true"]')?.textContent).toContain("Confirmed")
+    fireEvent.click(screen.getByRole("button", { name: /Can we ship at noon/i }))
+    expect(container.querySelector('[data-autoplay]')?.getAttribute("data-autoplay")).toBe(
+      "handed-over"
+    )
+    expect(container.querySelector('[data-current="true"]')?.textContent).toContain("ship at noon")
   })
 })
 

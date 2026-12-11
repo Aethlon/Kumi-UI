@@ -39,8 +39,9 @@ describe("Combobox micro-interactions", () => {
     const open = screen.getByRole("button", { name: "Open list" })
     for (const button of [clear, open]) {
       expect(button.className).toContain("active:scale-[0.98]")
-      expect(button.className).toContain("size-10")
+      expect(button.className).toContain("size-11")
       expect(button.className).toContain("duration-[120ms]")
+      expect(button.className).toContain("focus-visible:ring-3")
       fireEvent.pointerDown(button, { button: 0 })
       fireEvent.pointerUp(button)
     }
@@ -57,6 +58,11 @@ describe("Combobox micro-interactions", () => {
       />,
     )
     fireEvent.click(screen.getByRole("button", { name: "Open list" }))
+    // The floating popup stages in/out on the primitive's open state.
+    const popup = document.querySelector('[class*="data-open:s02-menu-in"]')
+    expect(popup).toBeTruthy()
+    expect(popup?.className).toContain("data-closed:s02-menu-out")
+    expect(popup?.className).toContain("max-w-[calc(100vw-1.5rem)]")
     const item = screen.getByRole("option", { name: /ZONE-A/ })
     expect(item.className).toContain("data-highlighted:translate-x-0.5")
     expect(item.className).toContain("min-h-11")

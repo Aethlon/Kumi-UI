@@ -51,3 +51,8 @@ export default function DiffViewerDemo() {
 
 - [`file-icon`](#/docs/file-icon) — File icon
 - [`file-explorer`](#/docs/file-explorer) — File explorer
+
+## Interaction notes
+
+- Rows stagger in once on mount, long code scrolls horizontally inside the surface (overscroll-x-contain), and added/removed signs carry printed words. The example cycles two diffs every 2.6s and stays static under reduced motion.
+- Living example: a calm deterministic 2.6s loop of the primary state change, paused on hover/focus, handed over permanently on interaction, timers cleaned up on unmount, and static under prefers-reduced-motion.

@@ -55,3 +55,7 @@ export default function CohortTableDemo() {
 
 - For arbitrary two-axis values without a cohort/size reading - use `matrix-table`.
 - For grouped rollups with totals - use `pivot-table`.
+
+## Interaction
+
+- Cells are 44px toggle buttons: hover ring, focus ring, press scale, and a `data-selected` ring once chosen. The selection readout reveals with a `grid-rows` 0fr-to-1fr tween plus opacity; rows fade in with a capped stagger on mount.

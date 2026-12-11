@@ -1,5 +1,5 @@
 import { fireEvent, render, screen } from "@testing-library/react"
-import { describe, expect, it } from "vitest"
+import { describe, expect, it, vi } from "vitest"
 
 import { ImageCompare } from "./image-compare"
 import Example from "./examples/image-compare"
@@ -14,12 +14,43 @@ describe("image-compare", () => {
     expect(screen.getByText("Colour pass")).toBeTruthy()
   })
 
-  it("shows the position readout and updates from preset buttons in the example", () => {
+  it("shows the position readout in the example with no in-stage preset buttons", () => {
     render(<Example />)
-    // The readout and the 50% preset button share the same label text.
-    expect(screen.getAllByText("50%").length).toBeGreaterThanOrEqual(2)
-    fireEvent.click(screen.getByRole("button", { name: "15%" }))
-    expect(screen.getAllByText("15%").length).toBeGreaterThanOrEqual(2)
+    expect(screen.getAllByText("50%").length).toBeGreaterThanOrEqual(1)
+    expect(screen.queryByRole("button", { name: "15%" })).toBeNull()
+    expect(screen.getByText(/COMPARE 50%/)).toBeTruthy()
+  })
+
+  it("moves the divider when dragging the stage and reports the position", () => {
+    const onPositionChange = vi.fn()
+    const { container } = render(
+      <ImageCompare
+        before={{ src: SRC, alt: "Before plate" }}
+        after={{ src: SRC, alt: "After plate" }}
+        onPositionChange={onPositionChange}
+      />,
+    )
+    const stage = container.querySelector('[data-slot="image-compare-stage"]') as HTMLElement
+    expect(stage?.getAttribute("data-position")).toBe("50")
+    vi.spyOn(stage, "getBoundingClientRect").mockReturnValue({
+      width: 200,
+      height: 100,
+      left: 0,
+      top: 0,
+      right: 200,
+      bottom: 100,
+      x: 0,
+      y: 0,
+      toJSON: () => ({}),
+    } as DOMRect)
+    fireEvent.pointerDown(stage, { clientX: 150, pointerId: 7 })
+    expect(stage?.getAttribute("data-position")).toBe("75")
+    expect(stage?.getAttribute("data-dragging")).toBe("true")
+    expect(onPositionChange).toHaveBeenCalledWith(75)
+    fireEvent.pointerMove(stage, { clientX: 100, pointerId: 7 })
+    expect(stage?.getAttribute("data-position")).toBe("50")
+    fireEvent.pointerUp(stage, { clientX: 100, pointerId: 7 })
+    expect(stage?.getAttribute("data-dragging")).toBeNull()
   })
 
   it("exposes the comparison position as a slider thumb", () => {

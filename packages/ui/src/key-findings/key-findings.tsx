@@ -68,7 +68,7 @@ function KeyFindings({
           {emptyMessage}
         </div>
       ) : (
-        <ol className="mt-2 flex flex-col divide-y divide-border/35">
+        <ol className="mt-2 flex flex-col divide-y divide-border/35 motion-safe:s02-list-in">
           {findings.map((finding, index) => {
             const config = SEVERITY_CONFIG[finding.severity]
             const SeverityIcon = config.Icon
@@ -77,7 +77,7 @@ function KeyFindings({
                 key={finding.id}
                 data-slot="key-finding"
                 data-severity={finding.severity}
-                className="flex min-w-0 gap-3 py-3 transition-colors duration-200 ease-[var(--ease-snappy)] first:pt-3 last:pb-0 hover:bg-accent/40"
+                className="flex min-w-0 gap-3 py-3 first:pt-3 last:pb-0"
               >
                 <span
                   aria-hidden

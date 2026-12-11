@@ -1,7 +1,35 @@
 import * as React from "react"
 
-import { Button } from "@kumi/ui/button"
 import { PresenceList, type PresencePerson, type PresenceStatus } from "@kumi/ui/presence-list"
+
+/* Living preview: one person's status advances on a calm 2.6s beat so the dot
+   and summary tween are seen on their own, pause on hover/focus, hand over
+   permanently on first interaction, static under prefers-reduced-motion. */
+function useLivingLoop(step: () => void, intervalMs = 2600) {
+  const [paused, setPaused] = React.useState(false)
+  const [handedOver, setHandedOver] = React.useState(false)
+  const stepRef = React.useRef(step)
+  stepRef.current = step
+  const reduceMotion =
+    typeof window !== "undefined" &&
+    !!window.matchMedia?.("(prefers-reduced-motion: reduce)").matches
+
+  React.useEffect(() => {
+    if (paused || handedOver || reduceMotion) return
+    const timer = window.setInterval(() => stepRef.current(), intervalMs)
+    return () => window.clearInterval(timer)
+  }, [paused, handedOver, reduceMotion, intervalMs])
+
+  return {
+    "data-autoplay": handedOver ? "handed-over" : reduceMotion ? "static" : paused ? "paused" : "on",
+    onMouseEnter: () => setPaused(true),
+    onMouseLeave: () => setPaused(false),
+    onFocus: () => setPaused(true),
+    onBlur: () => setPaused(false),
+    onPointerDown: () => setHandedOver(true),
+    onKeyDown: () => setHandedOver(true),
+  }
+}
 
 const PEOPLE: PresencePerson[] = [
   { name: "Miko Tanaka", tone: "sky", status: "online", activity: "In #design-crit" },
@@ -19,34 +47,24 @@ const NEXT: Record<PresenceStatus, PresenceStatus> = {
 
 export default function PresenceListExample() {
   const [people, setPeople] = React.useState(PEOPLE)
-
-  function cycle(name: string) {
+  const stepRef = React.useRef(0)
+  const loop = useLivingLoop(() => {
+    const index = stepRef.current % PEOPLE.length
+    stepRef.current += 1
+    const name = PEOPLE[index]?.name
+    if (!name) return
     setPeople((current) =>
       current.map((person) =>
         person.name === name ? { ...person, status: NEXT[person.status] } : person,
       ),
     )
-  }
+  })
 
   return (
-    <div className="flex w-full max-w-sm flex-col gap-4">
-      <div className="flex flex-wrap gap-1.5" role="group" aria-label="Cycle statuses">
-        {people.map((person) => (
-          <Button
-            key={person.name}
-            type="button"
-            size="sm"
-            variant="secondary"
-            className="min-h-9 sm:min-h-7"
-            onClick={() => cycle(person.name)}
-          >
-            {person.name.split(" ")[0]}: {person.status}
-          </Button>
-        ))}
-      </div>
+    <div {...loop} className="flex w-full max-w-sm flex-col gap-4">
       <PresenceList people={people} />
       <p aria-live="polite" className="font-dotmatrix text-xs tracking-widest text-muted-foreground uppercase">
-        Click a name to cycle status
+        Statuses update on a calm loop — interact to take over
       </p>
     </div>
   )

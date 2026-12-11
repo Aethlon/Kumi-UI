@@ -16,6 +16,14 @@ describe("NextLink", () => {
     expect(screen.getByText("Streaming values.")).toBeTruthy()
   })
 
+  it("nudges the chevron on keyboard focus as well as hover", () => {
+    const { container } = render(<NextLink href="#/x">Continue</NextLink>)
+    const chevron = container.querySelector('[data-slot="next-link"] > span:last-child')
+    expect(chevron?.className).toContain("group-hover:translate-x-0.5")
+    expect(chevron?.className).toContain("group-focus-visible:translate-x-0.5")
+    expect(container.querySelector('[data-slot="next-link"]')?.className).toContain("active:bg-accent")
+  })
+
   it("renders a button without href and fires onClick", () => {
     const onClick = vi.fn()
     render(<NextLink onClick={onClick}>Continue setup</NextLink>)

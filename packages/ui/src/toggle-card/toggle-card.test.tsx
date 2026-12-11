@@ -36,3 +36,25 @@ describe("ToggleCard", () => {
     expect(onCheckedChange).not.toHaveBeenCalled()
   })
 })
+
+describe("ToggleCard state motion", () => {
+  it("prints On/Off with a tinted dot and data-checked as state flips", () => {
+    const { container, rerender } = render(<ToggleCard title="Email" checked={false} />)
+    const root = () => container.querySelector('[data-slot="toggle-card"]')
+    const state = () => container.querySelector('[data-slot="toggle-card-state"]')
+    expect(root()?.getAttribute("data-checked")).toBeNull()
+    expect(state()?.textContent).toContain("Off")
+    expect(state()?.firstElementChild?.className).toContain("bg-muted-foreground/40")
+    expect(root()?.className).toContain("focus-within:ring-3")
+
+    rerender(<ToggleCard title="Email" checked />)
+    expect(root()?.getAttribute("data-checked")).toBe("true")
+    expect(state()?.textContent).toContain("On")
+    expect(state()?.firstElementChild?.className).toContain("bg-rx-emerald")
+  })
+
+  it("marks the disabled state on the root", () => {
+    const { container } = render(<ToggleCard title="Email" disabled />)
+    expect(container.querySelector('[data-slot="toggle-card"]')?.getAttribute("data-disabled")).toBe("true")
+  })
+})

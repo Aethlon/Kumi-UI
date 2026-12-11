@@ -43,7 +43,7 @@ return (
 
 ## Motion
 
-- Colour transitions ease with `--ease-snappy`; nothing loops or animates layout.
+- Colour transitions ease with `--ease-snappy`; the submitted readout cross-fades on each submit. Nothing loops or animates layout.
 
 ## When to use
 

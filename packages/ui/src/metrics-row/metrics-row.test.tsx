@@ -25,6 +25,13 @@ describe("MetricsRow", () => {
     expect(screen.getByText("184")).toBeTruthy()
   })
 
+  it("breathes the fail dot and tags delta direction", () => {
+    const { container } = render(<MetricsRow metrics={METRICS} />)
+    const failDot = container.querySelector('[data-metrics-row-dot="fail"]')
+    expect(failDot?.className).toContain("s02-breathe")
+    expect(container.querySelector('[data-delta-direction="up"]')?.textContent).toContain("+2.1%")
+  })
+
   it("shows the empty state", () => {
     render(<MetricsRow metrics={[]} emptyLabel="Nothing recorded." />)
     expect(screen.getByText("Nothing recorded.")).toBeTruthy()
@@ -32,11 +39,15 @@ describe("MetricsRow", () => {
 })
 
 describe("MetricsRow example", () => {
-  it("switches between today and 7-day rows", async () => {
+  it("living example starts on today and hands over on interaction", async () => {
     const { default: Example } = await import("./examples/metrics-row")
-    render(<Example />)
+    const { container } = render(<Example />)
     expect(screen.getByText("Queue depth")).toBeTruthy()
-    fireEvent.click(screen.getByRole("button", { name: "Show 7 days" }))
-    expect(screen.getByText("201")).toBeTruthy()
+    expect(screen.getByText("TODAY")).toBeTruthy()
+    const root = container.querySelector("[data-autoplay]")
+    expect(["on", "static"]).toContain(root?.getAttribute("data-autoplay"))
+    fireEvent.pointerDown(root!)
+    expect(root?.getAttribute("data-autoplay")).toBe("handed-over")
+    expect(screen.getByText("128")).toBeTruthy()
   })
 })

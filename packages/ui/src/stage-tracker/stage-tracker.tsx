@@ -69,6 +69,7 @@ function StageTracker({
   return (
     <div
       data-slot="stage-tracker"
+      data-selected={selected?.stage.id}
       role="figure"
       aria-label={summary}
       className={cn(stageTrackerVariants({ variant, size }), className)}
@@ -86,10 +87,10 @@ function StageTracker({
       ) : (
         <>
           <div className="relative min-w-0">
-            <span aria-hidden className="absolute inset-x-4 top-4 h-0.5 -translate-y-1/2 rounded-full bg-muted" />
+            <span aria-hidden className="absolute inset-x-4 top-[1.375rem] h-0.5 -translate-y-1/2 rounded-full bg-muted" />
             <span
               aria-hidden
-              className="absolute top-4 left-4 h-0.5 max-w-[calc(100%-2rem)] -translate-y-1/2 rounded-full bg-brand transition-[width] duration-[var(--duration-layout)] ease-[var(--ease-smooth)] motion-reduce:transition-none"
+              className="absolute top-[1.375rem] left-4 h-0.5 max-w-[calc(100%-2rem)] -translate-y-1/2 rounded-full bg-brand transition-[width] duration-[var(--duration-layout)] ease-[var(--ease-smooth)] motion-reduce:transition-none"
               style={{ width: `${fillPercent}%` }}
             />
             <ol className="relative grid min-w-0" style={{ gridTemplateColumns: `repeat(${resolved.length}, minmax(0, 1fr))` }}>
@@ -105,24 +106,29 @@ function StageTracker({
                         setInternalSelected(stage.id)
                         onSelectStage?.(stage, index)
                       }}
-                      className={cn(
-                        "flex size-8 items-center justify-center rounded-full border outline-none transition-transform duration-150 ease-[var(--ease-snappy)] focus-visible:ring-3 focus-visible:ring-ring/50 motion-reduce:transition-none",
-                        status === "complete" && "border-rx-emerald/60 bg-rx-emerald text-background",
-                        status === "current" && "border-brand bg-brand text-brand-foreground ring-2 ring-brand/40",
-                        status === "pending" && "border-border/60 bg-background text-muted-foreground",
-                        status === "failed" && "border-rx-rose/60 bg-rx-rose text-background",
-                        isSelected && "scale-110",
-                      )}
+                      className="flex min-h-11 min-w-11 items-center justify-center rounded-full outline-none transition-transform duration-150 ease-[var(--ease-snappy)] hover:scale-105 focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-95 motion-reduce:transition-none"
                     >
-                      {status === "complete" ? (
-                        <Check size={14} weight="light" aria-hidden />
-                      ) : status === "failed" ? (
-                        <X size={14} weight="light" aria-hidden />
-                      ) : status === "current" ? (
-                        <Clock size={14} weight="light" aria-hidden />
-                      ) : (
-                        <span aria-hidden className="size-1.5 rounded-full bg-muted-foreground/60" />
-                      )}
+                      <span
+                        aria-hidden
+                        className={cn(
+                          "flex size-8 items-center justify-center rounded-full border transition-transform duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none",
+                          status === "complete" && "border-rx-emerald/60 bg-rx-emerald text-background",
+                          status === "current" && "border-brand bg-brand text-brand-foreground ring-2 ring-brand/40",
+                          status === "pending" && "border-border/60 bg-background text-muted-foreground",
+                          status === "failed" && "border-rx-rose/60 bg-rx-rose text-background",
+                          isSelected && "scale-110",
+                        )}
+                      >
+                        {status === "complete" ? (
+                          <Check size={14} weight="light" aria-hidden />
+                        ) : status === "failed" ? (
+                          <X size={14} weight="light" aria-hidden />
+                        ) : status === "current" ? (
+                          <Clock size={14} weight="light" aria-hidden className="s02-breathe" />
+                        ) : (
+                          <span aria-hidden className="size-1.5 rounded-full bg-muted-foreground/60" />
+                        )}
+                      </span>
                     </button>
                     <span
                       className={cn(
@@ -147,8 +153,9 @@ function StageTracker({
 
           {selected ? (
             <div
+              key={selected.stage.id}
               aria-live="polite"
-              className="flex min-w-0 flex-wrap items-center gap-2 rounded-lg border border-border/35 bg-muted/30 px-3 py-2"
+              className="s02-dialog-in flex min-w-0 flex-wrap items-center gap-2 rounded-lg border border-border/35 bg-muted/30 px-3 py-2"
             >
               <span className="text-sm font-normal text-foreground">{selected.stage.label}</span>
               {selected.stage.detail ? (

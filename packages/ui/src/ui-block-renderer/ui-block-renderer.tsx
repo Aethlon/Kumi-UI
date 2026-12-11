@@ -42,7 +42,9 @@ function renderBlock(block: UiBlock) {
           <img
             src={block.src}
             alt={block.alt}
-            className="w-full rounded-xl object-cover"
+            loading="lazy"
+            decoding="async"
+            className="aspect-[2/1] w-full rounded-xl border border-border/35 object-cover"
           />
           {block.caption ? (
             <figcaption className="text-xs font-normal text-muted-foreground">
@@ -58,7 +60,7 @@ function renderBlock(block: UiBlock) {
             type="button"
             variant={block.variant ?? "default"}
             onClick={block.onClick}
-            className="w-fit focus-visible:ring-3 focus-visible:ring-ring/50"
+            className="min-h-11 w-fit sm:min-h-9 focus-visible:ring-3 focus-visible:ring-ring/50"
           >
             {block.label}
           </Button>
@@ -66,7 +68,7 @@ function renderBlock(block: UiBlock) {
       )
     case "stat":
       return (
-        <div className="flex items-baseline justify-between gap-3 rounded-2xl bg-card px-4 py-3 shadow-[var(--shadow-card)]">
+        <div className="flex items-baseline justify-between gap-3 rounded-2xl border border-border/35 bg-card px-4 py-3 shadow-[var(--shadow-card)]">
           <span className="text-micro">{block.label}</span>
           <span className="font-dotmatrix text-xl text-foreground">
             {block.value}
@@ -104,10 +106,12 @@ function UiBlockRenderer({
   return (
     <div
       data-slot="ui-block-renderer"
-      className={cn("flex w-full max-w-md flex-col gap-3", className)}
+      className={cn("s02-list-in flex w-full max-w-md flex-col gap-3", className)}
     >
       {blocks.map((block, index) => (
-        <div key={index}>{renderBlock(block)}</div>
+        <div key={index} data-block-type={block.type} data-block-index={index}>
+          {renderBlock(block)}
+        </div>
       ))}
     </div>
   )

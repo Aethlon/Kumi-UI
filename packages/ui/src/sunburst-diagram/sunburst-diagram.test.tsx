@@ -51,6 +51,23 @@ describe("SunburstDiagram", () => {
     expect(social?.getAttribute("aria-pressed")).toBe("true")
   })
 
+  it("activates a segment from the keyboard and sizes legend rows for touch", () => {
+    const onActiveChange = vi.fn()
+    const { container } = render(<SunburstDiagram root={root} onActiveChange={onActiveChange} />)
+    const legend = [...container.querySelectorAll('ul[aria-label="Segments"] button')].find(
+      (button) => button.textContent?.includes("Social"),
+    )
+    expect(legend?.className).toContain("min-h-11")
+    const segment = container.querySelector('[data-segment="social"]')
+    expect(segment).toBeTruthy()
+    fireEvent.keyDown(segment as Element, { key: "Enter" })
+    expect(onActiveChange).toHaveBeenCalledWith(
+      "social",
+      expect.objectContaining({ label: "Social" }),
+    )
+    expect(segment?.getAttribute("data-active")).toBe("true")
+  })
+
   it("renders an empty state without children", () => {
     render(<SunburstDiagram root={{ id: "x", label: "", value: 0 }} />)
     expect(screen.getByText("No sunburst data.")).toBeTruthy()

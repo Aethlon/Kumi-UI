@@ -83,3 +83,16 @@ with its submitted value in `font-dotmatrix`. The reset action restores
 - **Don't** rely on `placeholder` as the only label — it is not announced.
 - **Don't** mark a toggle `required` unless "on" is the intended valid
   state.
+
+## Interaction
+
+- State changes are eased tweens (150–300ms); nothing snaps and no animation
+  blocks input.
+- Interactive targets are at least 44px tall with focus-equivalent states —
+  no hover-only affordances, and nothing overflows horizontally at 390px.
+- Status and kind colours sit on indicators only and always pair with a
+  printed word.
+- The example is a living demo: it autoplays its primary state roughly every
+  2.6s, pauses on hover/focus, hands over permanently on first interaction,
+  cleans up its timers on unmount, and renders a static representative state
+  under `prefers-reduced-motion`.

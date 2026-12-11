@@ -15,6 +15,20 @@ describe("SamplerPicker", () => {
     expect(screen.getByText(/Deterministic and quick/)).toBeTruthy()
   })
 
+  it("scales the radio dot in on selection instead of snapping it", () => {
+    render(<SamplerPicker />)
+    const dpm = screen.getByRole("radio", { name: "DPM++ 2M Karras" })
+    const euler = screen.getByRole("radio", { name: "Euler" })
+
+    expect(dpm.className).toContain("min-h-11")
+    expect(dpm.querySelector("span.size-2")?.className).toContain("scale-100")
+    expect(euler.querySelector("span.size-2")?.className).toContain("scale-0")
+
+    fireEvent.click(euler)
+    expect(euler.querySelector("span.size-2")?.className).toContain("scale-100")
+    expect(dpm.querySelector("span.size-2")?.className).toContain("scale-0")
+  })
+
   it("renders its canonical example", () => {
     const { container } = render(<Example />)
     expect(container.querySelector('[data-slot="sampler-picker"]')).toBeTruthy()

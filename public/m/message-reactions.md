@@ -37,6 +37,7 @@ Each chip is a toggle button (`aria-pressed`) whose name includes the reaction l
 - Chips press with scale 0.98 over 120ms and keep a 44px height on touch screens (dense `sm` sizes relax on larger viewports).
 - Activating a chip pops its glyph; whenever a count changes the number re-pops (keyed remount, 300ms check-pop) so the delta is never ambiguous. Reduced motion collapses both to the instant end state.
 - No long press: a click already toggles and there is no hidden action to reveal. Keyboard users Tab to a chip and press Space/Enter.
+- The docs example autoplays walking the chips every 2.6s, pauses on hover/focus, hands over permanently on first interaction, and is static under `prefers-reduced-motion`.
 
 ## When to use
 

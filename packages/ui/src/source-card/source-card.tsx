@@ -60,7 +60,7 @@ function SourceCard({
               rel="noreferrer"
               data-slot="source-card"
               className={cn(
-                "group/source flex w-full min-w-0 max-w-sm items-start gap-3 rounded-xl bg-muted/40 p-3 outline-none transition-[background-color,transform] duration-200 ease-[var(--ease-snappy)] hover:bg-muted/70 focus-visible:ring-3 focus-visible:ring-ring/50",
+                "s02-reveal group/source flex w-full min-w-0 max-w-sm touch-manipulation items-start gap-3 rounded-xl bg-muted/40 p-3 outline-none transition-[background-color,transform] duration-200 ease-[var(--ease-snappy)] hover:bg-muted/70 focus-visible:bg-muted/70 focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-[0.98] motion-reduce:transition-none",
                 className
               )}
             />
@@ -115,7 +115,7 @@ function InlineCitation({
             aria-label={`Source ${index}: ${title}`}
             className={cn(
               badgeVariants({ variant: "outline" }),
-              "mx-0.5 h-5 translate-y-[-1px] cursor-pointer rounded-md bg-brand/10 px-1.5 align-baseline text-brand tabular-nums transition-[background-color,transform] duration-200 ease-[var(--ease-snappy)] hover:-translate-y-0.5 hover:bg-brand/20 focus-visible:ring-3 focus-visible:ring-ring/50"
+              "mx-0.5 inline-flex h-5 min-h-11 min-w-11 translate-y-[-1px] cursor-pointer touch-manipulation items-center justify-center rounded-md bg-brand/10 px-1.5 align-baseline text-brand tabular-nums transition-[background-color,transform] duration-200 ease-[var(--ease-snappy)] hover:-translate-y-0.5 hover:bg-brand/20 focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-[0.98] motion-reduce:transition-none sm:min-h-5 sm:min-w-5"
             )}
           />
         }
@@ -136,7 +136,7 @@ function InlineCitation({
           href={url}
           target="_blank"
           rel="noreferrer"
-          className="w-fit font-dotmatrix text-xs text-brand underline-offset-4 outline-none hover:underline focus-visible:ring-3 focus-visible:ring-ring/50"
+          className="inline-flex min-h-11 w-fit touch-manipulation items-center font-dotmatrix text-xs text-brand underline-offset-4 outline-none transition-colors duration-200 ease-[var(--ease-snappy)] hover:underline focus-visible:bg-brand/10 focus-visible:ring-3 focus-visible:ring-ring/50 motion-reduce:transition-none sm:min-h-6"
         >
           OPEN SOURCE
         </a>

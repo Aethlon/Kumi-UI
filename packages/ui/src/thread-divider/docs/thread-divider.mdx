@@ -42,12 +42,13 @@ import { ThreadDivider } from "@kumi/ui/thread-divider"
 | `children` | `ReactNode` | - | Custom label content |
 | `className` | `string` | - | Merged after component classes |
 
-Slots: `thread-divider`, `thread-divider-pill`.
+Slots: `thread-divider`, `thread-divider-pill`. The root also exposes `data-replies` and `data-participants` counts.
 
 ## Accessibility
 
 - The separator name includes title, reply count (singular/plural correct), participant count and last-active.
 - Participant avatars keep their names; the `+N` chip is labelled `N more participants`.
+- The optional Open button is a shared `Button` (44px touch target on coarse pointers, visible focus ring). A changed reply count settles in with a short eased rise instead of snapping; under `prefers-reduced-motion` it appears at its final state. The living example cycles replies/open every 2.6s, pauses on hover/focus, and hands over on interaction.
 
 ## Do / don't
 

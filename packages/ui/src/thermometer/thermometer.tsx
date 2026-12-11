@@ -1,3 +1,5 @@
+import { useEffect, useState } from "react"
+
 import { cn } from "@kumi/utils"
 
 import {
@@ -21,6 +23,16 @@ function autoTone(percent: number): NonNullable<ThermometerFillVariantProps["ton
   return "sky"
 }
 
+/* Printed word for the fill tone: colour is never the only signal (§7). */
+const TONE_WORD: Record<NonNullable<ThermometerFillVariantProps["tone"]>, string> = {
+  sky: "Cold",
+  emerald: "Mild",
+  brand: "Active",
+  amber: "Warm",
+  rose: "Hot",
+  auto: "Mild",
+}
+
 function Thermometer({
   value,
   min = -10,
@@ -41,7 +53,13 @@ function Thermometer({
   const range = max - min
   const clamped = Math.min(max, Math.max(min, value))
   const percent = range > 0 ? ((clamped - min) / range) * 100 : 0
-  const resolvedTone = tone === "auto" ? autoTone(percent) : tone
+  const resolvedTone = tone === "auto" ? autoTone(percent) : (tone ?? "auto")
+  /* Fill grows from empty once on mount (§4); reduced motion collapses
+     the height tween to the final level. */
+  const [mounted, setMounted] = useState(false)
+  useEffect(() => {
+    setMounted(true)
+  }, [])
   const tickCount = Math.max(0, Math.floor(ticks))
   const marks = Array.from({ length: tickCount + 1 }, (_, i) => i)
 
@@ -67,16 +85,16 @@ function Thermometer({
             <div
               data-filled="true"
               className={cn(
-                "w-full shrink-0 transition-[height] duration-[var(--duration-layout)] ease-[var(--ease-smooth)]",
+                "w-full shrink-0 transition-[height] duration-[var(--duration-layout)] ease-[var(--ease-smooth)] motion-reduce:transition-none",
                 thermometerFillVariants({ tone: resolvedTone }),
               )}
-              style={{ height: `${percent}%` }}
+              style={{ height: `${mounted ? percent : 0}%` }}
             />
           </div>
           <div
             aria-hidden
             className={cn(
-              "-mt-1.5 size-8 shrink-0 rounded-full border border-border/35 shadow-[var(--shadow-surface)]",
+              "-mt-1.5 size-8 shrink-0 rounded-full border border-border/35 shadow-[var(--shadow-surface)] transition-[background-color] duration-[var(--duration-micro)] ease-[var(--ease-snappy)] motion-reduce:transition-none",
               thermometerFillVariants({ tone: resolvedTone }),
             )}
           />
@@ -96,6 +114,16 @@ function Thermometer({
             <span className="text-base text-muted-foreground">{unit}</span>
           </p>
         ) : null}
+        <p className="flex items-center gap-1.5 font-dotmatrix text-xs tracking-widest text-muted-foreground uppercase tabular-nums">
+          <span
+            aria-hidden
+            className={cn(
+              "size-1.5 shrink-0 rounded-full transition-[background-color] duration-[var(--duration-micro)] ease-[var(--ease-snappy)] motion-reduce:transition-none",
+              thermometerFillVariants({ tone: resolvedTone }),
+            )}
+          />
+          {TONE_WORD[resolvedTone]}
+        </p>
         <p className="mt-auto font-dotmatrix text-xs text-muted-foreground tabular-nums">
           {formatValue(max)}
           {unit} max

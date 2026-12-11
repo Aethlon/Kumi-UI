@@ -26,8 +26,9 @@ function MessageSkeleton({
       data-align={align ?? "start"}
       data-lines={count}
       role="status"
+      aria-busy="true"
       aria-label={props["aria-label"] ?? "Loading message"}
-      className={cn(messageSkeletonVariants({ variant, align, size }), className)}
+      className={cn(messageSkeletonVariants({ variant, align, size }), "s02-overlay-in", className)}
       {...props}
     >
       <div aria-hidden className="flex min-w-0 flex-1 items-start gap-2.5">

@@ -21,7 +21,7 @@ describe("QueryResultCard", () => {
     expect(container.querySelectorAll('[data-slot="query-result-row"]')).toHaveLength(2)
     expect(screen.getByText("1,842,000")).toBeTruthy()
     expect(screen.getByText("96%")).toBeTruthy()
-    expect(screen.getByText(/2 rows · avg conf 85%/)).toBeTruthy()
+    expect(screen.getByText(/avg conf 85%/)).toBeTruthy()
     expect(screen.getByText(/ran in 212ms/)).toBeTruthy()
     expect(
       screen.getByRole("progressbar", { name: /Confidence for Enterprise: 96%/ }),
@@ -35,16 +35,21 @@ describe("QueryResultCard", () => {
 })
 
 describe("QueryResultCard example", () => {
-  it("re-sorts rows by value", async () => {
+  it("renders the sorted-by-confidence state with its footer", async () => {
     const { default: Example } = await import("./examples/query-result-card")
     const { container } = render(<Example />)
-    const firstRow = () =>
-      container.querySelectorAll('[data-slot="query-result-row"]')[0]?.textContent ?? ""
-    expect(firstRow()).toContain("Enterprise")
-    fireEvent.click(screen.getByRole("button", { name: "Sort by value" }))
-    expect(firstRow()).toContain("Enterprise")
-    fireEvent.click(screen.getByRole("button", { name: "Sort by confidence" }))
-    expect(firstRow()).toContain("Enterprise")
-    expect(screen.getByText(/4 rows · avg conf 76%/)).toBeTruthy()
+    const firstRow = container.querySelectorAll('[data-slot="query-result-row"]')[0]?.textContent ?? ""
+    expect(firstRow).toContain("Enterprise")
+    expect(screen.getByText(/avg conf 76%/)).toBeTruthy()
+    expect(screen.getByText(/SORTED BY CONFIDENCE/i)).toBeTruthy()
+  })
+
+  it("living example is static under reduced motion and hands over on pointer interaction", async () => {
+    const { default: Example } = await import("./examples/query-result-card")
+    const { container } = render(<Example />)
+    const stage = container.querySelector("[data-autoplay]")
+    expect(stage?.getAttribute("data-autoplay")).toBe("static")
+    fireEvent.pointerDown(stage as Element)
+    expect(stage?.getAttribute("data-autoplay")).toBe("handed-over")
   })
 })

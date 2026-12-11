@@ -36,7 +36,7 @@ function validateMonthValue(
 }
 
 const navButtonClass =
-  "inline-flex size-7 shrink-0 items-center justify-center rounded-md text-muted-foreground outline-none transition-colors duration-200 ease-[var(--ease-snappy)] hover:bg-accent hover:text-accent-foreground focus-visible:ring-3 focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-40"
+  "inline-flex size-11 shrink-0 items-center justify-center rounded-md text-muted-foreground outline-none transition-[background-color,color,transform] duration-150 ease-[var(--ease-snappy)] motion-reduce:transition-none hover:bg-accent hover:text-accent-foreground focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-[0.98] disabled:pointer-events-none disabled:opacity-40 sm:size-7"
 
 function MonthPicker({
   className,
@@ -76,6 +76,24 @@ function MonthPicker({
     if (selected) setViewYear(selected.year)
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [current])
+
+  // Floating-surface presence: keep the panel mounted briefly on close so
+  // the s02-menu-out exit plays on data-closed before unmount (140ms).
+  const [closing, setClosing] = React.useState(false)
+  const wasOpenRef = React.useRef(false)
+  React.useEffect(() => {
+    if (open) {
+      wasOpenRef.current = true
+      setClosing(false)
+      return
+    }
+    if (!wasOpenRef.current) return
+    wasOpenRef.current = false
+    setClosing(true)
+    const timer = window.setTimeout(() => setClosing(false), 140)
+    return () => window.clearTimeout(timer)
+  }, [open])
+  const panelVisible = open || closing
 
   React.useEffect(() => {
     if (!open) return
@@ -159,7 +177,7 @@ function MonthPicker({
         aria-describedby={describedBy}
         aria-invalid={shownError ? true : undefined}
         onClick={() => setOpen((v) => !v)}
-        className="flex min-h-10 sm:min-h-9 w-full min-w-0 items-center gap-2 rounded-lg bg-muted/45 px-3 py-1.5 text-sm font-normal text-foreground caret-foreground outline-none transition-[background-color,box-shadow,color] duration-200 ease-[var(--ease-snappy)] hover:bg-muted/65 focus-visible:bg-card focus-visible:ring-3 focus-visible:ring-ring/50 aria-invalid:ring-2 aria-invalid:ring-foreground/25 disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50"
+        className="flex min-h-11 w-full min-w-0 items-center gap-2 rounded-lg bg-muted/45 px-3 py-1.5 text-sm font-normal text-foreground caret-foreground outline-none transition-[background-color,box-shadow,transform] duration-150 ease-[var(--ease-snappy)] motion-reduce:transition-none hover:bg-muted/65 focus-visible:bg-card focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-[0.99] aria-invalid:ring-2 aria-invalid:ring-foreground/25 disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 sm:min-h-9"
       >
         <CalendarBlank size={16} weight="light" aria-hidden className="shrink-0 text-muted-foreground" />
         <span className={cn("min-w-0 flex-1 truncate text-left", !selected && "text-muted-foreground/75")}>{displayText}</span>
@@ -170,11 +188,19 @@ function MonthPicker({
           className={cn("shrink-0 text-muted-foreground transition-transform duration-200 ease-[var(--ease-snappy)]", open && "rotate-180")}
         />
       </button>
-      {open && !disabled ? (
+      {panelVisible && !disabled ? (
         <div
           role="dialog"
           aria-label="Choose month"
-          className="s02-pop-in absolute inset-x-0 top-full z-50 mt-2 rounded-lg border border-border/35 bg-card p-3 shadow-[var(--shadow-card)]"
+          data-open={open || undefined}
+          data-closed={!open || undefined}
+          data-slot="month-picker-panel"
+          aria-hidden={!open || undefined}
+          inert={!open || undefined}
+          className={cn(
+            "absolute inset-x-0 top-full z-50 mt-2 rounded-lg border border-border/35 bg-card p-3 shadow-[var(--shadow-card)] motion-reduce:animate-none",
+            open ? "s02-menu-in" : "s02-menu-out",
+          )}
         >
           <div className="flex items-center justify-between gap-2">
             <button type="button" aria-label="Previous year" className={navButtonClass} onClick={() => setViewYear((y) => y - 1)}>
@@ -210,29 +236,44 @@ function MonthPicker({
               type="button"
               disabled={!current}
               onClick={clear}
-              className="rounded-md px-2 py-1 text-sm font-normal text-muted-foreground outline-none transition-colors duration-200 ease-[var(--ease-snappy)] hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-40"
+              className="inline-flex min-h-11 items-center rounded-md px-3 py-1 text-sm font-normal text-muted-foreground outline-none transition-[color,transform,background-color] duration-150 ease-[var(--ease-snappy)] motion-reduce:transition-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-[0.98] disabled:pointer-events-none disabled:opacity-40 sm:min-h-8"
             >
               Clear
             </button>
             <button
               type="button"
               onClick={goToday}
-              className="rounded-md px-2 py-1 text-sm font-normal text-muted-foreground outline-none transition-colors duration-200 ease-[var(--ease-snappy)] hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50"
+              className="inline-flex min-h-11 items-center rounded-md px-3 py-1 text-sm font-normal text-muted-foreground outline-none transition-[color,transform,background-color] duration-150 ease-[var(--ease-snappy)] motion-reduce:transition-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-[0.98] sm:min-h-8"
             >
               Today
             </button>
           </div>
         </div>
       ) : null}
-      {shownError ? (
-        <p id={errorId} role="alert" className="text-sm font-normal text-destructive">
-          {shownError}
-        </p>
-      ) : hint ? (
-        <p id={hintId} className="text-xs font-normal text-muted-foreground">
-          {hint}
-        </p>
-      ) : null}
+      <div
+        data-slot="month-picker-feedback"
+        data-open={shownError || hint ? true : undefined}
+        data-closed={!shownError && !hint ? true : undefined}
+        aria-hidden={!shownError && !hint || undefined}
+        inert={!shownError && !hint || undefined}
+        className={cn(
+          "grid transition-[grid-template-rows,opacity] duration-200 ease-[var(--ease-smooth)] motion-reduce:transition-none",
+          shownError || hint ? "[grid-template-rows:1fr] opacity-100" : "[grid-template-rows:0fr] opacity-0",
+        )}
+      >
+        <div className="min-h-0 overflow-hidden">
+          {shownError ? (
+            <p id={errorId} role="alert" className="flex items-center gap-1.5 text-sm font-normal text-destructive">
+              <span aria-hidden className="size-1.5 shrink-0 rounded-full bg-rx-rose" />
+              {shownError}
+            </p>
+          ) : hint ? (
+            <p id={hintId} className="text-xs font-normal text-muted-foreground">
+              {hint}
+            </p>
+          ) : null}
+        </div>
+      </div>
     </div>
   )
 }

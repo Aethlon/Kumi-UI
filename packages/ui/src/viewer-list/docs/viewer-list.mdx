@@ -40,6 +40,10 @@ import { ViewerList } from "@kumi/ui/viewer-list"
 
 Slots: `viewer-list`, `viewer-list-item`, `viewer-list-empty`, `viewer-list-more`.
 
+## Motion
+
+- Rows stagger in with `s02-list-in` on mount; the header count and `+N MORE` footer are keyed by value and settle in with `s02-pop-in` when they change. Rows hold a 44px minimum height and tint on hover and `focus-within`. Everything collapses under `prefers-reduced-motion`.
+
 ## Accessibility
 
 - The list is labelled by `title`; viewed-at times are plain text, not colour-coded.

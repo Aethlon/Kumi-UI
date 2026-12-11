@@ -43,6 +43,12 @@ export default function Demo() {
 - Zoom uses an eased scale transition that collapses to none under `prefers-reduced-motion` (`motion-reduce:transition-none`).
 - The frame is full-width on small screens; guides stay legible because they use percentage insets.
 
+## Motion
+
+- Guides fade and settle (opacity/transform, 200ms `--ease-smooth`) instead of snapping; the overlay stays mounted in a closed state so expand and collapse are both tweened. Zoom already eased-scales the content. All motion collapses under `prefers-reduced-motion`, and the footer prints `GUIDES ON/OFF` plus the zoom percent, so the brand guide lines are never the only signal.
+- Zoom buttons grow to 44px targets on coarse pointers.
+- The example autoplays a deterministic zoom cycle every ~2.6s, pauses on hover/focus, hands over permanently on interaction (including Customize changes), and stays static under reduced motion. Aspect chips live in the Customize dock below the stage, not in the preview.
+
 ## When to use
 
 - Generative editors and previews that need a page/artboard surface with margins, safe areas, and zoom.

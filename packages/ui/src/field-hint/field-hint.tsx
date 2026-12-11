@@ -17,6 +17,7 @@ function FieldHint({
   return (
     <p
       data-slot="field-hint"
+      data-state="hint"
       className={cn(fieldHintVariants({ size, tone }), className)}
       {...props}
     >

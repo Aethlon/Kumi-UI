@@ -46,10 +46,22 @@ describe("ChartAnnotations", () => {
     expect(chartAnnotationsVariants({ variant: "quiet" })).toContain("p-1")
   })
 
-  it("example selection readout follows clicks", () => {
-    render(<Example />)
+  it("markers and rows are 44px targets and expose selected state", () => {
+    const { container } = render(<ChartAnnotations annotations={ANNOTATIONS} selectedId="n2" onSelect={vi.fn()} />)
+    const selectedMarker = container.querySelector('[data-slot="chart-annotations-marker"][data-selected="true"]')
+    expect(selectedMarker).toBeTruthy()
+    expect(selectedMarker?.className).toContain("min-h-11")
+    expect(selectedMarker?.className).toContain("focus-visible:ring-3")
+    const selectedRow = container.querySelector('[data-slot="chart-annotations-row"][data-selected="true"]')
+    expect(selectedRow?.className).toContain("min-h-11")
+    expect(container.querySelector("ul")?.className).toContain("s02-list-in")
+  })
+
+  it("example selection readout follows clicks and hands over permanently", () => {
+    const { container } = render(<Example />)
     expect(screen.getByText(/SELECTED \/ DIP/)).toBeTruthy()
     fireEvent.click(screen.getAllByRole("button", { name: /Annotation 4: Peak/ })[0])
     expect(screen.getByText(/SELECTED \/ PEAK/)).toBeTruthy()
+    expect(container.querySelector("[data-autoplay]")?.getAttribute("data-autoplay")).toBe("handed-over")
   })
 })

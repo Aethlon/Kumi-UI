@@ -90,7 +90,7 @@ export interface CountrySelectProps extends VariantProps<typeof countrySelectVar
 }
 
 const selectItemClassName =
-  "data-highlighted:bg-accent data-highlighted:text-foreground data-highlighted:translate-x-0.5 hover:bg-accent/80 hover:text-foreground transition-[background-color,color,transform] duration-150 ease-[var(--ease-snappy)]"
+  "min-h-11 active:scale-[0.98] data-highlighted:bg-accent data-highlighted:text-foreground data-highlighted:translate-x-0.5 hover:bg-accent/80 hover:text-foreground transition-[background-color,color,transform] duration-150 ease-[var(--ease-snappy)] motion-reduce:transition-none"
 
 function CountrySelect({
   options = DEFAULT_COUNTRY_OPTIONS,
@@ -150,7 +150,7 @@ function CountrySelect({
         <SelectTrigger
           id={triggerId}
           size={size === "sm" ? "sm" : "default"}
-          className="w-full min-w-0"
+          className="min-h-11 w-full min-w-0 sm:min-h-9"
           aria-label={ariaLabel ?? label ?? "Country@"}
         >
           <FlagIcon size={16} weight="light" aria-hidden="true" className="shrink-0 text-muted-foreground" />
@@ -177,10 +177,26 @@ function CountrySelect({
           ))}
         </SelectContent>
       </Select>
-      {showReadout && selectedOption ? (
-        <p data-slot="country-select-readout" className="font-dotmatrix text-xs text-muted-foreground">
-          {selectedOption.value} / {selectedOption.dialCode}
-        </p>
+      {showReadout ? (
+        <div
+          data-slot="country-select-message"
+          data-open={selectedOption ? true : undefined}
+          className={cn(
+            "grid transition-[grid-template-rows,opacity] duration-200 ease-[var(--ease-smooth)] motion-reduce:transition-none",
+            selectedOption ? "[grid-template-rows:1fr] opacity-100" : "[grid-template-rows:0fr] opacity-0",
+          )}
+        >
+          <div className="min-h-0 overflow-hidden">
+            {selectedOption ? (
+              <p data-slot="country-select-readout" className="flex items-center gap-1.5 font-dotmatrix text-xs text-muted-foreground">
+                <span aria-hidden className="size-1.5 shrink-0 rounded-full bg-rx-sky" />
+                {selectedOption.value} / {selectedOption.dialCode}
+              </p>
+            ) : (
+              <span aria-hidden className="block text-xs">&nbsp;</span>
+            )}
+          </div>
+        </div>
       ) : null}
     </div>
   )

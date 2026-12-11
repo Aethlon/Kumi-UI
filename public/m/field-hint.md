@@ -40,4 +40,5 @@ All native `<p>` attributes are forwarded.
 ## Do / Don't
 
 - Do state constraints up front ("Up to 25 MB", "PDF or PNG").
+- The hint enters with an `s02-pop-in` tween (`data-state="hint"`); motion collapses under `prefers-reduced-motion`. The example autoplays a calm 2.6s cycle showing and hiding the hint as the value grows, pauses on hover/focus, and hands over permanently on first interaction.
 - Don't repeat the label or placeholder in the hint.

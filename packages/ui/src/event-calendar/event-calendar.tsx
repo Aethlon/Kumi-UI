@@ -52,18 +52,22 @@ function EventCalendar({
     setCursor((current) => new Date(current.getFullYear(), current.getMonth() + delta, 1))
   }
 
+  const selectedIso = `${selected.getFullYear()}-${String(selected.getMonth() + 1).padStart(2, "0")}-${String(selected.getDate()).padStart(2, "0")}`
+  const navButtonClass =
+    "min-h-11 min-w-11 transition-[color,background-color,transform] duration-200 ease-[var(--ease-snappy)] active:scale-[0.98] motion-reduce:transition-none"
+
   return (
-    <div data-slot="event-calendar" className={cn("flex w-full max-w-xl flex-col gap-3", className)}>
+    <div data-slot="event-calendar" data-selected={selectedIso} className={cn("flex w-full min-w-0 max-w-xl flex-col gap-3", className)}>
       <div className="flex items-center gap-2">
         <p className="text-sm font-normal text-foreground">{monthLabel}</p>
         <div className="ml-auto flex gap-1">
-          <Button variant="ghost" size="icon-xs" aria-label="Previous month" onClick={() => shift(-1)}>
+          <Button variant="ghost" size="icon-xs" className={navButtonClass} aria-label="Previous month" onClick={() => shift(-1)}>
             <ChevronLeftIcon />
           </Button>
-          <Button variant="ghost" size="icon-sm" onClick={() => { setCursor(new Date(today.getFullYear(), today.getMonth(), 1)); setSelected(today) }}>
+          <Button variant="ghost" size="icon-sm" className={cn(navButtonClass, "px-3")} onClick={() => { setCursor(new Date(today.getFullYear(), today.getMonth(), 1)); setSelected(today) }}>
             Today
           </Button>
-          <Button variant="ghost" size="icon-xs" aria-label="Next month" onClick={() => shift(1)}>
+          <Button variant="ghost" size="icon-xs" className={navButtonClass} aria-label="Next month" onClick={() => shift(1)}>
             <ChevronRightIcon />
           </Button>
         </div>
@@ -89,9 +93,10 @@ function EventCalendar({
               type="button"
               aria-label={`${day} ${monthLabel}${dayEventsCount ? `, ${dayEventsCount} events` : ""}`}
               aria-pressed={isSelected}
+              aria-current={isToday ? "date" : undefined}
               onClick={() => setSelected(date)}
               className={cn(
-                "relative flex h-11 flex-col items-center justify-center gap-1 rounded-lg text-sm outline-none transition-colors duration-200 ease-[var(--ease-snappy)] focus-visible:ring-3 focus-visible:ring-ring/50",
+                "relative flex h-11 min-h-11 flex-col items-center justify-center gap-1 rounded-lg text-sm outline-none transition-[color,background-color,transform] duration-200 ease-[var(--ease-snappy)] focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-[0.98] motion-reduce:transition-none",
                 isSelected ? "bg-muted font-normal text-foreground" : "font-normal text-muted-foreground hover:bg-muted/60 hover:text-foreground",
                 isToday && !isSelected && "text-brand",
               )}
@@ -110,11 +115,11 @@ function EventCalendar({
           )
         })}
       </div>
-      <ul className="grid gap-1.5">
-        {shownEvents.map((event, index) => (
+      <ul key={selectedIso} className="s02-list-in grid gap-1.5" aria-live="polite">
+        {shownEvents.map((event) => (
           <li
-            key={index}
-            className="flex items-center gap-3 rounded-xl bg-muted/40 px-3 py-2 text-sm"
+            key={`${event.date}-${event.time ?? ""}-${event.title}`}
+            className="flex min-w-0 items-center gap-3 rounded-xl bg-muted/40 px-3 py-2 text-sm transition-colors duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none"
           >
             <span className="font-dotmatrix text-xs text-brand">
               {event.date.slice(8)} {event.time ?? ""}

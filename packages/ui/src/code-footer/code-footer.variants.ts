@@ -11,7 +11,7 @@ export const codeFooterVariants = cva(
       },
       density: {
         default: "",
-        compact: "",
+        compact: "gap-x-2",
       },
     },
     defaultVariants: { variant: "bar", density: "default" },

@@ -4,7 +4,6 @@ import * as React from "react"
 import { cva, type VariantProps } from "class-variance-authority"
 
 import { cn } from "@kumi/utils"
-import { CircleIcon } from "@phosphor-icons/react"
 import { Label } from "../label/label"
 import {
   Select,
@@ -127,6 +126,7 @@ function StatusSelect({
   return (
     <div
       data-slot="status-select"
+      data-value={selected ?? undefined}
       data-disabled={disabled || undefined}
       className={cn(statusSelectVariants({ size }), className)}
     >
@@ -142,7 +142,15 @@ function StatusSelect({
           className="w-full min-w-0"
           aria-label={ariaLabel ?? label ?? "Status@"}
         >
-          <CircleIcon size={16} weight="light" aria-hidden="true" className="shrink-0 text-muted-foreground" />
+          <span
+            aria-hidden="true"
+            data-slot="status-select-dot"
+            data-tone={selectedOption?.tone ?? "muted"}
+            className={cn(
+              "size-2 shrink-0 rounded-full transition-[background-color,transform] duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none",
+              statusToneClasses[selectedOption?.tone ?? "muted"],
+            )}
+          />
           <SelectValue placeholder={placeholder} />
         </SelectTrigger>
         <SelectContent>
@@ -168,7 +176,12 @@ function StatusSelect({
         </SelectContent>
       </Select>
       {showReadout && selectedOption ? (
-        <p data-slot="status-select-readout" className="font-dotmatrix text-xs text-muted-foreground">
+        <p
+          key={selectedOption.value}
+          data-slot="status-select-readout"
+          data-status={selectedOption.value}
+          className="s02-pop-in font-dotmatrix text-xs text-muted-foreground transition-colors duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none"
+        >
           {selectedOption.code} / {selectedOption.label.toUpperCase()}
         </p>
       ) : null}

@@ -1,4 +1,4 @@
-import { useState } from "react"
+import { useEffect, useRef, useState, type KeyboardEvent } from "react"
 
 import { SankeyDiagram } from "@kumi/ui/sankey-diagram"
 
@@ -16,26 +16,60 @@ const TOKENS = [
   { source: "Tools", target: "Cached", value: 8 },
 ]
 
+const VIEWS = [
+  { key: "runs", title: "Run flow", links: RUNS },
+  { key: "tokens", title: "Token flow", links: TOKENS },
+] as const
+
+/* Living preview: a calm autoplay of the primary state change. It pauses on
+   hover/focus, hands over permanently on the first user interaction, and
+   stays static under prefers-reduced-motion. */
+function useLivingLoop(step: () => void, intervalMs = 2600) {
+  const [paused, setPaused] = useState(false)
+  const [handedOver, setHandedOver] = useState(false)
+  const stepRef = useRef(step)
+  stepRef.current = step
+  const reduceMotion =
+    typeof window !== "undefined" &&
+    !!window.matchMedia?.("(prefers-reduced-motion: reduce)").matches
+
+  useEffect(() => {
+    if (paused || handedOver || reduceMotion) return
+    const timer = window.setInterval(() => stepRef.current(), intervalMs)
+    return () => window.clearInterval(timer)
+  }, [paused, handedOver, reduceMotion, intervalMs])
+
+  return {
+    "data-autoplay": handedOver
+      ? "handed-over"
+      : reduceMotion
+        ? "static"
+        : paused
+          ? "paused"
+          : "on",
+    onMouseEnter: () => setPaused(true),
+    onMouseLeave: () => setPaused(false),
+    onFocus: () => setPaused(true),
+    onBlur: () => setPaused(false),
+    onPointerDown: () => setHandedOver(true),
+    onKeyDown: (event: KeyboardEvent) => {
+      if (event.key !== "Tab") setHandedOver(true)
+    },
+  }
+}
+
 export default function SankeyDiagramDemo() {
-  const [view, setView] = useState<"runs" | "tokens">("runs")
-  const links = view === "runs" ? RUNS : TOKENS
+  const [viewIndex, setViewIndex] = useState(0)
+  const stageRef = useRef(0)
+  const loop = useLivingLoop(() => {
+    stageRef.current = (stageRef.current + 1) % VIEWS.length
+    setViewIndex(stageRef.current)
+  })
+  const view = VIEWS[viewIndex]
 
   return (
-    <div className="flex w-full max-w-md flex-col gap-3">
-      <div className="flex items-center gap-1.5" role="group" aria-label="Dataset">
-        {(["runs", "tokens"] as const).map((key) => (
-          <button
-            key={key}
-            type="button"
-            aria-pressed={view === key}
-            onClick={() => setView(key)}
-            className="rounded-lg border border-border/35 bg-card px-3 py-1.5 text-sm font-normal text-muted-foreground transition-colors duration-150 ease-[var(--ease-snappy)] outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 aria-pressed:border-border aria-pressed:bg-accent aria-pressed:text-foreground motion-reduce:transition-none"
-          >
-            {key === "runs" ? "Run flow" : "Token flow"}
-          </button>
-        ))}
-      </div>
-      <SankeyDiagram links={links} title={view === "runs" ? "Run flow" : "Token flow"} />
+    <div {...loop} className="flex w-full max-w-md flex-col gap-3">
+      <SankeyDiagram links={[...view.links]} title={view.title} />
     </div>
   )
 }

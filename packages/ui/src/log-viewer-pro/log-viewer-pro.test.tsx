@@ -39,6 +39,17 @@ describe("LogViewerPro", () => {
     expect(body?.getAttribute("data-wrap")).toBe("true")
   })
 
+  it("marks the current search match", () => {
+    const { container } = render(<LogViewerPro lines={LINES} />)
+    fireEvent.change(screen.getByLabelText("Search logs"), { target: { value: "retry" } })
+    const current = container.querySelector("[data-current-match]")
+    expect(current).toBeTruthy()
+    expect(current?.textContent).toContain("retrying request")
+    expect(current?.className).toContain("bg-accent/60")
+    fireEvent.click(screen.getByRole("button", { name: "Next match" }))
+    expect(container.querySelector("[data-current-match]")?.textContent).toContain("retry budget exhausted")
+  })
+
   it("exposes token-only variants", () => {
     expect(logViewerProVariants({ variant: "default" })).toContain("rounded-2xl")
     expect(logViewerProVariants({ variant: "flush" })).toContain("bg-transparent")
@@ -49,5 +60,13 @@ describe("LogViewerProExample", () => {
   it("renders the sample lines", () => {
     render(<Example />)
     expect(screen.getByText(/worker-3 connected/)).toBeTruthy()
+  })
+
+  it("stays static under reduced motion and hands over on interaction", () => {
+    const { container } = render(<Example />)
+    const stage = container.querySelector("[data-autoplay]")
+    expect(stage?.getAttribute("data-autoplay")).toBe("static")
+    fireEvent.pointerDown(stage as Element)
+    expect(stage?.getAttribute("data-autoplay")).toBe("handed-over")
   })
 })

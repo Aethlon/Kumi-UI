@@ -128,7 +128,9 @@ function CompliancePanel({
           />
         </div>
         <p className="font-dotmatrix text-[0.7rem] text-muted-foreground tabular-nums">
-          SCORE {score}%{failed > 0 ? ` · ${failed} FAILING` : ""}
+          <span key={score} className="s02-overlay-in inline-block">
+            SCORE {score}%{failed > 0 ? ` · ${failed} FAILING` : ""}
+          </span>
         </p>
       </div>
 
@@ -141,7 +143,7 @@ function CompliancePanel({
             variant={filter === item.value ? "secondary" : "ghost"}
             aria-pressed={filter === item.value}
             onClick={() => setFilter(item.value)}
-            className="font-dotmatrix text-[0.7rem]"
+            className="max-sm:min-h-11 font-dotmatrix text-[0.7rem]"
           >
             {item.label.toUpperCase()}
           </Button>
@@ -149,7 +151,7 @@ function CompliancePanel({
       </div>
 
       {visible.length > 0 ? (
-        <ul className="flex flex-col divide-y divide-border/25">
+        <ul key={filter} className="s02-list-in flex flex-col divide-y divide-border/25">
           {visible.map((control) => {
             const meta = STATUS_META[control.status]
             const selected = selectedId === control.id
@@ -163,7 +165,7 @@ function CompliancePanel({
                   aria-pressed={selected}
                   onClick={() => select(control)}
                   className={cn(
-                    "flex w-full min-w-0 items-start gap-2.5 rounded-lg px-2 py-2 text-left outline-none transition-[background-color,transform] duration-150 ease-[var(--ease-snappy)] hover:bg-accent/70 focus-visible:ring-3 focus-visible:ring-ring/50 motion-reduce:transition-none",
+                    "flex min-h-11 w-full min-w-0 items-start gap-2.5 rounded-lg px-2 py-2 text-left outline-none transition-[background-color,transform] duration-150 ease-[var(--ease-snappy)] hover:bg-accent/70 active:scale-[0.99] focus-visible:ring-3 focus-visible:ring-ring/50 motion-reduce:transition-none motion-reduce:active:scale-100",
                     selected && "bg-accent/70",
                   )}
                 >

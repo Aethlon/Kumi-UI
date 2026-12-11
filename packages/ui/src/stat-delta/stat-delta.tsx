@@ -85,6 +85,8 @@ function StatDelta({
   return (
     <div
       data-slot="stat-delta"
+      data-tone={tone}
+      data-direction={direction}
       className={cn(statDeltaVariants({ variant, size }), className)}
       {...props}
     >
@@ -105,10 +107,18 @@ function StatDelta({
             variant="outline"
             data-tone={tone}
             data-direction={direction}
-            className={cn("font-dotmatrix tabular-nums", tonePill[tone])}
+            className={cn(
+              "font-dotmatrix tabular-nums transition-[background-color,border-color,color] duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none",
+              tonePill[tone],
+            )}
           >
             <span className="sr-only">{directionWord} </span>
-            <Icon size={12} weight="light" aria-hidden />
+            <Icon
+              size={12}
+              weight="light"
+              aria-hidden
+              className="transition-transform duration-150 ease-[var(--ease-snappy)] motion-reduce:transition-none"
+            />
             {pillText}
           </Badge>
         ) : null}

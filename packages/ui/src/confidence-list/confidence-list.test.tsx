@@ -26,6 +26,22 @@ describe("ConfidenceList", () => {
     expect(screen.getByText("No scored items yet.")).toBeTruthy()
   })
 
+  it("labels each band with a printed word and data-band", () => {
+    const { container } = render(
+      <ConfidenceList
+        items={[
+          { label: "High item", confidence: 90 },
+          { label: "Mid item", confidence: 60 },
+          { label: "Low item", confidence: 20 },
+        ]}
+      />,
+    )
+    expect(container.querySelector('[data-band="high"]')).toBeTruthy()
+    expect(container.querySelector('[data-band="moderate"]')).toBeTruthy()
+    expect(container.querySelector('[data-band="low"]')).toBeTruthy()
+    expect(screen.getByRole("meter", { name: "High item confidence" }).getAttribute("aria-valuetext")).toContain("High")
+  })
+
   it("filters to needs-review items in the interactive example", () => {
     render(<ConfidenceListExample />)
     fireEvent.click(screen.getByRole("button", { name: "Needs review only" }))

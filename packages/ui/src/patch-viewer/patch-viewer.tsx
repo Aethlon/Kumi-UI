@@ -95,12 +95,12 @@ function PatchViewer({
         </span>
         {showCopy ? (
           <Button type="button" variant="ghost" size="icon-sm" aria-label={copied ? "Copied" : "Copy patch"} onClick={copy}>
-            {copied ? <CheckIcon size={14} className="text-rx-emerald" /> : <CopyIcon size={14} />}
+            {copied ? <CheckIcon key="copied" size={14} className="text-rx-emerald s02-check-pop motion-reduce:animate-none" /> : <CopyIcon key="copy" size={14} />}
           </Button>
         ) : null}
       </div>
 
-      <div className="max-h-80 overflow-auto">
+      <div className="max-h-80 overflow-auto overscroll-contain">
         <div
           aria-label={`Patch: ${title}`}
           className={cn("py-2 font-dotmatrix text-xs leading-relaxed", wrap ? "whitespace-pre-wrap break-all" : "whitespace-pre")}
@@ -130,16 +130,20 @@ function PatchViewer({
       </div>
 
       <div className="flex flex-wrap items-center gap-2 border-t border-border/35 px-4 py-2.5">
-        <Badge variant="outline" className={cn("font-dotmatrix text-[0.65rem] tracking-widest uppercase", meta.badgeClass)}>
-          {current === "applying" ? (
-            <Loader2Icon size={12} aria-hidden className="animate-spin motion-reduce:animate-none" />
-          ) : current === "applied" ? (
-            <CheckIcon size={12} aria-hidden className="text-rx-emerald" />
-          ) : null}
-          {meta.label}
+        <Badge variant="outline" className={cn("font-dotmatrix text-[0.65rem] tracking-widest uppercase transition-colors duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none", meta.badgeClass)}>
+          <span key={current} className="s02-pop-in inline-flex items-center gap-1 motion-reduce:animate-none">
+            {current === "applying" ? (
+              <Loader2Icon size={12} aria-hidden className="animate-spin motion-reduce:animate-none" />
+            ) : current === "applied" ? (
+              <CheckIcon size={12} aria-hidden className="text-rx-emerald" />
+            ) : null}
+            {meta.label}
+          </span>
         </Badge>
         <span aria-live="polite" className="font-dotmatrix text-[0.65rem] tracking-wide text-muted-foreground">
-          {current === "failed" ? "Patch did not apply cleanly." : current === "applied" ? "Patch is live." : ""}
+          <span key={current} className="s02-pop-in inline-block motion-reduce:animate-none">
+            {current === "failed" ? "Patch did not apply cleanly." : current === "applied" ? "Patch is live." : ""}
+          </span>
         </span>
         <Button
           type="button"
@@ -149,7 +153,9 @@ function PatchViewer({
           disabled={current === "applying" || current === "applied"}
           onClick={apply}
         >
-          {current === "applying" ? "Applying…" : current === "applied" ? "Applied" : current === "failed" ? "Retry apply" : "Apply patch"}
+          <span key={current} className="s02-pop-in inline-block motion-reduce:animate-none">
+            {current === "applying" ? "Applying…" : current === "applied" ? "Applied" : current === "failed" ? "Retry apply" : "Apply patch"}
+          </span>
         </Button>
       </div>
     </div>

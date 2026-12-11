@@ -1,7 +1,6 @@
 import * as React from "react"
 
 import { JsonView } from "@kumi/ui/json-view"
-import { Button } from "@kumi/ui/button"
 
 const INVOICE = {
   id: "inv_1042",
@@ -19,20 +18,63 @@ const FAILURE = {
   hint: "Safe to retry with the same idempotency key",
 }
 
+const PAYLOADS = [INVOICE, FAILURE] as const
+
+/* Living preview: a calm autoplay of the primary state change. It pauses on
+   hover/focus, hands over permanently on the first user interaction, and
+   stays static under prefers-reduced-motion. */
+function useLivingLoop(step: () => void, intervalMs = 2600) {
+  const stepRef = React.useRef(step)
+  stepRef.current = step
+  const [paused, setPaused] = React.useState(false)
+  const [engaged, setEngaged] = React.useState(false)
+  const [reduced, setReduced] = React.useState(false)
+
+  React.useEffect(() => {
+    const query = window.matchMedia?.("(prefers-reduced-motion: reduce)")
+    if (!query) return
+    const sync = () => setReduced(query.matches)
+    sync()
+    query.addEventListener?.("change", sync)
+    return () => query.removeEventListener?.("change", sync)
+  }, [])
+
+  React.useEffect(() => {
+    if (paused || engaged || reduced) return
+    const timer = window.setInterval(() => stepRef.current(), intervalMs)
+    return () => window.clearInterval(timer)
+  }, [paused, engaged, reduced, intervalMs])
+
+  const handOver = () => setEngaged(true)
+
+  return {
+    handOver,
+    loopProps: {
+      "data-autoplay": engaged ? "handed-over" : reduced ? "static" : paused ? "paused" : "on",
+      onPointerEnter: () => setPaused(true),
+      onPointerLeave: () => setPaused(false),
+      onFocusCapture: () => setPaused(true),
+      onBlurCapture: () => setPaused(false),
+      onPointerDown: handOver,
+      onKeyDown: (event: React.KeyboardEvent) => {
+        if (event.key !== "Tab") handOver()
+      },
+    },
+  }
+}
+
 export default function JsonViewDemo() {
-  const [variant, setVariant] = React.useState<"invoice" | "failure">("invoice")
+  const [payload, setPayload] = React.useState(0)
+  const payloadRef = React.useRef(0)
+
+  const loop = useLivingLoop(() => {
+    payloadRef.current = (payloadRef.current + 1) % PAYLOADS.length
+    setPayload(payloadRef.current)
+  })
 
   return (
-    <div className="flex w-full max-w-xl flex-col items-start gap-3">
-      <div className="flex gap-2" role="group" aria-label="Payload sample">
-        <Button variant={variant === "invoice" ? "default" : "ghost"} size="sm" onClick={() => setVariant("invoice")}>
-          Invoice
-        </Button>
-        <Button variant={variant === "failure" ? "default" : "ghost"} size="sm" onClick={() => setVariant("failure")}>
-          Failure
-        </Button>
-      </div>
-      <JsonView data={variant === "invoice" ? INVOICE : FAILURE} filename="payload.json" />
+    <div {...loop.loopProps} className="w-full max-w-xl">
+      <JsonView data={PAYLOADS[payload]} filename="payload.json" />
     </div>
   )
 }

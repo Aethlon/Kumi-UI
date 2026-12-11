@@ -151,7 +151,11 @@ function UploadQueueRow({ item, revealed, onReveal, onRemove, onCancel, onRetry 
               .join(" · ")}
           </p>
           {revealed ? (
-            <p role="status" data-slot="upload-queue-revealed-hint" className="truncate text-xs font-normal text-rx-amber">
+            <p
+              role="status"
+              data-slot="upload-queue-revealed-hint"
+              className="s02-pop-in truncate text-xs font-normal text-rx-amber motion-reduce:animate-none"
+            >
               Actions ready — use Remove, Cancel or Retry · Esc cancels
             </p>
           ) : null}

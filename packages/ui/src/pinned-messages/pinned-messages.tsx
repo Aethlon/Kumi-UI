@@ -20,13 +20,22 @@ function PinnedMessages({
   ...props
 }: PinnedMessagesProps & PinnedMessagesVariantProps) {
   return (
-    <div data-slot="pinned-messages" className={cn("flex w-full min-w-0 flex-col gap-2", className)} {...props}>
+    <div
+      data-slot="pinned-messages"
+      data-count={messages.length}
+      className={cn("flex w-full min-w-0 flex-col gap-2", className)}
+      {...props}
+    >
       <div className="flex items-center justify-between gap-2">
         <p className="flex items-center gap-1.5 text-xs font-normal text-muted-foreground">
           <PushPin size={14} weight="light" aria-hidden className="text-brand" />
           {label}
         </p>
-        <Badge variant="outline" className="font-dotmatrix text-[0.65rem] tabular-nums">
+        <Badge
+          key={messages.length}
+          variant="outline"
+          className="font-dotmatrix text-[0.65rem] tabular-nums animate-[s02-item-in_200ms_var(--ease-snappy)_both] motion-reduce:animate-none"
+        >
           {messages.length} PINNED
         </Badge>
       </div>
@@ -39,7 +48,7 @@ function PinnedMessages({
           {emptyLabel}
         </p>
       ) : (
-        <ul className="flex flex-col gap-1.5">
+        <ul className="s02-list-in flex flex-col gap-1.5">
           {messages.map((message) => (
             <li key={message.id} data-slot="pinned-message-row" className="flex min-w-0 items-stretch gap-1.5">
               <button
@@ -72,7 +81,7 @@ function PinnedMessages({
                   data-slot="pinned-message-unpin"
                   aria-label={`Unpin message: ${message.text}`}
                   onClick={() => onUnpin(message)}
-                  className="min-h-11 shrink-0 self-center text-muted-foreground hover:text-foreground sm:min-h-7"
+                  className="min-h-11 shrink-0 self-center text-muted-foreground transition-[background-color,color,transform] duration-150 ease-[var(--ease-snappy)] active:scale-[0.98] hover:text-foreground sm:min-h-7"
                 >
                   <PushPinSlash size={14} weight="light" aria-hidden />
                 </Button>

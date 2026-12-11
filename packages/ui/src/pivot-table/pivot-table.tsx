@@ -83,7 +83,7 @@ function PivotTable({
             onCellSelect?.(selection)
           }}
           className={cn(
-            "block w-full min-w-16 rounded-md px-2 py-1.5 text-right font-dotmatrix text-xs tabular-nums transition-[background-color,color] duration-150 ease-[var(--ease-snappy)] motion-reduce:transition-none outline-none hover:bg-accent/70 hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50",
+            "block min-h-11 w-full min-w-16 rounded-md px-2 py-1.5 text-right font-dotmatrix text-xs tabular-nums transition-[background-color,color,transform] duration-150 ease-[var(--ease-snappy)] motion-reduce:transition-none outline-none hover:bg-accent/70 hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-[0.98] motion-reduce:active:scale-100",
             value === null ? "text-muted-foreground" : "text-foreground",
             isSelected && "bg-brand/15 ring-2 ring-brand/60",
           )}
@@ -129,7 +129,7 @@ function PivotTable({
                 </TableHead>
               </TableRow>
             </TableHeader>
-            <TableBody>
+            <TableBody className="s02-list-in">
               {groups.map((group) => {
                 const groupValues = columns.map((_, columnIndex) =>
                   group.rows.reduce((total, row) => total + (row.values[columnIndex] ?? 0), 0),
@@ -187,7 +187,8 @@ function PivotTable({
 
           {selected ? (
             <p
-              className="rounded-lg border border-border/35 bg-muted/30 px-3 py-2 text-xs font-normal text-foreground"
+              key={`${selected.groupLabel}-${selected.rowLabel}-${selected.columnIndex}`}
+              className="s02-pop-in rounded-lg border border-border/35 bg-muted/30 px-3 py-2 text-xs font-normal text-foreground"
               role="status"
             >
               {selected.groupLabel} / {selected.rowLabel} / {selected.columnLabel}:{" "}

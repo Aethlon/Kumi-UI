@@ -38,10 +38,9 @@ export default function DatePickerDemo() {
 
 ## Motion
 
-- Focus and hover transitions run at duration-micro with ease-snappy; invalid state swaps the ring, not the layout.
-- No layout shift on state change — color and shadow only.
-- prefers-reduced-motion is honoured globally, so motion collapses for users who request it.
-- Transitions are eased tweens only — never spring physics.
+- The popover stages in/out with `s02-menu-in` / `s02-menu-out` on `data-open` / `data-closed` (menu tier, `--ease-spring` overshoot reserved for menus/popovers), capped at `100vw` for 390px; the selected label and footer summary tween with `s02-pop-in` keyed by value, with a `--brand` dot beside the printed date.
+- Trigger and footer actions are at least 44px tall on touch widths; hover/focus/press use 150–200ms `--ease-snappy` and collapse under `prefers-reduced-motion`.
+- The example autoplays a calm 2.6s loop through dates, pauses on hover/focus, hands over permanently on first interaction (including inside the popover), cleans up its timers, and stays static under `prefers-reduced-motion`.
 
 ## When to use
 

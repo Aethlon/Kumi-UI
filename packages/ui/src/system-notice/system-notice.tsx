@@ -18,10 +18,13 @@ function SystemNotice({
     <div
       data-slot="system-notice"
       role="note"
-      className={cn("flex items-center gap-3", className)}
+      className={cn("flex max-w-full min-w-0 items-center gap-3", className)}
     >
-      <span aria-hidden className="h-px flex-1 bg-border/60" />
-      <span className="inline-flex min-w-0 items-center gap-1.5">
+      <span aria-hidden className="h-px min-w-0 flex-1 bg-border/60" />
+      <span
+        key={typeof content === "string" ? content : undefined}
+        className="inline-flex min-w-0 max-w-full items-center gap-1.5 animate-[s02-item-in_240ms_var(--ease-snappy)_both] motion-reduce:animate-none"
+      >
         {icon ? (
           <span
             aria-hidden
@@ -30,9 +33,9 @@ function SystemNotice({
             {icon}
           </span>
         ) : null}
-        <span className="text-micro truncate">{content}</span>
+        <span className="text-micro min-w-0 truncate">{content}</span>
       </span>
-      <span aria-hidden className="h-px flex-1 bg-border/60" />
+      <span aria-hidden className="h-px min-w-0 flex-1 bg-border/60" />
     </div>
   )
 }

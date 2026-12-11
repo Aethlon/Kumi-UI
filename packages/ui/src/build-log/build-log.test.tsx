@@ -20,6 +20,8 @@ describe("BuildLog", () => {
     expect(screen.getByText("820ms")).toBeTruthy()
     expect(screen.getByText("Compile")).toBeTruthy()
     expect(screen.getAllByText(/(failed)/).length).toBeGreaterThan(0)
+    const progress = screen.getByRole("progressbar", { name: "Build progress" })
+    expect(progress.getAttribute("aria-valuenow")).toBe("33")
   })
 
   it("calls onStepClick for a step row", () => {
@@ -36,9 +38,19 @@ describe("BuildLog", () => {
 })
 
 describe("BuildLogExample", () => {
-  it("advances the running step to done", () => {
+  it("living example starts at the first stage, stays static under reduced motion, and hands over on pointer interaction", () => {
+    const { container } = render(<Example />)
+    expect(screen.getByText(/1\/5/)).toBeTruthy()
+    const stage = container.querySelector("[data-autoplay]")
+    // tests/setup.ts reports prefers-reduced-motion in jsdom, so the loop is static there.
+    expect(stage?.getAttribute("data-autoplay")).toBe("static")
+    fireEvent.pointerDown(stage as Element)
+    expect(stage?.getAttribute("data-autoplay")).toBe("handed-over")
+  })
+
+  it("row clicks still report the selected step", () => {
     render(<Example />)
-    fireEvent.click(screen.getByRole("button", { name: "Advance step" }))
-    expect(screen.getByText(/2\/5/)).toBeTruthy()
+    fireEvent.click(screen.getByRole("button", { name: /Compile TypeScript/ }))
+    expect(screen.getByText(/Selected: Compile TypeScript - running/)).toBeTruthy()
   })
 })

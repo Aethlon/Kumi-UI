@@ -1,8 +1,9 @@
-import { cleanup, fireEvent, render, screen } from "@testing-library/react"
+import { act, cleanup, fireEvent, render, screen } from "@testing-library/react"
 import { afterEach, describe, expect, it, vi } from "vitest"
 
 import { AudioPlayerCard } from "./audio-player-card"
 import type { AudioPlayerTrack } from "./audio-player-card.types"
+import Example from "./examples/audio-player-card"
 
 afterEach(cleanup)
 
@@ -148,6 +149,39 @@ describe("AudioPlayerCard", () => {
 
     // Stop the simulated tick before unmount assertions finish.
     fireEvent.click(screen.getByRole("button", { name: "Pause" }))
+  })
+
+  it("plays the queue exit before unmounting it", () => {
+    vi.useFakeTimers()
+    try {
+      const { container } = render(<AudioPlayerCard tracks={TRACKS} />)
+      const queueSwitch = screen.getByRole("switch", { name: "Queue" })
+      fireEvent.click(queueSwitch)
+      const queue = container.querySelector('[data-slot="audio-player-card-queue"]') as HTMLElement
+      expect(queue.getAttribute("data-state")).toBe("open")
+      expect(queue.className).toContain("s02-menu-in")
+
+      fireEvent.click(queueSwitch)
+      // Exit runs first: the panel stays mounted in its closing state…
+      expect(queue.getAttribute("data-state")).toBe("closing")
+      expect(queue.className).toContain("s02-menu-out")
+      // …and unmounts only after the exit window.
+      act(() => {
+        vi.advanceTimersByTime(200)
+      })
+      expect(container.querySelector('[data-slot="audio-player-card-queue"]')).toBeNull()
+    } finally {
+      vi.useRealTimers()
+    }
+  })
+
+  it("living example is static under reduced motion and hands over on pointer interaction", () => {
+    const { container } = render(<Example />)
+    const stage = container.querySelector("[data-autoplay]")
+    expect(stage?.getAttribute("data-autoplay")).toBe("static")
+    fireEvent.pointerDown(stage as Element)
+    expect(stage?.getAttribute("data-autoplay")).toBe("handed-over")
+    expect(screen.getByText(/TRACK 1\/3/)).toBeTruthy()
   })
 
   it("renders an empty state with disabled transport when there are no tracks", () => {

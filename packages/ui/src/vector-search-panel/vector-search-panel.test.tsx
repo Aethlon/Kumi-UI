@@ -36,6 +36,25 @@ describe("VectorSearchPanel", () => {
     expect(screen.getByText(/selected · Support macro audit/)).toBeTruthy()
   })
 
+  it("carries press feedback and a 44px minimum on result rows", () => {
+    render(<VectorSearchPanel results={RESULTS} />)
+    const row = screen.getByRole("button", { name: /Q4 revenue/ })
+    expect(row.className).toContain("min-h-11")
+    expect(row.className).toContain("active:scale-[0.98]")
+    expect(row.getAttribute("aria-pressed")).toBe("false")
+  })
+
+  it("updates the meter value when scores change", () => {
+    const { rerender } = render(<VectorSearchPanel results={RESULTS} />)
+    rerender(
+      <VectorSearchPanel
+        results={[{ id: "v9", title: "Re-scored doc", source: "notes", score: 0.5 }]}
+      />,
+    )
+    expect(screen.getByText("50%")).toBeTruthy()
+    expect(screen.getByRole("progressbar", { name: /Score 50%/ })).toBeTruthy()
+  })
+
   it("shows an empty message without results", () => {
     render(<VectorSearchPanel results={[]} emptyMessage="Nothing matched." />)
     expect(screen.getByText("Nothing matched.")).toBeTruthy()
@@ -43,13 +62,13 @@ describe("VectorSearchPanel", () => {
 })
 
 describe("VectorSearchPanel example", () => {
-  it("filters by score threshold and reports selection", async () => {
+  it("renders all results and reports selection", async () => {
     const { default: Example } = await import("./examples/vector-search-panel")
     const { container } = render(<Example />)
     expect(container.querySelectorAll('[data-slot="vector-result"]')).toHaveLength(5)
-    fireEvent.click(screen.getByRole("button", { name: "At least 0.90" }))
-    expect(container.querySelectorAll('[data-slot="vector-result"]')).toHaveLength(2)
     fireEvent.click(screen.getByRole("button", { name: /Enterprise ARR/ }))
     expect(container.textContent).toContain("Selected: Enterprise ARR by segment")
+    const row = container.querySelector('[data-slot="vector-result"][data-score="93"]')
+    expect(row?.getAttribute("aria-pressed")).toBe("true")
   })
 })

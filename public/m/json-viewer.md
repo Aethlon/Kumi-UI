@@ -50,6 +50,8 @@ export default function JsonViewerDemo() {
 - prefers-reduced-motion is honoured globally, so motion collapses for users who request it.
 - Transitions are eased tweens only — never spring physics.
 
+- Arrays and objects expand and collapse with a grid-template-rows 0fr -> 1fr tween plus opacity; carets rotate and toggles tint on hover/focus/active. The example collapses and re-expands the root every 2.6s until touched.
+
 ## When to use
 
 - IDE surfaces: files, diffs, terminals and logs.

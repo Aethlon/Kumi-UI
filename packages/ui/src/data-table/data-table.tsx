@@ -198,7 +198,7 @@ function DataTable({
           }}
           placeholder="Filter rows…"
           aria-label="Filter rows"
-          className="w-full max-w-none sm:max-w-56"
+          className="min-h-11 w-full max-w-none sm:max-w-56"
         />
         <p
           aria-live="polite"
@@ -245,7 +245,7 @@ function DataTable({
                       onClick={() => toggleSort(column.key)}
                       aria-label={`Sort by ${column.label}`}
                       className={cn(
-                        "group/sort inline-flex items-center gap-1.5 outline-none transition-colors duration-[var(--duration-micro)] ease-[var(--ease-snappy)] focus-visible:ring-3 focus-visible:ring-ring/50",
+                        "group/sort inline-flex min-h-11 items-center gap-1.5 rounded-md px-1 outline-none transition-[color,background-color,transform] duration-200 ease-[var(--ease-snappy)] hover:bg-accent/60 focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-[0.98] motion-reduce:transition-none",
                         column.align === "right" && "flex-row-reverse",
                         sortedBy ? "text-foreground" : "text-muted-foreground",
                       )}
@@ -277,7 +277,7 @@ function DataTable({
             ) : null}
           </TableRow>
         </TableHeader>
-        <TableBody>
+        <TableBody key={`${safePage}-${sortKey ?? "none"}-${sortDir}-${query}`} className="s02-list-in">
           {visible.map((row) => {
             const id = idOf(row)
             const isSelected = selected.has(id)
@@ -334,7 +334,7 @@ function DataTable({
                       type="button"
                       variant="ghost"
                       size="icon-xs"
-                      className="text-muted-foreground hover:text-foreground"
+                      className="min-h-11 min-w-11 text-muted-foreground transition-[color,background-color,transform] duration-200 ease-[var(--ease-snappy)] hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-[0.98] motion-reduce:transition-none"
                       aria-label={rowActionLabel ? rowActionLabel(row) : `Open row ${id}`}
                       onClick={() => onRowAction(row)}
                     >
@@ -360,6 +360,7 @@ function DataTable({
                       type="button"
                       variant="outline"
                       size="sm"
+                      className="min-h-11 active:scale-[0.98]"
                       onClick={() => {
                         setQuery("")
                         setPage(1)
@@ -389,6 +390,7 @@ function DataTable({
           <PaginationContent>
             <PaginationItem>
               <PaginationPrevious
+                className="min-h-11 min-w-11 active:scale-[0.98]"
                 disabled={safePage <= 1}
                 onClick={() => setPage(Math.max(1, safePage - 1))}
               />
@@ -401,6 +403,7 @@ function DataTable({
               ) : (
                 <PaginationItem key={entry}>
                   <PaginationLink
+                    className="min-h-11 min-w-11 active:scale-[0.98]"
                     isActive={entry === safePage}
                     onClick={() => setPage(entry)}
                     aria-label={`Page ${entry}`}
@@ -412,6 +415,7 @@ function DataTable({
             )}
             <PaginationItem>
               <PaginationNext
+                className="min-h-11 min-w-11 active:scale-[0.98]"
                 disabled={safePage >= pageCount}
                 onClick={() => setPage(Math.min(pageCount, safePage + 1))}
               />

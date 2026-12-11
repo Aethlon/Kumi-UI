@@ -64,6 +64,19 @@ describe("EphemeralMessage hold and swipe", () => {
     expect(screen.queryByText("Link copied")).toBeNull()
   })
 
+  it("marks the staged fade-out before unmounting and carries a focus ring", () => {
+    vi.useFakeTimers()
+    const { root, onExpire } = renderNote()
+    expect(root.className).toContain("focus-visible:ring-3")
+    expect(root.getAttribute("tabIndex")).toBe("0")
+    act(() => {
+      vi.advanceTimersByTime(4000)
+    })
+    expect(onExpire).toHaveBeenCalledTimes(1)
+    expect(root.getAttribute("data-expiring")).toBe("true")
+    expect(root.className).toContain("opacity-0")
+  })
+
   it("snaps back below the threshold without expiring", () => {
     vi.useFakeTimers()
     const { root, onExpire } = renderNote()

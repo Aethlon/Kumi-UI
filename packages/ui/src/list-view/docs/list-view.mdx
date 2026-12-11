@@ -32,6 +32,13 @@ import { ListView } from "@kumi/ui/list-view"
 - Values render in dotmatrix type so numbers stay tabular at every density.
 - Hover uses the snappy ease and collapses under `prefers-reduced-motion`.
 
+## Motion
+
+- Rows stagger in once on mount (`s02-list-in`, capped at 290ms); the selected row's background tweens between states (200ms snappy) and reduced motion makes it instant.
+- Every row is at least 44px tall at every density. Interactive rows tint on hover, focus and press, keep a `focus-visible` ring, and expose `data-selected` next to `aria-current`.
+- Tone dots always sit beside a printed title/status word, never as the only signal.
+- The example rotates the selected row every 2.6s, pauses on hover/focus, and hands over permanently on the first row selection.
+
 ## Do / Don't
 
 - Do keep titles to one line; descriptions truncate gracefully at 390px.

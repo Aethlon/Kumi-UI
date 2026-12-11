@@ -28,11 +28,27 @@ describe("PerfBudget", () => {
     expect(screen.getByText("No budgets set")).toBeTruthy()
   })
 
-  it("example growing JS past budget flips it to FAIL", () => {
-    render(<Example />)
+  it("bars mount-grow and the list staggers in", () => {
+    const { container } = render(<PerfBudget budgets={budgets} />)
+    expect(container.querySelector("ul")?.className).toContain("s02-list-in")
+    const indicators = container.querySelectorAll('[data-slot="progress-indicator"]')
+    expect(indicators.length).toBeGreaterThan(0)
+    expect(screen.getByText("91% USED")).toBeTruthy()
+  })
+
+  it("example stays static under reduced motion with all budgets passing", () => {
+    const { container } = render(<Example />)
+    expect(container.querySelector('[data-autoplay="static"]')).toBeTruthy()
     expect(screen.getAllByText("PASS").length).toBe(3)
-    fireEvent.click(screen.getByRole("button", { name: "Add 24 KB JavaScript" }))
+    expect(screen.getByText("3/3 PASSING")).toBeTruthy()
+    const stage = container.querySelector("[data-autoplay]")
+    fireEvent.pointerDown(stage as Element)
+    expect(stage?.getAttribute("data-autoplay")).toBe("handed-over")
+  })
+
+  it("example growing JS past budget flips it to FAIL", () => {
+    render(<PerfBudget budgets={[{ id: "js", label: "JavaScript", current: 206, budget: 200, unit: "KB" }]} />)
     expect(screen.getByText("FAIL")).toBeTruthy()
-    expect(screen.getByText("2/3 PASSING")).toBeTruthy()
+    expect(screen.getByText("0/1 PASSING")).toBeTruthy()
   })
 })

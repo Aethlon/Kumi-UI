@@ -18,6 +18,12 @@ Pick a start and end time with hour/minute selects and a span readout.
 | variant / size | "default" | "quiet" / "sm" | "md" | "default" / "md" | Panel surface and density |
 | className | string | — | Merged after the component classes |
 
+## Motion
+
+- The span readout carries an emerald/rose dot (`--rx-emerald` valid, `--rx-rose` invalid) beside the printed range and duration, tweened over 200ms; the root reports `data-invalid`/`data-span-minutes`. Colour is never the only signal.
+- The invalid message reveals in a staged `grid-template-rows: 0fr → 1fr` tween (`time-range-picker-message`) instead of snapping, and collapses under `prefers-reduced-motion`.
+- Hour/minute selects are 44px tall on touch screens with eased hover/focus transitions.
+
 ## Accessibility
 
 Options are real buttons/selects with a labelled group (`radiogroup` where applicable), roving tabindex with Arrow/Home/End keys on grids, slider arrow keys on thumbs, and the standard focus-visible ring. State is never color alone — selected options carry `aria-checked` and a dotmatrix readout announces the value. Transitions collapse under `prefers-reduced-motion`.

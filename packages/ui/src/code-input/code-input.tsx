@@ -134,7 +134,10 @@ function CodeInput({
               onClick={handleCopy}
               disabled={current.length === 0}
               aria-label={copied ? "Copied" : "Copy code"}
-              className={cn("transition-colors duration-200 ease-[var(--ease-snappy)]", copied && "text-rx-emerald")}
+              className={cn(
+                "touch-manipulation transition-[background-color,color,transform] duration-150 ease-[var(--ease-snappy)] motion-reduce:transition-none active:scale-[0.98] max-sm:min-h-11 max-sm:min-w-11",
+                copied && "text-rx-emerald",
+              )}
             >
               {copied ? (
                 <span className="s02-pop-in flex">
@@ -148,7 +151,8 @@ function CodeInput({
         ) : null}
       </InputGroup>
       {shownError ? (
-        <p id={errorId} role="alert" className="text-sm font-normal text-destructive">
+        <p key={shownError} id={errorId} role="alert" className="s02-pop-in flex items-center gap-1.5 text-sm font-normal text-destructive motion-reduce:animate-none">
+          <span aria-hidden className="inline-block size-1.5 shrink-0 rounded-full bg-destructive" />
           {shownError}
         </p>
       ) : hint ? (

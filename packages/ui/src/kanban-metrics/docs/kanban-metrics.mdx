@@ -49,6 +49,9 @@ WIP states: `within` below 80% of the limit, `near` at 80% or more, `over` above
 ## Motion
 
 - Meter fills and selection rings use eased transitions (`--ease-snappy`) and collapse under `prefers-reduced-motion`.
+- Column cards stagger in once on mount (`s02-list-in`, capped at 290ms); counts restage with `s02-pop-in` when they change, and the selected-column detail restages the same way on selection.
+- Column header buttons are 44px touch targets with hover tint, focus ring and a `0.98` press; the board scrolls inside its own row at 390px.
+- The example rotates the selected column every 2.6s, pauses on hover/focus, and hands over permanently on the first column selection.
 
 ## When to use
 

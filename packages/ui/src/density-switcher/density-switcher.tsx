@@ -58,8 +58,15 @@ function DensitySwitcher({
             value={optionValue}
             aria-label={optionLabel}
             title={optionLabel}
-            className="focus-visible:ring-3 focus-visible:ring-ring/50"
+            className="min-h-11 transition-[background-color,color,transform] duration-150 ease-[var(--ease-snappy)] focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-[0.98] motion-reduce:transition-none motion-reduce:active:scale-100 sm:min-h-9"
           >
+            <span
+              aria-hidden
+              className={cn(
+                "size-1.5 shrink-0 rounded-full transition-colors duration-150 ease-[var(--ease-snappy)] motion-reduce:transition-none",
+                optionValue === current ? "bg-brand" : "bg-transparent",
+              )}
+            />
             <span aria-hidden className="font-dotmatrix text-xs">
               {code}
             </span>

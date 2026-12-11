@@ -55,6 +55,20 @@ export default function ReasoningSummaryDemo() {
 
 - For system-to-user notices that are not part of the thread — use Banner.
 
+## Micro-interactions
+
+- The header trigger is a 44px touch target with an eased hover/press tint,
+  a visible focus ring, and a chevron that turns 180° (`--ease-smooth`) with
+  the open state; the panel height tweens via the collapsible primitive —
+  never an instant snap.
+- While `status="thinking"` the printed label reads "Reasoning…" with a
+  spinner and the active step carries the `--brand` breathing dot beside its
+  printed step label and duration; completed steps settle to plain dots.
+- Steps reveal with `s02-reveal` when the panel opens. The example cycles
+  thinking → complete/expanded → complete/collapsed every 2.6s, pauses on
+  hover/focus, hands over permanently when the header is toggled, and stays
+  on the complete expanded state under `prefers-reduced-motion`.
+
 ## Related
 
 - [`message-actions`](#/docs/message-actions) — Message actions

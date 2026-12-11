@@ -148,7 +148,7 @@ function FindingsPanel({
           {findings.length === 0 ? emptyLabel : filteredEmptyLabel}
         </p>
       ) : (
-        <div className="grid max-h-96 gap-3 overflow-y-auto pr-0.5">
+        <div key={activeFilter} className="s02-list-in grid max-h-96 gap-3 overflow-y-auto overscroll-contain pr-0.5">
           {groups.map((group) => {
             const meta = GROUP_META[group.severity]
             const SeverityIcon = group.severity === "info" ? Info : Warning
@@ -162,7 +162,7 @@ function FindingsPanel({
                   onClick={() =>
                     setCollapsed((prev) => ({ ...prev, [group.severity]: !prev[group.severity] }))
                   }
-                  className="flex w-full items-center gap-2 rounded-md py-1 text-left transition-colors duration-150 ease-[var(--ease-snappy)] outline-none focus-visible:ring-3 focus-visible:ring-ring/50 motion-reduce:transition-none"
+                  className="flex min-h-11 w-full items-center gap-2 rounded-md py-1 text-left transition-colors duration-150 ease-[var(--ease-snappy)] outline-none focus-visible:ring-3 focus-visible:ring-ring/50 motion-reduce:transition-none"
                 >
                   <CaretDown
                     size={14}
@@ -187,7 +187,17 @@ function FindingsPanel({
                   </Badge>
                 </button>
 
-                {isCollapsed ? null : (
+                <div
+                  data-slot="findings-group-body"
+                  data-collapsed={isCollapsed || undefined}
+                  inert={isCollapsed}
+                  aria-hidden={isCollapsed}
+                  className={cn(
+                    "grid transition-[grid-template-rows,opacity] duration-300 ease-[var(--ease-smooth)] motion-reduce:transition-none",
+                    isCollapsed ? "grid-rows-[0fr] opacity-0" : "grid-rows-[1fr] opacity-100",
+                  )}
+                >
+                  <div className="min-h-0 overflow-hidden">
                   <ul className="grid gap-1.5">
                     {group.items.map((finding) => {
                       const isAck = acknowledged.has(finding.id)
@@ -216,7 +226,7 @@ function FindingsPanel({
                                 {finding.evidenceHref ? (
                                   <a
                                     href={finding.evidenceHref}
-                                    className="inline-flex items-center gap-1 rounded-md text-xs font-normal text-brand transition-colors duration-150 ease-[var(--ease-snappy)] outline-none hover:underline hover:underline-offset-2 focus-visible:ring-3 focus-visible:ring-ring/50 motion-reduce:transition-none"
+                                    className="inline-flex min-h-11 items-center gap-1 rounded-md px-1 text-xs font-normal text-brand transition-colors duration-150 ease-[var(--ease-snappy)] outline-none hover:underline hover:underline-offset-2 focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-[0.98] motion-reduce:transition-none"
                                   >
                                     Evidence
                                     <ArrowUpRight size={12} weight="light" aria-hidden />
@@ -233,15 +243,16 @@ function FindingsPanel({
                             aria-label={`${isAck ? "Acknowledged" : "Acknowledge"}: ${finding.title}`}
                             title={isAck ? "Acknowledged" : "Acknowledge"}
                             onClick={() => toggleAcknowledge(finding)}
-                            className="shrink-0"
+                            className="min-h-11 min-w-11 shrink-0"
                           >
-                            <Check size={12} weight="light" aria-hidden />
+                            <Check size={12} weight="light" aria-hidden className={cn(isAck && "s02-check-pop")} />
                           </Button>
                         </li>
                       )
                     })}
                   </ul>
-                )}
+                  </div>
+                </div>
               </section>
             )
           })}

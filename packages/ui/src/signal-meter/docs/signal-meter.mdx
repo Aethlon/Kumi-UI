@@ -36,7 +36,7 @@ export function SignalMeterDemo() {
 
 ## Motion
 
-- Bar colors tween with the smooth ease over `--duration-layout`; `prefers-reduced-motion` collapses it via the token layer.
+- Bar colors tween over 300ms `--ease-smooth`, staggered by at most 160ms on mount; the strength word is always printed beside the bars. `prefers-reduced-motion` collapses it via the token layer.
 
 ## When to use
 

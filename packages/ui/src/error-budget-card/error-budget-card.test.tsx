@@ -11,20 +11,29 @@ describe("ErrorBudgetCard", () => {
     expect(meter.getAttribute("aria-valuenow")).toBe("62")
     expect(screen.getByText("38% CONSUMED")).toBeTruthy()
     expect(screen.getByText(/MIN LEFT/)).toBeTruthy()
+    expect(screen.getByText("Within budget")).toBeTruthy()
   })
 
-  it("exposes a data-slot with a rose tone when nearly spent", () => {
+  it("exposes a data-slot with a rose tone and printed word when nearly spent", () => {
     const { container } = render(<ErrorBudgetCard remainingPercent={5} />)
     expect(container.querySelector('[data-slot="error-budget-card"]')?.getAttribute("data-tone")).toBe("rose")
+    expect(screen.getByText("Budget critical")).toBeTruthy()
   })
 
-  it("burns into amber from the interactive example", () => {
-    const { container } = render(<ErrorBudgetCardExample />)
-    for (let i = 0; i < 4; i += 1) {
-      fireEvent.click(screen.getByRole("button", { name: "Decrease value" }))
-    }
-    const root = container.querySelector('[data-slot="error-budget-card"]')
+  it("burns into amber when the remaining budget drops", () => {
+    const { rerender } = render(<ErrorBudgetCard label="Checkout error budget" remainingPercent={62} totalMinutes={432} />)
+    rerender(<ErrorBudgetCard label="Checkout error budget" remainingPercent={18} totalMinutes={432} />)
+    const root = screen.getByRole("meter", { name: /Checkout error budget remaining/ }).closest('[data-slot="error-budget-card"]')
     expect(root?.getAttribute("data-tone")).toBe("amber")
-    expect(screen.getByText("78% CONSUMED")).toBeTruthy()
+    expect(screen.getByText("82% CONSUMED")).toBeTruthy()
+    expect(screen.getByText("Low budget")).toBeTruthy()
+  })
+
+  it("example hands over permanently on pointer interaction", () => {
+    const { container } = render(<ErrorBudgetCardExample />)
+    const stage = container.querySelector("[data-autoplay]")
+    expect(stage?.getAttribute("data-autoplay")).toBe("static")
+    fireEvent.pointerDown(stage as Element)
+    expect(stage?.getAttribute("data-autoplay")).toBe("handed-over")
   })
 })

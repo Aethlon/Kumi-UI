@@ -80,7 +80,9 @@ function ApproveBar({
         className="w-full"
       >
         <ProgressTrack className="h-2">
-          <ProgressIndicator className={cn(fill, "motion-reduce:transition-none [&>span]:hidden")} />
+          <ProgressIndicator
+            className={cn(fill, "transition-[width] duration-500 ease-[var(--ease-smooth)] motion-reduce:transition-none [&>span]:hidden")}
+          />
         </ProgressTrack>
       </ProgressPrimitive.Root>
 
@@ -121,8 +123,9 @@ function ApproveBar({
       )}
 
       <p
+        aria-live="polite"
         className={cn(
-          "text-xs font-normal",
+          "text-xs font-normal transition-colors duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none",
           changesRequested > 0 ? "text-rx-rose" : met ? "text-rx-emerald" : "text-muted-foreground",
         )}
       >

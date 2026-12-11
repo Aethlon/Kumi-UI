@@ -36,6 +36,10 @@ import { TypingUsers } from "@kumi/ui/typing-users"
 
 Slots: `typing-users`, `typing-users-dot`.
 
+## Motion
+
+- The sentence is keyed by its text (`[data-slot="typing-users-text"]`) and settles in with `s02-pop-in` whenever who is typing changes; dots keep the lattice pulse. Both collapse to the static end state under `prefers-reduced-motion`.
+
 ## Accessibility
 
 - The root is a polite live region (`role="status"`), so changes are announced.

@@ -82,7 +82,7 @@ function ToolActivity({
     0,
   )
 
-  const readout = hovered ?? "Hover a day to inspect calls"
+  const readout = hovered ?? "Hover or focus a day to inspect calls"
 
   return (
     <section
@@ -95,7 +95,10 @@ function ToolActivity({
     >
       <div className="flex items-baseline justify-between gap-3">
         <p className="text-micro">{title}</p>
-        <p className="font-dotmatrix text-xs text-muted-foreground tabular-nums">
+        <p
+          key={grandTotal}
+          className="font-dotmatrix text-xs text-muted-foreground tabular-nums motion-safe:animate-[s02-pop-in_200ms_var(--ease-smooth)] motion-reduce:animate-none"
+        >
           {grandTotal.toLocaleString("en-US")} CALLS
         </p>
       </div>
@@ -112,7 +115,11 @@ function ToolActivity({
           No tool activity yet.
         </p>
       ) : (
-        <div className="flex flex-col gap-2.5">
+        <div className="overflow-x-auto overscroll-contain pb-1">
+          <div
+            className="s02-list-in flex flex-col gap-2.5"
+            style={{ minWidth: `calc(11rem + ${columnCount * 2.75}rem)` }}
+          >
           {/* day header — "today" marker sits on the last column */}
           <div className="flex items-center gap-3" aria-hidden>
             <span className="w-28 shrink-0" />
@@ -172,7 +179,7 @@ function ToolActivity({
                           onMouseLeave={() => setHovered(null)}
                           onFocus={() => setHovered(label)}
                           onBlur={() => setHovered(null)}
-                          className="flex size-5 items-center justify-center rounded-full outline-none transition-transform duration-200 ease-[var(--ease-snappy)] hover:scale-125 focus-visible:ring-3 focus-visible:ring-ring/50"
+                          className="flex size-11 min-h-11 min-w-11 items-center justify-center rounded-full outline-none transition-transform duration-200 ease-[var(--ease-snappy)] hover:scale-110 focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-95 motion-reduce:transition-none"
                         >
                           <span
                             aria-hidden
@@ -195,12 +202,16 @@ function ToolActivity({
                     )
                   })}
                 </div>
-                <span className="w-10 shrink-0 text-right font-dotmatrix text-xs text-foreground tabular-nums">
+                <span
+                  key={total}
+                  className="w-10 shrink-0 text-right font-dotmatrix text-xs text-foreground tabular-nums motion-safe:animate-[s02-pop-in_200ms_var(--ease-smooth)] motion-reduce:animate-none"
+                >
                   {total}
                 </span>
               </div>
             )
           })}
+          </div>
         </div>
       )}
 

@@ -54,6 +54,8 @@ export default function PaginationDemo() {
 
 ## Motion
 
+- Page links tween background/color/transform on a 200ms snappy ease; the active page is a recessed matte chip with `aria-current="page"`.
+
 - Selection indicators glide with the layout duration (450ms, ease-smooth); hover shifts are a few pixels at most.
 - Panels expand via grid-template-rows so content height animates without jumps.
 - prefers-reduced-motion is honoured globally, so motion collapses for users who request it.

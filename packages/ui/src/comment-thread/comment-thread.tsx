@@ -61,7 +61,7 @@ function CommentThread({
       data-slot="comment-thread"
       aria-label={title}
       className={cn(
-        "flex w-full max-w-md flex-col gap-4 rounded-2xl bg-card p-4 shadow-[var(--shadow-card)]",
+        "flex w-full max-w-md flex-col gap-4 rounded-2xl bg-card p-4 shadow-[var(--shadow-card)] motion-safe:s02-dialog-in",
         className,
       )}
     >
@@ -78,14 +78,14 @@ function CommentThread({
             size="icon-xs"
             aria-label="Close comment"
             onClick={onClose}
-            className="shrink-0"
+            className="min-h-11 min-w-11 shrink-0 sm:min-h-9 sm:min-w-9"
           >
             <X size={14} weight="light" />
           </Button>
         ) : null}
       </div>
 
-      <div className="flex flex-col gap-4">
+      <div className="s02-list-in flex flex-col gap-4">
         {messages.map((message) => {
           const isCurrentUser =
             currentUser !== undefined && message.author === currentUser
@@ -116,7 +116,7 @@ function CommentThread({
                     aria-expanded={statusOpen}
                     aria-controls={statusRegionId}
                     onClick={() => toggleStatus(message.id)}
-                    className="inline-flex max-w-full items-center gap-1.5 rounded-md px-1 py-0.5 outline-none transition-colors duration-200 ease-[var(--ease-snappy)] hover:bg-muted/60 focus-visible:ring-3 focus-visible:ring-ring/50"
+                    className="inline-flex min-h-9 max-w-full items-center gap-1.5 rounded-md px-2 py-1.5 outline-none transition-[background-color,color,transform] duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none hover:bg-muted/60 focus-visible:ring-3 focus-visible:ring-ring/50 active:bg-accent active:scale-[0.98]"
                   >
                     <CaretDown
                       size={12}
@@ -131,17 +131,26 @@ function CommentThread({
                       {message.status}
                     </span>
                   </button>
-                  {statusOpen ? (
-                    <div
-                      id={statusRegionId}
-                      data-slot="comment-thread-status"
-                      className="mt-1.5 ml-1 border-l border-border/30 pl-3"
-                    >
-                      <p className="text-xs font-normal text-muted-foreground">
-                        STATUS · {message.status}
-                      </p>
+                  <div
+                    id={statusRegionId}
+                    data-slot="comment-thread-status"
+                    data-open={statusOpen || undefined}
+                    aria-hidden={!statusOpen}
+                    className={cn(
+                      "grid transition-[grid-template-rows,opacity] duration-300 ease-[var(--ease-smooth)] motion-reduce:transition-none",
+                      statusOpen
+                        ? "grid-rows-[1fr] opacity-100"
+                        : "grid-rows-[0fr] opacity-0 invisible",
+                    )}
+                  >
+                    <div className="min-h-0 overflow-hidden">
+                      <div className="mt-1.5 ml-1 border-l border-border/30 pl-3">
+                        <p className="text-xs font-normal text-muted-foreground">
+                          STATUS · {message.status}
+                        </p>
+                      </div>
                     </div>
-                  ) : null}
+                  </div>
                 </div>
               ) : null}
             </article>

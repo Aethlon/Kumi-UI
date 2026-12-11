@@ -51,6 +51,7 @@ function ErrorMessage({
                   className="mt-0.5 shrink-0 text-destructive"
                   aria-hidden
                 />
+                <span className="sr-only">{tone === "muted" ? "Heads up: " : "Error: "}</span>
                 <span className="flex min-w-0 flex-col gap-0.5">
                   {title ? <span className="text-foreground">{title}</span> : null}
                   <span className="text-muted-foreground">{body}</span>
@@ -65,7 +66,7 @@ function ErrorMessage({
                 variant="outline"
                 size="xs"
                 onClick={onRetry}
-                className="border-border/35 bg-card text-muted-foreground hover:bg-accent hover:text-foreground"
+                className="min-h-11 border-border/35 bg-card text-muted-foreground transition-colors duration-150 ease-[var(--ease-snappy)] hover:bg-accent hover:text-foreground focus-visible:bg-accent focus-visible:text-foreground active:bg-accent sm:min-h-7"
               >
                 <ArrowClockwise size={16} weight="light" data-icon="inline-start" aria-hidden />
                 {retryLabel}

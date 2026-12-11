@@ -79,21 +79,29 @@ function JsonEditor({
           <span aria-live="polite" className="font-dotmatrix text-xs text-muted-foreground">
             {lines} {lines === 1 ? "line" : "lines"} / {current.length} chars
           </span>
-          {parsed.empty ? (
-            <Badge variant="outline" className="font-dotmatrix">
-              empty
-            </Badge>
-          ) : parsed.valid ? (
-            <Badge variant="secondary" className="font-dotmatrix text-rx-emerald">
-              <CheckCircle size={16} weight="light" aria-hidden />
-              valid
-            </Badge>
-          ) : (
-            <Badge variant="destructive" className="font-dotmatrix">
-              <WarningCircle size={16} weight="light" aria-hidden />
-              invalid
-            </Badge>
-          )}
+          <span
+            key={parsed.empty ? "empty" : parsed.valid ? "valid" : "invalid"}
+            data-slot="json-editor-status"
+            data-state={parsed.empty ? "empty" : parsed.valid ? "valid" : "invalid"}
+            className="inline-flex animate-[s02-fade-in_150ms_var(--ease-snappy)] motion-reduce:animate-none"
+          >
+            {parsed.empty ? (
+              <Badge variant="outline" className="font-dotmatrix">
+                <span aria-hidden className="size-1.5 shrink-0 rounded-full bg-muted-foreground" />
+                empty
+              </Badge>
+            ) : parsed.valid ? (
+              <Badge variant="secondary" className="font-dotmatrix text-rx-emerald">
+                <CheckCircle size={16} weight="light" aria-hidden />
+                valid
+              </Badge>
+            ) : (
+              <Badge variant="destructive" className="font-dotmatrix">
+                <WarningCircle size={16} weight="light" aria-hidden />
+                invalid
+              </Badge>
+            )}
+          </span>
         </div>
       </div>
 
@@ -126,20 +134,46 @@ function JsonEditor({
         }}
       />
 
-      {invalid && parsed.error ? (
-        <p id={errorId} role="alert" className="font-dotmatrix text-xs font-normal text-destructive">
-          {parsed.error}
-        </p>
-      ) : null}
+      <div
+        data-slot="json-editor-feedback"
+        data-open={invalid && parsed.error ? true : undefined}
+        data-closed={!invalid || !parsed.error ? true : undefined}
+        aria-hidden={!invalid || !parsed.error || undefined}
+        inert={!invalid || !parsed.error || undefined}
+        className={cn(
+          "grid transition-[grid-template-rows,opacity] duration-200 ease-[var(--ease-smooth)] motion-reduce:transition-none",
+          invalid && parsed.error ? "[grid-template-rows:1fr] opacity-100" : "[grid-template-rows:0fr] opacity-0",
+        )}
+      >
+        <div className="min-h-0 overflow-hidden">
+          {invalid && parsed.error ? (
+            <p id={errorId} role="alert" className="flex items-center gap-1.5 font-dotmatrix text-xs font-normal text-destructive">
+              <span aria-hidden className="size-1.5 shrink-0 rounded-full bg-rx-rose" />
+              {parsed.error}
+            </p>
+          ) : null}
+        </div>
+      </div>
 
       <div className="flex flex-wrap items-center gap-2">
-        <Button type="button" variant="secondary" size="sm" disabled={disabled || parsed.empty} onClick={handleFormat}>
+        <Button type="button" variant="secondary" size="sm" className="pointer-coarse:min-h-11 active:scale-[0.98]" disabled={disabled || parsed.empty} onClick={handleFormat}>
           Format JSON
         </Button>
-        <Button type="button" variant="ghost" size="sm" disabled={disabled || parsed.empty} onClick={handleValidate}>
+        <Button type="button" variant="ghost" size="sm" className="pointer-coarse:min-h-11 active:scale-[0.98]" disabled={disabled || parsed.empty} onClick={handleValidate}>
           Validate
         </Button>
-        {parsed.valid && !parsed.empty ? <span className="text-xs font-normal text-rx-emerald">Parses cleanly</span> : null}
+        <span
+          data-slot="json-editor-clean"
+          data-open={parsed.valid && !parsed.empty ? true : undefined}
+          className={cn(
+            "inline-flex items-center gap-1.5 text-xs font-normal text-rx-emerald transition-[opacity,transform] duration-200 ease-[var(--ease-smooth)] motion-reduce:transition-none",
+            parsed.valid && !parsed.empty ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-0.5 opacity-0",
+          )}
+          aria-hidden={!parsed.valid || parsed.empty || undefined}
+        >
+          <span aria-hidden className="size-1.5 shrink-0 rounded-full bg-rx-emerald" />
+          Parses cleanly
+        </span>
       </div>
     </div>
   )

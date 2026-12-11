@@ -69,7 +69,7 @@ function TimeField({
   }
 
   return (
-    <div data-slot="time-field" className={cn(timeFieldVariants({ size }), className)}>
+    <div data-slot="time-field" data-state={shownError ? "error" : isValid ? "valid" : "idle"} className={cn(timeFieldVariants({ size }), className)}>
       {label ? (
         <label htmlFor={id} className="text-sm font-normal text-foreground">
           {label}
@@ -101,25 +101,39 @@ function TimeField({
         />
         {shownError ? (
           <InputGroupAddon align="inline-end" className="text-destructive">
-            <WarningCircle size={16} weight="light" aria-hidden />
+            <span data-slot="time-field-status" data-state="error" className="s02-pop-in flex" style={{ animationDuration: "200ms" }}>
+              <WarningCircle size={16} weight="light" aria-hidden />
+            </span>
           </InputGroupAddon>
         ) : isValid ? (
           <InputGroupAddon align="inline-end" className="text-rx-emerald">
-            <span className="s02-pop-in flex">
+            <span data-slot="time-field-status" data-state="valid" className="s02-pop-in flex" style={{ animationDuration: "200ms" }}>
               <CheckCircle size={16} weight="light" aria-hidden />
             </span>
           </InputGroupAddon>
         ) : null}
       </InputGroup>
-      {shownError ? (
-        <p id={errorId} role="alert" className="text-sm font-normal text-destructive">
-          {shownError}
-        </p>
-      ) : hint ? (
-        <p id={hintId} className="text-xs font-normal text-muted-foreground">
-          {hint}
-        </p>
-      ) : null}
+      <div
+        data-slot="time-field-message"
+        data-state={shownError ? "error" : hint ? "hint" : "hidden"}
+        className={cn(
+          "grid transition-[grid-template-rows,opacity] duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none",
+          shownError || hint ? "opacity-100" : "opacity-0",
+        )}
+        style={{ gridTemplateRows: shownError || hint ? "1fr" : "0fr" }}
+      >
+        <div className="min-h-0 overflow-hidden">
+          {shownError ? (
+            <p key="error" id={errorId} role="alert" className="s02-pop-in text-sm font-normal text-destructive" style={{ animationDuration: "200ms" }}>
+              {shownError}
+            </p>
+          ) : hint ? (
+            <p key="hint" id={hintId} className="s02-pop-in text-xs font-normal text-muted-foreground" style={{ animationDuration: "200ms" }}>
+              {hint}
+            </p>
+          ) : null}
+        </div>
+      </div>
     </div>
   )
 }

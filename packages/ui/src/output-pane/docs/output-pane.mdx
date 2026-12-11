@@ -39,7 +39,11 @@ Slots: `output-pane`, `output-pane-body`.
 ## Accessibility
 
 - Output is a `role="log"` live region that scrolls internally; at 390px lines wrap anywhere instead of forcing horizontal page scroll.
-- Clear is a labelled button with a visible focus ring and is disabled when there is nothing to clear.
+- Clear is a labelled button with a visible focus ring, at least 44px tall on touch screens, and is disabled when there is nothing to clear. The body scrolls with `overscroll-contain` so output never chains to the page at 390px.
+
+## Motion
+
+- Each arriving line mounts with a short pop-in entrance (existing lines keep their key, so only the new line animates); reduced motion renders lines instantly.
 
 ## Do / don't
 

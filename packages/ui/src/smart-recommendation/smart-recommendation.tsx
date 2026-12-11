@@ -1,5 +1,5 @@
 import * as React from "react"
-import { AnimatePresence, motion } from "motion/react"
+import { AnimatePresence, motion, useReducedMotion } from "motion/react"
 import { CaretLeft, Check, X } from "@phosphor-icons/react"
 
 import { Button } from "../button/button"
@@ -43,6 +43,8 @@ function SmartRecommendation({
     Math.min(recommendations.length - 1, Math.max(0, defaultIndex)),
   )
   const [state, setState] = React.useState<SmartRecommendationState>("suggesting")
+  const reduceMotion = useReducedMotion()
+  const transition = reduceMotion ? { duration: 0 } : morphTransition
 
   const index = Math.min(selected, Math.max(recommendations.length - 1, 0))
   const current = recommendations[index]
@@ -85,17 +87,17 @@ function SmartRecommendation({
       layout
       data-slot="smart-recommendation"
       data-state={state}
-      transition={morphTransition}
+      transition={transition}
       className={cn("w-full max-w-md", className)}
     >
       <AnimatePresence mode="wait" initial={false}>
         {state === "suggesting" ? (
           <motion.div
             key="suggesting"
-            initial={{ opacity: 0, y: 6, height: "auto" }}
+            initial={reduceMotion ? false : { opacity: 0, y: 6, height: "auto" }}
             animate={{ opacity: 1, y: 0, height: "auto" }}
             exit={{ opacity: 0, y: -6, height: "auto" }}
-            transition={morphTransition}
+            transition={transition}
             className="flex w-full max-w-md flex-col gap-3 rounded-2xl bg-card p-4 shadow-[var(--shadow-card)]"
           >
             <div className="flex items-baseline justify-between gap-3">
@@ -118,7 +120,7 @@ function SmartRecommendation({
                       aria-label={`Show ${recommendation.label ?? recommendation.title}`}
                       onClick={() => setSelected(pillIndex)}
                       className={cn(
-                        "max-w-44 truncate rounded-full px-2.5 py-1 text-xs font-normal outline-none transition-colors duration-200 ease-[var(--ease-snappy)] focus-visible:ring-3 focus-visible:ring-ring/50",
+                        "inline-flex min-h-11 max-w-44 touch-manipulation items-center truncate rounded-full px-2.5 py-1 text-xs font-normal outline-none transition-[background-color,color,transform] duration-[120ms] ease-[var(--ease-snappy)] focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-[0.98] motion-reduce:transition-none sm:min-h-7",
                         active
                           ? "bg-brand/10 text-brand"
                           : "bg-muted/60 text-muted-foreground hover:bg-muted hover:text-foreground",
@@ -134,10 +136,10 @@ function SmartRecommendation({
             <AnimatePresence mode="wait" initial={false}>
               <motion.div
                 key={current.id}
-                initial={{ opacity: 0, y: 6 }}
+                initial={reduceMotion ? false : { opacity: 0, y: 6 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -6 }}
-                transition={morphTransition}
+                transition={transition}
                 className="flex flex-col gap-1.5"
               >
                 <p className="text-sm font-normal text-foreground">{current.title}</p>
@@ -148,10 +150,19 @@ function SmartRecommendation({
             </AnimatePresence>
 
             <div className="flex items-center gap-2">
-              <Button variant="secondary" size="sm" onClick={dismiss} className="flex-1">
+              <Button
+                variant="secondary"
+                size="sm"
+                onClick={dismiss}
+                className="min-h-11 flex-1 transition-[transform,background-color,color] duration-[120ms] ease-[var(--ease-snappy)] active:scale-[0.98] motion-reduce:transition-none sm:min-h-7"
+              >
                 Dismiss
               </Button>
-              <Button size="sm" onClick={accept} className="flex-1">
+              <Button
+                size="sm"
+                onClick={accept}
+                className="min-h-11 flex-1 transition-[transform,background-color] duration-[120ms] ease-[var(--ease-snappy)] active:scale-[0.98] motion-reduce:transition-none sm:min-h-7"
+              >
                 Accept
               </Button>
             </div>
@@ -159,10 +170,10 @@ function SmartRecommendation({
         ) : (
           <motion.div
             key={state}
-            initial={{ opacity: 0, y: 6, height: "auto" }}
+            initial={reduceMotion ? false : { opacity: 0, y: 6, height: "auto" }}
             animate={{ opacity: 1, y: 0, height: "auto" }}
             exit={{ opacity: 0, y: -6, height: "auto" }}
-            transition={morphTransition}
+            transition={transition}
             className="flex w-full max-w-md items-center gap-2.5 rounded-xl bg-muted/40 px-3 py-2.5"
           >
             {accepted ? (
@@ -177,7 +188,7 @@ function SmartRecommendation({
               variant="ghost"
               size="sm"
               onClick={undo}
-              className="gap-1 text-muted-foreground"
+              className="min-h-11 gap-1 text-muted-foreground transition-[transform,background-color,color] duration-[120ms] ease-[var(--ease-snappy)] active:scale-[0.98] motion-reduce:transition-none sm:min-h-7"
             >
               <CaretLeft size={14} weight="light" aria-hidden />
               Undo

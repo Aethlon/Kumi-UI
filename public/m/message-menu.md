@@ -36,6 +36,7 @@ Built on Base UI menu semantics: the trigger exposes `aria-haspopup="menu"`, arr
 - Holding the trigger for 500ms opens the same menu a click opens (progress hairline under the trigger while pressing, `data-pressing` on the host); the click after a committed hold is swallowed so the menu does not toggle shut. Drift past 8px or Escape cancels the hold.
 - Keyboard paths: the trigger is a real button (Enter/Space opens), and `Shift+F10` / ContextMenu while it is focused open the menu via the same hold commitment.
 - The trigger is a 44px target on touch with 120ms press polish. Delete is only ever the menu item — no gesture deletes directly.
+- The docs example autoplays the pinned state every 2.6s (brand dot + printed `Pinned` word), pauses on hover/focus, hands over permanently on first interaction, and is static under `prefers-reduced-motion`.
 
 ## When to use
 

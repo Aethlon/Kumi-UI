@@ -1,8 +1,52 @@
-import { useState } from "react"
+import * as React from "react"
 
 import { BeforeAfterSlider } from "@kumi/ui/before-after-slider"
-import { Button } from "@kumi/ui/button"
 import { useDemoValues } from "@kumi/ui/playground"
+
+/* Living preview: a calm autoplay moving the split. It pauses on hover/focus,
+   hands over permanently on the first user interaction, and stays static
+   under prefers-reduced-motion. */
+function useLivingLoop(step: () => void, intervalMs = 2600) {
+  const stepRef = React.useRef(step)
+  stepRef.current = step
+  const [paused, setPaused] = React.useState(false)
+  const [engaged, setEngaged] = React.useState(false)
+  const [reduced, setReduced] = React.useState(false)
+
+  React.useEffect(() => {
+    const query = window.matchMedia?.("(prefers-reduced-motion: reduce)")
+    if (!query) return undefined
+    const sync = () => setReduced(query.matches)
+    sync()
+    query.addEventListener?.("change", sync)
+    return () => query.removeEventListener?.("change", sync)
+  }, [])
+
+  React.useEffect(() => {
+    if (paused || engaged || reduced) return undefined
+    const timer = window.setInterval(() => stepRef.current(), intervalMs)
+    return () => window.clearInterval(timer)
+  }, [paused, engaged, reduced, intervalMs])
+
+  const handOver = () => setEngaged(true)
+
+  return {
+    handOver,
+    loopProps: {
+      "data-autoplay": engaged ? "handed-over" : reduced ? "static" : paused ? "paused" : "on",
+      onPointerEnter: () => setPaused(true),
+      onPointerLeave: () => setPaused(false),
+      onFocusCapture: () => setPaused(true),
+      onBlurCapture: (event: React.FocusEvent) => {
+        if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setPaused(false)
+      },
+      onPointerDown: handOver,
+      onKeyDown: (event: React.KeyboardEvent) => {
+        if (event.key !== "Tab") handOver()
+      },
+    },
+  }
+}
 
 const PLATE_SVG = `data:image/svg+xml;utf8,${encodeURIComponent(
   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540"><defs><linearGradient id="sky" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#0f172a"/><stop offset="55%" stop-color="#1e293b"/><stop offset="100%" stop-color="#3b82f6"/></linearGradient></defs><rect width="960" height="540" fill="url(#sky)"/><circle cx="710" cy="145" r="78" fill="#fbbf24" opacity=".88"/><path d="M0 390 Q240 280 480 370 T960 320 L960 540 L0 540 Z" fill="#18181b"/><path d="M0 440 Q320 350 640 430 T960 400 L960 540 L0 540 Z" fill="#09090b"/><path d="M90 120 H250 M90 144 H195" stroke="#38bdf8" stroke-width="4" stroke-linecap="round" opacity=".55"/></svg>`,
@@ -10,12 +54,20 @@ const PLATE_SVG = `data:image/svg+xml;utf8,${encodeURIComponent(
 
 type Values = { showLabels: boolean }
 
+const STAGES = [50, 85, 15] as const
+
 export default function BeforeAfterSliderDemo() {
   const v = useDemoValues<Values>("before-after-slider")
-  const [value, setValue] = useState(50)
+  const [stage, setStage] = React.useState(0)
+  const [manualValue, setManualValue] = React.useState<number | null>(null)
+  const loop = useLivingLoop(() => {
+    setManualValue(null)
+    setStage((value) => (value + 1) % STAGES.length)
+  })
+  const value = manualValue ?? (STAGES[stage] ?? 50)
 
   return (
-    <div className="grid w-full max-w-xl min-w-0 gap-3">
+    <div {...loop.loopProps} className="grid w-full max-w-xl min-w-0 gap-3">
       <BeforeAfterSlider
         before={{
           src: PLATE_SVG,
@@ -30,20 +82,12 @@ export default function BeforeAfterSliderDemo() {
           filter: "contrast(1.16) saturate(1.25)",
         }}
         value={value}
-        onValueChange={setValue}
+        onValueChange={setManualValue}
         showLabels={v.showLabels}
       />
-      <div className="flex flex-wrap items-center gap-2">
-        <Button variant="outline" size="sm" onClick={() => setValue(0)}>
-          <span className="font-dotmatrix">BEFORE 0%</span>
-        </Button>
-        <Button variant="outline" size="sm" onClick={() => setValue(100)}>
-          <span className="font-dotmatrix">AFTER 100%</span>
-        </Button>
-        <span className="ml-auto font-dotmatrix text-xs text-muted-foreground tabular-nums">
-          SPLIT {Math.round(value)}%
-        </span>
-      </div>
+      <p aria-live="polite" className="font-dotmatrix text-xs text-muted-foreground tabular-nums">
+        SPLIT {Math.round(value)}%
+      </p>
     </div>
   )
 }

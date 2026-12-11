@@ -24,7 +24,7 @@ export const messageReactionChipVariants = cva(
         false: "border-border/35 bg-muted/50 text-muted-foreground hover:bg-accent hover:text-foreground",
       },
       size: {
-        sm: "h-6 min-h-10 px-1.5 text-xs sm:min-h-6",
+        sm: "h-6 min-h-11 px-1.5 text-xs sm:min-h-6",
         md: "",
       },
     },

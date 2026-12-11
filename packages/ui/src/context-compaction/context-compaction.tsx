@@ -122,14 +122,14 @@ function ContextCompaction({
           {formatTokens(used)} / {formatTokens(limit)} · {percent}%
         </p>
         {compacted ? (
-          <p className="font-dotmatrix text-xs text-brand tabular-nums">
+          <p key="freed" className="s02-overlay-in font-dotmatrix text-xs text-brand tabular-nums">
             + {formatTokens(freedTokens)} FREED
           </p>
         ) : null}
         <Button
           variant="secondary"
           size="sm"
-          className="ml-auto"
+          className="ml-auto max-sm:min-h-11"
           disabled={compacted || foldedTokens === 0}
           onClick={compact}
           aria-label="Compact older context into a summary"
@@ -154,7 +154,7 @@ function ContextCompaction({
           <div
             role="img"
             aria-label={summary}
-            className="flex h-11 w-full overflow-hidden rounded-lg bg-muted"
+            className="s02-list-in flex h-11 w-full overflow-hidden rounded-lg bg-muted"
           >
             {segments.map((segment, index) => {
               const foldable = isCompactable(segment.label)
@@ -175,8 +175,9 @@ function ContextCompaction({
                       ? `Summary: ${formatTokens(summaryTokens)} tokens`
                       : `${segment.label}: ${formatTokens(Math.max(0, segment.tokens))} tokens`
                   }
-                  className="h-full min-w-0 shrink-0 transition-[width,background-color] duration-[var(--duration-layout)] ease-[var(--ease-smooth)]"
+                  className="h-full min-w-0 shrink-0 transition-[width,background-color] duration-[var(--duration-layout)] ease-[var(--ease-smooth)] motion-reduce:transition-none"
                   style={{
+                    transitionDelay: `${Math.min(index * 40, 240)}ms`,
                     width: `${width}%`,
                     background: isSummarySlot
                       ? "var(--brand)"
@@ -188,7 +189,7 @@ function ContextCompaction({
             })}
           </div>
 
-          <ul className="flex flex-wrap gap-x-4 gap-y-1.5">
+          <ul className="s02-list-in flex flex-wrap gap-x-4 gap-y-1.5">
             {effective.map((segment, index) => (
               <li
                 key={`${segment.label}-${index}`}

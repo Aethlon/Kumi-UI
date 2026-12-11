@@ -55,6 +55,11 @@ export default function ImageArtifactDemo() {
 
 - When a plain answer is clearer — generated UI is for interactive results.
 
+## Motion & examples
+
+- Changing `src` crossfades the plate once (reduced motion collapses to the end state); version and caption are printed text, never colour alone.
+- The example cycles plates every 2.6s, pausing on hover/focus and handing over permanently on first interaction; it stays static under reduced motion.
+
 ## Related
 
 - [`code-artifact`](#/docs/code-artifact) — Code artifact

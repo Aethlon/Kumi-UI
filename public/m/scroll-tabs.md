@@ -50,3 +50,9 @@ import {
 
 - Do keep labels short — the row scrolls, and every extra character costs panning.
 - Don't put the page itself in a horizontal scroller to compensate; let this list own its overflow.
+
+## Interaction
+
+- Triggers are 44px tall on touch widths, press to `scale(0.98)`, and tween color/border/background over 200ms `--ease-snappy`; the list scrolls only inside its own viewport (`overscroll-x-contain`, edge-faded mask) so nothing overflows at 390px.
+- Panels re-enter with `s02-list-in` on activation; smooth scrolling and all transitions collapse under `prefers-reduced-motion`.
+- The example autoplays the active tab every 2.6s, pauses on hover/focus, and hands over permanently on first interaction.

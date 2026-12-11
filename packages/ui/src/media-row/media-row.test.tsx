@@ -29,6 +29,15 @@ describe("media-row", () => {
     expect(screen.getByText("No media yet")).toBeTruthy()
   })
 
+  it("pauses back to the play label on a second press", () => {
+    render(<Example />)
+    fireEvent.click(screen.getByRole("button", { name: /Play Tokens that scale/ }))
+    fireEvent.click(screen.getByRole("button", { name: /Pause Tokens that scale/ }))
+
+    expect(screen.getByRole("button", { name: /Play Tokens that scale/ })).toBeTruthy()
+    expect(screen.getByText(/Paused — Tokens that scale/)).toBeTruthy()
+  })
+
   describe("micro-interactions", () => {
     afterEach(() => {
       vi.useRealTimers()

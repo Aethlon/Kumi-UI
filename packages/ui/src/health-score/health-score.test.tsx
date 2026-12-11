@@ -33,11 +33,27 @@ describe("HealthScore", () => {
     expect(container.querySelector('[data-slot="health-score"]')?.getAttribute("data-tone")).toBe("rose")
   })
 
-  it("updates the meter from the interactive example", () => {
-    render(<HealthScoreExample />)
-    const meters = screen.getAllByRole("meter")
-    const before = meters[0]?.getAttribute("aria-valuenow")
-    fireEvent.click(screen.getByRole("button", { name: "Increase value" }))
-    expect(screen.getAllByRole("meter")[0]?.getAttribute("aria-valuenow")).not.toBe(before)
+  it("tracks a new score with grade, tone and meter values on rerender", () => {
+    const { rerender, container } = render(
+      <HealthScore label="System health" score={84} breakdown={[{ label: "Latency", score: 78 }]} />,
+    )
+    const bar = container.querySelector('[data-slot="health-score-breakdown-bar"]') as HTMLElement
+    expect(bar.style.width).toBe("78%")
+
+    rerender(<HealthScore label="System health" score={30} breakdown={[{ label: "Latency", score: 78 }]} />)
+    expect(screen.getByRole("meter").getAttribute("aria-valuenow")).toBe("30")
+    const slot = container.querySelector('[data-slot="health-score"]')
+    expect(slot?.getAttribute("data-grade")).toBe("F")
+    expect(slot?.getAttribute("data-tone")).toBe("rose")
+    expect(screen.getByText("GRADE F")).toBeTruthy()
+  })
+
+  it("updates the meter from the living example and hands over on interaction", () => {
+    const { container } = render(<HealthScoreExample />)
+    const stage = container.querySelector("[data-autoplay]")
+    expect(["on", "static"]).toContain(stage?.getAttribute("data-autoplay"))
+    expect(screen.getAllByRole("meter")[0]?.getAttribute("aria-valuenow")).toBe("84")
+    fireEvent.pointerDown(stage as Element)
+    expect(stage?.getAttribute("data-autoplay")).toBe("handed-over")
   })
 })

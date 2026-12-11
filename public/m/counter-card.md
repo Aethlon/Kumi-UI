@@ -46,3 +46,7 @@ export function CounterCardDemo() {
 ## When not to use
 
 - For a bare number without a name — use `CountUp` directly.
+
+## Interaction
+
+- The value counts to its target with CountUp, so a changed value reads as a delta. The delta pill tweens its tone (emerald good / rose bad / muted flat, also exposed as `data-delta-tone`) beside the printed signed percentage and trend icon.

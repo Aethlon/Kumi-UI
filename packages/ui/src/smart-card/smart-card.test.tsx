@@ -45,6 +45,16 @@ describe("SmartCard", () => {
     )
   })
 
+  it("living example is static under reduced motion and hands over on interaction", () => {
+    const { container } = render(<Example />)
+    const stage = container.querySelector("[data-autoplay]")
+    // tests/setup.ts reports prefers-reduced-motion in jsdom, so the loop is static there.
+    expect(stage?.getAttribute("data-autoplay")).toBe("static")
+    fireEvent.click(screen.getAllByRole("button", { name: "Apply" })[0])
+    expect(screen.getByText(/Applied · Ship the retry backoff patch/)).toBeTruthy()
+    expect(stage?.getAttribute("data-autoplay")).toBe("handed-over")
+  })
+
   it("dismisses from the suggestion state", () => {
     const onDismiss = vi.fn()
     render(<SmartCard title="Patch retries" insight="Body" onDismiss={onDismiss} />)

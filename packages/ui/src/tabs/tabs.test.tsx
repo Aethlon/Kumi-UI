@@ -1,7 +1,4 @@
-/* Generated smoke test: renders the canonical example from ./examples in
-   jsdom and checks that its aria references resolve. Regenerate with
-   node tooling/scripts/generate-contract-modules.mjs. */
-import { render } from "@testing-library/react"
+import { fireEvent, render, screen } from "@testing-library/react"
 import { describe, expect, it } from "vitest"
 
 import Example from "./examples/tabs"
@@ -26,5 +23,27 @@ describe("tabs", () => {
         }
       }
     }
+  })
+
+  it("switches panels on click and marks the active tab selected", () => {
+    render(<Story />)
+    expect(screen.getByRole("tab", { name: /overview/i })).toHaveAttribute("aria-selected", "true")
+    fireEvent.click(screen.getByRole("tab", { name: /telemetry/i }))
+    expect(screen.getByRole("tab", { name: /telemetry/i })).toHaveAttribute(
+      "aria-selected",
+      "true",
+    )
+    expect(screen.getByText(/Streaming values/)).toBeTruthy()
+  })
+
+  it("gives triggers 44px touch targets and press feedback, and fades panels in", () => {
+    const { container } = render(<Story />)
+    const trigger = screen.getByRole("tab", { name: /overview/i })
+    expect(trigger.className).toContain("pointer-coarse:min-h-11")
+    expect(trigger.className).toContain("active:scale-[0.98]")
+    expect(trigger.className).toContain("focus-visible:ring-[3px]")
+    const panel = container.querySelector('[data-slot="tabs-content"]')
+    expect(panel?.className).toContain("s02-fade-in")
+    expect(panel?.className).toContain("motion-reduce:animate-none")
   })
 })

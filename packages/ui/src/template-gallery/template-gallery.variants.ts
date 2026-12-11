@@ -15,7 +15,7 @@ export const templateGalleryVariants = cva(
 )
 
 export const templateGalleryCardVariants = cva(
-  "relative flex h-full w-full min-w-0 flex-col gap-2 rounded-lg border p-3 text-left font-normal outline-none transition-[background-color,border-color,color,transform,box-shadow] duration-200 ease-[var(--ease-snappy)] focus-visible:ring-3 focus-visible:ring-ring/50 motion-safe:hover:-translate-y-0.5 motion-reduce:transition-none",
+  "relative flex h-full min-h-11 w-full min-w-0 flex-col gap-2 rounded-lg border p-3 text-left font-normal outline-none transition-[background-color,border-color,color,transform,box-shadow] duration-200 ease-[var(--ease-snappy)] focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-[0.98] motion-safe:hover:-translate-y-0.5 motion-reduce:transition-none motion-reduce:active:scale-100",
   {
     variants: {
       selected: {

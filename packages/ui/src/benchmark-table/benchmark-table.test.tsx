@@ -39,6 +39,7 @@ describe("BenchmarkTable", () => {
     expect(screen.getByText("Failed")).toBeTruthy()
     expect(screen.getAllByText("—").length).toBe(1) // pr-42 has no bundle metric
     expect(container.querySelector('[data-run="baseline"]')?.getAttribute("data-baseline")).toBe("true")
+    expect(container.querySelector('[data-run="pr-42"]')?.getAttribute("data-status")).toBe("failed")
   })
 
   it("shows an empty state", () => {
@@ -46,13 +47,21 @@ describe("BenchmarkTable", () => {
     expect(screen.getByText("No benchmark runs")).toBeTruthy()
   })
 
-  it("example sort toggle reorders rows by render time", () => {
+  it("living example starts sorted descending, stays static under reduced motion, and hands over on pointer interaction", () => {
     const { container } = render(<Example />)
     const firstRowLabel = () =>
       container.querySelectorAll("[data-run]")[0]?.getAttribute("data-run")
-    expect(firstRowLabel()).toBe("baseline")
-    fireEvent.click(screen.getByRole("button", { name: /sort by render/i }))
-    // pr-42 renders fastest (12.4ms), so ascending sort puts it first.
-    expect(firstRowLabel()).toBe("pr-42")
+    // Descending by render time: pr-43 (21.6ms) leads the static first stage.
+    expect(firstRowLabel()).toBe("pr-43")
+    const stage = container.querySelector("[data-autoplay]")
+    // tests/setup.ts reports prefers-reduced-motion in jsdom, so the loop is static there.
+    expect(stage?.getAttribute("data-autoplay")).toBe("static")
+    fireEvent.pointerDown(stage as Element)
+    expect(stage?.getAttribute("data-autoplay")).toBe("handed-over")
+  })
+
+  it("renders rows in the order given so parents can drive sorting", () => {
+    const { container } = render(<BenchmarkTable runs={[...runs].reverse()} baselineRunId="baseline" />)
+    expect(container.querySelectorAll("[data-run]")[0]?.getAttribute("data-run")).toBe("pr-42")
   })
 })

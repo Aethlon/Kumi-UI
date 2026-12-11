@@ -20,11 +20,19 @@ function PromptHistoryList({
   ...props
 }: PromptHistoryListProps & PromptHistoryListVariantProps) {
   return (
-    <div data-slot="prompt-history-list" className={cn("flex w-full min-w-0 flex-col gap-2", className)} {...props}>
+    <div
+      data-slot="prompt-history-list"
+      data-count={items.length}
+      className={cn("flex w-full min-w-0 flex-col gap-2", className)}
+      {...props}
+    >
       {label ? (
         <div className="flex items-center justify-between gap-2">
           <p className="text-xs font-normal text-muted-foreground">{label}</p>
-          <span className="font-dotmatrix text-[0.65rem] text-muted-foreground tabular-nums">
+          <span
+            key={items.length}
+            className="font-dotmatrix text-[0.65rem] text-muted-foreground tabular-nums animate-[s02-item-in_200ms_var(--ease-snappy)_both] motion-reduce:animate-none"
+          >
             {items.length} {items.length === 1 ? "PROMPT" : "PROMPTS"}
           </span>
         </div>
@@ -38,7 +46,7 @@ function PromptHistoryList({
           {emptyLabel}
         </p>
       ) : (
-        <ul className="flex flex-col gap-1.5">
+        <ul className="s02-list-in flex flex-col gap-1.5">
           {items.map((item) => (
             <li key={item.id} data-slot="prompt-history-row" className="flex min-w-0 items-stretch gap-1.5">
               <button
@@ -72,7 +80,7 @@ function PromptHistoryList({
                   data-slot="prompt-history-remove"
                   aria-label={`Remove from history: ${item.text}`}
                   onClick={() => onRemove(item)}
-                  className="min-h-11 shrink-0 self-center text-muted-foreground hover:text-foreground sm:min-h-7"
+                  className="min-h-11 shrink-0 self-center text-muted-foreground transition-[background-color,color,transform] duration-150 ease-[var(--ease-snappy)] active:scale-[0.98] hover:text-foreground sm:min-h-7"
                 >
                   <X size={14} weight="light" aria-hidden />
                 </Button>

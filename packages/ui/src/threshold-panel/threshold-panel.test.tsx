@@ -31,7 +31,30 @@ describe("ThresholdPanel", () => {
 
   it("filters from the interactive example", () => {
     render(<ThresholdPanelExample />)
-    fireEvent.click(screen.getAllByRole("button", { name: "OK" })[0] as HTMLElement)
+    fireEvent.click(screen.getAllByRole("button", { name: "Breaching" })[0] as HTMLElement)
     expect(screen.queryByText("p95 latency")).toBeNull()
+    expect(screen.getByText("cache hit rate")).toBeTruthy()
+  })
+
+  it("filter chips are 44px and expose pressed state", () => {
+    const { container } = render(<ThresholdPanel items={ITEMS} />)
+    const breaching = screen.getByRole("button", { name: "Breaching" })
+    expect(breaching.className).toContain("min-h-11")
+    expect(breaching.getAttribute("aria-pressed")).toBe("false")
+    fireEvent.click(breaching)
+    expect(breaching.getAttribute("aria-pressed")).toBe("true")
+    expect(container.querySelector('[data-slot="threshold-panel"]')?.getAttribute("data-filter")).toBe(
+      "breaching",
+    )
+    expect(screen.queryByText("CPU util")).toBeNull()
+  })
+
+  it("living example is static under reduced motion and hands over on pointer interaction", () => {
+    const { container } = render(<ThresholdPanelExample />)
+    const stage = container.querySelector("[data-autoplay]")
+    // tests/setup.ts reports prefers-reduced-motion in jsdom, so the loop is static there.
+    expect(stage?.getAttribute("data-autoplay")).toBe("static")
+    fireEvent.pointerDown(stage as Element)
+    expect(stage?.getAttribute("data-autoplay")).toBe("handed-over")
   })
 })

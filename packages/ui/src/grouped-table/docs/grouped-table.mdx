@@ -69,6 +69,8 @@ export function GroupedTableExample() {
 - prefers-reduced-motion is honoured globally, so motion collapses for users who request it.
 - Transitions are eased tweens only — never spring physics.
 
+- Group rows reveal through a staged `grid-template-rows` 0fr -> 1fr tween per cell and stay mounted for the exit tween before unmounting hidden and inert. Reduced motion unmounts immediately.
+
 ## When to use
 
 - Dashboards, tables and status readouts.

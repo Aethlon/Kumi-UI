@@ -68,7 +68,7 @@ function MultiSelect({
           render={
             <Button
               variant="outline"
-              className="min-h-11 w-full touch-manipulation justify-between font-normal duration-[120ms] active:scale-[0.98] sm:min-h-9"
+              className="min-h-11 w-full touch-manipulation justify-between font-normal duration-[120ms] active:scale-[0.98]"
             />
           }
         >
@@ -90,7 +90,13 @@ function MultiSelect({
               placeholder
             )}
           </span>
-          <ChevronDownIcon />
+          <ChevronDownIcon
+            aria-hidden="true"
+            className={cn(
+              "shrink-0 transition-transform duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none",
+              open && "rotate-180",
+            )}
+          />
         </PopoverTrigger>
         <PopoverContent className="w-64 p-0" align="start">
           <Command>

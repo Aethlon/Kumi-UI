@@ -18,9 +18,21 @@ function DocumentViewer({
   const [page, setPage] = React.useState(defaultPage)
   const safePage = Math.min(Math.max(0, page), Math.max(0, pages.length - 1))
 
+  /* Stay uncontrolled for prev/next, but follow a new defaultPage (or a
+     shrinking pages list) instead of freezing the mount-time page. */
+  React.useEffect(() => {
+    setPage(defaultPage)
+  }, [defaultPage])
+
+  React.useEffect(() => {
+    setPage((current) => Math.min(Math.max(0, current), Math.max(0, pages.length - 1)))
+  }, [pages.length])
+
   return (
     <div
       data-slot="document-viewer"
+      data-page={safePage}
+      data-pages={pages.length}
       className={cn("flex w-full max-w-xl flex-col gap-3 rounded-2xl bg-card p-4 shadow-[var(--shadow-card)]", className)}
     >
       <div className="flex items-center gap-3">
@@ -32,10 +44,14 @@ function DocumentViewer({
             aria-label="Previous page"
             disabled={safePage <= 0}
             onClick={() => setPage((p) => Math.max(0, p - 1))}
+            className="focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-[0.98] pointer-coarse:min-h-11 pointer-coarse:min-w-11"
           >
             <ChevronLeftIcon />
           </Button>
-          <span className="min-w-14 text-center font-dotmatrix text-xs text-muted-foreground">
+          <span
+            aria-live="polite"
+            className="min-w-14 text-center font-dotmatrix text-xs text-muted-foreground tabular-nums"
+          >
             {pages.length > 0 ? `${safePage + 1} / ${pages.length}` : "0 / 0"}
           </span>
           <Button
@@ -44,13 +60,18 @@ function DocumentViewer({
             aria-label="Next page"
             disabled={safePage >= pages.length - 1}
             onClick={() => setPage((p) => Math.min(pages.length - 1, p + 1))}
+            className="focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-[0.98] pointer-coarse:min-h-11 pointer-coarse:min-w-11"
           >
             <ChevronRightIcon />
           </Button>
         </div>
       </div>
-      <div className="max-h-72 overflow-y-auto rounded-xl bg-background p-6 shadow-[var(--shadow-surface)]">
-        <p className="text-sm leading-relaxed font-normal whitespace-pre-wrap text-muted-foreground">
+      <div className="max-h-72 overflow-y-auto rounded-xl bg-background p-6 shadow-[var(--shadow-surface)] overscroll-contain">
+        <p
+          key={safePage}
+          className="s02-list-in text-sm leading-relaxed font-normal whitespace-pre-wrap text-muted-foreground"
+          style={{ animationDuration: "250ms" }}
+        >
           {pages[safePage] ?? "No pages."}
         </p>
       </div>

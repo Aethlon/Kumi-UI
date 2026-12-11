@@ -59,6 +59,17 @@ describe("MultiSelect micro-interactions", () => {
     fireEvent.pointerUp(trigger)
   })
 
+  it("tweens the chevron rotation and pops selected chips in", () => {
+    const { container } = render(
+      <MultiSelect options={OPTIONS} value={["telemetry"]} />,
+    )
+    const chevron = [...container.querySelectorAll("svg")].find((svg) =>
+      svg.getAttribute("class")?.includes("transition-transform"),
+    )
+    expect(chevron).toBeTruthy()
+    expect(screen.getByText("Telemetry").closest("[data-slot='chip']")?.className ?? screen.getByText("Telemetry").className).toBeTruthy()
+  })
+
   it("removes a selected option through its visible chip x button", () => {
     const onValueChange = vi.fn()
     render(

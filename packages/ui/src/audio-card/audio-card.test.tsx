@@ -100,6 +100,24 @@ describe("AudioCard", () => {
     expect(screen.getByRole("slider").getAttribute("aria-disabled")).toBe("true")
   })
 
+  it("prints the Playing word with the emerald live dot while playing", () => {
+    render(<AudioCard title="Standup recap" waveform={WAVEFORM} duration={96} />)
+    expect(screen.getByText("Ready")).toBeTruthy()
+    fireEvent.click(screen.getByRole("button", { name: /Play Standup recap/ }))
+    expect(screen.getByText("Playing")).toBeTruthy()
+    const waveform = document.querySelector('[data-slot="audio-card-waveform"]') as HTMLElement
+    expect(waveform.className).toContain("min-h-11")
+    expect(waveform.className).toContain("s02-list-in")
+  })
+
+  it("living example is static under reduced motion and hands over on pointer interaction", () => {
+    const { container } = render(<AudioCardExample />)
+    const stage = container.querySelector("[data-autoplay]")
+    expect(stage?.getAttribute("data-autoplay")).toBe("static")
+    fireEvent.pointerDown(stage as Element)
+    expect(stage?.getAttribute("data-autoplay")).toBe("handed-over")
+  })
+
   it("renders the interactive example", () => {
     const { container } = render(<AudioCardExample />)
     expect(container.querySelectorAll('[data-slot="audio-card"]').length).toBe(3)

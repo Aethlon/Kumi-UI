@@ -2,6 +2,7 @@ import { fireEvent, render, screen } from "@testing-library/react"
 import { describe, expect, it, vi } from "vitest"
 
 import { ApiCard } from "./api-card"
+import Example from "./examples/api-card"
 
 describe("api-card", () => {
   it("renders operation summary", () => {
@@ -37,8 +38,21 @@ describe("api-card", () => {
   })
 
   it("shows deprecated instead of stability", () => {
-    render(<ApiCard name="Old" method="GET" path="/v0/x" deprecated stability="beta" />)
+    const { container } = render(<ApiCard name="Old" method="GET" path="/v0/x" deprecated stability="beta" />)
     expect(screen.getByText("Deprecated")).toBeTruthy()
     expect(screen.queryByText("Beta")).toBeNull()
+    expect(container.querySelector('[data-slot="api-card"]')?.getAttribute("data-stability")).toBe("deprecated")
+    expect(container.querySelector('[data-slot="api-card"]')?.getAttribute("data-method")).toBe("GET")
+  })
+
+  it("living example starts on the first operation, stays static under reduced motion, and hands over on interaction", () => {
+    const { container } = render(<Example />)
+    expect(screen.getByText("Create invoice")).toBeTruthy()
+    const stage = container.querySelector("[data-autoplay]")
+    expect(stage?.getAttribute("data-autoplay")).toBe("static")
+    fireEvent.pointerDown(screen.getByRole("button", { name: "Try it" }))
+    expect(stage?.getAttribute("data-autoplay")).toBe("handed-over")
+    fireEvent.click(screen.getByRole("button", { name: "Try it" }))
+    expect(screen.getByText("Tried Create invoice")).toBeTruthy()
   })
 })

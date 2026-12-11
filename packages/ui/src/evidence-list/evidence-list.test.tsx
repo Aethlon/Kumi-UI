@@ -2,6 +2,7 @@ import { fireEvent, render, screen } from "@testing-library/react"
 import { describe, expect, it } from "vitest"
 
 import { EvidenceList } from "./evidence-list"
+import Example from "./examples/evidence-list"
 
 const items = [
   { id: "e1", title: "Policy clause", source: { label: "Records policy" }, confidence: 90, kind: "document" as const },
@@ -31,6 +32,14 @@ describe("EvidenceList", () => {
     fireEvent.click(screen.getByRole("button", { name: "VERIFIED ONLY" }))
     expect(screen.getByText("Latency metric")).toBeTruthy()
     expect(screen.queryByText("Vendor quote")).toBeNull()
+  })
+
+  it("example hands over permanently on pointer interaction", () => {
+    const { container } = render(<Example />)
+    const stage = container.querySelector("[data-autoplay]")
+    expect(stage?.getAttribute("data-autoplay")).toBe("static")
+    fireEvent.pointerDown(stage as Element)
+    expect(stage?.getAttribute("data-autoplay")).toBe("handed-over")
   })
 
   it("shows an empty state for an empty list", () => {

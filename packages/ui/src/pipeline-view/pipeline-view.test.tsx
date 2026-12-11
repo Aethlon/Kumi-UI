@@ -30,6 +30,15 @@ describe("PipelineView", () => {
     expect(pipelineViewVariants({ variant: "plain" })).toContain("border-transparent")
   })
 
+  it("stage rows are 44px press targets with a focus equivalent", () => {
+    render(<PipelineView />)
+    const row = screen.getByRole("button", { name: /Unit tests, passed/ })
+    expect(row.className).toContain("min-h-11")
+    expect(row.className).toContain("active:scale-[0.99]")
+    expect(row.className).toContain("focus-visible:bg-accent/60")
+    expect(screen.getByRole("button", { name: /Build, running/ }).textContent).toContain("RUNNING")
+  })
+
   it("example readout follows stage selection", () => {
     render(<Example />)
     fireEvent.click(screen.getByRole("button", { name: /Lint, passed/ }))

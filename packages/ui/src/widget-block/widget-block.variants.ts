@@ -53,7 +53,7 @@ export const widgetBlockStatusDotVariants = cva(
   {
     variants: {
       tone: {
-        live: "animate-pulse bg-rx-emerald motion-reduce:animate-none",
+        live: "s02-breathe bg-rx-emerald motion-reduce:animate-none",
         ok: "bg-rx-emerald",
         warn: "bg-rx-amber",
         error: "bg-rx-rose",

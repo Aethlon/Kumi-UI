@@ -27,7 +27,7 @@ A responsive grid of `AssetCard`s with a selection-count header, select-all and 
 
 ## Motion
 
-- Card hover lift/reveal uses eased `--ease-snappy` tweens, collapsed under `prefers-reduced-motion`.
+- Cards enter once as a staged list (`s02-list-in`, ≤300ms total stagger) and hover lift/reveal uses eased `--ease-snappy` tweens, collapsed under `prefers-reduced-motion`. The empty state pops in with the same eased tween.
 
 ## Do / don't
 

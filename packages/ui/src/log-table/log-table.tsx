@@ -42,14 +42,18 @@ function LogTable({
             <TableHead>{labels?.message ?? "Message"}</TableHead>
           </TableRow>
         </TableHeader>
-        <TableBody>
+        <TableBody className="s02-list-in">
           {entries.length === 0 ? (
             <TableRow>
               <TableCell colSpan={4}>{emptyMessage ?? "No log entries."}</TableCell>
             </TableRow>
           ) : (
             entries.map((entry) => (
-              <TableRow key={entry.id}>
+              <TableRow
+                key={entry.id}
+                data-level={entry.level}
+                className="transition-colors duration-150 ease-[var(--ease-snappy)] motion-reduce:transition-none"
+              >
                 <TableCell className="font-dotmatrix">{entry.time}</TableCell>
                 <TableCell>
                   <Badge variant="outline" className={cn("border-transparent font-dotmatrix uppercase", LEVEL_TONE[entry.level])}>

@@ -1,6 +1,51 @@
-import { useState } from "react"
+import * as React from "react"
 
 import { TemplateGallery, type TemplateGalleryTemplate } from "@kumi/ui/template-gallery"
+
+/* Living preview: deterministic 2.6s autoplay of the primary state change.
+   Pauses on hover/focus, hands over permanently on first interaction,
+   static under prefers-reduced-motion. Timers cleaned up on unmount. */
+function useLivingLoop(step: () => void, intervalMs = 2600) {
+  const stepRef = React.useRef(step)
+  stepRef.current = step
+  const [paused, setPaused] = React.useState(false)
+  const [engaged, setEngaged] = React.useState(false)
+  const [reduced, setReduced] = React.useState(false)
+
+  React.useEffect(() => {
+    const query = window.matchMedia?.("(prefers-reduced-motion: reduce)")
+    if (!query) return undefined
+    const sync = () => setReduced(query.matches)
+    sync()
+    query.addEventListener?.("change", sync)
+    return () => query.removeEventListener?.("change", sync)
+  }, [])
+
+  React.useEffect(() => {
+    if (paused || engaged || reduced) return undefined
+    const timer = window.setInterval(() => stepRef.current(), intervalMs)
+    return () => window.clearInterval(timer)
+  }, [paused, engaged, reduced, intervalMs])
+
+  const handOver = () => setEngaged(true)
+
+  return {
+    handOver,
+    loopProps: {
+      "data-autoplay": engaged ? "handed-over" : reduced ? "static" : paused ? "paused" : "on",
+      onPointerEnter: () => setPaused(true),
+      onPointerLeave: () => setPaused(false),
+      onFocusCapture: () => setPaused(true),
+      onBlurCapture: (event: React.FocusEvent) => {
+        if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setPaused(false)
+      },
+      onPointerDown: handOver,
+      onKeyDown: (event: React.KeyboardEvent) => {
+        if (event.key !== "Tab") handOver()
+      },
+    },
+  }
+}
 
 const TEMPLATES: TemplateGalleryTemplate[] = [
   {
@@ -64,15 +109,35 @@ const TEMPLATES: TemplateGalleryTemplate[] = [
   },
 ]
 
+const STAGES = [
+  { category: "All", selectedId: "launch-poster" },
+  { category: "Social", selectedId: "social-announcement" },
+  { category: "Slides", selectedId: "pitch-deck" },
+  { category: "Poster", selectedId: "event-poster" },
+] as const
+
 export default function TemplateGalleryDemo() {
-  const [selected, setSelected] = useState<TemplateGalleryTemplate | undefined>(TEMPLATES[0])
+  const [, setStage] = React.useState(0)
+  const [category, setCategory] = React.useState<string>(STAGES[0].category)
+  const [selectedId, setSelectedId] = React.useState<string | undefined>(STAGES[0].selectedId)
+  const loop = useLivingLoop(() => {
+    setStage((value) => {
+      const nextStage = STAGES[(value + 1) % STAGES.length] ?? STAGES[0]
+      setCategory(nextStage.category)
+      setSelectedId(nextStage.selectedId)
+      return (value + 1) % STAGES.length
+    })
+  })
+  const selected = TEMPLATES.find((template) => template.id === selectedId)
 
   return (
-    <div className="flex w-full min-w-0 max-w-3xl flex-col gap-2">
+    <div {...loop.loopProps} className="flex w-full min-w-0 max-w-3xl flex-col gap-2">
       <TemplateGallery
         templates={TEMPLATES}
-        defaultSelectedId={TEMPLATES[0]?.id}
-        onTemplateSelect={setSelected}
+        category={category}
+        onCategoryChange={setCategory}
+        selectedId={selectedId}
+        onSelectedIdChange={setSelectedId}
       />
       <p aria-live="polite" className="font-dotmatrix text-xs text-muted-foreground tabular-nums">
         {selected ? `SELECTED — ${selected.title.toUpperCase()} · ${selected.category.toUpperCase()}` : "NO SELECTION"}

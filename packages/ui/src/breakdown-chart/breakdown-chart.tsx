@@ -51,10 +51,10 @@ function BreakdownChart({
               aria-pressed={idx === selectedSlice}
               onClick={() => setSelectedSlice(idx)}
               className={cn(
-                "rounded px-2 py-0.5 font-dotmatrix text-[0.65rem] transition-colors outline-none focus-visible:ring-2 focus-visible:ring-ring/50",
+                "inline-flex min-h-11 items-center rounded-md px-2.5 py-0.5 font-dotmatrix text-[0.65rem] transition-[background-color,color,transform] duration-200 ease-[var(--ease-snappy)] outline-none focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-[0.98] motion-reduce:transition-none",
                 idx === selectedSlice
                   ? "bg-foreground text-background"
-                  : "bg-muted/45 text-muted-foreground hover:text-foreground",
+                  : "bg-muted/45 text-muted-foreground hover:bg-accent hover:text-foreground focus-visible:bg-accent focus-visible:text-foreground",
               )}
             >
               {row.label}
@@ -68,7 +68,7 @@ function BreakdownChart({
           <div
             key={seg.name}
             title={`${seg.name}: ${seg.value.toLocaleString()} ${unit}`}
-            className="h-full bg-foreground transition-[width] duration-400 ease-[var(--ease-smooth)]"
+            className="h-full bg-foreground transition-[width] duration-300 ease-[var(--ease-smooth)] motion-reduce:transition-none"
             style={{ width: `${Math.max(2, seg.pct)}%`, opacity: seg.shade }}
           />
         ))}

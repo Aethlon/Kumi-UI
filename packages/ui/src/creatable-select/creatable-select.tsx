@@ -105,7 +105,7 @@ function CreatableSelect({
           disabled={disabled}
           placeholder={placeholder}
           value={displayValue}
-          className="pr-9"
+          className="min-h-11 pr-9 sm:min-h-9"
           onFocus={() => {
             setOpen(true)
             setQuery(selected?.label ?? selectedValue ?? "")
@@ -118,13 +118,20 @@ function CreatableSelect({
           }}
           onKeyDown={handleKeyDown}
         />
-        <ChevronDownIcon className="pointer-events-none absolute top-1/2 right-3 -translate-y-1/2 text-muted-foreground" />
+        <ChevronDownIcon
+          className={cn(
+            "pointer-events-none absolute top-1/2 right-3 -translate-y-1/2 text-muted-foreground transition-transform duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none",
+            open && "rotate-180",
+          )}
+        />
         {open && !disabled ? (
           <div
             id={listId}
             role="listbox"
             aria-label={label}
-            className="absolute top-full right-0 left-0 z-10 mt-1 max-h-56 overflow-y-auto rounded-lg border border-border/35 bg-popover p-1 shadow-[var(--shadow-surface)]"
+            data-open={open || undefined}
+            data-closed={open ? undefined : true}
+            className="s02-menu-in absolute top-full right-0 left-0 z-10 mt-1 max-h-56 max-w-[calc(100vw-1.5rem)] overflow-y-auto overscroll-contain rounded-lg border border-border/35 bg-popover p-1 shadow-[var(--shadow-surface)] motion-reduce:animate-none"
           >
             {filtered.map((option, i) => (
               <button
@@ -137,7 +144,7 @@ function CreatableSelect({
                 onMouseEnter={() => setHighlight(i)}
                 onClick={() => commit(option.value, option.label)}
                 className={cn(
-                  "flex w-full items-center gap-2 rounded-md px-2 py-1.5 text-left text-sm font-normal transition-[background-color,color,transform] duration-150 ease-[var(--ease-snappy)] outline-none hover:bg-accent/80 hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50",
+                  "flex min-h-11 w-full items-center gap-2 rounded-md px-2 py-1.5 text-left text-sm font-normal transition-[background-color,color,transform] duration-150 ease-[var(--ease-snappy)] outline-none hover:bg-accent/80 hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-[0.98] motion-reduce:transition-none disabled:pointer-events-none disabled:opacity-50",
                   highlight === i && open ? "bg-accent text-foreground translate-x-0.5" : "text-muted-foreground",
                 )}
               >
@@ -154,7 +161,7 @@ function CreatableSelect({
                 onMouseEnter={() => setHighlight(filtered.length)}
                 onClick={createFromQuery}
                 className={cn(
-                  "flex w-full items-center gap-2 rounded-md px-2 py-1.5 text-left text-sm font-normal transition-[background-color,color,transform] duration-150 ease-[var(--ease-snappy)] outline-none hover:bg-accent/80 hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50",
+                  "flex min-h-11 w-full items-center gap-2 rounded-md px-2 py-1.5 text-left text-sm font-normal transition-[background-color,color,transform] duration-150 ease-[var(--ease-snappy)] outline-none hover:bg-accent/80 hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-[0.98] motion-reduce:transition-none",
                   highlight === filtered.length && open ? "bg-accent text-foreground translate-x-0.5" : "text-muted-foreground",
                 )}
               >
@@ -172,11 +179,25 @@ function CreatableSelect({
           </div>
         ) : null}
       </div>
-      {selectedValue ? (
-        <span role="status" className="font-dotmatrix text-xs text-muted-foreground">
-          {(selected?.label ?? selectedValue).toUpperCase()}
-        </span>
-      ) : null}
+      <div
+        data-slot="creatable-select-message"
+        data-open={selectedValue ? true : undefined}
+        className={cn(
+          "grid transition-[grid-template-rows,opacity] duration-200 ease-[var(--ease-smooth)] motion-reduce:transition-none",
+          selectedValue ? "[grid-template-rows:1fr] opacity-100" : "[grid-template-rows:0fr] opacity-0",
+        )}
+      >
+        <div className="min-h-0 overflow-hidden">
+          {selectedValue ? (
+            <span role="status" className="inline-flex items-center gap-1.5 font-dotmatrix text-xs text-muted-foreground">
+              <span aria-hidden className="size-1.5 shrink-0 rounded-full bg-rx-emerald" />
+              {(selected?.label ?? selectedValue).toUpperCase()}
+            </span>
+          ) : (
+            <span aria-hidden className="block text-xs">&nbsp;</span>
+          )}
+        </div>
+      </div>
     </div>
   )
 }

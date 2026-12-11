@@ -145,26 +145,35 @@ function VerdictCard({
             variant="ghost"
             aria-expanded={reasonsOpen}
             onClick={() => setReasonsOpen((prev) => !prev)}
-            className="gap-1.5 px-0 font-dotmatrix text-[0.7rem] text-brand"
+            className="min-h-11 gap-1.5 px-0 font-dotmatrix text-[0.7rem] text-brand sm:min-h-8"
           >
             <Scales size={13} weight="light" aria-hidden />
             {reasonsOpen ? "HIDE REASONS" : `SHOW ${reasons.length} REASONS`}
           </Button>
-          {reasonsOpen ? (
-            <ul className="mt-2 flex flex-col gap-1.5">
-              {reasons.map((reason) => (
-                <li key={reason} className="flex min-w-0 items-start gap-2 text-xs font-normal leading-relaxed text-muted-foreground">
-                  <CheckCircle
-                    size={14}
-                    weight="light"
-                    aria-hidden
-                    className={cn("mt-0.5 shrink-0", meta.textClass)}
-                  />
-                  <span className="min-w-0">{reason}</span>
-                </li>
-              ))}
-            </ul>
-          ) : null}
+          <div
+            data-reasons-open={reasonsOpen}
+            aria-hidden={!reasonsOpen}
+            className={cn(
+              "grid transition-[grid-template-rows,opacity] duration-[250ms] ease-[var(--ease-smooth)] motion-reduce:transition-none",
+              reasonsOpen ? "[grid-template-rows:1fr] opacity-100" : "[grid-template-rows:0fr] opacity-0",
+            )}
+          >
+            <div className="min-h-0 overflow-hidden">
+              <ul className="mt-2 flex flex-col gap-1.5">
+                {reasons.map((reason) => (
+                  <li key={reason} className="flex min-w-0 items-start gap-2 text-xs font-normal leading-relaxed text-muted-foreground">
+                    <CheckCircle
+                      size={14}
+                      weight="light"
+                      aria-hidden
+                      className={cn("mt-0.5 shrink-0", meta.textClass)}
+                    />
+                    <span className="min-w-0">{reason}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
         </div>
       ) : null}
     </section>

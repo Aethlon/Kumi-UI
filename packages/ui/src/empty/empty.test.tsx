@@ -1,9 +1,10 @@
 /* Generated smoke test: renders the canonical example from ./examples in
    jsdom and checks that its aria references resolve. Regenerate with
    node tooling/scripts/generate-contract-modules.mjs. */
-import { render } from "@testing-library/react"
-import { describe, expect, it } from "vitest"
+import { fireEvent, render, screen } from "@testing-library/react"
+import { describe, expect, it, vi } from "vitest"
 
+import { Empty, EmptyAction, EmptyDescription, EmptyHeader, EmptyTitle } from "./empty"
 import Example from "./examples/empty"
 
 const Story = () => <Example />
@@ -26,5 +27,24 @@ describe("empty", () => {
         }
       }
     }
+  })
+})
+
+describe("Empty upgrade", () => {
+  it("gives the action a 44px target and calls onClick", () => {
+    const onClick = vi.fn()
+    render(
+      <Empty>
+        <EmptyHeader>
+          <EmptyTitle>No telemetry yet</EmptyTitle>
+        </EmptyHeader>
+        <EmptyDescription>Runs will appear here.</EmptyDescription>
+        <EmptyAction onClick={onClick}>Configure source</EmptyAction>
+      </Empty>,
+    )
+    const button = screen.getByRole("button", { name: "Configure source" })
+    expect(button.className).toContain("min-h-11")
+    fireEvent.click(button)
+    expect(onClick).toHaveBeenCalled()
   })
 })

@@ -192,36 +192,13 @@ describe("GalleryBlockExample", () => {
     expect(screen.getByRole("button", { name: /Ridge line/ })).toBeTruthy()
   })
 
-  it("filters pieces by kind with the chips", () => {
-    render(<Example />)
-
-    fireEvent.click(screen.getByRole("button", { name: /Study 2/ }))
-
-    expect(screen.getByRole("button", { name: /Harbour study/ })).toBeTruthy()
-    expect(screen.getByRole("button", { name: /Forest floor study/ })).toBeTruthy()
-    expect(screen.queryByRole("button", { name: /Ridge line/ })).toBeNull()
-    expect(screen.getByText("2 pieces")).toBeTruthy()
-  })
-
-  it("toggles between masonry and grid layouts", () => {
-    const { container } = render(<Example />)
-
-    fireEvent.click(screen.getByRole("button", { name: "Grid" }))
-    const grid = container.querySelector('[data-slot="gallery-block-grid"]')
-
-    expect(grid?.className).toContain("grid-cols-2")
-    expect(grid?.className).toContain("sm:grid-cols-3")
-    expect(grid?.className).not.toContain("sm:columns-3")
-
-    fireEvent.click(screen.getByRole("button", { name: "Masonry" }))
-    expect(grid?.className).toContain("sm:columns-3")
-  })
-
-  it("tracks the selected piece in the readout and clears it", () => {
+  it("tracks the selected piece in the readout and hands over on selection", () => {
     const { container } = render(<Example />)
     const readout = container.querySelector('[data-slot="gallery-block-readout"]')
+    const stage = container.querySelector("[data-autoplay]")
 
     expect(readout?.textContent).toContain("No piece selected")
+    expect(stage?.getAttribute("data-autoplay")).toBe("static")
 
     fireEvent.click(screen.getByRole("button", { name: /Coast path/ }))
 
@@ -231,10 +208,53 @@ describe("GalleryBlockExample", () => {
     expect(readout?.textContent).toContain("SELECTED")
     expect(readout?.textContent).toContain("Coast path")
     expect(readout?.textContent).toContain("SEED 41")
+    expect(stage?.getAttribute("data-autoplay")).toBe("handed-over")
 
-    fireEvent.click(screen.getByRole("button", { name: "Clear" }))
-
+    fireEvent.click(screen.getByRole("button", { name: /Coast path.*selected/ }))
     expect(screen.getByRole("button", { name: /Coast path/ }).getAttribute("aria-pressed")).toBe("false")
     expect(readout?.textContent).toContain("No piece selected")
+  })
+})
+
+/* jsdom reports prefers-reduced-motion: reduce by default; this helper lets a
+   test observe the motion-allowed states without touching wall-clock timers. */
+function motionEnabled() {
+  return vi.spyOn(window, "matchMedia").mockImplementation(
+    (query: string) =>
+      ({
+        matches: false,
+        media: query,
+        onchange: null,
+        addListener: vi.fn(),
+        removeListener: vi.fn(),
+        addEventListener: vi.fn(),
+        removeEventListener: vi.fn(),
+        dispatchEvent: vi.fn(() => false),
+      }) as unknown as MediaQueryList,
+  )
+}
+
+describe("Gallery Block living example", () => {
+  it("pauses on hover when motion is allowed", () => {
+    const spy = motionEnabled()
+    const { container } = render(<Example />)
+    spy.mockRestore()
+
+    const stage = container.querySelector("[data-autoplay]")
+    expect(stage?.getAttribute("data-autoplay")).toBe("on")
+
+    fireEvent.pointerEnter(stage as Element)
+    expect(stage?.getAttribute("data-autoplay")).toBe("paused")
+
+    fireEvent.pointerLeave(stage as Element)
+    expect(stage?.getAttribute("data-autoplay")).toBe("on")
+  })
+})
+
+describe("GalleryBlock interaction upgrade", () => {
+  it("stages the grid and gives tiles press feedback", () => {
+    const { container } = render(<Example />)
+    expect(container.querySelector('[data-slot="gallery-block-grid"]')?.className).toContain("s02-list-in")
+    expect(screen.getByRole("button", { name: /Coast path/ }).className).toContain("active:scale-[0.99]")
   })
 })

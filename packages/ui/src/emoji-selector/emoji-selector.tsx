@@ -92,7 +92,9 @@ function EmojiSelector({
       <div className="flex items-baseline justify-between gap-2">
         <span id={`${groupId}-label`} className="text-xs font-normal text-muted-foreground">{label}</span>
         <span aria-live="polite" className="font-dotmatrix text-xs text-muted-foreground">
-          {selected ? `${selected.value} ${selected.label}` : "None selected"}
+          <span key={selected?.value ?? "none"} className="s02-pop-in inline-block">
+            {selected ? `${selected.value} ${selected.label}` : "None selected"}
+          </span>
         </span>
       </div>
       <Input
@@ -103,13 +105,13 @@ function EmojiSelector({
         onChange={(e) => setQuery(e.target.value)}
         placeholder="Search emoji…"
         aria-label={`Search ${label.toLowerCase()}`}
-        className="w-full"
+        className="min-h-11 w-full touch-manipulation"
       />
       <div
         role="radiogroup"
         aria-labelledby={`${groupId}-label`}
         onKeyDown={handleKeyDown}
-        className="grid max-h-48 grid-cols-6 gap-1 overflow-y-auto pr-0.5 sm:grid-cols-8"
+        className="grid max-h-48 grid-cols-5 gap-1 overflow-y-auto overscroll-contain pr-0.5 min-[420px]:grid-cols-6 sm:grid-cols-8"
       >
         {visible.map((emoji, i) => {
           const active = emoji.value === current
@@ -126,8 +128,8 @@ function EmojiSelector({
               disabled={disabled}
               onClick={() => select(emoji.value)}
               className={cn(
-                "inline-flex size-10 items-center justify-center rounded-lg text-xl outline-none transition-[background-color,transform] duration-150 ease-[var(--ease-snappy)] motion-reduce:transition-none focus-visible:ring-3 focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50",
-                active ? "bg-accent" : "hover:bg-muted/60",
+                "inline-flex size-11 min-h-11 min-w-11 touch-manipulation items-center justify-center rounded-lg text-xl outline-none transition-[background-color,color,transform,box-shadow] duration-150 ease-[var(--ease-snappy)] motion-reduce:transition-none focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-[0.96] disabled:pointer-events-none disabled:opacity-50",
+                active ? "bg-accent shadow-[inset_0_0_0_1px_var(--brand)]" : "hover:bg-muted/60 focus-visible:bg-muted/60",
               )}
             >
               <span aria-hidden>{emoji.value}</span>
@@ -135,7 +137,7 @@ function EmojiSelector({
           )
         })}
         {visible.length === 0 ? (
-          <p className="col-span-full py-3 text-center text-xs font-normal text-muted-foreground">No emoji matches “{query}”.</p>
+          <p className="s02-pop-in col-span-full py-3 text-center text-xs font-normal text-muted-foreground">No emoji matches “{query}”.</p>
         ) : null}
       </div>
     </div>

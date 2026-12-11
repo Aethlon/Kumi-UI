@@ -40,12 +40,12 @@ export const bottomBarInnerVariants = cva(
 )
 
 export const bottomBarItemVariants = cva(
-  "inline-flex min-h-11 flex-col items-center justify-center gap-0.5 rounded-lg px-3 py-1 text-xs font-normal whitespace-nowrap outline-none transition-colors duration-200 ease-[var(--ease-snappy)] focus-visible:ring-3 focus-visible:ring-ring/50 motion-reduce:transition-none [&_svg]:pointer-events-none [&_svg]:shrink-0",
+  "inline-flex min-h-11 flex-col items-center justify-center gap-0.5 rounded-lg px-3 py-1 text-xs font-normal whitespace-nowrap outline-none transition-[background-color,color,transform] duration-200 ease-[var(--ease-snappy)] focus-visible:bg-accent/60 focus-visible:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-[0.98] motion-reduce:transition-none [&_svg]:pointer-events-none [&_svg]:shrink-0",
   {
     variants: {
       active: {
-        true: "text-foreground",
-        false: "text-muted-foreground hover:text-foreground",
+        true: "bg-muted text-foreground",
+        false: "text-muted-foreground hover:bg-accent/60 hover:text-foreground active:bg-accent",
       },
     },
     defaultVariants: { active: false },

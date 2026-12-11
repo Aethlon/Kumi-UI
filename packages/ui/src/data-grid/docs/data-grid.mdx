@@ -81,3 +81,7 @@ export function DataGridExample() {
 
 - [`density-table`](#/docs/density-table) — Density Table
 - [`detail-rows`](#/docs/detail-rows) — Detail Rows
+
+## Interaction upgrade
+
+- Editable cells are 44px touch targets with hover/focus/active eased states; the editing row is marked with `data-editing`. The example autoplays a deterministic 2.6s status/uptime cycle, pauses on hover/focus, hands over on interaction, and stays static under reduced motion.

@@ -123,12 +123,13 @@ function AvailabilityStrip({
                 onDayHover?.(day, index)
               }}
               onBlur={() => setHovered(null)}
+              onMouseLeave={() => setHovered(null)}
               onClick={() => {
                 setSelected(index)
                 onDaySelect?.(day, index)
               }}
               className={cn(
-                "min-w-0 flex-1 rounded-sm transition-[opacity,transform] duration-150 ease-[var(--ease-snappy)] hover:-translate-y-0.5 hover:opacity-80 focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none motion-reduce:transform-none",
+                "min-h-11 min-w-0 flex-1 rounded-sm transition-[opacity,transform] duration-150 ease-[var(--ease-snappy)] hover:-translate-y-0.5 hover:opacity-80 focus-visible:-translate-y-0.5 focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none active:scale-[0.95] motion-reduce:transform-none",
                 CLASS[status],
                 cellHeight,
                 selected === index && "ring-2 ring-ring/70 ring-offset-1 ring-offset-card",

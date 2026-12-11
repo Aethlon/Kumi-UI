@@ -52,3 +52,7 @@ export default function Demo() {
 
 - Do keep segments to five or fewer; merge small values into "Other".
 - Don't put essential text only in the centre — it mirrors the readout and legend.
+
+## Interaction upgrade
+
+- Slices fade in once on mount with a capped stagger (index x 40ms, max 240ms) and render at full opacity immediately under reduced motion. Legend controls are 44px targets with pressed state styling. The example autoplays the dataset toggle every 2.6s until interacted with.

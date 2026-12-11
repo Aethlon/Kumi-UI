@@ -79,6 +79,18 @@ describe("PricingBlock", () => {
     ).toBe("true")
   })
 
+  it("prints the selected word on the chosen plan article", () => {
+    const { container } = render(<PricingBlock />)
+
+    fireEvent.click(screen.getByRole("button", { name: "Choose Starter" }))
+
+    const starter = container.querySelector('[data-plan-id="starter"]')
+    expect(starter?.getAttribute("data-selected")).toBe("true")
+    expect(starter?.textContent).toContain("SELECTED PLAN")
+    const pro = container.querySelector('[data-plan-id="pro"]')
+    expect(pro?.textContent).not.toContain("SELECTED PLAN")
+  })
+
   it("defaults the selection to the highlighted plan", () => {
     const { container } = render(<PricingBlock />)
 

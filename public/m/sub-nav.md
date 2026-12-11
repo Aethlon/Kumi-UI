@@ -41,3 +41,8 @@ import { SubNav, SubNavItem } from "@kumi/ui/sub-nav"
 
 - Do mark exactly one link active per page.
 - Don't use it for panel switching — if nothing navigates, use `underline-tabs`.
+
+
+## Motion and touch
+
+Items carry 44px touch targets (pointer-coarse), an eased underline on the active link, and the list scrolls inside its own row at 390px.

@@ -59,3 +59,8 @@ export default function DiagnosticsPanelDemo() {
 
 - [`json-viewer`](#/docs/json-viewer) — JSON viewer
 - [`code-editor`](#/docs/code-editor) — Code editor
+
+## Interaction notes
+
+- Rows stagger in once on mount (s02-list-in) and the panel rises with s02-dialog-in; severity colour lives on the glyph while a printed severity word is available to assistive tech. The example cycles error/warning/info and clean diagnostic sets every 2.6s, pausing on hover/focus and staying static under reduced motion.
+- Living example: a calm deterministic 2.6s loop of the primary state change, paused on hover/focus, handed over permanently on interaction, timers cleaned up on unmount, and static under prefers-reduced-motion.

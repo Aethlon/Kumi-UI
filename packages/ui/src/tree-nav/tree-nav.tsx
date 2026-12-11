@@ -145,16 +145,26 @@ function TreeNav({
         aria-expanded={hasChildren ? expanded : undefined}
         aria-selected={isSelected}
         aria-disabled={node.disabled || undefined}
+        data-selected={isSelected || undefined}
+        data-expanded={hasChildren ? expanded || undefined : undefined}
         disabled={disabled || node.disabled}
         tabIndex={focusTargetId === node.id ? 0 : -1}
         onClick={() => activate(node)}
         onFocus={() => setFocusedId(node.id)}
         style={{ paddingLeft: `${depth * 16 + 8}px` }}
         className={cn(
-          "flex w-full min-w-0 items-center gap-1.5 rounded-lg py-1.5 pr-2 text-left font-normal text-muted-foreground transition-[background-color,color] duration-150 ease-[var(--ease-snappy)] hover:bg-accent/80 hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50 motion-reduce:transition-none",
+          "flex min-h-11 w-full min-w-0 touch-manipulation items-center gap-1.5 rounded-lg py-1.5 pr-2 text-left font-normal text-muted-foreground transition-[background-color,color,transform] duration-150 ease-[var(--ease-snappy)] hover:bg-accent/80 hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-[0.98] active:bg-accent disabled:pointer-events-none disabled:opacity-50 motion-reduce:transition-none motion-reduce:active:scale-100",
           isSelected && "bg-accent text-foreground",
         )}
       >
+        <span
+          aria-hidden
+          data-slot="tree-nav-selection-indicator"
+          className={cn(
+            "h-5 w-0.5 shrink-0 rounded-full bg-brand transition-opacity duration-150 ease-[var(--ease-snappy)] motion-reduce:transition-none",
+            isSelected ? "opacity-100" : "opacity-0",
+          )}
+        />
         {hasChildren ? (
           <CaretRight
             size={16}
@@ -182,7 +192,11 @@ function TreeNav({
       if (!row || row.depth !== depth) return []
       const rows: React.ReactNode[] = [renderRow(row)]
       if (row.expanded && node.children?.length) {
-        rows.push(...renderNodes(node.children, depth + 1))
+        rows.push(
+          <div key={`${node.id}-group`} role="group" data-open="" className="s02-list-in">
+            {renderNodes(node.children, depth + 1)}
+          </div>,
+        )
       }
       return rows
     })

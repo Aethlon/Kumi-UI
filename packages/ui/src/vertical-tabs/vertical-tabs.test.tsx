@@ -7,6 +7,7 @@ import {
   VerticalTabsList,
   VerticalTabsTrigger,
 } from "./vertical-tabs"
+import Example from "./examples/vertical-tabs"
 
 function Fixture() {
   return (
@@ -71,6 +72,19 @@ describe("VerticalTabs", () => {
     expect(screen.getByRole("tab", { name: "Overview" }).getAttribute("aria-selected")).toBe(
       "true",
     )
+  })
+
+  it("gives triggers coarse-pointer 44px targets and stages panel content in", () => {
+    render(<Fixture />)
+    const trigger = screen.getByRole("tab", { name: "Overview" })
+    expect(trigger.className).toContain("pointer-coarse:min-h-11")
+    expect(screen.getByText("Overview panel").className).toContain("s02-list-in")
+  })
+
+  it("living example autoplays with a data-autoplay hook", () => {
+    const { container } = render(<Example />)
+    expect(container.querySelector('[data-autoplay]')).toBeTruthy()
+    expect(screen.getByRole("tab", { name: "Overview" }).getAttribute("aria-selected")).toBe("true")
   })
 
   it("exposes data-slot hooks for composition", () => {

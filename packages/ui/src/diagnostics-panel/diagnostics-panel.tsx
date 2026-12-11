@@ -32,7 +32,7 @@ function DiagnosticsPanel({
   return (
     <div
       data-slot="diagnostics-panel"
-      className={cn("flex w-full max-w-md flex-col gap-3 rounded-2xl bg-card p-4 shadow-[var(--shadow-card)]", className)}
+      className={cn("flex w-full max-w-md flex-col gap-3 rounded-2xl bg-card p-4 shadow-[var(--shadow-card)] motion-safe:s02-dialog-in", className)}
     >
       <div className="flex items-center gap-2">
         <p className="text-sm font-normal text-foreground">{title}</p>
@@ -48,12 +48,12 @@ function DiagnosticsPanel({
           ) : null}
         </span>
       </div>
-      <ul className="grid gap-2">
+      <ul className="s02-list-in grid gap-2">
         {diagnostics.map((diagnostic, index) => (
-          <li key={index} className="flex items-center gap-2.5 text-sm">
+          <li key={index} className="flex min-w-0 items-center gap-2.5 text-sm transition-colors duration-150 ease-[var(--ease-snappy)] motion-reduce:transition-none">
             <SeverityGlyph severity={diagnostic.severity} />
-            <span className="min-w-0 flex-1 truncate font-normal text-foreground">
-              {diagnostic.message}
+            <span className="min-w-0 flex-1 truncate font-normal text-foreground" title={diagnostic.message}>
+              <span className="sr-only">{diagnostic.severity}: </span>{diagnostic.message}
             </span>
             {diagnostic.file ? (
               <span className="shrink-0 font-dotmatrix text-xs text-muted-foreground">

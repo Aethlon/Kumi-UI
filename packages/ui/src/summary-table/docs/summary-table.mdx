@@ -64,6 +64,10 @@ export function SummaryTableExample() {
 - prefers-reduced-motion is honoured globally, so motion collapses for users who request it.
 - Transitions are eased tweens only — never spring physics.
 
+## Interaction
+
+- Body rows stagger in once on mount and footer totals fade when they change, so a quantity edit can be followed by eye. Row hover and focus-within states come from the shared TableRow.
+
 ## When to use
 
 - Dashboards, tables and status readouts.

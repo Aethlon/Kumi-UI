@@ -42,8 +42,8 @@ export default function LogViewerDemo() {
 
 ## Motion
 
-- Streams append without animation; the cursor breathes at a slow, quiet rate.
-- Auto-scroll follows new lines unless the user has scrolled away from the bottom.
+- Changing the level filter replays a short staggered list entrance (`s02-list-in`, ≤300ms total) and the line count pops; severity colour lives on the dot while the level word stays printed and muted.
+- The body is a `role="log"` region that scrolls internally (`overscroll-contain`) at 390px.
 - prefers-reduced-motion is honoured globally, so motion collapses for users who request it.
 - Transitions are eased tweens only — never spring physics.
 

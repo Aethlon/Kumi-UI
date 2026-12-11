@@ -33,6 +33,11 @@ import { InspectorPanelDev } from "@kumi/ui/inspector-panel-dev"
 - Motion is limited to short eased color/transform tweens (150ms, `--ease-snappy`) and collapses under `prefers-reduced-motion`.
 - Content scrolls inside the panel, so it stays usable at 390px.
 
+## Motion
+
+- Sections expand and collapse with a grid-template-rows 0fr -> 1fr tween plus opacity (content stays mounted, hidden from tab order when closed); headers are 44px targets with hover/focus/active tints. The example cycles the selected section every 2.6s until touched.
+
+
 ## Do / Don't
 
 - Use it as the right rail of a devtools surface (props, state, network, perf).

@@ -56,6 +56,12 @@ export default function MemoryCardDemo() {
 - prefers-reduced-motion is honoured globally, so motion collapses for users who request it.
 - Transitions are eased tweens only — never spring physics.
 
+## Motion & touch
+
+- Edit and forget actions are at least 44×44px with 150ms `--ease-snappy` press feedback; the card itself is static chrome with no hover-only affordance.
+- The type hue (`--brand`, `--rx-sky`, muted) lives only on the badge, which always prints the type word beside it.
+- The example autoplays through three memories every 2.6s, pauses on hover/focus, hands over permanently on interaction (edit/forget update the readout), and stays static under `prefers-reduced-motion`.
+
 ## When to use
 
 - What the agent knows, spends and retrieves.

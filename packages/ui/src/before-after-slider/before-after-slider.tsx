@@ -43,6 +43,7 @@ function BeforeAfterSlider({
   return (
     <div
       data-slot="before-after-slider"
+      data-value={Math.round(value)}
       className={cn(beforeAfterSliderVariants({ tone, aspect }), className)}
       {...props}
     >
@@ -59,6 +60,9 @@ function BeforeAfterSlider({
           style={after.filter ? { filter: after.filter } : undefined}
           className="absolute inset-0 size-full object-cover"
         />
+        {/* The clip follows the slider 1:1 while dragging (no transition);
+            keyboard steps land on the same value instantly, so the printed
+            percentage and the divider never disagree. */}
         <img
           src={before.src}
           alt=""
@@ -71,20 +75,26 @@ function BeforeAfterSlider({
         />
         <div
           aria-hidden="true"
+          data-slot="before-after-slider-divider"
           className="pointer-events-none absolute inset-y-0 z-10 w-0.5 -translate-x-1/2 bg-foreground"
           style={{ left: `${value}%` }}
-        />
+        >
+          <span className="absolute top-1/2 left-1/2 flex size-8 -translate-x-1/2 -translate-y-1/2 items-center justify-center gap-1 rounded-full border border-border/60 bg-card shadow-[var(--shadow-surface)]">
+            <span className="h-3 w-0.5 rounded-full bg-foreground/70" />
+            <span className="h-3 w-0.5 rounded-full bg-foreground/70" />
+          </span>
+        </div>
         {showLabels ? (
           <>
             <Badge
               variant="secondary"
-              className="absolute top-2 left-2 z-10 max-w-[45%] truncate shadow-[var(--shadow-surface)]"
+              className="absolute top-2 left-2 z-10 max-w-[45%] truncate shadow-[var(--shadow-surface)] transition-opacity duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none"
             >
               {beforeLabel}
             </Badge>
             <Badge
               variant="secondary"
-              className="absolute top-2 right-2 z-10 max-w-[45%] truncate shadow-[var(--shadow-surface)]"
+              className="absolute top-2 right-2 z-10 max-w-[45%] truncate shadow-[var(--shadow-surface)] transition-opacity duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none"
             >
               {afterLabel}
             </Badge>

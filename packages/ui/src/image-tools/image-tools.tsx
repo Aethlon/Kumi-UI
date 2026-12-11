@@ -138,6 +138,7 @@ function ImageTools({
                 size="sm"
                 aria-pressed={active}
                 onClick={() => setAdjustments({ ...preset.values })}
+                className="min-h-11 active:scale-[0.98] motion-reduce:active:scale-100"
               >
                 {preset.label}
               </Button>
@@ -167,6 +168,7 @@ function ImageTools({
                       size="icon-xs"
                       aria-label={`Reset ${control.label.toLowerCase()}`}
                       onClick={() => setKey(control.key, DEFAULT_ADJUSTMENTS[control.key])}
+                      className="min-h-11 min-w-11 active:scale-[0.98] motion-reduce:active:scale-100"
                     >
                       <ArrowCounterClockwise size={16} weight="light" />
                     </Button>
@@ -196,7 +198,7 @@ function ImageTools({
           </Badge>
         ) : null}
         <span className="ml-auto flex shrink-0 items-center gap-1.5">
-          <Button variant="ghost" size="sm" disabled={isDefault} onClick={reset}>
+          <Button variant="ghost" size="sm" disabled={isDefault} onClick={reset} className="min-h-11 active:scale-[0.98] motion-reduce:active:scale-100">
             <ArrowCounterClockwise size={16} weight="light" />
             Reset
           </Button>
@@ -207,9 +209,15 @@ function ImageTools({
               setApplied(true)
               onApply?.(adjustments, filter)
             }}
+            className="min-h-11 active:scale-[0.98] motion-reduce:active:scale-100"
           >
             <Check size={16} weight="light" />
-            {applied ? "Applied" : "Apply"}
+            <span
+              key={applied ? "applied" : "apply"}
+              className="s02-pop-in inline-flex motion-reduce:animate-none"
+            >
+              {applied ? "Applied" : "Apply"}
+            </span>
           </Button>
         </span>
         <span className="sr-only" aria-live="polite">

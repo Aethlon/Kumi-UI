@@ -39,6 +39,13 @@ describe("ClusterCard", () => {
     expect(onSelect).toHaveBeenCalledTimes(2)
   })
 
+  it("keeps a 44px touch target while interactive", () => {
+    render(<ClusterCard name="Support" size={214} onSelect={() => undefined} />)
+    const card = screen.getByRole("button", { name: /Support, 214 members/ })
+    expect(card.className).toContain("min-h-11")
+    expect(card.className).toContain("active:scale-[0.99]")
+  })
+
   it("is not interactive without onSelect", () => {
     const { container } = render(<ClusterCard name="Product" size={36} />)
     const card = container.querySelector('[data-slot="cluster-card"]')

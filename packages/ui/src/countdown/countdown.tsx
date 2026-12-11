@@ -86,6 +86,7 @@ function Countdown({
     <div
       data-slot="countdown"
       data-expired={expired || undefined}
+      data-paused={paused || undefined}
       role="timer"
       aria-label={summary}
       className={cn(countdownVariants({ variant, size }), className)}
@@ -95,7 +96,7 @@ function Countdown({
         <p className="text-micro text-muted-foreground">{label}</p>
         <p
           className={cn(
-            "font-dotmatrix text-xs tracking-widest uppercase tabular-nums",
+            "font-dotmatrix text-xs tracking-widest uppercase tabular-nums transition-colors duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none",
             expired ? "text-rx-emerald" : "text-muted-foreground",
           )}
         >
@@ -112,8 +113,9 @@ function Countdown({
             ) : null}
             <div className="flex min-w-0 flex-1 flex-col items-center gap-0.5 rounded-lg border border-border/35 bg-muted/50 px-1 py-2">
               <span
+                key={unit.value}
                 data-countdown-value
-                className="font-dotmatrix text-2xl text-foreground tabular-nums"
+                className="s02-overlay-in font-dotmatrix text-2xl text-foreground tabular-nums motion-reduce:animate-none"
               >
                 {unit.value}
               </span>

@@ -20,6 +20,8 @@ function NavPanel({
   return (
     <div
       data-slot="nav-panel"
+      data-variant={variant ?? "default"}
+      data-size={size ?? "md"}
       className={cn(navPanelVariants({ variant, size }), className)}
       {...props}
     >

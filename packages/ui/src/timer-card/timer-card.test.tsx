@@ -51,16 +51,29 @@ describe("TimerCard", () => {
     expect(screen.getByText("Paused")).toBeTruthy()
   })
 
-  it("example duration switch resets the timer", () => {
+  it("living example runs a short countdown to completion", () => {
     vi.useFakeTimers()
     render(<Example />)
-    fireEvent.click(screen.getByRole("button", { name: "30 sec" }))
-    expect(screen.getByText("00:30")).toBeTruthy()
-    fireEvent.click(screen.getByRole("button", { name: /start/i }))
+    expect(screen.getByText("00:02")).toBeTruthy()
+    expect(screen.getByText("Running")).toBeTruthy()
     act(() => {
-      vi.advanceTimersByTime(2_000)
+      vi.advanceTimersByTime(1_000)
     })
-    expect(screen.getByText("00:28")).toBeTruthy()
+    expect(screen.getByText("00:01")).toBeTruthy()
+    act(() => {
+      vi.advanceTimersByTime(1_000)
+    })
+    expect(screen.getByText("Complete")).toBeTruthy()
+    expect(screen.getByRole("button", { name: /restart/i })).toBeTruthy()
+  })
+
+  it("status badge carries a tone dot beside the printed word", () => {
+    const { container } = render(<TimerCard label="Focus" durationMs={60_000} defaultRunning />)
+    const badge = screen.getByText("Running")
+    expect(badge.querySelector(".s02-breathe")).toBeTruthy()
+    const root = container.querySelector('[data-slot="timer-card"]')
+    expect(root?.getAttribute("data-running")).toBe("true")
+    expect(root?.getAttribute("data-complete")).toBeNull()
   })
 
   it("cleans up its interval on unmount", () => {

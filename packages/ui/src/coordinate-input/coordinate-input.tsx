@@ -117,6 +117,7 @@ function CoordinateInput({
             value={current.x}
             disabled={disabled}
             placeholder="0.000"
+            className="min-h-11 sm:min-h-9"
             aria-invalid={(showError && xInvalid) || undefined}
             aria-describedby={showError ? errorId : undefined}
             onChange={(event) => update({ ...current, x: event.target.value })}
@@ -130,9 +131,14 @@ function CoordinateInput({
           aria-label="Swap X and Y"
           disabled={disabled}
           onClick={swap}
-          className="shrink-0"
+          className="min-h-11 min-w-11 shrink-0 transition-transform duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none active:scale-[0.98]"
         >
-          <ArrowsLeftRightIcon size={16} weight="light" aria-hidden="true" />
+          <ArrowsLeftRightIcon
+            size={16}
+            weight="light"
+            aria-hidden="true"
+            className="transition-transform duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none group-hover/button:rotate-180"
+          />
         </Button>
         <div className="grid min-w-0 flex-1 gap-1">
           <Label htmlFor={yId} className={labelClassName}>
@@ -144,6 +150,7 @@ function CoordinateInput({
             value={current.y}
             disabled={disabled}
             placeholder="0.000"
+            className="min-h-11 sm:min-h-9"
             aria-invalid={(showError && yInvalid) || undefined}
             aria-describedby={showError ? errorId : undefined}
             onChange={(event) => update({ ...current, y: event.target.value })}
@@ -151,15 +158,30 @@ function CoordinateInput({
           />
         </div>
       </div>
-      {valid ? (
-        <p data-slot="coordinate-input-readout" aria-live="polite" className="font-dotmatrix text-xs text-muted-foreground">
-          X {current.x.trim()} · Y {current.y.trim()}
-        </p>
-      ) : showError ? (
-        <p id={errorId} role="alert" className="text-xs font-normal text-destructive">
-          Enter both coordinates as numbers, for example 12.500, -3.250.
-        </p>
-      ) : null}
+      <div
+        data-slot="coordinate-input-message"
+        data-open={(valid || showError) || undefined}
+        className={cn(
+          "grid transition-[grid-template-rows,opacity] duration-200 ease-[var(--ease-smooth)] motion-reduce:transition-none",
+          valid || showError ? "[grid-template-rows:1fr] opacity-100" : "[grid-template-rows:0fr] opacity-0",
+        )}
+      >
+        <div className="min-h-0 overflow-hidden">
+          {valid ? (
+            <p data-slot="coordinate-input-readout" aria-live="polite" className="font-dotmatrix text-xs text-muted-foreground">
+              <span aria-hidden className="mr-1.5 inline-block size-1.5 rounded-full bg-rx-emerald align-middle" />
+              X {current.x.trim()} · Y {current.y.trim()}
+            </p>
+          ) : showError ? (
+            <p id={errorId} role="alert" className="flex items-center gap-1.5 text-xs font-normal text-destructive">
+              <span aria-hidden className="size-1.5 shrink-0 rounded-full bg-rx-rose" />
+              Enter both coordinates as numbers, for example 12.500, -3.250.
+            </p>
+          ) : (
+            <span aria-hidden className="block text-xs">&nbsp;</span>
+          )}
+        </div>
+      </div>
     </div>
   )
 }

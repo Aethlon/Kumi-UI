@@ -63,6 +63,9 @@ function CodeToolbar({
   return (
     <div
       data-slot="code-toolbar"
+      data-wrap={isWrap || undefined}
+      data-expanded={isExpanded || undefined}
+      data-copied={copied || undefined}
       role="toolbar"
       aria-label="Code actions"
       aria-orientation="horizontal"
@@ -79,7 +82,7 @@ function CodeToolbar({
             aria-pressed={isWrap}
             aria-label="Wrap lines"
             onClick={toggleWrap}
-            className={cn(isWrap && "bg-accent text-foreground")}
+            className={cn("min-h-11 px-3", isWrap && "bg-accent text-foreground")}
           >
             <TextAlignJustify size={14} weight="light" aria-hidden />
             Wrap
@@ -91,6 +94,7 @@ function CodeToolbar({
             variant="ghost"
             size="icon-sm"
             aria-pressed={isExpanded}
+            className="min-h-11 min-w-11"
             aria-label={isExpanded ? "Collapse code" : "Expand code"}
             onClick={toggleExpanded}
           >
@@ -106,10 +110,11 @@ function CodeToolbar({
             type="button"
             variant="ghost"
             size="sm"
+            className="min-h-11 px-3"
             aria-label={copied ? "Copied" : "Copy code"}
             onClick={copy}
           >
-            {copied ? <CheckIcon size={14} className="text-rx-emerald" /> : <CopyIcon size={14} />}
+            {copied ? <CheckIcon size={14} className="s02-check-pop text-rx-emerald" /> : <CopyIcon size={14} />}
             {copied ? "Copied" : "Copy"}
           </Button>
         ) : null}

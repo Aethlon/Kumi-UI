@@ -52,7 +52,8 @@ Slots: `group-chat`, `group-chat-stack`, `group-chat-member`, `group-chat-overfl
 ## Accessibility
 
 - The group label reads "\<name>, N members · K online · U unread".
-- Icon buttons are labelled ("View members of \<name>", "Settings for \<name>") with visible focus rings.
+- Icon buttons are labelled ("View members of \<name>", "Settings for \<name>") with visible focus rings and 44px touch targets.
+- When `unreadCount` changes the rose badge restages with `s02-pop-in` (keyed by count) so the delta is visible; the same count is always printed in the dotmatrix meta line, so colour is never the only signal.
 
 ## Do / don't
 

@@ -24,7 +24,7 @@ import { SuggestedReplies } from "@kumi/ui/suggested-replies"
 
 - `suggestions` — `{ id, text, confidence? }[]`. `confidence` is 0–1 and renders as a dotmatrix percentage.
 - `onApply` — called with the chosen suggestion; the parent typically drops it into a composer draft and removes it.
-- `onDismiss` — called with the suggestion id; the row hides immediately.
+- `onDismiss` — called with the suggestion id; the row stages a short eased exit (`data-leaving`, `--ease-exit`) before it unmounts. Under `prefers-reduced-motion` the exit is instant.
 - `label` — header label. Defaults to `Suggested replies`.
 - `disabled` — disables apply and dismiss actions.
 - `variant` — `default | quiet`. `size` — `sm | md`.
@@ -33,7 +33,7 @@ import { SuggestedReplies } from "@kumi/ui/suggested-replies"
 
 ## Accessibility
 
-A labelled group headed by a sparkle mark and a count badge; each row has a named Apply button and a `Dismiss suggestion` button with the shared focus ring. Rows wrap safely at 390px — text takes the flexible width, actions stay fixed.
+A labelled group headed by a sparkle mark and a count badge; each row has a named Apply button and a `Dismiss suggestion` button with the shared focus ring. Rows wrap safely at 390px — text takes the flexible width, actions stay fixed. Buttons meet the 44px touch target on coarse pointers. The living example brings a fresh suggestion set every 2.6s, pauses on hover/focus, hands over permanently on interaction, and stays static under reduced motion.
 
 ## When to use
 

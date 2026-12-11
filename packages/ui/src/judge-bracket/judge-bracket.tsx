@@ -24,16 +24,31 @@ function JudgeBracket({
   title = "LLM judge bracket",
   subtitle,
   showTelemetry = true,
+  selectedId: controlledId,
+  defaultSelectedId,
+  onSelectMatch,
   className,
 }: {
   matches: JudgeMatch[]
   title?: string
   subtitle?: string
   showTelemetry?: boolean
+  /** Controlled selected match. Omit for uncontrolled (see defaultSelectedId). */
+  selectedId?: string
+  defaultSelectedId?: string
+  onSelectMatch?: (match: JudgeMatch) => void
   className?: string
 }) {
-  const [selectedId, setSelectedId] = React.useState(matches[0]?.id ?? "")
+  const [internalId, setInternalId] = React.useState(
+    defaultSelectedId ?? matches[0]?.id ?? "",
+  )
+  const selectedId = controlledId ?? internalId
   const selected = matches.find((m) => m.id === selectedId) ?? matches[0]
+
+  function choose(match: JudgeMatch) {
+    if (controlledId === undefined) setInternalId(match.id)
+    onSelectMatch?.(match)
+  }
 
   const winnerName = selected
     ? selected.winner === "A"
@@ -44,6 +59,7 @@ function JudgeBracket({
   return (
     <AgentSurface
       data-slot="judge-bracket"
+      data-selected-id={selected?.id}
       aria-label={title}
       className={cn("max-w-2xl", className)}
     >
@@ -72,9 +88,10 @@ function JudgeBracket({
               key={match.id}
               type="button"
               aria-pressed={isSelected}
-              onClick={() => setSelectedId(match.id)}
+              data-match={match.id}
+              onClick={() => choose(match)}
               className={cn(
-                "flex flex-col gap-2 rounded-xl p-3 text-left transition-all duration-200 outline-none focus-visible:ring-3 focus-visible:ring-ring/50",
+                "flex min-h-11 flex-col gap-2 rounded-xl p-3 text-left transition-[background-color,box-shadow,transform] duration-200 ease-[var(--ease-snappy)] outline-none focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-[0.98] motion-reduce:transition-none motion-reduce:active:scale-100",
                 isSelected
                   ? "bg-muted/80 shadow-[var(--shadow-surface)]"
                   : "bg-muted/35 hover:bg-muted/55",
@@ -83,19 +100,52 @@ function JudgeBracket({
               <span className="font-dotmatrix text-[0.65rem] text-muted-foreground uppercase">
                 {match.round}
               </span>
-              <div className="grid gap-1 text-xs">
-                <div className="flex items-center justify-between gap-2">
-                  <span className={match.winner === "A" ? "text-foreground" : "text-muted-foreground"}>
-                    {match.candidateA.name}
-                  </span>
-                  <span className="font-dotmatrix tabular-nums">{match.candidateA.score}</span>
-                </div>
-                <div className="flex items-center justify-between gap-2">
-                  <span className={match.winner === "B" ? "text-foreground" : "text-muted-foreground"}>
-                    {match.candidateB.name}
-                  </span>
-                  <span className="font-dotmatrix tabular-nums">{match.candidateB.score}</span>
-                </div>
+              <div className="grid gap-1.5 text-xs">
+                {(
+                  [
+                    { side: "A" as const, data: match.candidateA },
+                    { side: "B" as const, data: match.candidateB },
+                  ] as const
+                ).map((entry) => {
+                  const won = match.winner === entry.side
+                  return (
+                    <div key={entry.side} className="grid gap-1">
+                      <div className="flex items-center justify-between gap-2">
+                        <span
+                          className={cn(
+                            "flex min-w-0 items-center gap-1.5",
+                            won ? "text-foreground" : "text-muted-foreground",
+                          )}
+                        >
+                          {won ? (
+                            <>
+                              <span
+                                aria-hidden
+                                className="size-1.5 shrink-0 rounded-full bg-rx-emerald"
+                              />
+                              <span className="sr-only">Winner:</span>
+                            </>
+                          ) : null}
+                          <span className="truncate">{entry.data.name}</span>
+                        </span>
+                        <span className="font-dotmatrix tabular-nums">
+                          {entry.data.score}
+                        </span>
+                      </div>
+                      <span aria-hidden className="h-1 overflow-hidden rounded-full bg-muted">
+                        <span
+                          className={cn(
+                            "block h-full rounded-full transition-[width] duration-300 ease-[var(--ease-smooth)] motion-reduce:transition-none",
+                            won ? "bg-brand" : "bg-muted-foreground/40",
+                          )}
+                          style={{
+                            width: `${Math.min(100, Math.max(0, (entry.data.score / 10) * 100))}%`,
+                          }}
+                        />
+                      </span>
+                    </div>
+                  )
+                })}
               </div>
             </button>
           )
@@ -103,7 +153,10 @@ function JudgeBracket({
       </div>
 
       {selected ? (
-        <div className="s02-pop-in grid gap-3 rounded-xl bg-muted/40 p-3.5">
+        <div
+          key={selected.id}
+          className="grid gap-3 rounded-xl bg-muted/40 p-3.5 motion-safe:s02-dialog-in"
+        >
           <div className="grid gap-2.5 sm:grid-cols-2">
             {(
               [

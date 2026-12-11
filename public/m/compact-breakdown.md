@@ -77,3 +77,7 @@ export default function CompactBreakdownDemo() {
 
 - [`experiment-card`](#/docs/experiment-card) — Experiment card
 - [`kpi-chart`](#/docs/kpi-chart) — KPI chart
+
+## Interaction
+
+- Period buttons are 44px targets with hover, focus and press states. Segments grow from zero on mount and tween width when the period changes; each category keeps one hue across periods, always beside its printed name and value.

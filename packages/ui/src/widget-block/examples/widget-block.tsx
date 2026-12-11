@@ -1,37 +1,123 @@
 import * as React from "react"
 import { Gauge } from "@phosphor-icons/react"
 
-import { Button } from "@kumi/ui/button"
 import { WidgetBlock, type WidgetBlockStatus } from "@kumi/ui/widget-block"
 
-type WidgetSize = "compact" | "default" | "wide"
+const STEPS: {
+  status: WidgetBlockStatus
+  statusLabel: string
+  metric: string
+  delta: string
+  meta: string
+}[] = [
+  {
+    status: "live",
+    statusLabel: "Live",
+    metric: "12,480",
+    delta: "+8.2% VS YESTERDAY",
+    meta: "LIVE · UPDATED 08:42",
+  },
+  {
+    status: "live",
+    statusLabel: "Live",
+    metric: "12,612",
+    delta: "+8.4% VS YESTERDAY",
+    meta: "LIVE · UPDATED 08:43",
+  },
+  {
+    status: "warn",
+    statusLabel: "Paused",
+    metric: "12,612",
+    delta: "STREAM PAUSED BY OPERATOR",
+    meta: "PAUSED · LAST 08:43",
+  },
+  {
+    status: "live",
+    statusLabel: "Live",
+    metric: "12,701",
+    delta: "+8.6% VS YESTERDAY",
+    meta: "LIVE · REFRESHED 08:44",
+  },
+]
 
-const sizes: WidgetSize[] = ["compact", "default", "wide"]
-const bars = [38, 52, 44, 66, 58, 74, 62, 84, 70, 92]
+const BARS = [38, 52, 44, 66, 58, 74, 62, 84, 70, 92]
+
+/* Living preview: a calm autoplay of the primary state change. It pauses on
+   hover/focus, hands over permanently on the first user interaction, and
+   stays static under prefers-reduced-motion. */
+function useLivingLoop(step: () => void, intervalMs = 2600) {
+  const stepRef = React.useRef(step)
+  stepRef.current = step
+  const [paused, setPaused] = React.useState(false)
+  const [engaged, setEngaged] = React.useState(false)
+  const [reduced, setReduced] = React.useState(false)
+
+  React.useEffect(() => {
+    const query = window.matchMedia?.("(prefers-reduced-motion: reduce)")
+    if (!query) return
+    const sync = () => setReduced(query.matches)
+    sync()
+    query.addEventListener?.("change", sync)
+    return () => query.removeEventListener?.("change", sync)
+  }, [])
+
+  React.useEffect(() => {
+    if (paused || engaged || reduced) return
+    const timer = window.setInterval(() => stepRef.current(), intervalMs)
+    return () => window.clearInterval(timer)
+  }, [paused, engaged, reduced, intervalMs])
+
+  const handOver = () => setEngaged(true)
+
+  return {
+    loopProps: {
+      "data-autoplay": engaged
+        ? "handed-over"
+        : reduced
+          ? "static"
+          : paused
+            ? "paused"
+            : "on",
+      onPointerEnter: () => setPaused(true),
+      onPointerLeave: () => setPaused(false),
+      onFocusCapture: () => setPaused(true),
+      onBlurCapture: () => setPaused(false),
+      onPointerDown: handOver,
+      onKeyDown: (event: React.KeyboardEvent) => {
+        if (event.key !== "Tab") handOver()
+      },
+    },
+  }
+}
 
 export function WidgetBlockExample() {
-  const [size, setSize] = React.useState<WidgetSize>("default")
-  const [status, setStatus] = React.useState<WidgetBlockStatus>("live")
-  const [footerState, setFooterState] = React.useState("LIVE · UPDATED 08:42")
+  const [stepIndex, setStepIndex] = React.useState(0)
   const [refreshes, setRefreshes] = React.useState(0)
+  const stageRef = React.useRef(0)
+  const loop = useLivingLoop(() => {
+    stageRef.current = (stageRef.current + 1) % STEPS.length
+    setStepIndex(stageRef.current)
+  })
+  const step = STEPS[stepIndex % STEPS.length] ?? STEPS[0]
+  const status = step?.status ?? "live"
 
   const actions = [
     {
       id: "pause",
       label: "Pause updates",
-      shortcut: "⌘P",
+      shortcut: "⌥P",
       onSelect: () => {
-        setStatus("warn")
-        setFooterState("PAUSED · LAST 08:43")
+        stageRef.current = 2
+        setStepIndex(2)
       },
     },
     {
       id: "resume",
       label: "Resume live stream",
-      shortcut: "⌘R",
+      shortcut: "⌥R",
       onSelect: () => {
-        setStatus("live")
-        setFooterState("LIVE · UPDATED 08:44")
+        stageRef.current = 3
+        setStepIndex(3)
       },
     },
     {
@@ -39,9 +125,10 @@ export function WidgetBlockExample() {
       label: "Refresh now",
       onSelect: () => {
         setRefreshes((count) => count + 1)
-        setFooterState((current) =>
-          current.startsWith("PAUSED") ? current : "LIVE · REFRESHED 08:44",
-        )
+        if (status !== "warn") {
+          stageRef.current = 3
+          setStepIndex(3)
+        }
       },
     },
     {
@@ -49,61 +136,51 @@ export function WidgetBlockExample() {
       label: "Remove from dashboard",
       destructive: true,
       onSelect: () => {
-        setStatus("idle")
-        setFooterState("REMOVED FROM LAYOUT · UNDO IN SETTINGS")
+        stageRef.current = 2
+        setStepIndex(2)
       },
     },
   ]
 
   return (
-    <div className="flex w-full max-w-md flex-col gap-3 p-2">
-      <div
-        role="group"
-        aria-label="Widget density"
-        className="flex flex-wrap items-center gap-1.5"
-      >
-        {sizes.map((value) => (
-          <Button
-            key={value}
-            type="button"
-            size="sm"
-            variant={size === value ? "default" : "outline"}
-            aria-pressed={size === value}
-            onClick={() => setSize(value)}
-          >
-            {value}
-          </Button>
-        ))}
-        <span className="ml-1 font-dotmatrix text-xs text-muted-foreground">
-          {refreshes} REFRESHED
-        </span>
-      </div>
-
+    <div
+      {...loop.loopProps}
+      className="flex w-full max-w-md flex-col gap-3 p-2"
+    >
       <WidgetBlock
-        size={size}
         title="Signups"
         subtitle="Last 24 hours"
         icon={<Gauge size={16} weight="light" aria-hidden="true" />}
         status={status}
-        statusLabel={status === "live" ? "Live" : status === "warn" ? "Paused" : "Idle"}
-        meta={footerState}
+        statusLabel={step?.statusLabel ?? "Live"}
+        meta={
+          <span key={step?.meta} className="s02-overlay-in">
+            {step?.meta}
+            {refreshes > 0 ? ` · ${refreshes} REFRESHED` : ""}
+          </span>
+        }
         actions={actions}
       >
         <div className="flex items-end justify-between gap-3">
           <div className="min-w-0">
             <p className="truncate text-2xl font-normal text-foreground">
-              12,480
+              <span key={step?.metric} className="s02-overlay-in inline-block">
+                {step?.metric}
+              </span>
             </p>
             <p className="mt-0.5 font-dotmatrix text-xs text-muted-foreground">
-              +8.2% VS YESTERDAY
+              {step?.delta}
             </p>
           </div>
           <div aria-hidden="true" className="flex shrink-0 items-end gap-1">
-            {bars.map((height, index) => (
+            {BARS.map((height, index) => (
               <span
                 key={index}
-                className="w-1.5 rounded-sm bg-brand/70"
-                style={{ height: `${height / 3}px` }}
+                className="s02-overlay-in w-1.5 rounded-sm bg-brand/70"
+                style={{
+                  height: `${height / 3}px`,
+                  animationDelay: `${Math.min(index * 30, 270)}ms`,
+                }}
               />
             ))}
           </div>

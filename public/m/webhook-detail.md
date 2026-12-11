@@ -54,6 +54,7 @@ export default function WebhookDetailDemo() {
 ## Motion
 
 - Transitions are eased tweens only — never spring physics.
+- Attempt rows stagger in once per attempt set (`s02-list-in`, ≤300ms); the status chip and attempt-count badge re-key with a check pop when they change; header/payload bodies re-enter (`s02-pop-in`) when their text changes. Retry is 44px tall on touch screens and announces busy/done through a polite live region.
 - `prefers-reduced-motion` is honoured globally, so motion collapses for users who request it.
 
 ## When to use

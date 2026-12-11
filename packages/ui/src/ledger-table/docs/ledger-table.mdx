@@ -63,6 +63,9 @@ export function LedgerTableExample() {
 ## Motion
 
 - Row hovers and value changes transition colors at duration-micro; numbers never animate layout.
+- When a balance figure changes, that figure restages with `s02-pop-in` so the changed cell is obvious; a negative balance also sets `data-closing-negative` and adds a screen-reader "Negative balance" word beside the destructive tone.
+- The table scrolls horizontally inside its own container, so nothing overflows at 390px.
+- The example posts the next queued entry every 2.6s (then cycles), pauses on hover/focus, and hands over permanently on first interaction.
 - Loading placeholders shimmer quietly — motion signals waiting, it never decorates.
 - prefers-reduced-motion is honoured globally, so motion collapses for users who request it.
 - Transitions are eased tweens only — never spring physics.

@@ -193,8 +193,9 @@ function GeneratedTableCard({
       </div>
 
       <div
+        key={activeDataset?.id ?? activeIndex}
         data-slot="generated-table-card-scroll"
-        className="min-w-0 max-w-full overflow-x-auto overscroll-x-contain rounded-lg border border-border/35"
+        className="s02-pop-in min-w-0 max-w-full overflow-x-auto overscroll-x-contain rounded-lg border border-border/35 motion-reduce:animate-none"
       >
         <Table containerClassName="min-w-0">
           <TableCaption className="sr-only">{resolvedCaption}</TableCaption>
@@ -281,7 +282,7 @@ function GeneratedTableCard({
               onClick={handleRegenerate}
               aria-label={regenerateLabel}
               data-slot="generated-table-card-regenerate"
-              className="gap-1"
+              className="min-h-11 gap-1"
             >
               <ArrowsClockwise
                 size={16}
@@ -300,7 +301,7 @@ function GeneratedTableCard({
             onClick={handleCopyTsv}
             aria-label={copied ? copiedLabel : copyLabel}
             data-slot="generated-table-card-copy-tsv"
-            className="gap-1"
+            className="min-h-11 gap-1"
           >
             {copied ? (
               <CheckIcon

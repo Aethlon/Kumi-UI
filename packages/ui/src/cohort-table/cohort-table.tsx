@@ -88,8 +88,12 @@ function CohortTable({
               </TableRow>
             </TableHeader>
             <TableBody>
-              {rows.map((row) => (
-                <TableRow key={row.id}>
+              {rows.map((row, rowIndex) => (
+                <TableRow
+                  key={row.id}
+                  className="s02-overlay-in motion-reduce:animate-none"
+                  style={{ animationDelay: `${Math.min(rowIndex * 30, 270)}ms` }}
+                >
                   <TableHead scope="row" className="text-foreground normal-case tracking-normal">
                     {row.label}
                   </TableHead>
@@ -104,6 +108,7 @@ function CohortTable({
                       <TableCell key={period} className="p-1">
                         <button
                           type="button"
+                          data-selected={isSelected || undefined}
                           aria-pressed={isSelected}
                           aria-label={`${row.label} cohort, ${period}, ${
                             value === null ? "not yet observed" : `${formatValue(value)} retained`
@@ -120,7 +125,7 @@ function CohortTable({
                             onCellSelect?.(selection)
                           }}
                           className={cn(
-                            "block w-full min-w-14 rounded-md px-2 py-1.5 text-center font-dotmatrix text-xs tabular-nums transition-[box-shadow,background-color] duration-150 ease-[var(--ease-snappy)] motion-reduce:transition-none outline-none hover:ring-2 hover:ring-brand/50 focus-visible:ring-3 focus-visible:ring-ring/50",
+                            "flex min-h-11 w-full min-w-14 items-center justify-center rounded-md px-2 py-1.5 text-center font-dotmatrix text-xs tabular-nums transition-[box-shadow,background-color,transform] duration-150 ease-[var(--ease-snappy)] motion-reduce:transition-none outline-none hover:ring-2 hover:ring-brand/50 focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-[0.98]",
                             value === null
                               ? "bg-muted/40 text-muted-foreground"
                               : value >= 60
@@ -162,23 +167,35 @@ function CohortTable({
             </span>
           </div>
 
-          {selected ? (
-            <p
-              className="rounded-lg border border-border/35 bg-muted/30 px-3 py-2 text-xs font-normal text-foreground"
-              role="status"
-            >
-              {selected.rowLabel} cohort, {selected.periodLabel}:{" "}
-              {selected.value === null ? (
-                "not yet observed"
-              ) : (
-                <>
-                  <span className="font-dotmatrix tabular-nums">{formatValue(selected.value)}</span>{" "}
-                  retained
-                </>
-              )}
-              .
-            </p>
-          ) : null}
+          <div
+            data-slot="cohort-table-status-reveal"
+            className={cn(
+              "grid transition-[grid-template-rows,opacity] duration-200 ease-[var(--ease-smooth)] motion-reduce:transition-none",
+              selected ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0",
+            )}
+          >
+            <div className="min-h-0 overflow-hidden">
+              {selected ? (
+                <p
+                  className="rounded-lg border border-border/35 bg-muted/30 px-3 py-2 text-xs font-normal text-foreground"
+                  role="status"
+                >
+                  {selected.rowLabel} cohort, {selected.periodLabel}:{" "}
+                  {selected.value === null ? (
+                    "not yet observed"
+                  ) : (
+                    <>
+                      <span className="font-dotmatrix tabular-nums">
+                        {formatValue(selected.value)}
+                      </span>{" "}
+                      retained
+                    </>
+                  )}
+                  .
+                </p>
+              ) : null}
+            </div>
+          </div>
         </>
       )}
     </div>

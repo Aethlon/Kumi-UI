@@ -77,14 +77,19 @@ function TimelineView({
                   aria-pressed={selected}
                   aria-label={`${event.title}${event.time ? ` at ${event.time}` : ""}`}
                   className={cn(
-                    "flex w-full min-w-0 items-start gap-3 rounded-xl px-2 py-2 text-left outline-none transition-colors duration-200 ease-[var(--ease-snappy)] hover:bg-muted/50 focus-visible:ring-3 focus-visible:ring-ring/50 motion-reduce:transition-none",
-                    selected && "bg-muted/50",
+                    "flex min-h-11 w-full min-w-0 items-start gap-3 rounded-xl px-2 py-2 text-left outline-none transition-colors duration-200 ease-[var(--ease-snappy)] hover:bg-muted/50 focus-visible:ring-3 focus-visible:ring-ring/50 active:bg-accent motion-reduce:transition-none",
+                    selected && "bg-muted/50 active:bg-accent",
                   )}
                 >
                   <span
                     aria-hidden
                     data-slot="timeline-view-marker"
-                    className={cn("relative z-10 mt-1.5 size-3 shrink-0 rounded-full border", MARKER_CLASS[status])}
+                    className={cn(
+                      "relative z-10 mt-1.5 size-3 shrink-0 rounded-full border transition-[transform,background-color,border-color] duration-[var(--duration-micro)] ease-[var(--ease-snappy)] motion-reduce:transition-none motion-reduce:transform-none",
+                      MARKER_CLASS[status],
+                      selected && "scale-110",
+                      status === "active" && "s02-breathe",
+                    )}
                   />
                   <span className="min-w-0 flex-1">
                     <span className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
@@ -119,13 +124,18 @@ function TimelineView({
         className="border-t border-border/35 px-4 py-3 text-sm font-normal text-muted-foreground"
       >
         {activeEvent ? (
-          <>
+          <span
+            key={activeEvent.id}
+            className="s02-overlay-in block motion-reduce:animate-none"
+          >
             <span className="font-semibold text-foreground">{activeEvent.title}</span>
             {activeEvent.description ? ` - ${activeEvent.description}` : null}
             {activeEvent.time ? <span className="font-dotmatrix text-xs"> ({activeEvent.time})</span> : null}
-          </>
+          </span>
         ) : (
-          "Select an event to see its summary."
+          <span key="empty" className="s02-overlay-in block motion-reduce:animate-none">
+            Select an event to see its summary.
+          </span>
         )}
       </div>
     </div>

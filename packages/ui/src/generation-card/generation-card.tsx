@@ -96,16 +96,26 @@ function GenerationCard({
           {imageLabel ? <span>{imageLabel.toUpperCase()}</span> : null}
         </p>
         <div className="flex items-center gap-1">
-          <Button type="button" size="icon-sm" variant="ghost" aria-label="Upscale generation" onClick={onUpscale}>
+          <Button type="button" size="icon-sm" variant="ghost" className="min-h-11 min-w-11" aria-label="Upscale generation" onClick={onUpscale}>
             <ArrowsOutSimple size={16} weight="light" aria-hidden />
           </Button>
-          <Button type="button" size="icon-sm" variant="ghost" aria-label="Vary generation" onClick={onVary}>
+          <Button type="button" size="icon-sm" variant="ghost" className="min-h-11 min-w-11" aria-label="Vary generation" onClick={onVary}>
             <Shuffle size={16} weight="light" aria-hidden />
           </Button>
-          <Button type="button" size="icon-sm" variant="ghost" aria-label="Download generation" onClick={onDownload}>
+          <Button type="button" size="icon-sm" variant="ghost" className="min-h-11 min-w-11" aria-label="Download generation" onClick={onDownload}>
             <DownloadSimple size={16} weight="light" aria-hidden />
           </Button>
-          <span className="ml-auto shrink-0 font-dotmatrix text-[0.6rem] whitespace-nowrap text-muted-foreground uppercase">
+          <span className="ml-auto flex shrink-0 items-center gap-1.5 font-dotmatrix text-[0.6rem] whitespace-nowrap text-muted-foreground uppercase">
+            <span
+              aria-hidden
+              data-slot="generation-card-status-dot"
+              className={cn(
+                "size-1.5 shrink-0 rounded-full transition-colors duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none",
+                status === "ready" && "bg-rx-emerald",
+                status === "loading" && "bg-rx-sky",
+                status === "failed" && "bg-rx-rose",
+              )}
+            />
             {status === "ready" ? "Ready" : status === "loading" ? "Generating" : "Failed"}
           </span>
         </div>

@@ -35,11 +35,18 @@ function GalleryView({
     const thumb = (
       <>
         {item.src ? (
-          <img src={item.src} alt={item.alt ?? ""} className="absolute inset-0 h-full w-full object-cover" />
+          <img
+            src={item.src}
+            alt={item.alt ?? ""}
+            className="absolute inset-0 h-full w-full object-cover transition-transform duration-200 ease-[var(--ease-snappy)] group-hover/gv:scale-[1.03] group-focus-within/gv:scale-[1.03] motion-reduce:transition-none"
+          />
         ) : (
           <span
             aria-hidden="true"
-            className={cn("absolute inset-0 grid place-items-center", TONE_TILE[item.tone ?? "muted"])}
+            className={cn(
+              "absolute inset-0 grid place-items-center transition-transform duration-200 ease-[var(--ease-snappy)] group-hover/gv:scale-[1.03] group-focus-within/gv:scale-[1.03] motion-reduce:transition-none",
+              TONE_TILE[item.tone ?? "muted"],
+            )}
           >
             <Image size={30} weight="light" />
           </span>
@@ -48,22 +55,24 @@ function GalleryView({
           {String(index + 1).padStart(2, "0")}
         </span>
         {selected ? (
-          <span className="absolute right-2 top-2 grid size-5 place-items-center rounded-full bg-brand text-brand-foreground">
+          <span className="s02-check-pop absolute right-2 top-2 grid size-5 place-items-center rounded-full bg-brand text-brand-foreground motion-reduce:animate-none">
             <Check size={12} weight="light" aria-hidden="true" />
           </span>
         ) : null}
       </>
     )
     const thumbClass = cn(
-      "relative block aspect-[4/3] w-full overflow-hidden bg-muted transition-[background-color] duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none",
-      interactive && "cursor-pointer focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none",
+      "relative block aspect-[4/3] w-full overflow-hidden bg-muted transition-[background-color,transform] duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none",
+      interactive &&
+        "cursor-pointer focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-[0.98]",
     )
     return (
       <figure
         key={item.id}
         data-slot="gallery-view-item"
+        data-selected={selected || undefined}
         className={cn(
-          "m-0 flex min-w-0 flex-col overflow-hidden rounded-lg border border-border/35 bg-card shadow-[var(--shadow-surface)] transition-[border-color] duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none",
+          "group/gv m-0 flex min-w-0 flex-col overflow-hidden rounded-lg border border-border/35 bg-card shadow-[var(--shadow-surface)] transition-[border-color,box-shadow] duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none",
           selected && "border-brand/60",
         )}
       >
@@ -100,7 +109,7 @@ function GalleryView({
           </div>
         )
       ) : (
-        <div data-gallery-grid="" className="grid grid-cols-2 gap-3">
+        <div data-gallery-grid="" className="s02-list-in grid grid-cols-2 gap-3">
           {items.map(renderItem)}
         </div>
       )}

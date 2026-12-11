@@ -38,3 +38,8 @@ This is the **DOM** data model: lowercase tags and attributes. `component-tree` 
 - Use it to inspect the live DOM (Elements-panel style).
 - Selecting a node lists all of its attributes below the tree.
 - Do not use it for React components (use `component-tree`) — DOM nodes answer “what markup rendered?”, not “which component?”
+
+## Interaction notes
+
+- Tree rows are 44px on touch, the caret rotates with an eased tween instead of swapping, and the selected-node detail staggers in on selection change. Arrow-key navigation is preserved. The example cycles the selected node every 2.6s via selectedId, pausing on hover/focus and handing over on interaction.
+- Living example: a calm deterministic 2.6s loop of the primary state change, paused on hover/focus, handed over permanently on interaction, timers cleaned up on unmount, and static under prefers-reduced-motion.

@@ -3,6 +3,7 @@ import { afterEach, describe, expect, it, vi } from "vitest"
 
 import { UptimeStrip } from "./uptime-strip"
 import type { UptimeStripDay } from "./uptime-strip.types"
+import Example from "./examples/uptime-strip"
 
 afterEach(cleanup)
 
@@ -35,6 +36,22 @@ describe("UptimeStrip", () => {
     fireEvent.click(cell)
     expect(onSelect).toHaveBeenCalledWith(DAYS[0], 0)
     expect(cell.getAttribute("aria-pressed")).toBe("true")
+  })
+
+  it("gives day cells a 44px touch height and fades the strip in", () => {
+    const { container } = render(<UptimeStrip days={DAYS} />)
+    const cell = container.querySelector('[data-slot="uptime-strip-cell"]')
+    expect(cell?.className).toContain("min-h-11")
+    expect(cell?.className).toContain("active:scale-95")
+    expect(container.querySelector(".s02-overlay-in")).toBeTruthy()
+  })
+
+  it("example renders the living strip with its readout", () => {
+    const { container } = render(<Example />)
+    expect(container.querySelector('[data-slot="uptime-strip"]')).toBeTruthy()
+    /* jsdom setup reports reduced motion, so the example renders static. */
+    expect(container.querySelector("[data-autoplay]")?.getAttribute("data-autoplay")).toBe("static")
+    expect(screen.getByText("Hover a day")).toBeTruthy()
   })
 
   it("renders a default 90-day sample and can hide the legend", () => {

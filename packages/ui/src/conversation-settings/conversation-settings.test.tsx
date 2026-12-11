@@ -52,6 +52,25 @@ describe("ConversationSettings", () => {
   })
 })
 
+describe("ConversationSettings summary", () => {
+  it("prints the visibility and retention summary with a state dot", () => {
+    const { container } = render(<ConversationSettings />)
+    expect(screen.getByText(/private · Forever/)).toBeTruthy()
+    const summary = container.querySelector('[data-slot="conversation-settings"]')
+    expect(summary?.textContent).toContain("private")
+    const dot = summary?.querySelector("span[aria-hidden].rounded-full")
+    expect(dot?.className).toContain("bg-muted-foreground/50")
+  })
+
+  it("gives setting rows a 44px minimum height and a hover tint", () => {
+    const { container } = render(<ConversationSettings />)
+    const row = container.querySelector('[data-slot="conversation-settings-row"]')
+    expect(row?.className).toContain("min-h-11")
+    expect(row?.className).toContain("hover:bg-muted/40")
+    expect(row?.className).toContain("focus-within:bg-muted/40")
+  })
+})
+
 describe("ConversationSettingsExample", () => {
   it("reflects pin state in the panel", () => {
     render(<Example />)

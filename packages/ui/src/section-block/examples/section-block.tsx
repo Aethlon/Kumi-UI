@@ -1,79 +1,76 @@
 import * as React from "react"
-import { cn } from "@kumi/utils"
 
 import { SectionBlock } from "@kumi/ui/section-block"
 
-type Align = "start" | "center"
-type Surface = "default" | "muted" | "accent"
+/* Living preview: deterministic 2.6s autoplay of the primary state change.
+   Pauses on hover/focus, hands over permanently on first interaction,
+   static under prefers-reduced-motion. Timers cleaned up on unmount. */
+function useLivingLoop(step: () => void, intervalMs = 2600) {
+  const stepRef = React.useRef(step)
+  stepRef.current = step
+  const [paused, setPaused] = React.useState(false)
+  const [engaged, setEngaged] = React.useState(false)
+  const [reduced, setReduced] = React.useState(false)
 
-const toggleClassName = (active: boolean) =>
-  cn(
-    "inline-flex min-h-8 items-center rounded-md border border-border/35 px-3 text-sm font-normal transition-colors duration-150 ease-[var(--ease-snappy)] outline-none focus-visible:ring-3 focus-visible:ring-ring/50 motion-reduce:transition-none",
-    active
-      ? "bg-accent text-accent-foreground"
-      : "bg-background text-muted-foreground hover:bg-accent/70 hover:text-foreground",
-  )
+  React.useEffect(() => {
+    const query = window.matchMedia?.("(prefers-reduced-motion: reduce)")
+    if (!query) return undefined
+    const sync = () => setReduced(query.matches)
+    sync()
+    query.addEventListener?.("change", sync)
+    return () => query.removeEventListener?.("change", sync)
+  }, [])
+
+  React.useEffect(() => {
+    if (paused || engaged || reduced) return undefined
+    const timer = window.setInterval(() => stepRef.current(), intervalMs)
+    return () => window.clearInterval(timer)
+  }, [paused, engaged, reduced, intervalMs])
+
+  const handOver = () => setEngaged(true)
+
+  return {
+    handOver,
+    loopProps: {
+      "data-autoplay": engaged ? "handed-over" : reduced ? "static" : paused ? "paused" : "on",
+      onPointerEnter: () => setPaused(true),
+      onPointerLeave: () => setPaused(false),
+      onFocusCapture: () => setPaused(true),
+      onBlurCapture: (event: React.FocusEvent) => {
+        if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setPaused(false)
+      },
+      onPointerDown: handOver,
+      onKeyDown: (event: React.KeyboardEvent) => {
+        if (event.key !== "Tab") handOver()
+      },
+    },
+  }
+}
+
+type Stage = { align: "start" | "center"; surface: "default" | "muted" | "accent" }
+
+const STAGES: Stage[] = [
+  { align: "start", surface: "default" },
+  { align: "center", surface: "default" },
+  { align: "center", surface: "muted" },
+  { align: "start", surface: "accent" },
+]
 
 export function SectionBlockExample() {
-  const [align, setAlign] = React.useState<Align>("start")
-  const [surface, setSurface] = React.useState<Surface>("default")
+  const [stage, setStage] = React.useState(0)
+  const loop = useLivingLoop(() => setStage((value) => (value + 1) % STAGES.length))
+  const current = STAGES[stage] ?? STAGES[0]
 
   return (
-    <div className="flex w-full max-w-3xl flex-col gap-4">
-      <div className="flex flex-wrap items-center gap-2" role="group" aria-label="Section alignment">
-        <span className="font-dotmatrix text-xs text-muted-foreground uppercase">Align</span>
-        <button
-          type="button"
-          aria-pressed={align === "start"}
-          onClick={() => setAlign("start")}
-          className={toggleClassName(align === "start")}
-        >
-          Start
-        </button>
-        <button
-          type="button"
-          aria-pressed={align === "center"}
-          onClick={() => setAlign("center")}
-          className={toggleClassName(align === "center")}
-        >
-          Center
-        </button>
-      </div>
-      <div className="flex flex-wrap items-center gap-2" role="group" aria-label="Section surface">
-        <span className="font-dotmatrix text-xs text-muted-foreground uppercase">Surface</span>
-        <button
-          type="button"
-          aria-pressed={surface === "default"}
-          onClick={() => setSurface("default")}
-          className={toggleClassName(surface === "default")}
-        >
-          Default
-        </button>
-        <button
-          type="button"
-          aria-pressed={surface === "muted"}
-          onClick={() => setSurface("muted")}
-          className={toggleClassName(surface === "muted")}
-        >
-          Muted
-        </button>
-        <button
-          type="button"
-          aria-pressed={surface === "accent"}
-          onClick={() => setSurface("accent")}
-          className={toggleClassName(surface === "accent")}
-        >
-          Accent
-        </button>
-      </div>
+    <div {...loop.loopProps} className="flex w-full max-w-3xl flex-col gap-4">
       <SectionBlock
         id="section-block-example"
         eyebrow="Overview"
         sectionId="01"
         heading="A page section, composed"
         description="Eyebrow, heading, and description form the header; anything placed here becomes the section content."
-        align={align}
-        surface={surface}
+        align={current.align}
+        surface={current.surface}
       >
         <div className="grid gap-3 sm:grid-cols-3">
           {["Alpha", "Beta", "Gamma"].map((label) => (
@@ -86,6 +83,9 @@ export function SectionBlockExample() {
           ))}
         </div>
       </SectionBlock>
+      <p aria-live="polite" className="font-dotmatrix text-xs text-muted-foreground">
+        ALIGN / {current.align.toUpperCase()} · SURFACE / {current.surface.toUpperCase()}
+      </p>
     </div>
   )
 }

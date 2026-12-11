@@ -96,6 +96,7 @@ function RolloutBar({
             type="button"
             size="icon-xs"
             variant="outline"
+            className="min-h-11 min-w-11"
             aria-label={`Decrease rollout by ${step}`}
             disabled={disabled || current <= min}
             onClick={() => set(current - step)}
@@ -112,7 +113,7 @@ function RolloutBar({
               aria-label={`Set rollout to ${preset}%`}
               disabled={disabled}
               onClick={() => set(preset)}
-              className="font-dotmatrix tabular-nums"
+              className="min-h-11 min-w-11 font-dotmatrix tabular-nums"
             >
               {preset}%
             </Button>
@@ -121,6 +122,7 @@ function RolloutBar({
             type="button"
             size="icon-xs"
             variant="outline"
+            className="min-h-11 min-w-11"
             aria-label={`Increase rollout by ${step}`}
             disabled={disabled || current >= max}
             onClick={() => set(current + step)}

@@ -23,11 +23,59 @@ const items = [
   { id: "settings", label: "Settings", href: "/settings", icon: <Gear weight="light" /> },
 ]
 
+/* Living preview: a calm autoplay of the primary state change. It pauses on
+   hover/focus, hands over permanently on the first user interaction, and
+   stays static under prefers-reduced-motion. */
+function useLivingLoop(step: () => void, intervalMs = 2600) {
+  const stepRef = React.useRef(step)
+  stepRef.current = step
+  const [paused, setPaused] = React.useState(false)
+  const [engaged, setEngaged] = React.useState(false)
+  const [reduced, setReduced] = React.useState(false)
+
+  React.useEffect(() => {
+    const query = window.matchMedia?.("(prefers-reduced-motion: reduce)")
+    if (!query) return
+    const sync = () => setReduced(query.matches)
+    sync()
+    query.addEventListener?.("change", sync)
+    return () => query.removeEventListener?.("change", sync)
+  }, [])
+
+  React.useEffect(() => {
+    if (paused || engaged || reduced) return
+    const timer = window.setInterval(() => stepRef.current(), intervalMs)
+    return () => window.clearInterval(timer)
+  }, [paused, engaged, reduced, intervalMs])
+
+  const handOver = () => setEngaged(true)
+
+  return {
+    loopProps: {
+      "data-autoplay": engaged ? "handed-over" : reduced ? "static" : paused ? "paused" : "on",
+      onPointerEnter: () => setPaused(true),
+      onPointerLeave: () => setPaused(false),
+      onFocusCapture: () => setPaused(true),
+      onBlurCapture: () => setPaused(false),
+      onPointerDown: handOver,
+      onKeyDown: (event: React.KeyboardEvent) => {
+        if (event.key !== "Tab") handOver()
+      },
+    },
+  }
+}
+
 export default function NavItemDemo() {
   const [current, setCurrent] = React.useState("inbox")
+  const loop = useLivingLoop(() => {
+    setCurrent((value) => {
+      const index = items.findIndex((item) => item.id === value)
+      return items[(index + 1) % items.length].id
+    })
+  })
 
   return (
-    <div className="grid w-full max-w-xs gap-3">
+    <div {...loop.loopProps} className="grid w-full max-w-xs gap-3">
       <ul className="grid gap-1" aria-label="Demo">
         {items.map((item) => (
           <li key={item.id}>
@@ -47,7 +95,7 @@ export default function NavItemDemo() {
           </li>
         ))}
       </ul>
-      <p className="font-dotmatrix text-xs text-muted-foreground">
+      <p aria-live="polite" className="font-dotmatrix text-xs text-muted-foreground">
         ACTIVE / {current.toUpperCase()}
       </p>
     </div>

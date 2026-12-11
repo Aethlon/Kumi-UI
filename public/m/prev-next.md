@@ -31,3 +31,8 @@ Paired previous/next actions: a secondary Previous button on the left, a primary
 
 - Do label sides with their destination titles when available.
 - Don't hide a side with CSS; pass `false` or a disabled side instead.
+
+## Interaction
+
+- Sides inherit Button's eased hover/focus/press states and 44px coarse-pointer targets; disabled sides are explicit (`disabled:` / `aria-disabled`).
+- In the example the current page cross-fades between steps (`s02-list-in` on the page card); the demo autoplays the page index every 2.6s, pauses on hover/focus, and hands over permanently on first interaction. Under reduced motion it stays static and user-driven.

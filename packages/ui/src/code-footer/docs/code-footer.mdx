@@ -32,6 +32,12 @@ import { CodeFooter } from "@kumi/ui/code-footer"
 - Counts are plain text and only rendered when known — an empty footer with a caret readout is valid.
 - The caret readout is deliberately not `aria-live` (it changes on every keystroke in a real editor).
 
+## Motion & touch
+
+- Caret and count readouts fade (`s02-overlay-in`) when their value changes, so a moving cursor never jumps silently; every number stays printed text.
+- The bar wraps its segments inside the card at 390px with no horizontal overflow; `density="compact"` tightens the segment gap.
+- The example autoplays a calm 2.6s cycle of the cursor line, pauses on hover/focus, hands over permanently on interaction, and stays static under `prefers-reduced-motion`.
+
 ## Do / Don't
 
 - Do pass editor caret state through `cursorLine`/`cursorColumn` and let `code` derive the counts.

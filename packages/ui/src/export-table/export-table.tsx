@@ -1,6 +1,6 @@
 import * as React from "react"
 
-import { CheckIcon, CopyIcon } from "@kumi/icons"
+import { CheckIcon, ChevronRightIcon, CopyIcon } from "@kumi/icons"
 import { cn } from "@kumi/utils"
 
 import { Badge } from "../badge/badge"
@@ -9,6 +9,15 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from ".
 import { exportTableVariants, type ExportTableVariantProps } from "./export-table.variants"
 import type { ExportTableColumn, ExportTableProps, ExportTableRow } from "./export-table.types"
 
+function statusDotClass(content: React.ReactNode) {
+  const text =
+    typeof content === "string" || typeof content === "number" ? String(content).toLowerCase() : ""
+  if (/(live|online|complete|done|success|healthy|pass)/.test(text)) return "bg-rx-emerald"
+  if (/(paus|pend|standby|warn|at-risk|risk|slow)/.test(text)) return "bg-rx-amber"
+  if (/(fail|error|offline|down|critical|fault)/.test(text)) return "bg-rx-rose"
+  return "bg-rx-sky"
+}
+
 function CellValue({ column, row }: { column: ExportTableColumn; row: ExportTableRow }) {
   if (column.render) return <>{column.render(row)}</>
   const value = row[column.key]
@@ -16,6 +25,7 @@ function CellValue({ column, row }: { column: ExportTableColumn; row: ExportTabl
   if (column.kind === "status") {
     return (
       <Badge variant="outline" className="font-dotmatrix">
+        <span aria-hidden className={cn("size-1.5 shrink-0 rounded-full", statusDotClass(content))} />
         {content}
       </Badge>
     )
@@ -66,7 +76,15 @@ function ExportTable({
   ...props
 }: ExportTableProps & ExportTableVariantProps) {
   const [status, setStatus] = React.useState<string | null>(null)
+  const [previewOpen, setPreviewOpen] = React.useState(false)
+  const previewId = React.useId().replace(/[^a-zA-Z0-9_-]/g, "")
   const csv = React.useMemo(() => buildCsv(columns, rows), [columns, rows])
+  const copied = status !== null && status.startsWith("CSV copied")
+
+  /* A data change invalidates the previous copy report. */
+  React.useEffect(() => {
+    setStatus(null)
+  }, [csv])
 
   async function copyCsv() {
     onCopyCsv?.(csv, rows)
@@ -84,16 +102,29 @@ function ExportTable({
   return (
     <div data-slot="export-table" className={cn(exportTableVariants({ variant, size }), className)} {...props}>
       <div className="flex flex-wrap items-center justify-between gap-2 px-4 py-3">
-        <p aria-live="polite" className="font-dotmatrix text-[0.7rem] tracking-wide text-muted-foreground uppercase">
+        <p
+          key={status ?? `${rows.length} rows`}
+          aria-live="polite"
+          className="s02-pop-in font-dotmatrix text-[0.7rem] tracking-wide text-muted-foreground uppercase motion-reduce:animate-none"
+        >
           {status ?? `${pad(rows.length)} rows`}
         </p>
-        <Button type="button" size="sm" variant="outline" onClick={() => void copyCsv()} disabled={rows.length === 0}>
-          {status && status.startsWith("CSV copied") ? (
-            <CheckIcon aria-hidden data-icon="inline-start" />
-          ) : (
-            <CopyIcon aria-hidden data-icon="inline-start" />
-          )}
-          {status && status.startsWith("CSV copied") ? copiedLabel : copyLabel}
+        <Button
+          type="button"
+          size="sm"
+          variant="outline"
+          aria-pressed={copied}
+          onClick={() => void copyCsv()}
+          disabled={rows.length === 0}
+        >
+          <span key={copied ? "check" : "copy"} className="s02-pop-in inline-flex motion-reduce:animate-none">
+            {copied ? (
+              <CheckIcon aria-hidden data-icon="inline-start" />
+            ) : (
+              <CopyIcon aria-hidden data-icon="inline-start" />
+            )}
+          </span>
+          {copied ? copiedLabel : copyLabel}
         </Button>
       </div>
       <div className="border-t border-border/35">
@@ -108,7 +139,7 @@ function ExportTable({
               ))}
             </TableRow>
           </TableHeader>
-          <TableBody>
+          <TableBody className="s02-list-in">
             {rows.length === 0 ? (
               <TableRow>
                 <TableCell colSpan={columns.length} className="py-6 text-center text-muted-foreground">
@@ -130,17 +161,44 @@ function ExportTable({
         </Table>
       </div>
       {showPreview ? (
-        <details data-slot="export-table-preview-wrap" className="border-t border-border/35">
-          <summary className="cursor-pointer px-4 py-2.5 text-sm font-normal text-muted-foreground outline-none transition-colors duration-200 ease-[var(--ease-snappy)] hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 motion-reduce:transition-none">
-            CSV payload
-          </summary>
-          <pre
-            data-slot="export-table-preview"
-            className="max-h-36 overflow-auto px-4 pb-3 font-dotmatrix text-xs whitespace-pre text-muted-foreground"
+        <div data-slot="export-table-preview-wrap" className="border-t border-border/35">
+          <button
+            type="button"
+            aria-expanded={previewOpen}
+            aria-controls={`export-table-preview-${previewId}`}
+            onClick={() => setPreviewOpen((open) => !open)}
+            className="flex min-h-11 w-full touch-manipulation items-center gap-1.5 px-4 py-2.5 text-left text-sm font-normal text-muted-foreground outline-none transition-[background-color,color,transform] duration-200 ease-[var(--ease-snappy)] hover:bg-muted/40 hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-[0.99] motion-reduce:transition-none"
           >
-            {csv}
-          </pre>
-        </details>
+            <ChevronRightIcon
+              aria-hidden
+              className={cn(
+                "size-4 shrink-0 transition-transform duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none",
+                previewOpen && "rotate-90",
+              )}
+            />
+            CSV payload
+          </button>
+          <div
+            id={`export-table-preview-${previewId}`}
+            data-slot="export-table-preview-region"
+            data-open={previewOpen || undefined}
+            aria-hidden={!previewOpen || undefined}
+            inert={!previewOpen || undefined}
+            className={cn(
+              "grid transition-[grid-template-rows,opacity] duration-200 ease-[var(--ease-smooth)] motion-reduce:transition-none",
+              previewOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0",
+            )}
+          >
+            <div className="min-h-0 overflow-hidden">
+              <pre
+                data-slot="export-table-preview"
+                className="max-h-36 overflow-auto overscroll-contain px-4 pb-3 font-dotmatrix text-xs whitespace-pre text-muted-foreground"
+              >
+                {csv}
+              </pre>
+            </div>
+          </div>
+        </div>
       ) : null}
     </div>
   )

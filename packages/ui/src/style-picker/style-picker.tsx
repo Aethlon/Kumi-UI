@@ -62,7 +62,7 @@ function StylePicker({
               onClick={() => choose(option.id)}
               data-slot="style-picker-option"
               className={cn(
-                "flex min-w-0 cursor-pointer flex-col gap-2 rounded-lg border p-2.5 text-left transition-[border-color,background-color,transform] duration-150 ease-[var(--ease-snappy)] outline-none focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-[0.98] disabled:pointer-events-none disabled:opacity-50",
+                "flex min-h-11 min-w-0 cursor-pointer flex-col gap-2 rounded-lg border p-2.5 text-left transition-[border-color,background-color,transform] duration-150 ease-[var(--ease-snappy)] outline-none focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-[0.98] motion-reduce:transition-none motion-reduce:active:scale-100 disabled:pointer-events-none disabled:opacity-50",
                 selected ? "border-brand/60 bg-accent/60" : "border-border/35 bg-card hover:border-border hover:bg-accent/40",
               )}
             >

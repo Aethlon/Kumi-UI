@@ -39,3 +39,7 @@ Throughput rate bar with a saturation tick, showing current rate against peak ca
 - Do keep threshold tones spare: brand normally, amber near a limit, rose only past it.
 - Don't convey state by colour alone; the footer text always restates it.
 - Don't use more than one of these bars to represent the same underlying number.
+
+## Motion
+
+The fill grows from zero once on mount and tweens between values with --ease-smooth; the tone word (Within peak / Near saturation / Saturated) is printed with a matching dot. The docs example cycles rates every 2.6s, pauses on hover/focus, hands over on first press, and is static under reduced motion.

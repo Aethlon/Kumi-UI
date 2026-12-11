@@ -67,3 +67,4 @@ export default function SegmentedControlDemo() {
 - The selection indicator glides between segments with a snappy eased tween (250ms) - including under `prefers-reduced-motion`, where it renders statically instead.
 - Segments press at scale(0.98) over 120ms and are 44px tall on touch widths.
 - The current value is exposed as `data-value` on the group alongside `aria-pressed` on each segment.
+- The example autoplays the selection every 2.6s, pauses on hover/focus, and hands over permanently on first interaction; under `prefers-reduced-motion` it renders a static, user-driven state.

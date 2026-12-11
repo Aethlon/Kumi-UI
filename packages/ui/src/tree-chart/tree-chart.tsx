@@ -150,7 +150,7 @@ function TreeChart({
                   aria-expanded={expanded}
                   data-expand-toggle={node.id}
                   onClick={() => toggleExpanded(node.id)}
-                  className="flex size-6 shrink-0 items-center justify-center rounded-md text-muted-foreground transition-[background-color,color,transform] duration-[var(--duration-micro)] ease-[var(--ease-snappy)] hover:bg-accent hover:text-foreground focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-none"
+                  className="flex size-11 shrink-0 items-center justify-center rounded-md text-muted-foreground transition-[background-color,color,transform] duration-[var(--duration-micro)] ease-[var(--ease-snappy)] hover:bg-accent hover:text-foreground focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-none active:scale-[0.98] motion-reduce:transition-none motion-reduce:active:scale-100 sm:size-6"
                 >
                   <CaretRight
                     size={14}
@@ -163,7 +163,7 @@ function TreeChart({
                   />
                 </button>
               ) : (
-                <span aria-hidden className="size-6 shrink-0" />
+                <span aria-hidden className="size-11 shrink-0 sm:size-6" />
               )}
               <button
                 type="button"
@@ -176,10 +176,10 @@ function TreeChart({
                   if (hasChildren) toggleExpanded(node.id)
                 }}
                 className={cn(
-                  "flex min-w-0 flex-1 items-center gap-2 rounded-md px-2 py-1.5 text-left font-normal transition-[background-color,color] duration-[var(--duration-micro)] ease-[var(--ease-snappy)] focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-none",
+                  "flex min-h-11 min-w-0 flex-1 items-center gap-2 rounded-md px-2 py-1.5 text-left font-normal transition-[background-color,color] duration-[var(--duration-micro)] ease-[var(--ease-snappy)] focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-none motion-reduce:transition-none sm:min-h-9",
                   selected
-                    ? "bg-accent text-foreground"
-                    : "text-foreground hover:bg-accent/60",
+                    ? "bg-accent text-foreground active:bg-accent"
+                    : "text-foreground hover:bg-accent/60 active:bg-accent",
                 )}
               >
                 <span className="truncate">{node.label}</span>
@@ -200,7 +200,20 @@ function TreeChart({
                 ) : null}
               </button>
             </div>
-            {hasChildren && expanded ? renderNodes(node.children ?? [], depth + 1) : null}
+            {hasChildren ? (
+              <div
+                data-slot="tree-chart-branch"
+                data-open={expanded || undefined}
+                inert={!expanded}
+                aria-hidden={!expanded}
+                className={cn(
+                  "grid transition-[grid-template-rows,opacity] duration-[var(--duration-layout)] ease-[var(--ease-smooth)] motion-reduce:transition-none",
+                  expanded ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0",
+                )}
+              >
+                <div className="min-h-0 overflow-hidden">{renderNodes(node.children ?? [], depth + 1)}</div>
+              </div>
+            ) : null}
           </li>
         )
       })}

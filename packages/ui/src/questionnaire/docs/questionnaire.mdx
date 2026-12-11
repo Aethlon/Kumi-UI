@@ -50,7 +50,10 @@ question skippable.
 
 Progress is an announced progressbar with a "Question n of m" caption. Choice
 rows use real radio inputs, ratings are pressed-state buttons, and validation
-errors are `role="alert"` text linked to the field where applicable.
+errors are `role="alert"` text linked to the field where applicable. Step
+content and the submit summary stage in with `s02-list-in`, the progress fill
+tweens its width, options grow to 44px on coarse pointers, and every
+animation collapses to its end state under `prefers-reduced-motion`.
 
 ## Do / Don't
 

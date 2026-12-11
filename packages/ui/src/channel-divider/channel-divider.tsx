@@ -62,7 +62,10 @@ function ChannelDivider({
         ) : null}
         {safeUnread > 0 ? (
           <Badge variant="secondary" className="font-dotmatrix text-rx-rose" aria-hidden>
-            {safeUnread}
+            {/* Keyed by count: a changed total re-pops so the delta reads. */}
+            <span key={safeUnread} className="s02-check-pop inline-block">
+              {safeUnread}
+            </span>
           </Badge>
         ) : null}
         {onAction && actionLabel ? (

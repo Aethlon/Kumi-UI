@@ -1,6 +1,6 @@
 # Audio waveform
 
-Voice waveform bars with a playing breathe state. Generative components render agent-returned interfaces and artifacts inside chat.
+Voice waveform bars with a playing breathe state. Bars are brand-coloured while playing and muted when paused; the state is also named in the accessible label.
 
 ## Installation
 
@@ -28,34 +28,34 @@ export default function AudioWaveformDemo() {
 
 ## API
 
-- `className` — string. Additional classes merged onto the root element.
-- `children` — ReactNode. Content rendered inside the component, where it accepts children.
-- Native props — standard HTML attributes for the underlying element (such as `id`, `aria-label`, and event handlers) are forwarded where the component renders a native element.
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `data` | `number[]` | — | Bar amplitudes; heights scale to the largest value |
+| `playing` | `boolean` | `false` | Brand bars with a slow breathe loop; also exposed as `data-playing` |
+| `label` | `string` | `"Audio waveform"` | Base accessible name; the spoken name appends `, playing` or `, paused` |
+| `className` | `string` | — | Additional classes merged onto the root |
 
 ## Accessibility
 
-- Generated content keeps a labelled container; interactive results announce their state in text.
-- Version labels are real text, so a revision is never identified by position alone.
-- Interactive elements keep a visible focus-visible ring — it is never removed.
-- Icon-only controls carry an aria-label, and state is never conveyed by color alone.
-- Keyboard: `Tab` — Reach the artifact's controls.
+- The root is `role="img"` with a label that names the playing state in words — colour and motion never carry state alone.
+- Bars are `aria-hidden` decoration; set `label` to describe the clip (e.g. the voice-note title).
 
 ## Motion
 
-- Artifacts enter once with ease-smooth; interactive widgets keep state changes to opacity and color.
-- Playing / breathing states are slow alive cues, disabled under reduced-motion.
-- Transitions are eased tweens only — never spring physics.
+- The waveform enters once with a staged pop (`s02-pop-in`); bar height tweens over 300ms with `--ease-smooth` when `data` changes.
+- While `playing`, bars breathe (`s02-breathe`) with a capped per-bar phase delay (≤720ms of offset, looping). All of it collapses to the static end state under `prefers-reduced-motion`.
 
 ## When to use
 
-- Agent-returned interfaces inside chat.
-- Artifacts are versioned: label the revision.
+- A compact voice/activity indicator inside chat, messages, or generated audio cards.
 
 ## When not to use
 
-- When a plain answer is clearer — generated UI is for interactive results.
+- Seeking or playback control — use `audio-card` for a scrubbable transport.
+- Long-form audio analysis — `audio-waveform` is a glanceable indicator, not a waveform editor.
 
 ## Related
 
-- [`image-viewer`](#/docs/image-viewer) — Image viewer
+- [`audio-card`](#/docs/audio-card) — Audio card
+- [`audio-player-card`](#/docs/audio-player-card) — Audio player card
 - [`document-viewer`](#/docs/document-viewer) — Document viewer

@@ -1,9 +1,15 @@
-/* Generated smoke test: renders the canonical example from ./examples in
-   jsdom and checks that its aria references resolve. Regenerate with
-   node tooling/scripts/generate-contract-modules.mjs. */
-import { render } from "@testing-library/react"
+/* Smoke test over the canonical example plus interaction/state assertions
+   (never animation timing). */
+import { render, screen } from "@testing-library/react"
 import { describe, expect, it } from "vitest"
 
+import {
+  Breadcrumb,
+  BreadcrumbItem,
+  BreadcrumbLink,
+  BreadcrumbList,
+  BreadcrumbPage,
+} from "./breadcrumb"
 import Example from "./examples/breadcrumb"
 
 const Story = () => <Example />
@@ -26,5 +32,32 @@ describe("breadcrumb", () => {
         }
       }
     }
+  })
+
+  it("marks the current page and gives links a focus ring and 44px coarse target", () => {
+    render(
+      <Breadcrumb>
+        <BreadcrumbList>
+          <BreadcrumbItem>
+            <BreadcrumbLink href="#relays">Relays</BreadcrumbLink>
+          </BreadcrumbItem>
+          <BreadcrumbItem>
+            <BreadcrumbPage>Telemetry</BreadcrumbPage>
+          </BreadcrumbItem>
+        </BreadcrumbList>
+      </Breadcrumb>,
+    )
+    expect(screen.getByText("Telemetry").getAttribute("aria-current")).toBe("page")
+    const link = screen.getByRole("link", { name: "Relays" })
+    expect(link.className).toContain("focus-visible:ring-3")
+    expect(link.className).toContain("pointer-coarse:min-h-11")
+    expect(link.className).toContain("duration-150")
+    expect(link.className).toContain("hover:underline")
+  })
+
+  it("example readout tracks the current page", () => {
+    render(<Story />)
+    expect(screen.getByText("PAGE / TELEMETRY")).toBeTruthy()
+    expect(screen.getByText("Telemetry").getAttribute("aria-current")).toBe("page")
   })
 })

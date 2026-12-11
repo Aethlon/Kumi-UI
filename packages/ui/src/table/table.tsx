@@ -72,12 +72,15 @@ function TableFooter({ className, ...props }: React.ComponentProps<"tfoot">) {
   )
 }
 
-function TableRow({ className, ...props }: React.ComponentProps<"tr">) {
+function TableRow({ className, onClick, ...props }: React.ComponentProps<"tr">) {
   return (
     <tr
       data-slot="table-row"
+      data-interactive={onClick ? true : undefined}
+      onClick={onClick}
       className={cn(
-        "group/row relative transition-colors duration-[var(--duration-micro)] ease-[var(--ease-snappy)] hover:bg-muted/30 focus-within:bg-muted/30 data-[state=selected]:bg-brand/10 data-[state=selected]:hover:bg-brand/10",
+        "group/row relative transition-colors duration-[var(--duration-micro)] ease-[var(--ease-snappy)] hover:bg-muted/30 focus-within:bg-muted/30 data-[state=selected]:bg-brand/10 data-[state=selected]:hover:bg-brand/10 motion-reduce:transition-none",
+        onClick && "cursor-pointer active:bg-accent/60",
         className,
       )}
       {...props}
@@ -90,7 +93,7 @@ function TableHead({ className, ...props }: React.ComponentProps<"th">) {
     <th
       data-slot="table-head"
       className={cn(
-        "h-9 px-3 text-left align-middle text-micro font-normal whitespace-nowrap transition-colors duration-[var(--duration-micro)] ease-[var(--ease-snappy)] [&:has(button)]:hover:text-foreground [&:has([role=checkbox])]:w-8 [&:has([role=checkbox])]:pr-0 [&[data-align=right]]:text-right",
+        "h-9 px-3 text-left align-middle text-micro font-normal whitespace-nowrap transition-colors duration-[var(--duration-micro)] ease-[var(--ease-snappy)] motion-reduce:transition-none [&:has(button)]:hover:text-foreground [&:has([role=checkbox])]:w-8 [&:has([role=checkbox])]:pr-0 [&[data-align=right]]:text-right",
         className,
       )}
       {...props}

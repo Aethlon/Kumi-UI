@@ -15,7 +15,7 @@ const WORDS: WordCloudWord[] = [
   { text: "metrics", weight: 9 },
 ]
 
-const LOOP_MS = 2800
+const LOOP_MS = 2600
 
 function usePrefersReducedMotion(): boolean {
   const [reduced, setReduced] = React.useState(false)
@@ -30,7 +30,7 @@ function usePrefersReducedMotion(): boolean {
   return reduced
 }
 
-/* Living example: selection walks the cloud on a calm 2.8s loop so the sheen
+/* Living example: selection walks the cloud on a calm 2.6s loop so the sheen
    and the weight readout replay; hover/focus pauses it, and selecting a word
    hands the demo over to the user for good. Reduced motion pins the first
    word with no loop. */

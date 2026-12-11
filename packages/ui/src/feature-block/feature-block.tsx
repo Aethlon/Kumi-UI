@@ -94,7 +94,7 @@ function FeatureBlock({
       {hasGrid ? (
         <ul
           data-slot="feature-block-grid"
-          className={cn(featureBlockGridVariants({ columns }), gridClassName)}
+          className={cn(featureBlockGridVariants({ columns }), "s02-list-in motion-reduce:[&>*]:animate-none motion-reduce:[&>*]:opacity-100", gridClassName)}
         >
           {children !== undefined
             ? children

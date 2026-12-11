@@ -46,4 +46,16 @@ describe("env-viewer-pro", () => {
     expect(screen.getByText("DATABASE_URL")).toBeTruthy()
     expect(screen.queryByText("APP_ENV")).toBeNull()
   })
+
+  it("exposes reveal state, touch targets, and the value fade state", () => {
+    const { container } = render(<EnvViewerPro variables={variables} />)
+    expect(container.querySelector('[class*="s02-overlay-in"]')).toBeTruthy()
+    const reveal = screen.getByRole("button", { name: "Reveal WEBHOOK_SECRET" })
+    expect(reveal.className).toContain("min-h-11")
+    expect(reveal.getAttribute("aria-pressed")).toBe("false")
+    fireEvent.click(reveal)
+    expect(screen.getByRole("button", { name: "Hide WEBHOOK_SECRET" }).getAttribute("aria-pressed")).toBe("true")
+    const copy = screen.getByRole("button", { name: "Copy WEBHOOK_SECRET" })
+    expect(copy.className).toContain("min-h-11")
+  })
 })

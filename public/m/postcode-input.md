@@ -48,3 +48,9 @@ import { PostcodeInput } from "@kumi/ui/postcode-input"
 
 - Do validate on blur and keep the formatted value in state so consumers store the canonical form.
 - Don't widen the pattern set silently — switch `country` (or pass the right pattern) instead.
+
+## Micro-interactions
+
+- The input is 44px tall on touch widths; the country badge re-keys and pops in when the pattern switches.
+- A valid postcode pops the emerald check in **with the printed readout** (`US · VALID · 94105`) — color never stands alone; the root exposes `data-valid`. Errors pop in once with `role="alert"`.
+- The example autoplays a calm 2.6s loop through US → UK → IN → empty; it pauses on hover/focus, hands over permanently on interaction, and stays static under `prefers-reduced-motion`.

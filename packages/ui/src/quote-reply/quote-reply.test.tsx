@@ -15,6 +15,33 @@ describe("quote-reply", () => {
     expect(container).toBeTruthy()
   })
 
+  it("example stays static under reduced motion (jsdom default)", () => {
+    const { container } = render(<Story />)
+    expect(container.querySelector("[data-autoplay]")?.getAttribute("data-autoplay")).toBe(
+      "static"
+    )
+    expect(screen.getByText("Maya Chen")).toBeTruthy()
+  })
+
+  it("example hands over permanently on interaction", () => {
+    const original = window.matchMedia
+    window.matchMedia = ((query: string) => ({
+      ...original(query),
+      matches: false,
+    })) as typeof window.matchMedia
+    try {
+      const { container } = render(<Story />)
+      const stage = container.querySelector("[data-autoplay]")
+      expect(stage?.getAttribute("data-autoplay")).toBe("on")
+      fireEvent.mouseEnter(stage as Element)
+      expect(stage?.getAttribute("data-autoplay")).toBe("paused")
+      fireEvent.pointerDown(stage as Element)
+      expect(stage?.getAttribute("data-autoplay")).toBe("handed-over")
+    } finally {
+      window.matchMedia = original
+    }
+  })
+
   it("keeps aria references resolvable", () => {
     const { container } = render(<Story />)
     const attrs = ["aria-labelledby", "aria-describedby"]

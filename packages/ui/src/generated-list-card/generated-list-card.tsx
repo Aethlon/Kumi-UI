@@ -181,7 +181,7 @@ function GeneratedListCard({
           {checkedItems.length} of {items.length} items selected
         </span>
         {showRegenerate || onRegenerate ? (
-          <Button type="button" size="sm" variant="ghost" disabled={disabled} onClick={onRegenerate}>
+          <Button type="button" size="sm" variant="ghost" className="min-h-11" disabled={disabled} onClick={onRegenerate}>
             <ArrowClockwise size={16} weight="light" aria-hidden />
             Regenerate
           </Button>
@@ -193,6 +193,7 @@ function GeneratedListCard({
             variant="secondary"
             disabled={disabled || items.length === 0}
             onClick={handleCopyAll}
+            className="min-h-11"
           >
             {isCopied ? (
               <Check size={16} weight="light" aria-hidden />

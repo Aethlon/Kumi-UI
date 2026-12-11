@@ -36,6 +36,14 @@ describe("ScheduleView", () => {
     expect(screen.getByText("No schedule")).toBeTruthy()
   })
 
+  it("job rows are 44px press targets with a focus equivalent", () => {
+    render(<ScheduleView days={days} onJobClick={vi.fn()} />)
+    const job = screen.getByRole("button", { name: /nightly-report/ })
+    expect(job.className).toContain("min-h-11")
+    expect(job.className).toContain("active:scale-[0.98]")
+    expect(job.className).toContain("focus-visible:bg-accent")
+  })
+
   it("example toggles a job to done on click", () => {
     render(<Example />)
     const job = screen.getByRole("button", { name: /email-digest/ })

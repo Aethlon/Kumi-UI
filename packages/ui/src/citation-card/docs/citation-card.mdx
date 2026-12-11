@@ -40,3 +40,4 @@ import { CitationCard } from "@kumi/ui/citation-card"
 - The context toggle uses `aria-expanded`; the open link has a descriptive `aria-label`.
 - Excerpt text stays selectable and readable by assistive tech in both states.
 - Focus rings follow the library standard; no motion runs under `prefers-reduced-motion`.
+- Expanding the excerpt tweens its height open (300ms `--ease-smooth`, `aria-controls` wired to the region, `data-expanded` on the card); the toggle and source link are at least 44px tall on touch widths.

@@ -37,6 +37,13 @@ describe("NextSteps", () => {
     ).toBe("true")
   })
 
+  it("uncompleting a step clears its completed state", () => {
+    render(<NextSteps steps={STEPS} defaultCompletedIds={["owner", "draft"]} />)
+    expect(screen.getByText("2 of 3 done")).toBeTruthy()
+    fireEvent.click(screen.getByRole("checkbox", { name: /Mark step complete: Assign/ }))
+    expect(screen.getByText("1 of 3 done")).toBeTruthy()
+  })
+
   it("honours controlled completion and hides progress on request", () => {
     render(
       <NextSteps steps={STEPS} completedIds={["owner"]} showProgress={false} />,
@@ -57,12 +64,18 @@ describe("NextSteps", () => {
 })
 
 describe("NextStepsExample", () => {
-  it("updates the completion readout and resets", () => {
+  it("updates the completion readout from the checkboxes", () => {
     render(<Example />)
     fireEvent.click(screen.getAllByRole("checkbox")[0])
     fireEvent.click(screen.getAllByRole("checkbox")[2])
     expect(screen.getByText(/2 of 4 complete/)).toBeTruthy()
-    fireEvent.click(screen.getByRole("button", { name: "Reset steps" }))
-    expect(screen.getByText(/0 of 4 complete/)).toBeTruthy()
+  })
+
+  it("living example is static under reduced motion and hands over on pointer interaction", () => {
+    const { container } = render(<Example />)
+    const stage = container.querySelector("[data-autoplay]")
+    expect(stage?.getAttribute("data-autoplay")).toBe("static")
+    fireEvent.pointerDown(stage as Element)
+    expect(stage?.getAttribute("data-autoplay")).toBe("handed-over")
   })
 })

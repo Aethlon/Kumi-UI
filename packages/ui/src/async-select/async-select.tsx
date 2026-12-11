@@ -24,6 +24,10 @@ function AsyncSelect({
   const [loading, setLoading] = React.useState(false)
   const [results, setResults] = React.useState<AsyncSelectOption[]>([])
   const [highlight, setHighlight] = React.useState(0)
+  // Presence: the popup stays mounted through its exit tween (data-closed)
+  // and only unmounts once the menu-out duration has elapsed.
+  const [visible, setVisible] = React.useState(false)
+  const closeTimerRef = React.useRef<ReturnType<typeof setTimeout> | null>(null)
   const debounceRef = React.useRef<ReturnType<typeof setTimeout> | null>(null)
   const pendingRef = React.useRef<ReturnType<typeof setTimeout> | null>(null)
   const aliveRef = React.useRef(true)
@@ -38,8 +42,25 @@ function AsyncSelect({
       aliveRef.current = false
       if (debounceRef.current) clearTimeout(debounceRef.current)
       if (pendingRef.current) clearTimeout(pendingRef.current)
+      if (closeTimerRef.current) clearTimeout(closeTimerRef.current)
     }
   }, [])
+
+  React.useEffect(() => {
+    if (open) {
+      if (closeTimerRef.current) {
+        clearTimeout(closeTimerRef.current)
+        closeTimerRef.current = null
+      }
+      setVisible(true)
+      return
+    }
+    if (!visible) return
+    closeTimerRef.current = setTimeout(() => setVisible(false), 200)
+    return () => {
+      if (closeTimerRef.current) clearTimeout(closeTimerRef.current)
+    }
+  }, [open, visible])
 
   React.useEffect(() => {
     if (!open) return
@@ -71,7 +92,11 @@ function AsyncSelect({
     }
   }, [open, query, debounceMs, delayMs])
 
-  const displayValue = open ? query : selectedLabel
+  // A controlled/default value resolves its label from `options` too, so the
+  // closed input and readout show the selection even before a local commit.
+  const derivedLabel = options.find((o) => o.value === selectedValue)?.label ?? ""
+  const shownLabel = selectedLabel || derivedLabel
+  const displayValue = open ? query : shownLabel
   const rowCount = results.length
 
   function commit(option: AsyncSelectOption) {
@@ -99,7 +124,7 @@ function AsyncSelect({
     } else if (e.key === "Escape" && open) {
       e.preventDefault()
       setOpen(false)
-      setQuery(selectedLabel)
+      setQuery(shownLabel)
     }
   }
 
@@ -112,7 +137,7 @@ function AsyncSelect({
       onBlur={(e) => {
         if (!e.currentTarget.contains(e.relatedTarget as Node)) {
           setOpen(false)
-          setQuery(selectedLabel)
+          setQuery(shownLabel)
         }
       }}
     >
@@ -137,7 +162,7 @@ function AsyncSelect({
           className="pr-9"
           onFocus={() => {
             setOpen(true)
-            setQuery(selectedLabel)
+            setQuery(shownLabel)
             setHighlight(0)
           }}
           onChange={(e) => {
@@ -147,14 +172,22 @@ function AsyncSelect({
           }}
           onKeyDown={handleKeyDown}
         />
-        <ChevronDownIcon className="pointer-events-none absolute top-1/2 right-3 -translate-y-1/2 text-muted-foreground" />
-        {open && !disabled ? (
+        <ChevronDownIcon
+          aria-hidden
+          className={cn(
+            "pointer-events-none absolute top-1/2 right-3 -translate-y-1/2 text-muted-foreground transition-transform duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none",
+            open && "rotate-180",
+          )}
+        />
+        {(open || visible) && !disabled ? (
           <div
             id={listId}
             role="listbox"
             aria-label={label}
             aria-busy={loading || undefined}
-            className="absolute top-full right-0 left-0 z-10 mt-1 max-h-56 overflow-y-auto rounded-lg border border-border/35 bg-popover p-1 shadow-[var(--shadow-surface)]"
+            data-open={open || undefined}
+            data-closed={!open || undefined}
+            className="absolute top-full right-0 left-0 z-10 mt-1 max-h-56 max-w-[calc(100vw-1.5rem)] origin-top overflow-y-auto overscroll-contain rounded-lg border border-border/35 bg-popover p-1 shadow-[var(--shadow-surface)] data-open:s02-menu-in data-closed:s02-menu-out motion-reduce:animate-none"
           >
             {loading ? (
               <div role="option" aria-selected={false} aria-disabled="true" data-slot="async-select-loading" className="flex items-center gap-2 px-2 py-2 text-sm font-normal text-muted-foreground select-none">
@@ -174,12 +207,12 @@ function AsyncSelect({
                     onMouseEnter={() => setHighlight(i)}
                     onClick={() => commit(option)}
                     className={cn(
-                      "flex w-full items-center gap-2 rounded-md px-2 py-1.5 text-left text-sm font-normal transition-[background-color,color,transform] duration-150 ease-[var(--ease-snappy)] outline-none hover:bg-accent/80 hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50",
+                      "flex min-h-11 w-full touch-manipulation items-center gap-2 rounded-md px-2 py-1.5 text-left text-sm font-normal transition-[background-color,color,transform] duration-150 ease-[var(--ease-snappy)] outline-none hover:bg-accent/80 hover:text-foreground active:scale-[0.98] focus-visible:ring-3 focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50 sm:min-h-9 [&_svg]:size-4",
                       highlight === i ? "bg-accent text-foreground translate-x-0.5" : "text-muted-foreground",
                     )}
                   >
                     <span className="flex-1 truncate">{option.label}</span>
-                    {option.value === selectedValue ? <CheckIcon className="shrink-0 text-brand" /> : null}
+                    {option.value === selectedValue ? <CheckIcon aria-hidden className="s02-check-pop shrink-0 text-brand" /> : null}
                   </button>
                 ))}
                 {results.length === 0 ? (
@@ -196,7 +229,7 @@ function AsyncSelect({
         {loading ? "Searching options" : open && results.length > 0 ? `${results.length} results available` : ""}
       </span>
       {selectedValue ? (
-        <span className="font-dotmatrix text-xs text-muted-foreground">{selectedLabel.toUpperCase()}</span>
+        <span key={shownLabel} className="s02-pop-in font-dotmatrix text-xs text-muted-foreground motion-reduce:animate-none">{shownLabel.toUpperCase()}</span>
       ) : null}
     </div>
   )

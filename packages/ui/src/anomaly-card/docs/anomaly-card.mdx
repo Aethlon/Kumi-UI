@@ -53,6 +53,7 @@ export function Example() {
 ## Motion
 
 - Sparkline draw-in and colour transitions are eased and collapse under `prefers-reduced-motion`.
+- Acknowledging swaps the banner icon to an emerald check that pops in (printed "Acknowledged" state stays); observed/expected values fade when they change.
 
 ## When to use
 

@@ -29,6 +29,9 @@ export default function DockDemo() {
 
 ## API
 
+- `items` — `{ id, label, icon }[]`. Each item is a 44px button that magnifies with an eased tween on hover or focus (never spring physics).
+- `onSelect(id)` — fired when an item is activated.
+- `selectedId` / `defaultSelectedId` — controlled or initial selected item id; the selected item carries `aria-current` and a brand indicator dot beside its printed label.
 - `className` — string. Additional classes merged onto the root element.
 - `children` — ReactNode. Content rendered inside the component, where it accepts children.
 - Native props — standard HTML attributes for the underlying element (such as `id`, `aria-label`, and event handlers) are forwarded where the component renders a native element.

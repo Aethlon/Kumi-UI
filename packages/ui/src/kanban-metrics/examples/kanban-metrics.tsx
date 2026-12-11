@@ -3,6 +3,49 @@ import * as React from "react"
 import { KanbanMetrics } from "@kumi/ui/kanban-metrics"
 import type { KanbanColumnMetric } from "@kumi/ui/kanban-metrics"
 
+/* Living preview: a calm autoplay of the primary state change. It pauses on
+   hover/focus, hands over permanently on the first user interaction, and
+   stays static under prefers-reduced-motion. */
+function useLivingLoop(step: () => void, intervalMs = 2600) {
+  const stepRef = React.useRef(step)
+  stepRef.current = step
+  const [paused, setPaused] = React.useState(false)
+  const [engaged, setEngaged] = React.useState(false)
+  const [reduced, setReduced] = React.useState(false)
+
+  React.useEffect(() => {
+    const query = window.matchMedia?.("(prefers-reduced-motion: reduce)")
+    if (!query) return
+    const sync = () => setReduced(query.matches)
+    sync()
+    query.addEventListener?.("change", sync)
+    return () => query.removeEventListener?.("change", sync)
+  }, [])
+
+  React.useEffect(() => {
+    if (paused || engaged || reduced) return
+    const timer = window.setInterval(() => stepRef.current(), intervalMs)
+    return () => window.clearInterval(timer)
+  }, [paused, engaged, reduced, intervalMs])
+
+  const handOver = () => setEngaged(true)
+
+  return {
+    handOver,
+    loopProps: {
+      "data-autoplay": engaged ? "handed-over" : reduced ? "static" : paused ? "paused" : "on",
+      onPointerEnter: () => setPaused(true),
+      onPointerLeave: () => setPaused(false),
+      onFocusCapture: () => setPaused(true),
+      onBlurCapture: () => setPaused(false),
+      onPointerDown: handOver,
+      onKeyDown: (event: React.KeyboardEvent) => {
+        if (event.key !== "Tab") handOver()
+      },
+    },
+  }
+}
+
 const COLUMNS: KanbanColumnMetric[] = [
   { id: "backlog", label: "Backlog", count: 42, wipLimit: 50, throughput: 0, leadTimeDays: 18.4 },
   { id: "progress", label: "In progress", count: 9, wipLimit: 8, throughput: 6, leadTimeDays: 4.2 },
@@ -10,25 +53,27 @@ const COLUMNS: KanbanColumnMetric[] = [
   { id: "done", label: "Done", count: 18, throughput: 7, leadTimeDays: 0 },
 ]
 
+const IDS = COLUMNS.map((column) => column.id)
+
 function KanbanMetricsExample() {
-  const [showWipLimit, setShowWipLimit] = React.useState(true)
+  const [selectedId, setSelectedId] = React.useState<string>(IDS[1])
+  const indexRef = React.useRef(1)
+  const loop = useLivingLoop(() => {
+    indexRef.current = (indexRef.current + 1) % IDS.length
+    setSelectedId(IDS[indexRef.current])
+  })
 
   return (
-    <div className="grid w-full gap-4">
-      <KanbanMetrics label="Sprint board" columns={COLUMNS} showWipLimit={showWipLimit} />
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <button
-          type="button"
-          aria-pressed={showWipLimit}
-          onClick={() => setShowWipLimit((s) => !s)}
-          className="rounded-lg border border-border/35 bg-muted/50 px-2.5 py-1.5 text-xs font-normal text-foreground transition-colors duration-150 ease-[var(--ease-snappy)] outline-none hover:bg-muted focus-visible:ring-3 focus-visible:ring-ring/50"
-        >
-          {showWipLimit ? "WIP limits shown" : "WIP limits hidden"}
-        </button>
-        <span className="font-dotmatrix text-xs text-muted-foreground tabular-nums">
-          75 cards total
-        </span>
-      </div>
+    <div {...loop.loopProps} className="grid w-full">
+      <KanbanMetrics
+        label="Sprint board"
+        columns={COLUMNS}
+        selectedId={selectedId}
+        onSelect={(column) => {
+          loop.handOver()
+          setSelectedId(column.id)
+        }}
+      />
     </div>
   )
 }

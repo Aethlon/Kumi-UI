@@ -53,3 +53,8 @@ All other `<header>` attributes pass through.
 - Do pass a `HeaderNav` as `nav` and a stacked link list as `mobileNav`, sharing one active id.
 - Don't nest a second `<header>` landmark inside `brand` or `actions`.
 - Don't rely on the mobile panel on desktop: it is `md:hidden`.
+
+
+## Motion and touch
+
+The mobile panel reveals with a staged grid-rows 0fr to 1fr tween (opacity + rows, data-open/data-closed), closes on Escape, and the toggle icon crossfades; hidden panel content is inert and aria-hidden.

@@ -56,12 +56,29 @@ describe("Countdown", () => {
     expect(onComplete).toHaveBeenCalledTimes(1)
   })
 
+  it("exposes its paused state and fades each unit value in", () => {
+    vi.useFakeTimers()
+    vi.setSystemTime(new Date("2026-01-15T08:00:00Z"))
+    const { container } = render(
+      <Countdown target={new Date("2026-01-15T08:01:30Z")} paused label="Launch" />,
+    )
+    expect(container.querySelector('[data-slot="countdown"]')).toHaveAttribute("data-paused", "true")
+    expect(screen.getByText("Paused")).toBeTruthy()
+    const values = container.querySelectorAll("[data-countdown-value]")
+    expect(values.length).toBe(4)
+    values.forEach((value) => expect(value.className).toContain("s02-overlay-in"))
+  })
+
   it("example pause button freezes the countdown", () => {
     vi.useFakeTimers()
     vi.setSystemTime(new Date("2026-01-15T08:00:00Z"))
-    render(<Example />)
+    const { container } = render(<Example />)
     const secondsNow = screen.getByRole("timer").getAttribute("aria-label")
     fireEvent.click(screen.getByRole("button", { name: /pause/i }))
+    expect(container.querySelector("[data-autoplay]")).toHaveAttribute(
+      "data-autoplay",
+      "handed-over",
+    )
     act(() => {
       vi.advanceTimersByTime(5_000)
     })

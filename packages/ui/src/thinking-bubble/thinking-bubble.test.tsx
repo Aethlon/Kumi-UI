@@ -72,5 +72,38 @@ describe("ThinkingBubble", () => {
         .querySelector("[data-example='thinking-bubble']")
         ?.getAttribute("data-handover"),
     ).toBe("true")
+    expect(container.querySelector("[data-autoplay]")?.getAttribute("data-autoplay")).toBe(
+      "handed-over",
+    )
+  })
+
+  it("example autoplay stays static under reduced motion (jsdom default)", () => {
+    const { container } = render(<Example />)
+    expect(container.querySelector("[data-autoplay]")?.getAttribute("data-autoplay")).toBe(
+      "static",
+    )
+  })
+
+  it("example autoplay pauses on hover and hands over on pointer down", () => {
+    const original = window.matchMedia
+    window.matchMedia = ((query: string) => ({
+      ...original(query),
+      matches: false,
+    })) as typeof window.matchMedia
+    try {
+      const { container } = render(<Example />)
+      const stage = container.querySelector("[data-autoplay]")
+      expect(stage?.getAttribute("data-autoplay")).toBe("on")
+      fireEvent.mouseEnter(stage as Element)
+      expect(stage?.getAttribute("data-autoplay")).toBe("paused")
+      expect(
+        container.querySelector('[data-slot="thinking-bubble"]')?.getAttribute("data-paused"),
+      ).toBe("true")
+      fireEvent.mouseLeave(stage as Element)
+      fireEvent.pointerDown(stage as Element)
+      expect(stage?.getAttribute("data-autoplay")).toBe("handed-over")
+    } finally {
+      window.matchMedia = original
+    }
   })
 })

@@ -43,6 +43,12 @@ All other `<nav>` attributes pass through. A per-item `active: true` wins over s
 - Visible `focus-visible` ring on every link; native `Tab`/`Enter` behaviour.
 - Collapsed state uses `hidden` below `md`, so collapsed links leave the tab order — pair it with a menu button (`SiteHeader`) so mobile users still have a path.
 
+## Motion
+
+- Links tween background/colour over 200ms `--ease-snappy` on hover, focus and activation; there is no press scale on text links (they underline/thicken instead).
+- The active route uses `--brand` only on the link itself, always paired with `aria-current="page"` and a visible cue (underline, or pill fill in the `pill` variant) — never colour alone.
+- Links reach 44px tall on coarse pointers. Under `prefers-reduced-motion` the tween collapses to the instant end state.
+
 ## Do / Don't
 
 - Do keep header rows to the 4–6 primary destinations.

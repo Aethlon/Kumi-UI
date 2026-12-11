@@ -1,46 +1,12 @@
-import type * as React from "react"
 import { Progress as ProgressPrimitive } from "@base-ui/react/progress"
 import { Gauge } from "@phosphor-icons/react"
-import { cva, type VariantProps } from "class-variance-authority"
 
 import { cn } from "@kumi/utils"
 
 import { Badge } from "../badge/badge"
 import { ProgressIndicator, ProgressTrack } from "../progress/progress"
-
-export const sloCardVariants = cva(
-  "flex w-full max-w-md flex-col gap-3 rounded-2xl border border-border/35 bg-card p-4 text-sm font-normal text-foreground shadow-[var(--shadow-card)]",
-  {
-    variants: {
-      variant: {
-        default: "",
-        plain: "border-transparent bg-transparent p-0 shadow-none",
-      },
-      size: {
-        sm: "gap-2 text-xs",
-        default: "",
-        lg: "gap-4",
-      },
-    },
-    defaultVariants: { variant: "default", size: "default" },
-  },
-)
-
-export type SloCardVariantProps = VariantProps<typeof sloCardVariants>
-
-export interface SloCardProps extends React.HTMLAttributes<HTMLDivElement> {
-  /** Internal objective name. */
-  name?: string
-  /** SLI description, e.g. "SUCCESSFUL REQUESTS / TOTAL". */
-  sliLabel?: string
-  /** Internal objective in percent — not a customer contract. */
-  target?: number
-  /** Measured SLI over the window, in percent. */
-  actual: number
-  windowLabel?: string
-  /** Error budget still remaining, percent. Shown when provided. */
-  errorBudgetRemaining?: number
-}
+import type { SloCardProps } from "./slo-card.types"
+import { sloCardVariants, type SloCardVariantProps } from "./slo-card.variants"
 
 type SloCardState = "on-track" | "at-risk" | "missed"
 
@@ -105,11 +71,19 @@ function SloCard({
       ) : null}
 
       <div className="flex min-w-0 flex-wrap items-baseline gap-x-2.5 gap-y-0.5">
-        <p className="font-dotmatrix text-2xl tabular-nums text-foreground">
+        <p
+          key={clamped}
+          className="font-dotmatrix text-2xl tabular-nums text-foreground animate-[s02-fade-in_180ms_var(--ease-snappy)] motion-reduce:animate-none"
+        >
           {clamped.toFixed(2)}
           <span className="text-base text-muted-foreground">%</span>
         </p>
-        <p className={cn("text-xs font-normal whitespace-nowrap", STATE_TEXT[state])}>
+        <p
+          className={cn(
+            "text-xs font-normal whitespace-nowrap transition-colors duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none",
+            STATE_TEXT[state],
+          )}
+        >
           {STATE_LABEL[state]}
         </p>
       </div>
@@ -140,7 +114,10 @@ function SloCard({
       >
         <ProgressTrack className="h-2">
           <ProgressIndicator
-            className={cn(FILL_CLASS[state], "motion-reduce:transition-none [&>span]:hidden")}
+            className={cn(
+              FILL_CLASS[state],
+              "transition-[width,background-color] duration-[var(--duration-layout)] ease-[var(--ease-smooth)] motion-reduce:transition-none [&>span]:hidden",
+            )}
           />
           <span
             aria-hidden

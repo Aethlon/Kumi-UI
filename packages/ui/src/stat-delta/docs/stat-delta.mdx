@@ -36,6 +36,10 @@ import { StatDelta } from "@kumi/ui/stat-delta"
 
 - Static; no transitions needed beyond token defaults.
 
+## Interaction
+
+- The pill tone transitions on change. Tone and direction are exposed as data attributes on the root and the pill, with a printed direction word for assistive technology, so colour is never the only signal.
+
 ## When to use
 
 - Settings summaries, inspector panels, stacked stat lists.

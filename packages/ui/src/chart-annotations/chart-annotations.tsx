@@ -69,11 +69,15 @@ function ChartAnnotations({
           key={annotation.id}
           type="button"
           data-slot="chart-annotations-marker"
+          data-selected={selected || undefined}
           aria-label={`Annotation ${index + 1}: ${annotation.label}`}
           aria-pressed={selected}
           onClick={() => onSelect?.(annotation.id, annotation)}
           style={{ left: `${clamp(annotation.position)}%` }}
-          className={cn(markerClass, "rounded-full focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none")}
+          className={cn(
+            markerClass,
+            "min-h-11 min-w-11 justify-center rounded-full focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none active:scale-[0.98] motion-reduce:transition-none",
+          )}
         >
           {marker}
         </button>
@@ -113,8 +117,9 @@ function ChartAnnotations({
       </>
     )
     const rowClass = cn(
-      "flex w-full items-center gap-2.5 rounded-lg px-2 py-2 text-left transition-[background-color,color] duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none",
-      interactive && "cursor-pointer hover:bg-accent/70 focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none",
+      "flex min-h-11 w-full items-center gap-2.5 rounded-lg px-2 py-2 text-left transition-[background-color,color] duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none",
+      interactive &&
+        "cursor-pointer hover:bg-accent/70 focus-visible:bg-accent/70 focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none active:bg-accent",
       selected && "bg-accent",
     )
     if (interactive) {
@@ -123,6 +128,7 @@ function ChartAnnotations({
           <button
             type="button"
             data-slot="chart-annotations-row"
+            data-selected={selected || undefined}
             aria-pressed={selected}
             aria-label={`Annotation ${index + 1}: ${annotation.label}`}
             onClick={() => onSelect?.(annotation.id, annotation)}
@@ -160,7 +166,9 @@ function ChartAnnotations({
               {resolved.map(renderMarker)}
             </div>
           ) : null}
-          {showList ? <ul className="divide-y divide-border/35">{resolved.map(renderRow)}</ul> : null}
+          {showList ? (
+            <ul className="s02-list-in divide-y divide-border/35">{resolved.map(renderRow)}</ul>
+          ) : null}
         </div>
       )}
     </div>

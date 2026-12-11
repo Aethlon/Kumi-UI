@@ -54,7 +54,7 @@ function BundleSizeCard({
   const max = rows.reduce((peak, row) => Math.max(peak, row.displayKb), 0)
 
   return (
-    <div data-slot="bundle-size-card" className={cn(bundleSizeCardVariants({ variant, size }), className)} {...props}>
+    <div data-slot="bundle-size-card" data-size-mode={preferGzip ? "gzip" : "raw"} className={cn(bundleSizeCardVariants({ variant, size }), className)} {...props}>
       <div className="flex min-w-0 items-start justify-between gap-3">
         <div className="min-w-0">
           <p className="flex items-center gap-1.5 text-sm font-normal text-foreground">
@@ -71,8 +71,8 @@ function BundleSizeCard({
       </div>
 
       {rows.length > 0 ? (
-        <ul className="flex flex-col gap-2.5">
-          {rows.map((row) => {
+        <ul className="s02-list-in flex flex-col gap-2.5">
+          {rows.map((row, index) => {
             const percent = max > 0 ? Math.round((row.displayKb / max) * 100) : 0
             return (
               <li key={row.name} className="flex flex-col gap-1">
@@ -93,7 +93,10 @@ function BundleSizeCard({
                   className="w-full"
                 >
                   <ProgressTrack className="h-1.5">
-                    <ProgressIndicator className="bg-brand motion-reduce:transition-none [&>span]:hidden" />
+                    <ProgressIndicator
+                      style={{ transitionDelay: `${Math.min(index * 60, 240)}ms` }}
+                      className="bg-brand transition-[width] duration-500 ease-[var(--ease-smooth)] motion-reduce:transition-none [&>span]:hidden"
+                    />
                   </ProgressTrack>
                 </ProgressPrimitive.Root>
               </li>

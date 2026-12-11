@@ -2,6 +2,7 @@ import { act, cleanup, fireEvent, render, screen } from "@testing-library/react"
 import { afterEach, describe, expect, it, vi } from "vitest"
 
 import { VideoTimeline } from "./video-timeline"
+import Example from "./examples/video-timeline"
 
 /** Mirrors the component's ruler clock (mm:ss, floored) for assertions. */
 function formatVideoTime(seconds: number): string {
@@ -70,6 +71,13 @@ describe("VideoTimeline", () => {
     expect(container.querySelector('[data-slot="video-timeline-time"]')?.textContent).toContain("00:36")
     // Default selection is the first clip; its inspector is open.
     expect(container.querySelector('[data-slot="video-timeline-inspector"]')).toBeTruthy()
+    expect(
+      container.querySelector('[data-slot="video-timeline-inspector"]')?.className,
+    ).toContain("s02-dialog-in")
+    expect(container.querySelector('[data-slot="video-timeline-scroll"]')?.className).toContain(
+      "overscroll-x-contain",
+    )
+    expect(screen.getByRole("button", { name: "Play" }).className).toContain("min-h-11")
     expect(screen.getAllByText("Hook — crane").length).toBeGreaterThan(0)
   })
 
@@ -194,6 +202,17 @@ describe("VideoTimeline", () => {
     expect(screen.getByText("No clips on the timeline yet.")).toBeTruthy()
     expect(container.querySelector('[data-slot="video-timeline-inspector"]')).toBeFalsy()
     expect(screen.getByText("Select a clip to trim its in and out points.")).toBeTruthy()
+  })
+
+  it("renders the example in the reduced-motion static state and hands over on press", () => {
+    const { container } = render(<Example />)
+    const shell = container.querySelector("[data-autoplay]") as HTMLElement
+
+    expect(shell.getAttribute("data-autoplay")).toBe("static")
+    expect(container.querySelector('[data-slot="video-timeline"]')).toBeTruthy()
+
+    fireEvent.pointerDown(shell)
+    expect(shell.getAttribute("data-autoplay")).toBe("handed-over")
   })
 
   it("keeps variant maps on semantic tokens with hairline borders", () => {

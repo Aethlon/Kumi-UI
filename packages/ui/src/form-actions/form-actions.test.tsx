@@ -19,6 +19,26 @@ describe("FormActions", () => {
     expect(onSave).toHaveBeenCalledTimes(1)
   })
 
+  it("tweens status changes and exposes status state", () => {
+    const { container, rerender } = render(
+      <FormActions status="2 fields remaining">
+        <button type="button">Save</button>
+      </FormActions>,
+    )
+    const slot = container.querySelector('[data-slot="form-actions"]')
+    expect(slot?.getAttribute("data-has-status")).toBe("true")
+    expect(slot?.getAttribute("data-variant")).toBe("default")
+    const status = container.querySelector('[data-slot="form-actions-status"]')
+    expect(status?.textContent).toContain("2 fields remaining")
+    expect(status?.firstElementChild?.className).toContain("s02-pop-in")
+    rerender(
+      <FormActions status="Ready">
+        <button type="button">Save</button>
+      </FormActions>,
+    )
+    expect(status?.textContent).toContain("Ready")
+  })
+
   it("supports sticky and between variants", () => {
     const { container } = render(
       <FormActions variant="sticky" align="between">
@@ -28,5 +48,6 @@ describe("FormActions", () => {
     const slot = container.querySelector('[data-slot="form-actions"]')
     expect(slot?.className).toContain("sticky")
     expect(slot?.className).toContain("justify-between")
+    expect(slot?.className).toContain("safe-area-inset-bottom")
   })
 })

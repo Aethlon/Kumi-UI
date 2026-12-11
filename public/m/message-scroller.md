@@ -49,9 +49,9 @@ export default function MessageScrollerDemo() {
 
 ## Motion
 
-- Messages enter with a short fade-up stagger; streaming text reveals incrementally with a live cursor.
-- Scroll management animates to the newest message and respects reduced-motion settings.
-- Transitions are eased tweens only — never spring physics.
+- The jump button stages on the primitive's `data-active` state only: fade + settle on the smooth token when the reader leaves the newest message, faster exit easing on the way out, and a 44px touch target. Reduced motion collapses the transition to the instant end state.
+- Auto-scroll smooths only under `motion-safe`; transitions are eased tweens only — never spring physics.
+- The docs example autoplays appending one event every 2.6s (resetting after eight), pauses on hover/focus, hands over permanently on first interaction including scroll/wheel, shows a printed `live / paused / held / static` word beside its dot, and is static under `prefers-reduced-motion`.
 
 ## When to use
 

@@ -39,8 +39,9 @@ function InboxListItem({
           <AvatarFallback className="rounded-lg bg-muted font-dotmatrix text-[0.7rem] tracking-wide text-muted-foreground">{initials(title, avatarLabel)}</AvatarFallback>
         </Avatar>
         {pinned ? (
-          <span aria-label="Pinned" className="absolute -top-1 -right-1 flex size-4 items-center justify-center rounded-full bg-accent ring-1 ring-border/35">
+          <span className="absolute -top-1 -right-1 flex size-4 items-center justify-center rounded-full bg-accent ring-1 ring-border/35">
             <span aria-hidden className="size-1.5 rounded-full bg-brand" />
+            <span className="sr-only">Pinned</span>
           </span>
         ) : null}
       </span>
@@ -55,7 +56,7 @@ function InboxListItem({
             {preview ?? children}
           </span>
           {showUnread ? (
-            <Badge variant="default" className="h-5 min-w-5 shrink-0 rounded-full bg-brand px-1.5 font-dotmatrix text-[0.65rem] text-brand-foreground hover:bg-brand">
+            <Badge key={unreadCount} variant="default" className="s02-pop-in h-5 min-w-5 shrink-0 rounded-full bg-brand px-1.5 font-dotmatrix text-[0.65rem] text-brand-foreground hover:bg-brand">
               <span className="sr-only">Unread: </span>{unreadCount}
             </Badge>
           ) : hasUnread ? (
@@ -66,11 +67,11 @@ function InboxListItem({
     </>
   )
   const classes = cn(inboxListItemVariants({ variant, size }), isSelected && "bg-accent", className)
-  if (onSelect) {
+  if (onSelect || onClick) {
     return (
       <button {...(props as React.ButtonHTMLAttributes<HTMLButtonElement>)} type="button" data-slot="inbox-list-item" data-selected={isSelected || undefined} disabled={disabled}
         aria-label={ariaLabel || undefined} aria-current={isSelected ? "true" : undefined}
-        onClick={(event) => { onClick?.(event); onSelect() }} className={classes}>{content}</button>
+        onClick={(event) => { onClick?.(event); onSelect?.() }} className={classes}>{content}</button>
     )
   }
   return (

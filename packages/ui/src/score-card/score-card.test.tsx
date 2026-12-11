@@ -20,10 +20,19 @@ describe("ScoreCard", () => {
     expect(container.querySelector('[data-slot="score-card"]')?.getAttribute("data-grade")).toBe("F")
   })
 
-  it("steps the score in the interactive example", () => {
-    render(<ScoreCardExample />)
-    const before = screen.getAllByRole("meter")[0]?.getAttribute("aria-valuenow")
-    fireEvent.click(screen.getByRole("button", { name: "Increase score" }))
-    expect(screen.getAllByRole("meter")[0]?.getAttribute("aria-valuenow")).not.toBe(before)
+  it("living example starts at the first staged score and hands over on pointer interaction", () => {
+    const { container } = render(<ScoreCardExample />)
+    expect(screen.getAllByRole("meter")[0]?.getAttribute("aria-valuenow")).toBe("84")
+    const stage = container.querySelector("[data-autoplay]")
+    expect(stage?.getAttribute("data-autoplay")).toBe("static")
+    fireEvent.pointerDown(stage as Element)
+    expect(stage?.getAttribute("data-autoplay")).toBe("handed-over")
+  })
+
+  it("grade word and delta sign are printed beside their colour", () => {
+    render(<ScoreCard label="Gate" score={45} delta={-4} deltaLabel="vs last week" />)
+    expect(screen.getByText("GRADE D")).toBeTruthy()
+    expect(screen.getByText(/vs last week/)).toBeTruthy()
+    expect(screen.getByRole("meter").getAttribute("aria-valuetext")).toContain("grade D")
   })
 })

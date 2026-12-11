@@ -36,7 +36,7 @@ function ChatRoom({
         initials={initials}
         actions={headerActions}
       />
-      <MessageList className="min-h-0 flex-1 px-3 py-2">{children}</MessageList>
+      <MessageList className="min-h-0 flex-1 overscroll-contain px-3 py-2">{children}</MessageList>
       <ChatFooter hint={footerHint}>
         <ChatInputBar
           placeholder={inputPlaceholder}

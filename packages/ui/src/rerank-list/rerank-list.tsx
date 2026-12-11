@@ -38,7 +38,7 @@ function Meter({
       >
         <span
           className={cn(
-            "block h-full rounded-full transition-[width] duration-[var(--duration-layout)] ease-[var(--ease-smooth)]",
+            "block h-full rounded-full transition-[width] duration-[var(--duration-layout)] ease-[var(--ease-smooth)] motion-reduce:transition-none",
             fillClassName,
           )}
           style={{ width: `${clamped * 100}%` }}
@@ -102,7 +102,7 @@ function RerankList({
           No retrieval results to rerank.
         </p>
       ) : (
-        <ol className="grid gap-3">
+        <ol className="s02-list-in grid gap-3">
           {kept === 0 ? <CutMarker /> : null}
           {sorted.map((item, index) => {
             const rank = index + 1
@@ -110,8 +110,10 @@ function RerankList({
             return (
               <Fragment key={item.id}>
                 <li
+                  data-slot="rerank-list-item"
+                  data-state={isDropped ? "dropped" : "kept"}
                   className={cn(
-                    "flex gap-3 transition-opacity duration-[var(--duration-layout)] ease-[var(--ease-smooth)]",
+                    "flex gap-3 transition-opacity duration-[var(--duration-layout)] ease-[var(--ease-smooth)] motion-reduce:transition-none",
                     isDropped && "opacity-45",
                   )}
                 >

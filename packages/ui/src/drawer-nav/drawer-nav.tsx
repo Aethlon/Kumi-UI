@@ -82,7 +82,8 @@ function DrawerNav({
   return (
     <div
       data-slot="drawer-nav"
-      className={cn(drawerNavVariants({ variant, size }), "flex flex-col", className)}
+      data-active-id={current}
+      className={cn(drawerNavVariants({ variant, size }), "flex flex-col overscroll-contain", className)}
       {...props}
     >
       {hasHeader ? (

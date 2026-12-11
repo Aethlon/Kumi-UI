@@ -42,12 +42,15 @@ describe("ForecastCard", () => {
     expect(marker.style.left).toBeTruthy()
   })
 
-  it("example switches scenarios interactively", () => {
-    render(<Example />)
+  it("example autoplays scenarios and hands over on first pointer interaction", () => {
+    const { container } = render(<Example />)
     expect(screen.getAllByText("1,240").length).toBeGreaterThan(0)
-    fireEvent.click(screen.getByRole("button", { name: "Upside" }))
-    expect(screen.getAllByText("1,560").length).toBeGreaterThan(0)
-    expect(screen.getByText("Confidence 64%")).toBeTruthy()
+    expect(screen.getByText(/Base case · Conf 78%/)).toBeTruthy()
+    const shell = container.querySelector("[data-autoplay]")
+    expect(shell?.getAttribute("data-autoplay")).toBe("static")
+    fireEvent.pointerDown(shell as Element)
+    expect(shell?.getAttribute("data-autoplay")).toBe("handed-over")
+    expect(screen.getAllByText("1,240").length).toBeGreaterThan(0)
   })
 
   it("forecastCardVariants exposes the documented variants", () => {

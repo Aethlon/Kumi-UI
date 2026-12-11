@@ -1,3 +1,4 @@
+/* oxlint-disable react/only-export-components -- public options/variants are part of the documented API */
 "use client"
 
 import * as React from "react"
@@ -144,7 +145,7 @@ function LanguageSelect({
         <SelectTrigger
           id={triggerId}
           size={size === "sm" ? "sm" : "default"}
-          className="w-full min-w-0"
+          className="pointer-coarse:min-h-11 w-full min-w-0 transition-[background-color,box-shadow,transform] duration-150 ease-[var(--ease-snappy)] motion-reduce:transition-none active:scale-[0.99]"
           aria-label={ariaLabel ?? label ?? "Language@"}
         >
           <TranslateIcon size={16} weight="light" aria-hidden="true" className="shrink-0 text-muted-foreground" />
@@ -171,11 +172,26 @@ function LanguageSelect({
           ))}
         </SelectContent>
       </Select>
-      {showReadout && selectedOption ? (
-        <p data-slot="language-select-readout" className="font-dotmatrix text-xs text-muted-foreground">
-          {selectedOption.value.toUpperCase()} / {selectedOption.label.toUpperCase()}
-        </p>
-      ) : null}
+      <div
+        data-slot="language-select-readout-reveal"
+        data-open={showReadout && selectedOption ? true : undefined}
+        data-closed={!showReadout || !selectedOption ? true : undefined}
+        aria-hidden={!showReadout || !selectedOption || undefined}
+        inert={!showReadout || !selectedOption || undefined}
+        className={cn(
+          "grid transition-[grid-template-rows,opacity] duration-200 ease-[var(--ease-smooth)] motion-reduce:transition-none",
+          showReadout && selectedOption ? "[grid-template-rows:1fr] opacity-100" : "[grid-template-rows:0fr] opacity-0",
+        )}
+      >
+        <div className="min-h-0 overflow-hidden">
+          {selectedOption ? (
+            <p data-slot="language-select-readout" className="flex items-center gap-1.5 font-dotmatrix text-xs text-muted-foreground">
+              <span aria-hidden className="size-1.5 shrink-0 rounded-full bg-brand transition-colors duration-150 ease-[var(--ease-snappy)] motion-reduce:transition-none" />
+              {selectedOption.value.toUpperCase()} / {selectedOption.label.toUpperCase()}
+            </p>
+          ) : null}
+        </div>
+      </div>
     </div>
   )
 }

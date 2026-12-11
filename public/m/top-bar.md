@@ -41,3 +41,8 @@ import { TopBar } from "@kumi/ui/top-bar"
 
 - Do reserve top padding on page content equal to the bar height when `position="fixed"`.
 - Don't nest a second `header` landmark inside the slots.
+
+
+## Motion and touch
+
+Surface changes tween background/border color with an eased curve; safe-area top inset is applied when fixed.

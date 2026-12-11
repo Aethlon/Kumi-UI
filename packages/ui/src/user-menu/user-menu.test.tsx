@@ -39,6 +39,30 @@ describe("UserMenu", () => {
     render(<Example />)
     fireEvent.click(screen.getByRole("button", { name: /Account menu for Ada Lovelace/ }))
     fireEvent.click(screen.getByRole("menuitem", { name: /Profile/ }))
-    expect(screen.getByText("LAST ACTION / PROFILE")).toBeTruthy()
+    expect(screen.getByText(/LAST ACTION \/ PROFILE/)).toBeTruthy()
+  })
+
+  it("supports controlled open state and reports onOpenChange", () => {
+    const onOpenChange = vi.fn()
+    render(<UserMenu user={USER} open onOpenChange={onOpenChange} />)
+    const trigger = screen.getByRole("button", { name: /Account menu for Ada Lovelace/ })
+    expect(trigger.getAttribute("aria-expanded")).toBe("true")
+    expect(screen.getByRole("menuitem", { name: /Profile/ })).toBeTruthy()
+    const menu = screen.getByRole("menu")
+    expect(menu.className).toContain("max-w-[calc(100vw-1.5rem)]")
+    expect(menu.className).toContain("pointer-coarse:[&_[data-slot=dropdown-menu-item]]:min-h-11")
+  })
+
+  it("rotates the trigger chevron when the popup is open", () => {
+    render(<UserMenu user={USER} open />)
+    const trigger = screen.getByRole("button", { name: /Account menu for Ada Lovelace/ })
+    const chevron = trigger.querySelector("svg")
+    expect(chevron?.getAttribute("class") ?? "").toContain("group-data-popup-open:rotate-180")
+    expect(trigger.className).toContain("min-h-11")
+  })
+
+  it("living example carries the autoplay hook", () => {
+    const { container } = render(<Example />)
+    expect(container.querySelector('[data-autoplay]')).toBeTruthy()
   })
 })

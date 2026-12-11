@@ -19,7 +19,7 @@ function Toolbar({
       aria-orientation="horizontal"
       data-slot="toolbar"
       className={cn(
-        "flex w-fit items-center gap-1 rounded-xl bg-card p-1.5 shadow-[var(--shadow-card)] transition-[transform,box-shadow] duration-[var(--duration-micro)] ease-[var(--ease-snappy)] hover:-translate-y-px hover:shadow-[var(--shadow-modal)]",
+        "flex w-fit max-w-full items-center gap-1 overflow-x-auto overscroll-contain rounded-xl bg-card p-1.5 shadow-[var(--shadow-card)]",
         className,
       )}
     >

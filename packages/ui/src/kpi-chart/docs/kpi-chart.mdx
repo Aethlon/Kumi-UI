@@ -47,6 +47,10 @@ export default function KpiChartDemo() {
 ## Motion
 
 - Row hovers and value changes transition colors at duration-micro; numbers never animate layout.
+- On mount the current series draws once (300ms `stroke-dashoffset`, `--ease-smooth`) and the previous series fades in behind it; reduced motion renders the final paths instantly.
+- Scrubbing works by pointer, touch drag (vertical scrolling still passes through), and keyboard: the plot is a focusable slider — `ArrowLeft`/`ArrowRight` step, `Home`/`End` jump — with the active value restaging via `s02-pop-in`.
+- The delta pairs its emerald/rose trend icon with a printed `+`/`−` figure and a screen-reader direction word, never colour alone.
+- The example alternates weekly/monthly series every 2.6s, pauses on hover/focus, and hands over permanently on the first scrub.
 - Loading placeholders shimmer quietly — motion signals waiting, it never decorates.
 - prefers-reduced-motion is honoured globally, so motion collapses for users who request it.
 - Transitions are eased tweens only — never spring physics.

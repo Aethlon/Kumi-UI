@@ -65,7 +65,7 @@ function ConsolePanel({
             type="button"
             aria-label="Clear console"
             onClick={onClear}
-            className="inline-flex size-7 shrink-0 items-center justify-center rounded-lg text-muted-foreground transition-colors duration-150 ease-[var(--ease-snappy)] outline-none hover:bg-accent hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 motion-reduce:transition-none"
+            className="inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center rounded-lg text-muted-foreground transition-[background-color,color,transform] duration-150 ease-[var(--ease-snappy)] outline-none hover:bg-accent hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-[0.95] motion-reduce:transition-none"
           >
             <Trash aria-hidden size={14} weight="light" />
           </button>
@@ -74,11 +74,11 @@ function ConsolePanel({
       <div
         ref={bodyRef}
         data-slot="console-panel-body"
-        className="max-h-56 overflow-y-auto px-3.5 py-3 [scrollbar-color:var(--border)_transparent] [scrollbar-width:thin]"
+        className="max-h-56 overflow-y-auto overscroll-contain px-3.5 py-3 [scrollbar-color:var(--border)_transparent] [scrollbar-width:thin]"
       >
         <div role="log" aria-label={title} aria-live="polite" className="flex flex-col gap-1 font-dotmatrix text-xs leading-relaxed">
           {lines.map((line, index) => (
-            <div key={index} className="flex min-w-0 gap-2.5">
+            <div key={index} className="s02-overlay-in flex min-w-0 gap-2.5">
               {line.type === "command" ? prompt : null}
               <code
                 className={cn(
@@ -103,7 +103,7 @@ function ConsolePanel({
             placeholder={placeholder}
             value={value}
             onChange={(event) => setValue(event.target.value)}
-            className="min-h-8 flex-1 bg-transparent font-dotmatrix text-xs shadow-none hover:bg-transparent focus-visible:bg-transparent focus-visible:shadow-none"
+            className="min-h-11 flex-1 bg-transparent font-dotmatrix text-xs shadow-none hover:bg-transparent focus-visible:bg-transparent focus-visible:shadow-none sm:min-h-11"
           />
         </form>
       ) : null}

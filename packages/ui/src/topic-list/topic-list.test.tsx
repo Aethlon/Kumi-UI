@@ -46,10 +46,20 @@ describe("TopicList", () => {
     expect(screen.getByText(/\+1 MORE TOPICS/)).toBeTruthy()
   })
 
-  it("example sort toggle re-ranks the list", () => {
+  it("re-ranks on sortBy change", () => {
+    const { container, rerender } = render(<TopicList topics={TOPICS} sortBy="mentions" />)
+    let rows = container.querySelectorAll('[data-slot="topic-card"]')
+    expect(rows[0].textContent).toContain("Beta topic")
+    rerender(<TopicList topics={TOPICS} sortBy="sentiment" />)
+    rows = container.querySelectorAll('[data-slot="topic-card"]')
+    expect(rows[0].textContent).toContain("Alpha topic")
+  })
+
+  it("renders the living example ranked by mentions and selects on click", () => {
     const { container } = render(<Example />)
-    fireEvent.click(screen.getByRole("button", { name: "Sentiment" }))
     const rows = container.querySelectorAll('[data-slot="topic-card"]')
     expect(rows[0].textContent).toContain("Matte obsidian surfaces")
+    fireEvent.click(screen.getByText("Deploy latency"))
+    expect(screen.getByText("SELECTED")).toBeTruthy()
   })
 })

@@ -93,12 +93,12 @@ function ChecksList({
       </div>
 
       {checks.length > 0 ? (
-        <ul className="flex flex-col divide-y divide-border/35">
+        <ul className="s02-list-in flex flex-col divide-y divide-border/35">
           {checks.map((check) => {
             const meta = STATUS_META[check.status]
             return (
-              <li key={check.id} className="flex min-w-0 items-center gap-2 py-2 first:pt-0 last:pb-0">
-                <span className={cn("shrink-0", meta.textClass)}>{meta.icon}</span>
+              <li key={check.id} data-status={check.status} className="flex min-h-11 min-w-0 items-center gap-2 py-2 first:pt-0 last:pb-0">
+                <span key={check.status} className={cn("s02-overlay-in shrink-0 transition-colors duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none", meta.textClass)}>{meta.icon}</span>
                 {check.href ? (
                   <a
                     href={check.href}
@@ -131,7 +131,7 @@ function ChecksList({
       )}
 
       {checks.length > 0 ? (
-        <p className="font-dotmatrix text-xs tabular-nums text-muted-foreground">
+        <p aria-live="polite" className="font-dotmatrix text-xs tabular-nums text-muted-foreground">
           {failed > 0 ? <span className="text-rx-rose">{failed} FAILING · </span> : null}
           {running > 0 ? <span className="text-rx-amber">{running} RUNNING · </span> : null}
           {passed} PASSED · {checks.length} TOTAL

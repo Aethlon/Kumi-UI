@@ -146,7 +146,14 @@ function ConversationSettings({
     >
       <div className="flex items-center justify-between gap-2 px-2 pt-1 pb-1.5">
         <span className="truncate text-sm font-normal text-foreground">{title}</span>
-        <span className="font-dotmatrix shrink-0 text-xs text-muted-foreground uppercase">
+        <span className="inline-flex shrink-0 items-center gap-1.5 font-dotmatrix text-xs text-muted-foreground uppercase">
+          <span
+            aria-hidden
+            className={cn(
+              "size-1.5 shrink-0 rounded-full transition-colors duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none",
+              visibilityValue === "public" ? "bg-brand" : "bg-muted-foreground/50",
+            )}
+          />
           {visibilityValue} · {RETENTION_LABEL[retentionValue]}
         </span>
       </div>

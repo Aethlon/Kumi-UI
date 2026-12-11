@@ -9,7 +9,7 @@ export const chatInputBarVariants = cva(
         borderless: "border-transparent bg-transparent shadow-none",
       },
       size: {
-        sm: "[&_[data-slot=input]]:min-h-8",
+        sm: "[&_[data-slot=input]]:min-h-11 sm:[&_[data-slot=input]]:min-h-8",
         md: "",
       },
     },

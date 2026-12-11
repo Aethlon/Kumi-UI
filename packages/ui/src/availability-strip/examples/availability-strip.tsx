@@ -1,4 +1,4 @@
-import { useState } from "react"
+import * as React from "react"
 import { AvailabilityStrip } from "@kumi/ui/availability-strip"
 import { Button } from "@kumi/ui/button"
 import type { AvailabilityStripDay } from "@kumi/ui/availability-strip"
@@ -16,11 +16,39 @@ function buildDays(healthy: boolean): AvailabilityStripDay[] {
 }
 
 export default function AvailabilityStripDemo() {
-  const [healthy, setHealthy] = useState(true)
-  const [readout, setReadout] = useState("Hover a day")
+  const [healthy, setHealthy] = React.useState(true)
+  const [readout, setReadout] = React.useState("Hover a day")
+  const [paused, setPaused] = React.useState(false)
+  const [handedOver, setHandedOver] = React.useState(false)
+  const [reducedMotion, setReducedMotion] = React.useState(false)
+
+  React.useEffect(() => {
+    if (typeof window === "undefined" || typeof window.matchMedia !== "function") return undefined
+    const query = window.matchMedia("(prefers-reduced-motion: reduce)")
+    setReducedMotion(query.matches)
+    const onChange = (event: MediaQueryListEvent) => setReducedMotion(event.matches)
+    query.addEventListener?.("change", onChange)
+    return () => query.removeEventListener?.("change", onChange)
+  }, [])
+
+  React.useEffect(() => {
+    if (paused || handedOver || reducedMotion) return undefined
+    const id = window.setInterval(() => setHealthy((value) => !value), 2600)
+    return () => window.clearInterval(id)
+  }, [paused, handedOver, reducedMotion])
 
   return (
-    <div className="grid w-full max-w-xl gap-3">
+    <div
+      className="grid w-full max-w-xl gap-3"
+      onMouseEnter={() => setPaused(true)}
+      onMouseLeave={() => setPaused(false)}
+      onFocusCapture={() => setPaused(true)}
+      onBlurCapture={(event) => {
+        if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setPaused(false)
+      }}
+      onPointerDownCapture={() => setHandedOver(true)}
+      onClickCapture={() => setHandedOver(true)}
+    >
       <AvailabilityStrip
         days={buildDays(healthy)}
         endDate={END}

@@ -42,3 +42,7 @@ return <EcgLine tone="rose" label="ECG trace, lead II" />
 ## When not to use
 
 - Clinical interpretation — this is a schematic waveform, not a diagnostic signal.
+
+## Interaction upgrade
+
+- The base trace draws in once on mount (scoped `kumi-ecg-draw`, 0.8s ease-smooth) under the travelling sweep; both animations park under reduced motion with the full trace visible. The example autoplays tone changes every 2.6s until interacted with.

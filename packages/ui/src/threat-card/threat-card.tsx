@@ -78,6 +78,7 @@ function ThreatCard({
     <div
       data-slot="threat-card"
       data-severity={severity}
+      data-acknowledged={acknowledged}
       className={cn(threatCardVariants({ variant, size }), className)}
       {...props}
     >
@@ -92,7 +93,14 @@ function ThreatCard({
               {status}
             </Badge>
           ) : null}
-          <Badge variant="outline" className={SEVERITY_BADGE[severity]}>
+          <Badge
+            key={severity}
+            variant="outline"
+            className={cn(
+              SEVERITY_BADGE[severity],
+              "transition-colors duration-200 ease-[var(--ease-snappy)] motion-safe:animate-[s02-pop-in_200ms_var(--ease-snappy)] motion-reduce:transition-none motion-reduce:animate-none",
+            )}
+          >
             {SEVERITY_LABEL[severity]}
           </Badge>
         </span>
@@ -105,7 +113,12 @@ function ThreatCard({
           {meta.map((entry) => (
             <div key={entry.label} className="min-w-0">
               <dt className="text-xs font-normal text-muted-foreground">{entry.label}</dt>
-              <dd className="truncate font-dotmatrix text-xs tabular-nums text-foreground">{entry.value}</dd>
+              <dd
+                key={entry.value}
+                className="truncate font-dotmatrix text-xs tabular-nums text-foreground motion-safe:animate-[s02-pop-in_200ms_var(--ease-smooth)] motion-reduce:animate-none"
+              >
+                {entry.value}
+              </dd>
             </div>
           ))}
         </dl>
@@ -113,13 +126,23 @@ function ThreatCard({
 
       {onAcknowledge ? (
         acknowledged ? (
-          <p className="flex items-center gap-1.5 border-t border-border/35 pt-3 text-xs font-normal text-muted-foreground">
+          <p
+            role="status"
+            className="flex items-center gap-1.5 border-t border-border/35 pt-3 text-xs font-normal text-muted-foreground motion-safe:animate-[s02-pop-in_220ms_var(--ease-snappy)] motion-reduce:animate-none"
+          >
             <Check size={16} weight="light" aria-hidden className="shrink-0 text-rx-emerald" />
             Acknowledged
           </p>
         ) : (
           <div className="flex justify-end border-t border-border/35 pt-3">
-            <Button type="button" size="sm" variant="outline" onClick={onAcknowledge} aria-label={acknowledgeLabel}>
+            <Button
+              type="button"
+              size="sm"
+              variant="outline"
+              onClick={onAcknowledge}
+              aria-label={acknowledgeLabel}
+              className="min-h-11"
+            >
               {acknowledgeLabel}
             </Button>
           </div>

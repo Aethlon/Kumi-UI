@@ -1,5 +1,5 @@
 import * as React from "react"
-import { CaretDown, CaretRight, MagnifyingGlass, Stack } from "@phosphor-icons/react"
+import { CaretRight, MagnifyingGlass, Stack } from "@phosphor-icons/react"
 
 import { cn } from "@kumi/utils"
 
@@ -61,6 +61,9 @@ function DomTree({
     for (const id of ids) init[id] = true
     return init
   })
+  React.useEffect(() => {
+    if (selectedId !== undefined) setSelected(selectedId)
+  }, [selectedId])
   const rootRef = React.useRef<HTMLDivElement>(null)
   const filtered = React.useMemo(() => filterNodes(nodes, query.trim()), [nodes, query])
   const rows = React.useMemo(() => {
@@ -116,8 +119,8 @@ function DomTree({
       <div className="flex flex-wrap items-center gap-2 px-4 pt-3.5">
         <Stack size={16} weight="light" aria-hidden="true" className="shrink-0 text-muted-foreground" />
         <span className="min-w-0 flex-1 truncate text-sm font-normal text-foreground">{title}</span>
-        <Button type="button" variant="ghost" size="sm" onClick={expandAll}>Expand all</Button>
-        <Button type="button" variant="ghost" size="sm" onClick={() => setOpenMap({})}>Collapse</Button>
+        <Button type="button" variant="ghost" size="sm" className="min-h-11 sm:min-h-9" onClick={expandAll}>Expand all</Button>
+        <Button type="button" variant="ghost" size="sm" className="min-h-11 sm:min-h-9" onClick={() => setOpenMap({})}>Collapse</Button>
       </div>
       <div className="px-4">
         <div className="relative">
@@ -126,7 +129,7 @@ function DomTree({
         </div>
       </div>
       <div className="px-3">
-        <div ref={rootRef} role="tree" aria-label={`${title} tree`} onKeyDown={onKeyDown} className="max-h-72 overflow-auto rounded-lg border border-border/35 bg-background/60 p-1.5">
+        <div ref={rootRef} role="tree" aria-label={`${title} tree`} onKeyDown={onKeyDown} className="max-h-72 overflow-auto overscroll-contain rounded-lg border border-border/35 bg-background/60 p-1.5">
           {rows.length === 0 ? (
             <p className="px-2 py-3 text-sm font-normal text-muted-foreground">{emptyLabel}</p>
           ) : (
@@ -146,13 +149,12 @@ function DomTree({
                   onClick={() => { setSelected(node.id); onSelectNode?.(node); toggle(node) }}
                   style={{ paddingLeft: `${depth * 16 + 6}px` }}
                   className={cn(
-                    "flex w-full items-center gap-1.5 rounded-md py-1 pr-2 text-left transition-colors duration-150 ease-[var(--ease-snappy)] outline-none hover:bg-accent/80 focus-visible:ring-3 focus-visible:ring-ring/50",
+                    "flex min-h-11 w-full items-center gap-1.5 rounded-md py-1 pr-2 text-left transition-[background-color,color,transform] duration-150 ease-[var(--ease-snappy)] outline-none motion-reduce:transition-none hover:bg-accent/80 focus-visible:ring-3 focus-visible:ring-ring/50 active:bg-accent sm:min-h-9",
                     isSelected && "bg-accent text-accent-foreground",
                   )}
                 >
                   {hasChildren ? (
-                    open ? <CaretDown size={13} weight="light" aria-hidden="true" className="shrink-0 text-muted-foreground" />
-                      : <CaretRight size={13} weight="light" aria-hidden="true" className="shrink-0 text-muted-foreground" />
+                    <CaretRight size={13} weight="light" aria-hidden="true" className={cn("shrink-0 text-muted-foreground transition-transform duration-150 ease-[var(--ease-snappy)] motion-reduce:transition-none", open && "rotate-90")} />
                   ) : <span aria-hidden="true" className="w-[13px] shrink-0" />}
                   <span className="min-w-0 flex-1 truncate font-dotmatrix text-xs">
                     <span className="text-rx-sky">&lt;{node.tag}&gt;</span>
@@ -169,7 +171,7 @@ function DomTree({
       </div>
       <div className="px-4 pb-3.5">
         {selectedNode ? (
-          <div aria-live="polite" className="rounded-lg border border-border/35 bg-muted/40 px-3 py-2">
+          <div key={selectedNode.id} aria-live="polite" className="rounded-lg border border-border/35 bg-muted/40 px-3 py-2 motion-safe:s02-list-in">
             <p className="font-dotmatrix text-xs text-rx-sky">&lt;{selectedNode.tag}&gt; / {selectedNode.id}</p>
             {Object.entries(selectedNode.attributes ?? {}).length === 0 ? (
               <p className="mt-1 font-dotmatrix text-xs text-muted-foreground">no attributes</p>

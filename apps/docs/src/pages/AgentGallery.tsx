@@ -1,5 +1,6 @@
-import type { ReactNode } from "react"
+import { memo, useEffect, useRef, useState, type ReactNode } from "react"
 import { ArrowRight, ArrowUpRight } from "@phosphor-icons/react"
+import { useReducedMotion } from "motion/react"
 
 import { AgentActivityLog } from "@kumi/ui/agent-activity-log"
 import { AgentActivityStream } from "@kumi/ui/agent-activity-stream"
@@ -12,7 +13,7 @@ import { AgentTree } from "@kumi/ui/agent-tree"
 import { AiAnswer } from "@kumi/ui/ai-answer"
 import { ApprovalCard } from "@kumi/ui/approval-card"
 import { ApprovalQueue } from "@kumi/ui/approval-queue"
-import { Button } from "@kumi/ui/button"
+import { Badge } from "@kumi/ui/badge"
 import { CitedAnswer } from "@kumi/ui/cited-answer"
 import { ContextWindow } from "@kumi/ui/context-window"
 import { CostTracker } from "@kumi/ui/cost-tracker"
@@ -41,16 +42,14 @@ import { navigate } from "../route"
 /*
  * Dedicated gallery for the agent / AI components. Every demo below is the
  * real component from @kumi/ui, rendered live on a dotted stage — no
- * screenshots. Headings follow the documentation skeleton; the demo cards are
- * the one thing that earns a filled surface.
- */
-
-const HOVER_LIFT =
-  "transition-colors duration-[var(--duration-micro)] ease-[var(--ease-snappy)] hover:border-border/65"
-
-/*
- * Dotted field over the aurora wash removed with the hero: the gallery is now
- * an editorial index of live stages, not a landing page.
+ * screenshots. The page reads as an editorial index: dotmatrix header with a
+ * live demo count, a sticky chip bar that tracks the active section, then
+ * numbered sections of uniform stage cards.
+ *
+ * Performance: the section data (and every demo element) is module-level and
+ * stable, cards/sections are memoized, offscreen sections use
+ * content-visibility, and card entrances are one-shot IntersectionObserver
+ * reveals that render statically under reduced motion.
  */
 
 /* Same dotted stage as DemoFrame (20px grid, crisp obsidian dots). */
@@ -63,8 +62,8 @@ const STAGE_DOTS = {
 type StageSize = "compact" | "standard" | "tall"
 
 const STAGE_SIZE: Record<StageSize, string> = {
-  compact: "min-h-44 items-center",
-  standard: "min-h-64 items-center",
+  compact: "min-h-48 items-center",
+  standard: "min-h-72 items-center",
   tall: "min-h-96 items-start",
 }
 
@@ -79,6 +78,8 @@ interface AgentSectionSpec {
   id: string
   index: string
   title: string
+  /** Short label for the sticky chip bar. */
+  navLabel: string
   description: string
   cards: AgentCardSpec[]
 }
@@ -90,6 +91,7 @@ const SECTIONS: AgentSectionSpec[] = [
     id: "orchestration",
     index: "01",
     title: "Orchestration",
+    navLabel: "Orchestration",
     description:
       "Trees, crews, boards and logs for runs with more than one agent in them.",
     cards: [
@@ -281,6 +283,7 @@ const SECTIONS: AgentSectionSpec[] = [
     id: "approvals",
     index: "02",
     title: "Approvals & decisions",
+    navLabel: "Approvals",
     description:
       "The moments a run stops and waits for a person — approve, deny, choose or answer.",
     cards: [
@@ -360,6 +363,7 @@ const SECTIONS: AgentSectionSpec[] = [
     id: "execution",
     index: "03",
     title: "Execution",
+    navLabel: "Execution",
     description:
       "Plans, controls, tool calls and summaries while the work is actually happening.",
     cards: [
@@ -499,6 +503,7 @@ const SECTIONS: AgentSectionSpec[] = [
     id: "conversation",
     index: "04",
     title: "Conversation & answers",
+    navLabel: "Conversation",
     description:
       "Streaming replies, visible reasoning and the actions that follow every answer.",
     cards: [
@@ -603,6 +608,7 @@ const SECTIONS: AgentSectionSpec[] = [
     id: "observability",
     index: "05",
     title: "Observability",
+    navLabel: "Observability",
     description:
       "Context, cost, latency and guardrails — what a run spent, and whether it behaved.",
     cards: [
@@ -708,19 +714,75 @@ const SECTIONS: AgentSectionSpec[] = [
 
 const FEATURED_COUNT = SECTIONS.reduce((total, section) => total + section.cards.length, 0)
 
-function DemoCard({ card }: { card: AgentCardSpec }) {
-  const title = DEMO_BY_SLUG.get(card.slug)?.title ?? card.slug
+/*
+ * Scroll entrance, modeled on the landing Reveal: content rises once when it
+ * enters the viewport. Under reduced motion (or no IntersectionObserver) it
+ * renders in its final state immediately — motion never gates content.
+ */
+function Reveal({
+  children,
+  className,
+  delayMs = 0,
+}: {
+  children: ReactNode
+  className?: string
+  delayMs?: number
+}) {
+  const reduceMotion = useReducedMotion()
+  const ref = useRef<HTMLDivElement>(null)
+  const [visible, setVisible] = useState(false)
+
+  useEffect(() => {
+    if (reduceMotion) {
+      setVisible(true)
+      return
+    }
+    const node = ref.current
+    if (!node || typeof IntersectionObserver === "undefined") {
+      setVisible(true)
+      return
+    }
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          setVisible(true)
+          observer.disconnect()
+        }
+      },
+      { threshold: 0.08, rootMargin: "0px 0px -48px 0px" },
+    )
+    observer.observe(node)
+    return () => observer.disconnect()
+  }, [reduceMotion])
+
+  return (
+    <div
+      ref={ref}
+      style={{ transitionDelay: `${delayMs}ms` }}
+      className={cn(
+        "transition-[opacity,transform] duration-[var(--duration-layout)] ease-[var(--ease-smooth)] motion-reduce:transition-none",
+        visible || reduceMotion
+          ? "translate-y-0 opacity-100"
+          : "motion-safe:translate-y-4 motion-safe:opacity-0",
+        className,
+      )}
+    >
+      {children}
+    </div>
+  )
+}
+
+const DemoCard = memo(function DemoCard({ card }: { card: AgentCardSpec }) {
+  const demo = DEMO_BY_SLUG.get(card.slug)
+  const title = demo?.title ?? card.slug
+  const category = demo?.category ?? "Agents"
   const stage = card.stage ?? "standard"
 
   return (
     <article
-      className={cn(
-        "group overflow-hidden rounded-2xl border border-border/35 bg-background/85",
-        HOVER_LIFT,
-        card.wide && "sm:col-span-2",
-      )}
+      className="group/card flex h-full flex-col overflow-hidden rounded-2xl border border-border/35 bg-card transition-[transform,border-color] duration-200 ease-[var(--ease-snappy)] hover:-translate-y-0.5 hover:border-border/60 focus-within:border-border/60 active:scale-[0.995] motion-reduce:transition-none motion-reduce:hover:translate-y-0 motion-reduce:active:scale-100"
     >
-      <div className="relative overflow-hidden">
+      <div className="relative flex-1 overflow-x-auto overflow-y-hidden bg-background overscroll-contain">
         <div
           aria-hidden
           className="pointer-events-none absolute inset-0"
@@ -728,7 +790,7 @@ function DemoCard({ card }: { card: AgentCardSpec }) {
         />
         <div
           className={cn(
-            "relative flex w-full justify-center p-5 sm:p-6",
+            "relative flex h-full w-full justify-center p-5 sm:p-6",
             STAGE_SIZE[stage],
           )}
         >
@@ -736,32 +798,56 @@ function DemoCard({ card }: { card: AgentCardSpec }) {
         </div>
       </div>
 
-      <div className="flex items-center justify-between gap-3 border-t border-border/25 bg-card/55 px-5 py-3.5 sm:px-6">
+      <div className="flex items-center justify-between gap-3 border-t border-border/25 px-5 py-3 sm:px-6">
         <div className="min-w-0">
           <p className="truncate text-sm font-normal text-foreground">{title}</p>
-          <p className="truncate font-dotmatrix text-[0.65rem] text-muted-foreground">
-            {card.slug}
+          <p className="mt-1 flex min-w-0 items-center gap-2">
+            <span className="truncate font-dotmatrix text-xs text-muted-foreground">
+              {card.slug}
+            </span>
+            <Badge
+              variant="outline"
+              className="font-dotmatrix text-[0.65rem] tracking-wider uppercase"
+            >
+              {category}
+            </Badge>
           </p>
         </div>
-        <Button
-          size="sm"
-          variant="secondary"
-          className="shrink-0"
-          onClick={() => navigate(`components/${card.slug}`)}
+        <a
+          href={`/components/${card.slug}`}
+          aria-label={`Open ${title}`}
+          onClick={(event) => {
+            event.preventDefault()
+            navigate(`components/${card.slug}`)
+          }}
+          className="inline-flex min-h-11 shrink-0 items-center gap-1 rounded-md font-dotmatrix text-xs tracking-wider text-muted-foreground uppercase transition-colors duration-200 ease-[var(--ease-snappy)] outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 sm:min-h-9"
         >
           Open page
-          <ArrowUpRight weight="light" />
-        </Button>
+          <span
+            aria-hidden
+            className="inline-flex transition-transform duration-200 ease-[var(--ease-snappy)] group-hover/card:-translate-y-0.5 group-hover/card:translate-x-0.5 motion-reduce:transition-none motion-reduce:group-hover/card:translate-x-0 motion-reduce:group-hover/card:translate-y-0"
+          >
+            <ArrowUpRight size={12} weight="light" />
+          </span>
+        </a>
       </div>
     </article>
   )
-}
+})
 
-function AgentSection({ section }: { section: AgentSectionSpec }) {
+const AgentSection = memo(function AgentSection({
+  section,
+}: {
+  section: AgentSectionSpec
+}) {
   return (
-    <section aria-labelledby={`agents-${section.id}`}>
-      <div className="flex items-baseline gap-4">
-        <span className="font-dotmatrix text-xs text-muted-foreground tabular-nums">
+    <section
+      id={section.id}
+      aria-labelledby={`agents-${section.id}`}
+      className="scroll-mt-36 border-t border-border/30 py-10 first:border-t-0 sm:py-14 [content-visibility:auto] [contain-intrinsic-size:auto_1100px]"
+    >
+      <div className="flex items-center gap-4">
+        <span className="font-dotmatrix text-xs text-foreground tabular-nums">
           {section.index}
         </span>
         <h2
@@ -770,23 +856,29 @@ function AgentSection({ section }: { section: AgentSectionSpec }) {
         >
           {section.title}
         </h2>
-        <span aria-hidden className="hidden h-px flex-1 bg-border/40 sm:block" />
-        <span className="font-dotmatrix text-xs text-muted-foreground">
-          {String(section.cards.length).padStart(2, "0")}
+        <span aria-hidden className="hidden h-px flex-1 bg-border/35 sm:block" />
+        <span className="font-dotmatrix text-xs tracking-wider text-muted-foreground uppercase tabular-nums">
+          {`${String(section.cards.length).padStart(2, "0")} demos`}
         </span>
       </div>
       <p className="mt-3 max-w-[62ch] text-sm leading-relaxed font-normal text-muted-foreground">
         {section.description}
       </p>
 
-      <div className="mt-6 grid items-start gap-4 sm:grid-cols-2">
-        {section.cards.map((card) => (
-          <DemoCard key={card.slug} card={card} />
+      <div className="mt-8 grid grid-cols-1 items-stretch gap-5 xl:grid-cols-2 xl:gap-6">
+        {section.cards.map((card, index) => (
+          <Reveal
+            key={card.slug}
+            className={cn("h-full", card.wide && "xl:col-span-2")}
+            delayMs={Math.min(index % 4, 3) * 60}
+          >
+            <DemoCard card={card} />
+          </Reveal>
         ))}
       </div>
     </section>
   )
-}
+})
 
 const CLOSING_LINKS = [
   { label: "Browse all components", href: "/components" },
@@ -794,30 +886,124 @@ const CLOSING_LINKS = [
 ] as const
 
 export function AgentGallery() {
+  const reduceMotion = useReducedMotion()
+  const [activeId, setActiveId] = useState(SECTIONS[0]?.id ?? "")
+  const chipRefs = useRef(new Map<string, HTMLAnchorElement>())
+
+  /*
+   * Track the section crossing the upper-middle band of the viewport so the
+   * sticky chip bar always names where the reader is. The band (not a plain
+   * threshold) keeps a tall section active for its whole read.
+   */
+  useEffect(() => {
+    if (typeof IntersectionObserver === "undefined") return
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) setActiveId(entry.target.id)
+        }
+      },
+      { rootMargin: "-30% 0px -60% 0px", threshold: 0 },
+    )
+    for (const section of SECTIONS) {
+      const node = document.getElementById(section.id)
+      if (node) observer.observe(node)
+    }
+    return () => observer.disconnect()
+  }, [])
+
+  /* Keep the active chip in view inside the horizontally scrolling bar.
+     The first run is skipped so the bar opens resting on its first chip. */
+  const chipScrollReady = useRef(false)
+  useEffect(() => {
+    if (!chipScrollReady.current) {
+      chipScrollReady.current = true
+      return
+    }
+    chipRefs.current.get(activeId)?.scrollIntoView({
+      block: "nearest",
+      inline: "center",
+      behavior: reduceMotion ? "auto" : "smooth",
+    })
+  }, [activeId, reduceMotion])
+
+  function scrollToSection(id: string) {
+    setActiveId(id)
+    document.getElementById(id)?.scrollIntoView({
+      behavior: reduceMotion ? "auto" : "smooth",
+      block: "start",
+    })
+  }
+
   return (
-    <article className="pb-24">
-      <header>
-        <p className="text-micro">Agents</p>
-        <h1 className="mt-4 text-4xl leading-[1.05] font-semibold tracking-tighter text-foreground sm:text-5xl">
-          Agent interfaces, <span className="font-emphasis">free.</span>
+    <article>
+      <header className="pt-2 sm:pt-4">
+        <p className="flex items-center gap-3 font-dotmatrix text-xs tracking-wider text-muted-foreground uppercase">
+          <LatticeLoader grid={3} size="sm" pattern="diagonal" tone="sky" />
+          <span>Kumi · Agent interface index</span>
+        </p>
+        <h1 className="mt-6 text-4xl leading-[1.05] font-semibold tracking-tight text-pretty text-foreground sm:text-5xl">
+          Agent gallery
         </h1>
         <p className="mt-5 max-w-[62ch] text-base leading-relaxed font-normal text-muted-foreground sm:text-lg">
           Orchestration, approvals, execution, answers and observability — every agent component
-          rendered live, free under MIT and styled only with design tokens.
+          rendered live on a dotted stage, styled only with design tokens.
         </p>
-        <p className="mt-6 font-dotmatrix text-xs tracking-wide text-muted-foreground">
-          {`${FEATURED_COUNT} live demos · MIT · tokens only`}
+        <p className="mt-6 font-dotmatrix text-xs tracking-wider text-muted-foreground tabular-nums uppercase">
+          {`${FEATURED_COUNT} live demos · ${SECTIONS.length} sections · MIT · tokens only`}
         </p>
-        <div aria-hidden className="mt-10 h-px w-full bg-border/40" />
       </header>
 
-      <div className="mt-20 flex flex-col gap-20 sm:mt-24 sm:gap-24">
+      <nav
+        aria-label="Agent gallery sections"
+        className="sticky top-14 z-10 mt-8 -mx-5 border-b border-border/35 bg-background px-5 sm:-mx-10 sm:px-10 lg:-mx-14 lg:px-14"
+      >
+        <div className="flex items-center gap-4">
+          <div className="-mx-1 flex flex-1 items-center gap-1.5 overflow-x-auto px-1 py-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+            {SECTIONS.map((section) => {
+              const active = section.id === activeId
+              return (
+                <a
+                  key={section.id}
+                  ref={(node) => {
+                    if (node) chipRefs.current.set(section.id, node)
+                    else chipRefs.current.delete(section.id)
+                  }}
+                  href={`#${section.id}`}
+                  aria-current={active ? "true" : undefined}
+                  onClick={(event) => {
+                    event.preventDefault()
+                    scrollToSection(section.id)
+                  }}
+                  className={cn(
+                    "inline-flex min-h-11 shrink-0 items-center gap-2 rounded-md px-3 font-dotmatrix text-xs tracking-wider uppercase transition-[background-color,color,transform] duration-200 ease-[var(--ease-snappy)] outline-none focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-[0.97] motion-reduce:transition-none sm:min-h-9",
+                    active
+                      ? "bg-foreground text-background"
+                      : "text-muted-foreground hover:bg-accent hover:text-foreground",
+                  )}
+                >
+                  <span className="tabular-nums">{section.index}</span>
+                  <span>{section.navLabel}</span>
+                </a>
+              )
+            })}
+          </div>
+          <p
+            aria-hidden
+            className="hidden shrink-0 font-dotmatrix text-xs tracking-wider text-muted-foreground tabular-nums uppercase lg:block"
+          >
+            {`${FEATURED_COUNT} live demos`}
+          </p>
+        </div>
+      </nav>
+
+      <div>
         {SECTIONS.map((section) => (
           <AgentSection key={section.id} section={section} />
         ))}
       </div>
 
-      <section className="mt-24 flex flex-col gap-4 border-t border-border/40 pt-8 sm:flex-row sm:items-baseline sm:justify-between sm:gap-8">
+      <section className="flex flex-col gap-4 border-t border-border/30 py-10 sm:flex-row sm:items-baseline sm:justify-between sm:gap-8">
         <p className="max-w-[62ch] text-sm leading-relaxed font-normal text-muted-foreground">
           {`The rest of the library runs to ${DEMOS.length} live demos — every foundation, core and form component included.`}
         </p>

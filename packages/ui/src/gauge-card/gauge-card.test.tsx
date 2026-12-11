@@ -23,10 +23,13 @@ describe("GaugeCard", () => {
     expect(screen.getByRole("meter", { name: "Load" })).toHaveAttribute("aria-valuenow", "100")
   })
 
-  it("example steppers move the gauge", () => {
-    render(<Example />)
+  it("example is a living loop that hands over on interaction", () => {
+    const { container } = render(<Example />)
+    const stage = container.querySelector("[data-autoplay]")
+    expect(["on", "static"]).toContain(stage?.getAttribute("data-autoplay"))
     expect(screen.getByRole("meter", { name: "P95 latency" })).toHaveAttribute("aria-valuenow", "72")
-    fireEvent.click(screen.getByRole("button", { name: /increase latency/i }))
-    expect(screen.getByRole("meter", { name: "P95 latency" })).toHaveAttribute("aria-valuenow", "82")
+    expect(screen.getByRole("meter", { name: "P95 latency" })).toHaveAttribute("aria-valuetext", "72%")
+    fireEvent.pointerDown(stage as Element)
+    expect(stage?.getAttribute("data-autoplay")).toBe("handed-over")
   })
 })

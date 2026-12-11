@@ -39,6 +39,12 @@ export default function Demo() {
 - Keep one sender per group; switch groups when the author changes (see `message-group`).
 - The header is plain text — no extra tab stops.
 
+## Interaction
+
+- The root reports `data-align` and `data-count` (bubble count) for state styling and tests.
+- Appended bubbles enter through the `Bubble` surface's pop-in; the header fades when label, time, or alignment changes (keyed remount, instant under reduced motion). Long labels truncate and timestamps stay tabular, so the header holds at 390px.
+- The docs example autoplays a calm 2.6s loop (bubbles append, then the group flips alignment), pauses on hover/focus, hands over permanently on first interaction, and is static under `prefers-reduced-motion`.
+
 ## Do / Don't
 
 - Use for bursts of short bubbles from a single turn.

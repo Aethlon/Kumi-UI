@@ -70,7 +70,7 @@ function CommandInput({
         <CommandPrimitive.Input
           data-slot="command-input"
           className={cn(
-            "h-10 w-full border-0 bg-transparent pr-9 pl-3 text-sm font-normal outline-hidden focus-visible:ring-0 placeholder:text-muted-foreground disabled:cursor-not-allowed disabled:opacity-50",
+            "h-10 w-full rounded-md border-0 bg-transparent pr-9 pl-3 text-sm font-normal outline-hidden transition-[box-shadow,background-color] duration-150 ease-[var(--ease-snappy)] pointer-coarse:min-h-11 focus-visible:bg-muted/50 focus-visible:ring-3 focus-visible:ring-ring/50 placeholder:text-muted-foreground disabled:cursor-not-allowed disabled:opacity-50 motion-reduce:transition-none",
             className
           )}
           {...props}
@@ -89,7 +89,7 @@ function CommandList({
     <CommandPrimitive.List
       data-slot="command-list"
       className={cn(
-        "no-scrollbar max-h-72 scroll-py-1 overflow-x-hidden overflow-y-auto outline-none",
+        "no-scrollbar max-h-72 scroll-py-1 overflow-x-hidden overflow-y-auto overscroll-contain outline-none",
         className
       )}
       {...props}
@@ -148,13 +148,16 @@ function CommandItem({
     <CommandPrimitive.Item
       data-slot="command-item"
       className={cn(
-        "group/command-item relative flex cursor-default items-center gap-2 rounded-sm px-2 py-1.5 text-sm font-normal text-foreground/80 outline-hidden select-none data-active:bg-muted data-selected:bg-muted in-data-[slot=dialog-content]:rounded-lg! data-[disabled=true]:pointer-events-none data-[disabled=true]:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 data-active:*:[svg]:text-foreground data-selected:*:[svg]:text-foreground",
+        "group/command-item relative flex min-h-8 cursor-default items-center gap-2 rounded-sm px-2 py-1.5 text-sm font-normal text-foreground/80 transition-[background-color,color,transform] duration-150 ease-[var(--ease-snappy)] outline-hidden select-none pointer-coarse:min-h-11 hover:bg-muted/60 focus-visible:bg-muted focus-visible:ring-3 focus-visible:ring-ring/50 active:bg-accent data-active:bg-muted data-selected:bg-muted in-data-[slot=dialog-content]:rounded-lg! data-[disabled=true]:pointer-events-none data-[disabled=true]:opacity-50 motion-reduce:transition-none [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 data-active:*:[svg]:text-foreground data-selected:*:[svg]:text-foreground",
         className
       )}
       {...props}
     >
       {children}
-      <CheckIcon className="ml-auto opacity-0 group-has-data-[slot=command-shortcut]/command-item:hidden group-data-[checked=true]/command-item:opacity-100" />
+      <CheckIcon
+        aria-hidden
+        className="ml-auto scale-75 opacity-0 transition-[opacity,transform] duration-150 ease-[var(--ease-snappy)] group-has-data-[slot=command-shortcut]/command-item:hidden group-data-[checked=true]/command-item:scale-100 group-data-[checked=true]/command-item:opacity-100 motion-reduce:transition-none"
+      />
     </CommandPrimitive.Item>
   )
 }

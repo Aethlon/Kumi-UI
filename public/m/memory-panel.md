@@ -64,6 +64,12 @@ export default function MemoryPanelDemo() {
 - prefers-reduced-motion is honoured globally, so motion collapses for users who request it.
 - Transitions are eased tweens only — never spring physics.
 
+## Motion & touch
+
+- Category chips, row actions, the inline editor and Undo are all at least 44px targets with 150–200ms `--ease-snappy` press feedback; rows highlight on both hover and `focus-within`, and the list scrolls inside its own container (`overscroll-contain`). The undo tray fades in with `s02-dialog-in`.
+- The paused state is always printed ("Paused — not saving" in `--rx-amber`, per-row "Paused" labels) — never colour or dimming alone; the group list tweens opacity 300ms `--ease-smooth` when saving pauses.
+- The example autoplays the master remembered switch every 2.6s, pauses on hover/focus, hands over permanently on interaction, and stays static under `prefers-reduced-motion`.
+
 ## When to use
 
 - What the agent knows, spends and retrieves.

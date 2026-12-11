@@ -42,13 +42,22 @@ function ChartWidget({
     return () => query.removeEventListener("change", onChange)
   }, [])
 
+  /* Follow a changed series instead of freezing the mount-time snapshot. */
+  React.useEffect(() => {
+    setPoints(data.slice(-maxPoints))
+  }, [data, maxPoints])
+
   React.useEffect(() => {
     if (paused || reduceMotion || intervalMs <= 0) return
     const id = window.setInterval(() => {
       setPoints((current) => {
         const last = current[current.length - 1] ?? 0
         const step = Math.max(1, Math.abs(last) * 0.08)
-        const next = Math.max(0, last + (Math.random() - 0.5) * 2 * step)
+        /* Deterministic wave from the tick count (no randomness): the same
+           seed series always walks the same path, so reduced-motion and
+           test renders are reproducible. */
+        const wave = Math.sin(current.length * 1.7) * 0.8 + Math.cos(current.length * 0.6) * 0.2
+        const next = Math.max(0, last + wave * step)
         return [...current, Math.round(next * 10) / 10].slice(-maxPoints)
       })
     }, intervalMs)
@@ -82,7 +91,7 @@ function ChartWidget({
           aria-label={paused ? "Play updates" : "Pause updates"}
           aria-pressed={paused}
           onClick={() => setPaused((value) => !value)}
-          className="focus-visible:ring-3 focus-visible:ring-ring/50"
+          className="focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-[0.98] pointer-coarse:min-h-11 pointer-coarse:min-w-11"
         >
           {paused ? (
             <Play size={16} weight="light" />
@@ -92,15 +101,26 @@ function ChartWidget({
         </Button>
       </div>
       <div className="flex items-baseline gap-2.5">
-        <span className="font-dotmatrix text-2xl text-foreground">
+        <span
+          key={current}
+          className="s02-reveal font-dotmatrix text-2xl text-foreground"
+          style={{ animationDuration: "200ms" }}
+        >
           {formatValue(current)}
         </span>
         <span
           className={cn(
-            "font-dotmatrix text-xs",
+            "inline-flex items-center gap-1.5 font-dotmatrix text-xs",
             delta >= 0 ? "text-foreground" : "text-muted-foreground",
           )}
         >
+          <span
+            aria-hidden
+            className={cn(
+              "size-1.5 shrink-0 rounded-full transition-colors duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none",
+              delta >= 0 ? "bg-rx-emerald" : "bg-rx-rose",
+            )}
+          />
           {deltaLabel}
         </span>
       </div>

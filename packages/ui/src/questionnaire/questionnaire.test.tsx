@@ -53,6 +53,33 @@ describe("Questionnaire", () => {
     expect((screen.getByLabelText("Just me") as HTMLInputElement).checked).toBe(true)
   })
 
+  it("stages step content, marks the selected option, and pops the error in", () => {
+    const { container } = render(<Example />)
+    expect(container.querySelector("fieldset")?.className).toContain("s02-list-in")
+    const option = container.querySelector('[data-option-value="small"]')
+    expect(option?.className).toContain("min-h-11")
+    expect(option?.className).toContain("focus-within:ring-3")
+    expect(option?.getAttribute("data-selected")).toBeNull()
+
+    fireEvent.click(screen.getByRole("button", { name: /Next/ }))
+    expect(screen.getByRole("alert").className).toContain("s02-pop-in")
+
+    fireEvent.click(screen.getByLabelText("Small team (2–10)"))
+    expect(option?.getAttribute("data-selected")).toBe("true")
+    expect(option?.className).toContain("ring-brand/40")
+  })
+
+  it("gives rating answers 44px coarse targets and press feedback", () => {
+    render(<Example />)
+    fireEvent.click(screen.getByLabelText("Just me"))
+    fireEvent.click(screen.getByRole("button", { name: /Next/ }))
+    const rating = screen.getByRole("button", { name: "4" })
+    expect(rating.className).toContain("pointer-coarse:min-h-11")
+    expect(rating.className).toContain("pointer-coarse:min-w-11")
+    expect(rating.className).toContain("active:scale-[0.95]")
+    expect(rating.getAttribute("data-rating-value")).toBe("4")
+  })
+
   it("reports answers through onSubmit", () => {
     const answers: Record<string, string> = {}
     render(

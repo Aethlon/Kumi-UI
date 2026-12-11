@@ -41,11 +41,16 @@ import { StarterPromptsRow } from "@kumi/ui/starter-prompts-row"
 | `onSelect` | `(prompt) => void` | — | Fired with the chosen starter. |
 | `variant` | `default \| quiet` | `default` | Card surface. |
 | `size` | `sm \| md` | `md` | Card padding and title size. |
+| `activeId` | `string \| null` | internal state | Controlled chosen prompt id. Omit for uncontrolled use. |
+| `defaultActiveId` | `string \| null` | `null` | Initial chosen prompt id when uncontrolled. |
 
 ## Accessibility
 
-Cards are native buttons with a visible focus ring and `aria-pressed` on the
-chosen card. Hover lift collapses under `prefers-reduced-motion`.
+Cards are native buttons (at least 44px tall) with a visible focus ring and
+`aria-pressed` on the chosen card. The trailing arrow shows on hover, on
+keyboard focus, and on the selected card — never hover-only. Hover lift and
+press scale collapse under `prefers-reduced-motion`; the living example's
+2.6s selection loop stays static in that case.
 
 ## Do / Don't
 

@@ -35,6 +35,11 @@ import { ImagePreview } from "@kumi/ui/image-preview"
 | `aspect` | `"video" \| "standard" \| "square" \| "auto"` | `"video"` | Media aspect ratio. |
 | `tone` | `"default" \| "quiet"` | `"default"` | Panel surface. |
 
+## Motion & examples
+
+- Arrows, dots and zoom are 44px targets that wrap safely at 390px; captions crossfade and the counter pops once per change. Zoom state is exposed as `data-zoomed` on the media slot. Reduced motion collapses every tween to its end state.
+- The example cycles images every 2.6s, pausing on hover/focus and handing over permanently on first interaction; it stays static under reduced motion.
+
 ## Accessibility
 
 - The preview is a labelled region; arrow keys move between images, `+` / `-` zoom, `0` resets.

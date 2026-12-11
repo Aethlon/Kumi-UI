@@ -41,6 +41,7 @@ function Artboard({
   return (
     <div
       data-slot="artboard"
+      data-zoom={currentZoom}
       className={cn(artboardVariants({ variant, size: density }), className)}
       {...props}
     >
@@ -62,7 +63,7 @@ function Artboard({
             aria-label="Zoom artboard out"
             disabled={disabled || currentZoom <= 25}
             onClick={() => selectZoom(stepZoom(currentZoom, -1))}
-            className="focus-visible:ring-3 focus-visible:ring-ring/50"
+            className="min-h-11 min-w-11 focus-visible:ring-3 focus-visible:ring-ring/50"
           >
             <Minus size={16} weight="light" aria-hidden />
           </Button>
@@ -79,7 +80,7 @@ function Artboard({
             aria-label="Zoom artboard in"
             disabled={disabled || currentZoom >= 400}
             onClick={() => selectZoom(stepZoom(currentZoom, 1))}
-            className="focus-visible:ring-3 focus-visible:ring-ring/50"
+            className="min-h-11 min-w-11 focus-visible:ring-3 focus-visible:ring-ring/50"
           >
             <Plus size={16} weight="light" aria-hidden />
           </Button>
@@ -91,7 +92,7 @@ function Artboard({
           <div
             aria-hidden="true"
             data-slot="artboard-ruler-top"
-            className="relative h-6 border-b border-border/35 bg-muted/50"
+            className="s02-overlay-in relative h-6 border-b border-border/35 bg-muted/50 motion-reduce:animate-none"
           >
             {Array.from({ length: 25 }, (_, i) => (
               <span
@@ -117,7 +118,7 @@ function Artboard({
             <div
               aria-hidden="true"
               data-slot="artboard-ruler-left"
-              className="relative w-6 shrink-0 border-r border-border/35 bg-muted/50"
+              className="s02-overlay-in relative w-6 shrink-0 border-r border-border/35 bg-muted/50 motion-reduce:animate-none"
             >
               {Array.from({ length: 13 }, (_, i) => (
                 <span
@@ -160,7 +161,16 @@ function Artboard({
         <span className="font-dotmatrix text-xs text-muted-foreground">
           RULERS {rulers ? "ON" : "OFF"} · GRID 20PX
         </span>
-        <span className="font-dotmatrix text-xs text-muted-foreground">ZOOM {currentZoom}%</span>
+        <span className="inline-flex items-center gap-1.5 font-dotmatrix text-xs text-muted-foreground">
+          {currentZoom !== 100 ? (
+            <span
+              aria-hidden
+              data-slot="artboard-zoom-indicator"
+              className="size-1.5 rounded-full bg-brand transition-colors duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none"
+            />
+          ) : null}
+          ZOOM {currentZoom}%
+        </span>
       </div>
     </div>
   )

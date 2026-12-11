@@ -37,3 +37,7 @@ Nested comment thread with avatars, inline reply toggles, and a per-comment repl
 
 - Do wire `onReply` to persist the reply; local append keeps the UI instant.
 - Don't nest beyond two or three levels on mobile — flatten deep debates into new top-level comments.
+
+## Motion & interaction
+
+Reply composers stage open/closed with a grid-rows 0fr to 1fr tween and opacity (inert + aria-hidden while closed); reply triggers are at least 44px. New replies cascade in with s02-list-in. All motion is eased tweens only and collapses to the instant end state under prefers-reduced-motion. The example autoplays its primary state change on a calm 2.6s loop, pauses on hover/focus, hands over permanently on interaction, and stays static under reduced motion.

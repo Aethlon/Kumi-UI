@@ -56,3 +56,7 @@ export function LaunchDemo() {
 ## When not to use
 
 - A fixed-length timer with no calendar target — use `TimerCard`; elapsed time — use `StopwatchCard`.
+
+## Motion & interaction
+
+Changing digits crossfade once per value; pause exposes aria-pressed and data-paused, and the status badge tweens between Remaining/Paused/Complete. All motion is eased tweens only and collapses to the instant end state under prefers-reduced-motion. The example autoplays its primary state change on a calm 2.6s loop, pauses on hover/focus, hands over permanently on interaction, and stays static under reduced motion.

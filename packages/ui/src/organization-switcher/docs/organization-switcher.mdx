@@ -33,6 +33,10 @@ closes, the active row carries the check indicator and
 `aria-checked`. Trigger keeps a visible focus ring; menu caps at the
 390px viewport width.
 
+## Motion
+
+- The menu stages with the shared `s02-menu-in/out` tiers on `data-open`/`data-closed`; the caret rotates to open on a 200ms snappy tween.
+
 ## Do / Don't
 
 - Do pass stable ids; names/codes are display-only.

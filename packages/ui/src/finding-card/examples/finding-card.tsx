@@ -1,7 +1,51 @@
 import * as React from "react"
 
-import { Button } from "@kumi/ui/button"
 import { FindingCard, type FindingSeverity } from "@kumi/ui/finding-card"
+
+/* Living preview: a calm autoplay of the primary state change. It pauses on
+   hover/focus, hands over permanently on the first user interaction, and
+   stays static under prefers-reduced-motion. */
+function useLivingLoop(step: () => void, intervalMs = 2600) {
+  const stepRef = React.useRef(step)
+  stepRef.current = step
+  const [paused, setPaused] = React.useState(false)
+  const [engaged, setEngaged] = React.useState(false)
+  const [reduced, setReduced] = React.useState(false)
+
+  React.useEffect(() => {
+    const query = window.matchMedia?.("(prefers-reduced-motion: reduce)")
+    if (!query) return undefined
+    const sync = () => setReduced(query.matches)
+    sync()
+    query.addEventListener?.("change", sync)
+    return () => query.removeEventListener?.("change", sync)
+  }, [])
+
+  React.useEffect(() => {
+    if (paused || engaged || reduced) return undefined
+    const timer = window.setInterval(() => stepRef.current(), intervalMs)
+    return () => window.clearInterval(timer)
+  }, [paused, engaged, reduced, intervalMs])
+
+  const handOver = () => setEngaged(true)
+
+  return {
+    handOver,
+    loopProps: {
+      "data-autoplay": engaged ? "handed-over" : reduced ? "static" : paused ? "paused" : "on",
+      onPointerEnter: () => setPaused(true),
+      onPointerLeave: () => setPaused(false),
+      onFocusCapture: () => setPaused(true),
+      onBlurCapture: (event: React.FocusEvent) => {
+        if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setPaused(false)
+      },
+      onPointerDown: handOver,
+      onKeyDown: (event: React.KeyboardEvent) => {
+        if (event.key !== "Tab") handOver()
+      },
+    },
+  }
+}
 
 const SEVERITIES: FindingSeverity[] = ["info", "warning", "critical"]
 
@@ -21,11 +65,16 @@ const COPY: Record<FindingSeverity, { title: string; description: string }> = {
 }
 
 export default function FindingCardDemo() {
-  const [severity, setSeverity] = React.useState<FindingSeverity>("warning")
+  const [index, setIndex] = React.useState(1)
   const [acknowledged, setAcknowledged] = React.useState(false)
+  const loop = useLivingLoop(() => {
+    setIndex((value) => (value + 1) % SEVERITIES.length)
+    setAcknowledged(false)
+  })
+  const severity = SEVERITIES[index] ?? "warning"
 
   return (
-    <div className="grid w-full max-w-md gap-3">
+    <div {...loop.loopProps} className="flex w-full max-w-md flex-col gap-3">
       <FindingCard
         title={COPY[severity].title}
         description={COPY[severity].description}
@@ -36,27 +85,12 @@ export default function FindingCardDemo() {
         acknowledged={acknowledged}
         onAcknowledge={() => setAcknowledged((v) => !v)}
       />
-      <div className="flex flex-wrap items-center gap-2">
-        {SEVERITIES.map((item) => (
-          <Button
-            key={item}
-            type="button"
-            size="xs"
-            variant={item === severity ? "default" : "outline"}
-            aria-pressed={item === severity}
-            onClick={() => {
-              setSeverity(item)
-              setAcknowledged(false)
-            }}
-            className="capitalize"
-          >
-            {item}
-          </Button>
-        ))}
-        <p className="ml-auto font-dotmatrix text-[0.65rem] text-muted-foreground uppercase">
-          {severity} · {acknowledged ? "ack" : "open"}
-        </p>
-      </div>
+      <p
+        aria-live="polite"
+        className="font-dotmatrix text-[0.65rem] text-muted-foreground uppercase"
+      >
+        {severity} · {acknowledged ? "ack" : "open"}
+      </p>
     </div>
   )
 }

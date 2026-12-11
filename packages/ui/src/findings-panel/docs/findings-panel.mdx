@@ -50,7 +50,13 @@ Group order is always critical → warning → info; empty groups are omitted. T
 
 ## Motion
 
-- Colour and chevron-rotation transitions only (`--ease-snappy`), reduced-motion safe.
+- Group bodies tween `grid-template-rows`/`opacity` 300ms `--ease-smooth`; chips and chevron tween `--ease-snappy`, reduced-motion safe (see Motion & touch).
+
+## Motion & touch
+
+- Filter chips and group headings keep 44px targets (`min-h-11`) with 150ms `--ease-snappy` tweens and `active:scale-[0.98]`; switching filters re-stages the list with `s02-list-in` (≤300ms stagger).
+- Collapsing a group tweens `grid-template-rows`/`opacity` 300ms `--ease-smooth` (chevron rotates with it) and the collapsed body is `inert`/`aria-hidden`, so hidden findings leave the tab order and accessibility tree while the exit finishes.
+- Severity hues sit on the group icon beside the printed group label and counts. The example autoplays a calm 2.6s cycle through the severity filters, pauses on hover/focus, hands over permanently on interaction, and stays static under `prefers-reduced-motion`.
 
 ## When to use
 

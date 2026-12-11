@@ -25,8 +25,8 @@ export const adminBarInnerVariants = cva(
   {
     variants: {
       size: {
-        sm: "h-8",
-        md: "h-10",
+        sm: "min-h-8 pointer-coarse:min-h-11",
+        md: "min-h-10 pointer-coarse:min-h-11",
       },
     },
     defaultVariants: { size: "md" },
@@ -34,7 +34,7 @@ export const adminBarInnerVariants = cva(
 )
 
 export const adminBarItemVariants = cva(
-  "inline-flex shrink-0 items-center gap-1.5 rounded-md px-2 py-1 text-xs font-normal whitespace-nowrap opacity-80 transition-opacity duration-200 ease-[var(--ease-snappy)] outline-none hover:opacity-100 focus-visible:ring-3 focus-visible:ring-ring/50 motion-reduce:transition-none [&_svg]:pointer-events-none [&_svg]:shrink-0",
+  "inline-flex min-h-6 shrink-0 items-center gap-1.5 rounded-md px-2 py-1 text-xs font-normal whitespace-nowrap opacity-80 transition-[opacity,color,transform] duration-200 ease-[var(--ease-snappy)] outline-none pointer-coarse:min-h-11 hover:opacity-100 hover:underline hover:underline-offset-4 focus-visible:opacity-100 focus-visible:underline focus-visible:underline-offset-4 focus-visible:ring-3 focus-visible:ring-ring/50 active:opacity-60 motion-reduce:transition-none [&_svg]:pointer-events-none [&_svg]:shrink-0",
   {
     variants: {
       active: {

@@ -33,6 +33,9 @@ function EmailDraft({
     return (
       <div
         data-slot="email-draft"
+        data-state={status}
+        data-open="true"
+        role="status"
         className={cn(
           "s02-pop-in flex w-full max-w-lg items-center justify-between gap-3 rounded-2xl bg-card px-4 py-3 text-sm shadow-[var(--shadow-card)]",
           className,
@@ -66,7 +69,7 @@ function EmailDraft({
                 aria-pressed={tone === t}
                 onClick={() => setTone(t)}
                 className={cn(
-                  "rounded px-2 py-0.5 font-dotmatrix text-[0.65rem] transition-colors",
+                  "inline-flex min-h-11 min-w-11 items-center justify-center rounded px-2.5 font-dotmatrix text-[0.65rem] transition-[background-color,color,transform] duration-150 ease-[var(--ease-snappy)] outline-none hover:bg-accent hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-[0.98] motion-reduce:transition-none sm:min-h-7 sm:min-w-0",
                   tone === t ? "bg-card text-foreground shadow-[var(--shadow-surface)]" : "text-muted-foreground",
                 )}
               >
@@ -81,7 +84,7 @@ function EmailDraft({
         <button
           type="button"
           onClick={() => setRecipientIdx((i) => (i + 1) % recipients.length)}
-          className="font-dotmatrix text-foreground underline decoration-border underline-offset-4 outline-none focus-visible:ring-2 focus-visible:ring-ring/50"
+          className="inline-flex min-h-11 items-center rounded-md px-1 font-dotmatrix text-foreground underline decoration-border underline-offset-4 transition-[background-color,transform] duration-150 ease-[var(--ease-snappy)] outline-none hover:bg-accent focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-[0.98] motion-reduce:transition-none sm:min-h-7"
         >
           TO: {to}
         </button>
@@ -91,7 +94,7 @@ function EmailDraft({
       <Textarea value={body} onChange={(e) => setBody(e.target.value)} rows={4} aria-label="Email body" />
 
       {attachments.length > 0 ? (
-        <div className="flex flex-wrap gap-1.5">
+        <div className="s02-list-in flex flex-wrap gap-1.5">
           {attachments.map((file) => (
             <span
               key={file}
@@ -103,7 +106,7 @@ function EmailDraft({
                 type="button"
                 aria-label={`Remove ${file}`}
                 onClick={() => setAttachments((prev) => prev.filter((item) => item !== file))}
-                className="rounded p-0.5 text-muted-foreground hover:text-foreground"
+                className="inline-flex size-11 items-center justify-center rounded text-muted-foreground transition-[background-color,color,transform] duration-150 ease-[var(--ease-snappy)] outline-none select-none hover:bg-accent hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-[0.98] motion-reduce:transition-none sm:size-7"
               >
                 <X size={11} weight="light" />
               </button>

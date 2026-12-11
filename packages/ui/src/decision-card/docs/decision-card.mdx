@@ -43,9 +43,23 @@ export default function DecisionCardDemo() {
 
 ## API
 
-- `className` — string. Additional classes merged onto the root element.
-- `children` — ReactNode. Content rendered inside the component, where it accepts children.
-- Native props — standard HTML attributes for the underlying element (such as `id`, `aria-label`, and event handlers) are forwarded where the component renders a native element.
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `prompt` | `string` | — | Question shown above the options |
+| `options` | `DecisionOption[]` | — | `{ id, label, description? }` choices |
+| `defaultSelectedId` | `string` | — | Initially selected option |
+| `allowCustomText` | `boolean` | `true` | Show the custom answer field and its send action |
+| `customPlaceholder` | `string` | `"Or type a custom answer…"` | Custom field placeholder |
+| `onSubmit` | `(selectedId: string \| null, customText: string) => void` | — | Fired once per resolution; option and custom payloads are mutually exclusive |
+| `className` | `string` | — | Additional classes merged onto the root element |
+
+Outcome values are `approved`, `declined` and `custom` (`data-state` on the root; resolved cards also carry `data-open`).
+
+## Interaction
+
+- Approving, declining or sending a custom answer swaps the pending card for a resolved strip that stages in with `s02-pop-in`; the outcome word is always printed beside its icon (`text-rx-emerald` for approved/sent, rose for declined) so colour is never the only signal.
+- Undo returns to the pending card with its entrance replayed. Approve is disabled until an option is selected; typing a custom answer clears the option selection (and vice versa), so exactly one payload path is armed at a time.
+- Enter in the custom field sends the custom answer. All targets honour the shared Button touch size and focus rings; under reduced motion the swap is instant with the same end state.
 
 ## Accessibility
 

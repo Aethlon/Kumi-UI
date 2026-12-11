@@ -2,6 +2,12 @@
 
 Pairwise metric correlation rows with diverging r bars and a strength/sign filter.
 
+## Motion & touch
+
+- Filter chips are at least 44px tall with 150ms `--ease-snappy` press feedback; rows re-stage once per filter with `s02-list-in` (≤300ms stagger) and diverging bars tween 300ms `--ease-smooth` when values change.
+- `--brand` (positive) and `--rx-violet` (negative) live only on the bars, always beside the printed signed `r` value and strength badge; the pair count announces through a polite live region.
+- The example autoplays the filter (all → strong → negative → positive) every 2.6s, pauses on hover/focus, hands over permanently on interaction, and stays static under reduced motion.
+
 ## When to use
 
 - Use it to show how strongly two metrics move together, with sign.

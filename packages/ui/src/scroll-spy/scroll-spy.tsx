@@ -1,3 +1,4 @@
+/* oxlint-disable react/only-export-components -- useScrollSpy is part of the documented public API alongside ScrollSpy */
 import * as React from "react"
 
 import { cn } from "@kumi/utils"
@@ -109,18 +110,22 @@ function ScrollSpy({
             type="button"
             aria-current={active ? "true" : undefined}
             onClick={() => scrollTo(section.id)}
+            data-active={active || undefined}
             className={cn(
-              "relative flex items-center gap-2.5 rounded-md py-1.5 pr-3 pl-3 text-left text-sm font-normal transition-colors duration-200 ease-[var(--ease-snappy)] outline-none focus-visible:ring-3 focus-visible:ring-ring/50",
+              "relative flex min-h-11 items-center gap-2.5 rounded-md py-1.5 pr-3 pl-3 text-left text-sm font-normal transition-[background-color,color,transform] duration-200 ease-[var(--ease-snappy)] outline-none hover:bg-accent/60 hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-[0.98] motion-reduce:transition-none",
               active
-                ? "text-foreground"
-                : "text-muted-foreground hover:text-foreground",
+                ? "bg-accent/50 text-foreground"
+                : "text-muted-foreground",
             )}
           >
             <span
               aria-hidden
+              data-state={active ? "active" : "inactive"}
               className={cn(
-                "absolute top-1/2 left-0 h-4 w-0.5 -translate-y-1/2 rounded-full transition-colors duration-200 ease-[var(--ease-snappy)]",
-                active ? "bg-brand" : "bg-transparent",
+                "absolute top-1/2 left-0 h-4 w-0.5 -translate-y-1/2 rounded-full transition-[background-color,opacity,transform] duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none",
+                active
+                  ? "translate-y-[-50%] scale-y-100 bg-brand opacity-100"
+                  : "translate-y-[-50%] scale-y-50 bg-brand opacity-0",
               )}
             />
             {section.label}

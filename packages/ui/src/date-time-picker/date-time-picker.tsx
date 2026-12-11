@@ -95,25 +95,30 @@ function DateTimePicker(props: {
         render={
           <Button
             variant="outline"
-            className={cn("gap-2", className)}
+            className={cn("min-h-11 gap-2 sm:min-h-8", className)}
             aria-label="Select date and time"
           />
         }
       >
-        <CalendarIcon size={16} weight="light" />
+        <CalendarIcon size={16} weight="light" aria-hidden />
         <span
+          key={current ? current.toISOString() : "none"}
           className={cn(
-            "font-dotmatrix text-xs",
+            "s02-pop-in font-dotmatrix text-xs",
             current ? "text-foreground" : "text-muted-foreground",
           )}
         >
           {current ? formatDateTime(current) : placeholder}
         </span>
       </PopoverTrigger>
-      <PopoverContent align="start" sideOffset={8} className="w-auto p-0">
+      <PopoverContent align="start" sideOffset={8} className="data-open:s02-menu-in data-closed:s02-menu-out w-auto max-w-[calc(100vw-1.5rem)] p-0 motion-reduce:animate-none">
         <div className="px-3.5 pt-3">
           <p className="text-micro">Date &amp; time</p>
-          <p className="font-dotmatrix mt-1.5 text-sm text-foreground">
+          <p
+            key={headerValue ? headerValue.toISOString() : `today-${draftHour}:${draftMinute}`}
+            className="s02-pop-in mt-1.5 flex items-center gap-1.5 font-dotmatrix text-sm text-foreground"
+          >
+            <span aria-hidden className="size-1.5 shrink-0 rounded-full bg-brand" />
             {headerValue
               ? formatDateTime(headerValue).toUpperCase()
               : `TODAY · ${draftHour}:${draftMinute}`}
@@ -130,7 +135,7 @@ function DateTimePicker(props: {
             value={draftHour}
             onChange={(event) => setDraftHour(event.target.value)}
             aria-label="Hour"
-            className="w-20"
+            className="min-h-11 w-20 sm:min-h-9"
           >
             {HOURS.map((hour) => (
               <NativeSelectOption key={hour} value={hour}>
@@ -143,7 +148,7 @@ function DateTimePicker(props: {
             value={draftMinute}
             onChange={(event) => setDraftMinute(event.target.value)}
             aria-label="Minute"
-            className="w-20"
+            className="min-h-11 w-20 sm:min-h-9"
           >
             {MINUTES.map((minute) => (
               <NativeSelectOption key={minute} value={minute}>
@@ -151,7 +156,7 @@ function DateTimePicker(props: {
               </NativeSelectOption>
             ))}
           </NativeSelect>
-          <Button size="sm" className="ml-auto" onClick={done}>
+          <Button size="sm" className="ml-auto min-h-11 sm:min-h-8" onClick={done}>
             Done
           </Button>
         </div>

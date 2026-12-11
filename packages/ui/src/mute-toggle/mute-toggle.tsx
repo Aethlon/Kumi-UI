@@ -75,7 +75,15 @@ function MuteToggle({
 
   if (!mutedValue) {
     return (
-      <span data-slot="mute-toggle" data-muted="false" className={cn("inline-flex", className)} {...props}>
+      <span
+        data-slot="mute-toggle"
+        data-muted="false"
+        className={cn(
+          "inline-flex animate-[s02-item-in_200ms_var(--ease-snappy)_both] motion-reduce:animate-none",
+          className,
+        )}
+        {...props}
+      >
         <Button
           type="button"
           size={buttonSize}
@@ -83,6 +91,7 @@ function MuteToggle({
           aria-label={`Mute${scope}`}
           aria-pressed={false}
           onClick={() => handleMuted(true)}
+          className="min-h-11 active:scale-[0.98] sm:min-h-7"
         >
           <BellSlash size={16} weight="light" aria-hidden />
           {children ?? muteLabel}
@@ -96,15 +105,26 @@ function MuteToggle({
       data-slot="mute-toggle"
       data-muted="true"
       data-duration={durationValue}
-      className={cn(muteToggleVariants({ variant, size }), className)}
+      className={cn(
+        muteToggleVariants({ variant, size }),
+        "animate-[s02-item-in_200ms_var(--ease-snappy)_both] motion-reduce:animate-none",
+        className,
+      )}
       {...props}
     >
       <BellSlash size={16} weight="light" aria-hidden className="shrink-0 text-rx-amber" />
-      <span className="font-dotmatrix shrink-0 text-xs text-muted-foreground">
+      <span
+        key={durationValue}
+        className="font-dotmatrix shrink-0 text-xs text-muted-foreground animate-[s02-item-in_200ms_var(--ease-snappy)_both] motion-reduce:animate-none"
+      >
         MUTED · {DURATION_SHORT[durationValue]}
       </span>
       <Select value={durationValue} onValueChange={handleDuration}>
-        <SelectTrigger size="sm" aria-label={`Mute duration${scope}`} className="w-32 shrink-0 sm:w-36">
+        <SelectTrigger
+          size="sm"
+          aria-label={`Mute duration${scope}`}
+          className="min-h-11 w-32 shrink-0 sm:min-h-7 sm:w-36"
+        >
           <SelectValue />
         </SelectTrigger>
         <SelectContent>
@@ -122,7 +142,7 @@ function MuteToggle({
         aria-label={`Unmute${scope}`}
         aria-pressed
         onClick={() => handleMuted(false)}
-        className="shrink-0"
+        className="min-h-11 shrink-0 active:scale-[0.98] sm:min-h-7"
       >
         {unmuteLabel}
       </Button>

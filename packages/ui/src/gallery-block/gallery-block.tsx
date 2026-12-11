@@ -135,7 +135,7 @@ function GalleryBlock({
       ) : (
         <ul
           data-slot="gallery-block-grid"
-          className={cn(galleryBlockGridVariants({ layout, columns }), gridClassName)}
+          className={cn(galleryBlockGridVariants({ layout, columns }), "s02-list-in motion-reduce:[&>*]:animate-none motion-reduce:[&>*]:opacity-100", gridClassName)}
         >
           {items.map((item) => {
             const isSelected = activeId === item.id

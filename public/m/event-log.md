@@ -58,3 +58,8 @@ Filtering is internal: the level segmented control and the search field narrow t
 
 - [`event-stream`](#/docs/event-stream) — Event stream
 - [`log-viewer`](#/docs/log-viewer) — Log viewer
+
+## Interaction notes
+
+- Entries stagger in on mount, the log scrolls internally with overscroll containment, messages wrap to two lines at 390px, and level colour always pairs with a printed level word. The example streams entry sets every 2.6s.
+- Living example: a calm deterministic 2.6s loop of the primary state change, paused on hover/focus, handed over permanently on interaction, timers cleaned up on unmount, and static under prefers-reduced-motion.

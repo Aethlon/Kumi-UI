@@ -1,7 +1,7 @@
 import { cva, type VariantProps } from "class-variance-authority"
 
 export const unreadBadgeVariants = cva(
-  "inline-flex min-w-0 items-center justify-center font-dotmatrix motion-reduce:transition-none",
+  "inline-flex min-w-0 items-center justify-center font-dotmatrix transition-colors duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none",
   {
     variants: {
       tone: {

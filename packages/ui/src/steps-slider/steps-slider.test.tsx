@@ -1,4 +1,4 @@
-import { render, screen, fireEvent } from "@testing-library/react"
+import { render, screen } from "@testing-library/react"
 import { describe, expect, it, vi } from "vitest"
 
 import { StepsSlider } from "./steps-slider"
@@ -14,10 +14,18 @@ describe("StepsSlider", () => {
     expect(container.querySelector('input[type="range"]')?.getAttribute("aria-valuenow")).toBe("35")
   })
 
-  it("presets in the example move the readout", () => {
+  it("renders the example with an initial readout and estimate", () => {
     render(<Example />)
-    fireEvent.click(screen.getByRole("button", { name: "50" }))
-    expect(screen.getAllByText(/50/).length).toBeGreaterThan(0)
+    expect(screen.getByText("20")).toBeTruthy()
+    expect(screen.getByText(/STEPS/)).toBeTruthy()
+    expect(screen.getByText(/ESTIMATE/)).toBeTruthy()
+  })
+
+  it("exposes the current band as data-band state", () => {
+    const { container } = render(<StepsSlider value={10} />)
+    expect(container.querySelector('[data-slot="steps-slider"]')?.getAttribute("data-band")).toBe(
+      "fast",
+    )
   })
 
   it("supports controlled onValueChange wiring", () => {

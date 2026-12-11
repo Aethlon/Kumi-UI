@@ -41,7 +41,8 @@ function InputSuffix({
         </Label>
       ) : null}
       <div
-        className={cn(inputSuffixControlVariants({ size }), error ? "border-destructive/60" : null, controlClassName)}
+        data-invalid={error ? true : undefined}
+        className={cn("group", inputSuffixControlVariants({ size }), error ? "border-destructive/60" : null, controlClassName)}
         onClick={(event) => {
           if ((event.target as HTMLElement).closest("button")) return
           const input = event.currentTarget.querySelector("input")
@@ -63,7 +64,7 @@ function InputSuffix({
           isTextSuffix ? (
             <span
               data-slot="input-suffix-text"
-              className={cn("shrink-0 pr-3 font-dotmatrix text-xs text-muted-foreground select-none", suffixClassName)}
+              className={cn("shrink-0 pr-3 font-dotmatrix text-xs text-muted-foreground transition-colors duration-150 ease-[var(--ease-snappy)] motion-reduce:transition-none select-none group-focus-within:text-foreground", suffixClassName)}
             >
               {suffix}
             </span>
@@ -74,15 +75,30 @@ function InputSuffix({
           )
         ) : null}
       </div>
-      {error ? (
-        <p id={errorId} role="alert" className="text-xs font-normal text-destructive">
-          {error}
-        </p>
-      ) : hint ? (
-        <p id={hintId} className="text-xs font-normal text-muted-foreground">
-          {hint}
-        </p>
-      ) : null}
+      <div
+        data-slot="input-suffix-feedback"
+        data-open={error || hint ? true : undefined}
+        data-closed={!error && !hint ? true : undefined}
+        aria-hidden={!error && !hint || undefined}
+        inert={!error && !hint || undefined}
+        className={cn(
+          "grid transition-[grid-template-rows,opacity] duration-200 ease-[var(--ease-smooth)] motion-reduce:transition-none",
+          error || hint ? "[grid-template-rows:1fr] opacity-100" : "[grid-template-rows:0fr] opacity-0",
+        )}
+      >
+        <div className="min-h-0 overflow-hidden">
+          {error ? (
+            <p id={errorId} role="alert" className="flex items-center gap-1.5 text-xs font-normal text-destructive">
+              <span aria-hidden className="size-1.5 shrink-0 rounded-full bg-rx-rose" />
+              {error}
+            </p>
+          ) : hint ? (
+            <p id={hintId} className="text-xs font-normal text-muted-foreground">
+              {hint}
+            </p>
+          ) : null}
+        </div>
+      </div>
     </div>
   )
 }

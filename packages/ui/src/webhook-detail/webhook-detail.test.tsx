@@ -48,6 +48,29 @@ describe("webhook-detail", () => {
     expect(onRetry).toHaveBeenCalledWith("wh_9f31ka")
   })
 
+  it("exposes delivery state on the root and staggers attempts", () => {
+    const { container, rerender } = render(<WebhookDetail {...baseProps} />)
+    const root = container.querySelector('[data-slot="webhook-detail"]')
+    expect(root?.getAttribute("data-status")).toBe("200")
+    expect(root?.getAttribute("data-delivered")).toBe("true")
+    expect(container.querySelector("ol")?.className).toContain("s02-list-in")
+    expect(container.textContent).toContain("200 delivered")
+
+    rerender(<WebhookDetail {...baseProps} status={500} />)
+    expect(root?.getAttribute("data-status")).toBe("500")
+    expect(root?.getAttribute("data-delivered")).toBe("false")
+    expect(container.textContent).toContain("500 failed")
+  })
+
+  it("retry button is busy and disabled while a retry is in flight", () => {
+    render(<WebhookDetail {...baseProps} status={500} onRetry={() => undefined} />)
+    const button = screen.getByRole("button", { name: /Retry/ })
+    expect(button.className).toContain("min-h-11")
+    fireEvent.click(button)
+    expect(button.getAttribute("aria-busy")).toBe("true")
+    expect(button.hasAttribute("disabled")).toBe(true)
+  })
+
   it("renders an empty attempts state", () => {
     render(<WebhookDetail {...baseProps} attempts={[]} />)
     expect(screen.getByText("No attempts recorded.")).toBeTruthy()

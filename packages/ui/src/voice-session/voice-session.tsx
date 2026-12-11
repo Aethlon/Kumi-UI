@@ -81,12 +81,15 @@ function VoiceSession({
           <span
             aria-hidden
             className={cn(
-              "size-1.5 shrink-0 rounded-full",
+              "size-1.5 shrink-0 rounded-full transition-colors duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none",
               isActive ? "bg-brand s02-breathe" : "bg-muted-foreground/50",
             )}
           />
           <p className="truncate text-sm font-normal text-foreground">{title}</p>
-          <span className="font-dotmatrix text-[0.65rem] tracking-widest text-muted-foreground uppercase">
+          <span
+            key={isActive ? "live" : "ended"}
+            className="s02-overlay-in font-dotmatrix text-[0.65rem] tracking-widest text-muted-foreground uppercase"
+          >
             {isActive ? "Live" : "Ended"}
           </span>
         </div>
@@ -106,7 +109,7 @@ function VoiceSession({
           size="sm"
           onClick={handleEnd}
           disabled={!isActive}
-          className="ml-auto shrink-0 text-destructive hover:bg-destructive/10 hover:text-destructive"
+          className="ml-auto min-h-11 shrink-0 text-destructive hover:bg-destructive/10 hover:text-destructive sm:min-h-9"
         >
           <PhoneDisconnect size={14} weight="light" aria-hidden />
           End call
@@ -152,7 +155,7 @@ function VoiceSession({
             <li
               key={`${line.speaker}-${line.time ?? index}-${index}`}
               className="s02-pop-in flex items-start gap-3"
-              style={{ animationDelay: `${index * 120}ms` }}
+              style={{ animationDelay: `${Math.min(index * 120, 240)}ms` }}
             >
               <span
                 className={cn(

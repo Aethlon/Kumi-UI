@@ -10,7 +10,7 @@ function List({
   return (
     <ul
       data-slot="list"
-      className={cn("flex w-full flex-col gap-0.5", className)}
+      className={cn("s02-list-in flex w-full flex-col gap-0.5", className)}
       {...props}
     >
       {children}
@@ -36,8 +36,8 @@ function ListItem({
   className?: string
 }) {
   const classes = cn(
-    "group/list-item relative flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left outline-none transition-colors duration-[var(--duration-micro)] ease-[var(--ease-snappy)] focus-visible:ring-3 focus-visible:ring-ring/50 before:absolute before:top-1/2 before:left-0 before:h-5 before:w-0.5 before:-translate-y-1/2 before:scale-y-0 before:rounded-full before:bg-brand before:transition-transform before:duration-[var(--duration-layout)] before:ease-[var(--ease-smooth)]",
-    onClick && "hover:bg-muted/60",
+    "group/list-item relative flex min-h-11 w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left outline-none transition-[background-color,color,transform] duration-[var(--duration-micro)] ease-[var(--ease-snappy)] focus-visible:bg-muted/60 focus-visible:ring-3 focus-visible:ring-ring/50 before:absolute before:top-1/2 before:left-0 before:h-5 before:w-0.5 before:-translate-y-1/2 before:scale-y-0 before:rounded-full before:bg-brand before:transition-transform before:duration-[var(--duration-layout)] before:ease-[var(--ease-smooth)] motion-reduce:transition-none motion-reduce:before:transition-none",
+    onClick && "hover:bg-muted/60 active:bg-accent",
     active ? "bg-muted before:scale-y-100" : "",
     className,
   )
@@ -74,11 +74,19 @@ function ListItem({
   return (
     <li data-slot="list-item">
       {onClick ? (
-        <button type="button" onClick={onClick} aria-current={active || undefined} className={classes}>
+        <button
+          type="button"
+          onClick={onClick}
+          aria-current={active || undefined}
+          data-active={active || undefined}
+          className={classes}
+        >
           {content}
         </button>
       ) : (
-        <div className={classes}>{content}</div>
+        <div data-active={active || undefined} className={classes}>
+          {content}
+        </div>
       )}
     </li>
   )

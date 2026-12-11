@@ -32,6 +32,17 @@ describe("WatchlistPanel", () => {
     expect(screen.getByText("CPU util")).toBeTruthy()
   })
 
+  it("restores rows and the watched count when the filter clears", () => {
+    render(<WatchlistPanel items={ITEMS} />)
+    const search = screen.getByRole("searchbox", { name: "Filter watchlist" })
+    expect(search.className).toContain("h-11")
+    fireEvent.change(search, { target: { value: "cpu" } })
+    expect(screen.getByText(/1 OF 2 WATCHED/)).toBeTruthy()
+    fireEvent.change(search, { target: { value: "" } })
+    expect(screen.getByText("p95 latency")).toBeTruthy()
+    expect(screen.getByText(/2 OF 2 WATCHED/)).toBeTruthy()
+  })
+
   it("shows the empty state from the interactive example", () => {
     render(<WatchlistPanelExample />)
     fireEvent.change(screen.getAllByRole("searchbox", { name: "Filter watchlist" })[0] as HTMLElement, {

@@ -1,9 +1,7 @@
 import * as React from "react"
 
 import { Badge } from "@kumi/ui/badge"
-import { Button } from "@kumi/ui/button"
-import { GalleryBlock, type GalleryBlockItem, type GalleryBlockLayout } from "@kumi/ui/gallery-block"
-import { cn } from "@kumi/utils"
+import { GalleryBlock, type GalleryBlockItem } from "@kumi/ui/gallery-block"
 
 function plate(c1: string, c2: string, orb: string, w = 800, h = 600) {
   return `data:image/svg+xml;utf8,${encodeURIComponent(
@@ -85,76 +83,78 @@ const ITEMS: readonly GalleryBlockItem[] = [
   },
 ]
 
-const KINDS = ["All", "Photo", "Study", "Plate"] as const
+const SELECTION_CYCLE: readonly (string | null)[] = [
+  ...ITEMS.map((item) => item.id),
+  null,
+]
 
-type KindFilter = (typeof KINDS)[number]
+/* Living preview: a calm autoplay of the primary state change. It pauses on
+   hover/focus, hands over permanently on the first user interaction, and
+   stays static under prefers-reduced-motion. */
+function useLivingLoop(step: () => void, intervalMs = 2600) {
+  const stepRef = React.useRef(step)
+  stepRef.current = step
+  const [paused, setPaused] = React.useState(false)
+  const [engaged, setEngaged] = React.useState(false)
+  const [reduced, setReduced] = React.useState(false)
 
-const LAYOUTS = [
-  { value: "masonry", label: "Masonry" },
-  { value: "grid", label: "Grid" },
-] as const
+  React.useEffect(() => {
+    const query = window.matchMedia?.("(prefers-reduced-motion: reduce)")
+    if (!query) return
+    const sync = () => setReduced(query.matches)
+    sync()
+    query.addEventListener?.("change", sync)
+    return () => query.removeEventListener?.("change", sync)
+  }, [])
+
+  React.useEffect(() => {
+    if (paused || engaged || reduced) return
+    const timer = window.setInterval(() => stepRef.current(), intervalMs)
+    return () => window.clearInterval(timer)
+  }, [paused, engaged, reduced, intervalMs])
+
+  const handOver = () => setEngaged(true)
+
+  return {
+    handOver,
+    loopProps: {
+      "data-autoplay": engaged ? "handed-over" : reduced ? "static" : paused ? "paused" : "on",
+      onPointerEnter: () => setPaused(true),
+      onPointerLeave: () => setPaused(false),
+      onFocusCapture: () => setPaused(true),
+      onBlurCapture: () => setPaused(false),
+      onPointerDown: handOver,
+      onKeyDown: (event: React.KeyboardEvent) => {
+        if (event.key !== "Tab") handOver()
+      },
+    },
+  }
+}
 
 export function GalleryBlockExample() {
-  const [layout, setLayout] = React.useState<GalleryBlockLayout>("masonry")
-  const [kind, setKind] = React.useState<KindFilter>("All")
+  const indexRef = React.useRef(-1)
   const [selectedId, setSelectedId] = React.useState<string | null>(null)
+  const loop = useLivingLoop(() => {
+    indexRef.current = (indexRef.current + 1) % SELECTION_CYCLE.length
+    setSelectedId(SELECTION_CYCLE[indexRef.current])
+  })
 
-  const visible = kind === "All" ? ITEMS : ITEMS.filter((item) => item.kind === kind)
   const selectedItem = ITEMS.find((item) => item.id === selectedId) ?? null
 
   return (
-    <div className="flex w-full min-w-0 flex-col gap-4">
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <div role="group" aria-label="Filter by kind" className="flex flex-wrap items-center gap-1.5">
-          {KINDS.map((option) => {
-            const pressed = kind === option
-            const count = option === "All" ? ITEMS.length : ITEMS.filter((item) => item.kind === option).length
-            return (
-              <Button
-                key={option}
-                type="button"
-                size="sm"
-                variant={pressed ? "secondary" : "ghost"}
-                aria-pressed={pressed}
-                onClick={() => setKind(option)}
-                className={cn(!pressed && "border border-border/35")}
-              >
-                {option}{" "}
-                <span className="font-dotmatrix text-xs text-muted-foreground">{count}</span>
-              </Button>
-            )
-          })}
-        </div>
-
-        <div role="group" aria-label="Layout" className="flex shrink-0 items-center gap-1.5">
-          {LAYOUTS.map((option) => {
-            const pressed = layout === option.value
-            return (
-              <Button
-                key={option.value}
-                type="button"
-                size="sm"
-                variant={pressed ? "secondary" : "ghost"}
-                aria-pressed={pressed}
-                onClick={() => setLayout(option.value)}
-                className={cn(!pressed && "border border-border/35")}
-              >
-                {option.label}
-              </Button>
-            )
-          })}
-        </div>
-      </div>
-
+    <div {...loop.loopProps} className="flex w-full min-w-0 flex-col gap-4">
       <GalleryBlock
         eyebrow="Selected work"
         title="Field gallery"
         description="Hover or tab to a piece for its caption. Activate a tile to select it — the readout below follows."
-        items={visible}
-        layout={layout}
+        items={ITEMS}
+        layout="masonry"
         columns="3"
         selectedId={selectedId}
-        onSelectedIdChange={(nextId) => setSelectedId(nextId)}
+        onSelectedIdChange={(nextId) => {
+          loop.handOver()
+          setSelectedId(nextId)
+        }}
       />
 
       <div
@@ -173,15 +173,6 @@ export function GalleryBlockExample() {
             {selectedItem.meta ? (
               <span className="font-dotmatrix text-xs text-muted-foreground">{selectedItem.meta}</span>
             ) : null}
-            <Button
-              type="button"
-              size="sm"
-              variant="ghost"
-              className="ml-auto"
-              onClick={() => setSelectedId(null)}
-            >
-              Clear
-            </Button>
           </>
         ) : (
           <span className="text-sm font-normal text-muted-foreground">No piece selected</span>

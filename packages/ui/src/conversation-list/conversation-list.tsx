@@ -39,20 +39,22 @@ function ConversationList({
         onValueChange={setQuery}
         placeholder="Search conversations…"
       />
-      <ul className="flex flex-col gap-0.5">
+      <ul className="s02-list-in flex flex-col gap-0.5">
         {visible.map((conversation) => {
           const active = conversation.id === current
           return (
             <li key={conversation.id}>
               <button
                 type="button"
+                data-slot="conversation-list-row"
+                data-active={active || undefined}
                 aria-current={active || undefined}
                 onClick={() => {
                   if (activeId === undefined) setInternal(conversation.id)
                   onSelect?.(conversation.id)
                 }}
                 className={cn(
-                  "flex w-full items-start gap-3 rounded-xl px-3 py-2.5 text-left outline-none transition-colors duration-200 ease-[var(--ease-snappy)] focus-visible:ring-3 focus-visible:ring-ring/50",
+                  "flex min-h-11 w-full items-start gap-3 rounded-xl px-3 py-2.5 text-left transition-[background-color,color] duration-200 ease-[var(--ease-snappy)] outline-none motion-reduce:transition-none focus-visible:ring-3 focus-visible:ring-ring/50 active:bg-accent",
                   active ? "bg-muted" : "hover:bg-muted/60",
                 )}
               >
@@ -79,6 +81,7 @@ function ConversationList({
                   ) : null}
                   {conversation.unread ? (
                     <span className="inline-flex min-w-5 items-center justify-center rounded-full bg-brand px-1.5 py-0.5 font-dotmatrix text-[0.6rem] text-brand-foreground">
+                      <span className="sr-only">unread </span>
                       {conversation.unread}
                     </span>
                   ) : null}

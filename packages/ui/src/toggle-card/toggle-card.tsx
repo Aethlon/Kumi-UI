@@ -24,6 +24,8 @@ function ToggleCard({
   return (
     <div
       data-slot="toggle-card"
+      data-checked={isChecked || undefined}
+      data-disabled={disabled || undefined}
       onClick={(e) => {
         if ((e.target as HTMLElement).closest("[data-slot=switch]")) return
         update(!isChecked)
@@ -44,6 +46,19 @@ function ToggleCard({
             <span className="text-sm font-normal text-muted-foreground">{description}</span>
           ) : null}
           {meta ? <span className="font-dotmatrix text-xs text-muted-foreground">{meta}</span> : null}
+          <span
+            data-slot="toggle-card-state"
+            className="inline-flex items-center gap-1.5 font-dotmatrix text-xs text-muted-foreground"
+          >
+            <span
+              aria-hidden
+              className={cn(
+                "size-1.5 rounded-full transition-colors duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none",
+                isChecked ? "bg-rx-emerald" : "bg-muted-foreground/40",
+              )}
+            />
+            {isChecked ? "On" : "Off"}
+          </span>
         </span>
       </span>
       <span className="shrink-0 pt-0.5" onClick={(e) => e.stopPropagation()}>

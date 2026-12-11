@@ -44,5 +44,25 @@ describe("InsightPanel", () => {
   it("chip variants carry the selected treatment", () => {
     expect(insightPanelChipVariants({ selected: true })).toContain("bg-foreground")
     expect(insightPanelChipVariants({ selected: false })).toContain("hover:bg-accent")
+    expect(insightPanelChipVariants({ selected: false })).toContain("min-h-11")
+    expect(insightPanelChipVariants({ selected: false })).toContain("active:scale-[0.98]")
+  })
+
+  it("marks the active filter on the panel root", () => {
+    const { container } = render(<InsightPanel items={ITEMS} />)
+    fireEvent.click(screen.getByRole("button", { name: /^risk/i }))
+    expect(
+      container.querySelector('[data-slot="insight-panel"]')?.getAttribute("data-active-filter"),
+    ).toBe("risk")
+  })
+
+  it("living example is static under reduced motion and hands over on pointer interaction", async () => {
+    const { default: Example } = await import("./examples/insight-panel")
+    const { container } = render(<Example />)
+    const stage = container.querySelector("[data-autoplay]")
+    expect(stage?.getAttribute("data-autoplay")).toBe("static")
+    fireEvent.pointerDown(stage as Element)
+    expect(stage?.getAttribute("data-autoplay")).toBe("handed-over")
+    expect(screen.getByText(/FILTER: ALL/i)).toBeTruthy()
   })
 })

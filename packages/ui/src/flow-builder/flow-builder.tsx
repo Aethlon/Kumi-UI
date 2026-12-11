@@ -153,14 +153,14 @@ function FlowBuilder({
           size="sm"
           onClick={handleTestRun}
           disabled={isRunning || steps.length === 0}
-          className="shrink-0"
+          className="min-h-11 shrink-0"
         >
           <Play size={14} weight="light" />
           {isRunning ? "Running…" : "Test run"}
         </Button>
       </div>
 
-      <div className="relative flex flex-col">
+      <div className="s02-list-in relative flex flex-col motion-reduce:[&>*]:animate-none motion-reduce:[&>*]:opacity-100">
         {/* Vertical rail */}
         <span
           aria-hidden
@@ -220,13 +220,14 @@ function FlowBuilder({
                   <span className="block truncate font-dotmatrix text-[0.65rem] text-muted-foreground">
                     {KIND_LABEL[kind].toUpperCase()}
                     {step.description ? ` · ${step.description}` : ""}
+                    {active ? " · Running" : passed ? " · Passed" : ""}
                   </span>
                 </span>
                 <button
                   type="button"
                   aria-label={`Remove step ${step.label}`}
                   onClick={() => handleRemove(step, index)}
-                  className="inline-flex size-7 shrink-0 cursor-pointer items-center justify-center rounded-md text-muted-foreground outline-none transition-[color,background-color,transform] duration-200 ease-[var(--ease-snappy)] hover:bg-muted hover:text-foreground active:scale-95 focus-visible:ring-3 focus-visible:ring-ring/50"
+                  className="inline-flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-md text-muted-foreground outline-none transition-[color,background-color,transform] duration-200 ease-[var(--ease-snappy)] hover:bg-muted hover:text-foreground active:scale-95 focus-visible:ring-3 focus-visible:ring-ring/50"
                 >
                   <X size={14} weight="light" />
                 </button>
@@ -276,18 +277,20 @@ function AddRow({
   onAdd: () => void
 }) {
   return (
-    <div className="group/flow-add flex h-7 items-center">
+    <div className="group/flow-add flex min-h-11 items-center">
       <button
         type="button"
         aria-label={label}
         onClick={onAdd}
         className={cn(
-          "relative z-[1] ml-[10px] inline-flex size-6 cursor-pointer items-center justify-center rounded-full bg-muted text-muted-foreground outline-none select-none",
+          "relative z-[1] ml-[-1px] inline-flex size-11 cursor-pointer items-center justify-center rounded-full text-muted-foreground outline-none select-none",
           "opacity-60 transition-[opacity,background-color,color,transform] duration-200 ease-[var(--ease-snappy)]",
           "hover:text-foreground hover:opacity-100 active:scale-95 focus-visible:opacity-100 focus-visible:ring-3 focus-visible:ring-ring/50",
         )}
       >
-        <Plus size={14} weight="light" />
+        <span aria-hidden className="grid size-6 place-items-center rounded-full bg-muted transition-colors duration-200 ease-[var(--ease-snappy)] group-hover/flow-add:bg-accent">
+          <Plus size={14} weight="light" />
+        </span>
       </button>
     </div>
   )

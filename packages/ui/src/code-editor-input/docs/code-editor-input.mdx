@@ -26,6 +26,12 @@ A mono code textarea with a line-number gutter, an optional language badge, Tab-
 
 The textarea keeps its visible label and focus ring; the line-number gutter is `aria-hidden` so screen readers only hear the code and the `Ln <n> / <chars>` readout. Copy confirmation is announced with `aria-live="polite"`.
 
+## Motion & touch
+
+- The copy button is 44px tall on touch widths, presses at `active:scale-[0.98]`, and swaps its icon with an `s02-pop-in`; the `Copied to clipboard` confirmation (emerald dot plus printed words) stages in the same way and clears on the next edit.
+- Line/char readout stays `aria-live="polite"`; the gutter hides below 390px.
+- The example autoplays snippet stages every 2.6s, pauses on hover/focus, and hands over permanently on first edit.
+
 ## Do / don't
 
 - Do keep snippets short; this is an input surface, not a full IDE.

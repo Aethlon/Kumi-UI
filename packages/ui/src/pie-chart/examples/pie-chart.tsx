@@ -1,4 +1,4 @@
-import { useState } from "react"
+import * as React from "react"
 
 import { PieChart } from "@kumi/ui/pie-chart"
 
@@ -14,26 +14,64 @@ const TOKENS = [
   { label: "Cached", value: 10 },
 ]
 
+const DATASETS = [
+  { id: "runs", title: "Run share", data: RUNS },
+  { id: "tokens", title: "Token share", data: TOKENS },
+] as const
+
+/* Living preview: a calm autoplay of the primary state change. It pauses on
+   hover/focus, hands over permanently on the first user interaction, and
+   stays static under prefers-reduced-motion. */
+function useLivingLoop(step: () => void, intervalMs = 2600) {
+  const stepRef = React.useRef(step)
+  stepRef.current = step
+  const [paused, setPaused] = React.useState(false)
+  const [engaged, setEngaged] = React.useState(false)
+  const [reduced, setReduced] = React.useState(false)
+
+  React.useEffect(() => {
+    const query = window.matchMedia?.("(prefers-reduced-motion: reduce)")
+    if (!query) return
+    const sync = () => setReduced(query.matches)
+    sync()
+    query.addEventListener?.("change", sync)
+    return () => query.removeEventListener?.("change", sync)
+  }, [])
+
+  React.useEffect(() => {
+    if (paused || engaged || reduced) return
+    const timer = window.setInterval(() => stepRef.current(), intervalMs)
+    return () => window.clearInterval(timer)
+  }, [paused, engaged, reduced, intervalMs])
+
+  const handOver = () => setEngaged(true)
+
+  return {
+    handOver,
+    loopProps: {
+      "data-autoplay": engaged ? "handed-over" : reduced ? "static" : paused ? "paused" : "on",
+      onPointerEnter: () => setPaused(true),
+      onPointerLeave: () => setPaused(false),
+      onFocusCapture: () => setPaused(true),
+      onBlurCapture: () => setPaused(false),
+      onPointerDown: handOver,
+      onKeyDown: (event: React.KeyboardEvent) => {
+        if (event.key !== "Tab") handOver()
+      },
+    },
+  }
+}
+
 export default function PieChartDemo() {
-  const [view, setView] = useState<"runs" | "tokens">("runs")
-  const data = view === "runs" ? RUNS : TOKENS
+  const [viewIndex, setViewIndex] = React.useState(0)
+  const loop = useLivingLoop(() => {
+    setViewIndex((value) => (value + 1) % DATASETS.length)
+  })
+  const dataset = DATASETS[viewIndex % DATASETS.length]
 
   return (
-    <div className="flex w-full max-w-md flex-col gap-3">
-      <div className="flex items-center gap-1.5" role="group" aria-label="Dataset">
-        {(["runs", "tokens"] as const).map((key) => (
-          <button
-            key={key}
-            type="button"
-            aria-pressed={view === key}
-            onClick={() => setView(key)}
-            className="rounded-lg border border-border/35 bg-card px-3 py-1.5 text-sm font-normal text-muted-foreground transition-colors duration-150 ease-[var(--ease-snappy)] outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 aria-pressed:border-border aria-pressed:bg-accent aria-pressed:text-foreground motion-reduce:transition-none"
-          >
-            {key === "runs" ? "Run share" : "Token share"}
-          </button>
-        ))}
-      </div>
-      <PieChart data={data} title={view === "runs" ? "Run share" : "Token share"} />
+    <div {...loop.loopProps} className="flex w-full max-w-md flex-col gap-3">
+      <PieChart data={dataset.data} title={dataset.title} />
     </div>
   )
 }

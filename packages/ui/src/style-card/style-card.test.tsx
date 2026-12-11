@@ -56,6 +56,14 @@ describe("StyleCard", () => {
     expect(root?.className).toContain("ring-brand")
   })
 
+  it("exposes idle and selected data-state as it toggles", () => {
+    const { container } = render(<StyleCard name="Editorial" prompt={PROMPT} />)
+    const root = () => container.querySelector('[data-slot="style-card"]')
+    expect(root()?.getAttribute("data-state")).toBe("idle")
+    fireEvent.click(screen.getByRole("button", { name: "Apply" }))
+    expect(root()?.getAttribute("data-state")).toBe("selected")
+  })
+
   it("respects controlled selected state", () => {
     render(<StyleCard name="Vivid Pop" prompt={PROMPT} selected />)
     const applied = screen.getByRole("button", { name: "Applied" })

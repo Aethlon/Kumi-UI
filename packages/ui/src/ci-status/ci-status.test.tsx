@@ -32,11 +32,19 @@ describe("CiStatus", () => {
     expect(screen.queryByRole("link")).toBeNull()
   })
 
-  it("switches status pill from the interactive example", () => {
-    render(<CiStatusExample />)
+  it("all-passed summary word prints with the emerald tone", () => {
+    render(<CiStatus status="success" />)
+    expect(screen.getByText("Passed").parentElement?.className).toContain("text-rx-emerald")
+  })
+
+  it("living example starts running, stays static under reduced motion, and hands over on pointer interaction", () => {
+    const { container } = render(<CiStatusExample />)
     expect(screen.getAllByText("Running").length).toBeGreaterThan(0)
-    fireEvent.click(screen.getByRole("button", { name: "Passed" }))
-    expect(screen.getAllByText("Passed").length).toBeGreaterThan(0)
-    expect(screen.getByRole("button", { name: "Passed" }).getAttribute("aria-pressed")).toBe("true")
+    expect(container.querySelector('[data-slot="ci-status"]')?.getAttribute("data-status")).toBe("running")
+    const stage = container.querySelector("[data-autoplay]")
+    // tests/setup.ts reports prefers-reduced-motion in jsdom, so the loop is static there.
+    expect(stage?.getAttribute("data-autoplay")).toBe("static")
+    fireEvent.pointerDown(stage as Element)
+    expect(stage?.getAttribute("data-autoplay")).toBe("handed-over")
   })
 })

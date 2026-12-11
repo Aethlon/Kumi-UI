@@ -26,6 +26,13 @@ describe("RolloutBar", () => {
     expect(rolloutBarVariants({ variant: "plain" })).toContain("border-transparent")
   })
 
+  it("steppers and presets are 44px targets", () => {
+    render(<RolloutBar defaultValue={25} />)
+    expect(screen.getByRole("button", { name: "Increase rollout by 5" }).className).toContain("min-h-11")
+    expect(screen.getByRole("button", { name: "Set rollout to 50%" }).className).toContain("min-h-11")
+    expect(screen.getByRole("button", { name: "Set rollout to 50%" }).getAttribute("aria-pressed")).toBe("false")
+  })
+
   it("example readout follows the bar", () => {
     render(<Example />)
     fireEvent.click(screen.getByRole("button", { name: "Set rollout to 50%" }))

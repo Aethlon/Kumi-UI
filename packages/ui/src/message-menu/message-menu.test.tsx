@@ -10,6 +10,15 @@ describe("MessageMenu", () => {
     render(<MessageMenu />)
     const trigger = screen.getByRole("button", { name: "Message actions menu" })
     expect(trigger.getAttribute("aria-haspopup")).toBe("menu")
+    expect(trigger.getAttribute("aria-expanded")).toBe("false")
+  })
+
+  it("reports expanded state while the menu is open", async () => {
+    render(<MessageMenu copyText="Hello" onCopy={() => undefined} />)
+    const trigger = screen.getByRole("button", { name: "Message actions menu" })
+    fireEvent.click(trigger)
+    expect(await screen.findByRole("menuitem", { name: /Copy/ })).toBeTruthy()
+    expect(trigger.getAttribute("aria-expanded")).toBe("true")
   })
 
   it("opens the default action set and fires copy", async () => {
@@ -41,6 +50,14 @@ describe("MessageMenu", () => {
     const classes = messageMenuVariants({ variant: "quiet", size: "sm" })
     expect(classes).toContain("inline-flex")
     expect(classes).not.toContain("font-bold")
+  })
+
+  it("example hands over permanently on first pointer interaction", () => {
+    const { container } = render(<Example />)
+    const host = container.firstElementChild as HTMLElement
+    expect(host.getAttribute("data-autoplay")).toBe("static")
+    fireEvent.pointerDown(host)
+    expect(host.getAttribute("data-autoplay")).toBe("handed-over")
   })
 
   it("example pin toggle updates the bubble meta", async () => {

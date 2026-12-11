@@ -1,7 +1,6 @@
-import { useState } from "react"
+import * as React from "react"
 
 import { ImageCompare } from "@kumi/ui/image-compare"
-import { Button } from "@kumi/ui/button"
 import { useDemoValues } from "@kumi/ui/playground"
 
 const PLATE_SVG = `data:image/svg+xml;utf8,${encodeURIComponent(
@@ -10,12 +9,44 @@ const PLATE_SVG = `data:image/svg+xml;utf8,${encodeURIComponent(
 
 type Values = { showLabels: boolean }
 
+const POSITIONS = [50, 85, 15, 50] as const
+
+function prefersReducedMotion() {
+  return (
+    typeof window !== "undefined" &&
+    typeof window.matchMedia === "function" &&
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches
+  )
+}
+
 export default function ImageCompareDemo() {
   const v = useDemoValues<Values>("image-compare")
-  const [position, setPosition] = useState(50)
+  const [position, setPosition] = React.useState(50)
+  const [paused, setPaused] = React.useState(false)
+  const [stopped, setStopped] = React.useState(false)
+  const stepRef = React.useRef(0)
+
+  React.useEffect(() => {
+    if (paused || stopped || prefersReducedMotion()) return
+    const timer = window.setInterval(() => {
+      stepRef.current = (stepRef.current + 1) % POSITIONS.length
+      setPosition(POSITIONS[stepRef.current] ?? 50)
+    }, 2600)
+    return () => window.clearInterval(timer)
+  }, [paused, stopped])
 
   return (
-    <div className="grid w-full max-w-xl min-w-0 gap-3">
+    <div
+      className="grid w-full max-w-xl min-w-0 gap-3"
+      onMouseEnter={() => setPaused(true)}
+      onMouseLeave={() => setPaused(false)}
+      onFocus={() => setPaused(true)}
+      onBlur={(event) => {
+        if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setPaused(false)
+      }}
+      onPointerDownCapture={() => setStopped(true)}
+      onKeyDownCapture={() => setStopped(true)}
+    >
       <ImageCompare
         before={{
           src: PLATE_SVG,
@@ -34,17 +65,6 @@ export default function ImageCompareDemo() {
         showLabels={v.showLabels}
       />
       <div className="flex flex-wrap items-center gap-2">
-        {[15, 50, 85].map((preset) => (
-          <Button
-            key={preset}
-            variant={Math.round(position) === preset ? "default" : "outline"}
-            size="sm"
-            aria-pressed={Math.round(position) === preset}
-            onClick={() => setPosition(preset)}
-          >
-            <span className="font-dotmatrix">{preset}%</span>
-          </Button>
-        ))}
         <span className="ml-auto font-dotmatrix text-xs text-muted-foreground tabular-nums">
           COMPARE {Math.round(position)}%
         </span>

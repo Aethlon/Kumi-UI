@@ -15,14 +15,34 @@ interface CommandMenuAction {
 function CommandMenu({
   actions,
   onSelect,
+  selectedId: selectedIdProp,
+  defaultSelectedId,
+  onSelectedChange,
   className,
 }: {
   actions: CommandMenuAction[]
   onSelect?: (id: string) => void
+  /** Controlled highlighted action id. */
+  selectedId?: string | null
+  /** Uncontrolled initial highlighted action id. Defaults to the first action. */
+  defaultSelectedId?: string | null
+  /** Fired whenever the highlighted action changes (hover, focus, arrows, click). */
+  onSelectedChange?: (id: string | null) => void
   className?: string
 }) {
   const [query, setQuery] = React.useState("")
-  const [selectedId, setSelectedId] = React.useState<string | null>(actions[0]?.id ?? null)
+  const [internalSelectedId, setInternalSelectedId] = React.useState<string | null>(
+    defaultSelectedId ?? actions[0]?.id ?? null,
+  )
+  const selectedId = selectedIdProp ?? internalSelectedId
+
+  const setSelected = React.useCallback(
+    (id: string | null) => {
+      if (selectedIdProp === undefined) setInternalSelectedId(id)
+      onSelectedChange?.(id)
+    },
+    [selectedIdProp, onSelectedChange],
+  )
 
   const filtered = React.useMemo(() => {
     const q = query.trim().toLowerCase()
@@ -33,9 +53,29 @@ function CommandMenu({
     )
   }, [actions, query])
 
+  /* Keep the highlight inside the filtered list as the query changes. */
+  React.useEffect(() => {
+    if (filtered.length === 0) return
+    if (!filtered.some((a) => a.id === selectedId)) setSelected(filtered[0]!.id)
+  }, [filtered, selectedId, setSelected])
+
   const groups = (["Tools", "Commands"] as const)
     .map((group) => ({ group, items: filtered.filter((a) => a.group === group) }))
     .filter((g) => g.items.length > 0)
+
+  function handleListKeyDown(event: React.KeyboardEvent<HTMLDivElement>) {
+    if (event.key !== "ArrowDown" && event.key !== "ArrowUp") return
+    if (filtered.length === 0) return
+    event.preventDefault()
+    const index = filtered.findIndex((a) => a.id === selectedId)
+    const delta = event.key === "ArrowDown" ? 1 : -1
+    const next =
+      filtered[(index + delta + filtered.length) % filtered.length] ?? filtered[0]!
+    setSelected(next.id)
+    event.currentTarget
+      .querySelector<HTMLButtonElement>(`[data-action-id="${next.id}"]`)
+      ?.focus()
+  }
 
   return (
     <section
@@ -46,7 +86,7 @@ function CommandMenu({
         className,
       )}
     >
-      <div className="flex items-center gap-2 border-b border-border/30 px-3 py-2">
+      <div className="flex min-h-11 items-center gap-2 border-b border-border/30 px-3 py-2">
         <SearchIcon className="size-4 shrink-0 text-muted-foreground" />
         <Input
           value={query}
@@ -57,7 +97,10 @@ function CommandMenu({
         />
       </div>
 
-      <div className="grid max-h-72 gap-2 overflow-y-auto p-2">
+      <div
+        className="grid max-h-72 gap-2 overflow-y-auto overscroll-contain p-2"
+        onKeyDown={handleListKeyDown}
+      >
         {groups.length === 0 ? (
           <p className="py-6 text-center text-xs text-muted-foreground">
             No matching commands
@@ -73,20 +116,27 @@ function CommandMenu({
                     <li key={item.id}>
                       <button
                         type="button"
+                        data-action-id={item.id}
                         aria-selected={active}
-                        onMouseEnter={() => setSelectedId(item.id)}
+                        onMouseEnter={() => setSelected(item.id)}
+                        onFocus={() => setSelected(item.id)}
                         onClick={() => {
-                          setSelectedId(item.id)
+                          setSelected(item.id)
                           onSelect?.(item.id)
                         }}
                         className={cn(
-                          "flex min-h-9 w-full items-center justify-between gap-2 rounded-lg px-2.5 py-1.5 text-left text-sm transition-colors outline-none focus-visible:ring-3 focus-visible:ring-ring/50",
-                          active
-                            ? "bg-muted text-foreground"
-                            : "text-muted-foreground hover:bg-muted/50 hover:text-foreground",
+                          "flex min-h-11 w-full items-center gap-2 rounded-lg px-2.5 py-1.5 text-left text-sm transition-[background-color,color,transform] duration-150 ease-[var(--ease-snappy)] outline-none hover:bg-muted/50 hover:text-foreground focus-visible:bg-muted focus-visible:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-[0.98] motion-reduce:transition-none motion-reduce:active:scale-100",
+                          active && "bg-muted text-foreground",
                         )}
                       >
-                        <span className="truncate">{item.label}</span>
+                        <span
+                          aria-hidden
+                          className={cn(
+                            "size-1.5 shrink-0 rounded-full transition-colors duration-150 ease-[var(--ease-snappy)] motion-reduce:transition-none",
+                            active ? "bg-brand" : "bg-transparent",
+                          )}
+                        />
+                        <span className="min-w-0 flex-1 truncate">{item.label}</span>
                         {item.shortcut ? (
                           <Kbd className="shrink-0 font-dotmatrix text-[0.65rem]">
                             {item.shortcut}

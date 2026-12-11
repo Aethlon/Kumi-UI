@@ -1,3 +1,4 @@
+import * as React from "react"
 import {
   Area,
   Bar,
@@ -51,6 +52,27 @@ function TrendChart({
   formatValue?: (value: number) => string
   className?: string
 }) {
+  /* Charts animate once on mount (§4): a short eased draw, off entirely
+     under prefers-reduced-motion (final values render immediately). */
+  const [reduceMotion, setReduceMotion] = React.useState(
+    () =>
+      typeof window !== "undefined" &&
+      typeof window.matchMedia === "function" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches,
+  )
+  React.useEffect(() => {
+    if (typeof window.matchMedia !== "function") return
+    const query = window.matchMedia("(prefers-reduced-motion: reduce)")
+    const onChange = (event: MediaQueryListEvent) => setReduceMotion(event.matches)
+    query.addEventListener?.("change", onChange)
+    return () => query.removeEventListener?.("change", onChange)
+  }, [])
+  const chartAnimation = {
+    isAnimationActive: !reduceMotion,
+    animationDuration: 300,
+    animationEasing: "ease-out" as const,
+  }
+
   const rows = data.map((point, index) => ({
     label: point.label,
     value: point.value,
@@ -91,6 +113,7 @@ function TrendChart({
       strokeDasharray="4 4"
       dot={false}
       activeDot={{ r: 3 }}
+      {...chartAnimation}
     />
   ) : null
 
@@ -123,7 +146,15 @@ function TrendChart({
           No data to chart yet.
         </p>
       ) : (
-        <ChartContainer
+        <>
+          <ul className="sr-only">
+            {data.map((point) => (
+              <li key={point.label}>
+                {point.label}: {formatValue(point.value)}
+              </li>
+            ))}
+          </ul>
+          <ChartContainer
           config={config}
           className="aspect-auto w-full"
           style={{ height }}
@@ -138,6 +169,7 @@ function TrendChart({
                 strokeWidth={2}
                 dot={false}
                 activeDot={{ r: 3 }}
+                {...chartAnimation}
               />
               {comparisonLine}
               {lastDot}
@@ -154,6 +186,7 @@ function TrendChart({
                 fillOpacity={0.12}
                 dot={false}
                 activeDot={{ r: 3 }}
+                {...chartAnimation}
               />
               {comparisonLine}
               {lastDot}
@@ -161,7 +194,7 @@ function TrendChart({
           ) : (
             <ComposedChart data={rows} accessibilityLayer>
               {axes}
-              <Bar dataKey="value" radius={4} fill="var(--color-value)">
+              <Bar dataKey="value" radius={4} fill="var(--color-value)" {...chartAnimation}>
                 {rows.map((row, index) => (
                   <Cell
                     key={`${row.label}-${index}`}
@@ -176,7 +209,8 @@ function TrendChart({
               {comparisonLine}
             </ComposedChart>
           )}
-        </ChartContainer>
+          </ChartContainer>
+        </>
       )}
     </div>
   )

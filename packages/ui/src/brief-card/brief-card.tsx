@@ -61,7 +61,7 @@ function BriefCard({
             </p>
             <Badge
               variant={STATUS_BADGE[status]}
-              className="shrink-0 font-dotmatrix text-[0.6rem] tracking-widest uppercase"
+              className="shrink-0 font-dotmatrix text-[0.6rem] tracking-widest uppercase transition-colors duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none"
             >
               {STATUS_LABEL[status]}
             </Badge>
@@ -77,7 +77,7 @@ function BriefCard({
       <p className="text-base font-semibold break-words text-foreground">{headline}</p>
 
       {points.length > 0 ? (
-        <ul className="grid gap-1.5">
+        <ul className="s02-list-in grid gap-1.5">
           {points.map((point, index) => (
             <li
               key={index}
@@ -86,7 +86,7 @@ function BriefCard({
             >
               <span
                 aria-hidden
-                className="mt-[0.45rem] size-1.5 shrink-0 rounded-full bg-brand"
+                className="mt-[0.45rem] size-1.5 shrink-0 rounded-full bg-muted-foreground/60"
               />
               <span className="min-w-0">{point}</span>
             </li>
@@ -103,8 +103,9 @@ function BriefCard({
           ) : null}
           {openedCount > 0 ? (
             <span
+              key={openedCount}
               role="status"
-              className="font-dotmatrix text-[0.65rem] tracking-widest text-muted-foreground uppercase"
+              className="s02-overlay-in font-dotmatrix text-[0.65rem] tracking-widest text-muted-foreground uppercase"
             >
               Opened ×{openedCount}
             </span>
@@ -115,7 +116,7 @@ function BriefCard({
           size="sm"
           variant="secondary"
           onClick={handleOpen}
-          className="min-h-10 gap-1.5 sm:min-h-7"
+          className="min-h-11 gap-1.5 transition-[background-color,color,transform] duration-150 ease-[var(--ease-snappy)] active:scale-[0.98] motion-reduce:transition-none sm:min-h-7"
         >
           {actionLabel}
           <ArrowUpRight size={12} weight="light" aria-hidden data-icon="inline-end" />

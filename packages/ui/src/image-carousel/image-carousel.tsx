@@ -43,7 +43,7 @@ function ImageCarousel({
   const [playing, setPlaying] = React.useState(autoplayMs > 0)
   const safeIndex =
     images.length > 0
-      ? Math.min(Math.max((index ?? internalIndex) % images.length, 0), images.length - 1)
+      ? (((index ?? internalIndex) % images.length) + images.length) % images.length
       : 0
   const current: ImageCarouselItem | undefined = images[safeIndex]
   const [dragX, setDragX] = React.useState<number | null>(null)
@@ -311,7 +311,7 @@ function ImageCarousel({
                     <span
                       aria-hidden="true"
                       className={cn(
-                        "rounded-full transition-all duration-200 ease-[var(--ease-snappy)]",
+                        "rounded-full transition-[width,background-color] duration-200 ease-[var(--ease-snappy)]",
                         dotIndex === safeIndex
                           ? "h-1.5 w-4 bg-foreground"
                           : "size-1.5 bg-muted-foreground/50",

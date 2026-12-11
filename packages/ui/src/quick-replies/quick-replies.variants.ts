@@ -9,7 +9,7 @@ export const quickRepliesVariants = cva("flex max-w-full min-w-0 gap-1.5", {
     },
     layout: {
       wrap: "flex-wrap",
-      scroll: "flex-nowrap overflow-x-auto pb-1",
+      scroll: "flex-nowrap overflow-x-auto overscroll-x-contain pb-1",
     },
     size: {
       sm: "text-xs",

@@ -101,7 +101,7 @@ function Questionnaire({
         className={cn(questionnaireVariants({ variant }), className)}
         {...props}
       >
-        <div data-slot="questionnaire-summary" className="flex flex-col gap-3">
+        <div data-slot="questionnaire-summary" className="s02-list-in flex flex-col gap-3">
           <div className="flex items-center gap-2.5">
             <CheckCircle size={20} weight="light" aria-hidden className="shrink-0 text-rx-emerald" />
             <p className="text-base font-normal text-foreground">Thanks — your answers are in</p>
@@ -163,7 +163,9 @@ function Questionnaire({
             Question {step + 1} of {questions.length}
           </span>
           <span className="font-dotmatrix text-xs text-muted-foreground tabular-nums">
-            {progress}%
+            <span key={progress} className="s02-list-in inline-block">
+              <span>{progress}%</span>
+            </span>
           </span>
         </div>
         <div
@@ -181,7 +183,7 @@ function Questionnaire({
         </div>
       </div>
 
-      <fieldset className="flex min-w-0 flex-col gap-2.5">
+      <fieldset key={question.id} className="s02-list-in flex min-w-0 flex-col gap-2.5">
         <legend className="text-sm font-normal text-foreground">{question.label}</legend>
         {question.description ? (
           <p id={descriptionId} className="-mt-1 text-xs font-normal text-muted-foreground">
@@ -196,11 +198,13 @@ function Questionnaire({
               return (
                 <label
                   key={option.value}
+                  data-option-value={option.value}
+                  data-selected={selected || undefined}
                   className={cn(
-                    "flex cursor-pointer items-center gap-2.5 rounded-lg border px-3 py-2.5 text-sm font-normal transition-[background-color,border-color] duration-200 ease-[var(--ease-snappy)]",
+                    "flex min-h-11 cursor-pointer touch-manipulation items-center gap-2.5 rounded-lg border px-3 py-2.5 text-sm font-normal transition-[background-color,border-color,transform,box-shadow] duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none focus-within:ring-3 focus-within:ring-ring/50 active:scale-[0.99]",
                     selected
-                      ? "border-border bg-accent text-foreground"
-                      : "border-border/35 text-foreground hover:bg-accent/60",
+                      ? "border-brand bg-accent text-foreground ring-1 ring-brand/40"
+                      : "border-border/35 text-foreground hover:bg-accent/60 active:bg-accent/60",
                   )}
                 >
                   <input
@@ -230,12 +234,13 @@ function Questionnaire({
                   key={value}
                   type="button"
                   aria-pressed={selected}
+                  data-rating-value={value}
                   onClick={() => setAnswer(question.id, String(value))}
                   className={cn(
-                    "grid size-9 place-items-center rounded-lg font-dotmatrix text-sm outline-none transition-[background-color,color] duration-200 ease-[var(--ease-snappy)] focus-visible:ring-3 focus-visible:ring-ring/50",
+                    "grid size-9 touch-manipulation place-items-center rounded-lg font-dotmatrix text-sm outline-none transition-[background-color,color,transform] duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-[0.95] pointer-coarse:min-h-11 pointer-coarse:min-w-11",
                     selected
                       ? "bg-brand text-brand-foreground"
-                      : "bg-muted/60 text-muted-foreground hover:bg-muted hover:text-foreground",
+                      : "bg-muted/60 text-muted-foreground hover:bg-muted hover:text-foreground focus-visible:bg-muted focus-visible:text-foreground active:bg-muted",
                   )}
                 >
                   {value}
@@ -263,7 +268,7 @@ function Questionnaire({
       </fieldset>
 
       {error ? (
-        <p id={errorId} role="alert" className="text-xs font-normal text-destructive">
+        <p id={errorId} role="alert" className="s02-pop-in text-xs font-normal text-destructive">
           {error}
         </p>
       ) : null}

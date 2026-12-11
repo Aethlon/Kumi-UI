@@ -99,7 +99,7 @@ function SelectTrigger({
       data-slot="select-trigger"
       data-size={size}
       className={cn(
-        "flex min-h-11 w-fit touch-manipulation items-center justify-between gap-1.5 rounded-lg bg-muted/40 py-1 pr-2 pl-3 text-sm font-normal text-foreground whitespace-nowrap transition-[background-color,box-shadow,transform] duration-[120ms] ease-[var(--ease-snappy)] outline-none select-none hover:bg-muted/60 active:scale-[0.98] motion-reduce:transition-none data-open:bg-muted focus-visible:bg-muted focus-visible:ring-2 focus-visible:ring-ring/50 disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:ring-2 aria-invalid:ring-destructive/30 data-placeholder:text-muted-foreground data-[size=default]:h-9 data-[size=sm]:h-8 data-[size=sm]:rounded-[min(var(--radius-md),10px)] *:data-[slot=select-value]:line-clamp-1 *:data-[slot=select-value]:flex *:data-[slot=select-value]:items-center *:data-[slot=select-value]:gap-1.5 sm:min-h-0 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 [&>svg]:transition-transform [&>svg]:duration-200 [&>svg]:ease-[var(--ease-snappy)] [&[data-open]>svg]:rotate-180",
+        "flex min-h-11 w-fit touch-manipulation items-center justify-between gap-1.5 rounded-lg bg-muted/40 py-1 pr-2 pl-3 text-sm font-normal text-foreground whitespace-nowrap transition-[background-color,box-shadow,transform] duration-[120ms] ease-[var(--ease-snappy)] outline-none select-none hover:bg-muted/60 active:scale-[0.98] motion-reduce:transition-none data-open:bg-muted focus-visible:bg-muted focus-visible:ring-3 focus-visible:ring-ring/50 disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:ring-3 aria-invalid:ring-destructive/30 data-placeholder:text-muted-foreground data-[size=default]:h-9 data-[size=sm]:h-8 data-[size=sm]:rounded-[min(var(--radius-md),10px)] *:data-[slot=select-value]:line-clamp-1 *:data-[slot=select-value]:flex *:data-[slot=select-value]:items-center *:data-[slot=select-value]:gap-1.5 sm:min-h-0 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 [&>svg]:transition-transform [&>svg]:duration-200 [&>svg]:ease-[var(--ease-snappy)] [&[data-open]>svg]:rotate-180",
         className
       )}
       {...props}
@@ -151,7 +151,7 @@ function SelectContent({
           data-align-trigger={alignItemWithTrigger}
           aria-busy={loading || undefined}
           className={cn(
-            "relative isolate z-50 max-h-(--available-height) w-(--anchor-width) min-w-36 origin-(--transform-origin) overflow-x-hidden overflow-y-auto rounded-lg bg-popover p-1 shadow-[var(--shadow-surface)] data-open:s02-menu-in data-closed:s02-menu-out",
+            "relative isolate z-50 max-h-(--available-height) w-(--anchor-width) max-w-[calc(100vw-1.5rem)] min-w-36 origin-(--transform-origin) overflow-x-hidden overflow-y-auto overscroll-contain rounded-lg bg-popover p-1 shadow-[var(--shadow-surface)] data-open:s02-menu-in data-closed:s02-menu-out",
             className
           )}
           {...props}

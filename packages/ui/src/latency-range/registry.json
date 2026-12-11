@@ -6,7 +6,7 @@
   "description": "Hourly p50-p95 range whisker chart against SLO target.",
   "category": "Intelligence",
   "version": "0.1.0",
-  "status": "ready",
+  "status": "stable",
   "files": [
     {
       "path": "packages/ui/src/latency-range/latency-range.tsx",
@@ -19,5 +19,7 @@
     "keyboardNavigation": true,
     "responsive": true,
     "reducedMotion": true
-  }
+  },
+  "dependencies": ["@phosphor-icons/react"],
+  "registryDependencies": ["@kumi/utils"]
 }

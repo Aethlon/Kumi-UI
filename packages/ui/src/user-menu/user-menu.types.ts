@@ -22,6 +22,10 @@ export interface UserMenuProps extends Omit<React.HTMLAttributes<HTMLDivElement>
   items?: UserMenuItem[]
   showSignOut?: boolean
   align?: "start" | "center" | "end"
+  /** Controlled menu open state. Omit for uncontrolled behavior. */
+  open?: boolean
+  /** Fired when the menu open state changes. Pair with `open` to control it. */
+  onOpenChange?: (open: boolean) => void
   onSelect?: (id: string, item: UserMenuItem) => void
   onSignOut?: () => void
 }

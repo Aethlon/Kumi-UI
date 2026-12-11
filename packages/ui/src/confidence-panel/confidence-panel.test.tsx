@@ -27,6 +27,28 @@ describe("ConfidencePanel", () => {
     expect(screen.getByText("No confidence distribution yet.")).toBeTruthy()
   })
 
+  it("moves the Top marker when the leading slice changes", () => {
+    const { rerender } = render(
+      <ConfidencePanel
+        items={[
+          { label: "Purchase", value: 72, count: 10 },
+          { label: "Support", value: 18 },
+        ]}
+      />,
+    )
+    expect(screen.getAllByRole("meter")[0]?.getAttribute("aria-valuenow")).toBe("72")
+    rerender(
+      <ConfidencePanel
+        items={[
+          { label: "Purchase", value: 30, count: 10 },
+          { label: "Support", value: 65 },
+        ]}
+      />,
+    )
+    expect(screen.getAllByRole("meter")[1]?.getAttribute("aria-valuenow")).toBe("65")
+    expect(screen.getByText("Top")).toBeTruthy()
+  })
+
   it("calibrates the distribution in the interactive example", () => {
     render(<ConfidencePanelExample />)
     const before = screen.getAllByRole("meter")[0]?.getAttribute("aria-valuenow")

@@ -29,7 +29,7 @@ Alert rule summary with its condition chips, severity and enable switch.
 
 - Interactive controls are native buttons/inputs or the shared Switch, with visible focus rings and `aria-pressed`/`aria-checked` state.
 - Values use `font-dotmatrix` with tabular numbers; body text stays `font-normal` at 390px and up.
-- Width/opacity transitions are eased tweens that collapse under `prefers-reduced-motion`.
+- Width/opacity transitions are eased tweens that collapse under `prefers-reduced-motion`. Pausing stages the paused note in with a grid-rows + opacity tween and tweens the status dot; the severity badge tweens its tone.
 - The enable control is the shared Switch primitive (`role=switch`, labelled per rule); pausing greys the condition and states it in text.
 - Severity tones stay spare: rose pages, amber warns, sky tickets.
 

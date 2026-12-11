@@ -77,12 +77,13 @@ function RatingStars({
               aria-label={`${n} star${n > 1 ? "s" : ""}`}
               tabIndex={checked || (current === 0 && n === 1) ? 0 : -1}
               disabled={disabled}
+              data-filled={active || undefined}
               onClick={() => select(n)}
               onMouseEnter={() => setHovered(n)}
               onFocus={() => setHovered(n)}
               onBlur={() => setHovered(null)}
               className={cn(
-                "inline-flex size-9 items-center justify-center rounded-lg outline-none transition-[color,transform,background-color] duration-150 ease-[var(--ease-snappy)] motion-reduce:transition-none hover:bg-accent focus-visible:ring-3 focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50",
+                "inline-flex size-9 touch-manipulation items-center justify-center rounded-lg outline-none transition-[color,transform,background-color] duration-150 ease-[var(--ease-snappy)] motion-reduce:transition-none hover:bg-accent focus-visible:bg-accent focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-[0.92] motion-safe:hover:scale-105 disabled:pointer-events-none disabled:opacity-50 pointer-coarse:min-h-11 pointer-coarse:min-w-11",
                 active ? "text-brand" : "text-muted-foreground",
               )}
             >

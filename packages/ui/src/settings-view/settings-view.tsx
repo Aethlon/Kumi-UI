@@ -60,7 +60,12 @@ function SettingsView({
   }
 
   return (
-    <div data-slot="settings-view" className={cn(settingsViewVariants({ variant, size }), className)} {...props}>
+    <div
+      data-slot="settings-view"
+      data-on-count={onCount}
+      className={cn(settingsViewVariants({ variant, size }), className)}
+      {...props}
+    >
       <div className="flex min-w-0 items-start justify-between gap-3">
         <div className="flex min-w-0 items-start gap-2.5">
           <Gear size={18} weight="light" aria-hidden className="mt-0.5 shrink-0 text-muted-foreground" />
@@ -77,7 +82,8 @@ function SettingsView({
       {state.length === 0 ? (
         <p className="py-2 text-sm font-normal text-muted-foreground">No settings sections.</p>
       ) : (
-        state.map((section) => (
+        <div className="s02-list-in flex min-w-0 flex-col gap-4">
+          {state.map((section) => (
           <section key={section.id} aria-label={section.title} className="flex min-w-0 flex-col gap-2">
             <div>
               <h3 className="text-sm font-normal text-foreground">{section.title}</h3>
@@ -90,7 +96,8 @@ function SettingsView({
                 <div
                   key={row.id}
                   className={cn(
-                    "flex min-w-0 items-center justify-between gap-3 px-3 py-2.5",
+                    "flex min-h-11 min-w-0 items-center justify-between gap-3 px-3 py-2.5 transition-[background-color] duration-150 ease-[var(--ease-snappy)] motion-reduce:transition-none",
+                    !row.disabled && "hover:bg-accent/60 focus-within:bg-accent/60",
                     index > 0 && "border-t border-border/35",
                   )}
                 >
@@ -118,7 +125,8 @@ function SettingsView({
               ))}
             </div>
           </section>
-        ))
+          ))}
+        </div>
       )}
     </div>
   )

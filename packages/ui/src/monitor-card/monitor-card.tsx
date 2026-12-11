@@ -92,8 +92,20 @@ function MonitorCard({
       <div className="flex min-w-0 items-center gap-2">
         <Pulse size={16} weight="light" aria-hidden className="shrink-0 text-muted-foreground" />
         <p className="min-w-0 flex-1 truncate text-sm font-normal text-foreground">{name}</p>
-        <Badge variant="outline" className={cn("shrink-0 font-dotmatrix", STATUS_TEXT[status])}>
-          <span aria-hidden className={cn("size-1.5 rounded-full", STATUS_DOT[status])} />
+        <Badge
+          variant="outline"
+          className={cn(
+            "shrink-0 font-dotmatrix transition-colors duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none",
+            STATUS_TEXT[status],
+          )}
+        >
+          <span
+            aria-hidden
+            className={cn(
+              "size-1.5 rounded-full transition-colors duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none",
+              STATUS_DOT[status],
+            )}
+          />
           {STATUS_LABEL[status]}
         </Badge>
       </div>
@@ -116,7 +128,13 @@ function MonitorCard({
           <span />
         )}
         {onCheckNow ? (
-          <Button type="button" variant="ghost" size="sm" onClick={onCheckNow} className="shrink-0">
+          <Button
+            type="button"
+            variant="ghost"
+            size="sm"
+            onClick={onCheckNow}
+            className="min-h-11 shrink-0 active:scale-[0.98] sm:min-h-0"
+          >
             <ArrowsClockwise size={14} weight="light" aria-hidden />
             Check now
           </Button>

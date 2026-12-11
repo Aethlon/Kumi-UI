@@ -32,6 +32,11 @@ import { PatchViewer } from "@kumi/ui/patch-viewer"
 - Status is text ("Ready", "Applying…", "Applied", "Failed") with an icon, never colour alone; the polite live region announces success/failure copy.
 - The Applying state disables the button and spins only under `motion-safe` (the spinner is `motion-reduce:animate-none`).
 - The Apply button is disabled once applied; a failed patch offers "Retry apply".
+- The patch body scrolls internally (`overscroll-contain`) with no-wrap lines at 390px, so the page never overflows horizontally.
+
+## Motion
+
+- Status badge, its live-region message and the Apply label pop when the status changes; the copied check draws in (`s02-check-pop`). Reduced motion renders the end state instantly (the spinner is already `motion-reduce:animate-none`).
 
 ## Do / Don't
 

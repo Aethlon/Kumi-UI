@@ -24,6 +24,12 @@ A chip field for short tokens and identifiers. Enter, comma, or blur mints a tok
 
 The draft is a real labelled input; removal buttons carry `Remove <token>` accessible names. The count readout is `aria-live="polite"`.
 
+## Motion
+
+- Committing only duplicates (or hitting `maxTokens`) shakes the surface once (≤200ms WAAPI, skipped under reduced motion but still reported as `data-shaking`); minted chips pop in over 200ms.
+- The count readout pops over 250ms when the count changes (`token-input-count`, `data-count`), turns amber at the cap (`data-at-max`), and stays `aria-live="polite"` with the count printed.
+- The field is 44px tall on touch screens; all transitions are eased tweens that collapse under `prefers-reduced-motion`.
+
 ## Do / don't
 
 - Do keep a visible `label` (or `aria-label`) and the built-in focus rings.

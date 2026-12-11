@@ -1,3 +1,4 @@
+import { useEffect, useState } from "react"
 import { WifiHigh, WifiLow, WifiNone, WifiX } from "@phosphor-icons/react"
 
 import { cn } from "@kumi/utils"
@@ -30,10 +31,17 @@ function SignalMeter({
   const filledClass = percent > 0 && percent <= 25 ? "bg-rx-amber" : "bg-brand"
 
   const StrengthIcon = percent <= 0 ? WifiX : percent <= 25 ? WifiLow : percent <= 50 ? WifiNone : WifiHigh
+  const [mounted, setMounted] = useState(false)
+  useEffect(() => {
+    const frame = requestAnimationFrame(() => setMounted(true))
+    return () => cancelAnimationFrame(frame)
+  }, [])
 
   return (
     <div
       data-slot="signal-meter"
+      data-strength={strength}
+      data-filled-count={filledCount}
       role="meter"
       aria-valuenow={percent}
       aria-valuemin={0}
@@ -63,10 +71,11 @@ function SignalMeter({
               data-filled={filled || undefined}
               data-segment={index}
               className={cn(
-                "w-2 rounded-[2px] transition-colors duration-[var(--duration-layout)] ease-[var(--ease-smooth)]",
+                "w-2 origin-bottom rounded-[2px] transition-[background-color,opacity,transform] duration-300 ease-[var(--ease-smooth)] motion-reduce:transition-none motion-reduce:opacity-100 motion-reduce:scale-y-100",
                 filled ? filledClass : "bg-muted",
+                mounted ? "scale-y-100 opacity-100" : "scale-y-50 opacity-0",
               )}
-              style={{ height: `${height}%` }}
+              style={{ height: `${height}%`, transitionDelay: `${Math.min(index * 40, 160)}ms` }}
             />
           )
         })}

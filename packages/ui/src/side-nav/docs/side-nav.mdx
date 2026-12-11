@@ -47,3 +47,8 @@ import { SideNav, SideNavItem, SideNavSection } from "@kumi/ui/side-nav"
 
 - Do give the shell a height (parent `flex`/`h-full`) — the item list scrolls internally.
 - Don't hide the only copy of a destination's name while collapsed without an `aria-label`.
+
+
+## Motion and touch
+
+Items carry a 44px touch target (pointer-coarse), eased hover/focus fill, and press scale; the active item shows a brand edge bar plus aria-current.

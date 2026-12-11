@@ -79,7 +79,14 @@ function ReviewCard({
           </Avatar>
           <p className="min-w-0 truncate text-sm font-normal text-foreground">{reviewerName}</p>
         </div>
-        <Badge variant="outline" className={cn("shrink-0 gap-1", meta.textClass)}>
+        <Badge
+          variant="outline"
+          key={verdict}
+          className={cn(
+            "shrink-0 gap-1 transition-[background-color,color,border-color,opacity] duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none",
+            meta.textClass,
+          )}
+        >
           {meta.icon}
           <span className="font-normal">{meta.label}</span>
         </Badge>

@@ -92,6 +92,8 @@ function QualityGateBar({
     <div
       data-slot="quality-gate-bar"
       data-tone={fillTone}
+      data-passed={passed}
+      data-failed={failed}
       className={cn(qualityGateBarVariants({ variant, size }), className)}
       {...props}
     >
@@ -131,8 +133,10 @@ function QualityGateBar({
           {gates.map((gate) => {
             const Icon = GATE_ICON[gate.status]
             return (
-              <li key={gate.id} className="flex min-h-8 min-w-0 items-center gap-2 rounded-lg bg-muted/35 px-2.5 py-1.5">
-                <Icon size={15} weight="light" aria-hidden className={cn("shrink-0", GATE_CLASS[gate.status])} />
+              <li key={gate.id} data-status={gate.status} className="flex min-h-8 min-w-0 items-center gap-2 rounded-lg bg-muted/35 px-2.5 py-1.5 transition-colors duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none">
+                <span key={gate.status} className="s02-check-pop flex shrink-0">
+                  <Icon size={15} weight="light" aria-hidden className={cn("shrink-0", GATE_CLASS[gate.status])} />
+                </span>
                 <span className="min-w-0 flex-1 truncate text-xs font-normal text-foreground">{gate.label}</span>
                 <span className="shrink-0 font-dotmatrix text-[0.65rem] tracking-wide text-muted-foreground uppercase">
                   {gate.status === "pass" ? "Pass" : gate.status === "fail" ? "Fail" : "Pending"}

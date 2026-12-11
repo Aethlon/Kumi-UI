@@ -31,6 +31,23 @@ describe("WorkerView", () => {
     expect(screen.getByText("No workers")).toBeTruthy()
   })
 
+  it("staggers the fleet on mount and pulses only the busy dot", () => {
+    const { container, rerender } = render(<WorkerView workers={workers} />)
+    expect(container.querySelector("ul")?.className).toContain("s02-list-in")
+    const busy = container.querySelector('[data-worker="w-1"]')
+    expect(busy?.getAttribute("data-status")).toBe("busy")
+    expect(busy?.querySelector('[aria-hidden="true"]')?.className).toContain("animate-pulse")
+    const offline = container.querySelector('[data-worker="w-3"]')
+    expect(offline?.getAttribute("data-status")).toBe("offline")
+    expect(offline?.querySelector('[aria-hidden="true"]')?.className).not.toContain("animate-pulse")
+    expect(container.querySelector('[data-slot="progress-indicator"]')).toBeTruthy()
+
+    rerender(<WorkerView workers={[{ ...workers[0], status: "idle" as const, load: 10 }]} />)
+    expect(screen.getByText("Idle")).toBeTruthy()
+    expect(screen.getByText("LOAD 10%")).toBeTruthy()
+    expect(screen.getByText("1/1 ONLINE")).toBeTruthy()
+  })
+
   it("example assigns a task and raises load", () => {
     render(<Example />)
     expect(screen.getByText("LOAD 22%")).toBeTruthy()

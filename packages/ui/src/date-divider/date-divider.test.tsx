@@ -26,4 +26,26 @@ describe("DateDivider", () => {
     const { container } = render(<DateDivider date="Today" />)
     expect(container.querySelector('[data-slot="date-divider"]')).toBeTruthy()
   })
+
+  it("keeps long labels inside the row at narrow widths", () => {
+    const { container } = render(<DateDivider label="Wednesday, September 30, 2026" />)
+    const pill = container.querySelector('[data-slot="date-divider-pill"]')
+    expect(pill?.className).toContain("max-w-full")
+    expect(pill?.className).toContain("min-w-0")
+    expect(pill?.textContent).toContain("September 30")
+  })
+
+  it("quiet variant drops the pill fill and the root enters motion-safely", () => {
+    const { container } = render(<DateDivider date="Today" variant="quiet" />)
+    const root = container.querySelector('[data-slot="date-divider"]')
+    const pill = container.querySelector('[data-slot="date-divider-pill"]')
+    expect(pill?.className).toContain("bg-transparent")
+    expect(root?.className).toContain("motion-safe:s02-dialog-in")
+  })
+
+  it("keeps the calendar glyph decorative", () => {
+    const { container } = render(<DateDivider date="Today" />)
+    const glyph = container.querySelector('[data-slot="date-divider-pill"] svg')
+    expect(glyph?.getAttribute("aria-hidden")).toBe("true")
+  })
 })

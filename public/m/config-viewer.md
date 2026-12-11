@@ -59,3 +59,7 @@ Search matches key, value and description. "Copy JSON" writes the currently visi
 - [`env-viewer-pro`](#/docs/env-viewer-pro) — Env viewer pro
 - [`json-view`](#/docs/json-view) — JSON view
 - [`key-value-editor`](#/docs/key-value-editor) — Key value editor
+
+## Motion & interaction
+
+Rows and copy targets are at least 44px; filtered rows cascade in on mount and copied checks pop. The root exposes data-count for the visible entry count. All motion is eased tweens only and collapses to the instant end state under prefers-reduced-motion. The example autoplays its primary state change on a calm 2.6s loop, pauses on hover/focus, hands over permanently on interaction, and stays static under reduced motion.

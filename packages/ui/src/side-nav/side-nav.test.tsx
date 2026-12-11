@@ -46,6 +46,14 @@ describe("SideNav", () => {
     expect(onClick).toHaveBeenCalledTimes(1)
   })
 
+  it("gives items a 44px touch target and press feedback", () => {
+    render(<Fixture />)
+    const item = screen.getByRole("link", { name: "Runs" })
+    expect(item.className).toContain("pointer-coarse:min-h-11")
+    expect(item.className).toContain("active:scale-[0.98]")
+    expect(item.className).toContain("focus-visible:ring-3")
+  })
+
   it("collapses to an icon rail: narrow width and hidden labels", () => {
     const { container } = render(<Fixture collapsed />)
     const nav = container.querySelector('[data-slot="side-nav"]')

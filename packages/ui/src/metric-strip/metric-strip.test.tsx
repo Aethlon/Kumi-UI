@@ -21,6 +21,8 @@ describe("MetricStrip", () => {
     expect(screen.getByText("+12.4%")).toBeTruthy()
     expect(screen.getByText("-2.1%")).toBeTruthy()
     expect(screen.getByText("99.98")).toBeTruthy()
+    expect(container.querySelector('[data-delta-direction="up"]')?.textContent).toContain("+12.4%")
+    expect(container.querySelector('[data-delta-direction="down"]')?.textContent).toContain("-2.1%")
   })
 
   it("shows the empty state", () => {
@@ -30,11 +32,15 @@ describe("MetricStrip", () => {
 })
 
 describe("MetricStrip example", () => {
-  it("switches between today and yesterday", async () => {
+  it("living example starts on today and hands over on interaction", async () => {
     const { default: Example } = await import("./examples/metric-strip")
-    render(<Example />)
+    const { container } = render(<Example />)
     expect(screen.getByText("12,849")).toBeTruthy()
-    fireEvent.click(screen.getByRole("button", { name: "Show yesterday" }))
-    expect(screen.getByText("11,432")).toBeTruthy()
+    expect(screen.getByText("TODAY")).toBeTruthy()
+    const root = container.querySelector("[data-autoplay]")
+    expect(["on", "static"]).toContain(root?.getAttribute("data-autoplay"))
+    fireEvent.pointerDown(root!)
+    expect(root?.getAttribute("data-autoplay")).toBe("handed-over")
+    expect(screen.getByText("12,849")).toBeTruthy()
   })
 })

@@ -36,7 +36,11 @@ Slots: `log-stream`, `log-stream-body`.
 ## Accessibility
 
 - The feed is a `role="log"` region; while paused the live region turns off (`aria-live="off"`) so screen readers are not spammed by a frozen view.
-- Pause is a toggle button (`aria-pressed`) with a text label; the body scrolls internally at 390px.
+- Pause is a toggle button (`aria-pressed`) with a text label; the body scrolls internally at 390px (with `overscroll-contain`, so it never chains to the page). The live/paused dot is always paired with the printed "Live"/"Paused" word, and clear is a 44px touch target.
+
+## Motion
+
+- The live dot breathes calmly (`s02-breathe`, parked on phones and under reduced motion); the paused dot is static amber. Status changes tween colour only.
 
 ## Do / don't
 

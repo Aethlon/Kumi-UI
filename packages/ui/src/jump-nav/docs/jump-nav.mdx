@@ -11,7 +11,7 @@ npx shadcn@latest add @kumi/jump-nav
 ## Usage
 
 ```tsx
-import { JumpNav, type JumpNavItem } from "@/components/ui/jump-nav"
+import { JumpNav, type JumpNavItem } from "@kumi/ui/jump-nav"
 
 export default function JumpNavDemo() {
   const [target, setTarget] = React.useState("Runs")
@@ -41,10 +41,10 @@ export default function JumpNavDemo() {
 
 ## Motion
 
-- Selection indicators glide with the layout duration (450ms, ease-smooth); hover shifts are a few pixels at most.
-- Panels expand via grid-template-rows so content height animates without jumps.
-- prefers-reduced-motion is honoured globally, so motion collapses for users who request it.
-- Transitions are eased tweens only — never spring physics.
+- The menu surface is a floating overlay: `s02-menu-in` on open and the faster `s02-menu-out` on close, driven by Base UI `data-open` / `data-closed`, with items staggered by `s02-list-in`.
+- The trigger chevron rotates 180° over 200ms `--ease-snappy` while open; menu rows highlight with `data-highlighted` (never colour alone — the radio check plus `aria-checked` carry the state).
+- Menu rows reach 44px tall below `sm`; the panel is capped at `calc(100vw - 2rem)` so nothing overflows at 390px.
+- `prefers-reduced-motion` collapses the menu tween and chevron rotation to their end states.
 
 ## When to use
 

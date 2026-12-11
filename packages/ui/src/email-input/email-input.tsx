@@ -67,13 +67,18 @@ function EmailInput({
     onBlur?.(event)
   }
 
+  const state = shownError ? "invalid" : isValid ? "valid" : "idle"
+
   return (
-    <div data-slot="email-input" className={cn(emailInputVariants({ size }), className)}>
+    <div data-slot="email-input" data-state={state} className={cn(emailInputVariants({ size }), className)}>
       {label ? (
-        <label htmlFor={id} className="text-sm font-normal text-foreground">
-          {label}
+        <label htmlFor={id} className="flex w-fit flex-wrap items-baseline gap-x-1.5 text-sm font-normal text-foreground">
+          <span>{label}</span>
           {required ? (
-            <span aria-hidden className="text-rx-rose"> *</span>
+            <span data-slot="email-input-required" className="text-rx-rose">
+              <span aria-hidden="true">*</span>
+              <span className="sr-only">(required)</span>
+            </span>
           ) : null}
         </label>
       ) : null}
@@ -96,30 +101,42 @@ function EmailInput({
           placeholder={placeholder}
           onChange={handleChange}
           onBlur={handleBlur}
-          className={inputClassName}
+          className={cn("min-h-11 transition-[background-color,border-color,color] duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none focus-visible:ring-3 focus-visible:ring-ring/50", inputClassName)}
           {...props}
         />
         {shownError ? (
-          <InputGroupAddon align="inline-end" className="text-destructive">
-            <WarningCircle size={16} weight="light" aria-hidden />
+          <InputGroupAddon align="inline-end" className="text-rx-rose">
+            <span data-slot="email-input-status-icon" className="s02-pop-in flex">
+              <WarningCircle size={16} weight="light" aria-hidden />
+            </span>
           </InputGroupAddon>
         ) : isValid ? (
           <InputGroupAddon align="inline-end" className="text-rx-emerald">
-            <span className="s02-pop-in flex">
+            <span data-slot="email-input-status-icon" className="s02-pop-in flex">
               <CheckCircle size={16} weight="light" aria-hidden />
             </span>
           </InputGroupAddon>
         ) : null}
       </InputGroup>
-      {shownError ? (
-        <p id={errorId} role="alert" className="text-sm font-normal text-destructive">
-          {shownError}
-        </p>
-      ) : hint ? (
-        <p id={hintId} className="text-xs font-normal text-muted-foreground">
-          {hint}
-        </p>
-      ) : null}
+      <div
+        data-slot="email-input-message"
+        className={cn(
+          "grid transition-[grid-template-rows,opacity] duration-250 ease-[var(--ease-smooth)] motion-reduce:transition-none",
+          shownError || hint ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0",
+        )}
+      >
+        <div className="min-h-0 overflow-hidden">
+          {shownError ? (
+            <p id={errorId} role="alert" className="s02-pop-in text-sm font-normal text-destructive">
+              {shownError}
+            </p>
+          ) : hint ? (
+            <p id={hintId} className="text-xs font-normal text-muted-foreground">
+              {hint}
+            </p>
+          ) : null}
+        </div>
+      </div>
     </div>
   )
 }

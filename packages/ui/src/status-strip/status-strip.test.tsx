@@ -35,8 +35,25 @@ describe("StatusStrip", () => {
     expect(cell.getAttribute("aria-pressed")).toBe("true")
   })
 
+  it("gives cells a 44px touch height, press feedback and internal scroll", () => {
+    const { container } = render(<StatusStrip days={DAYS} />)
+    const cell = container.querySelector('[data-slot="status-strip-cell"]')
+    expect(cell?.className).toContain("min-h-11")
+    expect(cell?.className).toContain("active:scale-[0.97]")
+    expect(container.querySelector(".overflow-x-auto")).toBeTruthy()
+  })
+
   it("renders a default 90-day sample", () => {
     const { container } = render(<StatusStrip endDate="2026-12-10" />)
     expect(container.querySelectorAll('[data-slot="status-strip-cell"]')).toHaveLength(90)
+  })
+
+  it("switches service from the living example and hands over the loop", async () => {
+    const { default: Example } = await import("./examples/status-strip")
+    const { container } = render(<Example />)
+    expect(screen.getByText("Status - api")).toBeTruthy()
+    fireEvent.click(screen.getByRole("button", { name: "cdn" }))
+    expect(screen.getByText("Status - cdn")).toBeTruthy()
+    expect(container.querySelector("[data-autoplay]")?.getAttribute("data-autoplay")).toBe("handed-over")
   })
 })

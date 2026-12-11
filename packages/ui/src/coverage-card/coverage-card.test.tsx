@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from "@testing-library/react"
+import { render, screen } from "@testing-library/react"
 import { describe, expect, it } from "vitest"
 
 import { CoverageCard } from "./coverage-card"
@@ -27,10 +27,9 @@ describe("CoverageCard", () => {
     expect(screen.getByText(/No per-file coverage yet/)).toBeTruthy()
   })
 
-  it("re-sorts files from the interactive example", () => {
+  it("renders the living example best-first initially", () => {
     render(<CoverageCardExample />)
-    expect(screen.getByRole("button", { name: /Best first/ })).toBeTruthy()
-    fireEvent.click(screen.getByRole("button", { name: /Best first/ }))
-    expect(screen.getByRole("button", { name: /Worst first/ })).toBeTruthy()
+    expect(screen.getByRole("meter", { name: "src/util/format.ts coverage" }).getAttribute("aria-valuenow")).toBe("100")
+    expect(document.querySelectorAll('[data-slot="coverage-card"]')[0]?.getAttribute("data-percent")).toBe("84")
   })
 })

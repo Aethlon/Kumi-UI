@@ -47,6 +47,12 @@ export default function ExtractionReviewDemo() {
 - prefers-reduced-motion is honoured globally, so motion collapses for users who request it.
 - Transitions are eased tweens only — never spring physics.
 
+## Motion & touch
+
+- Field rows stage in once with `s02-list-in` (≤300ms), press to `scale(0.995)` over 150ms `--ease-snappy`, and keep a 44px target (`min-h-11`) with the shared focus ring on every row — hover, focus and active all read the same.
+- Changing the selected field re-keys the source-span panel with `s02-overlay-in`, so the new provenance fades/rises in instead of snapping; confidence is always printed as a number beside its bar.
+- The example autoplays a calm 2.6s cycle through the fields, pauses on hover/focus, hands over permanently on the first row press, and stays static under `prefers-reduced-motion`.
+
 ## When to use
 
 - What the agent knows, spends and retrieves.

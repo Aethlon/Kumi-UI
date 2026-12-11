@@ -23,6 +23,16 @@ describe("SmartView", () => {
     ).toBe("true")
   })
 
+  it("living example is static under reduced motion and hands over on interaction", () => {
+    const { container } = render(<Example />)
+    const stage = container.querySelector("[data-autoplay]")
+    // tests/setup.ts reports prefers-reduced-motion in jsdom, so the loop is static there.
+    expect(stage?.getAttribute("data-autoplay")).toBe("static")
+    fireEvent.click(screen.getByRole("button", { name: /Search shard lagging/ }))
+    expect(screen.getByText(/14 minutes behind/)).toBeTruthy()
+    expect(stage?.getAttribute("data-autoplay")).toBe("handed-over")
+  })
+
   it("reports selection through onHighlightSelect", () => {
     const onHighlightSelect = vi.fn()
     render(

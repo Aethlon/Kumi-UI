@@ -34,6 +34,17 @@ describe("UnreadDivider", () => {
     expect(onMarkRead).toHaveBeenCalledTimes(1)
   })
 
+  it("settles the count badge in when the count changes and keeps the action a 44px target", () => {
+    const { container, rerender } = render(<UnreadDivider count={2} onMarkRead={() => undefined} />)
+    const badge = () => container.querySelector('[data-slot="unread-divider-count"]')
+    expect(badge()?.className).toContain("s02-pop-in")
+    expect(badge()?.textContent).toBe("2")
+    expect(screen.getByRole("button", { name: "Mark read" }).className).toContain("min-h-11")
+    rerender(<UnreadDivider count={5} onMarkRead={() => undefined} />)
+    expect(badge()?.textContent).toBe("5")
+    expect(screen.getByRole("separator").getAttribute("data-count")).toBe("5")
+  })
+
   it("exposes token-only variants", () => {
     expect(unreadDividerVariants({ variant: "quiet" })).toContain("text-muted-foreground")
     expect(unreadDividerLineVariants({ variant: "default" })).toContain("bg-brand/40")
@@ -42,13 +53,21 @@ describe("UnreadDivider", () => {
 })
 
 describe("UnreadDividerExample", () => {
-  it("adds and clears unread messages", () => {
-    render(<Example />)
+  it("starts at 3 unread, clears on Mark read, and hands the loop over", () => {
+    const { container } = render(<Example />)
     expect(screen.getByText(/3 unread below/)).toBeTruthy()
-    fireEvent.click(screen.getByRole("button", { name: "Add message" }))
-    expect(screen.getByText(/4 unread below/)).toBeTruthy()
     fireEvent.click(screen.getByRole("button", { name: "Mark read" }))
     expect(screen.getAllByText(/All caught up/).length).toBeGreaterThan(0)
     expect(screen.queryByRole("button", { name: "Mark read" })).toBeNull()
+    expect(
+      container.querySelector("[data-example='unread-divider']")?.getAttribute("data-handover"),
+    ).toBe("true")
+  })
+
+  it("pauses the example loop on hover", () => {
+    const { container } = render(<Example />)
+    const root = container.querySelector("[data-example='unread-divider']") as Element
+    fireEvent.mouseEnter(root)
+    expect(root.getAttribute("data-loop-active")).toBeNull()
   })
 })

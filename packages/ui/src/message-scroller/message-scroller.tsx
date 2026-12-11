@@ -100,7 +100,7 @@ function MessageScrollerButton({
       data-size={size}
       direction={direction}
       className={cn(
-        "absolute start-1/2 -translate-x-1/2 bg-background text-foreground shadow-[var(--shadow-surface)] transition-[translate,scale,opacity] duration-[var(--duration-micro)] ease-[var(--ease-smooth)] hover:bg-muted hover:text-foreground data-[active=false]:pointer-events-none data-[active=false]:scale-95 data-[active=false]:opacity-0 data-[active=false]:duration-[var(--duration-exit)] data-[active=false]:ease-[var(--ease-exit)] data-[active=true]:translate-y-0 data-[active=true]:scale-100 data-[active=true]:opacity-100 data-[active=true]:ease-[var(--ease-spring)] data-[direction=end]:bottom-4 data-[direction=end]:data-[active=false]:translate-y-2 data-[direction=start]:top-4 data-[direction=start]:data-[active=false]:-translate-y-2 data-[direction=start]:[&_svg]:rotate-180",
+        "absolute start-1/2 -translate-x-1/2 bg-background text-foreground shadow-[var(--shadow-surface)] transition-[translate,scale,opacity,background-color] duration-[var(--duration-micro)] ease-[var(--ease-smooth)] hover:bg-muted hover:text-foreground active:scale-[0.98] motion-reduce:transition-none data-[active=false]:pointer-events-none data-[active=false]:scale-95 data-[active=false]:opacity-0 data-[active=false]:duration-[var(--duration-exit)] data-[active=false]:ease-[var(--ease-exit)] data-[active=true]:translate-y-0 data-[active=true]:scale-100 data-[active=true]:opacity-100 data-[active=true]:ease-[var(--ease-smooth)] data-[direction=end]:bottom-4 data-[direction=end]:data-[active=false]:translate-y-2 data-[direction=start]:top-4 data-[direction=start]:data-[active=false]:-translate-y-2 data-[direction=start]:[&_svg]:rotate-180",
         className
       )}
       render={
@@ -108,7 +108,7 @@ function MessageScrollerButton({
           <Button
             variant={variant}
             size={size}
-            className="size-10 sm:size-8"
+            className="size-11 sm:size-8"
           />
         )
       }

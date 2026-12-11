@@ -41,6 +41,18 @@ function SmartChart({
       Math.max(data.length - 1, 0),
     ),
   )
+  const [mounted, setMounted] = React.useState(false)
+  const [settled, setSettled] = React.useState(false)
+
+  React.useEffect(() => {
+    setMounted(true)
+  }, [])
+
+  React.useEffect(() => {
+    if (!mounted) return undefined
+    const timer = window.setTimeout(() => setSettled(true), 400)
+    return () => window.clearTimeout(timer)
+  }, [mounted])
 
   const active: SmartChartDatum | undefined =
     data[Math.min(activeIndex, Math.max(data.length - 1, 0))]
@@ -57,6 +69,7 @@ function SmartChart({
   return (
     <div
       data-slot="smart-chart"
+      data-mounted={mounted || undefined}
       className={cn(smartChartVariants({ variant }), className)}
       {...props}
     >
@@ -72,8 +85,13 @@ function SmartChart({
             aria-live="polite"
             className="shrink-0 font-dotmatrix text-xs text-muted-foreground tabular-nums"
           >
-            {active.label} · {active.value.toLocaleString("en-US")}
-            {unit}
+            <span
+              key={`${active.label}-${active.value}`}
+              className="animate-[s02-fade-in_180ms_var(--ease-snappy)] motion-reduce:animate-none"
+            >
+              {active.label} · {active.value.toLocaleString("en-US")}
+              {unit}
+            </span>
           </p>
         ) : null}
       </div>
@@ -119,7 +137,7 @@ function SmartChart({
                 aria-pressed={selected}
                 data-slot="smart-chart-bar"
                 data-selected={selected || undefined}
-                className="cursor-pointer outline-none"
+                className="cursor-pointer outline-none focus-visible:outline-2 focus-visible:outline-ring"
                 onClick={() => select(index)}
                 onFocus={() => setActiveIndex(index)}
                 onKeyDown={(event) => {
@@ -144,7 +162,13 @@ function SmartChart({
                   rx={3}
                   fill={selected ? "var(--brand)" : isMax ? "var(--rx-sky)" : "var(--muted-foreground)"}
                   fillOpacity={selected || isMax ? 1 : 0.4}
-                  className="transition-[fill-opacity] duration-200 ease-[var(--ease-snappy)]"
+                  style={{
+                    transform: mounted ? "scaleY(1)" : "scaleY(0)",
+                    transformBox: "fill-box",
+                    transformOrigin: "bottom",
+                    transitionDelay: settled ? "0ms" : `${Math.min(index * 30, 210)}ms`,
+                  }}
+                  className="origin-bottom transition-[fill-opacity,transform] duration-300 ease-[var(--ease-smooth)] motion-reduce:transition-none motion-reduce:[transform:none]"
                 />
                 <text
                   x={slot * index + slot / 2}

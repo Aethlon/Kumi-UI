@@ -12,3 +12,14 @@ export const typingBubbleVariants = cva(
 )
 
 export type TypingBubbleVariantProps = VariantProps<typeof typingBubbleVariants>
+
+/* Matte bubble surface: a bordered, softly-filled pill that sits above the
+   stage on its own (the bare Bubble secondary fill reads flat/borderless
+   on the dotted canvas). Hairline shadow token only — no stacked blur. */
+export const typingBubbleSurfaceVariants = cva(
+  "min-w-0 rounded-2xl border border-border/35 bg-muted/60 px-3.5 py-2.5 shadow-[var(--shadow-surface)]",
+)
+
+export type TypingBubbleSurfaceVariantProps = VariantProps<
+  typeof typingBubbleSurfaceVariants
+>

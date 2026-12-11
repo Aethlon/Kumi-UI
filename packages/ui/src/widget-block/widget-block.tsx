@@ -99,7 +99,7 @@ function WidgetBlock({
               {statusLabel ? (
                 <Badge
                   variant={status === "error" ? "destructive" : "outline"}
-                  className="hidden font-dotmatrix sm:inline-flex"
+                  className="inline-flex shrink-0 font-dotmatrix"
                 >
                   {statusLabel}
                 </Badge>
@@ -120,7 +120,7 @@ function WidgetBlock({
                     size="icon-sm"
                     disabled={disabled}
                     aria-label={overflowLabel}
-                    className="shrink-0 text-muted-foreground hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50"
+                    className="min-h-11 min-w-11 shrink-0 text-muted-foreground hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 sm:min-h-9 sm:min-w-9"
                   />
                 }
               >

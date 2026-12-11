@@ -23,26 +23,43 @@ const SOURCES = [
 ]
 
 export default function SourceCardDemo() {
-  const [run, setRun] = React.useState(0)
-  const [visible, setVisible] = React.useState(1)
+  const [paused, setPaused] = React.useState(false)
+  const [stopped, setStopped] = React.useState(false)
+  const [reduced] = React.useState(
+    () =>
+      typeof window !== "undefined" &&
+      typeof window.matchMedia === "function" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+  )
+  const [step, setStep] = React.useState(0)
+  const visible = reduced ? SOURCES.length : (step % SOURCES.length) + 1
 
+  // Calm autoplay: retrieve the next source every 2.6s, then cycle back to
+  // the first. Pauses on hover/focus, hands over permanently on the first
+  // pointer/click interaction, and shows all sources statically under
+  // prefers-reduced-motion.
   React.useEffect(() => {
-    if (visible >= SOURCES.length) {
-      const loopTimer = window.setTimeout(() => {
-        setVisible(1)
-        setRun((value) => value + 1)
-      }, 3000)
-      return () => window.clearTimeout(loopTimer)
-    }
+    if (paused || stopped || reduced) return
     const timer = window.setTimeout(
-      () => setVisible((value) => Math.min(SOURCES.length, value + 1)),
-      700
+      () => setStep((value) => value + 1),
+      2600
     )
     return () => window.clearTimeout(timer)
-  }, [visible])
+  }, [paused, stopped, reduced, step])
 
   return (
-    <div className="flex w-full min-w-0 max-w-md flex-1 flex-col gap-4">
+    <div
+      data-autoplay={
+        stopped ? "handed-over" : reduced ? "static" : paused ? "paused" : "on"
+      }
+      className="flex w-full min-w-0 max-w-md flex-1 flex-col gap-4"
+      onMouseEnter={() => setPaused(true)}
+      onMouseLeave={() => setPaused(false)}
+      onFocusCapture={() => setPaused(true)}
+      onBlurCapture={() => setPaused(false)}
+      onPointerDownCapture={() => setStopped(true)}
+      onClickCapture={() => setStopped(true)}
+    >
       <p className="px-1 text-sm font-normal text-foreground">
         Heartbeats run every 30 seconds
         <InlineCitation
@@ -60,7 +77,7 @@ export default function SourceCardDemo() {
         />
         .
       </p>
-      <div key={run} className="flex min-w-0 flex-col gap-2">
+      <div className="flex min-w-0 flex-col gap-2">
         {SOURCES.slice(0, visible).map((source, index) => (
           <SourceCard
             key={source.url}
@@ -73,7 +90,10 @@ export default function SourceCardDemo() {
         ))}
       </div>
       <div className="flex items-center justify-between gap-3 px-1">
-        <span className="font-dotmatrix text-[0.7rem] tracking-wide text-muted-foreground uppercase">
+        <span
+          aria-live="polite"
+          className="font-dotmatrix text-[0.7rem] tracking-wide text-muted-foreground uppercase"
+        >
           {visible}/{SOURCES.length} sources retrieved
         </span>
       </div>

@@ -9,7 +9,7 @@
   "status": "stable",
   "files": [
     {
-      "path": "packages/ui/src/intelligence/token-usage-chart/token-usage-chart.tsx",
+      "path": "packages/ui/src/token-usage-chart/token-usage-chart.tsx",
       "type": "registry:ui"
     }
   ],

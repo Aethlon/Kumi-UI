@@ -59,6 +59,7 @@ function WizardNav({
   return (
     <div
       data-slot="wizard-nav"
+      data-current={index}
       className={cn(wizardNavVariants({ variant, size }), className)}
       {...props}
     >
@@ -69,7 +70,11 @@ function WizardNav({
         showLabels={variant !== "compact"}
         onStepClick={(stepIndex) => go(stepIndex)}
       />
-      {children}
+      {children ? (
+        <div key={index} data-slot="wizard-nav-panel" className="s02-list-in min-w-0">
+          {children}
+        </div>
+      ) : null}
       {!hideControls ? (
         <div
           data-slot="wizard-nav-controls"

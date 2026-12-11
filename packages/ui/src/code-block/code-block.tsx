@@ -71,15 +71,16 @@ function CodeBlock({
             ) : (
               <Copy size={14} weight="light" />
             )}
+            {copied ? <span className="font-dotmatrix text-xs text-brand">Copied</span> : null}
           </Button>
         </div>
       )}
-      <pre className="overflow-x-auto px-4 py-3 font-dotmatrix text-xs leading-relaxed">
+      <pre className="overflow-x-auto overscroll-contain px-4 py-3 font-dotmatrix text-xs leading-relaxed">
         {lines.map((line, index) => (
           <div
             key={index}
             className={cn(
-              "flex gap-4 rounded px-1",
+              "flex gap-4 rounded px-1 transition-colors duration-150 ease-[var(--ease-snappy)] motion-reduce:transition-none",
               highlightLines.includes(index + 1) && "bg-brand/10",
             )}
           >

@@ -74,9 +74,9 @@ function AgendaView({
       </>
     )
     const rowClass = cn(
-      "flex w-full items-stretch gap-3 rounded-lg px-2.5 py-2 text-left transition-[background-color,color] duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none",
+      "flex min-h-11 w-full items-stretch gap-3 rounded-lg px-2.5 py-2 text-left transition-[background-color,color,transform] duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none",
       interactive &&
-        "cursor-pointer hover:bg-accent/70 focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none",
+        "cursor-pointer hover:bg-accent/70 focus-visible:bg-accent/70 focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none active:scale-[0.99]",
       selected && "bg-accent",
     )
     if (interactive) {

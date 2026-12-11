@@ -25,11 +25,44 @@ const DAYS: AgendaDay[] = [
   },
 ]
 
+const ORDER = ["standup", "review", "ship", "demo", "retro"]
+
 export function AgendaViewExample() {
   const [selectedId, setSelectedId] = React.useState<string | undefined>("review")
+  const [paused, setPaused] = React.useState(false)
+  const [handedOver, setHandedOver] = React.useState(false)
+  const [reducedMotion, setReducedMotion] = React.useState(false)
+
+  React.useEffect(() => {
+    if (typeof window === "undefined" || typeof window.matchMedia !== "function") return undefined
+    const query = window.matchMedia("(prefers-reduced-motion: reduce)")
+    setReducedMotion(query.matches)
+    const onChange = (event: MediaQueryListEvent) => setReducedMotion(event.matches)
+    query.addEventListener?.("change", onChange)
+    return () => query.removeEventListener?.("change", onChange)
+  }, [])
+
+  React.useEffect(() => {
+    if (paused || handedOver || reducedMotion) return undefined
+    const id = window.setInterval(() => {
+      setSelectedId((current) => ORDER[(ORDER.indexOf(current ?? "") + 1) % ORDER.length])
+    }, 2600)
+    return () => window.clearInterval(id)
+  }, [paused, handedOver, reducedMotion])
+
   const selected = DAYS.flatMap((day) => day.items).find((item) => item.id === selectedId)
   return (
-    <div className="flex w-full max-w-xl flex-col gap-3">
+    <div
+      className="flex w-full max-w-xl flex-col gap-3"
+      onMouseEnter={() => setPaused(true)}
+      onMouseLeave={() => setPaused(false)}
+      onFocusCapture={() => setPaused(true)}
+      onBlurCapture={(event) => {
+        if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setPaused(false)
+      }}
+      onPointerDownCapture={() => setHandedOver(true)}
+      onClickCapture={() => setHandedOver(true)}
+    >
       <AgendaView days={DAYS} selectedId={selectedId} onSelect={(id) => setSelectedId(id)} />
       <p aria-live="polite" className="flex items-center gap-1.5 font-dotmatrix text-xs text-muted-foreground">
         <Clock size={14} weight="light" aria-hidden="true" />

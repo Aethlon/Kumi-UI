@@ -76,7 +76,9 @@ function ApiCard({
   return (
     <article
       data-slot="api-card"
-      className={cn(apiCardVariants({ density, deprecated }), className)}
+      data-method={upper}
+      data-stability={deprecated ? "deprecated" : stability}
+      className={cn(apiCardVariants({ density, deprecated }), "hover:border-border/60 motion-reduce:transition-none", className)}
     >
       <div className="flex flex-wrap items-center gap-2.5">
         <p className="text-sm font-normal text-foreground">{name}</p>
@@ -113,7 +115,7 @@ function ApiCard({
         >
           {upper}
         </span>
-        <code className="truncate font-dotmatrix text-xs text-foreground/90" title={path}>
+        <code className="min-w-0 truncate font-dotmatrix text-xs text-foreground/90" title={path}>
           {path}
         </code>
       </div>

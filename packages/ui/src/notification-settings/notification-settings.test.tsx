@@ -54,4 +54,26 @@ describe("NotificationSettingsExample", () => {
     fireEvent.click(screen.getByRole("radio", { name: "Silent" }))
     expect(screen.getByText(/Level none/)).toBeTruthy()
   })
+
+  it("level buttons are 44px touch targets with press polish and selected state", () => {
+    const { container } = render(<Example />)
+    const mentions = screen.getByRole("radio", { name: "Mentions only" })
+    expect(mentions.className).toContain("min-h-11")
+    expect(mentions.className).toContain("active:scale-[0.98]")
+    expect(mentions.getAttribute("data-selected")).toBe("true")
+    expect(container.querySelector('[data-slot="notification-settings"]')?.getAttribute("data-level")).toBe(
+      "mentions",
+    )
+    fireEvent.click(screen.getByRole("radio", { name: "Silent" }))
+    expect(container.querySelector('[data-slot="notification-settings"]')?.getAttribute("data-level")).toBe("none")
+    expect(container.querySelector('[data-slot="notification-settings"]')?.getAttribute("data-silenced")).toBe("true")
+  })
+
+  it("autoplay is static under reduced motion and hands over on interaction", () => {
+    const { container } = render(<Example />)
+    const stage = container.querySelector("[data-autoplay]") as Element
+    expect(stage.getAttribute("data-autoplay")).toBe("static")
+    fireEvent.pointerDown(stage)
+    expect(stage.getAttribute("data-autoplay")).toBe("handed-over")
+  })
 })

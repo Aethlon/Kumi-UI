@@ -64,14 +64,17 @@ function ParticipantList({
       {title ? (
         <div className="flex items-center justify-between gap-2 px-2 pt-1 pb-1.5">
           <span className="truncate text-sm font-normal text-foreground">{title}</span>
-          <span className="font-dotmatrix shrink-0 text-xs text-muted-foreground">
+          <span
+            key={participants?.length ?? 0}
+            className="font-dotmatrix shrink-0 text-xs text-muted-foreground animate-[s02-item-in_200ms_var(--ease-snappy)_both] motion-reduce:animate-none"
+          >
             {participants?.length ?? 0}
           </span>
         </div>
       ) : null}
       {children ??
         (visible && visible.length > 0 ? (
-          <ul className="flex flex-col" aria-label={title ?? "Participants"}>
+          <ul className="s02-list-in flex flex-col" aria-label={title ?? "Participants"}>
             {visible.map((person) => (
               <li
                 key={person.name}
@@ -115,7 +118,11 @@ function ParticipantList({
           </p>
         ))}
       {hidden > 0 ? (
-        <p data-slot="participant-list-more" className="font-dotmatrix px-2 pt-1 text-xs text-muted-foreground">
+        <p
+          key={hidden}
+          data-slot="participant-list-more"
+          className="font-dotmatrix px-2 pt-1 text-xs text-muted-foreground animate-[s02-item-in_200ms_var(--ease-snappy)_both] motion-reduce:animate-none"
+        >
           +{hidden} MORE
         </p>
       ) : null}

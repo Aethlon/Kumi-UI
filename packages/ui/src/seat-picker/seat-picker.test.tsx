@@ -2,6 +2,7 @@ import { cleanup, fireEvent, render, screen } from "@testing-library/react"
 import { afterEach, describe, expect, it, vi } from "vitest"
 
 import { SeatPicker } from "./seat-picker"
+import Example from "./examples/seat-picker"
 
 afterEach(cleanup)
 
@@ -24,5 +25,21 @@ describe("SeatPicker", () => {
   it("respects maxSeats", () => {
     render(<SeatPicker pricePerSeat={10} defaultValue={2} maxSeats={2} />)
     expect((screen.getByRole("button", { name: "Increase quantity" }) as HTMLButtonElement).disabled).toBe(true)
+  })
+
+  it("exposes seats/total state that tracks the stepper", () => {
+    const { container } = render(<SeatPicker pricePerSeat={12} defaultValue={2} />)
+    const root = container.querySelector('[data-slot="seat-picker"]') as HTMLElement
+    expect(root.getAttribute("data-seats")).toBe("2")
+    expect(root.getAttribute("data-total")).toBe("24")
+    fireEvent.click(screen.getByRole("button", { name: "Increase quantity" }))
+    expect(root.getAttribute("data-seats")).toBe("3")
+    expect(root.getAttribute("data-total")).toBe("36")
+    expect(screen.getByText("$36").className).toContain("s02-pop-in")
+  })
+
+  it("renders the living example with an autoplay state", () => {
+    const { container } = render(<Example />)
+    expect(container.querySelector("[data-autoplay]")).toBeTruthy()
   })
 })

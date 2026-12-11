@@ -17,5 +17,9 @@ export interface StarterPromptsRowProps
   /** Empty-state message when `prompts` is empty. */
   emptyLabel?: string
   onSelect?: (prompt: StarterPromptItem) => void
+  /** Controlled selected prompt id (`aria-pressed`). Omit for internal state. */
+  activeId?: string | null
+  /** Initial selected prompt id for uncontrolled use. */
+  defaultActiveId?: string | null
   children?: React.ReactNode
 }

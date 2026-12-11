@@ -121,6 +121,21 @@ describe("InlineEdit micro-interactions", () => {
     expect(pencil?.getAttribute("class")).not.toContain("opacity-0 ")
   })
 
+  it("marks the editing state and stages the edit row entrance", () => {
+    const { container } = render(<InlineEdit label="Title" defaultValue="Launch" />)
+    const root = container.querySelector('[data-slot="inline-edit"]') as HTMLElement
+    expect(root.getAttribute("data-editing")).toBeNull()
+
+    fireEvent.click(screen.getByRole("button", { name: /Launch/ }))
+    expect(root.getAttribute("data-editing")).toBe("true")
+    const input = screen.getByLabelText("Title") as HTMLInputElement
+    expect(input.parentElement?.className).toContain("s02-dialog-in")
+    expect(input.parentElement?.className).toContain("motion-reduce:animate-none")
+
+    fireEvent.keyDown(input, { key: "Escape" })
+    expect(root.getAttribute("data-editing")).toBeNull()
+  })
+
   it("shakes once when a read-only value is activated, without editing", () => {
     vi.useFakeTimers()
     const { container } = render(

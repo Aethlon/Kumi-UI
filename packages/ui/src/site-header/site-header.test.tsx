@@ -51,6 +51,27 @@ describe("SiteHeader", () => {
     )
   })
 
+  it("stages the mobile panel reveal and closes on Escape", () => {
+    const { container } = render(
+      <SiteHeader brandLabel="Acme" brandHref="/" mobileNav={<a href="/settings">Settings</a>} />,
+    )
+    const panel = () => container.querySelector('[data-slot="site-header-mobile-nav"]')
+    // Closed: panel stays mounted for the exit tween, hidden from assistive tech.
+    expect(panel()?.getAttribute("data-closed")).toBe("true")
+    expect((panel() as HTMLElement).style.gridTemplateRows).toBe("0fr")
+    expect(screen.queryByRole("link", { name: "Settings" })).toBeNull()
+
+    const toggle = screen.getByRole("button", { name: "Open navigation" })
+    fireEvent.click(toggle)
+    expect(panel()?.getAttribute("data-open")).toBe("true")
+    expect((panel() as HTMLElement).style.gridTemplateRows).toBe("1fr")
+    expect(screen.getByRole("link", { name: "Settings" })).toBeTruthy()
+
+    fireEvent.keyDown(toggle, { key: "Escape" })
+    expect(panel()?.getAttribute("data-closed")).toBe("true")
+    expect(screen.queryByRole("link", { name: "Settings" })).toBeNull()
+  })
+
   it("honours a controlled open panel and the bare variant", () => {
     const { container } = render(
       <SiteHeader variant="bare" sticky={false} menuOpen mobileNav={<a href="/x">X</a>} />,

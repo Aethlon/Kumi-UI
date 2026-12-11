@@ -123,7 +123,7 @@ function HeroBlock({
           <Badge variant="outline" className="max-w-full gap-1.5 border-border/35">
             <span
               aria-hidden
-              className="size-1.5 shrink-0 rounded-full bg-rx-emerald"
+              className="size-1.5 shrink-0 rounded-full bg-brand"
             />
             <span className="truncate font-dotmatrix text-[0.65rem] tracking-[0.14em] uppercase">
               {eyebrow}

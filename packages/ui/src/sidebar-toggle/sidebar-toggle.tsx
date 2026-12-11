@@ -24,7 +24,6 @@ function SidebarToggle({
 }: SidebarToggleProps & SidebarToggleVariantProps) {
   const [internal, setInternal] = React.useState(defaultExpanded)
   const current = expanded ?? internal
-  const Icon = current ? SidebarSimple : Sidebar
 
   function toggle() {
     const next = !current
@@ -43,6 +42,7 @@ function SidebarToggle({
       onClick={toggle}
       aria-label={label}
       aria-expanded={current}
+      data-expanded={current}
       aria-controls={controlsId}
       title={label}
       className={cn(
@@ -51,8 +51,29 @@ function SidebarToggle({
         className,
       )}
     >
-      <Icon size={16} weight="light" aria-hidden />
-      {showLabel ? <span>{current ? "Hide sidebar" : "Show sidebar"}</span> : null}
+      <span aria-hidden className="relative inline-flex size-4 shrink-0 items-center justify-center">
+        <SidebarSimple
+          size={16}
+          weight="light"
+          className={cn(
+            "absolute transition-[opacity,transform] duration-200 ease-[var(--ease-smooth)] motion-reduce:transition-none",
+            current ? "scale-100 opacity-100" : "scale-50 opacity-0",
+          )}
+        />
+        <Sidebar
+          size={16}
+          weight="light"
+          className={cn(
+            "absolute transition-[opacity,transform] duration-200 ease-[var(--ease-smooth)] motion-reduce:transition-none",
+            current ? "scale-50 opacity-0" : "scale-100 opacity-100",
+          )}
+        />
+      </span>
+      {showLabel ? (
+        <span key={current ? "hide" : "show"} className="s02-reveal" style={{ animationDuration: "200ms" }}>
+          {current ? "Hide sidebar" : "Show sidebar"}
+        </span>
+      ) : null}
     </Button>
   )
 }

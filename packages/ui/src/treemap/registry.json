@@ -3,13 +3,13 @@
   "name": "treemap",
   "type": "registry:ui",
   "title": "Treemap",
-  "description": "Kumi Treemap component.",
+  "description": "Area-proportional treemap with printed tile values and a screen-reader summary per tile.",
   "category": "Data display",
   "version": "0.1.0",
   "status": "stable",
   "files": [
     {
-      "path": "packages/ui/src/data-display/treemap/treemap.tsx",
+      "path": "packages/ui/src/treemap/treemap.tsx",
       "type": "registry:ui"
     }
   ],

@@ -59,22 +59,23 @@ function DatePicker(props: DatePickerProps) {
         render={
           <Button
             variant="outline"
-            className={cn("gap-2", className)}
+            className={cn("min-h-11 gap-2 sm:min-h-8", className)}
             aria-label="Select date"
           />
         }
       >
-        <CalendarIcon size={16} weight="light" />
+        <CalendarIcon size={16} weight="light" aria-hidden />
         <span
+          key={current ? current.toISOString() : "none"}
           className={cn(
-            "font-dotmatrix text-xs",
+            "s02-pop-in font-dotmatrix text-xs",
             current ? "text-foreground" : "text-muted-foreground",
           )}
         >
           {current ? formatDate(current) : placeholder}
         </span>
       </PopoverTrigger>
-      <PopoverContent align="start" sideOffset={8} className="w-auto p-0">
+      <PopoverContent align="start" sideOffset={8} className="data-open:s02-menu-in data-closed:s02-menu-out w-auto max-w-[calc(100vw-1.5rem)] p-0 motion-reduce:animate-none">
         <Calendar
           mode="single"
           selected={current}
@@ -85,11 +86,19 @@ function DatePicker(props: DatePickerProps) {
           <Button
             variant="ghost"
             size="sm"
+            className="min-h-11 sm:min-h-8"
             onClick={() => handleSelect(new Date())}
           >
             Today
           </Button>
-          <span className="font-dotmatrix text-xs text-muted-foreground">
+          <span
+            key={current ? current.toISOString() : "none"}
+            className="s02-pop-in inline-flex items-center gap-1.5 font-dotmatrix text-xs text-muted-foreground"
+          >
+            <span
+              aria-hidden
+              className={cn("size-1.5 shrink-0 rounded-full", current ? "bg-brand" : "bg-muted-foreground/40")}
+            />
             {current ? formatDate(current).toUpperCase() : "NO DATE SELECTED"}
           </span>
         </div>

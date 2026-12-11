@@ -42,7 +42,7 @@ Pass `primaryHref` / `secondaryHref` to render the action as an anchor instead o
 | `secondaryLabel` | `string` | — | Secondary ghost action label |
 | `secondaryHref` | `string` | — | Renders the secondary action as an anchor |
 | `onSecondaryClick` | `MouseEventHandler<HTMLButtonElement>` | — | Secondary click handler (button form) |
-| `disabled` | `boolean` | `false` | Disables button-form actions; ignored for href form |
+| `disabled` | `boolean` | `false` | Disables both actions; href actions lose their link and leave the tab order |
 | `children` | `ReactNode` | — | Extra content between the supporting line and the actions |
 | `className` | `string` | — | Merged after the variant classes |
 
@@ -57,6 +57,12 @@ Pass `primaryHref` / `secondaryHref` to render the action as an anchor instead o
 - Actions are real buttons or anchors with the library focus ring (`focus-visible:ring-3 focus-visible:ring-ring/50`) inherited from `Button`; both are keyboard operable in tab order.
 - The eyebrow and meta lines are plain text in the `font-dotmatrix` face — keep them short and non-essential, never the sole carrier of meaning.
 - Color-motion transitions collapse under `prefers-reduced-motion` (`motion-reduce:transition-none`), and the layout stacks actions full-width below `sm`, so it stays usable at 390px.
+
+## Motion & touch
+
+- Surface changes tween with an eased color transition; the meta line re-pops briefly when its counts change. Actions carry press feedback and grow to 44px targets on coarse pointers, and everything collapses under `prefers-reduced-motion`.
+- `disabled` now also disables the href form: the anchor loses its `href`, gains `aria-disabled`, and leaves the tab order instead of staying clickable.
+- The example autoplays the surface every ~2.6s, pauses on hover/focus, hands over permanently on interaction (including Customize changes), and stays static under reduced motion.
 
 ## Do / Don't
 

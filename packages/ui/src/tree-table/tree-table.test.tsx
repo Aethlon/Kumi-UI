@@ -2,6 +2,7 @@ import { act, fireEvent, render, screen } from "@testing-library/react"
 import { afterEach, describe, expect, it, vi } from "vitest"
 
 import { TreeTable } from "./tree-table"
+import Example from "./examples/tree-table"
 
 const COLUMNS = [
   { key: "label", label: "Node" },
@@ -16,6 +17,27 @@ const NODES = [
   },
 ]
 
+
+/* jsdom's setup reports reduced motion; these tests exercise the live loop. */
+function allowMotion() {
+  const original = window.matchMedia
+  Object.defineProperty(window, "matchMedia", {
+    configurable: true,
+    writable: true,
+    value: (query: string) => ({
+      matches: false,
+      media: query,
+      onchange: null,
+      addListener: () => {},
+      removeListener: () => {},
+      addEventListener: () => {},
+      removeEventListener: () => {},
+      dispatchEvent: () => false,
+    }),
+  })
+  return () =>
+    Object.defineProperty(window, "matchMedia", { configurable: true, writable: true, value: original })
+}
 describe("TreeTable", () => {
   it("expands a collapsed node on toggle", () => {
     const onExpandedChange = vi.fn()
@@ -38,6 +60,25 @@ describe("TreeTable", () => {
     const { container } = render(<TreeTable columns={COLUMNS} nodes={[]} />)
     expect(screen.getByText("No rows.")).toBeTruthy()
     expect(container.querySelector('[data-slot="tree-table"]')).toBeTruthy()
+  })
+
+  it("example autoplay cycles expansion stages until handed over", () => {
+    vi.useFakeTimers()
+    const restoreMotion = allowMotion()
+    const { container } = render(<Example />)
+    const loop = container.querySelector("[data-autoplay]")
+    expect(loop?.getAttribute("data-autoplay")).toBe("on")
+    expect(screen.queryByText("Heating zones")).toBeNull()
+
+    act(() => {
+      vi.advanceTimersByTime(2600)
+    })
+    expect(screen.getByText("Heating zones")).toBeTruthy()
+
+    fireEvent.click(screen.getByRole("button", { name: "Collapse all" }))
+    expect(loop?.getAttribute("data-autoplay")).toBe("handed-over")
+    restoreMotion()
+    vi.useRealTimers()
   })
 
   describe("micro-interactions", () => {

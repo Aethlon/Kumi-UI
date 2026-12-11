@@ -32,3 +32,7 @@ A playable media tile: 16:9 thumbnail with a flat fallback, duration badge, cent
 
 - Do control `playing` (via `media-grid`/`media-row`) when only one item may play at a time.
 - Don't fake playback progress here — use `video-card` for watched percentage.
+
+## Interaction
+
+The example hands playback between the two cards every 2.6s. The play/pause glyph swaps with a pop, the brand Playing badge (always paired with its printed word) pops in, and the 44px play button presses with `active:scale-95`.

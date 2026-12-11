@@ -2,6 +2,7 @@ import { cleanup, fireEvent, render, screen } from "@testing-library/react"
 import { afterEach, describe, expect, it, vi } from "vitest"
 
 import { CalendarHeatmap } from "./calendar-heatmap"
+import Example from "./examples/calendar-heatmap"
 import type { CalendarHeatmapCell } from "./calendar-heatmap.types"
 
 afterEach(cleanup)
@@ -32,6 +33,19 @@ describe("CalendarHeatmap", () => {
     expect(screen.getByText(/Dec 1, 2026: 4/)).toBeTruthy()
     fireEvent.click(cell)
     expect(onSelect).toHaveBeenCalledWith(DATA[0], 0)
+    expect(cell.getAttribute("aria-pressed")).toBe("true")
+    expect(cell.className).toContain("min-h-11")
+    expect(cell.className).toContain("active:scale-95")
+    expect(cell.className).toContain("focus-visible:ring-3")
+  })
+
+  it("living example hands over on first pointer interaction", () => {
+    const { container } = render(<Example />)
+    const stage = container.querySelector("[data-autoplay]")
+    // tests/setup.ts reports prefers-reduced-motion in jsdom, so the loop is static there.
+    expect(stage?.getAttribute("data-autoplay")).toBe("static")
+    fireEvent.pointerDown(stage as Element)
+    expect(stage?.getAttribute("data-autoplay")).toBe("handed-over")
   })
 
   it("renders empty days as zero-valued cells", () => {

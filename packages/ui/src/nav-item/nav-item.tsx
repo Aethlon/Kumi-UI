@@ -53,6 +53,14 @@ function NavItem({
       )}
       {...props}
     >
+      <span
+        aria-hidden="true"
+        data-slot="nav-item-indicator"
+        className={cn(
+          "absolute inset-y-1.5 left-0 w-0.5 origin-center rounded-full bg-brand transition-[transform,opacity] duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none",
+          isActive ? "scale-y-100 opacity-100" : "scale-y-0 opacity-0",
+        )}
+      />
       {icon ? (
         <span aria-hidden="true" className="inline-flex shrink-0 items-center">
           {icon}
@@ -76,7 +84,7 @@ function NavItem({
           size={12}
           weight="light"
           aria-hidden="true"
-          className="shrink-0 text-muted-foreground"
+          className="shrink-0 text-muted-foreground transition-transform duration-200 ease-[var(--ease-snappy)] group-hover/nav-item:-translate-y-px group-hover/nav-item:translate-x-px group-focus-visible/nav-item:-translate-y-px group-focus-visible/nav-item:translate-x-px motion-reduce:transition-none"
         />
       ) : null}
       {trailing}

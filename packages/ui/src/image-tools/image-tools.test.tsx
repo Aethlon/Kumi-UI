@@ -19,6 +19,24 @@ describe("image-tools", () => {
     ).toBe("brightness(110%) contrast(90%) saturate(120%) blur(2px)")
   })
 
+  it("gives presets, per-control reset and end actions 44px targets", () => {
+    render(<ImageTools src={SRC} alt="Generated frame" />)
+    expect(screen.getByRole("button", { name: "Vivid" }).className).toContain("min-h-11")
+    expect(screen.getByRole("button", { name: "Apply" }).className).toContain("min-h-11")
+    fireEvent.click(screen.getByRole("button", { name: "Vivid" }))
+    const saturationReset = screen.getByRole("button", { name: "Reset saturation" })
+    expect(saturationReset.className).toContain("min-h-11")
+    fireEvent.click(saturationReset)
+    expect(screen.getByText(/saturate\(100%\)/)).toBeTruthy()
+  })
+
+  it("crossfades Apply to a printed Applied state", () => {
+    render(<ImageTools src={SRC} alt="Generated frame" />)
+    fireEvent.click(screen.getByRole("button", { name: "Vivid" }))
+    fireEvent.click(screen.getByRole("button", { name: "Apply" }))
+    expect(screen.getByRole("button", { name: "Applied" })).toBeTruthy()
+  })
+
   it("applies a preset and updates the readout", () => {
     render(<ImageTools src={SRC} alt="Generated frame" />)
     fireEvent.click(screen.getByRole("button", { name: "Vivid" }))

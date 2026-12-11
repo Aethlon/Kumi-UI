@@ -37,4 +37,20 @@ describe("InsightChart", () => {
     render(<Example />)
     expect(screen.getByText(/Spike after the registry rebuild post/)).toBeTruthy()
   })
+
+  it("focuses a bar into the readout and marks the active index", () => {
+    const { container } = render(<InsightChart data={DATA} />)
+    fireEvent.focus(screen.getByRole("button", { name: /Tue: 58/ }))
+    expect(container.querySelector('[data-slot="insight-chart"]')?.getAttribute("data-active-index")).toBe("1")
+    expect(screen.getAllByText("Tue").length).toBeGreaterThan(0)
+    expect(container.querySelector('[aria-live="polite"]')?.textContent).toContain("58")
+  })
+
+  it("living example is static under reduced motion and hands over on pointer interaction", () => {
+    const { container } = render(<Example />)
+    const stage = container.querySelector("[data-autoplay]")
+    expect(stage?.getAttribute("data-autoplay")).toBe("static")
+    fireEvent.pointerDown(stage as Element)
+    expect(stage?.getAttribute("data-autoplay")).toBe("handed-over")
+  })
 })

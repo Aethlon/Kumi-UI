@@ -40,6 +40,11 @@ export default function Demo() {
 - The header and footer slots keep meta in dotmatrix type; bubble text stays `text-sm`.
 - A custom `avatar` replaces the initials avatar without changing row semantics.
 
+## Interaction
+
+- The root reports `data-align` and `data-has-footer`. The header fades when author or time changes (keyed remount, instant under reduced motion); long authors truncate and timestamps stay tabular at 390px.
+- The docs example autoplays flipping alignment every 2.6s (author, bubble, and footer follow), pauses on hover/focus, hands over permanently on first interaction, and is static under `prefers-reduced-motion`.
+
 ## Do / Don't
 
 - Use when a turn doesn't fit the user/assistant presets.

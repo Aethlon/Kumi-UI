@@ -28,6 +28,7 @@ function SignaturePad({
   const drawingRef = React.useRef(false)
   const strokesRef = React.useRef<SignaturePadPoint[][]>([])
   const [strokeCount, setStrokeCount] = React.useState(0)
+  const [isDrawing, setIsDrawing] = React.useState(false)
   const labelId = React.useId()
   const hintId = React.useId()
 
@@ -75,6 +76,7 @@ function SignaturePad({
   function handlePointerDown(event: React.PointerEvent<HTMLCanvasElement>) {
     if (disabled || drawingRef.current) return
     drawingRef.current = true
+    setIsDrawing(true)
     strokesRef.current = [...strokesRef.current, [toPoint(event)]]
     setStrokeCount(strokesRef.current.length)
     try {
@@ -97,6 +99,7 @@ function SignaturePad({
   function handlePointerEnd(event: React.PointerEvent<HTMLCanvasElement>) {
     if (!drawingRef.current) return
     drawingRef.current = false
+    setIsDrawing(false)
     try {
       event.currentTarget.releasePointerCapture?.(event.pointerId)
     } catch {
@@ -120,6 +123,7 @@ function SignaturePad({
     if (disabled || strokesRef.current.length === 0) return
     strokesRef.current = []
     drawingRef.current = false
+    setIsDrawing(false)
     setStrokeCount(0)
     redraw()
     onClear?.()
@@ -129,13 +133,20 @@ function SignaturePad({
   const signed = strokeCount > 0
 
   return (
-    <div data-slot="signature-pad" className={cn(signaturePadVariants({ variant, size }), className)} {...props}>
+    <div data-slot="signature-pad" data-signed={signed || undefined} data-stroke-count={strokeCount} className={cn(signaturePadVariants({ variant, size }), className)} {...props}>
       <div className="flex flex-wrap items-center justify-between gap-2">
         <span id={labelId} className="inline-flex items-center gap-2 text-sm font-normal text-foreground">
           <PenNib size={16} weight="light" aria-hidden className="text-muted-foreground" />
           {label}
         </span>
-        <Badge variant="outline" className={cn(signed && "text-rx-emerald")}>
+        <Badge
+          key={signed ? "signed" : "unsigned"}
+          variant="outline"
+          className={cn(
+            "s02-pop-in transition-[color,background-color] duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none",
+            signed && "text-rx-emerald",
+          )}
+        >
           {signed ? "Signed" : "Unsigned"}
         </Badge>
       </div>
@@ -148,13 +159,14 @@ function SignaturePad({
         aria-labelledby={labelId}
         aria-describedby={hintId}
         aria-label={label}
+        data-drawing={isDrawing || undefined}
         tabIndex={disabled ? -1 : 0}
         onPointerDown={handlePointerDown}
         onPointerMove={handlePointerMove}
         onPointerUp={handlePointerEnd}
         onPointerCancel={handlePointerEnd}
         className={cn(
-          "block h-44 w-full touch-none rounded-lg border border-border/35 bg-background transition-opacity duration-200 ease-[var(--ease-snappy)] focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-ring/50",
+          "block h-44 w-full touch-none rounded-lg border border-border/35 bg-background transition-[opacity,border-color,box-shadow] duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-ring/50 data-drawing:border-foreground/50 data-drawing:shadow-[0_0_0_1px_color-mix(in_srgb,var(--foreground)_18%,transparent)]",
           disabled ? "cursor-not-allowed opacity-50" : "cursor-crosshair",
         )}
       />

@@ -34,6 +34,11 @@ All other attributes pass to the root (the `Separator` when unlabelled, the wrap
 - The unlabelled horizontal divider keeps the separator role; the labelled variant hides its inner rules from assistive tech and exposes the label as plain text, so group names stay readable without landmark noise.
 - Vertical dividers are decorative (`aria-hidden`) — they separate inline layout, not document structure.
 
+## Motion
+
+- The divider is static chrome: no looping or ambient motion. When `labelAlign` changes, the label replays a short `s02-pop-in` so the eye can follow the move instead of snapping.
+- Under `prefers-reduced-motion` the label pop collapses to the end state.
+
 ## Do / Don't
 
 - Do place one labelled divider between major groups in a drawer or panel.

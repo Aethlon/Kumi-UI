@@ -15,7 +15,7 @@ export const iconTabsListVariants = cva(
 )
 
 export const iconTabsTriggerVariants = cva(
-  "inline-flex flex-none shrink-0 items-center justify-center rounded-md font-normal whitespace-nowrap transition-[background-color,color] duration-200 ease-[var(--ease-snappy)] outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 data-active:text-foreground motion-reduce:transition-none [&_svg]:pointer-events-none [&_svg]:shrink-0",
+  "inline-flex min-h-11 min-w-11 flex-none shrink-0 touch-manipulation items-center justify-center rounded-md font-normal whitespace-nowrap transition-[background-color,color,transform] duration-200 ease-[var(--ease-snappy)] outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-[0.98] data-active:text-foreground motion-reduce:transition-none sm:min-h-0 sm:min-w-0 [&_svg]:pointer-events-none [&_svg]:shrink-0",
   {
     variants: {
       size: {

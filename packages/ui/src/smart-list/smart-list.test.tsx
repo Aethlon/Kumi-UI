@@ -41,6 +41,16 @@ describe("SmartList", () => {
     )
   })
 
+  it("living example is static under reduced motion and hands over on interaction", () => {
+    const { container } = render(<Example />)
+    const stage = container.querySelector("[data-autoplay]")
+    // tests/setup.ts reports prefers-reduced-motion in jsdom, so the loop is static there.
+    expect(stage?.getAttribute("data-autoplay")).toBe("static")
+    fireEvent.click(screen.getByRole("button", { name: /BILLING-0004/ }))
+    expect(screen.getByText(/Selected: BILLING-0004 webhook lag/)).toBeTruthy()
+    expect(stage?.getAttribute("data-autoplay")).toBe("handed-over")
+  })
+
   it("shows the empty message when there are no items", () => {
     render(<SmartList items={[]} emptyMessage="Nothing ranked." />)
     expect(screen.getByText("Nothing ranked.")).toBeTruthy()

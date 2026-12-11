@@ -108,7 +108,7 @@ function DataGrid({
             </TableRow>
           ) : (
             items.map((row) => (
-              <TableRow key={row.id} data-state={selected.includes(row.id) ? "selected" : undefined}>
+              <TableRow key={row.id} data-state={selected.includes(row.id) ? "selected" : undefined} data-editing={editing?.rowId === row.id || undefined}>
                 {selectable ? (
                   <TableCell className="w-8 pr-0">
                     <Checkbox
@@ -134,7 +134,7 @@ function DataGrid({
                             if (event.key === "Enter") commit()
                             if (event.key === "Escape") setEditing(null)
                           }}
-                          className="h-8 min-h-8 py-1"
+                          className="h-11 min-h-11 py-1 s02-dialog-in"
                         />
                       ) : column.editable === false ? (
                         <span className={cellText(column.align)}>{value || "\u2014"}</span>
@@ -144,7 +144,7 @@ function DataGrid({
                           aria-label={`Edit ${column.label} for row ${row.id}`}
                           onClick={() => startEdit(row, column)}
                           className={cn(
-                            "w-full rounded-md px-1 py-0.5 text-left text-foreground transition-colors duration-150 ease-[var(--ease-snappy)] hover:bg-muted/60 focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none motion-reduce:transition-none",
+                            "min-h-11 w-full rounded-md px-2 py-0.5 text-left text-foreground transition-colors duration-200 ease-[var(--ease-snappy)] hover:bg-muted/60 focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none active:bg-accent motion-reduce:transition-none",
                             cellText(column.align),
                           )}
                         >

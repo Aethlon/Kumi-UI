@@ -43,3 +43,8 @@ import { DiffLines } from "@kumi/ui/diff-lines"
 
 - Do feed parsed hunks from your own diff pipeline when you already have structured lines.
 - Don't parse here — `unified-diff` and `code-diff-view` accept raw text.
+
+## Interaction notes
+
+- Clickable rows are keyboard-operable (Enter/Space), expose aria-current with a selected word, show focus-visible rings, and are 44px tall on touch while keeping dense code rows on larger screens. The example moves selection every 2.6s and hands over permanently on interaction.
+- Living example: a calm deterministic 2.6s loop of the primary state change, paused on hover/focus, handed over permanently on interaction, timers cleaned up on unmount, and static under prefers-reduced-motion.

@@ -30,6 +30,11 @@ import { VariantCard } from "@kumi/ui/variant-card"
 - The `N%` readout is `aria-live="polite"`; selection uses `aria-pressed` plus the word "Selected", never colour alone.
 - Steppers disable at 0% / 100%; motion is an eased width tween that collapses under `prefers-reduced-motion`.
 
+## Motion
+
+- The weight bar tweens width/background over 300ms `--ease-smooth`; the `%` and `% WEIGHT` readouts re-key with a check pop on each step; steppers and the select toggle press to `scale(0.98)` (steppers `0.92`) with 44px touch targets.
+- Everything collapses to its end state under `prefers-reduced-motion`.
+
 ## Do / Don't
 
 - Do keep sibling weights summing to 100% — `ExperimentPanel` warns when they do not.

@@ -24,6 +24,8 @@ A radiogroup of system font families, each row previewing the same sentence in i
 
 Options are real buttons with `role="radio"` / `aria-checked` inside a labelled radiogroup, fully keyboard reachable with the standard focus ring.
 
+Options are 44px touch targets with an eased press (`active:scale-[0.98]`, `--ease-snappy`) and a hover/focus tint equivalent; the checked option carries a brand inset ring plus a popping brand check beside its printed face name, the root exposes `data-value`, and the large preview tweens in with `s02-pop-in` on change. The option list scrolls inside its own container (`overscroll-contain`) so nothing overflows at 390px. Motion collapses under `prefers-reduced-motion`. The example autoplays a calm 2.6s face cycle, pauses on hover/focus, and hands over permanently on first interaction.
+
 ## Do / don't
 
 - Do keep a visible `label` (or `aria-label`) and the built-in focus rings.

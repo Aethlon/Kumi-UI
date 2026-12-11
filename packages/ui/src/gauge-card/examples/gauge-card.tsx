@@ -1,19 +1,53 @@
-import { useState } from "react"
-import { Minus, Plus } from "@phosphor-icons/react"
+import * as React from "react"
 
 import { GaugeCard } from "@kumi/ui/gauge-card"
 
-const buttonClass =
-  "inline-flex h-8 items-center gap-1.5 rounded-lg border border-border/35 bg-card px-3 text-sm font-normal text-foreground transition-colors duration-150 ease-[var(--ease-snappy)] hover:bg-accent focus-visible:ring-[3px] focus-visible:ring-ring/50"
+const VALUES = [144, 168, 96, 122]
+
+/* Living preview: a calm autoplay of the primary state change. It pauses on
+   hover/focus, hands over permanently on the first user interaction, and
+   stays static under prefers-reduced-motion. */
+function useLivingLoop(step: () => void, intervalMs = 2600) {
+  const [paused, setPaused] = React.useState(false)
+  const [handedOver, setHandedOver] = React.useState(false)
+  const stepRef = React.useRef(step)
+  stepRef.current = step
+  const reduceMotion =
+    typeof window !== "undefined" &&
+    !!window.matchMedia?.("(prefers-reduced-motion: reduce)").matches
+
+  React.useEffect(() => {
+    if (paused || handedOver || reduceMotion) return
+    const timer = window.setInterval(() => stepRef.current(), intervalMs)
+    return () => window.clearInterval(timer)
+  }, [paused, handedOver, reduceMotion, intervalMs])
+
+  return {
+    "data-autoplay": handedOver
+      ? "handed-over"
+      : reduceMotion
+        ? "static"
+        : paused
+          ? "paused"
+          : "on",
+    onMouseEnter: () => setPaused(true),
+    onMouseLeave: () => setPaused(false),
+    onFocus: () => setPaused(true),
+    onBlur: () => setPaused(false),
+    onPointerDown: () => setHandedOver(true),
+    onKeyDown: () => setHandedOver(true),
+  }
+}
 
 export default function GaugeCardDemo() {
-  const [value, setValue] = useState(144)
+  const [stage, setStage] = React.useState(0)
+  const loop = useLivingLoop(() => setStage((s) => (s + 1) % VALUES.length))
 
   return (
-    <div className="flex flex-col items-start gap-4">
+    <div className="flex flex-col items-start gap-4" {...loop}>
       <GaugeCard
         label="P95 latency"
-        value={value}
+        value={VALUES[stage]}
         min={0}
         max={200}
         unit="ms"
@@ -22,24 +56,6 @@ export default function GaugeCardDemo() {
           { label: "Region", value: "eu-west" },
         ]}
       />
-      <div className="flex gap-2">
-        <button
-          type="button"
-          aria-label="Decrease latency"
-          onClick={() => setValue((v) => Math.max(0, v - 20))}
-          className={buttonClass}
-        >
-          <Minus size={14} weight="light" aria-hidden /> 20
-        </button>
-        <button
-          type="button"
-          aria-label="Increase latency"
-          onClick={() => setValue((v) => Math.min(200, v + 20))}
-          className={buttonClass}
-        >
-          <Plus size={14} weight="light" aria-hidden /> 20
-        </button>
-      </div>
     </div>
   )
 }

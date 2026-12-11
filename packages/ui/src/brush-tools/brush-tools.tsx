@@ -73,7 +73,7 @@ function BrushTools({
             aria-label="Undo brush change"
             disabled={disabled || !canUndo}
             onClick={onUndo}
-            className="focus-visible:ring-3 focus-visible:ring-ring/50"
+            className="focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-[0.98] pointer-coarse:min-h-11 pointer-coarse:min-w-11"
           >
             <ArrowCounterClockwise size={16} weight="light" aria-hidden />
           </Button>
@@ -84,7 +84,7 @@ function BrushTools({
             aria-label="Redo brush change"
             disabled={disabled || !canRedo}
             onClick={onRedo}
-            className="focus-visible:ring-3 focus-visible:ring-ring/50"
+            className="focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-[0.98] pointer-coarse:min-h-11 pointer-coarse:min-w-11"
           >
             <ArrowClockwise size={16} weight="light" aria-hidden />
           </Button>
@@ -170,7 +170,7 @@ function BrushTools({
               commit({ size: currentSize, hardness: currentHardness, eraser: checked === true })
             }
           />
-          <label htmlFor={eraserId} className="flex cursor-pointer items-center gap-1.5 text-sm font-normal text-foreground">
+          <label htmlFor={eraserId} className="flex cursor-pointer items-center gap-1.5 text-sm font-normal text-foreground transition-colors duration-150 ease-[var(--ease-snappy)] motion-reduce:transition-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 pointer-coarse:min-h-11">
             <Eraser size={16} weight="light" aria-hidden className="text-muted-foreground" />
             Eraser
           </label>

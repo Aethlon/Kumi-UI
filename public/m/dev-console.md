@@ -40,3 +40,8 @@ Lines carry a tone (`info` cornflower dot, emerald success, amber warn, rose err
 - Use it as an in-app devtools drawer, build log, or REPL surface.
 - Use `onCommand` to produce output lines from real commands.
 - Do not use it as a chat composer or a production terminal.
+
+## Interaction notes
+
+- Lines stagger in once on mount, the tone dot carries the hue while the line text stays foreground with a screen-reader tone word, and the log scrolls internally with overscroll containment. Copy/Clear/Run are 44px touch targets. The example cycles line sets every 2.6s, pauses on hover/focus, hands over permanently on interaction, and stays static under prefers-reduced-motion.
+- Living example: a calm deterministic 2.6s loop of the primary state change, paused on hover/focus, handed over permanently on interaction, timers cleaned up on unmount, and static under prefers-reduced-motion.

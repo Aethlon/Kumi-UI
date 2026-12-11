@@ -29,6 +29,20 @@ describe("PlanPicker", () => {
     expect(screen.getByText("SELECTED: PRO · $20")).toBeTruthy()
   })
 
+  it("marks the selected card and pops the readout when selection moves", () => {
+    render(<PlanPicker plans={PLANS} defaultValue="starter" />)
+    const starterCard = screen.getByRole("radio", { name: "Starter" }).closest('[data-slot="plan-picker-card"]') as HTMLElement
+    expect(starterCard.getAttribute("data-selected")).toBe("true")
+    expect(starterCard.className).toContain("active:scale-[0.99]")
+    expect(starterCard.className).toContain("focus-within:ring-3")
+    fireEvent.click(screen.getByRole("radio", { name: "Pro" }))
+    const proCard = screen.getByRole("radio", { name: "Pro" }).closest('[data-slot="plan-picker-card"]') as HTMLElement
+    expect(proCard.getAttribute("data-selected")).toBe("true")
+    expect(starterCard.getAttribute("data-selected")).toBeNull()
+    const readout = screen.getByText("SELECTED: PRO · $20").closest('[data-slot="plan-picker-readout"]') as HTMLElement
+    expect(readout.className).toContain("s02-pop-in")
+  })
+
   it("does not select a disabled plan", () => {
     const onValueChange = vi.fn()
     render(<PlanPicker plans={PLANS} defaultValue="starter" onValueChange={onValueChange} />)

@@ -172,6 +172,7 @@ function TemplateCard({
       <div className="flex items-center justify-between gap-3">
         <span
           data-slot="template-card-use-count"
+          aria-live="polite"
           className="font-dotmatrix text-xs text-muted-foreground tabular-nums"
         >
           {formatUseCount(count)} {count === 1 ? "USE" : "USES"}
@@ -186,7 +187,7 @@ function TemplateCard({
           onClick={handleUse}
         >
           {isApplied ? (
-            <Check weight="light" aria-hidden data-icon="inline-start" />
+            <Check weight="light" aria-hidden data-icon="inline-start" className="s02-check-pop" />
           ) : (
             <Play weight="light" aria-hidden data-icon="inline-start" />
           )}

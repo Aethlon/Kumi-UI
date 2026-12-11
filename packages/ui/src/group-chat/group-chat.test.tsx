@@ -51,12 +51,26 @@ describe("GroupChat", () => {
 })
 
 describe("GroupChatExample", () => {
-  it("updates unread counts and header actions", () => {
+  it("shows the starting unread count and wires header actions", () => {
     render(<Example />)
     expect(screen.getByText(/No actions yet - 3 unread/)).toBeTruthy()
-    fireEvent.click(screen.getByRole("button", { name: "Add unread" }))
-    expect(screen.getByText(/No actions yet - 4 unread/)).toBeTruthy()
     fireEvent.click(screen.getByRole("button", { name: "View members of Design crit" }))
     expect(screen.getByText(/Members opened/)).toBeTruthy()
+  })
+
+  it("restages the unread badge when the count changes and sizes icon actions for touch", () => {
+    const { container, rerender } = render(
+      <GroupChat name="Design crit" members={MEMBERS.slice(0, 2)} unreadCount={3} onMembers={() => undefined} />,
+    )
+    const badge = () => container.querySelector('[data-slot="badge"]')
+    expect(badge()?.textContent).toBe("3")
+    expect(badge()?.className).toContain("s02-pop-in")
+
+    rerender(<GroupChat name="Design crit" members={MEMBERS.slice(0, 2)} unreadCount={7} onMembers={() => undefined} />)
+    expect(badge()?.textContent).toBe("7")
+    expect(screen.getByText(/7 unread/)).toBeTruthy()
+
+    const membersButton = screen.getByRole("button", { name: "View members of Design crit" })
+    expect(membersButton.className).toContain("size-11")
   })
 })

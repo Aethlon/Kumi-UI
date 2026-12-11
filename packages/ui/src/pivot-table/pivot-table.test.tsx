@@ -42,6 +42,7 @@ describe("PivotTable", () => {
       value: 5,
     })
     expect(screen.getByRole("status").textContent).toContain("North America / SMB / Q2")
+    expect(screen.getByRole("status").className).toContain("s02-pop-in")
   })
 
   it("renders an empty state", () => {
@@ -49,11 +50,18 @@ describe("PivotTable", () => {
     expect(screen.getByText("No pivot data yet.")).toBeTruthy()
   })
 
-  it("renders its interactive example and switches metric", () => {
-    render(<Example />)
+  it("gives value cells a 44px target", () => {
+    render(<PivotTable label="Revenue" columns={["Q1"]} groups={GROUPS} />)
+    expect(screen.getByRole("button", { name: "North America, Enterprise, Q1, 10" }).className).toContain("min-h-11")
+  })
+
+  it("renders its living example and hands over on first interaction", () => {
+    const { container } = render(<Example />)
+    const stage = container.firstElementChild as HTMLElement
+    expect(stage.getAttribute("data-autoplay")).toBe("static")
     expect(screen.getByText("Revenue by region and segment ($k)")).toBeTruthy()
-    fireEvent.click(screen.getByRole("button", { name: "Deals" }))
-    expect(screen.getByText("Deals by region and segment")).toBeTruthy()
-    expect(screen.getByRole("button", { name: "North America, SMB, Q1, 906" })).toBeTruthy()
+    fireEvent.pointerDown(stage)
+    expect(stage.getAttribute("data-autoplay")).toBe("handed-over")
+    expect(screen.getByText("Revenue by region and segment ($k)")).toBeTruthy()
   })
 })

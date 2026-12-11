@@ -19,8 +19,15 @@ function MeteringChart({
   className?: string
 }) {
   const [liveExtra, setLiveExtra] = React.useState(0)
+  const [mounted, setMounted] = React.useState(false)
 
   React.useEffect(() => {
+    const timer = window.setTimeout(() => setMounted(true), 0)
+    return () => window.clearTimeout(timer)
+  }, [])
+
+  React.useEffect(() => {
+    if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return undefined
     const timer = window.setInterval(() => {
       setLiveExtra((v) => (v >= 24 ? 0 : v + 3))
     }, 1200)
@@ -58,19 +65,22 @@ function MeteringChart({
       </div>
 
       <div className="flex h-28 items-end gap-1.5 pt-2">
-        {rows.map((day) => {
+        {rows.map((day, index) => {
           const pct = Math.max(8, (day.units / maxUnits) * 100)
           return (
             <div key={day.label} className="flex h-full flex-1 flex-col items-center justify-end gap-1.5">
               <div className="flex w-full flex-1 items-end">
                 <span
                   className={cn(
-                    "w-full rounded-t-sm transition-[height] duration-500 ease-[var(--ease-smooth)]",
+                    "w-full rounded-t-sm transition-[height] duration-500 ease-[var(--ease-smooth)] motion-reduce:transition-none",
                     day.live
                       ? "bg-foreground shadow-[0_0_0_1px_color-mix(in_srgb,var(--foreground)_35%,transparent)]"
                       : "bg-foreground/35",
                   )}
-                  style={{ height: `${pct}%` }}
+                  style={{
+                    height: mounted ? `${pct}%` : "0%",
+                    transitionDelay: `${Math.min(index * 30, 180)}ms`,
+                  }}
                 />
               </div>
               <span className="font-dotmatrix text-[0.6rem] text-muted-foreground">

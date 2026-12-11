@@ -1,4 +1,4 @@
-import { render, screen } from "@testing-library/react"
+import { fireEvent, render, screen } from "@testing-library/react"
 import { describe, expect, it } from "vitest"
 
 import { LogRow } from "./log-row"
@@ -19,6 +19,7 @@ describe("LogRow", () => {
     const { container } = render(<LogRow level="error" message="retry retry failed" highlight="retry" wrap />)
     const marks = container.querySelectorAll("mark")
     expect(marks.length).toBe(2)
+    expect(container.querySelector('[data-slot="log-row"]')?.getAttribute("data-highlighted")).toBe("true")
     expect(container.querySelector("span[class*='whitespace-pre-wrap']")).toBeTruthy()
     expect(screen.getByText("error").className).toContain("text-rx-rose")
   })
@@ -31,8 +32,18 @@ describe("LogRow", () => {
 
 describe("LogRowExample", () => {
   it("renders all severity levels", () => {
-    render(<Example />)
+    const { container } = render(<Example />)
     expect(screen.getByText("success")).toBeTruthy()
     expect(screen.getByText("debug")).toBeTruthy()
+    expect(container.querySelectorAll("mark").length).toBeGreaterThan(0)
+    expect(screen.getByText(/Highlight on/)).toBeTruthy()
+  })
+
+  it("stays static under reduced motion and hands over on interaction", () => {
+    const { container } = render(<Example />)
+    const stage = container.querySelector("[data-autoplay]")
+    expect(stage?.getAttribute("data-autoplay")).toBe("static")
+    fireEvent.pointerDown(stage as Element)
+    expect(stage?.getAttribute("data-autoplay")).toBe("handed-over")
   })
 })

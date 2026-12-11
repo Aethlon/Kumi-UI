@@ -27,7 +27,9 @@ import { WorkspaceSwitcher } from "@kumi/ui/workspace-switcher"
 
 - The trigger exposes `aria-haspopup`/`aria-expanded` via Base UI; menu items use `data-highlighted` styling with the snappy ease.
 - Keyboard: `Enter`/`Space` opens, arrows move, `Escape` closes and returns focus.
-- Motion is an eased menu tween only and collapses under `prefers-reduced-motion`.
+- Motion is an eased menu tween only (`s02-menu-in/out` on `data-open`/`data-closed`) and collapses under `prefers-reduced-motion`.
+- The caret rotates while open, items reach 44px on coarse pointers, and the panel is capped at `calc(100vw - 1.5rem)`.
+- The example cycles the current workspace every 2.6s, pausing on hover/focus and handing over on first interaction; static under reduced motion.
 
 ## Do / Don't
 

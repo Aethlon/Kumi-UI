@@ -1,6 +1,5 @@
 import * as React from "react"
 
-import { Button } from "@kumi/ui/button"
 import { TrendCard, type TrendDirection } from "@kumi/ui/trend-card"
 
 const SCENARIOS: {
@@ -29,12 +28,53 @@ const SCENARIOS: {
   },
 ]
 
+const LOOP_MS = 2600
+
+/* Living demo loop: cycles direction, delta and sparkline every 2.6s.
+   Hover/focus pauses it, any user interaction hands over for good, and
+   reduced motion never starts it (the rising scenario is representative). */
+function useLivingLoop(tick: () => void, intervalMs = LOOP_MS) {
+  const tickRef = React.useRef(tick)
+  tickRef.current = tick
+  const [engaged, setEngaged] = React.useState(false)
+  const [paused, setPaused] = React.useState(false)
+  const [reduced, setReduced] = React.useState(false)
+
+  React.useEffect(() => {
+    const query = window.matchMedia?.("(prefers-reduced-motion: reduce)")
+    if (!query) return
+    const sync = () => setReduced(query.matches)
+    sync()
+    query.addEventListener?.("change", sync)
+    return () => query.removeEventListener?.("change", sync)
+  }, [])
+
+  React.useEffect(() => {
+    if (engaged || paused || reduced) return
+    const timer = window.setInterval(() => tickRef.current(), intervalMs)
+    return () => window.clearInterval(timer)
+  }, [engaged, paused, reduced, intervalMs])
+
+  return {
+    pauseProps: {
+      onPointerEnter: () => setPaused(true),
+      onPointerLeave: () => setPaused(false),
+      onFocusCapture: () => setPaused(true),
+      onBlurCapture: () => setPaused(false),
+      onPointerDownCapture: () => setEngaged(true),
+    },
+  }
+}
+
 export default function TrendCardDemo() {
   const [index, setIndex] = React.useState(0)
+  const { pauseProps } = useLivingLoop(() => {
+    setIndex((value) => (value + 1) % SCENARIOS.length)
+  })
   const scenario = SCENARIOS[index]
 
   return (
-    <div className="grid w-full max-w-md gap-3">
+    <div className="grid w-full max-w-md gap-3" {...pauseProps}>
       <TrendCard
         label="Active trials"
         value={scenario.value}
@@ -46,24 +86,9 @@ export default function TrendCardDemo() {
         data={scenario.data}
         time="08:42"
       />
-      <div className="flex flex-wrap items-center gap-2">
-        {SCENARIOS.map((item, i) => (
-          <Button
-            key={item.direction}
-            type="button"
-            size="xs"
-            variant={i === index ? "default" : "outline"}
-            aria-pressed={i === index}
-            onClick={() => setIndex(i)}
-            className="capitalize"
-          >
-            {item.direction}
-          </Button>
-        ))}
-        <p className="ml-auto font-dotmatrix text-[0.65rem] text-muted-foreground uppercase">
-          {scenario.direction} · {scenario.deltaPercent}%
-        </p>
-      </div>
+      <p aria-live="polite" className="font-dotmatrix text-[0.65rem] text-muted-foreground uppercase tabular-nums">
+        {scenario.direction} · {scenario.deltaPercent}%
+      </p>
     </div>
   )
 }

@@ -1,45 +1,12 @@
-import type * as React from "react"
 import { Progress as ProgressPrimitive } from "@base-ui/react/progress"
 import { Target, Warning } from "@phosphor-icons/react"
-import { cva, type VariantProps } from "class-variance-authority"
 
 import { cn } from "@kumi/utils"
 
 import { Badge } from "../badge/badge"
 import { ProgressIndicator, ProgressTrack } from "../progress/progress"
-
-export const slaCardVariants = cva(
-  "flex w-full max-w-md flex-col gap-3 rounded-2xl border border-border/35 bg-card p-4 text-sm font-normal text-foreground shadow-[var(--shadow-card)]",
-  {
-    variants: {
-      variant: {
-        default: "",
-        plain: "border-transparent bg-transparent p-0 shadow-none",
-      },
-      size: {
-        sm: "gap-2 text-xs",
-        default: "",
-        lg: "gap-4",
-      },
-    },
-    defaultVariants: { variant: "default", size: "default" },
-  },
-)
-
-export type SlaCardVariantProps = VariantProps<typeof slaCardVariants>
-
-export interface SlaCardProps extends React.HTMLAttributes<HTMLDivElement> {
-  /** Customer-facing service the contract covers. */
-  service?: string
-  /** Contracted uptime target in percent. */
-  target?: number
-  /** Measured uptime over the window, in percent. */
-  actual: number
-  windowLabel?: string
-  breachMinutes?: number
-  /** Shown when the contract is missed, e.g. "SERVICE CREDITS AT RISK". */
-  breachLabel?: string
-}
+import type { SlaCardProps } from "./sla-card.types"
+import { slaCardVariants, type SlaCardVariantProps } from "./sla-card.variants"
 
 const FILL_CLASS = {
   brand: "bg-brand",
@@ -84,11 +51,19 @@ function SlaCard({
       </div>
 
       <div className="flex min-w-0 flex-wrap items-baseline gap-x-2.5 gap-y-0.5">
-        <p className="font-dotmatrix text-2xl tabular-nums text-foreground">
+        <p
+          key={clamped}
+          className="font-dotmatrix text-2xl tabular-nums text-foreground animate-[s02-fade-in_180ms_var(--ease-snappy)] motion-reduce:animate-none"
+        >
           {clamped.toFixed(2)}
           <span className="text-base text-muted-foreground">%</span>
         </p>
-        <p className={cn("text-xs font-normal whitespace-nowrap", meeting ? "text-muted-foreground" : "text-rx-rose")}>
+        <p
+          className={cn(
+            "text-xs font-normal whitespace-nowrap transition-colors duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none",
+            meeting ? "text-muted-foreground" : "text-rx-rose",
+          )}
+        >
           {meeting ? "Meeting SLA" : "Below SLA"}
         </p>
       </div>
@@ -119,7 +94,10 @@ function SlaCard({
       >
         <ProgressTrack className="h-2">
           <ProgressIndicator
-            className={cn(FILL_CLASS[tone], "motion-reduce:transition-none [&>span]:hidden")}
+            className={cn(
+              FILL_CLASS[tone],
+              "transition-[width,background-color] duration-[var(--duration-layout)] ease-[var(--ease-smooth)] motion-reduce:transition-none [&>span]:hidden",
+            )}
           />
           <span
             aria-hidden
@@ -141,7 +119,10 @@ function SlaCard({
       </div>
 
       {!meeting ? (
-        <p className="flex items-center gap-1.5 font-dotmatrix text-xs whitespace-nowrap text-rx-rose">
+        <p
+          aria-live="polite"
+          className="flex items-center gap-1.5 font-dotmatrix text-xs whitespace-nowrap text-rx-rose animate-[s02-fade-in_180ms_var(--ease-snappy)] motion-reduce:animate-none"
+        >
           <Warning size={14} weight="light" aria-hidden className="shrink-0" />
           {breachLabel}
         </p>

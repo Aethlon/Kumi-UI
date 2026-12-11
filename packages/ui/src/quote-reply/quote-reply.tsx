@@ -48,7 +48,7 @@ function QuoteReply({
         if (event.key === "Escape") setRevealed(false)
       }}
       className={cn(
-        "s02-reveal relative flex min-w-0 items-start gap-2 overflow-hidden rounded-r-lg bg-muted/50 py-2 pr-1.5 pl-3 shadow-[inset_2px_0_0_0_var(--border)] transition-colors duration-200 ease-[var(--ease-snappy)] hover:bg-muted/70",
+        "s02-reveal relative flex min-w-0 items-start gap-2 overflow-hidden rounded-r-lg bg-muted/50 py-2 pr-1.5 pl-3 shadow-[inset_2px_0_0_0_var(--border)] transition-colors duration-200 ease-[var(--ease-snappy)] hover:bg-muted/70 focus-within:bg-muted/70 motion-reduce:transition-none",
         className
       )}
     >

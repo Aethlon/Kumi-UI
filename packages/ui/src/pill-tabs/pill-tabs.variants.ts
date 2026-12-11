@@ -17,13 +17,13 @@ export const pillTabsListVariants = cva(
 )
 
 export const pillTabsTriggerVariants = cva(
-  "inline-flex flex-none shrink-0 items-center justify-center whitespace-nowrap rounded-full border border-border/35 bg-card px-3 text-sm font-normal text-muted-foreground transition-[background-color,color,border-color] duration-200 ease-[var(--ease-snappy)] hover:text-foreground data-active:border-foreground data-active:bg-foreground data-active:text-background focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none [&>span.absolute]:hidden",
+  "inline-flex flex-none shrink-0 items-center justify-center whitespace-nowrap rounded-full border border-border/35 bg-card px-3 text-sm font-normal text-muted-foreground transition-[background-color,color,border-color,transform] duration-200 ease-[var(--ease-snappy)] hover:bg-accent/60 hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none active:scale-[0.98] motion-reduce:transition-none data-active:border-foreground data-active:bg-foreground data-active:text-background [&>span.absolute]:hidden",
   {
     variants: {
       size: {
-        sm: "h-7 px-2.5 text-xs",
-        md: "h-8 px-3 text-sm",
-        lg: "h-9 px-4 text-sm",
+        sm: "min-h-11 px-2.5 text-xs sm:min-h-7",
+        md: "min-h-11 px-3 text-sm sm:min-h-9",
+        lg: "min-h-11 px-4 text-sm sm:min-h-10",
       },
     },
     defaultVariants: { size: "md" },

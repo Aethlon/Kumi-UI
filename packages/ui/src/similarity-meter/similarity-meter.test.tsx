@@ -45,15 +45,15 @@ describe("SimilarityMeter", () => {
 })
 
 describe("SimilarityMeter example", () => {
-  it("updates the meter from the range control", async () => {
+  it("living example is static under reduced motion and hands over on pointer interaction", async () => {
     const { default: Example } = await import("./examples/similarity-meter")
-    render(<Example />)
-    expect(screen.getByText("82%")).toBeTruthy()
+    const { container } = render(<Example />)
+    const stage = container.querySelector("[data-autoplay]")
+    // tests/setup.ts reports prefers-reduced-motion in jsdom, so the loop is static there.
+    expect(stage?.getAttribute("data-autoplay")).toBe("static")
+    expect(screen.getByText("92%")).toBeTruthy()
     expect(screen.getByText("Near duplicate")).toBeTruthy()
-    fireEvent.change(screen.getByLabelText("Similarity percent"), {
-      target: { value: "20" },
-    })
-    expect(screen.getByText("20%")).toBeTruthy()
-    expect(screen.getByText("Distinct")).toBeTruthy()
+    fireEvent.pointerDown(stage as Element)
+    expect(stage?.getAttribute("data-autoplay")).toBe("handed-over")
   })
 })

@@ -7,6 +7,14 @@ import { cn } from "@kumi/utils"
 import { urlInputVariants, type UrlInputVariantProps } from "./url-input.variants"
 import type { UrlInputProps } from "./url-input.types"
 
+function prefersReducedMotion() {
+  return (
+    typeof window !== "undefined" &&
+    typeof window.matchMedia === "function" &&
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches
+  )
+}
+
 function validateUrlValue(value: string, options?: { required?: boolean; min?: string; max?: string }): string | null {
   const trimmed = value.trim()
   if (!trimmed) return options?.required ? "Enter a URL." : null
@@ -58,7 +66,7 @@ function UrlInput({
     min: typeof min === "string" ? min : undefined,
     max: typeof max === "string" ? max : undefined,
   })
-  const shownError = error ?? (touched ? validationError : undefined)
+  const shownError: string | undefined = error ?? (touched ? validationError ?? undefined : undefined)
   const isValid = current.length > 0 && validationError === null
   const describedBy = shownError ? errorId : hint ? hintId : ariaDescribedBy
 
@@ -73,8 +81,49 @@ function UrlInput({
     onBlur?.(event)
   }
 
+  // One error shake (≤4px, ~200ms) when the field enters its error state.
+  // Never loops; skipped under reduced motion (rose tone + message carry it).
+  const [shakeX, setShakeX] = React.useState(0)
+  const [shaking, setShaking] = React.useState(false)
+  const prevError = React.useRef<string | undefined>(undefined)
+  React.useEffect(() => {
+    const enteredError = shownError !== undefined && prevError.current === undefined
+    prevError.current = shownError
+    if (!enteredError || prefersReducedMotion()) return
+    setShaking(true)
+    const timers: number[] = []
+    const steps: Array<[number, number]> = [
+      [-4, 0],
+      [3, 50],
+      [-2, 100],
+      [1, 150],
+      [0, 200],
+    ]
+    for (const [offset, at] of steps) {
+      timers.push(
+        window.setTimeout(() => {
+          setShakeX(offset)
+          if (offset === 0) setShaking(false)
+        }, at),
+      )
+    }
+    return () => timers.forEach((timer) => window.clearTimeout(timer))
+  }, [shownError])
+
+  const messageVisible = shownError !== undefined || hint !== undefined
+
   return (
-    <div data-slot="url-input" className={cn(urlInputVariants({ size }), className)}>
+    <div
+      data-slot="url-input"
+      data-shaking={shaking || undefined}
+      data-valid={isValid || undefined}
+      style={{ transform: shakeX !== 0 ? `translateX(${shakeX}px)` : undefined }}
+      className={cn(
+        urlInputVariants({ size }),
+        "transition-transform duration-50 ease-linear motion-reduce:transition-none",
+        className,
+      )}
+    >
       {label ? (
         <label htmlFor={id} className="text-sm font-normal text-foreground">
           {label}
@@ -107,25 +156,42 @@ function UrlInput({
         />
         {shownError ? (
           <InputGroupAddon align="inline-end" className="text-destructive">
-            <WarningCircle size={16} weight="light" aria-hidden />
+            <span key={shownError} className="s02-pop-in flex motion-reduce:animate-none">
+              <WarningCircle size={16} weight="light" aria-hidden />
+            </span>
           </InputGroupAddon>
         ) : isValid ? (
           <InputGroupAddon align="inline-end" className="text-rx-emerald">
-            <span className="s02-pop-in flex">
+            <span key="valid" className="s02-pop-in flex motion-reduce:animate-none">
               <CheckCircle size={16} weight="light" aria-hidden />
             </span>
           </InputGroupAddon>
         ) : null}
       </InputGroup>
-      {shownError ? (
-        <p id={errorId} role="alert" className="text-sm font-normal text-destructive">
-          {shownError}
-        </p>
-      ) : hint ? (
-        <p id={hintId} className="text-xs font-normal text-muted-foreground">
-          {hint}
-        </p>
-      ) : null}
+      <div
+        data-slot="url-input-message"
+        data-open={messageVisible || undefined}
+        className={cn(
+          "grid transition-[grid-template-rows,opacity] duration-200 ease-[var(--ease-smooth)] motion-reduce:transition-none",
+          messageVisible ? "[grid-template-rows:1fr] opacity-100" : "[grid-template-rows:0fr] opacity-0",
+        )}
+      >
+        <div className="min-h-0 overflow-hidden">
+          {shownError ? (
+            <p id={errorId} role="alert" className="text-sm font-normal text-destructive">
+              {shownError}
+            </p>
+          ) : hint ? (
+            <p id={hintId} className="text-xs font-normal text-muted-foreground">
+              {hint}
+            </p>
+          ) : (
+            <p aria-hidden className="text-xs font-normal">
+              &nbsp;
+            </p>
+          )}
+        </div>
+      </div>
     </div>
   )
 }

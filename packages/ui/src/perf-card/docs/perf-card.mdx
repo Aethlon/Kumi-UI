@@ -44,7 +44,7 @@ export function VitalsDemo() {
 
 ## Motion
 
-- Bar fills ease with the snappy token and are static under `prefers-reduced-motion`.
+- Bars grow from zero once on mount and the metric list staggers in (`s02-list-in`, ≤300ms total); fills then tween with value changes (300–500ms, `--ease-smooth`), and the overall score and grade pop when they change. Under `prefers-reduced-motion` every bar renders at its final width instantly.
 
 ## When to use
 

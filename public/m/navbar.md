@@ -50,6 +50,8 @@ export default function NavbarDemo() {
 
 ## Motion
 
+- Links stay reachable at 390px in a horizontally scrollable nav; the active link carries a brand underline indicator with a 200ms snappy tween.
+
 - Selection indicators glide with the layout duration (450ms, ease-smooth); hover shifts are a few pixels at most.
 - Panels expand via grid-template-rows so content height animates without jumps.
 - prefers-reduced-motion is honoured globally, so motion collapses for users who request it.

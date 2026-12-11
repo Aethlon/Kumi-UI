@@ -1,4 +1,4 @@
-import type * as React from "react"
+import * as React from "react"
 import { Progress as ProgressPrimitive } from "@base-ui/react/progress"
 import { cva, type VariantProps } from "class-variance-authority"
 import { Lightning, TrendDown, TrendUp } from "@phosphor-icons/react"
@@ -70,8 +70,15 @@ function ThroughputBar({
   const clamped = Math.min(Math.max(0, value), safeMax)
   const percent = safeMax > 0 ? Math.round((clamped / safeMax) * 100) : 0
   const fillTone: MeterTone = percent >= 100 ? "rose" : percent >= saturationAt ? "amber" : "brand"
+  const statusWord = fillTone === "rose" ? "Saturated" : fillTone === "amber" ? "Near saturation" : "Within peak"
   const fmt = (n: number) => n.toLocaleString("en-US")
-  const meterValue = clamped
+  /* Grow from zero once on mount (charts contract §4); the width tween is
+     collapsed to the end state under reduced motion by choreography.css. */
+  const [mounted, setMounted] = React.useState(false)
+  React.useEffect(() => {
+    setMounted(true)
+  }, [])
+  const meterValue = mounted ? clamped : 0
   const meterMax = Math.max(safeMax, 1)
   const meterLabel = label
   const meterValueText = `${fmt(Math.round(value))} ${unit} (${percent}% of ${fmt(safeMax)} peak)`
@@ -106,7 +113,7 @@ function ThroughputBar({
       >
         <ProgressTrack className="h-2">
           <ProgressIndicator
-            className={cn(FILL_TONE[fillTone], "motion-reduce:transition-none [&>span]:hidden")}
+            className={cn(FILL_TONE[fillTone], "ease-[var(--ease-smooth)] motion-reduce:transition-none [&>span]:hidden")}
           />
           {tickPercent !== undefined ? (
             <span
@@ -129,8 +136,9 @@ function ThroughputBar({
         ) : (
           <p className="font-dotmatrix text-xs whitespace-nowrap text-muted-foreground tabular-nums">{percent}% OF PEAK</p>
         )}
-        <p className="font-dotmatrix text-xs whitespace-nowrap text-muted-foreground tabular-nums">
-          SATURATION {saturationAt}%
+        <p className="flex items-center gap-1.5 font-dotmatrix text-xs whitespace-nowrap text-muted-foreground tabular-nums">
+          <span aria-hidden className={cn("size-1.5 shrink-0 rounded-full", FILL_TONE[fillTone])} />
+          {statusWord.toUpperCase()} · SATURATION {saturationAt}%
         </p>
       </div>
     </div>

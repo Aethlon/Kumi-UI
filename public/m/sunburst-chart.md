@@ -64,6 +64,10 @@ export default function SunburstChartDemo() {
 - prefers-reduced-motion is honoured globally, so motion collapses for users who request it.
 - Transitions are eased tweens only — never spring physics.
 
+## Interaction
+
+- Segments fade in once on mount with a capped stagger. Hovering or focusing a legend row isolates its branch, exposes data-highlighted on the root, and the legend always prints label, value and share.
+
 ## When to use
 
 - Dashboards, tables and status readouts.

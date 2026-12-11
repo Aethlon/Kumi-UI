@@ -71,6 +71,7 @@ function InlineSelect({
   return (
     <div
       data-slot="inline-select"
+      data-editing={editing || undefined}
       className={cn(inlineSelectVariants({ size }), className)}
       onBlur={(event) => {
         if (!editing) return
@@ -82,14 +83,14 @@ function InlineSelect({
     >
       {label ? <Label htmlFor={editing ? id : undefined}>{label}</Label> : null}
       {editing ? (
-        <div className="flex w-full min-w-0 items-center gap-1">
+        <div className="s02-dialog-in flex w-full min-w-0 items-center gap-1 motion-reduce:animate-none">
           <select
             id={id}
             autoFocus
             value={draft}
             aria-label={label ? undefined : "Select value"}
             className={cn(
-              "min-h-9 min-w-0 flex-1 cursor-pointer rounded-lg border border-border/35 bg-card px-3 text-sm font-normal text-foreground outline-none transition-[background-color,box-shadow] duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none hover:bg-muted/40 focus-visible:ring-3 focus-visible:ring-ring/50 disabled:cursor-not-allowed disabled:opacity-50 [&>option]:bg-popover [&>option]:text-foreground",
+              "min-h-11 min-w-0 flex-1 cursor-pointer touch-manipulation rounded-lg border border-border/35 bg-card px-3 text-sm font-normal text-foreground outline-none transition-[background-color,box-shadow] duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none hover:bg-muted/40 focus-visible:ring-3 focus-visible:ring-ring/50 disabled:cursor-not-allowed disabled:opacity-50 sm:min-h-9 [&>option]:bg-popover [&>option]:text-foreground",
               selectClassName
             )}
             onChange={(event) => setDraft(event.target.value)}
@@ -112,14 +113,14 @@ function InlineSelect({
               </option>
             ))}
           </select>
-          <Button type="button" size="sm" className="shrink-0" onMouseDown={(event) => event.preventDefault()} onClick={save}>
+          <Button type="button" size="sm" className="min-h-11 shrink-0 touch-manipulation transition-transform duration-150 ease-[var(--ease-snappy)] motion-reduce:transition-none active:scale-[0.98] sm:min-h-9" onMouseDown={(event) => event.preventDefault()} onClick={save}>
             Save
           </Button>
           <Button
             type="button"
             variant="ghost"
             size="sm"
-            className="shrink-0 text-muted-foreground hover:text-foreground"
+            className="min-h-11 shrink-0 touch-manipulation text-muted-foreground transition-transform duration-150 ease-[var(--ease-snappy)] motion-reduce:transition-none hover:text-foreground active:scale-[0.98] sm:min-h-9"
             onMouseDown={(event) => event.preventDefault()}
             onClick={cancel}
           >
@@ -138,7 +139,7 @@ function InlineSelect({
           className={cn(inlineSelectTriggerVariants({ size }))}
           onClick={startEdit}
         >
-          <span className={cn("min-w-0 truncate", !selected ? "text-muted-foreground" : null)}>
+          <span key={value} className={cn("s02-pop-in inline-block min-w-0 truncate motion-reduce:animate-none", !selected ? "text-muted-foreground" : null)}>
             {selected ? selected.label : placeholder}
           </span>
           <CaretDown size={16} weight="light" aria-hidden className="shrink-0 text-muted-foreground" />

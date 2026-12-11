@@ -17,20 +17,36 @@ describe("SlaMeter", () => {
 
   it("exposes a data-slot for composition", () => {
     const { container } = render(<SlaMeter label="SLA attainment" value={99.95} target={99.9} windowLabel="LAST 30 DAYS" />)
-    expect(container.querySelector('[data-slot="sla-meter"]')).toBeTruthy()
+    const root = container.querySelector('[data-slot="sla-meter"]')
+    expect(root).toBeTruthy()
+    expect(root?.getAttribute("data-meeting")).toBe("true")
+    expect(root?.getAttribute("data-target")).toBe("99.9")
+    const indicator = container.querySelector('[data-slot="progress-indicator"]')
+    expect(indicator?.getAttribute("class")).toContain("bg-brand")
+    expect(indicator?.getAttribute("class")).toContain("duration-300")
+    expect(indicator?.getAttribute("class")).toContain("motion-reduce:transition-none")
+    const dot = container.querySelector("[data-status-dot]")
+    expect(dot?.getAttribute("class")).toContain("bg-brand")
   })
 
   it("reads below SLA in rose when the target is missed", () => {
     const { container } = render(<SlaMeter label="SLA attainment" value={99.5} target={99.9} />)
-    expect(container.querySelector('[data-slot="sla-meter"]')?.getAttribute("data-tone")).toBe("rose")
+    const root = container.querySelector('[data-slot="sla-meter"]')
+    expect(root?.getAttribute("data-tone")).toBe("rose")
+    expect(root?.getAttribute("data-meeting")).toBeNull()
     expect(screen.getByText("Below SLA")).toBeTruthy()
+    const dot = container.querySelector("[data-status-dot]")
+    expect(dot?.getAttribute("class")).toContain("bg-rx-rose")
   })
 
-  it("updates the meter from the interactive example", () => {
-    render(<SlaMeterExample />)
-    const meters = screen.getAllByRole("meter")
-    const before = meters[0]?.getAttribute("aria-valuenow")
-    fireEvent.click(screen.getByRole("button", { name: "Increase value" }))
-    expect(screen.getAllByRole("meter")[0]?.getAttribute("aria-valuenow")).not.toBe(before)
+  it("renders the living example and hands over on interaction", () => {
+    const { container } = render(<SlaMeterExample />)
+    expect(screen.getAllByRole("meter")[0]?.getAttribute("aria-valuenow")).toBe("99.95")
+    const wrap = container.querySelector("[data-autoplay]")
+    // The jsdom setup reports prefers-reduced-motion, so the loop is static.
+    expect(wrap?.getAttribute("data-autoplay")).toBe("static")
+    fireEvent.pointerDown(wrap as Element)
+    expect(wrap?.getAttribute("data-autoplay")).toBe("handed-over")
+    expect(screen.getAllByRole("meter")[0]?.getAttribute("aria-valuenow")).toBe("99.95")
   })
 })

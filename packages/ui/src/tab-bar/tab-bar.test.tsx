@@ -36,6 +36,17 @@ describe("TabBar", () => {
     )
   })
 
+  it("marks the active item with a brand indicator bar and safe-area padding on the bar", () => {
+    const { container } = render(<TabBar items={items} value="home" />)
+    const active = screen.getByRole("button", { name: /home/i })
+    expect(active.className).toContain("before:bg-brand")
+    expect(active.className).toContain("pointer-coarse:min-h-11")
+    expect(active.className).toContain("active:scale-[0.97]")
+    expect(container.querySelector('[data-slot="tab-bar"]')?.className).toContain(
+      "safe-area-inset-bottom",
+    )
+  })
+
   it("renders href items as anchors and disables locked items", () => {
     render(<TabBar items={items} value="home" />)
     expect(screen.getByRole("link", { name: /search/i })).toHaveAttribute("href", "#/search")

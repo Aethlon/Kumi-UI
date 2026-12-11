@@ -29,6 +29,11 @@ import { FeatureFlagCard } from "@kumi/ui/feature-flag-card"
 - The footer readout (`ACTIVE / 2/3 ENVS ON`) is `aria-live="polite"`; state is text, not colour alone.
 - Environment switches disable while the master is off; badges and percentages truncate safely at 390px.
 
+## Motion
+
+- Flag, env dots and rollout readouts tween their colour and pop when they flip; env rows tint on hover/focus-within. The example cycles environment states every 2.6s, pauses on hover/focus, and hands over on the first switch.
+
+
 ## Do / Don't
 
 - Do keep `flagKey` stable — it is the identity users learn to scan for.

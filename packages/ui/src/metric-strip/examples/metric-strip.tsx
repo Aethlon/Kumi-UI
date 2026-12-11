@@ -1,4 +1,4 @@
-import { useState } from "react"
+import * as React from "react"
 
 import { MetricStrip } from "@kumi/ui/metric-strip"
 import type { MetricStripItem } from "@kumi/ui/metric-strip"
@@ -17,20 +17,56 @@ const YESTERDAY: MetricStripItem[] = [
   { id: "uptime", label: "Uptime", value: 99.95, unit: "%" },
 ]
 
+/* Living preview: alternates today/yesterday metrics every 2.6s. Pauses on
+   hover/focus, hands over permanently on first interaction, static under
+   prefers-reduced-motion. */
+function useLivingLoop(step: () => void, intervalMs = 2600) {
+  const stepRef = React.useRef(step)
+  stepRef.current = step
+  const [paused, setPaused] = React.useState(false)
+  const [engaged, setEngaged] = React.useState(false)
+  const [reduced, setReduced] = React.useState(false)
+
+  React.useEffect(() => {
+    const query = window.matchMedia?.("(prefers-reduced-motion: reduce)")
+    if (!query) return
+    const sync = () => setReduced(query.matches)
+    sync()
+    query.addEventListener?.("change", sync)
+    return () => query.removeEventListener?.("change", sync)
+  }, [])
+
+  React.useEffect(() => {
+    if (paused || engaged || reduced) return
+    const timer = window.setInterval(() => stepRef.current(), intervalMs)
+    return () => window.clearInterval(timer)
+  }, [paused, engaged, reduced, intervalMs])
+
+  return {
+    loopProps: {
+      "data-autoplay": engaged ? "handed-over" : reduced ? "static" : paused ? "paused" : "on",
+      onPointerEnter: () => setPaused(true),
+      onPointerLeave: () => setPaused(false),
+      onFocusCapture: () => setPaused(true),
+      onBlurCapture: () => setPaused(false),
+      onPointerDown: () => setEngaged(true),
+      onKeyDown: (event: React.KeyboardEvent) => {
+        if (event.key !== "Tab") setEngaged(true)
+      },
+    },
+  }
+}
+
 export default function MetricStripDemo() {
-  const [yesterday, setYesterday] = useState(false)
+  const [yesterday, setYesterday] = React.useState(false)
+  const loop = useLivingLoop(() => setYesterday((current) => !current))
 
   return (
-    <div className="grid w-full max-w-lg gap-3">
+    <div {...loop.loopProps} className="grid w-full max-w-lg gap-3">
       <MetricStrip metrics={yesterday ? YESTERDAY : TODAY} />
-      <button
-        type="button"
-        aria-pressed={yesterday}
-        onClick={() => setYesterday((current) => !current)}
-        className="w-fit rounded-md border border-border/35 bg-card px-2.5 py-1.5 text-sm text-foreground transition-colors duration-200 ease-[var(--ease-snappy)] hover:bg-accent focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none"
-      >
-        {yesterday ? "Show today" : "Show yesterday"}
-      </button>
+      <p aria-live="polite" className="font-dotmatrix text-xs text-muted-foreground tabular-nums">
+        {yesterday ? "YESTERDAY" : "TODAY"}
+      </p>
     </div>
   )
 }

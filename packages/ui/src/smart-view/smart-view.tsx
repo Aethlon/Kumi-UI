@@ -85,10 +85,10 @@ function SmartView({
                 aria-pressed={selected}
                 onClick={() => select(highlight)}
                 className={cn(
-                  "min-w-0 rounded-lg border px-3 py-2.5 text-left outline-none transition-[background-color,border-color] duration-200 ease-[var(--ease-snappy)] focus-visible:ring-3 focus-visible:ring-ring/50",
+                  "min-w-0 rounded-lg border px-3 py-2.5 text-left outline-none transition-[background-color,border-color,transform] duration-200 ease-[var(--ease-snappy)] pointer-coarse:min-h-11 active:scale-[0.99] focus-visible:bg-accent focus-visible:ring-3 focus-visible:ring-ring/50 motion-reduce:transition-none motion-reduce:active:scale-100",
                   selected
                     ? "border-border bg-accent text-foreground"
-                    : "border-border/35 bg-transparent text-foreground hover:bg-accent/60",
+                    : "border-border/35 bg-transparent text-foreground hover:bg-accent/60 active:bg-accent",
                 )}
               >
                 <span className="flex min-w-0 items-center gap-2">
@@ -101,10 +101,14 @@ function SmartView({
                   />
                   <span className="min-w-0 flex-1 truncate text-sm font-normal">
                     {highlight.title}
+                    <span className="sr-only"> — {highlight.tone ?? "brand"}</span>
                   </span>
                 </span>
                 {selected && highlight.detail ? (
-                  <span className="mt-1.5 block text-xs leading-relaxed font-normal text-muted-foreground">
+                  <span
+                    key={highlight.id}
+                    className="mt-1.5 block text-xs leading-relaxed font-normal text-muted-foreground animate-[s02-fade-in_180ms_var(--ease-snappy)] motion-reduce:animate-none"
+                  >
                     {highlight.detail}
                   </span>
                 ) : null}
@@ -129,7 +133,7 @@ function SmartView({
           >
             <div
               className={cn(
-                "h-full rounded-full transition-[width] duration-300 ease-[var(--ease-smooth)]",
+                "h-full rounded-full transition-[width] duration-300 ease-[var(--ease-smooth)] motion-reduce:transition-none",
                 pct >= 75 ? "bg-rx-emerald" : pct >= 50 ? "bg-brand" : "bg-rx-amber",
               )}
               style={{ width: `${pct}%` }}

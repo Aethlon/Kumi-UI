@@ -2,6 +2,7 @@ import { act, cleanup, fireEvent, render, screen } from "@testing-library/react"
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest"
 
 import { VitalsCard } from "./vitals-card"
+import Example from "./examples/vitals-card"
 
 beforeEach(() => {
   vi.useFakeTimers()
@@ -41,6 +42,29 @@ describe("VitalsCard", () => {
     const held = container.querySelector('[data-vitals-cell="bpm"]')?.textContent
     act(() => { vi.advanceTimersByTime(3000) })
     expect(container.querySelector('[data-vitals-cell="bpm"]')?.textContent).toBe(held)
+  })
+
+  it("gives the pause control a 44px eased press target and exposes bpm state", () => {
+    const { container } = render(<VitalsCard bpm={72} defaultRunning={false} />)
+    const root = container.querySelector('[data-slot="vitals-card"]')
+    expect(root?.getAttribute("data-bpm")).toBe("72")
+    expect(root?.getAttribute("data-in-range")).toBe("true")
+    const toggle = screen.getByRole("button", { name: "Resume monitoring" })
+    expect(toggle.className).toContain("min-h-11")
+    expect(toggle.className).toContain("min-w-11")
+    expect(toggle.className).toContain("active:scale-[0.98]")
+    expect(toggle.className).toContain("ease-[var(--ease-snappy)]")
+    const bpmCell = container.querySelector('[data-vitals-cell="bpm"]')
+    expect(bpmCell?.querySelector("span")?.className).toContain("s02-item-in")
+  })
+
+  it("hands the living example over when monitoring is paused", () => {
+    const { container } = render(<Example />)
+    const root = container.querySelector("[data-autoplay]")
+    expect(root).toBeTruthy()
+    fireEvent.click(screen.getByRole("button", { name: "Pause monitoring" }))
+    expect(root?.getAttribute("data-autoplay")).toBe("handed-over")
+    expect(screen.getByRole("button", { name: "Resume monitoring" })).toBeTruthy()
   })
 
   it("flags an elevated rate", () => {

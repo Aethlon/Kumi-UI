@@ -2,6 +2,7 @@ import { fireEvent, render, screen } from "@testing-library/react"
 import { describe, expect, it, vi } from "vitest"
 
 import { AdminBar, AdminBarItem } from "./admin-bar"
+import Example from "./examples/admin-bar"
 
 describe("AdminBar", () => {
   it("renders an inverted tonal admin region by default", () => {
@@ -48,5 +49,29 @@ describe("AdminBar", () => {
     )
     fireEvent.click(screen.getByRole("link", { name: "Review changes" }))
     expect(onGo).toHaveBeenCalledTimes(1)
+  })
+
+  it("gives items a 44px coarse target with hover and focus equivalents", () => {
+    render(
+      <AdminBar>
+        <AdminBarItem href="#console">Console</AdminBarItem>
+      </AdminBar>,
+    )
+    const item = screen.getByRole("link", { name: "Console" })
+    expect(item.className).toContain("pointer-coarse:min-h-11")
+    expect(item.className).toContain("hover:underline")
+    expect(item.className).toContain("focus-visible:underline")
+    expect(item.className).toContain("focus-visible:ring-3")
+    expect(item.className).toContain("duration-200")
+  })
+
+  it("example toggles the printed console state on interaction", () => {
+    render(<Example />)
+    expect(screen.getByText(/ADMIN \/ LIVE/)).toBeTruthy()
+    fireEvent.click(screen.getByRole("button", { name: "Maintenance mode" }))
+    expect(screen.getByText(/ADMIN \/ MAINTENANCE/)).toBeTruthy()
+    expect(screen.getByRole("button", { name: "Resume traffic" }).getAttribute("aria-pressed")).toBe(
+      "true",
+    )
   })
 })

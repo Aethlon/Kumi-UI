@@ -36,6 +36,12 @@ import { CoordinateInput } from "@kumi/ui/coordinate-input"
 
 `size` (`sm`, `default`) via `coordinateInputVariants` controlling field spacing.
 
+## Motion & touch
+
+- The readout/error line animates in with a staged `grid-template-rows: 0fr → 1fr` + opacity tween (`--ease-smooth`, 200ms) instead of snapping; the swap glyph rotates on hover and the button presses with `active:scale-[0.98]`.
+- Fields and the swap button are at least 44px tall on touch widths and nothing overflows at 390px.
+- The example autoplays a calm 2.6s loop through preset points, pauses on hover/focus, hands over permanently on first interaction, cleans up its timers, and stays static under `prefers-reduced-motion`.
+
 ## Accessibility
 
 - Every field has a visible `label` linked with `htmlFor`; invalid fields use `aria-invalid` and `aria-describedby` pointing at the error text.

@@ -1,4 +1,4 @@
-import { useState } from "react"
+import { useEffect, useState } from "react"
 
 import { cn } from "@kumi/utils"
 
@@ -52,6 +52,11 @@ function LineChart({
   ...props
 }: LineChartProps & LineChartVariantProps) {
   const [highlighted, setHighlighted] = useState<number | null>(null)
+  const [mounted, setMounted] = useState(false)
+
+  useEffect(() => {
+    setMounted(true)
+  }, [])
 
   const maxNice = niceCeil(Math.max(0, ...data.map((datum) => datum.value)))
   const plotW = W - PAD_L - PAD_R
@@ -79,13 +84,18 @@ function LineChart({
     <div
       data-slot="line-chart"
       data-highlighted-index={highlighted ?? undefined}
+      data-mounted={mounted || undefined}
       className={cn(lineChartVariants({ variant, size }), className)}
       {...props}
     >
       {title ? (
         <div className="flex min-w-0 items-baseline justify-between gap-3">
           <p className="truncate text-sm font-normal text-foreground">{title}</p>
-          <p className="shrink-0 font-dotmatrix text-xs text-muted-foreground">{readout}</p>
+          <p className="shrink-0 font-dotmatrix text-xs text-muted-foreground">
+            <span key={readout} className="s02-pop-in inline-block motion-reduce:animate-none">
+              {readout}
+            </span>
+          </p>
         </div>
       ) : null}
       {children}
@@ -145,6 +155,11 @@ function LineChart({
                 strokeWidth={2.5}
                 strokeLinejoin="round"
                 strokeLinecap="round"
+                pathLength={1}
+                strokeDasharray={1}
+                strokeDashoffset={mounted ? 0 : 1}
+                style={{ transition: "stroke-dashoffset 300ms var(--ease-smooth)" }}
+                className="motion-reduce:transition-none"
               />
             ) : null}
             {data.map((datum, index) => {
@@ -225,7 +240,7 @@ function LineChart({
                   onFocus={() => setActive(index)}
                   onBlur={() => setActive(null)}
                   onClick={() => setActive(index)}
-                  className="inline-flex max-w-full items-center gap-1.5 rounded-md px-1.5 py-1 text-xs font-normal text-muted-foreground transition-colors duration-150 ease-[var(--ease-snappy)] outline-none hover:bg-accent hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 motion-reduce:transition-none"
+                  className="inline-flex min-h-11 max-w-full items-center gap-1.5 rounded-md px-1.5 py-1 text-xs font-normal text-muted-foreground transition-[background-color,color,transform] duration-150 ease-[var(--ease-snappy)] outline-none hover:bg-accent hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-[0.98] aria-pressed:bg-accent aria-pressed:text-foreground motion-reduce:transition-none"
                 >
                   <span
                     aria-hidden

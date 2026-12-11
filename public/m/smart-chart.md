@@ -50,6 +50,10 @@ The SVG carries a text summary of every bar. Each bar is a focusable button
 with an `aria-label` and `aria-pressed`; Enter or Space selects it, and the
 readout line announces the change politely.
 
+## Motion
+
+- Bars grow once on mount (staggered, 300ms total `--ease-smooth`) and selection fill tweens on change; under `prefers-reduced-motion` bars render at full height immediately.
+
 ## Do / Don't
 
 - Do keep the series short enough to label at 390px.

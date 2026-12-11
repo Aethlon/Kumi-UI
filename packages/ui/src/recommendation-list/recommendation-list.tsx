@@ -26,6 +26,15 @@ const IMPACT_BADGE: Record<
   low: "outline",
 }
 
+/* Impact tint lives on the badge (the indicator) only; the printed
+   "high impact" / "medium impact" / "low impact" word always carries
+   the meaning alongside the colour. */
+const IMPACT_TINT: Record<RecommendationImpact, string> = {
+  high: "border-rx-emerald/30 bg-rx-emerald/15 text-rx-emerald",
+  medium: "border-rx-sky/30 bg-rx-sky/15 text-rx-sky",
+  low: "border-border/35 bg-muted/50 text-muted-foreground",
+}
+
 function clampConfidence(value: number) {
   return Math.min(100, Math.max(0, Math.round(value)))
 }
@@ -107,7 +116,7 @@ function RecommendationList({
           {emptyLabel}
         </p>
       ) : (
-        <ol className="grid gap-2">
+        <ol className="s02-list-in grid gap-2">
           {items.map((item, index) => {
             const impact = item.impact ?? "medium"
             const isSelected = currentSelected.includes(item.id)
@@ -124,7 +133,7 @@ function RecommendationList({
                 data-selected={isSelected || undefined}
                 data-applied={isApplied || undefined}
                 className={cn(
-                  "flex min-w-0 items-start gap-3 rounded-lg border border-border/35 bg-muted/35 px-3 py-3 transition-colors duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none",
+                  "flex min-w-0 items-start gap-3 rounded-lg border border-border/35 bg-muted/35 px-3 py-3 transition-[background-color,border-color,opacity] duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none",
                   isApplied && "opacity-70",
                 )}
               >
@@ -141,7 +150,10 @@ function RecommendationList({
                     </p>
                     <Badge
                       variant={IMPACT_BADGE[impact]}
-                      className="shrink-0 font-dotmatrix text-[0.6rem] tracking-widest uppercase"
+                      className={cn(
+                        "shrink-0 font-dotmatrix text-[0.6rem] tracking-widest uppercase",
+                        IMPACT_TINT[impact],
+                      )}
                     >
                       {impact} impact
                     </Badge>
@@ -194,7 +206,7 @@ function RecommendationList({
                     variant={isApplied ? "ghost" : "secondary"}
                     disabled={isApplied}
                     onClick={() => apply(item)}
-                    className="min-h-10 gap-1 sm:min-h-7"
+                    className="min-h-11 gap-1 sm:min-h-7"
                   >
                     {isApplied ? (
                       <>

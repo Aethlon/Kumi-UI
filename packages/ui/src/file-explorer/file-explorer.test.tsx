@@ -93,6 +93,25 @@ describe("file-explorer", () => {
     expect(onLongPress).toHaveBeenCalledWith("src/index.css", expect.objectContaining({ name: "index.css" }))
   })
 
+  it("stages folder reveals with grid rows 0fr -> 1fr and hides collapsed rows", () => {
+    const { container } = render(<FileExplorer tree={TREE} />)
+    const hasRow = (template: string) =>
+      [...container.querySelectorAll('[role="group"]')].some((group) =>
+        group.className.includes(template),
+      )
+    expect(hasRow("[grid-template-rows:0fr]")).toBe(true)
+    // Collapsed groups stay mounted for the exit tween but are inert
+    // (removed from tab order / pointer input in browsers).
+    expect(
+      [...container.querySelectorAll('[role="group"]')].some((group) => group.hasAttribute("inert")),
+    ).toBe(true)
+
+    fireEvent.click(screen.getByRole("button", { name: /^src/ }))
+    expect(hasRow("[grid-template-rows:1fr]")).toBe(true)
+    expect(screen.getByRole("button", { name: /App\.tsx/ })).toBeTruthy()
+    expect(screen.getByRole("button", { name: /^src/ }).getAttribute("aria-expanded")).toBe("true")
+  })
+
   it("still selects and expands on a normal click", () => {
     const onSelect = vi.fn()
     render(<FileExplorer tree={TREE} onSelect={onSelect} />)

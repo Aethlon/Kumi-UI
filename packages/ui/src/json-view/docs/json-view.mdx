@@ -46,6 +46,8 @@ Tree nodes fold per key (`aria-expanded` carets); values are tinted by type with
 - Transitions are eased tweens only (`--ease-snappy`); no spring physics.
 - `prefers-reduced-motion` is honoured globally.
 
+- Subtrees reveal and fold with a grid-template-rows 0fr -> 1fr tween plus opacity, carets rotate, tree/raw modes crossfade, and the copy action pops to a check. Long JSON scrolls inside its own container. The example cycles payloads every 2.6s until touched.
+
 ## When to use
 
 - Payloads, responses and config JSON that readers need to fold and copy.

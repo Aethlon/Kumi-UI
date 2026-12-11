@@ -65,6 +65,12 @@ Pass `portraitSrc` and `portraitAlt` to show artwork instead of the initials sig
 - Inline editing uses a labelled input (`autoFocus`, Enter to save, Escape to cancel); Save/Cancel and Edit keep visible `focus-visible` rings.
 - All motion is eased token tweens and collapses under `prefers-reduced-motion` (`motion-reduce:transform-none`).
 
+## Motion & touch
+
+- The mood dot tweens its tone over 200ms (always paired with the printed mood word), trait checks pop in, the inline name editor and saved name reveal with a short eased tween — all collapsing under `prefers-reduced-motion` to the same end state.
+- Trait chips, the mood control, the name input and Edit/Save/Cancel grow to 44px targets on coarse pointers.
+- The example autoplays the mood cycle every ~2.6s, pauses on hover/focus, hands over permanently on interaction, and stays static under reduced motion.
+
 ## Do / Don't
 
 - Do keep `meta` in the dotmatrix face (levels, chapters, IDs) and body copy in normal weight.

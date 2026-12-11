@@ -51,6 +51,7 @@ export default function MessageActionsDemo() {
 - Copy success draws its check via `stroke-dashoffset` over 250ms (instant end state under reduced motion), announces "Copied to clipboard" politely, and restores after 1.6s.
 - A rejected clipboard write shakes the copy button once (200ms, never looping), turns it rose with a "Copy failed" label, announces the failure, and does not fire `onCopy`. With no Clipboard API at all, `onCopy` still fires (legacy contract).
 - Feedback toggles pop their glyph when pressed (`aria-pressed` carries the state). No long press here: these buttons are themselves the visible equivalents.
+- The docs example autoplays the actions every 2.6s, pauses on hover/focus, hands over permanently on first interaction, and is static under `prefers-reduced-motion`.
 
 ## Related
 

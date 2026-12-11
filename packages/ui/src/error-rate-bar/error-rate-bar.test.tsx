@@ -25,6 +25,15 @@ describe("ErrorRateBar", () => {
     expect(container.querySelector('[data-slot="error-rate-bar"]')?.getAttribute("data-tone")).toBe("rose")
   })
 
+  it("tweens the fill with an eased smooth transition and pairs tone with a dot", () => {
+    const { container } = render(<ErrorRateBar label="Error rate" rate={0.42} threshold={1} errors={21} total={5000} />)
+    const indicator = container.querySelector('[data-slot="progress-indicator"]')
+    expect(indicator?.className).toContain("duration-500")
+    expect(indicator?.className).toContain("ease-[var(--ease-smooth)]")
+    expect(container.querySelector('[data-tone-dot="brand"]')).toBeTruthy()
+    expect(screen.getByText(/21 ERRORS/)).toBeTruthy()
+  })
+
   it("updates the meter from the interactive example", () => {
     render(<ErrorRateBarExample />)
     const meters = screen.getAllByRole("meter")

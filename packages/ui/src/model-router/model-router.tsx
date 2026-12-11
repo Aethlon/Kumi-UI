@@ -236,6 +236,7 @@ function ModelRouter({
                   fill="none"
                   stroke="transparent"
                   strokeWidth={16}
+                  tabIndex={0}
                   onMouseEnter={() => setHovered(route.index)}
                   onFocus={() => setHovered(route.index)}
                   onBlur={() => setHovered(null)}

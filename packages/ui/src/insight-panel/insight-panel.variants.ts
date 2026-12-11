@@ -14,7 +14,7 @@ export const insightPanelVariants = cva(
 )
 
 export const insightPanelChipVariants = cva(
-  "inline-flex h-7 shrink-0 items-center gap-1.5 rounded-md px-2.5 text-xs font-normal whitespace-nowrap transition-colors duration-150 ease-[var(--ease-snappy)] outline-none focus-visible:ring-3 focus-visible:ring-ring/50 motion-reduce:transition-none",
+  "inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-md px-3 text-xs font-normal whitespace-nowrap transition-[background-color,color,transform] duration-150 ease-[var(--ease-snappy)] outline-none focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-[0.98] motion-reduce:transition-none motion-reduce:active:scale-100",
   {
     variants: {
       selected: {

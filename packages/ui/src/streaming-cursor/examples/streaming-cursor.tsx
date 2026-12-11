@@ -36,6 +36,7 @@ function useLivingLoop(step: () => void, intervalMs = 2600) {
     onFocus: () => setPaused(true),
     onBlur: () => setPaused(false),
     onPointerDown: () => setHandedOver(true),
+    onClick: () => setHandedOver(true),
     onKeyDown: () => setHandedOver(true),
   }
 }

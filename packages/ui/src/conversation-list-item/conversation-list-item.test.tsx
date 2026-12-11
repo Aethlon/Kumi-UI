@@ -22,4 +22,25 @@ describe("ConversationListItem", () => {
     render(<ConversationListItem title="Mira" preview="Hi" hasUnread />)
     expect(screen.getByLabelText("Unread")).toBeTruthy()
   })
+  it("carries press, disabled and 44px target state in its classes", () => {
+    const onSelect = vi.fn()
+    const { rerender } = render(
+      <ConversationListItem title="Mira" preview="Hi" unreadCount={2} onSelect={onSelect} />,
+    )
+    const row = screen.getByRole("button", { name: /Mira/ })
+    expect(row.className).toContain("min-h-11")
+    expect(row.className).toContain("active:scale-[0.99]")
+    expect(row.className).toContain("disabled:opacity-50")
+    expect((row as HTMLButtonElement).disabled).toBe(false)
+
+    rerender(<ConversationListItem title="Mira" preview="Hi" disabled onSelect={onSelect} />)
+    expect((screen.getByRole("button", { name: /Mira/ }) as HTMLButtonElement).disabled).toBe(true)
+  })
+  it("tweens the selected background instead of snapping", () => {
+    render(<ConversationListItem title="Mira" preview="Hi" selected onSelect={vi.fn()} />)
+    const row = screen.getByRole("button", { name: /Mira/ })
+    expect(row.className).toContain("bg-accent")
+    expect(row.className).toContain("transition-[background-color,color,transform,opacity]")
+    expect(row.className).toContain("ease-[var(--ease-snappy)]")
+  })
 })

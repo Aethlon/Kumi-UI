@@ -70,7 +70,7 @@ function PromptVersionCard({
         </span>
       </div>
 
-      <div className="flex flex-col gap-1" aria-label="Prompt versions">
+      <div className="s02-list-in flex flex-col gap-1" aria-label="Prompt versions">
         {versions.map((item) => {
           const isSelected = String(item.version) === String(selected)
           return (
@@ -81,7 +81,7 @@ function PromptVersionCard({
               aria-current={item.active ? "true" : undefined}
               onClick={() => select(item)}
               className={cn(
-                "flex items-center gap-2.5 rounded-lg px-2.5 py-2 text-left transition-colors duration-200 ease-[var(--ease-snappy)] outline-none focus-visible:ring-3 focus-visible:ring-ring/50",
+                "flex min-h-11 items-center gap-2.5 rounded-lg px-2.5 py-2 text-left transition-[background-color,color,transform] duration-200 ease-[var(--ease-snappy)] outline-none active:scale-[0.99] focus-visible:ring-3 focus-visible:ring-ring/50 motion-reduce:transition-none",
                 isSelected
                   ? "bg-muted text-foreground"
                   : "text-muted-foreground hover:bg-muted/60 hover:text-foreground",

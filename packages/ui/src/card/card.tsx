@@ -22,7 +22,7 @@ function Card({
       data-size={size}
       onMouseMove={handleMouseMove}
       className={cn(
-        "group/card relative flex flex-col gap-(--card-spacing) overflow-hidden rounded-2xl bg-card py-(--card-spacing) text-sm font-normal text-card-foreground shadow-[var(--shadow-card)] transition-[transform,translate,box-shadow] duration-[var(--duration-layout)] ease-[var(--ease-smooth)] [--card-spacing:--spacing(4)] motion-safe:hover:-translate-y-0.5 motion-safe:hover:shadow-[var(--shadow-modal)] has-data-[slot=card-footer]:pb-0 has-[>img:first-child]:pt-0 data-[size=sm]:[--card-spacing:--spacing(3)] data-[size=sm]:has-data-[slot=card-footer]:pb-0 *:[img:first-child]:rounded-t-2xl *:[img:last-child]:rounded-b-2xl",
+        "group/card relative flex min-w-0 flex-col gap-(--card-spacing) overflow-hidden rounded-2xl bg-card py-(--card-spacing) text-sm font-normal text-card-foreground shadow-[var(--shadow-card)] transition-[transform,translate,box-shadow] duration-[var(--duration-layout)] ease-[var(--ease-smooth)] [--card-spacing:--spacing(4)] motion-safe:hover:-translate-y-0.5 motion-safe:hover:shadow-[var(--shadow-modal)] motion-safe:focus-within:-translate-y-0.5 motion-safe:focus-within:shadow-[var(--shadow-modal)] motion-reduce:transition-none has-data-[slot=card-footer]:pb-0 has-[>img:first-child]:pt-0 data-[size=sm]:[--card-spacing:--spacing(3)] data-[size=sm]:has-data-[slot=card-footer]:pb-0 *:[img:first-child]:rounded-t-2xl *:[img:last-child]:rounded-b-2xl",
         className
       )}
       {...props}
@@ -30,7 +30,7 @@ function Card({
       {children}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 rounded-2xl opacity-0 transition-opacity duration-[var(--duration-layout)] ease-[var(--ease-smooth)] group-hover/card:opacity-100"
+        className="pointer-events-none absolute inset-0 rounded-2xl opacity-0 transition-opacity duration-[var(--duration-layout)] ease-[var(--ease-smooth)] group-hover/card:opacity-100 group-focus-within/card:opacity-100 motion-reduce:transition-none"
         style={{
           background:
             "radial-gradient(240px circle at var(--card-mx, 50%) var(--card-my, 50%), color-mix(in oklab, var(--foreground) 5%, transparent), transparent 70%)",

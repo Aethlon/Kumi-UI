@@ -15,6 +15,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 > release. Registry/docs deploys (e.g. `49ec6c8` kumi.aethlon.xyz) are
 > separate from npm releases.
 
+### 2026-12-11
+
+- Interaction/motion contract applied family by family (Overlays, Agents,
+  Composer, Core, Forms, Navigation): staged reveals, tweened state changes,
+  telemetry colour on indicators with printed words, 44px touch targets,
+  reduced-motion end states and living autoplay examples.
+- Graphite dark theme ladder; secondary mono font moved to the system stack.
+- `useLongPress` in `@kumi/hooks`; overlay, interaction and micro-interaction
+  contracts in `docs/`, plus curated project skills in `.opencode/skills/`.
+- Pages family (Auth 01–06, Workspace app shell, Request) and the Color
+  studio in the Theme tab.
+- Docs shell simplified and the main bundle cut ~76% by lazy-loading demo
+  sources and MDX guides.
+
 ### Added
 
 - Library grown to 1,289 components in `packages/ui/src/` (11 families):

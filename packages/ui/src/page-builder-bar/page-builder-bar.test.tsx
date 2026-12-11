@@ -72,6 +72,14 @@ describe("PageBuilderBar", () => {
     }
   })
 
+  it("flips the example readout when preview is switched on", () => {
+    render(<Example />)
+    fireEvent.click(screen.getByRole("switch", { name: "Preview" }))
+
+    expect(screen.getByText(/PREVIEW ON/)).toBeTruthy()
+    expect(screen.getByText(/PREVIEW · DESKTOP/)).toBeTruthy()
+  })
+
   it("shows the zoom control at the default 100%", () => {
     render(<PageBuilderBar />)
     expect(screen.getByLabelText("Zoom")).toBeTruthy()

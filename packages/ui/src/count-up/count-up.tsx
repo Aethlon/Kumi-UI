@@ -120,6 +120,7 @@ function CountUp({
       data-slot="count-up"
       data-motion={numeric ? (reduceMotion ? "reduced" : "animated") : "static"}
       data-complete={complete || undefined}
+      data-loop={loop || undefined}
       data-paused={paused || undefined}
       aria-label={numeric ? finalText : undefined}
       className={cn("inline-grid max-w-full tabular-nums [overflow-wrap:anywhere]", className)}

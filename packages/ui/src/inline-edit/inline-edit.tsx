@@ -130,6 +130,7 @@ function InlineEdit({
     <div
       ref={rootRef}
       data-slot="inline-edit"
+      data-editing={editing || undefined}
       data-saved={justSaved || undefined}
       data-shaking={shaking || undefined}
       className={cn(inlineEditVariants({ size }), "group", className)}
@@ -143,7 +144,7 @@ function InlineEdit({
     >
       {label ? <Label htmlFor={editing ? id : undefined}>{label}</Label> : null}
       {editing ? (
-        <div className="flex w-full min-w-0 items-center gap-1">
+        <div className="s02-dialog-in flex w-full min-w-0 items-center gap-1 motion-reduce:animate-none">
           <Input
             id={id}
             autoFocus

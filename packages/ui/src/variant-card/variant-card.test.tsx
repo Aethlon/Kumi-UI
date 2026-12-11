@@ -26,6 +26,23 @@ describe("VariantCard", () => {
     expect(variantCardVariants({ variant: "selected" })).toContain("border-brand/60")
   })
 
+  it("exposes selected state, tweened bar and 44px steppers", () => {
+    const { container, rerender } = render(<VariantCard name="Variant B" defaultWeight={0} />)
+    const card = container.querySelector('[data-slot="variant-card"]')
+    expect(card?.getAttribute("data-selected")).toBe("false")
+    const decrease = screen.getByRole("button", { name: "Decrease Variant B weight by 5" })
+    expect(decrease.hasAttribute("disabled")).toBe(true)
+    expect(decrease.className).toContain("min-h-11")
+    expect(decrease.className).toContain("active:scale-[0.92]")
+    expect(container.querySelector('[data-slot="progress-indicator"]')?.className).toContain("duration-300")
+    expect(container.querySelector(".s02-check-pop")).toBeTruthy()
+
+    rerender(<VariantCard name="Variant B" weight={40} selected onSelect={() => undefined} />)
+    expect(card?.getAttribute("data-selected")).toBe("true")
+    expect(screen.getByText("40% WEIGHT")).toBeTruthy()
+    expect(screen.getByRole("button", { name: "Selected" }).getAttribute("aria-pressed")).toBe("true")
+  })
+
   it("example readout follows stepper and select", () => {
     render(<Example />)
     fireEvent.click(screen.getByRole("button", { name: "Increase Variant B weight by 5" }))

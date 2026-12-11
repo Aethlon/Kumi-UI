@@ -118,11 +118,13 @@ function TagCloud({
                 <Badge
                   variant={badgeVariant}
                   aria-label={label}
+                  aria-current={selected || undefined}
                   data-tag={tag.id}
+                  data-selected={selected || undefined}
                   onClick={() => select(tag)}
                   render={<a href={href} />}
                   className={cn(
-                    "h-auto px-2.5 py-1 transition-[background-color,color,transform] duration-[var(--duration-micro)] ease-[var(--ease-snappy)] focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-none motion-safe:hover:-translate-y-px",
+                    "h-auto min-h-11 px-2.5 py-1 transition-[background-color,color,transform] duration-[var(--duration-micro)] ease-[var(--ease-snappy)] focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-none active:scale-[0.98] motion-reduce:transition-none motion-safe:hover:-translate-y-px sm:min-h-8",
                     selected && "bg-brand text-brand-foreground",
                   )}
                 >
@@ -137,7 +139,7 @@ function TagCloud({
                   onClick={() => select(tag)}
                   render={<button type="button" />}
                   className={cn(
-                    "h-auto cursor-pointer px-2.5 py-1 transition-[background-color,color,transform] duration-[var(--duration-micro)] ease-[var(--ease-snappy)] focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-none motion-safe:hover:-translate-y-px",
+                    "h-auto min-h-11 cursor-pointer px-2.5 py-1 transition-[background-color,color,transform] duration-[var(--duration-micro)] ease-[var(--ease-snappy)] focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-none active:scale-[0.98] motion-reduce:transition-none motion-safe:hover:-translate-y-px sm:min-h-8",
                     selected && "bg-brand text-brand-foreground",
                   )}
                 >

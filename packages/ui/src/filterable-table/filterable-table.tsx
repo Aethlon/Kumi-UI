@@ -10,6 +10,15 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from ".
 import { filterableTableVariants, type FilterableTableVariantProps } from "./filterable-table.variants"
 import type { FilterableTableColumn, FilterableTableProps, FilterableTableRow } from "./filterable-table.types"
 
+function statusDotClass(content: React.ReactNode) {
+  const text =
+    typeof content === "string" || typeof content === "number" ? String(content).toLowerCase() : ""
+  if (/(live|online|complete|done|success|healthy|pass)/.test(text)) return "bg-rx-emerald"
+  if (/(paus|pend|standby|warn|at-risk|risk|slow)/.test(text)) return "bg-rx-amber"
+  if (/(fail|error|offline|down|critical|fault)/.test(text)) return "bg-rx-rose"
+  return "bg-rx-sky"
+}
+
 function CellValue({ column, row }: { column: FilterableTableColumn; row: FilterableTableRow }) {
   if (column.render) return <>{column.render(row)}</>
   const value = row[column.key]
@@ -17,6 +26,7 @@ function CellValue({ column, row }: { column: FilterableTableColumn; row: Filter
   if (column.kind === "status") {
     return (
       <Badge variant="outline" className="font-dotmatrix">
+        <span aria-hidden className={cn("size-1.5 shrink-0 rounded-full", statusDotClass(content))} />
         {content}
       </Badge>
     )
@@ -83,13 +93,24 @@ function FilterableTable({
             className="min-w-0 flex-1"
           />
           {activeQuery ? (
-            <Button type="button" variant="ghost" size="sm" onClick={() => update("")} aria-label="Clear filter">
+            <Button
+              type="button"
+              variant="ghost"
+              size="sm"
+              onClick={() => update("")}
+              aria-label="Clear filter"
+              className="s02-pop-in motion-reduce:animate-none"
+            >
               <XIcon aria-hidden data-icon="inline-start" />
               Clear
             </Button>
           ) : null}
         </div>
-        <p aria-live="polite" className="font-dotmatrix text-[0.7rem] tracking-wide text-muted-foreground uppercase">
+        <p
+          key={`${filtered.length}/${rows.length}`}
+          aria-live="polite"
+          className="s02-pop-in font-dotmatrix text-[0.7rem] tracking-wide text-muted-foreground uppercase motion-reduce:animate-none"
+        >
           {pad(filtered.length)} of {pad(rows.length)} rows
         </p>
       </div>
@@ -105,7 +126,7 @@ function FilterableTable({
               ))}
             </TableRow>
           </TableHeader>
-          <TableBody>
+          <TableBody className="s02-list-in">
             {filtered.length === 0 ? (
               <TableRow>
                 <TableCell colSpan={columns.length} className="py-6 text-center text-muted-foreground">

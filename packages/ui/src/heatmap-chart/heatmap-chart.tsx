@@ -82,7 +82,11 @@ function HeatmapChart({
       {title ? (
         <div className="flex min-w-0 items-baseline justify-between gap-3">
           <p className="truncate text-sm font-normal text-foreground">{title}</p>
-          <p className="shrink-0 font-dotmatrix text-xs text-muted-foreground">{readout}</p>
+          <p className="shrink-0 font-dotmatrix text-xs text-muted-foreground">
+            <span key={readout} className="s02-pop-in inline-block motion-reduce:animate-none">
+              {readout}
+            </span>
+          </p>
         </div>
       ) : null}
       {children}
@@ -94,7 +98,7 @@ function HeatmapChart({
             role="img"
             aria-label={label}
             viewBox={`0 0 ${W} ${H}`}
-            className="h-auto w-full"
+            className="s02-list-in h-auto w-full"
             data-slot="heatmap-chart-svg"
           >
             {cols.map((column, index) => (
@@ -152,6 +156,7 @@ function HeatmapChart({
                           rx={3}
                           fill={colorAt(row, rowIndex)}
                           fillOpacity={0.12 + 0.88 * t}
+                          className="transition-[fill-opacity] duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none"
                           stroke={isActive ? "var(--foreground)" : "none"}
                           strokeWidth={isActive ? 1.5 : 0}
                         />

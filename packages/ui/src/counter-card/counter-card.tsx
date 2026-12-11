@@ -36,9 +36,12 @@ function CounterCard({
   const isNegative = delta !== undefined && delta < 0
   const good = delta !== undefined && delta !== 0 && (invertTrend ? isNegative : isPositive)
 
+  const deltaTone = delta === undefined ? undefined : delta === 0 ? "flat" : good ? "good" : "bad"
+
   return (
     <div
       data-slot="counter-card"
+      data-delta-tone={deltaTone}
       className={cn(counterCardVariants({ variant, size }), className)}
       {...props}
     >
@@ -54,9 +57,10 @@ function CounterCard({
         {delta !== undefined ? (
           <span className="inline-flex items-center gap-1.5">
             <Badge
+              key={formatDelta(delta)}
               variant="outline"
               className={cn(
-                "font-dotmatrix tabular-nums",
+                "s02-pop-in font-dotmatrix tabular-nums transition-colors duration-200 ease-[var(--ease-snappy)] motion-reduce:animate-none motion-reduce:transition-none",
                 good ? "text-rx-emerald" : delta === 0 ? "text-muted-foreground" : "text-rx-rose",
               )}
             >

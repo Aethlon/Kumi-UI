@@ -38,6 +38,14 @@ function ToolCallsNetwork({
   const [selectedId, setSelectedId] = React.useState(calls[0]?.id ?? "")
   const [tab, setTab] = React.useState<"request" | "response" | "retries">("request")
   const [copied, setCopied] = React.useState(false)
+  const copyTimer = React.useRef<number | undefined>(undefined)
+
+  React.useEffect(
+    () => () => {
+      if (copyTimer.current !== undefined) window.clearTimeout(copyTimer.current)
+    },
+    [],
+  )
 
   const isFailed = (c: NetworkCallEntry) =>
     c.status !== "200" && c.status !== "ok"
@@ -98,8 +106,8 @@ function ToolCallsNetwork({
             <span
               key={c.id}
               className={cn(
-                "absolute top-1.5 bottom-1.5 rounded-[2px]",
-                isFailed(c) ? "bg-foreground" : "bg-foreground/40",
+                "absolute top-1.5 bottom-1.5 rounded-[2px] transition-[left,width,background-color] duration-300 ease-[var(--ease-smooth)] motion-reduce:transition-none",
+                isFailed(c) ? "bg-rx-rose" : c.kind === "llm" ? "bg-brand" : "bg-rx-sky/70",
               )}
               style={{ left: `${left}%`, width: `${width}%` }}
             />
@@ -129,10 +137,10 @@ function ToolCallsNetwork({
               aria-selected={filter === k.id}
               onClick={() => setFilter(k.id)}
               className={cn(
-                "min-h-8 rounded-md px-2.5 font-dotmatrix text-[0.65rem] uppercase transition-colors outline-none focus-visible:ring-3 focus-visible:ring-ring/50 sm:min-h-7",
+                "min-h-11 rounded-md px-2.5 font-dotmatrix text-[0.65rem] uppercase transition-[background-color,color,transform] duration-200 ease-[var(--ease-snappy)] outline-none focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-[0.97] motion-reduce:transition-none sm:min-h-8",
                 filter === k.id
                   ? "bg-card text-foreground shadow-[var(--shadow-surface)]"
-                  : "text-muted-foreground hover:text-foreground",
+                  : "text-muted-foreground hover:bg-accent/60 hover:text-foreground",
               )}
             >
               {k.label}
@@ -144,7 +152,7 @@ function ToolCallsNetwork({
           size="xs"
           variant="ghost"
           onClick={() => setSortBy((s) => (s === "start" ? "duration" : "start"))}
-          className="gap-1 font-dotmatrix text-[0.65rem]"
+          className="min-h-11 gap-1 font-dotmatrix text-[0.65rem] transition-[transform,background-color,color] duration-150 ease-[var(--ease-snappy)] active:scale-[0.98] motion-reduce:transition-none sm:min-h-8"
         >
           <ArrowsDownUp size={12} weight="light" aria-hidden />
           {sortBy === "start" ? "Order: time" : "Order: slowest"}
@@ -152,8 +160,8 @@ function ToolCallsNetwork({
       </div>
 
       {/* Waterfall rows */}
-      <div className="overflow-x-auto">
-        <div className="min-w-[440px] grid gap-1">
+      <div className="overflow-x-auto overscroll-contain">
+        <div key={`${filter}-${sortBy}`} data-slot="tool-calls-waterfall" className="s02-list-in grid min-w-[440px] gap-1">
           <div className="grid grid-cols-[minmax(0,11rem)_3.5rem_minmax(0,1fr)_4.5rem] items-center gap-2 px-2.5 pb-1 font-dotmatrix text-[0.6rem] text-muted-foreground uppercase">
             <span>Call</span>
             <span>Status</span>
@@ -171,11 +179,12 @@ function ToolCallsNetwork({
                 type="button"
                 aria-pressed={isSelected}
                 onClick={() => setSelectedId(call.id)}
+                data-selected={isSelected}
                 className={cn(
-                  "grid grid-cols-[minmax(0,11rem)_3.5rem_minmax(0,1fr)_4.5rem] items-center gap-2 rounded-lg px-2.5 py-2 text-left transition-colors outline-none focus-visible:ring-3 focus-visible:ring-ring/50",
+                  "grid min-h-11 grid-cols-[minmax(0,11rem)_3.5rem_minmax(0,1fr)_4.5rem] items-center gap-2 rounded-lg px-2.5 py-2 text-left transition-[background-color,color,transform,box-shadow] duration-200 ease-[var(--ease-snappy)] outline-none focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-[0.99] motion-reduce:transition-none",
                   isSelected
                     ? "bg-muted/75 shadow-[var(--shadow-surface)]"
-                    : "bg-muted/25 hover:bg-muted/45",
+                    : "bg-muted/25 hover:bg-muted/45 focus-visible:bg-muted/45",
                 )}
               >
                 <span className="truncate font-dotmatrix text-xs text-foreground">
@@ -183,19 +192,20 @@ function ToolCallsNetwork({
                 </span>
                 <span
                   className={cn(
-                    "w-fit rounded px-1.5 py-0.5 font-dotmatrix text-[0.6rem] uppercase",
+                    "w-fit rounded px-1.5 py-0.5 font-dotmatrix text-[0.6rem] uppercase transition-colors duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none",
                     failed
-                      ? "bg-foreground text-background"
-                      : "bg-card text-muted-foreground",
+                      ? "bg-rx-rose/15 text-rx-rose"
+                      : "bg-rx-emerald/10 text-rx-emerald",
                   )}
                 >
                   {call.status}
+                  <span className="sr-only"> {failed ? "failed" : "ok"}</span>
                 </span>
                 <span className="relative h-2 rounded-full bg-muted/60">
                   <span
                     className={cn(
-                      "absolute top-0 bottom-0 rounded-full",
-                      call.kind === "llm" || failed ? "bg-foreground" : "bg-foreground/50",
+                      "absolute top-0 bottom-0 rounded-full transition-[left,width,background-color] duration-300 ease-[var(--ease-smooth)] motion-reduce:transition-none",
+                      failed ? "bg-rx-rose" : call.kind === "llm" ? "bg-brand" : "bg-rx-sky/70",
                     )}
                     style={{ left: `${left}%`, width: `${width}%` }}
                   />
@@ -206,11 +216,16 @@ function ToolCallsNetwork({
               </button>
             )
           })}
+          {filtered.length === 0 ? (
+            <p className="px-2.5 py-3 text-sm font-normal text-muted-foreground">
+              No calls match this filter.
+            </p>
+          ) : null}
         </div>
       </div>
 
       {selected ? (
-        <div className="s02-pop-in rounded-xl bg-muted/40 p-3">
+        <div key={`${selected.id}-${tab}`} data-slot="tool-calls-payload" className="s02-pop-in rounded-xl bg-muted/40 p-3">
           <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
             <div role="tablist" aria-label="Payload inspector" className="inline-flex rounded-md bg-background/50 p-0.5">
               {(["request", "response", "retries"] as const).map((t) => (
@@ -221,8 +236,8 @@ function ToolCallsNetwork({
                   aria-selected={tab === t}
                   onClick={() => setTab(t)}
                   className={cn(
-                    "rounded px-2 py-1 font-dotmatrix text-[0.65rem] uppercase transition-colors outline-none focus-visible:ring-2 focus-visible:ring-ring/50",
-                    tab === t ? "bg-card text-foreground" : "text-muted-foreground hover:text-foreground",
+                    "min-h-11 rounded px-2.5 py-1 font-dotmatrix text-[0.65rem] uppercase transition-[background-color,color,transform] duration-200 ease-[var(--ease-snappy)] outline-none focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-[0.97] motion-reduce:transition-none sm:min-h-7",
+                    tab === t ? "bg-card text-foreground" : "text-muted-foreground hover:bg-accent/60 hover:text-foreground",
                   )}
                 >
                   {t}
@@ -232,25 +247,27 @@ function ToolCallsNetwork({
             <Button
               size="xs"
               variant="ghost"
+              aria-live="polite"
               onClick={() => {
                 navigator.clipboard?.writeText(payloadText).catch(() => {})
                 setCopied(true)
-                window.setTimeout(() => setCopied(false), 1200)
+                if (copyTimer.current !== undefined) window.clearTimeout(copyTimer.current)
+                copyTimer.current = window.setTimeout(() => setCopied(false), 1200)
               }}
-              className="h-6 gap-1 px-2 font-dotmatrix text-[0.6rem]"
+              className="min-h-11 gap-1 px-2 font-dotmatrix text-[0.6rem] transition-[transform,background-color,color] duration-150 ease-[var(--ease-snappy)] active:scale-[0.98] motion-reduce:transition-none sm:min-h-7"
             >
-              {copied ? <Check size={11} weight="light" /> : <Copy size={11} weight="light" />}
+              {copied ? <Check size={11} weight="light" aria-hidden className="text-rx-emerald" /> : <Copy size={11} weight="light" aria-hidden />}
               {copied ? "Copied" : "Copy JSON"}
             </Button>
           </div>
-          <pre className="overflow-x-auto rounded-lg bg-card p-2.5 font-dotmatrix text-xs text-foreground">
+          <pre className="max-w-full overflow-x-auto overscroll-contain rounded-lg bg-card p-2.5 font-dotmatrix text-xs text-foreground">
             {payloadText}
           </pre>
         </div>
       ) : null}
 
       <div className="flex flex-wrap items-center justify-between gap-2 border-t border-border/25 pt-2.5 font-dotmatrix text-[0.65rem] text-muted-foreground tabular-nums">
-        <span>
+        <span key={`${filtered.length}-${errorCount}`} className="s02-check-pop inline-block">
           {filtered.length}/{calls.length} CALLS · {errorCount} FAILED
         </span>
         <span>

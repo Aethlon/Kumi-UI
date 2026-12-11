@@ -23,11 +23,25 @@ describe("FollowUpPrompts", () => {
   })
 
   it("collapses overflow behind a more toggle", () => {
-    render(<FollowUpPrompts prompts={PROMPTS} maxVisible={2} />)
+    const { container } = render(<FollowUpPrompts prompts={PROMPTS} maxVisible={2} />)
+    const region = () => container.querySelector('[data-slot="follow-up-prompts-overflow"]')
     expect(screen.queryByRole("button", { name: /show sources/i })).toBeNull()
+    expect(region()?.getAttribute("data-state")).toBe("closed")
+    expect(region()?.className).toContain("[grid-template-rows:0fr]")
 
     fireEvent.click(screen.getByRole("button", { name: /more/i }))
     expect(screen.getByRole("button", { name: /show sources/i })).toBeTruthy()
+    expect(region()?.getAttribute("data-state")).toBe("open")
+    expect(region()?.className).toContain("[grid-template-rows:1fr]")
+    expect(screen.getByRole("button", { name: /less/i }).getAttribute("aria-expanded")).toBe("true")
+  })
+
+  it("chips carry press polish and a focus-visible equivalent", () => {
+    render(<FollowUpPrompts prompts={PROMPTS} />)
+    const chip = screen.getByRole("button", { name: /summarize this/i })
+    expect(chip.className).toContain("active:scale-[0.98]")
+    expect(chip.className).toContain("focus-visible:bg-accent")
+    expect(chip.className).toContain("min-h-11")
   })
 
   it("renders nothing when there are no prompts", () => {

@@ -37,4 +37,15 @@ describe("BrushTools", () => {
     expect(screen.getByText(/HISTORY 0 UNDO/)).toBeTruthy()
     expect(screen.queryByText(/ERASE/)).toBeNull()
   })
+
+  it("renders the example in the autoplay state and grows history buttons on coarse pointers", () => {
+    const { container } = render(<Example />)
+    expect(container.querySelector('[data-autoplay="static"]')).toBeTruthy()
+    expect(screen.getByRole("button", { name: "Undo brush change" }).className).toContain(
+      "pointer-coarse:min-h-11",
+    )
+    expect(screen.getByRole("button", { name: "Redo brush change" }).className).toContain(
+      "pointer-coarse:min-w-11",
+    )
+  })
 })

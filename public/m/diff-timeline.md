@@ -76,3 +76,8 @@ export default function DiffTimelineDemo() {
 
 - [`commit-trail`](#/docs/commit-trail) — Commit trail
 - [`webhook-log`](#/docs/webhook-log) — Webhook log
+
+## Interaction notes
+
+- File rows are 44px targets; expanding edits animates grid-template-rows 0fr to 1fr with opacity (never an instant swap) and the add/remove bars tween width on data change. The example alternates file datasets every 2.6s so totals and bars tween.
+- Living example: a calm deterministic 2.6s loop of the primary state change, paused on hover/focus, handed over permanently on interaction, timers cleaned up on unmount, and static under prefers-reduced-motion.

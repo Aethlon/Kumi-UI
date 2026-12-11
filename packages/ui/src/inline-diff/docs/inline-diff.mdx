@@ -38,6 +38,8 @@ export default function InlineDiffDemo() {
 - prefers-reduced-motion is honoured globally, so motion collapses for users who request it.
 - Transitions are eased tweens only — never spring physics.
 
+- Chunk colour states tween on accept/reject/reset and the accepted/resolved counts pop when they change. The example activates chunks on a deterministic 2.6s loop, pausing on hover/focus and handing over on the first click.
+
 ## When to use
 
 - IDE surfaces: files, diffs, terminals and logs.

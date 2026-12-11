@@ -35,7 +35,7 @@ function DiffGutter({
             data-kind={row.kind ?? "ctx"}
             data-current={isCurrent || undefined}
             className={cn(
-              "flex items-center gap-2 leading-relaxed",
+              "flex items-center gap-2 leading-relaxed transition-[background-color,color] duration-150 ease-[var(--ease-snappy)] motion-reduce:transition-none",
               compact ? "px-2 py-px" : "px-3 py-0.5",
               isCurrent && "bg-brand/10 text-foreground",
               row.kind === "add" && "text-rx-emerald",

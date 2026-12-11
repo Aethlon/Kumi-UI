@@ -33,6 +33,16 @@ function FunnelMetrics({
   ...props
 }: FunnelMetricsProps & FunnelMetricsVariantProps) {
   const [internalSelected, setInternalSelected] = React.useState<string | undefined>(undefined)
+  const [mounted, setMounted] = React.useState(
+    () =>
+      typeof window !== "undefined" &&
+      !!window.matchMedia?.("(prefers-reduced-motion: reduce)").matches,
+  )
+
+  React.useEffect(() => {
+    setMounted(true)
+  }, [])
+
   const activeId = selectedId ?? internalSelected
   const selectedIndex = Math.max(
     0,
@@ -97,7 +107,7 @@ function FunnelMetrics({
                       setInternalSelected(stage.id)
                       onSelect?.(stage, index)
                     }}
-                    className="grid w-full min-w-0 gap-1.5 rounded-lg p-1.5 text-left outline-none transition-colors duration-150 ease-[var(--ease-snappy)] hover:bg-muted/40 focus-visible:ring-3 focus-visible:ring-ring/50"
+                    className="grid w-full min-w-0 gap-1.5 rounded-lg p-1.5 text-left outline-none transition-[background-color,transform] duration-150 ease-[var(--ease-snappy)] hover:bg-muted/40 focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-[0.99] motion-reduce:transition-none"
                   >
                     <span className="flex min-w-0 items-baseline justify-between gap-3">
                       <span className="truncate text-sm font-normal text-foreground">
@@ -114,13 +124,15 @@ function FunnelMetrics({
                     </span>
                     <span
                       aria-hidden
+                      data-slot="funnel-metrics-bar"
                       className={cn(
                         "block h-7 rounded-md transition-[width,box-shadow] duration-[var(--duration-layout)] ease-[var(--ease-smooth)] motion-reduce:transition-none",
                         isSelected && "ring-2 ring-brand/70 ring-offset-1 ring-offset-card",
                       )}
                       style={{
-                        width: `${width}%`,
+                        width: `${mounted ? width : 0}%`,
                         backgroundColor: `color-mix(in srgb, var(--brand) ${alpha}%, transparent)`,
+                        transitionDelay: `${Math.min(index * 40, 200)}ms`,
                       }}
                     />
                     <span className="flex min-w-0 flex-wrap items-center gap-x-3 gap-y-0.5">
@@ -152,7 +164,8 @@ function FunnelMetrics({
 
           {selected ? (
             <p
-              className="rounded-lg border border-border/35 bg-muted/30 px-3 py-2 text-xs font-normal text-foreground"
+              key={selected.id}
+              className="s02-pop-in rounded-lg border border-border/35 bg-muted/30 px-3 py-2 text-xs font-normal text-foreground motion-reduce:animate-none"
               role="status"
             >
               {selected.label}:{" "}

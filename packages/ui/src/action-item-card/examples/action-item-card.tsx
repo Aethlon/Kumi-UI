@@ -1,6 +1,5 @@
 import * as React from "react"
 
-import { Button } from "@kumi/ui/button"
 import { ActionItemCard, type ActionItemCardProps } from "@kumi/ui/action-item-card"
 
 type Task = Pick<
@@ -34,50 +33,92 @@ const TASKS: Task[] = [
   },
 ]
 
+/* Living preview: checks tasks off one at a time on a 2.6s loop, then resets.
+   Pauses on hover/focus, hands over permanently on the first interaction, and
+   stays static under prefers-reduced-motion. */
+function useLivingLoop(step: () => void, intervalMs = 2600) {
+  const stepRef = React.useRef(step)
+  stepRef.current = step
+  const [paused, setPaused] = React.useState(false)
+  const [engaged, setEngaged] = React.useState(false)
+  const [reduced, setReduced] = React.useState(false)
+
+  React.useEffect(() => {
+    const query = window.matchMedia?.("(prefers-reduced-motion: reduce)")
+    if (!query) return
+    const sync = () => setReduced(query.matches)
+    sync()
+    query.addEventListener?.("change", sync)
+    return () => query.removeEventListener?.("change", sync)
+  }, [])
+
+  React.useEffect(() => {
+    if (paused || engaged || reduced) return
+    const timer = window.setInterval(() => stepRef.current(), intervalMs)
+    return () => window.clearInterval(timer)
+  }, [paused, engaged, reduced, intervalMs])
+
+  const handOver = () => setEngaged(true)
+
+  return {
+    handOver,
+    loopProps: {
+      "data-autoplay": engaged ? "handed-over" : reduced ? "static" : paused ? "paused" : "on",
+      onPointerEnter: () => setPaused(true),
+      onPointerLeave: () => setPaused(false),
+      onFocusCapture: () => setPaused(true),
+      onBlurCapture: () => setPaused(false),
+      onPointerDown: handOver,
+      onKeyDown: (event: React.KeyboardEvent) => {
+        if (event.key !== "Tab") handOver()
+      },
+    },
+  }
+}
+
+const STAGES: string[][] = [
+  [],
+  ["recap"],
+  ["recap", "room"],
+  ["recap", "room", "vendor"],
+]
+
 export default function ActionItemCardExample() {
-  const [done, setDone] = React.useState<string[]>([])
-  const [runId, setRunId] = React.useState(0)
+  const [done, setDone] = React.useState<string[]>(STAGES[0])
+  const [stage, setStage] = React.useState(0)
+  const loop = useLivingLoop(() => {
+    const next = (stage + 1) % STAGES.length
+    setStage(next)
+    setDone(STAGES[next])
+  })
 
   function toggle(id: string, checked: boolean) {
+    loop.handOver()
     setDone((prev) =>
       checked ? [...prev.filter((v) => v !== id), id] : prev.filter((v) => v !== id),
     )
   }
 
   return (
-    <div className="flex w-full max-w-xl flex-col gap-3">
+    <div {...loop.loopProps} className="flex w-full max-w-xl flex-col gap-3">
       {TASKS.map((task) => (
         <ActionItemCard
-          key={`${runId}-${task.id}`}
+          key={task.id}
           title={task.title}
           description={task.description}
           owner={task.owner}
           due={task.due}
           priority={task.priority}
+          checked={done.includes(task.id)}
           onCheckedChange={(checked) => toggle(task.id, checked)}
         />
       ))}
-      <div className="flex flex-wrap items-center gap-2">
-        <Button
-          type="button"
-          size="sm"
-          variant="secondary"
-          disabled={done.length === 0}
-          onClick={() => {
-            setDone([])
-            setRunId((value) => value + 1)
-          }}
-          className="min-h-10 sm:min-h-7"
-        >
-          Reset tasks
-        </Button>
-        <p
-          aria-live="polite"
-          className="font-dotmatrix text-xs tracking-widest text-muted-foreground uppercase"
-        >
-          {done.length} of {TASKS.length} done
-        </p>
-      </div>
+      <p
+        aria-live="polite"
+        className="font-dotmatrix text-xs tracking-widest text-muted-foreground uppercase"
+      >
+        {done.length} of {TASKS.length} done
+      </p>
     </div>
   )
 }

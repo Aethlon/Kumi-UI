@@ -150,9 +150,19 @@ function FileExplorer({
             onSelect={select}
             onLongPress={onLongPress}
           />
-          {node.type === "folder" && isOpen && node.children ? (
-            <div role="group" className="s02-list-in">
-              {renderNodes(node.children, path, depth + 1)}
+          {node.type === "folder" && node.children ? (
+            <div
+              role="group"
+              inert={!isOpen}
+              data-open={isOpen || undefined}
+              className={cn(
+                "grid transition-[grid-template-rows,opacity] duration-[var(--duration-layout)] ease-[var(--ease-smooth)] motion-reduce:transition-none",
+                isOpen
+                  ? "opacity-100 [grid-template-rows:1fr] [visibility:visible]"
+                  : "pointer-events-none opacity-0 [grid-template-rows:0fr] [visibility:hidden]",
+              )}
+            >
+              <div className="min-h-0 overflow-hidden">{renderNodes(node.children, path, depth + 1)}</div>
             </div>
           ) : null}
         </div>

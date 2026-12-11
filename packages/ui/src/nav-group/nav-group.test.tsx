@@ -43,6 +43,45 @@ describe("NavGroup", () => {
     expect(screen.getByRole("link", { name: "Files" })).toBeTruthy()
   })
 
+  it("stages the reveal on a grid-rows wrapper and inerts closed content", () => {
+    const { container, rerender } = render(
+      <NavGroup label="Library">
+        <a href="/files">Files</a>
+      </NavGroup>,
+    )
+    const root = container.querySelector('[data-slot="nav-group"]')
+    const content = container.querySelector('[data-slot="nav-group-content"]')
+    expect(root?.getAttribute("data-closed")).toBe("true")
+    expect(content?.getAttribute("data-closed")).toBe("true")
+    expect(content?.className).toContain("grid-rows-[0fr]")
+    expect(content?.className).toContain("opacity-0")
+    expect(content?.querySelector("div")?.hasAttribute("inert")).toBe(true)
+
+    fireEvent.click(screen.getByRole("button", { name: /Library/ }))
+    expect(root?.getAttribute("data-open")).toBe("true")
+    expect(content?.getAttribute("data-open")).toBe("true")
+    expect(content?.className).toContain("grid-rows-[1fr]")
+    expect(content?.className).toContain("opacity-100")
+    expect(content?.querySelector("div")?.hasAttribute("inert")).toBe(false)
+    rerender(
+      <NavGroup label="Library">
+        <a href="/files">Files</a>
+      </NavGroup>,
+    )
+  })
+
+  it("gives the trigger a 44px touch target with an eased press state", () => {
+    render(
+      <NavGroup label="Library">
+        <a href="/files">Files</a>
+      </NavGroup>,
+    )
+    const trigger = screen.getByRole("button", { name: /Library/ })
+    expect(trigger.className).toContain("min-h-11")
+    expect(trigger.className).toContain("active:scale-[0.99]")
+    expect(trigger.className).toContain("motion-reduce:transition-none")
+  })
+
   it("shows a badge count beside the label", () => {
     render(
       <NavGroup label="Library" badge={12}>

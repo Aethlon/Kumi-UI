@@ -59,12 +59,13 @@ function LogFilterBar({
             type="button"
             data-level={level}
             aria-pressed={selected}
+            data-selected={selected || undefined}
             onClick={() => toggle(level)}
             className={cn(
-              "inline-flex h-7 shrink-0 items-center gap-1.5 rounded-lg border px-2.5 font-dotmatrix text-[0.65rem] tracking-wide uppercase transition-colors duration-150 ease-[var(--ease-snappy)] outline-none focus-visible:ring-3 focus-visible:ring-ring/50 motion-reduce:transition-none",
+              "inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-lg border px-2.5 font-dotmatrix text-[0.65rem] tracking-wide uppercase transition-[background-color,color,transform,border-color] duration-150 ease-[var(--ease-snappy)] outline-none hover:bg-muted hover:text-foreground focus-visible:bg-accent focus-visible:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-[0.97] motion-reduce:transition-none sm:min-h-7",
               selected
                 ? "border-border/60 bg-accent text-foreground shadow-[var(--shadow-surface)]"
-                : "border-border/35 bg-transparent text-muted-foreground hover:bg-muted hover:text-foreground",
+                : "border-border/35 bg-transparent text-muted-foreground",
             )}
           >
             <span aria-hidden className={cn("size-1.5 rounded-full", LEVEL_DOT[level])} />
@@ -88,7 +89,7 @@ function LogFilterBar({
             placeholder={searchPlaceholder}
             value={query ?? ""}
             onChange={(event) => onQueryChange(event.target.value)}
-            className="min-h-9 pr-2.5 pl-8 font-dotmatrix text-xs sm:min-h-8"
+            className="min-h-11 pr-2.5 pl-8 font-dotmatrix text-xs sm:min-h-8"
           />
         </div>
       ) : null}

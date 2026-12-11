@@ -76,7 +76,7 @@ function EntityCard({
       className={cn(
         entityCardVariants({ variant, size, selected }),
         interactive &&
-          "cursor-pointer focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none",
+          "min-h-11 cursor-pointer focus-visible:bg-accent/50 focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none active:scale-[0.98] motion-reduce:active:scale-100",
         className,
       )}
       {...props}
@@ -117,7 +117,7 @@ function EntityCard({
               className="h-1.5 flex-1 overflow-hidden rounded-full bg-muted"
             >
               <div
-                className="h-full rounded-full bg-brand transition-[width] duration-300 ease-[var(--ease-smooth)]"
+                className="h-full rounded-full bg-brand transition-[width] duration-300 ease-[var(--ease-smooth)] motion-reduce:transition-none"
                 style={{ width: `${clamp01(entity.confidence)}%` }}
               />
             </div>

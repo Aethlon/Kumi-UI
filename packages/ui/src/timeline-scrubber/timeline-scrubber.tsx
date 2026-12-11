@@ -158,7 +158,7 @@ function TimelineScrubber({
             if (!playing && atEnd) commit(min)
             setPlaying((p) => !p)
           }}
-          className="shrink-0 rounded-full"
+          className="min-h-11 min-w-11 shrink-0 rounded-full"
         >
           {playing ? (
             <Pause size={14} weight="light" aria-hidden />
@@ -180,10 +180,14 @@ function TimelineScrubber({
 
       <div aria-hidden className="relative h-7 min-w-0">
         <span className="absolute inset-x-0 top-0 h-px bg-border/60" />
+        {/* Playhead rides the leading edge of a width fill (progress-style
+            width tween) instead of animating `left`. */}
         <span
-          className="absolute top-0 h-2.5 w-px bg-brand transition-[left] duration-150 ease-[var(--ease-snappy)] motion-reduce:transition-none"
-          style={{ left: `${percent}%` }}
-        />
+          className="absolute inset-y-0 left-0 transition-[width] duration-150 ease-[var(--ease-snappy)] motion-reduce:transition-none"
+          style={{ width: `${percent}%` }}
+        >
+          <span aria-hidden className="absolute top-0 right-0 h-2.5 w-px bg-brand" />
+        </span>
         {resolvedTicks.map((resolvedTick) => {
           const left = ((resolvedTick.value - min) / span) * 100
           return (

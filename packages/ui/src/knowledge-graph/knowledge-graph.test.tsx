@@ -54,4 +54,21 @@ describe("KnowledgeGraph", () => {
     render(<Example />)
     expect(screen.getByText(/Atlas Agent built by Kumi Studio/)).toBeTruthy()
   })
+
+  it("marks the kind filter and active node on the root", () => {
+    const { container } = render(<KnowledgeGraph nodes={NODES} edges={EDGES} />)
+    fireEvent.click(screen.getByRole("button", { name: "place" }))
+    const root = container.querySelector('[data-slot="knowledge-graph"]')
+    expect(root?.getAttribute("data-kind-filter")).toBe("place")
+    fireEvent.focus(screen.getByRole("button", { name: /Node Berlin/ }))
+    expect(root?.getAttribute("data-active-node")).toBe("c")
+  })
+
+  it("living example is static under reduced motion and hands over on pointer interaction", () => {
+    const { container } = render(<Example />)
+    const stage = container.querySelector("[data-autoplay]")
+    expect(stage?.getAttribute("data-autoplay")).toBe("static")
+    fireEvent.pointerDown(stage as Element)
+    expect(stage?.getAttribute("data-autoplay")).toBe("handed-over")
+  })
 })

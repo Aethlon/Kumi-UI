@@ -116,7 +116,7 @@ function MilestoneBar({
                     setInternalSelected(item.id)
                     onSelect?.(item, index)
                   }}
-                  className="absolute top-1/2 z-10 size-7 -translate-x-1/2 -translate-y-1/2 rounded-full outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
+                  className="group absolute top-1/2 z-10 size-11 -translate-x-1/2 -translate-y-1/2 rounded-full outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
                   style={{ left: `calc(0.5rem + (100% - 1rem) * ${position / 100})` }}
                 >
                   <span
@@ -124,7 +124,8 @@ function MilestoneBar({
                     className={cn(
                       "absolute top-1/2 left-1/2 size-3 -translate-x-1/2 -translate-y-1/2 rotate-45 rounded-[2px] transition-transform duration-150 ease-[var(--ease-snappy)] motion-reduce:transition-none",
                       STATUS_META[status].diamond,
-                      isSelected && "scale-125",
+                      !isSelected && "group-hover:scale-110 group-focus-visible:scale-110 group-active:scale-95",
+                      isSelected && "scale-125 group-active:scale-110",
                     )}
                   />
                 </button>
@@ -151,7 +152,10 @@ function MilestoneBar({
           </div>
 
           {selected ? (
-            <div className="flex flex-wrap items-center gap-2 rounded-lg border border-border/35 bg-muted/30 px-3 py-2">
+            <div
+              key={selected.item.id}
+              className="flex animate-[s02-fade-in_180ms_var(--ease-snappy)] flex-wrap items-center gap-2 rounded-lg border border-border/35 bg-muted/30 px-3 py-2 motion-reduce:animate-none"
+            >
               {selected.status === "complete" ? (
                 <Check size={14} weight="light" className="shrink-0 text-rx-emerald" aria-hidden />
               ) : selected.status === "current" ? (

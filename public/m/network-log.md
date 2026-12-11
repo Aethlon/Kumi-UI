@@ -24,13 +24,13 @@ import { NetworkLog } from "@kumi/ui/network-log"
 | className | string | — | Merged after the component classes |
 | variant / size | `"default" \| "quiet" \| "panel"` / `"sm" \| "md" \| "lg"` | `default` / `md` | Surface and density |
 
-Status dots and codes tone by class (2xx emerald, 3xx sky, 4xx amber, 5xx rose). The LIVE indicator pulses with `motion-safe` only.
+Status dots and codes tone by class (2xx emerald, 3xx sky, 4xx amber, 5xx rose) — always with the printed numeric code. The LIVE indicator breathes calmly (`s02-breathe`, parked on phones and under reduced motion) and turns amber with the printed "PAUSED" word while paused.
 
 ## Accessibility
 
 - Filters and row actions are real buttons with `aria-pressed`/`aria-label` and visible focus rings (`focus-visible:ring-3 focus-visible:ring-ring/50`).
 - Tables/lists scroll inside the panel (horizontal on narrow screens) so they stay usable at 390px.
-- Motion is a 150ms eased color tween and collapses under `prefers-reduced-motion`.
+- Row detail reveals with a staged `grid-template-rows: 0fr → 1fr` tween (250ms, `--ease-smooth`) driven by `data-state`, staying mounted but `inert` while closed; the caret rotates instead of swapping. Rows are at least 44px tall on touch screens, with a focus equivalent for every hover state. Motion collapses under `prefers-reduced-motion`.
 
 ## Do / Don't
 

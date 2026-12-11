@@ -78,7 +78,7 @@ function BubbleContent({
     props: mergeProps<"div">(
       {
         className: cn(
-          "w-fit max-w-full min-w-0 rounded-lg px-3 py-2 text-sm font-normal leading-relaxed wrap-break-word group-data-[align=end]/bubble:self-end [button]:text-left [button,a]:transition-colors [button,a]:duration-200 [button,a]:ease-[var(--ease-snappy)] [button,a]:outline-none [button,a]:focus-visible:ring-3 [button,a]:focus-visible:ring-ring/50",
+          "w-fit max-w-full min-w-0 rounded-lg px-3 py-2 text-sm font-normal leading-relaxed wrap-break-word transition-[background-color,color] duration-200 ease-[var(--ease-snappy)] group-data-[align=end]/bubble:self-end motion-reduce:transition-none [button]:text-left [button,a]:transition-colors [button,a]:duration-200 [button,a]:ease-[var(--ease-snappy)] [button,a]:outline-none [button,a]:focus-visible:ring-3 [button,a]:focus-visible:ring-ring/50",
           className
         ),
       },
@@ -92,7 +92,7 @@ function BubbleContent({
 }
 
 const bubbleReactionsVariants = cva(
-  "s02-pop-in absolute z-10 flex w-fit shrink-0 items-center justify-center gap-1 rounded-full bg-muted px-1.5 py-0.5 text-sm ring-3 ring-card has-[button]:p-0 [&_button]:transition-transform [&_button]:duration-200 [&_button]:ease-[var(--ease-snappy)] [&_button:hover]:scale-110 [&_button:active]:scale-95",
+  "s02-pop-in absolute z-10 flex w-fit shrink-0 items-center justify-center gap-1 rounded-full bg-muted px-1.5 py-0.5 text-sm ring-3 ring-card has-[button]:p-0 [&_button]:inline-flex [&_button]:min-h-11 [&_button]:min-w-11 [&_button]:items-center [&_button]:justify-center [&_button]:rounded-full [&_button]:outline-none [&_button]:transition-transform [&_button]:duration-200 [&_button]:ease-[var(--ease-snappy)] [&_button]:motion-reduce:transition-none [&_button]:focus-visible:ring-3 [&_button]:focus-visible:ring-ring/50 [&_button:hover]:scale-110 [&_button:active]:scale-95 sm:[&_button]:min-h-0 sm:[&_button]:min-w-0",
   {
     variants: {
       side: {

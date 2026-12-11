@@ -80,13 +80,13 @@ function CoverageCard({
   const fmt = (value: number) => Math.max(0, Math.round(value)).toLocaleString("en-US")
 
   return (
-    <div data-slot="coverage-card" data-tone={tone} className={cn(coverageCardVariants({ variant, size }), className)} {...props}>
+    <div data-slot="coverage-card" data-tone={tone} data-percent={percent} className={cn(coverageCardVariants({ variant, size }), className)} {...props}>
       <div className="flex min-w-0 items-start justify-between gap-3">
         <p className="flex min-w-0 items-center gap-1.5 text-sm font-normal text-foreground">
           <ChartBar size={16} weight="light" aria-hidden className="shrink-0 text-muted-foreground" />
           <span className="truncate">{title}</span>
         </p>
-        <p className={cn("shrink-0 font-dotmatrix text-lg leading-none tabular-nums", TONE_TEXT[tone])}>{percent}%</p>
+        <p className={cn("shrink-0 font-dotmatrix text-lg leading-none tabular-nums transition-colors duration-300 ease-[var(--ease-smooth)] motion-reduce:transition-none", TONE_TEXT[tone])}><span key={percent} className="s02-overlay-in inline-block">{percent}%</span></p>
       </div>
 
       <ProgressPrimitive.Root
@@ -110,7 +110,7 @@ function CoverageCard({
       ) : null}
 
       {files.length > 0 ? (
-        <ul className="flex flex-col gap-2.5">
+        <ul className="s02-list-in flex flex-col gap-2.5">
           {files.map((file) => {
             const filePercent = clampPercent(file.percent)
             const fileTone = toneFor(filePercent, safeThreshold)
@@ -118,7 +118,7 @@ function CoverageCard({
               <li key={file.name} className="flex flex-col gap-1">
                 <span className="flex min-w-0 items-center justify-between gap-3">
                   <span className="truncate font-dotmatrix text-xs text-muted-foreground">{file.name}</span>
-                  <span className={cn("shrink-0 font-dotmatrix text-xs tabular-nums", TONE_TEXT[fileTone])}>{filePercent}%</span>
+                  <span className={cn("shrink-0 font-dotmatrix text-xs tabular-nums transition-colors duration-300 ease-[var(--ease-smooth)] motion-reduce:transition-none", TONE_TEXT[fileTone])}>{filePercent}%</span>
                 </span>
                 <ProgressPrimitive.Root
                   role="meter"

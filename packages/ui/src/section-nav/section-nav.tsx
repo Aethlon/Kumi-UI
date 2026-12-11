@@ -36,8 +36,15 @@ function SectionNav({
           const active = section.id === current
           return (
             <li key={section.id} className="relative flex">
-              {vertical && active ? (
-                <span aria-hidden="true" className="absolute inset-y-1 -left-px w-0.5 rounded-full bg-brand" />
+              {vertical ? (
+                <span
+                  aria-hidden="true"
+                  data-state={active ? "active" : "inactive"}
+                  className={cn(
+                    "absolute inset-y-1 -left-px w-0.5 rounded-full transition-[background-color,opacity,transform] duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none",
+                    active ? "scale-y-100 bg-brand opacity-100" : "scale-y-50 bg-transparent opacity-0",
+                  )}
+                />
               ) : null}
               <a
                 href={section.href ?? `#${section.id}`}
@@ -46,8 +53,8 @@ function SectionNav({
                 tabIndex={section.disabled ? -1 : undefined}
                 data-active={active || undefined}
                 className={cn(
-                  "inline-flex min-w-0 flex-1 flex-col gap-0.5 rounded-lg px-2.5 py-1.5 font-normal transition-[background-color,color,transform] duration-150 ease-[var(--ease-snappy)] hover:bg-accent/80 hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none",
-                  active ? "text-foreground" : "text-muted-foreground",
+                  "inline-flex min-h-11 min-w-0 flex-1 flex-col justify-center gap-0.5 rounded-lg px-2.5 py-1.5 font-normal transition-[background-color,color,transform] duration-150 ease-[var(--ease-snappy)] hover:bg-accent/80 hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none active:scale-[0.98] motion-reduce:transition-none",
+                  active ? "bg-accent/60 text-foreground" : "text-muted-foreground",
                   section.disabled && "pointer-events-none opacity-50",
                 )}
                 onClick={(event) => {

@@ -90,7 +90,7 @@ export interface UnitSelectProps extends VariantProps<typeof unitSelectVariants>
 }
 
 const selectItemClassName =
-  "data-highlighted:bg-accent data-highlighted:text-foreground data-highlighted:translate-x-0.5 hover:bg-accent/80 hover:text-foreground transition-[background-color,color,transform] duration-150 ease-[var(--ease-snappy)]"
+  "data-highlighted:bg-accent data-highlighted:text-foreground data-highlighted:translate-x-0.5 hover:bg-accent/80 hover:text-foreground transition-[background-color,color,transform] duration-150 ease-[var(--ease-snappy)] motion-reduce:transition-none"
 
 function UnitSelect({
   options = DEFAULT_UNIT_OPTIONS,
@@ -138,6 +138,7 @@ function UnitSelect({
   return (
     <div
       data-slot="unit-select"
+      data-value={selected ?? undefined}
       data-disabled={disabled || undefined}
       className={cn(unitSelectVariants({ size }), className)}
     >
@@ -178,8 +179,18 @@ function UnitSelect({
         </SelectContent>
       </Select>
       {showReadout && selectedOption ? (
-        <p data-slot="unit-select-readout" className="font-dotmatrix text-xs text-muted-foreground">
-          {selectedOption.symbol} / {(selectedOption.group ?? 'UNIT').toUpperCase()}
+        <p
+          data-slot="unit-select-readout"
+          data-value={selectedOption.value}
+          aria-live="polite"
+          className="font-dotmatrix text-xs text-muted-foreground"
+        >
+          <span className="inline-flex items-center gap-1.5">
+            <span aria-hidden className="size-1.5 rounded-full bg-brand" />
+            <span key={selectedOption.value} className="s02-pop-in inline-block" style={{ animationDuration: "200ms" }}>
+              {selectedOption.symbol} / {(selectedOption.group ?? 'UNIT').toUpperCase()}
+            </span>
+          </span>
         </p>
       ) : null}
     </div>

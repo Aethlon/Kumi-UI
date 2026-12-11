@@ -38,4 +38,12 @@ describe("DiffGutter", () => {
     expect(screen.getByText("99")).toBeTruthy()
     expect(screen.queryByText("1")).toBeNull()
   })
+
+  it("tweens the current-line highlight with reduced-motion safety", () => {
+    const { container } = render(<DiffGutter startLine={1} count={3} currentLine={2} />)
+    const current = container.querySelector('[data-current="true"]')
+    expect(current?.className).toContain("bg-brand/10")
+    expect(current?.className).toContain("transition-[background-color,color]")
+    expect(current?.className).toContain("motion-reduce:transition-none")
+  })
 })

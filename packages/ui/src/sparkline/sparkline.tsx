@@ -27,10 +27,21 @@ function Sparkline({
   const path = points
     .map((point, index) => `${index === 0 ? "M" : "L"}${point.replace(",", " ")}`)
     .join(" ")
+  /* Last-point marker: the one brand-coloured indicator on the chart, paired
+     with the accessible label so the latest reading is never colour-only. */
+  const [lastX, lastY] = (points[points.length - 1] ?? "100,30").split(",").map(Number)
+  const trend =
+    data.length < 2 || data[data.length - 1] === data[0]
+      ? "flat"
+      : data[data.length - 1] > data[0]
+        ? "up"
+        : "down"
 
   return (
     <svg
       data-slot="sparkline"
+      data-points={data.length}
+      data-trend={trend}
       role="img"
       aria-label={label}
       viewBox="0 0 100 32"
@@ -51,6 +62,7 @@ function Sparkline({
             pathLength={1}
             strokeDasharray={1}
           />
+          <circle cx={lastX} cy={lastY} r={1.8} fill="var(--brand)" />
         </>
       ) : (
         <>
@@ -59,7 +71,7 @@ function Sparkline({
             fill="var(--brand)"
             initial={{ opacity: 0 }}
             animate={{ opacity: 0.12 }}
-            transition={{ ...easeSmooth, delay: 0.35, duration: 0.4 }}
+            transition={{ ...easeSmooth, delay: 0.12, duration: 0.3 }}
           />
           <motion.path
             d={path}
@@ -73,7 +85,17 @@ function Sparkline({
             strokeDasharray={1}
             initial={{ strokeDashoffset: 1 }}
             animate={{ strokeDashoffset: 0 }}
-            transition={{ ...easeSmooth, duration: 0.9 }}
+            transition={{ ...easeSmooth, duration: 0.55 }}
+          />
+          <motion.circle
+            cx={lastX}
+            cy={lastY}
+            r={1.8}
+            fill="var(--brand)"
+            data-slot="sparkline-last-point"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ ...easeSmooth, delay: 0.25, duration: 0.2 }}
           />
         </>
       )}

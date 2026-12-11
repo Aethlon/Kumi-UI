@@ -45,6 +45,7 @@ function FormBlock({
   const [email, setEmail] = React.useState(defaultEmail)
   const [error, setError] = React.useState<string | null>(null)
   const [submittedEmail, setSubmittedEmail] = React.useState<string | null>(null)
+  const [errorNonce, setErrorNonce] = React.useState(0)
   const successRef = React.useRef<HTMLDivElement>(null)
   const wasSucceededRef = React.useRef(false)
   const succeeded = submittedEmail !== null
@@ -77,6 +78,7 @@ function FormBlock({
 
     if (validationError) {
       setError(validationError)
+      setErrorNonce((value) => value + 1)
       return
     }
 
@@ -141,11 +143,11 @@ function FormBlock({
             tabIndex={-1}
             role="status"
             data-slot="form-block-success"
-            className="flex w-full max-w-md flex-col items-center gap-3 rounded-xl border border-rx-emerald/30 bg-rx-emerald/[0.06] px-4 py-5 outline-none transition-colors duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none focus-visible:ring-3 focus-visible:ring-ring/50"
+            className="s02-pop-in flex w-full max-w-md flex-col items-center gap-3 rounded-xl border border-rx-emerald/30 bg-rx-emerald/[0.06] px-4 py-5 outline-none transition-colors duration-200 ease-[var(--ease-snappy)] motion-reduce:animate-none motion-reduce:transition-none focus-visible:ring-3 focus-visible:ring-ring/50"
           >
             <span
               aria-hidden
-              className="grid size-9 place-items-center rounded-full bg-rx-emerald/15 text-rx-emerald"
+              className="s02-check-pop grid size-9 place-items-center rounded-full bg-rx-emerald/15 text-rx-emerald motion-reduce:animate-none"
             >
               <CheckIcon aria-hidden />
             </span>
@@ -166,7 +168,7 @@ function FormBlock({
             >
               SUBSCRIBED · {submittedEmail}
             </p>
-            <Button type="button" variant="ghost" size="sm" onClick={handleReset}>
+            <Button type="button" variant="ghost" size="sm" className="min-h-11" onClick={handleReset}>
               Use a different email
             </Button>
           </div>
@@ -178,7 +180,7 @@ function FormBlock({
             className="grid w-full max-w-md gap-3 text-left"
           >
             {showNameField ? (
-              <div data-slot="form-block-name-field" className="grid gap-1.5">
+              <div data-slot="form-block-name-field" className="s02-pop-in grid gap-1.5 motion-reduce:animate-none">
                 <label
                   htmlFor={nameId}
                   className="text-sm font-normal text-foreground"
@@ -222,17 +224,18 @@ function FormBlock({
                   type="submit"
                   size="lg"
                   disabled={disabled}
-                  className="w-full sm:w-auto"
+                  className="min-h-11 w-full sm:w-auto"
                 >
                   {submitLabel}
                 </Button>
               </div>
               {error ? (
                 <p
+                  key={errorNonce}
                   id={errorId}
                   data-slot="form-block-error"
                   role="alert"
-                  className="text-sm font-normal text-destructive"
+                  className="s02-pop-in text-sm font-normal text-destructive motion-reduce:animate-none"
                 >
                   {error}
                 </p>

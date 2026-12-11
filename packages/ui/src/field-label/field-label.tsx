@@ -16,13 +16,18 @@ function FieldLabel({
   return (
     <label
       data-slot="field-label"
-      className={cn(fieldLabelVariants({ size }), className)}
+      data-required={required || undefined}
+      data-optional={!required && optional ? true : undefined}
+      data-state={required ? "required" : optional ? "optional" : "plain"}
+      className={cn(fieldLabelVariants({ size }), "cursor-pointer", className)}
       {...props}
     >
-      <span className="min-w-0">{children}</span>
+      <span key={required ? "required" : optional ? "optional" : "plain"} className="s02-pop-in min-w-0">
+        {children}
+      </span>
       {required ? <RequiredMark size={size === "sm" ? "sm" : "default"} /> : null}
       {!required && optional ? (
-        <span className="font-dotmatrix text-xs text-muted-foreground">(optional)</span>
+        <span className="s02-pop-in font-dotmatrix text-xs text-muted-foreground">(optional)</span>
       ) : null}
     </label>
   )

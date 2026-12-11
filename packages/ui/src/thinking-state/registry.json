@@ -6,7 +6,7 @@
   "description": "Collapsible reasoning trace with elapsed clock and sources.",
   "category": "Conversation",
   "version": "0.1.0",
-  "status": "ready",
+  "status": "stable",
   "files": [
     {
       "path": "packages/ui/src/thinking-state/thinking-state.tsx",

@@ -51,6 +51,7 @@ function TopicCard({
     <div
       data-slot="topic-card"
       data-selected={selected || undefined}
+      data-sentiment={sentiment.label.toLowerCase()}
       aria-pressed={interactive ? selected : undefined}
       role={interactive ? "button" : undefined}
       tabIndex={interactive ? 0 : undefined}
@@ -68,7 +69,7 @@ function TopicCard({
       className={cn(
         topicCardVariants({ variant, size, selected }),
         interactive &&
-          "cursor-pointer focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none",
+          "cursor-pointer focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none active:scale-[0.98] motion-reduce:active:scale-100",
         className,
       )}
       {...props}
@@ -84,7 +85,7 @@ function TopicCard({
         </p>
         <span
           className={cn(
-            "inline-flex shrink-0 items-center gap-1 rounded-md px-1.5 py-0.5 font-dotmatrix text-xs tabular-nums",
+            "inline-flex shrink-0 items-center gap-1 rounded-md px-1.5 py-0.5 font-dotmatrix text-xs tabular-nums transition-colors duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none",
             sentiment.tone,
           )}
         >
@@ -107,7 +108,7 @@ function TopicCard({
           className="h-1.5 flex-1 overflow-hidden rounded-full bg-muted"
         >
           <div
-            className="h-full rounded-full bg-brand transition-[width] duration-300 ease-[var(--ease-smooth)]"
+            className="h-full rounded-full bg-brand transition-[width] duration-300 ease-[var(--ease-smooth)] motion-reduce:transition-none"
             style={{ width: `${barWidth}%` }}
           />
         </div>

@@ -25,11 +25,21 @@ describe("BudgetBar", () => {
     expect(container.querySelector('[data-slot="budget-bar"]')?.getAttribute("data-tone")).toBe("amber")
   })
 
-  it("updates the meter from the interactive example", () => {
-    render(<BudgetBarExample />)
-    const meters = screen.getAllByRole("meter")
-    const before = meters[0]?.getAttribute("aria-valuenow")
-    fireEvent.click(screen.getByRole("button", { name: "Increase value" }))
-    expect(screen.getAllByRole("meter")[0]?.getAttribute("aria-valuenow")).not.toBe(before)
+  it("prints the over-budget word with the rose tone and clamps the meter", () => {
+    const { container } = render(<BudgetBar label="Q3 campaign" spent={1350} budget={1200} />)
+    expect(screen.getByText(/OVER BY \$150/)).toBeTruthy()
+    expect(container.querySelector('[data-slot="budget-bar"]')?.getAttribute("data-tone")).toBe("rose")
+    expect(screen.getByRole("meter").getAttribute("aria-valuenow")).toBe("1200")
+    expect(screen.getByRole("meter").getAttribute("aria-valuetext")).toContain("$1,350 of $1,200")
+  })
+
+  it("living example starts in the first stage and hands over on pointer interaction", () => {
+    const { container } = render(<BudgetBarExample />)
+    expect(screen.getAllByRole("meter")[0]?.getAttribute("aria-valuenow")).toBe("420")
+    const stage = container.querySelector("[data-autoplay]")
+    // tests/setup.ts reports prefers-reduced-motion in jsdom, so the loop is static there.
+    expect(stage?.getAttribute("data-autoplay")).toBe("static")
+    fireEvent.pointerDown(stage as Element)
+    expect(stage?.getAttribute("data-autoplay")).toBe("handed-over")
   })
 })

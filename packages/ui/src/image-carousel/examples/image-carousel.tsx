@@ -41,13 +41,18 @@ type Values = {
 export default function ImageCarouselDemo() {
   const v = useDemoValues<Values>("image-carousel")
   const [position, setPosition] = useState(0)
+  const [stopped, setStopped] = useState(false)
 
   return (
-    <div className="grid w-full max-w-xl min-w-0 gap-3">
+    <div
+      className="grid w-full max-w-xl min-w-0 gap-3"
+      onPointerDownCapture={() => setStopped(true)}
+      onKeyDownCapture={() => setStopped(true)}
+    >
       <ImageCarousel
         images={IMAGES}
         aspect={v.aspect}
-        autoplayMs={v.autoplay ? 3200 : 0}
+        autoplayMs={v.autoplay && !stopped ? 2600 : 0}
         onIndexChange={(next) => setPosition(next)}
       />
       <div className="flex flex-wrap items-center justify-between gap-2">

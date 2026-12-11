@@ -1,7 +1,8 @@
-import { render, screen } from "@testing-library/react"
+import { fireEvent, render, screen } from "@testing-library/react"
 import { describe, expect, it } from "vitest"
 
 import { ReportTable } from "./report-table"
+import Example from "./examples/report-table"
 import type { ReportTableColumn, ReportTableRow } from "./report-table.types"
 
 const COLUMNS: ReportTableColumn[] = [
@@ -48,5 +49,40 @@ describe("ReportTable", () => {
   it("shows the empty message for no rows", () => {
     render(<ReportTable title="Empty report" columns={COLUMNS} rows={[]} />)
     expect(screen.getByText("No rows in this report.")).toBeTruthy()
+  })
+
+  it("reports the row count and tones status dots while keeping the printed word", () => {
+    const statusColumns: ReportTableColumn[] = [
+      { key: "name", label: "Name" },
+      { key: "status", label: "Status", kind: "status" },
+    ]
+    const { container } = render(
+      <ReportTable
+        title="Relay uptime report"
+        columns={statusColumns}
+        rows={[
+          { id: "r1", name: "Reflow oven M2", status: "Live" },
+          { id: "r2", name: "Lathe spindle", status: "Paused" },
+        ]}
+      />,
+    )
+    expect(container.querySelector('[data-slot="report-table"]')?.getAttribute("data-row-count")).toBe("2")
+    const dots = container.querySelectorAll("[data-status-dot]")
+    expect(dots.length).toBe(2)
+    expect(dots[0]?.getAttribute("class")).toContain("bg-rx-emerald")
+    expect(dots[1]?.getAttribute("class")).toContain("bg-rx-amber")
+    expect(screen.getByText("Live")).toBeTruthy()
+    expect(screen.getByText("Paused")).toBeTruthy()
+  })
+
+  it("renders the living example and hands over on interaction", () => {
+    const { container } = render(<Example />)
+    expect(screen.getByText("All relays, last 24 hours")).toBeTruthy()
+    expect(screen.getByText("Reflow oven M2")).toBeTruthy()
+    const wrap = container.querySelector("[data-autoplay]")
+    // The jsdom setup reports prefers-reduced-motion, so the loop is static.
+    expect(wrap?.getAttribute("data-autoplay")).toBe("static")
+    fireEvent.pointerDown(wrap as Element)
+    expect(wrap?.getAttribute("data-autoplay")).toBe("handed-over")
   })
 })

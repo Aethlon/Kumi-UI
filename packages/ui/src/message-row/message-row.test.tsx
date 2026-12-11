@@ -32,13 +32,28 @@ describe("MessageRow", () => {
   it("exposes variants", () => {
     expect(messageRowVariants({ variant: "compact" })).toContain("gap-1")
   })
+
+  it("reports footer presence and truncates a long author instead of overflowing", () => {
+    const { container } = render(
+      <MessageRow author="A very long sender name for narrow screens" time="08:41" footer="read">
+        Body
+      </MessageRow>,
+    )
+    const root = container.querySelector('[data-slot="message-row"]')
+    expect(root?.getAttribute("data-has-footer")).toBe("true")
+    expect(screen.getByText("A very long sender name for narrow screens").className).toContain("truncate")
+    expect(screen.getByText("08:41").className).toContain("tabular-nums")
+  })
 })
 
 describe("MessageRowExample", () => {
-  it("flips alignment from the button", () => {
+  it("starts start-aligned and hands over on first pointer interaction", () => {
     const { container } = render(<Example />)
-    fireEvent.click(screen.getByRole("button", { name: "Align end" }))
-    expect(container.querySelector('[data-slot="message-row"]')?.getAttribute("data-align")).toBe("end")
-    expect(screen.getByText("Ship the top 10 to the console.")).toBeTruthy()
+    const host = container.firstElementChild as HTMLElement
+    expect(container.querySelector('[data-slot="message-row"]')?.getAttribute("data-align")).toBe("start")
+    expect(screen.getByText(/Indexed the handbook/)).toBeTruthy()
+    expect(host.getAttribute("data-autoplay")).toBe("static")
+    fireEvent.pointerDown(host)
+    expect(host.getAttribute("data-autoplay")).toBe("handed-over")
   })
 })

@@ -37,3 +37,7 @@ Coverage card with an overall percent (derived from line counts or the file aver
 
 - Do sort files worst-first in PR contexts so gaps surface immediately.
 - Don't list hundreds of files; show the relevant subset and link to the full report.
+
+## Motion & interaction
+
+Overall and per-file fills tween width/tone; file rows cascade in once on mount. Root exposes data-percent and data-tone. All motion is eased tweens only and collapses to the instant end state under prefers-reduced-motion. The example autoplays its primary state change on a calm 2.6s loop, pauses on hover/focus, hands over permanently on interaction, and stays static under reduced motion.

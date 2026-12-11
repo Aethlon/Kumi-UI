@@ -1,7 +1,8 @@
-import { render, screen } from "@testing-library/react"
+import { fireEvent, render, screen } from "@testing-library/react"
 import { describe, expect, it } from "vitest"
 
 import { SummaryTable } from "./summary-table"
+import { SummaryTableExample } from "./examples/summary-table"
 
 const COLUMNS = [
   { key: "name", label: "Item" },
@@ -37,6 +38,22 @@ describe("SummaryTable", () => {
     )
     expect(screen.getByText("Order total")).toBeTruthy()
     expect(screen.getByText("$200.00")).toBeTruthy()
+  })
+
+  it("staggers body rows in on mount", () => {
+    const { container } = render(
+      <SummaryTable columns={COLUMNS} rows={[{ id: "r1", values: { name: "Paste", amount: 108, rate: 10 } }]} />,
+    )
+    expect(container.querySelector('[data-slot="table-body"]')?.className).toContain("s02-list-in")
+  })
+
+  it("moves the order total from the living example steppers", () => {
+    render(<SummaryTableExample />)
+    expect(screen.getByText("$367.50")).toBeTruthy()
+    const increase = screen.getByRole("button", { name: "Increase quantity of Thermal paste · 10 g" })
+    expect(increase.className).toContain("min-h-11")
+    fireEvent.click(increase)
+    expect(screen.getByText("$372.00")).toBeTruthy()
   })
 
   it("renders the empty state without a footer", () => {

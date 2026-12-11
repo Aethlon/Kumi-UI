@@ -27,6 +27,14 @@ describe("CheckboxCard", () => {
     expect(onCheckedChange.mock.calls).toEqual([[true], [false]])
   })
 
+  it("prints a selected word for screen readers alongside the ring", () => {
+    render(<CheckboxCard title="SSO" checked />)
+    expect(screen.getByText("(selected)")).toBeTruthy()
+    cleanup()
+    render(<CheckboxCard title="SSO" checked={false} />)
+    expect(screen.queryByText("(selected)")).toBeNull()
+  })
+
   it("does not toggle while disabled", () => {
     const onCheckedChange = vi.fn()
     render(<CheckboxCard title="SSO" disabled onCheckedChange={onCheckedChange} />)

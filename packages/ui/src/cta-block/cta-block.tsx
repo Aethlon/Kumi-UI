@@ -73,11 +73,14 @@ function CtaBlock({
             {primaryLabel ? (
               primaryHref ? (
                 <a
-                  href={primaryHref}
+                  href={disabled ? undefined : primaryHref}
+                  aria-disabled={disabled || undefined}
+                  tabIndex={disabled ? -1 : undefined}
                   data-slot="button"
                   className={cn(
                     buttonVariants({ variant: "default", size: "lg" }),
-                    "w-full sm:w-auto",
+                    "w-full active:scale-[0.98] pointer-coarse:min-h-11 sm:w-auto",
+                    disabled && "pointer-events-none opacity-50",
                   )}
                 >
                   {primaryLabel}
@@ -93,7 +96,7 @@ function CtaBlock({
                   size="lg"
                   disabled={disabled}
                   onClick={onPrimaryClick}
-                  className="w-full sm:w-auto"
+                  className="w-full active:scale-[0.98] pointer-coarse:min-h-11 sm:w-auto"
                 >
                   {primaryLabel}
                   <ArrowRight
@@ -109,11 +112,14 @@ function CtaBlock({
             {secondaryLabel ? (
               secondaryHref ? (
                 <a
-                  href={secondaryHref}
+                  href={disabled ? undefined : secondaryHref}
+                  aria-disabled={disabled || undefined}
+                  tabIndex={disabled ? -1 : undefined}
                   data-slot="button"
                   className={cn(
                     buttonVariants({ variant: "ghost", size: "lg" }),
-                    "w-full sm:w-auto",
+                    "w-full active:scale-[0.98] pointer-coarse:min-h-11 sm:w-auto",
+                    disabled && "pointer-events-none opacity-50",
                   )}
                 >
                   {secondaryLabel}
@@ -124,7 +130,7 @@ function CtaBlock({
                   size="lg"
                   disabled={disabled}
                   onClick={onSecondaryClick}
-                  className="w-full sm:w-auto"
+                  className="w-full active:scale-[0.98] pointer-coarse:min-h-11 sm:w-auto"
                 >
                   {secondaryLabel}
                 </Button>
@@ -138,7 +144,13 @@ function CtaBlock({
             data-slot="cta-block-meta"
             className="font-dotmatrix text-xs text-muted-foreground"
           >
-            {meta}
+            <span
+              key={typeof meta === "string" || typeof meta === "number" ? String(meta) : "meta"}
+              className="s02-pop-in inline-block"
+              style={{ animationDuration: "200ms" }}
+            >
+              {meta}
+            </span>
           </p>
         ) : null}
       </div>

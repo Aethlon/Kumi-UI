@@ -30,6 +30,15 @@ describe("BigNumber", () => {
     expect(container.querySelector('[data-slot="big-number-delta"]')).toBeNull()
   })
 
+  it("replays the value entrance when the value changes", () => {
+    const { container, rerender } = render(<BigNumber value={100} delta={5} />)
+    const before = container.querySelector('[data-slot="big-number-value"]')
+    expect(before?.className).toContain("s02-dialog-in")
+    rerender(<BigNumber value={250} delta={-2} />)
+    expect(screen.getByText("250")).toBeTruthy()
+    expect(container.querySelector('[data-slot="big-number-delta"]')?.getAttribute("data-tone")).toBe("negative")
+  })
+
   it("passes string values through unchanged", () => {
     render(<BigNumber value="1.2M" />)
     expect(screen.getByText("1.2M")).toBeTruthy()

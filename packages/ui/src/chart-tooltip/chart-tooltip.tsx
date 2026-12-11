@@ -27,9 +27,14 @@ function ChartTooltip({
   return (
     <div
       data-slot="chart-tooltip"
+      data-open
       role="tooltip"
       aria-label={label ? `${label} tooltip` : "Chart values"}
-      className={cn(chartTooltipVariants({ variant, size }), className)}
+      className={cn(
+        chartTooltipVariants({ variant, size }),
+        "data-open:s02-tooltip-in data-closed:s02-tooltip-out motion-reduce:animate-none",
+        className,
+      )}
       {...props}
     >
       {label ? (
@@ -38,7 +43,10 @@ function ChartTooltip({
       {resolvedEntries.length === 0 && !children ? (
         <p className="text-xs font-normal text-muted-foreground">{emptyLabel}</p>
       ) : (
-        <ul className="flex flex-col gap-1">
+        <ul
+          key={resolvedEntries.map((entry) => `${entry.label}:${entry.value}`).join("|")}
+          className="s02-list-in flex flex-col gap-1 motion-reduce:animate-none"
+        >
           {resolvedEntries.map((entry, index) => (
             <li key={`${entry.label}-${index}`} className="flex items-center gap-2">
               <span
@@ -55,7 +63,12 @@ function ChartTooltip({
       {total !== undefined ? (
         <div className="mt-1.5 flex items-center justify-between gap-3 border-t border-border/35 pt-1.5">
           <span className="text-xs font-normal text-muted-foreground">{totalLabel}</span>
-          <span className="font-dotmatrix text-sm tabular-nums">{total}</span>
+          <span
+            key={String(total)}
+            className="s02-pop-in font-dotmatrix text-sm tabular-nums motion-reduce:animate-none"
+          >
+            {total}
+          </span>
         </div>
       ) : null}
       {children}

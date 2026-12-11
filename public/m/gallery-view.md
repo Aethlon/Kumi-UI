@@ -37,6 +37,8 @@ export default GalleryViewExample
 - prefers-reduced-motion is honoured globally, so motion collapses for users who request it.
 - Transitions are eased tweens only — never spring physics.
 
+- Tiles cascade in once on mount; the thumbnail zooms slightly on hover and on keyboard focus, presses at 0.98, and the selected check pops in. All collapse under `prefers-reduced-motion`.
+
 ## When to use
 
 - Dashboards, tables and status readouts.

@@ -51,7 +51,10 @@ function NavDivider({
       {...props}
     >
       {labelAlign !== "start" ? rule("start") : null}
-      <span className="shrink-0 font-dotmatrix text-xs font-normal whitespace-nowrap text-muted-foreground">
+      <span
+        key={labelAlign}
+        className="s02-pop-in shrink-0 font-dotmatrix text-xs font-normal whitespace-nowrap text-muted-foreground motion-reduce:animate-none"
+      >
         {labelContent}
       </span>
       {labelAlign !== "end" ? rule("end") : null}

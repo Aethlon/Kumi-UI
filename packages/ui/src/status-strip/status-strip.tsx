@@ -74,7 +74,13 @@ function StatusStrip({
   const summary = `${percent}% OPERATIONAL`
   const activeIndex = hovered ?? selected ?? cells.length - 1
   const activeDay = cells[activeIndex]
-  const cellHeight = size === "sm" ? "h-6" : size === "lg" ? "h-10" : "h-8"
+  /* 44px tall on touch widths, denser once a fine pointer is available. */
+  const cellHeight =
+    size === "sm"
+      ? "min-h-11 sm:min-h-6"
+      : size === "lg"
+        ? "min-h-11 sm:min-h-10"
+        : "min-h-11 sm:min-h-8"
 
   const describe = (day: StatusStripDay, index: number) => {
     const fallback = new Date(Date.now() - (cells.length - 1 - index) * DAY_MS)
@@ -96,7 +102,12 @@ function StatusStrip({
         </p>
       </div>
 
-      <div role="group" aria-label={`${title}: ${summary}, ${incidents} incidents over ${cells.length} days`} className="flex gap-[3px]">
+      <div className="min-w-0 overflow-x-auto overscroll-x-contain">
+        <div
+          role="group"
+          aria-label={`${title}: ${summary}, ${incidents} incidents over ${cells.length} days`}
+          className="flex min-w-[30rem] gap-[3px]"
+        >
         {cells.map((day, index) => (
           <button
             key={index}
@@ -120,13 +131,14 @@ function StatusStrip({
               onDaySelect?.(day, index)
             }}
             className={cn(
-              "min-w-0 flex-1 rounded-sm transition-[opacity,transform] duration-150 ease-[var(--ease-snappy)] hover:-translate-y-0.5 hover:opacity-80 focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none motion-reduce:transform-none",
+              "min-w-0 flex-1 rounded-sm transition-[opacity,transform] duration-150 ease-[var(--ease-snappy)] hover:-translate-y-0.5 hover:opacity-80 focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none active:scale-[0.97] motion-reduce:transform-none",
               CLASS[day.status],
               cellHeight,
               selected === index && "ring-2 ring-ring/70 ring-offset-1 ring-offset-card",
             )}
           />
         ))}
+        </div>
       </div>
 
       <p aria-live="polite" className="truncate font-dotmatrix text-xs text-muted-foreground tabular-nums">

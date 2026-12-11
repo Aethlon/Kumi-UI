@@ -34,11 +34,32 @@ describe("CalloutStats", () => {
 })
 
 describe("CalloutStats example", () => {
-  it("switches periods", async () => {
+  it("starts on the quarter stage and hands over on press", async () => {
     const { default: Example } = await import("./examples/callout-stats")
-    render(<Example />)
+    const { container } = render(<Example />)
     expect(screen.getByText("28,410")).toBeTruthy()
-    fireEvent.click(screen.getByRole("button", { name: "This month" }))
+    expect(screen.getByText("THIS QUARTER")).toBeTruthy()
+    const stage = container.querySelector("[data-autoplay]")
+    expect(["on", "static"]).toContain(stage?.getAttribute("data-autoplay"))
+    fireEvent.pointerDown(stage as Element)
+    expect(stage?.getAttribute("data-autoplay")).toBe("handed-over")
+  })
+
+  it("staggers cells in and fades values when they change", () => {
+    const stats = [
+      { id: "rev", label: "Revenue", value: 4.2, unit: "M USD" },
+      { id: "users", label: "Active users", value: 28410 },
+    ]
+    const { container, rerender } = render(<CalloutStats stats={stats} />)
+    expect(container.querySelector(".s02-list-in")).toBeTruthy()
+    expect(screen.getByText("28,410").className).toContain("s02-overlay-in")
+    rerender(
+      <CalloutStats
+        stats={stats.map((stat) =>
+          stat.id === "users" ? { ...stat, value: 9612 } : stat,
+        )}
+      />,
+    )
     expect(screen.getByText("9,612")).toBeTruthy()
   })
 })

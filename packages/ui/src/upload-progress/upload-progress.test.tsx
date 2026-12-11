@@ -35,6 +35,29 @@ describe("UploadProgress", () => {
     expect(screen.getByText("63%")).toBeTruthy()
   })
 
+  it("tracks value changes on the progressbar and readout", () => {
+    const { rerender } = render(<UploadProgress value={10} title="Uploading assets" />)
+    expect(screen.getByRole("progressbar").getAttribute("aria-valuenow")).toBe("10")
+
+    rerender(<UploadProgress value={80} title="Uploading assets" />)
+    expect(screen.getByRole("progressbar").getAttribute("aria-valuenow")).toBe("80")
+    expect(screen.getByText("80%")).toBeTruthy()
+  })
+
+  it("announces paused with a printed word and keeps Cancel; error hides Cancel", () => {
+    const onCancel = vi.fn()
+    const { container, rerender } = render(
+      <UploadProgress value={35} status="paused" onCancel={onCancel} />,
+    )
+    expect(screen.getByText("PAUSED")).toBeTruthy()
+    expect(container.querySelector('[data-status="paused"]')).toBeTruthy()
+    expect(screen.getByRole("button", { name: "Cancel upload" })).toBeTruthy()
+
+    rerender(<UploadProgress value={35} status="error" onCancel={onCancel} />)
+    expect(screen.queryByRole("button", { name: "Cancel upload" })).toBeNull()
+    expect(screen.getByText("FAILED")).toBeTruthy()
+  })
+
   describe("micro-interactions", () => {
     afterEach(() => {
       vi.useRealTimers()

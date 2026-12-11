@@ -101,7 +101,7 @@ function NextSteps({
           {emptyLabel}
         </p>
       ) : (
-        <ol className="grid gap-1.5">
+        <ol className="s02-list-in grid gap-1.5">
           {steps.map((step, index) => {
             const isDone = currentCompleted.includes(step.id)
             return (

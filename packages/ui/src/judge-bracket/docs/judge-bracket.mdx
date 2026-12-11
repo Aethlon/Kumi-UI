@@ -60,6 +60,12 @@ export default function JudgeBracketDemo() {
 - prefers-reduced-motion is honoured globally, so motion collapses for users who request it.
 - Transitions are eased tweens only — never spring physics.
 
+## Motion & touch
+
+- Match buttons are at least 44px tall with 200ms `--ease-snappy` press feedback; score bars tween `width` 300ms `--ease-smooth` on mount, and the detail panel re-stages with `s02-dialog-in` whenever the selected match changes.
+- The winner carries an emerald dot plus an sr-only "Winner:" label and the printed ADVANCES badge — never colour alone. Scores are always printed numbers.
+- Selection can be controlled (`selectedId` / `onSelectMatch`) or uncontrolled (`defaultSelectedId`). The example autoplays the selection every 2.6s, pauses on hover/focus, hands over permanently on interaction, and stays static under reduced motion.
+
 ## When to use
 
 - What the agent knows, spends and retrieves.

@@ -33,7 +33,7 @@ function renderInline(text: string, keyPrefix: string): React.ReactNode[] {
           href={link[2]}
           target={link[2].startsWith("http") ? "_blank" : undefined}
           rel="noreferrer"
-          className="text-brand underline-offset-4 hover:underline"
+          className="rounded-sm text-brand underline-offset-4 transition-[color,text-decoration-color] duration-150 ease-[var(--ease-snappy)] outline-none hover:underline focus-visible:ring-3 focus-visible:ring-ring/50 active:text-foreground motion-reduce:transition-none"
         >
           {link[1]}
         </a>
@@ -126,14 +126,14 @@ function MarkdownRenderer({
       i += 1
     }
     blocks.push(
-      <p key={key++} className="text-sm leading-relaxed font-normal text-muted-foreground">
+      <p key={key++} className="text-sm leading-relaxed font-normal break-words text-muted-foreground">
         {renderInline(paragraph.join(" "), `p${key}`)}
       </p>,
     )
   }
 
   return (
-    <div data-slot="markdown-renderer" className={cn("grid w-full max-w-2xl gap-3", className)}>
+    <div data-slot="markdown-renderer" className={cn("s02-list-in grid w-full max-w-2xl min-w-0 gap-3", className)}>
       {blocks}
     </div>
   )

@@ -2,6 +2,7 @@ import { fireEvent, render, screen } from "@testing-library/react"
 import { describe, expect, it, vi } from "vitest"
 
 import { AuditCardPro } from "./audit-card-pro"
+import Example from "./examples/audit-card-pro"
 
 const base = {
   actor: { name: "Mara Jensen", role: "Data steward", initials: "MJ" },
@@ -37,8 +38,30 @@ describe("AuditCardPro", () => {
     expect(screen.getByText(/Flagged for review/)).toBeTruthy()
   })
 
+  it("sizes the verify control for touch and pops the verified check", () => {
+    const { container } = render(<AuditCardPro {...base} />)
+    const button = screen.getByRole("button", { name: /Verify hash/ })
+    expect(button.className).toContain("min-h-11")
+    expect(button.className).toContain("active:scale-[0.98]")
+    fireEvent.click(button)
+    expect(container.querySelector(".s02-check-pop")).toBeTruthy()
+    expect(screen.getByText("CHAIN INTACT").className).toContain("s02-overlay-in")
+  })
+
   it("starts verified when status is verified", () => {
     const { container } = render(<AuditCardPro {...base} status="verified" />)
     expect(container.querySelector('[data-status="verified"]')).toBeTruthy()
+  })
+})
+
+describe("AuditCardProExample", () => {
+  it("hands over the loop when a hash is verified", () => {
+    const { container } = render(<Example />)
+    expect(screen.getByText("UNVERIFIED ENTRY")).toBeTruthy()
+    fireEvent.click(screen.getByRole("button", { name: /Verify hash/ }))
+    expect(screen.getByText("CHAIN INTACT")).toBeTruthy()
+    expect(container.querySelector("[data-autoplay]")?.getAttribute("data-autoplay")).toBe(
+      "handed-over",
+    )
   })
 })

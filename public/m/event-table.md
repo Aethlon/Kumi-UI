@@ -82,3 +82,7 @@ export function EventTableExample() {
 
 - [`expandable-rows`](#/docs/expandable-rows) — Expandable Rows
 - [`export-table`](#/docs/export-table) — Export Table
+
+## Interaction upgrade
+
+- Body rows stage in with `s02-list-in` whenever the stream length changes; kind badges pair reactive hues with printed kind words. The example autoplays appending a calm 2.6s event stream (then resets) and hands over on interaction.

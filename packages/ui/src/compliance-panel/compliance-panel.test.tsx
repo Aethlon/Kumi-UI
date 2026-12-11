@@ -42,6 +42,28 @@ describe("CompliancePanel", () => {
     expect(onControlSelect).toHaveBeenCalledWith(expect.objectContaining({ id: "c1" }))
   })
 
+  it("marks the active filter with aria-pressed", () => {
+    render(<CompliancePanel controls={controls} />)
+    const all = screen.getByRole("button", { name: "ALL" })
+    const fail = screen.getByRole("button", { name: "FAIL" })
+    expect(all.getAttribute("aria-pressed")).toBe("true")
+    expect(fail.getAttribute("aria-pressed")).toBe("false")
+    fireEvent.click(fail)
+    expect(fail.getAttribute("aria-pressed")).toBe("true")
+    expect(all.getAttribute("aria-pressed")).toBe("false")
+  })
+
+  it("updates the score readout when a control is remediated", () => {
+    const { rerender } = render(<CompliancePanel controls={controls} />)
+    expect(screen.getByText(/1\/4 PASS/)).toBeTruthy()
+    const remediated = controls.map((control) =>
+      control.id === "c2" ? { ...control, status: "pass" as const } : control,
+    )
+    rerender(<CompliancePanel controls={remediated} />)
+    expect(screen.getByText(/2\/4 PASS/)).toBeTruthy()
+    expect(screen.getByRole("progressbar").getAttribute("aria-valuenow")).toBe("50")
+  })
+
   it("exposes data-slot", () => {
     const { container } = render(<CompliancePanel controls={controls} />)
     expect(container.querySelector('[data-slot="compliance-panel"]')).toBeTruthy()

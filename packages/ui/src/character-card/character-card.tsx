@@ -148,7 +148,7 @@ function CharacterCard({
             data-slot="character-card-mood"
             aria-label={`Mood: ${moodText}. Activate to change mood`}
             onClick={() => onMoodChange(mood)}
-            className="inline-flex h-7 shrink-0 items-center gap-1.5 rounded-lg border border-border/35 bg-card px-2 transition-[background-color,color,transform] duration-200 ease-[var(--ease-snappy)] outline-none hover:-translate-y-px hover:bg-accent focus-visible:ring-3 focus-visible:ring-ring/50 motion-reduce:transform-none"
+            className="inline-flex h-7 shrink-0 items-center gap-1.5 rounded-lg border border-border/35 bg-card px-2 transition-[background-color,color,transform] duration-200 ease-[var(--ease-snappy)] outline-none pointer-coarse:min-h-11 hover:-translate-y-px hover:bg-accent focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-[0.98] motion-reduce:transform-none"
           >
             {moodDot}
           </button>
@@ -190,10 +190,15 @@ function CharacterCard({
                   setEditing(false)
                 }
               }}
-              className="h-8 w-full rounded-lg border border-border/35 bg-background px-2 text-sm font-normal text-foreground transition-colors duration-200 ease-[var(--ease-snappy)] outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
+              className="s02-reveal h-8 w-full rounded-lg border border-border/35 bg-background px-2 text-sm font-normal text-foreground transition-colors duration-200 ease-[var(--ease-snappy)] outline-none pointer-coarse:min-h-11 focus-visible:ring-3 focus-visible:ring-ring/50"
             />
           ) : (
-            <p data-slot="character-card-name" className="truncate text-base font-normal tracking-tight text-foreground">
+            <p
+              key={displayName}
+              data-slot="character-card-name"
+              className="s02-reveal truncate text-base font-normal tracking-tight text-foreground"
+              style={{ animationDuration: "200ms" }}
+            >
               {displayName}
             </p>
           )}
@@ -228,7 +233,11 @@ function CharacterCard({
                 onClick={() => toggleTrait(trait)}
                 className={characterTraitChipVariants({ active: isActive })}
               >
-                {isActive ? <CheckIcon className="size-3 shrink-0" aria-hidden="true" /> : null}
+                {isActive ? (
+                  <span key="check" className="s02-check-pop flex shrink-0" style={{ animationDuration: "200ms" }}>
+                    <CheckIcon className="size-3 shrink-0" aria-hidden="true" />
+                  </span>
+                ) : null}
                 {trait}
               </button>
             )
@@ -246,11 +255,11 @@ function CharacterCard({
           </span>
           {editable ? (
             editing ? (
-              <span className="inline-flex shrink-0 items-center gap-1.5">
-                <Button type="button" variant="ghost" size="sm" onClick={() => setEditing(false)}>
+              <span className="s02-pop-in inline-flex shrink-0 items-center gap-1.5" style={{ animationDuration: "200ms" }}>
+                <Button type="button" variant="ghost" size="sm" onClick={() => setEditing(false)} className="pointer-coarse:min-h-11 active:scale-[0.98]">
                   Cancel
                 </Button>
-                <Button type="button" size="sm" onClick={saveName}>
+                <Button type="button" size="sm" onClick={saveName} className="pointer-coarse:min-h-11 active:scale-[0.98]">
                   Save
                 </Button>
               </span>
@@ -259,7 +268,7 @@ function CharacterCard({
                 type="button"
                 variant="secondary"
                 size="sm"
-                className="shrink-0"
+                className="shrink-0 pointer-coarse:min-h-11 active:scale-[0.98]"
                 onClick={startEditing}
                 aria-label={`Edit ${displayName}`}
               >

@@ -45,3 +45,9 @@ import { SecondaryNav, SecondaryNavItem } from "@kumi/ui/secondary-nav"
 
 - Do keep the trailing slot to a short meta readout or one action.
 - Don't duplicate the primary header nav here — secondary means section routes only.
+
+## Interaction
+
+- Items are at least 44px tall and tween color/border/background over 200ms `--ease-snappy` across hover, focus and active states (never hover-only); the active item keeps its printed label, `aria-current="page"` and foreground underline.
+- The link list scrolls inside its own box with the trailing slot pinned, so nothing overflows at 390px.
+- The example autoplays the active section every 2.6s, pauses on hover/focus, and hands over permanently on first interaction.

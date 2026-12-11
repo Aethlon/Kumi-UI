@@ -30,6 +30,14 @@ describe("ConversationSkeleton", () => {
     expect(container.querySelectorAll('[data-slot="message-skeleton"]').length).toBe(1)
   })
 
+  it("announces busy state and enters with a motion-safe fade", () => {
+    const { container } = render(<ConversationSkeleton messages={1} />)
+    const root = container.querySelector('[data-slot="conversation-skeleton"]')
+    expect(root?.getAttribute("aria-busy")).toBe("true")
+    expect(root?.className).toContain("motion-safe:s02-dialog-in")
+    expect(root?.className).toContain("motion-reduce:transition-none")
+  })
+
   it("quiet variant drops the border chrome", () => {
     expect(conversationSkeletonVariants({ variant: "quiet" })).toContain("border-transparent")
     expect(conversationSkeletonVariants({ variant: "quiet" })).not.toContain("font-bold")

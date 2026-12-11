@@ -50,6 +50,10 @@ export default function CalendarDemo() {
 
 ## Motion
 
+- Day cells and month-nav buttons are 44px touch targets below `sm` (32px from `sm` up), press at `active:scale-[0.98]`, and tween background/color over 150ms `--ease-snappy`; the seven-column grid fits a 390px viewport.
+- Selection keeps the brand fill on the cell button plus DayPicker's `aria-pressed`/`aria-current` state �?" colour is never the only signal, and today still carries its brand dot.
+- The example autoplays selected dates every 2.6s, pauses on hover/focus, and hands over permanently on first interaction.
+
 - Focus and hover transitions run at duration-micro with ease-snappy; invalid state swaps the ring, not the layout.
 - No layout shift on state change — color and shadow only.
 - prefers-reduced-motion is honoured globally, so motion collapses for users who request it.

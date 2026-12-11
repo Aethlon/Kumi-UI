@@ -46,4 +46,12 @@ describe("EntityCard", () => {
     fireEvent.click(screen.getByText("Berlin"))
     expect(screen.getByText(/SELECTED #E-2210/)).toBeTruthy()
   })
+
+  it("example hands over permanently on pointer interaction", () => {
+    const { container } = render(<Example />)
+    const stage = container.querySelector("[data-autoplay]")
+    expect(stage?.getAttribute("data-autoplay")).toBe("static")
+    fireEvent.pointerDown(stage as Element)
+    expect(stage?.getAttribute("data-autoplay")).toBe("handed-over")
+  })
 })

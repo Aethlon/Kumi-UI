@@ -36,6 +36,7 @@ function RailToggle({
     <Button
       type="button"
       data-slot="rail-toggle"
+      data-state={current ? "expanded" : "collapsed"}
       id={id}
       variant={variant === "quiet" ? "ghost" : "outline"}
       size={size === "sm" ? "sm" : showLabel ? "default" : "icon"}

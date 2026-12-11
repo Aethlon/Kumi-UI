@@ -45,6 +45,12 @@ export default function LatencyIndicatorDemo() {
 - prefers-reduced-motion is honoured globally, so motion collapses for users who request it.
 - Transitions are eased tweens only — never spring physics.
 
+## Motion & touch
+
+- Sample bars stage in once (`s02-list-in`, ≤300ms stagger) and tween their height 300ms `--ease-smooth` when values change; p50/p95 numbers fade to the new value with `s02-dialog-in`. Everything renders at its final state under reduced motion.
+- Amber appears only on the p95 value and its bar, always beside the printed "p95 elevated — over 2× p50" status line (or the calm "p95 within range" line with its emerald dot).
+- The example autoplays three sample stages every 2.6s, pauses on hover/focus, hands over permanently on interaction, and stays static under reduced motion.
+
 ## When to use
 
 - What the agent knows, spends and retrieves.

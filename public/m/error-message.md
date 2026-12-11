@@ -46,9 +46,8 @@ import { ErrorMessage } from "@kumi/ui/error-message"
 
 ## Accessibility
 
-- The copy is wrapped in `role="alert"`, so the failure is announced.
-- The retry action is a real button with a visible focus ring.
-- Meaning is carried by the words, not the icon or tint alone.
+- The copy is wrapped in `role="alert"`, so the failure is announced, opening with a screen-reader severity word (`Error:` for the destructive tone, `Heads up:` for `muted`) so the tone is never colour alone.
+- The retry action is a real button with a visible focus ring, a 44px touch target, and an eased background tween across hover/focus/active.
 
 ## Do / Don't
 

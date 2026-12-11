@@ -45,6 +45,12 @@ import { UnitSelect } from "@kumi/ui/unit-select"
 - Codes and offsets are dotmatrix text, never colour alone, and highlighted items use `data-highlighted` styling.
 - Motion is an eased tween only and collapses under `prefers-reduced-motion`.
 
+## Motion
+
+- The popup is the shared Base UI select surface: `s02-menu-in`/`s02-menu-out` on `data-open`/`data-closed`, items staggered with `s02-list-in`, and `data-highlighted` hover/focus styling (150ms `--ease-snappy`).
+- The symbol readout pops over 200ms when the selection changes (`unit-select-readout`, `data-value`), sits behind a brand dot, and is announced with `aria-live="polite"`.
+- Everything collapses to the instant end state under `prefers-reduced-motion`.
+
 ## Do / Don't
 
 - Do pass your own `options` when the domain list differs; values stay stable strings.

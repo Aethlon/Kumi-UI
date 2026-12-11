@@ -24,9 +24,24 @@ describe("SignupForm", () => {
     render(<SignupForm />)
     fireEvent.change(screen.getByLabelText("Password"), { target: { value: "Password1!" } })
     expect(screen.getByText("Strong")).toBeTruthy()
-    expect(
-      screen.getByRole("progressbar", { name: "Password strength" }).getAttribute("aria-valuenow"),
-    ).toBe("4")
+    const meter = screen.getByRole("progressbar", { name: "Password strength" })
+    expect(meter.getAttribute("aria-valuenow")).toBe("4")
+    expect(meter.getAttribute("data-strength")).toBe("4")
+    expect(meter.getAttribute("aria-valuetext")).toBe("Strong")
+  })
+
+  it("reveals field errors through the grid-rows message container", () => {
+    const { container } = render(<SignupForm />)
+    const messages = [...container.querySelectorAll('[data-slot="signup-form-message"]')] as HTMLElement[]
+    expect(messages.length).toBeGreaterThanOrEqual(5)
+    expect(messages.every((message) => message.getAttribute("data-open") === null)).toBe(true)
+    fireEvent.click(screen.getByRole("button", { name: /Create account/ }))
+    expect(messages.some((message) => message.getAttribute("data-open") === "true")).toBe(true)
+  })
+
+  it("renders the living example with an autoplay state", () => {
+    const { container } = render(<Example />)
+    expect(container.querySelector("[data-autoplay]")).toBeTruthy()
   })
 
   it("rejects a mismatched confirmation and unchecked terms", () => {
@@ -50,7 +65,7 @@ describe("SignupForm", () => {
 
   it("creates the account on a valid submit", () => {
     const onSubmit = vi.fn()
-    render(<SignupForm onSubmit={onSubmit} />)
+    const { container } = render(<SignupForm onSubmit={onSubmit} />)
     fillValidForm()
     fireEvent.click(screen.getByRole("checkbox", { name: /I agree to the/ }))
     fireEvent.click(screen.getByRole("button", { name: /Create account/ }))
@@ -61,5 +76,8 @@ describe("SignupForm", () => {
     })
     expect(screen.getByText("Account created")).toBeTruthy()
     expect(screen.getByText("miko@workspace.com")).toBeTruthy()
+    const success = container.querySelector('[data-slot="signup-form"]') as HTMLElement
+    expect(success.getAttribute("data-state")).toBe("success")
+    expect(success.className).toContain("s02-pop-in")
   })
 })

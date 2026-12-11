@@ -12,10 +12,25 @@ const ENTRIES = [
 
 describe("NetworkLog", () => {
   it("renders rows with status tones and expands detail", () => {
-    render(<NetworkLog entries={ENTRIES} />)
-    fireEvent.click(screen.getByRole("button", { name: /\/api\/orders/ }))
-    expect(screen.getByText("duration")).toBeTruthy()
-    expect(screen.getByText("1.0 KB")).toBeTruthy()
+    const { container } = render(<NetworkLog entries={ENTRIES} />)
+    const toggle = screen.getByRole("button", { name: /\/api\/orders/ })
+    const controlsId = toggle.getAttribute("aria-controls") as string
+    const reveal = document.getElementById(controlsId) as HTMLElement
+    expect(toggle.getAttribute("aria-expanded")).toBe("false")
+    expect(reveal.getAttribute("data-state")).toBe("closed")
+    expect(reveal.className).toContain("[grid-template-rows:0fr]")
+    expect(reveal.hasAttribute("inert")).toBe(true)
+
+    fireEvent.click(toggle)
+    expect(toggle.getAttribute("aria-expanded")).toBe("true")
+    expect(reveal.getAttribute("data-state")).toBe("open")
+    expect(reveal.className).toContain("[grid-template-rows:1fr]")
+    expect(reveal.hasAttribute("inert")).toBe(false)
+    expect(reveal.textContent).toContain("duration")
+    expect(reveal.textContent).toContain("1.0 KB")
+    expect(toggle.className).toContain("min-h-11")
+    expect(reveal.parentElement?.getAttribute("data-expanded")).toBe("true")
+    expect(container.querySelector("svg.rotate-90")).toBeTruthy()
   })
 
   it("filters by status class and pauses the live indicator", () => {
@@ -30,10 +45,13 @@ describe("NetworkLog", () => {
     expect(onSelectEntry).toHaveBeenCalled()
   })
 
-  it("example appends entries live", () => {
-    render(<Example />)
-    fireEvent.click(screen.getByRole("button", { name: "Append a health check" }))
-    expect(screen.getAllByText("/api/health").length).toBeGreaterThan(0)
+  it("example stays static under reduced motion and hands over on interaction", () => {
+    const { container } = render(<Example />)
+    const stage = container.querySelector("[data-autoplay]")
+    expect(stage?.getAttribute("data-autoplay")).toBe("static")
+    expect(screen.getByText("/api/orders?limit=20")).toBeTruthy()
     expect(networkLogVariants()).toContain("bg-card")
+    fireEvent.pointerDown(stage as Element)
+    expect(stage?.getAttribute("data-autoplay")).toBe("handed-over")
   })
 })

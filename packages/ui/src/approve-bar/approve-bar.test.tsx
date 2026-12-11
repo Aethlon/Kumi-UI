@@ -31,10 +31,13 @@ describe("ApproveBar", () => {
     expect(screen.getByText("Required approvals met")).toBeTruthy()
   })
 
-  it("advances approvals from the interactive example", () => {
-    render(<ApproveBarExample />)
+  it("living example starts pending, stays static under reduced motion, and hands over on pointer interaction", () => {
+    const { container } = render(<ApproveBarExample />)
     expect(screen.getByText("1 more approval needed")).toBeTruthy()
-    fireEvent.click(screen.getByRole("button", { name: "Next reviewer approves" }))
-    expect(screen.getByText("Required approvals met")).toBeTruthy()
+    const stage = container.querySelector("[data-autoplay]")
+    // tests/setup.ts reports prefers-reduced-motion in jsdom, so the loop is static there.
+    expect(stage?.getAttribute("data-autoplay")).toBe("static")
+    fireEvent.pointerDown(stage as Element)
+    expect(stage?.getAttribute("data-autoplay")).toBe("handed-over")
   })
 })

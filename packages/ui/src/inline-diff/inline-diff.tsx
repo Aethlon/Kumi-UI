@@ -88,6 +88,7 @@ function InlineDiff({
     <div
       data-slot="inline-diff"
       data-interactive={interactive}
+      data-resolved={resolved.size}
       className={cn(
         "w-full max-w-xl rounded-2xl bg-card shadow-[var(--shadow-card)]",
         className,
@@ -142,7 +143,7 @@ function InlineDiff({
               }
               onClick={() => cycle(index)}
               className={cn(
-                "rounded px-0.5 transition-colors duration-200 ease-[var(--ease-snappy)] focus-visible:ring-2 focus-visible:ring-ring/50 focus-visible:outline-none",
+                "rounded px-0.5 transition-[color,background-color,opacity] duration-200 ease-[var(--ease-snappy)] hover:bg-accent/70 focus-visible:bg-accent/70 focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none active:opacity-70 motion-reduce:transition-none",
                 chunkClassName(segment.kind, state),
               )}
             >
@@ -155,15 +156,17 @@ function InlineDiff({
       {interactive ? (
         <div className="flex items-center gap-3 px-5 pt-3 pb-4">
           <span className="font-dotmatrix text-xs text-muted-foreground">
-            {accepted.size}/{total} accepted
-            {resolved.size > 0 ? ` · ${resolved.size} resolved` : ""}
+            <span key={`${accepted.size}-${resolved.size}`} className="s02-pop-in inline-block tabular-nums motion-reduce:animate-none">
+              {accepted.size}/{total} accepted
+              {resolved.size > 0 ? ` · ${resolved.size} resolved` : ""}
+            </span>
           </span>
           <button
             type="button"
             onClick={reset}
             disabled={resolved.size === 0}
             className={cn(
-              "ml-auto rounded-lg bg-secondary px-3 py-1.5 text-xs font-normal text-secondary-foreground shadow-[var(--shadow-surface)] transition-[transform,background-color,color] duration-200 ease-[var(--ease-snappy)]",
+              "ml-auto min-h-11 rounded-lg bg-secondary px-3 py-1.5 text-xs font-normal text-secondary-foreground shadow-[var(--shadow-surface)] transition-[transform,background-color,color] duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none",
               "hover:scale-[1.015] hover:bg-accent active:scale-[0.985] disabled:pointer-events-none disabled:opacity-50 disabled:hover:scale-100",
               "focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none",
             )}

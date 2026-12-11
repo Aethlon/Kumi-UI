@@ -32,8 +32,51 @@ const columns: FooterNavColumn[] = [
   },
 ]
 
+const LINK_IDS = columns.flatMap((column) => column.links.map((link) => link.id))
+
+/* Living preview: a calm autoplay that cycles the active footer link. It pauses
+   on hover/focus, hands over permanently on the first user interaction, and
+   stays static under prefers-reduced-motion. */
+function useLivingLoop(step: () => void, intervalMs = 2600) {
+  const [paused, setPaused] = React.useState(false)
+  const [handedOver, setHandedOver] = React.useState(false)
+  const stepRef = React.useRef(step)
+  stepRef.current = step
+  const reduceMotion =
+    typeof window !== "undefined" &&
+    !!window.matchMedia?.("(prefers-reduced-motion: reduce)").matches
+
+  React.useEffect(() => {
+    if (paused || handedOver || reduceMotion) return
+    const timer = window.setInterval(() => stepRef.current(), intervalMs)
+    return () => window.clearInterval(timer)
+  }, [paused, handedOver, reduceMotion, intervalMs])
+
+  return {
+    "data-autoplay": handedOver
+      ? "handed-over"
+      : reduceMotion
+        ? "static"
+        : paused
+          ? "paused"
+          : "on",
+    onMouseEnter: () => setPaused(true),
+    onMouseLeave: () => setPaused(false),
+    onFocus: () => setPaused(true),
+    onBlur: () => setPaused(false),
+    onPointerDown: () => setHandedOver(true),
+    onKeyDown: () => setHandedOver(true),
+  }
+}
+
 export default function FooterNavDemo() {
   const [current, setCurrent] = React.useState("pricing")
+  const loop = useLivingLoop(() => {
+    setCurrent((id) => {
+      const index = LINK_IDS.indexOf(id)
+      return LINK_IDS[(index + 1) % LINK_IDS.length]!
+    })
+  })
 
   const withActive = columns.map((column) => ({
     ...column,
@@ -41,7 +84,7 @@ export default function FooterNavDemo() {
   }))
 
   return (
-    <div className="grid w-full gap-4">
+    <div {...loop} className="grid w-full gap-4">
       <FooterNav
         columns={withActive}
         onNavigate={(link, event) => {

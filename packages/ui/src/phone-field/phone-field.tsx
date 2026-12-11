@@ -102,7 +102,7 @@ export function validatePhoneNumber(number: string): boolean {
 
 const labelClassName = "font-normal normal-case tracking-normal"
 const selectItemClassName =
-  "data-highlighted:bg-accent data-highlighted:text-foreground data-highlighted:translate-x-0.5 hover:bg-accent/80 hover:text-foreground transition-[background-color,color,transform] duration-150 ease-[var(--ease-snappy)]"
+  "min-h-11 transition-[background-color,color,transform] duration-150 ease-[var(--ease-snappy)] motion-reduce:transition-none data-highlighted:bg-accent data-highlighted:text-foreground data-highlighted:translate-x-0.5 hover:bg-accent/80 hover:text-foreground active:scale-[0.98]"
 
 function PhoneField({
   label = "Phone",
@@ -162,6 +162,7 @@ function PhoneField({
     <div
       data-slot="phone-field"
       data-disabled={disabled || undefined}
+      data-valid={valid || undefined}
       className={cn(phoneFieldVariants({ size }), className)}
     >
       <Label htmlFor={numberId} className={labelClassName}>
@@ -171,7 +172,7 @@ function PhoneField({
         <Select value={current.countryCode} disabled={disabled} onValueChange={handleCountryChange}>
           <SelectTrigger
             size={size === "sm" ? "sm" : "default"}
-            className="w-28 shrink-0"
+            className="min-h-11 w-28 shrink-0 touch-manipulation transition-[background-color,border-color,color,transform] duration-150 ease-[var(--ease-snappy)] active:scale-[0.98] motion-reduce:transition-none sm:min-h-9"
             aria-label="Country calling code"
           >
             <PhoneIcon size={16} weight="light" aria-hidden="true" className="shrink-0 text-muted-foreground" />
@@ -207,7 +208,7 @@ function PhoneField({
           disabled={disabled}
           autoComplete="tel-national"
           inputMode="tel"
-          className="min-w-0 flex-1"
+          className="min-h-11 min-w-0 flex-1 sm:min-h-9"
           aria-invalid={showError || undefined}
           aria-describedby={showError ? errorId : undefined}
           onChange={(event) => update({ ...current, number: formatPhoneNumber(event.target.value) })}
@@ -215,11 +216,23 @@ function PhoneField({
         />
       </div>
       {showError ? (
-        <p id={errorId} role="alert" className="text-xs font-normal text-destructive">
+        <p
+          key="error"
+          id={errorId}
+          role="alert"
+          className="s02-pop-in w-fit text-xs font-normal text-destructive"
+          style={{ animationDuration: "200ms" }}
+        >
           Enter 7 to 15 digits for the phone number.
         </p>
       ) : showReadout && valid ? (
-        <p data-slot="phone-field-readout" aria-live="polite" className="font-dotmatrix text-xs text-muted-foreground">
+        <p
+          key={`${current.dialCode} ${current.number}`}
+          data-slot="phone-field-readout"
+          aria-live="polite"
+          className="s02-pop-in w-fit font-dotmatrix text-xs text-muted-foreground"
+          style={{ animationDuration: "200ms" }}
+        >
           {current.dialCode} {formatPhoneNumber(current.number)} · {current.countryCode}
         </p>
       ) : null}

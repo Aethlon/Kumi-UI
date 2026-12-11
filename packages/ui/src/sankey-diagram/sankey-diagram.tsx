@@ -1,4 +1,4 @@
-import { useState } from "react"
+import { useEffect, useState } from "react"
 
 import { cn } from "@kumi/utils"
 
@@ -52,6 +52,11 @@ function SankeyDiagram({
   ...props
 }: SankeyDiagramProps & SankeyDiagramVariantProps) {
   const [highlighted, setHighlighted] = useState<number | null>(null)
+  const [mounted, setMounted] = useState(false)
+  useEffect(() => {
+    const frame = requestAnimationFrame(() => setMounted(true))
+    return () => cancelAnimationFrame(frame)
+  }, [])
 
   const sources: string[] = []
   const targets: string[] = []
@@ -138,7 +143,10 @@ function SankeyDiagram({
             role="img"
             aria-label={label}
             viewBox={`0 0 ${W} ${H}`}
-            className="h-auto w-full"
+            className={cn(
+              "h-auto w-full transition-opacity duration-300 ease-[var(--ease-smooth)] motion-reduce:transition-none motion-reduce:opacity-100",
+              mounted ? "opacity-100" : "opacity-0",
+            )}
             data-slot="sankey-diagram-svg"
           >
             {bands.map((band, index) => {
@@ -158,6 +166,12 @@ function SankeyDiagram({
                   onFocus={() => setActive(index)}
                   onBlur={() => setActive(null)}
                   onClick={() => setActive(index)}
+                  onKeyDown={(event) => {
+                    if (event.key === "Enter" || event.key === " ") {
+                      event.preventDefault()
+                      setActive(index)
+                    }
+                  }}
                   className="cursor-pointer transition-opacity duration-200 ease-[var(--ease-snappy)] outline-none focus-visible:outline-2 focus-visible:outline-ring motion-reduce:transition-none"
                   opacity={dimmed ? 0.35 : 1}
                 >
@@ -214,7 +228,7 @@ function SankeyDiagram({
             ))}
           </ul>
           {showLegend ? (
-            <div className="flex flex-wrap items-center gap-1.5" aria-label="Sankey diagram legend">
+            <div className="s02-list-in flex flex-wrap items-center gap-1.5" aria-label="Sankey diagram legend">
               {sourceNodes.map((node, index) => {
                 const linkIndex = firstLinkForSource(node.label)
                 return (
@@ -230,7 +244,7 @@ function SankeyDiagram({
                     onFocus={() => setActive(linkIndex >= 0 ? linkIndex : null)}
                     onBlur={() => setActive(null)}
                     onClick={() => setActive(linkIndex >= 0 ? linkIndex : null)}
-                    className="inline-flex max-w-full items-center gap-1.5 rounded-md px-1.5 py-1 text-xs font-normal text-muted-foreground transition-colors duration-150 ease-[var(--ease-snappy)] outline-none hover:bg-accent hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 motion-reduce:transition-none"
+                    className="inline-flex min-h-11 max-w-full items-center gap-1.5 rounded-md px-2.5 py-2 text-xs font-normal text-muted-foreground transition-[background-color,color,transform] duration-150 ease-[var(--ease-snappy)] outline-none hover:bg-accent hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-[0.98] active:bg-accent motion-reduce:transition-none"
                   >
                     <span
                       aria-hidden

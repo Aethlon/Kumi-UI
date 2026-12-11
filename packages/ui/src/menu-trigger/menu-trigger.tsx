@@ -1,3 +1,5 @@
+import * as React from "react"
+
 import { cn } from "@kumi/utils"
 import { ChevronDownIcon } from "@kumi/icons"
 
@@ -31,9 +33,10 @@ function MenuTrigger({
   size = "md",
   ...props
 }: MenuTriggerProps & MenuTriggerVariantProps) {
+  const [open, setOpen] = React.useState(false)
   return (
     <div data-slot="menu-trigger" className={cn(menuTriggerVariants({ variant, size }), className)} {...props}>
-      <DropdownMenu>
+      <DropdownMenu open={open} onOpenChange={setOpen}>
         <DropdownMenuTrigger
           aria-label={label}
           disabled={disabled}
@@ -41,15 +44,23 @@ function MenuTrigger({
         >
           {icon}
           <span className="max-w-44 truncate">{label}</span>
-          {chevron ? <ChevronDownIcon className="ml-auto text-muted-foreground" /> : null}
+          {chevron ? (
+            <ChevronDownIcon
+              className={cn(
+                "ml-auto text-muted-foreground transition-transform duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none",
+                open && "rotate-180",
+              )}
+            />
+          ) : null}
         </DropdownMenuTrigger>
-        <DropdownMenuContent align={align} side={side} className="min-w-48">
+        <DropdownMenuContent align={align} side={side} className="min-w-48 max-w-[calc(100vw-2rem)]">
           {menuLabel ? <DropdownMenuLabel>{menuLabel}</DropdownMenuLabel> : null}
           {items.map((item) => (
             <DropdownMenuItem
               key={item.id}
               variant={item.destructive ? "destructive" : "default"}
               disabled={item.disabled}
+              className="min-h-11 sm:min-h-9"
               onClick={() => onSelect?.(item.id, item)}
             >
               {item.icon}

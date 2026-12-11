@@ -34,6 +34,12 @@ Native select elements keep full keyboard and screen-reader support. The child s
 - Do: pair every instance with a visible label and keep selections announced by the control itself.
 - Do not: remove the focus-visible ring, or rely on color alone to convey the selected state.
 
+## Motion & touch
+
+- Both selects are 44px touch targets below `sm` (`min-h-11 sm:min-h-0`) with hover/focus tweens; the child select fades to its disabled styling until a parent is chosen.
+- The `role="status"` path readout restages with `s02-pop-in` whenever the parent/child pair changes, so the eye can follow the reset.
+- The example autoplays parent/child stages every 2.6s, pauses on hover/focus, and hands over on first interaction.
+
 ## Do / Don't
 
 - Do keep `options` short enough to scan on a 390px viewport, or filter them.

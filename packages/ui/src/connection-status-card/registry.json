@@ -9,7 +9,7 @@
   "status": "stable",
   "files": [
     {
-      "path": "packages/ui/src/intelligence/connection-status-card/connection-status-card.tsx",
+      "path": "packages/ui/src/connection-status-card/connection-status-card.tsx",
       "type": "registry:ui"
     }
   ],

@@ -77,6 +77,8 @@ function SlaMeter({
     <div
       data-slot="sla-meter"
       data-tone={fillTone}
+      data-meeting={meeting || undefined}
+      data-target={safeTarget}
       className={cn(slaMeterVariants({ variant, size }), className)}
       {...props}
     >
@@ -94,7 +96,12 @@ function SlaMeter({
           {clamped.toFixed(2)}
           <span className="text-base text-muted-foreground">%</span>
         </p>
-        <p className={cn("text-xs font-normal whitespace-nowrap", meeting ? "text-muted-foreground" : "text-rx-rose")}>
+        <p className="inline-flex items-center gap-1.5 text-xs font-normal whitespace-nowrap text-foreground transition-colors duration-150 ease-[var(--ease-snappy)] motion-reduce:transition-none">
+          <span
+            aria-hidden
+            data-status-dot
+            className={cn("size-1.5 shrink-0 rounded-full", meeting ? "bg-brand" : "bg-rx-rose")}
+          />
           {meeting ? "Meeting SLA" : "Below SLA"}
         </p>
       </div>
@@ -109,7 +116,10 @@ function SlaMeter({
       >
         <ProgressTrack className="h-2">
           <ProgressIndicator
-            className={cn(FILL_TONE[fillTone], "motion-reduce:transition-none [&>span]:hidden")}
+            className={cn(
+              FILL_TONE[fillTone],
+              "transition-[background-color,width] duration-300 ease-[var(--ease-smooth)] motion-reduce:transition-none [&>span]:hidden",
+            )}
           />
           {tickPercent !== undefined ? (
             <span

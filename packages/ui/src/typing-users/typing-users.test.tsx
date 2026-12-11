@@ -39,6 +39,16 @@ describe("TypingUsers", () => {
     expect(container.querySelector('[data-slot="typing-users"]')).toBeNull()
   })
 
+  it("settles the sentence in on a keyed pop when the typers change", () => {
+    const { container, rerender } = render(<TypingUsers users={["Miko Tanaka"]} />)
+    const settle = () => container.querySelector('[data-slot="typing-users-text"]')
+    expect(settle()?.className).toContain("s02-pop-in")
+    expect(settle()?.textContent).toBe("Miko Tanaka is typing")
+    rerender(<TypingUsers users={["Miko Tanaka", "Keropunk"]} />)
+    expect(settle()?.textContent).toBe("Miko Tanaka and Keropunk are typing")
+    expect(settle()?.className).toContain("s02-pop-in")
+  })
+
   it("exposes token-only variants with motion-safe dots", () => {
     expect(typingUsersVariants({ variant: "quiet" })).toContain("text-muted-foreground")
     expect(typingUsersDotVariants({ tone: "brand" })).toContain("bg-brand")
@@ -46,12 +56,20 @@ describe("TypingUsers", () => {
 })
 
 describe("TypingUsersExample", () => {
-  it("cycles through typers, including nobody", () => {
-    render(<Example />)
+  it("starts with two typers and hands the loop over permanently on interaction", () => {
+    const { container } = render(<Example />)
+    expect(screen.getByText("Miko Tanaka and Keropunk are typing")).toBeTruthy()
     expect(screen.getAllByText(/2 typing/).length).toBeGreaterThan(0)
-    fireEvent.click(screen.getByRole("button", { name: "Nobody" }))
-    expect(screen.getAllByText("No one is typing").length).toBeGreaterThan(0)
-    fireEvent.click(screen.getByRole("button", { name: "4 typing" }))
-    expect(screen.getByText("4 people are typing")).toBeTruthy()
+    const root = container.querySelector("[data-example='typing-users']") as Element
+    fireEvent.pointerDown(root)
+    expect(root.getAttribute("data-handover")).toBe("true")
+    expect(screen.getByText("Miko Tanaka and Keropunk are typing")).toBeTruthy()
+  })
+
+  it("pauses the example loop on hover", () => {
+    const { container } = render(<Example />)
+    const root = container.querySelector("[data-example='typing-users']") as Element
+    fireEvent.mouseEnter(root)
+    expect(root.getAttribute("data-loop-active")).toBeNull()
   })
 })

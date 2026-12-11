@@ -66,6 +66,14 @@ const DARK_LADDER = [
   ["--accent", "Accent / secondary", "#26262c"],
 ] as const
 
+const LIGHT_LADDER = [
+  ["--background", "Background", "#fafaf8"],
+  ["--card", "Card", "#ffffff"],
+  ["--muted", "Muted", "#f1f1ee"],
+  ["--accent", "Accent", "#eaeae5"],
+  ["--border", "Border", "oklch(0 0 0 / 14%)"],
+] as const
+
 const CUSTOM_STEPS = [
   "Declare the token in :root with a dark primitive, then override it in .light with a light one.",
   "Register it in the @theme inline bridge as --color-<name>, so Tailwind generates the utilities.",
@@ -184,7 +192,7 @@ export function Theming() {
         eyebrow="Foundations"
         title="Theming"
         description="One provider and one set of semantic tokens. Dark is the default; light is the same names remapped."
-        meta="dark :root · light .light / [data-theme=light] · one brand hue"
+        meta="dark :root · light .light / [data-theme=light] / [data-stage-theme=light] · one brand hue"
       />
 
       <div className="mt-20 flex flex-col gap-20 sm:mt-24 sm:gap-24">
@@ -230,13 +238,39 @@ export function Theming() {
               <figcaption className="mt-3 flex items-baseline justify-between gap-3">
                 <span className="text-sm font-normal text-foreground">Light</span>
                 <span className="font-dotmatrix text-xs text-muted-foreground">
-                  .light · [data-theme=light]
+                  .light · [data-theme=light] · [data-stage-theme=light]
                 </span>
               </figcaption>
-              <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
-                Paper surfaces, ink text. The same token names, remapped; the teal brand hue is the
-                one colour that stays fixed.
+              <p className="mt-1 text-sm leading-relaxed font-normal text-muted-foreground">
+                Crisp paper-white surfaces — warm paper canvas, pure-white cards, a visible haze
+                ladder and graphite hairlines strong enough to read at 1px. The same token names,
+                remapped; the blue brand hue stays fixed.
               </p>
+              <ul
+                data-stage-theme="light"
+                aria-label="Light paper ladder"
+                className="light mt-4 flex flex-wrap gap-x-4 gap-y-2 rounded-lg p-3"
+                style={{
+                  backgroundColor: "var(--background)",
+                  color: "var(--foreground)",
+                  boxShadow: "inset 0 0 0 1px var(--border)",
+                }}
+              >
+                {LIGHT_LADDER.map(([token, label, value]) => (
+                  <li key={token} className="flex items-center gap-2">
+                    <span
+                      aria-hidden
+                      className="size-4 rounded-sm"
+                      style={{
+                        backgroundColor: `var(${token})`,
+                        boxShadow: "inset 0 0 0 1px var(--border)",
+                      }}
+                    />
+                    <span className="text-sm font-normal text-foreground">{label}</span>
+                    <span className="font-dotmatrix text-xs text-muted-foreground">{value}</span>
+                  </li>
+                ))}
+              </ul>
             </figure>
           </div>
         </DocSection>

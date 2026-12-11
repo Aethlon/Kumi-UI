@@ -54,13 +54,13 @@ function ScriptCard({
             </span>
           </span>
         </span>
-        <span className={cn(scriptCardStatusVariants({ status }))}>
+        <span data-slot="script-card-status" className={cn(scriptCardStatusVariants({ status }))}>
           <span aria-hidden="true" className={cn("size-1.5 rounded-full", STATUS_DOT[status])} />
           {STATUS_LABEL[status]}
         </span>
       </header>
 
-      <div data-slot="script-card-lines" className="mt-4 grid gap-3">
+      <div data-slot="script-card-lines" className="s02-list-in mt-4 grid gap-3">
         {lines.map((entry, index) => (
           <div key={index} className="min-w-0">
             {entry.speaker ? (
@@ -105,7 +105,7 @@ function ScriptCard({
           className="focus-visible:ring-3 focus-visible:ring-ring/50"
         >
           {actionLabel}
-          <ArrowRight size={16} weight="light" aria-hidden />
+          <ArrowRight size={16} weight="light" aria-hidden data-icon="inline-end" />
         </Button>
       </footer>
     </article>

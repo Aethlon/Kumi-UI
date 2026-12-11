@@ -62,3 +62,8 @@ export default function InputOtpDemo() {
 
 - [`checkbox`](#/docs/checkbox) — Checkbox
 - [`radio-group`](#/docs/radio-group) — Radio group
+
+## Interaction
+
+- Slots are 44px touch targets on touch screens (\size-11\, relaxing at \sm\) with an eased background/border/shadow tween instead of \	ransition-all\; the active slot ring and each filled digit (a small \s02-check-pop\ on entry, \data-filled\) announce state, and the fake caret uses the reduced-motion-safe \s02-caret-blink\.
+- The example autoplays the code filling in slot by slot to COMPLETE (emerald dot plus the printed word), pausing on hover/focus and handing over permanently on interaction.

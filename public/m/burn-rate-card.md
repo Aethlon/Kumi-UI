@@ -28,7 +28,7 @@ Multi-window burn rate with fast/slow bars, threshold ticks and page/ticket/norm
 
 - Interactive controls are native buttons/inputs or the shared Switch, with visible focus rings and `aria-pressed`/`aria-checked` state.
 - Values use `font-dotmatrix` with tabular numbers; body text stays `font-normal` at 390px and up.
-- Width/opacity transitions are eased tweens that collapse under `prefers-reduced-motion`.
+- Width/opacity transitions are eased tweens that collapse under `prefers-reduced-motion`. Meter fills tween width and tone over 500ms (`--ease-smooth`) when rates change, and the rate readout fades to its new value.
 - PAGE when the fast window reaches `pageThreshold`, TICKET when only the slow window reaches `ticketThreshold`, otherwise NORMAL.
 - Each bar is a `role=meter` whose spoken text names the window and the threshold it is compared with.
 

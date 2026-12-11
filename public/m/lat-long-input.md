@@ -2,6 +2,10 @@
 
 A validated latitude/longitude field pair (−90…90 / −180…180) with live hemisphere letters, per-field range errors, and a DMS (degrees-minutes-seconds) dotmatrix readout once both values parse.
 
+## Interaction
+
+- Validation errors and the valid DMS readout reveal on a staged grid-rows tween (rose dot for errors, emerald dot for valid, never colour alone); the hemisphere letter fades as the sign changes.
+
 ## When to use
 
 - Use it for places, depots, and sensor positions stored as decimal degrees.

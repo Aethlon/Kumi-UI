@@ -25,6 +25,17 @@ describe("SuccessRate", () => {
     expect(screen.getByText("3/4 SUCCEEDED")).toBeTruthy()
   })
 
+  it("prints a tone word for the fill so colour is never the only signal", () => {
+    const { container, rerender } = render(<SuccessRate value={100} />)
+    expect(container.querySelector("[data-tone-word]")?.textContent).toContain("On target")
+    expect(container.querySelector('[data-slot="success-rate"]')?.getAttribute("data-tone")).toBe("brand")
+    rerender(<SuccessRate value={96} />)
+    expect(container.querySelector("[data-tone-word]")?.textContent).toContain("Near target")
+    rerender(<SuccessRate value={80} />)
+    expect(container.querySelector("[data-tone-word]")?.textContent).toContain("Below target")
+    expect(container.querySelector('[data-slot="success-rate"]')?.getAttribute("data-tone")).toBe("rose")
+  })
+
   it("updates the meter from the interactive example", () => {
     render(<SuccessRateExample />)
     const meters = screen.getAllByRole("meter")

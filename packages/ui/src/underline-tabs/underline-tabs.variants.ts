@@ -18,7 +18,7 @@ export const underlineTabsListVariants = cva(
 )
 
 export const underlineTabsTriggerVariants = cva(
-  "-mb-px inline-flex shrink-0 items-center gap-1.5 border-b-2 border-transparent px-1 font-normal whitespace-nowrap text-muted-foreground transition-colors duration-200 ease-[var(--ease-snappy)] outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none data-active:border-foreground data-active:text-foreground motion-reduce:transition-none [&>span.absolute]:hidden [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+  "-mb-px inline-flex shrink-0 touch-manipulation items-center gap-1.5 border-b-2 border-transparent px-1 font-normal whitespace-nowrap text-muted-foreground transition-[background-color,color,border-color] duration-200 ease-[var(--ease-snappy)] outline-none pointer-coarse:min-h-11 hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none data-active:border-foreground data-active:text-foreground motion-reduce:transition-none [&>span.absolute]:hidden [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
   {
     variants: {
       size: {

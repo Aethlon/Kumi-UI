@@ -45,15 +45,19 @@ function AccountMenu({
         >
           <Gear weight="light" aria-hidden="true" />
           <span className="max-w-36 truncate">{label}</span>
-          <ChevronDownIcon className="ml-auto text-muted-foreground" />
+          <ChevronDownIcon
+            aria-hidden="true"
+            className="ml-auto text-muted-foreground transition-transform duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none group-data-popup-open/button:rotate-180"
+          />
         </DropdownMenuTrigger>
-        <DropdownMenuContent align={align} className="min-w-52">
+        <DropdownMenuContent align={align} className="min-w-52 max-w-[calc(100vw-1.5rem)] overflow-y-auto overscroll-contain">
           <DropdownMenuLabel>Account settings</DropdownMenuLabel>
           {menuItems.map((item) => (
             <DropdownMenuItem
               key={item.id}
               variant={item.destructive ? "destructive" : "default"}
               disabled={item.disabled}
+              className="pointer-coarse:min-h-11"
               onClick={() => onSelect?.(item.id, item)}
             >
               {item.icon}
@@ -62,13 +66,20 @@ function AccountMenu({
             </DropdownMenuItem>
           ))}
           <DropdownMenuSeparator />
-          <DropdownMenuItem onClick={() => onSelect?.("help", { id: "help", label: "Help and support" })}>
+          <DropdownMenuItem
+            className="pointer-coarse:min-h-11"
+            onClick={() => onSelect?.("help", { id: "help", label: "Help and support" })}
+          >
             <Lifebuoy weight="light" aria-hidden="true" />
             <span className="truncate">Help and support</span>
             <DropdownMenuShortcut>F1</DropdownMenuShortcut>
           </DropdownMenuItem>
           <DropdownMenuSeparator />
-          <DropdownMenuItem variant="destructive" onClick={() => onSignOut?.()}>
+          <DropdownMenuItem
+            variant="destructive"
+            className="pointer-coarse:min-h-11"
+            onClick={() => onSignOut?.()}
+          >
             <SignOut weight="light" aria-hidden="true" />
             <span className="truncate">Sign out</span>
           </DropdownMenuItem>

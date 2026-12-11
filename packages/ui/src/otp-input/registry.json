@@ -6,7 +6,7 @@
   "description": "Segmented verification code field with paste support.",
   "category": "Forms",
   "version": "0.1.0",
-  "status": "ready",
+  "status": "stable",
   "files": [
     {
       "path": "packages/ui/src/otp-input/otp-input.tsx",

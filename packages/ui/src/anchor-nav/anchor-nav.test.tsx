@@ -32,6 +32,18 @@ describe("AnchorNav", () => {
     expect(anchorNavVariants({ variant: "panel" })).toContain("border-border/35")
   })
 
+  it("gives pills press feedback and a 44px coarse target with a focus equivalent", () => {
+    render(<AnchorNav items={ITEMS} />)
+    const activeLink = screen.getByRole("link", { name: /Summary/ })
+    expect(activeLink.className).toContain("active:bg-primary/80")
+    const link = screen.getByRole("link", { name: /Details/ })
+    expect(link.className).toContain("pointer-coarse:min-h-11")
+    expect(link.className).toContain("active:scale-[0.98]")
+    expect(link.className).toContain("active:bg-accent")
+    expect(link.className).toContain("focus-visible:ring-3")
+    expect(link.className).toContain("duration-150")
+  })
+
   it("example readout follows selection", () => {
     render(<Example />)
     fireEvent.click(screen.getByRole("link", { name: /Comments/ }))

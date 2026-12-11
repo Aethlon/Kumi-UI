@@ -43,6 +43,10 @@ Native attributes are forwarded to the underlying control. `className` merges on
 - Hover/focus transitions use `duration-200` with `var(--ease-snappy)`; pop-in uses the token `s02-pop-in` keyframe.
 - No layout shift on state change beyond the hint/error line the consumer opts into.
 
+## Interaction
+
+- The month panel is a floating surface: it enters with `s02-menu-in` on `data-open` and plays `s02-menu-out` on `data-closed` before unmounting; hint/error lines reveal on a staged grid-rows tween and every cell and nav button is at least 44px tall on touch pointers.
+
 ## When to use
 
 - Billing cycles, report months and expiry months at month precision.

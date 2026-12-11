@@ -65,6 +65,22 @@ describe("count-up", () => {
     expect(root.querySelectorAll("[aria-hidden]")[1]?.textContent).toBe("0")
   })
 
+  it("exposes its loop state", () => {
+    render(<CountUp value={9} loop />)
+    expect(screen.getByLabelText("9")).toHaveAttribute("data-loop", "true")
+  })
+
+  it("living example hands over permanently on interaction and stops looping", () => {
+    const { container } = render(<Example />)
+    const stage = container.querySelector("[data-autoplay]")
+    expect(stage).toHaveAttribute("data-autoplay", "on")
+    fireEvent.pointerDown(stage as HTMLElement)
+    expect(stage).toHaveAttribute("data-autoplay", "handed-over")
+    const roots = container.querySelectorAll("[data-slot='count-up']")
+    expect(roots.length).toBe(3)
+    roots.forEach((root) => expect(root).not.toHaveAttribute("data-loop"))
+  })
+
   it("marks itself paused on pointer enter and focus, resuming on leave and blur", () => {
     render(<CountUp value={9} loop />)
     const root = screen.getByLabelText("9")

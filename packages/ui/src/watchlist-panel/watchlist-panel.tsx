@@ -111,7 +111,7 @@ function WatchlistPanel({
           <Eye size={16} weight="light" aria-hidden className="shrink-0 text-muted-foreground" />
           <span className="truncate">{title}</span>
         </p>
-        <p className="shrink-0 font-dotmatrix text-xs whitespace-nowrap text-muted-foreground tabular-nums">
+        <p aria-live="polite" className="shrink-0 font-dotmatrix text-xs whitespace-nowrap text-muted-foreground tabular-nums">
           {visible.length} OF {items.length} WATCHED
         </p>
       </div>
@@ -129,7 +129,7 @@ function WatchlistPanel({
           onChange={(e) => handleChange(e.target.value)}
           aria-label="Filter watchlist"
           placeholder="Filter watched metrics…"
-          className="h-9 w-full rounded-lg border border-border/35 bg-muted/30 pr-3 pl-8 text-sm font-normal text-foreground transition-colors duration-150 ease-[var(--ease-snappy)] outline-none placeholder:text-muted-foreground focus-visible:ring-3 focus-visible:ring-ring/50 motion-reduce:transition-none"
+          className="h-11 w-full rounded-lg border border-border/35 bg-muted/30 pr-3 pl-8 text-sm font-normal text-foreground transition-colors duration-150 ease-[var(--ease-snappy)] outline-none placeholder:text-muted-foreground focus-visible:ring-3 focus-visible:ring-ring/50 motion-reduce:transition-none sm:h-9"
         />
       </div>
 
@@ -159,7 +159,7 @@ function WatchlistPanel({
                 <span className="font-dotmatrix text-sm whitespace-nowrap text-foreground tabular-nums">
                   {item.value}
                 </span>
-                <span className={cn("font-dotmatrix text-xs whitespace-nowrap tabular-nums", STATUS_TEXT[item.status])}>
+                <span className={cn("font-dotmatrix text-xs whitespace-nowrap tabular-nums transition-colors duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none", STATUS_TEXT[item.status])}>
                   {STATUS_LABEL[item.status]}
                 </span>
               </span>

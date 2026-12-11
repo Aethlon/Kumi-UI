@@ -48,6 +48,7 @@ Slots: `brief-card` (`data-status`), `brief-card-point`.
 
 - The headline is plain text at heading weight; status is a text Badge, not color alone.
 - The open count is a `role="status"` dotmatrix readout.
+- Points stagger in on mount and the open readout fades in each time it increments; the Open action is at least 44px tall on touch widths. Motion collapses under `prefers-reduced-motion`.
 - Wraps at 390px.
 
 ## Do / don't

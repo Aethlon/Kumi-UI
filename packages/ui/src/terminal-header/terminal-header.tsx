@@ -6,7 +6,7 @@ import { terminalHeaderVariants, type TerminalHeaderVariantProps } from "./termi
 import type { TerminalHeaderProps, TerminalHeaderStatus } from "./terminal-header.types"
 
 const STATUS_DOT: Record<TerminalHeaderStatus, string> = {
-  running: "bg-rx-emerald motion-safe:animate-pulse",
+  running: "s02-breathe bg-rx-emerald",
   idle: "bg-muted-foreground/60",
   done: "bg-rx-sky",
   error: "bg-rx-rose",
@@ -85,7 +85,7 @@ function TerminalHeader({
           type="button"
           aria-label={closeLabel}
           onClick={onClose}
-          className="inline-flex size-7 shrink-0 items-center justify-center rounded-lg text-muted-foreground transition-colors duration-150 ease-[var(--ease-snappy)] outline-none hover:bg-accent hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 motion-reduce:transition-none"
+          className="inline-flex size-7 shrink-0 items-center justify-center rounded-lg text-muted-foreground transition-[background-color,color,transform] duration-150 ease-[var(--ease-snappy)] outline-none hover:bg-accent hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-[0.98] pointer-coarse:min-h-11 pointer-coarse:min-w-11 motion-reduce:transition-none"
         >
           <X aria-hidden size={14} weight="light" />
         </button>

@@ -35,6 +35,7 @@ Matching is case-insensitive substring matching over raw row values.
 
 - The input has an explicit label; the count is `aria-live="polite"`.
 - A clear button appears while a query is active.
+- The result count restages with a pop when filtering changes it, the clear button pops in, and newly matched rows cascade in. All collapse under `prefers-reduced-motion`.
 - No-match state is spelled out in text.
 
 ## Do / Don't

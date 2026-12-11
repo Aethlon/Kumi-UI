@@ -24,6 +24,18 @@ describe("OptionCard", () => {
     expect(card.getAttribute("aria-pressed")).toBe("false")
   })
 
+  it("announces the selected word, pops the check, and presses at scale(0.98)", () => {
+    const { container } = render(<OptionCard value="analytics" title="Analytics" />)
+    const card = screen.getByRole("button", { name: /Analytics/ })
+    expect(card.className).toContain("min-h-11")
+    expect(card.className).toContain("active:scale-[0.98]")
+    expect(card.className).toContain("ease-[var(--ease-snappy)]")
+    expect(screen.getByText("Not selected")).toBeTruthy()
+    fireEvent.click(card)
+    expect(screen.getByText("Selected")).toBeTruthy()
+    expect(container.querySelector(".s02-check-pop")).toBeTruthy()
+  })
+
   it("does not toggle while disabled", () => {
     const onSelectedChange = vi.fn()
     render(<OptionCard title="Analytics" disabled onSelectedChange={onSelectedChange} />)

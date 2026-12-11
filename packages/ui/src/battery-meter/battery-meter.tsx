@@ -36,6 +36,8 @@ function BatteryMeter({
       aria-valuemax={100}
       aria-label={label}
       aria-valuetext={`${percent}%${charging ? ", charging" : ""}`}
+      data-charging={charging || undefined}
+      data-low={percent <= 20 || undefined}
       className={cn(batteryMeterVariants({ variant, size }), className)}
       {...props}
     >
@@ -65,8 +67,9 @@ function BatteryMeter({
                 data-filled={filled || undefined}
                 data-segment={index}
                 className={cn(
-                  "h-3.5 flex-1 rounded-[2px] transition-colors duration-[var(--duration-layout)] ease-[var(--ease-smooth)]",
+                  "h-3.5 flex-1 rounded-[2px] transition-[background-color,opacity] duration-[var(--duration-layout)] ease-[var(--ease-smooth)] motion-reduce:transition-none",
                   filled ? tone : "bg-muted",
+                  charging && filled && "s02-breathe",
                 )}
               />
             )

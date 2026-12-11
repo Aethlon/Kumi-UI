@@ -24,10 +24,22 @@ describe("RiskPanel", () => {
     expect(screen.getByText("No risks recorded.")).toBeTruthy()
   })
 
-  it("filters by severity in the interactive example", () => {
-    render(<RiskPanelExample />)
-    fireEvent.click(screen.getByRole("button", { name: "High and critical" }))
+  it("living example shows all risks first, then hands over on pointer interaction", () => {
+    const { container } = render(<RiskPanelExample />)
     expect(screen.getByText("Data pipeline outage")).toBeTruthy()
-    expect(screen.queryByText("Minor UI regression")).toBeNull()
+    expect(screen.getByText("Minor UI regression")).toBeTruthy()
+    expect(screen.getByText(/Showing: All risks/)).toBeTruthy()
+    const stage = container.querySelector("[data-autoplay]")
+    expect(stage?.getAttribute("data-autoplay")).toBe("static")
+    fireEvent.pointerDown(stage as Element)
+    expect(stage?.getAttribute("data-autoplay")).toBe("handed-over")
+  })
+
+  it("level counts render with their printed labels and ranked rows stagger in", () => {
+    const { container } = render(<RiskPanel risks={RISKS} />)
+    const criticalCount = container.querySelector('[data-slot="risk-count"][data-level="critical"]')
+    expect(criticalCount?.textContent).toContain("1")
+    expect(criticalCount?.textContent).toContain("Critical")
+    expect(container.querySelector("ul")?.className).toContain("s02-list-in")
   })
 })

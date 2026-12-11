@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from "@testing-library/react"
+import { render, screen } from "@testing-library/react"
 import { describe, expect, it } from "vitest"
 
 import { CoverageBar } from "./coverage-bar"
@@ -11,6 +11,7 @@ describe("CoverageBar", () => {
     expect(meter.getAttribute("aria-valuenow")).toBe("84")
     expect(meter.getAttribute("aria-label")).toBe("Test coverage")
     expect(screen.getByText(/1,240 \/ 1,476 LINES/)).toBeTruthy()
+    expect(document.querySelector('[data-slot="coverage-bar"]')?.getAttribute("data-percent")).toBe("84")
   })
 
   it("exposes a data-slot and a below-threshold tone", () => {
@@ -21,10 +22,17 @@ describe("CoverageBar", () => {
     expect(screen.getByText("Below threshold")).toBeTruthy()
   })
 
-  it("updates from the interactive example", () => {
+  it("renders the living example with its initial percent", () => {
     render(<CoverageBarExample />)
-    const before = screen.getAllByRole("meter")[0]?.getAttribute("aria-valuenow")
-    fireEvent.click(screen.getByRole("button", { name: "Decrease coverage" }))
-    expect(screen.getAllByRole("meter")[0]?.getAttribute("aria-valuenow")).not.toBe(before)
+    expect(screen.getAllByRole("meter")[0]?.getAttribute("aria-valuenow")).toBe("84")
+    expect(screen.getAllByRole("meter")[0]?.getAttribute("aria-valuetext")).toContain("84 percent")
+  })
+
+  it("flips tone when percent drops below threshold", () => {
+    const { container, rerender } = render(<CoverageBar percent={90} />)
+    expect(container.querySelector('[data-slot="coverage-bar"]')?.getAttribute("data-tone")).toBe("emerald")
+    rerender(<CoverageBar percent={40} />)
+    expect(container.querySelector('[data-slot="coverage-bar"]')?.getAttribute("data-tone")).toBe("rose")
+    expect(screen.getByText("Below threshold")).toBeTruthy()
   })
 })

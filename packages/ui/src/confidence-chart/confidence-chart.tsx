@@ -141,7 +141,9 @@ function ConfidenceChart({
                 )
               })}
 
-              {bandPath ? <path d={bandPath} fill="var(--brand)" fillOpacity={0.14} /> : null}
+              {bandPath ? (
+                <path d={bandPath} fill="var(--brand)" fillOpacity={0.14} className="s02-overlay-in" />
+              ) : null}
               {data.length > 1 ? (
                 <>
                   <path
@@ -151,6 +153,8 @@ function ConfidenceChart({
                     strokeWidth={1.2}
                     strokeDasharray="4 3"
                     opacity={0.8}
+                    className="s02-overlay-in"
+                    style={{ animationDelay: "60ms" }}
                   />
                   <path
                     d={lowerPath}
@@ -159,6 +163,8 @@ function ConfidenceChart({
                     strokeWidth={1.2}
                     strokeDasharray="4 3"
                     opacity={0.8}
+                    className="s02-overlay-in"
+                    style={{ animationDelay: "60ms" }}
                   />
                   <path
                     d={meanPath}
@@ -167,6 +173,8 @@ function ConfidenceChart({
                     strokeWidth={2}
                     strokeLinejoin="round"
                     strokeLinecap="round"
+                    className="s02-overlay-in"
+                    style={{ animationDelay: "120ms" }}
                   />
                 </>
               ) : null}
@@ -185,7 +193,7 @@ function ConfidenceChart({
                       strokeWidth={isActive ? 2 : 1}
                       opacity={isActive ? 0.9 : 0.45}
                       pointerEvents="none"
-                      className="transition-opacity duration-200 ease-[var(--ease-snappy)]"
+                      className="transition-opacity duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none"
                     />
                     <circle
                       cx={x}
@@ -210,7 +218,7 @@ function ConfidenceChart({
                       stroke="var(--card)"
                       strokeWidth={1.5}
                       pointerEvents="none"
-                      className="transition-all duration-200 ease-[var(--ease-snappy)]"
+                      className="transition-all duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none"
                     />
                     <text
                       x={x}
@@ -231,7 +239,10 @@ function ConfidenceChart({
 
           <div aria-live="polite" className="min-h-10">
             {active ? (
-              <p className="flex flex-wrap items-baseline gap-x-2.5 gap-y-0.5">
+              <p
+                key={active.label}
+                className="s02-overlay-in flex flex-wrap items-baseline gap-x-2.5 gap-y-0.5"
+              >
                 <span className="text-sm font-normal text-foreground">{active.label}</span>
                 <span className="font-dotmatrix text-xs text-muted-foreground tabular-nums">
                   MEAN {formatValue(active.mean)}
@@ -248,7 +259,7 @@ function ConfidenceChart({
               </p>
             ) : (
               <p className="text-xs font-normal text-muted-foreground">
-                Hover a point to read its mean and interval.
+                Hover or focus a point to read its mean and interval.
               </p>
             )}
           </div>

@@ -26,10 +26,22 @@ describe("RiskList", () => {
     expect(screen.getByText("No risks to show.")).toBeTruthy()
   })
 
-  it("filters to critical only in the interactive example", () => {
-    render(<RiskListExample />)
-    fireEvent.click(screen.getByRole("button", { name: "Critical only" }))
+  it("living example shows all risks first, then hands over on pointer interaction", () => {
+    const { container } = render(<RiskListExample />)
     expect(screen.getByText("API rate-limit breach")).toBeTruthy()
-    expect(screen.queryByText("Docs drift")).toBeNull()
+    expect(screen.getByText("Docs drift")).toBeTruthy()
+    expect(screen.getByText(/Showing: All risks/)).toBeTruthy()
+    const stage = container.querySelector("[data-autoplay]")
+    expect(stage?.getAttribute("data-autoplay")).toBe("static")
+    fireEvent.pointerDown(stage as Element)
+    expect(stage?.getAttribute("data-autoplay")).toBe("handed-over")
+  })
+
+  it("rows mount through the staggered list entrance", () => {
+    const { container } = render(
+      <RiskList risks={[{ title: "Only risk", level: "low", likelihood: 4, impact: 2 }]} />,
+    )
+    expect(container.querySelector("ul")?.className).toContain("s02-list-in")
+    expect(screen.getByText("Low").className).toContain("text-rx-emerald")
   })
 })

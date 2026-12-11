@@ -32,11 +32,20 @@ describe("MessageSkeleton", () => {
     expect(classes).not.toContain("font-bold")
   })
 
-  it("example toggles between skeleton and loaded message", () => {
-    render(<Example />)
+  it("marks the placeholder busy and fades it in instead of popping", () => {
+    const { container } = render(<MessageSkeleton />)
+    const root = container.querySelector('[data-slot="message-skeleton"]')
+    expect(root?.getAttribute("aria-busy")).toBe("true")
+    expect(root?.className).toContain("s02-overlay-in")
+  })
+
+  it("example starts loading and hands over on first pointer interaction", () => {
+    const { container } = render(<Example />)
+    const host = container.firstElementChild as HTMLElement
     expect(screen.getByRole("status", { name: "Loading message" })).toBeTruthy()
-    fireEvent.click(screen.getByRole("button", { name: "Show loaded message" }))
-    expect(screen.getByText(/The diff is ready/)).toBeTruthy()
-    expect(screen.queryByRole("status", { name: "Loading message" })).toBeNull()
+    expect(screen.getByText(/Loading message · 2 lines/)).toBeTruthy()
+    expect(host.getAttribute("data-autoplay")).toBe("static")
+    fireEvent.pointerDown(host)
+    expect(host.getAttribute("data-autoplay")).toBe("handed-over")
   })
 })

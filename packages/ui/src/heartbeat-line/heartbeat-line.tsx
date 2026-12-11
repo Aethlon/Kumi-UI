@@ -61,17 +61,21 @@ function HeartbeatLine({
   const sweep = animated
   const stroke = TONE_STROKE[tone]
   const d = heartbeatPath(beats)
+  const clampedBeats = Math.max(1, Math.min(6, Math.round(beats) || 1))
 
   return (
     <div
       data-slot="heartbeat-line"
       data-animated={sweep || undefined}
       data-tone={tone}
-      data-beats={Math.max(1, Math.min(6, Math.round(beats) || 1))}
+      data-beats={clampedBeats}
       className={cn(heartbeatLineVariants({ variant, size }), className)}
       {...props}
     >
       <style>{SWEEP_CSS}</style>
+      <span className="sr-only">
+        {`${clampedBeats} ${clampedBeats === 1 ? "beat" : "beats"}${sweep ? ", sweeping" : ", held"}`}
+      </span>
       <svg
         role="img"
         aria-label={label}
@@ -88,6 +92,7 @@ function HeartbeatLine({
           strokeLinecap="round"
           vectorEffect="non-scaling-stroke"
           opacity={sweep ? 0.35 : 1}
+          className="transition-opacity duration-300 ease-[var(--ease-smooth)] motion-reduce:transition-none"
         />
         {sweep ? (
           <path

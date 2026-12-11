@@ -293,7 +293,10 @@ function TokenFlow({
     >
       <div className="flex items-baseline justify-between gap-3">
         <p className="text-sm font-normal text-foreground">{title}</p>
-        <p className="font-dotmatrix text-xs text-muted-foreground tabular-nums">
+        <p
+          key={Math.max(inputTotal, modelTotal, outcomeTotal)}
+          className="font-dotmatrix text-xs text-muted-foreground tabular-nums motion-safe:animate-[s02-pop-in_200ms_var(--ease-smooth)] motion-reduce:animate-none"
+        >
           {formatCompact(Math.max(inputTotal, modelTotal, outcomeTotal))} TOKENS
         </p>
       </div>
@@ -311,6 +314,12 @@ function TokenFlow({
           onMouseLeave={() => {
             setHoveredBand(null)
             setHoveredNode(null)
+          }}
+          onBlur={(event) => {
+            if (!event.currentTarget.contains(event.relatedTarget as Node | null)) {
+              setHoveredBand(null)
+              setHoveredNode(null)
+            }
           }}
         >
           <text
@@ -347,15 +356,21 @@ function TokenFlow({
             OUTCOMES
           </text>
 
-          {bands.map((band) => (
+          {bands.map((band, bandIndex) => (
             <path
               key={band.key}
               d={band.d}
               fill={band.color}
               opacity={bandOpacity(band)}
-              className="transition-opacity duration-200 ease-[var(--ease-snappy)]"
+              tabIndex={0}
+              role="img"
+              aria-label={`${band.label}: ${formatCompact(band.value)} tokens`}
+              className="transition-opacity duration-200 ease-[var(--ease-snappy)] motion-safe:animate-[s02-fade-in_260ms_var(--ease-smooth)_backwards] motion-reduce:transition-none motion-reduce:animate-none"
+              style={{ animationDelay: `${Math.min(bandIndex * 15, 180)}ms` }}
               onMouseEnter={() => setHoveredBand(band.key)}
               onMouseLeave={() => setHoveredBand(null)}
+              onFocus={() => setHoveredBand(band.key)}
+              onBlur={() => setHoveredBand(null)}
             >
               <title>
                 {band.label}: {formatCompact(band.value)} tokens
@@ -376,8 +391,15 @@ function TokenFlow({
                   height={Math.max(0, seg.end - seg.start)}
                   rx={3}
                   fill={inputColors[index]}
+                  tabIndex={0}
+                  role="img"
+                  aria-label={`${node.label}: ${formatCompact(node.value)} tokens`}
+                  className="motion-safe:animate-[s02-fade-in_260ms_var(--ease-smooth)_backwards] motion-reduce:animate-none"
+                  style={{ animationDelay: `${Math.min(index * 15, 180)}ms` }}
                   onMouseEnter={() => setHoveredNode(`input-${index}`)}
                   onMouseLeave={() => setHoveredNode(null)}
+                  onFocus={() => setHoveredNode(`input-${index}`)}
+                  onBlur={() => setHoveredNode(null)}
                 >
                   <title>
                     {node.label}: {formatCompact(node.value)} tokens
@@ -410,8 +432,15 @@ function TokenFlow({
                   height={Math.max(0, seg.end - seg.start)}
                   rx={3}
                   fill={modelColors[index]}
+                  tabIndex={0}
+                  role="img"
+                  aria-label={`${node.label}: ${formatCompact(node.value)} tokens`}
+                  className="motion-safe:animate-[s02-fade-in_260ms_var(--ease-smooth)_backwards] motion-reduce:animate-none"
+                  style={{ animationDelay: `${Math.min(index * 15, 180)}ms` }}
                   onMouseEnter={() => setHoveredNode(`model-${index}`)}
                   onMouseLeave={() => setHoveredNode(null)}
+                  onFocus={() => setHoveredNode(`model-${index}`)}
+                  onBlur={() => setHoveredNode(null)}
                 >
                   <title>
                     {node.label}: {formatCompact(node.value)} tokens
@@ -444,8 +473,15 @@ function TokenFlow({
                   height={Math.max(0, seg.end - seg.start)}
                   rx={3}
                   fill={outcomeColors[index]}
+                  tabIndex={0}
+                  role="img"
+                  aria-label={`${node.label}: ${formatCompact(node.value)} tokens`}
+                  className="motion-safe:animate-[s02-fade-in_260ms_var(--ease-smooth)_backwards] motion-reduce:animate-none"
+                  style={{ animationDelay: `${Math.min(index * 15, 180)}ms` }}
                   onMouseEnter={() => setHoveredNode(`outcome-${index}`)}
                   onMouseLeave={() => setHoveredNode(null)}
+                  onFocus={() => setHoveredNode(`outcome-${index}`)}
+                  onBlur={() => setHoveredNode(null)}
                 >
                   <title>
                     {node.label}: {formatCompact(node.value)} tokens

@@ -83,7 +83,7 @@ function QueryResultCard({
             <span>Value</span>
             <span>Confidence</span>
           </div>
-          <div className="mt-1 flex flex-col divide-y divide-border/35">
+          <div className="s02-list-in mt-1 flex flex-col divide-y divide-border/35">
             {rows.map((row) => {
               const clamped = Math.min(1, Math.max(0, row.confidence))
               const percent = Math.round(clamped * 100)
@@ -92,7 +92,7 @@ function QueryResultCard({
                 <div
                   key={row.id}
                   data-slot="query-result-row"
-                  className="grid grid-cols-1 gap-1.5 py-3 transition-colors duration-200 ease-[var(--ease-snappy)] hover:bg-accent/40 sm:grid-cols-[1.5fr_0.9fr_1.3fr] sm:items-center sm:gap-3"
+                  className="grid grid-cols-1 gap-1.5 py-3 transition-colors duration-200 ease-[var(--ease-snappy)] hover:bg-accent/40 motion-reduce:transition-none sm:grid-cols-[1.5fr_0.9fr_1.3fr] sm:items-center sm:gap-3"
                 >
                   <div className="min-w-0">
                     <p className="truncate text-sm font-normal text-foreground">

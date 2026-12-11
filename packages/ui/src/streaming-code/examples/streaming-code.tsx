@@ -21,7 +21,7 @@ const KEYS = Object.keys(SNIPPETS) as SnippetKey[]
 /* Living preview: re-stream the snippet on a calm beat. It pauses on hover or
    focus, hands over permanently on the first interaction, and stays static
    under prefers-reduced-motion (the buttons still drive it by hand). */
-function useLivingLoop(step: () => void, intervalMs = 3200) {
+function useLivingLoop(step: () => void, intervalMs = 2600) {
   const [paused, setPaused] = React.useState(false)
   const [handedOver, setHandedOver] = React.useState(false)
   const stepRef = React.useRef(step)
@@ -43,6 +43,7 @@ function useLivingLoop(step: () => void, intervalMs = 3200) {
     onFocus: () => setPaused(true),
     onBlur: () => setPaused(false),
     onPointerDown: () => setHandedOver(true),
+    onClick: () => setHandedOver(true),
     onKeyDown: () => setHandedOver(true),
   }
 }

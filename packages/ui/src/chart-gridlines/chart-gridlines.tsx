@@ -26,6 +26,7 @@ function ChartGridlines({
     <svg
       data-slot="chart-gridlines"
       data-orientation={orientation}
+      data-variant={variant}
       viewBox={`0 0 ${viewWidth} ${viewHeight}`}
       preserveAspectRatio="none"
       aria-hidden="true"
@@ -37,7 +38,12 @@ function ChartGridlines({
         ? positions.map((ratio, index) => {
             const y = ratio * viewHeight
             return (
-              <g key={`h-${index}`} data-gridline="horizontal">
+              <g
+                key={`h-${index}`}
+                data-gridline="horizontal"
+                style={{ animationDelay: `${Math.min(index * 30, 240)}ms` }}
+                className="[animation:s02-item-in_240ms_var(--ease-snappy)_both] motion-reduce:[animation:none]"
+              >
                 <line
                   x1="0"
                   y1={y}
@@ -63,6 +69,8 @@ function ChartGridlines({
             <line
               key={`v-${index}`}
               data-gridline="vertical"
+              style={{ animationDelay: `${Math.min(index * 30, 240)}ms` }}
+              className="[animation:s02-item-in_240ms_var(--ease-snappy)_both] motion-reduce:[animation:none]"
               x1={ratio * viewWidth}
               y1="0"
               x2={ratio * viewWidth}

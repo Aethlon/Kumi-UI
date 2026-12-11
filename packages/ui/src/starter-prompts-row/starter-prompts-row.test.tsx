@@ -31,4 +31,62 @@ describe("StarterPromptsRow", () => {
     const { container } = render(<StarterPromptsRow prompts={PROMPTS} />)
     expect(container.querySelector('[data-slot="starter-prompts-row"]')).toBeTruthy()
   })
+
+  it("honours a controlled activeId as the pressed state", () => {
+    const { container } = render(<StarterPromptsRow prompts={PROMPTS} activeId="review" />)
+    expect(screen.getByRole("button", { name: /review my draft/i })).toHaveAttribute(
+      "aria-pressed",
+      "true",
+    )
+    expect(screen.getByRole("button", { name: /plan a launch/i })).toHaveAttribute(
+      "aria-pressed",
+      "false",
+    )
+    expect(
+      container.querySelector('[data-slot="starter-prompts-row"]')?.getAttribute("data-active-id"),
+    ).toBe("review")
+  })
+
+  it("shows the arrow on the selected card, not only on hover", () => {
+    render(<StarterPromptsRow prompts={PROMPTS} activeId="plan" />)
+    const button = screen.getByRole("button", { name: /plan a launch/i })
+    expect(button.className).toContain("active:scale-[0.985]")
+    expect(button.className).toContain("min-h-11")
+    expect(button.className).toContain("focus-visible:bg-accent")
+  })
+})
+
+describe("StarterPromptsRowExample", () => {
+  it("autoplay stays static under reduced motion (jsdom default)", async () => {
+    const { default: Example } = await import("./examples/starter-prompts-row")
+    const { container } = render(<Example />)
+    expect(container.querySelector("[data-autoplay]")?.getAttribute("data-autoplay")).toBe(
+      "static",
+    )
+    expect(screen.getByRole("button", { name: /plan a launch/i })).toHaveAttribute(
+      "aria-pressed",
+      "true",
+    )
+  })
+
+  it("autoplay pauses on hover and hands over on interaction", async () => {
+    const original = window.matchMedia
+    window.matchMedia = ((query: string) => ({
+      ...original(query),
+      matches: false,
+    })) as typeof window.matchMedia
+    try {
+      const { default: Example } = await import("./examples/starter-prompts-row")
+      const { container } = render(<Example />)
+      const stage = container.querySelector("[data-autoplay]")
+      expect(stage?.getAttribute("data-autoplay")).toBe("on")
+      fireEvent.mouseEnter(stage as Element)
+      expect(stage?.getAttribute("data-autoplay")).toBe("paused")
+      fireEvent.mouseLeave(stage as Element)
+      fireEvent.pointerDown(stage as Element)
+      expect(stage?.getAttribute("data-autoplay")).toBe("handed-over")
+    } finally {
+      window.matchMedia = original
+    }
+  })
 })

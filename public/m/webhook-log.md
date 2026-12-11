@@ -62,6 +62,7 @@ export default function WebhookLogDemo() {
 - Auto-scroll follows new lines unless the user has scrolled away from the bottom.
 - prefers-reduced-motion is honoured globally, so motion collapses for users who request it.
 - Transitions are eased tweens only — never spring physics.
+- Rows stagger in per filter (`s02-list-in`, ≤300ms, keyed by filter); delivery details stage open/closed via `grid-template-rows: 0fr → 1fr` (inert while closed); the deliveries count re-keys with a check pop. Rows and retry are 44px tall on touch screens.
 
 ## When to use
 

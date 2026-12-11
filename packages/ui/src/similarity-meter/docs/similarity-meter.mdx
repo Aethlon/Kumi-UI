@@ -44,7 +44,7 @@ Verdicts: `≥ 0.80` Near duplicate, `≥ 0.50` Related, otherwise Distinct.
 
 ## Motion
 
-- Fill width transitions with the progress primitive and collapses under reduced motion.
+- Fill width and colour transition together; percent and verdict cross-fade on change. All motion collapses under reduced motion.
 
 ## When to use
 

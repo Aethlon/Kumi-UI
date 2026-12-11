@@ -29,6 +29,19 @@ describe("FormGroup", () => {
     expect(document.getElementById("fg-desc")?.textContent).toBe("Desc")
   })
 
+  it("exposes legend/description state and tweens the description in", () => {
+    const { container } = render(
+      <FormGroup legend="Kinds" description="Pick any.">
+        <span>controls</span>
+      </FormGroup>,
+    )
+    const slot = container.querySelector('[data-slot="form-group"]')
+    expect(slot?.getAttribute("data-has-legend")).toBe("true")
+    expect(slot?.getAttribute("data-has-description")).toBe("true")
+    expect(slot?.getAttribute("data-variant")).toBe("default")
+    expect(screen.getByText("Pick any.").className).toContain("s02-pop-in")
+  })
+
   it("renders without a legend as an unlabelled group", () => {
     const { container } = render(<FormGroup>controls</FormGroup>)
     const slot = container.querySelector('[data-slot="form-group"]')

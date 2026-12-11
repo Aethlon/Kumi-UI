@@ -25,11 +25,22 @@ describe("CapacityBar", () => {
     expect(screen.getByText("No capacity allocated yet.")).toBeTruthy()
   })
 
-  it("updates the meter from the interactive example", () => {
-    render(<CapacityBarExample />)
-    const meters = screen.getAllByRole("meter")
-    const before = meters[0]?.getAttribute("aria-valuenow")
-    fireEvent.click(screen.getByRole("button", { name: "Increase value" }))
-    expect(screen.getAllByRole("meter")[0]?.getAttribute("aria-valuenow")).not.toBe(before)
+  it("living example starts in the middle stage and hands over on pointer interaction", () => {
+    const { container } = render(<CapacityBarExample />)
+    expect(screen.getAllByRole("meter")[0]?.getAttribute("aria-valuenow")).toBe("600")
+    const stage = container.querySelector("[data-autoplay]")
+    // tests/setup.ts reports prefers-reduced-motion in jsdom, so the loop is static there.
+    expect(stage?.getAttribute("data-autoplay")).toBe("static")
+    fireEvent.pointerDown(stage as Element)
+    expect(stage?.getAttribute("data-autoplay")).toBe("handed-over")
+  })
+
+  it("segments tween their width with a capped stagger", () => {
+    const { container } = render(
+      <CapacityBar label="Storage" capacity={1000} segments={[{ label: "Used", value: 420 }]} />,
+    )
+    const segment = container.querySelector('[data-slot="progress-track"] > span')
+    expect(segment?.className).toContain("duration-500")
+    expect(segment?.className).toContain("ease-[var(--ease-smooth)]")
   })
 })

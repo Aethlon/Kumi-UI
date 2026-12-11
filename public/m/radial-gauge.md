@@ -34,6 +34,7 @@ export function RadialGaugeDemo() {
 
 - Root carries `role="meter"` with `aria-valuenow` (raw clamped value), `aria-valuemin`, `aria-valuemax`, `aria-label`, and `aria-valuetext` with the unit.
 - The SVG is `aria-hidden`; min/max and the current value are visible text.
+- With `tone="auto"` the arc tone is always paired with a printed word (`OK` below 65%, `Warning` from 65%, `Critical` from 85%), so colour is never the only signal.
 
 ## Motion
 

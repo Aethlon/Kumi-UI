@@ -61,3 +61,8 @@ export default function EventCardDemo() {
 
 - [`event-stream`](#/docs/event-stream) — Event stream
 - [`event-log`](#/docs/event-log) — Event log
+
+## Interaction notes
+
+- Interactive cards are 44px targets with hover/focus/press states and a printed selected word; descriptions clamp to two lines instead of truncating on small screens. The example moves selection every 2.6s.
+- Living example: a calm deterministic 2.6s loop of the primary state change, paused on hover/focus, handed over permanently on interaction, timers cleaned up on unmount, and static under prefers-reduced-motion.

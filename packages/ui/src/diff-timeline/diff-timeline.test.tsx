@@ -4,6 +4,9 @@
 import { render } from "@testing-library/react"
 import { describe, expect, it } from "vitest"
 
+import { fireEvent, screen } from "@testing-library/react"
+
+import { DiffTimeline } from "./diff-timeline"
 import Example from "./examples/diff-timeline"
 
 const Story = () => <Example />
@@ -26,5 +29,24 @@ describe("diff-timeline", () => {
         }
       }
     }
+  })
+
+  it("toggles the edits panel with grid-rows state and aria-expanded", () => {
+    const { container } = render(
+      <DiffTimeline
+        files={[
+          { path: "src/a.ts", added: 10, removed: 2, edits: [{ label: "Tweak header", added: 10, removed: 2 }] },
+        ]}
+      />,
+    )
+    const button = screen.getByRole("button", { name: /src\/a\.ts/ })
+    expect(button.className).toContain("min-h-11")
+    expect(button.getAttribute("aria-expanded")).toBe("true")
+    const panel = container.querySelector('[id*="-edits-0"]')
+    expect(panel?.className).toContain("grid-rows-[1fr]")
+    fireEvent.click(button)
+    expect(button.getAttribute("aria-expanded")).toBe("false")
+    expect(panel?.className).toContain("grid-rows-[0fr]")
+    expect(panel?.getAttribute("data-open")).toBeNull()
   })
 })

@@ -46,6 +46,12 @@ return (
 
 - Content transitions ease with `--ease-snappy`; the sparkline draw honours reduced motion via `Sparkline`.
 
+## Motion & touch
+
+- Stats re-stage with `s02-list-in` (≤300ms) whenever the stat set changes (the grid re-keys on id+value); the sparkline draw honours reduced motion via `Sparkline`.
+- Delta direction is printed (signed delta plus an sr-only "Trend up/down/flat"), never glyph or colour alone; the amber sparkle tile is decorative and `aria-hidden`.
+- The example autoplays a calm 2.6s cycle between this week and last week, pauses on hover/focus, hands over permanently on interaction, and stays static under `prefers-reduced-motion`.
+
 ## When to use
 
 - A small set of headline numbers at the top of an intelligence surface.

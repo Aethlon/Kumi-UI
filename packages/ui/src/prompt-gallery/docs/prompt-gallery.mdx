@@ -48,3 +48,7 @@ export default function Demo() {
 
 - `template-gallery` for parameterized prompt templates with `{variable}` slots.
 - `generation-card` for inspecting outputs produced from selected prompts.
+
+## Interaction
+
+The example steps the category filter every 2.6s; changing category replays a ≤300ms staggered card entrance. Chips are 44px targets, copied feedback pairs an emerald check with the word Copied, and the copy timer is cleaned up on unmount.

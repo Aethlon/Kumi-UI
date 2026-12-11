@@ -11,7 +11,7 @@ npx shadcn@latest add @kumi/layout-switcher
 ## Usage
 
 ```tsx
-import { LayoutSwitcher, type LayoutMode } from "@/components/ui/layout-switcher"
+import { LayoutSwitcher, type LayoutMode } from "@kumi/ui/layout-switcher"
 
 export default function LayoutSwitcherExample() {
   const [layout, setLayout] = useState<LayoutMode>("single")
@@ -58,10 +58,9 @@ export default function LayoutSwitcherExample() {
 
 ## Motion
 
-- Selection indicators glide with the layout duration (450ms, ease-smooth); hover shifts are a few pixels at most.
-- Panels expand via grid-template-rows so content height animates without jumps.
-- prefers-reduced-motion is honoured globally, so motion collapses for users who request it.
-- Transitions are eased tweens only — never spring physics.
+- Segment presses tween background/colour/transform over 150ms `--ease-snappy` with a visible `active:scale-[0.98]` press; the pressed mode also carries `aria-pressed` and a brand-coloured label (never colour alone).
+- Targets are at least 44px tall on touch (`min-h-11`, easing to the desktop density at `sm`), and icon-only buttons keep a 44px minimum width on touch.
+- `prefers-reduced-motion` removes the press transition; the pressed state is unchanged.
 
 ## When to use
 

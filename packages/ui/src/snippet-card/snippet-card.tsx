@@ -1,5 +1,5 @@
 import * as React from "react"
-import { BookmarkSimple, CaretDown, CaretUp } from "@phosphor-icons/react"
+import { BookmarkSimple, CaretDown } from "@phosphor-icons/react"
 
 import { CheckIcon, CopyIcon } from "@kumi/icons"
 import { cn } from "@kumi/utils"
@@ -68,8 +68,26 @@ function SnippetCard({
     onExpandedChange?.(next)
   }
 
+  const previewLines = lines.slice(0, PREVIEW_LINES)
+  const extraLines = lines.slice(PREVIEW_LINES)
+
+  const renderLine = (line: string, index: number, lineNo: number) => (
+    <div key={index} className="flex gap-3 whitespace-pre">
+      <span aria-hidden className="w-6 shrink-0 text-right text-muted-foreground/60 tabular-nums select-none">
+        {lineNo}
+      </span>
+      <code className="text-foreground">{line || " "}</code>
+    </div>
+  )
+
   return (
-    <article data-slot="snippet-card" className={cn(snippetCardVariants({ variant, density }), className)} {...props}>
+    <article
+      data-slot="snippet-card"
+      data-expanded={isExpanded || undefined}
+      data-favorite={isFavorite || undefined}
+      className={cn(snippetCardVariants({ variant, density }), className)}
+      {...props}
+    >
       <div className="flex items-start gap-2.5 px-4 pt-3.5">
         <div className="min-w-0 flex-1">
           <div className="flex min-w-0 items-center gap-2">
@@ -99,36 +117,46 @@ function SnippetCard({
         <div className="overflow-hidden rounded-lg border border-border/35 bg-muted/40">
           <pre
             aria-label={`Snippet ${title}`}
-            className={cn(
-              "overflow-x-auto px-3 py-2.5 font-dotmatrix text-xs leading-relaxed",
-              long && !isExpanded && "max-h-32 overflow-y-hidden",
-            )}
+            className="overflow-x-auto overscroll-contain px-3 py-2.5 font-dotmatrix text-xs leading-relaxed"
           >
-            {lines.map((line, index) => (
-              <div key={index} className="flex gap-3 whitespace-pre">
-                <span aria-hidden className="w-6 shrink-0 text-right text-muted-foreground/60 tabular-nums select-none">
-                  {index + 1}
-                </span>
-                <code className="text-foreground">{line || " "}</code>
+            {previewLines.map((line, index) => renderLine(line, index, index + 1))}
+            {long ? (
+              <div
+                data-slot="snippet-card-more"
+                aria-hidden={!isExpanded || undefined}
+                inert={!isExpanded || undefined}
+                className={cn(
+                  "grid transition-[grid-template-rows,opacity] duration-300 ease-[var(--ease-smooth)] motion-reduce:transition-none",
+                  isExpanded ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0",
+                )}
+              >
+                <div className="min-h-0 overflow-hidden">
+                  {extraLines.map((line, index) => renderLine(line, PREVIEW_LINES + index, PREVIEW_LINES + index + 1))}
+                </div>
               </div>
-            ))}
+            ) : null}
           </pre>
           {long ? (
             <button
               type="button"
               aria-expanded={isExpanded}
               onClick={toggleExpanded}
-              className="flex w-full cursor-pointer items-center justify-center gap-1 border-t border-border/35 py-1.5 font-dotmatrix text-[0.65rem] tracking-widest text-muted-foreground uppercase transition-colors duration-150 ease-[var(--ease-snappy)] outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:ring-inset"
+              className="flex min-h-11 w-full cursor-pointer items-center justify-center gap-1 border-t border-border/35 py-1.5 font-dotmatrix text-[0.65rem] tracking-widest text-muted-foreground uppercase transition-[color,background-color] duration-150 ease-[var(--ease-snappy)] outline-none hover:bg-accent/60 hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:ring-inset active:bg-accent motion-reduce:transition-none"
             >
               {isExpanded ? (
-                <>
-                  Show less <CaretUp size={12} weight="light" aria-hidden />
-                </>
+                <>Show less</>
               ) : (
-                <>
-                  Show {lines.length - PREVIEW_LINES} more lines <CaretDown size={12} weight="light" aria-hidden />
-                </>
+                <>Show {lines.length - PREVIEW_LINES} more lines</>
               )}
+              <CaretDown
+                size={12}
+                weight="light"
+                aria-hidden
+                className={cn(
+                  "shrink-0 transition-transform duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none",
+                  isExpanded && "rotate-180",
+                )}
+              />
             </button>
           ) : null}
         </div>
@@ -136,7 +164,7 @@ function SnippetCard({
 
       <div className="flex flex-wrap items-center gap-1.5 px-4 py-3.5">
         <Button type="button" variant="ghost" size="sm" aria-label={copied ? "Copied" : "Copy snippet"} onClick={copy}>
-          {copied ? <CheckIcon size={14} className="text-rx-emerald" /> : <CopyIcon size={14} />}
+          {copied ? <CheckIcon size={14} className="s02-check-pop text-rx-emerald" /> : <CopyIcon size={14} />}
           {copied ? "Copied" : "Copy"}
         </Button>
         {onInsert ? (

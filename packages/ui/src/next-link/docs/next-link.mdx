@@ -28,6 +28,10 @@ Card-style "next page" link with a dotmatrix meta line, optional description and
 - The whole card is one link/button with a name built from meta, title and description; the chevron is decorative.
 - Disabled anchors use `aria-disabled` and leave the tab order; focus ring is always visible.
 
+## Motion
+
+- The trailing chevron nudges on hover and on keyboard focus (200ms snappy); press strengthens the background.
+
 ## Do / Don't
 
 - Do label the destination itself, not just "Next" - the accessible name should say where it goes.

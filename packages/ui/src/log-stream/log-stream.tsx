@@ -48,7 +48,8 @@ function LogStream({
       <div className="flex items-center gap-2 border-b border-border/35 px-3.5 py-2">
         <span
           aria-hidden
-          className={cn("size-1.5 shrink-0 rounded-full", isPaused ? "bg-rx-amber" : "bg-rx-emerald motion-safe:animate-pulse")}
+          data-live-indicator={isPaused ? "paused" : "live"}
+          className={cn("size-1.5 shrink-0 rounded-full transition-colors duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none", isPaused ? "bg-rx-amber" : "bg-rx-emerald s02-breathe")}
         />
         <p className="min-w-0 flex-1 truncate text-sm font-normal text-foreground">{title}</p>
         <span className="shrink-0 font-dotmatrix text-[0.65rem] tracking-wide text-muted-foreground uppercase">
@@ -77,7 +78,7 @@ function LogStream({
             type="button"
             aria-label="Clear stream"
             onClick={onClear}
-            className="inline-flex size-7 shrink-0 items-center justify-center rounded-lg text-muted-foreground transition-colors duration-150 ease-[var(--ease-snappy)] outline-none hover:bg-accent hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 motion-reduce:transition-none"
+            className="inline-flex size-11 shrink-0 items-center justify-center rounded-lg text-muted-foreground transition-[background-color,color,transform] duration-150 ease-[var(--ease-snappy)] outline-none hover:bg-accent hover:text-foreground focus-visible:bg-accent focus-visible:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-[0.94] motion-reduce:transition-none sm:size-7"
           >
             <Trash aria-hidden size={14} weight="light" />
           </button>
@@ -86,14 +87,14 @@ function LogStream({
       <div
         ref={bodyRef}
         data-slot="log-stream-body"
-        className="max-h-56 overflow-y-auto px-1.5 py-2 [scrollbar-color:var(--border)_transparent] [scrollbar-width:thin]"
+        className="max-h-56 overflow-y-auto overscroll-contain px-1.5 py-2 [scrollbar-color:var(--border)_transparent] [scrollbar-width:thin]"
       >
         <div role="log" aria-label={title} aria-live={isPaused ? "off" : "polite"} className="flex flex-col">
           {lines.map((line) => (
             <LogRow key={line.id} time={line.time} level={line.level} message={line.text} />
           ))}
           {lines.length === 0 ? (
-            <p className="px-2 py-3 font-dotmatrix text-xs text-muted-foreground">{emptyText}</p>
+            <p className="s02-pop-in px-2 py-3 font-dotmatrix text-xs text-muted-foreground motion-reduce:animate-none">{emptyText}</p>
           ) : null}
         </div>
       </div>

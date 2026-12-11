@@ -52,6 +52,24 @@ describe("TreeChart", () => {
     ).toBe("true")
   })
 
+  it("stages branch reveals with grid-rows and inert collapsed subtrees", () => {
+    const { container } = render(<TreeChart data={data} />)
+    const branches = container.querySelectorAll('[data-slot="tree-chart-branch"]')
+    expect(branches.length).toBeGreaterThan(0)
+    const matching = [...branches].filter((branch) => branch.textContent?.includes("button.tsx"))
+    const uiBranch = matching[matching.length - 1]
+    expect(uiBranch?.className).toContain("grid-rows-[1fr]")
+    expect(uiBranch?.getAttribute("data-open")).toBe("true")
+
+    fireEvent.click(screen.getByRole("button", { name: "Collapse ui" }))
+    expect(uiBranch?.className).toContain("grid-rows-[0fr]")
+    expect(uiBranch?.hasAttribute("inert")).toBe(true)
+
+    const toggle = screen.getByRole("button", { name: "Expand ui" })
+    expect(toggle.className).toContain("size-11")
+    expect(toggle.className).toContain("active:scale-[0.98]")
+  })
+
   it("renders an empty state with no data", () => {
     render(<TreeChart data={[]} />)
     expect(screen.getByText("No tree data.")).toBeTruthy()

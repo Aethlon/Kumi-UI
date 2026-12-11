@@ -18,7 +18,7 @@ function SeatPicker({
   const seats = value ?? internal
   const total = seats * pricePerSeat
   return (
-    <div data-slot="seat-picker" className={cn(seatPickerVariants({ variant, size }), className)}>
+    <div data-slot="seat-picker" data-seats={seats} data-total={total} className={cn(seatPickerVariants({ variant, size }), className)}>
       <QuantityStepper
         id={id}
         label={label}
@@ -37,7 +37,7 @@ function SeatPicker({
         </p>
         <p role="status" className="flex items-baseline justify-between gap-2">
           <span className="text-sm font-normal text-muted-foreground">Total</span>
-          <span className="font-dotmatrix text-base text-foreground">{formatMoney(currency, total)}</span>
+          <span key={total} className="s02-pop-in inline-block font-dotmatrix text-base text-foreground transition-[color,transform] duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none">{formatMoney(currency, total)}</span>
         </p>
       </div>
     </div>

@@ -1,8 +1,7 @@
-import { useState } from "react"
+import * as React from "react"
 
-import { VectorSearchPanel } from "@kumi/ui/vector-search-panel"
-import { Button } from "@kumi/ui/button"
 import { Input } from "@kumi/ui/input"
+import { VectorSearchPanel } from "@kumi/ui/vector-search-panel"
 
 import type { VectorSearchResult } from "../vector-search-panel.types"
 
@@ -14,10 +13,55 @@ const RESULTS: VectorSearchResult[] = [
   { id: "v5", title: "Support macro audit", source: "support", kind: "doc", score: 0.64, snippet: "Audit of canned replies against current policy wording." },
 ]
 
+const LOOP_MS = 2600
+const THRESHOLDS = [0, 0.9, 0.7]
+
+/* Living demo loop: steps the score threshold (all → 0.90+ → 0.70+) every
+   2.6s so the result list and meters tween. Hover/focus pauses it, typing
+   in the filter or any pointer interaction hands over for good, and
+   reduced motion never starts it (all five hits stay). */
+function useLivingLoop(tick: () => void, intervalMs = LOOP_MS) {
+  const tickRef = React.useRef(tick)
+  tickRef.current = tick
+  const [engaged, setEngaged] = React.useState(false)
+  const [paused, setPaused] = React.useState(false)
+  const [reduced, setReduced] = React.useState(false)
+
+  React.useEffect(() => {
+    const query = window.matchMedia?.("(prefers-reduced-motion: reduce)")
+    if (!query) return
+    const sync = () => setReduced(query.matches)
+    sync()
+    query.addEventListener?.("change", sync)
+    return () => query.removeEventListener?.("change", sync)
+  }, [])
+
+  React.useEffect(() => {
+    if (engaged || paused || reduced) return
+    const timer = window.setInterval(() => tickRef.current(), intervalMs)
+    return () => window.clearInterval(timer)
+  }, [engaged, paused, reduced, intervalMs])
+
+  return {
+    handOver: () => setEngaged(true),
+    pauseProps: {
+      onPointerEnter: () => setPaused(true),
+      onPointerLeave: () => setPaused(false),
+      onFocusCapture: () => setPaused(true),
+      onBlurCapture: () => setPaused(false),
+      onPointerDownCapture: () => setEngaged(true),
+    },
+  }
+}
+
 export default function VectorSearchPanelDemo() {
-  const [filter, setFilter] = useState("")
-  const [threshold, setThreshold] = useState(0)
-  const [selectedTitle, setSelectedTitle] = useState<string | null>(null)
+  const [filter, setFilter] = React.useState("")
+  const [step, setStep] = React.useState(0)
+  const [selectedTitle, setSelectedTitle] = React.useState<string | null>(null)
+  const { handOver, pauseProps } = useLivingLoop(() => {
+    setStep((value) => (value + 1) % THRESHOLDS.length)
+  })
+  const threshold = THRESHOLDS[step]
 
   const visible = RESULTS.filter((result) => {
     const text = `${result.title} ${result.source ?? ""}`.toLowerCase()
@@ -25,48 +69,23 @@ export default function VectorSearchPanelDemo() {
   })
 
   return (
-    <div className="flex w-full max-w-lg flex-col gap-3">
+    <div className="flex w-full max-w-lg flex-col gap-3" {...pauseProps}>
       <Input
         aria-label="Filter results"
         placeholder="Filter by title or source…"
         value={filter}
-        onChange={(event) => setFilter(event.target.value)}
+        onChange={(event) => {
+          handOver()
+          setFilter(event.target.value)
+        }}
       />
-      <div className="flex flex-wrap gap-2">
-        <Button
-          type="button"
-          size="sm"
-          variant={threshold === 0 ? "secondary" : "ghost"}
-          aria-pressed={threshold === 0}
-          onClick={() => setThreshold(0)}
-        >
-          All scores
-        </Button>
-        <Button
-          type="button"
-          size="sm"
-          variant={threshold === 0.9 ? "secondary" : "ghost"}
-          aria-label="At least 0.90"
-          aria-pressed={threshold === 0.9}
-          onClick={() => setThreshold(0.9)}
-        >
-          ≥ 0.90
-        </Button>
-        <Button
-          type="button"
-          size="sm"
-          variant={threshold === 0.7 ? "secondary" : "ghost"}
-          aria-label="At least 0.70"
-          aria-pressed={threshold === 0.7}
-          onClick={() => setThreshold(0.7)}
-        >
-          ≥ 0.70
-        </Button>
-      </div>
       <VectorSearchPanel
         query="quarterly revenue and churn"
         results={visible}
-        onSelectResult={(result) => setSelectedTitle(result.title)}
+        onSelectResult={(result) => {
+          handOver()
+          setSelectedTitle(result.title)
+        }}
       />
       {selectedTitle ? (
         <p aria-live="polite" className="text-sm font-normal text-muted-foreground">

@@ -1,4 +1,4 @@
-import { useState } from "react"
+import * as React from "react"
 
 import { TelemetryStrip } from "@kumi/ui/telemetry-strip"
 import type { TelemetryChannel } from "@kumi/ui/telemetry-strip"
@@ -10,20 +10,50 @@ const CHANNELS: TelemetryChannel[] = [
   { id: "queue", label: "Queue", value: 7, unit: "jobs", min: 0, max: 120 },
 ]
 
+function prefersReducedMotion() {
+  return (
+    typeof window !== "undefined" &&
+    typeof window.matchMedia === "function" &&
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches
+  )
+}
+
+/* Living preview: the strip ticks on its own interval. Hover/focus holds the
+   ticking (and it resumes on leave); the first pointer press hands control to
+   the user permanently, after which only the strip's own Pause/Resume button
+   governs it. Under reduced motion it starts held and stays user-driven. */
 export default function TelemetryStripDemo() {
-  const [running, setRunning] = useState(true)
-  const [tick, setTick] = useState(0)
+  const [reduceMotion] = React.useState(prefersReducedMotion)
+  const [running, setRunning] = React.useState(!reduceMotion)
+  const [hoverPaused, setHoverPaused] = React.useState(false)
+  const [handedOver, setHandedOver] = React.useState(false)
+  const [tick, setTick] = React.useState(0)
+
+  const effectiveRunning = handedOver ? running : running && !hoverPaused
 
   return (
-    <div className="grid w-full max-w-lg gap-3">
+    <div
+      data-autoplay={handedOver ? "handed-over" : reduceMotion ? "static" : hoverPaused ? "paused" : "on"}
+      onMouseEnter={() => setHoverPaused(true)}
+      onMouseLeave={() => setHoverPaused(false)}
+      onFocus={() => setHoverPaused(true)}
+      onBlur={(event) => {
+        if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setHoverPaused(false)
+      }}
+      onPointerDownCapture={() => setHandedOver(true)}
+      className="grid w-full max-w-lg gap-3"
+    >
       <TelemetryStrip
         channels={CHANNELS}
-        running={running}
-        onRunningChange={setRunning}
+        running={effectiveRunning}
+        onRunningChange={(next) => {
+          setHandedOver(true)
+          setRunning(next)
+        }}
         onTick={(_, nextTick) => setTick(nextTick)}
       />
       <p aria-live="polite" className="font-dotmatrix text-xs text-muted-foreground tabular-nums">
-        {`${running ? "STREAMING" : "HELD"} · LAST TICK ${String(tick).padStart(4, "0")}`}
+        {`${effectiveRunning ? "STREAMING" : "HELD"} · LAST TICK ${String(tick).padStart(4, "0")}`}
       </p>
     </div>
   )

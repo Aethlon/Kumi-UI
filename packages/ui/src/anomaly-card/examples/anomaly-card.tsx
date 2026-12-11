@@ -1,7 +1,50 @@
 import * as React from "react"
 
-import { Button } from "@kumi/ui/button"
 import { AnomalyCard, type AnomalyTone } from "@kumi/ui/anomaly-card"
+
+/* Living preview: cycles info -> warning -> critical scenarios on a 2.6s
+   loop, resetting acknowledgement each step. Pauses on hover/focus, hands
+   over permanently on the first interaction, and stays static under
+   prefers-reduced-motion. */
+function useLivingLoop(step: () => void, intervalMs = 2600) {
+  const stepRef = React.useRef(step)
+  stepRef.current = step
+  const [paused, setPaused] = React.useState(false)
+  const [engaged, setEngaged] = React.useState(false)
+  const [reduced, setReduced] = React.useState(false)
+
+  React.useEffect(() => {
+    const query = window.matchMedia?.("(prefers-reduced-motion: reduce)")
+    if (!query) return
+    const sync = () => setReduced(query.matches)
+    sync()
+    query.addEventListener?.("change", sync)
+    return () => query.removeEventListener?.("change", sync)
+  }, [])
+
+  React.useEffect(() => {
+    if (paused || engaged || reduced) return
+    const timer = window.setInterval(() => stepRef.current(), intervalMs)
+    return () => window.clearInterval(timer)
+  }, [paused, engaged, reduced, intervalMs])
+
+  const handOver = () => setEngaged(true)
+
+  return {
+    handOver,
+    loopProps: {
+      "data-autoplay": engaged ? "handed-over" : reduced ? "static" : paused ? "paused" : "on",
+      onPointerEnter: () => setPaused(true),
+      onPointerLeave: () => setPaused(false),
+      onFocusCapture: () => setPaused(true),
+      onBlurCapture: () => setPaused(false),
+      onPointerDown: handOver,
+      onKeyDown: (event: React.KeyboardEvent) => {
+        if (event.key !== "Tab") handOver()
+      },
+    },
+  }
+}
 
 const SCENARIOS: {
   tone: AnomalyTone
@@ -40,10 +83,14 @@ const SCENARIOS: {
 export default function AnomalyCardDemo() {
   const [index, setIndex] = React.useState(1)
   const [acknowledged, setAcknowledged] = React.useState(false)
+  const loop = useLivingLoop(() => {
+    setIndex((value) => (value + 1) % SCENARIOS.length)
+    setAcknowledged(false)
+  })
   const scenario = SCENARIOS[index]
 
   return (
-    <div className="grid w-full max-w-md gap-3">
+    <div {...loop.loopProps} className="grid w-full max-w-md gap-3">
       <AnomalyCard
         title={scenario.title}
         description="The observed series diverged from the expected band; review before the next run."
@@ -55,29 +102,14 @@ export default function AnomalyCardDemo() {
         data={scenario.data}
         time="08:42"
         acknowledged={acknowledged}
-        onAcknowledge={() => setAcknowledged((v) => !v)}
+        onAcknowledge={() => {
+          loop.handOver()
+          setAcknowledged((v) => !v)
+        }}
       />
-      <div className="flex flex-wrap items-center gap-2">
-        {SCENARIOS.map((item, i) => (
-          <Button
-            key={item.tone}
-            type="button"
-            size="xs"
-            variant={i === index ? "default" : "outline"}
-            aria-pressed={i === index}
-            onClick={() => {
-              setIndex(i)
-              setAcknowledged(false)
-            }}
-            className="capitalize"
-          >
-            {item.tone}
-          </Button>
-        ))}
-        <p className="ml-auto font-dotmatrix text-[0.65rem] text-muted-foreground uppercase">
-          {scenario.deviationPercent}% · {acknowledged ? "ack" : "open"}
-        </p>
-      </div>
+      <p className="font-dotmatrix text-[0.65rem] text-muted-foreground uppercase">
+        {scenario.tone} · {scenario.deviationPercent}% · {acknowledged ? "ack" : "open"}
+      </p>
     </div>
   )
 }

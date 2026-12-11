@@ -102,7 +102,7 @@ function ExecutiveSummary({
       </div>
 
       {metrics.length > 0 ? (
-        <ul className="grid grid-cols-2 gap-2 lg:grid-cols-4">
+        <ul className="s02-list-in grid grid-cols-2 gap-2 lg:grid-cols-4">
           {metrics.map((metric) => {
             const trend = metric.trend ?? "flat"
             return (
@@ -132,7 +132,7 @@ function ExecutiveSummary({
       ) : null}
 
       {highlights.length > 0 ? (
-        <ul className="grid gap-1.5">
+        <ul className="s02-list-in grid gap-1.5">
           {highlights.map((highlight, index) => (
             <li
               key={index}
@@ -155,15 +155,16 @@ function ExecutiveSummary({
             type="button"
             size="sm"
             onClick={handleAction}
-            className="min-h-10 gap-1.5 sm:min-h-7"
+            className="min-h-11 gap-1.5"
           >
             {actionLabel}
             <ArrowRight size={12} weight="light" aria-hidden data-icon="inline-end" />
           </Button>
           {actionCount > 0 ? (
             <span
+              key={actionCount}
               role="status"
-              className="font-dotmatrix text-[0.65rem] tracking-widest text-muted-foreground uppercase"
+              className="s02-overlay-in font-dotmatrix text-[0.65rem] tracking-widest text-muted-foreground uppercase"
             >
               Opened ×{actionCount}
             </span>

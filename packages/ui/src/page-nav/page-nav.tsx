@@ -6,7 +6,7 @@ import { Badge } from "../badge/badge"
 import { pageNavVariants, type PageNavVariantProps } from "./page-nav.variants"
 import type { PageNavProps } from "./page-nav.types"
 
-const linkClass = "inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 font-normal transition-[background-color,color,transform] duration-150 ease-[var(--ease-snappy)] hover:bg-accent/80 hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none"
+const linkClass = "inline-flex min-h-11 touch-manipulation items-center gap-1.5 rounded-lg px-2.5 py-1.5 font-normal transition-[background-color,color,transform] duration-150 ease-[var(--ease-snappy)] hover:bg-accent/80 hover:text-foreground active:bg-accent focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none motion-reduce:transition-none sm:min-h-0"
 
 function PageNav({
   items,
@@ -42,7 +42,7 @@ function PageNav({
                 aria-current={active ? "page" : undefined}
                 aria-disabled={item.disabled || undefined}
                 tabIndex={item.disabled ? -1 : undefined}
-                className={cn(linkClass, active ? "bg-accent text-foreground" : "text-muted-foreground", item.disabled && "pointer-events-none opacity-50")}
+                className={cn(linkClass, orientation === "vertical" && "min-h-11 sm:min-h-11", active ? "bg-accent text-foreground" : "text-muted-foreground", item.disabled && "pointer-events-none opacity-50")}
                 onClick={(event) => {
                   if (item.disabled) { event.preventDefault(); return }
                   setInternal(item.id)

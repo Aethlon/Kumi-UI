@@ -34,11 +34,11 @@ export default function MessageDemo() {
   React.useEffect(() => {
     if (paused || stopped || reduced) return
     if (phase === "idle") {
-      const timer = window.setTimeout(() => setPhase("typing"), 700)
+      const timer = window.setTimeout(() => setPhase("typing"), 600)
       return () => window.clearTimeout(timer)
     }
     if (phase === "typing") {
-      const timer = window.setTimeout(() => setPhase("streaming"), 1500)
+      const timer = window.setTimeout(() => setPhase("streaming"), 1000)
       return () => window.clearTimeout(timer)
     }
     if (phase === "done") {
@@ -46,7 +46,7 @@ export default function MessageDemo() {
         setPhase("idle")
         setHeld(false)
         setRun((value) => value + 1)
-      }, 2800)
+      }, 1200)
       return () => window.clearTimeout(timer)
     }
     return

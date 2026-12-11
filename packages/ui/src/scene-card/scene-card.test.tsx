@@ -20,6 +20,15 @@ describe("SceneCard", () => {
     expect(screen.getByText("50%")).toBeTruthy()
   })
 
+  it("marks the status pill with the current state", () => {
+    const { container } = render(
+      <SceneCard location="EXT. PIER" timeLabel="19:05 — DUSK" status="blocked" />,
+    )
+    const pill = container.querySelector('[data-slot="scene-card-status"]')
+    expect(pill?.textContent).toContain("Blocked")
+    expect(container.querySelector('[data-status="blocked"]')).toBeTruthy()
+  })
+
   it("shows planned status and no progress bar when progress is omitted", () => {
     const { container } = render(
       <SceneCard location="EXT. PIER" timeLabel="19:05 — DUSK" timeOfDay="night" />,

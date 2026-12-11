@@ -38,6 +38,19 @@ describe("LogSearch", () => {
     expect(logSearchVariants({ variant: "boxed" })).toContain("border-border/35")
     expect(logSearchVariants({ variant: "default" })).toContain("bg-transparent")
   })
+
+  it("gives nav and clear controls 44px touch targets with press feedback", () => {
+    render(<LogSearch value="retry" matchCount={2} currentMatch={1} />)
+    const next = screen.getByRole("button", { name: "Next match" })
+    expect(next.className).toContain("size-11")
+    expect(next.className).toContain("active:scale-[0.94]")
+    const clear = screen.getByRole("button", { name: "Clear search" })
+    expect(clear.className).toContain("size-11")
+    const input = screen.getByLabelText("Search logs")
+    expect(input.className).toContain("min-h-11")
+    const count = document.querySelector('[data-slot="log-search-count"]')
+    expect(count?.className).toContain("s02-pop-in")
+  })
 })
 
 describe("LogSearchExample", () => {
@@ -47,5 +60,13 @@ describe("LogSearchExample", () => {
     expect(screen.getByText("1 / 2")).toBeTruthy()
     fireEvent.click(screen.getByRole("button", { name: "Next match" }))
     expect(screen.getByText(/Match 2/)).toBeTruthy()
+  })
+
+  it("stays static under reduced motion and hands over on interaction", () => {
+    const { container } = render(<Example />)
+    const stage = container.querySelector("[data-autoplay]")
+    expect(stage?.getAttribute("data-autoplay")).toBe("static")
+    fireEvent.pointerDown(stage as Element)
+    expect(stage?.getAttribute("data-autoplay")).toBe("handed-over")
   })
 })

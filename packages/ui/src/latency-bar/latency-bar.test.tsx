@@ -23,14 +23,32 @@ describe("LatencyBar", () => {
   it("turns rose when over budget and expands the scale", () => {
     const { container } = render(<LatencyBar label="p95 latency" valueMs={320} budgetMs={250} />)
     expect(container.querySelector('[data-slot="latency-bar"]')?.getAttribute("data-tone")).toBe("rose")
+    expect(container.querySelector('[data-slot="latency-bar"]')?.getAttribute("data-over")).toBe("true")
     expect(screen.getByRole("meter").getAttribute("aria-valuemax")).toBe("320")
+    expect(screen.getByText(/OVER BY 70 MS/)).toBeTruthy()
   })
 
-  it("updates the meter from the interactive example", () => {
-    render(<LatencyBarExample />)
-    const meters = screen.getAllByRole("meter")
-    const before = meters[0]?.getAttribute("aria-valuenow")
-    fireEvent.click(screen.getByRole("button", { name: "Increase value" }))
-    expect(screen.getAllByRole("meter")[0]?.getAttribute("aria-valuenow")).not.toBe(before)
+  it("tweens tone and restages the readout when the value crosses the budget", () => {
+    const { container, rerender } = render(<LatencyBar label="p95 latency" valueMs={180} budgetMs={250} />)
+    const root = container.querySelector('[data-slot="latency-bar"]')
+    expect(root?.getAttribute("data-tone")).toBe("brand")
+    expect(root?.hasAttribute("data-over")).toBe(false)
+    const valueSpan = Array.from(container.querySelectorAll("span")).find((s) => s.textContent === "180")
+    expect(valueSpan?.className).toContain("s02-pop-in")
+
+    rerender(<LatencyBar label="p95 latency" valueMs={280} budgetMs={250} />)
+    expect(root?.getAttribute("data-tone")).toBe("rose")
+    expect(root?.getAttribute("data-over")).toBe("true")
+    expect(screen.getByRole("meter").getAttribute("aria-valuetext")).toContain("over budget")
+  })
+
+  it("living example starts static under reduced motion and hands over on interaction", () => {
+    const { container } = render(<LatencyBarExample />)
+    expect(screen.getAllByRole("meter")[0]?.getAttribute("aria-valuenow")).toBe("180")
+    const stage = container.querySelector("[data-autoplay]") as HTMLElement
+    expect(stage.getAttribute("data-autoplay")).toBe("static")
+    fireEvent.pointerDown(stage)
+    expect(stage.getAttribute("data-autoplay")).toBe("handed-over")
+    expect(screen.queryByRole("button", { name: "Increase value" })).toBeNull()
   })
 })

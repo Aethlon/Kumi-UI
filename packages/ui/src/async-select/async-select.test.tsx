@@ -56,6 +56,53 @@ describe("AsyncSelect", () => {
     expect(onValueChange).toHaveBeenCalledWith("banana")
   })
 
+  it("resolves a controlled value to its label in the closed input and readout", () => {
+    render(<AsyncSelect label="Fruit" options={OPTIONS} value="banana" />)
+    const input = screen.getByLabelText("Fruit") as HTMLInputElement
+    expect(input.value).toBe("Banana")
+    expect(screen.getByText("BANANA")).toBeTruthy()
+  })
+
+  it("stages the popup with menu tweens, a rotating chevron and 44px rows", async () => {
+    const { container } = render(<AsyncSelect label="Fruit" options={OPTIONS} />)
+    const input = screen.getByLabelText("Fruit")
+    fireEvent.focus(input)
+    fireEvent.change(input, { target: { value: "ap" } })
+    const listbox = screen.getByRole("listbox")
+    expect(listbox.className).toContain("data-open:s02-menu-in")
+    expect(listbox.className).toContain("data-closed:s02-menu-out")
+    expect(listbox.className).toContain("max-w-[calc(100vw-1.5rem)]")
+    expect(listbox.className).toContain("overscroll-contain")
+    expect(container.querySelector("svg.rotate-180")).toBeTruthy()
+
+    await act(async () => {
+      vi.advanceTimersByTime(700)
+    })
+    const option = screen.getByRole("option", { name: "Apricot" })
+    expect(option.className).toContain("min-h-11")
+    expect(option.className).toContain("active:scale-[0.98]")
+    expect(option.className).toContain("sm:min-h-9")
+  })
+
+  it("keeps the popup mounted through its exit tween, then unmounts it", async () => {
+    render(<AsyncSelect label="Fruit" options={OPTIONS} debounceMs={100} delayMs={100} />)
+    const input = screen.getByLabelText("Fruit")
+    fireEvent.focus(input)
+    fireEvent.change(input, { target: { value: "ban" } })
+    await act(async () => {
+      vi.advanceTimersByTime(200)
+    })
+    fireEvent.click(screen.getByRole("option", { name: "Banana" }))
+    const closing = screen.getByRole("listbox")
+    expect(closing.getAttribute("data-closed")).not.toBeNull()
+    expect(closing.className).toContain("data-closed:s02-menu-out")
+
+    await act(async () => {
+      vi.advanceTimersByTime(200)
+    })
+    expect(screen.queryByRole("listbox")).toBeNull()
+  })
+
   it("cancels timers on unmount without further updates", async () => {
     const { unmount } = render(<AsyncSelect label="Fruit" options={OPTIONS} debounceMs={100} delayMs={100} />)
     const input = screen.getByLabelText("Fruit")

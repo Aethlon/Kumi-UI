@@ -41,3 +41,7 @@ export default function Demo() {
 ## When not to use
 
 - Painting the mask itself — use the inpaint surface.
+
+## Interaction
+
+The example steps through Original/Mask/Overlay (with an inversion step) every 2.6s, pausing on hover/focus; mode, opacity, and invert controls hand over permanently on first use. Overlay opacity and inversion filter tween together, and Customize values below the stage sync the demo.

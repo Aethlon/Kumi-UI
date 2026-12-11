@@ -24,6 +24,7 @@ function ConversationSkeleton({
       data-slot="conversation-skeleton"
       data-messages={count}
       role="status"
+      aria-busy={true}
       aria-label="Loading conversation"
       className={cn(conversationSkeletonVariants({ variant, size }), className)}
       {...props}

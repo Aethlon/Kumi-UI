@@ -6,11 +6,11 @@ Site: https://kumi.aethlon.xyz
 Catalog JSON: https://kumi.aethlon.xyz/api/components.json
 Registry: https://kumi.aethlon.xyz/r/{name}.json
 Install: npx shadcn@latest add @kumi/<name>
-Total: 1289 components
+Total: 1290 components
 
 ## What is Kumi
 
-Kumi (@kumi/ui) is an MIT-licensed, matte and borderless React 19 component library by Aethlon, built on Base UI primitives and distributed through a shadcn-compatible registry at https://kumi.aethlon.xyz/r/{name}.json. It combines design tokens with dark and light themes, accessible interactive components, live demos and documentation at https://kumi.aethlon.xyz, and the catalog currently lists 1289 components.
+Kumi (@kumi/ui) is an MIT-licensed, matte and borderless React 19 component library by Aethlon, built on Base UI primitives and distributed through a shadcn-compatible registry at https://kumi.aethlon.xyz/r/{name}.json. It combines design tokens with dark and light themes, accessible interactive components, live demos and documentation at https://kumi.aethlon.xyz, and the catalog currently lists 1290 components.
 
 ## Entry points
 
@@ -10342,6 +10342,16 @@ Tokenizing input — enter or comma to add, backspace to remove.
 Install: npx shadcn@latest add @kumi/tag-input
 Source: https://kumi.aethlon.xyz/r/tag-input.json
 Docs: https://kumi.aethlon.xyz/m/tag-input.md
+
+## Core
+
+### Tap reveal (`tap-reveal`)
+
+Press or tap a surface to reveal a second layer through a circular mask that follows the pointer.
+
+Install: npx shadcn@latest add @kumi/tap-reveal
+Source: https://kumi.aethlon.xyz/r/tap-reveal.json
+Docs: https://kumi.aethlon.xyz/m/tap-reveal.md
 
 ## Agents
 

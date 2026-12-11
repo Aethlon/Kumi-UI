@@ -8,6 +8,80 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from ".
 import { expandableRowsVariants, type ExpandableRowsVariantProps } from "./expandable-rows.variants"
 import type { ExpandableRowsColumn, ExpandableRowsProps, ExpandableRowsRow } from "./expandable-rows.types"
 
+function statusDotClass(content: React.ReactNode) {
+  const text =
+    typeof content === "string" || typeof content === "number" ? String(content).toLowerCase() : ""
+  if (/(live|online|complete|done|success|healthy|pass)/.test(text)) return "bg-rx-emerald"
+  if (/(paus|pend|standby|warn|at-risk|risk|slow)/.test(text)) return "bg-rx-amber"
+  if (/(fail|error|offline|down|critical|fault)/.test(text)) return "bg-rx-rose"
+  return "bg-rx-sky"
+}
+
+const DETAIL_EXIT_MS = 200
+
+/*
+ * Presence for detail sub-rows: a departing row stays mounted for one exit
+ * tween (grid-rows 1fr -> 0fr, opacity) before unmount, and a newly present
+ * row starts at 0fr and is revealed a frame later so the same tween plays
+ * on enter. Under reduced motion departures unmount immediately.
+ */
+function usePresenceIds(activeIds: readonly string[]) {
+  const [presentIds, setPresentIds] = React.useState<string[]>(() => [...activeIds])
+  const [revealedIds, setRevealedIds] = React.useState<string[]>(() => [...activeIds])
+  const exitTimers = React.useRef(new Map<string, number>())
+  const activeKey = activeIds.join("\u0000")
+
+  React.useEffect(
+    () => () => {
+      for (const timer of exitTimers.current.values()) window.clearTimeout(timer)
+      exitTimers.current.clear()
+    },
+    [],
+  )
+
+  React.useEffect(() => {
+    const active = activeKey ? activeKey.split("\u0000") : []
+    const missing = active.filter((id) => !presentIds.includes(id))
+    if (missing.length > 0) setPresentIds([...presentIds, ...missing])
+
+    const reduceMotion =
+      typeof window !== "undefined" &&
+      !!window.matchMedia?.("(prefers-reduced-motion: reduce)").matches
+    const departed = presentIds.filter(
+      (id) => !active.includes(id) && !exitTimers.current.has(id),
+    )
+    for (const id of active) {
+      const timer = exitTimers.current.get(id)
+      if (timer !== undefined) {
+        window.clearTimeout(timer)
+        exitTimers.current.delete(id)
+      }
+    }
+    if (reduceMotion && departed.length > 0) {
+      setPresentIds((current) => current.filter((id) => active.includes(id)))
+    } else {
+      for (const id of departed) {
+        const timer = window.setTimeout(() => {
+          exitTimers.current.delete(id)
+          setPresentIds((current) => current.filter((currentId) => currentId !== id))
+        }, DETAIL_EXIT_MS)
+        exitTimers.current.set(id, timer)
+      }
+    }
+  }, [activeKey, presentIds])
+
+  React.useEffect(() => {
+    const next = presentIds.filter((id) => activeIds.includes(id))
+    setRevealedIds((current) =>
+      current.length === next.length && current.every((id, index) => id === next[index])
+        ? current
+        : next,
+    )
+  }, [presentIds, activeIds])
+
+  return { presentIds, revealedIds }
+}
+
 function CellValue({ column, row }: { column: ExpandableRowsColumn; row: ExpandableRowsRow }) {
   if (column.render) return <>{column.render(row)}</>
   const value = row[column.key]
@@ -15,6 +89,7 @@ function CellValue({ column, row }: { column: ExpandableRowsColumn; row: Expanda
   if (column.kind === "status") {
     return (
       <Badge variant="outline" className="font-dotmatrix">
+        <span aria-hidden className={cn("size-1.5 shrink-0 rounded-full", statusDotClass(content))} />
         {content}
       </Badge>
     )
@@ -50,6 +125,7 @@ function ExpandableRows({
 }: ExpandableRowsProps & ExpandableRowsVariantProps) {
   const [internalIds, setInternalIds] = React.useState<readonly string[]>(defaultExpandedIds)
   const activeIds = expandedIds ?? internalIds
+  const { presentIds, revealedIds } = usePresenceIds(activeIds)
   const baseId = React.useId().replace(/[^a-zA-Z0-9_-]/g, "")
   const prefix = `expandable-rows-${baseId}`
 
@@ -97,7 +173,7 @@ function ExpandableRows({
                       aria-controls={panelId}
                       aria-label={expandLabel?.(row, expanded) ?? `${expanded ? "Collapse" : "Expand"} ${name}`}
                       onClick={() => toggle(row)}
-                      className="inline-flex size-7 items-center justify-center rounded-lg text-muted-foreground outline-none transition-colors duration-200 ease-[var(--ease-snappy)] hover:bg-muted hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 motion-reduce:transition-none"
+                      className="inline-flex size-11 -m-2 touch-manipulation items-center justify-center rounded-lg text-muted-foreground outline-none transition-[background-color,color,transform] duration-200 ease-[var(--ease-snappy)] hover:bg-muted hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-[0.98] motion-reduce:transition-none"
                     >
                       <ChevronRightIcon
                         aria-hidden
@@ -119,30 +195,42 @@ function ExpandableRows({
                   ))}
                 </TableRow>
               )
-              if (!expanded) return [main]
+              if (!presentIds.includes(row.id)) return [main]
+              const visualOpen = expanded && revealedIds.includes(row.id)
               const sub = (
                 <TableRow key={`${row.id}-expanded`} className="hover:bg-transparent">
-                  <TableCell colSpan={columns.length + 1} className="bg-muted/25 whitespace-normal">
+                  <TableCell colSpan={columns.length + 1} className="bg-muted/25 p-0 whitespace-normal">
                     <div
                       id={panelId}
-                      role="region"
+                      data-slot="expandable-rows-detail"
+                      data-open={visualOpen || undefined}
+                      role={visualOpen ? "region" : undefined}
                       aria-label={`Details for ${name}`}
-                      className="px-2 py-1 text-sm font-normal text-muted-foreground"
-                    >
-                      {renderExpanded ? (
-                        renderExpanded(row)
-                      ) : (
-                        <dl className="grid gap-x-6 gap-y-1.5 sm:grid-cols-2">
-                          {columns.map((column) => (
-                            <div key={column.key} className="flex items-baseline justify-between gap-4">
-                              <dt className="font-dotmatrix text-[0.7rem] tracking-wide uppercase">{column.label}</dt>
-                              <dd className="font-normal text-foreground">
-                                <CellValue column={column} row={row} />
-                              </dd>
-                            </div>
-                          ))}
-                        </dl>
+                      aria-hidden={!visualOpen || undefined}
+                      inert={!visualOpen || undefined}
+                      className={cn(
+                        "grid transition-[grid-template-rows,opacity] duration-200 ease-[var(--ease-smooth)] motion-reduce:transition-none",
+                        visualOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0",
                       )}
+                    >
+                      <div className="min-h-0 overflow-hidden">
+                        <div className="px-5 py-3 text-sm font-normal text-muted-foreground">
+                          {renderExpanded ? (
+                            renderExpanded(row)
+                          ) : (
+                            <dl className="grid gap-x-6 gap-y-1.5 sm:grid-cols-2">
+                              {columns.map((column) => (
+                                <div key={column.key} className="flex items-baseline justify-between gap-4">
+                                  <dt className="font-dotmatrix text-[0.7rem] tracking-wide uppercase">{column.label}</dt>
+                                  <dd className="font-normal text-foreground">
+                                    <CellValue column={column} row={row} />
+                                  </dd>
+                                </div>
+                              ))}
+                            </dl>
+                          )}
+                        </div>
+                      </div>
                     </div>
                   </TableCell>
                 </TableRow>

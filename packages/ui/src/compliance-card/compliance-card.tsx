@@ -9,6 +9,7 @@ import { Badge } from "../badge/badge"
 import { Button } from "../button/button"
 import { ProgressIndicator, ProgressTrack } from "../progress/progress"
 
+// oxlint-disable-next-line react/only-export-components -- the cva map is part of the public contract; the variants module re-exports it from here.
 export const complianceCardVariants = cva(
   "flex w-full max-w-md flex-col gap-3 rounded-2xl border border-border/35 bg-card p-4 text-sm font-normal text-foreground shadow-[var(--shadow-card)]",
   {
@@ -40,7 +41,7 @@ const STATUS_META: Record<ComplianceStatus, { label: string; badge: string; fill
   compliant: {
     label: "Compliant",
     badge: "border-border/35 bg-muted/50 text-rx-emerald",
-    fill: "bg-brand",
+    fill: "bg-rx-emerald",
   },
   partial: {
     label: "Partial",
@@ -81,6 +82,7 @@ function ComplianceCard({
     <div
       data-slot="compliance-card"
       data-status={status}
+      data-acknowledged={acknowledged || undefined}
       className={cn(complianceCardVariants({ variant, size }), className)}
       {...props}
     >
@@ -96,7 +98,7 @@ function ComplianceCard({
             </p>
           ) : null}
         </div>
-        <Badge variant="outline" className={cn("shrink-0", meta.badge)}>
+        <Badge key={meta.label} variant="outline" className={cn("s02-overlay-in shrink-0", meta.badge)}>
           {meta.label}
         </Badge>
       </div>
@@ -130,13 +132,13 @@ function ComplianceCard({
 
       {onAcknowledge ? (
         acknowledged ? (
-          <p className="flex items-center gap-1.5 border-t border-border/35 pt-3 text-xs font-normal text-muted-foreground">
+          <p aria-live="polite" className="s02-overlay-in flex min-h-11 items-center gap-1.5 border-t border-border/35 pt-3 text-xs font-normal text-muted-foreground">
             <Check size={16} weight="light" aria-hidden className="shrink-0 text-rx-emerald" />
             Reviewed
           </p>
         ) : (
           <div className="flex justify-end border-t border-border/35 pt-3">
-            <Button type="button" size="sm" variant="outline" onClick={onAcknowledge} aria-label={acknowledgeLabel}>
+            <Button type="button" size="sm" variant="outline" onClick={onAcknowledge} aria-label={acknowledgeLabel} className="max-sm:min-h-11">
               {acknowledgeLabel}
             </Button>
           </div>

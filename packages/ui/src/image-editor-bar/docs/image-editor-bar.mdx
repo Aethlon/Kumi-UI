@@ -36,6 +36,11 @@ import { ImageEditorBar } from "@kumi/ui/image-editor-bar"
 | `showApply` / `showReset` | `boolean` | `true` | End-action visibility. |
 | `density` | `"default" \| "compact"` | `"default"` | Bar padding. |
 
+## Motion & examples
+
+- Every tool and end action is a 44px target with press polish; toggle state changes tween the button tone and never rely on colour alone (`aria-pressed` + printed label).
+- The example cycles the active toggle tool every 2.6s, pausing on hover/focus and handing over permanently on first interaction; it stays static under reduced motion.
+
 ## Accessibility
 
 - `role="toolbar"` with arrow-key movement between tools; every tool is also a normal `Tab` stop.

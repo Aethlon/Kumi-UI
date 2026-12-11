@@ -98,6 +98,8 @@ Complete, on track, at risk and pending carry counts; milestones are counted sep
 - Bar progress and status colors transition at the layout duration on `--ease-smooth`; hover tints rows at the micro duration. Eased tweens only — no springs.
 - `prefers-reduced-motion` is honoured globally, and the progress fill explicitly drops its transition.
 
+- Rows fade in with a capped stagger and progress fills grow on mount, then tween as progress changes; bar and milestone hit areas are 44px. All collapse under `prefers-reduced-motion`.
+
 ## When to use
 
 - Phase plans, release schedules and any timeline where start/end dates matter.

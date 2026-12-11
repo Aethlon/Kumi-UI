@@ -41,7 +41,7 @@ function TimeField({
         disabled={disabled}
         aria-label={`${label} hour`}
         aria-invalid={invalid || undefined}
-        className="min-w-0 flex-1 [&>select]:w-full"
+        className="min-h-11 min-w-0 flex-1 touch-manipulation [&>select]:min-h-11 [&>select]:w-full sm:min-h-9 sm:[&>select]:min-h-9"
         onChange={(e) => onChange(`${e.target.value}:${minute}`)}
       >
         {HOURS.map((h) => (
@@ -54,7 +54,7 @@ function TimeField({
         disabled={disabled}
         aria-label={`${label} minute`}
         aria-invalid={invalid || undefined}
-        className="min-w-0 flex-1 [&>select]:w-full"
+        className="min-h-11 min-w-0 flex-1 touch-manipulation [&>select]:min-h-11 [&>select]:w-full sm:min-h-9 sm:[&>select]:min-h-9"
         onChange={(e) => onChange(`${hour}:${e.target.value}`)}
       >
         {MINUTES.map((m) => (
@@ -93,10 +93,28 @@ function TimeRangePicker({
   }
 
   return (
-    <div data-slot="time-range-picker" className={cn(timeRangePickerVariants({ variant, size }), className)} {...props}>
+    <div
+      data-slot="time-range-picker"
+      data-invalid={invalid || undefined}
+      data-span-minutes={invalid ? undefined : span}
+      className={cn(timeRangePickerVariants({ variant, size }), className)}
+      {...props}
+    >
       <div className="flex items-baseline justify-between gap-2">
         <span id={`${groupId}-label`} className="text-xs font-normal text-muted-foreground">{label}</span>
-        <span aria-live="polite" className={cn("font-dotmatrix text-xs", invalid ? "text-destructive" : "text-muted-foreground")}>
+        <span
+          aria-live="polite"
+          data-slot="time-range-picker-readout"
+          data-invalid={invalid || undefined}
+          className={cn("inline-flex items-center gap-1.5 font-dotmatrix text-xs", invalid ? "text-destructive" : "text-muted-foreground")}
+        >
+          <span
+            aria-hidden
+            className={cn(
+              "size-1.5 shrink-0 rounded-full transition-colors duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none",
+              invalid ? "bg-rx-rose" : "bg-rx-emerald",
+            )}
+          />
           {current.start} – {current.end}{invalid ? "" : ` · ${formatSpan(span)}`}
         </span>
       </div>
@@ -111,9 +129,23 @@ function TimeRangePicker({
           <TimeField label={endLabel} value={current.end} disabled={disabled} invalid={invalid} onChange={(end) => emit({ ...current, end })} />
         </div>
       </div>
-      {invalid ? (
-        <p role="alert" className="text-xs font-normal text-destructive">End time must be after start time.</p>
-      ) : null}
+      <div
+        data-slot="time-range-picker-message"
+        data-state={invalid ? "error" : "hidden"}
+        className={cn(
+          "grid transition-[grid-template-rows,opacity] duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none",
+          invalid ? "opacity-100" : "opacity-0",
+        )}
+        style={{ gridTemplateRows: invalid ? "1fr" : "0fr" }}
+      >
+        <div className="min-h-0 overflow-hidden">
+          {invalid ? (
+            <p role="alert" className="s02-pop-in text-xs font-normal text-destructive" style={{ animationDuration: "200ms" }}>
+              End time must be after start time.
+            </p>
+          ) : null}
+        </div>
+      </div>
     </div>
   )
 }

@@ -48,3 +48,7 @@ export default function Demo() {
 
 - `sampler-picker` and `style-picker` for paired pipeline configuration.
 - `upscale-button` for post-generation resolution workflows.
+
+## Interaction
+
+The example steps the selection through every model every 2.6s against the Customize VRAM budget below the stage. Options are 44px targets; the selected check pops with `s02-check-pop`, and over-budget rows always print the reason in words beside the rose badge.

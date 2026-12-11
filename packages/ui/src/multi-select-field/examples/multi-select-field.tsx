@@ -1,24 +1,62 @@
 import * as React from "react"
 
-import { Button } from "@kumi/ui/button"
 import { MultiSelectField } from "@kumi/ui/multi-select-field"
 
+const STAGES: string[][] = [
+  ["design", "ai"],
+  ["engineering", "api"],
+  ["design"],
+  [],
+]
+
+/* Living preview: a calm autoplay of the primary state change. It pauses on
+   hover/focus, hands over permanently on the first user interaction, and
+   stays static under prefers-reduced-motion. */
+function useLivingLoop(step: () => void, intervalMs = 2600) {
+  const [paused, setPaused] = React.useState(false)
+  const [handedOver, setHandedOver] = React.useState(false)
+  const stepRef = React.useRef(step)
+  stepRef.current = step
+  const reduceMotion =
+    typeof window !== "undefined" &&
+    !!window.matchMedia?.("(prefers-reduced-motion: reduce)").matches
+
+  React.useEffect(() => {
+    if (paused || handedOver || reduceMotion) return
+    const timer = window.setInterval(() => stepRef.current(), intervalMs)
+    return () => window.clearInterval(timer)
+  }, [paused, handedOver, reduceMotion, intervalMs])
+
+  return {
+    "data-autoplay": handedOver
+      ? "handed-over"
+      : reduceMotion
+        ? "static"
+        : paused
+          ? "paused"
+          : "on",
+    onMouseEnter: () => setPaused(true),
+    onMouseLeave: () => setPaused(false),
+    onFocus: () => setPaused(true),
+    onBlur: () => setPaused(false),
+    onPointerDown: () => setHandedOver(true),
+    onKeyDown: () => setHandedOver(true),
+  }
+}
+
 export default function MultiSelectFieldExample() {
-  const [value, setValue] = React.useState<string[]>(["design", "ai"])
+  const [value, setValue] = React.useState<string[]>(STAGES[0])
   const [second, setSecond] = React.useState<string[]>([])
+  const stageRef = React.useRef(0)
+  const loop = useLivingLoop(() => {
+    stageRef.current = (stageRef.current + 1) % STAGES.length
+    setValue(STAGES[stageRef.current] as string[])
+  })
 
   return (
-    <div className="grid w-full max-w-sm gap-5">
+    <div {...loop} className="grid w-full max-w-sm gap-5">
       <MultiSelectField label="Project tags" value={value} onValueChange={setValue} />
       <MultiSelectField label="Up to three owners" placeholder="Pick owners" maxSelected={3} value={second} onValueChange={setSecond} />
-      <div className="flex flex-wrap gap-1.5">
-        <Button type="button" variant="secondary" size="sm" onClick={() => setValue(["engineering", "api"])}>
-          Engineering preset
-        </Button>
-        <Button type="button" variant="ghost" size="sm" onClick={() => setValue([])}>
-          Clear
-        </Button>
-      </div>
       <p className="font-dotmatrix text-xs text-muted-foreground" aria-live="polite">
         TAGS / {value.length} · OWNERS / {second.length}/3
       </p>

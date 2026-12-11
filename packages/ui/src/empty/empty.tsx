@@ -10,7 +10,7 @@ import { Button } from "../button/button"
  */
 
 const emptyVariants = cva(
-  "group/empty flex w-full min-w-0 flex-1 flex-col items-center justify-center gap-4 p-6 text-center text-balance",
+  "group/empty flex w-full min-w-0 flex-1 flex-col items-center justify-center gap-4 p-6 text-center text-balance transition-colors duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none",
   {
     variants: {
       variant: {
@@ -130,7 +130,7 @@ function EmptyAction({
       data-slot="empty-action"
       size={size}
       variant={variant}
-      className={cn("gap-1.5", className)}
+      className={cn("min-h-11 gap-1.5 transition-[color,background-color,transform] duration-200 ease-[var(--ease-snappy)] active:scale-[0.98] motion-reduce:transition-none", className)}
       {...props}
     />
   )

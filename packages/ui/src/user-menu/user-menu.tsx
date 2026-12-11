@@ -39,6 +39,8 @@ function UserMenu({
   items,
   showSignOut = true,
   align = "end",
+  open,
+  onOpenChange,
   onSelect,
   onSignOut,
   className,
@@ -50,10 +52,10 @@ function UserMenu({
 
   return (
     <div data-slot="user-menu" className={cn(userMenuVariants({ variant, size }), className)} {...props}>
-      <DropdownMenu>
+      <DropdownMenu open={open} onOpenChange={onOpenChange}>
         <DropdownMenuTrigger
           aria-label={`Account menu for ${user.name}`}
-          render={<Button variant="ghost" className="h-auto gap-2 px-2 py-1.5" />}
+          render={<Button variant="ghost" className="h-auto min-h-11 gap-2 px-2 py-1.5 touch-manipulation sm:min-h-9" />}
         >
           <Avatar size="sm">
             {user.imageSrc ? <AvatarImage src={user.imageSrc} alt="" /> : null}
@@ -63,9 +65,9 @@ function UserMenu({
             <span className="max-w-36 truncate text-sm leading-tight font-normal text-foreground">{user.name}</span>
             <span className="max-w-36 truncate text-xs leading-tight font-normal text-muted-foreground">{user.email}</span>
           </span>
-          <ChevronDownIcon className="text-muted-foreground" />
+          <ChevronDownIcon className="text-muted-foreground transition-transform duration-200 ease-[var(--ease-snappy)] group-data-popup-open:rotate-180 motion-reduce:transition-none" />
         </DropdownMenuTrigger>
-        <DropdownMenuContent align={align} className="min-w-60 w-60">
+        <DropdownMenuContent align={align} className="min-w-60 w-60 max-w-[calc(100vw-1.5rem)] pointer-coarse:[&_[data-slot=dropdown-menu-item]]:min-h-11">
           <div className="flex flex-col gap-1 px-2 py-1.5">
             <span className="flex items-center gap-2">
               <span className="min-w-0 flex-1 truncate text-sm font-normal text-foreground">{user.name}</span>

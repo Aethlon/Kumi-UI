@@ -35,6 +35,12 @@ A visually hidden native radio drives a styled label card, so browser arrow-key 
 - Do: pair every instance with a visible label and keep selections announced by the control itself.
 - Do not: remove the focus-visible ring, or rely on color alone to convey the selected state.
 
+## Motion & touch
+
+- The label card is at least 44px tall, touches without delay, and presses at `active:scale-[0.98]` over 120ms `--ease-snappy`; the selected brand ring and the radio dot (opacity + scale) tween with the change.
+- Selection is exposed as `data-selected` on the card wrapper in addition to the native radio's `checked` state.
+- The example autoplays the size selection every 2.6s, pauses on hover/focus, and hands over on first interaction.
+
 ## Do / Don't
 
 - Do keep `options` short enough to scan on a 390px viewport, or filter them.

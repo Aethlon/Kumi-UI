@@ -55,7 +55,13 @@ export function Example() {
 
 ## Motion
 
-- Colour transitions only (`--ease-snappy`), reduced-motion safe.
+- Colour tweens (`--ease-snappy`) plus a one-shot check pop on acknowledge, reduced-motion safe (see Motion & touch).
+
+## Motion & touch
+
+- Evidence link/button and the acknowledge toggle keep 44px targets (`min-h-11`) with 150ms `--ease-snappy` colour tweens and press feedback; the acknowledge check pops once with `s02-check-pop` when the finding is acknowledged.
+- Severity colour (`--rx-sky`/`--rx-amber`/`--rx-rose`) sits on the accent bar, icon and badge beside the printed severity word — never colour alone, and never on body text.
+- The example autoplays a calm 2.6s cycle through info → warning → critical (resetting acknowledgement), pauses on hover/focus, hands over permanently on interaction, and stays static under `prefers-reduced-motion`.
 
 ## When to use
 

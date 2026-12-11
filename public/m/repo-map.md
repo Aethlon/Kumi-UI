@@ -31,6 +31,7 @@ export default function RepoMapDemo() {
 
 ## API
 
+- `selectedPath` / `onSelectPath` — controlled selection. Omit both for internal selection; the detail row announces the active file.
 - `className` — string. Additional classes merged onto the root element.
 - `children` — ReactNode. Content rendered inside the component, where it accepts children.
 - Native props — standard HTML attributes for the underlying element (such as `id`, `aria-label`, and event handlers) are forwarded where the component renders a native element.
@@ -40,7 +41,7 @@ export default function RepoMapDemo() {
 - Machine output uses the mono face; logs expose role="log" so assistive tech can follow streams.
 - Decorative prompts and glyphs are aria-hidden; the text content stays readable.
 - Interactive elements keep a visible focus-visible ring — it is never removed.
-- Keyboard: `Tab` — Move into the surface; content itself is read-only.
+- Keyboard: `Tab` reaches each file tile (at least 44px tall); `Enter`/`Space` selects it. The selected file is exposed with `aria-pressed` and a polite live detail row.
 
 ## Motion
 

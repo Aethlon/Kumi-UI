@@ -36,6 +36,10 @@ All other `<div>` attributes pass to the root.
 - With a `label`, the root is a named group; without one it stays a plain container, so nesting it in a `<nav>` never creates unnamed landmarks.
 - The description is wired with `aria-describedby` only when the label is present to name the group.
 
+## Motion
+
+- Variant/size are exposed as `data-variant`/`data-size`; contained rows keep their eased hover and active states.
+
 ## Do / Don't
 
 - Do use `NavSection` for always-visible sections; use `NavGroup` when the section must collapse.

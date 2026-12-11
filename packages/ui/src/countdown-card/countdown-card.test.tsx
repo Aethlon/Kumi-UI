@@ -34,6 +34,8 @@ describe("CountdownCard", () => {
     setup("2026-01-15T08:01:30Z")
     fireEvent.click(screen.getByRole("button", { name: /pause/i }))
     expect(screen.getByText("PAUSED")).toBeTruthy()
+    expect(screen.getByRole("button", { name: /resume/i }).getAttribute("aria-pressed")).toBe("true")
+    expect(document.querySelector('[data-slot="countdown-card"]')?.getAttribute("data-paused")).toBe("true")
     act(() => {
       vi.advanceTimersByTime(10_000)
     })
@@ -64,12 +66,13 @@ describe("CountdownCard", () => {
     expect(screen.getAllByText("Complete").length).toBeGreaterThanOrEqual(1)
   })
 
-  it("example renders a fresh launch window on demand", () => {
+  it("example renders a launch window and pauses from its own control", () => {
     vi.useFakeTimers()
     vi.setSystemTime(new Date("2026-01-15T08:00:00Z"))
     render(<Example />)
     expect(screen.getByText("Launch window")).toBeTruthy()
-    fireEvent.click(screen.getByRole("button", { name: "New launch window" }))
     expect(screen.getByRole("timer").getAttribute("aria-label")).toContain("35 seconds")
+    fireEvent.click(screen.getByRole("button", { name: /pause/i }))
+    expect(screen.getByText("PAUSED")).toBeTruthy()
   })
 })

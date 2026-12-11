@@ -2,6 +2,7 @@ import { act, fireEvent, render, screen } from "@testing-library/react"
 import { describe, expect, it } from "vitest"
 
 import { PillTabs, PillTabsContent, PillTabsList, PillTabsTrigger } from "./pill-tabs"
+import Example from "./examples/pill-tabs"
 
 function Fixture() {
   return (
@@ -58,5 +59,26 @@ describe("PillTabs", () => {
     expect(container.querySelector('[data-slot="pill-tabs"]')).toBeTruthy()
     expect(container.querySelector('[data-slot="pill-tabs-list"]')).toBeTruthy()
     expect(container.querySelectorAll('[data-slot="pill-tabs-trigger"]').length).toBe(3)
+  })
+
+  it("gives triggers a 44px touch target, press feedback and a staged panel", () => {
+    const { container } = render(<Fixture />)
+    const trigger = screen.getByRole("tab", { name: "Telemetry" })
+    expect(trigger.className).toContain("min-h-11")
+    expect(trigger.className).toContain("active:scale-[0.98]")
+    expect(trigger.className).toContain("ease-[var(--ease-snappy)]")
+    fireEvent.click(trigger)
+    expect(trigger.getAttribute("data-active")).not.toBeNull()
+    expect(
+      container.querySelector('[data-slot="pill-tabs-content"]')?.className,
+    ).toContain("s02-list-in")
+  })
+
+  it("example is static under reduced motion and hands over on interaction", () => {
+    const { container } = render(<Example />)
+    const loop = container.querySelector("[data-autoplay]") as HTMLElement
+    expect(loop.getAttribute("data-autoplay")).toBe("static")
+    fireEvent.pointerDown(loop)
+    expect(loop.getAttribute("data-autoplay")).toBe("handed-over")
   })
 })

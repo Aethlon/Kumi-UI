@@ -20,25 +20,69 @@ function WritingAssistant({
   title = "Writing assistant",
   subtitle,
   className,
+  draft: controlledDraft,
+  onDraftChange,
+  activeSuggestion: controlledTone,
+  onActiveSuggestionChange,
 }: {
   initialDraft?: string
   suggestions?: string[]
   title?: string
   subtitle?: string
   className?: string
+  /** Controlled draft text. Additive; omit for uncontrolled use. */
+  draft?: string
+  onDraftChange?: (draft: string) => void
+  /** Controlled active tone preset name. Additive; omit for uncontrolled use. */
+  activeSuggestion?: string | null
+  onActiveSuggestionChange?: (suggestion: string | null) => void
 }) {
-  const [draft, setDraft] = React.useState(initialDraft)
+  const [uncontrolledDraft, setUncontrolledDraft] = React.useState(initialDraft)
+  const [uncontrolledTone, setUncontrolledTone] = React.useState<string | null>(null)
   const [dictating, setDictating] = React.useState(false)
-  const [activeTone, setActiveTone] = React.useState<string | null>(null)
+  const draft = controlledDraft ?? uncontrolledDraft
+  const activeTone = controlledTone !== undefined ? controlledTone : uncontrolledTone
+
+  function setDraft(next: string) {
+    if (controlledDraft === undefined) setUncontrolledDraft(next)
+    onDraftChange?.(next)
+  }
+
+  function setActiveTone(next: string | null) {
+    if (controlledTone === undefined) setUncontrolledTone(next)
+    onActiveSuggestionChange?.(next)
+  }
+
+  // Controlled tone drives the preset text, so a parent can advance tones
+  // (e.g. a living demo) without clicking the preset buttons.
+  React.useEffect(() => {
+    if (controlledTone !== undefined && controlledTone && REWRITE_PRESETS[controlledTone]) {
+      const preset = REWRITE_PRESETS[controlledTone] as string
+      if (draft !== preset) setDraft(preset)
+    }
+    // setDraft is stable-scoped; draft is intentionally re-checked via guard.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [controlledTone, draft])
 
   function applySuggestion(name: string) {
     setActiveTone(name)
     if (REWRITE_PRESETS[name]) setDraft(REWRITE_PRESETS[name])
   }
 
+  function handleDraftChange(next: string) {
+    setDraft(next)
+    // Manual edits no longer match any preset.
+    if (activeTone !== null) setActiveTone(null)
+  }
+
+  const touchTarget =
+    "min-h-11 transition-[background-color,color,transform] duration-200 ease-[var(--ease-snappy)] active:scale-[0.98] motion-reduce:transition-none sm:min-h-6"
+
   return (
     <AgentSurface
       data-slot="writing-assistant"
+      data-dictating={dictating || undefined}
+      data-active-suggestion={activeTone ?? undefined}
       aria-label={title}
       className={cn("max-w-lg", className)}
     >
@@ -53,8 +97,9 @@ function WritingAssistant({
               size="xs"
               variant={dictating ? "default" : "ghost"}
               aria-pressed={dictating}
+              aria-label={dictating ? "Stop dictation" : "Start dictation"}
               onClick={() => setDictating((v) => !v)}
-              className="gap-1 font-dotmatrix text-[0.65rem]"
+              className={cn(touchTarget, "gap-1 font-dotmatrix text-[0.65rem]")}
             >
               <Microphone size={12} weight="light" aria-hidden />
               {dictating ? "Stop" : "Dictate"}
@@ -65,9 +110,10 @@ function WritingAssistant({
 
       <Textarea
         value={draft}
-        onChange={(e) => setDraft(e.target.value)}
+        onChange={(e) => handleDraftChange(e.target.value)}
         rows={3}
         aria-label="Draft copy"
+        className="transition-colors duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none"
       />
 
       <div className="flex flex-wrap items-center gap-1.5">
@@ -76,7 +122,9 @@ function WritingAssistant({
             key={item}
             size="xs"
             variant={activeTone === item ? "secondary" : "ghost"}
+            aria-pressed={activeTone === item}
             onClick={() => applySuggestion(item)}
+            className={touchTarget}
           >
             {item}
           </Button>
@@ -85,6 +133,9 @@ function WritingAssistant({
           {draft.length} CHARS
         </span>
       </div>
+      <span aria-live="polite" className="sr-only">
+        {dictating ? "Listening" : activeTone ? `${activeTone} applied` : ""}
+      </span>
     </AgentSurface>
   )
 }

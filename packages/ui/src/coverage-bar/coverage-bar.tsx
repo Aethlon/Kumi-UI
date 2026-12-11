@@ -39,13 +39,13 @@ function CoverageBar({
   const fmt = (value: number) => Math.max(0, Math.round(value)).toLocaleString("en-US")
 
   return (
-    <div data-slot="coverage-bar" data-tone={tone} className={cn(coverageBarVariants({ variant, size }), className)} {...props}>
+    <div data-slot="coverage-bar" data-tone={tone} data-percent={percent} className={cn(coverageBarVariants({ variant, size }), className)} {...props}>
       <div className="flex min-w-0 items-center justify-between gap-3">
         <p className="flex min-w-0 items-center gap-1.5 text-sm font-normal text-foreground">
           <ChartBar size={16} weight="light" aria-hidden className="shrink-0 text-muted-foreground" />
           <span className="truncate">{label}</span>
         </p>
-        <p className={cn("shrink-0 font-dotmatrix text-sm whitespace-nowrap tabular-nums", textTone)}>{percent}%</p>
+        <p className={cn("shrink-0 font-dotmatrix text-sm whitespace-nowrap tabular-nums transition-colors duration-300 ease-[var(--ease-smooth)] motion-reduce:transition-none", textTone)}><span key={percent} className="s02-overlay-in inline-block">{percent}%</span></p>
       </div>
       <ProgressPrimitive.Root
         role="meter"
@@ -60,7 +60,7 @@ function CoverageBar({
           <ProgressIndicator className={cn(fill, "motion-reduce:transition-none [&>span]:hidden")} />
           <span
             aria-hidden
-            className="absolute inset-y-0 z-10 w-px -translate-x-1/2 bg-foreground/70"
+            className="absolute inset-y-0 z-10 w-px -translate-x-1/2 bg-foreground/70 transition-[left] duration-300 ease-[var(--ease-smooth)] motion-reduce:transition-none"
             style={{ left: `${safeThreshold}%` }}
           />
         </ProgressTrack>
@@ -72,7 +72,7 @@ function CoverageBar({
             {fmt(coveredLines)} / {fmt(totalLines)} LINES
           </p>
         ) : (
-          <p className={cn("text-xs font-normal whitespace-nowrap", textTone)}>
+          <p className={cn("text-xs font-normal whitespace-nowrap transition-colors duration-300 ease-[var(--ease-smooth)] motion-reduce:transition-none", textTone)}>
             {percent >= safeThreshold ? "Meets threshold" : "Below threshold"}
           </p>
         )}

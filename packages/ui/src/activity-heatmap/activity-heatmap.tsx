@@ -111,6 +111,8 @@ function ActivityHeatmap({
     return labels
   }, [columns, monthFormatter, start])
 
+  const [hovered, setHovered] = React.useState<{ label: string; level: number } | null>(null)
+
   const gridWidth = columns * COL - GAP
 
   return (
@@ -169,7 +171,7 @@ function ActivityHeatmap({
 
             <div
               aria-hidden
-              className="grid"
+              className="grid s02-list-in"
               style={{
                 gridTemplateColumns: `repeat(${columns}, ${CELL}rem)`,
                 gridTemplateRows: `repeat(7, ${CELL}rem)`,
@@ -179,12 +181,15 @@ function ActivityHeatmap({
               {cells.map((level, index) => {
                 const offset = start.getDay() + index
                 const date = new Date(start.getTime() + index * DAY_MS)
+                const label = dayFormatter.format(date)
                 return (
                   <span
                     key={index}
-                    title={`${dayFormatter.format(date)}: level ${level} of ${MAX_LEVEL}`}
+                    title={`${label}: level ${level} of ${MAX_LEVEL}`}
                     data-level={level}
-                    className="rounded-[2px]"
+                    onMouseEnter={() => setHovered({ label, level })}
+                    onMouseLeave={() => setHovered(null)}
+                    className="rounded-[2px] transition-opacity duration-150 ease-[var(--ease-snappy)] hover:opacity-70 motion-reduce:transition-none"
                     style={{
                       background: levelFill(level),
                       gridColumnStart: Math.floor(offset / 7) + 1,
@@ -197,6 +202,10 @@ function ActivityHeatmap({
           </div>
         </div>
       </div>
+
+      <p aria-live="polite" className="h-4 truncate font-dotmatrix text-xs text-muted-foreground tabular-nums">
+        {hovered ? `${hovered.label}: LEVEL ${hovered.level} OF ${MAX_LEVEL}` : `${activeDays} ACTIVE DAYS`}
+      </p>
 
       <div
         aria-hidden

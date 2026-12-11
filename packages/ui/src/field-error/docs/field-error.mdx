@@ -44,4 +44,5 @@ All native `<p>` attributes are forwarded. A warning icon renders before the mes
 ## Do / Don't
 
 - Do say how to fix it ("Use at least 8 characters").
+- The message enters with an `s02-pop-in` tween (`data-state="error"`); the rose warning icon is an indicator only and the printed message carries the meaning. Motion collapses under `prefers-reduced-motion`. The example autoplays a calm 2.6s cycle through invalid, valid, and required states, pauses on hover/focus, and hands over permanently on first interaction.
 - Don't show errors before the user has interacted, and don't stack multiple errors here — use `FormSummary`.

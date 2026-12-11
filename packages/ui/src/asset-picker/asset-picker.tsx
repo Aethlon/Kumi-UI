@@ -86,11 +86,11 @@ function AssetPicker({
         />
       </div>
 
-      <div className="max-h-[26rem] overflow-y-auto px-4 py-3">
+      <div className="max-h-[26rem] overflow-y-auto overscroll-contain px-4 py-3">
         {filtered.length === 0 ? (
           <div
             data-slot="asset-picker-empty"
-            className="flex flex-col items-center gap-2 rounded-xl border border-border/35 bg-muted/30 px-4 py-10 text-center"
+            className="s02-pop-in flex flex-col items-center gap-2 rounded-xl border border-border/35 bg-muted/30 px-4 py-10 text-center motion-reduce:animate-none"
           >
             <span className="flex size-10 items-center justify-center rounded-xl bg-muted text-muted-foreground">
               <Image size={20} weight="light" aria-hidden />
@@ -108,7 +108,7 @@ function AssetPicker({
             ) : null}
           </div>
         ) : (
-          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+          <div className="s02-list-in grid grid-cols-2 gap-3 sm:grid-cols-3">
             {filtered.map((asset) => (
               <AssetCard
                 key={asset.id}

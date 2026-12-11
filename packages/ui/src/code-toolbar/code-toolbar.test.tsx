@@ -2,6 +2,7 @@ import { fireEvent, render, screen } from "@testing-library/react"
 import { describe, expect, it, vi } from "vitest"
 
 import { CodeToolbar } from "./code-toolbar"
+import Example from "./examples/code-toolbar"
 
 describe("CodeToolbar", () => {
   it("flips the copy action to Copied and reports the code", async () => {
@@ -21,6 +22,7 @@ describe("CodeToolbar", () => {
     fireEvent.click(wrap)
     expect(onWrapChange).toHaveBeenCalledWith(true)
     expect(wrap.getAttribute("aria-pressed")).toBe("true")
+    expect(document.querySelector('[data-slot="code-toolbar"]')?.getAttribute("data-wrap")).toBe("true")
   })
 
   it("toggles expand and swaps its label", () => {
@@ -28,6 +30,7 @@ describe("CodeToolbar", () => {
     const expand = screen.getByRole("button", { name: "Expand code" })
     fireEvent.click(expand)
     expect(screen.getByRole("button", { name: "Collapse code" }).getAttribute("aria-pressed")).toBe("true")
+    expect(document.querySelector('[data-slot="code-toolbar"]')?.getAttribute("data-expanded")).toBe("true")
   })
 
   it("hides built-in actions when disabled", () => {
@@ -35,5 +38,11 @@ describe("CodeToolbar", () => {
     expect(screen.queryByRole("button", { name: "Copy code" })).toBeNull()
     expect(screen.queryByRole("button", { name: "Wrap lines" })).toBeNull()
     expect(screen.queryByRole("button", { name: "Expand code" })).toBeNull()
+  })
+
+  it("renders the living example collapsed with wrap off", () => {
+    render(<Example />)
+    expect(screen.getByRole("button", { name: "Wrap lines" }).getAttribute("aria-pressed")).toBe("false")
+    expect(screen.getByRole("button", { name: "Expand code" })).toBeTruthy()
   })
 })

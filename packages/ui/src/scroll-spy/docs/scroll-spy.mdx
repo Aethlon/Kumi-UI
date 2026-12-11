@@ -77,3 +77,9 @@ export default function ScrollSpyDemo() {
 
 - [`mega-menu`](#/docs/mega-menu) — Mega menu
 - [`floating-action-button`](#/docs/floating-action-button) — Floating action button
+
+## Interaction
+
+- Entries are 44px tall, press/depress with `active:scale-[0.98]`, and tween background/color over 200ms `--ease-snappy` on hover, focus and active.
+- The active `--brand` bar scales/fades in (`data-state="active" | "inactive"`) alongside the printed label and `aria-current`.
+- Clicking scrolls smoothly to the section (instant under `prefers-reduced-motion`). The example autoplays that scroll every 2.6s, pauses on hover/focus, and hands over permanently on first interaction.

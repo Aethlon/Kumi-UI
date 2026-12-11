@@ -148,7 +148,7 @@ function TrendPanel({
               </th>
             </tr>
           </thead>
-          <tbody>
+          <tbody key={activeSort} className="s02-list-in">
             {sorted.length === 0 ? (
               <tr>
                 <td
@@ -177,7 +177,7 @@ function TrendPanel({
                         aria-current={selected || undefined}
                         aria-pressed={onSelect ? selected : undefined}
                         onClick={() => onSelect?.(item)}
-                        className="flex min-w-0 items-center gap-2 rounded-md text-left outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
+                        className="flex min-h-11 min-w-0 items-center gap-2 rounded-md text-left transition-transform duration-150 ease-[var(--ease-snappy)] outline-none focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-[0.98] motion-reduce:transition-none motion-reduce:active:scale-100 sm:min-h-0"
                       >
                         <span
                           aria-hidden
@@ -203,7 +203,7 @@ function TrendPanel({
                     <td className="px-3 py-2.5">
                       <span
                         className={cn(
-                          "inline-flex items-center gap-1 font-dotmatrix text-xs tabular-nums",
+                          "inline-flex items-center gap-1 font-dotmatrix text-xs tabular-nums transition-colors duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none",
                           deltaClass(item),
                         )}
                       >

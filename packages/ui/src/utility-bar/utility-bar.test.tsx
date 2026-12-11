@@ -2,6 +2,7 @@ import { fireEvent, render, screen } from "@testing-library/react"
 import { describe, expect, it, vi } from "vitest"
 
 import { UtilityBar, UtilityBarItem } from "./utility-bar"
+import Example from "./examples/utility-bar"
 
 describe("UtilityBar", () => {
   it("renders a labelled meta region with dotmatrix items", () => {
@@ -30,6 +31,21 @@ describe("UtilityBar", () => {
     const bar = container.querySelector('[data-slot="utility-bar"]')
     expect(bar?.className).not.toContain("bg-muted/60")
     expect(bar?.className).toContain("bg-transparent")
+  })
+
+  it("paints the warning tone on the indicator only, with its printed word", () => {
+    render(<UtilityBar start={<UtilityBarItem tone="warning">UPTIME / DEGRADED</UtilityBarItem>} />)
+    const item = screen.getByText("UPTIME / DEGRADED")
+    expect(item.className).toContain("text-rx-amber")
+  })
+
+  it("living example autoplays, carries the hook, and reacts to the maintenance toggle", () => {
+    const { container } = render(<Example />)
+    expect(container.querySelector('[data-autoplay]')).toBeTruthy()
+    fireEvent.click(screen.getByRole("button", { name: /Simulate maintenance/ }))
+    const uptime = screen.getByText(/UPTIME \/ DEGRADED/)
+    expect(uptime.className).toContain("text-rx-amber")
+    expect(screen.getByRole("button", { name: /Clear maintenance/ }).getAttribute("aria-pressed")).toBe("true")
   })
 
   it("forwards clicks from trailing actions", () => {

@@ -93,6 +93,11 @@ function SparkDonut({
   ...props
 }: SparkDonutProps & SparkDonutVariantProps) {
   const [activeIndex, setActiveIndex] = React.useState<number | null>(null)
+  const [mounted, setMounted] = React.useState(false)
+  React.useEffect(() => {
+    const frame = requestAnimationFrame(() => setMounted(true))
+    return () => cancelAnimationFrame(frame)
+  }, [])
   const fmt = formatValue ?? ((value: number) => value.toLocaleString())
   const total = segments.reduce((sum, segment) => sum + Math.max(0, segment.value), 0)
   const active = activeIndex !== null ? segments[activeIndex] : undefined
@@ -134,7 +139,10 @@ function SparkDonut({
         role="img"
         aria-label={ariaLabel ?? `Donut chart: ${summary}`}
         viewBox="0 0 42 42"
-        className="block h-full w-full"
+        className={cn(
+          "block h-full w-full transition-opacity duration-300 ease-[var(--ease-smooth)] motion-reduce:transition-none motion-reduce:opacity-100",
+          mounted ? "opacity-100" : "opacity-0",
+        )}
       >
         <circle cx={21} cy={21} r={16} fill="none" stroke="var(--muted)" strokeWidth={6} />
         <g transform="rotate(-90 21 21)">
@@ -158,20 +166,33 @@ function SparkDonut({
                 role="img"
                 aria-label={`${arc.segment.label}: ${fmt(arc.segment.value)}, ${Math.round(arc.pct)}%`}
                 className={cn(
-                  "cursor-pointer transition-[stroke-width,opacity] duration-[var(--duration-micro)] ease-[var(--ease-snappy)] focus-visible:outline-2 focus-visible:outline-ring focus-visible:outline-offset-1",
+                  "cursor-pointer transition-[stroke-width,opacity] duration-200 ease-[var(--ease-snappy)] focus-visible:outline-2 focus-visible:outline-ring focus-visible:outline-offset-1 motion-reduce:transition-none",
                   activeIndex === null || isActive ? "opacity-100" : "opacity-35",
                 )}
                 onMouseEnter={() => setActiveIndex(arc.index)}
                 onMouseLeave={() => setActiveIndex(null)}
                 onFocus={() => setActiveIndex(arc.index)}
                 onBlur={() => setActiveIndex(null)}
+                onClick={() => setActiveIndex(arc.index)}
+                onKeyDown={(event) => {
+                  if (event.key === "Enter" || event.key === " ") {
+                    event.preventDefault()
+                    setActiveIndex(arc.index)
+                  }
+                }}
               />
             )
           })}
         </g>
       </svg>
-      <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center px-2 text-center">
-        <span className="max-w-full truncate font-dotmatrix text-sm font-normal text-foreground tabular-nums">
+      <div
+        aria-live="polite"
+        className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center px-2 text-center"
+      >
+        <span
+          key={active ? active.label : "total"}
+          className="max-w-full truncate font-dotmatrix text-sm font-normal text-foreground tabular-nums motion-safe:animate-[s02-fade-in_200ms_var(--ease-snappy)_both]"
+        >
           {active ? fmt(active.value) : fmt(total)}
         </span>
         <span className="max-w-full truncate text-xs font-normal text-muted-foreground">
@@ -186,16 +207,17 @@ function SparkDonut({
   return (
     <div
       data-slot="spark-donut"
+      data-active-label={active?.label}
       className={cn(
         sparkDonutVariants({ variant, size }),
-        "flex items-center gap-3",
+        "flex flex-wrap items-center gap-3",
         className,
       )}
       {...props}
     >
       {donut}
       {showLegend ? (
-        <ul aria-label="Legend" className="flex flex-col gap-1">
+        <ul aria-label="Legend" className="s02-list-in flex flex-col gap-1">
           {arcs.map((arc) => (
             <li key={arc.segment.id ?? arc.segment.label}>
               <button
@@ -206,7 +228,7 @@ function SparkDonut({
                 onFocus={() => setActiveIndex(arc.index)}
                 onBlur={() => setActiveIndex(null)}
                 onClick={() => setActiveIndex(arc.index)}
-                className="flex items-center gap-1.5 rounded-md px-1 py-0.5 text-xs font-normal text-foreground transition-[background-color] duration-[var(--duration-micro)] ease-[var(--ease-snappy)] hover:bg-accent/60 focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-none"
+                className="flex min-h-11 items-center gap-1.5 rounded-md px-2.5 py-2 text-xs font-normal text-foreground transition-[background-color,transform] duration-150 ease-[var(--ease-snappy)] hover:bg-accent/60 focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-none active:scale-[0.98] active:bg-accent/60 motion-reduce:transition-none"
               >
                 <span aria-hidden className={cn("size-2 rounded-full", toneDot[arc.tone])} />
                 {arc.segment.label}

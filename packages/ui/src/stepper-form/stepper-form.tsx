@@ -37,6 +37,7 @@ function StepperForm({
   return (
     <section
       data-slot="stepper-form"
+      data-step={step}
       aria-label="Onboarding stepper form"
       className={cn(
         "flex w-full max-w-md flex-col gap-4 rounded-2xl bg-card p-4 shadow-[var(--shadow-card)]",
@@ -50,14 +51,20 @@ function StepperForm({
           return (
             <div key={label} className="flex flex-1 items-center gap-2">
               <span
+                data-done={done || undefined}
+                data-current={current || undefined}
+                aria-current={current ? "step" : undefined}
                 className={cn(
-                  "grid size-6 shrink-0 place-items-center rounded-md font-dotmatrix text-[0.65rem] transition-colors",
-                  done || current
-                    ? "bg-foreground text-background"
-                    : "bg-muted text-muted-foreground",
+                  "grid size-6 shrink-0 place-items-center rounded-md font-dotmatrix text-[0.65rem] transition-[background-color,color,transform] duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none",
+                  done
+                    ? "bg-rx-emerald text-background"
+                    : current
+                      ? "bg-foreground text-background"
+                      : "bg-muted text-muted-foreground",
                 )}
               >
-                {done ? <Check size={12} weight="bold" aria-hidden /> : idx + 1}
+                {done ? <Check size={12} weight="light" aria-hidden /> : idx + 1}
+                {done ? <span className="sr-only">completed</span> : null}
               </span>
               <span className={cn("truncate text-xs", current ? "text-foreground" : "text-muted-foreground")}>
                 {label}
@@ -65,6 +72,26 @@ function StepperForm({
             </div>
           )
         })}
+      </div>
+
+      <div className="flex items-center gap-2">
+        <div
+          role="progressbar"
+          aria-label="Onboarding progress"
+          aria-valuemin={0}
+          aria-valuemax={3}
+          aria-valuenow={Math.min(step, 3)}
+          className="h-1 min-w-0 flex-1 overflow-hidden rounded-full bg-muted"
+        >
+          <div
+            data-slot="stepper-form-progress"
+            className="h-full rounded-full bg-brand transition-[width] duration-300 ease-[var(--ease-smooth)] motion-reduce:transition-none"
+            style={{ width: `${Math.min(step, 3) * (100 / 3)}%` }}
+          />
+        </div>
+        <span className="shrink-0 font-dotmatrix text-xs text-muted-foreground">
+          STEP {Math.min(step + 1, 3)} OF 3
+        </span>
       </div>
 
       {step === 0 ? (
@@ -93,7 +120,7 @@ function StepperForm({
               aria-pressed={model === opt}
               onClick={() => setModel(opt)}
               className={cn(
-                "rounded-lg px-3 py-2 text-left text-xs transition-colors outline-none focus-visible:ring-3 focus-visible:ring-ring/50",
+                "min-h-11 touch-manipulation rounded-lg px-3 py-2 text-left text-xs transition-[background-color,color,transform] duration-200 ease-[var(--ease-snappy)] outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-[0.98] motion-reduce:transition-none motion-reduce:active:scale-100",
                 model === opt
                   ? "bg-foreground text-background"
                   : "bg-muted/40 text-foreground hover:bg-muted/65",

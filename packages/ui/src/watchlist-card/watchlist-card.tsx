@@ -144,7 +144,7 @@ function WatchlistCard({
           aria-pressed={isWatched}
           aria-label={isWatched ? `Stop watching ${label}` : `Watch ${label}`}
           onClick={toggle}
-          className="inline-flex size-8 shrink-0 items-center justify-center rounded-lg border border-border/35 bg-transparent text-muted-foreground transition-colors duration-150 ease-[var(--ease-snappy)] outline-none hover:bg-accent hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 motion-reduce:transition-none"
+          className="inline-flex size-11 shrink-0 items-center justify-center rounded-lg border border-border/35 bg-transparent text-muted-foreground transition-[background-color,color,transform] duration-150 ease-[var(--ease-snappy)] outline-none hover:bg-accent hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-[0.98] motion-reduce:transition-none motion-reduce:active:scale-100 sm:size-8"
         >
           {isWatched ? (
             <Eye size={16} weight="light" aria-hidden />
@@ -192,7 +192,7 @@ function WatchlistCard({
         ) : (
           <span />
         )}
-        <Badge variant="outline" className={cn("shrink-0 font-dotmatrix", STATUS_TEXT[resolved])}>
+        <Badge variant="outline" className={cn("shrink-0 font-dotmatrix transition-colors duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none", STATUS_TEXT[resolved])}>
           <span aria-hidden className={cn("size-1.5 rounded-full", STATUS_DOT[resolved])} />
           {STATUS_LABEL[resolved]}
         </Badge>

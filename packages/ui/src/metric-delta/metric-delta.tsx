@@ -102,10 +102,14 @@ function MetricDelta({
         </span>
         {hasDelta ? (
           <Badge
+            key={`${direction}-${tone}`}
             variant="outline"
             data-tone={tone}
             data-direction={direction}
-            className={cn("font-dotmatrix tabular-nums", tonePill[tone])}
+            className={cn(
+              "animate-[s02-fade-in_180ms_var(--ease-snappy)] font-dotmatrix tabular-nums transition-[background-color,border-color,color] duration-200 ease-[var(--ease-snappy)] motion-reduce:animate-none motion-reduce:transition-none",
+              tonePill[tone],
+            )}
           >
             <span className="sr-only">{directionWord} </span>
             <Icon size={12} weight="light" aria-hidden />

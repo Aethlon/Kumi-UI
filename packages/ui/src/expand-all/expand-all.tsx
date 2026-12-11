@@ -45,7 +45,11 @@ function ExpandAll({
       <ArrowsOut size={16} weight="light" aria-hidden />
       <span>{label}</span>
       {countText ? (
-        <span aria-hidden className="font-dotmatrix text-xs text-muted-foreground">
+        <span
+          key={countText}
+          aria-hidden
+          className="s02-pop-in font-dotmatrix text-xs text-muted-foreground tabular-nums motion-reduce:animate-none"
+        >
           {countText}
         </span>
       ) : null}

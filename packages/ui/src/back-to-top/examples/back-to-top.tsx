@@ -12,20 +12,75 @@ const SECTIONS = [
   "Clicking resets the scroll position smoothly to zero.",
 ]
 
+/* Living preview: a calm autoplay of the primary state change. It pauses on
+   hover/focus, hands over permanently on the first user interaction, and
+   stays static under prefers-reduced-motion. */
+function useLivingLoop(step: () => void, intervalMs = 2600) {
+  const stepRef = React.useRef(step)
+  stepRef.current = step
+  const [paused, setPaused] = React.useState(false)
+  const [engaged, setEngaged] = React.useState(false)
+  const [reduced, setReduced] = React.useState(false)
+
+  React.useEffect(() => {
+    const query = window.matchMedia?.("(prefers-reduced-motion: reduce)")
+    if (!query) return
+    const sync = () => setReduced(query.matches)
+    sync()
+    query.addEventListener?.("change", sync)
+    return () => query.removeEventListener?.("change", sync)
+  }, [])
+
+  React.useEffect(() => {
+    if (paused || engaged || reduced) return
+    const timer = window.setInterval(() => stepRef.current(), intervalMs)
+    return () => window.clearInterval(timer)
+  }, [paused, engaged, reduced, intervalMs])
+
+  const handOver = () => setEngaged(true)
+
+  return {
+    handOver,
+    loopProps: {
+      "data-autoplay": engaged ? "handed-over" : reduced ? "static" : paused ? "paused" : "on",
+      onPointerEnter: () => setPaused(true),
+      onPointerLeave: () => setPaused(false),
+      onFocusCapture: () => setPaused(true),
+      onBlurCapture: () => setPaused(false),
+      onPointerDown: handOver,
+      onKeyDown: (event: React.KeyboardEvent) => {
+        if (event.key !== "Tab") handOver()
+      },
+    },
+  }
+}
+
 export default function BackToTopDemo() {
   const scrollerRef = React.useRef<HTMLDivElement>(null)
-
-  function scrollToBottom() {
+  const atBottomRef = React.useRef(false)
+  const loop = useLivingLoop(() => {
     const el = scrollerRef.current
     if (!el) return
+    atBottomRef.current = !atBottomRef.current
+    el.scrollTo({
+      top: atBottomRef.current ? el.scrollHeight : 0,
+      behavior: "smooth",
+    })
+  })
+
+  function scrollToBottom() {
+    loop.handOver()
+    const el = scrollerRef.current
+    if (!el) return
+    atBottomRef.current = true
     el.scrollTo({ top: el.scrollHeight, behavior: "smooth" })
   }
 
   return (
-    <div className="relative w-full max-w-md rounded-2xl bg-card/60">
+    <div {...loop.loopProps} className="relative w-full max-w-md rounded-2xl bg-card/60">
       <div
         ref={scrollerRef}
-        className="h-52 overflow-y-auto px-5 py-4 pr-14"
+        className="h-52 overflow-y-auto overscroll-contain px-5 py-4 pr-14"
         tabIndex={0}
         aria-label="Scrollable preview region"
       >

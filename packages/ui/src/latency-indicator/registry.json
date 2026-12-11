@@ -9,7 +9,7 @@
   "status": "stable",
   "files": [
     {
-      "path": "packages/ui/src/intelligence/latency-indicator/latency-indicator.tsx",
+      "path": "packages/ui/src/latency-indicator/latency-indicator.tsx",
       "type": "registry:ui"
     }
   ],

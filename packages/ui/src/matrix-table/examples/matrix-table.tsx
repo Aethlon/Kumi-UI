@@ -12,11 +12,57 @@ const VALUES: (number | null)[][] = [
   [0, 8, 31, 76],
 ]
 
+/* Living preview: alternates the shading scale every 2.6s. Pauses on
+   hover/focus, hands over permanently on the first cell interaction, and
+   stays static under prefers-reduced-motion. */
+function useLivingLoop(step: () => void, intervalMs = 2600) {
+  const stepRef = React.useRef(step)
+  stepRef.current = step
+  const [paused, setPaused] = React.useState(false)
+  const [engaged, setEngaged] = React.useState(false)
+  const [reduced, setReduced] = React.useState(false)
+
+  React.useEffect(() => {
+    const query = window.matchMedia?.("(prefers-reduced-motion: reduce)")
+    if (!query) return
+    const sync = () => setReduced(query.matches)
+    sync()
+    query.addEventListener?.("change", sync)
+    return () => query.removeEventListener?.("change", sync)
+  }, [])
+
+  React.useEffect(() => {
+    if (paused || engaged || reduced) return
+    const timer = window.setInterval(() => stepRef.current(), intervalMs)
+    return () => window.clearInterval(timer)
+  }, [paused, engaged, reduced, intervalMs])
+
+  const handOver = () => setEngaged(true)
+
+  return {
+    handOver,
+    loopProps: {
+      "data-autoplay": engaged ? "handed-over" : reduced ? "static" : paused ? "paused" : "on",
+      onPointerEnter: () => setPaused(true),
+      onPointerLeave: () => setPaused(false),
+      onFocusCapture: () => setPaused(true),
+      onBlurCapture: () => setPaused(false),
+      onPointerDown: handOver,
+      onKeyDown: (event: React.KeyboardEvent) => {
+        if (event.key !== "Tab") handOver()
+      },
+    },
+  }
+}
+
 function MatrixTableExample() {
   const [normalize, setNormalize] = React.useState<"global" | "row">("global")
+  const loop = useLivingLoop(() =>
+    setNormalize((current) => (current === "global" ? "row" : "global")),
+  )
 
   return (
-    <div className="grid w-full max-w-2xl gap-4">
+    <div {...loop.loopProps} className="grid w-full max-w-2xl gap-4">
       <MatrixTable
         label="Weekly active usage by feature and plan (%)"
         cornerLabel="Feature"
@@ -25,35 +71,11 @@ function MatrixTableExample() {
         values={VALUES}
         normalize={normalize}
         formatValue={(v) => `${v}%`}
+        onCellSelect={() => loop.handOver()}
       />
-      <div className="flex flex-wrap items-center gap-2">
-        {(
-          [
-            { id: "global", label: "Scale: whole grid" },
-            { id: "row", label: "Scale: per row" },
-          ] as const
-        ).map((option) => {
-          const active = normalize === option.id
-          return (
-            <button
-              key={option.id}
-              type="button"
-              aria-pressed={active}
-              onClick={() => setNormalize(option.id)}
-              className={
-                active
-                  ? "rounded-lg border border-border/35 bg-foreground px-2.5 py-1.5 text-xs font-normal text-background transition-colors duration-150 ease-[var(--ease-snappy)] outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
-                  : "rounded-lg border border-border/35 bg-muted/50 px-2.5 py-1.5 text-xs font-normal text-foreground transition-colors duration-150 ease-[var(--ease-snappy)] outline-none hover:bg-muted focus-visible:ring-3 focus-visible:ring-ring/50"
-              }
-            >
-              {option.label}
-            </button>
-          )
-        })}
-        <span className="ml-auto font-dotmatrix text-xs text-muted-foreground tabular-nums">
-          Hover a cell to trace its row and column
-        </span>
-      </div>
+      <p aria-live="polite" className="font-dotmatrix text-xs text-muted-foreground tabular-nums">
+        {normalize === "global" ? "SCALE: WHOLE GRID" : "SCALE: PER ROW"} · SELECT A CELL FOR DETAIL
+      </p>
     </div>
   )
 }

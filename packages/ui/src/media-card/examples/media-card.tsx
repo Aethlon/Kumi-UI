@@ -21,19 +21,58 @@ const SECONDARY: MediaItem = {
   creator: "Aethlon",
 }
 
+const ITEMS: MediaItem[] = [FEATURED, SECONDARY]
+
+function prefersReducedMotion() {
+  return (
+    typeof window !== "undefined" &&
+    typeof window.matchMedia === "function" &&
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches
+  )
+}
+
+/* Living example: playback hands from card to card every 2.6s, pausing on
+   hover/focus. Pressing play or pause hands the demo over permanently. */
 export default function MediaCardDemo() {
   const [status, setStatus] = React.useState("Press play on either card")
+  const [playingId, setPlayingId] = React.useState<string | null>(null)
+  const [paused, setPaused] = React.useState(false)
+  const [stopped, setStopped] = React.useState(false)
+
+  React.useEffect(() => {
+    if (paused || stopped || prefersReducedMotion()) return
+    const timer = window.setInterval(() => {
+      setPlayingId((current) => {
+        const index = ITEMS.findIndex((item) => item.id === current)
+        const next = ITEMS[(index + 1) % ITEMS.length]
+        if (next) setStatus(`Playing — ${next.title}`)
+        return next?.id ?? null
+      })
+    }, 2600)
+    return () => window.clearInterval(timer)
+  }, [paused, stopped])
 
   return (
-    <div className="flex w-full min-w-0 max-w-2xl flex-col gap-3">
+    <div
+      className="flex w-full min-w-0 max-w-2xl flex-col gap-3"
+      onMouseEnter={() => setPaused(true)}
+      onMouseLeave={() => setPaused(false)}
+      onFocus={() => setPaused(true)}
+      onBlur={(event) => {
+        if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setPaused(false)
+      }}
+    >
       <div className="grid grid-cols-1 gap-4 min-[480px]:grid-cols-2">
-        {[FEATURED, SECONDARY].map((media) => (
+        {ITEMS.map((media) => (
           <MediaCard
             key={media.id}
             media={media}
-            onPlayToggle={(item, playing) =>
+            playing={playingId === media.id}
+            onPlayToggle={(item, playing) => {
+              setStopped(true)
+              setPlayingId(playing ? item.id : null)
               setStatus(`${playing ? "Playing" : "Paused"} — ${item.title}`)
-            }
+            }}
           />
         ))}
       </div>

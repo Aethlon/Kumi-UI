@@ -89,7 +89,7 @@ function FaqBlock({
           defaultValue={defaultValue}
           disabled={disabled}
           onValueChange={(nextValue) => onValueChange?.(nextValue)}
-          className="border-t border-border/35"
+          className="s02-list-in border-t border-border/35 motion-reduce:[&>*]:animate-none motion-reduce:[&>*]:opacity-100"
         >
           {items.map((item) => (
             <AccordionItem
@@ -98,7 +98,7 @@ function FaqBlock({
               disabled={item.disabled}
               className={faqBlockItemVariants()}
             >
-              <AccordionTrigger className="gap-4 rounded-lg px-2 text-base transition-[background-color,color] duration-200 ease-[var(--ease-snappy)] hover:bg-accent/60 hover:text-foreground">
+              <AccordionTrigger className="min-h-11 gap-4 rounded-lg px-2 text-base transition-[background-color,color,transform] duration-200 ease-[var(--ease-snappy)] hover:bg-accent/60 hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-[0.99] motion-reduce:transition-none motion-reduce:active:scale-100">
                 <span className="min-w-0">{item.question}</span>
               </AccordionTrigger>
               <AccordionContent>{item.answer}</AccordionContent>

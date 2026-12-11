@@ -71,6 +71,20 @@ export default function SmartRecommendationDemo() {
 
 - For system-to-user notices that are not part of the thread — use Banner.
 
+## Micro-interactions
+
+- Alternative pills and the Accept / Dismiss / Undo buttons are 44px touch
+  targets with a 120ms `--ease-snappy` press (`active:scale-[0.98]`); hover
+  tints always have focus/active equivalents and a visible focus ring.
+- State colours always sit beside printed words: the `--brand` tint/pill
+  with its printed label, mono confidence percentage, and the morph to a
+  printed "Accepted · …" / "Dismissed · …" row with Undo.
+- Suggestion swaps crossfade on an eased tween (`--ease-smooth`); under
+  `prefers-reduced-motion` the morphs land instantly on their end state.
+- The example cycles the selected alternative every 2.6s, pauses on
+  hover/focus, hands over permanently on the first interaction, and stays
+  on the first suggestion under reduced motion.
+
 ## Related
 
 - [`ai-answer`](#/docs/ai-answer) — AI answer

@@ -43,20 +43,23 @@ export default function StarterPromptDemo() {
 
 ## API
 
+- `title` / `description` — card heading and supporting line.
+- `icon` — optional leading glyph (rendered inside an `aria-hidden` tile).
+- `onClick` — fires when the card is activated.
+- `disabled` — disables the card (`data-disabled`) with an explicit dimmed state.
+- `aria-label` — forwarded to the underlying button.
 - `className` — string. Additional classes merged onto the root element.
-- `children` — ReactNode. Content rendered inside the component, where it accepts children.
-- Native props — standard HTML attributes for the underlying element (such as `id`, `aria-label`, and event handlers) are forwarded where the component renders a native element.
 
 ## Accessibility
 
-- New messages should be announced politely (aria-live) without stealing focus.
-- Avatars are aria-hidden decoration when the sender name is already text.
-- Keyboard: `Tab` — Move between messages and their actions.
+- Cards are native buttons (at least 44px tall) with a visible focus ring; hover, focus and press states share the same eased accent shift, so nothing is hover-only.
+- The icon tile is `aria-hidden` decoration; the title carries the accessible name.
+- Keyboard: `Tab` moves between cards, `Enter`/`Space` activates the focused card.
 
 ## Motion
 
-- Messages enter with a short fade-up stagger; streaming text reveals incrementally with a live cursor.
-- Scroll management animates to the newest message and respects reduced-motion settings.
+- Hover/focus lift and press (`active:scale-[0.985]`) tween background and transform over 200ms `--ease-snappy`; reduced motion removes the lift and transition, leaving the static card.
+- The living example advances the suggested card on a calm 2.6s loop, pauses on hover/focus, hands over permanently on interaction, and stays static under `prefers-reduced-motion`.
 - Transitions are eased tweens only — never spring physics.
 
 ## When to use

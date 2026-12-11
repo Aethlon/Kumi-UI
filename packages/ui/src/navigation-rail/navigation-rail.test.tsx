@@ -1,12 +1,18 @@
-/* Generated smoke test: renders the canonical example from ./examples in
-   jsdom and checks that its aria references resolve. Regenerate with
-   node tooling/scripts/generate-contract-modules.mjs. */
-import { render } from "@testing-library/react"
+/* Generated smoke test plus interaction coverage: renders the canonical
+   example from ./examples in jsdom and checks that its aria references
+   resolve, then asserts the primary selection state contract. */
+import { fireEvent, render, screen } from "@testing-library/react"
 import { describe, expect, it } from "vitest"
 
+import { NavigationRail } from "./navigation-rail"
 import Example from "./examples/navigation-rail"
 
 const Story = () => <Example />
+
+const ITEMS = [
+  { id: "home", label: "Home", icon: <span>H</span> },
+  { id: "runs", label: "Runs", icon: <span>R</span> },
+]
 
 describe("navigation-rail", () => {
   it("renders its canonical example", () => {
@@ -26,5 +32,29 @@ describe("navigation-rail", () => {
         }
       }
     }
+  })
+
+  it("moves aria-current and the brand edge indicator on select", () => {
+    render(<NavigationRail items={ITEMS} defaultValue="home" />)
+    const home = screen.getByRole("button", { name: "Home" })
+    const runs = screen.getByRole("button", { name: "Runs" })
+    expect(home.getAttribute("aria-current")).toBe("page")
+    expect(home.className).toContain("size-11")
+    expect(home.className).toContain("active:scale-[0.98]")
+
+    fireEvent.click(runs)
+    expect(runs.getAttribute("aria-current")).toBe("page")
+    expect(home.getAttribute("aria-current")).toBeNull()
+    const activeIndicator = runs.querySelector("span[aria-hidden]")
+    expect(activeIndicator?.className).toContain("bg-brand")
+    expect(activeIndicator?.className).toContain("scale-y-100")
+    const inactiveIndicator = home.querySelector("span[aria-hidden]")
+    expect(inactiveIndicator?.className).toContain("scale-y-0")
+    expect(inactiveIndicator?.className).toContain("group-focus-visible:scale-y-50")
+  })
+
+  it("example stays static under reduced motion", () => {
+    const { container } = render(<Story />)
+    expect(container.querySelector('[data-autoplay="static"]')).toBeTruthy()
   })
 })

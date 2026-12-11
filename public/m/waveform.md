@@ -37,8 +37,10 @@ import { Waveform } from "@kumi/ui/waveform"
 
 ## Accessibility
 
-- Bars are buttons labelled by seek time; the group is labelled; the playhead is decorative.
-- Played-bar breathing uses `s02-breathe`, which collapses under `prefers-reduced-motion`.
+- Bars are buttons labelled by seek time (44px-tall targets with an eased press scale and a hovered/focused bar emphasis); the group is labelled and exposes `data-progress`; the playhead is decorative.
+- Played bars use `--brand` with the percentage/time printed beside them — colour is never the only signal.
+- Played-bar breathing uses `s02-breathe`, which collapses under `prefers-reduced-motion`. Bars fade in once on mount (240ms); under reduced motion they render at full height instantly.
+- The living example steps the playhead every 2.6s, pauses on hover/focus, and hands over permanently on the first seek or play press.
 
 ## Do / Don't
 

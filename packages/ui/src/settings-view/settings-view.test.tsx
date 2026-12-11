@@ -48,4 +48,25 @@ describe("SettingsView", () => {
     fireEvent.click(screen.getByRole("switch", { name: "Preview environments" }))
     expect(screen.getByText("LAST CHANGE / PREVIEWS=OFF")).toBeTruthy()
   })
+
+  it("exposes the on-count as state and gives rows a 44px eased hover target", () => {
+    const { container } = render(<SettingsView sections={SECTIONS} />)
+    const root = container.querySelector('[data-slot="settings-view"]')
+    expect(root?.getAttribute("data-on-count")).toBe("1")
+    const alerts = screen.getByRole("switch", { name: "Alerts" })
+    const row = alerts.closest("div")
+    expect(row?.className).toContain("min-h-11")
+    expect(row?.className).toContain("duration-150")
+    expect(row?.className).toContain("ease-[var(--ease-snappy)]")
+    fireEvent.click(alerts)
+    expect(root?.getAttribute("data-on-count")).toBe("0")
+  })
+
+  it("living example is static under reduced motion and hands over on interaction", () => {
+    const { container } = render(<Example />)
+    const stage = container.querySelector("[data-autoplay]")
+    expect(stage?.getAttribute("data-autoplay")).toBe("static")
+    fireEvent.pointerDown(stage as Element)
+    expect(stage?.getAttribute("data-autoplay")).toBe("handed-over")
+  })
 })

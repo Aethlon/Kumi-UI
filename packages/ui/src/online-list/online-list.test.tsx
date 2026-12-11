@@ -49,10 +49,25 @@ describe("OnlineList", () => {
 })
 
 describe("OnlineListExample", () => {
-  it("brings a person online and updates the count", () => {
+  it("reveals offline people from the example switch itself", () => {
     render(<Example />)
     expect(screen.getByText("2/4 ONLINE")).toBeTruthy()
-    fireEvent.click(screen.getByRole("button", { name: "Yuki offline" }))
-    expect(screen.getByText("3/4 ONLINE")).toBeTruthy()
+    expect(screen.queryByText("Yuki Oni")).toBeNull()
+    fireEvent.click(screen.getByRole("switch", { name: "Show offline" }))
+    expect(screen.getByText("Yuki Oni")).toBeTruthy()
+    expect(screen.getByText(/Showing everyone/)).toBeTruthy()
+  })
+
+  it("rows settle in with the list stagger", () => {
+    const { container } = render(<OnlineList people={PEOPLE} />)
+    expect(container.querySelector("ul")?.className).toContain("s02-list-in")
+  })
+
+  it("autoplay is static under reduced motion and hands over on interaction", () => {
+    const { container } = render(<Example />)
+    const stage = container.querySelector("[data-autoplay]") as Element
+    expect(stage.getAttribute("data-autoplay")).toBe("static")
+    fireEvent.pointerDown(stage)
+    expect(stage.getAttribute("data-autoplay")).toBe("handed-over")
   })
 })

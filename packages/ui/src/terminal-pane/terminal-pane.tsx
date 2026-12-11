@@ -54,9 +54,9 @@ function TerminalPane({
       <div
         ref={bodyRef}
         data-slot="terminal-pane-body"
-        className="max-h-64 min-h-24 flex-1 overflow-y-auto px-3.5 py-3 [scrollbar-color:var(--border)_transparent] [scrollbar-width:thin]"
+        className="max-h-64 min-h-24 flex-1 overflow-y-auto overscroll-contain px-3.5 py-3 [scrollbar-color:var(--border)_transparent] [scrollbar-width:thin]"
       >
-        <div role="log" aria-label="Terminal output" aria-live="polite" className="flex flex-col gap-1 font-dotmatrix text-xs leading-relaxed">
+        <div role="log" aria-label="Terminal output" aria-live="polite" className="s02-list-in flex flex-col gap-1 font-dotmatrix text-xs leading-relaxed">
           {lines.map((line, index) => (
             <div key={index} className="flex min-w-0 gap-2.5">
               {line.type === "command" ? prompt : null}
@@ -87,7 +87,7 @@ function TerminalPane({
             placeholder={placeholder}
             value={value}
             onChange={(event) => setValue(event.target.value)}
-            className="min-h-8 flex-1 bg-transparent font-dotmatrix text-xs shadow-none hover:bg-transparent focus-visible:bg-transparent focus-visible:shadow-none"
+            className="min-h-11 flex-1 bg-transparent font-dotmatrix text-xs shadow-none hover:bg-transparent focus-visible:bg-transparent focus-visible:shadow-none"
           />
         </form>
       ) : null}

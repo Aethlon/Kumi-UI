@@ -78,10 +78,10 @@ function SmartList({
                   aria-pressed={selected}
                   onClick={() => select(item)}
                   className={cn(
-                    "flex w-full min-w-0 items-center gap-3 rounded-lg border px-3 py-2.5 text-left outline-none transition-[background-color,border-color,transform] duration-200 ease-[var(--ease-snappy)] focus-visible:ring-3 focus-visible:ring-ring/50",
+                    "flex w-full min-w-0 items-center gap-3 rounded-lg border px-3 py-2.5 text-left outline-none transition-[background-color,border-color,transform] duration-200 ease-[var(--ease-snappy)] pointer-coarse:min-h-11 active:scale-[0.99] focus-visible:bg-accent focus-visible:ring-3 focus-visible:ring-ring/50 motion-reduce:transition-none motion-reduce:active:scale-100",
                     selected
                       ? "border-border bg-accent text-foreground"
-                      : "border-transparent text-foreground hover:bg-accent/60",
+                      : "border-transparent text-foreground hover:bg-accent/60 active:bg-accent",
                   )}
                 >
                   <span className="w-7 shrink-0 font-dotmatrix text-xs text-muted-foreground tabular-nums">
@@ -112,7 +112,7 @@ function SmartList({
                     >
                       <span
                         className={cn(
-                          "block h-full rounded-full",
+                          "block h-full rounded-full transition-[width] duration-300 ease-[var(--ease-smooth)] motion-reduce:transition-none",
                           pct >= 75 ? "bg-rx-emerald" : pct >= 50 ? "bg-brand" : "bg-rx-amber",
                         )}
                         style={{ width: `${pct}%` }}

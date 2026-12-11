@@ -6,7 +6,9 @@
   "description": "Editable AI email draft with recipient switcher and attachments.",
   "category": "Conversation",
   "version": "0.1.0",
-  "status": "ready",
+  "status": "stable",
+  "dependencies": ["@phosphor-icons/react"],
+  "registryDependencies": ["button", "textarea"],
   "files": [
     {
       "path": "packages/ui/src/email-draft/email-draft.tsx",

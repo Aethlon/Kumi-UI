@@ -1,3 +1,4 @@
+/* oxlint-disable react/only-export-components -- public validators/formatters are part of the documented API */
 "use client"
 
 import * as React from "react"
@@ -103,11 +104,12 @@ function CoordinateField({ id, label, value, placeholder, disabled, invalid, err
           aria-describedby={errorId}
           onChange={(event) => onChange(event.target.value)}
           onBlur={onBlur}
-          className="pr-8 font-dotmatrix"
+          className="pointer-coarse:min-h-11 pr-8 font-dotmatrix transition-[background-color,box-shadow,color] duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none"
         />
         <span
+          key={hemisphere}
           aria-hidden="true"
-          className="pointer-events-none absolute top-1/2 right-3 -translate-y-1/2 font-dotmatrix text-xs text-muted-foreground"
+          className="pointer-events-none absolute top-1/2 right-3 -translate-y-1/2 font-dotmatrix text-xs text-muted-foreground animate-[s02-fade-in_150ms_var(--ease-snappy)] motion-reduce:animate-none"
         >
           {hemisphere}
         </span>
@@ -183,21 +185,38 @@ function LatLongInput({
           onBlur={() => setTouched((prev) => ({ ...prev, longitude: true }))}
         />
       </div>
-      {showLatError ? (
-        <p id={latErrorId} role="alert" className="text-xs font-normal text-destructive">
-          Latitude must be a number between -90 and 90.
-        </p>
-      ) : null}
-      {showLngError ? (
-        <p id={lngErrorId} role="alert" className="text-xs font-normal text-destructive">
-          Longitude must be a number between -180 and 180.
-        </p>
-      ) : null}
-      {bothValid ? (
-        <p data-slot="lat-long-input-readout" aria-live="polite" className="font-dotmatrix text-xs text-muted-foreground">
-          {formatDMS(Number(current.latitude), "N", "S")} · {formatDMS(Number(current.longitude), "E", "W")}
-        </p>
-      ) : null}
+      <div
+        data-slot="lat-long-input-feedback"
+        data-open={showLatError || showLngError || bothValid ? true : undefined}
+        data-closed={!showLatError && !showLngError && !bothValid ? true : undefined}
+        aria-hidden={!showLatError && !showLngError && !bothValid || undefined}
+        inert={!showLatError && !showLngError && !bothValid || undefined}
+        className={cn(
+          "grid transition-[grid-template-rows,opacity] duration-200 ease-[var(--ease-smooth)] motion-reduce:transition-none",
+          showLatError || showLngError || bothValid ? "[grid-template-rows:1fr] opacity-100" : "[grid-template-rows:0fr] opacity-0",
+        )}
+      >
+        <div className="min-h-0 overflow-hidden">
+          {showLatError ? (
+            <p id={latErrorId} role="alert" className="flex items-center gap-1.5 text-xs font-normal text-destructive">
+              <span aria-hidden className="size-1.5 shrink-0 rounded-full bg-rx-rose" />
+              Latitude must be a number between -90 and 90.
+            </p>
+          ) : null}
+          {showLngError ? (
+            <p id={lngErrorId} role="alert" className="flex items-center gap-1.5 text-xs font-normal text-destructive">
+              <span aria-hidden className="size-1.5 shrink-0 rounded-full bg-rx-rose" />
+              Longitude must be a number between -180 and 180.
+            </p>
+          ) : null}
+          {bothValid && !showLatError && !showLngError ? (
+            <p data-slot="lat-long-input-readout" aria-live="polite" className="flex items-center gap-1.5 font-dotmatrix text-xs text-muted-foreground">
+              <span aria-hidden className="size-1.5 shrink-0 rounded-full bg-rx-emerald" />
+              {formatDMS(Number(current.latitude), "N", "S")} · {formatDMS(Number(current.longitude), "E", "W")}
+            </p>
+          ) : null}
+        </div>
+      </div>
     </div>
   )
 }

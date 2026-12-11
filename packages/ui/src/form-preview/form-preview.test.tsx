@@ -3,6 +3,7 @@ import { describe, expect, it, vi } from "vitest"
 
 import { FormPreview } from "./form-preview"
 import type { FormPreviewField } from "./form-preview.types"
+import Example from "./examples/form-preview"
 
 const FIELDS: FormPreviewField[] = [
   {
@@ -130,5 +131,57 @@ describe("FormPreview", () => {
     submitForm(container)
     expect(screen.getByText("Submitted")).toBeTruthy()
     expect(screen.getByText("Team")).toBeTruthy()
+  })
+})
+
+/* jsdom reports prefers-reduced-motion: reduce by default; this helper lets a
+   test observe the motion-allowed states without touching wall-clock timers. */
+function motionEnabled() {
+  return vi.spyOn(window, "matchMedia").mockImplementation(
+    (query: string) =>
+      ({
+        matches: false,
+        media: query,
+        onchange: null,
+        addListener: vi.fn(),
+        removeListener: vi.fn(),
+        addEventListener: vi.fn(),
+        removeEventListener: vi.fn(),
+        dispatchEvent: vi.fn(() => false),
+      }) as unknown as MediaQueryList,
+  )
+}
+
+describe("Form Preview living example", () => {
+  it("stays static under reduced motion and hands over on interaction", () => {
+    const { container } = render(<Example />)
+    const stage = container.querySelector("[data-autoplay]")
+    expect(stage?.getAttribute("data-autoplay")).toBe("static")
+
+    fireEvent.pointerDown(stage as Element)
+    expect(stage?.getAttribute("data-autoplay")).toBe("handed-over")
+  })
+
+  it("pauses on hover when motion is allowed", () => {
+    const spy = motionEnabled()
+    const { container } = render(<Example />)
+    spy.mockRestore()
+
+    const stage = container.querySelector("[data-autoplay]")
+    expect(stage?.getAttribute("data-autoplay")).toBe("on")
+
+    fireEvent.pointerEnter(stage as Element)
+    expect(stage?.getAttribute("data-autoplay")).toBe("paused")
+
+    fireEvent.pointerLeave(stage as Element)
+    expect(stage?.getAttribute("data-autoplay")).toBe("on")
+  })
+})
+
+describe("FormPreview interaction upgrade", () => {
+  it("gives submit a 44px touch height and stages the field list", () => {
+    const { container } = render(<Example />)
+    expect(screen.getByRole("button", { name: /Submit form/ }).className).toContain("min-h-11")
+    expect(container.querySelector(".s02-list-in")).toBeTruthy()
   })
 })

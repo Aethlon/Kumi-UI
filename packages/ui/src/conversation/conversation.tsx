@@ -24,15 +24,15 @@ function Conversation({
       {header ? <div className="shrink-0">{header}</div> : null}
       <div
         data-slot="conversation-content"
-        className={cn("min-h-0 flex-1 overflow-y-auto", contentClassName)}
+        className={cn("min-h-0 flex-1 overflow-y-auto overscroll-contain", contentClassName)}
       >
-        <div className="mx-auto flex w-full max-w-2xl flex-col gap-5 px-4 py-6">
+        <div className="s02-list-in mx-auto flex w-full max-w-2xl flex-col gap-5 px-4 py-6">
           {children}
         </div>
       </div>
       {composer ? (
         <div className="shrink-0">
-          <div className="mx-auto w-full max-w-2xl px-4 pb-4">{composer}</div>
+          <div className="mx-auto w-full max-w-2xl px-4 pb-[max(1rem,env(safe-area-inset-bottom))]">{composer}</div>
         </div>
       ) : null}
     </section>

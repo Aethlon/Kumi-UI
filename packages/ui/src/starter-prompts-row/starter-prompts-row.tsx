@@ -11,21 +11,31 @@ function StarterPromptsRow({
   label,
   emptyLabel = "No starter prompts yet.",
   onSelect,
+  activeId: activeIdProp,
+  defaultActiveId = null,
   variant,
   size,
   className,
   children,
   ...props
 }: StarterPromptsRowProps & StarterPromptsRowVariantProps) {
-  const [activeId, setActiveId] = React.useState<string | null>(null)
+  const [internalActiveId, setInternalActiveId] = React.useState<string | null>(
+    defaultActiveId,
+  )
+  const activeId = activeIdProp ?? internalActiveId
 
   function select(prompt: (typeof prompts)[number]) {
-    setActiveId(prompt.id)
+    if (activeIdProp === undefined) setInternalActiveId(prompt.id)
     onSelect?.(prompt)
   }
 
   return (
-    <div data-slot="starter-prompts-row" className={cn("flex w-full min-w-0 flex-col gap-2.5", className)} {...props}>
+    <div
+      data-slot="starter-prompts-row"
+      data-active-id={activeId ?? undefined}
+      className={cn("flex w-full min-w-0 flex-col gap-2.5", className)}
+      {...props}
+    >
       {label ? (
         <p className="text-xs font-normal text-muted-foreground">{label}</p>
       ) : null}
@@ -56,7 +66,10 @@ function StarterPromptsRow({
                     size={14}
                     weight="light"
                     aria-hidden
-                    className="shrink-0 text-muted-foreground opacity-0 transition-opacity duration-200 ease-[var(--ease-snappy)] group-hover:opacity-100 motion-reduce:transition-none"
+                    className={cn(
+                      "shrink-0 text-muted-foreground opacity-0 transition-opacity duration-200 ease-[var(--ease-snappy)] group-hover:opacity-100 group-focus-visible:opacity-100 motion-reduce:transition-none",
+                      active && "text-brand opacity-100",
+                    )}
                   />
                 </span>
                 <span

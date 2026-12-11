@@ -38,4 +38,17 @@ describe("DiffLines", () => {
     render(<DiffLines lines={[]} />)
     expect(screen.getByText("No lines.")).toBeTruthy()
   })
+
+  it("activates rows from the keyboard and exposes focus state", () => {
+    const onRowClick = vi.fn()
+    render(<DiffLines lines={LINES} onRowClick={onRowClick} selectedIndex={3} />)
+    const row = screen.getByText("const b = 3").closest('[role="button"]')
+    expect(row).toBeTruthy()
+    expect(row?.getAttribute("aria-current")).toBe("true")
+    expect(row?.className).toContain("focus-visible:ring-3")
+    expect(row?.className).toContain("min-h-11")
+    expect(screen.getByText(/selected:/)).toBeTruthy()
+    fireEvent.keyDown(row as Element, { key: "Enter" })
+    expect(onRowClick).toHaveBeenCalledWith(LINES[3], 3)
+  })
 })

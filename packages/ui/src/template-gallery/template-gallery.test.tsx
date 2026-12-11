@@ -88,6 +88,12 @@ describe("TemplateGallery", () => {
     expect(onTemplateSelect).toHaveBeenCalledWith(expect.objectContaining({ id: "pitch-deck" }))
   })
 
+  it("staggers the filtered grid in on mount", () => {
+    render(<TemplateGallery templates={TEMPLATES} />)
+    const grid = document.querySelector('[data-slot="template-gallery-grid"]')
+    expect(grid?.className).toContain("s02-list-in")
+  })
+
   it("keeps every card keyboard reachable as a native button", () => {
     render(<TemplateGallery templates={TEMPLATES} defaultSelectedId="launch-poster" />)
 

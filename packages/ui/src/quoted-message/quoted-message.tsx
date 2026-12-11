@@ -43,7 +43,8 @@ function QuotedMessage({
                     {...(onJump ? handlers : {})}
                     className={cn(
                       "relative flex min-w-0 flex-col gap-0.5 overflow-hidden rounded-r-lg border-l-2 border-brand/60 bg-muted/60 px-2.5 py-1.5 transition-colors duration-150 ease-[var(--ease-snappy)] motion-reduce:transition-none",
-                      onJump && "cursor-pointer hover:bg-muted/80"
+                      onJump && "cursor-pointer hover:bg-muted/80 focus-within:bg-muted/80",
+                      pressing && "bg-muted/80"
                     )}
                   >
                     {quotedAuthor || quotedTime ? (

@@ -37,7 +37,11 @@ Composes `LogFilterBar` (chips), `LogSearch` (query + prev/next) and `LogRow` (l
 ## Accessibility
 
 - Level chips are toggle buttons (`aria-pressed`) with counts; Wrap is a labelled switch; the match count is a polite live region.
-- Prev/Next navigation scrolls the current match into view (best-effort); the body scrolls internally and wraps at 390px instead of overflowing.
+- Prev/Next navigation scrolls the current match into view (best-effort) and marks it with `data-current-match`; the body scrolls internally (`overscroll-contain`) and wraps at 390px instead of overflowing. The visible-line count is a polite live region.
+
+## Motion
+
+- The current-match highlight and header count tween/pop on change (`--ease-snappy`); reduced motion renders the end state instantly.
 
 ## Do / don't
 

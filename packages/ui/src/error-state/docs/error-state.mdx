@@ -58,3 +58,7 @@ export default function ErrorStateDemo() {
 
 - [`marker`](#/docs/marker) — Marker
 - [`progress`](#/docs/progress) — Progress
+
+## Interaction upgrade
+
+- The panel enters with `s02-dialog-in`, the icon tile carries the rose indicator (word never colour alone), and the retry action is a 44px target. The example autoplays error scenarios every 2.6s and hands over on retry.

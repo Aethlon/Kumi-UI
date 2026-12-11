@@ -6,8 +6,8 @@ import { chartHeaderVariants } from "./chart-header.variants"
 import Example from "./examples/chart-header"
 
 describe("ChartHeader", () => {
-  it("renders title, insight, meta, badge and actions", () => {
-    render(
+  it("renders title, insight, meta, badge and actions and exposes the insight tone", () => {
+    const { container } = render(
       <ChartHeader
         title="Agent runs"
         insight="Runs up 12% week over week"
@@ -22,6 +22,7 @@ describe("ChartHeader", () => {
     expect(screen.getByText("UPDATED 08:42")).toBeTruthy()
     expect(screen.getByText("LIVE")).toBeTruthy()
     expect(screen.getByText("Range controls")).toBeTruthy()
+    expect(container.querySelector('[data-slot="chart-header"]')?.getAttribute("data-insight-tone")).toBe("up")
   })
 
   it("omits empty slots cleanly", () => {
@@ -35,11 +36,17 @@ describe("ChartHeader", () => {
     expect(chartHeaderVariants({ size: "lg" })).toContain("text-lg")
   })
 
-  it("example range buttons update the insight", () => {
-    render(<Example />)
+  it("example range buttons update the insight, tone and hand over the loop", () => {
+    const { container } = render(<Example />)
     expect(screen.getByText(/Runs up 12%/)).toBeTruthy()
-    fireEvent.click(screen.getByRole("button", { name: "90D" }))
+    const flat = screen.getByRole("button", { name: "90D" })
+    expect(flat.className).toContain("min-h-11")
+    expect(flat.getAttribute("aria-pressed")).toBe("false")
+    fireEvent.click(flat)
     expect(screen.getByText(/Runs flat after the March dip/)).toBeTruthy()
     expect(screen.getByText(/RANGE \/ 90D/)).toBeTruthy()
+    expect(screen.getByRole("button", { name: "90D" }).getAttribute("aria-pressed")).toBe("true")
+    expect(container.querySelector('[data-slot="chart-header"]')?.getAttribute("data-insight-tone")).toBe("flat")
+    expect(container.querySelector("[data-autoplay]")?.getAttribute("data-autoplay")).toBe("handed-over")
   })
 })

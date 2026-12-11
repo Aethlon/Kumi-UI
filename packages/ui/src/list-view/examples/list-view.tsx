@@ -1,7 +1,49 @@
 import * as React from "react"
 
 import { ListView, type ListViewItem } from "@kumi/ui/list-view"
-import { Button } from "@kumi/ui/button"
+
+/* Living preview: a calm autoplay of the primary state change. It pauses on
+   hover/focus, hands over permanently on the first user interaction, and
+   stays static under prefers-reduced-motion. */
+function useLivingLoop(step: () => void, intervalMs = 2600) {
+  const stepRef = React.useRef(step)
+  stepRef.current = step
+  const [paused, setPaused] = React.useState(false)
+  const [engaged, setEngaged] = React.useState(false)
+  const [reduced, setReduced] = React.useState(false)
+
+  React.useEffect(() => {
+    const query = window.matchMedia?.("(prefers-reduced-motion: reduce)")
+    if (!query) return
+    const sync = () => setReduced(query.matches)
+    sync()
+    query.addEventListener?.("change", sync)
+    return () => query.removeEventListener?.("change", sync)
+  }, [])
+
+  React.useEffect(() => {
+    if (paused || engaged || reduced) return
+    const timer = window.setInterval(() => stepRef.current(), intervalMs)
+    return () => window.clearInterval(timer)
+  }, [paused, engaged, reduced, intervalMs])
+
+  const handOver = () => setEngaged(true)
+
+  return {
+    handOver,
+    loopProps: {
+      "data-autoplay": engaged ? "handed-over" : reduced ? "static" : paused ? "paused" : "on",
+      onPointerEnter: () => setPaused(true),
+      onPointerLeave: () => setPaused(false),
+      onFocusCapture: () => setPaused(true),
+      onBlurCapture: () => setPaused(false),
+      onPointerDown: handOver,
+      onKeyDown: (event: React.KeyboardEvent) => {
+        if (event.key !== "Tab") handOver()
+      },
+    },
+  }
+}
 
 const ITEMS: ListViewItem[] = [
   { id: "l1", title: "Nightly ingest", description: "Warehouse sync finished", value: "100%", meta: "#L101", tone: "emerald", status: "Done" },
@@ -10,31 +52,28 @@ const ITEMS: ListViewItem[] = [
   { id: "l4", title: "Quota check", description: "Project ap-south", value: "84%", meta: "#L131", tone: "amber", status: "Watch" },
 ]
 
-type Density = "compact" | "default" | "spacious"
+const IDS = ITEMS.map((item) => item.id)
 
 export function ListViewExample() {
-  const [density, setDensity] = React.useState<Density>("default")
   const [selectedId, setSelectedId] = React.useState<string | undefined>("l2")
+  const indexRef = React.useRef(1)
+  const loop = useLivingLoop(() => {
+    indexRef.current = (indexRef.current + 1) % IDS.length
+    setSelectedId(IDS[indexRef.current])
+  })
   const selected = ITEMS.find((item) => item.id === selectedId)
   return (
-    <div className="flex w-full max-w-xl flex-col gap-3">
-      <div className="flex flex-wrap gap-1.5" role="group" aria-label="Row density">
-        {(["compact", "default", "spacious"] as const).map((option) => (
-          <Button
-            key={option}
-            type="button"
-            variant={density === option ? "secondary" : "ghost"}
-            size="sm"
-            aria-pressed={density === option}
-            onClick={() => setDensity(option)}
-          >
-            {option}
-          </Button>
-        ))}
-      </div>
-      <ListView items={ITEMS} density={density} selectedId={selectedId} onSelect={(id) => setSelectedId(id)} />
+    <div {...loop.loopProps} className="flex w-full max-w-xl flex-col gap-3">
+      <ListView
+        items={ITEMS}
+        selectedId={selectedId}
+        onSelect={(id) => {
+          loop.handOver()
+          setSelectedId(id)
+        }}
+      />
       <p aria-live="polite" className="font-dotmatrix text-xs text-muted-foreground">
-        {density.toUpperCase()} / SELECTED {selected ? selected.title.toUpperCase() : "NONE"}
+        SELECTED {selected ? selected.title.toUpperCase() : "NONE"}
       </p>
     </div>
   )

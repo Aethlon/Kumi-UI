@@ -22,15 +22,25 @@ describe("AbTestCard", () => {
 
   it("picking a winner updates the example readout", () => {
     const onPickWinner = vi.fn()
-    render(<AbTestCard onPickWinner={onPickWinner} />)
+    const { container } = render(<AbTestCard onPickWinner={onPickWinner} />)
     fireEvent.click(screen.getAllByRole("button", { name: "Pick winner" })[1])
     expect(onPickWinner).toHaveBeenCalledWith("b")
     expect(screen.getByRole("button", { name: "Winner" })).toBeTruthy()
+    expect(container.querySelector('[data-winner="true"]')?.textContent).toContain("Variant B")
   })
 
   it("example readout follows the pick", () => {
     render(<Example />)
     fireEvent.click(screen.getAllByRole("button", { name: "Pick winner" })[0])
     expect(screen.getByText("LAST CHANGE / WINNER=A")).toBeTruthy()
+  })
+
+  it("living example is static under reduced motion and hands over on pointer interaction", () => {
+    const { container } = render(<Example />)
+    const stage = container.querySelector("[data-autoplay]")
+    // tests/setup.ts reports prefers-reduced-motion in jsdom, so the loop is static there.
+    expect(stage?.getAttribute("data-autoplay")).toBe("static")
+    fireEvent.pointerDown(stage as Element)
+    expect(stage?.getAttribute("data-autoplay")).toBe("handed-over")
   })
 })

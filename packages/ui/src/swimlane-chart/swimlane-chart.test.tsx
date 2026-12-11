@@ -49,6 +49,17 @@ describe("SwimlaneChart", () => {
     expect(screen.getByText("2 blocks / 2 lanes")).toBeTruthy()
   })
 
+  it("opens the detail region on selection and sizes blocks for touch", () => {
+    const { container } = render(<SwimlaneChart label="Release plan" lanes={LANES} blocks={BLOCKS} />)
+    const block = screen.getByRole("button", { name: /API layer, Build/ })
+    expect(block.className).toContain("h-11")
+    expect(block.className).toContain("active:scale-[0.98]")
+    expect(container.querySelector('[data-slot="swimlane-chart-detail"]')?.getAttribute("data-open")).toBeNull()
+    fireEvent.click(block)
+    expect(container.querySelector('[data-slot="swimlane-chart-detail"]')?.getAttribute("data-open")).toBe("true")
+    expect(block.getAttribute("aria-pressed")).toBe("true")
+  })
+
   it("renders an empty state", () => {
     render(<SwimlaneChart label="Release plan" lanes={LANES} blocks={[]} />)
     expect(screen.getByText("No scheduled blocks yet.")).toBeTruthy()

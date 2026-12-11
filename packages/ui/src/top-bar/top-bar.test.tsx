@@ -2,6 +2,7 @@ import { fireEvent, render, screen } from "@testing-library/react"
 import { describe, expect, it, vi } from "vitest"
 
 import { TopBar } from "./top-bar"
+import Example from "./examples/top-bar"
 
 describe("TopBar", () => {
   it("renders a sticky header landmark with hairline by default", () => {
@@ -39,6 +40,23 @@ describe("TopBar", () => {
     expect(screen.getByText("Workspace")).toBeTruthy()
     fireEvent.click(screen.getByRole("button", { name: "Notify" }))
     expect(onGo).toHaveBeenCalledTimes(1)
+  })
+
+  it("tweens surface changes with an eased color transition", () => {
+    const { container } = render(<TopBar>Brand</TopBar>)
+    const bar = container.querySelector('[data-slot="top-bar"]')
+    expect(bar?.className).toContain("transition-[background-color,border-color]")
+    expect(bar?.className).toContain("ease-[var(--ease-snappy)]")
+    expect(bar?.className).toContain("motion-reduce:transition-none")
+  })
+
+  it("moves the active route on click in the living example", () => {
+    render(<Example />)
+    fireEvent.click(screen.getByRole("link", { name: "Runs" }))
+    expect(screen.getByRole("link", { name: "Runs" })).toHaveAttribute("aria-current", "page")
+    expect(screen.getByRole("link", { name: "Runs" }).className).toContain(
+      "pointer-coarse:min-h-11",
+    )
   })
 
   it("applies the muted variant fill", () => {

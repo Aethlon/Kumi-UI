@@ -32,3 +32,9 @@ The text is shown in `font-dotmatrix` so grouping reads as telemetry. Keep `form
 
 - Do make `format` idempotent: formatting formatted text must be a no-op.
 - Don't swallow `onChange` semantics — controlled parents should listen to `onValueChange`.
+
+## Interaction
+
+- The hint/error line reveals with a staged \grid-template-rows\ + opacity tween (\data-open\/\data-closed\ on \[data-slot=formatted-input-message]\) instead of popping in and out; \ria-describedby\ keeps pointing at whichever message is shown.
+- The control is a 44px touch target, tints on hover, and shows a \ocus-within\ ring (destructive tint when invalid). The suffix brightens while the field is focused.
+- The example autoplays a 2.6s SKU fill-in loop, pausing on hover/focus and handing over permanently on interaction; it is static under reduced motion.

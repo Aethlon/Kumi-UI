@@ -9,7 +9,7 @@
   "status": "stable",
   "files": [
     {
-      "path": "packages/ui/src/data-display/description-list/description-list.tsx",
+      "path": "packages/ui/src/description-list/description-list.tsx",
       "type": "registry:ui"
     }
   ],

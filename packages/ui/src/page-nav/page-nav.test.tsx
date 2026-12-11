@@ -35,6 +35,15 @@ describe("PageNav", () => {
     expect(pageNavVariants({ variant: "quiet" })).toContain("text-muted-foreground")
   })
 
+  it("gives links a 44px touch target and marks the active link", () => {
+    render(<PageNav items={ITEMS} />)
+    const overview = screen.getByRole("link", { name: "Overview" })
+    expect(overview.className).toContain("min-h-11")
+    expect(overview.className).toContain("touch-manipulation")
+    expect(overview.getAttribute("data-active")).toBe("true")
+    expect(overview.className).toContain("bg-accent")
+  })
+
   it("example readout follows selection", () => {
     render(<Example />)
     fireEvent.click(screen.getByRole("link", { name: /Agents/ }))

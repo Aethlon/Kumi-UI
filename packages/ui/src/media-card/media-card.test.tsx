@@ -20,5 +20,18 @@ describe("media-card", () => {
     expect(play.getAttribute("aria-pressed")).toBe("true")
     expect(screen.getByRole("button", { name: /Pause Relay topology/ })).toBeTruthy()
     expect(screen.getByText(/Playing — Relay topology/)).toBeTruthy()
+    expect(screen.getByText("Playing")).toBeTruthy()
+  })
+
+  it("pauses back to the idle label on a second press", () => {
+    render(<Example />)
+    fireEvent.click(screen.getByRole("button", { name: /Play Relay topology/ }))
+    fireEvent.click(screen.getByRole("button", { name: /Pause Relay topology/ }))
+
+    expect(screen.getByRole("button", { name: /Play Relay topology/ }).getAttribute("aria-pressed")).toBe(
+      "false",
+    )
+    expect(screen.queryByText("Playing")).toBeNull()
+    expect(screen.getByText(/Paused — Relay topology/)).toBeTruthy()
   })
 })

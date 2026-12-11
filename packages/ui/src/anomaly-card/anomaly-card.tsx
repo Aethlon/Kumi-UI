@@ -64,11 +64,21 @@ function AnomalyCard({
     >
       <div
         className={cn(
-          "flex flex-wrap items-center gap-2 rounded-lg px-3 py-2",
+          "flex flex-wrap items-center gap-2 rounded-lg px-3 py-2 transition-colors duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none",
           meta.banner,
         )}
       >
-        <ToneIcon size={14} weight="light" aria-hidden className="shrink-0" />
+        {acknowledged ? (
+          <Check
+            key="acknowledged"
+            size={14}
+            weight="light"
+            aria-hidden
+            className="s02-check-pop shrink-0 text-rx-emerald"
+          />
+        ) : (
+          <ToneIcon size={14} weight="light" aria-hidden className="shrink-0" />
+        )}
         <p className="font-dotmatrix text-[0.68rem] tracking-wide uppercase">
           Anomaly detected
           {deviationPercent !== undefined
@@ -78,7 +88,7 @@ function AnomalyCard({
         <Badge
           variant="outline"
           className={cn(
-            "ml-auto shrink-0 border-border/35 bg-background/60 font-dotmatrix text-[0.62rem] tracking-wide uppercase",
+            "ml-auto shrink-0 border-border/35 bg-background/60 font-dotmatrix text-[0.62rem] tracking-wide uppercase transition-colors duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none",
             meta.badgeText,
           )}
         >
@@ -101,7 +111,10 @@ function AnomalyCard({
             <p className="font-dotmatrix text-[0.62rem] tracking-wide text-muted-foreground uppercase">
               {metricLabel}
             </p>
-            <p className="mt-1 truncate font-dotmatrix text-sm font-normal text-foreground tabular-nums">
+            <p
+              key={String(observed ?? "—")}
+              className="s02-overlay-in mt-1 truncate font-dotmatrix text-sm font-normal text-foreground tabular-nums"
+            >
               {observed ?? "—"}
             </p>
           </div>
@@ -109,7 +122,10 @@ function AnomalyCard({
             <p className="font-dotmatrix text-[0.62rem] tracking-wide text-muted-foreground uppercase">
               Expected
             </p>
-            <p className="mt-1 truncate font-dotmatrix text-sm font-normal text-foreground tabular-nums">
+            <p
+              key={String(expected ?? "—")}
+              className="s02-overlay-in mt-1 truncate font-dotmatrix text-sm font-normal text-foreground tabular-nums"
+            >
               {expected ?? "—"}
             </p>
           </div>
@@ -136,7 +152,7 @@ function AnomalyCard({
               variant={acknowledged ? "secondary" : "outline"}
               aria-pressed={acknowledged}
               onClick={onAcknowledge}
-              className="ml-auto"
+              className="ml-auto min-h-11 transition-[background-color,color,transform] duration-150 ease-[var(--ease-snappy)] active:scale-[0.98] motion-reduce:transition-none sm:min-h-8"
             >
               {acknowledged ? (
                 <>

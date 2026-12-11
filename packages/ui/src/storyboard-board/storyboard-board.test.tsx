@@ -32,6 +32,13 @@ describe("StoryboardBoard", () => {
     expect(container.querySelectorAll('[data-slot="storyboard-panel"]').length).toBe(5)
   })
 
+  it("contains horizontal scrolling and announces shot counts", () => {
+    const { container } = render(<StoryboardBoard defaultShots={SHOTS} />)
+    const track = container.querySelector('[data-slot="storyboard-board-track"]')
+    expect(track?.className).toContain("overscroll-contain")
+    expect(screen.getByText("2 SHOTS").closest("[aria-live]")).toBeTruthy()
+  })
+
   it("selects a panel on click", () => {
     render(<StoryboardBoard defaultShots={SHOTS} />)
     const panel = screen.getByRole("button", { name: /shot 2: mara close-up/i })

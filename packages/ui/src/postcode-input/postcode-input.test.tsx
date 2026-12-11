@@ -28,6 +28,17 @@ describe("PostcodeInput", () => {
     expect(input.getAttribute("aria-invalid")).toBe("true")
   })
 
+  it("pops the valid readout and icon, and holds a 44px input", () => {
+    const { container } = render(<PostcodeInput label="ZIP code" country="US" />)
+    const input = screen.getByLabelText("ZIP code") as HTMLInputElement
+    expect(input.className).toContain("min-h-11")
+    fireEvent.change(input, { target: { value: "94105" } })
+    const readout = screen.getByText(/US · VALID/).closest('[data-slot="postcode-input-readout"]') as HTMLElement
+    expect(readout.className).toContain("s02-pop-in")
+    expect(container.querySelector('[data-valid="true"]')).toBeTruthy()
+    expect(screen.getByLabelText("Valid postcode")).toBeTruthy()
+  })
+
   it("validates and formats each pattern", () => {
     expect(validatePostcode("94105-1234", "US")).toBe(true)
     expect(validatePostcode("9410", "US")).toBe(false)

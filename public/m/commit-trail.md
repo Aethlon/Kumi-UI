@@ -76,3 +76,7 @@ export default function CommitTrailDemo() {
 
 - [`webhook-log`](#/docs/webhook-log) — Webhook log
 - [`request-inspector`](#/docs/request-inspector) — Request inspector
+
+## Motion & interaction
+
+Rows cascade in once on mount (s02-list-in stagger); the newest commit node pulses calmly (s02-breathe) with its printed tag word. All motion is eased tweens only and collapses to the instant end state under prefers-reduced-motion. The example autoplays its primary state change on a calm 2.6s loop, pauses on hover/focus, hands over permanently on interaction, and stays static under reduced motion.

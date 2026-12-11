@@ -46,3 +46,7 @@ export default function Demo() {
 
 - `model-picker-gen` for checkpoint selection.
 - `steps-slider` and `guidance-slider` for configuring sampling budget and CFG scale.
+
+## Interaction
+
+The example steps the selection through every sampler every 2.6s. Options are 44px targets, and the radio dot scales in/out over 150ms instead of snapping.

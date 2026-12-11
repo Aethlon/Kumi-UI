@@ -1,8 +1,51 @@
-import { useState } from "react"
+import * as React from "react"
 
 import { RiskPanel, type RiskPanelRisk } from "@kumi/ui/risk-panel"
 
-import { Button } from "../../button/button"
+/* Living preview: a calm autoplay of the primary state change. It pauses on
+   hover/focus, hands over permanently on the first user interaction, and
+   stays static under prefers-reduced-motion. */
+function useLivingLoop(step: () => void, intervalMs = 2600) {
+  const stepRef = React.useRef(step)
+  stepRef.current = step
+  const [paused, setPaused] = React.useState(false)
+  const [engaged, setEngaged] = React.useState(false)
+  const [reduced, setReduced] = React.useState(false)
+
+  React.useEffect(() => {
+    const query = window.matchMedia?.("(prefers-reduced-motion: reduce)")
+    if (!query) return undefined
+    const sync = () => setReduced(query.matches)
+    sync()
+    query.addEventListener?.("change", sync)
+    return () => query.removeEventListener?.("change", sync)
+  }, [])
+
+  React.useEffect(() => {
+    if (paused || engaged || reduced) return undefined
+    const timer = window.setInterval(() => stepRef.current(), intervalMs)
+    return () => window.clearInterval(timer)
+  }, [paused, engaged, reduced, intervalMs])
+
+  const handOver = () => setEngaged(true)
+
+  return {
+    handOver,
+    loopProps: {
+      "data-autoplay": engaged ? "handed-over" : reduced ? "static" : paused ? "paused" : "on",
+      onPointerEnter: () => setPaused(true),
+      onPointerLeave: () => setPaused(false),
+      onFocusCapture: () => setPaused(true),
+      onBlurCapture: (event: React.FocusEvent) => {
+        if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setPaused(false)
+      },
+      onPointerDown: handOver,
+      onKeyDown: (event: React.KeyboardEvent) => {
+        if (event.key !== "Tab") handOver()
+      },
+    },
+  }
+}
 
 const RISKS: RiskPanelRisk[] = [
   { id: "r1", title: "Data pipeline outage", level: "critical", likelihood: 6, impact: 9 },
@@ -12,19 +55,22 @@ const RISKS: RiskPanelRisk[] = [
 ]
 
 export function RiskPanelExample() {
-  const [severity, setSeverity] = useState<"all" | "high">("all")
-  const risks = severity === "high" ? RISKS.filter((risk) => risk.level === "high" || risk.level === "critical") : RISKS
+  const [stage, setStage] = React.useState(0)
+  const loop = useLivingLoop(() => setStage((value) => (value + 1) % 2))
+  const highOnly = stage % 2 === 1
+  const risks = highOnly
+    ? RISKS.filter((risk) => risk.level === "high" || risk.level === "critical")
+    : RISKS
+
   return (
-    <div className="grid w-full max-w-md gap-3">
-      <div className="flex flex-wrap gap-2" role="group" aria-label="Severity filter">
-        <Button type="button" size="sm" variant={severity === "all" ? "default" : "outline"} aria-pressed={severity === "all"} onClick={() => setSeverity("all")}>
-          All risks
-        </Button>
-        <Button type="button" size="sm" variant={severity === "high" ? "default" : "outline"} aria-pressed={severity === "high"} onClick={() => setSeverity("high")}>
-          High and critical
-        </Button>
-      </div>
+    <div {...loop.loopProps} className="grid w-full max-w-md gap-3">
       <RiskPanel risks={risks} />
+      <p
+        aria-live="polite"
+        className="font-dotmatrix text-xs tracking-widest text-muted-foreground uppercase"
+      >
+        Showing: {highOnly ? "High and critical" : "All risks"}
+      </p>
     </div>
   )
 }

@@ -32,6 +32,10 @@ export default function BillingScheduleDemo() {
 
 ## Motion
 
+- Quantity steppers are 44px on touch widths (`size-11 sm:size-6`) with a `0.98` press; the stepped quantity restages with `s02-pop-in`, and the header total is an `aria-live="polite"` dotmatrix readout that updates in place.
+- Product rows tint on hover/focus-within (150ms snappy); numeric fields reach 44px below `sm`.
+- The example autoplays quantity stages every 2.6s (remounting with the next `initialProducts`), pauses on hover/focus, and hands over on first interaction.
+
 - Focus and hover transitions run at duration-micro with ease-snappy; invalid state swaps the ring, not the layout.
 - No layout shift on state change — color and shadow only.
 - prefers-reduced-motion is honoured globally, so motion collapses for users who request it.

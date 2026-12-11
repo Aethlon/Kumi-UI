@@ -37,7 +37,7 @@ export function ScoreMeterDemo() {
 
 ## Motion
 
-- Segment colors tween with the smooth ease over `--duration-layout`; `prefers-reduced-motion` collapses it via the token layer.
+- Segment colors tween over 300ms `--ease-smooth`, staggered by at most 200ms on mount and on value changes; the grade tone sits on a dot beside the printed grade word. `prefers-reduced-motion` collapses it via the token layer.
 
 ## When to use
 

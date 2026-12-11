@@ -46,4 +46,14 @@ describe("AvailabilityStrip", () => {
     expect(screen.getByRole("button", { name: /Dec 10, 2026: Available/ })).toBeTruthy()
     expect(screen.getByRole("button", { name: /Dec 11, 2026: No data/ })).toBeTruthy()
   })
+
+  it("clears the hovered day back to the last day on mouse-out", () => {
+    render(<AvailabilityStrip days={DAYS} />)
+    const cell = screen.getByRole("button", { name: /Dec 8, 2026: Available/ })
+    expect(cell.className).toContain("min-h-11")
+    fireEvent.mouseEnter(cell)
+    expect(screen.getByText(/Dec 8, 2026: Available: 100.00% available/)).toBeTruthy()
+    fireEvent.mouseOut(cell)
+    expect(screen.getByText(/Dec 10, 2026: Unavailable: 94.80% available/)).toBeTruthy()
+  })
 })

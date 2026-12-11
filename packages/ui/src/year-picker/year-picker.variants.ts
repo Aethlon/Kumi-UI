@@ -12,7 +12,7 @@ export const yearPickerVariants = cva("relative grid w-full max-w-sm gap-2", {
 })
 
 export const yearOptionVariants = cva(
-  "min-h-9 rounded-md px-2 text-sm font-normal text-foreground outline-none transition-colors duration-200 ease-[var(--ease-snappy)] focus-visible:ring-3 focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-40",
+  "min-h-11 rounded-md px-2 text-sm font-normal text-foreground outline-none transition-[background-color,color,transform] duration-[120ms] ease-[var(--ease-snappy)] focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-[0.98] motion-reduce:active:scale-100 disabled:pointer-events-none disabled:opacity-40 sm:min-h-9",
   {
     variants: {
       selected: {

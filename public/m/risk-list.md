@@ -30,9 +30,8 @@ import { RiskList } from "@kumi/ui/risk-list"
 
 ## Accessibility
 
-- Meters expose `role="meter"` with `aria-valuemin`, `aria-valuemax`, `aria-valuenow`, `aria-label` and a human-readable `aria-valuetext` where a bar is shown.
-- Acknowledge actions are real buttons with visible `focus-visible` rings and keyboard support.
-- Width transitions are eased tweens and collapse under `prefers-reduced-motion` (`motion-reduce:transition-none`).
+- Each level badge pairs its `--rx-*` tint with the printed level word; likelihood × impact scores are printed as numbers beside it.
+- Rows stagger in once on mount with the shared `s02-list-in` entrance, which collapses to the end state under `prefers-reduced-motion`.
 - Scores, confidence, IDs and counts use `font-dotmatrix` with tabular numbers; body text stays `font-normal`. No `font-bold`.
 
 ## Do / Don't

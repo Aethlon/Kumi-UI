@@ -85,7 +85,7 @@ function AssetGrid({
       {assets.length === 0 ? (
         <div
           data-slot="asset-grid-empty"
-          className="flex flex-col items-center gap-2 rounded-2xl border border-border/35 bg-muted/30 px-4 py-10 text-center"
+          className="s02-pop-in flex flex-col items-center gap-2 rounded-2xl border border-border/35 bg-muted/30 px-4 py-10 text-center motion-reduce:animate-none"
         >
           <span className="flex size-10 items-center justify-center rounded-xl bg-muted text-muted-foreground">
             <Image size={20} weight="light" aria-hidden />
@@ -94,7 +94,7 @@ function AssetGrid({
           <p className="max-w-xs text-sm font-normal text-muted-foreground">{emptyDescription}</p>
         </div>
       ) : (
-        <div className={cn(assetGridColumnsVariants({ size }))}>
+        <div className={cn(assetGridColumnsVariants({ size }), "s02-list-in")}>
           {assets.map((asset) => (
             <AssetCard
               key={asset.id}

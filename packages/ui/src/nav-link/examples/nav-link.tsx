@@ -10,11 +10,59 @@ const routes = [
   { id: "agents", label: "Agents", href: "/agents" },
 ]
 
+/* Living preview: a calm autoplay of the primary state change. It pauses on
+   hover/focus, hands over permanently on the first user interaction, and
+   stays static under prefers-reduced-motion. */
+function useLivingLoop(step: () => void, intervalMs = 2600) {
+  const stepRef = React.useRef(step)
+  stepRef.current = step
+  const [paused, setPaused] = React.useState(false)
+  const [engaged, setEngaged] = React.useState(false)
+  const [reduced, setReduced] = React.useState(false)
+
+  React.useEffect(() => {
+    const query = window.matchMedia?.("(prefers-reduced-motion: reduce)")
+    if (!query) return
+    const sync = () => setReduced(query.matches)
+    sync()
+    query.addEventListener?.("change", sync)
+    return () => query.removeEventListener?.("change", sync)
+  }, [])
+
+  React.useEffect(() => {
+    if (paused || engaged || reduced) return
+    const timer = window.setInterval(() => stepRef.current(), intervalMs)
+    return () => window.clearInterval(timer)
+  }, [paused, engaged, reduced, intervalMs])
+
+  const handOver = () => setEngaged(true)
+
+  return {
+    loopProps: {
+      "data-autoplay": engaged ? "handed-over" : reduced ? "static" : paused ? "paused" : "on",
+      onPointerEnter: () => setPaused(true),
+      onPointerLeave: () => setPaused(false),
+      onFocusCapture: () => setPaused(true),
+      onBlurCapture: () => setPaused(false),
+      onPointerDown: handOver,
+      onKeyDown: (event: React.KeyboardEvent) => {
+        if (event.key !== "Tab") handOver()
+      },
+    },
+  }
+}
+
 export default function NavLinkDemo() {
   const [current, setCurrent] = React.useState("docs")
+  const loop = useLivingLoop(() => {
+    setCurrent((value) => {
+      const index = routes.findIndex((route) => route.id === value)
+      return routes[(index + 1) % routes.length].id
+    })
+  })
 
   return (
-    <div className="grid w-full max-w-md gap-4">
+    <div {...loop.loopProps} className="grid w-full max-w-md gap-4">
       <nav aria-label="Demo" className="flex flex-wrap items-center gap-1">
         {routes.map((route) => (
           <NavLink
@@ -31,7 +79,7 @@ export default function NavLinkDemo() {
           </NavLink>
         ))}
       </nav>
-      <p className="font-dotmatrix text-xs text-muted-foreground">
+      <p aria-live="polite" className="font-dotmatrix text-xs text-muted-foreground">
         ROUTE / {current.toUpperCase()} · ARIA-CURRENT ON ACTIVE LINK
       </p>
       <div className="flex flex-wrap items-center gap-3">

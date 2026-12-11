@@ -46,12 +46,45 @@ describe("BreadcrumbTrail", () => {
 
   it("closes the menu on Escape and notifies on activation", () => {
     const onItemClick = vi.fn()
-    const { container } = render(
-      <BreadcrumbTrail items={longItems} maxItems={4} onItemClick={onItemClick} />,
-    )
-    fireEvent.click(screen.getByRole("button", { name: /show hidden/i }))
+    render(<BreadcrumbTrail items={longItems} maxItems={4} onItemClick={onItemClick} />)
+    const trigger = screen.getByRole("button", { name: /show hidden/i })
+    fireEvent.click(trigger)
     fireEvent.click(screen.getByRole("menuitem", { name: /agents/i }))
     expect(onItemClick).toHaveBeenCalledWith(longItems[1], 1)
-    expect(container.querySelector('[data-slot="breadcrumb-trail-menu"]')).toBeNull()
+    expect(trigger.getAttribute("aria-expanded")).toBe("false")
+  })
+
+  it("stages the menu with the menu motion tiers on data-open", () => {
+    const { container } = render(<BreadcrumbTrail items={longItems} maxItems={4} />)
+    fireEvent.click(screen.getByRole("button", { name: /show hidden/i }))
+    const menu = container.querySelector('[data-slot="breadcrumb-trail-menu"]')
+    expect(menu?.hasAttribute("data-open")).toBe(true)
+    expect(menu?.className).toContain("data-open:s02-menu-in")
+    expect(menu?.className).toContain("data-closed:s02-menu-out")
+    expect(menu?.className).toContain("max-w-[calc(100vw-1.5rem)]")
+  })
+
+  it("gives the ellipsis trigger a 44px coarse target with press feedback", () => {
+    render(<BreadcrumbTrail items={longItems} maxItems={4} />)
+    const trigger = screen.getByRole("button", { name: /show hidden/i })
+    expect(trigger.className).toContain("pointer-coarse:min-h-11")
+    expect(trigger.className).toContain("pointer-coarse:min-w-11")
+    expect(trigger.className).toContain("active:scale-[0.95]")
+    expect(trigger.className).toContain("duration-150")
+  })
+
+  it("moves focus through hidden items with arrow keys and closes on Escape", () => {
+    render(<BreadcrumbTrail items={longItems} maxItems={4} />)
+    const trigger = screen.getByRole("button", { name: /show hidden/i })
+    fireEvent.click(trigger)
+    const first = screen.getByRole("menuitem", { name: /agents/i })
+    const second = screen.getByRole("menuitem", { name: /relay 02/i })
+    first.focus()
+    fireEvent.keyDown(first, { key: "ArrowDown" })
+    expect(document.activeElement).toBe(second)
+    fireEvent.keyDown(second, { key: "ArrowUp" })
+    expect(document.activeElement).toBe(first)
+    fireEvent.keyDown(first, { key: "Escape" })
+    expect(trigger.getAttribute("aria-expanded")).toBe("false")
   })
 })

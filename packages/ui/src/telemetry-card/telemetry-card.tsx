@@ -85,7 +85,7 @@ function TelemetryCard({
               aria-hidden="true"
               data-telemetry-dot=""
               className={cn(
-                "size-2 rounded-full",
+                "size-2 rounded-full transition-colors duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none",
                 warning ? "bg-rx-amber" : running ? "bg-rx-emerald" : "bg-muted-foreground",
                 running && "s02-breathe",
               )}
@@ -101,7 +101,7 @@ function TelemetryCard({
           aria-label={running ? "Pause updates" : "Resume updates"}
           aria-pressed={running}
           onClick={toggle}
-          className="inline-flex size-8 shrink-0 items-center justify-center rounded-md text-muted-foreground transition-colors duration-200 ease-[var(--ease-snappy)] hover:bg-accent hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none"
+          className="inline-flex size-11 shrink-0 items-center justify-center rounded-md text-muted-foreground transition-[background-color,color,transform] duration-200 ease-[var(--ease-snappy)] hover:bg-accent hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none active:scale-[0.98] motion-reduce:transition-none sm:size-9"
         >
           {running ? (
             <Pause size={16} weight="light" aria-hidden="true" />

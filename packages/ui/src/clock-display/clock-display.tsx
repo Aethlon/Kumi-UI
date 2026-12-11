@@ -64,19 +64,34 @@ function ClockDisplay({
   )
 
   const spoken = dateText ? `${label}: ${dateText}, ${timeText}` : `${label}: ${timeText}`
+  const isLive = fixedMs === undefined
 
   return (
     <div
       data-slot="clock-display"
+      data-live={isLive || undefined}
+      data-fixed={!isLive || undefined}
       role="timer"
       aria-label={spoken}
       className={cn(clockDisplayVariants({ variant, size }), className)}
       {...props}
     >
-      <p className="flex items-center gap-1.5 text-micro text-muted-foreground">
-        <Clock size={14} weight="light" aria-hidden className="shrink-0" />
-        {label}
-      </p>
+      <div className="flex items-center justify-between gap-3">
+        <p className="flex items-center gap-1.5 text-micro text-muted-foreground">
+          <Clock size={14} weight="light" aria-hidden className="shrink-0" />
+          {label}
+        </p>
+        <span className="inline-flex shrink-0 items-center gap-1.5 text-micro text-muted-foreground">
+          <span
+            aria-hidden
+            className={cn(
+              "size-1.5 rounded-full transition-colors duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none",
+              isLive ? "s02-breathe bg-rx-emerald" : "bg-muted-foreground",
+            )}
+          />
+          {isLive ? "Live" : "Fixed"}
+        </span>
+      </div>
       <p data-clock-time className="font-dotmatrix text-foreground tabular-nums">
         {timeText}
       </p>

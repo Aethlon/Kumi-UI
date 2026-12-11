@@ -1,9 +1,9 @@
-/* Generated smoke test: renders the canonical example from ./examples in
-   jsdom and checks that its aria references resolve. Regenerate with
-   node tooling/scripts/generate-contract-modules.mjs. */
-import { render } from "@testing-library/react"
+/* Smoke test over the canonical example plus slot and scroll-containment
+   assertions (never animation timing). */
+import { render, screen } from "@testing-library/react"
 import { describe, expect, it } from "vitest"
 
+import { Conversation } from "./conversation"
 import Example from "./examples/conversation"
 
 const Story = () => <Example />
@@ -26,5 +26,28 @@ describe("conversation", () => {
         }
       }
     }
+  })
+
+  it("renders header, scrolling content and composer slots", () => {
+    render(
+      <Conversation header={<p>Thread header</p>} composer={<p>Composer row</p>}>
+        <p>First message</p>
+      </Conversation>,
+    )
+    expect(screen.getByText("Thread header")).toBeTruthy()
+    expect(screen.getByText("First message")).toBeTruthy()
+    expect(screen.getByText("Composer row")).toBeTruthy()
+  })
+
+  it("contains overscroll in the scroll region and respects the safe area at the composer", () => {
+    const { container } = render(<Story />)
+    const content = container.querySelector('[data-slot="conversation-content"]')
+    expect(content?.className).toContain("overscroll-contain")
+    expect(container.innerHTML).toContain("env(safe-area-inset-bottom)")
+  })
+
+  it("staggers content entrance with the list treatment", () => {
+    const { container } = render(<Story />)
+    expect(container.querySelector('[data-slot="conversation-content"] .s02-list-in')).toBeTruthy()
   })
 })

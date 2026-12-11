@@ -38,6 +38,13 @@ export default function ApiPlaygroundDemo() {
 - Interactive elements keep a visible focus-visible ring — it is never removed.
 - Keyboard: `Tab` — Move into the surface; content itself is read-only.
 
+## Motion & touch
+
+- The response panel stages in/out with a `grid-template-rows` 0fr → 1fr tween plus opacity (300ms `--ease-smooth`); success/error print `OK`/`Error` beside the numeric status, never colour alone.
+- Method segments and Send are 44px targets with press scale and focus-visible rings; the builder wraps at 390px and the response body scrolls inside its own container.
+- `method`/`url` accept controlled values (`onMethodChange`/`onUrlChange`) alongside the uncontrolled defaults, so previews can drive the builder.
+- The example autoplays a calm 2.6s cycle of method + URL, pauses on hover/focus, hands over permanently on interaction, and stays static under `prefers-reduced-motion`.
+
 ## Motion
 
 - Streams append without animation; the cursor breathes at a slow, quiet rate.

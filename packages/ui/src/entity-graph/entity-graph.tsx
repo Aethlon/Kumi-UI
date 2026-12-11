@@ -110,6 +110,18 @@ function EntityGraph({
     onSelectNode?.(node)
   }
 
+  /* Nodes fade in once on mount, staggered within the 300ms chart budget;
+     delays clear afterwards so hover dimming stays immediate. */
+  const [enterPhase, setEnterPhase] = React.useState(0)
+  React.useEffect(() => {
+    const start = window.setTimeout(() => setEnterPhase(1), 0)
+    const clear = window.setTimeout(() => setEnterPhase(2), 600)
+    return () => {
+      window.clearTimeout(start)
+      window.clearTimeout(clear)
+    }
+  }, [])
+
   return (
     <div
       data-slot="entity-graph"
@@ -127,7 +139,7 @@ function EntityGraph({
         <p className="py-2 text-sm font-normal text-muted-foreground">{emptyLabel}</p>
       ) : (
         <>
-          <div className="overflow-x-auto" onMouseLeave={() => setHoveredId(null)}>
+          <div className="overflow-x-auto overscroll-contain" onMouseLeave={() => setHoveredId(null)}>
             <svg
               viewBox={`0 0 ${WIDTH} ${HEIGHT}`}
               role="img"
@@ -149,7 +161,7 @@ function EntityGraph({
                       stroke={state === "lit" ? "var(--brand)" : "var(--muted-foreground)"}
                       strokeWidth={state === "lit" ? 2 : 1}
                       opacity={state === "lit" ? 0.95 : state === "dim" ? 0.12 : 0.4}
-                      className="transition-opacity duration-200 ease-[var(--ease-snappy)]"
+                      className="transition-opacity duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none"
                     />
                     {state === "lit" && edge.label ? (
                       <text
@@ -168,20 +180,24 @@ function EntityGraph({
                 )
               })}
 
-              {laidOut.map((entry) => {
+              {laidOut.map((entry, entryIndex) => {
                 const state = nodeState(entry.node.id)
                 const radius = Math.min(16, 9 + degree(entry.node.id) * 1.6)
                 const isActive = entry.node.id === activeId
                 return (
                   <g
                     key={entry.node.id}
-                    opacity={state === "dim" ? 0.3 : 1}
-                    className="transition-opacity duration-200 ease-[var(--ease-snappy)]"
+                    opacity={enterPhase === 0 ? 0 : state === "dim" ? 0.3 : 1}
+                    className="transition-opacity duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none"
+                    style={{
+                      transitionDelay:
+                        enterPhase === 1 ? `${Math.min(240, entryIndex * 40)}ms` : undefined,
+                    }}
                   >
                     <circle
                       cx={entry.x}
                       cy={entry.y}
-                      r={radius + 7}
+                      r={radius + 14}
                       fill="transparent"
                       tabIndex={0}
                       role="button"
@@ -207,7 +223,6 @@ function EntityGraph({
                       r={isActive ? radius + 2.5 : radius}
                       fill={nodeColor(entry.node.type)}
                       pointerEvents="none"
-                      className="transition-all duration-200 ease-[var(--ease-snappy)]"
                     />
                     <text
                       x={entry.x}
@@ -245,7 +260,7 @@ function EntityGraph({
               </div>
             ) : (
               <p className="text-xs font-normal text-muted-foreground">
-                Hover or tab to a node to trace its links.
+                Tap or tab to a node to trace its links.
               </p>
             )}
           </div>

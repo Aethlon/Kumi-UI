@@ -35,6 +35,22 @@ describe("BriefCard", () => {
     expect(screen.getByText(/Opened ×2/)).toBeTruthy()
   })
 
+  it("staggers points in and sizes the open action for touch", () => {
+    const { container } = render(
+      <BriefCard
+        title="Budget brief"
+        headline="Hold spend flat."
+        points={["One.", "Two."]}
+        onOpen={() => {}}
+      />,
+    )
+    const list = container.querySelector("ul")
+    expect(list?.className).toContain("s02-list-in")
+    const button = screen.getByRole("button", { name: "Open brief" })
+    expect(button.className).toContain("min-h-11")
+    expect(button.className).toContain("active:scale-[0.98]")
+  })
+
   it("exposes token-only variants", () => {
     expect(briefCardVariants({})).toContain("rounded-2xl")
     expect(briefCardVariants({ variant: "plain" })).toContain("bg-transparent")
@@ -46,5 +62,15 @@ describe("BriefCardExample", () => {
     render(<Example />)
     fireEvent.click(screen.getAllByRole("button", { name: "Open brief" })[0])
     expect(screen.getByText(/Opened: 1/)).toBeTruthy()
+  })
+
+  it("starts on the ready stage and hands over on open", () => {
+    const { container } = render(<Example />)
+    const first = container.querySelector('[data-slot="brief-card"]')
+    expect(first?.getAttribute("data-status")).toBe("ready")
+    fireEvent.click(screen.getAllByRole("button", { name: "Open brief" })[0])
+    expect(container.querySelector("[data-autoplay]")?.getAttribute("data-autoplay")).toBe(
+      "handed-over",
+    )
   })
 })

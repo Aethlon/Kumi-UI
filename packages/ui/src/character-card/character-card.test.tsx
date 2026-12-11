@@ -108,4 +108,27 @@ describe("CharacterCard", () => {
     const { container } = render(<CharacterCard {...baseProps} layout="compact" />)
     expect(container.querySelector('[data-layout="compact"]')).toBeTruthy()
   })
+
+  it("grows trait chips and the mood control to 44px on coarse pointers", () => {
+    render(<CharacterCard {...baseProps} onMoodChange={() => undefined} />)
+    expect(screen.getByRole("button", { name: /Curious/ }).className).toContain(
+      "pointer-coarse:min-h-11",
+    )
+    expect(screen.getByRole("button", { name: /Mood: Cheerful/ }).className).toContain(
+      "pointer-coarse:min-h-11",
+    )
+  })
+
+  it("pops the check in when a trait becomes active", () => {
+    const { container, rerender } = render(
+      <CharacterCard {...baseProps} activeTraits={["Brave"]} />,
+    )
+    expect(screen.getByRole("button", { name: /Curious/ }).querySelector(".s02-check-pop")).toBeNull()
+    rerender(<CharacterCard {...baseProps} activeTraits={["Brave", "Curious"]} />)
+    const pop = screen
+      .getByRole("button", { name: /Curious/ })
+      .querySelector(".s02-check-pop") as HTMLElement
+    expect(pop?.style.animationDuration).toBe("200ms")
+    expect(container.querySelector('[data-slot="character-card"]')).toBeTruthy()
+  })
 })

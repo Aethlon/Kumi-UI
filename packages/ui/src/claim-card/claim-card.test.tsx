@@ -24,11 +24,17 @@ describe("ClaimCard", () => {
   })
 
   it("expands the source list", () => {
-    render(<ClaimCard {...base} />)
-    expect(screen.queryByText("Retention schedule v9 §4.2")).toBeNull()
-    fireEvent.click(screen.getByRole("button", { name: "SHOW 2 SOURCES" }))
+    const { container } = render(<ClaimCard {...base} />)
+    const toggle = screen.getByRole("button", { name: "SHOW 2 SOURCES" })
+    expect(toggle.getAttribute("aria-expanded")).toBe("false")
+    expect(container.querySelector('[data-expanded="false"]')).toBeTruthy()
+    fireEvent.click(toggle)
     expect(screen.getByText("Retention schedule v9 §4.2")).toBeTruthy()
-    expect(screen.getByRole("button", { name: "HIDE SOURCES" })).toBeTruthy()
+    expect(screen.getByRole("button", { name: "HIDE SOURCES" }).getAttribute("aria-expanded")).toBe("true")
+    expect(container.querySelector('[data-expanded="true"]')).toBeTruthy()
+    fireEvent.click(screen.getByRole("button", { name: "HIDE SOURCES" }))
+    expect(screen.getByRole("button", { name: "SHOW 2 SOURCES" }).getAttribute("aria-expanded")).toBe("false")
+    expect(container.querySelector('[data-expanded="false"]')).toBeTruthy()
   })
 
   it("labels a contested claim distinctly", () => {

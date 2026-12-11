@@ -1,5 +1,5 @@
 import * as React from "react"
-import { CaretDown, CaretRight, Database, MagnifyingGlass } from "@phosphor-icons/react"
+import { CaretDown, Database, MagnifyingGlass } from "@phosphor-icons/react"
 
 import { cn } from "@kumi/utils"
 
@@ -72,6 +72,12 @@ function StateInspector({
   })
   const rootRef = React.useRef<HTMLDivElement>(null)
 
+  // Controlled selection follows the prop; internal clicks still own state
+  // when `selectedId` is undefined.
+  React.useEffect(() => {
+    if (selectedId !== undefined) setSelected(selectedId)
+  }, [selectedId])
+
   const filtered = React.useMemo(() => filterNodes(nodes, query.trim()), [nodes, query])
   const rows = React.useMemo(() => {
     const out: FlatRow[] = []
@@ -128,7 +134,12 @@ function StateInspector({
 
   const total = countNodes(nodes)
   return (
-    <div data-slot="state-inspector" className={cn(stateInspectorVariants({ variant, size }), className)} {...props}>
+    <div
+      data-slot="state-inspector"
+      data-selected={selected}
+      className={cn(stateInspectorVariants({ variant, size }), className)}
+      {...props}
+    >
       <div className="flex flex-wrap items-center gap-2 px-4 pt-3.5">
         <Database size={16} weight="light" aria-hidden="true" className="shrink-0 text-muted-foreground" />
         <span className="min-w-0 flex-1 truncate text-sm font-normal text-foreground">{title}</span>
@@ -150,7 +161,7 @@ function StateInspector({
           role="tree"
           aria-label={`${title} tree`}
           onKeyDown={onKeyDown}
-          className="max-h-72 overflow-auto rounded-lg border border-border/35 bg-background/60 p-1.5"
+          className="s02-list-in max-h-72 overflow-auto overscroll-contain rounded-lg border border-border/35 bg-background/60 p-1.5"
         >
           {rows.length === 0 ? (
             <p className="px-2 py-3 text-sm font-normal text-muted-foreground">{emptyLabel}</p>
@@ -170,14 +181,20 @@ function StateInspector({
                   onClick={() => { select(node); toggle(node) }}
                   style={{ paddingLeft: `${depth * 16 + 6}px` }}
                   className={cn(
-                    "flex w-full items-center gap-1.5 rounded-md py-1 pr-2 text-left transition-colors duration-150 ease-[var(--ease-snappy)] outline-none hover:bg-accent/80 focus-visible:ring-3 focus-visible:ring-ring/50",
+                    "flex min-h-11 w-full items-center gap-1.5 rounded-md py-1 pr-2 text-left transition-[background-color,color,transform] duration-150 ease-[var(--ease-snappy)] outline-none hover:bg-accent/80 focus-visible:ring-3 focus-visible:ring-ring/50 active:bg-accent motion-reduce:transition-none",
                     isSelected && "bg-accent text-accent-foreground",
                   )}
                 >
                   {hasChildren ? (
-                    open
-                      ? <CaretDown size={13} weight="light" aria-hidden="true" className="shrink-0 text-muted-foreground" />
-                      : <CaretRight size={13} weight="light" aria-hidden="true" className="shrink-0 text-muted-foreground" />
+                    <CaretDown
+                      size={13}
+                      weight="light"
+                      aria-hidden="true"
+                      className={cn(
+                        "shrink-0 text-muted-foreground transition-transform duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none",
+                        open ? "rotate-0" : "-rotate-90",
+                      )}
+                    />
                   ) : (
                     <span aria-hidden="true" className="w-[13px] shrink-0" />
                   )}

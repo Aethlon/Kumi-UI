@@ -98,16 +98,15 @@ describe("HeroBlock", () => {
     expect(screen.getByRole("heading", { name: "Bare hero" })).toBeTruthy()
   })
 
-  it("interactive example toggles alignment and accent emphasis", () => {
+  it("interactive example renders without in-stage controls and reports CTA activation", () => {
     const { container } = render(<HeroBlockExample />)
     const root = container.querySelector('[data-slot="hero-block"]')
     expect(root?.getAttribute("data-align")).toBe("center")
     expect(container.querySelector('[data-slot="hero-block-accent"]')).toBeTruthy()
+    expect(screen.queryByRole("button", { name: "Align left" })).toBeNull()
+    expect(screen.queryByRole("button", { name: "Accent word" })).toBeNull()
 
-    fireEvent.click(screen.getByRole("button", { name: "Align left" }))
-    expect(root?.getAttribute("data-align")).toBe("left")
-
-    fireEvent.click(screen.getByRole("button", { name: "Accent word" }))
-    expect(container.querySelector('[data-slot="hero-block-accent"]')).toBeNull()
+    fireEvent.click(screen.getByRole("button", { name: /get started/i }))
+    expect(screen.getByRole("status").textContent).toContain("Primary CTA activated")
   })
 })

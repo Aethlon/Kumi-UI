@@ -65,6 +65,7 @@ function ImageCropper({
   const dragRef = React.useRef<{ startX: number; startY: number; crop: ImageCropRect } | null>(null)
   const [internalAspect, setInternalAspect] = React.useState<ImageCropAspect>(defaultAspect)
   const [internalCrop, setInternalCrop] = React.useState<ImageCropRect>(() => clampCrop(defaultCrop))
+  const [dragging, setDragging] = React.useState(false)
   const aspect = aspectProp ?? internalAspect
   const crop = cropProp ? clampCrop(cropProp) : internalCrop
   const labelId = React.useId()
@@ -91,6 +92,7 @@ function ImageCropper({
 
   function handlePointerDown(event: React.PointerEvent<HTMLDivElement>) {
     if (disabled) return
+    setDragging(true)
     dragRef.current = {
       startX: event.clientX,
       startY: event.clientY,
@@ -118,6 +120,7 @@ function ImageCropper({
 
   function endDrag(event: React.PointerEvent<HTMLDivElement>) {
     if (!dragRef.current) return
+    setDragging(false)
     dragRef.current = null
     try {
       event.currentTarget.releasePointerCapture?.(event.pointerId)
@@ -171,7 +174,7 @@ function ImageCropper({
               aria-pressed={aspect === option.value}
               disabled={disabled}
               onClick={() => handleAspect(option.value)}
-              className="font-dotmatrix"
+              className="min-h-11 touch-manipulation px-2.5 font-dotmatrix transition-transform duration-150 ease-[var(--ease-snappy)] motion-reduce:transition-none active:scale-[0.98] sm:min-h-8"
             >
               {option.label}
             </Button>
@@ -196,6 +199,7 @@ function ImageCropper({
         )}
         <div
           data-slot="image-cropper-box"
+          data-dragging={dragging || undefined}
           role="group"
           tabIndex={disabled ? -1 : 0}
           aria-labelledby={labelId}
@@ -209,8 +213,14 @@ function ImageCropper({
           onKeyDown={handleKeyDown}
           style={{ left: `${crop.x}%`, top: `${crop.y}%`, width: `${crop.width}%`, height: `${crop.height}%` }}
           className={cn(
-            "absolute touch-none rounded-md border-2 border-brand bg-brand/10 outline-none transition-colors duration-200 ease-[var(--ease-snappy)] focus-visible:ring-3 focus-visible:ring-ring/50",
-            disabled ? "cursor-not-allowed opacity-60" : "cursor-move",
+            "absolute touch-none rounded-md border-2 border-brand bg-brand/10 outline-none focus-visible:ring-3 focus-visible:ring-ring/50",
+            // Honest dragging: the box follows the pointer 1:1 (no
+            // transition) while dragging; keyboard steps and aspect
+            // changes tween the box geometry on release / commit.
+            dragging
+              ? "cursor-grabbing transition-none"
+              : "cursor-move transition-[left,top,width,height] duration-200 ease-[var(--ease-smooth)] motion-reduce:transition-none",
+            disabled && "cursor-not-allowed opacity-60",
           )}
         >
           <span aria-hidden className="absolute inset-y-0 left-1/3 w-px bg-brand/50" />
@@ -235,7 +245,7 @@ function ImageCropper({
         ) : null}
       </div>
       <div>
-        <Button type="button" variant="ghost" size="sm" disabled={disabled} onClick={handleReset}>
+        <Button type="button" variant="ghost" size="sm" className="min-h-11 touch-manipulation transition-transform duration-150 ease-[var(--ease-snappy)] motion-reduce:transition-none active:scale-[0.98] sm:min-h-9" disabled={disabled} onClick={handleReset}>
           <ArrowCounterClockwise data-icon="inline-start" aria-hidden />
           Reset crop
         </Button>

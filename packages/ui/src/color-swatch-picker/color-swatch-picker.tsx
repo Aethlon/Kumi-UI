@@ -85,12 +85,16 @@ function ColorSwatchPicker({
               disabled={disabled}
               onClick={() => select(swatch.value)}
               className={cn(
-                "relative inline-flex size-9 shrink-0 items-center justify-center rounded-lg border border-border/35 outline-none transition-[transform,box-shadow] duration-150 ease-[var(--ease-snappy)] motion-reduce:transition-none hover:scale-105 focus-visible:ring-3 focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50",
+                "relative inline-flex size-11 shrink-0 touch-manipulation items-center justify-center rounded-lg border border-border/35 outline-none transition-[transform,box-shadow] duration-150 ease-[var(--ease-snappy)] motion-reduce:transition-none hover:scale-105 active:scale-[0.98] focus-visible:ring-3 focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50",
                 swatch.className,
                 active && "shadow-[0_0_0_2px_var(--card),0_0_0_4px_var(--ring)]",
               )}
             >
-              {active ? <CheckIcon aria-hidden className="size-4 text-primary-foreground" /> : null}
+              {active ? (
+                <span className="s02-check-pop flex motion-reduce:animate-none">
+                  <CheckIcon aria-hidden className="size-4 text-primary-foreground" />
+                </span>
+              ) : null}
             </button>
           )
         })}

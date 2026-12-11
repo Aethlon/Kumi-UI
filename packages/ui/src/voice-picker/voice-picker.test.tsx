@@ -3,6 +3,8 @@ import { describe, expect, it, vi } from "vitest"
 
 import { VoicePicker } from "./voice-picker"
 import type { VoicePickerVoice } from "./voice-picker.types"
+import { voicePickerRowVariants } from "./voice-picker.variants"
+import Example from "./examples/voice-picker"
 
 const VOICES: VoicePickerVoice[] = [
   {
@@ -117,6 +119,27 @@ describe("VoicePicker", () => {
     expect(
       container.querySelector('[data-slot="voice-picker-speaking-bars"]'),
     ).toBeNull()
+  })
+
+  it("keeps rows and the preview button at 44px touch targets", () => {
+    render(<VoicePicker voices={VOICES} />)
+
+    expect(voicePickerRowVariants({ selected: false, size: "md" })).toContain("min-h-11")
+    expect(screen.getByRole("button", { name: "Preview Kenji" }).className).toContain(
+      "min-h-11",
+    )
+    expect(screen.getByLabelText("Search voices").className).toContain("min-h-11")
+  })
+
+  it("renders the example in the reduced-motion static state and hands over on press", () => {
+    const { container } = render(<Example />)
+    const shell = container.querySelector("[data-autoplay]") as HTMLElement
+
+    expect(shell.getAttribute("data-autoplay")).toBe("static")
+    expect(screen.getAllByText(/SELECTED \/ ARIA/).length).toBeGreaterThan(0)
+
+    fireEvent.pointerDown(shell)
+    expect(shell.getAttribute("data-autoplay")).toBe("handed-over")
   })
 
   it("renders the empty state when there are no voices", () => {

@@ -60,11 +60,15 @@ function StepNav({
           nodeSize,
           state === "complete" && "border-border/35 bg-muted text-foreground",
           state === "current" &&
-            "border-border/60 bg-card text-foreground shadow-[var(--shadow-surface)]",
+            "border-brand/60 bg-card text-foreground shadow-[var(--shadow-surface)]",
           state === "upcoming" && "border-border/35 bg-transparent text-muted-foreground/60",
           state === "error" && "border-border/35 bg-card text-destructive",
           disabled && "opacity-50",
-          clickable && "cursor-pointer hover:bg-accent hover:text-foreground",
+          clickable &&
+            cn(
+              "cursor-pointer hover:bg-accent hover:text-foreground focus-visible:bg-accent focus-visible:text-foreground active:scale-[0.92] active:bg-accent motion-reduce:active:scale-100 after:absolute after:rounded-full after:content-['']",
+              size === "sm" ? "after:-inset-2.5" : size === "lg" ? "after:-inset-1" : "after:-inset-2",
+            ),
         )
 
         const nodeContent =
@@ -132,6 +136,7 @@ function StepNav({
             className={cn(
               vertical ? "min-h-2 w-px flex-1" : "mx-2 h-px min-w-3 flex-1",
               !vertical && (size === "sm" ? "mt-3" : size === "lg" ? "mt-[18px]" : "mt-3.5"),
+              "transition-colors duration-300 ease-[var(--ease-smooth)] motion-reduce:transition-none",
               state === "complete" ? "bg-brand/70" : "bg-border/35",
             )}
           />
@@ -142,7 +147,7 @@ function StepNav({
             <span
               data-slot="step-nav-label"
               className={cn(
-                "truncate font-normal",
+                "truncate font-normal transition-colors duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none",
                 state === "current" || state === "complete"
                   ? "text-foreground"
                   : state === "error"

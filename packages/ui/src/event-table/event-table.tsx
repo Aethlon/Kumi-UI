@@ -45,7 +45,7 @@ function EventTable({
             <TableHead>{labels?.actor ?? "Actor"}</TableHead>
           </TableRow>
         </TableHeader>
-        <TableBody>
+        <TableBody key={visible.length} className="s02-list-in">
           {visible.length === 0 ? (
             <TableRow>
               <TableCell colSpan={4}>{emptyMessage ?? "No events."}</TableCell>

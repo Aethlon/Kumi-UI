@@ -1,10 +1,31 @@
-import { fireEvent, render, screen } from "@testing-library/react"
-import { describe, expect, it } from "vitest"
+import { act, render, screen } from "@testing-library/react"
+import { afterEach, describe, expect, it, vi } from "vitest"
 
 import { LighthouseCard } from "./lighthouse-card"
 import { LighthouseCardExample } from "./examples/lighthouse-card"
 
+function mockMotionAllowed() {
+  vi.spyOn(window, "matchMedia").mockImplementation(
+    (query: string) =>
+      ({
+        matches: false,
+        media: query,
+        onchange: null,
+        addListener: vi.fn(),
+        removeListener: vi.fn(),
+        addEventListener: vi.fn(),
+        removeEventListener: vi.fn(),
+        dispatchEvent: vi.fn(() => false),
+      }) as MediaQueryList,
+  )
+}
+
 describe("LighthouseCard", () => {
+  afterEach(() => {
+    vi.useRealTimers()
+    vi.restoreAllMocks()
+  })
+
   it("renders category scores as meters and an average", () => {
     render(
       <LighthouseCard
@@ -29,10 +50,43 @@ describe("LighthouseCard", () => {
     expect(screen.getByText(/No audit scores yet/)).toBeTruthy()
   })
 
-  it("clamps out-of-range scores and updates from the interactive example", () => {
+  it("clamps out-of-range scores on mount", () => {
+    render(
+      <LighthouseCard
+        scores={[
+          { label: "Performance", score: 150 },
+          { label: "SEO", score: -10 },
+        ]}
+      />,
+    )
+    const meters = screen.getAllByRole("meter")
+    expect(meters[0]?.getAttribute("aria-valuenow")).toBe("100")
+    expect(meters[1]?.getAttribute("aria-valuenow")).toBe("0")
+  })
+
+  it("living example advances the performance score every 2.6s", () => {
+    mockMotionAllowed()
+    vi.useFakeTimers()
     render(<LighthouseCardExample />)
-    const before = screen.getAllByRole("meter")[0]?.getAttribute("aria-valuenow")
-    fireEvent.click(screen.getByRole("button", { name: "Increase performance score" }))
-    expect(screen.getAllByRole("meter")[0]?.getAttribute("aria-valuenow")).not.toBe(before)
+    expect(screen.getAllByRole("meter")[0]?.getAttribute("aria-valuenow")).toBe("72")
+    expect(screen.getByText("PERFORMANCE / 72")).toBeTruthy()
+    act(() => {
+      vi.advanceTimersByTime(2600)
+    })
+    expect(screen.getAllByRole("meter")[0]?.getAttribute("aria-valuenow")).toBe("84")
+    expect(screen.getByText("PERFORMANCE / 84")).toBeTruthy()
+    act(() => {
+      vi.advanceTimersByTime(2600)
+    })
+    expect(screen.getAllByRole("meter")[0]?.getAttribute("aria-valuenow")).toBe("96")
+  })
+
+  it("living example stays static under reduced motion (setup default)", () => {
+    vi.useFakeTimers()
+    render(<LighthouseCardExample />)
+    act(() => {
+      vi.advanceTimersByTime(2600)
+    })
+    expect(screen.getAllByRole("meter")[0]?.getAttribute("aria-valuenow")).toBe("72")
   })
 })

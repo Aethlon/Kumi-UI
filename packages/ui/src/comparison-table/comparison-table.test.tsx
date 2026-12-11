@@ -49,6 +49,20 @@ describe("ComparisonTable", () => {
     expect(screen.getByText("No comparison data yet.")).toBeTruthy()
   })
 
+  it("marks the selected cell, gives it a 44px target and stages the readout", () => {
+    const { container } = render(
+      <ComparisonTable label="Plan comparison" columns={COLUMNS} rows={ROWS} />,
+    )
+    const reveal = container.querySelector('[data-slot="comparison-table-status-reveal"]')
+    expect(reveal?.className).toContain("grid-rows-[0fr]")
+    const cell = screen.getByRole("button", { name: "Storage, Starter: 10 GB" })
+    expect(cell.className).toContain("min-h-11")
+    expect(cell.className).toContain("active:scale-[0.98]")
+    fireEvent.click(cell)
+    expect(cell).toHaveAttribute("data-selected", "true")
+    expect(reveal?.className).toContain("grid-rows-[1fr]")
+  })
+
   it("renders its interactive example with billing and filter toggles", () => {
     render(<Example />)
     expect(screen.getByText("8 features shown")).toBeTruthy()
@@ -58,5 +72,14 @@ describe("ComparisonTable", () => {
     fireEvent.click(screen.getByRole("button", { name: "Show Pro features only" }))
     expect(screen.getByText("5 features shown")).toBeTruthy()
     expect(screen.queryByRole("button", { name: /Audit log/ })).toBeNull()
+  })
+
+  it("living example hands over permanently on a toggle", () => {
+    const { container } = render(<Example />)
+    fireEvent.click(screen.getByRole("button", { name: "Monthly billing" }))
+    expect(container.querySelector("[data-autoplay]")).toHaveAttribute(
+      "data-autoplay",
+      "handed-over",
+    )
   })
 })

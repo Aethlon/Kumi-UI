@@ -47,3 +47,7 @@ return <ChartZoom data={DATA} zoom={zoom} onZoomChange={setZoom} />
 ## When not to use
 
 - Continuous axes with ticks — reach for the full chart components instead.
+
+## Interaction
+
+- Bars grow once on mount with a capped stagger (delays capped at 240ms, 300ms ease) and never gate data behind the animation. Zoom, pan and reset controls are 44px targets with press feedback; the pan group stages in when zooming unlocks it.

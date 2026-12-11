@@ -35,6 +35,11 @@ import { ImageTools, buildImageFilter } from "@kumi/ui/image-tools"
 | `showPresets` / `showReadout` | `boolean` | `true` | Preset row and filter-string badge visibility. |
 | `aspect` | `"video" \| "standard" \| "square"` | `"video"` | Preview ratio. |
 
+## Motion & examples
+
+- Presets, per-control resets and Reset/Apply are 44px targets with press polish; Apply crossfades to a printed `Applied` state announced to live regions. Slider changes tween the preview filter (200ms snappy) and collapse under reduced motion.
+- The example cycles presets every 2.6s, pausing on hover/focus and handing over permanently on first interaction; it stays static under reduced motion.
+
 ## Accessibility
 
 - Every slider is labelled by its visible text label and operable with arrow keys; deviated controls get a per-control reset button.

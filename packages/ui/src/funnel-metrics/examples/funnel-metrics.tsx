@@ -10,25 +10,57 @@ const STAGES: FunnelStageMetric[] = [
   { id: "paid", label: "Paid", value: 640 },
 ]
 
+/* Living preview: a calm autoplay of the primary state change. It pauses on
+   hover/focus, hands over permanently on the first user interaction, and
+   stays static under prefers-reduced-motion. */
+function useLivingLoop(step: () => void, intervalMs = 2600) {
+  const [paused, setPaused] = React.useState(false)
+  const [handedOver, setHandedOver] = React.useState(false)
+  const stepRef = React.useRef(step)
+  stepRef.current = step
+  const reduceMotion =
+    typeof window !== "undefined" &&
+    !!window.matchMedia?.("(prefers-reduced-motion: reduce)").matches
+
+  React.useEffect(() => {
+    if (paused || handedOver || reduceMotion) return
+    const timer = window.setInterval(() => stepRef.current(), intervalMs)
+    return () => window.clearInterval(timer)
+  }, [paused, handedOver, reduceMotion, intervalMs])
+
+  return {
+    "data-autoplay": handedOver
+      ? "handed-over"
+      : reduceMotion
+        ? "static"
+        : paused
+          ? "paused"
+          : "on",
+    onMouseEnter: () => setPaused(true),
+    onMouseLeave: () => setPaused(false),
+    onFocus: () => setPaused(true),
+    onBlur: () => setPaused(false),
+    onPointerDown: () => setHandedOver(true),
+    onKeyDown: () => setHandedOver(true),
+  }
+}
+
 function FunnelMetricsExample() {
-  const [showDropOff, setShowDropOff] = React.useState(true)
+  const [selectedId, setSelectedId] = React.useState<string>(STAGES[0].id)
+  const stageRef = React.useRef(0)
+  const loop = useLivingLoop(() => {
+    stageRef.current = (stageRef.current + 1) % STAGES.length
+    setSelectedId(STAGES[stageRef.current].id)
+  })
 
   return (
-    <div className="grid w-full max-w-xl gap-4">
-      <FunnelMetrics label="Activation funnel" stages={STAGES} showDropOff={showDropOff} />
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <button
-          type="button"
-          aria-pressed={showDropOff}
-          onClick={() => setShowDropOff((s) => !s)}
-          className="rounded-lg border border-border/35 bg-muted/50 px-2.5 py-1.5 text-xs font-normal text-foreground transition-colors duration-150 ease-[var(--ease-snappy)] outline-none hover:bg-muted focus-visible:ring-3 focus-visible:ring-ring/50"
-        >
-          {showDropOff ? "Drop-off shown" : "Drop-off hidden"}
-        </button>
-        <span className="font-dotmatrix text-xs text-muted-foreground tabular-nums">
-          5.3% visit-to-paid
-        </span>
-      </div>
+    <div className="w-full max-w-xl" {...loop}>
+      <FunnelMetrics
+        label="Activation funnel"
+        stages={STAGES}
+        selectedId={selectedId}
+        onSelect={(stage) => setSelectedId(stage.id)}
+      />
     </div>
   )
 }

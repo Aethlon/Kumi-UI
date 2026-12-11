@@ -48,6 +48,12 @@ The status dot colour encodes confidence (high emerald, medium amber, low rose) 
 
 - Background colour transitions only (`--ease-snappy`), reduced-motion safe.
 
+## Motion & touch
+
+- Rows are at least 44px tall with a 150ms `--ease-snappy` background/press tween (`active:scale-[0.98]`, cancelled under reduced motion); the list stages in once with `s02-list-in` (≤300ms stagger).
+- The confidence dot always sits beside its printed percentage (plus an sr-only "confidence" label), so state never reads by colour alone.
+- The example autoplays selection every 2.6s, pauses on hover/focus, hands over permanently on interaction, and stays static under `prefers-reduced-motion`.
+
 ## When to use
 
 - Embedding a compact insight feed inside a larger surface, or as the clickable companion to a detail pane.

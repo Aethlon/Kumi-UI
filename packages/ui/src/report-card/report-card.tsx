@@ -26,6 +26,14 @@ const STATUS_LABEL: Record<ReportStatus, string> = {
   draft: "Draft",
 }
 
+/* Status tint lives on the badge (the indicator) only; the printed
+   Ready / Processing / Draft word always carries the meaning. */
+const STATUS_TINT: Record<ReportStatus, string> = {
+  ready: "border-rx-emerald/30 bg-rx-emerald/15 text-rx-emerald",
+  processing: "border-rx-sky/30 bg-rx-sky/15 text-rx-sky",
+  draft: "border-border/35 bg-muted/50 text-muted-foreground",
+}
+
 function ReportCard({
   title,
   description,
@@ -47,7 +55,11 @@ function ReportCard({
       data-slot="report-card"
       data-status={status}
       data-kind={kind}
-      className={cn(reportCardVariants({ variant }), "flex flex-col gap-3 p-4", className)}
+      className={cn(
+        reportCardVariants({ variant }),
+        "motion-safe:animate-[s02-pop-in_220ms_var(--ease-smooth)_both] flex flex-col gap-3 p-4",
+        className,
+      )}
       {...props}
     >
       <div className="flex min-w-0 items-start gap-3">
@@ -70,7 +82,10 @@ function ReportCard({
             </Badge>
             <Badge
               variant={STATUS_BADGE[status]}
-              className="shrink-0 font-dotmatrix text-[0.6rem] tracking-widest uppercase"
+              className={cn(
+                "shrink-0 font-dotmatrix text-[0.6rem] tracking-widest uppercase transition-colors duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none",
+                STATUS_TINT[status],
+              )}
             >
               {STATUS_LABEL[status]}
             </Badge>
@@ -103,7 +118,7 @@ function ReportCard({
               variant="secondary"
               disabled={processing}
               onClick={onOpen}
-              className="min-h-10 gap-1.5 sm:min-h-7"
+              className="min-h-11 gap-1.5 sm:min-h-7"
             >
               {openLabel}
               <ArrowUpRight size={12} weight="light" aria-hidden data-icon="inline-end" />
@@ -116,7 +131,7 @@ function ReportCard({
               variant="ghost"
               disabled={processing}
               onClick={onDownload}
-              className="min-h-10 gap-1.5 sm:min-h-7"
+              className="min-h-11 gap-1.5 sm:min-h-7"
             >
               <DownloadSimple size={12} weight="light" aria-hidden data-icon="inline-start" />
               {downloadLabel}

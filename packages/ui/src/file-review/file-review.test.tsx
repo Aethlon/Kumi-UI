@@ -29,6 +29,17 @@ describe("FileReview", () => {
     expect(screen.getByText("1 approved / 0 rejected / 1 pending")).toBeTruthy()
   })
 
+  it("marks each row with its status and gives decisions 44px targets", () => {
+    const { container } = render(<FileReview label="Uploads" defaultValue={FILES} />)
+    const row = container.querySelector('li[data-status="pending"]')
+    expect(row).toBeTruthy()
+    const approve = screen.getByRole("button", { name: "Approve runbook.md" })
+    expect(approve.className).toContain("min-h-11")
+    fireEvent.click(approve)
+    expect(container.querySelector('li[data-status="approved"]')).toBeTruthy()
+    expect(screen.getByText("approved").parentElement?.className).toContain("s02-pop-in")
+  })
+
   it("shows an empty state with no files", () => {
     render(<FileReview label="Uploads" defaultValue={[]} />)
     expect(screen.getByText("No files waiting for review.")).toBeTruthy()

@@ -31,7 +31,16 @@ function TraceWaterfall({
   className?: string
 }) {
   const [selectedIdx, setSelectedIdx] = React.useState<number>(0)
+  const [mounted, setMounted] = React.useState(false)
   const selected = spans[selectedIdx]
+
+  /* Bars grow from zero once on mount (staggered ≤150ms); under
+     reduced motion the global duration collapse makes this instant. */
+  React.useEffect(() => {
+    const frame = window.requestAnimationFrame?.(() => setMounted(true)) ?? 0
+    if (!frame) setMounted(true)
+    return () => window.cancelAnimationFrame?.(frame)
+  }, [])
 
   const totalEnd = Math.max(
     100,
@@ -90,7 +99,7 @@ function TraceWaterfall({
               aria-pressed={isSelected}
               onClick={() => setSelectedIdx(index)}
               className={cn(
-                "grid min-h-9 grid-cols-[minmax(6.5rem,9.5rem)_minmax(0,1fr)_3.2rem] items-center gap-2 rounded-lg px-2 py-1.5 text-left transition-colors outline-none focus-visible:ring-3 focus-visible:ring-ring/50",
+                "grid min-h-11 grid-cols-[minmax(6.5rem,9.5rem)_minmax(0,1fr)_3.2rem] items-center gap-2 rounded-lg px-2 py-1.5 text-left transition-[background-color,transform] duration-200 ease-[var(--ease-snappy)] outline-none focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-[0.98] motion-reduce:transition-none motion-reduce:active:scale-100",
                 isSelected ? "bg-muted/75 shadow-[var(--shadow-surface)]" : "hover:bg-muted/40",
               )}
             >
@@ -105,10 +114,14 @@ function TraceWaterfall({
                 <span
                   aria-hidden
                   className={cn(
-                    "absolute top-0.5 bottom-0.5 rounded-[3px] transition-opacity",
+                    "absolute top-0.5 bottom-0.5 rounded-[3px] transition-[width,left,background-color] duration-300 ease-[var(--ease-smooth)] motion-reduce:transition-none",
                     isSelected ? "bg-foreground" : "bg-foreground/65",
                   )}
-                  style={{ left: `${leftPct}%`, width: `${widthPct}%` }}
+                  style={{
+                    left: `${leftPct}%`,
+                    width: mounted ? `${widthPct}%` : "0%",
+                    transitionDelay: `${Math.min(index * 30, 150)}ms`,
+                  }}
                 />
               </span>
 
@@ -121,7 +134,10 @@ function TraceWaterfall({
       </div>
 
       {selected ? (
-        <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg bg-muted/40 px-3 py-2 font-dotmatrix text-xs">
+        <div
+          key={selectedIdx}
+          className="s02-list-in flex flex-wrap items-center justify-between gap-2 rounded-lg bg-muted/40 px-3 py-2 font-dotmatrix text-xs"
+        >
           <span className="truncate text-foreground">{selected.label}</span>
           <span className="text-muted-foreground tabular-nums">
             START {selected.start}% · DUR {selected.duration}% · DEPTH L{selected.depth ?? 0}

@@ -1,6 +1,55 @@
 import * as React from "react"
 
-import { FindingsPanel, type FindingsPanelItem } from "@kumi/ui/findings-panel"
+import {
+  FindingsPanel,
+  type FindingsPanelFilter,
+  type FindingsPanelItem,
+} from "@kumi/ui/findings-panel"
+
+/* Living preview: a calm autoplay of the primary state change. It pauses on
+   hover/focus, hands over permanently on the first user interaction, and
+   stays static under prefers-reduced-motion. */
+function useLivingLoop(step: () => void, intervalMs = 2600) {
+  const stepRef = React.useRef(step)
+  stepRef.current = step
+  const [paused, setPaused] = React.useState(false)
+  const [engaged, setEngaged] = React.useState(false)
+  const [reduced, setReduced] = React.useState(false)
+
+  React.useEffect(() => {
+    const query = window.matchMedia?.("(prefers-reduced-motion: reduce)")
+    if (!query) return undefined
+    const sync = () => setReduced(query.matches)
+    sync()
+    query.addEventListener?.("change", sync)
+    return () => query.removeEventListener?.("change", sync)
+  }, [])
+
+  React.useEffect(() => {
+    if (paused || engaged || reduced) return undefined
+    const timer = window.setInterval(() => stepRef.current(), intervalMs)
+    return () => window.clearInterval(timer)
+  }, [paused, engaged, reduced, intervalMs])
+
+  const handOver = () => setEngaged(true)
+
+  return {
+    handOver,
+    loopProps: {
+      "data-autoplay": engaged ? "handed-over" : reduced ? "static" : paused ? "paused" : "on",
+      onPointerEnter: () => setPaused(true),
+      onPointerLeave: () => setPaused(false),
+      onFocusCapture: () => setPaused(true),
+      onBlurCapture: (event: React.FocusEvent) => {
+        if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setPaused(false)
+      },
+      onPointerDown: handOver,
+      onKeyDown: (event: React.KeyboardEvent) => {
+        if (event.key !== "Tab") handOver()
+      },
+    },
+  }
+}
 
 const FINDINGS: FindingsPanelItem[] = [
   {
@@ -46,18 +95,29 @@ const FINDINGS: FindingsPanelItem[] = [
   },
 ]
 
+const FILTERS: FindingsPanelFilter[] = ["all", "critical", "warning", "info"]
+
 export default function FindingsPanelDemo() {
+  const [filter, setFilter] = React.useState<FindingsPanelFilter>("all")
   const [lastAck, setLastAck] = React.useState("none")
+  const loop = useLivingLoop(() =>
+    setFilter((value) => FILTERS[(FILTERS.indexOf(value) + 1) % FILTERS.length] ?? "all"),
+  )
 
   return (
-    <div className="grid w-full max-w-xl gap-3">
+    <div {...loop.loopProps} className="flex w-full max-w-xl flex-col gap-3">
       <FindingsPanel
         title="Findings"
         subtitle="Grouped by severity, latest run"
         findings={FINDINGS}
+        filter={filter}
+        onFilterChange={setFilter}
         onAcknowledge={(id, ack) => setLastAck(`${id} ${ack ? "acknowledged" : "reopened"}`)}
       />
-      <p className="font-dotmatrix text-[0.65rem] text-muted-foreground uppercase">
+      <p
+        aria-live="polite"
+        className="font-dotmatrix text-[0.65rem] text-muted-foreground uppercase"
+      >
         Last action: {lastAck}
       </p>
     </div>

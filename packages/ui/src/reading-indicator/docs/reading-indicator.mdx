@@ -33,7 +33,7 @@ The root is a polite live region (`role="status"`, `aria-atomic`), so a status c
 
 ## Motion
 
-Each status swaps in a keyed pair: the glyph settles with a short scale-and-fade (`--ease-snappy`) and the label crossfades upward into a width-reserved slot, so the timestamp does not jump. Typing dots rise and fade on a staggered eased tween. Under `prefers-reduced-motion` both land directly on their final state.
+Each status swaps in a keyed pair: the glyph settles with a short scale-and-fade (`--ease-snappy`) and the label crossfades upward into a width-reserved slot, so the timestamp does not jump. Typing dots rise and fade on a staggered eased tween. Under `prefers-reduced-motion` both land directly on their final state. The example cycles sent → delivered → seen → typing every 2.6s, pauses on hover/focus, hands over permanently on interaction, and stays static under reduced motion (`data-autoplay`).
 
 ## When to use
 

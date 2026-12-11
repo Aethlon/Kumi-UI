@@ -51,7 +51,7 @@ export function Example() {
 
 ## Motion
 
-- Sparkline draw-in is an eased tween collapsed under `prefers-reduced-motion`; card colour transitions only.
+- Sparkline draw-in is an eased tween collapsed under `prefers-reduced-motion`; value and delta cross-fade when they change, and status colours tween.
 
 ## When to use
 

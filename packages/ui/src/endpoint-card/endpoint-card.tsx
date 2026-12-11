@@ -6,11 +6,11 @@ import { Badge } from "../badge/badge"
 import { cn } from "@kumi/utils"
 
 const endpointCardVariants = cva(
-  "flex w-full max-w-xl items-center gap-2.5 rounded-lg border border-border/35 bg-card px-3 py-2.5 text-left text-foreground shadow-[var(--shadow-surface)] transition-colors duration-200 ease-[var(--ease-snappy)]",
+  "flex min-h-11 w-full max-w-xl items-center gap-2.5 rounded-lg border border-border/35 bg-card px-3 py-2.5 text-left text-foreground shadow-[var(--shadow-surface)] transition-[background-color,box-shadow,transform,color] duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none",
   {
     variants: {
       interactive: {
-        true: "cursor-pointer outline-none hover:bg-muted/50 focus-visible:ring-3 focus-visible:ring-ring/50",
+        true: "cursor-pointer outline-none hover:bg-muted/50 focus-visible:ring-3 focus-visible:ring-ring/50 active:bg-muted active:scale-[0.99]",
         false: "",
       },
       selected: {
@@ -113,8 +113,9 @@ function EndpointCard({
           Deprecated
         </Badge>
       ) : null}
+      {selected ? <span className="sr-only">selected</span> : null}
       {onSelect ? (
-        <CaretRight size={16} weight="light" aria-hidden className="shrink-0 text-muted-foreground" />
+        <CaretRight size={16} weight="light" aria-hidden className="shrink-0 text-muted-foreground transition-transform duration-150 ease-[var(--ease-snappy)] motion-reduce:transition-none" />
       ) : null}
     </>
   )

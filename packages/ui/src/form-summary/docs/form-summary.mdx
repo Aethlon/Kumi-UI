@@ -49,3 +49,9 @@ Renders nothing when `items` is empty and no `children` are given, so it can sit
 
 - Do keep messages short and fix-oriented, mirroring the per-field errors.
 - Don't leave a stale summary on screen after the errors are fixed — drive `items` from current validation state.
+
+## Interaction
+
+- Appearing and leaving are staged, never snapped: the summary enters with \s02-dialog-in\ on \data-open\, items stagger with \s02-list-in\, and when the problems clear it plays the faster \s02-dialog-out\ on \data-closed\ (count frozen at the last value) before unmounting. Under reduced motion it unmounts immediately. A summary that starts empty still renders nothing.
+- Each problem row is a 44px touch target with press feedback and a visible focus ring; activating it focuses its field.
+- The example autoplays submit → summary appears → fields fill in → summary clears, pausing on hover/focus and handing over permanently on interaction.

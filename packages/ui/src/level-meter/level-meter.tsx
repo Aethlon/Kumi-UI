@@ -22,6 +22,7 @@ function LevelMeter({
   const percent = Math.round(Math.min(100, Math.max(0, value)))
   const segmentCount = Math.max(1, Math.floor(segments))
   const filledCount = Math.round((percent / 100) * segmentCount)
+  const band = percent < 35 ? "quiet" : percent < 75 ? "moderate" : "loud"
 
   return (
     <div
@@ -31,14 +32,23 @@ function LevelMeter({
       aria-valuemin={0}
       aria-valuemax={100}
       aria-label={label}
-      aria-valuetext={`${percent}%`}
+      aria-valuetext={`${percent}% ${band} level`}
+      data-band={band}
       className={cn(levelMeterVariants({ variant, size }), className)}
       {...props}
     >
       <div className="flex items-baseline justify-between gap-3">
-        <span className="text-micro text-muted-foreground">{label}</span>
+        <span className="text-micro text-muted-foreground">
+          {label}
+          <span className="sr-only">, {band} level</span>
+        </span>
         {showPercent ? (
-          <span className="font-dotmatrix text-xs text-foreground tabular-nums">{percent}%</span>
+          <span
+            key={percent}
+            className="s02-pop-in inline-block font-dotmatrix text-xs text-foreground tabular-nums motion-reduce:animate-none"
+          >
+            {percent}%
+          </span>
         ) : null}
       </div>
       <div aria-hidden className="flex h-8 items-end gap-1">
@@ -52,10 +62,10 @@ function LevelMeter({
               data-filled={filled || undefined}
               data-segment={index}
               className={cn(
-                "flex-1 rounded-[2px] transition-colors duration-[var(--duration-layout)] ease-[var(--ease-smooth)]",
+                "flex-1 rounded-[2px] transition-colors duration-[var(--duration-layout)] ease-[var(--ease-smooth)] motion-reduce:transition-none",
                 filled ? segmentTone(position) : "bg-muted",
               )}
-              style={{ height: `${height}%` }}
+              style={{ height: `${height}%`, transitionDelay: `${Math.min(index * 20, 160)}ms` }}
             />
           )
         })}

@@ -30,6 +30,21 @@ describe("PinInput", () => {
     expect((boxes(container)[0] as HTMLInputElement).type).toBe("password")
   })
 
+  it("marks filled boxes and completes with a printed word at 44px", () => {
+    const onComplete = vi.fn()
+    const { container } = render(<PinInput label="PIN" onComplete={onComplete} />)
+    const all = boxes(container)
+    expect(all[0]?.className).toContain("h-11")
+    expect(all[0]?.className).toContain("w-11")
+    fireEvent.paste(all[0] as HTMLInputElement, { clipboardData: { getData: () => "4829" } })
+    expect(onComplete).toHaveBeenCalledWith("4829")
+    const root = container.querySelector('[data-slot="pin-input"]') as HTMLElement
+    expect(root.getAttribute("data-complete")).toBe("true")
+    expect(root.getAttribute("data-filled-count")).toBe("4")
+    expect(all[0]?.getAttribute("data-filled")).toBe("true")
+    expect(screen.getByText("PIN complete")).toBeTruthy()
+  })
+
   it("Backspace on an empty box moves to and clears the previous box", () => {
     const onChange = vi.fn()
     const { container } = render(<PinInput label="PIN" defaultValue="48" onChange={onChange} />)

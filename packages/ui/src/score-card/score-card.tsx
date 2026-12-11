@@ -73,8 +73,10 @@ function ScoreCard({
           <span className="truncate">{label}</span>
         </p>
         <Badge
+          key={derivedGrade}
           variant="outline"
           className={cn(
+            "motion-safe:animate-[s02-fade-in_180ms_var(--ease-snappy)_both]",
             "border-border/35 bg-muted/50 font-dotmatrix tabular-nums",
             derivedGrade === "D" || derivedGrade === "F"
               ? "text-rx-rose"
@@ -88,7 +90,12 @@ function ScoreCard({
       </div>
 
       <div className="flex min-w-0 flex-wrap items-baseline gap-1.5">
-        <p className="font-dotmatrix text-4xl tabular-nums text-foreground">{Math.round(clamped)}</p>
+        <p
+          key={Math.round(clamped)}
+          className="font-dotmatrix text-4xl tabular-nums text-foreground motion-safe:animate-[s02-fade-in_180ms_var(--ease-snappy)_both]"
+        >
+          {Math.round(clamped)}
+        </p>
         <p className="font-dotmatrix text-xs tabular-nums text-muted-foreground">/ {safeMax}</p>
         {delta !== undefined ? (
           <p

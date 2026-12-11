@@ -41,6 +41,7 @@ export default function YamlViewDemo() {
 ## Motion
 
 - Transitions are eased tweens only — never spring physics.
+- The code body re-enters once per document (`s02-pop-in`, keyed by the rendered text); the `N LINES` readout re-keys with a check pop when the count changes.
 - `prefers-reduced-motion` is honoured globally.
 
 ## When to use

@@ -1,6 +1,6 @@
 import * as React from "react"
 
-import { ChevronDownIcon, ChevronUpIcon } from "@kumi/icons"
+import { ChevronUpIcon } from "@kumi/icons"
 import { cn } from "@kumi/utils"
 
 import { Badge } from "../badge/badge"
@@ -18,8 +18,20 @@ function CellValue({ column, row }: { column: SortableTableColumn; row: Sortable
   const value = row[column.key]
   const content = column.format ? column.format(value, row) : (value ?? "-")
   if (column.kind === "status") {
+    const word = String(content ?? "").toLowerCase()
+    const dot = /(live|pass|ok|done|healthy|complete)/.test(word)
+      ? "bg-rx-emerald"
+      : /(paused|warn|pending|flaky|degraded)/.test(word)
+        ? "bg-rx-amber"
+        : /(fail|error|down|breach|critical)/.test(word)
+          ? "bg-rx-rose"
+          : "bg-muted-foreground"
     return (
-      <Badge variant="outline" className="font-dotmatrix">
+      <Badge
+        variant="outline"
+        className="gap-1.5 font-dotmatrix transition-colors duration-150 ease-[var(--ease-snappy)] motion-reduce:transition-none"
+      >
+        <span aria-hidden data-status-dot className={cn("size-1.5 shrink-0 rounded-full", dot)} />
         {content}
       </Badge>
     )
@@ -80,7 +92,13 @@ function SortableTable({
   }
 
   return (
-    <div data-slot="sortable-table" className={cn(sortableTableVariants({ variant, size }), className)} {...props}>
+    <div
+      data-slot="sortable-table"
+      data-sort-key={activeKey ?? undefined}
+      data-sort-direction={activeKey ? activeDir : undefined}
+      className={cn(sortableTableVariants({ variant, size }), className)}
+      {...props}
+    >
       <Table aria-label={caption ? undefined : label}>
         {caption ? <caption className="sr-only">{caption}</caption> : null}
         <TableHeader>
@@ -101,18 +119,22 @@ function SortableTable({
                       type="button"
                       onClick={() => toggle(column.key)}
                       aria-label={`Sort by ${column.label}`}
+                      aria-pressed={sortedBy || undefined}
                       className={cn(
-                        "inline-flex items-center gap-1.5 rounded-md outline-none transition-colors duration-200 ease-[var(--ease-snappy)] focus-visible:ring-3 focus-visible:ring-ring/50 motion-reduce:transition-none",
+                        "inline-flex min-h-11 items-center gap-1.5 rounded-md px-2 py-2 outline-none transition-[background-color,color,transform] duration-150 ease-[var(--ease-snappy)] hover:bg-accent/60 focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-[0.98] active:bg-accent motion-reduce:transition-none",
                         column.align === "right" && "flex-row-reverse",
                         sortedBy ? "text-foreground" : "text-muted-foreground hover:text-foreground",
                       )}
                     >
                       {column.label}
-                      {sortedBy && activeDir === "desc" ? (
-                        <ChevronDownIcon aria-hidden className="size-3" />
-                      ) : (
-                        <ChevronUpIcon aria-hidden className={cn("size-3", !sortedBy && "opacity-40")} />
-                      )}
+                      <ChevronUpIcon
+                        aria-hidden
+                        data-sort-chevron
+                        className={cn(
+                          "size-3 transition-[opacity,transform] duration-150 ease-[var(--ease-snappy)] motion-reduce:transition-none",
+                          sortedBy && activeDir === "desc" ? "rotate-180 opacity-100" : sortedBy ? "opacity-100" : "opacity-40",
+                        )}
+                      />
                     </button>
                   ) : (
                     column.label

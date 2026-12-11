@@ -10,7 +10,7 @@
   "files": [
     {
       "path": ".kumi-registry/code-artifact.tsx",
-      "content": "import { Artifact } from \"@/components/ui/artifact\"\nimport { CodeBlock } from \"@/components/ui/code-block\"\n\nfunction CodeArtifact({\n  filename,\n  language,\n  code,\n  version,\n  className,\n}: {\n  filename: string\n  language?: string\n  code: string\n  version?: string\n  className?: string\n}) {\n  return (\n    <Artifact title={filename} version={version} className={className}>\n      <CodeBlock code={code} language={language} showLineNumbers={false} className=\"shadow-none\" />\n    </Artifact>\n  )\n}\n\nexport { CodeArtifact }\n",
+      "content": "import { Artifact } from \"@/components/ui/artifact\"\nimport { CodeBlock } from \"@/components/ui/code-block\"\n\nfunction CodeArtifact({\n  filename,\n  language,\n  code,\n  version,\n  className,\n}: {\n  filename: string\n  language?: string\n  code: string\n  version?: string\n  className?: string\n}) {\n  return (\n    <Artifact title={filename} version={version} className={className}>\n      <div\n        key={`${filename}:${version ?? \"\"}:${code}`}\n        className=\"s02-reveal min-w-0\"\n        style={{ animationDuration: \"250ms\" }}\n      >\n        <CodeBlock code={code} language={language} showLineNumbers={false} className=\"shadow-none\" />\n      </div>\n    </Artifact>\n  )\n}\n\nexport { CodeArtifact }\n",
       "type": "registry:ui"
     }
   ],

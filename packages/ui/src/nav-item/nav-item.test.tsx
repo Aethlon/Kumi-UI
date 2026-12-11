@@ -42,6 +42,32 @@ describe("NavItem", () => {
     expect(onClick).not.toHaveBeenCalled()
   })
 
+  it("carries the active state on a brand indicator, not on the label text", () => {
+    const { container, rerender } = render(
+      <NavItem href="/inbox" active>
+        Inbox
+      </NavItem>,
+    )
+    const link = screen.getByRole("link", { name: "Inbox" })
+    expect(link.getAttribute("data-active")).toBe("true")
+    expect(link.className).toContain("min-h-11")
+    expect(link.className).not.toContain("text-brand")
+    const indicator = container.querySelector('[data-slot="nav-item-indicator"]')
+    expect(indicator?.className).toContain("bg-brand")
+    expect(indicator?.className).toContain("scale-y-100")
+    expect(indicator?.className).toContain("opacity-100")
+
+    rerender(
+      <NavItem href="/inbox">Inbox</NavItem>,
+    )
+    expect(container.querySelector('[data-slot="nav-item-indicator"]')?.className).toContain(
+      "scale-y-0",
+    )
+    expect(container.querySelector('[data-slot="nav-item-indicator"]')?.className).toContain(
+      "opacity-0",
+    )
+  })
+
   it("renders trailing content after the label", () => {
     render(
       <NavItem href="/settings" trailing={<span className="font-dotmatrix text-xs">⌘,</span>}>

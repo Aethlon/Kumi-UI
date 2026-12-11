@@ -51,6 +51,9 @@ export default function IntegrationSettingsDemo() {
 ## Motion
 
 - Row hovers and value changes transition colors at duration-micro; numbers never animate layout.
+- The enabled row tints on hover/focus-within (150ms snappy); the connection dot tweens colour with its printed "Connected"/"Disabled" word. The API-key eye toggle is a 44px touch target (`size-11`, smaller above `sm`) with a `0.98` press, and Save presses the same way.
+- The sticky save status is a polite live region whose state word ("Unsaved changes" / "Saved") restages with `s02-pop-in`; reduced motion renders the end state instantly.
+- The example cycles timezone/enabled stages every 2.6s, pauses on hover/focus, and hands over permanently on first interaction.
 - Loading placeholders shimmer quietly — motion signals waiting, it never decorates.
 - prefers-reduced-motion is honoured globally, so motion collapses for users who request it.
 - Transitions are eased tweens only — never spring physics.

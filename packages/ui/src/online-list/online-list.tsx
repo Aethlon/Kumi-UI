@@ -64,7 +64,10 @@ function OnlineList({
     >
       <div className="flex items-center justify-between gap-2 px-2 pt-1 pb-1.5">
         <span className="truncate text-sm font-normal text-foreground">{title}</span>
-        <span className="font-dotmatrix shrink-0 text-xs text-muted-foreground">
+        <span
+          key={`${onlineCount}/${all.length}`}
+          className="font-dotmatrix shrink-0 text-xs text-muted-foreground animate-[s02-item-in_200ms_var(--ease-snappy)_both] motion-reduce:animate-none"
+        >
           {onlineCount}/{all.length} ONLINE
         </span>
       </div>
@@ -83,7 +86,7 @@ function OnlineList({
       </div>
       {children ?? (
         visible.length > 0 ? (
-          <ul className="flex flex-col" aria-label={title}>
+          <ul className="s02-list-in flex flex-col" aria-label={title}>
             {visible.map((person) => (
               <li
                 key={person.name}
@@ -121,7 +124,10 @@ function OnlineList({
             ))}
           </ul>
         ) : (
-          <p data-slot="online-list-empty" className="px-2 py-2 text-muted-foreground">
+          <p
+            data-slot="online-list-empty"
+            className="px-2 py-2 text-muted-foreground animate-[s02-item-in_200ms_var(--ease-snappy)_both] motion-reduce:animate-none"
+          >
             {emptyLabel}
           </p>
         )

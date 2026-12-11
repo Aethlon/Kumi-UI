@@ -53,7 +53,7 @@ function BlockCard({
           role="img"
           aria-label={dragHandleLabel}
           title={dragHandleLabel}
-          className="mt-0.5 shrink-0 cursor-grab text-muted-foreground/70 active:cursor-grabbing"
+          className="mt-0.5 inline-flex shrink-0 cursor-grab items-center justify-center text-muted-foreground/70 transition-[color,transform] duration-150 ease-[var(--ease-snappy)] motion-reduce:transition-none hover:text-foreground active:cursor-grabbing focus-visible:ring-3 focus-visible:ring-ring/50 pointer-coarse:min-h-11 pointer-coarse:min-w-11 active:scale-[0.98]"
         >
           <DotsSixVertical size={16} weight="light" aria-hidden="true" />
         </span>
@@ -88,7 +88,7 @@ function BlockCard({
               disabled={disabled}
               onClick={onDuplicate}
               aria-label={title ? `Duplicate ${title} block` : "Duplicate block"}
-              className="text-muted-foreground hover:text-foreground"
+              className="text-muted-foreground transition-colors duration-150 ease-[var(--ease-snappy)] motion-reduce:transition-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-[0.98] pointer-coarse:min-h-11 pointer-coarse:min-w-11"
             >
               <CopyIcon aria-hidden="true" />
             </Button>
@@ -101,16 +101,20 @@ function BlockCard({
               disabled={disabled}
               onClick={onDelete}
               aria-label={title ? `Delete ${title} block` : "Delete block"}
-              className="text-muted-foreground hover:text-destructive"
+              className="text-muted-foreground transition-colors duration-150 ease-[var(--ease-snappy)] motion-reduce:transition-none hover:text-destructive focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-[0.98] pointer-coarse:min-h-11 pointer-coarse:min-w-11"
             >
               <Trash size={16} weight="light" aria-hidden="true" />
             </Button>
           ) : null}
           <div className="flex items-center gap-2 pl-1">
-            <span
-              aria-hidden="true"
-              className="hidden font-dotmatrix text-xs text-muted-foreground sm:inline"
-            >
+            <span className="hidden items-center gap-1.5 font-dotmatrix text-xs text-muted-foreground sm:inline-flex">
+              <span
+                aria-hidden="true"
+                className={cn(
+                  "size-1.5 shrink-0 rounded-full transition-colors duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none",
+                  isVisible ? "bg-rx-emerald" : "bg-rx-amber",
+                )}
+              />
               {isVisible ? "Visible" : "Hidden"}
             </span>
             <Switch

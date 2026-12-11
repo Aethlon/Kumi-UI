@@ -55,6 +55,10 @@ Block statuses: `complete`, `active`, `pending` (default), `blocked`.
 
 - Block opacity and colour transitions use 150ms eased tweens and collapse under `prefers-reduced-motion`.
 
+## Interaction
+
+- Blocks fade in once on mount. Selecting a block (pointer or keyboard) opens the detail region with its span, progress and a printed status word; blocks are 44px tall on touch widths.
+
 ## When to use
 
 - Parallel workstreams on one shared timeline where lanes matter more than exact dates.

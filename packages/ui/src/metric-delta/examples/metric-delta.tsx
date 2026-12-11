@@ -9,30 +9,53 @@ const scenarios = [
   { id: "good-down", label: "Good down (churn)", value: "1.8%", delta: -8.2, invertPolarity: true },
 ] as const
 
+/* Living preview: cycles the delta scenario every 2.6s so tone and direction
+   visibly change. Pauses on hover/focus, hands over permanently on first
+   interaction, static under prefers-reduced-motion. */
+function useLivingLoop(step: () => void, intervalMs = 2600) {
+  const stepRef = React.useRef(step)
+  stepRef.current = step
+  const [paused, setPaused] = React.useState(false)
+  const [engaged, setEngaged] = React.useState(false)
+  const [reduced, setReduced] = React.useState(false)
+
+  React.useEffect(() => {
+    const query = window.matchMedia?.("(prefers-reduced-motion: reduce)")
+    if (!query) return
+    const sync = () => setReduced(query.matches)
+    sync()
+    query.addEventListener?.("change", sync)
+    return () => query.removeEventListener?.("change", sync)
+  }, [])
+
+  React.useEffect(() => {
+    if (paused || engaged || reduced) return
+    const timer = window.setInterval(() => stepRef.current(), intervalMs)
+    return () => window.clearInterval(timer)
+  }, [paused, engaged, reduced, intervalMs])
+
+  return {
+    loopProps: {
+      "data-autoplay": engaged ? "handed-over" : reduced ? "static" : paused ? "paused" : "on",
+      onPointerEnter: () => setPaused(true),
+      onPointerLeave: () => setPaused(false),
+      onFocusCapture: () => setPaused(true),
+      onBlurCapture: () => setPaused(false),
+      onPointerDown: () => setEngaged(true),
+      onKeyDown: (event: React.KeyboardEvent) => {
+        if (event.key !== "Tab") setEngaged(true)
+      },
+    },
+  }
+}
+
 export default function MetricDeltaDemo() {
-  const [scenarioId, setScenarioId] = React.useState<string>("up")
-  const scenario =
-    scenarios.find((entry) => entry.id === scenarioId) ?? scenarios[0]
+  const [index, setIndex] = React.useState(0)
+  const loop = useLivingLoop(() => setIndex((current) => (current + 1) % scenarios.length))
+  const scenario = scenarios[index]
 
   return (
-    <div className="flex flex-col gap-4">
-      <div className="flex flex-wrap gap-2" role="group" aria-label="Scenario">
-        {scenarios.map((entry) => (
-          <button
-            key={entry.id}
-            type="button"
-            aria-pressed={entry.id === scenarioId}
-            onClick={() => setScenarioId(entry.id)}
-            className={
-              entry.id === scenarioId
-                ? "rounded-md border border-brand bg-accent px-3 py-1 text-xs font-normal text-foreground transition-[background-color,border-color] duration-[var(--duration-micro)] ease-[var(--ease-snappy)] focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-none"
-                : "rounded-md border border-border/35 bg-card px-3 py-1 text-xs font-normal text-muted-foreground transition-[background-color,border-color,color] duration-[var(--duration-micro)] ease-[var(--ease-snappy)] hover:border-border hover:text-foreground focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-none"
-            }
-          >
-            {entry.label}
-          </button>
-        ))}
-      </div>
+    <div {...loop.loopProps} className="flex flex-col gap-4">
       <MetricDelta
         label="Active users"
         value={scenario.value}
@@ -40,6 +63,9 @@ export default function MetricDeltaDemo() {
         invertPolarity={scenario.invertPolarity}
         caption="vs previous 30 days"
       />
+      <p aria-live="polite" className="font-dotmatrix text-xs text-muted-foreground tabular-nums">
+        {scenario.label.toUpperCase()}
+      </p>
     </div>
   )
 }

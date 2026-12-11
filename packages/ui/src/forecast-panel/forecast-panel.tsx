@@ -73,8 +73,8 @@ function ForecastPanel({
       {points.length === 0 ? (
         <p className="font-normal text-muted-foreground">No forecast intervals yet.</p>
       ) : (
-        <ul className="grid gap-3">
-          {points.map((point) => {
+        <ul className="s02-list-in grid gap-3">
+          {points.map((point, pointIndex) => {
             const low = Math.min(point.low, point.high)
             const high = Math.max(point.low, point.high)
             return (
@@ -98,11 +98,15 @@ function ForecastPanel({
                 >
                   <span
                     className="absolute inset-y-0 rounded-full bg-brand/30 transition-[width,left] duration-500 ease-[var(--ease-smooth)] motion-reduce:transition-none"
-                    style={{ left: `${pct(low)}%`, width: `${Math.max(0, pct(high) - pct(low))}%` }}
+                    style={{
+                      left: `${pct(low)}%`,
+                      width: `${Math.max(0, pct(high) - pct(low))}%`,
+                      transitionDelay: `${Math.min(pointIndex * 60, 240)}ms`,
+                    }}
                   />
                   <span
-                    className="absolute inset-y-0 w-0.5 -translate-x-1/2 rounded-full bg-brand"
-                    style={{ left: `${pct(point.value)}%` }}
+                    className="absolute inset-y-0 w-0.5 -translate-x-1/2 rounded-full bg-brand transition-[left] duration-500 ease-[var(--ease-smooth)] motion-reduce:transition-none"
+                    style={{ left: `${pct(point.value)}%`, transitionDelay: `${Math.min(pointIndex * 60, 240)}ms` }}
                   />
                 </span>
                 <p className="font-dotmatrix text-xs tabular-nums text-muted-foreground">

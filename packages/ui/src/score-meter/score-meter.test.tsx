@@ -16,6 +16,16 @@ describe("ScoreMeter", () => {
     // 72% of 10 segments rounds to 7 filled.
     expect(container.querySelectorAll("[data-filled='true']").length).toBe(7)
     expect(screen.getByText("Good")).toBeTruthy()
+    const root = container.querySelector('[data-slot="score-meter"]')
+    expect(root?.getAttribute("data-grade")).toBe("Good")
+    expect(root?.getAttribute("data-filled-count")).toBe("7")
+    // Grade tone lives on the dot; the printed word stays foreground.
+    const dot = container.querySelector("[data-grade-dot]")
+    expect(dot?.getAttribute("class")).toContain("bg-brand")
+    const second = container.querySelector('[data-segment="1"]') as HTMLElement
+    expect(second?.style.transitionDelay).toBe("25ms")
+    expect(second?.className).toContain("duration-300")
+    expect(second?.className).toContain("motion-reduce:transition-none")
   })
 
   it("maps a custom range and clamps", () => {
@@ -26,10 +36,14 @@ describe("ScoreMeter", () => {
     expect(meter).toHaveAttribute("aria-valuetext", "8 of 10, Strong")
   })
 
-  it("example steppers move the score", () => {
-    render(<Example />)
+  it("renders the living example and hands over on interaction", () => {
+    const { container } = render(<Example />)
     expect(screen.getByRole("meter", { name: "Health score" })).toHaveAttribute("aria-valuenow", "72")
-    fireEvent.click(screen.getByRole("button", { name: /increase score/i }))
-    expect(screen.getByRole("meter", { name: "Health score" })).toHaveAttribute("aria-valuenow", "77")
+    const wrap = container.querySelector("[data-autoplay]")
+    // The jsdom setup reports prefers-reduced-motion, so the loop is static.
+    expect(wrap?.getAttribute("data-autoplay")).toBe("static")
+    fireEvent.pointerDown(wrap as Element)
+    expect(wrap?.getAttribute("data-autoplay")).toBe("handed-over")
+    expect(screen.getByRole("meter", { name: "Health score" })).toHaveAttribute("aria-valuenow", "72")
   })
 })

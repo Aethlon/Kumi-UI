@@ -38,3 +38,7 @@ Error-rate bar against an SLO threshold, where lower is better, with error and r
 - Do keep threshold tones spare: brand normally, amber near a limit, rose only past it.
 - Don't convey state by colour alone; the footer text always restates it.
 - Don't use more than one of these bars to represent the same underlying number.
+
+## Interaction upgrade
+
+- The fill tweens width/background over 500ms `--ease-smooth` (instant under reduced motion); the footer pairs a tone dot with printed counts or the within/over-threshold word. The example autoplays rate values every 2.6s and hands over when the stepper is used.

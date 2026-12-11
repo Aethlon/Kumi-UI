@@ -58,3 +58,9 @@ export default function Example() {
 
 - Do pass meaningful `alt` text, or hide a decorative image with `alt=""`.
 - Don't convey the crop by coordinates alone — the box itself is the control.
+
+## Interaction
+
+- Dragging is honest: while the pointer is down the crop box follows 1:1 with no transition (\data-dragging\, grabbing cursor); keyboard steps and aspect changes tween \left/top/width/height\ for 200ms on \--ease-smooth\ when released.
+- Aspect buttons and Reset are 44px touch targets with press feedback; the percentage readout is the printed state, announced politely.
+- The example autoplays the crop box easing between rects every 2.6s, pausing on hover/focus and handing over permanently the moment the box is grabbed.

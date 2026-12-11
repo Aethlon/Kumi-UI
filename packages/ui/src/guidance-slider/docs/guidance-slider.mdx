@@ -49,6 +49,11 @@ export default function Demo() {
 - Inherits full Base UI `<Slider>` ARIA `role="slider"`, `aria-valuemin`, `aria-valuemax`, `aria-valuenow`, and arrow/PageUp/PageDown step behavior.
 - Tabular numeric readout prevents layout jitter while scrubbing.
 
+## Motion & examples
+
+- The behaviour band pops once when it changes; its brand dot always rides with the printed band word. Disabled state dims the control and sets `data-disabled`.
+- The example cycles guidance presets every 2.6s, pausing on hover/focus and handing over permanently on first interaction; it stays static under reduced motion.
+
 ## Related
 
 - `steps-slider` for inference step count pairing.

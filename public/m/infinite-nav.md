@@ -27,6 +27,12 @@ Sentinel-driven loading for append feeds, with a manual fallback button that alw
 - The fallback button is a real, keyboard-reachable Button; loading is announced via a polite live region.
 - The spinner uses `motion-safe:animate-spin`, so reduced-motion users see a static glyph.
 
+## Motion
+
+- The fallback button is a shared `Button`, so it carries the standard press tween, focus ring and 44px coarse-pointer height.
+- The loading status and the end-of-results label enter with `s02-pop-in` instead of swapping instantly; the spinner is `motion-safe:animate-spin`.
+- Under `prefers-reduced-motion` the pops collapse to the end state and the spinner renders static.
+
 ## Do / Don't
 
 - Do guard your own loader against double-fires; the component already ignores triggers while `loading` or `!hasMore`.

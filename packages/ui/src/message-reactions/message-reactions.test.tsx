@@ -69,6 +69,20 @@ describe("MessageReactions", () => {
     expect(count?.className).toContain("s02-check-pop")
   })
 
+  it("keeps the small chip at a 44px touch height on small screens", () => {
+    const classes = messageReactionChipVariants({ active: false, size: "sm" })
+    expect(classes).toContain("min-h-11")
+    expect(classes).toContain("sm:min-h-6")
+  })
+
+  it("example hands over permanently on first pointer interaction", () => {
+    const { container } = render(<Example />)
+    const host = container.firstElementChild as HTMLElement
+    expect(host.getAttribute("data-autoplay")).toBe("static")
+    fireEvent.pointerDown(host)
+    expect(host.getAttribute("data-autoplay")).toBe("handed-over")
+  })
+
   it("example toggle updates the count", () => {
     render(<Example />)
     fireEvent.click(screen.getByRole("button", { name: /celebrate, 2 reactions/ }))

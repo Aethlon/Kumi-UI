@@ -33,9 +33,12 @@ describe("CommentThreadPro", () => {
   it("posts a reply from the interactive example", () => {
     render(<CommentThreadProExample />)
     fireEvent.click(screen.getByRole("button", { name: "Reply to Priya Nair" }))
+    expect(document.querySelector('[data-slot="comment-reply-composer"]')?.getAttribute("data-open")).toBe("true")
+    expect(screen.getByRole("button", { name: "Cancel reply to Priya Nair" }).getAttribute("aria-expanded")).toBe("true")
     const composer = screen.getByLabelText("Reply to Priya Nair")
     fireEvent.change(composer, { target: { value: "Looks good now, thanks!" } })
     fireEvent.click(screen.getByRole("button", { name: "Post reply" }))
+    expect(screen.getByRole("button", { name: "Reply to Priya Nair" }).className).toContain("min-h-11")
     expect(screen.getByText("Looks good now, thanks!")).toBeTruthy()
     expect(screen.getByText("4 COMMENTS")).toBeTruthy()
   })

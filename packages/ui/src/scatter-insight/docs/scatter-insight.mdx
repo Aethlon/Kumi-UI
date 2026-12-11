@@ -30,7 +30,8 @@ Scatter plot with a fitted trend line, selectable points and an insight callout.
 - Interactive controls are native buttons/inputs or the shared Switch, with visible focus rings and `aria-pressed`/`aria-checked` state.
 - Values use `font-dotmatrix` with tabular numbers; body text stays `font-normal` at 390px and up.
 - Width/opacity transitions are eased tweens that collapse under `prefers-reduced-motion`.
-- Points are focusable (`role=button` in the SVG) and mirrored by selector chips and a screen-reader list; the selected point is named in the callout readout.
+- Points are focusable (`role=button` in the SVG, Enter/Space to select) and mirrored by selector chips (44px touch targets) and a screen-reader list; the selected point is named in the callout readout.
+- Points fade in once on mount with a capped stagger (≤300ms total) and the trend line fades in behind them; under `prefers-reduced-motion` the final plot renders immediately.
 - Highlighted points use the amber telemetry token sparingly; the trend line is dashed brand.
 
 ## Do / Don't

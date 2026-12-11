@@ -42,6 +42,8 @@ function PlanPicker({
             <div
               key={plan.value}
               data-slot="plan-picker-card"
+              data-selected={isSelected || undefined}
+              data-disabled={planDisabled || undefined}
               onClick={(e) => {
                 if ((e.target as HTMLElement).closest("[data-slot=radio-group-item]")) return
                 select(plan.value, plan.disabled)
@@ -95,7 +97,13 @@ function PlanPicker({
         })}
       </RadioGroup>
       {selectedPlan ? (
-        <p role="status" className="font-dotmatrix text-xs text-muted-foreground">
+        <p
+          key={current}
+          role="status"
+          data-slot="plan-picker-readout"
+          className="s02-pop-in w-fit font-dotmatrix text-xs text-muted-foreground"
+          style={{ animationDuration: "200ms" }}
+        >
           SELECTED: {selectedPlan.title.toUpperCase()}
           {selectedPlan.price !== undefined
             ? ` · ${typeof selectedPlan.price === "number" ? `$${selectedPlan.price}` : selectedPlan.price}`

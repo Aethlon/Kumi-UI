@@ -1,4 +1,4 @@
-import { act, fireEvent, render, screen } from "@testing-library/react"
+import { fireEvent, render, screen } from "@testing-library/react"
 import { afterEach, describe, expect, it, vi } from "vitest"
 
 import { LogStream } from "./log-stream"
@@ -20,9 +20,12 @@ describe("LogStream", () => {
 
   it("toggles pause and reports it", () => {
     const onPausedChange = vi.fn()
-    render(<LogStream lines={LINES} onPausedChange={onPausedChange} />)
+    const { container } = render(<LogStream lines={LINES} onPausedChange={onPausedChange} />)
     const button = screen.getByRole("button", { name: "Pause" })
     expect(button.getAttribute("aria-pressed")).toBe("false")
+    const indicator = container.querySelector("[data-live-indicator]")
+    expect(indicator?.getAttribute("data-live-indicator")).toBe("live")
+    expect(indicator?.className).toContain("s02-breathe")
     fireEvent.click(button)
     expect(onPausedChange).toHaveBeenCalledWith(true)
   })
@@ -38,17 +41,24 @@ describe("LogStreamExample", () => {
     vi.useRealTimers()
   })
 
-  it("appends lines on a timer and freezes while paused", () => {
-    vi.useFakeTimers()
-    render(<Example />)
-    act(() => {
-      vi.advanceTimersByTime(1200)
-    })
+  it("renders a representative static seed under reduced motion", () => {
+    const { container } = render(<Example />)
+    expect(container.querySelector('[data-autoplay="static"]')).toBeTruthy()
     expect(screen.getByText("worker-3 connected to queue")).toBeTruthy()
+    expect(screen.getByText("job #A013F finished in 412ms")).toBeTruthy()
+  })
+
+  it("hands over permanently on interaction", () => {
+    const { container } = render(<Example />)
+    const stage = container.querySelector("[data-autoplay]")
+    fireEvent.pointerDown(stage as Element)
+    expect(stage?.getAttribute("data-autoplay")).toBe("handed-over")
+  })
+
+  it("pauses from the example pause control", () => {
+    render(<Example />)
     fireEvent.click(screen.getByRole("button", { name: "Pause" }))
-    act(() => {
-      vi.advanceTimersByTime(3600)
-    })
-    expect(screen.getAllByText("worker-3 connected to queue").length).toBe(1)
+    expect(screen.getByText("Paused")).toBeTruthy()
+    expect(screen.getByRole("button", { name: "Resume" }).getAttribute("aria-pressed")).toBe("true")
   })
 })

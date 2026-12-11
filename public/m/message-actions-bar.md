@@ -37,6 +37,7 @@ The bar is a labelled toolbar; every action is a real button with a visible focu
 
 - Optional `onLongPress`: holding the bar for 500ms pins it open (`data-pinned-open`) and fires the callback, with a brand progress hairline under the bar while pressing. Hover/focus reveal (desktop) and always-visible touch layout remain the equivalents; `Shift+F10` / ContextMenu on the focused bar pin it too, Escape cancels a hold, and the click after a committed hold is swallowed.
 - Reply copies the shared 120ms press polish (scale 0.98) and a 44px touch target; copy/feedback polish comes from `MessageActions`.
+- When `onLongPress` makes the bar itself tabbable, it carries the shared `focus-visible:ring-3` ring so the hold shortcut is keyboard-discoverable.
 
 ## When to use
 

@@ -9,7 +9,7 @@
   "status": "stable",
   "files": [
     {
-      "path": "packages/ui/src/intelligence/memory-graph/memory-graph.tsx",
+      "path": "packages/ui/src/memory-graph/memory-graph.tsx",
       "type": "registry:ui"
     }
   ],

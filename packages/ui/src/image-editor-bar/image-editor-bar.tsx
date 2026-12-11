@@ -137,7 +137,7 @@ function ImageEditorBar({
               aria-pressed={tool.toggle ? isActive : undefined}
               aria-label={tool.label}
               onClick={() => press(tool)}
-              className="shrink-0"
+              className="min-h-11 min-w-11 shrink-0 px-2.5 active:scale-[0.98] motion-reduce:active:scale-100"
             >
               {icon}
               <span className="hidden md:inline">{tool.label}</span>
@@ -167,13 +167,19 @@ function ImageEditorBar({
               size="sm"
               aria-label="Reset edits"
               onClick={onReset}
+              className="min-h-11 active:scale-[0.98] motion-reduce:active:scale-100"
             >
               <ArrowCounterClockwise size={16} weight="light" />
               <span className="hidden sm:inline">Reset</span>
             </Button>
           ) : null}
           {showApply ? (
-            <Button variant="default" size="sm" onClick={onApply}>
+            <Button
+              variant="default"
+              size="sm"
+              onClick={onApply}
+              className="min-h-11 active:scale-[0.98] motion-reduce:active:scale-100"
+            >
               <Check size={16} weight="light" />
               {applyLabel}
             </Button>

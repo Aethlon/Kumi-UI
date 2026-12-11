@@ -38,3 +38,7 @@ The active density is exposed as `data-density` on the root.
 
 - Do default to comfortable for reading-heavy tables.
 - Don't set density as a variant and a prop at once — the prop wins.
+
+## Interaction upgrade
+
+- Density switches are 44px targets with press feedback; density itself changes padding instantly (no layout animation). Status badges pair a reactive-hue dot with the printed status word. The example autoplays the density toggle every 2.6s until interacted with.

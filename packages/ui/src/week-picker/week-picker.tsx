@@ -80,46 +80,53 @@ function WeekPicker({
 
   const btnClass = (active: boolean) =>
     cn(
-      "inline-flex h-9 min-w-9 items-center justify-center rounded-lg px-1 font-dotmatrix text-xs outline-none transition-[background-color,color,transform] duration-150 ease-[var(--ease-snappy)] motion-reduce:transition-none focus-visible:ring-3 focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50",
+      "inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg px-1 font-dotmatrix text-xs outline-none transition-[background-color,color,transform] duration-150 ease-[var(--ease-snappy)] focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-[0.98] motion-reduce:transition-none motion-reduce:active:scale-100 disabled:pointer-events-none disabled:opacity-50 sm:min-h-9 sm:min-w-9",
       active
         ? "bg-brand text-brand-foreground"
         : "text-muted-foreground hover:bg-accent hover:text-foreground",
     )
+
+  const navBtnClass =
+    "inline-flex size-11 shrink-0 items-center justify-center rounded-lg text-muted-foreground outline-none transition-[background-color,color,transform] duration-150 ease-[var(--ease-snappy)] hover:bg-accent hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-[0.98] motion-reduce:active:scale-100 disabled:pointer-events-none disabled:opacity-50 sm:size-9"
 
   return (
     <div data-slot="week-picker" className={cn(weekPickerVariants({ variant, size }), className)} {...props}>
       <div className="flex items-baseline justify-between gap-2">
         <span id={`${groupId}-label`} className="text-xs font-normal text-muted-foreground">{label}</span>
         <span aria-live="polite" className="font-dotmatrix text-xs text-muted-foreground">
-          W{String(current.week).padStart(2, "0")} / {current.year}
+          <span
+            key={`${current.year}-W${current.week}`}
+            className="s02-pop-in inline-block motion-reduce:animate-none"
+          >
+            W{String(current.week).padStart(2, "0")} / {current.year}
+          </span>
         </span>
       </div>
       <div className="flex items-center gap-1.5">
-        <button type="button" aria-label="Previous week" disabled={disabled} onClick={() => stepWeek(-1)}
-          className="inline-flex size-8 shrink-0 items-center justify-center rounded-lg text-muted-foreground outline-none transition-colors duration-150 ease-[var(--ease-snappy)] hover:bg-accent hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50">
+        <button type="button" aria-label="Previous week" disabled={disabled} onClick={() => stepWeek(-1)} className={navBtnClass}>
           <ChevronLeftIcon aria-hidden />
         </button>
         <NativeSelect
           value={String(current.year)}
           disabled={disabled}
           aria-label="Year"
-          className="flex-1 [&>select]:w-full"
+          className="flex-1 [&>select]:min-h-11 [&>select]:w-full sm:[&>select]:min-h-9"
           onChange={(e) => select({ year: Number(e.target.value), week: current.week })}
         >
           {years.map((y) => (
             <NativeSelectOption key={y} value={String(y)}>{y}</NativeSelectOption>
           ))}
         </NativeSelect>
-        <button type="button" aria-label="Next week" disabled={disabled} onClick={() => stepWeek(1)}
-          className="inline-flex size-8 shrink-0 items-center justify-center rounded-lg text-muted-foreground outline-none transition-colors duration-150 ease-[var(--ease-snappy)] hover:bg-accent hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50">
+        <button type="button" aria-label="Next week" disabled={disabled} onClick={() => stepWeek(1)} className={navBtnClass}>
           <ChevronRightIcon aria-hidden />
         </button>
       </div>
       <div
+        key={current.year}
         role="radiogroup"
         aria-labelledby={`${groupId}-label`}
         onKeyDown={handleGridKeyDown}
-        className="grid max-h-44 grid-cols-7 gap-1 overflow-y-auto pr-0.5 sm:grid-cols-9"
+        className="s02-pop-in grid max-h-48 grid-cols-7 gap-1 overflow-y-auto overscroll-contain pr-0.5 motion-reduce:animate-none sm:grid-cols-9"
       >
         {weeks.map((week) => {
           const active = week === current.week

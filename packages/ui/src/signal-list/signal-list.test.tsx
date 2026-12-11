@@ -3,6 +3,7 @@ import { afterEach, describe, expect, it, vi } from "vitest"
 
 import { SignalList } from "./signal-list"
 import { signalListRowVariants } from "./signal-list.variants"
+import Example from "./examples/signal-list"
 
 const ITEMS = [
   {
@@ -42,6 +43,24 @@ describe("SignalList", () => {
   it("renders the empty state", () => {
     render(<SignalList items={[]} emptyLabel="All quiet." />)
     expect(screen.getByText("All quiet.")).toBeTruthy()
+  })
+
+  it("spells the status word out for assistive tech, not colour alone", () => {
+    render(<SignalList items={ITEMS} />)
+    const row = screen.getByRole("button", { name: /checkout latency/i })
+    expect(row.textContent).toContain("healthy")
+    const warningRow = screen.getByRole("button", { name: /error rate/i })
+    expect(warningRow.textContent).toContain("warning")
+  })
+
+  it("living example is static under reduced motion and hands over on interaction", () => {
+    const { container } = render(<Example />)
+    const stage = container.querySelector("[data-autoplay]")
+    // tests/setup.ts reports prefers-reduced-motion in jsdom, so the loop is static there.
+    expect(stage?.getAttribute("data-autoplay")).toBe("static")
+    fireEvent.click(screen.getByRole("button", { name: /queue depth/i }))
+    expect(screen.getByText(/Selected: s4/)).toBeTruthy()
+    expect(stage?.getAttribute("data-autoplay")).toBe("handed-over")
   })
 
   it("row variants include hover and selected treatments", () => {

@@ -22,6 +22,8 @@ function RadioCard({
   return (
     <div
       data-slot="radio-card"
+      data-checked={isChecked || undefined}
+      data-disabled={disabled || undefined}
       onClick={(e) => {
         if ((e.target as HTMLElement).closest("[data-slot=radio-group-item]")) return
         select()
@@ -53,6 +55,15 @@ function RadioCard({
         ) : null}
       </span>
       <span className="flex shrink-0 items-center gap-2">
+        <span
+          aria-hidden={!isChecked || undefined}
+          className={cn(
+            "font-dotmatrix text-xs text-brand transition-[opacity,transform] duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none",
+            isChecked ? "translate-x-0 opacity-100" : "-translate-x-1 opacity-0",
+          )}
+        >
+          Selected
+        </span>
         {meta ? (
           <span className="font-dotmatrix text-xs text-muted-foreground">{meta}</span>
         ) : null}

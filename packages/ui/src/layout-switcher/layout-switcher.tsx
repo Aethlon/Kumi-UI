@@ -61,7 +61,7 @@ function LayoutSwitcher({
             value={optionValue}
             aria-label={optionLabel}
             title={optionLabel}
-            className="focus-visible:ring-3 focus-visible:ring-ring/50"
+            className="min-w-11 focus-visible:ring-3 focus-visible:ring-ring/50 aria-pressed:text-brand sm:min-w-0"
           >
             <Icon size={16} weight="light" aria-hidden />
             {iconOnly ? <span className="sr-only">{optionLabel}</span> : optionLabel}

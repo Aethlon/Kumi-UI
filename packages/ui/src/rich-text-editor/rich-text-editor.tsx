@@ -31,6 +31,7 @@ function RichTextEditor({
   const fieldId = id ?? `rich-${generatedId}`
   const toolbarId = `${fieldId}-toolbar`
   const [internal, setInternal] = React.useState(defaultValue)
+  const [activeFormat, setActiveFormat] = React.useState<string | null>(null)
   const areaRef = React.useRef<HTMLTextAreaElement | null>(null)
   const current = value ?? internal
 
@@ -41,8 +42,16 @@ function RichTextEditor({
     onValueChange?.(next)
   }
 
-  function apply(transform: (selected: string) => string, fallback: string) {
+  const toolbarButtonClass =
+    "min-h-11 min-w-11 touch-manipulation transition-[background-color,color,transform] duration-150 ease-[var(--ease-snappy)] active:scale-[0.98] motion-reduce:transition-none sm:min-h-9 sm:min-w-9"
+
+  function formatButtonClass(format: string, extra?: string) {
+    return cn(toolbarButtonClass, activeFormat === format && "bg-accent text-foreground", extra)
+  }
+
+  function apply(transform: (selected: string) => string, fallback: string, format?: string) {
     if (disabled) return
+    if (format) setActiveFormat(format)
     const area = areaRef.current
     const start = area?.selectionStart ?? current.length
     const end = area?.selectionEnd ?? start
@@ -60,10 +69,10 @@ function RichTextEditor({
   }
 
   const wrapTag = (tag: string, fallback: string, attrs = "") =>
-    apply((sel) => `<${tag}${attrs}>${sel}</${tag}>`, fallback)
+    apply((sel) => `<${tag}${attrs}>${sel}</${tag}>`, fallback, tag)
 
   return (
-    <div data-slot="rich-text-editor" className={cn(richTextEditorVariants({ variant, size }), className)} {...props}>
+    <div data-slot="rich-text-editor" data-word-count={words} data-last-format={activeFormat ?? undefined} className={cn(richTextEditorVariants({ variant, size }), className)} {...props}>
       <div className="flex flex-wrap items-center justify-between gap-2">
         <label htmlFor={fieldId} className="text-xs font-normal text-muted-foreground">
           {label}
@@ -74,31 +83,31 @@ function RichTextEditor({
       </div>
 
       <div id={toolbarId} role="toolbar" aria-label="Rich text formatting" className="flex flex-wrap items-center gap-1">
-        <Button type="button" variant="ghost" size="xs" disabled={disabled} aria-label="Bold" onClick={() => wrapTag("strong", "bold text")}>
+        <Button type="button" variant="ghost" size="xs" disabled={disabled} aria-label="Bold" aria-pressed={activeFormat === "strong"} onClick={() => wrapTag("strong", "bold text")} className={formatButtonClass("strong")}>
           B
         </Button>
-        <Button type="button" variant="ghost" size="xs" disabled={disabled} aria-label="Italic" onClick={() => wrapTag("em", "italic text")} className="italic">
+        <Button type="button" variant="ghost" size="xs" disabled={disabled} aria-label="Italic" aria-pressed={activeFormat === "em"} onClick={() => wrapTag("em", "italic text")} className={formatButtonClass("em", "italic")}>
           I
         </Button>
-        <Button type="button" variant="ghost" size="xs" disabled={disabled} aria-label="Underline" onClick={() => wrapTag("u", "underlined text")} className="underline">
+        <Button type="button" variant="ghost" size="xs" disabled={disabled} aria-label="Underline" aria-pressed={activeFormat === "u"} onClick={() => wrapTag("u", "underlined text")} className={formatButtonClass("u", "underline")}>
           U
         </Button>
-        <Button type="button" variant="ghost" size="xs" disabled={disabled} aria-label="Heading" onClick={() => wrapTag("h2", "Heading")}>
+        <Button type="button" variant="ghost" size="xs" disabled={disabled} aria-label="Heading" aria-pressed={activeFormat === "h2"} onClick={() => wrapTag("h2", "Heading")} className={formatButtonClass("h2")}>
           H2
         </Button>
-        <Button type="button" variant="ghost" size="xs" disabled={disabled} aria-label="Paragraph" onClick={() => wrapTag("p", "Paragraph text")}>
+        <Button type="button" variant="ghost" size="xs" disabled={disabled} aria-label="Paragraph" aria-pressed={activeFormat === "p"} onClick={() => wrapTag("p", "Paragraph text")} className={formatButtonClass("p")}>
           P
         </Button>
-        <Button type="button" variant="ghost" size="xs" disabled={disabled} aria-label="Bulleted list" onClick={() => apply((sel) => `<ul><li>${sel}</li></ul>`, "List item")}>
-          <ListBullets data-icon="inline-start" aria-hidden />
+        <Button type="button" variant="ghost" size="xs" disabled={disabled} aria-label="Bulleted list" aria-pressed={activeFormat === "ul"} onClick={() => apply((sel) => `<ul><li>${sel}</li></ul>`, "List item", "ul")} className={formatButtonClass("ul")}>
+          <ListBullets size={16} weight="light" data-icon="inline-start" aria-hidden />
           List
         </Button>
-        <Button type="button" variant="ghost" size="xs" disabled={disabled} aria-label="Inline code" onClick={() => wrapTag("code", "code")}>
-          <CodeIcon data-icon="inline-start" aria-hidden />
+        <Button type="button" variant="ghost" size="xs" disabled={disabled} aria-label="Inline code" aria-pressed={activeFormat === "code"} onClick={() => wrapTag("code", "code")} className={formatButtonClass("code")}>
+          <CodeIcon size={16} weight="light" data-icon="inline-start" aria-hidden />
           Code
         </Button>
-        <Button type="button" variant="ghost" size="xs" disabled={disabled} aria-label="Link" onClick={() => wrapTag("a", "link text", ' href="https://"')}>
-          <LinkSimple data-icon="inline-start" aria-hidden />
+        <Button type="button" variant="ghost" size="xs" disabled={disabled} aria-label="Link" aria-pressed={activeFormat === "a"} onClick={() => wrapTag("a", "link text", ' href="https://"')} className={formatButtonClass("a")}>
+          <LinkSimple size={16} weight="light" data-icon="inline-start" aria-hidden />
           Link
         </Button>
       </div>
@@ -111,7 +120,10 @@ function RichTextEditor({
         placeholder={placeholder}
         rows={rows}
         aria-describedby={`${toolbarId} ${fieldId}-hint`}
-        onChange={(event) => set(event.target.value)}
+        onChange={(event) => {
+          setActiveFormat(null)
+          set(event.target.value)
+        }}
       />
       <p id={`${fieldId}-hint`} className="text-xs font-normal text-muted-foreground">
         Select text, then use the toolbar to wrap it in markup. The value stays plain text you can sanitize downstream.

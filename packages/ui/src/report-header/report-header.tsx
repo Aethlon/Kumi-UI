@@ -31,6 +31,14 @@ const STATUS_LABEL: Record<ReportHeaderStatus, string> = {
   draft: "Draft",
 }
 
+/* Status tint lives on the badge (the indicator) only; the printed
+   Ready / Processing / Draft word always carries the meaning. */
+const STATUS_TINT: Record<ReportHeaderStatus, string> = {
+  ready: "border-rx-emerald/30 bg-rx-emerald/15 text-rx-emerald",
+  processing: "border-rx-sky/30 bg-rx-sky/15 text-rx-sky",
+  draft: "border-border/35 bg-muted/50 text-muted-foreground",
+}
+
 function ReportHeader({
   title,
   subtitle,
@@ -83,7 +91,10 @@ function ReportHeader({
             </Badge>
             <Badge
               variant={STATUS_BADGE[status]}
-              className="shrink-0 font-dotmatrix text-[0.6rem] tracking-widest uppercase"
+              className={cn(
+                "shrink-0 font-dotmatrix text-[0.6rem] tracking-widest uppercase transition-colors duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none",
+                STATUS_TINT[status],
+              )}
             >
               {STATUS_LABEL[status]}
             </Badge>
@@ -113,7 +124,7 @@ function ReportHeader({
                 size="sm"
                 variant="secondary"
                 onClick={() => run("shared", onShare)}
-                className="min-h-10 gap-1.5 sm:min-h-7"
+                className="min-h-11 gap-1.5 sm:min-h-7"
               >
                 <ShareNetwork size={12} weight="light" aria-hidden data-icon="inline-start" />
                 {shareLabel}
@@ -125,7 +136,7 @@ function ReportHeader({
                 size="sm"
                 variant="ghost"
                 onClick={() => run("downloaded", onDownload)}
-                className="min-h-10 gap-1.5 sm:min-h-7"
+                className="min-h-11 gap-1.5 sm:min-h-7"
               >
                 <DownloadSimple size={12} weight="light" aria-hidden data-icon="inline-start" />
                 {downloadLabel}
@@ -137,7 +148,7 @@ function ReportHeader({
                 size="sm"
                 variant="ghost"
                 onClick={() => run("printed", onPrint)}
-                className="min-h-10 gap-1.5 sm:min-h-7"
+                className="min-h-11 gap-1.5 sm:min-h-7"
               >
                 <Printer size={12} weight="light" aria-hidden data-icon="inline-start" />
                 {printLabel}
@@ -149,8 +160,9 @@ function ReportHeader({
 
       {lastAction ? (
         <p
+          key={lastAction}
           role="status"
-          className="font-dotmatrix text-[0.65rem] tracking-widest text-muted-foreground uppercase"
+          className="font-dotmatrix text-[0.65rem] tracking-widest text-muted-foreground uppercase motion-safe:animate-[s02-fade-in_180ms_var(--ease-snappy)_both]"
         >
           Last action · {lastAction}
         </p>

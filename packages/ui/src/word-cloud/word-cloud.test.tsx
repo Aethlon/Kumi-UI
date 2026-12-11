@@ -29,6 +29,17 @@ describe("WordCloud", () => {
     expect(document.querySelector('[data-slot="word-cloud-weight"]')?.textContent).toBe("18")
   })
 
+  it("gives every word a 44px eased press target with a focus lift equivalent", () => {
+    render(<WordCloud words={words} />)
+    const word = screen.getByRole("button", { name: /telemetry/ })
+    expect(word.className).toContain("min-h-11")
+    expect(word.className).toContain("active:scale-[0.98]")
+    expect(word.className).toContain("ease-[var(--ease-snappy)]")
+    const inner = word.firstElementChild
+    expect(inner?.className).toContain("group-focus-visible:-translate-y-px")
+    expect(inner?.className).toContain("group-hover:-translate-y-px")
+  })
+
   it("renders an empty state with no words", () => {
     render(<WordCloud words={[]} />)
     expect(screen.getByText("No words to display.")).toBeTruthy()

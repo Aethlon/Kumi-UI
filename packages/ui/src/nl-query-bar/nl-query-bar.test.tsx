@@ -28,6 +28,15 @@ describe("NlQueryBar", () => {
     expect(screen.getAllByText("Churn by segment")).toHaveLength(2)
   })
 
+  it("keeps the typed value editable after asking", () => {
+    render(<NlQueryBar defaultValue="Revenue by quarter" />)
+    fireEvent.click(screen.getByRole("button", { name: /Ask/ }))
+    const input = screen.getByLabelText("Ask in plain language") as HTMLInputElement
+    expect(input.value).toBe("Revenue by quarter")
+    fireEvent.change(input, { target: { value: "Churn by segment" } })
+    expect(input.value).toBe("Churn by segment")
+  })
+
   it("disables Ask while empty or loading", () => {
     const { rerender } = render(<NlQueryBar />)
     expect(screen.getByRole("button", { name: /Ask/ }).hasAttribute("disabled")).toBe(true)
@@ -42,5 +51,14 @@ describe("NlQueryBar example", () => {
     render(<Example />)
     fireEvent.click(screen.getByRole("button", { name: "Revenue by quarter" }))
     expect(screen.getByText("128 rows")).toBeTruthy()
+  })
+
+  it("living example is static under reduced motion and hands over on pointer interaction", async () => {
+    const { default: Example } = await import("./examples/nl-query-bar")
+    const { container } = render(<Example />)
+    const stage = container.querySelector("[data-autoplay]")
+    expect(stage?.getAttribute("data-autoplay")).toBe("static")
+    fireEvent.pointerDown(stage as Element)
+    expect(stage?.getAttribute("data-autoplay")).toBe("handed-over")
   })
 })

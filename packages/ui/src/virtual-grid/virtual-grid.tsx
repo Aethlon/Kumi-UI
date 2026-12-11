@@ -45,8 +45,17 @@ function VirtualGrid({
   const showingFrom = rows.length === 0 ? 0 : start + 1
   const showingTo = end
 
+  const windowPercent = rows.length > 0 ? Math.min(100, (end / rows.length) * 100) : 0
+
   return (
-    <div data-slot="virtual-grid" className={cn(virtualGridVariants({ variant }), className)} {...props}>
+    <div
+      data-slot="virtual-grid"
+      data-start={start}
+      data-end={end}
+      data-total={rows.length}
+      className={cn(virtualGridVariants({ variant }), className)}
+      {...props}
+    >
       <div
         ref={containerRef}
         role="region"
@@ -84,8 +93,13 @@ function VirtualGrid({
                     <TableCell colSpan={columns.length} style={{ height: topSpacer }} className="p-0 align-top" />
                   </TableRow>
                 ) : null}
-                {visibleRows.map((row) => (
-                  <TableRow key={row.id} style={{ height: rowHeight }}>
+                {visibleRows.map((row, rowIndex) => (
+                  <TableRow
+                    key={row.id}
+                    data-row-index={start + rowIndex}
+                    style={{ height: rowHeight }}
+                    className="transition-colors duration-150 ease-[var(--ease-snappy)] motion-reduce:transition-none"
+                  >
                     {columns.map((column) => (
                       <TableCell
                         key={column.key}
@@ -107,12 +121,19 @@ function VirtualGrid({
           </TableBody>
         </Table>
       </div>
-      <div className="border-t border-border/35 px-3 py-2" aria-live="polite">
-        <span className="font-dotmatrix text-xs text-muted-foreground">
+      <div className="flex items-center gap-3 border-t border-border/35 px-3 py-2" aria-live="polite">
+        <span className="min-w-0 truncate font-dotmatrix text-xs text-muted-foreground">
           {(labels?.showing ?? "Showing {from}\u2013{to} of {total} rows")
             .replace("{from}", String(showingFrom))
             .replace("{to}", String(showingTo))
             .replace("{total}", String(rows.length))}
+        </span>
+        <span aria-hidden className="h-1 min-w-10 flex-1 overflow-hidden rounded-full bg-muted">
+          <span
+            data-slot="virtual-grid-progress"
+            className="block h-full rounded-full bg-brand transition-[width] duration-300 ease-[var(--ease-smooth)] motion-reduce:transition-none"
+            style={{ width: `${windowPercent}%` }}
+          />
         </span>
       </div>
     </div>

@@ -36,6 +36,12 @@ import { ForecastPanel } from "@kumi/ui/forecast-panel"
 - Width transitions are eased tweens and collapse under `prefers-reduced-motion` (`motion-reduce:transition-none`).
 - Scores, confidence, IDs and counts use `font-dotmatrix` with tabular numbers; body text stays `font-normal`. No `font-bold`.
 
+## Motion & touch
+
+- Interval rows stage in once with `s02-list-in` (≤300ms); each range band and value marker tweens `left`/`width` 500ms `--ease-smooth` with a 60ms stagger capped at 240ms when points change.
+- `--brand` lives only on the band/marker beside the printed value, range and confidence badge. Nothing is hover-only and the panel fits 390px.
+- The example autoplays a calm 2.6s cycle between the 7-day and 30-day horizons, pauses on hover/focus, hands over permanently on interaction, and stays static under `prefers-reduced-motion`.
+
 ## Do / Don't
 
 - Do keep risk and severity tones spare (`--rx-*` only for the level signal) and always restate the level as text.

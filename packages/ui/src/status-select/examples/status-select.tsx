@@ -2,25 +2,56 @@ import * as React from "react"
 
 import { StatusSelect } from "@kumi/ui/status-select"
 
+const STATUS_STAGES = ["queued", "running", "waiting", "done"] as const
+
+/* Living preview: a calm autoplay of the primary state change. It pauses on
+   hover/focus, hands over permanently on the first user interaction, and
+   stays static under prefers-reduced-motion. */
+function useLivingLoop(step: () => void, intervalMs = 2600) {
+  const [paused, setPaused] = React.useState(false)
+  const [handedOver, setHandedOver] = React.useState(false)
+  const stepRef = React.useRef(step)
+  stepRef.current = step
+  const reduceMotion =
+    typeof window !== "undefined" &&
+    !!window.matchMedia?.("(prefers-reduced-motion: reduce)").matches
+
+  React.useEffect(() => {
+    if (paused || handedOver || reduceMotion) return
+    const timer = window.setInterval(() => stepRef.current(), intervalMs)
+    return () => window.clearInterval(timer)
+  }, [paused, handedOver, reduceMotion, intervalMs])
+
+  return {
+    "data-autoplay": handedOver
+      ? "handed-over"
+      : reduceMotion
+        ? "static"
+        : paused
+          ? "paused"
+          : "on",
+    onMouseEnter: () => setPaused(true),
+    onMouseLeave: () => setPaused(false),
+    onFocus: () => setPaused(true),
+    onBlur: () => setPaused(false),
+    onPointerDown: () => setHandedOver(true),
+    onKeyDown: () => setHandedOver(true),
+  }
+}
+
 export default function StatusSelectExample() {
   const [value, setValue] = React.useState<string | null>("running")
-  const [second, setSecond] = React.useState<string | null>(null)
+  const stageRef = React.useRef(1)
+  const loop = useLivingLoop(() => {
+    stageRef.current = (stageRef.current + 1) % STATUS_STAGES.length
+    setValue(STATUS_STAGES[stageRef.current])
+  })
 
   return (
-    <div className="grid w-full max-w-sm gap-5">
-      <StatusSelect
-        label="Run status"
-        value={value}
-        onValueChange={setValue}
-      />
-      <StatusSelect
-        label="Secondary status"
-        placeholder="Pick one"
-        value={second}
-        onValueChange={setSecond}
-      />
+    <div {...loop} className="grid w-full max-w-sm gap-4">
+      <StatusSelect label="Run status" value={value} onValueChange={setValue} />
       <p className="font-dotmatrix text-xs text-muted-foreground" aria-live="polite">
-        PRIMARY / {(value ?? "NONE").toUpperCase()} · SECOND / {(second ?? "NONE").toUpperCase()}
+        PRIMARY / {(value ?? "NONE").toUpperCase()}
       </p>
     </div>
   )

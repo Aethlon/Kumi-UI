@@ -7,7 +7,7 @@ import { terminalTabsVariants, type TerminalTabsVariantProps } from "./terminal-
 import type { TerminalTabsProps, TerminalTabStatus } from "./terminal-tabs.types"
 
 const STATUS_DOT: Record<TerminalTabStatus, string> = {
-  running: "bg-rx-emerald motion-safe:animate-pulse",
+  running: "s02-breathe bg-rx-emerald",
   idle: "bg-muted-foreground/50",
   error: "bg-rx-rose",
 }
@@ -57,7 +57,7 @@ function TerminalTabs({
       role="tablist"
       aria-label="Terminal sessions"
       onKeyDown={handleKeyDown}
-      className={cn(terminalTabsVariants({ variant, size }), className)}
+      className={cn(terminalTabsVariants({ variant, size }), "overscroll-contain", className)}
       {...props}
     >
       {tabs.map((tab) => {
@@ -82,7 +82,7 @@ function TerminalTabs({
               aria-selected={selected}
               tabIndex={selected ? 0 : -1}
               onClick={() => select(tab.id)}
-              className="inline-flex min-h-7 max-w-44 items-center gap-1.5 rounded-lg py-1.5 pr-1.5 pl-2.5 font-normal whitespace-nowrap outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
+              className="inline-flex min-h-11 max-w-44 items-center gap-1.5 rounded-lg py-1.5 pr-1.5 pl-2.5 font-normal whitespace-nowrap transition-[background-color,color,transform] duration-150 ease-[var(--ease-snappy)] outline-none focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-[0.98] motion-reduce:transition-none"
             >
               {tab.status ? (
                 <span aria-hidden className={cn("size-1.5 shrink-0 rounded-full", STATUS_DOT[tab.status])} />
@@ -101,7 +101,7 @@ function TerminalTabs({
                   event.stopPropagation()
                   onClose(tab.id)
                 }}
-                className="mr-1 inline-flex size-5 shrink-0 items-center justify-center rounded-md text-muted-foreground transition-colors duration-150 ease-[var(--ease-snappy)] outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 motion-reduce:transition-none"
+                className="mr-1 inline-flex size-5 shrink-0 items-center justify-center rounded-md text-muted-foreground transition-[background-color,color,transform] duration-150 ease-[var(--ease-snappy)] outline-none hover:bg-accent hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-95 pointer-coarse:min-h-11 pointer-coarse:min-w-11 motion-reduce:transition-none"
               >
                 <X aria-hidden size={11} weight="light" />
               </button>
@@ -114,7 +114,7 @@ function TerminalTabs({
           type="button"
           aria-label={addLabel}
           onClick={onAdd}
-          className="inline-flex size-7 shrink-0 items-center justify-center rounded-lg text-muted-foreground transition-colors duration-150 ease-[var(--ease-snappy)] outline-none hover:bg-muted hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 motion-reduce:transition-none"
+          className="inline-flex size-7 shrink-0 items-center justify-center rounded-lg text-muted-foreground transition-[background-color,color,transform] duration-150 ease-[var(--ease-snappy)] outline-none hover:bg-muted hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-[0.98] pointer-coarse:min-h-11 pointer-coarse:min-w-11 motion-reduce:transition-none"
         >
           <Plus aria-hidden size={14} weight="light" />
         </button>

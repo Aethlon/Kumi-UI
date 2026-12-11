@@ -43,7 +43,11 @@ Slot: `log-search`, `log-search-count`.
 ## Accessibility
 
 - The count is a polite live region (`2 / 4`, `0 / 0` when nothing matches); nav buttons disable at zero matches.
-- The field keeps a visible focus ring and shrinks around the count at 390px instead of overflowing.
+- The field keeps a visible focus ring and shrinks around the count at 390px instead of overflowing. Nav and clear buttons are at least 44px on touch screens (denser on fine pointers); every hover state has a focus equivalent.
+
+## Motion
+
+- The match count pops in when its value changes and buttons press with a short scale (`--ease-snappy`); reduced motion renders the end state instantly.
 
 ## Do / don't
 

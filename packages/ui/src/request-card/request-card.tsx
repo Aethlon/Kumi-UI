@@ -30,13 +30,20 @@ function RequestCard({
   body,
   queryParams,
   defaultOpen = true,
+  open: openProp,
+  onOpenChange,
   onCopy,
   className,
   variant,
   size = "md",
   ...props
 }: RequestCardProps & RequestCardVariantProps) {
-  const [open, setOpen] = React.useState(defaultOpen)
+  const [internalOpen, setInternalOpen] = React.useState(defaultOpen)
+  const open = openProp ?? internalOpen
+  const setOpen = (next: boolean) => {
+    setInternalOpen(next)
+    onOpenChange?.(next)
+  }
   const [copied, setCopied] = React.useState(false)
   const copyTimer = React.useRef<number | undefined>(undefined)
   React.useEffect(() => () => {
@@ -61,7 +68,7 @@ function RequestCard({
         <span className="text-sm font-normal text-foreground">{title}</span>
         <span className="font-dotmatrix text-xs text-muted-foreground">{entries.length} HEADERS</span>
         <span className="flex-1" />
-        <Button type="button" variant="ghost" size="sm" onClick={copyUrl} aria-label="Copy request URL">
+        <Button type="button" variant="ghost" size="sm" className="min-h-11" onClick={copyUrl} aria-label="Copy request URL">
           {copied ? <Check size={14} weight="light" aria-hidden="true" className="text-rx-emerald" /> : <Copy size={14} weight="light" aria-hidden="true" />}
           <span className="hidden sm:inline">{copied ? "Copied" : "Copy URL"}</span>
         </Button>
@@ -76,13 +83,20 @@ function RequestCard({
         <button
           type="button"
           aria-expanded={open}
-          onClick={() => setOpen((o) => !o)}
-          className="flex w-full items-center gap-2 rounded-lg px-2 py-1.5 text-left text-sm font-normal text-foreground transition-colors duration-150 ease-[var(--ease-snappy)] outline-none hover:bg-accent/80 focus-visible:ring-3 focus-visible:ring-ring/50"
+          onClick={() => setOpen(!open)}
+          className="flex min-h-11 w-full items-center gap-2 rounded-lg px-2 py-1.5 text-left text-sm font-normal text-foreground transition-[background-color,color,transform] duration-200 ease-[var(--ease-snappy)] outline-none hover:bg-accent/80 focus-visible:bg-accent/80 focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-[0.99] motion-reduce:transition-none motion-reduce:active:scale-100"
         >
           <span className="flex-1">Headers &amp; body</span>
           <CaretDown size={14} weight="light" aria-hidden="true" className={cn("shrink-0 text-muted-foreground transition-transform duration-150 ease-[var(--ease-snappy)]", open && "rotate-180")} />
         </button>
-        {open ? (
+        <div
+          data-open={open ? "true" : "false"}
+          className={cn(
+            "grid transition-[grid-template-rows,opacity,visibility] duration-300 ease-[var(--ease-smooth)] motion-reduce:transition-none",
+            open ? "visible grid-rows-[1fr] opacity-100" : "invisible grid-rows-[0fr] opacity-0",
+          )}
+        >
+          <div className="min-h-0 overflow-hidden">
           <div className="flex flex-col gap-3 pt-1.5 pb-3.5">
             {queryEntries.length > 0 ? (
               <div className="flex flex-wrap gap-1.5">
@@ -106,11 +120,12 @@ function RequestCard({
             {body ? (
               <div className="flex flex-col gap-1.5">
                 <p className="font-dotmatrix text-xs text-muted-foreground">BODY</p>
-                <pre className="max-h-48 overflow-auto rounded-lg bg-muted/50 px-3 py-2.5 font-dotmatrix text-xs leading-relaxed break-words whitespace-pre-wrap text-foreground/90">{body}</pre>
+                <pre className="max-h-48 overflow-auto overscroll-contain rounded-lg bg-muted/50 px-3 py-2.5 font-dotmatrix text-xs leading-relaxed break-words whitespace-pre-wrap text-foreground/90">{body}</pre>
               </div>
             ) : null}
           </div>
-        ) : null}
+          </div>
+        </div>
       </div>
     </section>
   )

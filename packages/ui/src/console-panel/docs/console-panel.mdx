@@ -49,3 +49,7 @@ Slots: `console-panel`, `console-panel-body`, `console-panel-input-row`.
 
 - Do handle a `clear` command (and the header button) in your own state — the panel only reports intent.
 - Don't feed unbounded arrays; trim scrollback in your submit handler.
+
+## Motion & interaction
+
+New lines fade in once (s02-overlay-in); clear and input targets are at least 44px. The log body scrolls internally with overscroll-contain. All motion is eased tweens only and collapses to the instant end state under prefers-reduced-motion. The example autoplays its primary state change on a calm 2.6s loop, pauses on hover/focus, hands over permanently on interaction, and stays static under reduced motion.

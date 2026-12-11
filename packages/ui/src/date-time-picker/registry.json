@@ -9,7 +9,7 @@
   "status": "stable",
   "files": [
     {
-      "path": "packages/ui/src/forms/date-time-picker/date-time-picker.tsx",
+      "path": "packages/ui/src/date-time-picker/date-time-picker.tsx",
       "type": "registry:ui"
     }
   ],

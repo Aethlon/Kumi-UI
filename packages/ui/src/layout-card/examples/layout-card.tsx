@@ -1,6 +1,5 @@
 import * as React from "react"
 
-import { Button } from "@kumi/ui/button"
 import { LayoutCard, type LayoutPattern } from "@kumi/ui/layout-card"
 import { useDemoValues } from "@kumi/ui/playground"
 
@@ -31,35 +30,48 @@ const PATTERNS: { value: LayoutPattern; label: string; name: string; description
   },
 ]
 
-/* The pattern chips drive the card's `pattern` prop, so the wireframe,
-   name, description and breakpoint meta all switch together. Selecting
-   the card is tracked separately and resets when the pattern changes. */
+function prefersReducedMotion() {
+  return (
+    typeof window !== "undefined" &&
+    typeof window.matchMedia === "function" &&
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches
+  )
+}
+
+/* Living example: the autoplay loop cycles the pattern every 2.6s so the
+   wireframe, name and breakpoint meta switch together. It pauses on
+   hover/focus and hands over permanently on the first interaction. */
 export default function LayoutCardExample() {
   const v = useDemoValues<{ variant: "default" | "quiet"; disabled: boolean }>("layout-card")
   const [pattern, setPattern] = React.useState<LayoutPattern>("hero-left")
   const [selected, setSelected] = React.useState(false)
+  const [paused, setPaused] = React.useState(false)
+  const [stopped, setStopped] = React.useState(false)
   const active = PATTERNS.find((item) => item.value === pattern) ?? PATTERNS[0]
 
+  React.useEffect(() => {
+    if (paused || stopped || prefersReducedMotion()) return
+    const timer = window.setInterval(() => {
+      setPattern((current) => {
+        const index = PATTERNS.findIndex((item) => item.value === current)
+        return PATTERNS[(index + 1) % PATTERNS.length]?.value ?? "hero-left"
+      })
+      setSelected(false)
+    }, 2600)
+    return () => window.clearInterval(timer)
+  }, [paused, stopped])
+
   return (
-    <div className="flex w-full max-w-sm flex-col gap-3">
-      <div role="group" aria-label="Layout pattern" className="flex flex-wrap gap-1.5">
-        {PATTERNS.map((item) => (
-          <Button
-            key={item.value}
-            type="button"
-            size="sm"
-            variant={item.value === pattern ? "default" : "secondary"}
-            aria-pressed={item.value === pattern}
-            onClick={() => {
-              setPattern(item.value)
-              setSelected(false)
-            }}
-            className="min-h-9 flex-1 sm:flex-none"
-          >
-            {item.label}
-          </Button>
-        ))}
-      </div>
+    <div
+      className="flex w-full max-w-sm flex-col gap-3"
+      onMouseEnter={() => setPaused(true)}
+      onMouseLeave={() => setPaused(false)}
+      onFocus={() => setPaused(true)}
+      onBlur={(event) => {
+        if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setPaused(false)
+      }}
+      onPointerDownCapture={() => setStopped(true)}
+    >
       <LayoutCard
         variant={v.variant}
         disabled={v.disabled}
@@ -67,7 +79,7 @@ export default function LayoutCardExample() {
         description={active.description}
         pattern={pattern}
         selected={selected}
-        onSelect={() => setSelected(true)}
+        onSelect={() => setSelected((value) => !value)}
       />
       <p
         aria-live="polite"

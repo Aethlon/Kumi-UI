@@ -96,7 +96,7 @@ function AudioSpectrum({
           aria-label={playing ? "Pause spectrum" : "Play spectrum"}
           aria-pressed={playing || undefined}
           onClick={togglePlaying}
-          className="shrink-0"
+          className="size-11 shrink-0 transition-[background-color,color,transform] duration-150 ease-[var(--ease-snappy)] active:scale-[0.97] motion-reduce:transition-none"
         >
           {playing ? <Pause size={16} weight="light" aria-hidden /> : <Play size={16} weight="light" aria-hidden />}
         </Button>
@@ -131,16 +131,19 @@ function AudioSpectrum({
                   }}
                   onBlur={() => setHovered(null)}
                   onClick={() => setProgress(bandProgress)}
-                  className="flex h-full min-w-0 flex-1 items-end justify-center rounded-sm bg-transparent transition-opacity duration-150 ease-[var(--ease-snappy)] hover:opacity-80 focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none"
+                  className="flex h-full min-w-0 flex-1 items-end justify-center rounded-sm bg-transparent transition-opacity duration-150 ease-[var(--ease-snappy)] hover:opacity-80 focus-visible:bg-brand/10 focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none active:opacity-60 motion-reduce:transition-none"
                 >
                   <span
                     aria-hidden
                     className={cn(
-                      "w-full max-w-2 rounded-t-sm transition-[height,background-color] duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none",
+                      "w-full max-w-2 rounded-t-sm transition-[height,background-color] duration-300 ease-[var(--ease-smooth)] motion-reduce:transition-none",
                       played ? "bg-brand" : "bg-muted-foreground/35",
                       playing && played && "s02-breathe",
                     )}
-                    style={{ height: `${Math.max(6, value * 96)}%`, animationDelay: playing ? `${index * 70}ms` : undefined }}
+                    style={{
+                      height: `${Math.max(6, value * 96)}%`,
+                      animationDelay: playing ? `${(index % 6) * 30}ms` : undefined,
+                    }}
                   />
                 </button>
               )

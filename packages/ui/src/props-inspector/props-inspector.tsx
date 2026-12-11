@@ -31,6 +31,10 @@ function PropsInspector({
     if (copyTimer.current !== undefined) window.clearTimeout(copyTimer.current)
   }, [])
 
+  React.useEffect(() => {
+    if (selectedId !== undefined) setSelected(selectedId)
+  }, [selectedId])
+
   const filtered = React.useMemo(() => {
     const q = query.trim().toLowerCase()
     if (!q) return rows
@@ -62,12 +66,12 @@ function PropsInspector({
       <div className="px-4">
         <div className="relative">
           <MagnifyingGlass size={14} weight="light" aria-hidden="true" className="pointer-events-none absolute top-1/2 left-2.5 -translate-y-1/2 text-muted-foreground" />
-          <Input value={query} onChange={(e) => setQuery(e.target.value)} placeholder={searchPlaceholder} aria-label="Filter props" className="pl-8" />
+          <Input value={query} onChange={(e) => setQuery(e.target.value)} placeholder={searchPlaceholder} aria-label="Filter props" className="min-h-11 pl-8" />
         </div>
       </div>
 
       <div className="px-3 pb-1">
-        <div className="max-h-72 overflow-auto rounded-lg border border-border/35 bg-background/60">
+        <div className="max-h-72 overflow-auto overscroll-contain rounded-lg border border-border/35 bg-background/60">
           {filtered.length === 0 ? (
             <p className="px-3 py-4 text-sm font-normal text-muted-foreground">{emptyLabel}</p>
           ) : (
@@ -87,10 +91,19 @@ function PropsInspector({
                   return (
                     <tr
                       key={row.id}
+                      tabIndex={0}
                       onClick={() => { setSelected(row.id); onRowSelect?.(row) }}
+                      onKeyDown={(event) => {
+                        if (event.key === "Enter" || event.key === " ") {
+                          event.preventDefault()
+                          setSelected(row.id)
+                          onRowSelect?.(row)
+                        }
+                      }}
                       aria-selected={isSelected}
+                      data-selected={isSelected ? "true" : "false"}
                       className={cn(
-                        "cursor-pointer border-b border-border/25 transition-colors duration-150 ease-[var(--ease-snappy)] last:border-b-0 hover:bg-accent/70",
+                        "cursor-pointer border-b border-border/25 transition-[background-color,color] duration-200 ease-[var(--ease-snappy)] outline-none last:border-b-0 hover:bg-accent/70 focus-visible:bg-accent/70 focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:ring-inset motion-reduce:transition-none",
                         isSelected && "bg-accent/80",
                       )}
                     >
@@ -112,6 +125,7 @@ function PropsInspector({
                           type="button"
                           variant="ghost"
                           size="icon-xs"
+                          className="min-h-11 min-w-11"
                           aria-label={`Copy ${row.name} value`}
                           onClick={(e) => { e.stopPropagation(); void copyRow(row) }}
                         >

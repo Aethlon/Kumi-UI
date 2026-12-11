@@ -55,10 +55,13 @@ function AssistantMessage({
           <ChatBubble tone="assistant">
             {children}
             {streaming ? (
-              <span
-                aria-hidden
-                className="ml-1 inline-block h-3.5 w-1.5 rounded-[2px] bg-brand/70 align-middle motion-safe:animate-pulse"
-              />
+              <>
+                <span
+                  aria-hidden
+                  className="ml-1 inline-block h-3.5 w-1.5 rounded-[2px] bg-brand/70 align-middle transition-[background-color] duration-200 ease-[var(--ease-snappy)] motion-safe:animate-pulse motion-reduce:transition-none"
+                />
+                <span className="sr-only">Streaming</span>
+              </>
             ) : null}
           </ChatBubble>
           {meta ? <MessageFooter>{meta}</MessageFooter> : null}

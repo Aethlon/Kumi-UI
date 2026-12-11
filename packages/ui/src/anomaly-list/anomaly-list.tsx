@@ -40,7 +40,7 @@ function AnomalyList({
     <ul
       data-slot="anomaly-list"
       aria-label={ariaLabel}
-      className={cn(anomalyListVariants({ variant }), className)}
+      className={cn(anomalyListVariants({ variant }), "s02-list-in", className)}
       {...props}
     >
       {items.length === 0 ? (
@@ -72,8 +72,12 @@ function AnomalyList({
               >
                 <span
                   aria-hidden
-                  className={cn("size-1.5 shrink-0 rounded-full", TONE_DOT[tone])}
+                  className={cn(
+                    "size-1.5 shrink-0 rounded-full transition-colors duration-150 ease-[var(--ease-snappy)] motion-reduce:transition-none",
+                    TONE_DOT[tone],
+                  )}
                 />
+                <span className="sr-only">{tone} anomaly.</span>
                 <span className="min-w-0 flex-1">
                   <span className="block truncate text-sm font-normal text-foreground">
                     {item.title}

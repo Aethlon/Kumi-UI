@@ -62,7 +62,15 @@ function RangeBar({
   return (
     <div
       data-slot="range-bar"
-      className={cn(rangeBarVariants({ variant, size }), className)}
+      data-span-pct={Math.round(widthPct)}
+      data-disabled={disabled || undefined}
+      aria-disabled={disabled || undefined}
+      className={cn(
+        rangeBarVariants({ variant, size }),
+        "transition-opacity duration-150 ease-[var(--ease-snappy)] motion-reduce:transition-none",
+        disabled && "opacity-60",
+        className,
+      )}
       {...props}
     >
       <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1.5">

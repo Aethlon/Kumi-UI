@@ -82,3 +82,7 @@ export default function CountUpDemo() {
 
 - [`text-scramble`](#/docs/text-scramble) - decode reveal for labels
 - [`marquee`](#/docs/marquee) - continuous ticker
+
+## Interaction
+
+- The tween continues from the currently displayed number when `value` changes, so deltas read as deltas. `loop` restarts after `loopDelayMs`, pauses while hovered or focused, and `data-loop`/`data-paused` expose the state; reduced motion settles on the final value.

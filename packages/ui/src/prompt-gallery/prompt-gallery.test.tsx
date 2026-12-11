@@ -29,6 +29,18 @@ describe("PromptGallery", () => {
     expect(screen.getByRole("button", { name: "Copied" })).toBeTruthy()
   })
 
+  it("marks the active chip, staggers the grid, and keeps chips 44px tall", () => {
+    const { container } = render(<PromptGallery items={items} />)
+
+    const anime = screen.getByRole("tab", { name: "Anime" })
+    expect(anime.className).toContain("min-h-11")
+    expect(container.querySelector('[data-slot="prompt-gallery"] .s02-list-in')).toBeTruthy()
+
+    fireEvent.click(anime)
+    expect(anime.getAttribute("aria-selected")).toBe("true")
+    expect(screen.getByRole("tab", { name: "Photo" }).getAttribute("aria-selected")).toBe("false")
+  })
+
   it("renders its canonical example", () => {
     const { container } = render(<Example />)
     expect(container.querySelector('[data-slot="prompt-gallery"]')).toBeTruthy()

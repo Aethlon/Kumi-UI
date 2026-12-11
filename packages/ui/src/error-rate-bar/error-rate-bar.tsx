@@ -100,7 +100,10 @@ function ErrorRateBar({
       >
         <ProgressTrack className="h-2">
           <ProgressIndicator
-            className={cn(FILL_TONE[fillTone], "motion-reduce:transition-none [&>span]:hidden")}
+            className={cn(
+              FILL_TONE[fillTone],
+              "duration-500 ease-[var(--ease-smooth)] transition-[width,background-color] motion-reduce:transition-none [&>span]:hidden",
+            )}
           />
           {tickPercent !== undefined ? (
             <span
@@ -116,13 +119,27 @@ function ErrorRateBar({
           THRESHOLD {safeThreshold.toFixed(2)}%
         </p>
         {errors !== undefined && total !== undefined ? (
-          <p className="font-dotmatrix text-xs whitespace-nowrap text-muted-foreground tabular-nums">
+          <p className="flex items-center gap-1.5 font-dotmatrix text-xs whitespace-nowrap text-muted-foreground tabular-nums">
+            <span
+              aria-hidden
+              data-tone-dot={fillTone}
+              className={cn(
+                "size-1.5 shrink-0 rounded-full transition-colors duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none",
+                FILL_TONE[fillTone],
+              )}
+            />
             {fmt(errors)} ERRORS / {fmt(total)} REQUESTS
           </p>
         ) : safeRate > safeThreshold ? (
-          <p className="text-xs font-normal whitespace-nowrap text-rx-rose">Over threshold</p>
+          <p className="flex items-center gap-1.5 text-xs font-normal whitespace-nowrap text-rx-rose">
+            <span aria-hidden data-tone-dot={fillTone} className="size-1.5 shrink-0 rounded-full bg-rx-rose" />
+            Over threshold
+          </p>
         ) : (
-          <p className="text-xs font-normal whitespace-nowrap text-muted-foreground">Within threshold</p>
+          <p className="flex items-center gap-1.5 text-xs font-normal whitespace-nowrap text-muted-foreground">
+            <span aria-hidden data-tone-dot={fillTone} className="size-1.5 shrink-0 rounded-full bg-brand" />
+            Within threshold
+          </p>
         )}
       </div>
     </div>

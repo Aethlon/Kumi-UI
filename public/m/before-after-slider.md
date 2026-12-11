@@ -38,5 +38,6 @@ import { BeforeAfterSlider } from "@kumi/ui/before-after-slider"
 ## Accessibility
 
 - The slider thumb takes arrow keys (and Home/End); the hint row names the pattern in text with `Kbd` keys.
-- The percentage is a mono badge, so the reveal amount is never conveyed by position alone.
+- The percentage is a mono badge, so the reveal amount is never conveyed by position alone. The root also exposes it as `data-value`.
+- The divider carries a grip pill so the split point is visible without relying on the thin rule alone; the clip follows the thumb 1:1 while dragging (no lagging transition), and badges fade with a 200ms eased tween.
 - Both image descriptions are text for screen readers.

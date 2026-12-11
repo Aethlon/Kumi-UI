@@ -106,19 +106,67 @@ describe("FaqBlock", () => {
     expect(screen.queryByRole("button")).toBeNull()
   })
 
-  it("the interactive example toggles mode and open-first state", () => {
-    render(<Example />)
+  it("the living example opens the first question and hands over on interaction", () => {
+    const { container } = render(<Example />)
 
     expect(trigger("How long does shipping take?").getAttribute("aria-expanded")).toBe("true")
 
-    fireEvent.click(screen.getByRole("button", { name: "Multiple" }))
     fireEvent.click(trigger("Can I return or exchange an item?"))
-    expect(trigger("How long does shipping take?").getAttribute("aria-expanded")).toBe("true")
-    expect(trigger("Can I return or exchange an item?").getAttribute("aria-expanded")).toBe("true")
-
-    fireEvent.click(screen.getByRole("button", { name: "On" }))
-    expect(screen.getByRole("button", { name: "Off" })).toBeTruthy()
     expect(trigger("How long does shipping take?").getAttribute("aria-expanded")).toBe("false")
-    expect(trigger("Can I return or exchange an item?").getAttribute("aria-expanded")).toBe("false")
+    expect(trigger("Can I return or exchange an item?").getAttribute("aria-expanded")).toBe("true")
+    expect(container.querySelector("[data-autoplay]")?.getAttribute("data-autoplay")).toBe("handed-over")
+  })
+})
+
+/* jsdom reports prefers-reduced-motion: reduce by default; this helper lets a
+   test observe the motion-allowed states without touching wall-clock timers. */
+function motionEnabled() {
+  return vi.spyOn(window, "matchMedia").mockImplementation(
+    (query: string) =>
+      ({
+        matches: false,
+        media: query,
+        onchange: null,
+        addListener: vi.fn(),
+        removeListener: vi.fn(),
+        addEventListener: vi.fn(),
+        removeEventListener: vi.fn(),
+        dispatchEvent: vi.fn(() => false),
+      }) as unknown as MediaQueryList,
+  )
+}
+
+describe("Faq Block living example", () => {
+  it("stays static under reduced motion and hands over on interaction", () => {
+    const { container } = render(<Example />)
+    const stage = container.querySelector("[data-autoplay]")
+    expect(stage?.getAttribute("data-autoplay")).toBe("static")
+
+    fireEvent.pointerDown(stage as Element)
+    expect(stage?.getAttribute("data-autoplay")).toBe("handed-over")
+  })
+
+  it("pauses on hover when motion is allowed", () => {
+    const spy = motionEnabled()
+    const { container } = render(<Example />)
+    spy.mockRestore()
+
+    const stage = container.querySelector("[data-autoplay]")
+    expect(stage?.getAttribute("data-autoplay")).toBe("on")
+
+    fireEvent.pointerEnter(stage as Element)
+    expect(stage?.getAttribute("data-autoplay")).toBe("paused")
+
+    fireEvent.pointerLeave(stage as Element)
+    expect(stage?.getAttribute("data-autoplay")).toBe("on")
+  })
+})
+
+describe("FaqBlock interaction upgrade", () => {
+  it("gives triggers a 44px touch height and stages the item list", () => {
+    const { container } = render(<Example />)
+    const triggerEl = screen.getByRole("button", { name: /How long does shipping take\?/ })
+    expect(triggerEl.className).toContain("min-h-11")
+    expect(container.querySelector(".s02-list-in")).toBeTruthy()
   })
 })

@@ -45,16 +45,20 @@ function BenchmarkCard({
     >
       <div className="flex min-w-0 items-start justify-between gap-2">
         <p className="flex min-w-0 items-center gap-2 text-sm font-normal text-foreground">
-          <Gauge size={16} weight="light" aria-hidden="true" className="shrink-0 text-brand" />
+          <Gauge size={16} weight="light" aria-hidden="true" className="shrink-0 text-muted-foreground" />
           <span className="truncate">{label}</span>
         </p>
-        <Badge variant="outline" className={cn("shrink-0 font-dotmatrix text-xs", tone)}>
+        <Badge
+          key={improved ? "improved" : worsened ? "regressed" : "flat"}
+          variant="outline"
+          className={cn("s02-overlay-in shrink-0 font-dotmatrix text-xs transition-colors duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none", tone)}
+        >
           <DeltaIcon size={12} weight="light" aria-hidden="true" />
           {`${Math.abs(deltaPercent).toFixed(1)}%`}
         </Badge>
       </div>
 
-      <p className="font-dotmatrix text-3xl text-foreground tabular-nums">
+      <p key={value} className="s02-overlay-in font-dotmatrix text-3xl text-foreground tabular-nums">
         {format(value)}
         {unit ? <span className="ml-1 text-sm text-muted-foreground">{unit}</span> : null}
       </p>
@@ -63,7 +67,7 @@ function BenchmarkCard({
         value={barPercent}
         aria-label={`${label} is ${Math.abs(deltaPercent).toFixed(1)} percent ${improved ? "better" : worsened ? "worse" : "equal"} than baseline`}
         className={cn(
-          "motion-reduce:[&_[data-slot=progress-indicator]]:transition-none",
+          "motion-reduce:[&_[data-slot=progress-indicator]]:transition-none [&_[data-slot=progress-indicator]]:transition-[width] [&_[data-slot=progress-indicator]]:duration-500 [&_[data-slot=progress-indicator]]:ease-[var(--ease-smooth)]",
           barFill,
         )}
       />

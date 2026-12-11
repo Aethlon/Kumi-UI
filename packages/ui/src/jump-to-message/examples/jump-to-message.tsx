@@ -10,13 +10,48 @@ const TARGETS: JumpTarget[] = [
 ]
 
 export function JumpToMessageExample() {
+  const [reduced] = React.useState(
+    () =>
+      typeof window !== "undefined" &&
+      typeof window.matchMedia === "function" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+  )
+  const [paused, setPaused] = React.useState(false)
+  const [stopped, setStopped] = React.useState(false)
+  const [step, setStep] = React.useState(0)
   const [readout, setReadout] = React.useState<string>("No jump yet")
+  const hostRef = React.useRef<HTMLDivElement>(null)
+
+  // Calm autoplay: press the real trigger every 2.6s so the menu stages
+  // open and closed. Pauses on hover/focus, hands over permanently on the
+  // first pointer press, and never runs under prefers-reduced-motion.
+  React.useEffect(() => {
+    if (paused || stopped || reduced) return
+    const timer = window.setTimeout(() => {
+      hostRef.current
+        ?.querySelector<HTMLButtonElement>('[data-slot="jump-to-message"] > button')
+        ?.click()
+      setStep((value) => value + 1)
+    }, 2600)
+    return () => window.clearTimeout(timer)
+  }, [paused, stopped, reduced, step])
 
   return (
-    <div className="flex w-full max-w-xl flex-col items-start gap-3">
+    <div
+      ref={hostRef}
+      className="flex w-full max-w-xl flex-col items-start gap-3"
+      onMouseEnter={() => setPaused(true)}
+      onMouseLeave={() => setPaused(false)}
+      onFocusCapture={() => setPaused(true)}
+      onBlurCapture={() => setPaused(false)}
+      onPointerDownCapture={() => setStopped(true)}
+    >
       <JumpToMessage
         targets={TARGETS}
-        onJump={(target) => setReadout(`Jump requested: ${target.label}`)}
+        onJump={(target) => {
+          setStopped(true)
+          setReadout(`Jump requested: ${target.label}`)
+        }}
       />
       <p role="status" className="font-dotmatrix text-[0.7rem] text-muted-foreground tabular-nums">
         {readout}

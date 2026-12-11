@@ -45,6 +45,12 @@ import { AssigneeSelect } from "@kumi/ui/assignee-select"
 - Codes and offsets are dotmatrix text, never colour alone, and highlighted items use `data-highlighted` styling.
 - Motion is an eased tween only and collapses under `prefers-reduced-motion`.
 
+## Motion & touch
+
+- Presence dots (`--rx-emerald` online, `--rx-amber` away, muted offline) always pair with the printed presence word in the readout and a screen-reader-only word in each list option.
+- The readout restages with `s02-pop-in` on every selection change; the popup itself follows the shared `Select` menu tier on `data-open`/`data-closed`.
+- The example autoplays a 2.6s assignee cycle, pauses on hover/focus, and hands over permanently on first interaction.
+
 ## Do / Don't
 
 - Do pass your own `options` when the domain list differs; values stay stable strings.

@@ -214,7 +214,7 @@ function AudioCard({
           aria-label={isPlaying ? `Pause ${title}` : `Play ${title}`}
           aria-pressed={isPlaying}
           onClick={handleToggle}
-          className="mt-0.5 shrink-0 rounded-full"
+          className="mt-0.5 min-h-11 min-w-11 shrink-0 rounded-full focus-visible:ring-3 focus-visible:ring-ring/50"
         >
           {isPlaying ? (
             <Pause size={16} weight="light" aria-hidden />
@@ -248,7 +248,7 @@ function AudioCard({
         onClick={handleWaveformClick}
         onKeyDown={handleWaveformKeyDown}
         className={cn(
-          "group/waveform relative flex w-full cursor-pointer items-center gap-[3px] rounded-lg px-1 outline-none select-none focus-visible:ring-3 focus-visible:ring-ring/50",
+          "s02-list-in group/waveform relative flex min-h-11 w-full cursor-pointer items-center gap-[3px] rounded-lg px-1 outline-none select-none focus-visible:ring-3 focus-visible:ring-ring/50",
           WAVEFORM_HEIGHTS[size ?? "md"] ?? WAVEFORM_HEIGHTS.md,
           !canPlay && "cursor-default"
         )}

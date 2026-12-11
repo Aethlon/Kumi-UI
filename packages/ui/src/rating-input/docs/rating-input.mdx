@@ -32,7 +32,8 @@ export default function RatingInputDemo() {
 
 - Always associate a Label (or Field) with the control; errors use aria-invalid with a destructive ring, not color alone.
 - Focus rings stay visible; placeholder text is never the only label.
-- Keyboard: `Tab` — Move between fields; `↑ ↓` — Step values in numeric and list controls.
+- Keyboard: `Tab` — Move between fields; `← ↑ ↓ →`, `Home`, and `End` move the rating in the radiogroup (roving tabindex), mirroring hover preview on focus.
+- Props: `value` / `defaultValue`, `onValueChange`, `max`, `label`, and `disabled` (blocks selection). Re-clicking the current star clears to 0; the `shown/max` readout is a polite live region.
 
 ## Motion
 

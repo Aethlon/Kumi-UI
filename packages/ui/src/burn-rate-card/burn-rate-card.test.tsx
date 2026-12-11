@@ -23,10 +23,21 @@ describe("BurnRateCard", () => {
     expect(screen.getByText("TICKET")).toBeTruthy()
   })
 
-  it("pages from the interactive example", () => {
-    render(<BurnRateCardExample />)
-    fireEvent.click(screen.getByRole("button", { name: "Increase value" }))
-    fireEvent.click(screen.getByRole("button", { name: "Increase value" }))
-    expect(screen.getByText("PAGE")).toBeTruthy()
+  it("tweens meter fills between rate changes", () => {
+    const { container } = render(<BurnRateCard fastRate={2.4} slowRate={1.2} />)
+    const indicator = container.querySelector('[data-slot="progress-indicator"]')
+    expect(indicator?.className).toContain("duration-500")
+    expect(indicator?.className).toContain("transition-[width,background-color]")
+    expect(indicator?.className).toContain("bg-rx-rose")
+  })
+
+  it("starts on the normal stage in the living example and hands over on press", () => {
+    const { container } = render(<BurnRateCardExample />)
+    expect(screen.getAllByText("NORMAL").length).toBeGreaterThanOrEqual(1)
+    expect(screen.getByText(/FAST ×0\.60/)).toBeTruthy()
+    const stage = container.querySelector("[data-autoplay]")
+    expect(["on", "static"]).toContain(stage?.getAttribute("data-autoplay"))
+    fireEvent.pointerDown(stage as Element)
+    expect(stage?.getAttribute("data-autoplay")).toBe("handed-over")
   })
 })

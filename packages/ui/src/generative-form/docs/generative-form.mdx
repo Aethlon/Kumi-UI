@@ -56,6 +56,11 @@ export default function GenerativeFormDemo() {
 
 - When a plain answer is clearer — generated UI is for interactive results.
 
+## Motion & examples
+
+- Switch state prints `On`/`Off` beside its dot; submitting shows a `Submitted` status (emerald dot + printed word, polite live region) that clears on the next edit.
+- The example cycles field presets every 2.6s, pausing on hover/focus and handing over permanently on first interaction; it stays static under reduced motion.
+
 ## Related
 
 - [`option-selector-card`](#/docs/option-selector-card) — Option selector card

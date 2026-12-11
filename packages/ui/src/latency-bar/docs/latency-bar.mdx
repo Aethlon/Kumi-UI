@@ -30,6 +30,13 @@ Latency bar against a p95 budget, where lower is better, flagging over-budget re
 - Width transitions use an eased tween and collapse under `prefers-reduced-motion` (`motion-reduce:transition-none`).
 - Values use `font-dotmatrix` with tabular numbers; body text stays `font-normal`.
 
+## Motion
+
+- The fill tweens its width whenever `valueMs` changes (the shared Progress width transition); crossing the budget also tweens the fill tone brand → amber → rose and sets `data-over`.
+- The measured value and the footer status ("OVER BY … MS" / "… MS HEADROOM") restage with `s02-pop-in` when they change, so the eye can follow which figure moved; reduced motion makes both instant.
+- Tone is never the only signal: the footer prints the over/headroom words and `aria-valuetext` says "over budget" / "within budget".
+- The example cycles latency stages every 2.6s — including one over-budget stage — pauses on hover/focus, and hands over permanently on first interaction.
+
 ## Do / Don't
 
 - Do set a meaningful `aria-valuetext` via the derived value — consumers read the meter, not the pixels.

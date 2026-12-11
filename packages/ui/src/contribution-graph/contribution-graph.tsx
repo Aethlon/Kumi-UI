@@ -114,9 +114,14 @@ function ContributionGraph({
       </div>
 
       <p aria-live="polite" className="truncate font-dotmatrix text-xs text-muted-foreground tabular-nums">
-        {activeDay && activeIndex !== null
-          ? describe(activeDay, activeIndex)
-          : `${total.toLocaleString()} ${unit} in ${activeDays} active days - hover a cell`}
+        <span
+          key={activeIndex ?? "total"}
+          className="s02-overlay-in inline-block truncate motion-reduce:animate-none"
+        >
+          {activeDay && activeIndex !== null
+            ? describe(activeDay, activeIndex)
+            : `${total.toLocaleString()} ${unit} in ${activeDays} active days - hover a cell`}
+        </span>
       </p>
 
       <div
@@ -169,12 +174,16 @@ function ContributionGraph({
                     tabIndex={-1}
                     data-slot="contribution-graph-cell"
                     data-level={level}
+                    data-selected={selected === index || undefined}
+                    data-hovered={hovered === index || undefined}
                     title={label}
                     aria-label={label}
+                    aria-pressed={selected === index}
                     style={{
                       background: levelFill(level),
                       gridColumnStart: Math.floor(offset / 7) + 1,
                       gridRowStart: (offset % 7) + 1,
+                      animationDelay: `${Math.min(index, 270)}ms`,
                     }}
                     onMouseEnter={() => {
                       setHovered(index)
@@ -189,7 +198,7 @@ function ContributionGraph({
                       setSelected(index)
                       onDaySelect?.(day, index)
                     }}
-                    className="rounded-[3px] transition-[opacity,transform] duration-150 ease-[var(--ease-snappy)] hover:scale-110 focus-visible:ring-2 focus-visible:ring-ring/60 focus-visible:outline-none motion-reduce:transform-none"
+                    className="s02-overlay-in rounded-[3px] transition-[opacity,transform] duration-150 ease-[var(--ease-snappy)] hover:scale-110 focus-visible:ring-2 focus-visible:ring-ring/60 focus-visible:outline-none active:scale-95 motion-reduce:transform-none motion-reduce:animate-none"
                   />
                 )
               })}

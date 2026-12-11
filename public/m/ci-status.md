@@ -33,6 +33,12 @@ Continuous integration pipeline status pill with branch, commit, duration, and a
 - The run link has an accessible name naming the pipeline and a visible focus ring.
 - Branch, commit, and duration use `font-dotmatrix` with tabular numbers.
 
+## Motion & touch
+
+- The status badge fades (`s02-overlay-in`) and tweens colour when the pipeline state changes, printing the status word beside its icon and tone.
+- The run link is a 44px target with hover and focus underline equivalents; branch/commit/duration wrap inside the card at 390px.
+- The example autoplays a calm 2.6s cycle through running/passed/failed/queued, pauses on hover/focus, hands over permanently on interaction, and stays static under `prefers-reduced-motion`.
+
 ## Do / Don't
 
 - Do always pass `href` when a run page exists.

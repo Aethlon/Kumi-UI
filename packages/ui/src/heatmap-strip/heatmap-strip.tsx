@@ -77,38 +77,40 @@ function HeatmapStrip({
         </p>
       </div>
 
-      <div role="group" aria-label={`${title} intensity strip, ${cells.length} cells`} className="flex gap-1">
+      <div role="group" aria-label={`${title} intensity strip, ${cells.length} cells`} className="s02-list-in flex gap-1">
         {cells.map((cell, index) => {
           const ratio = Math.max(0, Math.min(1, cell.value / ceiling))
           return (
-            <button
-              key={index}
-              type="button"
-              data-slot="heatmap-strip-cell"
-              data-value={cell.value}
-              title={describe(cell, index)}
-              aria-label={describe(cell, index)}
-              aria-pressed={selected === index || undefined}
-              onMouseEnter={() => {
-                setHovered(index)
-                onCellHover?.(cell, index)
-              }}
-              onFocus={() => {
-                setHovered(index)
-                onCellHover?.(cell, index)
-              }}
-              onBlur={() => setHovered(null)}
-              onClick={() => {
-                setSelected(index)
-                onCellSelect?.(cell, index)
-              }}
-              style={{ background: fillFor(ratio) }}
-              className={cn(
-                "min-w-0 flex-1 rounded-md transition-[opacity,transform] duration-150 ease-[var(--ease-snappy)] hover:-translate-y-0.5 hover:opacity-85 focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none motion-reduce:transform-none",
-                cellHeight,
-                selected === index && "ring-2 ring-ring/70 ring-offset-1 ring-offset-card",
-              )}
-            />
+            <span key={index} className="min-w-0 flex-1">
+              <button
+                type="button"
+                data-slot="heatmap-strip-cell"
+                data-value={cell.value}
+                title={describe(cell, index)}
+                aria-label={describe(cell, index)}
+                aria-pressed={selected === index || undefined}
+                onMouseEnter={() => {
+                  setHovered(index)
+                  onCellHover?.(cell, index)
+                }}
+                onMouseLeave={() => setHovered(null)}
+                onFocus={() => {
+                  setHovered(index)
+                  onCellHover?.(cell, index)
+                }}
+                onBlur={() => setHovered(null)}
+                onClick={() => {
+                  setSelected(index)
+                  onCellSelect?.(cell, index)
+                }}
+                style={{ background: fillFor(ratio) }}
+                className={cn(
+                  "min-h-11 w-full rounded-md transition-[opacity,transform] duration-150 ease-[var(--ease-snappy)] hover:-translate-y-0.5 hover:opacity-85 focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none active:scale-[0.98] motion-reduce:transform-none",
+                  cellHeight,
+                  selected === index && "ring-2 ring-ring/70 ring-offset-1 ring-offset-card",
+                )}
+              />
+            </span>
           )
         })}
       </div>

@@ -326,7 +326,10 @@ function PricingBlock({
                   </Button>
                   <p
                     aria-hidden="true"
-                    className="mt-2 h-4 text-center font-dotmatrix text-[0.65rem] text-muted-foreground"
+                    className={cn(
+                      "mt-2 h-4 text-center font-dotmatrix text-[0.65rem] text-muted-foreground",
+                      isSelected && "s02-pop-in motion-reduce:animate-none",
+                    )}
                   >
                     {isSelected ? "SELECTED PLAN" : ""}
                   </p>

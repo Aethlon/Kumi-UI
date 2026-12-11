@@ -12,6 +12,14 @@ describe("FieldError", () => {
     expect(alert.getAttribute("data-slot")).toBe("field-error")
   })
 
+  it("enters with a pop tween and a rose indicator beside the printed message", () => {
+    const { container } = render(<FieldError id="fe-x">Bad value.</FieldError>)
+    const slot = container.querySelector('[data-slot="field-error"]')
+    expect(slot?.className).toContain("s02-pop-in")
+    expect(slot?.getAttribute("data-state")).toBe("error")
+    expect(slot?.querySelector("svg")?.getAttribute("class") ?? "").toContain("text-rx-rose")
+  })
+
   it("renders nothing when empty", () => {
     const { container } = render(<FieldError>{null}</FieldError>)
     expect(screen.queryByRole("alert")).toBeNull()

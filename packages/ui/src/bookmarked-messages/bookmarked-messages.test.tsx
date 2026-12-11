@@ -2,6 +2,27 @@ import { act, fireEvent, render, screen } from "@testing-library/react"
 import { afterEach, describe, expect, it, vi } from "vitest"
 
 import { BookmarkedMessages } from "./bookmarked-messages"
+import Example from "./examples/bookmarked-messages"
+
+/* jsdom reports prefers-reduced-motion: reduce by default (tests/setup.ts),
+   which parks every autoplay loop; this helper observes the motion-allowed
+   states instead. */
+function motionEnabled() {
+  return vi.spyOn(window, "matchMedia").mockImplementation(
+    (query: string) =>
+      ({
+        matches: false,
+        media: query,
+        onchange: null,
+        addListener: vi.fn(),
+        removeListener: vi.fn(),
+        addEventListener: vi.fn(),
+        removeEventListener: vi.fn(),
+        dispatchEvent: vi.fn(() => false),
+      }) as unknown as MediaQueryList,
+  )
+}
+
 
 const MESSAGES = [
   { id: "m1", author: "Agent", text: "The staging database resets nightly", meta: "07:15" },
@@ -104,5 +125,29 @@ describe("BookmarkedMessages long press confirm", () => {
       el.className.includes("s02-check-pop")
     )
     expect(countSpan?.textContent).toContain("1 BOOKMARKED")
+  })
+})
+
+afterEach(() => {
+  vi.restoreAllMocks()
+})
+
+describe("BookmarkedMessagesExample living loop", () => {
+  it("advances the jump target on the next step and hands over on interaction", () => {
+    motionEnabled()
+    vi.useFakeTimers()
+    const { container } = render(<Example />)
+    const host = container.querySelector("[data-autoplay]")
+    expect(host?.getAttribute("data-autoplay")).toBe("on")
+    expect(screen.getByText("Nothing jumped to yet")).toBeTruthy()
+
+    act(() => {
+      vi.advanceTimersByTime(2600)
+    })
+    expect(screen.getByText(/Jumped to: The staging database resets nightly/)).toBeTruthy()
+
+    fireEvent.pointerDown(host as Element)
+    expect(host?.getAttribute("data-autoplay")).toBe("handed-over")
+    vi.useRealTimers()
   })
 })

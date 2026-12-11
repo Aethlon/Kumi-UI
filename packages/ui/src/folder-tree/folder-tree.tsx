@@ -96,6 +96,13 @@ function FolderTreeRow({ row, isSelected, tabIndex, disabled, onActivate, onFocu
         aria-hidden
         className={cn("shrink-0 transition-colors duration-150 ease-[var(--ease-snappy)]", isSelected ? "text-brand" : "text-muted-foreground")}
       />
+      <span
+        aria-hidden
+        className={cn(
+          "absolute inset-y-1.5 left-0 w-0.5 rounded-full transition-colors duration-150 ease-[var(--ease-snappy)] motion-reduce:transition-none",
+          isSelected ? "bg-brand" : "bg-transparent",
+        )}
+      />
       <span className="min-w-0 flex-1 truncate">{node.label}</span>
       {node.count !== undefined ? (
         <span key={node.count} aria-hidden className="s02-pop-in shrink-0 font-dotmatrix text-xs text-muted-foreground tabular-nums motion-reduce:animate-none">
@@ -238,10 +245,24 @@ function FolderTree({
       const row = flat.find((item) => item.node.id === node.id)
       if (!row || row.depth !== depth) return []
       const rows: React.ReactNode[] = [renderRow(row)]
-      if (row.expanded && node.children?.length) {
+      if (node.children?.length) {
         rows.push(
-          <div key={`${node.id}-group`} role="group" className="s02-list-in">
-            {renderNodes(node.children, depth + 1)}
+          <div
+            key={`${node.id}-group`}
+            role="group"
+            data-slot="folder-tree-group"
+            data-open={row.expanded || undefined}
+            aria-hidden={!row.expanded}
+            inert={!row.expanded}
+            className="grid transition-[grid-template-rows,opacity] duration-200 ease-[var(--ease-smooth)] motion-reduce:transition-none"
+            style={{
+              gridTemplateRows: row.expanded ? "1fr" : "0fr",
+              opacity: row.expanded ? 1 : 0,
+            }}
+          >
+            <div className="s02-list-in min-h-0 overflow-hidden">
+              {renderNodes(node.children, depth + 1)}
+            </div>
           </div>,
         )
       }

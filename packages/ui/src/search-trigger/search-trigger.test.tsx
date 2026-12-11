@@ -31,4 +31,21 @@ describe("SearchTrigger", () => {
     fireEvent.click(screen.getByRole("button", { name: "Search docs" }))
     expect(screen.getByText("SEARCH / OPEN")).toBeTruthy()
   })
+
+  it("carries a 44px touch target and press feedback", () => {
+    render(<SearchTrigger placeholder="Search docs" />)
+    const trigger = screen.getByRole("button", { name: "Search docs" })
+    expect(trigger.className).toContain("min-h-11")
+    expect(trigger.className).toContain("active:scale-[0.98]")
+    expect(trigger.className).toContain("focus-visible:ring-3")
+    expect(searchTriggerVariants({ size: "lg" })).toContain("sm:min-h-10")
+  })
+
+  it("example is static under reduced motion and hands over on interaction", () => {
+    const { container } = render(<Example />)
+    const loop = container.querySelector("[data-autoplay]") as HTMLElement
+    expect(loop.getAttribute("data-autoplay")).toBe("static")
+    fireEvent.click(screen.getByRole("button", { name: "Search docs" }))
+    expect(loop.getAttribute("data-autoplay")).toBe("handed-over")
+  })
 })

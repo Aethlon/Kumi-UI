@@ -34,11 +34,54 @@ const groups: DrawerNavGroup[] = [
   },
 ]
 
+const WORKSPACE_IDS = ["home", "inbox", "settings"] as const
+
+/* Living preview: a calm autoplay that cycles the active workspace link. It
+   pauses on hover/focus, hands over permanently on the first user interaction,
+   and stays static under prefers-reduced-motion. */
+function useLivingLoop(step: () => void, intervalMs = 2600) {
+  const [paused, setPaused] = React.useState(false)
+  const [handedOver, setHandedOver] = React.useState(false)
+  const stepRef = React.useRef(step)
+  stepRef.current = step
+  const reduceMotion =
+    typeof window !== "undefined" &&
+    !!window.matchMedia?.("(prefers-reduced-motion: reduce)").matches
+
+  React.useEffect(() => {
+    if (paused || handedOver || reduceMotion) return
+    const timer = window.setInterval(() => stepRef.current(), intervalMs)
+    return () => window.clearInterval(timer)
+  }, [paused, handedOver, reduceMotion, intervalMs])
+
+  return {
+    "data-autoplay": handedOver
+      ? "handed-over"
+      : reduceMotion
+        ? "static"
+        : paused
+          ? "paused"
+          : "on",
+    onMouseEnter: () => setPaused(true),
+    onMouseLeave: () => setPaused(false),
+    onFocus: () => setPaused(true),
+    onBlur: () => setPaused(false),
+    onPointerDown: () => setHandedOver(true),
+    onKeyDown: () => setHandedOver(true),
+  }
+}
+
 export function DrawerNavExample() {
-  const [current, setCurrent] = React.useState("inbox")
+  const [current, setCurrent] = React.useState<string>("inbox")
+  const loop = useLivingLoop(() => {
+    setCurrent((id) => {
+      const index = WORKSPACE_IDS.indexOf(id as (typeof WORKSPACE_IDS)[number])
+      return WORKSPACE_IDS[(index + 1) % WORKSPACE_IDS.length]!
+    })
+  })
 
   return (
-    <div className="grid w-full max-w-xs gap-3">
+    <div {...loop} className="grid w-full max-w-xs gap-3">
       <DrawerNav
         title="Acme"
         description="Workspace navigation"

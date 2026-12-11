@@ -74,7 +74,7 @@ function TrendCard({
         <span
           aria-hidden
           className={cn(
-            "inline-flex size-8 shrink-0 items-center justify-center rounded-lg bg-muted/60",
+            "inline-flex size-8 shrink-0 items-center justify-center rounded-lg bg-muted/60 transition-colors duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none",
             invert && resolvedDirection !== "flat"
               ? isGood
                 ? "text-rx-emerald"
@@ -106,7 +106,7 @@ function TrendCard({
         {deltaPercent !== undefined ? (
           <p
             className={cn(
-              "inline-flex items-center gap-1 font-dotmatrix text-xs tabular-nums",
+              "inline-flex items-center gap-1 font-dotmatrix text-xs tabular-nums transition-colors duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none",
               deltaText,
             )}
           >
@@ -122,7 +122,12 @@ function TrendCard({
       </div>
 
       {data && data.length > 1 ? (
-        <Sparkline data={data} label={`${label} trend`} className="h-10 w-full" />
+        <Sparkline
+          key={data.join(",")}
+          data={data}
+          label={`${label} trend`}
+          className="h-10 w-full"
+        />
       ) : null}
 
       {children}

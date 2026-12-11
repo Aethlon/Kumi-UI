@@ -2,7 +2,7 @@ import { cva, type VariantProps } from "class-variance-authority"
 
 /* Tokens only: quiet text link, chevron nudge on hover via eased tween. */
 export const backLinkVariants = cva(
-  "inline-flex items-center gap-1.5 font-normal outline-none transition-[color,transform] duration-200 ease-[var(--ease-snappy)] focus-visible:ring-3 focus-visible:ring-ring/50 [&_svg]:size-4 [&_svg]:shrink-0 [&_svg]:transition-transform [&_svg]:duration-200 [&_svg]:ease-[var(--ease-snappy)] hover:[&_[data-icon=inline-start]]:-translate-x-0.5",
+  "-mx-1 inline-flex min-h-6 min-w-6 items-center gap-1.5 rounded-md px-1 font-normal outline-none transition-[color,transform,background-color] duration-200 ease-[var(--ease-snappy)] pointer-coarse:min-h-11 pointer-coarse:min-w-11 hover:underline hover:underline-offset-4 focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:underline focus-visible:underline-offset-4 active:bg-accent/60 motion-reduce:transition-none [&_svg]:size-4 [&_svg]:shrink-0 [&_svg]:transition-transform [&_svg]:duration-200 [&_svg]:ease-[var(--ease-snappy)] hover:[&_[data-icon=inline-start]]:-translate-x-0.5",
   {
     variants: {
       variant: {

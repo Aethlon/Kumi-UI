@@ -3,6 +3,7 @@ import { afterEach, describe, expect, it, vi } from "vitest"
 import * as React from "react"
 
 import { Switch } from "./switch"
+import Example from "./examples/switch"
 
 afterEach(cleanup)
 
@@ -75,5 +76,26 @@ describe("Switch", () => {
     fireEvent.click(control)
 
     expect(control.getAttribute("aria-checked")).toBe("true")
+  })
+
+  it("keeps the locked geometry with a coarse-pointer 44px hit area and press feedback", () => {
+    render(<Switch aria-label="Notifications" />)
+    const control = screen.getByRole("switch", { name: "Notifications" })
+    expect(control.className).toContain("p-0.5")
+    expect(control.className).toContain("pointer-coarse:after:-inset-y-3.5")
+    expect(control.className).toContain("active:scale-[0.98]")
+    expect(control.className).toContain("motion-reduce:transition-none")
+    expect(control.className).toContain("focus-visible:ring-3")
+    const thumb = control.querySelector('[data-slot="switch-thumb"]') as HTMLElement
+    expect(thumb.className).toContain("group-data-[size=default]/switch:size-3.5")
+    expect(thumb.className).toContain("group-data-[size=default]/switch:data-checked:translate-x-4")
+    fireEvent.click(control)
+    expect(control.getAttribute("data-checked")).toBe("")
+  })
+
+  it("renders the living example with an autoplay state and a printed ON/OFF word", () => {
+    const { container } = render(<Example />)
+    expect(container.querySelector("[data-autoplay]")).toBeTruthy()
+    expect(screen.getByText(/^(ON|OFF)$/)).toBeTruthy()
   })
 })

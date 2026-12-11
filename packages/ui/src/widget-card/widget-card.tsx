@@ -20,7 +20,7 @@ function WidgetCard({
       data-slot="widget-card"
       aria-label={title}
       className={cn(
-        "flex w-full max-w-sm flex-col gap-3 rounded-2xl bg-card p-4 shadow-[var(--shadow-card)]",
+        "flex w-full max-w-sm flex-col gap-3 rounded-2xl border border-border/35 bg-card p-4 shadow-[var(--shadow-card)] motion-safe:s02-dialog-in",
         className,
       )}
     >

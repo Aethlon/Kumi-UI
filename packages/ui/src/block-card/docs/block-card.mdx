@@ -40,6 +40,12 @@ A generic content block card for page builders: a preview area with a block type
 - Duplicate and delete are icon buttons with block-specific `aria-label`s and visible focus rings.
 - The preview dimming transitions with an eased tween and collapses under `prefers-reduced-motion`.
 
+## Motion & touch
+
+- Visibility changes tween the preview dim and the status-dot tone (emerald visible / amber hidden, always paired with the printed `Visible`/`Hidden` word) over an eased 200ms; everything collapses under `prefers-reduced-motion`.
+- Duplicate/delete and the drag affordance grow to 44px targets on coarse pointers (`pointer-coarse:min-h-11`); the switch keeps its locked geometry.
+- The example autoplays a calm 2.6s visibility cycle, pauses on hover/focus, hands over permanently on the first interaction, and stays static under reduced motion.
+
 ## Do / Don't
 
 - Do pass `onDuplicate`/`onDelete` only when the builder supports those operations — absent handlers hide the buttons.

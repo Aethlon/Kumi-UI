@@ -32,9 +32,8 @@ import { ScoreCard } from "@kumi/ui/score-card"
 
 ## Accessibility
 
-- Meters expose `role="meter"` with `aria-valuemin`, `aria-valuemax`, `aria-valuenow`, `aria-label` and a human-readable `aria-valuetext` where a bar is shown.
-- Acknowledge actions are real buttons with visible `focus-visible` rings and keyboard support.
-- Width transitions are eased tweens and collapse under `prefers-reduced-motion` (`motion-reduce:transition-none`).
+- The meter exposes `role="meter"` with `aria-valuenow` and a human-readable `aria-valuetext` naming the grade; the grade word and signed delta print beside their colour.
+- Score and grade changes crossfade briefly (180ms eased tween) and the meter fill tweens its width; everything collapses to the end state under `prefers-reduced-motion`.
 - Scores, confidence, IDs and counts use `font-dotmatrix` with tabular numbers; body text stays `font-normal`. No `font-bold`.
 
 ## Do / Don't

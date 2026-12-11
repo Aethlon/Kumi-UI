@@ -12,13 +12,19 @@ describe("EditedMessage", () => {
   })
   it("toggles history and notifies", () => {
     const onShow = vi.fn()
-    render(<EditedMessage history={[{ text: "Old copy", time: "09:00" }]} onShowHistoryChange={onShow}>New copy</EditedMessage>)
-    expect(screen.queryByText("Old copy")).toBeNull()
+    const { container } = render(<EditedMessage history={[{ text: "Old copy", time: "09:00" }]} onShowHistoryChange={onShow}>New copy</EditedMessage>)
+    const region = () => container.querySelector('[data-slot="edited-message-history-region"]')
+    expect(region()?.getAttribute("data-state")).toBe("closed")
+    expect(region()?.className).toContain("[grid-template-rows:0fr]")
+    expect(region()?.getAttribute("aria-hidden")).toBe("true")
     fireEvent.click(screen.getByRole("button", { name: /view history/i }))
     expect(screen.getByText("Old copy")).toBeTruthy()
+    expect(region()?.getAttribute("data-state")).toBe("open")
+    expect(region()?.className).toContain("[grid-template-rows:1fr]")
     expect(onShow).toHaveBeenCalledWith(true)
     fireEvent.click(screen.getByRole("button", { name: /hide history/i }))
-    expect(screen.queryByText("Old copy")).toBeNull()
+    expect(region()?.getAttribute("data-state")).toBe("closed")
+    expect(region()?.className).toContain("[grid-template-rows:0fr]")
   })
   it("renders no history toggle without history", () => {
     render(<EditedMessage>Only current</EditedMessage>)
@@ -69,7 +75,7 @@ describe("EditedMessage long press toggle", () => {
     act(() => {
       vi.advanceTimersByTime(1000)
     })
-    expect(screen.queryByText("Old copy")).toBeNull()
+    expect(screen.getByRole("button", { name: /view history/i })).toBeTruthy()
     expect(onShow).not.toHaveBeenCalled()
     unmount()
 
@@ -84,7 +90,7 @@ describe("EditedMessage long press toggle", () => {
     act(() => {
       vi.advanceTimersByTime(1000)
     })
-    expect(screen.queryByText("Old copy")).toBeNull()
+    expect(screen.getByRole("button", { name: /view history/i })).toBeTruthy()
     expect(onShow).not.toHaveBeenCalled()
   })
 

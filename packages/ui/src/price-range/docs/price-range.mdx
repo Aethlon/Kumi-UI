@@ -38,3 +38,9 @@ Each input is labelled Min/Max and clamps against the other bound, so min never 
 
 - Do keep `options` short enough to scan on a 390px viewport, or filter them.
 - Don't use this control for free-form long text; use a text field instead.
+
+## Micro-interactions
+
+- Min/max inputs are 44px tall on touch widths inside a labelled `role="group"`.
+- The brand fill bar tweens `left`/`width` over 300ms (`--ease-smooth`) as the range changes — a progress-style fill, so width animation is the intended channel — and the dotmatrix readout re-keys and pops in with the printed `$min – $max` words.
+- The example autoplays a calm 2.6s loop through four ranges; it pauses on hover/focus, hands over permanently on interaction, and stays static under `prefers-reduced-motion`.

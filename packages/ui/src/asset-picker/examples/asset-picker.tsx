@@ -2,7 +2,51 @@ import * as React from "react"
 
 import type { AssetItem } from "@kumi/ui/asset-card"
 import { AssetPicker } from "@kumi/ui/asset-picker"
-import { Button } from "@kumi/ui/button"
+
+/* Living preview: a calm autoplay cycling the selection. It pauses on
+   hover/focus, hands over permanently on the first user interaction, and
+   stays static under prefers-reduced-motion. */
+function useLivingLoop(step: () => void, intervalMs = 2600) {
+  const stepRef = React.useRef(step)
+  stepRef.current = step
+  const [paused, setPaused] = React.useState(false)
+  const [engaged, setEngaged] = React.useState(false)
+  const [reduced, setReduced] = React.useState(false)
+
+  React.useEffect(() => {
+    const query = window.matchMedia?.("(prefers-reduced-motion: reduce)")
+    if (!query) return undefined
+    const sync = () => setReduced(query.matches)
+    sync()
+    query.addEventListener?.("change", sync)
+    return () => query.removeEventListener?.("change", sync)
+  }, [])
+
+  React.useEffect(() => {
+    if (paused || engaged || reduced) return undefined
+    const timer = window.setInterval(() => stepRef.current(), intervalMs)
+    return () => window.clearInterval(timer)
+  }, [paused, engaged, reduced, intervalMs])
+
+  const handOver = () => setEngaged(true)
+
+  return {
+    handOver,
+    loopProps: {
+      "data-autoplay": engaged ? "handed-over" : reduced ? "static" : paused ? "paused" : "on",
+      onPointerEnter: () => setPaused(true),
+      onPointerLeave: () => setPaused(false),
+      onFocusCapture: () => setPaused(true),
+      onBlurCapture: (event: React.FocusEvent) => {
+        if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setPaused(false)
+      },
+      onPointerDown: handOver,
+      onKeyDown: (event: React.KeyboardEvent) => {
+        if (event.key !== "Tab") handOver()
+      },
+    },
+  }
+}
 
 function thumb(c1: string, c2: string, orb: string) {
   return `data:image/svg+xml;utf8,${encodeURIComponent(
@@ -19,27 +63,38 @@ const ASSETS: AssetItem[] = [
   { id: "p6", name: "broll-wide.mp4", kind: "video", src: thumb("#18181b", "#f59e0b", "#22d3ee"), size: "96.3 MB", dimensions: "1920×1080", duration: "01:47" },
 ]
 
+const STAGES: readonly (readonly string[])[] = [
+  ["p1"],
+  ["p1", "p4"],
+  ["p2", "p6"],
+]
+
 export default function AssetPickerDemo() {
+  const [selected, setSelected] = React.useState<string[]>(["p1"])
   const [result, setResult] = React.useState("Search, tick assets, then confirm")
+  const loop = useLivingLoop(() =>
+    setSelected((current) => {
+      const index = STAGES.findIndex(
+        (stage) => stage.length === current.length && stage.every((id) => current.includes(id)),
+      )
+      return [...(STAGES[(index + 1) % STAGES.length] ?? STAGES[0] ?? [])]
+    }),
+  )
 
   return (
-    <div className="flex w-full min-w-0 max-w-3xl flex-col gap-3">
+    <div {...loop.loopProps} className="flex w-full min-w-0 max-w-3xl flex-col gap-3">
       <AssetPicker
         assets={ASSETS}
-        defaultSelectedIds={["p1"]}
+        selectedIds={selected}
+        onSelectionChange={setSelected}
         onCancel={() => setResult("Cancelled")}
         onConfirm={(ids, assets) =>
           setResult(`Confirmed ${ids.length}: ${assets.map((asset) => asset.name).join(", ")}`)
         }
       />
-      <div className="flex flex-wrap items-center gap-2 px-1">
-        <Button variant="secondary" size="sm" onClick={() => setResult("Search, tick assets, then confirm")}>
-          Reset demo
-        </Button>
-        <p aria-live="polite" className="min-w-0 flex-1 truncate font-dotmatrix text-[0.7rem] tracking-wide text-muted-foreground uppercase">
-          {result}
-        </p>
-      </div>
+      <p aria-live="polite" className="min-w-0 truncate font-dotmatrix text-[0.7rem] tracking-wide text-muted-foreground uppercase">
+        {result}
+      </p>
     </div>
   )
 }

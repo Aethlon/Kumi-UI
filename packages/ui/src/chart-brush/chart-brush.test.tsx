@@ -2,6 +2,7 @@ import { cleanup, fireEvent, render, screen } from "@testing-library/react"
 import { afterEach, describe, expect, it, vi } from "vitest"
 
 import { ChartBrush } from "./chart-brush"
+import Example from "./examples/chart-brush"
 
 const DATA = [4, 7, 5, 9, 6, 11, 8, 12, 10, 14]
 
@@ -55,6 +56,27 @@ describe("ChartBrush", () => {
     rerender(<ChartBrush data={DATA} defaultBrush={[2, 5]} disabled />)
     expect((screen.getByRole("button", { name: /Reset/ }) as HTMLButtonElement).disabled).toBe(true)
     expect(screen.getByRole("slider", { name: "Brush start" }).getAttribute("tabindex")).toBe("-1")
+  })
+
+  it("handles and reset are 44px touch targets with focus and press feedback", () => {
+    render(<ChartBrush data={DATA} defaultBrush={[2, 5]} />)
+    const start = screen.getByRole("slider", { name: "Brush start" })
+    expect(start.className).toContain("min-h-11")
+    expect(start.className).toContain("w-11")
+    expect(start.className).toContain("focus-visible:ring-3")
+    const reset = screen.getByRole("button", { name: /Reset/ })
+    expect(reset.className).toContain("min-h-11")
+    expect(reset.className).toContain("active:scale-[0.98]")
+  })
+
+  it("living example hands over when the brush is driven by keyboard", () => {
+    const { container } = render(<Example />)
+    const stage = container.querySelector("[data-autoplay]")
+    // tests/setup.ts reports prefers-reduced-motion in jsdom, so the loop is static there.
+    expect(stage?.getAttribute("data-autoplay")).toBe("static")
+    fireEvent.keyDown(screen.getByRole("slider", { name: "Brush end" }), { key: "ArrowRight" })
+    expect(stage?.getAttribute("data-autoplay")).toBe("handed-over")
+    expect(screen.getByRole("slider", { name: "Brush end" }).getAttribute("aria-valuenow")).toBe("18")
   })
 
   it("shows an empty state without data", () => {

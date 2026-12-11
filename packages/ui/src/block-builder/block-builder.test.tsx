@@ -87,6 +87,32 @@ describe("BlockBuilder", () => {
     expect(canvas.getAttribute("data-device")).toBe("desktop")
   })
 
+  it("shows a printed visibility dot and gates rows behind a staged list", () => {
+    const { container } = render(
+      <BlockBuilder
+        defaultBlocks={[
+          { id: "vis-hero", type: "hero", visible: true },
+          { id: "hid-cta", type: "cta", visible: false },
+        ]}
+      />,
+    )
+    expect(container.querySelector("ul")?.className).toContain("s02-list-in")
+    const dots = [...container.querySelectorAll('[data-slot="block-builder-visibility-dot"]')]
+    expect(dots).toHaveLength(2)
+    expect(dots[0]?.className).toContain("bg-rx-emerald")
+    expect(dots[1]?.className).toContain("bg-muted-foreground/40")
+    expect(screen.getByText("(hidden)")).toBeTruthy()
+  })
+
+  it("living example is static under reduced motion and hands over on pointer interaction", () => {
+    const { container } = render(<BlockBuilderDemo />)
+    const stage = container.querySelector("[data-autoplay]")
+    // tests/setup.ts reports prefers-reduced-motion in jsdom, so the loop is static there.
+    expect(stage?.getAttribute("data-autoplay")).toBe("static")
+    fireEvent.pointerDown(stage as Element)
+    expect(stage?.getAttribute("data-autoplay")).toBe("handed-over")
+  })
+
   it("renders the interactive example with a hidden block", () => {
     const { container } = render(<BlockBuilderDemo />)
 

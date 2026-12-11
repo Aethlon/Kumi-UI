@@ -200,7 +200,7 @@ function StyleCard({
             className="shrink-0 gap-1 text-muted-foreground hover:text-foreground"
           >
             {copied ? (
-              <CheckIcon data-icon="inline-start" className="text-brand" aria-hidden />
+              <CheckIcon data-icon="inline-start" className="s02-check-pop text-brand" aria-hidden />
             ) : (
               <CopyIcon data-icon="inline-start" aria-hidden />
             )}
@@ -223,7 +223,7 @@ function StyleCard({
           className="flex-1"
         >
           {isSelected ? (
-            <CheckIcon data-icon="inline-start" aria-hidden />
+            <CheckIcon data-icon="inline-start" className="s02-check-pop" aria-hidden />
           ) : null}
           {isSelected ? selectedLabel : applyLabel}
         </Button>

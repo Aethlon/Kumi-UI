@@ -48,6 +48,8 @@ export function GaugeCardDemo() {
 
 - The arc tweens `stroke-dashoffset` with the smooth ease; `prefers-reduced-motion` collapses it via the token layer.
 
+- Rows and footer are static; the arc grows on mount and the readout rolls when the value changes (see `gauge`). Reduced motion settles instantly.
+
 ## When to use
 
 - Utilization and latency tiles where both the raw reading and the share of budget matter.

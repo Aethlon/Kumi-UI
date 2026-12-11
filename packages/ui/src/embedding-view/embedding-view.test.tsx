@@ -39,9 +39,20 @@ describe("EmbeddingView", () => {
     expect(readout?.textContent).toContain("Invoice reconciliation")
   })
 
+  it("selects a point from the keyboard and exposes a generous hit area", () => {
+    const onSelectPoint = vi.fn()
+    const { container } = render(
+      <EmbeddingView points={POINTS} onSelectPoint={onSelectPoint} />,
+    )
+    const point = container.querySelector('[data-point-id="p3"]') as Element
+    expect(point.getAttribute("r")).toBe("5.5")
+    fireEvent.keyDown(point, { key: "Enter" })
+    expect(onSelectPoint).toHaveBeenCalledWith(POINTS[2])
+  })
+
   it("renders an axis hint when no point is active", () => {
     render(<EmbeddingView points={POINTS} />)
-    expect(screen.getByText(/Hover, focus or select a point/)).toBeTruthy()
+    expect(screen.getByText(/Tap, focus or select a point/)).toBeTruthy()
   })
 })
 

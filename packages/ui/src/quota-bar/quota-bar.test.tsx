@@ -25,11 +25,28 @@ describe("QuotaBar", () => {
     expect(screen.getByText("Resets each minute")).toBeTruthy()
   })
 
-  it("updates the meter from the interactive example", () => {
-    render(<QuotaBarExample />)
-    const meters = screen.getAllByRole("meter")
-    const before = meters[0]?.getAttribute("aria-valuenow")
-    fireEvent.click(screen.getByRole("button", { name: "Increase value" }))
-    expect(screen.getAllByRole("meter")[0]?.getAttribute("aria-valuenow")).not.toBe(before)
+  it("prints the tone word beside the percentage, never colour alone", () => {
+    const { container: warn } = render(
+      <QuotaBar label="Requests / min" used={950} quota={1000} />,
+    )
+    expect(warn.querySelector('[data-slot="quota-bar"]')?.getAttribute("data-tone")).toBe("amber")
+    expect(screen.getByText("WARNING")).toBeTruthy()
+  })
+
+  it("prints LIMIT REACHED at a full quota", () => {
+    const { container } = render(<QuotaBar label="Requests / min" used={1000} quota={1000} />)
+    expect(container.querySelector('[data-slot="quota-bar"]')?.getAttribute("data-tone")).toBe("rose")
+    expect(screen.getByText("LIMIT REACHED")).toBeTruthy()
+  })
+
+  it("starts the living example at 720 used and hands over on interaction", () => {
+    const { container } = render(<QuotaBarExample />)
+    const stage = container.firstElementChild as HTMLElement
+    expect(stage.getAttribute("data-autoplay")).toBe("static")
+    expect(screen.getAllByRole("meter")[0]?.getAttribute("aria-valuenow")).toBe("720")
+    expect(screen.getByText("WITHIN QUOTA")).toBeTruthy()
+    fireEvent.pointerDown(stage)
+    expect(stage.getAttribute("data-autoplay")).toBe("handed-over")
+    expect(screen.getAllByRole("meter")[0]?.getAttribute("aria-valuenow")).toBe("720")
   })
 })

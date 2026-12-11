@@ -49,6 +49,12 @@ export default function Demo() {
 - Intensity is opacity over a semantic chart color, so it tracks dark and light themes.
 - Motion respects `prefers-reduced-motion`.
 
+## Motion
+
+- Rows enter once on mount with the shared `s02-list-in` stagger (capped at 290ms); cell intensity tweens `fill-opacity` over 200ms snappy when data changes.
+- Hover/focus highlight dims other cells with an eased opacity tween, and the dotmatrix readout restages with `s02-pop-in` (instant under reduced motion).
+- The example swaps Runs/Errors datasets every 2.6s, pauses on hover/focus, and hands over permanently on first interaction.
+
 ## Do / Don't
 
 - Do keep grids small enough that cell values stay legible.

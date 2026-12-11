@@ -9,7 +9,7 @@
   "status": "stable",
   "files": [
     {
-      "path": "packages/ui/src/intelligence/memory-card/memory-card.tsx",
+      "path": "packages/ui/src/memory-card/memory-card.tsx",
       "type": "registry:ui"
     }
   ],

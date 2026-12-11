@@ -71,3 +71,7 @@ The wireframe is decorative structure exposed as one image with the label “\<n
 - Do control `selected` from the picker state when several cards share one selection.
 - Don't put live content, links, or buttons inside the wireframe — it is a structural preview only.
 - Don't use it as a generic content card; use `Card` or the artifact components instead.
+
+## Interaction
+
+The example cycles layout patterns every 2.6s (pausing on hover/focus, static under reduced motion). Select is a 44px pressed toggle; its check and label tween on change and it toggles back off on a second press.

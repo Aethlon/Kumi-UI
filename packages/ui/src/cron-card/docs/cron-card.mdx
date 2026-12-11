@@ -54,3 +54,7 @@ export function CronDemo() {
 ## When not to use
 
 - A whole week of jobs — use `ScheduleView`; recurring runs without an expression — use `ScheduleCard`.
+
+## Motion & interaction
+
+The Enabled/Paused badge tweens on toggle (aria-pressed on the control); the expression dips in opacity while paused. Toggle target is at least 44px. All motion is eased tweens only and collapses to the instant end state under prefers-reduced-motion. The example autoplays its primary state change on a calm 2.6s loop, pauses on hover/focus, hands over permanently on interaction, and stays static under reduced motion.

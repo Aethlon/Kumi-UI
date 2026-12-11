@@ -39,7 +39,7 @@ import { VerdictCard } from "@kumi/ui/verdict-card"
 ## Accessibility
 
 - The card is a labelled `section` (“Verdict: …”); outcome is icon + text, never colour alone.
-- Reasons toggle uses `aria-expanded`; timestamp is plain dot-matrix text.
+- Reasons toggle uses `aria-expanded` and animates height/opacity (250ms eased tween, instant under reduced motion); collapsed reasons stay mounted but `aria-hidden`. Timestamp is plain dot-matrix text.
 - Focus rings follow the library standard; transitions stop under `prefers-reduced-motion`.
 
 ## When to use

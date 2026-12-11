@@ -32,18 +32,66 @@ const TOPICS: Topic[] = [
   },
 ]
 
+const LOOP_MS = 2600
+
+/* Living demo loop: cycles the selected topic every 2.6s. Hover/focus
+   pauses it, any user interaction hands over for good, and reduced motion
+   never starts it (the initial selection is already representative). */
+function useLivingLoop(tick: () => void, intervalMs = LOOP_MS) {
+  const tickRef = React.useRef(tick)
+  tickRef.current = tick
+  const [engaged, setEngaged] = React.useState(false)
+  const [paused, setPaused] = React.useState(false)
+  const [reduced, setReduced] = React.useState(false)
+
+  React.useEffect(() => {
+    const query = window.matchMedia?.("(prefers-reduced-motion: reduce)")
+    if (!query) return
+    const sync = () => setReduced(query.matches)
+    sync()
+    query.addEventListener?.("change", sync)
+    return () => query.removeEventListener?.("change", sync)
+  }, [])
+
+  React.useEffect(() => {
+    if (engaged || paused || reduced) return
+    const timer = window.setInterval(() => tickRef.current(), intervalMs)
+    return () => window.clearInterval(timer)
+  }, [engaged, paused, reduced, intervalMs])
+
+  return {
+    handOver: () => setEngaged(true),
+    pauseProps: {
+      onPointerEnter: () => setPaused(true),
+      onPointerLeave: () => setPaused(false),
+      onFocusCapture: () => setPaused(true),
+      onBlurCapture: () => setPaused(false),
+      onPointerDownCapture: () => setEngaged(true),
+    },
+  }
+}
+
 export default function TopicCardDemo() {
   const [selectedId, setSelectedId] = React.useState<string | null>(TOPICS[0].id)
+  const { handOver, pauseProps } = useLivingLoop(() => {
+    setSelectedId((current) => {
+      const index = TOPICS.findIndex((topic) => topic.id === current)
+      return TOPICS[(index + 1) % TOPICS.length].id
+    })
+  })
   const selected = TOPICS.find((topic) => topic.id === selectedId) ?? TOPICS[0]
 
   return (
-    <div className="grid w-full max-w-md gap-3">
+    <div className="grid w-full max-w-md gap-3" {...pauseProps}>
       {TOPICS.map((topic) => (
         <TopicCard
           key={topic.id}
           topic={topic}
           selected={topic.id === selectedId}
-          onSelect={(next) => setSelectedId(next.id)}
+          onSelect={(next) => {
+            handOver()
+            setSelectedId(next.id)
+          }}
         />
       ))}
       <p aria-live="polite" className="font-dotmatrix text-xs text-muted-foreground tabular-nums">

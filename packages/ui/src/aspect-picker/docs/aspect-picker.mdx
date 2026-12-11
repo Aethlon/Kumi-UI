@@ -39,8 +39,9 @@ export default function Demo() {
 ## Accessibility
 
 - Exposes `role="radiogroup"` with individual `role="radio"` tiles and `aria-checked` state.
-- Supports `ArrowRight` / `ArrowLeft` / `Home` / `End` focus movement cleanly with `focus-visible:ring-3 focus-visible:ring-ring/50`.
-- Active state uses semantic `--brand` border hairline plus label highlight — never color alone.
+- Supports `ArrowRight` / `ArrowDown` / `ArrowLeft` / `ArrowUp` (wrapping) and `Home` / `End`; selection follows focus like native radios, with `focus-visible:ring-3 focus-visible:ring-ring/50`.
+- Tiles are at least 44px tall with an `active:` press equivalent to hover, so nothing is hover-only on touch.
+- Active state uses a semantic `--brand` border hairline, box fill and readout dot plus the printed label and pixel size — never color alone.
 
 ## Related
 

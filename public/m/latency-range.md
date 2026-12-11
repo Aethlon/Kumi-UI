@@ -52,6 +52,12 @@ export default function LatencyRangeDemo() {
 - prefers-reduced-motion is honoured globally, so motion collapses for users who request it.
 - Transitions are eased tweens only — never spring physics.
 
+## Motion & touch
+
+- Buckets stage in once (`s02-list-in`, ≤300ms stagger); whiskers tween height/bottom 300ms `--ease-smooth`, the active bucket takes `--brand`, and over-target buckets pair their hatch and rose ring with the words "over target" in the accessible name plus the breach count in the status pill.
+- Buckets are real buttons with a 3px focus ring and press feedback, at least 44px tall; nothing is hover-only — focus and click move the same telemetry readout.
+- Selection can be controlled (`activeIndex` / `onActiveChange`) or uncontrolled (`defaultActiveIndex`). The example autoplays the active bucket every 2.6s, pauses on hover/focus, hands over permanently on interaction, and stays static under reduced motion.
+
 ## When to use
 
 - What the agent knows, spends and retrieves.

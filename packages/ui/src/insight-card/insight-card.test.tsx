@@ -3,6 +3,7 @@ import { afterEach, describe, expect, it, vi } from "vitest"
 
 import { InsightCard } from "./insight-card"
 import { insightCardVariants } from "./insight-card.variants"
+import Example from "./examples/insight-card"
 
 afterEach(cleanup)
 
@@ -37,6 +38,18 @@ describe("InsightCard", () => {
     expect(button.getAttribute("aria-pressed")).toBe("true")
     fireEvent.click(button)
     expect(onAcknowledge).toHaveBeenCalledTimes(1)
+  })
+
+  it("example acknowledges and hands over the autoplay", () => {
+    const { container } = render(<Example />)
+    expect(screen.getByText("HIGH 87%")).toBeTruthy()
+    const shell = container.querySelector("[data-autoplay]")
+    expect(shell?.getAttribute("data-autoplay")).toBe("static")
+    const button = screen.getByRole("button", { name: "Acknowledge" })
+    fireEvent.pointerDown(button)
+    fireEvent.click(button)
+    expect(screen.getByText(/Acknowledged · Conf 87%/)).toBeTruthy()
+    expect(shell?.getAttribute("data-autoplay")).toBe("handed-over")
   })
 
   it("insightCardVariants exposes the documented variants", () => {

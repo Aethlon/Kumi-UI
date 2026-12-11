@@ -9,7 +9,7 @@ export const timeRangePickerVariants = cva(
         quiet: "border-transparent bg-transparent p-0",
       },
       size: {
-        sm: "gap-1.5 text-xs [&_select]:h-7",
+        sm: "gap-1.5 text-xs [&_select]:min-h-11 sm:[&_select]:min-h-7",
         md: "text-sm",
       },
     },

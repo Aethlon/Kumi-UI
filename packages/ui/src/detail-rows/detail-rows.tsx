@@ -12,8 +12,17 @@ function CellValue({ column, row }: { column: DetailRowsColumn; row: DetailRowsR
   const value = row[column.key]
   const content = column.format ? column.format(value, row) : (value ?? "-")
   if (column.kind === "status") {
+    const word = typeof content === "string" || typeof content === "number" ? String(content) : ""
+    const tone = /live|pass|online|ok|active/i.test(word)
+      ? "bg-rx-emerald"
+      : /fail|error|down|offline/i.test(word)
+        ? "bg-rx-rose"
+        : /paus|warn|pending|standby/i.test(word)
+          ? "bg-rx-amber"
+          : "bg-muted-foreground"
     return (
-      <Badge variant="outline" className="font-dotmatrix">
+      <Badge variant="outline" className="gap-1.5 font-dotmatrix">
+        <span aria-hidden className={cn("size-1.5 shrink-0 rounded-full", tone)} />
         {content}
       </Badge>
     )
@@ -89,7 +98,7 @@ function DetailRows({
                   data-state={isActive ? "selected" : undefined}
                   aria-current={isActive ? "true" : undefined}
                   onClick={() => select(row)}
-                  className="cursor-pointer"
+                  className="cursor-pointer transition-colors duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none"
                 >
                   {columns.map((column) => (
                     <TableCell
@@ -109,7 +118,7 @@ function DetailRows({
                         event.stopPropagation()
                         select(row)
                       }}
-                      className="inline-flex h-7 items-center rounded-lg px-2 text-xs font-normal text-muted-foreground outline-none transition-colors duration-200 ease-[var(--ease-snappy)] hover:bg-muted hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 motion-reduce:transition-none"
+                      className="inline-flex min-h-11 items-center rounded-lg px-3 text-xs font-normal text-muted-foreground outline-none transition-[color,background-color,transform] duration-200 ease-[var(--ease-snappy)] hover:bg-muted hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-[0.98] motion-reduce:transition-none"
                     >
                       Details
                     </button>
@@ -123,10 +132,20 @@ function DetailRows({
 
       <section
         data-slot="detail-rows-detail"
+        data-open={activeRow ? true : undefined}
         aria-live="polite"
         aria-label={title ? `Detail for ${title}` : "Row detail"}
-        className="border-t border-border/35 bg-muted/25 px-4 py-3.5"
+        className="border-t border-border/35 bg-muted/25"
       >
+        <div
+          data-slot="detail-rows-reveal"
+          className={cn(
+            "grid transition-[grid-template-rows,opacity] duration-300 ease-[var(--ease-smooth)] motion-reduce:transition-none",
+            activeRow ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0",
+          )}
+        >
+          <div className="min-h-0 overflow-hidden">
+            <div className="px-4 py-3.5">
         {activeRow ? (
           <>
             <h3 className="text-sm font-semibold text-foreground">{title}</h3>
@@ -150,6 +169,9 @@ function DetailRows({
         ) : (
           <p className="text-sm font-normal text-muted-foreground">Select a row to see its detail.</p>
         )}
+            </div>
+          </div>
+        </div>
       </section>
     </div>
   )

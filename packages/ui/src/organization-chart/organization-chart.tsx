@@ -136,10 +136,11 @@ function OrganizationChart({
         key={node.id}
         type="button"
         aria-pressed={isSelected}
+        data-selected={isSelected || undefined}
         aria-label={`${node.name}${node.role ? `, ${node.role}` : ""}`}
         onClick={() => select(node)}
         className={cn(
-          "flex flex-col items-center gap-1.5 rounded-lg border bg-card px-3 py-2.5 text-center transition-[border-color,background-color,transform] duration-[var(--duration-micro)] ease-[var(--ease-snappy)] focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-none motion-safe:hover:-translate-y-px",
+          "flex min-h-11 flex-col items-center gap-1.5 rounded-lg border bg-card px-3 py-2.5 text-center transition-[border-color,background-color,transform] duration-[var(--duration-micro)] ease-[var(--ease-snappy)] outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-none active:scale-[0.98] motion-safe:hover:-translate-y-px motion-reduce:transition-none motion-reduce:active:scale-100",
           size === "sm" ? "min-w-28 max-w-36 px-2 py-2" : "min-w-36 max-w-48",
           isSelected
             ? "border-brand bg-accent/60"
@@ -218,15 +219,16 @@ function OrganizationChart({
       className={cn(organizationChartVariants({ variant, size }), className)}
       {...props}
     >
-      <div className="overflow-x-auto pb-1">
+      <div className="overflow-x-auto overscroll-x-contain pb-1">
         <div className="mx-auto w-max min-w-full px-2 py-2">
           {renderLevel(root)}
         </div>
       </div>
       {hideReadout ? null : (
         <p
+          key={selectedNode?.id ?? "none"}
           aria-live="polite"
-          className="mt-2 text-center text-xs font-normal text-muted-foreground"
+          className="s02-pop-in mt-2 text-center text-xs font-normal text-muted-foreground"
         >
           {selectedNode ? (
             <>

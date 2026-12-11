@@ -135,6 +135,7 @@ function EnvViewerPro({
           <Button
             variant="ghost"
             size="sm"
+            className="min-h-11 sm:min-h-9"
             aria-pressed={revealAll}
             onClick={toggleRevealAll}
             disabled={secretCount === 0}
@@ -187,7 +188,8 @@ function EnvViewerPro({
                 <TableCell className="max-w-44">
                   <span className="flex items-center gap-1.5">
                     <span
-                      className="truncate font-dotmatrix text-xs text-muted-foreground"
+                      key={isRevealed ? "revealed" : "masked"}
+                      className="inline-block truncate transition-opacity duration-150 ease-[var(--ease-snappy)] motion-reduce:transition-none motion-safe:s02-overlay-in font-dotmatrix text-xs text-muted-foreground"
                       title={isRevealed ? variable.value : undefined}
                     >
                       {isRevealed ? variable.value : MASK}
@@ -210,6 +212,7 @@ function EnvViewerPro({
                       <Button
                         variant="ghost"
                         size="icon-xs"
+                        className="min-h-11 min-w-11 sm:min-h-9 sm:min-w-9"
                         onClick={() => toggle(variable.key)}
                         aria-label={revealed.has(variable.key) || revealAll ? `Hide ${variable.key}` : `Reveal ${variable.key}`}
                         aria-pressed={revealed.has(variable.key) || revealAll}
@@ -224,6 +227,7 @@ function EnvViewerPro({
                     <Button
                       variant="ghost"
                       size="icon-xs"
+                      className="min-h-11 min-w-11 sm:min-h-9 sm:min-w-9"
                       onClick={() => void copyVariable(variable)}
                       aria-label={copied ? `Copied ${variable.key}` : `Copy ${variable.key}`}
                     >

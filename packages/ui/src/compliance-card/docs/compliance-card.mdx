@@ -42,3 +42,10 @@ import { ComplianceCard } from "@kumi/ui/compliance-card"
 - Do keep risk and severity tones spare (`--rx-*` only for the level signal) and always restate the level as text.
 - Do keep labels short so rows wrap cleanly at 390px.
 - Don't imply certainty the model does not have - show confidence alongside any prediction.
+
+## Interaction
+
+- State changes are tweened (150–300ms, `--ease-snappy` / `--ease-smooth`); reveals are staged and reads use printed words beside every colored indicator, never color alone.
+- Bars, meters and progress fills transition their width; lists stagger once on mount (≤300ms total) and the final state always renders under `prefers-reduced-motion`.
+- Interactive targets are at least 44px on touch screens, every hover state has a focus/active equivalent, and nothing overflows horizontally at 390px.
+- The example is a living preview: a deterministic ~2.6s autoplay loop that pauses on hover/focus, hands over permanently on the first interaction, cleans up its timers on unmount, and stays static (user-driven) under `prefers-reduced-motion: reduce`.

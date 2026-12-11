@@ -2,6 +2,10 @@
 
 Editable key/value rows for headers, metadata, and environment-style pairs. Each row keeps a stable identity across edits, and the filled-pair count announces changes politely.
 
+## Interaction
+
+- Rows enter with the `s02-list-in` stagger, the filled-pair count carries an emerald dot plus printed count, and remove/add actions keep 44px touch targets with an eased press.
+
 ## When to use
 
 - Use it when a form needs named pairs (request headers, env vars, custom metadata).

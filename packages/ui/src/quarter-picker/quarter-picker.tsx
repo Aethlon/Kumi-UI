@@ -69,14 +69,18 @@ function QuarterPicker({
   }
 
   const navClass =
-    "inline-flex size-8 shrink-0 items-center justify-center rounded-lg text-muted-foreground outline-none transition-colors duration-150 ease-[var(--ease-snappy)] hover:bg-accent hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50"
+    "inline-flex size-8 shrink-0 touch-manipulation items-center justify-center rounded-lg text-muted-foreground outline-none transition-[background-color,color,transform] duration-150 ease-[var(--ease-snappy)] motion-reduce:transition-none hover:bg-accent hover:text-foreground focus-visible:bg-accent focus-visible:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-[0.95] disabled:pointer-events-none disabled:opacity-50 pointer-coarse:min-h-11 pointer-coarse:min-w-11"
 
   return (
     <div data-slot="quarter-picker" className={cn(quarterPickerVariants({ variant, size }), className)} {...props}>
       <div className="flex items-baseline justify-between gap-2">
         <span id={`${groupId}-label`} className="text-xs font-normal text-muted-foreground">{label}</span>
         <span aria-live="polite" className="font-dotmatrix text-xs text-muted-foreground">
-          {current.year} · Q{current.quarter}
+          <span key={`${current.year}-${current.quarter}`} className="s02-list-in inline-block">
+            <span>
+              {current.year} · Q{current.quarter}
+            </span>
+          </span>
         </span>
       </div>
       <div className="flex items-center gap-1.5">
@@ -111,10 +115,13 @@ function QuarterPicker({
               aria-label={`${q.label} ${current.year}, ${q.months}`}
               tabIndex={active ? 0 : -1}
               disabled={disabled}
+              data-active={active || undefined}
               onClick={() => select({ year: current.year, quarter: q.quarter })}
               className={cn(
-                "grid min-h-11 content-center gap-0.5 rounded-lg px-2 py-1.5 outline-none transition-[background-color,color,transform] duration-150 ease-[var(--ease-snappy)] motion-reduce:transition-none focus-visible:ring-3 focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50",
-                active ? "bg-brand text-brand-foreground" : "bg-muted/40 text-muted-foreground hover:bg-accent hover:text-foreground",
+                "grid min-h-11 touch-manipulation content-center gap-0.5 rounded-lg px-2 py-1.5 outline-none transition-[background-color,color,transform] duration-150 ease-[var(--ease-snappy)] motion-reduce:transition-none focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-[0.98] disabled:pointer-events-none disabled:opacity-50",
+                active
+                  ? "bg-brand text-brand-foreground"
+                  : "bg-muted/40 text-muted-foreground hover:bg-accent hover:text-foreground focus-visible:bg-accent focus-visible:text-foreground active:bg-accent",
               )}
             >
               <span className="font-dotmatrix text-sm">{q.label}</span>

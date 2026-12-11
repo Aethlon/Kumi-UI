@@ -24,6 +24,9 @@ describe("GalleryView", () => {
     render(<GalleryView items={ITEMS} selectedId="g1" onSelect={onSelect} />)
     const tile = screen.getByRole("button", { name: "View Harbor at dawn" })
     expect(tile.getAttribute("aria-current")).toBe("true")
+    const figure = tile.closest("figure")
+    expect(figure?.getAttribute("data-selected")).toBe("true")
+    expect(figure?.querySelector(".s02-check-pop")).toBeTruthy()
     fireEvent.click(screen.getByRole("button", { name: "View Greenhouse rows" }))
     expect(onSelect).toHaveBeenCalledWith("g2", expect.objectContaining({ title: "Greenhouse rows" }))
   })
@@ -37,10 +40,15 @@ describe("GalleryView", () => {
     expect(galleryViewVariants({ size: "lg" })).toContain("lg:[&_[data-gallery-grid]]:grid-cols-4")
   })
 
-  it("example readout follows clicks", () => {
-    render(<Example />)
+  it("example readout follows clicks and hands over on interaction", () => {
+    const { container } = render(<Example />)
+    const stage = container.querySelector("[data-autoplay]")
+    expect(["on", "static"]).toContain(stage?.getAttribute("data-autoplay"))
     expect(screen.getByText(/SELECTED \/ GREENHOUSE ROWS/)).toBeTruthy()
-    fireEvent.click(screen.getByRole("button", { name: "View Night depot" }))
+    const depot = screen.getByRole("button", { name: "View Night depot" })
+    fireEvent.pointerDown(depot)
+    fireEvent.click(depot)
     expect(screen.getByText(/SELECTED \/ NIGHT DEPOT/)).toBeTruthy()
+    expect(stage?.getAttribute("data-autoplay")).toBe("handed-over")
   })
 })

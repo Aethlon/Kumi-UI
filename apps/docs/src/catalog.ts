@@ -60,6 +60,7 @@ export const CATALOG: Partial<Record<string, CatalogEntry>> = {
   spinner: { title: "Spinner", description: "Indeterminate loading indicator.", category: "Core" },
   "split-button": { title: "Split button", description: "A primary action with a menu of alternatives.", category: "Core" },
   "status-indicator": { title: "Status indicator", description: "Online, running, paused, error and offline states at a glance.", category: "Core" },
+  "tap-reveal": { title: "Tap reveal", description: "Press or tap a surface to reveal a second layer through a circular mask that follows the pointer.", category: "Core" },
   "text-scramble": { title: "Text scramble", description: "Decode reveal that scrambles glyphs and resolves left to right.", category: "Core" },
   "theme-toggle": { title: "Theme toggle", description: "Switches between dark and light through the theme context.", category: "Core" },
   "tilt-card": { title: "Tilt card", description: "Pointer-tilt surface with glare that settles back on leave (exploratory).", category: "Core" },

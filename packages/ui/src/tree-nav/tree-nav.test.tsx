@@ -56,6 +56,32 @@ describe("TreeNav", () => {
     expect(screen.queryByRole("treeitem", { name: /leaf/i })).toBeNull()
   })
 
+  it("gives rows 44px targets with press polish and a brand selection indicator", () => {
+    const { container } = render(<TreeNav nodes={NODES} defaultSelectedId="solo" />)
+    const solo = screen.getByRole("treeitem", { name: /solo/i })
+    expect(solo.className).toContain("min-h-11")
+    expect(solo.className).toContain("active:scale-[0.98]")
+    expect(solo.getAttribute("data-selected")).toBe("true")
+    expect(screen.getByRole("treeitem", { name: /root/i }).getAttribute("data-selected")).toBeNull()
+    const indicator = container.querySelector('[data-slot="tree-nav-selection-indicator"]')
+    expect(indicator?.className).toContain("bg-brand")
+  })
+
+  it("stages expanded children in an animated group and exposes data-expanded", () => {
+    const { container } = render(<TreeNav nodes={NODES} defaultExpandedIds={[]} />)
+    expect(container.querySelector('[role="group"]')).toBeNull()
+    fireEvent.click(screen.getByRole("treeitem", { name: /root/i }))
+    const group = container.querySelector('[role="group"].s02-list-in')
+    expect(group).toBeTruthy()
+    expect(group?.getAttribute("data-open")).toBe("")
+    expect(screen.getByRole("treeitem", { name: /root/i }).getAttribute("data-expanded")).toBe("true")
+  })
+
+  it("living example autoplays with a data-autoplay hook", () => {
+    const { container } = render(<Example />)
+    expect(container.querySelector('[data-autoplay]')).toBeTruthy()
+  })
+
   it("keeps a single tab stop and honors disabled rows", () => {
     const { container } = render(<TreeNav nodes={NODES} />)
     expect(container.querySelector('[data-slot="tree-nav"]')).toBeTruthy()

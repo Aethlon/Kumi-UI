@@ -19,10 +19,13 @@ describe("ExposureCard", () => {
     expect(container.querySelector('[data-slot="exposure-card"]')?.getAttribute("data-level")).toBe("low")
   })
 
-  it("steps exposed assets in the interactive example", () => {
-    render(<ExposureCardExample />)
-    const before = screen.getByRole("meter").getAttribute("aria-valuetext")
-    fireEvent.click(screen.getByRole("button", { name: "More exposed assets" }))
-    expect(screen.getByRole("meter").getAttribute("aria-valuetext")).not.toBe(before)
+  it("autoplays in the example and hands over on first pointer interaction", () => {
+    const { container } = render(<ExposureCardExample />)
+    expect(screen.getByText("32")).toBeTruthy()
+    const shell = container.querySelector("[data-autoplay]")
+    expect(shell?.getAttribute("data-autoplay")).toBe("static")
+    fireEvent.pointerDown(shell as Element)
+    expect(shell?.getAttribute("data-autoplay")).toBe("handed-over")
+    expect(screen.getByRole("meter").getAttribute("aria-valuetext")).toContain("32 exposed assets")
   })
 })

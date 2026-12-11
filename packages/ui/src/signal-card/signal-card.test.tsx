@@ -1,8 +1,9 @@
-import { cleanup, render, screen } from "@testing-library/react"
+import { cleanup, fireEvent, render, screen } from "@testing-library/react"
 import { afterEach, describe, expect, it } from "vitest"
 
 import { SignalCard } from "./signal-card"
 import { signalCardVariants } from "./signal-card.variants"
+import Example from "./examples/signal-card"
 
 afterEach(cleanup)
 
@@ -45,6 +46,16 @@ describe("SignalCard", () => {
     const { container } = render(<SignalCard label="Errors" value="12" />)
     expect(container.querySelector('[data-slot="sparkline"]')).toBeNull()
     expect(screen.getByText("Neutral")).toBeTruthy()
+  })
+
+  it("living example is static under reduced motion and hands over on pointer interaction", () => {
+    const { container } = render(<Example />)
+    const stage = container.querySelector("[data-autoplay]")
+    // tests/setup.ts reports prefers-reduced-motion in jsdom, so the loop is static there.
+    expect(stage?.getAttribute("data-autoplay")).toBe("static")
+    expect(screen.getByText("Healthy")).toBeTruthy()
+    fireEvent.pointerDown(stage as Element)
+    expect(stage?.getAttribute("data-autoplay")).toBe("handed-over")
   })
 
   it("signalCardVariants exposes the documented variants", () => {

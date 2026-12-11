@@ -102,7 +102,7 @@ function ClusterView({
         </p>
       ) : (
         <div className="mt-4 grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)]">
-          <div className="flex min-w-0 flex-col gap-2">
+          <div className="s02-list-in flex min-w-0 flex-col gap-2">
             {clusters.map((cluster) => (
               <ClusterCard
                 key={cluster.id}
@@ -126,7 +126,7 @@ function ClusterView({
                 aria-label="Cluster map"
                 className="block h-44 w-full lg:h-full lg:min-h-44"
               >
-                {clusters.map((cluster) => {
+                {clusters.map((cluster, clusterIndex) => {
                   const tone = cluster.tone ?? "sky"
                   const cx = ((clamp(cluster.centroid.x, -1, 1) + 1) / 2) * 100
                   const cy = (1 - (clamp(cluster.centroid.y, -1, 1) + 1) / 2) * 60
@@ -140,7 +140,8 @@ function ClusterView({
                       data-slot="cluster-map-group"
                       data-cluster-id={cluster.id}
                       opacity={dimmed ? 0.25 : 1}
-                      className="transition-opacity duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none"
+                      style={{ transitionDelay: `${Math.min(clusterIndex * 60, 240)}ms` }}
+                      className="s02-overlay-in transition-opacity duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none"
                     >
                       <circle
                         cx={cx}
@@ -168,9 +169,10 @@ function ClusterView({
               </svg>
             </div>
             <p
+              key={currentSelectedId ?? "none"}
               data-slot="cluster-view-readout"
               aria-live="polite"
-              className="mt-3 flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1 rounded-lg border border-border/35 bg-background px-3 py-2"
+              className="s02-overlay-in mt-3 flex min-h-11 min-w-0 flex-wrap items-center gap-x-2 gap-y-1 rounded-lg border border-border/35 bg-background px-3 py-2"
             >
               {selectedCluster ? (
                 <>

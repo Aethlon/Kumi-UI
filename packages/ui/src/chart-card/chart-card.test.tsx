@@ -20,9 +20,10 @@ describe("ChartCard", () => {
     expect(screen.getByText("Footer note")).toBeTruthy()
   })
 
-  it("renders the empty state without children", () => {
-    render(<ChartCard title="Empty" />)
+  it("renders the empty state without children and marks it with data-empty", () => {
+    const { container } = render(<ChartCard title="Empty" />)
     expect(screen.getByText("No chart data")).toBeTruthy()
+    expect(container.querySelector('[data-slot="chart-card"]')?.getAttribute("data-empty")).toBe("true")
   })
 
   it("exposes variants", () => {
@@ -30,10 +31,15 @@ describe("ChartCard", () => {
     expect(chartCardVariants({ size: "lg" })).toContain("p-5")
   })
 
-  it("example range toggle updates data and readout", () => {
-    render(<Example />)
+  it("example range toggle updates data and readout and hands the loop over", () => {
+    const { container } = render(<Example />)
     expect(screen.getByText(/RANGE \/ 7D/)).toBeTruthy()
-    fireEvent.click(screen.getByRole("button", { name: "30D" }))
+    const toggle = screen.getByRole("button", { name: "30D" })
+    expect(toggle.className).toContain("min-h-11")
+    expect(toggle.getAttribute("aria-pressed")).toBe("false")
+    fireEvent.click(toggle)
     expect(screen.getByText(/RANGE \/ 30D · POINTS 10/)).toBeTruthy()
+    expect(screen.getByRole("button", { name: "30D" }).getAttribute("aria-pressed")).toBe("true")
+    expect(container.querySelector("[data-autoplay]")?.getAttribute("data-autoplay")).toBe("handed-over")
   })
 })

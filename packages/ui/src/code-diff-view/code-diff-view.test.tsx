@@ -2,6 +2,7 @@ import { fireEvent, render, screen } from "@testing-library/react"
 import { describe, expect, it, vi } from "vitest"
 
 import { CodeDiffView } from "./code-diff-view"
+import Example from "./examples/code-diff-view"
 
 const CODE = [
   "@@ -1,3 +1,3 @@",
@@ -38,6 +39,18 @@ describe("CodeDiffView", () => {
     expect(screen.queryByText('+export const font = "inter"'.slice(1))).toBeNull()
     fireEvent.click(hunk)
     expect(screen.getByText('+export const font = "inter"'.slice(1))).toBeTruthy()
+  })
+
+  it("living example starts in all-lines mode, stays static under reduced motion, and hands over on pointer interaction", () => {
+    const { container } = render(<Example />)
+    expect(screen.getByText("4 context shown")).toBeTruthy()
+    const stage = container.querySelector("[data-autoplay]")
+    // tests/setup.ts reports prefers-reduced-motion in jsdom, so the loop is static there.
+    expect(stage?.getAttribute("data-autoplay")).toBe("static")
+    fireEvent.pointerDown(screen.getByRole("button", { name: "Changes only" }))
+    expect(stage?.getAttribute("data-autoplay")).toBe("handed-over")
+    fireEvent.click(screen.getByRole("button", { name: "Changes only" }))
+    expect(screen.getByText("4 context hidden")).toBeTruthy()
   })
 
   it("reports controlled mode changes", () => {

@@ -36,6 +36,29 @@ describe("AccountMenu", () => {
     render(<Example />)
     fireEvent.click(screen.getByRole("button", { name: "Open account settings menu" }))
     fireEvent.click(screen.getByRole("menuitem", { name: /Appearance/ }))
-    expect(screen.getByText("LAST ACTION / APPEARANCE")).toBeTruthy()
+    expect(screen.getByText(/LAST ACTION \/ APPEARANCE/)).toBeTruthy()
+  })
+
+  it("exposes popup-open state and caps the menu at the viewport width", () => {
+    const { container } = render(<AccountMenu />)
+    const trigger = screen.getByRole("button", { name: "Open account settings menu" })
+    expect(trigger.getAttribute("aria-expanded")).not.toBe("true")
+    fireEvent.click(trigger)
+    expect(trigger.getAttribute("aria-expanded")).toBe("true")
+    const popup = container.ownerDocument.querySelector('[data-slot="dropdown-menu-content"]')
+    expect(popup?.className).toContain("data-open:s02-menu-in")
+    expect(popup?.className).toContain("max-w-[calc(100vw-1.5rem)]")
+    expect(popup?.className).toContain("overscroll-contain")
+  })
+
+  it("gives menu items a 44px coarse-pointer target and a tweened chevron", () => {
+    render(<AccountMenu />)
+    const trigger = screen.getByRole("button", { name: "Open account settings menu" })
+    const chevron = trigger.querySelector("svg:last-of-type") ?? trigger.querySelectorAll("svg")[1]
+    expect(chevron?.getAttribute("class") ?? "").toContain("transition-transform")
+    fireEvent.click(trigger)
+    expect(screen.getByRole("menuitem", { name: /Billing/ }).className).toContain(
+      "pointer-coarse:min-h-11",
+    )
   })
 })

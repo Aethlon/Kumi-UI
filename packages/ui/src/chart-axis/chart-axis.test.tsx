@@ -36,13 +36,22 @@ describe("ChartAxis", () => {
     expect(chartAxisVariants({ variant: "quiet" })).toContain("muted-foreground/70")
   })
 
-  it("example orientation and tick controls update the axis", () => {
+  it("ticks stagger in on mount with a capped delay", () => {
+    const { container } = render(<ChartAxis orientation="x" min={0} max={100} tickCount={12} />)
+    const ticks = container.querySelectorAll("[data-axis-tick]")
+    expect(ticks.length).toBe(12)
+    expect((ticks[11] as HTMLElement | undefined)?.style.animationDelay).toBe("240ms")
+    expect(ticks[0]?.getAttribute("class")).toContain("motion-reduce:[animation:none]")
+  })
+
+  it("living example starts on the x axis and hands over on pointer interaction", () => {
     const { container } = render(<Example />)
     expect(screen.getByText(/AXIS \/ X · TICKS 5/)).toBeTruthy()
-    fireEvent.click(screen.getByRole("button", { name: "Y axis" }))
-    expect(screen.getByText(/AXIS \/ Y/)).toBeTruthy()
-    fireEvent.click(screen.getByRole("button", { name: "Ticks 5" }))
-    expect(screen.getByText(/TICKS 7/)).toBeTruthy()
-    expect(container.querySelector('[data-orientation="y"]')).toBeTruthy()
+    expect(container.querySelector('[data-orientation="x"]')).toBeTruthy()
+    const stage = container.querySelector("[data-autoplay]")
+    // tests/setup.ts reports prefers-reduced-motion in jsdom, so the loop is static there.
+    expect(stage?.getAttribute("data-autoplay")).toBe("static")
+    fireEvent.pointerDown(stage as Element)
+    expect(stage?.getAttribute("data-autoplay")).toBe("handed-over")
   })
 })

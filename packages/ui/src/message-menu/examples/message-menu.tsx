@@ -5,29 +5,71 @@ import { MessageMenu } from "@kumi/ui/message-menu"
 
 const TEXT = "Ship the release notes after the build."
 
+/* Living preview: a calm autoplay of the primary state change. It pauses on
+   hover/focus, hands over permanently on the first user interaction, and
+   stays static under prefers-reduced-motion. */
+function useLivingLoop(step: () => void, intervalMs = 2600) {
+  const stepRef = React.useRef(step)
+  stepRef.current = step
+  const [paused, setPaused] = React.useState(false)
+  const [engaged, setEngaged] = React.useState(false)
+  const [reduced, setReduced] = React.useState(false)
+
+  React.useEffect(() => {
+    const query = window.matchMedia?.("(prefers-reduced-motion: reduce)")
+    if (!query) return
+    const sync = () => setReduced(query.matches)
+    sync()
+    query.addEventListener?.("change", sync)
+    return () => query.removeEventListener?.("change", sync)
+  }, [])
+
+  React.useEffect(() => {
+    if (paused || engaged || reduced) return
+    const timer = window.setInterval(() => stepRef.current(), intervalMs)
+    return () => window.clearInterval(timer)
+  }, [paused, engaged, reduced, intervalMs])
+
+  const handOver = () => setEngaged(true)
+
+  return {
+    handOver,
+    engaged,
+    paused,
+    reduced,
+    loopProps: {
+      "data-autoplay": engaged ? "handed-over" : reduced ? "static" : paused ? "paused" : "on",
+      onPointerEnter: () => setPaused(true),
+      onPointerLeave: () => setPaused(false),
+      onFocusCapture: () => setPaused(true),
+      onBlurCapture: () => setPaused(false),
+      onPointerDown: handOver,
+      onKeyDown: (event: React.KeyboardEvent) => {
+        if (event.key !== "Tab") handOver()
+      },
+    },
+  }
+}
+
 export function MessageMenuExample() {
   const [pinned, setPinned] = React.useState(true)
   const [deleted, setDeleted] = React.useState(false)
   const [status, setStatus] = React.useState("Menu actions report here")
-  const [reduced] = React.useState(
-    () =>
-      typeof window !== "undefined" &&
-      typeof window.matchMedia === "function" &&
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches
-  )
-  const [paused, setPaused] = React.useState(false)
-  const [stopped, setStopped] = React.useState(false)
+  const pinnedRef = React.useRef(true)
+  const loop = useLivingLoop(() => {
+    if (deleted) return
+    const next = !pinnedRef.current
+    pinnedRef.current = next
+    setPinned(next)
+    setStatus(next ? "Pinned the message" : "Unpinned the message")
+  })
 
-  // Calm autoplay: flip the pinned meta every 2.8s (the menu's primary menu
-  // state) until the user hovers, focuses, or first presses anything.
-  React.useEffect(() => {
-    if (paused || stopped || reduced || deleted) return
-    const timer = window.setTimeout(() => {
-      setPinned((value) => !value)
-      setStatus(pinned ? "Unpinned the message" : "Pinned the message")
-    }, 2800)
-    return () => window.clearTimeout(timer)
-  }, [paused, stopped, reduced, deleted, pinned])
+  function togglePin() {
+    const next = !pinnedRef.current
+    pinnedRef.current = next
+    setPinned(next)
+    setStatus(next ? "Pinned the message" : "Unpinned the message")
+  }
 
   if (deleted) {
     return (
@@ -44,12 +86,8 @@ export function MessageMenuExample() {
 
   return (
     <div
+      {...loop.loopProps}
       className="flex w-full min-w-0 max-w-md flex-1 flex-col gap-3"
-      onMouseEnter={() => setPaused(true)}
-      onMouseLeave={() => setPaused(false)}
-      onFocusCapture={() => setPaused(true)}
-      onBlurCapture={() => setPaused(false)}
-      onPointerDownCapture={() => setStopped(true)}
     >
       <div className="rounded-2xl border border-border/35 bg-card px-3.5 py-3 shadow-[var(--shadow-surface)]">
         <div className="flex items-start gap-2">
@@ -60,15 +98,15 @@ export function MessageMenuExample() {
             onCopy={() => setStatus("Copied the message")}
             onReply={() => setStatus("Replying to the message")}
             onEdit={() => setStatus("Editing the message")}
-            onPin={() => {
-              setPinned((value) => !value)
-              setStatus(pinned ? "Unpinned the message" : "Pinned the message")
-            }}
+            onPin={togglePin}
             onDelete={() => setDeleted(true)}
           />
         </div>
         {pinned ? (
-          <p className="mt-2 font-dotmatrix text-xs tracking-wide text-muted-foreground uppercase">Pinned</p>
+          <p className="mt-2 flex items-center gap-1.5 font-dotmatrix text-xs tracking-wide text-muted-foreground uppercase">
+            <span aria-hidden className="size-1.5 shrink-0 rounded-full bg-brand" />
+            Pinned
+          </p>
         ) : null}
       </div>
       <p className="font-dotmatrix text-xs text-muted-foreground" role="status">

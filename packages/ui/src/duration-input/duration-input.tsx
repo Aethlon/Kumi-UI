@@ -51,13 +51,14 @@ function DurationInput({
   }
 
   const segmentLabel = "text-xs font-normal text-muted-foreground"
-  const inputClass = "w-full text-center font-dotmatrix"
+  const inputClass = "min-h-11 w-full text-center font-dotmatrix sm:min-h-9"
 
   return (
     <div data-slot="duration-input" className={cn(durationInputVariants({ variant, size }), className)} {...props}>
       <div className="flex items-baseline justify-between gap-2">
         <label htmlFor={`${baseId}-hours`} className="text-xs font-normal text-muted-foreground">{label}</label>
-        <span aria-live="polite" className="font-dotmatrix text-xs text-muted-foreground">
+        <span aria-live="polite" className="inline-flex items-center gap-1.5 font-dotmatrix text-xs text-muted-foreground">
+          <span aria-hidden className="size-1.5 shrink-0 rounded-full bg-rx-sky" />
           {format(current)} · {current}s
         </span>
       </div>

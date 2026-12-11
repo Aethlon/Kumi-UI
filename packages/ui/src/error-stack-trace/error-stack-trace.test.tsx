@@ -1,9 +1,10 @@
 /* Generated smoke test: renders the canonical example from ./examples in
    jsdom and checks that its aria references resolve. Regenerate with
    node tooling/scripts/generate-contract-modules.mjs. */
-import { render } from "@testing-library/react"
-import { describe, expect, it } from "vitest"
+import { fireEvent, render, screen } from "@testing-library/react"
+import { describe, expect, it, vi } from "vitest"
 
+import { ErrorStackTrace } from "./error-stack-trace"
 import Example from "./examples/error-stack-trace"
 
 const Story = () => <Example />
@@ -26,5 +27,21 @@ describe("error-stack-trace", () => {
         }
       }
     }
+  })
+
+  it("prints the error word, staggers frames, and confirms copy in state", async () => {
+    const writeText = vi.fn(async (_text: string) => undefined)
+    Object.defineProperty(navigator, "clipboard", { value: { writeText }, configurable: true })
+    const { container } = render(
+      <ErrorStackTrace
+        error="TypeError: boom"
+        frames={[{ fn: "run", file: "a.ts", line: 3 }]}
+      />,
+    )
+    expect(screen.getByText("Error:")).toBeTruthy()
+    expect(container.querySelector("ol")?.className).toContain("s02-list-in")
+    fireEvent.click(screen.getByRole("button", { name: "Copy stack trace" }))
+    expect(await screen.findByRole("button", { name: "Copied" })).toBeTruthy()
+    expect(writeText).toHaveBeenCalledWith("TypeError: boom\n  at run (a.ts:3)")
   })
 })

@@ -6,7 +6,11 @@ import { cn } from "@kumi/utils"
 import { Bubble, BubbleContent } from "../bubble/bubble"
 import { Message, MessageAvatar, MessageContent, MessageHeader } from "../message/message"
 import { easeSmooth } from "../motion"
-import { typingBubbleVariants, type TypingBubbleVariantProps } from "./typing-bubble.variants"
+import {
+  typingBubbleSurfaceVariants,
+  typingBubbleVariants,
+  type TypingBubbleVariantProps,
+} from "./typing-bubble.variants"
 import type { TypingBubbleProps } from "./typing-bubble.types"
 
 /* Blur Text settle: a changed label clears from a short blur/offset on an
@@ -88,35 +92,43 @@ function TypingBubble({
             </MessageHeader>
           ) : null}
           <Bubble variant="secondary" align={align}>
-            <BubbleContent>
-              <span role="status" aria-live="polite" className="inline-flex min-w-0 items-center gap-2">
+            <BubbleContent className={typingBubbleSurfaceVariants()}>
+              <span
+                role="status"
+                aria-live="polite"
+                aria-label={statusText}
+                className="inline-flex min-w-0 items-center gap-2.5"
+              >
                 {children ?? (
                   <>
                     <span
                       aria-hidden
                       data-slot="typing-bubble-dots"
                       data-motion={animated ? "wave" : "static"}
-                      className="inline-flex shrink-0 items-center gap-1"
+                      className="inline-flex h-4 shrink-0 items-center gap-1.5"
                     >
                       {[0, 1, 2].map((index) => (
                         <motion.span
                           key={index}
                           data-typing-dot
-                          className="size-1.5 rounded-full bg-muted-foreground"
+                          className={cn(
+                            "shrink-0 rounded-full bg-foreground",
+                            size === "sm" ? "size-[5px]" : "size-1.5",
+                          )}
                           initial={false}
                           animate={
                             animated
-                              ? { y: [0, -3, 0], scale: [0.8, 1, 0.8], opacity: [0.35, 1, 0.35] }
-                              : { y: 0, scale: 1, opacity: 0.65 }
+                              ? { y: [0, -3, 0], scale: [0.85, 1, 0.85], opacity: [0.45, 1, 0.45] }
+                              : { y: 0, scale: 1, opacity: 0.8 }
                           }
                           transition={
                             animated
                               ? {
                                   ...easeSmooth,
-                                  duration: 1.15,
+                                  duration: 1.05,
                                   repeat: Number.POSITIVE_INFINITY,
-                                  repeatDelay: 0.25,
-                                  delay: index * 0.14,
+                                  repeatDelay: 0.2,
+                                  delay: index * 0.13,
                                 }
                               : { duration: 0 }
                           }
@@ -128,7 +140,7 @@ function TypingBubble({
                       <SettleLabel
                         text={statusText ?? ""}
                         enabled={!reduceMotion}
-                        className="min-w-0 truncate text-muted-foreground"
+                        className="min-w-0 truncate text-foreground/80"
                       />
                     ) : null}
                   </>

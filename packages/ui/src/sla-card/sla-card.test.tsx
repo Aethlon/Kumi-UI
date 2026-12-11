@@ -20,9 +20,21 @@ describe("SlaCard", () => {
     expect(screen.getByText("SERVICE CREDITS AT RISK")).toBeTruthy()
   })
 
-  it("drops below the contract from the interactive example", () => {
-    render(<SlaCardExample />)
-    fireEvent.click(screen.getByRole("button", { name: "Decrease value" }))
-    expect(screen.getByText("Below SLA")).toBeTruthy()
+  it("living example is static under reduced motion and hands over on pointer interaction", () => {
+    const { container } = render(<SlaCardExample />)
+    const stage = container.querySelector("[data-autoplay]")
+    // tests/setup.ts reports prefers-reduced-motion in jsdom, so the loop is static there.
+    expect(stage?.getAttribute("data-autoplay")).toBe("static")
+    expect(container.querySelector('[data-slot="sla-card"]')?.getAttribute("data-tone")).toBe("brand")
+    fireEvent.pointerDown(stage as Element)
+    expect(stage?.getAttribute("data-autoplay")).toBe("handed-over")
+  })
+
+  it("transitions tones as actual crosses the contract", () => {
+    const { container, rerender } = render(<SlaCard actual={99.88} target={99.9} />)
+    expect(container.querySelector('[data-slot="sla-card"]')?.getAttribute("data-tone")).toBe("amber")
+    rerender(<SlaCard actual={99.72} target={99.9} />)
+    expect(container.querySelector('[data-slot="sla-card"]')?.getAttribute("data-tone")).toBe("rose")
+    expect(screen.getByText("SERVICE CREDITS AT RISK")).toBeTruthy()
   })
 })

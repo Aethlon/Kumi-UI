@@ -45,7 +45,7 @@ export default function SourceMapDemo() {
 
 ## Motion
 
-- Bars and meters animate width only, at the layout duration; values count or snap — never bounce.
+- The document pane cross-fades when the inspected field changes and the connector redraws to the new span; never bounce.
 - Live readouts update in place so the panel does not reflow while reading.
 - prefers-reduced-motion is honoured globally, so motion collapses for users who request it.
 - Transitions are eased tweens only — never spring physics.

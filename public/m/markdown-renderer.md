@@ -20,20 +20,22 @@ export default function MarkdownRendererDemo() {
 
 ## API
 
-- `className` — string. Additional classes merged onto the root element.
-- `children` — ReactNode. Content rendered inside the component, where it accepts children.
-- Native props — standard HTML attributes for the underlying element (such as `id`, `aria-label`, and event handlers) are forwarded where the component renders a native element.
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `content` | `string` | — | Markdown source (safe subset: `#{1,3}` headings, `-`/`*`/`•` and numbered lists, `**bold**`, `*italic*`, `` `code` ``, fenced code blocks, `[label](https://…)` / `[label](#…)` links) |
+| `className` | `string` | — | Additional classes merged onto the root element |
+
+Raw HTML in `content` is rendered as text, never parsed.
 
 ## Accessibility
 
-- New messages should be announced politely (aria-live) without stealing focus.
-- Avatars are aria-hidden decoration when the sender name is already text.
-- Keyboard: `Tab` — Move between messages and their actions.
+- Headings carry their real levels and links are native anchors reachable by `Tab`, with a visible `focus-visible:ring-3` ring and an eased colour/decoration tween on hover/focus/active (brand link colour is always paired with the printed label).
+- Long words wrap inside the column (`min-w-0`, `break-words`), so nothing overflows at 390px.
 
 ## Motion
 
-- Messages enter with a short fade-up stagger; streaming text reveals incrementally with a live cursor.
-- Scroll management animates to the newest message and respects reduced-motion settings.
+- Blocks enter once on mount with the staggered list entrance (`s02-list-in`, ≤290ms total); re-mounting with new content (e.g. via `key`) replays it.
+- Under `prefers-reduced-motion` the stagger collapses to the final state immediately — content is never gated behind the animation.
 - Transitions are eased tweens only — never spring physics.
 
 ## When to use

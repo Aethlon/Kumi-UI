@@ -59,7 +59,11 @@ function ScheduleCard({
         </div>
         <Badge
           variant="outline"
-          className={cn("shrink-0 font-dotmatrix text-xs", STATUS_TONE[status])}
+          key={status}
+          className={cn(
+            "shrink-0 font-dotmatrix text-xs transition-[background-color,color,border-color,opacity] duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none",
+            STATUS_TONE[status],
+          )}
         >
           {STATUS_LABEL[status]}
         </Badge>
@@ -94,7 +98,7 @@ function ScheduleCard({
       </dl>
 
       {entries.length > 0 ? (
-        <ul className="flex flex-col gap-1.5" aria-label="Upcoming entries">
+        <ul className="s02-list-in flex flex-col gap-1.5" aria-label="Upcoming entries">
           {entries.map((entry) => (
             <li
               key={entry.id}
@@ -112,7 +116,7 @@ function ScheduleCard({
 
       {onRunNow ? (
         <div>
-          <Button type="button" size="sm" variant="outline" onClick={onRunNow}>
+          <Button type="button" size="sm" variant="outline" className="min-h-11 px-3.5" onClick={onRunNow}>
             <Play size={16} weight="light" aria-hidden="true" data-icon="inline-start" />
             Run now
           </Button>

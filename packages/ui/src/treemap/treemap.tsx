@@ -112,7 +112,7 @@ function Treemap({
           aria-label={`${title ?? "Treemap"}: ${sorted.length} items, ${total.toLocaleString("en-US")} total`}
           className="relative h-56 w-full"
         >
-          <ul className="absolute inset-0 m-0 list-none p-0">
+          <ul className="s02-list-in absolute inset-0 m-0 list-none p-0">
             {sorted.map((item, rank) => {
               const box = boxes[rank]
               if (!box || item.value === 0) return null
@@ -138,6 +138,9 @@ function Treemap({
                     )}
                     style={{ background: tileFill(rank) }}
                   >
+                    <span className="sr-only">
+                      {item.label}: {item.value.toLocaleString("en-US")} ({Math.round(share * 100)}%)
+                    </span>
                     {share >= 0.03 ? (
                       <span
                         className={cn(

@@ -42,6 +42,25 @@ describe("SmartChart", () => {
     expect(onBarSelect).toHaveBeenCalledWith({ label: "Sun", value: 20 }, 2)
   })
 
+  it("grows bars on mount and carries a visible focus treatment", () => {
+    const { container } = render(<SmartChart title="Visits" data={DATA} />)
+    expect(
+      container.querySelector('[data-slot="smart-chart"]')?.getAttribute("data-mounted"),
+    ).toBe("true")
+    const bar = screen.getByRole("button", { name: "Fri: 40" })
+    expect(bar.getAttribute("class")).toContain("focus-visible:outline-2")
+  })
+
+  it("living example is static under reduced motion and hands over on interaction", () => {
+    const { container } = render(<Example />)
+    const stage = container.querySelector("[data-autoplay]")
+    // tests/setup.ts reports prefers-reduced-motion in jsdom, so the loop is static there.
+    expect(stage?.getAttribute("data-autoplay")).toBe("static")
+    fireEvent.click(screen.getByRole("button", { name: "Mon: 1,240 visits" }))
+    expect(screen.getByText(/Mon · 1,240 visits/)).toBeTruthy()
+    expect(stage?.getAttribute("data-autoplay")).toBe("handed-over")
+  })
+
   it("shows an empty state without data", () => {
     render(<SmartChart title="Visits" data={[]} />)
     expect(screen.getByText("No data to chart yet.")).toBeTruthy()

@@ -62,4 +62,19 @@ describe("ReportHeaderExample", () => {
     fireEvent.click(screen.getByRole("button", { name: "Download" }))
     expect(screen.getByText(/Download clicked/)).toBeTruthy()
   })
+
+  it("living example is static under reduced motion and hands over on pointer interaction", () => {
+    const { container } = render(<Example />)
+    const stage = container.querySelector("[data-autoplay]")
+    expect(stage?.getAttribute("data-autoplay")).toBe("static")
+    fireEvent.pointerDown(stage as Element)
+    expect(stage?.getAttribute("data-autoplay")).toBe("handed-over")
+  })
+
+  it("status badge tints carry the printed status word and actions keep 44px targets", () => {
+    render(<ReportHeader title="Tint check" status="ready" onDownload={vi.fn()} />)
+    const badge = screen.getByText("Ready")
+    expect(badge.className).toContain("text-rx-emerald")
+    expect(screen.getByRole("button", { name: "Download" }).className).toContain("min-h-11")
+  })
 })

@@ -45,3 +45,9 @@ import { PillTabs, PillTabsContent, PillTabsList, PillTabsTrigger } from "@kumi/
 
 - Do keep pill groups short (2–5 items); long sets belong in `scroll-tabs`.
 - Don't nest interactive elements inside a trigger.
+
+## Interaction
+
+- Triggers are 44px tall on touch widths, press to `scale(0.98)`, and tween background/color/border over 200ms `--ease-snappy`; the active pill also carries the printed label and `aria-selected`.
+- Panels re-enter with a short `s02-list-in` stagger on activation; all motion collapses to the end state under `prefers-reduced-motion`.
+- The example autoplays its active tab every 2.6s, pauses on hover/focus, and hands over permanently on first interaction.

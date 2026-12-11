@@ -68,4 +68,19 @@ describe("RecommendationListExample", () => {
     fireEvent.click(screen.getAllByRole("button", { name: "Apply" })[1])
     expect(screen.getByText(/Applied: 1/)).toBeTruthy()
   })
+
+  it("living example is static under reduced motion and hands over on pointer interaction", () => {
+    const { container } = render(<Example />)
+    const stage = container.querySelector("[data-autoplay]")
+    expect(stage?.getAttribute("data-autoplay")).toBe("static")
+    expect(screen.getByText(/0 selected/)).toBeTruthy()
+    fireEvent.pointerDown(stage as Element)
+    expect(stage?.getAttribute("data-autoplay")).toBe("handed-over")
+  })
+
+  it("controlled selection from the example reflects in the count", () => {
+    render(<Example />)
+    fireEvent.click(screen.getByRole("checkbox", { name: /Select recommendation: Cache/ }))
+    expect(screen.getByText(/1 selected/)).toBeTruthy()
+  })
 })

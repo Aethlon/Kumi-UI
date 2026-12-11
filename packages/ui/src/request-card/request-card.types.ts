@@ -13,5 +13,7 @@ export interface RequestCardProps extends Omit<React.HTMLAttributes<HTMLDivEleme
   body?: string
   queryParams?: Record<string, string>
   defaultOpen?: boolean
+  open?: boolean
+  onOpenChange?: (open: boolean) => void
   onCopy?: (text: string) => void
 }

@@ -57,7 +57,10 @@ function SpecTable({
               const expanded = expandedId === row.id
               return (
                 <Fragment key={row.id}>
-                  <TableRow data-state={expanded ? "expanded" : undefined}>
+                  <TableRow
+                    data-state={expanded ? "expanded" : undefined}
+                    className={expanded ? "bg-muted/20" : undefined}
+                  >
                     <TableCell className="text-foreground">
                       <span className="inline-flex items-center gap-1.5">
                         {row.note ? (
@@ -66,7 +69,7 @@ function SpecTable({
                             aria-expanded={expanded}
                             aria-label={`Details for ${row.name}`}
                             onClick={() => toggle(row.id)}
-                            className="inline-flex size-6 shrink-0 items-center justify-center rounded-md text-muted-foreground transition-colors duration-150 ease-[var(--ease-snappy)] hover:bg-muted hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none motion-reduce:transition-none"
+                            className="inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center rounded-md text-muted-foreground transition-[background-color,color,transform] duration-150 ease-[var(--ease-snappy)] hover:bg-muted hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none active:scale-[0.98] motion-reduce:transition-none sm:min-h-7 sm:min-w-7"
                           >
                             <CaretRight
                               size={14}
@@ -87,10 +90,30 @@ function SpecTable({
                       {row.unit ?? "\u2014"}
                     </TableCell>
                   </TableRow>
-                  {expanded && row.note ? (
-                    <TableRow>
-                      <TableCell colSpan={3} className="bg-muted/30 whitespace-normal text-muted-foreground">
-                        {row.note}
+                  {row.note ? (
+                    <TableRow
+                      data-state={expanded ? "expanded" : "collapsed"}
+                      style={expanded ? undefined : { borderBottomWidth: 0 }}
+                    >
+                      <TableCell
+                        colSpan={3}
+                        className="bg-muted/30 py-0 whitespace-normal text-muted-foreground"
+                      >
+                        <div
+                          data-slot="spec-table-note-region"
+                          data-open={expanded || undefined}
+                          data-closed={!expanded || undefined}
+                          aria-hidden={!expanded || undefined}
+                          inert={!expanded || undefined}
+                          className={cn(
+                            "grid transition-[grid-template-rows,opacity] duration-200 ease-[var(--ease-smooth)] motion-reduce:transition-none",
+                            expanded ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0",
+                          )}
+                        >
+                          <div className="min-h-0 min-w-0 overflow-hidden">
+                            <p className="py-2.5">{row.note}</p>
+                          </div>
+                        </div>
                       </TableCell>
                     </TableRow>
                   ) : null}

@@ -6,7 +6,7 @@ import { ChecksListExample } from "./examples/checks-list"
 
 describe("ChecksList", () => {
   it("renders check rows with durations, links, and a summary", () => {
-    render(
+    const { container } = render(
       <ChecksList
         checks={[
           { id: "build", label: "Build", status: "success", durationLabel: "2m 03s", href: "#check-build" },
@@ -19,6 +19,7 @@ describe("ChecksList", () => {
     expect(link.getAttribute("href")).toBe("#check-build")
     expect(screen.getByText("Lint")).toBeTruthy()
     expect(screen.getByText(/1 FAILING/)).toBeTruthy()
+    expect(container.querySelector('[data-status="failure"]')?.textContent).toContain("Lint")
   })
 
   it("exposes a data-slot and an empty state", () => {
@@ -27,10 +28,13 @@ describe("ChecksList", () => {
     expect(screen.getByText(/No checks reported yet/)).toBeTruthy()
   })
 
-  it("finishes all checks from the interactive example", () => {
-    render(<ChecksListExample />)
+  it("living example starts mid-run, stays static under reduced motion, and hands over on pointer interaction", () => {
+    const { container } = render(<ChecksListExample />)
     expect(screen.getByText("2/4 PASSED")).toBeTruthy()
-    fireEvent.click(screen.getByRole("button", { name: "Finish running checks" }))
-    expect(screen.getByText("4/4 PASSED")).toBeTruthy()
+    const stage = container.querySelector("[data-autoplay]")
+    // tests/setup.ts reports prefers-reduced-motion in jsdom, so the loop is static there.
+    expect(stage?.getAttribute("data-autoplay")).toBe("static")
+    fireEvent.pointerDown(stage as Element)
+    expect(stage?.getAttribute("data-autoplay")).toBe("handed-over")
   })
 })

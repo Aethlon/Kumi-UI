@@ -21,7 +21,13 @@ function ImageArtifact({
 }) {
   return (
     <Artifact title={title} version={version} actions={actions} className={className} footer={caption}>
-      <img src={src} alt={alt} className="max-h-72 w-full rounded-xl object-cover" />
+      <div key={src} className="s02-overlay-in overflow-hidden rounded-xl motion-reduce:animate-none">
+        <img
+          src={src}
+          alt={alt}
+          className="max-h-72 w-full rounded-xl object-cover transition-opacity duration-200 ease-[var(--ease-snappy)]"
+        />
+      </div>
     </Artifact>
   )
 }

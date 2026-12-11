@@ -14,6 +14,7 @@ function NavList({
   return (
     <ul
       data-slot="nav-list"
+      data-orientation={orientation ?? "vertical"}
       aria-label={label}
       className={cn(navListVariants({ orientation, size }), className)}
       {...props}

@@ -3,6 +3,7 @@ import { afterEach, describe, expect, it, vi } from "vitest"
 
 import { ExportTable } from "./export-table"
 import type { ExportTableColumn, ExportTableRow } from "./export-table.types"
+import Example from "./examples/export-table"
 
 const COLUMNS: ExportTableColumn[] = [
   { key: "relay", label: "Relay", kind: "mono" },
@@ -51,5 +52,32 @@ describe("ExportTable", () => {
     render(<ExportTable columns={COLUMNS} rows={ROWS} />)
     expect(screen.getByText("Reflow, oven M2")).toBeTruthy()
     expect(screen.getByText("02 rows")).toBeTruthy()
+  })
+
+  it("stages the CSV payload preview through a grid reveal", () => {
+    const { container } = render(<ExportTable columns={COLUMNS} rows={ROWS} />)
+    const toggle = screen.getByRole("button", { name: "CSV payload" })
+    const region = container.querySelector('[data-slot="export-table-preview-region"]')
+    expect(toggle.getAttribute("aria-expanded")).toBe("false")
+    expect(region?.getAttribute("data-open")).toBeNull()
+    expect(region?.className).toContain("grid-rows-[0fr]")
+
+    fireEvent.click(toggle)
+    expect(toggle.getAttribute("aria-expanded")).toBe("true")
+    expect(region?.getAttribute("data-open")).toBe("true")
+    expect(region?.className).toContain("grid-rows-[1fr]")
+    expect(container.querySelector('[data-slot="export-table-preview"]')?.textContent).toContain(
+      "Relay,Name,Uptime",
+    )
+  })
+
+  it("example autoplay hands over permanently on interaction", async () => {
+    const { container } = render(<Example />)
+    const stage = container.querySelector("[data-autoplay]")
+    expect(["on", "static"]).toContain(stage?.getAttribute("data-autoplay"))
+    expect(screen.getByText("03 rows")).toBeTruthy()
+    fireEvent.pointerDown(screen.getByRole("button", { name: "Copy CSV" }))
+    expect(stage?.getAttribute("data-autoplay")).toBe("handed-over")
+    expect(await screen.findByText("03 rows")).toBeTruthy()
   })
 })

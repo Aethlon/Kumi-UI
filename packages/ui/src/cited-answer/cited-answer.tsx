@@ -103,7 +103,13 @@ function CitedAnswer({
   function select(index: number) {
     setLockedIndex((prev) => (prev === index ? null : index))
     setExpandedIndex((prev) => (prev === index ? null : index))
-    sourceRefs.current[index]?.scrollIntoView?.({ behavior: "smooth", block: "nearest" })
+    const reduced =
+      typeof window !== "undefined" &&
+      window.matchMedia?.("(prefers-reduced-motion: reduce)").matches
+    sourceRefs.current[index]?.scrollIntoView?.({
+      behavior: reduced ? "auto" : "smooth",
+      block: "nearest",
+    })
   }
 
   const segments = React.useMemo(() => parseClaimSegments(text), [text])
@@ -113,7 +119,7 @@ function CitedAnswer({
     <div
       data-slot="cited-answer"
       className={cn(
-        "flex w-full max-w-2xl flex-col gap-4 rounded-2xl border border-border/35 bg-card p-4 sm:p-5",
+        "flex w-full max-w-2xl flex-col gap-4 rounded-2xl border border-border/35 bg-card p-4 sm:p-5 motion-safe:s02-dialog-in",
         className,
       )}
     >
@@ -125,7 +131,12 @@ function CitedAnswer({
           return (
             <React.Fragment key={segIdx}>
               {seg.leadingBreak ? (
-                <span className={cn(hasFocus && "text-muted-foreground/45 transition-colors duration-200")}>
+                <span
+                  className={cn(
+                    "transition-colors duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none",
+                    hasFocus && "text-muted-foreground/45",
+                  )}
+                >
                   {seg.leadingBreak}
                 </span>
               ) : null}
@@ -168,7 +179,7 @@ function CitedAnswer({
                       onBlur={() => setHoveredIndex(null)}
                       onClick={() => select(sourceIndex)}
                       className={cn(
-                        "mx-0.5 inline-flex translate-y-[-1px] items-center rounded border px-1.5 py-0.25 align-baseline font-dotmatrix text-[0.65rem] outline-none transition-all duration-200 ease-[var(--ease-snappy)] focus-visible:ring-2 focus-visible:ring-ring/60",
+                        "mx-0.5 inline-flex translate-y-[-1px] items-center rounded border px-1.5 py-0.25 align-baseline font-dotmatrix text-[0.65rem] outline-none transition-[background-color,color,border-color,transform] duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-90",
                         active ? accent.badgeActive : accent.badge,
                       )}
                     >
@@ -207,8 +218,10 @@ function CitedAnswer({
                   }}
                   role="button"
                   tabIndex={0}
+                  aria-expanded={expanded}
                   data-slot="cited-answer-source"
                   data-active={active || undefined}
+                  data-expanded={expanded || undefined}
                   onMouseEnter={() => setHoveredIndex(index)}
                   onMouseLeave={() => setHoveredIndex(null)}
                   onFocus={() => setHoveredIndex(index)}
@@ -221,7 +234,7 @@ function CitedAnswer({
                     }
                   }}
                   className={cn(
-                    "flex w-full cursor-pointer items-start gap-3 rounded-xl border border-border/25 bg-muted/30 p-3 text-left transition-all duration-200 ease-[var(--ease-snappy)] outline-none hover:bg-muted/55 focus-visible:ring-2 focus-visible:ring-ring/60",
+                    "flex w-full cursor-pointer items-start gap-3 rounded-xl border border-border/25 bg-muted/30 p-3 text-left transition-[background-color,box-shadow,opacity] duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none outline-none hover:bg-muted/55 focus-visible:ring-3 focus-visible:ring-ring/50 active:bg-muted/70",
                     active && accent.cardRing,
                     hasFocus && !active && "opacity-55",
                   )}
@@ -248,7 +261,7 @@ function CitedAnswer({
                           rel="noreferrer"
                           onClick={(e) => e.stopPropagation()}
                           aria-label={`Open source ${index + 1}: ${source.title}`}
-                          className="shrink-0 rounded-md p-0.5 text-muted-foreground outline-none transition-colors duration-200 ease-[var(--ease-snappy)] hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/60"
+                          className="inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center rounded-md text-muted-foreground outline-none transition-colors duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-95 sm:min-h-9 sm:min-w-9"
                         >
                           <ArrowSquareOut size={14} weight="light" />
                         </a>
@@ -258,12 +271,17 @@ function CitedAnswer({
                       {source.host}
                     </span>
                     <span
+                      data-slot="cited-answer-snippet"
                       className={cn(
-                        "mt-1 block text-xs leading-relaxed font-normal text-muted-foreground",
-                        expanded ? undefined : "line-clamp-2",
+                        "grid transition-[grid-template-rows] duration-300 ease-[var(--ease-smooth)] motion-reduce:transition-none",
+                        expanded ? "grid-rows-[1fr]" : "grid-rows-[0fr]",
                       )}
                     >
-                      {source.snippet}
+                      <span className="min-h-0 overflow-hidden">
+                        <span className="block pt-1 text-xs leading-relaxed font-normal text-muted-foreground">
+                          {source.snippet}
+                        </span>
+                      </span>
                     </span>
                   </span>
                 </div>

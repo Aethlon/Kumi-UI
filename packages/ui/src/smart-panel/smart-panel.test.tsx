@@ -13,16 +13,32 @@ describe("SmartPanel", () => {
   })
 
   it("collapses and expands the body from the header toggle", () => {
-    render(<SmartPanel title="Panel" insight="Insight body" points={["Point one"]} />)
+    const { container } = render(
+      <SmartPanel title="Panel" insight="Insight body" points={["Point one"]} />,
+    )
+    const body = container.querySelector('[data-slot="smart-panel-body"]')
     const toggle = screen.getByRole("button", { name: "Collapse insight" })
     expect(toggle.getAttribute("aria-expanded")).toBe("true")
+    expect(body?.getAttribute("data-state")).toBe("open")
     fireEvent.click(toggle)
-    expect(screen.queryByText("Insight body")).toBeNull()
+    expect(body?.getAttribute("data-state")).toBe("closed")
+    expect(body?.className).toContain("[grid-template-rows:0fr]")
     expect(screen.getByRole("button", { name: "Expand insight" }).getAttribute("aria-expanded")).toBe(
       "false",
     )
     fireEvent.click(screen.getByRole("button", { name: "Expand insight" }))
+    expect(body?.getAttribute("data-state")).toBe("open")
     expect(screen.getByText("Insight body")).toBeTruthy()
+  })
+
+  it("living example is static under reduced motion and hands over on interaction", () => {
+    const { container } = render(<Example />)
+    const stage = container.querySelector("[data-autoplay]")
+    // tests/setup.ts reports prefers-reduced-motion in jsdom, so the loop is static there.
+    expect(stage?.getAttribute("data-autoplay")).toBe("static")
+    fireEvent.click(screen.getByRole("button", { name: "Apply suggestion" }))
+    expect(stage?.getAttribute("data-autoplay")).toBe("handed-over")
+    expect(screen.getByText(/Applied · Checkout retries/)).toBeTruthy()
   })
 
   it("applies and undoes, reporting through callbacks", () => {

@@ -1,21 +1,46 @@
-/* Generated smoke test: renders the canonical example from ./examples in
-   jsdom and checks that its aria references resolve. Regenerate with
-   node tooling/scripts/generate-contract-modules.mjs. */
-import { render } from "@testing-library/react"
-import { describe, expect, it } from "vitest"
+import { fireEvent, render, screen } from "@testing-library/react"
+import { describe, expect, it, vi } from "vitest"
 
+import { OptionSelectorCard } from "./option-selector-card"
 import Example from "./examples/option-selector-card"
 
-const Story = () => <Example />
+const OPTIONS = [
+  { value: "careful", title: "Careful", description: "Ask before every tool call" },
+  { value: "balanced", title: "Balanced", description: "Ask before writes, run reads freely" },
+  { value: "hands-off", title: "Hands-off", description: "Run everything, report afterwards" },
+]
 
-describe("option-selector-card", () => {
+describe("OptionSelectorCard", () => {
+  it("selects an option and reports it", () => {
+    const onValueChange = vi.fn()
+    render(<OptionSelectorCard options={OPTIONS} defaultValue="balanced" onValueChange={onValueChange} />)
+
+    const handsOff = screen.getByRole("radio", { name: /Hands-off/ })
+    expect(handsOff.getAttribute("aria-checked")).toBe("false")
+    expect(handsOff.className).toContain("min-h-11")
+    expect(handsOff.className).toContain("active:scale-[0.99]")
+
+    fireEvent.click(handsOff)
+
+    expect(onValueChange).toHaveBeenCalledWith("hands-off")
+    expect(handsOff.getAttribute("aria-checked")).toBe("true")
+    expect(screen.getByRole("radio", { name: /Balanced/ }).getAttribute("aria-checked")).toBe("false")
+  })
+
+  it("hands the example over on a pick", () => {
+    render(<Example />)
+    fireEvent.click(screen.getByRole("radio", { name: /Careful/ }))
+    expect(screen.getByRole("radio", { name: /Careful/ }).getAttribute("aria-checked")).toBe("true")
+  })
+
   it("renders its canonical example", () => {
-    const { container } = render(<Story />)
+    const { container } = render(<Example />)
     expect(container).toBeTruthy()
+    expect(container.querySelector('[data-slot="option-selector-card"]')).toBeTruthy()
   })
 
   it("keeps aria references resolvable", () => {
-    const { container } = render(<Story />)
+    const { container } = render(<Example />)
     const attrs = ["aria-labelledby", "aria-describedby"]
 
     for (const element of container.querySelectorAll(attrs.map((a) => `[${a}]`).join(","))) {

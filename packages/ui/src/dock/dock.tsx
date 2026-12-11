@@ -11,13 +11,23 @@ interface DockItem {
 function Dock({
   items,
   onSelect,
+  selectedId: selectedIdProp,
+  defaultSelectedId = null,
   className,
 }: {
   items: DockItem[]
   onSelect?: (id: string) => void
+  /** Controlled selected item id; the selected item carries `aria-current`. */
+  selectedId?: string | null
+  /** Uncontrolled initial selected item id. */
+  defaultSelectedId?: string | null
   className?: string
 }) {
   const [hovered, setHovered] = React.useState<number | null>(null)
+  const [internalSelectedId, setInternalSelectedId] = React.useState<string | null>(
+    defaultSelectedId,
+  )
+  const selectedId = selectedIdProp ?? internalSelectedId
 
   function scaleFor(index: number) {
     if (hovered === null) return 1
@@ -38,19 +48,36 @@ function Dock({
         className,
       )}
     >
-      {items.map((item, index) => (
-        <span key={item.id} className="group/dock-item relative flex">
+      {items.map((item, index) => {
+        const isSelected = item.id === selectedId
+        return (
+        <span key={item.id} className="group/dock-item relative flex flex-col items-center">
           <button
             type="button"
             aria-label={item.label}
+            aria-current={isSelected ? "true" : undefined}
             onMouseEnter={() => setHovered(index)}
             onFocus={() => setHovered(index)}
-            onClick={() => onSelect?.(item.id)}
-            className="flex size-11 items-center justify-center rounded-xl bg-muted text-foreground outline-none transition-transform duration-300 ease-[var(--ease-spring)] hover:bg-accent focus-visible:ring-3 focus-visible:ring-ring/50 [&_svg]:size-5"
+            onBlur={() => setHovered(null)}
+            onClick={() => {
+              if (selectedIdProp === undefined) setInternalSelectedId(item.id)
+              onSelect?.(item.id)
+            }}
+            className={cn(
+              "flex size-11 items-center justify-center rounded-xl bg-muted text-foreground outline-none transition-[transform,background-color] duration-200 ease-[var(--ease-smooth)] hover:bg-accent focus-visible:ring-3 focus-visible:ring-ring/50 active:bg-accent active:scale-[0.95] motion-reduce:transition-none motion-reduce:active:scale-100 [&_svg]:size-5",
+              isSelected && "bg-accent",
+            )}
             style={{ transform: `scale(${scaleFor(index)})` }}
           >
             {item.icon}
           </button>
+          <span
+            aria-hidden
+            className={cn(
+              "mt-1 size-1.5 rounded-full transition-[background-color,transform] duration-150 ease-[var(--ease-snappy)] motion-reduce:transition-none",
+              isSelected ? "scale-100 bg-brand" : "scale-50 bg-transparent",
+            )}
+          />
           <span
             aria-hidden
             className="pointer-events-none absolute bottom-full left-1/2 z-10 mb-2 -translate-x-1/2"
@@ -60,7 +87,8 @@ function Dock({
             </span>
           </span>
         </span>
-      ))}
+        )
+      })}
     </div>
   )
 }

@@ -19,18 +19,26 @@ const morphTransition = { ...easeSmooth, duration: 0.25 }
 function UserFeedbackCard({
   prompt = "How was this response?",
   description,
+  defaultRating = 0,
+  defaultComment = "",
   onSubmit,
   onUndo,
   className,
 }: {
   prompt?: string
   description?: string
+  /** Initial star rating (0–5, clamped) when uncontrolled. */
+  defaultRating?: number
+  /** Initial comment text when uncontrolled. */
+  defaultComment?: string
   onSubmit?: (rating: number, comment: string) => void
   onUndo?: () => void
   className?: string
 }) {
-  const [rating, setRating] = React.useState(0)
-  const [comment, setComment] = React.useState("")
+  const [rating, setRating] = React.useState(() =>
+    Math.min(5, Math.max(0, Math.round(defaultRating))),
+  )
+  const [comment, setComment] = React.useState(defaultComment)
   const [submittedAt, setSubmittedAt] = React.useState<string | null>(null)
 
   const submitted = submittedAt !== null
@@ -65,6 +73,7 @@ function UserFeedbackCard({
             animate={{ opacity: 1, y: 0, height: "auto" }}
             exit={{ opacity: 0, y: -6, height: "auto" }}
             transition={morphTransition}
+            aria-live="polite"
             className="flex items-center gap-2.5 rounded-xl bg-muted/40 px-3 py-2.5"
           >
             <CheckIcon className="size-4 shrink-0 text-brand" />
@@ -78,7 +87,7 @@ function UserFeedbackCard({
               variant="ghost"
               size="sm"
               onClick={undo}
-              className="shrink-0 gap-1 text-muted-foreground"
+              className="min-h-11 shrink-0 gap-1 text-muted-foreground sm:min-h-8"
             >
               <ChevronLeftIcon className="size-3.5" />
               Undo
@@ -118,7 +127,7 @@ function UserFeedbackCard({
                 {rating === 0 ? "RATING REQUIRED" : `${rating}/5 SELECTED`}
               </span>
               <Button
-                className="ml-auto"
+                className="ml-auto min-h-11 sm:min-h-8"
                 disabled={rating === 0}
                 onClick={submit}
               >

@@ -44,7 +44,8 @@ import {
 
 - Full tablist semantics: `role="tablist"`, `aria-selected`, roving tabindex.
 - `ArrowDown` / `ArrowUp` move between tabs and activate on focus, `Home` / `End` jump to the ends, disabled tabs are skipped.
-- Every trigger carries a visible `focus-visible` ring; give the list an `aria-label`.
+- Every trigger carries a visible `focus-visible` ring and a coarse-pointer 44px target; panels stage in with `s02-list-in` on switch.
+- The example cycles tabs every 2.6s, pausing on hover/focus and handing over on first interaction; static under reduced motion.
 
 ## Do / Don't
 

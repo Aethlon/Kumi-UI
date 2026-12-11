@@ -2,6 +2,7 @@ import { fireEvent, render, screen } from "@testing-library/react"
 import { describe, expect, it, vi } from "vitest"
 
 import { PropertiesTable } from "./properties-table"
+import Example from "./examples/properties-table"
 
 const PROPERTIES = [
   { id: "name", label: "Display name", value: "Reflow oven M2" },
@@ -35,6 +36,24 @@ describe("PropertiesTable", () => {
     fireEvent.keyDown(input, { key: "Escape" })
     expect(screen.getByText("Reflow oven M2")).toBeTruthy()
     expect(screen.queryByText("Draft")).toBeNull()
+  })
+
+  it("gives edit and save controls a 44px target", () => {
+    render(<PropertiesTable properties={PROPERTIES} />)
+    expect(screen.getByRole("button", { name: "Edit Display name" }).className).toContain("size-11")
+    fireEvent.click(screen.getByRole("button", { name: "Edit Display name" }))
+    const input = screen.getByLabelText("Value for Display name")
+    expect(input.className).toContain("min-h-11")
+    expect(input.className).toContain("s02-pop-in")
+    expect(screen.getByRole("button", { name: "Save Display name" }).className).toContain("size-11")
+  })
+
+  it("hands the living example over when editing starts", () => {
+    const { container } = render(<Example />)
+    const stage = container.firstElementChild as HTMLElement
+    expect(stage.getAttribute("data-autoplay")).toBe("static")
+    fireEvent.pointerDown(screen.getByRole("button", { name: "Edit Owner" }))
+    expect(stage.getAttribute("data-autoplay")).toBe("handed-over")
   })
 
   it("renders the empty state", () => {

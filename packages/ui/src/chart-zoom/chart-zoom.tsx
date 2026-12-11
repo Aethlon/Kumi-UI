@@ -54,8 +54,13 @@ function ChartZoom({
   const visibleCount = Math.max(1, Math.ceil(values.length / zoom))
   const translatePct = zoom > 1 ? -(pan * (1 - 1 / zoom) * 100) : 0
 
+  const [mounted, setMounted] = React.useState(false)
+  React.useEffect(() => {
+    setMounted(true)
+  }, [])
+
   const controlClass =
-    "inline-flex size-8 items-center justify-center rounded-md text-muted-foreground transition-colors duration-200 ease-[var(--ease-snappy)] hover:bg-accent hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none disabled:pointer-events-none disabled:opacity-40"
+    "inline-flex size-11 items-center justify-center rounded-md text-muted-foreground transition-[background-color,color,transform] duration-200 ease-[var(--ease-snappy)] hover:bg-accent hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none active:scale-[0.98] motion-reduce:transition-none disabled:pointer-events-none disabled:opacity-40 disabled:active:scale-100"
 
   return (
     <div
@@ -66,7 +71,11 @@ function ChartZoom({
     >
       <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
         <span className="text-sm text-muted-foreground">{label}</span>
-        <span aria-live="polite" className="font-dotmatrix text-xs text-foreground tabular-nums">
+        <span
+          key={`${zoom}-${visibleCount}`}
+          aria-live="polite"
+          className="s02-pop-in font-dotmatrix text-xs text-foreground tabular-nums motion-reduce:animate-none"
+        >
           {values.length === 0 ? "NO DATA" : `${zoom.toFixed(1)}× · ${visibleCount} OF ${values.length} PTS`}
         </span>
       </div>
@@ -92,8 +101,12 @@ function ChartZoom({
                   <div
                     title={`${labels?.[index] ?? index + 1}: ${value}`}
                     data-chart-zoom-bar={value}
-                    className="w-full rounded-t-sm bg-brand"
-                    style={{ height: `${18 + ((value - min) / range) * 78}%`, opacity: 0.85 }}
+                    className="w-full rounded-t-sm bg-brand transition-[height] duration-300 ease-[var(--ease-smooth)] motion-reduce:transition-none"
+                    style={{
+                      height: mounted ? `${18 + ((value - min) / range) * 78}%` : "0%",
+                      opacity: 0.85,
+                      transitionDelay: `${Math.min(index * 20, 240)}ms`,
+                    }}
                   />
                   <span className="h-4 font-dotmatrix text-[0.625rem] text-muted-foreground tabular-nums">
                     {labels?.[index] ?? index + 1}
@@ -138,7 +151,11 @@ function ChartZoom({
             </div>
 
             {zoom > 1 ? (
-              <div className="flex items-center gap-1" role="group" aria-label="Pan controls">
+              <div
+                className="s02-pop-in flex items-center gap-1 motion-reduce:animate-none"
+                role="group"
+                aria-label="Pan controls"
+              >
                 <button
                   type="button"
                   aria-label="Pan left"

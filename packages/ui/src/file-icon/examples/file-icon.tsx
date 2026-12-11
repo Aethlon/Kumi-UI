@@ -22,7 +22,7 @@ export default function FileIconDemo() {
     if (paused || stopped || prefersReducedMotion()) return
     const timer = window.setInterval(() => {
       setActive((current) => (current + 1) % NAMES.length)
-    }, 2400)
+    }, 2600)
     return () => window.clearInterval(timer)
   }, [paused, stopped])
 

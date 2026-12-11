@@ -2,6 +2,10 @@
 
 Success-rate meter with a large percentage, a target tick, and a strip of the most recent outcomes.
 
+## Interaction
+
+- The meter fill tweens its width, the large percentage fades on change, and the fill tone is always paired with a printed word (On target, Near target or Below target) plus a target tick.
+
 ## When to use
 
 - Use it to show one measured value against a limit, target, or budget at a glance.

@@ -33,6 +33,27 @@ describe("ComplianceCard", () => {
     expect(screen.getByText("Non-compliant")).toBeTruthy()
   })
 
+  it("tweens its status and meter when props change", () => {
+    const { container, rerender } = render(
+      <ComplianceCard title="Access control" status="partial" progress={68} />,
+    )
+    expect(screen.getByText("68%")).toBeTruthy()
+    rerender(<ComplianceCard title="Access control" status="compliant" progress={100} />)
+    const root = container.querySelector('[data-slot="compliance-card"]')
+    expect(root?.getAttribute("data-status")).toBe("compliant")
+    expect(screen.getByText("Compliant")).toBeTruthy()
+    expect(screen.getByRole("meter").getAttribute("aria-valuenow")).toBe("100")
+  })
+
+  it("shows the reviewed state when acknowledged upfront", () => {
+    const { container } = render(
+      <ComplianceCard title="Control" status="compliant" progress={100} acknowledged onAcknowledge={() => undefined} />,
+    )
+    expect(container.querySelector('[data-slot="compliance-card"]')?.getAttribute("data-acknowledged")).toBe("true")
+    expect(screen.getByText("Reviewed")).toBeTruthy()
+    expect(screen.queryByRole("button", { name: "Mark reviewed" })).toBeNull()
+  })
+
   it("marks reviewed from the interactive example", () => {
     render(<ComplianceCardExample />)
     fireEvent.click(screen.getByRole("button", { name: "Mark reviewed" }))

@@ -8,53 +8,111 @@ import {
   MessageScrollerProvider,
   MessageScrollerViewport,
 } from "@kumi/ui/message-scroller"
+import { cn } from "@kumi/utils"
 
-const SEED = [
+/* Living preview: a calm autoplay of the primary state change. It pauses on
+   hover/focus, hands over permanently on the first user interaction, and
+   stays static under prefers-reduced-motion. */
+function useLivingLoop(step: () => void, intervalMs = 2600) {
+  const stepRef = React.useRef(step)
+  stepRef.current = step
+  const [paused, setPaused] = React.useState(false)
+  const [engaged, setEngaged] = React.useState(false)
+  const [reduced, setReduced] = React.useState(false)
+
+  React.useEffect(() => {
+    const query = window.matchMedia?.("(prefers-reduced-motion: reduce)")
+    if (!query) return
+    const sync = () => setReduced(query.matches)
+    sync()
+    query.addEventListener?.("change", sync)
+    return () => query.removeEventListener?.("change", sync)
+  }, [])
+
+  React.useEffect(() => {
+    if (paused || engaged || reduced) return
+    const timer = window.setInterval(() => stepRef.current(), intervalMs)
+    return () => window.clearInterval(timer)
+  }, [paused, engaged, reduced, intervalMs])
+
+  const handOver = () => setEngaged(true)
+
+  return {
+    handOver,
+    engaged,
+    paused,
+    reduced,
+    loopProps: {
+      "data-autoplay": engaged ? "handed-over" : reduced ? "static" : paused ? "paused" : "on",
+      onPointerEnter: () => setPaused(true),
+      onPointerLeave: () => setPaused(false),
+      onFocusCapture: () => setPaused(true),
+      onBlurCapture: () => setPaused(false),
+      onPointerDown: handOver,
+      onKeyDown: (event: React.KeyboardEvent) => {
+        if (event.key !== "Tab") handOver()
+      },
+    },
+  }
+}
+
+const SEED: string[] = [
   "telemetry frame received from RELAY-001",
   "heartbeat confirmed · latency 24ms",
   "queue drained, 0 retries pending",
   "archive mirror acknowledged",
 ]
 
+const MAX_EVENTS = 8
+
 export default function MessageScrollerDemo() {
   const [run, setRun] = React.useState(0)
   const [events, setEvents] = React.useState(() =>
-    SEED.map((text, index) => ({ id: index + 1, text }))
+    SEED.map((text, index) => ({ id: index + 1, text })),
   )
-
-  React.useEffect(() => {
-    if (events.length >= 12) {
-      const resetTimer = window.setTimeout(() => {
-        setEvents(SEED.map((text, index) => ({ id: index + 1, text })))
-        setRun((value) => value + 1)
-      }, 3000)
-      return () => window.clearTimeout(resetTimer)
+  const eventsRef = React.useRef(events)
+  const loop = useLivingLoop(() => {
+    const current = eventsRef.current
+    if (current.length >= MAX_EVENTS) {
+      const seed = SEED.map((text, index) => ({ id: index + 1, text }))
+      eventsRef.current = seed
+      setEvents(seed)
+      setRun((value) => value + 1)
+      return
     }
-    const timer = window.setTimeout(() => {
-      setEvents((current) => [
-        ...current,
-        {
-          id: current.length + 1,
-          text: `event ${String(current.length + 1).padStart(2, "0")} · frame ingested`,
-        },
-      ])
-    }, 1500)
-    return () => window.clearTimeout(timer)
-  }, [events.length])
+    const next = current.length + 1
+    const appended = [
+      ...current,
+      { id: next, text: `event ${String(next).padStart(2, "0")} · frame ingested` },
+    ]
+    eventsRef.current = appended
+    setEvents(appended)
+  })
+
+  const stateWord = loop.reduced ? "static" : loop.engaged ? "held" : loop.paused ? "paused" : "live"
 
   return (
-    <div className="flex w-full min-w-0 max-w-md flex-1 flex-col gap-2">
+    <div
+      {...loop.loopProps}
+      onWheelCapture={loop.handOver}
+      className="flex w-full min-w-0 max-w-md flex-1 flex-col gap-2"
+    >
       <div className="flex items-center justify-between gap-3 px-1">
-        <span className="flex items-center gap-2 font-dotmatrix text-[0.7rem] tracking-wide text-muted-foreground uppercase">
-          <span aria-hidden className="s02-breathe size-1.5 rounded-full bg-brand" />
-          live · {events.length} events
+        <span
+          aria-live="polite"
+          className="flex items-center gap-2 font-dotmatrix text-[0.7rem] tracking-wide text-muted-foreground uppercase"
+        >
+          <span
+            aria-hidden
+            className={cn(
+              "size-1.5 shrink-0 rounded-full bg-brand transition-opacity duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none",
+              stateWord === "live" && "s02-breathe",
+            )}
+          />
+          {stateWord} · {events.length} events
         </span>
       </div>
-      <MessageScrollerProvider
-        key={run}
-        defaultScrollPosition="start"
-        autoScroll={false}
-      >
+      <MessageScrollerProvider key={run} defaultScrollPosition="start" autoScroll={false}>
         <MessageScroller className="h-72 rounded-xl bg-muted/20 sm:h-64">
           <MessageScrollerViewport>
             <MessageScrollerContent className="gap-2">
@@ -79,7 +137,7 @@ export default function MessageScrollerDemo() {
         </MessageScroller>
       </MessageScrollerProvider>
       <p className="px-1 text-xs font-normal text-muted-foreground">
-        New events append every 1.5s. Scroll up — the jump control fades in and
+        New events append calmly. Scroll up — the jump control fades in and
         returns you to the newest event.
       </p>
     </div>

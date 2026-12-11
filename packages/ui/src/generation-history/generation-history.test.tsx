@@ -25,6 +25,17 @@ describe("GenerationHistory", () => {
     expect(screen.getByText("beta run")).toBeTruthy()
   })
 
+  it("staggers rows on filter change and gives rows a 44px press target", () => {
+    const { container } = render(<GenerationHistory items={items} />)
+    expect(container.querySelector('[role="listbox"]')?.className).toContain("s02-list-in")
+    const row = screen.getByRole("option", { name: /alpha run/i })
+    expect(row.className).toContain("min-h-11")
+    expect(row.className).toContain("active:scale-[0.98]")
+    // Status colour always rides with a printed word.
+    expect(screen.getByText("Done")).toBeTruthy()
+    expect(screen.getByText("Failed")).toBeTruthy()
+  })
+
   it("renders its canonical example", () => {
     const { container } = render(<Example />)
     expect(container.querySelector('[data-slot="generation-history"]')).toBeTruthy()

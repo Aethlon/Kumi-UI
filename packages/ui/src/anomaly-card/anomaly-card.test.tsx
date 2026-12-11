@@ -38,6 +38,35 @@ describe("AnomalyCard", () => {
     expect(onAcknowledge).toHaveBeenCalledTimes(1)
   })
 
+  it("sizes the acknowledge control for touch", () => {
+    render(<AnomalyCard title="Latency spike" onAcknowledge={() => {}} />)
+    const button = screen.getByRole("button", { name: "Acknowledge" })
+    expect(button.className).toContain("min-h-11")
+    expect(button.className).toContain("active:scale-[0.98]")
+  })
+
+  it("shows the acknowledged check state when acknowledged", () => {
+    const { container } = render(
+      <AnomalyCard title="Latency spike" acknowledged onAcknowledge={() => {}} />,
+    )
+    expect(screen.getByRole("button", { name: /Acknowledged/ }).getAttribute("aria-pressed")).toBe(
+      "true",
+    )
+    expect(screen.queryByText("Warning")).toBeTruthy()
+    expect(container.querySelector(".s02-check-pop")).toBeTruthy()
+  })
+
+  it("example acknowledges and hands over the loop", async () => {
+    const { default: Example } = await import("./examples/anomaly-card")
+    const { container } = render(<Example />)
+    expect(screen.getByText("Checkout latency above baseline")).toBeTruthy()
+    fireEvent.click(screen.getByRole("button", { name: "Acknowledge" }))
+    expect(screen.getByRole("button", { name: /Acknowledged/ })).toBeTruthy()
+    expect(container.querySelector("[data-autoplay]")?.getAttribute("data-autoplay")).toBe(
+      "handed-over",
+    )
+  })
+
   it("omits the stats grid when no values are given", () => {
     render(<AnomalyCard title="Latency spike" />)
     expect(screen.queryByText("Expected")).toBeNull()

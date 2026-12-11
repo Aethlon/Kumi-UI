@@ -36,7 +36,9 @@ export function LevelMeterDemo() {
 
 ## Motion
 
-- Segment colors tween with the smooth ease over `--duration-layout`; `prefers-reduced-motion` collapses it via the token layer.
+- Segment colors tween with the smooth ease over `--duration-layout`; `prefers-reduced-motion` collapses it via the token layer. Segments change with a capped sweep stagger (20ms per segment, max 160ms) so a rise/fall reads across the meter.
+- The percent restages with `s02-pop-in` when `value` changes, and the band is printed in words (`quiet`/`moderate`/`loud`, also in `aria-valuetext` and `data-band`) — segment colour never carries the meaning alone.
+- The example cycles level stages every 2.6s, pauses on hover/focus, and hands over permanently on first interaction.
 
 ## When to use
 

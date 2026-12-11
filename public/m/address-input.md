@@ -42,6 +42,12 @@ import { AddressInput } from "@kumi/ui/address-input"
 - Readouts are dotmatrix text mirrored with `aria-live="polite"` where they announce a result.
 - Motion is an eased tween only and collapses under `prefers-reduced-motion`.
 
+## Motion & touch
+
+- The postcode error and the `COMPLETE /` readout stage in with `s02-pop-in` (emerald/destructive dot plus printed words, never colour alone) and collapse instantly under `prefers-reduced-motion`.
+- Fields reach 44px touch height below `sm`; the two-column grid stacks at 390px with no horizontal overflow.
+- The example autoplays a calm 2.6s cycle of addresses, pauses on hover/focus, and hands over permanently on first interaction.
+
 ## Do / Don't
 
 - Do keep values as strings while typing so intermediate states like `-` survive a controlled round-trip.

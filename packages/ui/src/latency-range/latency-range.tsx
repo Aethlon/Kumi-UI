@@ -21,6 +21,9 @@ function LatencyRange({
   title = "Latency p50–p95",
   subtitle,
   showTelemetry = true,
+  activeIndex: controlledIndex,
+  defaultActiveIndex,
+  onActiveChange,
   className,
 }: {
   buckets: LatencyBucket[]
@@ -28,17 +31,31 @@ function LatencyRange({
   title?: string
   subtitle?: string
   showTelemetry?: boolean
+  /** Controlled active bucket. Omit for uncontrolled (see defaultActiveIndex). */
+  activeIndex?: number
+  defaultActiveIndex?: number
+  onActiveChange?: (index: number, bucket: LatencyBucket) => void
   className?: string
 }) {
-  const [hoverIdx, setHoverIdx] = React.useState<number>(Math.max(0, buckets.length - 1))
+  const [internalIdx, setInternalIdx] = React.useState<number>(
+    defaultActiveIndex ?? Math.max(0, buckets.length - 1),
+  )
+  const hoverIdx = controlledIndex ?? internalIdx
   const maxMs = Math.max(targetP95 * 1.15, ...buckets.map((b) => b.p95), 100)
   const active = buckets[hoverIdx] ?? buckets[buckets.length - 1]
+
+  function chooseActive(index: number) {
+    if (controlledIndex === undefined) setInternalIdx(index)
+    const bucket = buckets[index]
+    if (bucket) onActiveChange?.(index, bucket)
+  }
   const targetBottom = (targetP95 / maxMs) * 100
   const breaches = buckets.filter((b) => b.p95 > targetP95).length
 
   return (
     <AgentSurface
       data-slot="latency-range"
+      data-active-hour={active?.hour}
       aria-label={title}
       className={cn("max-w-xl", className)}
     >
@@ -65,7 +82,7 @@ function LatencyRange({
         />
       ) : null}
 
-      <div className="relative flex h-32 items-end gap-1.5 pt-2">
+      <div className="relative flex h-32 items-end gap-1.5 pt-2 motion-safe:s02-list-in">
         <div
           aria-hidden
           className="pointer-events-none absolute inset-x-0 border-t border-dashed border-muted-foreground/50"
@@ -81,17 +98,18 @@ function LatencyRange({
             <button
               key={bucket.hour}
               type="button"
-              onMouseEnter={() => setHoverIdx(idx)}
-              onFocus={() => setHoverIdx(idx)}
-              onClick={() => setHoverIdx(idx)}
-              aria-label={`${bucket.hour}: p50 ${bucket.p50}ms, p95 ${bucket.p95}ms`}
-              className="relative h-full flex-1 rounded outline-none focus-visible:ring-2 focus-visible:ring-ring/50"
+              aria-current={isFocused || undefined}
+              onMouseEnter={() => chooseActive(idx)}
+              onFocus={() => chooseActive(idx)}
+              onClick={() => chooseActive(idx)}
+              aria-label={`${bucket.hour}: p50 ${bucket.p50}ms, p95 ${bucket.p95}ms${overTarget ? `, over target ${targetP95}ms` : ""}`}
+              className="relative h-full min-h-11 flex-1 touch-manipulation rounded transition-transform duration-150 ease-[var(--ease-snappy)] outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50 active:scale-[0.98] motion-reduce:transition-none motion-reduce:active:scale-100"
             >
               <span
                 className={cn(
-                  "absolute inset-x-1 rounded-sm transition-all duration-200",
-                  isLatest || isFocused ? "bg-foreground" : "bg-foreground/45",
-                  overTarget && "ring-1 ring-foreground/65",
+                  "absolute inset-x-1 rounded-sm transition-[height,bottom,background-color,box-shadow] duration-300 ease-[var(--ease-smooth)] motion-reduce:transition-none",
+                  isFocused ? "bg-brand" : isLatest ? "bg-foreground" : "bg-foreground/45",
+                  overTarget && "ring-1 ring-rx-rose",
                 )}
                 style={{
                   bottom: `${bottomPct}%`,

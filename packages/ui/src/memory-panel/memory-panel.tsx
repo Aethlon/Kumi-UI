@@ -163,6 +163,8 @@ function MemoryPanel({
   return (
     <div
       data-slot="memory-panel"
+      data-remembered={isRemembered}
+      data-category={activeCategory}
       className={cn(
         "flex w-full max-w-md flex-col gap-3 rounded-2xl bg-card p-4 shadow-[var(--shadow-card)]",
         className,
@@ -209,7 +211,7 @@ function MemoryPanel({
               aria-pressed={active}
               onClick={() => setActiveCategory(category)}
               className={cn(
-                "inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-normal transition-colors duration-200 ease-[var(--ease-snappy)] outline-none focus-visible:ring-3 focus-visible:ring-ring/50",
+                "inline-flex min-h-11 items-center gap-1.5 rounded-full px-3 py-1 text-xs font-normal transition-[background-color,color,transform] duration-200 ease-[var(--ease-snappy)] outline-none focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-[0.98] motion-reduce:transition-none motion-reduce:active:scale-100",
                 active
                   ? "bg-primary text-primary-foreground"
                   : "bg-muted text-muted-foreground hover:text-foreground",
@@ -226,7 +228,7 @@ function MemoryPanel({
 
       <div
         className={cn(
-          "grid max-h-96 gap-4 overflow-y-auto pr-0.5 transition-opacity duration-300 ease-[var(--ease-smooth)]",
+          "grid max-h-96 gap-4 overflow-y-auto overscroll-contain pr-0.5 transition-opacity duration-300 ease-[var(--ease-smooth)] motion-reduce:transition-none",
           !isRemembered && "pointer-events-none opacity-45",
         )}
       >
@@ -250,7 +252,7 @@ function MemoryPanel({
                   return (
                     <li
                       key={item.id}
-                      className="flex items-center gap-1.5 rounded-lg px-1.5 py-1.5 transition-colors duration-200 ease-[var(--ease-snappy)] hover:bg-muted/60"
+                      className="flex items-center gap-1.5 rounded-lg px-1.5 py-1.5 transition-colors duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none hover:bg-muted/60 focus-within:bg-muted/60"
                     >
                       {editing ? (
                         <>
@@ -258,7 +260,7 @@ function MemoryPanel({
                             autoFocus
                             value={draft}
                             aria-label="Edit memory"
-                            className="h-8 flex-1"
+                            className="h-11 flex-1"
                             onChange={(event) => setDraft(event.target.value)}
                             onKeyDown={(event) => {
                               if (event.key === "Enter") {
@@ -274,6 +276,7 @@ function MemoryPanel({
                           <Button
                             variant="ghost"
                             size="icon-xs"
+                            className="min-h-11 min-w-11 touch-manipulation"
                             aria-label="Save memory"
                             onClick={() => saveEdit(group.category, item)}
                           >
@@ -282,6 +285,7 @@ function MemoryPanel({
                           <Button
                             variant="ghost"
                             size="icon-xs"
+                            className="min-h-11 min-w-11 touch-manipulation"
                             aria-label="Cancel editing"
                             onClick={() => setEditingId(null)}
                           >
@@ -315,6 +319,7 @@ function MemoryPanel({
                           <Button
                             variant="ghost"
                             size="icon-xs"
+                            className="min-h-11 min-w-11 touch-manipulation"
                             aria-label={`Edit memory: ${item.text}`}
                             disabled={!isRemembered}
                             onClick={() => startEdit(item)}
@@ -324,6 +329,7 @@ function MemoryPanel({
                           <Button
                             variant="ghost"
                             size="icon-xs"
+                            className="min-h-11 min-w-11 touch-manipulation"
                             aria-pressed={paused}
                             aria-label={`${paused ? "Resume" : "Pause"} memory: ${item.text}`}
                             disabled={!isRemembered}
@@ -338,6 +344,7 @@ function MemoryPanel({
                           <Button
                             variant="ghost"
                             size="icon-xs"
+                            className="min-h-11 min-w-11 touch-manipulation"
                             aria-label={`Forget memory: ${item.text}`}
                             disabled={!isRemembered}
                             onClick={() => forget(group.category, item)}
@@ -356,7 +363,7 @@ function MemoryPanel({
       </div>
 
       {removed.length > 0 ? (
-        <div className="grid gap-1.5 rounded-lg bg-muted/70 p-2.5">
+        <div className="grid gap-1.5 rounded-lg bg-muted/70 p-2.5 motion-safe:s02-dialog-in">
           <p className="font-dotmatrix text-[0.65rem] tracking-widest text-muted-foreground uppercase">
             Removed · {removed.length}
           </p>
@@ -373,7 +380,7 @@ function MemoryPanel({
                   type="button"
                   aria-label={`Undo forgetting: ${entry.item.text}`}
                   onClick={() => undo(entry)}
-                  className="inline-flex shrink-0 items-center gap-1 rounded-md px-1.5 py-0.5 text-xs font-normal text-foreground outline-none transition-colors duration-200 ease-[var(--ease-snappy)] focus-visible:ring-3 focus-visible:ring-ring/50"
+                  className="inline-flex min-h-11 shrink-0 items-center gap-1 rounded-md px-2.5 py-0.5 text-xs font-normal text-foreground transition-[background-color,color,transform] duration-200 ease-[var(--ease-snappy)] outline-none focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-[0.98] motion-reduce:transition-none motion-reduce:active:scale-100"
                 >
                   <ArrowCounterClockwise size={12} weight="light" aria-hidden />
                   Undo

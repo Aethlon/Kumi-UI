@@ -6,7 +6,14 @@
   "description": "Multi-file upload dropzone with progress and error retry.",
   "category": "Forms",
   "version": "0.1.0",
-  "status": "ready",
+  "status": "stable",
+  "dependencies": [
+    "@phosphor-icons/react"
+  ],
+  "registryDependencies": [
+    "button",
+    "progress"
+  ],
   "files": [
     {
       "path": "packages/ui/src/dropzone/dropzone.tsx",

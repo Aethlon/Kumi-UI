@@ -124,7 +124,7 @@ function PredictionCard({
 
       {onAcknowledge ? (
         acknowledged ? (
-          <p className="flex items-center gap-1.5 border-t border-border/35 pt-3 text-xs font-normal text-muted-foreground">
+          <p className="s02-pop-in flex items-center gap-1.5 border-t border-border/35 pt-3 text-xs font-normal text-muted-foreground">
             <Check size={16} weight="light" aria-hidden className="shrink-0 text-rx-emerald" />
             Acknowledged
           </p>

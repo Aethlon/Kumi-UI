@@ -47,3 +47,7 @@ export function CountdownDemo() {
 ## When not to use
 
 - For elapsed time counting up — use `TimerDisplay`.
+
+## Interaction
+
+- Each unit value fades in when it changes, the Remaining/Paused/Complete caption tweens colour, and the root exposes `data-paused` and `data-expired`. The complete word is printed beside its emerald tone, never colour alone.

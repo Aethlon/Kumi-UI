@@ -103,7 +103,10 @@ function BudgetBar({
       >
         <ProgressTrack className="h-2">
           <ProgressIndicator
-            className={cn(FILL_TONE[fillTone], "motion-reduce:transition-none [&>span]:hidden")}
+            className={cn(
+              FILL_TONE[fillTone],
+              "transition-[width] duration-500 ease-[var(--ease-smooth)] motion-reduce:transition-none [&>span]:hidden",
+            )}
           />
           {tickPercent !== undefined ? (
             <span

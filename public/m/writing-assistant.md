@@ -20,15 +20,22 @@ export default function WritingAssistantDemo() {
 
 ## API
 
+- `initialDraft` — string. Uncontrolled starting draft.
+- `draft` / `onDraftChange` — controlled draft text (additive; omit for uncontrolled use).
+- `suggestions` — string[]. Tone preset names (`["Concise", "Formal", "Bullet list"]`).
+- `activeSuggestion` / `onActiveSuggestionChange` — controlled active tone; setting it also applies that preset's text.
+- `title` / `subtitle` — string. Header copy.
 - `className` — string. Additional classes merged onto the root element.
-- `children` — ReactNode. Content rendered inside the component, where it accepts children.
-- Native props — standard HTML attributes for the underlying element (such as `id`, `aria-label`, and event handlers) are forwarded where the component renders a native element.
+
+## Motion
+
+- Preset and Dictate buttons are 44px touch targets (smaller on `sm:` and up) with hover/active tints, a `scale(0.98)` press, and `--ease-snappy` transitions; all collapse under `prefers-reduced-motion`. Applying a preset updates the draft immediately and announces "`<Tone>` applied" through a polite live region; manual edits clear the active tone.
 
 ## Accessibility
 
-- New messages should be announced politely (aria-live) without stealing focus.
-- Avatars are aria-hidden decoration when the sender name is already text.
-- Keyboard: `Tab` — Move between messages and their actions.
+- Tone and dictation buttons expose `aria-pressed` and a visible focus ring; the active tone is never carried by colour alone.
+- Status changes ("Listening", "`<Tone>` applied") are announced politely via `aria-live` without stealing focus.
+- Keyboard: `Tab` — Move between the draft field and its actions.
 
 ## Motion
 

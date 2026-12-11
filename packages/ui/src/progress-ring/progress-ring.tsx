@@ -1,3 +1,5 @@
+import * as React from "react"
+
 import { cn } from "@kumi/utils"
 
 import {
@@ -24,10 +26,22 @@ function ProgressRing({
   const clamped = Math.min(max, Math.max(min, value))
   const percent = range > 0 ? ((clamped - min) / range) * 100 : 0
 
+  /* Mount reveal: the arc draws from zero once (eased stroke-dashoffset
+     tween in the indicator variant), then tracks value changes. */
+  const [mounted, setMounted] = React.useState(false)
+  React.useEffect(() => {
+    if (typeof window.requestAnimationFrame !== "function") {
+      setMounted(true)
+      return undefined
+    }
+    const frame = window.requestAnimationFrame(() => setMounted(true))
+    return () => window.cancelAnimationFrame(frame)
+  }, [])
+
   const viewBox = 100
   const radius = (viewBox - strokeWidth) / 2
   const circumference = 2 * Math.PI * radius
-  const offset = circumference * (1 - percent / 100)
+  const offset = mounted ? circumference * (1 - percent / 100) : circumference
 
   return (
     <div

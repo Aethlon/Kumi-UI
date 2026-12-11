@@ -2,6 +2,49 @@ import * as React from "react"
 
 import { AnomalyList, type AnomalyListItem } from "@kumi/ui/anomaly-list"
 
+/* Living preview: steps the selection through the rows on a 2.6s loop.
+   Pauses on hover/focus, hands over permanently on the first interaction,
+   and stays static under prefers-reduced-motion. */
+function useLivingLoop(step: () => void, intervalMs = 2600) {
+  const stepRef = React.useRef(step)
+  stepRef.current = step
+  const [paused, setPaused] = React.useState(false)
+  const [engaged, setEngaged] = React.useState(false)
+  const [reduced, setReduced] = React.useState(false)
+
+  React.useEffect(() => {
+    const query = window.matchMedia?.("(prefers-reduced-motion: reduce)")
+    if (!query) return
+    const sync = () => setReduced(query.matches)
+    sync()
+    query.addEventListener?.("change", sync)
+    return () => query.removeEventListener?.("change", sync)
+  }, [])
+
+  React.useEffect(() => {
+    if (paused || engaged || reduced) return
+    const timer = window.setInterval(() => stepRef.current(), intervalMs)
+    return () => window.clearInterval(timer)
+  }, [paused, engaged, reduced, intervalMs])
+
+  const handOver = () => setEngaged(true)
+
+  return {
+    handOver,
+    loopProps: {
+      "data-autoplay": engaged ? "handed-over" : reduced ? "static" : paused ? "paused" : "on",
+      onPointerEnter: () => setPaused(true),
+      onPointerLeave: () => setPaused(false),
+      onFocusCapture: () => setPaused(true),
+      onBlurCapture: () => setPaused(false),
+      onPointerDown: handOver,
+      onKeyDown: (event: React.KeyboardEvent) => {
+        if (event.key !== "Tab") handOver()
+      },
+    },
+  }
+}
+
 const ITEMS: AnomalyListItem[] = [
   {
     id: "a1",
@@ -37,14 +80,23 @@ const ITEMS: AnomalyListItem[] = [
 
 export default function AnomalyListDemo() {
   const [selectedId, setSelectedId] = React.useState<string | undefined>("a1")
+  const loop = useLivingLoop(() =>
+    setSelectedId((current) => {
+      const index = ITEMS.findIndex((item) => item.id === current)
+      return ITEMS[(index + 1) % ITEMS.length].id
+    }),
+  )
   const selected = ITEMS.find((item) => item.id === selectedId)
 
   return (
-    <div className="grid w-full max-w-xl gap-3">
+    <div {...loop.loopProps} className="grid w-full max-w-xl gap-3">
       <AnomalyList
         items={ITEMS}
         selectedId={selectedId}
-        onSelect={(item) => setSelectedId(item.id)}
+        onSelect={(item) => {
+          loop.handOver()
+          setSelectedId(item.id)
+        }}
       />
       <p className="font-dotmatrix text-[0.65rem] text-muted-foreground uppercase">
         Selected: {selected ? `${selected.id} · ${selected.tone}` : "none"}

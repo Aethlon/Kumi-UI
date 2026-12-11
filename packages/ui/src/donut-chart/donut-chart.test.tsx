@@ -30,6 +30,19 @@ describe("DonutChart", () => {
     expect(container.querySelector('[data-slot="donut-chart"]')?.getAttribute("data-highlighted-index")).toBe("2")
   })
 
+  it("staggers slice entrances on mount and gives legend buttons a 44px target", () => {
+    const { container } = render(<DonutChart data={DATA} title="Run share" />)
+    const points = container.querySelectorAll("[data-point]")
+    // jsdom flushes the mount frame, so slices settle at full opacity with
+    // the snappy opacity transition that carries the capped stagger.
+    expect(points[1]?.getAttribute("opacity")).toBe("1")
+    expect(points[1]?.getAttribute("class")).toContain("transition-opacity")
+    const legendButtons = screen
+      .getAllByRole("button")
+      .filter((button) => button.getAttribute("class")?.includes("min-h-11"))
+    expect(legendButtons.length).toBeGreaterThan(0)
+  })
+
   it("renders an empty state without points", () => {
     const { container } = render(<DonutChart data={[]} />)
     expect(screen.getByText("No data to chart yet.")).toBeTruthy()

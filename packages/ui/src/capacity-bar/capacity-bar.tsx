@@ -129,6 +129,7 @@ function CapacityBar({
               className={cn("h-full shrink-0 transition-[width] duration-500 ease-[var(--ease-smooth)] motion-reduce:transition-none", FILL_TONE[SEGMENT_TONE[segment.tone ?? "brand"] ?? "brand"])}
               style={{
                 width: safeCapacity > 0 ? `${Math.min(100, (Math.max(0, segment.value) / safeCapacity) * 100)}%` : "0%",
+                transitionDelay: `${Math.min(index * 40, 240)}ms`,
               }}
             />
           ))}

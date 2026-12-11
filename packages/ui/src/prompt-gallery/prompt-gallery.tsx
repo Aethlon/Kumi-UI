@@ -22,6 +22,14 @@ function PromptGallery({
 }: PromptGalleryProps & PromptGalleryVariantProps) {
   const [internal, setInternal] = React.useState(defaultValue)
   const [copiedId, setCopiedId] = React.useState<string | null>(null)
+  const copyTimer = React.useRef<ReturnType<typeof setTimeout>>(null)
+
+  React.useEffect(
+    () => () => {
+      if (copyTimer.current) clearTimeout(copyTimer.current)
+    },
+    [],
+  )
   const active = value ?? internal
   const categories = React.useMemo(() => ["All", ...Array.from(new Set(items.map((i) => i.category)))], [items])
   const visible = active === "All" ? items : items.filter((i) => i.category === active)
@@ -39,7 +47,8 @@ function PromptGallery({
     }
     setCopiedId(item.id)
     onCopy?.(item)
-    window.setTimeout(() => setCopiedId((c) => (c === item.id ? null : c)), 1800)
+    if (copyTimer.current) clearTimeout(copyTimer.current)
+    copyTimer.current = setTimeout(() => setCopiedId((c) => (c === item.id ? null : c)), 1800)
   }
 
   return (
@@ -64,7 +73,10 @@ function PromptGallery({
           {emptyLabel}
         </p>
       ) : (
-        <div className="grid min-w-0 grid-cols-1 gap-3 sm:grid-cols-2">
+        <div
+          key={active}
+          className="s02-list-in grid min-w-0 grid-cols-1 gap-3 motion-reduce:animate-none sm:grid-cols-2"
+        >
           {visible.map((item) => (
             <article
               key={item.id}
@@ -91,7 +103,14 @@ function PromptGallery({
                   aria-label={copiedId === item.id ? "Copied" : `Copy prompt: ${item.prompt}`}
                   onClick={() => copyItem(item)}
                 >
-                  {copiedId === item.id ? <Check size={16} weight="light" aria-hidden /> : null}
+                  {copiedId === item.id ? (
+                    <Check
+                      size={16}
+                      weight="light"
+                      aria-hidden
+                      className="s02-check-pop text-rx-emerald motion-reduce:animate-none"
+                    />
+                  ) : null}
                   {copiedId === item.id ? "Copied" : "Copy"}
                 </Button>
               </div>

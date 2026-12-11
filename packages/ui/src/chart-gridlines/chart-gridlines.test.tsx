@@ -20,21 +20,34 @@ describe("ChartGridlines", () => {
     expect(container.querySelectorAll("[data-gridline]").length).toBe(4)
   })
 
-  it("is decorative for assistive tech", () => {
-    const { container } = render(<ChartGridlines />)
-    expect(container.querySelector('[data-slot="chart-gridlines"]')?.getAttribute("aria-hidden")).toBe("true")
+  it("is decorative for assistive tech and exposes its variant state", () => {
+    const { container } = render(<ChartGridlines variant="dashed" />)
+    const grid = container.querySelector('[data-slot="chart-gridlines"]')
+    expect(grid?.getAttribute("aria-hidden")).toBe("true")
+    expect(grid?.getAttribute("data-variant")).toBe("dashed")
+    expect(grid?.getAttribute("data-orientation")).toBe("horizontal")
+  })
+
+  it("lines stagger in on mount with a capped delay", () => {
+    const { container } = render(<ChartGridlines orientation="both" count={10} />)
+    const lines = container.querySelectorAll("[data-gridline]")
+    expect(lines.length).toBe(20)
+    const lastVertical = container.querySelectorAll('[data-gridline="vertical"]')[9]
+    expect((lastVertical as HTMLElement | undefined)?.style.animationDelay).toBe("240ms")
   })
 
   it("exposes variants", () => {
     expect(chartGridlinesVariants({ variant: "quiet" })).toContain("opacity-60")
   })
 
-  it("example controls update orientation and count", () => {
-    render(<Example />)
+  it("living example starts horizontal and hands over on pointer interaction", () => {
+    const { container } = render(<Example />)
     expect(screen.getByText(/GRID \/ HORIZONTAL · 4 LINES/)).toBeTruthy()
-    fireEvent.click(screen.getByRole("button", { name: "both" }))
-    expect(screen.getByText(/GRID \/ BOTH/)).toBeTruthy()
-    fireEvent.click(screen.getByRole("button", { name: "Lines 4" }))
-    expect(screen.getByText(/6 LINES/)).toBeTruthy()
+    expect(screen.getByText(/SOLID/)).toBeTruthy()
+    const stage = container.querySelector("[data-autoplay]")
+    // tests/setup.ts reports prefers-reduced-motion in jsdom, so the loop is static there.
+    expect(stage?.getAttribute("data-autoplay")).toBe("static")
+    fireEvent.pointerDown(stage as Element)
+    expect(stage?.getAttribute("data-autoplay")).toBe("handed-over")
   })
 })

@@ -301,7 +301,7 @@ function SidebarRail({ className, ...props }: React.ComponentProps<"button">) {
       onClick={toggleSidebar}
       title="Toggle Sidebar"
       className={cn(
-        "absolute inset-y-0 z-20 hidden w-4 transition-all duration-[var(--duration-micro)] ease-[var(--ease-snappy)] group-data-[side=left]:-right-4 group-data-[side=right]:left-0 after:absolute after:inset-y-0 after:start-1/2 after:w-px after:rounded-full after:bg-transparent after:transition-[width,background-color] after:duration-[var(--duration-micro)] after:ease-[var(--ease-snappy)] hover:after:w-0.5 hover:after:bg-brand/40 sm:flex ltr:-translate-x-1/2 rtl:-translate-x-1/2",
+        "absolute inset-y-0 z-20 hidden w-4 outline-none transition-[transform,background-color] duration-[var(--duration-micro)] ease-[var(--ease-snappy)] group-data-[side=left]:-right-4 group-data-[side=right]:left-0 after:absolute after:inset-y-0 after:start-1/2 after:w-px after:rounded-full after:bg-transparent after:transition-[width,background-color] after:duration-[var(--duration-micro)] after:ease-[var(--ease-snappy)] hover:after:w-0.5 hover:after:bg-brand/40 focus-visible:after:w-0.5 focus-visible:after:bg-brand/60 focus-visible:ring-3 focus-visible:ring-ring/50 sm:flex ltr:-translate-x-1/2 rtl:-translate-x-1/2",
         "in-data-[side=left]:cursor-w-resize in-data-[side=right]:cursor-e-resize",
         "[[data-side=left][data-state=collapsed]_&]:cursor-e-resize [[data-side=right][data-state=collapsed]_&]:cursor-w-resize",
         "group-data-[collapsible=offcanvas]:translate-x-0 group-data-[collapsible=offcanvas]:after:left-full hover:group-data-[collapsible=offcanvas]:bg-sidebar",
@@ -487,7 +487,7 @@ function SidebarMenuItem({ className, ...props }: React.ComponentProps<"li">) {
 }
 
 const sidebarMenuButtonVariants = cva(
-  "peer/menu-button group/menu-button relative flex w-full items-center gap-2 overflow-hidden rounded-md p-2 text-left text-sm font-normal outline-hidden [transition:width_var(--duration-layout)_var(--ease-smooth),height_var(--duration-layout)_var(--ease-smooth),padding_var(--duration-layout)_var(--ease-smooth),background-color_var(--duration-micro)_var(--ease-snappy),color_var(--duration-micro)_var(--ease-snappy),transform_var(--duration-micro)_var(--ease-snappy)] before:absolute before:top-1/2 before:left-0 before:h-5 before:w-0.5 before:-translate-y-1/2 before:scale-y-0 before:rounded-full before:bg-brand before:transition-transform before:duration-[var(--duration-layout)] before:ease-[var(--ease-smooth)] group-has-data-[sidebar=menu-action]/menu-item:pr-8 group-data-[collapsible=icon]:size-8! group-data-[collapsible=icon]:p-2! hover:bg-sidebar-accent hover:text-sidebar-accent-foreground focus-visible:ring-3 focus-visible:ring-ring/50 active:bg-sidebar-accent active:text-sidebar-accent-foreground disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 data-open:hover:bg-sidebar-accent data-open:hover:text-sidebar-accent-foreground data-active:bg-sidebar-accent data-active:text-sidebar-accent-foreground data-active:before:scale-y-100 [&_svg]:size-4 [&_svg]:shrink-0 [&_svg]:transition-transform [&_svg]:duration-[var(--duration-micro)] [&_svg]:ease-[var(--ease-snappy)] group-hover/menu-button:[&_svg]:scale-110 [&>span:last-child]:truncate",
+  "peer/menu-button group/menu-button relative flex w-full items-center gap-2 overflow-hidden rounded-md p-2 text-left text-sm font-normal outline-hidden pointer-coarse:min-h-11 group-data-[collapsible=icon]:pointer-coarse:min-h-8 [transition:width_var(--duration-layout)_var(--ease-smooth),height_var(--duration-layout)_var(--ease-smooth),padding_var(--duration-layout)_var(--ease-smooth),background-color_var(--duration-micro)_var(--ease-snappy),color_var(--duration-micro)_var(--ease-snappy),transform_var(--duration-micro)_var(--ease-snappy)] before:absolute before:top-1/2 before:left-0 before:h-5 before:w-0.5 before:-translate-y-1/2 before:scale-y-0 before:rounded-full before:bg-brand before:transition-transform before:duration-[var(--duration-layout)] before:ease-[var(--ease-smooth)] motion-reduce:before:transition-none group-has-data-[sidebar=menu-action]/menu-item:pr-8 group-data-[collapsible=icon]:size-8! group-data-[collapsible=icon]:p-2! hover:bg-sidebar-accent hover:text-sidebar-accent-foreground focus-visible:bg-sidebar-accent focus-visible:text-sidebar-accent-foreground focus-visible:ring-3 focus-visible:ring-ring/50 active:bg-sidebar-accent active:text-sidebar-accent-foreground active:scale-[0.98] motion-reduce:active:scale-100 disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 data-open:hover:bg-sidebar-accent data-open:hover:text-sidebar-accent-foreground data-active:bg-sidebar-accent data-active:text-sidebar-accent-foreground data-active:before:scale-y-100 [&_svg]:size-4 [&_svg]:shrink-0 [&_svg]:transition-transform [&_svg]:duration-[var(--duration-micro)] [&_svg]:ease-[var(--ease-snappy)] group-hover/menu-button:[&_svg]:scale-110 [&>span:last-child]:truncate",
   {
     variants: {
       variant: {
@@ -616,9 +616,7 @@ function SidebarMenuSkeleton({
 }: React.ComponentProps<"div"> & {
   showIcon?: boolean
 }) {
-  const [width] = React.useState(() => {
-    return `${Math.floor(Math.random() * 40) + 50}%`
-  })
+  const [width] = React.useState(() => "72%")
 
   return (
     <div
@@ -690,7 +688,7 @@ function SidebarMenuSubButton({
     props: mergeProps<"a">(
       {
         className: cn(
-          "flex h-7 min-w-0 items-center gap-2 overflow-hidden rounded-md px-2 text-sidebar-foreground outline-hidden transition-[background-color,color,transform] duration-[var(--duration-micro)] ease-[var(--ease-snappy)] group-data-[collapsible=icon]:hidden hover:bg-sidebar-accent hover:text-sidebar-accent-foreground focus-visible:ring-3 focus-visible:ring-ring/50 active:bg-sidebar-accent active:text-sidebar-accent-foreground disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 data-[size=md]:text-sm data-[size=sm]:text-xs data-active:bg-sidebar-accent data-active:text-sidebar-accent-foreground [&>span:last-child]:truncate [&>svg]:size-4 [&>svg]:shrink-0 [&>svg]:text-sidebar-accent-foreground [&>svg]:transition-transform [&>svg]:duration-[var(--duration-micro)] [&>svg]:ease-[var(--ease-snappy)] hover:[&>svg]:scale-110",
+          "flex h-7 min-w-0 items-center gap-2 overflow-hidden rounded-md px-2 text-sidebar-foreground outline-hidden pointer-coarse:min-h-11 transition-[background-color,color,transform] duration-[var(--duration-micro)] ease-[var(--ease-snappy)] group-data-[collapsible=icon]:hidden hover:bg-sidebar-accent hover:text-sidebar-accent-foreground focus-visible:bg-sidebar-accent focus-visible:text-sidebar-accent-foreground focus-visible:ring-3 focus-visible:ring-ring/50 active:bg-sidebar-accent active:text-sidebar-accent-foreground active:scale-[0.98] motion-reduce:transition-none motion-reduce:active:scale-100 disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 data-[size=md]:text-sm data-[size=sm]:text-xs data-active:bg-sidebar-accent data-active:text-sidebar-accent-foreground [&>span:last-child]:truncate [&>svg]:size-4 [&>svg]:shrink-0 [&>svg]:text-sidebar-accent-foreground [&>svg]:transition-transform [&>svg]:duration-[var(--duration-micro)] [&>svg]:ease-[var(--ease-snappy)] hover:[&>svg]:scale-110",
           className
         ),
       },

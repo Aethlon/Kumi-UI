@@ -8,6 +8,10 @@ A text field with an adornment pinned to its inline-end — a unit (`kg`, `%`), 
 import { InputSuffix } from "@kumi/ui/input-suffix"
 ```
 
+## Interaction
+
+- Hint and error lines reveal and collapse on a `grid-template-rows: 0fr → 1fr` + opacity tween; the suffix text warms to the foreground while its field is focused, and the control is at least 44px tall on touch pointers.
+
 ## When to use
 
 - Use when a value only makes sense with a trailing unit or short action.

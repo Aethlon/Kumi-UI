@@ -55,4 +55,22 @@ describe("ChartLegend", () => {
     fireEvent.click(screen.getByRole("button", { name: "Hide Errors series" }))
     expect(screen.getByText(/VISIBLE \/ RUNS, RETRIES/)).toBeTruthy()
   })
+
+  it("marks item visibility state and gives chips a 44px press target", () => {
+    render(<ChartLegend items={ITEMS} />)
+    const runs = screen.getByRole("button", { name: "Hide Runs series" })
+    expect(runs).toHaveAttribute("data-visible", "true")
+    expect(runs.className).toContain("min-h-11")
+    expect(runs.className).toContain("active:scale-[0.98]")
+    fireEvent.click(runs)
+    expect(screen.getByRole("button", { name: "Show Runs series" })).not.toHaveAttribute("data-visible")
+  })
+
+  it("living example hands over permanently on interaction", () => {
+    const { container } = render(<Example />)
+    const stage = container.querySelector("[data-autoplay]")
+    expect(stage).toBeTruthy()
+    fireEvent.click(screen.getByRole("button", { name: "Hide Errors series" }))
+    expect(stage).toHaveAttribute("data-autoplay", "handed-over")
+  })
 })

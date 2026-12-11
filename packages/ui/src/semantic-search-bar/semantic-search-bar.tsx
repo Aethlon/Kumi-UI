@@ -87,7 +87,7 @@ function SemanticSearchBar({
             placeholder={placeholder}
             value={currentValue}
             onChange={handleChange}
-            className="w-full pl-9"
+            className="w-full pl-9 pointer-coarse:min-h-11"
           />
         </div>
         <Button type="submit" className="shrink-0">
@@ -125,9 +125,10 @@ function SemanticSearchBar({
 
       {submitted !== null ? (
         <p
+          key={`${submitted}-${submittedFilters.join(",")}-${resultCount ?? ""}`}
           data-slot="semantic-search-readout"
           aria-live="polite"
-          className="mt-3 flex min-w-0 flex-wrap items-center gap-2"
+          className="mt-3 flex min-w-0 flex-wrap items-center gap-2 animate-[s02-fade-in_180ms_var(--ease-snappy)] motion-reduce:animate-none"
         >
           <Badge
             variant="secondary"

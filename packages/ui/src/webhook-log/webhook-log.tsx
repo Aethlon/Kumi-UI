@@ -18,7 +18,7 @@ interface WebhookDelivery {
 }
 
 function statusChipClass(status: number) {
-  if (status >= 200 && status < 300) return "bg-brand/10 text-brand"
+  if (status >= 200 && status < 300) return "bg-rx-emerald/10 text-rx-emerald"
   if (status >= 400 && status < 500) return "bg-rx-amber/10 text-rx-amber"
   if (status >= 500) return "bg-rx-rose/10 text-rx-rose"
   return "bg-muted text-muted-foreground"
@@ -77,6 +77,8 @@ function WebhookLog({
   return (
     <div
       data-slot="webhook-log"
+      data-filter={filter}
+      data-visible={visible.length}
       className={cn(
         "flex w-full max-w-xl flex-col gap-3 rounded-2xl bg-card p-4 shadow-[var(--shadow-card)]",
         className,
@@ -95,11 +97,13 @@ function WebhookLog({
             { value: "5xx", label: "5xx" },
           ]}
         />
-        <span className="ml-auto font-dotmatrix text-xs text-muted-foreground">
-          {visible.length} DELIVERIES
+        <span className="ml-auto font-dotmatrix text-xs text-muted-foreground tabular-nums" aria-live="polite">
+          <span key={visible.length} className="s02-check-pop inline-block">
+            {visible.length} DELIVERIES
+          </span>
         </span>
       </div>
-      <div className="flex flex-col">
+      <div key={filter} data-slot="webhook-log-list" className="s02-list-in flex flex-col">
         {visible.map((delivery) => {
           const expanded = expandedId === delivery.id
           const retrying = retryingIds.has(delivery.id)
@@ -110,11 +114,11 @@ function WebhookLog({
                 type="button"
                 aria-expanded={expanded}
                 onClick={() => setExpandedId(expanded ? null : delivery.id)}
-                className="flex w-full items-center gap-3 rounded-lg px-2 py-2 text-left outline-none transition-colors duration-200 ease-[var(--ease-snappy)] hover:bg-muted/50 focus-visible:ring-3 focus-visible:ring-ring/50"
+                className="flex min-h-11 w-full items-center gap-3 rounded-lg px-2 py-2 text-left outline-none transition-[background-color,color] duration-200 ease-[var(--ease-snappy)] hover:bg-muted/50 focus-visible:ring-3 focus-visible:ring-ring/50 active:bg-muted/60 motion-reduce:transition-none"
               >
                 <span
                   className={cn(
-                    "shrink-0 rounded-md px-1.5 py-0.5 font-dotmatrix text-xs",
+                    "shrink-0 rounded-md px-1.5 py-0.5 font-dotmatrix text-xs transition-colors duration-200 ease-[var(--ease-snappy)]",
                     statusChipClass(delivery.status),
                   )}
                 >
@@ -142,52 +146,65 @@ function WebhookLog({
                   )}
                 />
               </button>
-              {expanded ? (
-                <div className="mb-2 px-2 pb-1">
-                  <div className="flex flex-col gap-3 rounded-lg bg-muted/50 px-3 py-3">
-                    <div className="flex flex-wrap items-center gap-3">
-                      <p className="text-micro">Delivery details</p>
-                      <span className="font-dotmatrix text-xs text-muted-foreground">
-                        {delivery.id} · {delivery.event}
-                      </span>
-                      <Button
-                        variant="ghost"
-                        size="sm"
-                        className="ml-auto"
-                        disabled={retrying}
-                        onClick={() => void retry(delivery.id)}
-                      >
-                        {retrying ? <Spinner className="size-3.5" /> : null}
-                        {retrying ? "Retrying" : "Retry"}
-                      </Button>
-                    </div>
-                    <div className="flex flex-col gap-1.5">
-                      <p className="text-micro">Headers</p>
-                      {headers ? (
-                        <pre className="overflow-x-auto font-dotmatrix text-xs leading-relaxed text-foreground/90">
-                          {headers}
-                        </pre>
-                      ) : (
-                        <p className="text-sm font-normal text-muted-foreground">
-                          No headers recorded.
-                        </p>
-                      )}
-                    </div>
-                    <div className="flex flex-col gap-1.5">
-                      <p className="text-micro">Body</p>
-                      {delivery.body ? (
-                        <pre className="overflow-x-auto font-dotmatrix text-xs leading-relaxed text-foreground/90">
-                          {delivery.body}
-                        </pre>
-                      ) : (
-                        <p className="text-sm font-normal text-muted-foreground">
-                          No body recorded.
-                        </p>
-                      )}
+              <div
+                data-slot="webhook-log-detail"
+                data-open={expanded}
+                inert={!expanded}
+                aria-hidden={!expanded}
+                className={cn(
+                  "grid transition-[grid-template-rows,opacity] duration-[var(--duration-layout)] ease-[var(--ease-smooth)] motion-reduce:transition-none",
+                  expanded ? "opacity-100 [grid-template-rows:1fr]" : "opacity-0 [grid-template-rows:0fr]",
+                )}
+              >
+                <div className="overflow-hidden">
+                  <div className="mb-2 px-2 pt-1 pb-1">
+                    <div className="flex flex-col gap-3 rounded-lg bg-muted/50 px-3 py-3">
+                      <div className="flex flex-wrap items-center gap-3">
+                        <p className="text-micro">Delivery details</p>
+                        <span className="font-dotmatrix text-xs text-muted-foreground">
+                          {delivery.id} · {delivery.event}
+                        </span>
+                        <Button
+                          variant="ghost"
+                          size="sm"
+                          className="ml-auto min-h-11 transition-[transform,background-color,color] duration-150 ease-[var(--ease-snappy)] active:scale-[0.98] motion-reduce:transition-none sm:min-h-8"
+                          disabled={retrying}
+                          aria-busy={retrying}
+                          aria-label={`Retry delivery ${delivery.id}`}
+                          onClick={() => void retry(delivery.id)}
+                        >
+                          {retrying ? <Spinner className="size-3.5" /> : null}
+                          {retrying ? "Retrying" : "Retry"}
+                        </Button>
+                      </div>
+                      <div className="flex min-w-0 flex-col gap-1.5">
+                        <p className="text-micro">Headers</p>
+                        {headers ? (
+                          <pre className="max-w-full overflow-x-auto overscroll-contain font-dotmatrix text-xs leading-relaxed text-foreground/90">
+                            {headers}
+                          </pre>
+                        ) : (
+                          <p className="text-sm font-normal text-muted-foreground">
+                            No headers recorded.
+                          </p>
+                        )}
+                      </div>
+                      <div className="flex min-w-0 flex-col gap-1.5">
+                        <p className="text-micro">Body</p>
+                        {delivery.body ? (
+                          <pre className="max-w-full overflow-x-auto overscroll-contain font-dotmatrix text-xs leading-relaxed text-foreground/90">
+                            {delivery.body}
+                          </pre>
+                        ) : (
+                          <p className="text-sm font-normal text-muted-foreground">
+                            No body recorded.
+                          </p>
+                        )}
+                      </div>
                     </div>
                   </div>
                 </div>
-              ) : null}
+              </div>
             </div>
           )
         })}

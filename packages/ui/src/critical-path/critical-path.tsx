@@ -1,3 +1,5 @@
+import * as React from "react"
+
 import { cn } from "@kumi/utils"
 
 interface CriticalPathSpan {
@@ -93,6 +95,12 @@ function CriticalPath({
 
   const durationLabel = formatDuration(duration, derivedDuration)
 
+  /* Bars grow once on mount, staggered within the 300ms chart budget. */
+  const [mounted, setMounted] = React.useState(false)
+  React.useEffect(() => {
+    setMounted(true)
+  }, [])
+
   const connectorPoints = criticalPoints
     .map((point) => {
       const y =
@@ -126,7 +134,7 @@ function CriticalPath({
               <span
                 key={`${tick}-${index}`}
                 className={cn(
-                  index === ruler.length - 1 && "text-brand",
+                  index === ruler.length - 1 && "text-foreground",
                   index > 0 && index < ruler.length - 1 && "hidden sm:block",
                 )}
               >
@@ -182,12 +190,16 @@ function CriticalPath({
                           )}% of run`}
                           data-critical={span.critical || undefined}
                           className={cn(
-                            "absolute top-1/2 flex h-4 -translate-y-1/2 items-center overflow-hidden rounded-full transition-[width,left,opacity] duration-500 ease-[var(--ease-smooth)]",
+                            "absolute top-1/2 flex h-4 -translate-y-1/2 items-center overflow-hidden rounded-full transition-[width,opacity] duration-500 ease-[var(--ease-smooth)] motion-reduce:transition-none",
                             span.critical
                               ? "bg-brand text-brand-foreground"
                               : "bg-muted-foreground/25 text-muted-foreground",
                           )}
-                          style={{ left: `${left}%`, width: `${width}%` }}
+                          style={{
+                            left: `${left}%`,
+                            width: mounted ? `${width}%` : "0%",
+                            transitionDelay: `${Math.min(240, (laneIndex * 2 + spanIndex) * 40)}ms`,
+                          }}
                         >
                           {width >= 16 ? (
                             <span className="truncate px-2 font-dotmatrix text-[0.65rem]">

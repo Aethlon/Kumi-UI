@@ -67,6 +67,31 @@ describe("MessageToolbar", () => {
     expect(check?.querySelector("path")?.getAttribute("pathLength")).toBe("1")
   })
 
+  it("example autoplay is static under reduced motion (jsdom default)", () => {
+    const { container } = render(<Example />)
+    expect(container.querySelector("[data-autoplay]")?.getAttribute("data-autoplay")).toBe("static")
+  })
+
+  it("example autoplay pauses on hover and hands over on interaction", () => {
+    const original = window.matchMedia
+    window.matchMedia = ((query: string) => ({
+      ...original(query),
+      matches: false,
+    })) as typeof window.matchMedia
+    try {
+      const { container } = render(<Example />)
+      const stage = container.querySelector("[data-autoplay]") as Element
+      expect(stage.getAttribute("data-autoplay")).toBe("on")
+      fireEvent.mouseEnter(stage)
+      expect(stage.getAttribute("data-autoplay")).toBe("paused")
+      fireEvent.mouseLeave(stage)
+      fireEvent.pointerDown(stage)
+      expect(stage.getAttribute("data-autoplay")).toBe("handed-over")
+    } finally {
+      window.matchMedia = original
+    }
+  })
+
   it("actions carry press polish and 44px touch height", () => {
     render(<MessageToolbar onReply={() => undefined} />)
     const reply = screen.getByRole("button", { name: "Reply" })

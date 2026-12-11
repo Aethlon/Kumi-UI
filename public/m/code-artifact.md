@@ -27,9 +27,13 @@ export default function CodeArtifactDemo() {
 
 ## API
 
-- `className` — string. Additional classes merged onto the root element.
-- `children` — ReactNode. Content rendered inside the component, where it accepts children.
-- Native props — standard HTML attributes for the underlying element (such as `id`, `aria-label`, and event handlers) are forwarded where the component renders a native element.
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `filename` | string | — | Artifact heading (the file name) |
+| `language` | string | — | Language label shown by the code block |
+| `code` | string | — | Source text rendered in the artifact |
+| `version` | string | — | Revision badge in the artifact header |
+| `className` | string | — | Additional classes merged onto the artifact root |
 
 ## Accessibility
 
@@ -41,9 +45,8 @@ export default function CodeArtifactDemo() {
 
 ## Motion
 
-- Artifacts enter once with ease-smooth; interactive widgets keep state changes to opacity and color.
-- Playing / breathing states are slow alive cues, disabled under reduced-motion.
-- Transitions are eased tweens only — never spring physics.
+- Code enters (and any filename/version/code swap re-enters) with a short `s02-reveal` (250ms, ease-smooth), collapsing to the instant end state under `prefers-reduced-motion`. Long lines scroll inside the code block, so nothing overflows at 390px.
+- The example autoplays through three deterministic snippets every ~2.6s, pauses on hover/focus, hands over permanently on interaction, and stays static under reduced motion.
 
 ## When to use
 

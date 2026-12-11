@@ -55,3 +55,13 @@ export default function PasswordInputDemo() {
 
 - [`number-input`](#/docs/number-input) — Number input
 - [`input-group`](#/docs/input-group) — Input group
+
+## API additions
+
+- `visible` / `defaultVisible` / `onVisibleChange` — optional controlled visibility for the reveal toggle; uncontrolled behaviour is unchanged when omitted.
+
+## Micro-interactions
+
+- The field is 44px tall on touch widths and the eye toggle is a 44px target that presses at scale(0.94) over 150ms (`--ease-snappy`), with `aria-pressed` and a "Show/Hide password" label.
+- The eye/eye-slash glyph swaps with a 150ms pop-in keyed by the visibility state.
+- The example autoplays a calm 2.6s loop toggling visibility on a demo value; it pauses on hover/focus, hands over permanently on interaction, and stays static under `prefers-reduced-motion`.

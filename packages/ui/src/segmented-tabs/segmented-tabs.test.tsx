@@ -7,6 +7,7 @@ import {
   SegmentedTabsList,
   SegmentedTabsTrigger,
 } from "./segmented-tabs"
+import Example from "./examples/segmented-tabs"
 
 function Fixture() {
   return (
@@ -66,5 +67,25 @@ describe("SegmentedTabs", () => {
     const { container } = render(<Fixture />)
     expect(container.querySelector('[data-slot="segmented-tabs"]')).toBeTruthy()
     expect(container.querySelector('[data-slot="segmented-tabs-list"]')).toBeTruthy()
+  })
+
+  it("gives triggers a 44px touch target, press feedback and a staged panel", () => {
+    const { container } = render(<Fixture />)
+    const trigger = screen.getByRole("tab", { name: "Week" })
+    expect(trigger.className).toContain("min-h-11")
+    expect(trigger.className).toContain("active:scale-[0.98]")
+    fireEvent.click(trigger)
+    expect(trigger.getAttribute("data-active")).not.toBeNull()
+    expect(
+      container.querySelector('[data-slot="segmented-tabs-content"]')?.className,
+    ).toContain("s02-list-in")
+  })
+
+  it("example is static under reduced motion and hands over on interaction", () => {
+    const { container } = render(<Example />)
+    const loop = container.querySelector("[data-autoplay]") as HTMLElement
+    expect(loop.getAttribute("data-autoplay")).toBe("static")
+    fireEvent.pointerDown(loop)
+    expect(loop.getAttribute("data-autoplay")).toBe("handed-over")
   })
 })

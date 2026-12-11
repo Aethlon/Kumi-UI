@@ -8,13 +8,13 @@ const LINKS: EmbedLink[] = [
     url: "https://www.example.com/journal/relay-notes",
     title: "Relay notes: shipping calmer embeds",
     description:
-      "A link preview should say where it goes before it says anything else — host, path, and provider first, then one honest line of summary and nothing that needs a second click to trust.",
+      "A link preview should say where it goes before it says anything else · host, path, and provider first, then one honest line of summary and nothing that needs a second click to trust.",
     provider: "web",
   },
   {
     id: "embed-docs",
     url: "https://docs.example.com/components/embed-card",
-    title: "Embed Card — usage & API",
+    title: "Embed Card · usage & API",
     description:
       "Props, variants, and the keyboard contract for external-link preview cards in generated answers.",
     provider: "docs",
@@ -38,47 +38,71 @@ const LINKS: EmbedLink[] = [
   {
     id: "social-post",
     url: "https://social.example.com/@kumi/posts/42",
-    title: "@kumi — launch thread",
+    title: "@kumi · launch thread",
     provider: "social",
   },
 ]
 
-const FILTERS: Array<{ value: EmbedProvider | "all"; label: string }> = [
-  { value: "all", label: "All" },
-  { value: "web", label: "Web" },
-  { value: "docs", label: "Docs" },
-  { value: "video", label: "Video" },
-  { value: "code", label: "Code" },
-  { value: "social", label: "Social" },
-]
+const FILTERS: Array<EmbedProvider | "all"> = ["all", "web", "docs", "video", "code", "social"]
+
+/* Living preview: a calm autoplay of the primary state change. It pauses on
+   hover/focus, hands over permanently on the first user interaction, and
+   stays static under prefers-reduced-motion. */
+function useLivingLoop(step: () => void, intervalMs = 2600) {
+  const stepRef = React.useRef(step)
+  stepRef.current = step
+  const [paused, setPaused] = React.useState(false)
+  const [engaged, setEngaged] = React.useState(false)
+  const [reduced, setReduced] = React.useState(false)
+
+  React.useEffect(() => {
+    const query = window.matchMedia?.("(prefers-reduced-motion: reduce)")
+    if (!query) return
+    const sync = () => setReduced(query.matches)
+    sync()
+    query.addEventListener?.("change", sync)
+    return () => query.removeEventListener?.("change", sync)
+  }, [])
+
+  React.useEffect(() => {
+    if (paused || engaged || reduced) return
+    const timer = window.setInterval(() => stepRef.current(), intervalMs)
+    return () => window.clearInterval(timer)
+  }, [paused, engaged, reduced, intervalMs])
+
+  const handOver = () => setEngaged(true)
+
+  return {
+    handOver,
+    loopProps: {
+      "data-autoplay": engaged ? "handed-over" : reduced ? "static" : paused ? "paused" : "on",
+      onPointerEnter: () => setPaused(true),
+      onPointerLeave: () => setPaused(false),
+      onFocusCapture: () => setPaused(true),
+      onBlurCapture: () => setPaused(false),
+      onPointerDown: handOver,
+      onKeyDown: (event: React.KeyboardEvent) => {
+        if (event.key !== "Tab") handOver()
+      },
+    },
+  }
+}
 
 export default function EmbedCardDemo() {
   const [filter, setFilter] = React.useState<EmbedProvider | "all">("all")
-  const [action, setAction] = React.useState("Hover a card, copy a link, or filter by provider")
+  const [action, setAction] = React.useState("Autoplaying providers · copy or open to take over")
+  const loop = useLivingLoop(() =>
+    setFilter((current) => {
+      const index = FILTERS.indexOf(current)
+      return FILTERS[(index + 1) % FILTERS.length] ?? "all"
+    }),
+  )
 
   const visible = LINKS.filter((link) => filter === "all" || link.provider === filter)
 
   return (
-    <div className="flex w-full min-w-0 max-w-2xl flex-col gap-3">
-      <div className="flex flex-wrap gap-1.5" role="group" aria-label="Filter embeds by provider">
-        {FILTERS.map((item) => (
-          <button
-            key={item.value}
-            type="button"
-            aria-pressed={filter === item.value}
-            onClick={() => setFilter(item.value)}
-            className={
-              filter === item.value
-                ? "inline-flex h-7 items-center rounded-lg border border-border/35 bg-card px-2.5 text-xs font-normal text-foreground shadow-[var(--shadow-surface)] transition-colors duration-200 ease-[var(--ease-snappy)] outline-none focus-visible:ring-3 focus-visible:ring-ring/50 motion-reduce:transition-none"
-                : "inline-flex h-7 items-center rounded-lg border border-transparent px-2.5 text-xs font-normal text-muted-foreground transition-colors duration-200 ease-[var(--ease-snappy)] outline-none hover:bg-muted hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 motion-reduce:transition-none"
-            }
-          >
-            {item.label}
-          </button>
-        ))}
-      </div>
-
-      <div className="flex min-w-0 flex-col gap-2.5">
+    <div {...loop.loopProps} className="flex w-full min-w-0 max-w-2xl flex-col gap-3">
+      <div className="flex min-w-0 flex-col gap-2.5" data-filter={filter}>
         {visible.map((link) =>
           link.provider === "social" ? (
             <EmbedCard
@@ -86,15 +110,27 @@ export default function EmbedCardDemo() {
               link={link}
               variant="quiet"
               size="sm"
-              onOpen={(item) => setAction(`Opening ${item.title}`)}
-              onCopyLink={(item) => setAction(`Copied ${item.url}`)}
+              onOpen={(item) => {
+                loop.handOver()
+                setAction(`Opening ${item.title}`)
+              }}
+              onCopyLink={(item) => {
+                loop.handOver()
+                setAction(`Copied ${item.url}`)
+              }}
             />
           ) : (
             <EmbedCard
               key={link.id}
               link={link}
-              onOpen={(item) => setAction(`Opening ${item.title}`)}
-              onCopyLink={(item) => setAction(`Copied ${item.url}`)}
+              onOpen={(item) => {
+                loop.handOver()
+                setAction(`Opening ${item.title}`)
+              }}
+              onCopyLink={(item) => {
+                loop.handOver()
+                setAction(`Copied ${item.url}`)
+              }}
             />
           )
         )}

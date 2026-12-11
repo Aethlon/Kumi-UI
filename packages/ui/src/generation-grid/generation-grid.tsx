@@ -34,7 +34,7 @@ function GenerationGrid({
           {emptyLabel}
         </p>
       ) : (
-        <div className="grid min-w-0 grid-cols-2 gap-3 lg:grid-cols-3" aria-busy={loadingCount > 0 || undefined}>
+        <div key={`${items.map((item) => item.id).join(",")}-${loadingCount}`} className="s02-list-in grid min-w-0 grid-cols-2 gap-3 motion-reduce:[&>*]:animate-none motion-reduce:[&>*]:opacity-100 lg:grid-cols-3" aria-busy={loadingCount > 0 || undefined}>
           {items.map((item) => (
             <GenerationCard
               key={item.id}

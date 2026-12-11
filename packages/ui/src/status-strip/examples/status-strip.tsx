@@ -1,7 +1,51 @@
-import { useState } from "react"
+import * as React from "react"
+
 import { StatusStrip } from "@kumi/ui/status-strip"
 import { Button } from "@kumi/ui/button"
 import type { StatusStripDay } from "@kumi/ui/status-strip"
+
+/* Living preview: a calm autoplay of the primary state change. It pauses on
+   hover/focus, hands over permanently on the first user interaction, and
+   stays static under prefers-reduced-motion. */
+function useLivingLoop(step: () => void, intervalMs = 2600) {
+  const stepRef = React.useRef(step)
+  stepRef.current = step
+  const [paused, setPaused] = React.useState(false)
+  const [engaged, setEngaged] = React.useState(false)
+  const [reduced, setReduced] = React.useState(false)
+
+  React.useEffect(() => {
+    const query = window.matchMedia?.("(prefers-reduced-motion: reduce)")
+    if (!query) return
+    const sync = () => setReduced(query.matches)
+    sync()
+    query.addEventListener?.("change", sync)
+    return () => query.removeEventListener?.("change", sync)
+  }, [])
+
+  React.useEffect(() => {
+    if (paused || engaged || reduced) return
+    const timer = window.setInterval(() => stepRef.current(), intervalMs)
+    return () => window.clearInterval(timer)
+  }, [paused, engaged, reduced, intervalMs])
+
+  const handOver = () => setEngaged(true)
+
+  return {
+    handOver,
+    loopProps: {
+      "data-autoplay": engaged ? "handed-over" : reduced ? "static" : paused ? "paused" : "on",
+      onPointerEnter: () => setPaused(true),
+      onPointerLeave: () => setPaused(false),
+      onFocusCapture: () => setPaused(true),
+      onBlurCapture: () => setPaused(false),
+      onPointerDown: handOver,
+      onKeyDown: (event: React.KeyboardEvent) => {
+        if (event.key !== "Tab") handOver()
+      },
+    },
+  }
+}
 
 const END = "2026-12-10T00:00:00"
 const SERVICES = ["api", "cdn", "database"] as const
@@ -18,11 +62,14 @@ function buildDays(service: string): StatusStripDay[] {
 }
 
 export default function StatusStripDemo() {
-  const [service, setService] = useState<(typeof SERVICES)[number]>("api")
-  const [readout, setReadout] = useState("Hover a day")
+  const [service, setService] = React.useState<(typeof SERVICES)[number]>("api")
+  const [readout, setReadout] = React.useState("Hover a day")
+  const loop = useLivingLoop(() => {
+    setService((current) => SERVICES[(SERVICES.indexOf(current) + 1) % SERVICES.length])
+  })
 
   return (
-    <div className="grid w-full max-w-xl gap-3">
+    <div {...loop.loopProps} className="grid w-full max-w-xl gap-3">
       <StatusStrip
         title={`Status - ${service}`}
         days={buildDays(service)}
@@ -36,7 +83,11 @@ export default function StatusStripDemo() {
             type="button"
             size="sm"
             variant={service === name ? "default" : "outline"}
-            onClick={() => setService(name)}
+            className="min-h-11 sm:min-h-9"
+            onClick={() => {
+              loop.handOver()
+              setService(name)
+            }}
           >
             {name}
           </Button>

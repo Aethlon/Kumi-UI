@@ -14,9 +14,53 @@ const ROWS: ComparisonRow[] = [
   { id: "sla", label: "99.9% uptime SLA", group: "Support", values: [null, false, true] },
 ]
 
+/* Living preview: a calm autoplay of the primary state change. It pauses on
+   hover/focus, hands over permanently on the first user interaction, and
+   stays static under prefers-reduced-motion. */
+function useLivingLoop(step: () => void, intervalMs = 2600) {
+  const stepRef = React.useRef(step)
+  stepRef.current = step
+  const [paused, setPaused] = React.useState(false)
+  const [engaged, setEngaged] = React.useState(false)
+  const [reduced, setReduced] = React.useState(false)
+
+  React.useEffect(() => {
+    const query = window.matchMedia?.("(prefers-reduced-motion: reduce)")
+    if (!query) return
+    const sync = () => setReduced(query.matches)
+    sync()
+    query.addEventListener?.("change", sync)
+    return () => query.removeEventListener?.("change", sync)
+  }, [])
+
+  React.useEffect(() => {
+    if (paused || engaged || reduced) return
+    const timer = window.setInterval(() => stepRef.current(), intervalMs)
+    return () => window.clearInterval(timer)
+  }, [paused, engaged, reduced, intervalMs])
+
+  const handOver = () => setEngaged(true)
+
+  return {
+    handOver,
+    loopProps: {
+      "data-autoplay": engaged ? "handed-over" : reduced ? "static" : paused ? "paused" : "on",
+      onPointerEnter: () => setPaused(true),
+      onPointerLeave: () => setPaused(false),
+      onFocusCapture: () => setPaused(true),
+      onBlurCapture: () => setPaused(false),
+      onPointerDown: handOver,
+      onKeyDown: (event: React.KeyboardEvent) => {
+        if (event.key !== "Tab") handOver()
+      },
+    },
+  }
+}
+
 function ComparisonTableExample() {
   const [yearly, setYearly] = React.useState(false)
   const [onlyPro, setOnlyPro] = React.useState(false)
+  const loop = useLivingLoop(() => setYearly((current) => !current))
 
   const columns: ComparisonColumn[] = [
     { id: "starter", label: "Starter", sublabel: yearly ? "$24/mo billed yearly" : "$29/mo" },
@@ -29,7 +73,7 @@ function ComparisonTableExample() {
     : ROWS
 
   return (
-    <div className="grid w-full max-w-2xl gap-4">
+    <div {...loop.loopProps} className="grid w-full max-w-2xl gap-4">
       <ComparisonTable
         label="Plan comparison"
         columns={columns}
@@ -39,20 +83,29 @@ function ComparisonTableExample() {
         <button
           type="button"
           aria-pressed={yearly}
-          onClick={() => setYearly((y) => !y)}
-          className="rounded-lg border border-border/35 bg-muted/50 px-2.5 py-1.5 text-xs font-normal text-foreground transition-colors duration-150 ease-[var(--ease-snappy)] outline-none hover:bg-muted focus-visible:ring-3 focus-visible:ring-ring/50"
+          onClick={() => {
+            loop.handOver()
+            setYearly((y) => !y)
+          }}
+          className="inline-flex min-h-11 items-center rounded-lg border border-border/35 bg-muted/50 px-3 text-xs font-normal text-foreground transition-[background-color,color,transform] duration-150 ease-[var(--ease-snappy)] outline-none hover:bg-muted focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-[0.98] motion-reduce:transition-none"
         >
           {yearly ? "Yearly billing" : "Monthly billing"}
         </button>
         <button
           type="button"
           aria-pressed={onlyPro}
-          onClick={() => setOnlyPro((s) => !s)}
-          className="rounded-lg border border-border/35 bg-muted/50 px-2.5 py-1.5 text-xs font-normal text-foreground transition-colors duration-150 ease-[var(--ease-snappy)] outline-none hover:bg-muted focus-visible:ring-3 focus-visible:ring-ring/50"
+          onClick={() => {
+            loop.handOver()
+            setOnlyPro((s) => !s)
+          }}
+          className="inline-flex min-h-11 items-center rounded-lg border border-border/35 bg-muted/50 px-3 text-xs font-normal text-foreground transition-[background-color,color,transform] duration-150 ease-[var(--ease-snappy)] outline-none hover:bg-muted focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-[0.98] motion-reduce:transition-none"
         >
           {onlyPro ? "Showing Pro features only" : "Show Pro features only"}
         </button>
-        <span className="ml-auto font-dotmatrix text-xs text-muted-foreground tabular-nums">
+        <span
+          key={rows.length}
+          className="s02-pop-in ml-auto font-dotmatrix text-xs text-muted-foreground tabular-nums motion-reduce:animate-none"
+        >
           {rows.length} features shown
         </span>
       </div>

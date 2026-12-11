@@ -32,15 +32,14 @@ export default function MessageEditorDemo() {
 
 ## Accessibility
 
-- New messages should be announced politely (aria-live) without stealing focus.
-- Avatars are aria-hidden decoration when the sender name is already text.
-- Keyboard: `Tab` — Move between messages and their actions.
+- The status line (`SAVED` / `UNSAVED CHANGES`, `data-dirty` on root and textarea) is a polite live region; the amber/emerald dot is always paired with that printed word.
+- Keyboard: `Cmd/Ctrl+Enter` saves the trimmed draft, `Escape` cancels, `Tab` reaches Cancel/Save in order. Save is a real disabled button while the draft trims to empty.
+- The textarea carries the shared `focus-visible:ring-3` ring with a 150–200ms snappy background transition (instant under reduced motion), and both actions keep 44px touch targets on small screens.
 
 ## Motion
 
-- Messages enter with a short fade-up stagger; streaming text reveals incrementally with a live cursor.
-- Scroll management animates to the newest message and respects reduced-motion settings.
-- Transitions are eased tweens only — never spring physics.
+- The editor card fades in on mount (`s02-overlay-in`); transitions are eased tweens only — never spring physics.
+- The docs example autoplays swapping the saved text every 2.6s, pauses on hover/focus, hands over permanently the moment you type or press, and is static under `prefers-reduced-motion`.
 
 ## When to use
 

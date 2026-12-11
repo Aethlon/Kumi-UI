@@ -35,4 +35,4 @@ import { CitationList } from "@kumi/ui/citation-list"
 
 - Focus tracking works from each card’s own controls (expand toggle, open link), so keyboard users get the same highlighting without nested interactive wrappers.
 - The focused ordinal is text in dot-matrix, mirrored in the “FOCUSING [n]” counter.
-- Dimming is opacity-only and collapses under `prefers-reduced-motion`.
+- Dimming is opacity-only and collapses under `prefers-reduced-motion`. The claim ordinal marker fades in as focus moves; focusing works by hover, tap (on the card toggle), or tab — never hover alone.

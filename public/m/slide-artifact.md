@@ -29,6 +29,7 @@ export default function SlideArtifactDemo() {
 
 ## API
 
+- `activeIndex` / `defaultActiveIndex` / `onActiveIndexChange` — optional controlled slide index (clamped to the deck); omit to keep the built-in Prev/Next state.
 - `className` — string. Additional classes merged onto the root element.
 - `children` — ReactNode. Content rendered inside the component, where it accepts children.
 - Native props — standard HTML attributes for the underlying element (such as `id`, `aria-label`, and event handlers) are forwarded where the component renders a native element.

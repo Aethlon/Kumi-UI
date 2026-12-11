@@ -145,7 +145,7 @@ function LayoutCard({
 
   function handleSelect() {
     if (disabled) return
-    if (selected === undefined) setInternalSelected(true)
+    if (selected === undefined) setInternalSelected(!isSelected)
     onSelect?.(pattern)
   }
 
@@ -183,10 +183,15 @@ function LayoutCard({
           aria-label={isSelected ? `${name} layout selected` : `Select ${name} layout`}
           disabled={disabled}
           onClick={handleSelect}
-          className="min-h-10 flex-1 sm:min-h-7 sm:flex-none"
+          className="min-h-11 flex-1 sm:min-h-7 sm:flex-none"
         >
-          {isSelected ? <CheckIcon className="size-3.5" /> : null}
-          {isSelected ? "Selected" : "Select"}
+          <span
+            key={String(isSelected)}
+            className="s02-pop-in inline-flex items-center gap-1.5 motion-reduce:animate-none"
+          >
+            {isSelected ? <CheckIcon className="size-3.5" /> : null}
+            {isSelected ? "Selected" : "Select"}
+          </span>
         </Button>
       </div>
     </article>

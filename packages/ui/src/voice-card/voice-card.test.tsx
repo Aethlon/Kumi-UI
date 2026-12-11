@@ -3,6 +3,7 @@ import { afterEach, describe, expect, it, vi } from "vitest"
 
 import { VoiceCard } from "./voice-card"
 import { voiceCardVariants } from "./voice-card.variants"
+import Example from "./examples/voice-card"
 
 afterEach(cleanup)
 
@@ -114,6 +115,31 @@ describe("VoiceCard", () => {
 
     expect(onPreviewToggle).not.toHaveBeenCalled()
     expect(onSelectionChange).not.toHaveBeenCalled()
+  })
+
+  it("gives preview and select actions 44px touch targets on touch screens", () => {
+    render(<VoiceCard name="Aria Lane" />)
+
+    expect(screen.getByRole("button", { name: "Play preview of Aria Lane" }).className).toContain(
+      "min-h-11",
+    )
+    expect(screen.getByRole("button", { name: "Select Aria Lane" }).className).toContain(
+      "min-h-11",
+    )
+  })
+
+  it("renders the example in the reduced-motion static state and hands over on press", () => {
+    const { container } = render(<Example />)
+    const shell = container.querySelector("[data-autoplay]") as HTMLElement
+
+    expect(shell.getAttribute("data-autoplay")).toBe("static")
+    expect(screen.getByText(/SELECTED \/ ARIA LANE/)).toBeTruthy()
+
+    fireEvent.pointerDown(shell)
+    expect(shell.getAttribute("data-autoplay")).toBe("handed-over")
+
+    fireEvent.click(screen.getByRole("button", { name: "Select Kenji Sato" }))
+    expect(screen.getByText(/SELECTED \/ KENJI SATO/)).toBeTruthy()
   })
 
   it("voiceCardVariants({ selected: true }) adds the brand ring", () => {

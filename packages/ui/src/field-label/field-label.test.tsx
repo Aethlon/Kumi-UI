@@ -33,6 +33,26 @@ describe("FieldLabel", () => {
     expect(screen.getByText("(optional)")).toBeTruthy()
   })
 
+  it("exposes required/optional/plain state attributes", () => {
+    const { rerender, container } = render(
+      <FieldLabel htmlFor="fl-state" required>
+        Name
+      </FieldLabel>,
+    )
+    const slot = container.querySelector('[data-slot="field-label"]')
+    expect(slot?.getAttribute("data-state")).toBe("required")
+    expect(slot?.getAttribute("data-required")).toBe("true")
+    rerender(
+      <FieldLabel htmlFor="fl-state" optional>
+        Name
+      </FieldLabel>,
+    )
+    expect(slot?.getAttribute("data-state")).toBe("optional")
+    expect(slot?.getAttribute("data-optional")).toBe("true")
+    rerender(<FieldLabel htmlFor="fl-state">Name</FieldLabel>)
+    expect(slot?.getAttribute("data-state")).toBe("plain")
+  })
+
   it("exposes a data-slot and size variant", () => {
     const { container } = render(
       <FieldLabel htmlFor="fl-x" size="sm">

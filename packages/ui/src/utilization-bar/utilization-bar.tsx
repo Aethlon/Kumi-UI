@@ -1,4 +1,4 @@
-import type * as React from "react"
+import * as React from "react"
 import { Progress as ProgressPrimitive } from "@base-ui/react/progress"
 import { cva, type VariantProps } from "class-variance-authority"
 import { Percent } from "@phosphor-icons/react"
@@ -65,7 +65,13 @@ function UtilizationBar({
   const high = Math.min(100, Math.max(low, optimalHigh))
   const fillTone: MeterTone = clamped >= 97 ? "rose" : clamped > high ? "amber" : "brand"
   const status = clamped > high ? "Above optimal" : clamped < low ? "Below optimal" : "In optimal band"
-  const meterValue = clamped
+  /* Grow from zero once on mount (charts contract §4); reduced motion
+     collapses the width tween to the final value. */
+  const [mounted, setMounted] = React.useState(false)
+  React.useEffect(() => {
+    setMounted(true)
+  }, [])
+  const meterValue = mounted ? clamped : 0
   const meterMax = 100
   const meterLabel = label
   const meterValueText = `${Math.round(clamped)}% utilized (${status.toLowerCase()})`
@@ -103,7 +109,7 @@ function UtilizationBar({
             style={{ left: `${low}%`, width: `${high - low}%` }}
           />
           <ProgressIndicator
-            className={cn(FILL_TONE[fillTone], "relative motion-reduce:transition-none [&>span]:hidden")}
+            className={cn(FILL_TONE[fillTone], "relative ease-[var(--ease-smooth)] motion-reduce:transition-none [&>span]:hidden")}
           />
           <span
             aria-hidden

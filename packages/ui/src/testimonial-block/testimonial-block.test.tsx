@@ -1,5 +1,5 @@
-import { fireEvent, render, screen } from "@testing-library/react"
-import { describe, expect, it } from "vitest"
+import { act, fireEvent, render, screen } from "@testing-library/react"
+import { describe, expect, it, vi } from "vitest"
 
 import { TestimonialBlock } from "./testimonial-block"
 import type { Testimonial } from "./testimonial-block.types"
@@ -110,6 +110,8 @@ describe("TestimonialBlock", () => {
 
     expect(featured?.getAttribute("data-highlighted")).toBe("true")
     expect(featured?.className).toContain("border-brand/60")
+    expect(featured?.className).toContain("transition-[background-color,border-color]")
+    expect(featured?.className).not.toContain("hover:-translate-y")
     expect(featured?.textContent).toContain("Featured")
     expect(plain?.getAttribute("data-highlighted")).toBeNull()
   })
@@ -139,34 +141,71 @@ describe("TestimonialBlock", () => {
 })
 
 describe("TestimonialBlockExample", () => {
-  it("toggles between grid and list layouts", () => {
+  it("stages the grid in once and starts in the reduced-motion static state", () => {
     const { container } = render(<Example />)
-    const grid = () => gridOf(container)
+    const shell = container.querySelector("[data-autoplay]")
+    const grid = gridOf(container)
 
-    expect(grid()?.className).toContain("lg:grid-cols-3")
-
-    fireEvent.click(screen.getByRole("button", { name: "List" }))
-    expect(grid()?.className).toContain("sm:grid-cols-1")
-    expect(grid()?.className).not.toContain("sm:grid-cols-2")
-
-    fireEvent.click(screen.getByRole("button", { name: "Grid" }))
-    expect(grid()?.className).toContain("lg:grid-cols-3")
+    expect(grid?.className).toContain("s02-list-in")
+    expect(grid?.className).toContain("lg:grid-cols-3")
+    expect(shell?.getAttribute("data-autoplay")).toBe("static")
+    expect(
+      container.querySelector('[data-testimonial-id="maya"]')?.getAttribute("data-highlighted"),
+    ).toBe("true")
   })
 
-  it("highlights one card from the featured controls", () => {
+  it("hands over permanently on the first pointer press", () => {
     const { container } = render(<Example />)
+    const shell = container.querySelector("[data-autoplay]") as HTMLElement
 
-    expect(
-      container.querySelector('[data-testimonial-id="maya"]')?.getAttribute("data-highlighted"),
-    ).toBe("true")
+    fireEvent.pointerDown(shell)
 
-    fireEvent.click(screen.getByRole("button", { name: "Priya" }))
+    expect(shell.getAttribute("data-autoplay")).toBe("handed-over")
+  })
 
-    expect(
-      container.querySelector('[data-testimonial-id="priya"]')?.getAttribute("data-highlighted"),
-    ).toBe("true")
-    expect(
-      container.querySelector('[data-testimonial-id="maya"]')?.getAttribute("data-highlighted"),
-    ).toBeNull()
+  it("advances the featured card on the calm loop tick", () => {
+    /* jsdom reports reduced motion by default; allow motion for this tick. */
+    const motion = vi.spyOn(window, "matchMedia").mockImplementation(
+      (query: string) =>
+        ({
+          matches: false,
+          media: query,
+          onchange: null,
+          addListener: vi.fn(),
+          removeListener: vi.fn(),
+          addEventListener: vi.fn(),
+          removeEventListener: vi.fn(),
+          dispatchEvent: vi.fn(() => false),
+        }) as unknown as MediaQueryList,
+    )
+    vi.useFakeTimers()
+    try {
+      const { container } = render(<Example />)
+      expect(container.querySelector("[data-autoplay]")?.getAttribute("data-autoplay")).toBe(
+        "on",
+      )
+
+      expect(
+        container
+          .querySelector('[data-testimonial-id="maya"]')
+          ?.getAttribute("data-highlighted"),
+      ).toBe("true")
+
+      act(() => {
+        vi.advanceTimersByTime(2600)
+      })
+
+      expect(
+        container
+          .querySelector('[data-testimonial-id="jonas"]')
+          ?.getAttribute("data-highlighted"),
+      ).toBe("true")
+      expect(
+        container.querySelector('[data-testimonial-id="maya"]')?.getAttribute("data-highlighted"),
+      ).toBeNull()
+    } finally {
+      vi.useRealTimers()
+      motion.mockRestore()
+    }
   })
 })

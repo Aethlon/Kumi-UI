@@ -60,3 +60,7 @@ export default function OptionSelectorCardDemo() {
 
 - [`audio-waveform`](#/docs/audio-waveform) — Audio waveform
 - [`image-viewer`](#/docs/image-viewer) — Image viewer
+
+## Interaction
+
+The example steps the selection through every option every 2.6s. Cards are 44px targets with background/shadow/transform tweens and a press scale; only the selected card carries the brand tint and check.

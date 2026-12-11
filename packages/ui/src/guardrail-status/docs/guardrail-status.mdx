@@ -47,6 +47,12 @@ export default function GuardrailStatusDemo() {
 - prefers-reduced-motion is honoured globally, so motion collapses for users who request it.
 - Transitions are eased tweens only — never spring physics.
 
+## Motion & touch
+
+- Check rows stage in once with `s02-list-in` (≤300ms). Each row prints its verdict word (`Pass`/`Warn`/`Blocked`) beside its icon, and the header badge flips `CLEAR` → `WARNING` → `BLOCKED` as the worst check changes.
+- Hues live on the icon, verdict word and header badge only (`--rx-emerald` pass, `--rx-amber` warn, `--rx-rose` blocked) — never on the label text, and never without the printed word.
+- The example autoplays a calm 2.6s cycle warning → clear → blocked, pauses on hover/focus, hands over permanently on interaction, and stays static under `prefers-reduced-motion`.
+
 ## When to use
 
 - What the agent knows, spends and retrieves.

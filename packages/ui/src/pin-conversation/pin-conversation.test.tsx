@@ -1,4 +1,4 @@
-import { cleanup, fireEvent, render, screen } from "@testing-library/react"
+import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react"
 import { afterEach, describe, expect, it, vi } from "vitest"
 
 import { PinConversation } from "./pin-conversation"
@@ -48,5 +48,34 @@ describe("PinConversationExample", () => {
     expect(screen.getByText(/Not pinned/)).toBeTruthy()
     fireEvent.click(screen.getByRole("button", { name: "Pin conversation Design crit" }))
     expect(screen.getByText(/Pinned to top/)).toBeTruthy()
+  })
+
+  it("stages the badge exit instead of unmounting it instantly", async () => {
+    const { container } = render(<PinConversation conversationName="Design crit" />)
+    fireEvent.click(screen.getByRole("button", { name: "Pin conversation Design crit" }))
+    const badge = container.querySelector('[data-slot="pin-conversation-badge"]')
+    expect(badge?.getAttribute("data-badge-state")).toBe("in")
+    fireEvent.click(screen.getByRole("button", { name: "Unpin conversation Design crit" }))
+    const leaving = container.querySelector('[data-slot="pin-conversation-badge"]')
+    expect(leaving?.getAttribute("data-badge-state")).toBe("leaving")
+    expect(leaving?.className).toContain("s02-pop-out")
+    await waitFor(() =>
+      expect(container.querySelector('[data-slot="pin-conversation-badge"]')).toBeNull(),
+    )
+  })
+
+  it("pin button carries press polish and a 44px touch target", () => {
+    render(<PinConversation />)
+    const button = screen.getByRole("button", { name: "Pin conversation" })
+    expect(button.className).toContain("min-h-11")
+    expect(button.className).toContain("active:scale-[0.98]")
+  })
+
+  it("autoplay is static under reduced motion and hands over on interaction", () => {
+    const { container } = render(<Example />)
+    const stage = container.querySelector("[data-autoplay]") as Element
+    expect(stage.getAttribute("data-autoplay")).toBe("static")
+    fireEvent.pointerDown(stage)
+    expect(stage.getAttribute("data-autoplay")).toBe("handed-over")
   })
 })

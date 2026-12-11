@@ -2,6 +2,10 @@
 
 Language picker grouped by region, with a dotmatrix ISO code readout.
 
+## Interaction
+
+- The code readout under the trigger reveals on a staged grid-rows tween with a brand dot plus the printed language code; the Base UI select popup stages its entrance/exit via `s02-menu-in/out` on `data-open`/`data-closed`.
+
 ## When to use
 
 - Use it for locale, content, and notification-language settings where the value should stay an ISO code.

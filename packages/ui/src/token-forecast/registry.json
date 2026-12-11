@@ -9,7 +9,7 @@
   "status": "stable",
   "files": [
     {
-      "path": "packages/ui/src/intelligence/token-forecast/token-forecast.tsx",
+      "path": "packages/ui/src/token-forecast/token-forecast.tsx",
       "type": "registry:ui"
     }
   ],

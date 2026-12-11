@@ -49,9 +49,13 @@ export default function ChartArtifactDemo() {
 
 ## API
 
-- `className` — string. Additional classes merged onto the root element.
-- `children` — ReactNode. Content rendered inside the component, where it accepts children.
-- Native props — standard HTML attributes for the underlying element (such as `id`, `aria-label`, and event handlers) are forwarded where the component renders a native element.
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `title` | string | — | Artifact heading |
+| `data` | `{ label: string; value: number }[]` | — | Points to chart; empty data renders a printed empty state |
+| `kind` | `"bar" \| "line"` | `"bar"` | Series rendering |
+| `version` | string | — | Revision badge in the artifact header |
+| `className` | string | — | Additional classes merged onto the artifact root |
 
 ## Accessibility
 
@@ -63,9 +67,8 @@ export default function ChartArtifactDemo() {
 
 ## Motion
 
-- Artifacts enter once with ease-smooth; interactive widgets keep state changes to opacity and color.
-- Playing / breathing states are slow alive cues, disabled under reduced-motion.
-- Transitions are eased tweens only — never spring physics.
+- Charts animate once on mount — bars grow / the line draws over a single 300ms eased pass, never looping — and render their final values immediately under `prefers-reduced-motion` (Recharts is JS-driven, so the component gates `isAnimationActive` explicitly). The last bar uses `--brand` as the indicator, paired with the printed `LAST <value>` footer; every point is also listed as screen-reader text.
+- The example autoplays the weekly chart between bar and line every ~2.6s, pauses on hover/focus, hands over permanently on interaction, and stays static under reduced motion.
 
 ## When to use
 

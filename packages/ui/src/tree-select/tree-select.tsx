@@ -33,7 +33,38 @@ function TreeSelect({
   const selected = rows.find((r) => r.option.value === selectedValue)?.option
   const [query, setQuery] = React.useState("")
   const [open, setOpen] = React.useState(false)
+  const [present, setPresent] = React.useState(false)
+  const closeTimer = React.useRef<number | null>(null)
   const [highlight, setHighlight] = React.useState(0)
+
+  React.useEffect(
+    () => () => {
+      if (closeTimer.current !== null) window.clearTimeout(closeTimer.current)
+    },
+    [],
+  )
+
+  // Presence: the listbox stays mounted for the 200ms exit tween
+  // (`s02-menu-out`, driven by data-closed) before unmounting. Under
+  // reduced motion it unmounts instantly, at the same end state.
+  function openList() {
+    if (closeTimer.current !== null) window.clearTimeout(closeTimer.current)
+    setPresent(true)
+    setOpen(true)
+  }
+
+  function closeList() {
+    setOpen(false)
+    if (closeTimer.current !== null) window.clearTimeout(closeTimer.current)
+    const reduceMotion =
+      typeof window !== "undefined" &&
+      !!window.matchMedia?.("(prefers-reduced-motion: reduce)").matches
+    if (reduceMotion) {
+      setPresent(false)
+      return
+    }
+    closeTimer.current = window.setTimeout(() => setPresent(false), 200)
+  }
 
   const visible = query.trim()
     ? rows.filter((r) => r.option.label.toLowerCase().includes(query.trim().toLowerCase()))
@@ -45,18 +76,18 @@ function TreeSelect({
     if (value === undefined) setInternal(option.value)
     onValueChange?.(option.value)
     setQuery(option.label)
-    setOpen(false)
+    closeList()
   }
 
   function handleKeyDown(e: React.KeyboardEvent<HTMLInputElement>) {
     if (disabled) return
     if (e.key === "ArrowDown") {
       e.preventDefault()
-      setOpen(true)
+      openList()
       if (rowCount > 0) setHighlight((h) => (h + 1) % rowCount)
     } else if (e.key === "ArrowUp") {
       e.preventDefault()
-      setOpen(true)
+      openList()
       if (rowCount > 0) setHighlight((h) => (h - 1 + rowCount) % rowCount)
     } else if (e.key === "Enter" && open) {
       e.preventDefault()
@@ -64,7 +95,7 @@ function TreeSelect({
       if (row && !row.option.disabled) commit(row.option)
     } else if (e.key === "Escape" && open) {
       e.preventDefault()
-      setOpen(false)
+      closeList()
       setQuery(selected?.label ?? "")
     }
   }
@@ -74,10 +105,11 @@ function TreeSelect({
   return (
     <div
       data-slot="tree-select"
+      data-open={open || undefined}
       className={cn(treeSelectVariants({ variant, size }), className)}
       onBlur={(e) => {
         if (!e.currentTarget.contains(e.relatedTarget as Node)) {
-          setOpen(false)
+          closeList()
           setQuery(selected?.label ?? "")
         }
       }}
@@ -101,24 +133,36 @@ function TreeSelect({
           value={displayValue}
           className="pr-9"
           onFocus={() => {
-            setOpen(true)
+            openList()
             setQuery(selected?.label ?? "")
             setHighlight(0)
           }}
           onChange={(e) => {
             setQuery(e.target.value)
-            setOpen(true)
+            openList()
             setHighlight(0)
           }}
           onKeyDown={handleKeyDown}
         />
-        <ChevronDownIcon className="pointer-events-none absolute top-1/2 right-3 -translate-y-1/2 text-muted-foreground" />
-        {open && !disabled ? (
+        <ChevronDownIcon
+          aria-hidden
+          className={cn(
+            "pointer-events-none absolute top-1/2 right-3 -translate-y-1/2 text-muted-foreground transition-transform duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none",
+            open && "rotate-180",
+          )}
+        />
+        {present && !disabled ? (
           <div
             id={listId}
             role="listbox"
             aria-label={label}
-            className="absolute top-full right-0 left-0 z-10 mt-1 max-h-64 overflow-y-auto rounded-lg border border-border/35 bg-popover p-1 shadow-[var(--shadow-surface)]"
+            data-slot="tree-select-listbox"
+            data-open={open || undefined}
+            data-closed={!open || undefined}
+            className={cn(
+              "absolute top-full right-0 left-0 z-10 mt-1 max-h-64 origin-top overflow-y-auto overscroll-contain rounded-lg border border-border/35 bg-popover p-1 shadow-[var(--shadow-surface)] data-open:s02-menu-in data-closed:s02-menu-out motion-reduce:animate-none",
+              !open && "pointer-events-none",
+            )}
           >
             {visible.map((row, i) => (
               <button
@@ -133,12 +177,12 @@ function TreeSelect({
                 onClick={() => commit(row.option)}
                 style={{ paddingLeft: `${0.5 + row.depth * 1.25}rem` }}
                 className={cn(
-                  "flex w-full items-center gap-2 rounded-md py-1.5 pr-2 text-left text-sm font-normal transition-[background-color,color,transform] duration-150 ease-[var(--ease-snappy)] outline-none hover:bg-accent/80 hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50",
+                  "flex min-h-11 w-full touch-manipulation items-center gap-2 rounded-md py-1.5 pr-2 text-left text-sm font-normal transition-[background-color,color,transform] duration-150 ease-[var(--ease-snappy)] outline-none hover:bg-accent/80 hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-[0.98] motion-reduce:transition-none disabled:pointer-events-none disabled:opacity-50 sm:min-h-9",
                   highlight === i ? "bg-accent text-foreground translate-x-0.5" : "text-muted-foreground",
                 )}
               >
                 <span className="flex-1 truncate">{row.option.label}</span>
-                {row.option.value === selectedValue ? <CheckIcon className="shrink-0 text-brand" /> : null}
+                {row.option.value === selectedValue ? <CheckIcon aria-hidden className="s02-check-pop shrink-0 text-brand" /> : null}
               </button>
             ))}
             {visible.length === 0 ? (

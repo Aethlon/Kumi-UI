@@ -28,6 +28,7 @@ function QuoteCard({
   ...props
 }: QuoteCardProps & QuoteCardVariantProps) {
   const [expanded, setExpanded] = React.useState(false)
+  const quoteId = React.useId()
   const isLong = quote.length > 180
 
   return (
@@ -41,6 +42,7 @@ function QuoteCard({
       </span>
 
       <blockquote
+        id={quoteId}
         className={cn(
           "text-base font-normal leading-relaxed text-foreground",
           isLong && !expanded && "line-clamp-4",
@@ -55,15 +57,16 @@ function QuoteCard({
           size="xs"
           variant="ghost"
           aria-expanded={expanded}
+          aria-controls={quoteId}
           onClick={() => setExpanded((prev) => !prev)}
-          className="-mt-2 w-fit px-0 font-dotmatrix text-[0.7rem] text-brand"
+          className="-mt-2 min-h-11 w-fit px-0 font-dotmatrix text-[0.7rem] text-brand active:scale-[0.98] sm:min-h-0"
         >
           {expanded ? "SHOW LESS" : "READ FULL QUOTE"}
         </Button>
       ) : null}
 
       {context && expanded ? (
-        <p className="text-xs font-normal leading-relaxed text-muted-foreground">{context}</p>
+        <p className="s02-pop-in text-xs font-normal leading-relaxed text-muted-foreground">{context}</p>
       ) : null}
 
       <figcaption className="flex min-w-0 items-center gap-3 border-t border-border/25 pt-4">

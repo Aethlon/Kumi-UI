@@ -30,8 +30,13 @@ import { ViewSwitcher } from "@kumi/ui/view-switcher"
 
 Built on the shared ToggleGroup primitive: the active item carries
 `aria-pressed`, arrow keys move between items, and every item keeps a
-visible `focus-visible` ring. Safe at 390px (wraps) and under
+visible `focus-visible` ring. The root exposes `data-mode` (`list`/`grid`)
+for state-driven styling. Safe at 390px (wraps) and under
 `prefers-reduced-motion`.
+
+The example toggles list/grid every 2.6s (the collection restages with
+`s02-list-in`), pausing on hover/focus and handing over on first
+interaction; static under reduced motion.
 
 ## Do / Don't
 

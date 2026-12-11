@@ -91,7 +91,7 @@ function SmartCard({
           >
             <div
               className={cn(
-                "h-full rounded-full transition-[width] duration-300 ease-[var(--ease-smooth)]",
+                "h-full rounded-full transition-[width] duration-300 ease-[var(--ease-smooth)] motion-reduce:transition-none",
                 barClass,
               )}
               style={{ width: `${pct}%` }}
@@ -107,7 +107,10 @@ function SmartCard({
       </div>
 
       {state === "suggested" ? (
-        <div className="flex items-center gap-2">
+        <div
+          key="suggested"
+          className="flex items-center gap-2 animate-[s02-fade-in_180ms_var(--ease-snappy)] motion-reduce:animate-none"
+        >
           <Button variant="secondary" size="sm" onClick={dismiss} className="flex-1">
             {dismissLabel}
           </Button>
@@ -116,13 +119,16 @@ function SmartCard({
           </Button>
         </div>
       ) : (
-        <div className="flex items-center gap-2.5 rounded-lg bg-muted/40 px-3 py-2">
+        <div
+          key={state}
+          className="flex items-center gap-2.5 rounded-lg bg-muted/40 px-3 py-2 animate-[s02-fade-in_180ms_var(--ease-snappy)] motion-reduce:animate-none"
+        >
           {state === "applied" ? (
             <Check size={16} weight="light" aria-hidden className="shrink-0 text-rx-emerald" />
           ) : (
             <X size={16} weight="light" aria-hidden className="shrink-0 text-muted-foreground" />
           )}
-          <p className="min-w-0 flex-1 truncate text-sm font-normal text-muted-foreground">
+          <p aria-live="polite" className="min-w-0 flex-1 truncate text-sm font-normal text-muted-foreground">
             {state === "applied" ? "Applied" : "Dismissed"} · {title}
           </p>
           <Button

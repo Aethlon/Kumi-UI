@@ -40,10 +40,27 @@ describe("ParticipantList", () => {
 })
 
 describe("ParticipantListExample", () => {
-  it("changes how many rows are shown", () => {
-    render(<Example />)
+  it("starts showing three of four with a +1 footer", () => {
+    const { container } = render(<Example />)
     expect(screen.getByText(/Showing 3 of 4/)).toBeTruthy()
-    fireEvent.click(screen.getByRole("button", { name: "Show 4" }))
-    expect(screen.getByText(/Showing 4 of 4/)).toBeTruthy()
+    expect(container.querySelectorAll('[data-slot="participant-list-item"]')).toHaveLength(3)
+    expect(screen.getByText("+1 MORE")).toBeTruthy()
+  })
+
+  it("rows settle in with the list stagger and the footer is keyed", () => {
+    const { container, rerender } = render(<ParticipantList participants={PEOPLE} max={2} />)
+    expect(container.querySelector("ul")?.className).toContain("s02-list-in")
+    const first = screen.getByText("+2 MORE")
+    rerender(<ParticipantList participants={PEOPLE} max={3} />)
+    expect(screen.getByText("+1 MORE")).toBeTruthy()
+    expect(screen.getByText("+1 MORE")).not.toBe(first)
+  })
+
+  it("autoplay is static under reduced motion and hands over on interaction", () => {
+    const { container } = render(<Example />)
+    const stage = container.querySelector("[data-autoplay]") as Element
+    expect(stage.getAttribute("data-autoplay")).toBe("static")
+    fireEvent.pointerDown(stage)
+    expect(stage.getAttribute("data-autoplay")).toBe("handed-over")
   })
 })

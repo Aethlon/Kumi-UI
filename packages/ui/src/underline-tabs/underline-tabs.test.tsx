@@ -7,6 +7,7 @@ import {
   UnderlineTabsList,
   UnderlineTabsTrigger,
 } from "./underline-tabs"
+import Example from "./examples/underline-tabs"
 
 function Fixture() {
   return (
@@ -59,6 +60,20 @@ describe("UnderlineTabs", () => {
       fireEvent.keyDown(overview, { key: "ArrowRight" })
     })
     expect(screen.getByRole("tab", { name: "Runs" }).getAttribute("aria-selected")).toBe("true")
+  })
+
+  it("gives triggers coarse-pointer 44px targets and stages panel content in", () => {
+    render(<Fixture />)
+    const trigger = screen.getByRole("tab", { name: "Overview" })
+    expect(trigger.className).toContain("pointer-coarse:min-h-11")
+    expect(trigger.className).toContain("touch-manipulation")
+    expect(screen.getByText("Overview panel").className).toContain("s02-list-in")
+  })
+
+  it("living example autoplays with a data-autoplay hook", () => {
+    const { container } = render(<Example />)
+    expect(container.querySelector('[data-autoplay]')).toBeTruthy()
+    expect(screen.getByRole("tab", { name: "Overview" }).getAttribute("aria-selected")).toBe("true")
   })
 
   it("exposes data-slot hooks", () => {

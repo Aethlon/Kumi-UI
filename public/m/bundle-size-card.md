@@ -31,6 +31,12 @@ Bundle size card with total and gzip sizes in dotmatrix numerals, plus an option
 - Sizes are always printed as text (`font-dotmatrix`, tabular), never carried by the bar alone.
 - Bar transitions collapse under `prefers-reduced-motion`.
 
+## Motion & touch
+
+- File rows stage in once with `s02-list-in` (≤300ms stagger); bars tween `width` 500ms `--ease-smooth` when the size mode changes, each beside its printed file name and size.
+- The root carries `data-size-mode="gzip" | "raw"`; the card fits 390px with no horizontal overflow.
+- The example autoplays a calm 2.6s toggle between gzipped and raw sizes, pauses on hover/focus, hands over permanently on interaction, and stays static under `prefers-reduced-motion`.
+
 ## Do / Don't
 
 - Do pass `gzipKb` whenever the build reports it; the savings percentage is derived for you.

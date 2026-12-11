@@ -1,8 +1,6 @@
 import * as React from "react"
 
 import { GenerationCard } from "@kumi/ui/generation-card"
-import { Button } from "@kumi/ui/button"
-import { Progress } from "@kumi/ui/progress"
 import { useDemoValues } from "@kumi/ui/playground"
 
 type Values = {
@@ -10,15 +8,85 @@ type Values = {
   tone: "sky" | "emerald" | "violet" | "amber" | "rose"
 }
 
-function GenerationCardExample() {
-  const v = useDemoValues<Values>("generation-card")
-  const [status, setStatus] = React.useState<"ready" | "loading" | "failed">("ready")
-  const [selected, setSelected] = React.useState(false)
-  const [progress, setProgress] = React.useState(0)
-  const [action, setAction] = React.useState("")
+type Phase = {
+  status: "ready" | "loading" | "failed"
+  progress: number
+  selected: boolean
+}
+
+const PHASES: readonly Phase[] = [
+  { status: "ready", progress: 100, selected: true },
+  { status: "loading", progress: 45, selected: false },
+  { status: "ready", progress: 100, selected: false },
+]
+
+/* Living preview: a calm autoplay of the primary state change. It pauses on
+   hover/focus, hands over permanently on the first user interaction, and
+   stays static under prefers-reduced-motion. */
+function useLivingLoop(step: () => void, intervalMs = 2600) {
+  const stepRef = React.useRef(step)
+  stepRef.current = step
+  const [paused, setPaused] = React.useState(false)
+  const [engaged, setEngaged] = React.useState(false)
+  const [reduced, setReduced] = React.useState(false)
 
   React.useEffect(() => {
-    if (status !== "loading") return
+    const query = window.matchMedia?.("(prefers-reduced-motion: reduce)")
+    if (!query) return
+    const sync = () => setReduced(query.matches)
+    sync()
+    query.addEventListener?.("change", sync)
+    return () => query.removeEventListener?.("change", sync)
+  }, [])
+
+  React.useEffect(() => {
+    if (paused || engaged || reduced) return
+    const timer = window.setInterval(() => stepRef.current(), intervalMs)
+    return () => window.clearInterval(timer)
+  }, [paused, engaged, reduced, intervalMs])
+
+  const handOver = () => setEngaged(true)
+
+  return {
+    handOver,
+    loopProps: {
+      "data-autoplay": engaged ? "handed-over" : reduced ? "static" : paused ? "paused" : "on",
+      onPointerEnter: () => setPaused(true),
+      onPointerLeave: () => setPaused(false),
+      onFocusCapture: () => setPaused(true),
+      onBlurCapture: () => setPaused(false),
+      onPointerDown: handOver,
+      onKeyDown: (event: React.KeyboardEvent) => {
+        if (event.key !== "Tab") handOver()
+      },
+    },
+  }
+}
+
+function GenerationCardExample() {
+  const v = useDemoValues<Values>("generation-card")
+  const phaseRef = React.useRef(0)
+  const [status, setStatus] = React.useState<Phase["status"]>("ready")
+  const [selected, setSelected] = React.useState(true)
+  const [progress, setProgress] = React.useState(100)
+  const [action, setAction] = React.useState("")
+  const [engaged, setEngaged] = React.useState(false)
+
+  const loop = useLivingLoop(() => {
+    phaseRef.current = (phaseRef.current + 1) % PHASES.length
+    const next = PHASES[phaseRef.current]
+    setStatus(next.status)
+    setProgress(next.progress)
+    setSelected(next.selected)
+  })
+
+  function handOver() {
+    loop.handOver()
+    setEngaged(true)
+  }
+
+  React.useEffect(() => {
+    if (!engaged || status !== "loading") return
     const id = window.setInterval(() => {
       setProgress((p) => {
         if (p >= 100) {
@@ -30,16 +98,17 @@ function GenerationCardExample() {
       })
     }, 450)
     return () => window.clearInterval(id)
-  }, [status])
+  }, [engaged, status])
 
   function regenerate() {
+    handOver()
     setProgress(0)
     setStatus("loading")
     setAction("Regenerating…")
   }
 
   return (
-    <div className="flex w-full max-w-sm min-w-0 flex-col gap-3">
+    <div {...loop.loopProps} className="flex w-full max-w-sm min-w-0 flex-col gap-3">
       <GenerationCard
         prompt="paper origami fox on a sunlit desk, soft shadows"
         seed={42107}
@@ -50,23 +119,22 @@ function GenerationCardExample() {
         status={status}
         progress={progress}
         selected={selected}
-        onSelect={() => setSelected((s) => !s)}
-        onUpscale={() => setAction("Upscale queued — 2× (2048px)")}
+        onSelect={() => {
+          handOver()
+          setSelected((s) => !s)
+        }}
+        onUpscale={() => {
+          handOver()
+          setAction("Upscale queued — 2× (2048px)")
+        }}
         onVary={regenerate}
-        onDownload={() => setAction("Download started: seed-42107.png")}
+        onDownload={() => {
+          handOver()
+          setAction("Download started: seed-42107.png")
+        }}
       />
-      <div className="flex flex-wrap items-center gap-2">
-        <Button type="button" size="sm" variant="secondary" onClick={regenerate}>Regenerate</Button>
-        <Button type="button" size="sm" variant="ghost" onClick={() => { setStatus("failed"); setAction("Generation failed — try again") }}>
-          Simulate failure
-        </Button>
-        <Button type="button" size="sm" variant="ghost" onClick={() => { setStatus("ready"); setProgress(0); setAction("") }}>
-          Reset
-        </Button>
-      </div>
-      {status === "loading" ? <Progress value={progress} aria-label="Regeneration progress" /> : null}
       <p aria-live="polite" className="min-h-5 font-dotmatrix text-xs text-muted-foreground">
-        {action ? action.toUpperCase() : "CLICK THE IMAGE TO SELECT · ICONS UPSCALE / VARY / DOWNLOAD"}
+        {action ? action.toUpperCase() : "CLICK THE IMAGE TO SELECT — ICONS UPSCALE / VARY / DOWNLOAD"}
       </p>
     </div>
   )

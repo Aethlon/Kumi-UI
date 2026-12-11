@@ -2,6 +2,7 @@ import { fireEvent, render, screen } from "@testing-library/react"
 import { describe, expect, it, vi } from "vitest"
 
 import { CitationList } from "./citation-list"
+import Example from "./examples/citation-list"
 
 const citations = [
   { id: "c1", title: "Vector search: scoring", source: "Handbook", excerpt: "Cosine similarity with recency decay.", locator: "§4.1" },
@@ -28,8 +29,31 @@ describe("CitationList", () => {
     expect(screen.getByText(/FOCUSING \[2\]/)).toBeTruthy()
   })
 
+  it("fades the claim marker in when focus moves", () => {
+    const { container } = render(<CitationList claim="A claim." citations={citations} />)
+    const second = container.querySelectorAll('[data-slot="citation-list-item"]')[1]
+    fireEvent.mouseEnter(second as Element)
+    const marker = container.querySelector("p .s02-overlay-in")
+    expect(marker?.textContent).toBe("2")
+    expect(second?.getAttribute("data-active")).toBe("true")
+  })
+
   it("shows an empty state without citations", () => {
     render(<CitationList citations={[]} />)
     expect(screen.getByText("No citations attached yet.")).toBeTruthy()
+  })
+})
+
+describe("CitationListExample", () => {
+  it("focuses a citation from its toggle and hands over on press", () => {
+    const { container } = render(<Example />)
+    expect(screen.getByText(/HOVER, TAP, OR TAB/)).toBeTruthy()
+    const toggles = screen.getAllByRole("button", { name: "SHOW CONTEXT" })
+    fireEvent.focus(toggles[1])
+    expect(screen.getByText(/FOCUSED · VECTOR SEARCH: SCORING/)).toBeTruthy()
+    fireEvent.pointerDown(container.querySelector("[data-autoplay]") as Element)
+    expect(container.querySelector("[data-autoplay]")?.getAttribute("data-autoplay")).toBe(
+      "handed-over",
+    )
   })
 })

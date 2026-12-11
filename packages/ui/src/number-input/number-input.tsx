@@ -5,7 +5,7 @@ import { MinusIcon } from "@kumi/icons"
 import { cn } from "@kumi/utils"
 
 const stepperClass =
-  "inline-flex size-7 shrink-0 items-center justify-center rounded-md text-muted-foreground outline-none transition-colors duration-200 ease-[var(--ease-snappy)] hover:bg-accent hover:text-accent-foreground focus-visible:ring-3 focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-40 [&_svg]:size-4"
+  "inline-flex size-11 shrink-0 touch-manipulation items-center justify-center rounded-md text-muted-foreground outline-none transition-[background-color,color,transform] duration-150 ease-[var(--ease-snappy)] hover:bg-accent hover:text-accent-foreground focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-[0.92] motion-reduce:transition-none disabled:pointer-events-none disabled:opacity-40 sm:size-7 [&_svg]:size-4"
 
 function NumberInput({
   className,
@@ -24,13 +24,13 @@ function NumberInput({
       className={className}
       {...props}
     >
-      <NumberFieldPrimitive.Group className="inline-flex h-9 items-center gap-1 rounded-lg bg-muted/40 px-1 transition-[background-color,box-shadow] duration-200 ease-[var(--ease-snappy)] outline-none hover:bg-muted/60 focus-within:bg-muted focus-within:ring-2 focus-within:ring-ring/50 data-disabled:opacity-50">
+      <NumberFieldPrimitive.Group className="inline-flex min-h-11 items-center gap-1 rounded-lg bg-muted/40 px-1 transition-[background-color,box-shadow] duration-200 ease-[var(--ease-snappy)] outline-none hover:bg-muted/60 focus-within:bg-muted focus-within:ring-2 focus-within:ring-ring/50 data-disabled:opacity-50 sm:min-h-9">
         <NumberFieldPrimitive.Decrement className={stepperClass} aria-label="Decrease">
           <MinusIcon />
         </NumberFieldPrimitive.Decrement>
         <NumberFieldPrimitive.Input
           className={cn(
-            "w-16 min-w-0 bg-transparent text-center font-dotmatrix text-sm text-foreground outline-none",
+            "min-h-11 w-16 min-w-0 bg-transparent text-center font-dotmatrix text-sm text-foreground outline-none sm:min-h-9",
             inputClassName,
           )}
         />

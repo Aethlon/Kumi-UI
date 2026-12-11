@@ -74,7 +74,7 @@ function VariantCard({
           <span
             aria-hidden
             className={cn(
-              "flex size-9 shrink-0 items-center justify-center rounded-lg border border-border/35 bg-muted/50 font-dotmatrix text-sm",
+              "flex size-9 shrink-0 items-center justify-center rounded-lg border border-border/35 bg-muted/50 font-dotmatrix text-sm transition-colors duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none",
               TONE_TEXT[tone],
             )}
           >
@@ -88,7 +88,9 @@ function VariantCard({
           </div>
         </div>
         <Badge variant="outline" className="h-5 shrink-0 rounded-md px-1.5 py-0">
-          <span className="font-dotmatrix text-[0.65rem] leading-none tabular-nums">{currentWeight}% WEIGHT</span>
+          <span key={currentWeight} className="s02-check-pop inline-block font-dotmatrix text-[0.65rem] leading-none tabular-nums transition-colors duration-200 ease-[var(--ease-snappy)]">
+            {currentWeight}% WEIGHT
+          </span>
         </Badge>
       </div>
 
@@ -101,7 +103,12 @@ function VariantCard({
         className="w-full"
       >
         <ProgressTrack className="h-2">
-          <ProgressIndicator className={cn(TONE_FILL[tone], "motion-reduce:transition-none [&>span]:hidden")} />
+          <ProgressIndicator
+            className={cn(
+              TONE_FILL[tone],
+              "transition-[width,background-color] duration-300 ease-[var(--ease-smooth)] motion-reduce:transition-none [&>span]:hidden",
+            )}
+          />
         </ProgressTrack>
       </ProgressPrimitive.Root>
 
@@ -114,11 +121,14 @@ function VariantCard({
             aria-label={`Decrease ${name} weight by 5`}
             disabled={disabled || currentWeight <= 0}
             onClick={() => step(-5)}
+            className="min-h-11 min-w-11 transition-[transform,background-color,color] duration-150 ease-[var(--ease-snappy)] outline-none focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-[0.92] disabled:opacity-50 motion-reduce:transition-none sm:min-h-0 sm:min-w-0"
           >
             <Minus size={12} weight="light" aria-hidden />
           </Button>
           <span aria-live="polite" className="font-dotmatrix text-sm whitespace-nowrap text-foreground tabular-nums">
-            {currentWeight}%
+            <span key={currentWeight} className="s02-check-pop inline-block">
+              {currentWeight}%
+            </span>
           </span>
           <Button
             type="button"
@@ -127,6 +137,7 @@ function VariantCard({
             aria-label={`Increase ${name} weight by 5`}
             disabled={disabled || currentWeight >= 100}
             onClick={() => step(5)}
+            className="min-h-11 min-w-11 transition-[transform,background-color,color] duration-150 ease-[var(--ease-snappy)] outline-none focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-[0.92] disabled:opacity-50 motion-reduce:transition-none sm:min-h-0 sm:min-w-0"
           >
             <Plus size={12} weight="light" aria-hidden />
           </Button>
@@ -147,9 +158,9 @@ function VariantCard({
           aria-pressed={selected}
           disabled={disabled}
           onClick={() => onSelect(!selected)}
-          className="w-fit gap-1.5"
+          className="min-h-11 w-fit gap-1.5 transition-[transform,background-color,color] duration-150 ease-[var(--ease-snappy)] outline-none focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-[0.98] motion-reduce:transition-none sm:min-h-8"
         >
-          {selected ? <Check size={14} weight="light" aria-hidden /> : null}
+          {selected ? <Check size={14} weight="light" aria-hidden className="s02-check-pop" /> : null}
           {selected ? "Selected" : "Select variant"}
         </Button>
       ) : null}

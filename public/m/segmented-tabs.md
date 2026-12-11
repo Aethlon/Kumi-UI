@@ -43,3 +43,9 @@ import { SegmentedTabs, SegmentedTabsContent, SegmentedTabsList, SegmentedTabsTr
 
 - Do give the list an `aria-label` describing what the segments switch.
 - Don't put long labels in segments — they share width equally and will truncate.
+
+## Interaction
+
+- Triggers are 44px tall on touch widths, press to `scale(0.98)`, and tween color/background over 200ms `--ease-snappy`; the sliding indicator comes from the Tabs primitive and settles instantly under `prefers-reduced-motion`.
+- Panels re-enter with `s02-list-in` on activation.
+- The example autoplays the active segment every 2.6s, pauses on hover/focus, and hands over permanently on first interaction.

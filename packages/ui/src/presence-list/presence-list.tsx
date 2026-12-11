@@ -58,14 +58,17 @@ function PresenceList({
       <div className="flex items-center justify-between gap-2 px-2 pt-1 pb-1.5">
         <span className="truncate text-sm font-normal text-foreground">{title}</span>
         {!hideCounts && summary ? (
-          <span className="font-dotmatrix min-w-0 truncate text-xs text-muted-foreground">
+          <span
+            key={summary}
+            className="font-dotmatrix min-w-0 truncate text-xs text-muted-foreground animate-[s02-item-in_200ms_var(--ease-snappy)_both] motion-reduce:animate-none"
+          >
             {summary.toUpperCase()}
           </span>
         ) : null}
       </div>
       {children ?? (
         all.length > 0 ? (
-          <ul className="flex flex-col" aria-label={title}>
+          <ul className="s02-list-in flex flex-col" aria-label={title}>
             {all.map((person) => (
               <li
                 key={person.name}

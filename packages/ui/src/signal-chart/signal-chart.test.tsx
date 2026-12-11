@@ -36,6 +36,32 @@ describe("SignalChart", () => {
     expect(screen.getByText("No data to plot yet.")).toBeTruthy()
   })
 
+  it("draws the line once on mount with a 300ms dashoffset tween", () => {
+    const { container } = render(<SignalChart data={DATA} threshold={0.7} />)
+    const path = container.querySelector("path")
+    expect(path?.getAttribute("pathLength")).toBe("1")
+    expect((path as SVGPathElement).style.strokeDashoffset).toBe("0")
+    expect(
+      container.querySelector('[data-slot="signal-chart"]')?.getAttribute("data-mounted"),
+    ).toBe("true")
+  })
+
+  it("points carry a visible focus treatment", () => {
+    const { container } = render(<SignalChart data={DATA} threshold={0.7} />)
+    const hit = screen.getByRole("button", { name: /10:00: 0\.74, above threshold/ })
+    expect(hit.getAttribute("class")).toContain("focus-visible:outline-2")
+    expect(container.querySelector("[data-autoplay]")).toBeNull()
+  })
+
+  it("living example is static under reduced motion and hands over on pointer interaction", () => {
+    const { container } = render(<Example />)
+    const stage = container.querySelector("[data-autoplay]")
+    // tests/setup.ts reports prefers-reduced-motion in jsdom, so the loop is static there.
+    expect(stage?.getAttribute("data-autoplay")).toBe("static")
+    fireEvent.pointerDown(stage as Element)
+    expect(stage?.getAttribute("data-autoplay")).toBe("handed-over")
+  })
+
   it("example renders the threshold legend", () => {
     render(<Example />)
     expect(screen.getByText(/ALERT AT/)).toBeTruthy()

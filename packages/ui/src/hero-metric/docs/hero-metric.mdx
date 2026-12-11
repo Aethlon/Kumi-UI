@@ -44,6 +44,12 @@ return (
 - The sparkline is `role="img"` with a label; the delta prints its signed value as text.
 - The underlying `Sparkline` honours `prefers-reduced-motion` (static trace).
 
+## Motion
+
+- When `value` or the delta changes, the headline number and pill restage with `s02-pop-in`; the caption is an `aria-live="polite"` region. Reduced motion collapses both to the end state.
+- The delta pill pairs its `--rx-emerald`/`--rx-rose` tone with an icon and a printed direction word ("increased"/"decreased"), never colour alone.
+- The example alternates growth/contraction readings every 2.6s, pauses on hover/focus, and hands over permanently on first interaction.
+
 ## When to use
 
 - The single most important metric on a dashboard panel.

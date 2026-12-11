@@ -69,6 +69,17 @@ function Sparkbar({
   ...props
 }: SparkbarProps & SparkbarVariantProps) {
   const [activeIndex, setActiveIndex] = React.useState<number | null>(null)
+  const [mounted, setMounted] = React.useState(false)
+  const [settled, setSettled] = React.useState(false)
+  React.useEffect(() => {
+    const frame = requestAnimationFrame(() => setMounted(true))
+    return () => cancelAnimationFrame(frame)
+  }, [])
+  React.useEffect(() => {
+    if (!mounted) return
+    const timer = window.setTimeout(() => setSettled(true), 400)
+    return () => window.clearTimeout(timer)
+  }, [mounted])
 
   if (!data || data.length === 0) {
     return (
@@ -99,6 +110,8 @@ function Sparkbar({
   return (
     <div
       data-slot="sparkbar"
+      data-active-index={activeIndex ?? undefined}
+      data-mounted={mounted || undefined}
       className={cn(sparkbarVariants({ variant, size }), className)}
       {...props}
     >
@@ -118,26 +131,51 @@ function Sparkbar({
           const y = 31 - height
           const active = index === activeIndex
           return (
-            <rect
-              key={index}
-              data-bar={index}
-              data-active={active || undefined}
-              x={(index * barWidth + gap / 2).toFixed(2)}
-              y={y.toFixed(2)}
-              width={Math.max(0.4, barWidth - gap).toFixed(2)}
-              height={height.toFixed(2)}
-              rx={0.6}
-              fill={toneVar[tone]}
-              fillOpacity={activeIndex === null ? 0.85 : active ? 1 : 0.4}
-              tabIndex={0}
-              role="img"
-              aria-label={`${labels?.[index] ?? `Item ${index + 1}`}: ${fmt(value)}`}
-              className="cursor-pointer transition-[fill-opacity] duration-[var(--duration-micro)] ease-[var(--ease-snappy)] focus-visible:outline-2 focus-visible:outline-ring focus-visible:outline-offset-0"
-              onMouseEnter={() => setActiveIndex(index)}
-              onMouseLeave={() => setActiveIndex(null)}
-              onFocus={() => setActiveIndex(index)}
-              onBlur={() => setActiveIndex(null)}
-            />
+            <g key={index}>
+              <rect
+                data-bar={index}
+                data-active={active || undefined}
+                x={(index * barWidth + gap / 2).toFixed(2)}
+                y={y.toFixed(2)}
+                width={Math.max(0.4, barWidth - gap).toFixed(2)}
+                height={height.toFixed(2)}
+                rx={0.6}
+                fill={toneVar[tone]}
+                fillOpacity={activeIndex === null ? 0.85 : active ? 1 : 0.4}
+                tabIndex={0}
+                role="img"
+                aria-label={`${labels?.[index] ?? `Item ${index + 1}`}: ${fmt(value)}`}
+                style={{
+                  transform: mounted ? "scaleY(1)" : "scaleY(0)",
+                  transformBox: "fill-box",
+                  transformOrigin: "bottom",
+                  transitionDelay: settled ? "0ms" : `${Math.min(index * 30, 210)}ms`,
+                }}
+                className="origin-bottom cursor-pointer transition-[fill-opacity,transform] duration-300 ease-[var(--ease-smooth)] focus-visible:outline-2 focus-visible:outline-ring focus-visible:outline-offset-0 motion-reduce:transition-none motion-reduce:[transform:none]"
+                onMouseEnter={() => setActiveIndex(index)}
+                onMouseLeave={() => setActiveIndex(null)}
+                onFocus={() => setActiveIndex(index)}
+                onBlur={() => setActiveIndex(null)}
+                onPointerDown={() => setActiveIndex(index)}
+                onClick={() => setActiveIndex(index)}
+              />
+              {/* Full-height touch slot so a short bar still has a 44px-tall
+                  target; the visible rect above keeps the only tab stop. */}
+              <rect
+                data-bar-hit={index}
+                aria-hidden
+                x={(index * barWidth).toFixed(2)}
+                y={0}
+                width={barWidth.toFixed(2)}
+                height={32}
+                fill="transparent"
+                className="cursor-pointer"
+                onMouseEnter={() => setActiveIndex(index)}
+                onMouseLeave={() => setActiveIndex(null)}
+                onPointerDown={() => setActiveIndex(index)}
+                onClick={() => setActiveIndex(index)}
+              />
+            </g>
           )
         })}
       </svg>

@@ -9,7 +9,7 @@
   "status": "stable",
   "files": [
     {
-      "path": "packages/ui/src/intelligence/context-map/context-map.tsx",
+      "path": "packages/ui/src/context-map/context-map.tsx",
       "type": "registry:ui"
     }
   ],

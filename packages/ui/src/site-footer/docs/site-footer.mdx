@@ -59,3 +59,8 @@ Each link: `{ id, label, href, active?, external?, disabled? }`. Active links ge
 - Do keep each column to its primary destinations; long tails belong on a sitemap page.
 - Don't mark more than one link active across columns and the legal row.
 - Don't put forms or buttons in `legalItems` — use `actions` for the legal row trailing slot.
+
+
+## Motion and touch
+
+The active link uses a foreground label with a brand underline (plus aria-current), links carry 44px touch targets, and hover/focus equivalents are shared.

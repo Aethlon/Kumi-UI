@@ -96,7 +96,7 @@ function SchemaBuilder({
     >
       <div className="flex flex-wrap items-center justify-between gap-2">
         <p className="text-sm font-normal text-foreground">Schema fields</p>
-        <span className="font-dotmatrix text-xs text-muted-foreground tabular-nums">
+        <span aria-live="polite" className="font-dotmatrix text-xs text-muted-foreground tabular-nums">
           {requiredCount} required
         </span>
       </div>
@@ -106,7 +106,7 @@ function SchemaBuilder({
           {emptyLabel}
         </p>
       ) : (
-        <ul data-slot="schema-builder-rows" className="flex min-w-0 flex-col gap-2">
+        <ul data-slot="schema-builder-rows" className="s02-list-in flex min-w-0 flex-col gap-2">
           {fields.map((field, index) => (
             <li
               key={field.id}

@@ -112,7 +112,13 @@ function BurnRateCard({
           <Flame size={16} weight="light" aria-hidden className="shrink-0 text-muted-foreground" />
           <span className="truncate">{service}</span>
         </p>
-        <Badge variant="outline" className={cn("shrink-0 font-dotmatrix", STATE_CLASS[state])}>
+        <Badge
+          variant="outline"
+          className={cn(
+            "shrink-0 font-dotmatrix transition-colors duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none",
+            STATE_CLASS[state],
+          )}
+        >
           {STATE_LABEL[state]}
         </Badge>
       </div>
@@ -132,7 +138,10 @@ function BurnRateCard({
             <div key={row.key} className="flex flex-col gap-1.5">
               <div className="flex min-w-0 items-baseline justify-between gap-3">
                 <p className="font-dotmatrix text-xs whitespace-nowrap text-muted-foreground">{row.label}</p>
-                <p className="font-dotmatrix text-sm whitespace-nowrap text-foreground tabular-nums">
+                <p
+                  key={row.rate}
+                  className="s02-overlay-in font-dotmatrix text-sm whitespace-nowrap text-foreground tabular-nums"
+                >
                   ×{row.rate.toFixed(2)}
                 </p>
               </div>
@@ -147,7 +156,10 @@ function BurnRateCard({
               >
                 <ProgressTrack className="h-2">
                   <ProgressIndicator
-                    className={cn(FILL_CLASS[rowTone], "motion-reduce:transition-none [&>span]:hidden")}
+                    className={cn(
+                      FILL_CLASS[rowTone],
+                      "transition-[width,background-color] duration-500 ease-[var(--ease-smooth)] motion-reduce:transition-none [&>span]:hidden",
+                    )}
                   />
                   <span
                     aria-hidden

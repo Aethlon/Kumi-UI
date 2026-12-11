@@ -48,3 +48,10 @@ import { PhoneField } from "@kumi/ui/phone-field"
 
 - Do validate on blur and keep the formatted value in state so consumers store the canonical form.
 - Don't widen the pattern set silently — switch `country` (or pass the right pattern) instead.
+
+## Micro-interactions
+
+- The country trigger and number input are 44px tall on touch widths; the trigger presses at scale(0.98) and country rows are 44px with `data-highlighted` tint + 2px translate over 150ms (`--ease-snappy`).
+- The floating country list animates via the shared select popover tiers (`s02-menu-in`/`s02-menu-out` on `data-open`/`data-closed`).
+- The E.164-style readout and the error line pop in keyed by value over 200ms; the root exposes `data-valid`.
+- The example autoplays a calm 2.6s loop through US/GB/IN numbers; it pauses on hover/focus, hands over permanently on interaction, and stays static under `prefers-reduced-motion`.

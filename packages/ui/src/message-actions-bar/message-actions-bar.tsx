@@ -80,7 +80,7 @@ function MessageActionsBar({
       }}
       className={cn(
         messageActionsBarVariants({ variant, size }),
-        onLongPress && "relative",
+        onLongPress && "relative outline-none focus-visible:ring-3 focus-visible:ring-ring/50",
         revealOnHover &&
           !pinnedOpen &&
           "md:translate-y-0.5 md:opacity-0 md:group-focus-within/message:translate-y-0 md:group-focus-within/message:opacity-100 md:group-hover/message:translate-y-0 md:group-hover/message:opacity-100",

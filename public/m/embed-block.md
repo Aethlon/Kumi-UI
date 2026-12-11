@@ -87,6 +87,14 @@ full width.
 - Badge dot, frame border, and button state changes use eased tweens
   only (`--ease-snappy`, 200ms) — no spring physics, with
   `motion-reduce:transition-none` on the frame and dot.
+- The poster/`Playing` label cross-reveals over 200ms when playback
+  toggles (the emerald dot is always paired with the printed `Playing`
+  word or the aspect label). The Open action grows to a 44px target on
+  coarse pointers.
+- The example autoplays play/pause every ~2.6s, pauses on hover/focus,
+  hands over permanently on interaction (including Customize changes),
+  and stays static under reduced motion. Aspect controls live in the
+  Customize dock below the stage.
 
 ## When to use
 

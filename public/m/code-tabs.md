@@ -44,3 +44,7 @@ import { CodeTabs } from "@kumi/ui/code-tabs"
 
 - Do keep labels to file names; the strip truncates long names and scrolls internally at 390px.
 - Don't use it for page navigation — use `tabs` for view switching and `code-tabs` for open editors.
+
+## Motion & interaction
+
+Tabs are at least 44px tall; the close button is always visible (never hover-only) with a 44px target. The strip scrolls internally (overscroll-contain) so nothing overflows at 390px. All motion is eased tweens only and collapses to the instant end state under prefers-reduced-motion. The example autoplays its primary state change on a calm 2.6s loop, pauses on hover/focus, hands over permanently on interaction, and stays static under reduced motion.

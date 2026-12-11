@@ -66,7 +66,7 @@ function CommandTrigger({
         aria-label="Open command palette"
         onClick={() => setOpen(true)}
         className={cn(
-          "flex h-9 w-full items-center gap-2 rounded-lg bg-muted px-2.5 text-sm font-normal text-muted-foreground shadow-[var(--shadow-surface)] transition-colors duration-200 ease-[var(--ease-snappy)] outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50",
+          "flex min-h-11 w-full items-center gap-2 rounded-lg bg-muted px-2.5 text-sm font-normal text-muted-foreground shadow-[var(--shadow-surface)] transition-[background-color,color,transform] duration-150 ease-[var(--ease-snappy)] outline-none hover:bg-accent/60 hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-[0.98] motion-reduce:transition-none motion-reduce:active:scale-100",
           className,
         )}
       >

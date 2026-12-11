@@ -57,6 +57,7 @@ function InsightChart({
   return (
     <div
       data-slot="insight-chart"
+      data-active-index={effectiveActive >= 0 ? effectiveActive : undefined}
       className={cn(insightChartVariants({ variant, size }), className)}
       {...props}
     >
@@ -76,7 +77,7 @@ function InsightChart({
               viewBox={`0 0 ${WIDTH} ${HEIGHT}`}
               role="img"
               aria-label={`${title}: ${data.length} bars, peak ${peak ? `${peak.label} at ${formatValue(peak.value)}${unit}` : "none"}, ${insightCount} insight markers`}
-              className="h-auto min-w-[30rem] w-full"
+              className="h-auto min-w-[30rem] w-full motion-safe:s02-dialog-in"
             >
               {[0.33, 0.66, 1].map((fraction) => {
                 const y = PAD_T + PLOT_H * (1 - fraction)
@@ -131,7 +132,7 @@ function InsightChart({
                       tabIndex={0}
                       role="button"
                       aria-label={`${point.label}: ${formatValue(point.value)}${unit}${point.insight ? `. ${point.insight}` : ""}`}
-                      className="cursor-pointer outline-none transition-opacity duration-200 ease-[var(--ease-snappy)]"
+                      className="cursor-pointer transition-opacity duration-200 ease-[var(--ease-snappy)] outline-none focus-visible:[stroke:var(--ring)] focus-visible:[stroke-width:2px] motion-reduce:transition-none"
                       onMouseEnter={() => setActiveIndex(index)}
                       onFocus={() => setActiveIndex(index)}
                       onBlur={() => setActiveIndex(null)}
@@ -175,7 +176,10 @@ function InsightChart({
 
           <div aria-live="polite" className="min-h-10">
             {effectiveActive >= 0 && data[effectiveActive] ? (
-              <div className="flex flex-wrap items-baseline gap-x-2.5 gap-y-0.5">
+              <div
+                key={effectiveActive}
+                className="flex flex-wrap items-baseline gap-x-2.5 gap-y-0.5 motion-safe:s02-dialog-in"
+              >
                 <p className="text-sm font-normal text-foreground">
                   {data[effectiveActive].label}
                 </p>
@@ -192,7 +196,7 @@ function InsightChart({
               </div>
             ) : (
               <p className="text-xs font-normal text-muted-foreground">
-                Hover a bar to read its insight.
+                Hover or focus a bar to read its insight.
               </p>
             )}
           </div>

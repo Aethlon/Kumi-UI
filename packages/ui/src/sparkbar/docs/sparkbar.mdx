@@ -39,7 +39,7 @@ import { Sparkbar } from "@kumi/ui/sparkbar"
 
 ## Motion
 
-- Bar emphasis is an eased opacity tween. The chart is static otherwise, so reduced-motion users lose nothing.
+- Bars grow once on mount (300ms `--ease-smooth`, staggered at most 210ms) and emphasis is an eased opacity tween; each bar also has a full-height touch slot. Reduced-motion users see the final state instantly.
 
 ## When to use
 

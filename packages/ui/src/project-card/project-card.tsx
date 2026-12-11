@@ -1,5 +1,5 @@
 import * as React from "react"
-import { ArrowUpRight, Check } from "@phosphor-icons/react"
+import { ArrowUpRight, CaretDown, Check } from "@phosphor-icons/react"
 
 import {
   Avatar,
@@ -35,6 +35,14 @@ const STATUS_OPTIONS = [
   { value: "at-risk", label: "At risk" },
   { value: "paused", label: "Paused" },
 ] as const
+
+/* Printed status word + indicator dot, so the status hue is never the only
+   signal (INTERACTION-CONTRACT §7). */
+const STATUS_META: Record<ProjectCardStatus, { word: string; dot: string }> = {
+  "on-track": { word: "On track", dot: "bg-rx-emerald" },
+  "at-risk": { word: "At risk", dot: "bg-rx-amber" },
+  paused: { word: "Paused", dot: "bg-muted-foreground" },
+}
 
 function personParts(person: ProjectCardPerson | string): {
   initials: string
@@ -83,6 +91,11 @@ function ProjectCard({
   const [internalStatus, setInternalStatus] =
     React.useState<ProjectCardStatus>(defaultStatus)
   const currentStatus = status ?? internalStatus
+  const statusMeta = STATUS_META[currentStatus]
+  /* Detail expansion is an explicit toggle (44px, keyboard + touch), never
+     hover-only: subtasks, the status picker and links stay reachable. */
+  const [expanded, setExpanded] = React.useState(false)
+  const detailId = React.useId()
 
   const doneCount = subtasks.filter((task) => task.done).length
   const computedProgress =
@@ -105,7 +118,7 @@ function ProjectCard({
       data-slot="project-card"
       className={cn(
         "group/project-card flex w-full max-w-md flex-col gap-3 rounded-2xl bg-card p-4 text-card-foreground shadow-[var(--shadow-card)]",
-        "transition-[transform,box-shadow] duration-[var(--duration-layout)] ease-[var(--ease-smooth)] hover:-translate-y-0.5 hover:shadow-[var(--shadow-modal)]",
+        "transition-[transform,box-shadow] duration-[var(--duration-layout)] ease-[var(--ease-smooth)] motion-safe:hover:-translate-y-0.5 hover:shadow-[var(--shadow-modal)] motion-reduce:transition-none",
         className,
       )}
     >
@@ -119,7 +132,7 @@ function ProjectCard({
               <a
                 href={href}
                 onClick={onOpen}
-                className="rounded-sm outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
+                className="inline-flex min-h-11 items-center rounded-sm outline-none transition-colors duration-150 ease-[var(--ease-snappy)] hover:text-brand focus-visible:ring-3 focus-visible:ring-ring/50 motion-reduce:transition-none"
               >
                 {title}
               </a>
@@ -137,6 +150,10 @@ function ProjectCard({
               {subtasks.length > 0
                 ? `${doneCount}/${subtasks.length} · ${Math.round(clamped)}%`
                 : `${Math.round(clamped)}%`}
+            </span>
+            <span className="inline-flex items-center gap-1.5 text-xs font-normal text-muted-foreground">
+              <span aria-hidden className={cn("size-1.5 shrink-0 rounded-full", statusMeta.dot)} />
+              {statusMeta.word}
             </span>
             {dueLabel ? (
               <span className="font-dotmatrix text-xs text-muted-foreground">
@@ -169,13 +186,35 @@ function ProjectCard({
         <p className="text-sm font-normal text-muted-foreground">{description}</p>
       ) : null}
 
-      {/* Expanded detail: grid-rows trick animates height without a jump. */}
+      <button
+        type="button"
+        aria-expanded={expanded}
+        aria-controls={detailId}
+        onClick={() => setExpanded((value) => !value)}
+        className="-mx-2 inline-flex min-h-11 items-center gap-1.5 self-start rounded-md px-2 text-xs font-normal text-muted-foreground transition-[background-color,color,transform] duration-150 ease-[var(--ease-snappy)] outline-none hover:bg-accent/60 hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-[0.98] motion-reduce:transition-none motion-reduce:active:scale-100"
+      >
+        {expanded ? "Hide details" : "Show details"}
+        <CaretDown
+          size={14}
+          weight="light"
+          aria-hidden
+          className={cn(
+            "transition-transform duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none",
+            expanded && "rotate-180",
+          )}
+        />
+      </button>
+
+      {/* Expanded detail: grid-rows trick animates height without a jump,
+          driven by the toggle above (never hover alone). */}
       <div
+        id={detailId}
         data-slot="project-card-detail"
+        data-open={expanded || undefined}
+        inert={!expanded || undefined}
         className={cn(
-          "grid grid-rows-[0fr] opacity-0 transition-[grid-template-rows,opacity] duration-[var(--duration-layout)] ease-[var(--ease-smooth)]",
-          "group-hover/project-card:grid-rows-[1fr] group-hover/project-card:opacity-100",
-          "group-focus-within/project-card:grid-rows-[1fr] group-focus-within/project-card:opacity-100",
+          "grid transition-[grid-template-rows,opacity] duration-[var(--duration-layout)] ease-[var(--ease-smooth)] motion-reduce:transition-none",
+          expanded ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0",
         )}
       >
         <div className="min-h-0 overflow-hidden">
@@ -251,7 +290,7 @@ function ProjectCard({
                   <a
                     key={link.label}
                     href={link.href ?? "#"}
-                    className="inline-flex items-center gap-1 rounded-sm text-sm font-normal text-muted-foreground outline-none transition-colors duration-200 ease-[var(--ease-snappy)] hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 [&_svg]:size-3.5"
+                    className="inline-flex min-h-11 items-center gap-1 rounded-sm px-1 text-sm font-normal text-muted-foreground outline-none transition-[color,transform] duration-200 ease-[var(--ease-snappy)] hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-[0.98] motion-reduce:transition-none motion-reduce:active:scale-100 [&_svg]:size-3.5"
                   >
                     {link.label}
                     <ArrowUpRight size={14} weight="light" />

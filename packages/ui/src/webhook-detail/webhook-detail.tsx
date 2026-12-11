@@ -116,24 +116,32 @@ function WebhookDetail({
   return (
     <div
       data-slot="webhook-detail"
+      data-status={status}
+      data-delivered={succeeded}
       className={cn(webhookDetailVariants({ density }), className)}
       {...props}
     >
       <div className="flex flex-wrap items-center gap-2.5">
-        <p className="text-sm font-normal text-foreground">{event}</p>
+        <p className="min-w-0 text-sm font-normal text-foreground">{event}</p>
         <span
+          key={status}
           className={cn(
-            "rounded-md px-1.5 py-0.5 font-dotmatrix text-xs",
+            "rounded-md px-1.5 py-0.5 font-dotmatrix text-xs transition-colors duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none",
             statusChipClass(status),
           )}
         >
-          {status} {succeeded ? "delivered" : "failed"}
+          <span className="s02-check-pop inline-block">
+            {status} {succeeded ? "delivered" : "failed"}
+          </span>
+        </span>
+        <span aria-live="polite" className="sr-only">
+          {retrying ? "Retry in progress" : succeeded ? "Delivery delivered" : "Delivery failed"}
         </span>
         {onRetry ? (
           <Button
             variant="ghost"
             size="sm"
-            className="ml-auto"
+            className="ml-auto min-h-11 transition-[transform,background-color,color] duration-150 ease-[var(--ease-snappy)] active:scale-[0.98] motion-reduce:transition-none sm:min-h-8"
             disabled={retrying}
             aria-busy={retrying}
             onClick={() => void retry()}
@@ -160,40 +168,49 @@ function WebhookDetail({
         ))}
       </dl>
 
-      <div className="flex flex-col gap-1.5">
+      <div className="flex min-w-0 flex-col gap-1.5">
         <SectionLabel>Headers</SectionLabel>
         {headerLines ? (
-          <CodeBlock
-            code={headerLines}
-            language="http"
-            showLineNumbers={false}
-            className="max-w-none overflow-hidden rounded-lg border border-border/35 bg-muted/40 shadow-none"
-          />
+          <div key={headerLines} className="s02-pop-in min-w-0 overflow-x-auto overscroll-contain">
+            <CodeBlock
+              code={headerLines}
+              language="http"
+              showLineNumbers={false}
+              className="max-w-none overflow-hidden rounded-lg border border-border/35 bg-muted/40 shadow-none"
+            />
+          </div>
         ) : (
           <p className="text-sm font-normal text-muted-foreground">No headers recorded.</p>
         )}
       </div>
 
-      <div className="flex flex-col gap-1.5">
+      <div className="flex min-w-0 flex-col gap-1.5">
         <SectionLabel>Payload</SectionLabel>
-        <CodeBlock
-          code={payloadText}
-          filename="payload.json"
-          language="json"
-          showLineNumbers={false}
-          className="max-w-none overflow-hidden rounded-lg border border-border/35 bg-muted/40 shadow-none"
-        />
+        <div key={payloadText} className="s02-pop-in min-w-0 overflow-x-auto overscroll-contain">
+          <CodeBlock
+            code={payloadText}
+            filename="payload.json"
+            language="json"
+            showLineNumbers={false}
+            className="max-w-none overflow-hidden rounded-lg border border-border/35 bg-muted/40 shadow-none"
+          />
+        </div>
       </div>
 
       <div className="flex flex-col gap-2">
         <div className="flex items-center gap-2">
           <SectionLabel>Attempts</SectionLabel>
           <Badge variant="outline" className="font-dotmatrix">
-            {attempts.length}
+            <span key={attempts.length} className="s02-check-pop inline-block tabular-nums">
+              {attempts.length}
+            </span>
           </Badge>
         </div>
         {attempts.length > 0 ? (
-          <ol className="flex flex-col">
+          <ol
+            key={attempts.map((attempt) => attempt.status).join("-")}
+            className="s02-list-in flex flex-col"
+          >
             {attempts.map((attempt, index) => (
               <li
                 key={`${attempt.at}-${index}`}

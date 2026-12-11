@@ -51,3 +51,7 @@ return (
 ## When not to use
 
 - Live streaming values — use `telemetry-card` or `telemetry-strip`.
+
+## Interaction upgrade
+
+- Check rows stage in with `s02-list-in`; icons and status words tween colour when a run settles; the run control is a 44px target with press feedback. The example autoplays improving check scenarios every 2.6s and hands over on interaction.

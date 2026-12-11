@@ -91,7 +91,7 @@ export interface TimezoneSelectProps extends VariantProps<typeof timezoneSelectV
 }
 
 const selectItemClassName =
-  "data-highlighted:bg-accent data-highlighted:text-foreground data-highlighted:translate-x-0.5 hover:bg-accent/80 hover:text-foreground transition-[background-color,color,transform] duration-150 ease-[var(--ease-snappy)]"
+  "data-highlighted:bg-accent data-highlighted:text-foreground data-highlighted:translate-x-0.5 hover:bg-accent/80 hover:text-foreground transition-[background-color,color,transform] duration-150 ease-[var(--ease-snappy)] motion-reduce:transition-none"
 
 function TimezoneSelect({
   options = DEFAULT_TIMEZONE_OPTIONS,
@@ -139,6 +139,7 @@ function TimezoneSelect({
   return (
     <div
       data-slot="timezone-select"
+      data-value={selected ?? undefined}
       data-disabled={disabled || undefined}
       className={cn(timezoneSelectVariants({ size }), className)}
     >
@@ -179,8 +180,18 @@ function TimezoneSelect({
         </SelectContent>
       </Select>
       {showReadout && selectedOption ? (
-        <p data-slot="timezone-select-readout" className="font-dotmatrix text-xs text-muted-foreground">
-          {selectedOption.offset} / {selectedOption.value.toUpperCase()}
+        <p
+          data-slot="timezone-select-readout"
+          data-value={selectedOption.value}
+          aria-live="polite"
+          className="font-dotmatrix text-xs text-muted-foreground"
+        >
+          <span className="inline-flex items-center gap-1.5">
+            <span aria-hidden className="size-1.5 rounded-full bg-rx-emerald" />
+            <span key={selectedOption.value} className="s02-pop-in inline-block" style={{ animationDuration: "200ms" }}>
+              {selectedOption.offset} / {selectedOption.value.toUpperCase()}
+            </span>
+          </span>
         </p>
       ) : null}
     </div>

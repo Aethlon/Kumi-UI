@@ -32,6 +32,7 @@ import { ExpandableRows } from "@kumi/ui/expandable-rows"
 
 - The chevron is a native button with `aria-expanded` and `aria-controls` pointing at the sub-row region.
 - Chevron rotation is an eased tween and collapses under `prefers-reduced-motion`.
+- Sub-rows reveal through a staged `grid-template-rows` 0fr -> 1fr tween and stay mounted for the exit tween before unmounting hidden and inert; status cells carry a reactive dot beside the printed word.
 - IDs and numbers use the dotmatrix face.
 
 ## Do / Don't

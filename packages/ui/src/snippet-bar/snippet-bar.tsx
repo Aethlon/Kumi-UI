@@ -26,11 +26,19 @@ function SnippetBar({
   ...props
 }: SnippetBarProps & SnippetBarVariantProps) {
   const [internalDismissed, setInternalDismissed] = React.useState(defaultDismissed)
+  const [leaving, setLeaving] = React.useState(false)
   const [copied, setCopied] = React.useState(false)
   const timer = React.useRef<number | undefined>(undefined)
+  const exitTimer = React.useRef<number | undefined>(undefined)
   const isDismissed = dismissed !== undefined ? dismissed : internalDismissed
 
-  React.useEffect(() => () => window.clearTimeout(timer.current), [])
+  React.useEffect(
+    () => () => {
+      window.clearTimeout(timer.current)
+      window.clearTimeout(exitTimer.current)
+    },
+    [],
+  )
 
   if (isDismissed) return null
 
@@ -47,14 +55,32 @@ function SnippetBar({
   }
 
   function dismiss() {
-    if (dismissed === undefined) setInternalDismissed(true)
     onDismiss?.()
+    if (dismissed !== undefined) return
+    // Staged exit: play s02-pop-out, then unmount. Under reduced motion the
+    // component unmounts instantly (the end state is identical).
+    const reduced = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false
+    if (reduced) {
+      setInternalDismissed(true)
+      return
+    }
+    setLeaving(true)
+    window.clearTimeout(exitTimer.current)
+    exitTimer.current = window.setTimeout(() => setInternalDismissed(true), 200)
   }
 
   const preview = code.split("\n").find((line) => line.trim().length > 0) ?? ""
 
   return (
-    <div data-slot="snippet-bar" className={cn(snippetBarVariants({ variant, density }), className)} {...props}>
+    <div
+      data-slot="snippet-bar"
+      data-state={leaving ? "closed" : "open"}
+      data-copied={copied || undefined}
+      aria-hidden={leaving || undefined}
+      inert={leaving || undefined}
+      className={cn(snippetBarVariants({ variant, density }), leaving ? "s02-pop-out pointer-events-none" : "s02-pop-in", className)}
+      {...props}
+    >
       <Code size={16} weight="light" aria-hidden className="shrink-0 text-muted-foreground" />
       <span className="min-w-0 flex-1 truncate text-sm font-normal text-foreground">{title}</span>
       <code aria-hidden className="hidden min-w-0 max-w-52 flex-1 truncate font-dotmatrix text-xs text-muted-foreground md:block">
@@ -67,7 +93,7 @@ function SnippetBar({
       ) : null}
       <span className="flex shrink-0 items-center gap-1">
         <Button type="button" variant="ghost" size="icon-sm" aria-label={copied ? "Copied" : "Copy snippet"} onClick={copy}>
-          {copied ? <CheckIcon size={14} className="text-rx-emerald" /> : <CopyIcon size={14} />}
+          {copied ? <CheckIcon size={14} className="s02-check-pop text-rx-emerald" /> : <CopyIcon size={14} />}
         </Button>
         {onInsert ? (
           <Button type="button" variant="secondary" size="sm" onClick={() => onInsert(code)}>

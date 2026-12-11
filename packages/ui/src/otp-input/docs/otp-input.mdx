@@ -51,3 +51,13 @@ export default function OtpInputDemo() {
 
 - [`rating`](#/docs/rating) — Rating
 - [`stepper-form`](#/docs/stepper-form) — Stepper form
+
+## API additions
+
+- `value` / `onChange` — optional controlled digit string (`onComplete` still fires once the code is full); uncontrolled behaviour is unchanged when omitted.
+
+## Micro-interactions
+
+- Boxes are 44px squares; filled boxes tween to a brand border, the focused box lifts its shadow ring, and hover/focus-visible equivalents are always present (150ms, `--ease-snappy`).
+- A verified code shows an emerald check **with the printed words "Code verified"**; an error shows a destructive-tone warning icon **with "Code mismatch — check and retry"** and `aria-invalid` boxes. The status line is a polite live region.
+- The example autoplays a calm 2.6s loop filling the code stage by stage; it pauses on hover/focus, hands over permanently on interaction, and stays static under `prefers-reduced-motion`.

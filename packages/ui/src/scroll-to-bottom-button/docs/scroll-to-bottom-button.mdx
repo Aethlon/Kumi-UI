@@ -36,7 +36,7 @@ import { ScrollToBottomButton } from "@kumi/ui/scroll-to-bottom-button"
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `visible` | `boolean` | `true` | Rendered only when true; otherwise returns `null`. |
+| `visible` | `boolean` | `true` | Shown when true. When it flips false the button plays its exit (`data-closed`, `s02-pop-out`) and unmounts when the tween finishes; an initially hidden button never mounts. |
 | `unreadCount` | `number` | `0` | Badge count (caps at `99+`), appended to the label. |
 | `label` | `string` | `"Scroll to bottom"` | Accessible label base. |
 | `onScrollToBottom` | `() => void` | — | Fired on click. |
@@ -49,6 +49,19 @@ import { ScrollToBottomButton } from "@kumi/ui/scroll-to-bottom-button"
 A single native button with a visible focus ring. The `aria-label` includes
 the unread count ("Scroll to bottom, 3 unread messages"). Hover lift is
 disabled under `prefers-reduced-motion`.
+
+## Micro-interactions
+
+- The floating surface animates on `data-open` / `data-closed`
+  (`s02-pop-in` / `s02-pop-out`); hiding keeps it mounted, disabled, through
+  the 320ms exit, then unmounts — it never snaps away. Re-showing mid-exit
+  cancels the pending unmount cleanly.
+- The button is a 44px touch target with `active:scale-[0.98]` press polish;
+  the unread badge is keyed by count so each arrival re-pops the delta
+  (`s02-check-pop`) beside the printed count.
+- The example cycles waiting → one more unread → jumped-to-bottom every
+  2.6s, pauses on hover/focus, hands over permanently on interaction, and
+  stays on the waiting state under reduced motion.
 
 ## Do / Don't
 

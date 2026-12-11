@@ -52,6 +52,16 @@ describe("IconTabs", () => {
     expect(screen.getByRole("tab", { name: "Alerts" }).getAttribute("aria-selected")).toBe("true")
   })
 
+  it("gives triggers a 44px touch target with press feedback and animates the active panel", () => {
+    const { container } = render(<Fixture />)
+    const home = screen.getByRole("tab", { name: "Home" })
+    expect(home.className).toContain("min-h-11")
+    expect(home.className).toContain("active:scale-[0.98]")
+    const panel = container.querySelector('[data-slot="icon-tabs-content"]')
+    expect(panel?.className).toContain("data-active:s02-pop-in")
+    expect(panel?.className).toContain("motion-reduce:animate-none")
+  })
+
   it("exposes data-slot hooks", () => {
     const { container } = render(<Fixture />)
     expect(container.querySelector('[data-slot="icon-tabs"]')).toBeTruthy()

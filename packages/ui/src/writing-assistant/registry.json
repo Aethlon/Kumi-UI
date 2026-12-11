@@ -6,12 +6,19 @@
   "description": "Interactive rewrite card with tone presets and dictation toggle.",
   "category": "Conversation",
   "version": "0.1.0",
-  "status": "ready",
+  "status": "stable",
   "files": [
     {
       "path": "packages/ui/src/writing-assistant/writing-assistant.tsx",
       "type": "registry:ui"
     }
+  ],
+  "dependencies": [
+    "@phosphor-icons/react"
+  ],
+  "registryDependencies": [
+    "button",
+    "textarea"
   ],
   "capabilities": {
     "ssr": true,

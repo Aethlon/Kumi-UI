@@ -137,15 +137,30 @@ function MaskedInput({
           {...props}
         />
       </div>
-      {error ? (
-        <p id={errorId} role="alert" className="text-xs font-normal text-destructive">
-          {error}
-        </p>
-      ) : hint ? (
-        <p id={hintId} className="text-xs font-normal text-muted-foreground">
-          {hint}
-        </p>
-      ) : null}
+      <div
+        data-slot="masked-input-feedback"
+        data-open={error || hint ? true : undefined}
+        data-closed={!error && !hint ? true : undefined}
+        aria-hidden={!error && !hint || undefined}
+        inert={!error && !hint || undefined}
+        className={cn(
+          "grid transition-[grid-template-rows,opacity] duration-200 ease-[var(--ease-smooth)] motion-reduce:transition-none",
+          error || hint ? "[grid-template-rows:1fr] opacity-100" : "[grid-template-rows:0fr] opacity-0",
+        )}
+      >
+        <div className="min-h-0 overflow-hidden">
+          {error ? (
+            <p id={errorId} role="alert" className="flex items-center gap-1.5 text-xs font-normal text-destructive">
+              <span aria-hidden className="size-1.5 shrink-0 rounded-full bg-rx-rose" />
+              {error}
+            </p>
+          ) : hint ? (
+            <p id={hintId} className="text-xs font-normal text-muted-foreground">
+              {hint}
+            </p>
+          ) : null}
+        </div>
+      </div>
     </div>
   )
 }

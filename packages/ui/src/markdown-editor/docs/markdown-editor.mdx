@@ -2,6 +2,10 @@
 
 A textarea with a simple insert-format toolbar: bold, italic, headings, list, quote, inline code, and link buttons wrap or prefix the current selection. No markdown runtime dependency is included; rendering stays with the consumer.
 
+## Interaction
+
+- Toolbar buttons keep 44px touch targets with an eased press, and the word/character count carries a brand dot that tweens in colour as text is entered.
+
 ## When to use
 
 - Use it when authors write markdown and the stored value should remain markdown text.

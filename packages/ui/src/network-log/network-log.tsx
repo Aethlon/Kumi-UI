@@ -1,5 +1,5 @@
 import * as React from "react"
-import { CaretDown, CaretRight, ListBullets, Pause, Play } from "@phosphor-icons/react"
+import { CaretRight, ListBullets, Pause, Play } from "@phosphor-icons/react"
 
 import { cn } from "@kumi/utils"
 
@@ -56,7 +56,7 @@ function NetworkLog({
         <ListBullets size={16} weight="light" aria-hidden="true" className="shrink-0 text-muted-foreground" />
         <span className="min-w-0 flex-1 truncate text-sm font-normal text-foreground">{title}</span>
         <span aria-live="polite" className="flex items-center gap-1.5 font-dotmatrix text-xs text-muted-foreground">
-          <span aria-hidden="true" className={cn("size-2 rounded-full bg-rx-emerald", !paused && "motion-safe:animate-pulse")} />
+          <span aria-hidden="true" className={cn("size-2 rounded-full bg-rx-emerald transition-colors duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none", paused ? "bg-rx-amber" : "s02-breathe")} />
           {paused ? "PAUSED" : "LIVE"}
         </span>
         <Button
@@ -98,12 +98,13 @@ function NetworkLog({
             visible.map((entry) => {
               const expanded = expandedId === entry.id
               return (
-                <div key={entry.id} className={cn("rounded-md transition-colors duration-150 ease-[var(--ease-snappy)]", expanded && "bg-accent/60")}>
+                <div key={entry.id} data-expanded={expanded || undefined} className={cn("rounded-md transition-colors duration-150 ease-[var(--ease-snappy)] motion-reduce:transition-none", expanded && "bg-accent/60")}>
                   <button
                     type="button"
                     aria-expanded={expanded}
+                    aria-controls={`network-log-detail-${entry.id}`}
                     onClick={() => { setExpandedId(expanded ? undefined : entry.id); onSelectEntry?.(entry) }}
-                    className="flex w-full items-center gap-2 rounded-md px-2 py-1.5 text-left transition-colors duration-150 ease-[var(--ease-snappy)] outline-none hover:bg-accent/80 focus-visible:ring-3 focus-visible:ring-ring/50"
+                    className="flex min-h-11 w-full items-center gap-2 rounded-md px-2 py-1.5 text-left transition-[background-color,color,transform] duration-150 ease-[var(--ease-snappy)] outline-none hover:bg-accent/80 focus-visible:bg-accent/80 focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-[0.99] motion-reduce:transition-none sm:min-h-9"
                   >
                     <span aria-hidden="true" className={cn("size-2 shrink-0 rounded-full", statusDot(entry.status))} />
                     <span className="w-12 shrink-0 font-dotmatrix text-xs text-foreground">{entry.method.toUpperCase()}</span>
@@ -111,18 +112,29 @@ function NetworkLog({
                     <span className={cn("shrink-0 font-dotmatrix text-xs", statusText(entry.status))}>{entry.status}</span>
                     <span className="hidden w-16 shrink-0 text-right font-dotmatrix text-xs text-muted-foreground sm:block">{formatDuration(entry.durationMs)}</span>
                     <span className="hidden w-16 shrink-0 text-right font-dotmatrix text-xs text-muted-foreground md:block">{entry.timestamp}</span>
-                    {expanded
-                      ? <CaretDown size={13} weight="light" aria-hidden="true" className="shrink-0 text-muted-foreground" />
-                      : <CaretRight size={13} weight="light" aria-hidden="true" className="shrink-0 text-muted-foreground" />}
+                    <CaretRight size={13} weight="light" aria-hidden="true" className={cn("shrink-0 text-muted-foreground transition-transform duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none", expanded && "rotate-90")} />
                   </button>
-                  {expanded ? (
+                  {/* Inline reveal: grid-rows 0fr -> 1fr tweened open state;
+                      detail stays mounted (inert while closed) so the close
+                      animates instead of snapping away. */}
+                  <div
+                    id={`network-log-detail-${entry.id}`}
+                    data-state={expanded ? "open" : "closed"}
+                    inert={!expanded}
+                    className={cn(
+                      "grid transition-[grid-template-rows,opacity] duration-[250ms] ease-[var(--ease-smooth)] motion-reduce:transition-none",
+                      expanded ? "[grid-template-rows:1fr] opacity-100" : "[grid-template-rows:0fr] opacity-0",
+                    )}
+                  >
+                    <div className="min-h-0 overflow-hidden">
                     <dl className="flex flex-wrap gap-x-4 gap-y-1 px-2 pb-2 pl-6">
                       <div className="flex gap-1.5"><dt className="text-xs font-normal text-muted-foreground">status</dt><dd className={cn("font-dotmatrix text-xs", statusText(entry.status))}>{entry.status}</dd></div>
                       <div className="flex gap-1.5"><dt className="text-xs font-normal text-muted-foreground">duration</dt><dd className="font-dotmatrix text-xs text-foreground">{formatDuration(entry.durationMs)}</dd></div>
                       <div className="flex gap-1.5"><dt className="text-xs font-normal text-muted-foreground">size</dt><dd className="font-dotmatrix text-xs text-foreground">{formatSize(entry.sizeBytes)}</dd></div>
                       <div className="flex gap-1.5"><dt className="text-xs font-normal text-muted-foreground">at</dt><dd className="font-dotmatrix text-xs text-foreground">{entry.timestamp}</dd></div>
                     </dl>
-                  ) : null}
+                    </div>
+                  </div>
                 </div>
               )
             })
@@ -130,7 +142,11 @@ function NetworkLog({
         </div>
       </div>
 
-      <p className="px-4 pb-3.5 font-dotmatrix text-xs text-muted-foreground">{visible.length} OF {entries.length} ENTRIES</p>
+      <p aria-live="polite" className="px-4 pb-3.5 font-dotmatrix text-xs text-muted-foreground tabular-nums">
+        <span key={`${visible.length}/${entries.length}`} className="s02-pop-in inline-block motion-reduce:animate-none">
+          {visible.length} OF {entries.length} ENTRIES
+        </span>
+      </p>
     </div>
   )
 }

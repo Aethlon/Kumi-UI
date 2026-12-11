@@ -40,6 +40,12 @@ import { HeatmapStrip } from "@kumi/ui/heatmap-strip"
 - The readout is `aria-live` and follows hover and keyboard focus. Color is never the only signal.
 - Hover lift is disabled under `prefers-reduced-motion`.
 
+## Motion
+
+- Cells stagger in once on mount through a wrapper span (`s02-list-in`, capped at 290ms), so each button keeps its own hover lift, press (`active:scale-[0.98]`) and focus ring afterwards.
+- Every cell is at least 44px tall on touch widths; hover and focus both drive the readout, and leaving a cell clears the hover state.
+- The example alternates quiet/peak ranges every 2.6s, pauses on hover/focus, and hands over permanently on the first cell selection.
+
 ## Do / Don't
 
 - Do set `maxValue` when comparing strips so the ramp stays comparable.

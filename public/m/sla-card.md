@@ -33,6 +33,10 @@ Contract SLA attainment: measured uptime against the contracted target tick, wit
 - An SLA is a contractual commitment to customers: missing it can trigger service credits, stated in the breach line.
 - For internal engineering objectives use SLO Card instead; for a bare bar use SLA Meter.
 
+## Motion
+
+- The attainment fill tweens width and tone; the breach notice fades in when the contract is missed. All motion collapses under `prefers-reduced-motion`.
+
 ## Do / Don't
 
 - Do restate every colour-coded state as text (status word, percentage, or spoken meter text).

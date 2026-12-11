@@ -1,30 +1,79 @@
-import { useState } from "react"
+import * as React from "react"
 
 import { ChecksList, type CheckItem } from "@kumi/ui/checks-list"
 
-const INITIAL: CheckItem[] = [
-  { id: "build", label: "Build", status: "success", durationLabel: "2m 03s", href: "#check-build" },
-  { id: "unit", label: "Unit tests", status: "success", durationLabel: "1m 44s", href: "#check-unit" },
-  { id: "lint", label: "Lint", status: "running", durationLabel: "0m 31s" },
-  { id: "e2e", label: "E2E smoke", status: "pending" },
+/* Living preview: a calm autoplay of the primary state change. It pauses on
+   hover/focus, hands over permanently on the first user interaction, and
+   stays static under prefers-reduced-motion. */
+function useLivingLoop(step: () => void, intervalMs = 2600) {
+  const stepRef = React.useRef(step)
+  stepRef.current = step
+  const [paused, setPaused] = React.useState(false)
+  const [engaged, setEngaged] = React.useState(false)
+  const [reduced, setReduced] = React.useState(false)
+
+  React.useEffect(() => {
+    const query = window.matchMedia?.("(prefers-reduced-motion: reduce)")
+    if (!query) return undefined
+    const sync = () => setReduced(query.matches)
+    sync()
+    query.addEventListener?.("change", sync)
+    return () => query.removeEventListener?.("change", sync)
+  }, [])
+
+  React.useEffect(() => {
+    if (paused || engaged || reduced) return undefined
+    const timer = window.setInterval(() => stepRef.current(), intervalMs)
+    return () => window.clearInterval(timer)
+  }, [paused, engaged, reduced, intervalMs])
+
+  const handOver = () => setEngaged(true)
+
+  return {
+    handOver,
+    loopProps: {
+      "data-autoplay": engaged ? "handed-over" : reduced ? "static" : paused ? "paused" : "on",
+      onPointerEnter: () => setPaused(true),
+      onPointerLeave: () => setPaused(false),
+      onFocusCapture: () => setPaused(true),
+      onBlurCapture: (event: React.FocusEvent) => {
+        if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setPaused(false)
+      },
+      onPointerDown: handOver,
+      onKeyDown: (event: React.KeyboardEvent) => {
+        if (event.key !== "Tab") handOver()
+      },
+    },
+  }
+}
+
+const STAGES: CheckItem[][] = [
+  [
+    { id: "build", label: "Build", status: "success", durationLabel: "2m 03s", href: "#check-build" },
+    { id: "unit", label: "Unit tests", status: "success", durationLabel: "1m 44s", href: "#check-unit" },
+    { id: "lint", label: "Lint", status: "running", durationLabel: "0m 31s" },
+    { id: "e2e", label: "E2E smoke", status: "pending" },
+  ],
+  [
+    { id: "build", label: "Build", status: "success", durationLabel: "2m 03s", href: "#check-build" },
+    { id: "unit", label: "Unit tests", status: "success", durationLabel: "1m 44s", href: "#check-unit" },
+    { id: "lint", label: "Lint", status: "success", durationLabel: "0m 48s" },
+    { id: "e2e", label: "E2E smoke", status: "running", durationLabel: "0m 12s" },
+  ],
+  [
+    { id: "build", label: "Build", status: "success", durationLabel: "2m 03s", href: "#check-build" },
+    { id: "unit", label: "Unit tests", status: "success", durationLabel: "1m 44s", href: "#check-unit" },
+    { id: "lint", label: "Lint", status: "success", durationLabel: "0m 48s" },
+    { id: "e2e", label: "E2E smoke", status: "success", durationLabel: "1m 02s" },
+  ],
 ]
 
 export function ChecksListExample() {
-  const [checks, setChecks] = useState(INITIAL)
-  const allDone = checks.every((check) => check.status === "success")
+  const [stage, setStage] = React.useState(0)
+  const loop = useLivingLoop(() => setStage((value) => (value + 1) % STAGES.length))
   return (
-    <div className="grid w-full max-w-md gap-4">
-      <ChecksList checks={checks} />
-      <button
-        type="button"
-        aria-pressed={allDone}
-        onClick={() =>
-          setChecks(INITIAL.map((check) => ({ ...check, status: "success" as const })))
-        }
-        className="inline-flex h-8 w-fit items-center rounded-lg border border-border/35 bg-card px-2.5 text-xs font-normal text-foreground transition-colors duration-150 ease-[var(--ease-snappy)] hover:bg-accent focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none aria-pressed:bg-accent"
-      >
-        {allDone ? "All checks passed" : "Finish running checks"}
-      </button>
+    <div {...loop.loopProps} className="grid w-full max-w-md gap-4">
+      <ChecksList checks={STAGES[stage] ?? STAGES[0]} />
       <ChecksList title="Required checks" checks={[]} />
     </div>
   )

@@ -37,3 +37,18 @@ describe("LatLongInput", () => {
     expect(formatDMS(Number.NaN, "N", "S")).toBe("")
   })
 })
+describe("LatLongInput feedback reveal", () => {
+  it("opens the valid readout with an emerald indicator and the printed DMS", () => {
+    const { container } = render(<LatLongInput label="Site" defaultValue={{ latitude: "51.5074", longitude: "-0.1278" }} />)
+    const feedback = container.querySelector('[data-slot="lat-long-input-feedback"]')
+    expect(feedback?.getAttribute("data-open")).toBe("true")
+    expect(feedback?.className).toContain("[grid-template-rows:1fr]")
+    expect(container.querySelector('[data-slot="lat-long-input-readout"]')).toBeTruthy()
+  })
+
+  it("keeps feedback closed when empty and untouched", () => {
+    const { container } = render(<LatLongInput label="Site" />)
+    expect(container.querySelector('[data-slot="lat-long-input-feedback"]')?.getAttribute("data-closed")).toBe("true")
+    expect(container.querySelector('[data-slot="lat-long-input-feedback"]')?.className).toContain("[grid-template-rows:0fr]")
+  })
+})

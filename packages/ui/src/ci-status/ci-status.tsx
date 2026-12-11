@@ -89,7 +89,7 @@ function CiStatus({
           <Gear size={16} weight="light" aria-hidden className="shrink-0 text-muted-foreground" />
           <span className="truncate">{pipeline}</span>
         </p>
-        <Badge variant="outline" className={cn("shrink-0 gap-1", meta.textClass)}>
+        <Badge key={status} variant="outline" className={cn("s02-overlay-in shrink-0 gap-1 transition-colors duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none", meta.textClass)}>
           {meta.icon}
           <span className="font-normal">{meta.label}</span>
         </Badge>
@@ -110,7 +110,7 @@ function CiStatus({
         <a
           href={href}
           aria-label={linkLabel}
-          className="inline-flex w-fit items-center gap-1 text-xs font-normal text-brand underline-offset-4 transition-colors duration-150 ease-[var(--ease-snappy)] hover:underline focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none"
+          className="inline-flex min-h-11 w-fit items-center gap-1 text-xs font-normal text-brand underline-offset-4 transition-colors duration-150 ease-[var(--ease-snappy)] hover:underline focus-visible:text-brand focus-visible:underline focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none motion-reduce:transition-none"
         >
           View run
           <ArrowSquareOut size={14} weight="light" aria-hidden />

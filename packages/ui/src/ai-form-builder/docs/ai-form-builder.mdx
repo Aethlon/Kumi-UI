@@ -54,8 +54,9 @@ Field kinds: `"text" | "email" | "number" | "select" | "toggle"`. A draft is `{ 
 - Palette and generate controls are real buttons with visible text; remove buttons are icon-only and carry `aria-label="Remove …"`.
 - The field count is real text in a dotmatrix badge (`aria-live="polite"`), never conveyed by color alone.
 - Focus-visible rings come from the composed primitives and are never removed.
-- Motion is eased color/opacity tokens only and collapses under `prefers-reduced-motion`.
-- Panes stack below the `sm` breakpoint, so the builder stays usable at 390px with no horizontal page overflow.
+- Motion is eased color/opacity tokens only and collapses under `prefers-reduced-motion`. Field rows enter once with a staged pop (≤300ms total, `--ease-spring` pop utility on the row, not physics) and tint on hover/focus-within.
+- A toggle's state is a printed `ON`/`OFF` word beside an emerald dot when on — colour is never the only signal.
+- Icon buttons carry 44px targets; panes stack below the `sm` breakpoint, so the builder stays usable at 390px with no horizontal page overflow.
 
 ## Do / Don't
 

@@ -109,7 +109,7 @@ function MaskEditor({
         <div
           aria-hidden="true"
           data-slot="mask-editor-overlay"
-          className="pointer-events-none absolute inset-0 transition-opacity duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none"
+          className="pointer-events-none absolute inset-0 transition-[opacity,filter] duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none"
           style={{
             opacity: overlayOpacity,
             filter: currentInverted ? "invert(1)" : "none",
@@ -179,7 +179,7 @@ function MaskEditor({
         />
       </div>
 
-      <div className="mt-4 flex flex-wrap items-center justify-between gap-2">
+      <div className="mt-4 flex min-h-11 flex-wrap items-center justify-between gap-2">
         <span className="flex items-center gap-2.5">
           <Switch
             id={invertId}

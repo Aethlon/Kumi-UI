@@ -91,14 +91,19 @@ function SimilarityMeter({
       <div className="mt-3 flex flex-wrap items-baseline gap-x-3 gap-y-1">
         <h3 className="sr-only">{heading}</h3>
         <span
+          key={percent}
           aria-hidden
-          className="font-dotmatrix text-3xl text-foreground tabular-nums"
+          className="font-dotmatrix text-3xl text-foreground tabular-nums animate-[s02-fade-in_180ms_var(--ease-snappy)] motion-reduce:animate-none"
         >
           {percent}%
         </span>
         <Badge
+          key={verdict}
           variant="secondary"
-          className={cn("font-dotmatrix text-[0.65rem]", config.badgeClassName)}
+          className={cn(
+            "font-dotmatrix text-[0.65rem] transition-colors duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none animate-[s02-fade-in_180ms_var(--ease-snappy)] motion-reduce:animate-none",
+            config.badgeClassName,
+          )}
         >
           {config.label}
         </Badge>
@@ -116,7 +121,10 @@ function SimilarityMeter({
       >
         <ProgressTrack className="h-2.5">
           <ProgressIndicator
-            className={cn(config.fillClassName, "motion-reduce:transition-none [&>span]:hidden")}
+            className={cn(
+              config.fillClassName,
+              "transition-[width,background-color] duration-[var(--duration-layout)] ease-[var(--ease-smooth)] motion-reduce:transition-none [&>span]:hidden",
+            )}
           />
         </ProgressTrack>
       </ProgressPrimitive.Root>

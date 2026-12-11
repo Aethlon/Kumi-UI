@@ -28,10 +28,30 @@ describe("WatchlistCard", () => {
     expect(screen.getByRole("button", { name: "Watch p95 latency" }).getAttribute("aria-pressed")).toBe("false")
   })
 
-  it("crosses into breach from the interactive example", () => {
-    render(<WatchlistCardExample />)
-    fireEvent.click(screen.getByRole("button", { name: "Increase value" }))
-    fireEvent.click(screen.getByRole("button", { name: "Increase value" }))
+  it("moves status OK -> WARNING -> BREACHED as the value crosses the limit", () => {
+    const { container, rerender } = render(
+      <WatchlistCard label="p95 latency" value={100} unit="ms" threshold={800} />,
+    )
+    const root = container.querySelector('[data-slot="watchlist-card"]')
+    expect(root?.getAttribute("data-status")).toBe("ok")
+    expect(screen.getByText("OK")).toBeTruthy()
+
+    rerender(<WatchlistCard label="p95 latency" value={760} unit="ms" threshold={800} />)
+    expect(root?.getAttribute("data-status")).toBe("warning")
+    expect(screen.getByText("WARNING")).toBeTruthy()
+
+    rerender(<WatchlistCard label="p95 latency" value={842} unit="ms" threshold={800} />)
+    expect(root?.getAttribute("data-status")).toBe("breached")
     expect(screen.getByText("BREACHED")).toBeTruthy()
+  })
+
+  it("renders the living example in the warning band and toggles watching", () => {
+    render(<WatchlistCardExample />)
+    expect(screen.getByText("760")).toBeTruthy()
+    expect(screen.getByText("WARNING")).toBeTruthy()
+    const toggle = screen.getByRole("button", { name: "Stop watching p95 latency" })
+    expect(toggle.className).toContain("size-11")
+    fireEvent.click(toggle)
+    expect(screen.getByRole("button", { name: "Watch p95 latency" }).getAttribute("aria-pressed")).toBe("false")
   })
 })

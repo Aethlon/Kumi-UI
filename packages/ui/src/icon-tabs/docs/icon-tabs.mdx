@@ -46,6 +46,12 @@ import {
 - Full tablist semantics: `role="tablist"`, `aria-selected`, roving tabindex, arrow/Home/End keys with activation on focus, disabled tabs skipped.
 - Icons are decorative (`aria-hidden`); keep `focus-visible` rings intact.
 
+## Motion
+
+- Triggers tween background/colour over 200ms `--ease-snappy`, depress with `active:scale-[0.98]`, and reach a 44px touch target below `sm` (desktop keeps the compact square sizes).
+- The active panel crossfades in with `s02-pop-in` when it becomes active (`data-active`), instead of snapping; the sliding indicator comes from the Tabs primitive.
+- Under `prefers-reduced-motion` the panel pop and press scale collapse to the end state; roving tabindex and arrow-key activation are unchanged.
+
 ## Do / Don't
 
 - Do keep icon tabs to 3–5 destinations with universally understood glyphs.

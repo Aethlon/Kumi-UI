@@ -68,18 +68,46 @@ interface DeletedPreset {
 
 /* Applying is single-select, so the active preset reads at a glance. Deleting
    parks the card with an undo affordance instead of dropping it outright. */
+function prefersReducedMotion() {
+  return (
+    typeof window !== "undefined" &&
+    typeof window.matchMedia === "function" &&
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches
+  )
+}
+
 export function PresetCardExample() {
   const [presets, setPresets] = React.useState<PresetData[]>(initialPresets)
   const [appliedId, setAppliedId] = React.useState<string | null>(null)
   const [deleted, setDeleted] = React.useState<DeletedPreset | null>(null)
   const [status, setStatus] = React.useState("No preset applied")
+  const [paused, setPaused] = React.useState(false)
+  const [stopped, setStopped] = React.useState(false)
+
+  /* Living example: apply each preset in turn every 2.6s, pausing on
+     hover/focus. Any interaction hands the demo over permanently — the
+     handlers below all stop the loop before applying their change. */
+  React.useEffect(() => {
+    if (paused || stopped || prefersReducedMotion()) return
+    const timer = window.setInterval(() => {
+      setAppliedId((current) => {
+        const index = initialPresets.findIndex((preset) => preset.id === current)
+        const next = initialPresets[(index + 1) % initialPresets.length]
+        if (next) setStatus(`Applied · ${next.name}`)
+        return next?.id ?? null
+      })
+    }, 2600)
+    return () => window.clearInterval(timer)
+  }, [paused, stopped])
 
   function applyPreset(preset: PresetData, next: boolean) {
+    setStopped(true)
     setAppliedId(next ? preset.id : null)
     setStatus(next ? `Applied · ${preset.name}` : `Removed · ${preset.name}`)
   }
 
   function duplicatePreset(preset: PresetData) {
+    setStopped(true)
     setPresets((current) => [
       ...current,
       {
@@ -92,6 +120,7 @@ export function PresetCardExample() {
   }
 
   function deletePreset(preset: PresetData) {
+    setStopped(true)
     const index = presets.findIndex((item) => item.id === preset.id)
     setDeleted(index >= 0 ? { preset, index } : null)
     setPresets((current) => current.filter((item) => item.id !== preset.id))
@@ -102,6 +131,7 @@ export function PresetCardExample() {
   }
 
   function undoDelete() {
+    setStopped(true)
     if (!deleted) return
     setPresets((current) => {
       const next = [...current]
@@ -113,7 +143,15 @@ export function PresetCardExample() {
   }
 
   return (
-    <div className="flex w-full max-w-sm flex-col gap-3 p-2">
+    <div
+      className="flex w-full max-w-sm flex-col gap-3 p-2"
+      onMouseEnter={() => setPaused(true)}
+      onMouseLeave={() => setPaused(false)}
+      onFocus={() => setPaused(true)}
+      onBlur={(event) => {
+        if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setPaused(false)
+      }}
+    >
       <p
         aria-live="polite"
         className="font-dotmatrix text-[0.65rem] tracking-widest text-muted-foreground uppercase"
@@ -135,9 +173,10 @@ export function PresetCardExample() {
             onApply={(next) => applyPreset(preset, next)}
             defaultEnabled={preset.defaultEnabled ?? true}
             toggleLabel="Auto-apply"
-            onEnabledChange={(next) =>
+            onEnabledChange={(next) => {
+              setStopped(true)
               setStatus(`${next ? "Auto-apply on" : "Auto-apply off"} · ${preset.name}`)
-            }
+            }}
             onDuplicate={() => duplicatePreset(preset)}
             onDelete={() => deletePreset(preset)}
           />
@@ -160,7 +199,7 @@ export function PresetCardExample() {
             variant="secondary"
             size="sm"
             onClick={undoDelete}
-            className="min-h-10 shrink-0 sm:min-h-8"
+            className="min-h-11 shrink-0 sm:min-h-8"
           >
             Undo
           </Button>

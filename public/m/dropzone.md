@@ -32,10 +32,9 @@ export default function DropzoneDemo() {
 
 ## Motion
 
-- Focus and hover transitions run at duration-micro with ease-snappy; invalid state swaps the ring, not the layout.
-- No layout shift on state change — color and shadow only.
-- prefers-reduced-motion is honoured globally, so motion collapses for users who request it.
-- Transitions are eased tweens only — never spring physics.
+- The drop area tweens background/border/transform over 200ms `--ease-snappy` (press `active:scale-[0.99]`, drag-over marked with `data-drag-over`); file rows stage in with `s02-list-in` and the progress fill tweens.
+- Every status is a printed word beside its dot — `DONE` (emerald), `UPLOADING n%` (sky), `FAILED` (rose) — never colour alone. Retry/remove are at least 44px on touch widths and rows stay inside 390px.
+- The example autoplays a calm 2.6s loop advancing one upload 28% → 64% → DONE, pauses on hover/focus, hands over permanently on first interaction, cleans up its timers, and stays static under `prefers-reduced-motion`.
 
 ## When to use
 

@@ -158,7 +158,10 @@ function PageBuilderBar({
             >
               <span
                 aria-hidden
-                className={cn("size-1.5 shrink-0 rounded-full", saveMeta.dot)}
+                className={cn(
+                  "size-1.5 shrink-0 rounded-full transition-colors duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none",
+                  saveMeta.dot,
+                )}
               />
               <span className="truncate">
                 {saveMeta.label}
@@ -270,7 +273,10 @@ function PageBuilderBar({
           </span>
 
           {currentPublish === "published" ? (
-            <Badge variant="outline" className="shrink-0">
+            <Badge
+              variant="outline"
+              className="s02-pop-in shrink-0 motion-reduce:animate-none"
+            >
               <span aria-hidden className="size-1.5 rounded-full bg-rx-emerald" />
               Live
             </Badge>
@@ -285,6 +291,10 @@ function PageBuilderBar({
             aria-live="polite"
             className="shrink-0 focus-visible:ring-3 focus-visible:ring-ring/50"
           >
+            <span
+              key={currentPublish}
+              className="s02-pop-in inline-flex items-center gap-1.5 motion-reduce:animate-none"
+            >
             {currentPublish === "publishing" ? (
               <>
                 <CircleNotch
@@ -306,6 +316,7 @@ function PageBuilderBar({
                 {publishLabel}
               </>
             )}
+            </span>
           </Button>
         </div>
       </div>

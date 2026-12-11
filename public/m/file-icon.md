@@ -49,6 +49,8 @@ export default function FileIconDemo() {
 - prefers-reduced-motion is honoured globally, so motion collapses for users who request it.
 - Transitions are eased tweens only — never spring physics.
 
+- Tiles carry a short eased press transition and are decorative (aria-hidden); the filename next to them carries the meaning. The example highlights one tile at a time on a 2.6s loop, pausing on hover and staying static under reduced motion.
+
 ## When to use
 
 - IDE surfaces: files, diffs, terminals and logs.

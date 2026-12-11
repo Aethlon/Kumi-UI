@@ -2,7 +2,7 @@ import { cva, type VariantProps } from "class-variance-authority"
 
 /** Strip chrome for the file-tab list. The list scrolls internally. */
 export const codeTabsVariants = cva(
-  "min-w-0 overflow-x-auto text-sm font-normal text-muted-foreground transition-colors duration-200 ease-[var(--ease-snappy)]",
+  "max-w-full min-w-0 overflow-x-auto overscroll-x-contain text-sm font-normal text-muted-foreground transition-colors duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none [scrollbar-width:thin]",
   {
     variants: {
       variant: {
@@ -25,8 +25,8 @@ export const codeTabVariants = cva(
   {
     variants: {
       density: {
-        default: "px-3 py-1.5 text-sm",
-        compact: "px-2 py-1 text-xs",
+        default: "min-h-11 px-3 py-1.5 text-sm",
+        compact: "min-h-11 px-2 py-1 text-xs",
       },
     },
     defaultVariants: { density: "default" },

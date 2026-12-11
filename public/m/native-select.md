@@ -60,3 +60,9 @@ export default function NativeSelectDemo() {
 
 - [`slider`](#/docs/slider) — Slider
 - [`calendar`](#/docs/calendar) — Calendar
+
+## Micro-interactions
+
+- The select is 44px tall (both sizes) and presses at scale(0.99) over 150ms (`--ease-snappy`); hover/focus equivalents always accompany press feedback.
+- The chevron rotates 180° over 200ms while the select has focus (`group-focus-within`), so the open state reads without relying on the native menu.
+- The example autoplays a calm 2.6s loop through the relay channels with a printed `CHANNEL / …` readout; it pauses on hover/focus, hands over permanently on interaction, and stays static under `prefers-reduced-motion`.

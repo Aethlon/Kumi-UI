@@ -19,6 +19,13 @@ describe("MaskEditor", () => {
     expect(container.querySelector('[data-mode="original"]')).toBeTruthy()
   })
 
+  it("hands the example over on a mode pick", () => {
+    const { container } = render(<Example />)
+    fireEvent.click(screen.getByRole("button", { name: "Show mask view" }))
+    expect(container.querySelector('[data-mode="mask"]')).toBeTruthy()
+    expect(screen.getByText(/MASK ·/)).toBeTruthy()
+  })
+
   it("inverts the mask with the switch", () => {
     render(<MaskEditor />)
     fireEvent.click(screen.getByRole("switch"))

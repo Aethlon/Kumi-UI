@@ -33,6 +33,7 @@ function MessageRow({
     <div
       data-slot="message-row"
       data-align={align}
+      data-has-footer={footer ? true : undefined}
       className={cn(messageRowVariants({ variant }), className)}
       {...props}
     >
@@ -42,10 +43,13 @@ function MessageRow({
         )}
         <MessageContent>
           {author || time ? (
-            <MessageHeader>
-              {author ? <span className="text-foreground/80">{author}</span> : null}
-              {author && time ? <span aria-hidden>·</span> : null}
-              {time ? <span className="font-dotmatrix">{time}</span> : null}
+            /* Keyed by author+time: a header change fades instead of snapping;
+               reduced motion collapses it instantly. Long senders truncate
+               instead of pushing the timestamp off a 390px screen. */
+            <MessageHeader key={`${author ?? ""}:${time ?? ""}`} className="min-w-0 s02-overlay-in">
+              {author ? <span className="min-w-0 truncate text-foreground/80">{author}</span> : null}
+              {author && time ? <span aria-hidden className="shrink-0">·</span> : null}
+              {time ? <span className="shrink-0 font-dotmatrix tabular-nums">{time}</span> : null}
             </MessageHeader>
           ) : null}
           <Bubble

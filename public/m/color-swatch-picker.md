@@ -22,6 +22,11 @@ Swatches mapped to semantic brand and rx telemetry tokens — never raw hex.
 
 Options are real buttons/selects with a labelled group (`radiogroup` where applicable), roving tabindex with Arrow/Home/End keys on grids, slider arrow keys on thumbs, and the standard focus-visible ring. State is never color alone — selected options carry `aria-checked` and a dotmatrix readout announces the value. Transitions collapse under `prefers-reduced-motion`.
 
+## Motion & touch
+
+- Swatches are 44px (`size-11`) touch targets that press at `active:scale-[0.98]`; the selected check pops in with `s02-check-pop` while `aria-checked` and the dotmatrix readout carry the state in words.
+- The example autoplays token colours every 2.6s, pauses on hover/focus, and hands over on first interaction; the disabled picker stays static.
+
 ## Do / don't
 
 - Do keep a visible `label` (or `aria-label`) and the built-in focus rings.

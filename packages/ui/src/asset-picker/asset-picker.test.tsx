@@ -31,6 +31,21 @@ describe("asset-picker", () => {
     expect(screen.getByText(/Confirmed 2: relay-hero\.png, poster-variant\.png/)).toBeTruthy()
   })
 
+  it("contains scroll to its own region", () => {
+    const { container } = render(<Example />)
+    const scroller = container.querySelector(".overscroll-contain")
+    expect(scroller).toBeTruthy()
+    expect(scroller?.className).toContain("overflow-y-auto")
+  })
+
+  it("living example is static under reduced motion and hands over on pointer interaction", () => {
+    const { container } = render(<Example />)
+    const stage = container.querySelector("[data-autoplay]")
+    expect(stage?.getAttribute("data-autoplay")).toBe("static")
+    fireEvent.pointerDown(stage as Element)
+    expect(stage?.getAttribute("data-autoplay")).toBe("handed-over")
+  })
+
   it("disables confirm with an empty selection", () => {
     const { assets } = { assets: [] as never[] }
     render(<AssetPicker assets={assets} />)

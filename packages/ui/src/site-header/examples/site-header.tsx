@@ -14,12 +14,61 @@ const items = [
   { id: "agents", label: "Agents", href: "/agents" },
 ]
 
+/* Living preview: a calm autoplay of the active route (the header meta and
+   nav highlight follow). It pauses on hover/focus, hands over permanently on
+   the first user interaction, and stays static under prefers-reduced-motion.
+   The mobile menu toggle remains fully user-driven below `md`. */
+function useLivingLoop(step: () => void, intervalMs = 2600) {
+  const stepRef = React.useRef(step)
+  stepRef.current = step
+  const [paused, setPaused] = React.useState(false)
+  const [engaged, setEngaged] = React.useState(false)
+  const [reduced, setReduced] = React.useState(false)
+
+  React.useEffect(() => {
+    const query = window.matchMedia?.("(prefers-reduced-motion: reduce)")
+    if (!query) return
+    const sync = () => setReduced(query.matches)
+    sync()
+    query.addEventListener?.("change", sync)
+    return () => query.removeEventListener?.("change", sync)
+  }, [])
+
+  React.useEffect(() => {
+    if (paused || engaged || reduced) return
+    const timer = window.setInterval(() => stepRef.current(), intervalMs)
+    return () => window.clearInterval(timer)
+  }, [paused, engaged, reduced, intervalMs])
+
+  const handOver = () => setEngaged(true)
+
+  return {
+    handOver,
+    loopProps: {
+      "data-autoplay": engaged ? "handed-over" : reduced ? "static" : paused ? "paused" : "on",
+      onPointerEnter: () => setPaused(true),
+      onPointerLeave: () => setPaused(false),
+      onFocusCapture: () => setPaused(true),
+      onBlurCapture: () => setPaused(false),
+      onPointerDown: handOver,
+      onKeyDown: (event: React.KeyboardEvent) => {
+        if (event.key !== "Tab") handOver()
+      },
+    },
+  }
+}
+
 export function SiteHeaderExample() {
   const [current, setCurrent] = React.useState("docs")
   const [menuOpen, setMenuOpen] = React.useState(false)
+  const routeRef = React.useRef(1)
+  const loop = useLivingLoop(() => {
+    routeRef.current = (routeRef.current + 1) % items.length
+    setCurrent(items[routeRef.current].id)
+  })
 
   return (
-    <div className="grid w-full gap-3">
+    <div {...loop.loopProps} className="grid w-full gap-3">
       <SiteHeader
         sticky={false}
         brandHref="/"
@@ -37,6 +86,7 @@ export function SiteHeaderExample() {
             onNavigate={(item, event) => {
               event.preventDefault()
               setCurrent(item.id)
+              routeRef.current = items.findIndex((entry) => entry.id === item.id)
             }}
           />
         }

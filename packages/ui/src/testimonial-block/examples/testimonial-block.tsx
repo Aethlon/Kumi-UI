@@ -2,7 +2,6 @@ import * as React from "react"
 
 import { TestimonialBlock } from "@kumi/ui/testimonial-block"
 import type { Testimonial } from "@kumi/ui/testimonial-block"
-import { cn } from "@kumi/utils"
 
 function svgDataUri(markup: string) {
   return `data:image/svg+xml;utf8,${encodeURIComponent(markup)}`
@@ -42,71 +41,69 @@ const TESTIMONIALS: Testimonial[] = [
   },
 ]
 
-type Layout = "grid" | "list"
+/* Living preview: a calm autoplay of the primary state change. It pauses on
+   hover/focus, hands over permanently on the first user interaction, and
+   stays static under prefers-reduced-motion. */
+function useLivingLoop(step: () => void, intervalMs = 2600) {
+  const stepRef = React.useRef(step)
+  stepRef.current = step
+  const [paused, setPaused] = React.useState(false)
+  const [engaged, setEngaged] = React.useState(false)
+  const [reduced, setReduced] = React.useState(false)
 
-function toggleClassName() {
-  return cn(
-    "rounded-lg border border-border/35 bg-card px-2.5 py-1 text-xs font-normal text-muted-foreground transition-[background-color,color,border-color] duration-150 ease-[var(--ease-snappy)] outline-none hover:bg-accent hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 motion-reduce:transition-none aria-pressed:border-brand/60 aria-pressed:bg-muted aria-pressed:text-foreground",
-  )
+  React.useEffect(() => {
+    const query = window.matchMedia?.("(prefers-reduced-motion: reduce)")
+    if (!query) return
+    const sync = () => setReduced(query.matches)
+    sync()
+    query.addEventListener?.("change", sync)
+    return () => query.removeEventListener?.("change", sync)
+  }, [])
+
+  React.useEffect(() => {
+    if (paused || engaged || reduced) return
+    const timer = window.setInterval(() => stepRef.current(), intervalMs)
+    return () => window.clearInterval(timer)
+  }, [paused, engaged, reduced, intervalMs])
+
+  const handOver = () => setEngaged(true)
+
+  return {
+    loopProps: {
+      "data-autoplay": engaged
+        ? "handed-over"
+        : reduced
+          ? "static"
+          : paused
+            ? "paused"
+            : "on",
+      onPointerEnter: () => setPaused(true),
+      onPointerLeave: () => setPaused(false),
+      onFocusCapture: () => setPaused(true),
+      onBlurCapture: () => setPaused(false),
+      onPointerDown: handOver,
+      onKeyDown: (event: React.KeyboardEvent) => {
+        if (event.key !== "Tab") handOver()
+      },
+    },
+  }
 }
 
 export default function TestimonialBlockExample() {
-  const [layout, setLayout] = React.useState<Layout>("grid")
-  const [highlightedId, setHighlightedId] = React.useState<string | undefined>("maya")
+  const [index, setIndex] = React.useState(0)
+  const loop = useLivingLoop(
+    () => setIndex((current) => (current + 1) % TESTIMONIALS.length),
+  )
+  const highlighted = TESTIMONIALS[index % TESTIMONIALS.length]
 
   return (
-    <div className="flex w-full flex-col gap-4">
-      <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
-        <div className="flex items-center gap-2">
-          <span className="font-dotmatrix text-[0.65rem] tracking-widest text-muted-foreground uppercase">
-            Layout
-          </span>
-          <button
-            type="button"
-            aria-pressed={layout === "grid"}
-            onClick={() => setLayout("grid")}
-            className={toggleClassName()}
-          >
-            Grid
-          </button>
-          <button
-            type="button"
-            aria-pressed={layout === "list"}
-            onClick={() => setLayout("list")}
-            className={toggleClassName()}
-          >
-            List
-          </button>
-        </div>
-        <div className="flex items-center gap-2">
-          <span className="font-dotmatrix text-[0.65rem] tracking-widest text-muted-foreground uppercase">
-            Featured
-          </span>
-          {TESTIMONIALS.map((testimonial) => {
-            const firstName = testimonial.name.split(" ")[0]
-            const active = highlightedId === testimonial.id
-            return (
-              <button
-                key={testimonial.id}
-                type="button"
-                aria-pressed={active}
-                onClick={() => setHighlightedId(active ? undefined : testimonial.id)}
-                className={toggleClassName()}
-              >
-                {firstName}
-              </button>
-            )
-          })}
-        </div>
-      </div>
-
+    <div {...loop.loopProps} className="flex w-full flex-col">
       <TestimonialBlock
         eyebrow="Customer stories"
         title="Teams that run calmer"
         description="Static quotes, star ratings, and the people behind them — no carousel, no marquee."
         testimonials={TESTIMONIALS}
-        layout={layout}
-        highlightedId={highlightedId}
+        highlightedId={highlighted?.id}
       />
     </div>
   )

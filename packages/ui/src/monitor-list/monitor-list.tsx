@@ -82,7 +82,7 @@ const STATUS_TEXT: Record<MonitorListStatus, string> = {
 }
 
 const CHIP =
-  "inline-flex h-7 items-center rounded-lg border border-border/35 px-2.5 text-xs font-normal transition-colors duration-150 ease-[var(--ease-snappy)] outline-none focus-visible:ring-3 focus-visible:ring-ring/50 motion-reduce:transition-none"
+  "inline-flex min-h-11 items-center rounded-lg border border-border/35 px-2.5 text-xs font-normal transition-[background-color,color,transform] duration-150 ease-[var(--ease-snappy)] outline-none active:scale-[0.98] focus-visible:ring-3 focus-visible:ring-ring/50 motion-reduce:transition-none sm:min-h-7"
 
 function MonitorList({
   title = "Monitors",
@@ -150,7 +150,10 @@ function MonitorList({
           {monitors.length === 0 ? "No monitors configured yet." : "No monitors in this state."}
         </p>
       ) : (
-        <ul className="divide-y divide-border/35 rounded-lg border border-border/35 bg-muted/20">
+        <ul
+          key={activeFilter}
+          className="s02-list-in divide-y divide-border/35 rounded-lg border border-border/35 bg-muted/20"
+        >
           {visible.map((monitor) => (
             <li
               key={monitor.id}
@@ -158,7 +161,13 @@ function MonitorList({
               data-status={monitor.status}
               className="flex min-w-0 items-center gap-3 px-3 py-2.5 transition-colors duration-150 ease-[var(--ease-snappy)] hover:bg-accent/60 motion-reduce:transition-none"
             >
-              <span aria-hidden className={cn("size-2 shrink-0 rounded-full", STATUS_DOT[monitor.status])} />
+              <span
+                aria-hidden
+                className={cn(
+                  "size-2 shrink-0 rounded-full transition-colors duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none",
+                  STATUS_DOT[monitor.status],
+                )}
+              />
               <span className="flex min-w-0 flex-1 flex-col">
                 <span className="truncate text-sm font-normal text-foreground">{monitor.name}</span>
                 <span className="truncate font-dotmatrix text-xs text-muted-foreground">

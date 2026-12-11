@@ -50,8 +50,10 @@ function WorkerView({
           <Robot size={16} weight="light" aria-hidden="true" className="shrink-0 text-brand" />
           <span className="truncate">{title}</span>
         </p>
-        <p className="font-dotmatrix text-xs text-muted-foreground tabular-nums">
-          {onlineCount}/{workers.length} ONLINE
+        <p className="font-dotmatrix text-xs text-muted-foreground tabular-nums" aria-live="polite">
+          <span key={`${onlineCount}/${workers.length}`} className="s02-check-pop inline-block">
+            {onlineCount}/{workers.length} ONLINE
+          </span>
         </p>
       </div>
 
@@ -60,7 +62,7 @@ function WorkerView({
           {emptyLabel}
         </p>
       ) : (
-        <ul className="flex flex-col gap-2">
+        <ul className="s02-list-in flex flex-col gap-2">
           {workers.map((worker) => {
             const status: WorkerViewStatus = worker.status ?? "idle"
             const load = Math.min(100, Math.max(0, Math.round(worker.load)))
@@ -76,12 +78,17 @@ function WorkerView({
               <li
                 key={worker.id}
                 data-worker={worker.id}
-                className="flex flex-col gap-2 rounded-lg border border-border/35 bg-muted/40 px-3 py-2.5"
+                data-status={status}
+                className="flex flex-col gap-2 rounded-lg border border-border/35 bg-muted/40 px-3 py-2.5 transition-colors duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none"
               >
                 <div className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1">
                   <span
                     aria-hidden="true"
-                    className={cn("size-1.5 shrink-0 rounded-full", STATUS_DOT[status])}
+                    className={cn(
+                      "size-1.5 shrink-0 rounded-full transition-colors duration-200 ease-[var(--ease-snappy)]",
+                      STATUS_DOT[status],
+                      status === "busy" && "motion-safe:animate-pulse",
+                    )}
                   />
                   <span className="min-w-0 flex-1 truncate text-sm text-foreground">
                     {worker.name}
@@ -90,15 +97,18 @@ function WorkerView({
                     <span className="truncate text-xs text-muted-foreground">{worker.role}</span>
                   ) : null}
                   <Badge
+                    key={status}
                     variant="outline"
-                    className={cn("font-dotmatrix text-xs", STATUS_TONE[status])}
+                    className={cn("font-dotmatrix text-xs transition-colors duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none", STATUS_TONE[status])}
                   >
-                    {STATUS_LABEL[status]}
+                    <span className="s02-check-pop inline-block">{STATUS_LABEL[status]}</span>
                   </Badge>
                 </div>
                 <div className="flex flex-wrap items-baseline gap-x-3 gap-y-0.5">
                   <span className="font-dotmatrix text-xs text-foreground tabular-nums">
-                    LOAD {load}%
+                    <span key={load} className="s02-check-pop inline-block">
+                      LOAD {load}%
+                    </span>
                   </span>
                   {worker.tasks !== undefined ? (
                     <span className="font-dotmatrix text-xs text-muted-foreground tabular-nums">

@@ -1,7 +1,7 @@
 import { cva, type VariantProps } from "class-variance-authority"
 
 export const inputPrefixVariants = cva(
-  "relative flex w-full min-w-0 items-center transition-colors duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none [&>input]:flex-1 [&>input]:pl-9",
+  "group/input-prefix relative flex w-full min-w-0 items-center transition-[background-color,border-color,color] duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none [&>input]:flex-1 [&>input]:pl-9",
   {
     variants: {
       size: {

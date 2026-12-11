@@ -53,7 +53,7 @@ function FallbackChain({
       </div>
 
       {models.length > 0 ? (
-        <div className="w-full overflow-x-auto pb-1">
+        <div className="w-full overflow-x-auto overscroll-contain pb-1">
           <div className="flex min-w-[32rem] items-stretch gap-2">
             {models.map((model, index) => (
               <div key={`${model.name}-${index}`} className="contents">
@@ -73,8 +73,9 @@ function FallbackChain({
                 <div
                   data-status={model.status}
                   data-active={index === okIndex || undefined}
+                  style={{ animationDelay: `${Math.min(index * 60, 240)}ms` }}
                   className={cn(
-                    "flex w-40 shrink-0 flex-col gap-2 rounded-xl bg-muted/50 p-3",
+                    "s02-overlay-in flex w-40 shrink-0 flex-col gap-2 rounded-xl bg-muted/50 p-3 transition-colors duration-150 ease-[var(--ease-snappy)] motion-reduce:transition-none",
                     model.status === "skipped" && "opacity-60",
                     index === okIndex && "bg-brand/10 ring-1 ring-brand/50",
                   )}
@@ -102,14 +103,19 @@ function FallbackChain({
                       {model.detail}
                     </p>
                   ) : null}
-                  <p className="mt-auto font-dotmatrix text-xs text-muted-foreground">
+                  <p className="mt-auto flex flex-wrap items-baseline gap-x-2 font-dotmatrix text-xs text-muted-foreground">
                     {model.latency !== undefined ? (
-                      `${model.latency.toLocaleString()} ms`
-                    ) : (
-                      <span className={cn(model.status === "ok" && "text-brand")}>
-                        {STATUS_LABEL[model.status]}
-                      </span>
-                    )}
+                      <span>{model.latency.toLocaleString()} ms</span>
+                    ) : null}
+                    <span
+                      className={cn(
+                        model.status === "ok" && "text-brand",
+                        model.status === "failed" && "text-rx-rose",
+                        model.status === "skipped" && "text-muted-foreground",
+                      )}
+                    >
+                      {STATUS_LABEL[model.status]}
+                    </span>
                   </p>
                 </div>
               </div>
@@ -123,7 +129,10 @@ function FallbackChain({
                   aria-hidden
                   className="shrink-0 self-center text-brand"
                 />
-                <div className="flex w-40 shrink-0 flex-col gap-2 rounded-xl bg-brand/10 p-3 ring-1 ring-brand/50">
+                <div
+                  style={{ animationDelay: `${Math.min((okIndex + 1) * 60, 240)}ms` }}
+                  className="s02-overlay-in flex w-40 shrink-0 flex-col gap-2 rounded-xl bg-brand/10 p-3 ring-1 ring-brand/50"
+                >
                   <div className="flex items-center justify-between gap-2">
                     <span className="font-dotmatrix text-xs text-brand">OK</span>
                     <CheckCircle size={18} weight="light" aria-hidden className="shrink-0 text-brand" />

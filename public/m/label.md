@@ -42,6 +42,10 @@ export default function LabelDemo() {
 - prefers-reduced-motion is honoured globally, so motion collapses for users who request it.
 - Transitions are eased tweens only — never spring physics.
 
+## Interaction
+
+- Colour and opacity tween with `--ease-snappy` (150ms) when the paired control is focused, disabled (`group-data-[disabled=true]`) or peer-disabled, collapsing to the end state under reduced motion.
+
 ## When to use
 
 - Settings, auth, agent configuration and search.

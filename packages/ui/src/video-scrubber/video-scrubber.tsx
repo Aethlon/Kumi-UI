@@ -71,7 +71,13 @@ function VideoScrubber({
   }
 
   return (
-    <div data-slot="video-scrubber" className={cn(videoScrubberVariants({ variant, size }), className)} {...props}>
+    <div
+      data-slot="video-scrubber"
+      data-position={Math.round(position)}
+      data-active-frame={activeIndex}
+      className={cn(videoScrubberVariants({ variant, size }), className)}
+      {...props}
+    >
       <div className="flex min-w-0 items-baseline justify-between gap-3">
         <p className="flex min-w-0 items-center gap-2 text-sm font-normal text-foreground">
           <FilmStrip size={16} weight="light" aria-hidden className="shrink-0 text-brand" />
@@ -86,14 +92,13 @@ function VideoScrubber({
         <div
           role="group"
           aria-label="Video frames"
-          className="flex gap-1.5 overflow-x-auto pb-1 focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none"
+          className="flex gap-1.5 overflow-x-auto overscroll-contain pb-1 focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none"
           tabIndex={0}
         >
           {frames.map((frame, index) => {
             const time = frameTime(frame, index)
             const label = `${frame.label ?? `Frame ${index + 1}`} at ${formatTime(time)}`
             const isActive = index === activeIndex
-            const hueMix = 12 + ((index * 37) % 60)
             return (
               <button
                 key={frame.id ?? `${index}-${label}`}
@@ -113,21 +118,19 @@ function VideoScrubber({
                   onFrameHover?.(frame, index)
                 }}
                 onBlur={() => setHovered(null)}
+                onMouseLeave={() => setHovered((current) => (current === index ? null : current))}
                 onClick={() => setPosition(time)}
+                style={{ animationDelay: `${Math.min(index * 30, 90)}ms` }}
                 className={cn(
-                  "relative aspect-video w-24 shrink-0 overflow-hidden rounded-lg border border-border/35 transition-[border-color,opacity,transform] duration-150 ease-[var(--ease-snappy)] hover:-translate-y-0.5 hover:opacity-90 focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none disabled:pointer-events-none disabled:opacity-50 motion-reduce:transform-none sm:w-28",
+                  "relative aspect-video min-h-11 w-24 shrink-0 overflow-hidden rounded-lg border border-border/35 transition-[border-color,opacity,transform] duration-150 ease-[var(--ease-snappy)] hover:-translate-y-0.5 hover:opacity-90 focus-visible:-translate-y-0.5 focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none active:scale-[0.98] disabled:pointer-events-none disabled:opacity-50 motion-safe:[animation:s02-fade-in_200ms_var(--ease-smooth)_both] motion-reduce:transform-none motion-reduce:animate-none motion-reduce:active:scale-100 sm:w-28",
                   isActive ? "border-brand ring-2 ring-brand/40" : "bg-muted",
                 )}
               >
                 {frame.src ? (
                   <img src={frame.src} alt={frame.alt ?? ""} className="size-full object-cover" />
                 ) : (
-                  <span
-                    aria-hidden
-                    className="flex size-full items-center justify-center"
-                    style={{ background: `color-mix(in oklab, var(--brand) ${hueMix}%, var(--muted))` }}
-                  >
-                    <FilmStrip size={20} weight="light" className="text-background/80" />
+                  <span aria-hidden className="flex size-full items-center justify-center bg-muted text-muted-foreground">
+                    <FilmStrip size={20} weight="light" />
                   </span>
                 )}
                 <span className="absolute right-1 bottom-1 rounded-sm bg-background/85 px-1 font-dotmatrix text-[0.625rem] text-foreground tabular-nums">
@@ -152,9 +155,16 @@ function VideoScrubber({
       </div>
 
       <p aria-live="polite" className="truncate font-dotmatrix text-xs text-muted-foreground tabular-nums">
-        {shownFrame
-          ? `${shownFrame.label ?? `Frame ${shownIndex + 1}`} - ${formatTime(frameTime(shownFrame, shownIndex))}`
-          : "No frames"}
+        {shownFrame ? (
+          <span
+            key={shownIndex}
+            className="inline-block motion-safe:[animation:s02-item-in_200ms_var(--ease-snappy)_both] motion-reduce:animate-none"
+          >
+            {`${shownFrame.label ?? `Frame ${shownIndex + 1}`} - ${formatTime(frameTime(shownFrame, shownIndex))}`}
+          </span>
+        ) : (
+          "No frames"
+        )}
       </p>
 
       {children}

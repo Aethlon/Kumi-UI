@@ -34,4 +34,13 @@ describe("DurationInput", () => {
     fireEvent.change(screen.getByLabelText("Hours"), { target: { value: "5" } })
     expect(onValueChange).not.toHaveBeenCalled()
   })
+
+  it("gives every segment a 44px mobile target and pairs the readout dot with printed totals", () => {
+    const { container } = render(<DurationInput label="Session length" defaultValue={5400} />)
+    for (const label of ["Hours", "Minutes", "Seconds"]) {
+      expect((screen.getByLabelText(label) as HTMLInputElement).className).toContain("min-h-11")
+    }
+    expect(container.innerHTML).toContain("bg-rx-sky")
+    expect(screen.getByText(/1h 30m 0s/).textContent).toContain("5400s")
+  })
 })

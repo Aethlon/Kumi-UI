@@ -12,7 +12,7 @@ import { editableGridVariants, type EditableGridVariantProps } from "./editable-
 import type { EditableGridProps, EditableGridRow } from "./editable-grid.types"
 
 const actionButtonClass =
-  "inline-flex items-center gap-1.5 rounded-md px-2 py-1.5 text-sm font-normal transition-colors duration-150 ease-[var(--ease-snappy)] focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-50 motion-reduce:transition-none"
+  "inline-flex min-h-11 items-center gap-1.5 rounded-md px-2.5 py-1.5 text-sm font-normal transition-[color,background-color,transform,opacity] duration-200 ease-[var(--ease-snappy)] focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50 motion-reduce:transition-none"
 
 /**
  * EditableGrid — row-level editing with an explicit lifecycle: Edit swaps a
@@ -121,7 +121,7 @@ function EditableGrid({
               const editing = editingId === row.id
               return (
                 <Fragment key={row.id}>
-                  <TableRow>
+                  <TableRow data-editing={editing || undefined} data-state={editing ? "selected" : undefined}>
                     {columns.map((column) => (
                       <TableCell key={column.key} data-align={column.align === "right" ? "right" : undefined} className={cn(column.align === "center" && "text-center")}>
                         {editing && column.editable !== false ? (
@@ -130,7 +130,7 @@ function EditableGrid({
                             value={draft[column.key] ?? ""}
                             disabled={saving}
                             onChange={(event) => setDraft((current) => ({ ...current, [column.key]: event.target.value }))}
-                            className="h-8 min-h-8 py-1"
+                            className="h-11 min-h-11 py-1 s02-dialog-in"
                           />
                         ) : (
                           <span className="text-foreground">{row.values[column.key] || "\u2014"}</span>
@@ -189,7 +189,7 @@ function EditableGrid({
                   {editing && error ? (
                     <TableRow key={`${row.id}-error`}>
                       <TableCell colSpan={colCount} className="whitespace-normal">
-                        <span role="alert" className="text-destructive">
+                        <span role="alert" className="s02-dialog-in inline-block text-destructive">
                           {error}
                         </span>
                       </TableCell>

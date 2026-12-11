@@ -64,6 +64,10 @@ export function SpecTableExample() {
 - prefers-reduced-motion is honoured globally, so motion collapses for users who request it.
 - Transitions are eased tweens only — never spring physics.
 
+## Interaction
+
+- Rows with a note expand through a grid-rows tween (0fr to 1fr, inert and aria-hidden while closed) driven by the toggle button, which carries aria-expanded, a 44px touch target on small screens, press feedback and a focus ring.
+
 ## When to use
 
 - Dashboards, tables and status readouts.

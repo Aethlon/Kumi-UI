@@ -15,12 +15,12 @@ export const segmentedTabsListVariants = cva(
 )
 
 export const segmentedTabsTriggerVariants = cva(
-  "inline-flex flex-1 items-center justify-center gap-1.5 rounded-md font-normal whitespace-nowrap transition-[color,background-color] duration-200 ease-[var(--ease-snappy)] focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none",
+  "inline-flex flex-1 items-center justify-center gap-1.5 rounded-md font-normal whitespace-nowrap transition-[color,background-color,transform] duration-200 ease-[var(--ease-snappy)] focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none active:scale-[0.98] motion-reduce:transition-none",
   {
     variants: {
       size: {
-        sm: "h-6 px-2 text-xs",
-        md: "h-7 px-2.5 text-sm",
+        sm: "min-h-11 px-2 text-xs sm:min-h-7",
+        md: "min-h-11 px-2.5 text-sm sm:min-h-9",
       },
     },
     defaultVariants: { size: "md" },

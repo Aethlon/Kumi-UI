@@ -38,6 +38,12 @@ Known kinds (person, org/organization, place, product, event, concept) reuse the
 - The readout is `aria-live="polite"` and states relations in words.
 - The chart scrolls sideways at 390px; transitions collapse under `prefers-reduced-motion`.
 
+## Motion & touch
+
+- The graph stages in once (`s02-dialog-in`); node and edge emphasis tweens over 200ms `--ease-snappy`, legend chips are at least 44px tall, and focused nodes get a visible ring stroke plus the enlarged active node and spoken readout.
+- Kind colours always pair with printed kind words in the legend and readout. The graph scrolls sideways at 390px and transitions collapse under reduced motion.
+- The example autoplays node selection every 2.6s, pauses on hover/focus, hands over permanently on interaction, and stays static under `prefers-reduced-motion`.
+
 ## When to use
 
 - Small knowledge bases where edge labels and kinds matter.

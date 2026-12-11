@@ -75,7 +75,7 @@ function PulseCard({
             aria-label={pulsing ? "Stop pulse" : "Start pulse"}
             aria-pressed={pulsing}
             onClick={toggle}
-            className="inline-flex size-8 shrink-0 items-center justify-center rounded-md text-muted-foreground transition-colors duration-200 ease-[var(--ease-snappy)] hover:bg-accent hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none"
+            className="inline-flex size-11 min-h-11 min-w-11 shrink-0 items-center justify-center rounded-md text-muted-foreground transition-[background-color,color,transform] duration-200 ease-[var(--ease-snappy)] hover:bg-accent hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none active:scale-[0.98] motion-reduce:transition-none motion-reduce:active:scale-100"
           >
             {pulsing ? (
               <Pause size={16} weight="light" aria-hidden="true" />
@@ -87,7 +87,10 @@ function PulseCard({
       </div>
 
       <div className="flex flex-wrap items-baseline gap-x-2">
-        <span className="font-dotmatrix text-4xl leading-none text-foreground tabular-nums">
+        <span
+          key={String(value)}
+          className="s02-pop-in font-dotmatrix text-4xl leading-none text-foreground tabular-nums"
+        >
           {formatValue(value, decimals)}
         </span>
         {unit ? <span className="text-sm text-muted-foreground">{unit}</span> : null}

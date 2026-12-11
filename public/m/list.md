@@ -53,6 +53,8 @@ export default function ListDemo() {
 ## Motion
 
 - Row hovers and value changes transition colors at duration-micro; numbers never animate layout.
+- Rows enter once on mount with the shared `s02-list-in` stagger (capped at 290ms). Clickable rows are at least 44px tall, tint on hover, focus and press (`active:bg-accent`), and expose `data-active` alongside `aria-current`; the brand marker bar sweeps in with the smooth ease when a row becomes active.
+- The example rotates the active row every 2.6s, pauses on hover/focus, and hands over permanently on the first row selection.
 - Loading placeholders shimmer quietly — motion signals waiting, it never decorates.
 - prefers-reduced-motion is honoured globally, so motion collapses for users who request it.
 - Transitions are eased tweens only — never spring physics.

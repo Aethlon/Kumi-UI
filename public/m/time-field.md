@@ -43,8 +43,9 @@ Native input attributes (`id`, `name`, `disabled`, `placeholder`, `autoComplete`
 
 ## Motion
 
-- Hover/focus background transitions use `duration-200` with `var(--ease-snappy)`; the valid-state icon uses the token `s02-pop-in` keyframe.
-- No layout shift on state change beyond the hint/error line the consumer opts into.
+- The hint/error line reveals in a staged `grid-template-rows: 0fr → 1fr` tween (200ms, `--ease-snappy`, `data-state` on `time-field-message`) instead of snapping; the valid (`--rx-emerald`) and error icons pop in over 200ms on `time-field-status`, always paired with the printed message.
+- Hover/focus background transitions use `duration-200` with `var(--ease-snappy)`; the field is at least 44px tall on touch screens.
+- Everything collapses to the instant end state under `prefers-reduced-motion`.
 
 ## When to use
 

@@ -2,6 +2,10 @@
 
 A mono textarea for JSON with a Format button, a live valid/invalid badge, and an error readout driven by the real parser. Tab inserts two spaces.
 
+## Interaction
+
+- The valid/invalid/empty badge crossfades on a short fade when the parse result changes, the error line reveals on a staged grid-rows tween, and the emerald “Parses cleanly” indicator (dot plus printed words) fades in only for valid JSON.
+
 ## When to use
 
 - Use it for config payloads, API previews, and seed data where validity matters.

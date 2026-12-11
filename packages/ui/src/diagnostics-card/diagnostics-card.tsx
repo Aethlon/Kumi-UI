@@ -98,7 +98,7 @@ function DiagnosticsCard({
           type="button"
           disabled={disabled || running || checks.length === 0}
           onClick={run}
-          className="inline-flex shrink-0 items-center gap-1.5 rounded-md border border-border/35 bg-background px-2.5 py-1.5 text-sm text-foreground transition-colors duration-200 ease-[var(--ease-snappy)] hover:bg-accent focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none disabled:pointer-events-none disabled:opacity-50"
+          className="inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-md border border-border/35 bg-background px-3 py-1.5 text-sm text-foreground transition-[color,background-color,transform,opacity] duration-200 ease-[var(--ease-snappy)] hover:bg-accent focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none active:scale-[0.98] disabled:pointer-events-none disabled:opacity-50 motion-reduce:transition-none"
         >
           <CircleNotch
             size={16}
@@ -115,7 +115,7 @@ function DiagnosticsCard({
           No checks configured.
         </p>
       ) : (
-        <ul className="flex flex-col">
+        <ul className="s02-list-in flex flex-col">
           {checks.map((check) => {
             const status: DiagnosticStatus = running ? "pending" : check.status
             const Icon = STATUS_ICON[status]
@@ -124,14 +124,14 @@ function DiagnosticsCard({
                 key={check.id}
                 data-diagnostic-check={check.id}
                 data-status={status}
-                className="flex items-center justify-between gap-3 border-b border-border/35 py-2 last:border-b-0"
+                className="flex items-center justify-between gap-3 border-b border-border/35 py-2 transition-colors duration-200 ease-[var(--ease-snappy)] last:border-b-0 motion-reduce:transition-none"
               >
                 <span className="flex min-w-0 items-center gap-2">
                   <Icon
                     size={16}
                     weight="light"
                     aria-hidden="true"
-                    className={cn(STATUS_CLASS[status], running && status === "pending" && "animate-spin motion-reduce:animate-none")}
+                    className={cn("transition-[color,opacity,transform] duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none", STATUS_CLASS[status], running && status === "pending" && "animate-spin motion-reduce:animate-none")}
                   />
                   <span className="min-w-0">
                     <span className="block truncate text-sm text-foreground">{check.label}</span>
@@ -140,7 +140,7 @@ function DiagnosticsCard({
                     ) : null}
                   </span>
                 </span>
-                <span className={cn("shrink-0 text-xs", STATUS_CLASS[status])}>
+                <span className={cn("shrink-0 text-xs transition-colors duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none", STATUS_CLASS[status])}>
                   {STATUS_WORD[status]}
                   {status === "pending" && !running ? "…" : ""}
                 </span>

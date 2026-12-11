@@ -34,6 +34,7 @@ function HeadersTable({
     return <p className="text-sm font-normal text-muted-foreground">{emptyText}</p>
   }
   return (
+    <div className="overflow-x-auto overscroll-contain">
     <Table>
       <TableHeader>
         <TableRow>
@@ -54,6 +55,7 @@ function HeadersTable({
         ))}
       </TableBody>
     </Table>
+    </div>
   )
 }
 
@@ -62,7 +64,7 @@ function BodyBlock({ body, emptyText }: { body?: string; emptyText: string }) {
     return <p className="text-sm font-normal text-muted-foreground">{emptyText}</p>
   }
   return (
-    <pre className="overflow-x-auto rounded-lg bg-muted/50 px-3 py-2.5 font-dotmatrix text-xs leading-relaxed text-foreground/90">
+    <pre className="max-h-56 overflow-auto overscroll-contain rounded-lg bg-muted/50 px-3 py-2.5 font-dotmatrix text-xs leading-relaxed text-foreground/90">
       {body}
     </pre>
   )
@@ -125,8 +127,8 @@ function RequestInspector({
       </div>
       <Tabs defaultValue="request">
         <TabsList variant="line">
-          <TabsTrigger value="request">Request</TabsTrigger>
-          <TabsTrigger value="response">Response</TabsTrigger>
+          <TabsTrigger value="request" className="min-h-11">Request</TabsTrigger>
+          <TabsTrigger value="response" className="min-h-11">Response</TabsTrigger>
         </TabsList>
         <TabsContent value="request" className="mt-4">
           <div className="flex flex-col gap-4">

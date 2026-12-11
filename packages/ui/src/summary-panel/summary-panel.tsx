@@ -27,9 +27,28 @@ function SummaryPanel({
     sections.find((section) => section.id === (activeId ?? internalActive)) ??
     sections[0]
 
+  const tabRefs = React.useRef<Array<HTMLButtonElement | null>>([])
+
   function select(id: string) {
     if (activeId === undefined) setInternalActive(id)
     onSectionChange?.(id)
+  }
+
+  function onTabKeyDown(event: React.KeyboardEvent) {
+    const keys = ["ArrowRight", "ArrowLeft", "Home", "End"]
+    if (!keys.includes(event.key)) return
+    const current = sections.findIndex((section) => section.id === activeSection?.id)
+    if (current < 0) return
+    event.preventDefault()
+    let next = current
+    if (event.key === "ArrowRight") next = (current + 1) % sections.length
+    if (event.key === "ArrowLeft") next = (current - 1 + sections.length) % sections.length
+    if (event.key === "Home") next = 0
+    if (event.key === "End") next = sections.length - 1
+    const section = sections[next]
+    if (!section) return
+    select(section.id)
+    tabRefs.current[next]?.focus()
   }
 
   return (
@@ -66,16 +85,21 @@ function SummaryPanel({
           <div
             role="tablist"
             aria-label="Summary sections"
+            onKeyDown={onTabKeyDown}
             className="flex flex-wrap gap-1.5"
           >
-            {sections.map((section) => {
+            {sections.map((section, sectionIndex) => {
               const isActive = section.id === activeSection.id
               const count = section.count ?? section.bullets?.length
               return (
                 <button
                   key={section.id}
+                  ref={(node) => {
+                    tabRefs.current[sectionIndex] = node
+                  }}
                   type="button"
                   role="tab"
+                  tabIndex={isActive ? 0 : -1}
                   id={`summary-panel-tab-${section.id}`}
                   aria-selected={isActive}
                   aria-controls={`summary-panel-body-${section.id}`}
@@ -83,7 +107,7 @@ function SummaryPanel({
                   data-active={isActive || undefined}
                   onClick={() => select(section.id)}
                   className={cn(
-                    "inline-flex min-h-10 items-center gap-1.5 rounded-lg border border-border/35 px-2.5 text-sm font-normal whitespace-nowrap transition-colors duration-200 ease-[var(--ease-snappy)] outline-none focus-visible:ring-3 focus-visible:ring-ring/50 motion-reduce:transition-none sm:min-h-7",
+                    "inline-flex min-h-11 items-center gap-1.5 rounded-lg border border-border/35 px-2.5 text-sm font-normal whitespace-nowrap transition-[background-color,color,transform] duration-200 ease-[var(--ease-snappy)] outline-none focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-[0.98] motion-reduce:transition-none",
                     isActive
                       ? "bg-primary text-primary-foreground"
                       : "bg-muted/40 text-muted-foreground hover:bg-accent hover:text-foreground",
@@ -109,7 +133,7 @@ function SummaryPanel({
             id={`summary-panel-body-${activeSection.id}`}
             aria-labelledby={`summary-panel-tab-${activeSection.id}`}
             data-slot="summary-panel-body"
-            className="flex flex-col gap-2.5 rounded-lg bg-muted/35 px-3.5 py-3 motion-safe:animate-[s02-list-in_220ms_var(--ease-snappy)] motion-reduce:animate-none"
+            className="s02-list-in flex flex-col gap-2.5 rounded-lg bg-muted/35 px-3.5 py-3"
           >
             <p className="font-dotmatrix text-[0.65rem] tracking-widest text-muted-foreground uppercase">
               {activeSection.title}

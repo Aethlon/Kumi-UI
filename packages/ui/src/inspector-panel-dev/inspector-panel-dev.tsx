@@ -37,7 +37,7 @@ function InspectorPanelDev({
           {subtitle ? <p className="font-dotmatrix text-xs text-muted-foreground">{subtitle}</p> : null}
         </div>
         {onClose ? (
-          <Button type="button" variant="ghost" size="icon-sm" aria-label="Close inspector" onClick={onClose}>
+          <Button type="button" variant="ghost" size="icon-sm" className="min-h-11 min-w-11" aria-label="Close inspector" onClick={onClose}>
             <X size={16} weight="light" aria-hidden="true" />
           </Button>
         ) : null}
@@ -54,8 +54,10 @@ function InspectorPanelDev({
               <div
                 key={section.id}
                 data-selected={selected || undefined}
+                data-open={open || undefined}
+                data-state={open ? "open" : "closed"}
                 className={cn(
-                  "overflow-hidden rounded-lg border border-border/35 bg-background/60 transition-colors duration-150 ease-[var(--ease-snappy)]",
+                  "overflow-hidden rounded-lg border border-border/35 bg-background/60 transition-colors duration-150 ease-[var(--ease-snappy)] motion-reduce:transition-none",
                   selected && "border-brand/50 bg-accent/70",
                 )}
               >
@@ -66,7 +68,7 @@ function InspectorPanelDev({
                     setOpenMap((m) => ({ ...m, [section.id]: !open }))
                     onSelectSection?.(section.id)
                   }}
-                  className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-left text-sm font-normal text-foreground transition-colors duration-150 ease-[var(--ease-snappy)] outline-none hover:bg-accent/80 focus-visible:ring-3 focus-visible:ring-ring/50"
+                  className="flex min-h-11 w-full items-center gap-2 rounded-lg px-3 py-2 text-left text-sm font-normal text-foreground transition-[background-color,color] duration-150 ease-[var(--ease-snappy)] outline-none hover:bg-accent/80 focus-visible:bg-accent/80 focus-visible:ring-3 focus-visible:ring-ring/50 active:bg-accent motion-reduce:transition-none"
                 >
                   <span className="min-w-0 flex-1 truncate">{section.title}</span>
                   {section.meta ? <span className="shrink-0 font-dotmatrix text-xs text-muted-foreground">{section.meta}</span> : null}
@@ -74,26 +76,37 @@ function InspectorPanelDev({
                     size={14}
                     weight="light"
                     aria-hidden="true"
-                    className={cn("shrink-0 text-muted-foreground transition-transform duration-150 ease-[var(--ease-snappy)]", open && "rotate-180")}
+                    className={cn("shrink-0 text-muted-foreground transition-transform duration-200 ease-[var(--ease-smooth)] motion-reduce:transition-none", open && "rotate-180")}
                   />
                 </button>
-                {open ? (
-                  <div className="border-t border-border/35 px-3 py-2.5">
-                    {section.content ?? (
-                      <dl className="flex flex-col gap-1.5">
-                        {(section.rows ?? []).map((row) => (
-                          <div key={row.id} className="flex items-baseline justify-between gap-3">
-                            <dt className="shrink-0 text-xs font-normal text-muted-foreground">{row.label}</dt>
-                            <dd className="min-w-0 text-right">
-                              <span className="block truncate font-dotmatrix text-xs text-foreground">{row.value}</span>
-                              {row.meta ? <span className="block font-dotmatrix text-xs text-muted-foreground">{row.meta}</span> : null}
-                            </dd>
-                          </div>
-                        ))}
-                      </dl>
-                    )}
+                <div
+                  inert={!open}
+                  data-slot="inspector-section-body"
+                  className={cn(
+                    "grid transition-[grid-template-rows,opacity] duration-[var(--duration-layout)] ease-[var(--ease-smooth)] motion-reduce:transition-none",
+                    open
+                      ? "opacity-100 [grid-template-rows:1fr] [visibility:visible]"
+                      : "pointer-events-none opacity-0 [grid-template-rows:0fr] [visibility:hidden]",
+                  )}
+                >
+                  <div className="min-h-0 overflow-hidden">
+                    <div className="border-t border-border/35 px-3 py-2.5">
+                      {section.content ?? (
+                        <dl className="flex flex-col gap-1.5">
+                          {(section.rows ?? []).map((row) => (
+                            <div key={row.id} className="flex items-baseline justify-between gap-3">
+                              <dt className="shrink-0 text-xs font-normal text-muted-foreground">{row.label}</dt>
+                              <dd className="min-w-0 text-right">
+                                <span className="block truncate font-dotmatrix text-xs text-foreground">{row.value}</span>
+                                {row.meta ? <span className="block font-dotmatrix text-xs text-muted-foreground">{row.meta}</span> : null}
+                              </dd>
+                            </div>
+                          ))}
+                        </dl>
+                      )}
+                    </div>
                   </div>
-                ) : null}
+                </div>
               </div>
             )
           })

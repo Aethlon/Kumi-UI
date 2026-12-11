@@ -3,6 +3,7 @@ import { describe, expect, it, vi } from "vitest"
 
 import { FilterableTable } from "./filterable-table"
 import type { FilterableTableColumn, FilterableTableRow } from "./filterable-table.types"
+import Example from "./examples/filterable-table"
 
 const COLUMNS: FilterableTableColumn[] = [
   { key: "relay", label: "Relay", kind: "mono" },
@@ -47,5 +48,30 @@ describe("FilterableTable", () => {
     fireEvent.change(screen.getByLabelText("Filter rows"), { target: { value: "zzz" } })
     expect(screen.getByText("No rows match your filter.")).toBeTruthy()
     expect(screen.getByText("00 of 03 rows")).toBeTruthy()
+  })
+
+  it("restages the row count with a pop when filtering changes it", () => {
+    render(<FilterableTable columns={COLUMNS} rows={ROWS} />)
+    fireEvent.change(screen.getByLabelText("Filter rows"), { target: { value: "oven" } })
+    const count = screen.getByText("01 of 03 rows")
+    expect(count.className).toContain("s02-pop-in")
+    const clear = screen.getByRole("button", { name: "Clear filter" })
+    expect(clear.className).toContain("s02-pop-in")
+  })
+
+  it("marks status cells with a reactive dot beside the printed word", () => {
+    const { container } = render(<FilterableTable columns={COLUMNS} rows={ROWS} />)
+    expect(screen.getAllByText("Live").length).toBeGreaterThan(0)
+    expect(container.querySelectorAll('span[class*="bg-rx-emerald"]').length).toBeGreaterThan(0)
+    expect(container.querySelectorAll('span[class*="bg-rx-amber"]').length).toBeGreaterThan(0)
+  })
+
+  it("example autoplay hands over permanently on interaction", () => {
+    const { container } = render(<Example />)
+    const stage = container.querySelector("[data-autoplay]")
+    expect(["on", "static"]).toContain(stage?.getAttribute("data-autoplay"))
+    expect(screen.getByText("05 of 05 rows")).toBeTruthy()
+    fireEvent.pointerDown(screen.getByLabelText("Filter rows"))
+    expect(stage?.getAttribute("data-autoplay")).toBe("handed-over")
   })
 })

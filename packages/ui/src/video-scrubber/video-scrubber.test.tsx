@@ -2,6 +2,7 @@ import { cleanup, fireEvent, render, screen } from "@testing-library/react"
 import { afterEach, describe, expect, it, vi } from "vitest"
 
 import { VideoScrubber } from "./video-scrubber"
+import Example from "./examples/video-scrubber"
 
 afterEach(cleanup)
 
@@ -38,6 +39,32 @@ describe("VideoScrubber", () => {
     expect(screen.getByText(/Finale - 2:22/)).toBeTruthy()
     fireEvent.click(frame)
     expect(onPositionChange).toHaveBeenCalledWith(142)
+  })
+
+  it("clears the hover readout on mouse leave and exposes active-frame state", () => {
+    const { container } = render(<VideoScrubber duration={160} frames={FRAMES} defaultPosition={18} />)
+    const root = container.querySelector('[data-slot="video-scrubber"]')
+    expect(root?.getAttribute("data-active-frame")).toBe("1")
+    expect(root?.getAttribute("data-position")).toBe("18")
+    const frame = screen.getByRole("button", { name: "Seek to Finale at 2:22" })
+    fireEvent.mouseEnter(frame)
+    expect(screen.getByText(/Finale - 2:22/)).toBeTruthy()
+    fireEvent.mouseLeave(frame)
+    expect(screen.getByText(/Studio wide - 0:18/)).toBeTruthy()
+    expect(frame.className).toContain("min-h-11")
+    expect(frame.className).toContain("active:scale-[0.98]")
+    expect(frame.className).toContain("ease-[var(--ease-snappy)]")
+    fireEvent.click(frame)
+    expect(root?.getAttribute("data-active-frame")).toBe("2")
+    expect(root?.getAttribute("data-position")).toBe("142")
+  })
+
+  it("hands the living example over when a frame is seeked", () => {
+    const { container } = render(<Example />)
+    const root = container.querySelector("[data-autoplay]")
+    expect(root).toBeTruthy()
+    fireEvent.click(screen.getByRole("button", { name: "Seek to Montage at 1:15" }))
+    expect(root?.getAttribute("data-autoplay")).toBe("handed-over")
   })
 
   it("slider moves the position and disabled locks controls", () => {

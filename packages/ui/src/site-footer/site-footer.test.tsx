@@ -41,6 +41,17 @@ describe("SiteFooter", () => {
     expect(screen.getByRole("link", { name: "Features" }).getAttribute("aria-current")).toBeNull()
   })
 
+  it("marks the active link with a brand underline (indicator only) and gives links touch targets", () => {
+    render(<SiteFooter columns={columns} />)
+    const active = screen.getByRole("link", { name: "Pricing" })
+    expect(active.className).toContain("decoration-brand")
+    expect(active.className).toContain("text-foreground")
+    expect(active.className).not.toContain("text-brand")
+    expect(screen.getByRole("link", { name: "Features" }).className).toContain(
+      "pointer-coarse:min-h-11",
+    )
+  })
+
   it("stacks columns to one column on narrow screens", () => {
     const { container } = render(<SiteFooter columns={columns} />)
     const area = container.querySelector('[data-slot="site-footer-columns"]')

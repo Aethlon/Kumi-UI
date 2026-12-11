@@ -44,7 +44,8 @@ import {
 - Full tablist semantics: `role="tablist"`, `aria-selected`, roving tabindex.
 - Arrow keys move between tabs and activate on focus, `Home` / `End` jump to the ends, disabled tabs are skipped.
 - The list scrolls horizontally inside its own box (`overflow-x-auto`), so it never overflows the page at 390px.
-- Every trigger carries a visible `focus-visible` ring.
+- Every trigger carries a visible `focus-visible` ring and a coarse-pointer 44px target; panels stage in with `s02-list-in` on switch.
+- The example cycles tabs every 2.6s, pausing on hover/focus and handing over on first interaction; static under reduced motion.
 
 ## Do / Don't
 

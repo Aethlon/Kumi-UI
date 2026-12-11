@@ -31,7 +31,8 @@ npx shadcn@latest add @kumi/inbox-list-item
 
 ## Accessibility
 
-- When `onSelect` is set the row is a native button with a focus ring; pinned and unread state are text/aria-labelled, not colour alone.
+- When `onSelect` **or** `onClick` is set the row is a native button with a focus ring, an eased hover/focus tint, press scaling and a 44px minimum height; pinned and unread state are text/aria-labelled, not colour alone. A `disabled` row is natively disabled and dimmed.
+- Selection (`bg-accent` + `aria-current`) and background tweens run 200ms on `--ease-snappy`; when the unread count changes the brand badge restages with `s02-pop-in` so the delta is visible.
 - Interactive elements are real buttons with visible `focus-visible:ring-ring/50` rings and honour `prefers-reduced-motion` (`motion-reduce:transition-none` / reduced-motion motion checks).
 - Text truncates with `min-w-0` so layouts hold at 390px.
 

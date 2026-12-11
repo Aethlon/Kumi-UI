@@ -15,7 +15,7 @@ export const verticalTabsListVariants = cva(
 )
 
 export const verticalTabsTriggerVariants = cva(
-  "inline-flex items-center gap-2 rounded-md px-2.5 text-sm font-normal whitespace-nowrap transition-[background-color,color] duration-200 ease-[var(--ease-snappy)] outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 data-active:bg-muted data-active:text-foreground motion-reduce:transition-none [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+  "inline-flex touch-manipulation items-center gap-2 rounded-md px-2.5 text-sm font-normal whitespace-nowrap transition-[background-color,color] duration-200 ease-[var(--ease-snappy)] outline-none pointer-coarse:min-h-11 hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 data-active:bg-muted data-active:text-foreground motion-reduce:transition-none [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
   {
     variants: {
       size: {

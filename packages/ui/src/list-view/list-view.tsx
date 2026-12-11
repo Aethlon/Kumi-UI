@@ -65,13 +65,13 @@ function ListView({
       </>
     )
     const rowClass = cn(
-      "flex w-full items-center gap-3 px-3 text-left transition-[background-color,color] duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none",
-      interactive && "cursor-pointer hover:bg-accent/70 focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none",
+      "flex min-h-11 w-full items-center gap-3 px-3 text-left transition-[background-color,color] duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none",
+      interactive && "cursor-pointer hover:bg-accent/70 focus-visible:bg-accent/70 focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none active:bg-accent/80",
       selected && "bg-accent",
     )
     if (interactive) {
       return (
-        <li key={item.id}>
+        <li key={item.id} data-selected={selected || undefined}>
           <button
             type="button"
             data-slot="list-view-row"
@@ -85,7 +85,7 @@ function ListView({
       )
     }
     return (
-      <li key={item.id}>
+      <li key={item.id} data-selected={selected || undefined}>
         <div data-slot="list-view-row" className={rowClass}>
           {body}
         </div>
@@ -104,7 +104,7 @@ function ListView({
           </div>
         )
       ) : (
-        <ul className="divide-y divide-border/35">{items.map(renderItem)}</ul>
+        <ul className="s02-list-in divide-y divide-border/35">{items.map(renderItem)}</ul>
       )}
     </div>
   )

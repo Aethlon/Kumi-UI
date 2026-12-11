@@ -9,7 +9,7 @@ describe("BenchmarkCard", () => {
     const { container } = render(
       <BenchmarkCard label="Render time" value={9} baseline={18} unit="ms" />,
     )
-    expect(container.querySelector('[data-slot="benchmark-card"]')).toBeTruthy()
+    expect(container.querySelector('[data-slot="benchmark-card"]')?.getAttribute("data-trend")).toBe("improved")
     expect(screen.getByText("FASTER")).toBeTruthy()
     expect(screen.getByText("50.0%")).toBeTruthy()
     expect(container.textContent).toContain("BASELINE 18")
@@ -34,12 +34,14 @@ describe("BenchmarkCard", () => {
     expect(screen.getByText("20.0%")).toBeTruthy()
   })
 
-  it("example slower runs cross the baseline", () => {
+  it("living example starts faster, stays static under reduced motion, and hands over on pointer interaction", () => {
     const { container } = render(<Example />)
     expect(screen.getByText("FASTER")).toBeTruthy()
-    for (let i = 0; i < 5; i += 1) {
-      fireEvent.click(screen.getByRole("button", { name: "Slower run" }))
-    }
-    expect(container.textContent).toContain("SLOWER")
+    expect(container.querySelector('[data-slot="benchmark-card"]')?.getAttribute("data-trend")).toBe("improved")
+    const stage = container.querySelector("[data-autoplay]")
+    // tests/setup.ts reports prefers-reduced-motion in jsdom, so the loop is static there.
+    expect(stage?.getAttribute("data-autoplay")).toBe("static")
+    fireEvent.pointerDown(stage as Element)
+    expect(stage?.getAttribute("data-autoplay")).toBe("handed-over")
   })
 })

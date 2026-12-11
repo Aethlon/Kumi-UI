@@ -156,6 +156,7 @@ function GeneratedChartCard({
                     data-label={datum.label}
                     data-value={value}
                     data-highlighted={isHighlighted || undefined}
+                    data-active={isActive || undefined}
                     tabIndex={0}
                     role="img"
                     aria-label={`${datum.label}: ${formatValue(value)}`}
@@ -173,7 +174,7 @@ function GeneratedChartCard({
                       height={CHART_HEIGHT}
                       rx={4}
                       className={cn(
-                        "transition-[transform,opacity] duration-500 ease-[var(--ease-smooth)] motion-reduce:transition-none",
+                        "transition-[transform,opacity] duration-300 ease-[var(--ease-smooth)] motion-reduce:transition-none",
                         isHighlighted
                           ? "fill-brand"
                           : isActive
@@ -185,7 +186,7 @@ function GeneratedChartCard({
                         transform: `scaleY(${ratio})`,
                         transformOrigin: "bottom",
                         transformBox: "fill-box",
-                        transitionDelay: `${index * 30}ms`,
+                        transitionDelay: `${Math.min(index * 30, 180)}ms`,
                       }}
                       stroke={isActive ? "var(--ring)" : undefined}
                       strokeWidth={isActive ? 2 : undefined}
@@ -250,7 +251,7 @@ function GeneratedChartCard({
             size="sm"
             onClick={onRegenerate}
             disabled={isRegenerating}
-            className="shrink-0 text-muted-foreground hover:text-foreground"
+            className="min-h-11 shrink-0 text-muted-foreground hover:text-foreground"
           >
             <ArrowClockwise
               size={14}

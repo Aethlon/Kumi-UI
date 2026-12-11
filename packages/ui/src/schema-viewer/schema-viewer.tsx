@@ -99,12 +99,12 @@ function SchemaViewer({
         <Button
           variant="ghost"
           size="icon-xs"
-          className="ml-auto"
+          className="ml-auto min-h-11 min-w-11"
           onClick={() => void copySchema()}
           aria-label={copied ? "Copied schema JSON" : "Copy schema JSON"}
         >
           {copied ? (
-            <Check size={14} weight="light" aria-hidden className="text-brand" />
+            <Check size={14} weight="light" aria-hidden className="text-rx-emerald" />
           ) : (
             <Copy size={14} weight="light" aria-hidden />
           )}
@@ -114,6 +114,7 @@ function SchemaViewer({
         <p className="text-sm font-normal text-muted-foreground">{description}</p>
       ) : null}
 
+      <div className="overflow-x-auto overscroll-contain">
       <Table>
         <TableHeader>
           <TableRow>
@@ -165,6 +166,7 @@ function SchemaViewer({
           ) : null}
         </TableBody>
       </Table>
+      </div>
 
     </div>
   )

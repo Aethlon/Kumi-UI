@@ -90,14 +90,14 @@ function ContextMap({
             : `${formatTokens(used)} TOKENS`}
         </p>
         {compacted && freedTokens > 0 ? (
-          <p className="font-dotmatrix text-xs text-brand tabular-nums">
+          <p key="freed" className="s02-overlay-in font-dotmatrix text-xs text-brand tabular-nums">
             + {formatTokens(freedTokens)} FREED
           </p>
         ) : null}
         <Button
           variant="ghost"
           size="sm"
-          className="ml-auto"
+          className="ml-auto max-sm:min-h-11"
           disabled={compacted || !conversationTile}
           onClick={compact}
           aria-label="Compact old conversation turns by 60 percent"
@@ -120,7 +120,7 @@ function ContextMap({
       ) : (
         <>
           <div
-            className="flex flex-wrap gap-1.5"
+            className="s02-list-in flex flex-wrap gap-1.5"
             role="img"
             aria-label={summary}
           >
@@ -130,7 +130,7 @@ function ContextMap({
                 <div
                   key={tile.label}
                   title={`${tile.label}: ${formatTokens(tile.tokens)} tokens (${Math.round(tile.pct)}%)`}
-                  className="flex min-w-28 flex-col justify-between rounded-lg p-3 transition-[flex-basis,transform] duration-[var(--duration-layout)] ease-[var(--ease-smooth)] hover:-translate-y-0.5 hover:scale-[1.02]"
+                  className="flex min-w-28 flex-col justify-between rounded-lg p-3 transition-[flex-basis] duration-[var(--duration-layout)] ease-[var(--ease-smooth)] motion-reduce:transition-none"
                   style={{
                     flexBasis: `${Math.max(12, tile.pct)}%`,
                     height,
@@ -148,7 +148,7 @@ function ContextMap({
             })}
           </div>
 
-          <ul className="flex flex-wrap gap-x-4 gap-y-1.5">
+          <ul className="s02-list-in flex flex-wrap gap-x-4 gap-y-1.5">
             {effective.map((tile) => (
               <li
                 key={`legend-${tile.label}`}

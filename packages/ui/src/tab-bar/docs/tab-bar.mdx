@@ -35,3 +35,8 @@ Mobile bottom icon bar with an optional dotmatrix badge count and anchor or butt
 
 - Do keep 3-5 items with short labels; the bar compacts cleanly at 390px.
 - Don't put destructive or submit actions in the bar.
+
+
+## Motion and touch
+
+The active item shows a brand top bar plus aria-current=page; items carry 44px touch targets, press scale, and the bar respects the bottom safe-area inset.

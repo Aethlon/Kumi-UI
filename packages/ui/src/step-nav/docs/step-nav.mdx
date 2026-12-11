@@ -33,3 +33,8 @@ Step indicator with complete, current, upcoming, error and disabled states. Comp
 
 - Do pass short labels; at 390px the horizontal layout truncates instead of wrapping.
 - Don't make upcoming steps clickable unless the flow is genuinely free-form.
+
+
+## Motion and touch
+
+The current step carries a brand border plus aria-current=step; clickable nodes expand their hit area to 44px with press scale, and connectors tween color.

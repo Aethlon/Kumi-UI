@@ -107,7 +107,7 @@ function AddressInput({
       className={cn(addressInputVariants({ size }), className)}
     >
       {label ? <Label className={labelClassName}>{label}</Label> : null}
-      <div className="grid gap-3 sm:grid-cols-2">
+      <div className="grid gap-3 sm:grid-cols-2 max-sm:[&_input]:min-h-11">
         {fields.map((field) => (
           <div key={field.key} className={cn("grid min-w-0 gap-1", field.span && "sm:col-span-2")}>
             <Label htmlFor={`${prefix}-${field.key}`} className={labelClassName}>
@@ -129,7 +129,8 @@ function AddressInput({
           </div>
         ))}
         {showPostcodeError ? (
-          <p id={postcodeErrorId} role="alert" className="text-xs font-normal text-destructive sm:col-span-2">
+          <p id={postcodeErrorId} role="alert" className="s02-pop-in text-xs font-normal text-destructive motion-reduce:animate-none sm:col-span-2">
+            <span aria-hidden className="mr-1.5 inline-block size-1.5 rounded-full bg-destructive align-middle" />
             Enter a valid postcode (at least 3 letters or digits).
           </p>
         ) : null}
@@ -137,10 +138,13 @@ function AddressInput({
           <p
             data-slot="address-input-readout"
             aria-live="polite"
-            className="font-dotmatrix text-xs text-muted-foreground sm:col-span-2"
+            className="s02-pop-in flex flex-wrap items-center gap-1.5 font-dotmatrix text-xs text-muted-foreground motion-reduce:animate-none sm:col-span-2"
           >
-            {current.street.trim().toUpperCase()} · {current.city.trim().toUpperCase()}
-            {current.region.trim() ? ` · ${current.region.trim().toUpperCase()}` : ""} · {current.postcode.trim().toUpperCase()}
+            <span aria-hidden className="inline-block size-1.5 shrink-0 rounded-full bg-rx-emerald" />
+            <span>
+              COMPLETE / {current.street.trim().toUpperCase()} / {current.city.trim().toUpperCase()}
+              {current.region.trim() ? ` / ${current.region.trim().toUpperCase()}` : ""} / {current.postcode.trim().toUpperCase()}
+            </span>
           </p>
         ) : null}
       </div>

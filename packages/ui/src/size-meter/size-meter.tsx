@@ -1,4 +1,4 @@
-import type * as React from "react"
+import * as React from "react"
 import { Progress as ProgressPrimitive } from "@base-ui/react/progress"
 import { Ruler } from "@phosphor-icons/react"
 
@@ -42,6 +42,13 @@ function SizeMeter({
   const remaining = safeBudget - safeSize
   const tick = Math.min(100, Math.max(0, warningAt))
 
+  // Animate the fill once on mount (300ms tween); reduced motion collapses
+  // the transition globally, so the final value simply lands instantly.
+  const [mounted, setMounted] = React.useState(false)
+  React.useEffect(() => {
+    setMounted(true)
+  }, [])
+
   return (
     <div
       data-slot="size-meter"
@@ -60,7 +67,7 @@ function SizeMeter({
       </div>
       <ProgressPrimitive.Root
         role="meter"
-        value={clamped}
+        value={mounted ? clamped : 0}
         min={0}
         max={Math.max(safeBudget, 1)}
         aria-label={label}
@@ -68,7 +75,9 @@ function SizeMeter({
         className="w-full"
       >
         <ProgressTrack className="h-2">
-          <ProgressIndicator className={cn(fill, "motion-reduce:transition-none [&>span]:hidden")} />
+          <ProgressIndicator
+            className={cn(fill, "duration-300 transition-[width,background-color] ease-[var(--ease-smooth)] motion-reduce:transition-none [&>span]:hidden")}
+          />
           <span
             aria-hidden
             className="absolute inset-y-0 z-10 w-px -translate-x-1/2 bg-foreground/70"

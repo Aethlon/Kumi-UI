@@ -73,16 +73,22 @@ function WebhookCard({
   }
 
   return (
-    <section data-slot="webhook-card" aria-label={title} className={cn(webhookCardVariants({ variant, size }), className)} {...props}>
+    <section data-slot="webhook-card" data-status={currentStatus} data-copied={copied} aria-label={title} className={cn(webhookCardVariants({ variant, size }), className)} {...props}>
       <div className="flex flex-wrap items-center gap-2 px-4 pt-3.5">
         <Bell size={16} weight="light" aria-hidden="true" className="shrink-0 text-muted-foreground" />
         <span className="text-sm font-normal text-foreground">{title}</span>
-        <Badge variant="outline" className={cn("font-dotmatrix text-xs", meta.badge)}>
-          <span aria-hidden="true" className={cn("size-1.5 rounded-full", meta.dot, currentStatus === "retrying" && "motion-safe:animate-pulse")} />
-          {meta.label}
+        <Badge key={currentStatus} variant="outline" className={cn("font-dotmatrix text-xs transition-colors duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none", meta.badge)}>
+          <span className="s02-check-pop inline-flex items-center gap-1.5">
+            <span aria-hidden="true" className={cn("size-1.5 rounded-full transition-colors duration-200 ease-[var(--ease-snappy)]", meta.dot, currentStatus === "retrying" && "motion-safe:animate-pulse")} />
+            {meta.label}
+          </span>
         </Badge>
         <span className="flex-1" />
-        <span className="font-dotmatrix text-xs text-muted-foreground">ATTEMPT {attemptCount}/{maxAttempts}</span>
+        <span className="font-dotmatrix text-xs text-muted-foreground tabular-nums">
+          <span key={attemptCount} className="s02-check-pop inline-block">
+            ATTEMPT {attemptCount}/{maxAttempts}
+          </span>
+        </span>
       </div>
 
       <div className="flex flex-col gap-1 px-4">
@@ -115,7 +121,7 @@ function WebhookCard({
 
       <div className="flex flex-col gap-2 px-4 pb-4">
         <div className="flex flex-wrap items-center gap-2">
-          <Button type="button" size="sm" onClick={redeliver} disabled={!canRedeliver} aria-label="Redeliver webhook">
+          <Button type="button" size="sm" onClick={redeliver} disabled={!canRedeliver} aria-label="Redeliver webhook" aria-busy={currentStatus === "retrying"} className="min-h-11 transition-[transform,background-color,color] duration-150 ease-[var(--ease-snappy)] active:scale-[0.98] motion-reduce:transition-none sm:min-h-9">
             {currentStatus === "retrying" ? (
               <CircleNotch size={14} weight="light" aria-hidden="true" className="motion-safe:animate-spin" />
             ) : (
@@ -123,7 +129,7 @@ function WebhookCard({
             )}
             {currentStatus === "retrying" ? "Retrying…" : "Redeliver"}
           </Button>
-          <Button type="button" variant="ghost" size="sm" onClick={copyPayload} aria-label="Copy payload" disabled={!payloadText}>
+          <Button type="button" variant="ghost" size="sm" onClick={copyPayload} aria-label="Copy payload" disabled={!payloadText} className="min-h-11 transition-[transform,background-color,color] duration-150 ease-[var(--ease-snappy)] active:scale-[0.98] motion-reduce:transition-none sm:min-h-9">
             {copied ? <Check size={14} weight="light" aria-hidden="true" className="text-rx-emerald" /> : <Copy size={14} weight="light" aria-hidden="true" />}
             <span className="hidden sm:inline">{copied ? "Copied" : "Copy payload"}</span>
           </Button>
@@ -133,19 +139,30 @@ function WebhookCard({
             aria-expanded={open}
             aria-label="Toggle payload preview"
             onClick={() => setOpen((o) => !o)}
-            className="flex items-center gap-1 rounded-lg px-2 py-1.5 text-sm font-normal text-foreground transition-colors duration-150 ease-[var(--ease-snappy)] outline-none hover:bg-accent/80 focus-visible:ring-3 focus-visible:ring-ring/50"
+            className="flex min-h-11 items-center gap-1 rounded-lg px-3 py-1.5 text-sm font-normal text-foreground transition-[background-color,color,transform] duration-150 ease-[var(--ease-snappy)] outline-none hover:bg-accent/80 focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-[0.97] motion-reduce:transition-none sm:min-h-8"
           >
             Payload
-            <CaretDown size={14} weight="light" aria-hidden="true" className={cn("text-muted-foreground transition-transform duration-150 ease-[var(--ease-snappy)]", open && "rotate-180")} />
+            <CaretDown size={14} weight="light" aria-hidden="true" className={cn("text-muted-foreground transition-transform duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none", open && "rotate-180")} />
           </button>
         </div>
-        {open ? (
-          payloadText ? (
-            <pre className="max-h-48 overflow-auto rounded-lg bg-muted/50 px-3 py-2.5 font-dotmatrix text-xs leading-relaxed break-words whitespace-pre-wrap text-foreground/90">{payloadText}</pre>
-          ) : (
-            <p className="text-sm font-normal text-muted-foreground">No payload.</p>
-          )
-        ) : null}
+        <div
+          data-slot="webhook-card-payload"
+          data-open={open}
+          inert={!open}
+          aria-hidden={!open}
+          className={cn(
+            "grid transition-[grid-template-rows,opacity] duration-[var(--duration-layout)] ease-[var(--ease-smooth)] motion-reduce:transition-none",
+            open ? "opacity-100 [grid-template-rows:1fr]" : "opacity-0 [grid-template-rows:0fr]",
+          )}
+        >
+          <div className="overflow-hidden">
+            {payloadText ? (
+              <pre className="max-h-48 overflow-auto overscroll-contain rounded-lg bg-muted/50 px-3 py-2.5 font-dotmatrix text-xs leading-relaxed break-words whitespace-pre-wrap text-foreground/90">{payloadText}</pre>
+            ) : (
+              <p className="text-sm font-normal text-muted-foreground">No payload.</p>
+            )}
+          </div>
+        </div>
         <p aria-live="polite" className="font-dotmatrix text-xs text-muted-foreground">
           {currentStatus === "retrying" ? `REDELIVERY ATTEMPT ${attemptCount} IN FLIGHT` : currentStatus === "delivered" ? `DELIVERED ON ATTEMPT ${attemptCount}` : `STATUS ${currentStatus.toUpperCase()} · ${attempts} OF ${maxAttempts} ATTEMPTS USED`}
         </p>

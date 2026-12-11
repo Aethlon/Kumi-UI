@@ -3,6 +3,7 @@ import { describe, expect, it, vi } from "vitest"
 
 import { MobileNav } from "./mobile-nav"
 import type { MobileNavItem } from "./mobile-nav.types"
+import Example from "./examples/mobile-nav"
 
 const items: MobileNavItem[] = [
   { id: "home", label: "Home", href: "/" },
@@ -34,6 +35,20 @@ describe("MobileNav", () => {
     expect(nav?.className).toContain("md:hidden")
     expect(nav?.className).toContain("fixed")
     expect(nav?.className).toContain("bottom-0")
+  })
+
+  it("gives links a 44px coarse-pointer target and marks the active link", () => {
+    render(<MobileNav items={items} collapse={false} />)
+    const home = screen.getByRole("link", { name: /Home/ })
+    expect(home.getAttribute("data-active")).toBe("true")
+    expect(home.className).toContain("pointer-coarse:min-h-11")
+    expect(home.className).toContain("focus-visible:ring-3")
+  })
+
+  it("renders the living example statically under reduced motion", () => {
+    const { container } = render(<Example />)
+    expect(container.querySelector('[data-autoplay="static"]')).toBeTruthy()
+    expect(screen.getByText("ACTIVE / RUNS")).toBeTruthy()
   })
 
   it("renders children instead of items when provided", () => {

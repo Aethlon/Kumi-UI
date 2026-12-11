@@ -9,7 +9,7 @@
   "files": [
     {
       "path": ".kumi-registry/required-mark.tsx",
-      "content": "import { cn } from \"@/lib/utils\"\n\nimport type { RequiredMarkProps } from \"./required-mark.types\"\nimport { requiredMarkVariants, type RequiredMarkVariantProps } from \"./required-mark.variants\"\n\nfunction RequiredMark({\n  className,\n  label = \"required\",\n  tone,\n  size,\n  children = \"*\",\n  ...props\n}: RequiredMarkProps & RequiredMarkVariantProps) {\n  return (\n    <span\n      data-slot=\"required-mark\"\n      className={cn(requiredMarkVariants({ tone, size }), className)}\n      {...props}\n    >\n      <span aria-hidden=\"true\">{children}</span>\n      <span className=\"sr-only\">({label})</span>\n    </span>\n  )\n}\n\nexport { RequiredMark }\n",
+      "content": "import { cn } from \"@/lib/utils\"\n\nimport type { RequiredMarkProps } from \"./required-mark.types\"\nimport { requiredMarkVariants, type RequiredMarkVariantProps } from \"./required-mark.variants\"\n\nfunction RequiredMark({\n  className,\n  label = \"required\",\n  tone,\n  size,\n  children = \"*\",\n  ...props\n}: RequiredMarkProps & RequiredMarkVariantProps) {\n  return (\n    <span\n      data-slot=\"required-mark\"\n      data-tone={tone ?? \"default\"}\n      className={cn(requiredMarkVariants({ tone, size }), className)}\n      {...props}\n    >\n      <span aria-hidden=\"true\" className=\"s02-dialog-in inline-block motion-reduce:animate-none\">\n        {children}\n      </span>\n      <span className=\"sr-only\">({label})</span>\n    </span>\n  )\n}\n\nexport { RequiredMark }\n",
       "type": "registry:ui"
     }
   ],

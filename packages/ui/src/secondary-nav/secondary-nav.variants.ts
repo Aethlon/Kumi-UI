@@ -33,7 +33,7 @@ export const secondaryNavInnerVariants = cva(
 )
 
 export const secondaryNavItemVariants = cva(
-  "-mb-px inline-flex shrink-0 items-center gap-1.5 border-b-2 border-transparent px-3 font-normal whitespace-nowrap text-muted-foreground transition-colors duration-200 ease-[var(--ease-snappy)] outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 motion-reduce:transition-none [&_svg]:pointer-events-none [&_svg]:shrink-0",
+  "-mb-px inline-flex min-h-11 shrink-0 items-center gap-1.5 border-b-2 border-transparent px-3 font-normal whitespace-nowrap text-muted-foreground transition-[color,border-color,background-color] duration-200 ease-[var(--ease-snappy)] outline-none hover:bg-accent/50 hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 active:bg-accent motion-reduce:transition-none [&_svg]:pointer-events-none [&_svg]:shrink-0",
   {
     variants: {
       active: {

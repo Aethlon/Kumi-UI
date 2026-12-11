@@ -1,5 +1,21 @@
-import { fireEvent, render, screen } from "@testing-library/react"
-import { describe, expect, it, vi } from "vitest"
+import { act, fireEvent, render, screen } from "@testing-library/react"
+import { afterEach, describe, expect, it, vi } from "vitest"
+
+function mockMotionAllowed() {
+  vi.spyOn(window, "matchMedia").mockImplementation(
+    (query: string) =>
+      ({
+        matches: false,
+        media: query,
+        onchange: null,
+        addListener: vi.fn(),
+        removeListener: vi.fn(),
+        addEventListener: vi.fn(),
+        removeEventListener: vi.fn(),
+        dispatchEvent: vi.fn(() => false),
+      }) as MediaQueryList,
+  )
+}
 
 import { FeatureFlagCard } from "./feature-flag-card"
 import { featureFlagCardVariants } from "./feature-flag-card.variants"
@@ -32,5 +48,38 @@ describe("FeatureFlagCard", () => {
     render(<Example />)
     fireEvent.click(screen.getByRole("switch", { name: "development for New checkout flow" }))
     expect(screen.getByText("LAST CHANGE / DEVELOPMENT=ON")).toBeTruthy()
+  })
+
+  it("footer count pops on change and env dots carry the printed env word", () => {
+    render(<FeatureFlagCard />)
+    const footer = screen.getByText("ACTIVE / 2/3 ENVS ON")
+    expect(footer.className).toContain("s02-pop-in")
+    expect(screen.getByText("staging")).toBeTruthy()
+  })
+
+  describe("living example", () => {
+    afterEach(() => {
+      vi.useRealTimers()
+      vi.restoreAllMocks()
+    })
+
+    it("cycles environments every 2.6s and hands over on interaction", () => {
+      mockMotionAllowed()
+      vi.useFakeTimers()
+      const { container } = render(<Example />)
+      expect(screen.getByText("ACTIVE / 2/3 ENVS ON")).toBeTruthy()
+      act(() => {
+        vi.advanceTimersByTime(2600)
+      })
+      expect(screen.getByText("ACTIVE / 3/3 ENVS ON")).toBeTruthy()
+      expect(screen.getByText("LAST CHANGE / DEVELOPMENT=ON")).toBeTruthy()
+
+      fireEvent.pointerDown(container.querySelector("[data-autoplay]") as Element)
+      expect(container.querySelector("[data-autoplay]")?.getAttribute("data-autoplay")).toBe("handed-over")
+      act(() => {
+        vi.advanceTimersByTime(2600)
+      })
+      expect(screen.getByText("ACTIVE / 3/3 ENVS ON")).toBeTruthy()
+    })
   })
 })

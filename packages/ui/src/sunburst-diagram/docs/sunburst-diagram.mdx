@@ -45,6 +45,10 @@ import { SunburstDiagram } from "@kumi/ui/sunburst-diagram"
 
 - Dimming transitions are eased opacity tweens; reduced-motion users get instant state changes via the global token collapse.
 
+## Interaction
+
+- Segments fade in once on mount; activating a segment by pointer, legend, focus or Enter/Space dims its peers and updates the centre readout. Legend rows are 44px tall with press feedback.
+
 ## When to use
 
 - Hierarchical share-of-whole views: revenue mix, traffic sources, budget allocation.

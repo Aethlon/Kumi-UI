@@ -9,7 +9,7 @@
   "status": "stable",
   "files": [
     {
-      "path": "packages/ui/src/intelligence/confidence-indicator/confidence-indicator.tsx",
+      "path": "packages/ui/src/confidence-indicator/confidence-indicator.tsx",
       "type": "registry:ui"
     }
   ],

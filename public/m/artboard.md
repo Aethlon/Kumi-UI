@@ -32,7 +32,9 @@ export default function Demo() {
 ## Accessibility
 
 - Rulers are decorative (`aria-hidden`); the canvas carries the dimensions as text.
-- Zoom buttons are labelled icon buttons; the percent readout is `aria-live`, and the canvas width transitions with an eased tween that collapses under reduced motion.
+- Zoom buttons are labelled 44px icon buttons; the percent readout is `aria-live`, and the canvas width transitions with an eased tween that collapses under reduced motion.
+- Away from 100% a brand dot sits beside the printed `ZOOM n%` readout — colour never replaces the number. The root exposes the state as `data-zoom`.
+- Rulers fade in once (`s02-overlay-in`) when shown; everything collapses to the end state under `prefers-reduced-motion`.
 
 ## When to use
 

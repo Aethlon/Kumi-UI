@@ -29,6 +29,16 @@ describe("EmojiSelector", () => {
     expect(onValueChange).not.toHaveBeenCalledWith("🚀")
   })
 
+  it("gives options 44px targets, a press scale, and a brand ring on the checked option", () => {
+    render(<EmojiSelector label="Reaction" defaultValue={"\u{1F680}"} />)
+    const checked = screen.getByRole("radio", { name: "Rocket" })
+    expect(checked.className).toContain("min-h-11")
+    expect(checked.className).toContain("min-w-11")
+    expect(checked.className).toContain("active:scale-[0.96]")
+    expect(checked.className).toContain("var(--brand)")
+    expect(screen.getByLabelText("Search reaction").className).toContain("min-h-11")
+  })
+
   it("blocks selection while disabled", () => {
     const onValueChange = vi.fn()
     render(<EmojiSelector label="Reaction" disabled onValueChange={onValueChange} />)

@@ -31,7 +31,7 @@ function LoadMore({
       <span
         role="status"
         data-slot="load-more-end"
-        className="inline-flex font-dotmatrix text-xs text-muted-foreground"
+        className="s02-pop-in inline-flex font-dotmatrix text-xs text-muted-foreground motion-reduce:animate-none"
       >
         {endLabel}
       </span>
@@ -58,7 +58,12 @@ function LoadMore({
       {...props}
     >
       {loading ? <Loader2Icon aria-hidden className="motion-safe:animate-spin" /> : null}
-      {loading ? loadingLabel : label}
+      <span
+        key={loading ? "loading" : "label"}
+        className="s02-pop-in inline-flex items-center motion-reduce:animate-none"
+      >
+        {loading ? loadingLabel : label}
+      </span>
     </Button>
   )
 }

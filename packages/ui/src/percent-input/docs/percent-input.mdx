@@ -55,3 +55,9 @@ Native attributes are forwarded to the underlying control. `className` merges on
 
 - [Input](#/docs/input) — Input
 - [Input group](#/docs/input-group) — Input group
+
+## Micro-interactions
+
+- The root exposes `data-valid` / `data-invalid`; a valid commit pops the emerald check in over the shared `s02-pop-in` tier, paired with the formatted printed value.
+- Hint and error lines reveal with a staged `grid-template-rows: 0fr → 1fr` + opacity tween (200ms, `--ease-smooth`); the `sm` size keeps a 44px input on touch widths.
+- The example autoplays a calm 2.6s loop through discount values with a printed committed/fraction readout; it pauses on hover/focus, hands over permanently on interaction, and stays static under `prefers-reduced-motion`.

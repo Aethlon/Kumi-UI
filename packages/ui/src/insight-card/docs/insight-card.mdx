@@ -54,7 +54,13 @@ export function Example() {
 
 ## Motion
 
-- Colour transitions only, on `--ease-snappy`, collapsing under `prefers-reduced-motion`.
+- Meter fill, badge tone and the acknowledge check tween on `--ease-snappy`, collapsing under `prefers-reduced-motion` (see Motion & touch).
+
+## Motion & touch
+
+- The confidence meter tweens via the shared `Progress`; the acknowledge toggle keeps a 44px target (`min-h-11`) with the shared Button press/focus treatment, and its check pops once with `s02-check-pop`.
+- Confidence band colour lives only on the printed badge word (`--rx-emerald` high, `--rx-sky` medium, `--rx-amber` low) beside the percentage — never colour alone.
+- The example autoplays a calm 2.6s cycle low → medium → high confidence, pauses on hover/focus, hands over permanently on interaction, and stays static under `prefers-reduced-motion`.
 
 ## When to use
 

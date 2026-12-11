@@ -3,6 +3,7 @@ import { afterEach, describe, expect, it, vi } from "vitest"
 
 import { FindingsPanel } from "./findings-panel"
 import { findingsPanelChipVariants } from "./findings-panel.variants"
+import Example from "./examples/findings-panel"
 
 const FINDINGS = [
   { id: "f1", title: "Webhooks failing", severity: "critical" as const, time: "08:12" },
@@ -40,17 +41,33 @@ describe("FindingsPanel", () => {
     expect(screen.getByText("2 open · 3 total")).toBeTruthy()
   })
 
-  it("collapses a group via its heading button", () => {
-    render(<FindingsPanel findings={FINDINGS} />)
+  it("collapses a group via its heading button with an animated body", () => {
+    const { container } = render(<FindingsPanel findings={FINDINGS} />)
     const heading = screen.getByRole("button", { name: /toggle warning findings/i })
     expect(heading.getAttribute("aria-expanded")).toBe("true")
     fireEvent.click(heading)
-    expect(screen.queryByText("Retries rose")).toBeNull()
+    expect(heading.getAttribute("aria-expanded")).toBe("false")
+    const body = container.querySelector('[data-slot="findings-group-body"][data-collapsed="true"]')
+    expect(body).toBeTruthy()
+    expect(body?.className).toContain("grid-rows-[0fr]")
+    expect(body?.getAttribute("inert")).not.toBeNull()
   })
 
   it("shows the empty label when there are no findings", () => {
     render(<FindingsPanel findings={[]} emptyLabel="All clear." />)
     expect(screen.getByText("All clear.")).toBeTruthy()
+  })
+
+  it("example filters via its chips and hands over the autoplay", () => {
+    const { container } = render(<Example />)
+    const shell = container.querySelector("[data-autoplay]")
+    expect(shell?.getAttribute("data-autoplay")).toBe("static")
+    const chip = screen.getByRole("button", { name: /^critical/i })
+    fireEvent.pointerDown(chip)
+    fireEvent.click(chip)
+    expect(screen.getByText("Payment webhook deliveries failing")).toBeTruthy()
+    expect(screen.queryByText("Cache hit rate dipped slightly")).toBeNull()
+    expect(shell?.getAttribute("data-autoplay")).toBe("handed-over")
   })
 
   it("chip variants carry selected styling", () => {

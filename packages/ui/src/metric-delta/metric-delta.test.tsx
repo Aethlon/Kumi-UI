@@ -1,7 +1,8 @@
-import { render, screen } from "@testing-library/react"
+import { fireEvent, render, screen } from "@testing-library/react"
 import { describe, expect, it } from "vitest"
 
 import { MetricDelta } from "./metric-delta"
+import Example from "./examples/metric-delta"
 
 describe("MetricDelta", () => {
   it("renders label, value and a positive up pill", () => {
@@ -38,6 +39,26 @@ describe("MetricDelta", () => {
       <MetricDelta label="Churn" value="1.8%" delta={-8} invertPolarity />,
     )
     expect(container.querySelector("[data-tone]")?.getAttribute("data-tone")).toBe("positive")
+  })
+
+  it("fades the pill in with an eased tween when tone changes", () => {
+    const { container, rerender } = render(<MetricDelta label="Active users" value="48,210" delta={12.4} />)
+    const pill = container.querySelector("[data-tone]")
+    expect(pill?.className).toContain("animate-[s02-fade-in_180ms_var(--ease-snappy)]")
+    expect(pill?.className).toContain("transition-[background-color,border-color,color]")
+    rerender(<MetricDelta label="Active users" value="31,904" delta={-4.8} />)
+    expect(container.querySelector("[data-tone]")?.getAttribute("data-tone")).toBe("negative")
+  })
+
+  it("living example starts on the growth scenario and hands over on interaction", () => {
+    const { container } = render(<Example />)
+    const root = container.querySelector("[data-autoplay]")
+    expect(["on", "static"]).toContain(root?.getAttribute("data-autoplay"))
+    expect(screen.getByText("48,210")).toBeTruthy()
+    expect(screen.getByText("GROWTH")).toBeTruthy()
+    fireEvent.pointerDown(root!)
+    expect(root?.getAttribute("data-autoplay")).toBe("handed-over")
+    expect(screen.getByText("48,210")).toBeTruthy()
   })
 
   it("renders a neutral flat pill at zero and no pill without a delta", () => {

@@ -58,10 +58,10 @@ export default function MegaMenuDemo() {
 
 ## Motion
 
-- Selection indicators glide with the layout duration (450ms, ease-smooth); hover shifts are a few pixels at most.
-- Panels expand via grid-template-rows so content height animates without jumps.
-- prefers-reduced-motion is honoured globally, so motion collapses for users who request it.
-- Transitions are eased tweens only — never spring physics.
+- The panel is a popover surface: `s02-menu-in` on open, the faster `s02-menu-out` on close, driven by Base UI `data-open` / `data-closed`; link groups stagger in with `s02-list-in`.
+- Hover intent is forgiving: leaving the trigger schedules the close after 180ms, and entering the panel cancels it. Click toggles as a keyboard path, so hover is never the only way in.
+- Links and the promo action reach 44px tall, with a focus tint matching the hover tint, and the chevron rotates 180° while open.
+- `prefers-reduced-motion` collapses the panel tween and chevron rotation to their end states.
 
 ## When to use
 

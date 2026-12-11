@@ -9,7 +9,7 @@
   "status": "stable",
   "files": [
     {
-      "path": "packages/ui/src/navigation/integration-picker/integration-picker.tsx",
+      "path": "packages/ui/src/integration-picker/integration-picker.tsx",
       "type": "registry:ui"
     }
   ],

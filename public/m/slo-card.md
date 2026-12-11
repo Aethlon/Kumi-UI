@@ -33,6 +33,10 @@ Internal SLO attainment: measured SLI against the objective tick, with remaining
 - An SLO is an internal reliability objective, not a customer contract — no credits attach to missing it.
 - For the contractual customer-facing version use SLA Card; for remaining budget alone use Error Budget Card.
 
+## Motion
+
+- The attainment fill tweens width and tone as the state word changes (On track / At risk / Missed). All motion collapses under `prefers-reduced-motion`.
+
 ## Do / Don't
 
 - Do restate every colour-coded state as text (status word, percentage, or spoken meter text).

@@ -60,3 +60,9 @@ export default function NumberInputDemo() {
 
 - [`input-group`](#/docs/input-group) — Input group
 - [`input-otp`](#/docs/input-otp) — Input OTP
+
+## Micro-interactions
+
+- Stepper buttons are 44px on touch widths (`sm:` 28px on pointer-fine screens) and press at scale(0.92) over 150ms (`--ease-snappy`), with hover and focus-visible equivalents.
+- The group surface tweens its background/shadow on hover and focus-within over 200ms; the value itself changes immediately, never delayed by animation.
+- The example autoplays a calm 2.6s loop through token counts; it pauses on hover/focus, hands over permanently on interaction, and stays static under `prefers-reduced-motion`.

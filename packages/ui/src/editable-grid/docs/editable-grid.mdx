@@ -78,3 +78,7 @@ export function EditableGridExample() {
 
 - [`error-rate-bar`](#/docs/error-rate-bar) — Error Rate Bar
 - [`event-table`](#/docs/event-table) — Event Table
+
+## Interaction upgrade
+
+- Row actions are 44px targets with press feedback; the editing row is marked with `data-editing`, inputs and the in-row error reveal with `s02-dialog-in`. The example autoplays a 2.6s zone/owner cycle and hands over on interaction.

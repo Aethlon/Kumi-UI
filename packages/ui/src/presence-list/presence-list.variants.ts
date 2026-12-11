@@ -19,7 +19,7 @@ export const presenceListVariants = cva(
 )
 
 export const presenceListRowVariants = cva(
-  "flex min-w-0 items-center gap-2.5 rounded-lg px-2 py-1.5 transition-colors duration-150 ease-[var(--ease-snappy)] hover:bg-accent/60 motion-reduce:transition-none",
+  "flex min-w-0 items-center gap-2.5 rounded-lg px-2 py-1.5 transition-[background-color,color,opacity] duration-200 ease-[var(--ease-snappy)] hover:bg-accent/60 motion-reduce:transition-none",
   {
     variants: {
       size: { sm: "py-1", md: "" },

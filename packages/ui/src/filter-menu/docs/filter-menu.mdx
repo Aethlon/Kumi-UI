@@ -64,6 +64,8 @@ export default function FilterMenuDemo() {
 - prefers-reduced-motion is honoured globally, so motion collapses for users who request it.
 - Transitions are eased tweens only — never spring physics.
 
+- Collapsed groups are `inert` inside their grid reveal, so hidden checkboxes leave the tab order; the popover surface itself animates on the menu tier via `data-open`/`data-closed`.
+
 ## When to use
 
 - Dashboards, tables and status readouts.

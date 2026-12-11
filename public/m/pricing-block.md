@@ -103,3 +103,7 @@ a muted minus icon).
 - Do highlight at most one plan; extra highlights dilute the signal.
 - Don't put prices in the feature list — they belong in the dotmatrix slot.
 - Don't use `font-bold` or palette colours inside plan copy.
+
+## Interaction
+
+The example tours plan and billing-period combinations every 2.6s, replaying the price tween. The selected plan prints SELECTED PLAN beside its pressed CTA; all of it renders instantly under reduced motion.

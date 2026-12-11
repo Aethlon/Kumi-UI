@@ -40,7 +40,7 @@ function SamplerPicker({
               data-slot="sampler-picker-option"
               onClick={() => choose(option.id)}
               className={cn(
-                "flex min-w-0 cursor-pointer items-start gap-2.5 rounded-lg border p-3 text-left transition-[border-color,background-color,transform] duration-150 ease-[var(--ease-snappy)] outline-none focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-[0.99] disabled:pointer-events-none disabled:opacity-50",
+                "flex min-h-11 min-w-0 cursor-pointer items-start gap-2.5 rounded-lg border p-3 text-left transition-[border-color,background-color,transform] duration-150 ease-[var(--ease-snappy)] outline-none focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-[0.99] disabled:pointer-events-none disabled:opacity-50",
                 selected ? "border-brand/60 bg-accent/60" : "border-border/35 bg-card hover:border-border hover:bg-accent/40",
               )}
             >
@@ -51,7 +51,12 @@ function SamplerPicker({
                   selected ? "border-brand" : "border-border",
                 )}
               >
-                {selected ? <span className="size-2 rounded-full bg-brand" /> : null}
+                <span
+                  className={cn(
+                    "size-2 rounded-full bg-brand transition-transform duration-150 ease-[var(--ease-snappy)] motion-reduce:transition-none",
+                    selected ? "scale-100" : "scale-0",
+                  )}
+                />
               </span>
               <span className="min-w-0 flex-1">
                 <span className="flex flex-wrap items-center gap-1.5">

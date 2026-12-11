@@ -36,4 +36,22 @@ describe("QuickNav", () => {
     fireEvent.click(screen.getByRole("link", { name: /Reports/ }))
     expect(screen.getByText("SHORTCUT / REPORTS")).toBeTruthy()
   })
+
+  it("paints the active chip with a brand dot and 44px touch target", () => {
+    const { container } = render(<QuickNav items={ITEMS} />)
+    const active = screen.getByRole("link", { name: /Today/ })
+    expect(active.className).toContain("min-h-11")
+    expect(active.className).toContain("active:scale-[0.98]")
+    expect(active.className).toContain("bg-accent")
+    expect(active.querySelector(".bg-brand")).toBeTruthy()
+    expect(container.querySelectorAll(".bg-brand").length).toBe(1)
+  })
+
+  it("example is static under reduced motion and hands over on interaction", () => {
+    const { container } = render(<Example />)
+    const loop = container.querySelector("[data-autoplay]") as HTMLElement
+    expect(loop.getAttribute("data-autoplay")).toBe("static")
+    fireEvent.click(screen.getByRole("link", { name: /Inbox/ }))
+    expect(loop.getAttribute("data-autoplay")).toBe("handed-over")
+  })
 })

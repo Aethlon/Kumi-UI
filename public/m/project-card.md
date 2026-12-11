@@ -1,6 +1,6 @@
 # Project card
 
-Project summary with a progress ring, team avatars and a status picker; expands on hover. Data display components present structured values, status, and charts for reading.
+Project summary with a progress ring, team avatars and a status picker; details expand from a 44px "Show details" toggle (keyboard and touch friendly, never hover-only). Data display components present structured values, status, and charts for reading.
 
 ## Installation
 
@@ -56,6 +56,7 @@ export default function ProjectCardDemo() {
 - Interactive elements keep a visible focus-visible ring — it is never removed.
 - Icon-only controls carry an aria-label, and state is never conveyed by color alone.
 - Keyboard: `Tab` — Move to interactive cells and controls.
+- The "Show details" toggle carries `aria-expanded` / `aria-controls`; the detail region animates `grid-template-rows` and is `inert` while collapsed, and the current status is always printed next to its indicator dot.
 
 ## Motion
 

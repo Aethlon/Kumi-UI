@@ -36,6 +36,10 @@ import { UnreadDivider } from "@kumi/ui/unread-divider"
 
 Slot: `unread-divider` (also `unread-divider-pill`). The root is a `separator` with a spoken count.
 
+## Motion
+
+- The count badge is keyed by the count (`[data-slot="unread-divider-count"]`) and settles in with `s02-pop-in` whenever it changes, beside the printed unread wording — colour never stands alone. The pill border eases on hover and on `focus-within`; the Mark read button is a 44px touch target that presses with a slight scale. All collapse under `prefers-reduced-motion`.
+
 ## Accessibility
 
 - The separator label announces the unread count with correct singular/plural wording.

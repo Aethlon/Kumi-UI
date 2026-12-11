@@ -1,8 +1,51 @@
-import { useState } from "react"
+import * as React from "react"
 
 import { ForecastPanel, type ForecastPoint } from "@kumi/ui/forecast-panel"
 
-import { Button } from "../../button/button"
+/* Living preview: a calm autoplay of the primary state change. It pauses on
+   hover/focus, hands over permanently on the first user interaction, and
+   stays static under prefers-reduced-motion. */
+function useLivingLoop(step: () => void, intervalMs = 2600) {
+  const stepRef = React.useRef(step)
+  stepRef.current = step
+  const [paused, setPaused] = React.useState(false)
+  const [engaged, setEngaged] = React.useState(false)
+  const [reduced, setReduced] = React.useState(false)
+
+  React.useEffect(() => {
+    const query = window.matchMedia?.("(prefers-reduced-motion: reduce)")
+    if (!query) return undefined
+    const sync = () => setReduced(query.matches)
+    sync()
+    query.addEventListener?.("change", sync)
+    return () => query.removeEventListener?.("change", sync)
+  }, [])
+
+  React.useEffect(() => {
+    if (paused || engaged || reduced) return undefined
+    const timer = window.setInterval(() => stepRef.current(), intervalMs)
+    return () => window.clearInterval(timer)
+  }, [paused, engaged, reduced, intervalMs])
+
+  const handOver = () => setEngaged(true)
+
+  return {
+    handOver,
+    loopProps: {
+      "data-autoplay": engaged ? "handed-over" : reduced ? "static" : paused ? "paused" : "on",
+      onPointerEnter: () => setPaused(true),
+      onPointerLeave: () => setPaused(false),
+      onFocusCapture: () => setPaused(true),
+      onBlurCapture: (event: React.FocusEvent) => {
+        if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setPaused(false)
+      },
+      onPointerDown: handOver,
+      onKeyDown: (event: React.KeyboardEvent) => {
+        if (event.key !== "Tab") handOver()
+      },
+    },
+  }
+}
 
 const WEEK: ForecastPoint[] = [
   { label: "Mon", value: 42, low: 36, high: 49, confidence: 88 },
@@ -18,34 +61,23 @@ const MONTH: ForecastPoint[] = [
 ]
 
 export function ForecastPanelExample() {
-  const [horizon, setHorizon] = useState<"week" | "month">("week")
+  const [horizon, setHorizon] = React.useState<"week" | "month">("week")
+  const loop = useLivingLoop(() => setHorizon((value) => (value === "week" ? "month" : "week")))
+
   return (
-    <div className="grid w-full max-w-md gap-3">
-      <div className="flex flex-wrap gap-2" role="group" aria-label="Forecast horizon">
-        <Button
-          type="button"
-          size="sm"
-          variant={horizon === "week" ? "default" : "outline"}
-          aria-pressed={horizon === "week"}
-          onClick={() => setHorizon("week")}
-        >
-          7 days
-        </Button>
-        <Button
-          type="button"
-          size="sm"
-          variant={horizon === "month" ? "default" : "outline"}
-          aria-pressed={horizon === "month"}
-          onClick={() => setHorizon("month")}
-        >
-          30 days
-        </Button>
-      </div>
+    <div {...loop.loopProps} className="flex w-full max-w-md flex-col gap-3">
       <ForecastPanel
+        key={horizon}
         title={horizon === "week" ? "Demand forecast" : "Monthly forecast"}
         unit="k"
         points={horizon === "week" ? WEEK : MONTH}
       />
+      <p
+        aria-live="polite"
+        className="font-dotmatrix text-xs text-muted-foreground"
+      >
+        HORIZON {horizon === "week" ? "7 DAYS" : "30 DAYS"}
+      </p>
     </div>
   )
 }

@@ -23,8 +23,8 @@ export const utilityBarInnerVariants = cva(
   {
     variants: {
       size: {
-        sm: "h-7",
-        md: "h-8",
+        sm: "min-h-7",
+        md: "min-h-8",
       },
     },
     defaultVariants: { size: "md" },
@@ -39,6 +39,7 @@ export const utilityBarItemVariants = cva(
         default: "text-muted-foreground",
         brand: "text-brand",
         foreground: "text-foreground",
+        warning: "text-rx-amber",
       },
     },
     defaultVariants: { tone: "default" },

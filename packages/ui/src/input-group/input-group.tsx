@@ -14,7 +14,7 @@ function InputGroup({ className, children, ...props }: React.ComponentProps<"div
       data-slot="input-group"
       role="group"
       className={cn(
-        "group/input-group relative isolate flex min-h-10 sm:min-h-9 w-full min-w-0 items-center rounded-lg bg-muted/45 text-foreground transition-[background-color,box-shadow,color] duration-200 ease-[var(--ease-snappy)] outline-none hover:bg-muted/65 focus-within:bg-card focus-within:shadow-[inset_0_1px_0_0_rgb(255_255_255_/_5%),0_0_0_1px_color-mix(in_srgb,var(--foreground)_22%,transparent),0_0_0_4px_color-mix(in_srgb,var(--foreground)_6%,transparent)] in-data-[slot=combobox-content]:focus-within:shadow-none in-data-[slot=combobox-content]:focus-within:ring-0 has-disabled:opacity-50 has-[[data-slot][aria-invalid=true]]:ring-2 has-[[data-slot][aria-invalid=true]]:ring-foreground/25 has-[[data-slot][aria-invalid=true]]:focus-within:shadow-[0_0_0_1px_color-mix(in_srgb,var(--foreground)_45%,transparent),0_0_0_4px_color-mix(in_srgb,var(--foreground)_10%,transparent)] has-[>[data-align=block-end]]:h-auto has-[>[data-align=block-end]]:flex-col has-[>[data-align=block-start]]:h-auto has-[>[data-align=block-start]]:flex-col has-[>textarea]:h-auto has-[>[data-align=block-end]]:[&>input]:pt-3 has-[>[data-align=block-start]]:[&>input]:pb-3 has-[>[data-align=inline-end]]:[&>input]:pr-1.5 has-[>[data-align=inline-start]]:[&>input]:pl-1.5",
+        "group/input-group relative isolate flex min-h-11 sm:min-h-9 w-full min-w-0 touch-manipulation items-center rounded-lg bg-muted/45 text-foreground [transition:background-color_200ms_var(--ease-snappy),box-shadow_220ms_var(--ease-smooth),color_200ms_var(--ease-snappy)] motion-reduce:transition-none outline-none hover:bg-muted/65 focus-within:bg-card focus-within:ring-3 focus-within:ring-ring/50 focus-within:shadow-[inset_0_1px_0_0_rgb(255_255_255_/_5%),0_0_0_1px_color-mix(in_srgb,var(--foreground)_22%,transparent)] in-data-[slot=combobox-content]:focus-within:shadow-none in-data-[slot=combobox-content]:focus-within:ring-0 has-disabled:opacity-50 has-[[data-slot][aria-invalid=true]]:ring-2 has-[[data-slot][aria-invalid=true]]:ring-foreground/25 has-[[data-slot][aria-invalid=true]]:focus-within:shadow-[0_0_0_1px_color-mix(in_srgb,var(--foreground)_45%,transparent)] has-[>[data-align=block-end]]:h-auto has-[>[data-align=block-end]]:flex-col has-[>[data-align=block-start]]:h-auto has-[>[data-align=block-start]]:flex-col has-[>textarea]:h-auto has-[>[data-align=block-end]]:[&>input]:pt-3 has-[>[data-align=block-start]]:[&>input]:pb-3 has-[>[data-align=inline-end]]:[&>input]:pr-1.5 has-[>[data-align=inline-start]]:[&>input]:pl-1.5",
         className
       )}
       {...props}
@@ -68,7 +68,7 @@ function InputGroupAddon({
 }
 
 const inputGroupButtonVariants = cva(
-  "flex items-center gap-2 text-sm text-muted-foreground shadow-none hover:text-foreground group-focus-within/input-group:text-foreground",
+  "flex min-h-11 min-w-11 touch-manipulation items-center justify-center gap-2 text-sm text-muted-foreground shadow-none transition-[background-color,color,transform] duration-150 ease-[var(--ease-snappy)] motion-reduce:transition-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-[0.98] group-focus-within/input-group:text-foreground sm:min-h-6 sm:min-w-6",
   {
     variants: {
       size: {

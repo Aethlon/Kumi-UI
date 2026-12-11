@@ -29,9 +29,12 @@ export default function DocumentViewerDemo() {
 
 ## API
 
-- `className` — string. Additional classes merged onto the root element.
-- `children` — ReactNode. Content rendered inside the component, where it accepts children.
-- Native props — standard HTML attributes for the underlying element (such as `id`, `aria-label`, and event handlers) are forwarded where the component renders a native element.
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `title` | string | — | Document heading |
+| `pages` | `string[]` | — | Page bodies; empty renders `No pages.` with a `0 / 0` indicator |
+| `defaultPage` | number | `0` | Initial page. Changing it later moves the viewer (prev/next stay manual between changes) |
+| `className` | string | — | Additional classes merged onto the root |
 
 ## Accessibility
 
@@ -43,9 +46,9 @@ export default function DocumentViewerDemo() {
 
 ## Motion
 
-- Artifacts enter once with ease-smooth; interactive widgets keep state changes to opacity and color.
-- Playing / breathing states are slow alive cues, disabled under reduced-motion.
-- Transitions are eased tweens only — never spring physics.
+- Page turns stage in with a short `s02-list-in` reveal (250ms) keyed to the page, and the `n / total` indicator is a polite live region so turns are announced. The body scrolls inside its own container (`overscroll-contain`); motion collapses to the instant page under `prefers-reduced-motion`.
+- Prev/next grow to 44px targets on coarse pointers and disable at the ends.
+- The example autoplays through the three sections every ~2.6s, pauses on hover/focus, hands over permanently on the first page interaction, and stays static under reduced motion.
 
 ## When to use
 

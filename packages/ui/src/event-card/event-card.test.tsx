@@ -32,4 +32,13 @@ describe("event-card", () => {
     const { container } = render(<EventCard title="Static" time="09:00" />)
     expect(container.querySelector('[data-slot="event-card"]')?.tagName).toBe("ARTICLE")
   })
+
+  it("prints the selected word and carries press/touch states", () => {
+    render(<EventCard title="Deploy finished" time="08:42" selected onClick={vi.fn()} />)
+    const button = screen.getByRole("button", { name: /Deploy finished/ })
+    expect(button.getAttribute("aria-pressed")).toBe("true")
+    expect(screen.getByText("selected")).toBeTruthy()
+    expect(button.className).toContain("min-h-11")
+    expect(button.className).toContain("active:scale-[0.99]")
+  })
 })

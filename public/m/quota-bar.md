@@ -28,7 +28,7 @@ Rate-limit style quota bar showing units used against a hard quota, remaining un
 ## Accessibility
 
 - The bar exposes `role="meter"` with `aria-valuemin`, `aria-valuemax`, `aria-valuenow`, `aria-label`, and a human-readable `aria-valuetext` (rolled-up counts are included in listening/target contexts).
-- Threshold ticks and fills are decorative (`aria-hidden`); their meaning is carried by the footer text.
+- Threshold ticks and fills are decorative (`aria-hidden`); their meaning is carried by the footer text and the printed tone word (`WITHIN QUOTA` / `WARNING` / `LIMIT REACHED`) beside the percentage.
 - Width transitions use an eased tween and collapse under `prefers-reduced-motion` (`motion-reduce:transition-none`).
 - Values use `font-dotmatrix` with tabular numbers; body text stays `font-normal`.
 

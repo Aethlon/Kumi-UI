@@ -115,8 +115,19 @@ function Pager({
         </PaginationContent>
       </Pagination>
       {showInfo ? (
-        <span className="hidden shrink-0 font-dotmatrix text-xs text-muted-foreground tabular-nums sm:inline">
-          {String(current).padStart(2, "0")} / {String(total).padStart(2, "0")}
+        <span
+          aria-live="polite"
+          data-slot="pager-readout"
+          className="hidden shrink-0 font-dotmatrix text-xs text-muted-foreground tabular-nums sm:inline"
+        >
+          <span
+            key={current}
+            data-slot="pager-readout-value"
+            className="s02-reveal inline-block"
+            style={{ animationDuration: "250ms" }}
+          >
+            {String(current).padStart(2, "0")} / {String(total).padStart(2, "0")}
+          </span>
         </span>
       ) : null}
     </div>

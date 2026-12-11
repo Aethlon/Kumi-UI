@@ -1,8 +1,9 @@
-import { fireEvent, render, screen } from "@testing-library/react"
-import { describe, expect, it, vi } from "vitest"
+import { act, fireEvent, render, screen } from "@testing-library/react"
+import { afterEach, describe, expect, it, vi } from "vitest"
 
 import { DrawerNav } from "./drawer-nav"
 import type { DrawerNavGroup } from "./drawer-nav.types"
+import Example from "./examples/drawer-nav"
 
 const groups: DrawerNavGroup[] = [
   {
@@ -20,6 +21,26 @@ const groups: DrawerNavGroup[] = [
     links: [{ id: "files", label: "Files", href: "/files" }],
   },
 ]
+
+
+/* jsdom reports prefers-reduced-motion: reduce by default (tests/setup.ts);
+   this lets a living-example test observe the motion-allowed loop without
+   touching wall-clock timers. */
+function motionEnabled() {
+  return vi.spyOn(window, "matchMedia").mockImplementation(
+    (query: string) =>
+      ({
+        matches: false,
+        media: query,
+        onchange: null,
+        addListener: vi.fn(),
+        removeListener: vi.fn(),
+        addEventListener: vi.fn(),
+        removeEventListener: vi.fn(),
+        dispatchEvent: vi.fn(() => false),
+      }) as unknown as MediaQueryList,
+  )
+}
 
 describe("DrawerNav", () => {
   it("renders a labelled landmark, header and footer with the first group open", () => {
@@ -58,5 +79,34 @@ describe("DrawerNav", () => {
     render(<DrawerNav items={groups[0].links} />)
     expect(screen.getByRole("link", { name: /Home/ })).toBeTruthy()
     expect(screen.queryByText("Workspace")).toBeNull()
+  })
+
+  it("exposes the active id on the root as it changes", () => {
+    const { container } = render(<DrawerNav groups={groups} />)
+    const root = container.querySelector('[data-slot="drawer-nav"]')!
+    expect(root.getAttribute("data-active-id")).toBe("home")
+    fireEvent.click(screen.getByRole("link", { name: /Inbox/ }))
+    expect(root.getAttribute("data-active-id")).toBe("inbox")
+  })
+
+  describe("living example", () => {
+    afterEach(() => {
+      vi.useRealTimers()
+    })
+
+    it("cycles the active workspace link every 2.6s", () => {
+      vi.useFakeTimers()
+      const motionSpy = motionEnabled()
+      const { container } = render(<Example />)
+      motionSpy.mockRestore()
+      expect(screen.getByText(/ACTIVE \/ INBOX/)).toBeTruthy()
+      act(() => {
+        vi.advanceTimersByTime(2600)
+      })
+      expect(screen.getByText(/ACTIVE \/ SETTINGS/)).toBeTruthy()
+      expect(
+        container.querySelector('[data-slot="drawer-nav"]')?.getAttribute("data-active-id"),
+      ).toBe("settings")
+    })
   })
 })

@@ -41,7 +41,11 @@ Slot: `log-filter-bar`.
 ## Accessibility
 
 - Chips are toggle buttons (`aria-pressed`) in a labelled group; the search field is a labelled native input.
-- The bar wraps (chips, then full-width search) at 390px — no horizontal page scroll, all targets at least 28px tall.
+- The bar wraps (chips, then full-width search) at 390px — no horizontal page scroll. Chips and the search field are at least 44px tall on touch screens (denser on fine pointers), with eased press feedback and a focus equivalent for every hover state.
+
+## Motion
+
+- Chip selection tweens background, colour and a short press scale (`--ease-snappy`, 150ms); everything collapses to the end state under `prefers-reduced-motion`.
 
 ## Do / don't
 

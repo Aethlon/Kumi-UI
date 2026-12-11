@@ -1,7 +1,6 @@
-import { useState } from "react"
+import * as React from "react"
 
 import { ImageTools, type ImageToolsAdjustments } from "@kumi/ui/image-tools"
-import { Button } from "@kumi/ui/button"
 import { useDemoValues } from "@kumi/ui/playground"
 
 function candidatePlate(c1: string, c2: string, sun: string) {
@@ -10,40 +9,71 @@ function candidatePlate(c1: string, c2: string, sun: string) {
   )}`
 }
 
-const SEEDS = [
-  { src: candidatePlate("#0f172a", "#3b82f6", "#fbbf24"), alt: "Generated frame to adjust, first candidate" },
-  { src: candidatePlate("#1e1b4b", "#10b981", "#fb7185"), alt: "Generated frame to adjust, second candidate" },
+const PLATE = candidatePlate("#0f172a", "#3b82f6", "#fbbf24")
+
+const PRESETS: { label: string; values: ImageToolsAdjustments }[] = [
+  { label: "ORIGINAL", values: { brightness: 100, contrast: 100, saturation: 100, blur: 0 } },
+  { label: "VIVID", values: { brightness: 105, contrast: 115, saturation: 160, blur: 0 } },
+  { label: "MONO", values: { brightness: 102, contrast: 112, saturation: 0, blur: 0 } },
+  { label: "SOFT", values: { brightness: 112, contrast: 88, saturation: 80, blur: 3 } },
 ]
 
 type Values = { showReadout: boolean }
 
+function prefersReducedMotion() {
+  return (
+    typeof window !== "undefined" &&
+    typeof window.matchMedia === "function" &&
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches
+  )
+}
+
 export default function ImageToolsDemo() {
   const v = useDemoValues<Values>("image-tools")
-  const [seedIndex, setSeedIndex] = useState(0)
-  const [current, setCurrent] = useState<ImageToolsAdjustments | null>(null)
-  const image = SEEDS[seedIndex] ?? SEEDS[0]
+  const [step, setStep] = React.useState(0)
+  const [current, setCurrent] = React.useState<ImageToolsAdjustments | null>(null)
+  const [paused, setPaused] = React.useState(false)
+  const [stopped, setStopped] = React.useState(false)
+  const stepRef = React.useRef(0)
+  const preset = PRESETS[step % PRESETS.length] ?? PRESETS[0]
+  const adjustments = current ?? preset?.values
+
+  React.useEffect(() => {
+    if (paused || stopped || prefersReducedMotion()) return
+    const timer = window.setInterval(() => {
+      const next = (stepRef.current + 1) % PRESETS.length
+      stepRef.current = next
+      setStep(next)
+      setCurrent(PRESETS[next]?.values ?? null)
+    }, 2600)
+    return () => window.clearInterval(timer)
+  }, [paused, stopped])
 
   return (
-    <div className="grid w-full max-w-2xl min-w-0 gap-3">
-      {image ? (
+    <div
+      className="grid w-full max-w-2xl min-w-0 gap-3"
+      onMouseEnter={() => setPaused(true)}
+      onMouseLeave={() => setPaused(false)}
+      onFocus={() => setPaused(true)}
+      onBlur={(event) => {
+        if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setPaused(false)
+      }}
+      onPointerDownCapture={() => setStopped(true)}
+      onKeyDownCapture={() => setStopped(true)}
+    >
+      {adjustments ? (
         <ImageTools
-          src={image.src}
-          alt={image.alt}
+          src={PLATE}
+          alt="Generated frame to adjust"
           showReadout={v.showReadout}
-          onAdjustmentsChange={(adjustments) => setCurrent(adjustments)}
+          adjustments={adjustments}
+          onAdjustmentsChange={(next) => setCurrent(next)}
         />
       ) : null}
       <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
-        <Button
-          variant="outline"
-          size="sm"
-          onClick={() => setSeedIndex((value) => (value + 1) % SEEDS.length)}
-        >
-          Next candidate
-        </Button>
-        {current ? (
-          <span className="font-dotmatrix text-xs text-muted-foreground tabular-nums">
-            BRIGHTNESS {current.brightness}% · BLUR {current.blur}px
+        {adjustments ? (
+          <span aria-live="polite" className="font-dotmatrix text-xs text-muted-foreground tabular-nums">
+            {preset?.label} · BRIGHTNESS {adjustments.brightness}% · BLUR {adjustments.blur}px
           </span>
         ) : null}
       </div>

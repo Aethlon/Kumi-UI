@@ -21,17 +21,9 @@ export default function EphemeralMessageDemo() {
       <p className="text-sm font-normal text-foreground">
         The deploy finished and the preview is live.
       </p>
-      <EphemeralMessage key={round} durationMs={4000}>
+      <EphemeralMessage key={round} durationMs={4000} onExpire={() => setRound((value) => value + 1)}>
         Link copied — preview-kumi.app/ship-24
       </EphemeralMessage>
-      <Button
-        variant="ghost"
-        size="sm"
-        onClick={() => setRound((value) => value + 1)}
-        className="w-fit"
-      >
-        Show again
-      </Button>
     </div>
   )
 }
@@ -39,9 +31,14 @@ export default function EphemeralMessageDemo() {
 
 ## API
 
-- `className` — string. Additional classes merged onto the root element.
-- `children` — ReactNode. Content rendered inside the component, where it accepts children.
-- Native props — standard HTML attributes for the underlying element (such as `id`, `aria-label`, and event handlers) are forwarded where the component renders a native element.
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `children` / `text` | `ReactNode` / `string` | — | Note content (`children` wins) |
+| `durationMs` | `number` | `4000` | Countdown before the staged fade-out; `0` expires immediately |
+| `onExpire` | `() => void` | — | Fired once when the fade-out starts (expiry or committed swipe) |
+| `className` | `string` | — | Additional classes merged onto the root element |
+
+Root state attributes: `data-held` while the countdown is paused, `data-swiping` while dragging, `data-expiring` during the fade-out before unmount.
 
 ## Accessibility
 
@@ -66,7 +63,8 @@ export default function EphemeralMessageDemo() {
 
 ## Micro-interactions
 
-- Hold to pause: pressing and holding the note freezes the countdown (the touch equivalent of the hover/focus pause) and announces "Paused while held"; releasing resumes from the remaining time. Hover/focus pause still applies and takes precedence while active.
+- Hold to pause: pressing and holding the note freezes the countdown (the touch equivalent of the hover/focus pause) and announces "Paused while held"; releasing resumes from the remaining time. Hover/focus pause still applies and takes precedence while active. The note itself is focusable (`tabIndex=0`, visible focus ring), so keyboard focus pauses it too.
+- Expiry fades out on the faster `--ease-exit` curve (`data-expiring`) and only then unmounts; the brand hairline is the countdown indicator and the note text stays printed foreground throughout.
 - Swipe to dismiss: dragging sideways follows the finger 1:1, locks direction after 8px (a vertical drift is treated as a scroll and cancels), commits at 80px into the normal fade-out, and snaps back fast below the threshold. Vertical scrolling stays native (`touch-action: pan-y`).
 - Under reduced motion every gesture ends in the same state instantly: the countdown is unanimated and a committed swipe dismisses without travel.
 

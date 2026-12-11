@@ -40,7 +40,7 @@ export const galleryBlockItemVariants = cva("", {
 })
 
 export const galleryBlockTileVariants = cva(
-  "group relative block w-full min-w-0 overflow-hidden rounded-lg border border-border/35 bg-muted text-left transition-[border-color,transform] duration-200 ease-[var(--ease-snappy)] outline-none hover:border-border focus-visible:ring-3 focus-visible:ring-ring/50 motion-reduce:transition-none",
+  "group relative block w-full min-w-0 overflow-hidden rounded-lg border border-border/35 bg-muted text-left transition-[border-color,transform] duration-200 ease-[var(--ease-snappy)] outline-none hover:border-border focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-[0.99] motion-reduce:transition-none motion-reduce:active:scale-100",
   {
     variants: {
       selected: {
@@ -73,7 +73,7 @@ export const galleryBlockCaptionVariants = cva(
     variants: {
       selected: {
         true: "opacity-100",
-        false: "opacity-0 group-hover:opacity-100 group-focus-within:opacity-100",
+        false: "opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 group-active:opacity-100",
       },
     },
     defaultVariants: { selected: false },

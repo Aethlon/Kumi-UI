@@ -76,6 +76,7 @@ function ThreadListItem({
   return (
     <div
       data-slot="thread-list-item"
+      data-open={expanded || undefined}
       className={cn("flex w-full min-w-0 flex-col", className)}
     >
       <div className="flex items-start gap-3">
@@ -98,14 +99,14 @@ function ThreadListItem({
               aria-expanded={expanded}
               aria-controls={repliesRegionId}
               onClick={toggle}
-              className="mt-2 inline-flex w-fit items-center gap-1.5 rounded-full bg-muted px-2.5 py-1 font-dotmatrix text-xs text-muted-foreground outline-none transition-colors duration-200 ease-[var(--ease-snappy)] hover:bg-accent hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50"
+              className="mt-1 inline-flex min-h-11 w-fit items-center gap-1.5 rounded-full bg-muted px-2.5 py-1 font-dotmatrix text-xs text-muted-foreground outline-none transition-[background-color,color,transform] duration-200 ease-[var(--ease-snappy)] hover:bg-accent hover:text-foreground focus-visible:bg-accent focus-visible:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-[0.98] motion-reduce:transition-none"
             >
               <CaretDown
                 size={12}
                 weight="light"
                 aria-hidden
                 className={cn(
-                  "shrink-0 transition-transform duration-200 ease-[var(--ease-snappy)]",
+                  "shrink-0 transition-transform duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none",
                   expanded ? "rotate-0" : "-rotate-90",
                 )}
               />
@@ -117,18 +118,29 @@ function ThreadListItem({
         </div>
       </div>
 
-      {expanded && replyCount > 0 ? (
+      {replyCount > 0 ? (
         <div
           id={repliesRegionId}
           data-slot="thread-list-replies"
-          className="mt-3 ml-4 flex flex-col gap-3 border-l border-border/30 pl-4"
+          data-open={expanded || undefined}
+          inert={!expanded}
+          className={cn(
+            "grid transition-[grid-template-rows,opacity] duration-[var(--duration-layout)] ease-[var(--ease-smooth)] motion-reduce:transition-none",
+            expanded ? "[grid-template-rows:1fr] opacity-100" : "[grid-template-rows:0fr] opacity-0",
+          )}
         >
-          {replies.map((reply, index) => (
-            <div
-              key={reply.id ?? `${reply.author}-${index}`}
-              data-slot="thread-list-reply"
-              className="flex items-start gap-2.5"
-            >
+          <div className="min-h-0 overflow-hidden">
+            <div className="mt-3 ml-4 flex flex-col gap-3 border-l border-border/30 pl-4">
+              {replies.map((reply, index) => (
+                <div
+                  key={reply.id ?? `${reply.author}-${index}`}
+                  data-slot="thread-list-reply"
+                  style={{ transitionDelay: expanded ? `${index * 40}ms` : "0ms" }}
+                  className={cn(
+                    "flex items-start gap-2.5 transition-[opacity,transform] duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none",
+                    expanded ? "translate-x-0 opacity-100" : "-translate-x-1 opacity-0",
+                  )}
+                >
               <InitialAvatar author={reply.author} size="sm" />
               <div className="flex min-w-0 flex-1 flex-col">
                 <div className="flex items-baseline gap-2">
@@ -142,9 +154,11 @@ function ThreadListItem({
                 <p className="mt-0.5 text-sm font-normal text-muted-foreground">
                   {reply.text}
                 </p>
-              </div>
+                  </div>
+                </div>
+              ))}
             </div>
-          ))}
+          </div>
         </div>
       ) : null}
     </div>

@@ -1,4 +1,4 @@
-import type * as React from "react"
+import * as React from "react"
 import { Progress as ProgressPrimitive } from "@base-ui/react/progress"
 import { cva, type VariantProps } from "class-variance-authority"
 import { ChartBar } from "@phosphor-icons/react"
@@ -70,12 +70,19 @@ function UsageBar({
   const clamped = Math.min(Math.max(0, value), safeMax)
   const percent = safeMax > 0 ? Math.round((clamped / safeMax) * 100) : 0
   const fillTone: MeterTone = percent >= 100 ? "rose" : percent >= warningAt ? "amber" : "brand"
-  const remaining = Math.max(0, safeMax - value)
+  const statusWord = fillTone === "rose" ? "Limit reached" : fillTone === "amber" ? "Near limit" : "Within allowance"
+  const remaining = Math.max(0, safeMax - clamped)
   const fmt = (n: number) => n.toLocaleString("en-US")
-  const meterValue = clamped
+  /* Grow from zero once on mount (charts contract §4); reduced motion
+     collapses the width tween to the final value. */
+  const [mounted, setMounted] = React.useState(false)
+  React.useEffect(() => {
+    setMounted(true)
+  }, [])
+  const meterValue = mounted ? clamped : 0
   const meterMax = Math.max(safeMax, 1)
   const meterLabel = label
-  const meterValueText = `${fmt(value)} of ${fmt(safeMax)}${unit ? ` ${unit}` : ""} used (${percent}%)`
+  const meterValueText = `${fmt(clamped)} of ${fmt(safeMax)}${unit ? ` ${unit}` : ""} used (${percent}%)`
   const tickPercent = Math.min(100, Math.max(0, warningAt))
 
   return (
@@ -106,7 +113,7 @@ function UsageBar({
       >
         <ProgressTrack className="h-2">
           <ProgressIndicator
-            className={cn(FILL_TONE[fillTone], "motion-reduce:transition-none [&>span]:hidden")}
+            className={cn(FILL_TONE[fillTone], "ease-[var(--ease-smooth)] motion-reduce:transition-none [&>span]:hidden")}
           />
           {tickPercent !== undefined ? (
             <span
@@ -124,6 +131,10 @@ function UsageBar({
           </span>
         )}
         <span className="font-dotmatrix tabular-nums"> · {percent}%</span>
+        <span className="ml-1.5 inline-flex items-center gap-1.5 font-dotmatrix text-xs whitespace-nowrap text-muted-foreground tabular-nums">
+          <span aria-hidden className={cn("size-1.5 shrink-0 rounded-full", FILL_TONE[fillTone])} />
+          {statusWord.toUpperCase()}
+        </span>
       </p>
     </div>
   )

@@ -18,11 +18,12 @@ function FieldError({
   return (
     <p
       data-slot="field-error"
+      data-state="error"
       role={role ?? "alert"}
       className={cn(fieldErrorVariants({ size }), className)}
       {...props}
     >
-      <TriangleAlertIcon aria-hidden="true" className="size-3.5" />
+      <TriangleAlertIcon aria-hidden="true" className="mt-0.5 size-3.5 shrink-0 text-rx-rose" />
       <span className="min-w-0">{children}</span>
     </p>
   )

@@ -45,10 +45,22 @@ describe("PhaseBar", () => {
     expect(screen.getByText("No phases yet.")).toBeTruthy()
   })
 
-  it("renders its interactive example and advances the phase", () => {
-    render(<Example />)
+  it("stages the selected-phase detail panel with a pop-in reveal", () => {
+    const { container } = render(<PhaseBar label="Redesign" phases={PHASES} />)
+    const detail = container.querySelector("[data-selected-phase]") as HTMLElement
+    expect(detail.getAttribute("data-selected-phase")).toBe("design")
+    expect(detail.className).toContain("s02-pop-in")
+    expect(detail.getAttribute("aria-live")).toBe("polite")
+  })
+
+  it("renders its living example and hands over when a segment is picked", () => {
+    const { container } = render(<Example />)
     expect(screen.getByText("Design at 40%")).toBeTruthy()
-    fireEvent.click(screen.getByRole("button", { name: "Advance phase" }))
-    expect(screen.getByText("Design at 65%")).toBeTruthy()
+    const stage = container.firstElementChild as HTMLElement
+    expect(stage.getAttribute("data-autoplay")).toBe("static")
+    fireEvent.click(screen.getByRole("button", { name: /Build, upcoming/ }))
+    expect(screen.getByRole("button", { name: /Build, current phase/ })).toBeTruthy()
+    expect(stage.getAttribute("data-autoplay")).toBe("handed-over")
+    expect(container.querySelector("[data-selected-phase]")?.getAttribute("data-selected-phase")).toBe("build")
   })
 })

@@ -49,7 +49,6 @@ function ThemeSwitcher({
   const ctx = useOptionalTheme()
   const [internal, setInternal] = React.useState<ThemeMode>(defaultValue)
   const current: ThemeMode = value ?? ctx?.theme ?? internal
-  const CurrentIcon = current === "light" ? Sun : Moon
 
   function select(next: ThemeMode) {
     if (next === current) return
@@ -80,9 +79,33 @@ function ThemeSwitcher({
           />
         }
       >
-        <CurrentIcon size={16} weight="light" aria-hidden className="shrink-0" />
-        <span className="min-w-0 truncate capitalize">{current}</span>
-        <CaretDown size={16} weight="light" aria-hidden className="shrink-0" />
+        <span aria-hidden className="relative inline-flex size-4 shrink-0 items-center justify-center">
+          <Sun
+            size={16}
+            weight="light"
+            className={cn(
+              "absolute transition-[opacity,transform] duration-200 ease-[var(--ease-smooth)] motion-reduce:transition-none",
+              current === "light" ? "scale-100 opacity-100" : "scale-50 opacity-0",
+            )}
+          />
+          <Moon
+            size={16}
+            weight="light"
+            className={cn(
+              "absolute transition-[opacity,transform] duration-200 ease-[var(--ease-smooth)] motion-reduce:transition-none",
+              current === "light" ? "scale-50 opacity-0" : "scale-100 opacity-100",
+            )}
+          />
+        </span>
+        <span key={current} className="s02-reveal min-w-0 truncate capitalize" style={{ animationDuration: "200ms" }}>
+          {current}
+        </span>
+        <CaretDown
+          size={16}
+          weight="light"
+          aria-hidden
+          className="shrink-0 transition-transform duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none data-popup-open:rotate-180"
+        />
       </DropdownMenuTrigger>
       <DropdownMenuContent align="start" className="w-44 max-w-[calc(100vw-2rem)]">
         <DropdownMenuLabel className="font-dotmatrix text-xs text-muted-foreground">

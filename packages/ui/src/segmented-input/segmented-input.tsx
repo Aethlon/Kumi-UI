@@ -136,8 +136,10 @@ function SegmentedInput({
 
   const groupLabel = label ?? ariaLabel ?? "Code"
 
+  const isComplete = joined.length === safeLength && chars.every(Boolean)
+
   return (
-    <div data-slot="segmented-input" className={cn(segmentedInputVariants({ size }), className)} {...props}>
+    <div data-slot="segmented-input" data-complete={isComplete || undefined} data-invalid={error ? true : undefined} className={cn(segmentedInputVariants({ size }), className)} {...props}>
       {label ? (
         <Label id={labelId} htmlFor={id + "-1"}>
           {label}
@@ -151,6 +153,7 @@ function SegmentedInput({
         aria-label={label ? undefined : groupLabel}
         aria-labelledby={label ? labelId : undefined}
         aria-describedby={describedBy}
+        data-complete={isComplete || undefined}
         className="flex flex-wrap items-center gap-2"
       >
         {chars.map((char, index) => (
@@ -173,6 +176,7 @@ function SegmentedInput({
               required={required}
               aria-label={groupLabel + " character " + (index + 1) + " of " + safeLength}
               aria-invalid={error ? true : undefined}
+              data-filled={char ? true : undefined}
               className={cn(segmentedInputBoxVariants({ size }), inputClassName)}
               onChange={handleChange(index)}
               onKeyDown={handleKeyDown(index)}
@@ -187,15 +191,28 @@ function SegmentedInput({
         ))}
         {name ? <input type="hidden" name={name} value={joined} readOnly /> : null}
       </div>
-      {error ? (
-        <p id={errorId} role="alert" className="text-xs font-normal text-destructive">
-          {error}
-        </p>
-      ) : hint ? (
-        <p id={hintId} className="text-xs font-normal text-muted-foreground">
-          {hint}
-        </p>
-      ) : null}
+      <div
+        data-slot="segmented-input-message"
+        data-open={error || hint ? true : undefined}
+        className={cn(
+          "grid transition-[grid-template-rows,opacity] duration-200 ease-[var(--ease-smooth)] motion-reduce:transition-none",
+          error || hint ? "[grid-template-rows:1fr] opacity-100" : "[grid-template-rows:0fr] opacity-0",
+        )}
+      >
+        <div className="min-h-0 overflow-hidden">
+          {error ? (
+            <p id={errorId} role="alert" className="text-xs font-normal text-destructive">
+              {error}
+            </p>
+          ) : hint ? (
+            <p id={hintId} className="text-xs font-normal text-muted-foreground">
+              {hint}
+            </p>
+          ) : (
+            <span aria-hidden className="block text-xs">&nbsp;</span>
+          )}
+        </div>
+      </div>
     </div>
   )
 }

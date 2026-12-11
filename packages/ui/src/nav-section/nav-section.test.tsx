@@ -46,6 +46,7 @@ describe("NavSection", () => {
   it("applies the bordered variant classes", () => {
     const { container } = render(<NavSection variant="bordered" label="Library" />)
     const section = container.querySelector('[data-slot="nav-section"]')
+    expect(section?.getAttribute("data-variant")).toBe("bordered")
     expect(section?.className).toContain("border-border/35")
     expect(section?.className).toContain("bg-card")
     expect(section?.className).toContain("rounded-2xl")

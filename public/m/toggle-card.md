@@ -34,6 +34,12 @@ The switch keeps `role="switch"` and Space activation; clicking the card body to
 - Do: pair every instance with a visible label and keep selections announced by the control itself.
 - Do not: remove the focus-visible ring, or rely on color alone to convey the selected state.
 
+## Motion
+
+- Hover/border and selected transitions tween over 200ms (`--ease-snappy`); keyboard focus on the switch rings the whole card (`focus-within:ring-3`).
+- A printed On/Off state (`toggle-card-state`) sits beside an emerald/grey dot that tweens its colour with the switch; the root reports `data-checked`/`data-disabled`. Colour is never the only signal — the switch itself carries `aria-checked`.
+- All tweens collapse under `prefers-reduced-motion`.
+
 ## Do / Don't
 
 - Do keep `options` short enough to scan on a 390px viewport, or filter them.

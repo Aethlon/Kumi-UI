@@ -1,6 +1,10 @@
-/* themes/light.css — light theme overrides layer-2 semantics only (.light / [data-theme="light"]). Dark is the :root default in semantic/*. */
+/* themes/light.css — light theme overrides layer-2 semantics only (.light / [data-theme="light"] / [data-stage-theme="light"] stage). Dark is the :root default in semantic/*. */
+/* Crisp paper-white: warm paper canvas, pure-white cards, a visible haze
+   ladder, and graphite hairlines strong enough to read at 1px. The stage
+   selector carries the identical values so previews match the app. */
 .light,
-[data-theme="light"] {
+[data-theme="light"],
+[data-stage-theme="light"] {
   color-scheme: light;
 
   /* surfaces */
@@ -14,7 +18,7 @@
   /* actions */
   --primary: var(--s02-ink);
   --primary-foreground: var(--s02-white);
-  --secondary: var(--s02-haze);
+  --secondary: var(--s02-mist);
   --secondary-foreground: var(--s02-ink);
   --muted: var(--s02-haze);
   --muted-foreground: var(--s02-slate);
@@ -23,9 +27,9 @@
   --destructive: #e11d48;
   --destructive-foreground: var(--s02-white);
 
-  /* structure */
-  --border: oklch(0.145 0 0 / 12%);
-  --input: oklch(0.145 0 0 / 10%);
+  /* structure — graphite hairlines raised so rows, cards and inputs read */
+  --border: oklch(0 0 0 / 14%);
+  --input: oklch(0 0 0 / 18%);
   --ring: oklch(0.371 0 0);
 
   /* data viz */
@@ -42,7 +46,7 @@
   --sidebar-primary-foreground: var(--s02-white);
   --sidebar-accent: var(--s02-mist);
   --sidebar-accent-foreground: var(--s02-ink);
-  --sidebar-border: oklch(0.145 0 0 / 10%);
+  --sidebar-border: oklch(0 0 0 / 14%);
   --sidebar-ring: oklch(0.371 0 0);
 
   /* aethlon extensions · crisp readable accents on light */
@@ -67,11 +71,11 @@
 
   /* light elevation: crisp 1px edge instead of stacked heavy shadows */
   --shadow-modal: 0 12px 28px rgb(17 17 20 / 9%),
-    0 0 0 1px rgb(17 17 20 / 8%),
+    0 0 0 1px rgb(17 17 20 / 10%),
     inset 0 1px 0 0 rgb(255 255 255 / 100%);
-  --shadow-card: 0 1px 3px rgb(17 17 20 / 5%),
-    0 0 0 1px rgb(17 17 20 / 8%),
+  --shadow-card: 0 1px 3px rgb(17 17 20 / 6%),
+    0 0 0 1px rgb(17 17 20 / 10%),
     inset 0 1px 0 0 rgb(255 255 255 / 100%);
-  --shadow-surface: 0 0 0 1px rgb(17 17 20 / 7%),
+  --shadow-surface: 0 0 0 1px rgb(17 17 20 / 10%),
     inset 0 1px 0 0 rgb(255 255 255 / 90%);
 }

@@ -1,12 +1,53 @@
 import * as React from "react"
 
-import { EmojiSelector } from "@kumi/ui/emoji-selector"
+import { DEFAULT_EMOJI_OPTIONS, EmojiSelector } from "@kumi/ui/emoji-selector"
 import { Badge } from "@kumi/ui/badge"
 
+/* Living preview: a calm autoplay of the primary state change. It pauses on
+   hover/focus, hands over permanently on the first user interaction, and stays
+   static under prefers-reduced-motion. */
+function useLivingLoop(step: () => void, intervalMs = 2600) {
+  const [paused, setPaused] = React.useState(false)
+  const [handedOver, setHandedOver] = React.useState(false)
+  const stepRef = React.useRef(step)
+  stepRef.current = step
+  const reduceMotion =
+    typeof window !== "undefined" &&
+    !!window.matchMedia?.("(prefers-reduced-motion: reduce)").matches
+
+  React.useEffect(() => {
+    if (paused || handedOver || reduceMotion) return
+    const timer = window.setInterval(() => stepRef.current(), intervalMs)
+    return () => window.clearInterval(timer)
+  }, [paused, handedOver, reduceMotion, intervalMs])
+
+  return {
+    "data-autoplay": handedOver ? "handed-over" : reduceMotion ? "static" : paused ? "paused" : "on",
+    onMouseEnter: () => setPaused(true),
+    onMouseLeave: () => setPaused(false),
+    onFocus: () => setPaused(true),
+    onBlur: () => setPaused(false),
+    onPointerDown: () => setHandedOver(true),
+    onKeyDown: () => setHandedOver(true),
+  }
+}
+
+function emojiByLabel(label: string) {
+  return DEFAULT_EMOJI_OPTIONS.find((option) => option.label === label)?.value ?? ""
+}
+
+const PRESETS = ["Rocket", "Fire", "Sparkles", "Party popper"].map(emojiByLabel)
+
 export default function EmojiSelectorDemo() {
-  const [emoji, setEmoji] = React.useState("🚀")
+  const [stage, setStage] = React.useState(0)
+  const [emoji, setEmoji] = React.useState<string>(PRESETS[0])
+  const loop = useLivingLoop(() => {
+    const next = (stage + 1) % PRESETS.length
+    setStage(next)
+    setEmoji(PRESETS[next])
+  })
   return (
-    <div className="grid w-full max-w-md gap-3">
+    <div {...loop} className="grid w-full max-w-md gap-3">
       <EmojiSelector label="Reaction" value={emoji} onValueChange={setEmoji} />
       <p className="flex items-center gap-2 text-xs font-normal text-muted-foreground">
         Selected{" "}
@@ -14,7 +55,7 @@ export default function EmojiSelectorDemo() {
           {emoji}
         </Badge>
       </p>
-      <EmojiSelector label="Disabled" defaultValue="🎉" disabled />
+      <EmojiSelector label="Disabled" defaultValue={emojiByLabel("Party popper")} disabled />
     </div>
   )
 }

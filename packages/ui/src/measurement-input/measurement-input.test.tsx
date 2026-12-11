@@ -41,3 +41,19 @@ describe("MeasurementInput", () => {
     expect((screen.getByLabelText("Width unit") as HTMLSelectElement).value).toBe("mm")
   })
 })
+describe("MeasurementInput feedback and unit touch target", () => {
+  it("stages the error reveal open with the printed message", () => {
+    const { container } = render(<MeasurementInput label="Length" error="Enter a length" />)
+    const feedback = container.querySelector('[data-slot="measurement-input-feedback"]')
+    expect(feedback?.getAttribute("data-open")).toBe("true")
+    expect(feedback?.className).toContain("[grid-template-rows:1fr]")
+    expect(screen.getByLabelText("Length unit").className).toContain("pointer-coarse:min-h-11")
+  })
+
+  it("keeps feedback closed with a hint staged open instead", () => {
+    const { container } = render(<MeasurementInput label="Length" hint="Centimetres preferred" />)
+    const feedback = container.querySelector('[data-slot="measurement-input-feedback"]')
+    expect(feedback?.getAttribute("data-open")).toBe("true")
+    expect(screen.getByText("Centimetres preferred")).toBeTruthy()
+  })
+})

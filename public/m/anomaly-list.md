@@ -54,7 +54,7 @@ The timestamp hides below 480px so deviation and title always fit at mobile widt
 
 ## Motion
 
-- Background transitions only (`--ease-snappy`), reduced-motion safe.
+- Background transitions only (`--ease-snappy`), reduced-motion safe. Rows are at least 44px tall, press with `active:scale-[0.99]`, stagger in on mount, and carry a screen-reader tone word so the dot colour is never the only signal.
 
 ## When to use
 

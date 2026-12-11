@@ -41,6 +41,11 @@ describe("image-grid", () => {
       vi.useRealTimers()
     })
 
+    it("staggers tiles in once on mount", () => {
+      render(<ImageGrid images={IMAGES} />)
+      expect(screen.getByRole("group", { name: "Image grid" }).className).toContain("s02-list-in")
+    })
+
     it("pops the selection check and animates the selected count", () => {
       const { container } = render(<ImageGrid images={IMAGES} />)
       fireEvent.click(screen.getByRole("button", { name: "Candidate A" }))

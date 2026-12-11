@@ -63,4 +63,21 @@ describe("ReportCardExample", () => {
     fireEvent.click(screen.getAllByRole("button", { name: /Download/ })[0])
     expect(screen.getByText(/Opened: 1 · Downloaded: 1/)).toBeTruthy()
   })
+
+  it("living example is static under reduced motion and hands over on pointer interaction", () => {
+    const { container } = render(<Example />)
+    const stage = container.querySelector("[data-autoplay]")
+    expect(stage?.getAttribute("data-autoplay")).toBe("static")
+    // First card starts Ready, so Open is enabled before any handover.
+    expect(screen.getAllByText("Ready").length).toBeGreaterThan(0)
+    fireEvent.pointerDown(stage as Element)
+    expect(stage?.getAttribute("data-autoplay")).toBe("handed-over")
+  })
+
+  it("status badge tints carry the printed status word", () => {
+    render(<ReportCard title="Tint check" status="processing" />)
+    const badge = screen.getByText("Processing")
+    expect(badge.className).toContain("text-rx-sky")
+    expect(badge.className).toContain("bg-rx-sky/15")
+  })
 })

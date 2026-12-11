@@ -36,11 +36,13 @@ export interface RiskPanelProps extends HTMLAttributes<HTMLDivElement> {
 
 const LEVELS: RiskPanelLevel[] = ["critical", "high", "medium", "low"]
 
+/* Level tint lives on the badge (the indicator) only; the printed
+   Low / Medium / High / Critical word always carries the meaning. */
 const LEVEL_BADGE: Record<RiskPanelLevel, string> = {
-  low: "border-border/35 bg-muted/50 text-rx-emerald",
-  medium: "border-border/35 bg-muted/50 text-rx-amber",
-  high: "border-border/35 bg-muted/50 text-rx-orange",
-  critical: "border-border/35 bg-muted/50 text-rx-rose",
+  low: "border-rx-emerald/30 bg-rx-emerald/15 text-rx-emerald",
+  medium: "border-rx-amber/30 bg-rx-amber/15 text-rx-amber",
+  high: "border-rx-orange/30 bg-rx-orange/15 text-rx-orange",
+  critical: "border-rx-rose/30 bg-rx-rose/15 text-rx-rose",
 }
 
 const LEVEL_LABEL: Record<RiskPanelLevel, string> = {
@@ -97,7 +99,13 @@ function RiskPanel({
             data-level={level}
             className="grid gap-0.5 rounded-lg border border-border/35 bg-muted/40 p-2 text-center"
           >
-            <span className={cn("font-dotmatrix text-xl tabular-nums", LEVEL_COUNT_CLASS[level])}>
+            <span
+              key={count}
+              className={cn(
+                "font-dotmatrix text-xl tabular-nums motion-safe:animate-[s02-fade-in_180ms_var(--ease-snappy)_both]",
+                LEVEL_COUNT_CLASS[level],
+              )}
+            >
               {count}
             </span>
             <span className="text-xs font-normal text-muted-foreground">{LEVEL_LABEL[level]}</span>
@@ -108,7 +116,7 @@ function RiskPanel({
       {ranked.length === 0 ? (
         <p className="font-normal text-muted-foreground">No risks recorded.</p>
       ) : (
-        <ul className="grid gap-2 border-t border-border/35 pt-3">
+        <ul className="s02-list-in grid gap-2 border-t border-border/35 pt-3">
           {ranked.map((risk) => (
             <li
               key={risk.id ?? risk.title}

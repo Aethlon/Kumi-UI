@@ -1,4 +1,4 @@
-import type * as React from "react"
+import * as React from "react"
 import { ArrowRight, CheckCircle, GitBranch, GitPullRequest, Stamp } from "@phosphor-icons/react"
 
 import { cn } from "@kumi/utils"
@@ -74,6 +74,17 @@ function MergeRequestCard({
         ? "text-rx-emerald"
         : "text-rx-amber"
       : "text-muted-foreground"
+  const checksPercent =
+    checksPassed !== undefined && checksTotal !== undefined && checksTotal > 0
+      ? Math.min(100, Math.max(0, Math.round((checksPassed / checksTotal) * 100)))
+      : undefined
+  /* Bars grow from zero once on mount (<=300ms), then tween with value
+     changes; under reduced motion the transition collapses to the end. */
+  const [mounted, setMounted] = React.useState(false)
+  React.useEffect(() => {
+    const frame = window.requestAnimationFrame(() => setMounted(true))
+    return () => window.cancelAnimationFrame(frame)
+  }, [])
 
   return (
     <div data-slot="merge-request-card" data-status={status} className={cn(mergeRequestCardVariants({ variant, size }), className)} {...props}>
@@ -86,7 +97,9 @@ function MergeRequestCard({
           </span>
         </p>
         <Badge variant="outline" className={cn("shrink-0", meta.textClass)}>
-          <span className="font-normal">{meta.label}</span>
+          <span key={status} className="s02-pop-in inline-block font-normal motion-reduce:animate-none">
+            {meta.label}
+          </span>
         </Badge>
       </div>
 
@@ -102,9 +115,9 @@ function MergeRequestCard({
 
       <div className="flex min-w-0 flex-wrap items-center gap-1.5 text-xs font-normal text-muted-foreground">
         <GitBranch size={14} weight="light" aria-hidden className="shrink-0" />
-        <span className="max-w-full truncate rounded-md border border-border/35 bg-muted/50 px-1.5 py-0.5 font-dotmatrix">{sourceBranch}</span>
+        <span className="max-w-full min-w-0 truncate rounded-md border border-border/35 bg-muted/50 px-1.5 py-0.5 font-dotmatrix">{sourceBranch}</span>
         <ArrowRight size={14} weight="light" aria-hidden className="shrink-0" />
-        <span className="max-w-full truncate rounded-md border border-border/35 bg-muted/50 px-1.5 py-0.5 font-dotmatrix">{targetBranch}</span>
+        <span className="max-w-full min-w-0 truncate rounded-md border border-border/35 bg-muted/50 px-1.5 py-0.5 font-dotmatrix">{targetBranch}</span>
       </div>
 
       {(checksPassed !== undefined || approvalsLabel) && (
@@ -121,6 +134,21 @@ function MergeRequestCard({
             <span className="inline-flex items-center gap-1">
               <Stamp size={14} weight="light" aria-hidden />
               {approvalsLabel}
+            </span>
+          ) : null}
+          {checksPercent !== undefined ? (
+            <span
+              aria-hidden
+              data-checks-bar=""
+              className="h-1 w-full overflow-hidden rounded-full bg-muted"
+            >
+              <span
+                className={cn(
+                  "block h-full rounded-full transition-[width] duration-300 ease-[var(--ease-smooth)] motion-reduce:transition-none",
+                  checksPercent >= 100 ? "bg-rx-emerald" : "bg-rx-amber",
+                )}
+                style={{ width: `${mounted ? checksPercent : 0}%` }}
+              />
             </span>
           ) : null}
         </div>

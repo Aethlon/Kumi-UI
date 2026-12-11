@@ -62,6 +62,17 @@ function PhaseBar({
   const current = resolved.find((entry) => entry.status === "current") ?? resolved[0]
 
   const [internalSelected, setInternalSelected] = React.useState<string | undefined>(undefined)
+  /* Mount reveal: fills grow from zero once, staggered by segment (<=250ms)
+     and then track value changes with the same eased width tween. */
+  const [mounted, setMounted] = React.useState(false)
+  React.useEffect(() => {
+    if (typeof window.requestAnimationFrame !== "function") {
+      setMounted(true)
+      return undefined
+    }
+    const frame = window.requestAnimationFrame(() => setMounted(true))
+    return () => window.cancelAnimationFrame(frame)
+  }, [])
   const activeId = selectedId ?? internalSelected ?? current?.item.id
   const selected = resolved.find((entry) => entry.item.id === activeId) ?? current
 
@@ -110,7 +121,7 @@ function PhaseBar({
                     onSelect?.(item, index)
                   }}
                   className={cn(
-                    "relative h-11 min-w-0 flex-1 overflow-hidden rounded-lg border border-border/35 bg-muted/40 outline-none transition-colors duration-150 ease-[var(--ease-snappy)] hover:bg-muted/70 focus-visible:ring-3 focus-visible:ring-ring/50",
+                    "relative h-11 min-w-0 flex-1 overflow-hidden rounded-lg border border-border/35 bg-muted/40 outline-none transition-[background-color,transform] duration-150 ease-[var(--ease-snappy)] hover:bg-muted/70 focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-[0.98] motion-reduce:transition-none motion-reduce:active:scale-100",
                     isSelected && "ring-2 ring-brand/60 ring-inset",
                   )}
                 >
@@ -122,7 +133,10 @@ function PhaseBar({
                       status === "current" && "bg-brand/55",
                       status === "upcoming" && "bg-transparent",
                     )}
-                    style={{ width: `${progress}%` }}
+                    style={{
+                      width: mounted ? `${progress}%` : "0%",
+                      transitionDelay: `${Math.min(index * 40, 160)}ms`,
+                    }}
                   />
                   <span
                     className={cn(
@@ -147,7 +161,12 @@ function PhaseBar({
           </div>
 
           {selected ? (
-            <div className="flex flex-wrap items-center gap-x-3 gap-y-1 rounded-lg border border-border/35 bg-muted/30 px-3 py-2">
+            <div
+              key={selected.item.id}
+              data-selected-phase={selected.item.id}
+              aria-live="polite"
+              className="s02-pop-in flex flex-wrap items-center gap-x-3 gap-y-1 rounded-lg border border-border/35 bg-muted/30 px-3 py-2"
+            >
               <span className="text-sm font-normal text-foreground">{selected.item.label}</span>
               <span className="font-dotmatrix text-xs text-muted-foreground tabular-nums">
                 {selected.progress}%

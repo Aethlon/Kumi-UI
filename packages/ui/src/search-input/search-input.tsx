@@ -72,13 +72,13 @@ function SearchInput({
   }
 
   return (
-    <div data-slot="search-input" className={cn("w-full max-w-sm", className)}>
+    <div data-slot="search-input" data-has-value={hasValue || undefined} data-loading={loading || undefined} className={cn("w-full max-w-sm", className)}>
       <InputGroup className="w-full">
         <InputGroupAddon align="inline-start">
           {loading ? (
             <span
               aria-hidden
-              className="size-3.5 animate-spin rounded-full border border-muted-foreground/40 border-t-foreground"
+              className="size-3.5 animate-spin rounded-full border border-muted-foreground/40 border-t-foreground motion-reduce:animate-none"
             />
           ) : (
             <SearchIcon />
@@ -100,7 +100,7 @@ function SearchInput({
               size="icon-xs"
               onClick={clear}
               aria-label="Clear search"
-              className="s02-pop-in text-muted-foreground hover:bg-muted hover:text-foreground"
+              className="s02-pop-in min-h-11 min-w-11 touch-manipulation text-muted-foreground transition-[background-color,color,transform] duration-150 ease-[var(--ease-snappy)] hover:bg-muted hover:text-foreground focus-visible:text-foreground active:scale-[0.98] motion-reduce:transition-none sm:min-h-9 sm:min-w-9"
             >
               <XIcon />
             </InputGroupButton>

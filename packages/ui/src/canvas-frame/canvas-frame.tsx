@@ -107,7 +107,7 @@ function CanvasFrame({
               aria-label="Zoom canvas frame out"
               disabled={disabled || currentZoom <= 50}
               onClick={() => selectZoom(stepZoom(currentZoom, -1))}
-              className="focus-visible:ring-3 focus-visible:ring-ring/50"
+              className="focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-[0.98] pointer-coarse:min-h-11 pointer-coarse:min-w-11"
             >
               <Minus size={16} weight="light" aria-hidden />
             </Button>
@@ -125,7 +125,7 @@ function CanvasFrame({
               aria-label="Zoom canvas frame in"
               disabled={disabled || currentZoom >= 200}
               onClick={() => selectZoom(stepZoom(currentZoom, 1))}
-              className="focus-visible:ring-3 focus-visible:ring-ring/50"
+              className="focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-[0.98] pointer-coarse:min-h-11 pointer-coarse:min-w-11"
             >
               <Plus size={16} weight="light" aria-hidden />
             </Button>
@@ -147,18 +147,20 @@ function CanvasFrame({
           )}
         </div>
 
-        {currentGuides ? (
-          <div
-            aria-hidden="true"
-            data-slot="canvas-frame-guides"
-            className="pointer-events-none absolute inset-0"
-          >
-            <div className="absolute inset-[5%] rounded-lg border border-brand/40" />
-            <div className="absolute inset-[12%] rounded-lg border border-dashed border-brand/40" />
-            <div className="absolute top-0 bottom-0 left-1/2 w-px -translate-x-1/2 bg-brand/30" />
-            <div className="absolute top-1/2 right-0 left-0 h-px -translate-y-1/2 bg-brand/30" />
-          </div>
-        ) : null}
+        <div
+          aria-hidden="true"
+          data-slot="canvas-frame-guides"
+          data-state={currentGuides ? "open" : "closed"}
+          className={cn(
+            "pointer-events-none absolute inset-0 transition-[opacity,transform] duration-200 ease-[var(--ease-smooth)] motion-reduce:transition-none",
+            currentGuides ? "opacity-100" : "scale-[0.99] opacity-0",
+          )}
+        >
+          <div className="absolute inset-[5%] rounded-lg border border-brand/40" />
+          <div className="absolute inset-[12%] rounded-lg border border-dashed border-brand/40" />
+          <div className="absolute top-0 bottom-0 left-1/2 w-px -translate-x-1/2 bg-brand/30" />
+          <div className="absolute top-1/2 right-0 left-0 h-px -translate-y-1/2 bg-brand/30" />
+        </div>
 
         <div aria-hidden="true" className="pointer-events-none absolute inset-0">
           {CORNER_POSITIONS.map((position) => (

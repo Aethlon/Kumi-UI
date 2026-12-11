@@ -43,18 +43,26 @@ function TreeViewRow({ node, depth, hasChildren, isOpen, isSelected, onSelect, o
       role="treeitem"
       aria-expanded={hasChildren ? isOpen : undefined}
       aria-selected={isSelected}
+      data-selected={isSelected || undefined}
       data-holding={longPress.pressing || undefined}
       onClick={() => onSelect(node)}
       {...longPress.handlers}
       onKeyDown={handleKeyDown}
       className={cn(
-        "relative flex min-h-11 w-full items-center gap-2 overflow-hidden rounded-lg px-2 py-1.5 text-left text-sm outline-none transition-[background-color,color,transform] duration-[120ms] ease-[var(--ease-snappy)] focus-visible:ring-2 focus-visible:ring-ring/50 active:scale-[0.98] active:bg-accent motion-reduce:transition-none motion-reduce:active:scale-100",
+        "relative flex min-h-11 w-full touch-manipulation items-center gap-2 overflow-hidden rounded-lg px-2 py-1.5 text-left text-sm outline-none transition-[background-color,color,transform] duration-[120ms] ease-[var(--ease-snappy)] focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-[0.98] active:bg-accent motion-reduce:transition-none motion-reduce:active:scale-100",
         isSelected
           ? "bg-muted font-normal text-foreground"
           : "font-normal text-muted-foreground hover:bg-muted/60 hover:text-foreground",
       )}
       style={{ paddingLeft: `${depth * 16 + 8}px` }}
     >
+      {isSelected ? (
+        <span
+          aria-hidden
+          data-slot="tree-view-selection-indicator"
+          className="absolute inset-y-2 left-0 w-0.5 rounded-full bg-brand"
+        />
+      ) : null}
       {hasChildren ? (
         <ChevronRightIcon
           className={cn(
@@ -137,7 +145,7 @@ function TreeView({
             onLongPress={onLongPress}
           />
           {hasChildren && isOpen ? (
-            <div role="group" className="s02-list-in">
+            <div role="group" data-open="" className="s02-list-in">
               {renderNodes(node.children!, depth + 1)}
             </div>
           ) : null}

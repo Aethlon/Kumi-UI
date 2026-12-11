@@ -1,7 +1,7 @@
 import { cva, type VariantProps } from "class-variance-authority"
 
 export const formRowVariants = cva(
-  "grid min-w-0 transition-[gap] duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none",
+  "grid min-w-0 [&>*]:min-w-0",
   {
     variants: {
       columns: {

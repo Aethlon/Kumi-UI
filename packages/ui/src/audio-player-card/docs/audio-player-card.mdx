@@ -80,6 +80,12 @@ with `duration` in seconds. Without `artworkSrc` a music-note thumb is shown.
   labelled `Play <title> by <artist>` with `aria-current` on the active track.
 - Focus rings stay visible on every control. The playing equaliser bars use
   the shared `s02-breathe` cue, which collapses under `prefers-reduced-motion`.
+- Transport buttons and queue rows are at least 44px tall; queue rows tint on
+  hover/focus/press, never hover-only.
+- The queue reveals with the menu-panel tier (`s02-menu-in`) and exits faster
+  (`s02-menu-out`, `--ease-exit`) before unmounting, exposed as
+  `data-state="open" | "closing"` on the queue list. Reduced motion collapses
+  both to the end state.
 - Layout keeps `min-w-0` truncation so the card stays usable at 320–390px.
 
 ## Do / Don't

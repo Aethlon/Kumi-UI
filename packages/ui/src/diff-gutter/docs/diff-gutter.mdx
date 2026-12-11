@@ -37,3 +37,8 @@ import { DiffGutter } from "@kumi/ui/diff-gutter"
 
 - Do keep `density` and font size in step with the adjacent code column.
 - Don't use it as a data table — it is a decorative numbering rail for a diff.
+
+## Interaction notes
+
+- The current-line highlight tweens background and colour over 150ms with --ease-snappy and collapses under reduced motion. The example advances the current line every 2.6s (Previous/Next hand control over permanently) and stays static under reduced motion.
+- Living example: a calm deterministic 2.6s loop of the primary state change, paused on hover/focus, handed over permanently on interaction, timers cleaned up on unmount, and static under prefers-reduced-motion.

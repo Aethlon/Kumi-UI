@@ -25,6 +25,7 @@ function NewMessagesDivider({
       role="separator"
       aria-label={accessibleLabel}
       data-slot="new-messages-divider"
+      data-count={unread ?? undefined}
       className={cn(newMessagesDividerVariants({ variant, size }), className)}
       {...props}
     >
@@ -32,7 +33,11 @@ function NewMessagesDivider({
       <span data-slot="new-messages-divider-pill" className={cn(newMessagesDividerPillVariants({ variant }))}>
         {children ?? label}
         {unread ? (
-          <Badge variant="outline" className="h-4 px-1 font-dotmatrix text-[0.6rem] tabular-nums">
+          <Badge
+            key={unread}
+            variant="outline"
+            className="h-4 px-1 font-dotmatrix text-[0.6rem] tabular-nums animate-[s02-item-in_200ms_var(--ease-snappy)_both] motion-reduce:animate-none"
+          >
             {unread > 99 ? "99+" : unread}
           </Badge>
         ) : null}

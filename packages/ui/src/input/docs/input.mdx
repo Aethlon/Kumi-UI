@@ -62,3 +62,8 @@ A typed or formatted value belongs in the data face, not in the field itself. Ke
 **Use Input when** the user types a short single-line value: a name, a search query, a callsign, a token, or a filter. It is the default field for forms, search bars, and inline edits.
 
 **Do not use Input when** the value comes from a fixed set of options — use Select instead. For multi-line text use Textarea, and for a yes/no choice use a switch or checkbox, not a typed value.
+
+## Interaction
+
+- The field is a 44px touch target on touch screens (\min-h-11\, relaxing to \sm:min-h-9\ on larger screens), lifts on hover, and on \ocus-visible\ shows a ring (ing-3 ring-ring/50\, destructive tint when \ria-invalid\) over its hairline halo — all on 200ms \--ease-snappy\/\--ease-smooth\ tweens that collapse under reduced motion.
+- The example autoplays the callsign value cycling every 2.6s (playground controls stay docked below the stage), pausing on hover/focus and handing over permanently on interaction.

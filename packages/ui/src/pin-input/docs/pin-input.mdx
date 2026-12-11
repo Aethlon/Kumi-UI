@@ -49,3 +49,10 @@ export default PinInputExample
 
 - [`plan-picker`](#/docs/plan-picker) — Plan Picker
 - [`postcode-input`](#/docs/postcode-input) — Postcode Input
+
+## Micro-interactions
+
+- Boxes are 44px squares at every size; filled boxes tween to a brand border over 150ms and carry `data-filled`, while the root exposes `data-complete` and `data-filled-count`.
+- Completion is announced by a "PIN complete" live line — the brand tint never carries meaning alone.
+- Hint and error lines reveal with a staged `grid-template-rows: 0fr → 1fr` + opacity tween (200ms, `--ease-smooth`) instead of snapping in.
+- The example autoplays a calm 2.6s loop filling the PIN stage by stage; it pauses on hover/focus, hands over permanently on interaction, and stays static under `prefers-reduced-motion`.

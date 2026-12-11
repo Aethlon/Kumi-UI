@@ -34,6 +34,12 @@ import { ReportTable } from "@kumi/ui/report-table"
 - The table is labelled by the report heading via `aria-labelledby`.
 - The timestamp is dotmatrix text, readable by assistive tech as plain text.
 
+## Motion
+
+- Row hovers and focus-within tint with a 150ms `--ease-snappy` tween; status tones sit on a dot beside the printed word.
+- Wide tables scroll inside the table container (`overscroll-x-contain`), so the page never overflows at 390px.
+- `prefers-reduced-motion` collapses every transition to the instant end state.
+
 ## Do / Don't
 
 - Do pass a real `generatedAt` for reports readers may save.

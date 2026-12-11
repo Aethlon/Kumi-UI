@@ -17,9 +17,9 @@ const TONE_DOT: Record<string, string> = {
 }
 const TONE_TEXT: Record<string, string> = {
   info: "text-foreground/90",
-  success: "text-rx-emerald",
-  warn: "text-rx-amber",
-  error: "text-rx-rose",
+  success: "text-foreground",
+  warn: "text-foreground",
+  error: "text-foreground",
   system: "text-muted-foreground",
 }
 const SEED: DevConsoleLine[] = [
@@ -117,11 +117,11 @@ function DevConsole({
         <Terminal size={16} weight="light" aria-hidden="true" className="shrink-0 text-muted-foreground" />
         <span className="min-w-0 flex-1 truncate text-sm font-normal text-foreground">{title}</span>
         <span className="font-dotmatrix text-xs text-muted-foreground">{display.length} LINES</span>
-        <Button type="button" variant="ghost" size="sm" onClick={handleCopy} aria-label="Copy console output">
+        <Button type="button" variant="ghost" size="sm" className="min-h-11 sm:min-h-9" onClick={handleCopy} aria-label="Copy console output">
           {copied ? <Check size={14} weight="light" aria-hidden="true" /> : <Copy size={14} weight="light" aria-hidden="true" />}
           <span className="hidden sm:inline">{copied ? "Copied" : "Copy"}</span>
         </Button>
-        <Button type="button" variant="ghost" size="sm" onClick={handleClear} aria-label="Clear console">
+        <Button type="button" variant="ghost" size="sm" className="min-h-11 sm:min-h-9" onClick={handleClear} aria-label="Clear console">
           <Trash size={14} weight="light" aria-hidden="true" />
           <span className="hidden sm:inline">Clear</span>
         </Button>
@@ -133,15 +133,15 @@ function DevConsole({
           role="log"
           aria-label="Console output"
           aria-live="polite"
-          className="flex max-h-64 flex-col gap-1 overflow-y-auto rounded-lg border border-border/35 bg-background/60 p-3"
+          className="s02-list-in flex max-h-64 flex-col gap-1 overflow-x-auto overflow-y-auto overscroll-contain rounded-lg border border-border/35 bg-background/60 p-3"
         >
           {display.length === 0 ? (
             <p className="font-dotmatrix text-xs text-muted-foreground">{emptyLabel}</p>
           ) : (
             display.map((line) => (
-              <div key={line.id} className="flex items-baseline gap-2">
-                <span aria-hidden="true" className={cn("mt-0.5 size-1.5 shrink-0 translate-y-[-1px] rounded-full", TONE_DOT[line.tone ?? "info"])} />
-                <span className={cn("min-w-0 flex-1 font-dotmatrix text-xs break-words whitespace-pre-wrap", TONE_TEXT[line.tone ?? "info"])}>{line.text}</span>
+              <div key={line.id} className="flex items-baseline gap-2 transition-colors duration-150 ease-[var(--ease-snappy)] motion-reduce:transition-none">
+                <span aria-hidden="true" className={cn("mt-0.5 size-1.5 shrink-0 translate-y-[-1px] rounded-full transition-colors duration-150 ease-[var(--ease-snappy)] motion-reduce:transition-none", TONE_DOT[line.tone ?? "info"])} />
+                <span className={cn("min-w-0 flex-1 font-dotmatrix text-xs break-words whitespace-pre-wrap", TONE_TEXT[line.tone ?? "info"])}><span className="sr-only">{line.tone ?? "info"}: </span>{line.text}</span>
                 {line.time ? <span className="shrink-0 font-dotmatrix text-xs text-muted-foreground/70">{line.time}</span> : null}
               </div>
             ))
@@ -159,7 +159,7 @@ function DevConsole({
             aria-label="Console command"
             className="font-dotmatrix text-xs"
           />
-          <Button type="submit" size="sm" disabled={!value.trim()}>Run</Button>
+          <Button type="submit" size="sm" className="min-h-11 sm:min-h-9" disabled={!value.trim()}>Run</Button>
         </form>
       ) : (
         <div className="pb-4" />

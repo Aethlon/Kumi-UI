@@ -23,6 +23,14 @@ describe("HeroMetric", () => {
     expect(screen.getByText("Above the 7-day average")).toBeTruthy()
     expect(container.querySelector('[data-slot="sparkline"]')).toBeTruthy()
     expect(screen.getByRole("img", { name: "Runs per hour trend" })).toBeTruthy()
+    // Value and delta restage with a pop tween when they change; the pill
+    // carries a printed direction word, never colour alone.
+    const pill = container.querySelector('[data-slot="hero-metric-delta"]')
+    expect(pill?.className).toContain("s02-pop-in")
+    expect(pill?.textContent).toContain("increased")
+    const value = screen.getByText("12,849")
+    expect(value.className).toContain("s02-pop-in")
+    expect(value.className).toContain("motion-reduce:animate-none")
   })
 
   it("omits the sparkline and pill for empty data and zero delta", () => {
@@ -42,12 +50,15 @@ describe("HeroMetric", () => {
 })
 
 describe("HeroMetric example", () => {
-  it("toggles between growth and contraction readings", async () => {
+  it("starts static under reduced motion and hands over on interaction", async () => {
     const { default: Example } = await import("./examples/hero-metric")
-    render(<Example />)
+    const { container } = render(<Example />)
     expect(screen.getByText("12,849")).toBeTruthy()
-    fireEvent.click(screen.getByRole("button", { name: "Show contraction" }))
-    expect(screen.getByText("6,842")).toBeTruthy()
-    expect(screen.getByText("-6.8%")).toBeTruthy()
+    expect(screen.getByText("+18.2%")).toBeTruthy()
+    const stage = container.querySelector("[data-autoplay]") as HTMLElement
+    expect(stage.getAttribute("data-autoplay")).toBe("static")
+    fireEvent.pointerDown(stage)
+    expect(stage.getAttribute("data-autoplay")).toBe("handed-over")
+    expect(screen.queryByRole("button", { name: "Show contraction" })).toBeNull()
   })
 })

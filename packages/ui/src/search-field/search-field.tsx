@@ -93,7 +93,14 @@ function SearchField({
   }
 
   return (
-    <div data-slot="search-field" role="search" className={cn(searchFieldVariants({ size }), className)}>
+    <div
+      data-slot="search-field"
+      data-has-value={hasValue || undefined}
+      data-loading={loading || undefined}
+      data-invalid={shownError ? true : undefined}
+      role="search"
+      className={cn(searchFieldVariants({ size }), className)}
+    >
       {label ? (
         <label htmlFor={id} className="text-sm font-normal text-foreground">
           {label}
@@ -105,7 +112,7 @@ function SearchField({
       <InputGroup>
         <InputGroupAddon align="inline-start">
           {loading ? (
-            <span aria-hidden className="size-3.5 animate-spin rounded-full border border-muted-foreground/40 border-t-foreground" />
+            <span aria-hidden className="size-3.5 animate-spin rounded-full border border-muted-foreground/40 border-t-foreground motion-reduce:animate-none" />
           ) : (
             <MagnifyingGlass size={16} weight="light" aria-hidden />
           )}
@@ -137,7 +144,7 @@ function SearchField({
               size="icon-xs"
               onClick={clear}
               aria-label="Clear search"
-              className="s02-pop-in transition-colors duration-200 ease-[var(--ease-snappy)]"
+              className="s02-pop-in min-h-11 min-w-11 touch-manipulation transition-[background-color,color,transform] duration-150 ease-[var(--ease-snappy)] hover:text-foreground focus-visible:text-foreground active:scale-[0.98] motion-reduce:transition-none sm:min-h-9 sm:min-w-9"
             >
               <X size={16} weight="light" aria-hidden />
             </InputGroupButton>
@@ -150,15 +157,28 @@ function SearchField({
           </InputGroupAddon>
         ) : null}
       </InputGroup>
-      {shownError ? (
-        <p id={errorId} role="alert" className="text-sm font-normal text-destructive">
-          {shownError}
-        </p>
-      ) : hint ? (
-        <p id={hintId} className="text-xs font-normal text-muted-foreground">
-          {hint}
-        </p>
-      ) : null}
+      <div
+        data-slot="search-field-message"
+        data-open={shownError || hint ? true : undefined}
+        className={cn(
+          "grid transition-[grid-template-rows,opacity] duration-200 ease-[var(--ease-smooth)] motion-reduce:transition-none",
+          shownError || hint ? "[grid-template-rows:1fr] opacity-100" : "[grid-template-rows:0fr] opacity-0",
+        )}
+      >
+        <div className="min-h-0 overflow-hidden">
+          {shownError ? (
+            <p id={errorId} role="alert" className="text-sm font-normal text-destructive">
+              {shownError}
+            </p>
+          ) : hint ? (
+            <p id={hintId} className="text-xs font-normal text-muted-foreground">
+              {hint}
+            </p>
+          ) : (
+            <span aria-hidden className="block text-xs">&nbsp;</span>
+          )}
+        </div>
+      </div>
     </div>
   )
 }

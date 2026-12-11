@@ -94,6 +94,14 @@ describe("SchemaBuilder", () => {
     ])
   })
 
+  it("staggers rows in and announces the required count", () => {
+    const { container } = render(<SchemaBuilder defaultValue={FIELDS} />)
+    expect(
+      container.querySelector('[data-slot="schema-builder-rows"]')?.className,
+    ).toContain("s02-list-in")
+    expect(screen.getByText("1 required").getAttribute("aria-live")).toBe("polite")
+  })
+
   it("renders its canonical example", () => {
     const { container } = render(<Example />)
     expect(container.querySelector('[data-slot="schema-builder"]')).toBeTruthy()

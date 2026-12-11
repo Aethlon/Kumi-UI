@@ -32,6 +32,11 @@ SLA attainment meter comparing measured uptime against a target tick, with breac
 - Width transitions use an eased tween and collapse under `prefers-reduced-motion` (`motion-reduce:transition-none`).
 - Values use `font-dotmatrix` with tabular numbers; body text stays `font-normal`.
 
+## Motion
+
+- The fill tweens width and tone over 300ms `--ease-smooth`; the meeting state is a dot beside the printed "Meeting/Below SLA" word.
+- `prefers-reduced-motion` collapses the tween to the instant end state.
+
 ## Do / Don't
 
 - Do set a meaningful `aria-valuetext` via the derived value — consumers read the meter, not the pixels.

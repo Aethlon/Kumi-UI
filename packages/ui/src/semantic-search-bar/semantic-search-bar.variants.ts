@@ -20,7 +20,7 @@ export const semanticSearchBarVariants = cva(
 )
 
 export const semanticSearchChipVariants = cva(
-  "rounded-md border px-2.5 py-1.5 text-sm font-normal transition-colors duration-200 ease-[var(--ease-snappy)] focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none",
+  "pointer-coarse:min-h-11 rounded-md border px-2.5 py-1.5 text-sm font-normal transition-[background-color,color,border-color,transform] duration-200 ease-[var(--ease-snappy)] outline-none active:scale-[0.97] focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none motion-reduce:transition-none motion-reduce:active:scale-100",
   {
     variants: {
       active: {

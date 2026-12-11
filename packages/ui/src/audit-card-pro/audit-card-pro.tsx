@@ -87,7 +87,13 @@ function AuditCardPro({
             </p>
           ) : null}
         </div>
-        <Badge variant="outline" className={cn("shrink-0 font-dotmatrix text-[0.65rem]", meta.badgeClass)}>
+        <Badge
+          variant="outline"
+          className={cn(
+            "shrink-0 font-dotmatrix text-[0.65rem] transition-colors duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none",
+            meta.badgeClass,
+          )}
+        >
           {meta.label.toUpperCase()}
         </Badge>
       </div>
@@ -118,22 +124,32 @@ function AuditCardPro({
             variant={verified ? "secondary" : "outline"}
             aria-pressed={verified}
             onClick={toggleVerified}
-            className="gap-1.5"
+            className="min-h-11 gap-1.5 transition-[background-color,color,transform] duration-150 ease-[var(--ease-snappy)] active:scale-[0.98] motion-reduce:transition-none sm:min-h-9"
           >
             {verified ? (
-              <CheckCircle size={14} weight="light" aria-hidden className="text-rx-emerald" />
+              <CheckCircle
+                key="verified"
+                size={14}
+                weight="light"
+                aria-hidden
+                className="s02-check-pop text-rx-emerald"
+              />
             ) : (
               <Fingerprint size={14} weight="light" aria-hidden />
             )}
             {verified ? "Verified" : "Verify hash"}
           </Button>
-          <span aria-live="polite" className="font-dotmatrix text-[0.65rem] text-muted-foreground">
+          <span
+            key={verified ? "verified" : "unverified"}
+            aria-live="polite"
+            className="s02-overlay-in font-dotmatrix text-[0.65rem] text-muted-foreground"
+          >
             {verified ? "CHAIN INTACT" : "UNVERIFIED ENTRY"}
           </span>
         </div>
       ) : (
-        <p className="flex items-center gap-1.5 text-xs font-normal text-rx-rose">
-          <Warning size={14} weight="light" aria-hidden />
+        <p className="flex items-center gap-1.5 text-xs font-normal text-foreground">
+          <Warning size={14} weight="light" aria-hidden className="shrink-0 text-rx-rose" />
           Flagged for review — verification is disabled.
         </p>
       )}

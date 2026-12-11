@@ -11,10 +11,12 @@ interface LogLine {
   text: string
 }
 
+/* Colour lives on the dot (the indicator); the printed level word stays
+   foreground-adjacent so severity is never carried by hue alone. */
 const LEVEL_STYLES: Record<LogLevel, string> = {
   info: "text-muted-foreground",
-  warn: "text-rx-amber",
-  error: "text-rx-rose",
+  warn: "text-muted-foreground",
+  error: "text-muted-foreground",
   debug: "text-muted-foreground/60",
 }
 
@@ -40,7 +42,8 @@ function LogViewer({
   return (
     <div
       data-slot="log-viewer"
-      className={cn("flex w-full max-w-xl flex-col gap-3 rounded-2xl bg-card p-4 shadow-[var(--shadow-card)]", className)}
+      data-filter={filter}
+      className={cn("flex w-full max-w-xl min-w-0 flex-col gap-3 rounded-2xl bg-card p-4 shadow-[var(--shadow-card)]", className)}
     >
       <div className="flex flex-wrap items-center gap-3">
         <p className="text-sm font-normal text-foreground">{title}</p>
@@ -55,13 +58,20 @@ function LogViewer({
             { value: "error", label: "Error" },
           ]}
         />
-        <span className="ml-auto font-dotmatrix text-xs text-muted-foreground">
-          {visible.length} LINES
+        <span aria-live="polite" className="ml-auto font-dotmatrix text-xs text-muted-foreground tabular-nums">
+          <span key={visible.length} className="s02-pop-in inline-block motion-reduce:animate-none">
+            {visible.length} LINES
+          </span>
         </span>
       </div>
-      <div className="max-h-56 overflow-y-auto font-dotmatrix text-xs leading-relaxed">
+      <div
+        role="log"
+        aria-label={title}
+        className="max-h-56 overflow-y-auto overscroll-contain font-dotmatrix text-xs leading-relaxed"
+      >
+        <div key={filter} className="s02-list-in motion-reduce:animate-none">
         {visible.map((line, index) => (
-          <div key={index} className="flex items-baseline gap-3 py-0.5">
+          <div key={index} data-level={line.level} className="flex items-baseline gap-3 py-0.5 transition-colors duration-150 ease-[var(--ease-snappy)] hover:bg-accent/60 motion-reduce:transition-none">
             <span className="shrink-0 text-muted-foreground/70">{line.time}</span>
             <span className={cn("inline-flex w-16 shrink-0 items-center gap-1.5 uppercase", LEVEL_STYLES[line.level])}>
               <span aria-hidden className={cn("size-1.5 rounded-full", LEVEL_DOT[line.level])} />
@@ -71,8 +81,9 @@ function LogViewer({
           </div>
         ))}
         {visible.length === 0 ? (
-          <p className="py-4 text-center text-muted-foreground">No log lines at this level.</p>
+          <p className="s02-pop-in py-4 text-center text-muted-foreground motion-reduce:animate-none">No log lines at this level.</p>
         ) : null}
+        </div>
       </div>
     </div>
   )

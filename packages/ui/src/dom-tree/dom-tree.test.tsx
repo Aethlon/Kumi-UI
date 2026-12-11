@@ -36,4 +36,18 @@ describe("DomTree", () => {
     expect(screen.getByText(/LAST SELECTED: main/)).toBeTruthy()
     expect(domTreeVariants({ size: "sm" })).toContain("text-xs")
   })
+
+  it("rotates the caret tween with open state and staggers the detail panel", () => {
+    render(<DomTree nodes={NODES} defaultExpandedIds={["form"]} />)
+    const row = screen.getByRole("treeitem", { name: /form/ })
+    expect(row.className).toContain("min-h-11")
+    expect(row.querySelector("svg")?.getAttribute("class") ?? "").toContain("transition-transform")
+    expect(row.querySelector("svg")?.getAttribute("class") ?? "").toContain("rotate-90")
+    fireEvent.click(screen.getByRole("treeitem", { name: /input/ }))
+    const detail = screen.getByText(/<input> \/ email/).closest("div")
+    expect(detail?.className).toContain("s02-list-in")
+    fireEvent.click(screen.getByRole("treeitem", { name: /form/ }))
+    const collapsed = screen.getByRole("treeitem", { name: /form/ })
+    expect(collapsed.querySelector("svg")?.getAttribute("class") ?? "").not.toContain("rotate-90")
+  })
 })

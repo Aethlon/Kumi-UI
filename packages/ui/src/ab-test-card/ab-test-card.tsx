@@ -82,8 +82,8 @@ function AbTestCard({
       {variants.length === 0 ? (
         <p className="py-1 text-sm font-normal text-muted-foreground">No variants to compare yet.</p>
       ) : (
-        <div className="flex flex-col gap-2">
-          {scored.map(({ entry, rate }) => {
+        <div className="s02-list-in flex flex-col gap-2">
+          {scored.map(({ entry, rate }, index) => {
             const isLeader = leader?.entry.id === entry.id
             const isWinner = winner === entry.id
             const barPercent = Math.min(100, Math.max(0, (rate / maxRate) * 100))
@@ -91,6 +91,7 @@ function AbTestCard({
               <div
                 key={entry.id}
                 data-leader={isLeader ? "true" : "false"}
+                data-winner={isWinner ? "true" : "false"}
                 className={cn(
                   "flex min-w-0 flex-col gap-2 rounded-lg border px-3 py-2.5 transition-colors duration-150 ease-[var(--ease-snappy)] motion-reduce:transition-none",
                   isWinner
@@ -102,7 +103,7 @@ function AbTestCard({
                   <p className="flex min-w-0 items-center gap-2">
                     <span className="truncate text-sm font-normal text-foreground">{entry.name}</span>
                     {isLeader ? (
-                      <Badge variant="outline" className="h-5 shrink-0 rounded-md px-1.5 py-0 text-rx-emerald">
+                      <Badge variant="outline" className="s02-overlay-in h-5 shrink-0 rounded-md px-1.5 py-0 text-rx-emerald">
                         <span className="font-dotmatrix text-[0.65rem] leading-none">LEADER</span>
                       </Badge>
                     ) : null}
@@ -119,7 +120,11 @@ function AbTestCard({
                 >
                   <ProgressTrack className="h-1.5">
                     <ProgressIndicator
-                      className={cn(isLeader ? "bg-rx-emerald" : "bg-muted-foreground/60", "motion-reduce:transition-none [&>span]:hidden")}
+                      style={{ transitionDelay: `${Math.min(index * 60, 240)}ms` }}
+                      className={cn(
+                        isLeader ? "bg-rx-emerald" : "bg-muted-foreground/60",
+                        "transition-[width] duration-500 ease-[var(--ease-smooth)] motion-reduce:transition-none [&>span]:hidden",
+                      )}
                     />
                   </ProgressTrack>
                 </ProgressPrimitive.Root>

@@ -85,7 +85,7 @@ function PulseGraph({
     <div
       data-slot="pulse-graph"
       data-running={running && motionAllowed ? "true" : "false"}
-      className={cn(pulseGraphVariants({ variant, size }), className)}
+      className={cn("s02-pop-in", pulseGraphVariants({ variant, size }), className)}
       {...props}
     >
       <div className="flex min-w-0 items-center justify-between gap-3">
@@ -146,6 +146,7 @@ function PulseGraph({
             type="button"
             size="sm"
             variant="outline"
+            className="min-h-11 transition-[background-color,color,transform] duration-150 ease-[var(--ease-snappy)] active:scale-[0.98] motion-reduce:transition-none motion-reduce:active:scale-100"
             aria-label={running ? "Pause pulse" : "Run pulse"}
             aria-pressed={running || undefined}
             onClick={() => setRunning(!running)}

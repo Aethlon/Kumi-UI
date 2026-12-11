@@ -64,6 +64,7 @@ function HtmlEditor({
               size="xs"
               aria-pressed={view === "code"}
               disabled={disabled}
+              className="min-h-11 touch-manipulation transition-transform duration-150 ease-[var(--ease-snappy)] motion-reduce:transition-none active:scale-[0.98] sm:min-h-8"
               onClick={() => setView("code")}
             >
               <CodeIcon data-icon="inline-start" aria-hidden />
@@ -75,6 +76,7 @@ function HtmlEditor({
               size="xs"
               aria-pressed={view === "preview"}
               disabled={disabled}
+              className="min-h-11 touch-manipulation transition-transform duration-150 ease-[var(--ease-snappy)] motion-reduce:transition-none active:scale-[0.98] sm:min-h-8"
               onClick={() => setView("preview")}
             >
               <Eye data-icon="inline-start" aria-hidden />
@@ -84,30 +86,37 @@ function HtmlEditor({
         </div>
       </div>
 
-      {view === "code" ? (
-        <Textarea
-          id={fieldId}
-          value={current}
-          disabled={disabled}
-          placeholder={placeholder}
-          rows={rows}
-          spellCheck={false}
-          className="font-dotmatrix"
-          onChange={(event) => set(event.target.value)}
-        />
-      ) : (
-        <div className="grid gap-2">
-          <iframe
-            title={`${label} preview`}
-            sandbox=""
-            srcDoc={current}
-            className="h-48 w-full rounded-lg border border-border/35 bg-background"
+      <div
+        key={view}
+        data-slot="html-editor-pane"
+        data-view={view}
+        className="s02-dialog-in motion-reduce:animate-none"
+      >
+        {view === "code" ? (
+          <Textarea
+            id={fieldId}
+            value={current}
+            disabled={disabled}
+            placeholder={placeholder}
+            rows={rows}
+            spellCheck={false}
+            className="font-dotmatrix"
+            onChange={(event) => set(event.target.value)}
           />
-          <p className="text-xs font-normal text-muted-foreground">
-            Preview runs in a sandbox with scripts disabled. Switch back to Code to edit the source.
-          </p>
-        </div>
-      )}
+        ) : (
+          <div className="grid gap-2">
+            <iframe
+              title={`${label} preview`}
+              sandbox=""
+              srcDoc={current}
+              className="h-48 w-full rounded-lg border border-border/35 bg-background"
+            />
+            <p className="text-xs font-normal text-muted-foreground">
+              Preview runs in a sandbox with scripts disabled. Switch back to Code to edit the source.
+            </p>
+          </div>
+        )}
+      </div>
     </div>
   )
 }

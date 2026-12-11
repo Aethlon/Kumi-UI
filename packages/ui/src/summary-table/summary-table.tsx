@@ -77,7 +77,7 @@ function SummaryTable({
             ))}
           </TableRow>
         </TableHeader>
-        <TableBody>
+        <TableBody className="s02-list-in">
           {rows.length === 0 ? (
             <TableRow>
               <TableCell colSpan={Math.max(columns.length, 1)}>{emptyMessage ?? "No rows."}</TableCell>
@@ -116,11 +116,18 @@ function SummaryTable({
                     index === 0 && "font-normal",
                   )}
                 >
-                  {index === 0
-                    ? (totalLabel ?? labels?.total ?? "Total")
-                    : column.key in computedTotals
-                      ? formatValue(computedTotals[column.key], column, currency)
-                      : "\u2014"}
+                  {index === 0 ? (
+                    (totalLabel ?? labels?.total ?? "Total")
+                  ) : column.key in computedTotals ? (
+                    <span
+                      key={formatValue(computedTotals[column.key], column, currency)}
+                      className="inline-block s02-overlay-in"
+                    >
+                      {formatValue(computedTotals[column.key], column, currency)}
+                    </span>
+                  ) : (
+                    "\u2014"
+                  )}
                 </TableCell>
               ))}
             </TableRow>

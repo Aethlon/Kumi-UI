@@ -1,4 +1,4 @@
-import { useState } from "react"
+import * as React from "react"
 
 import { RadarChart } from "@kumi/ui/radar-chart"
 
@@ -18,26 +18,60 @@ const TARGET = [
   { label: "Docs", value: 75 },
 ]
 
+const DATASETS = [CURRENT, TARGET] as const
+
+/* Living preview: a calm autoplay of the primary state change. It pauses on
+   hover/focus, hands over permanently on the first user interaction, and
+   stays static under prefers-reduced-motion. */
+function useLivingLoop(step: () => void, intervalMs = 2600) {
+  const stepRef = React.useRef(step)
+  stepRef.current = step
+  const [paused, setPaused] = React.useState(false)
+  const [engaged, setEngaged] = React.useState(false)
+  const [reduced, setReduced] = React.useState(false)
+
+  React.useEffect(() => {
+    const query = window.matchMedia?.("(prefers-reduced-motion: reduce)")
+    if (!query) return
+    const sync = () => setReduced(query.matches)
+    sync()
+    query.addEventListener?.("change", sync)
+    return () => query.removeEventListener?.("change", sync)
+  }, [])
+
+  React.useEffect(() => {
+    if (paused || engaged || reduced) return
+    const timer = window.setInterval(() => stepRef.current(), intervalMs)
+    return () => window.clearInterval(timer)
+  }, [paused, engaged, reduced, intervalMs])
+
+  const handOver = () => setEngaged(true)
+
+  return {
+    handOver,
+    loopProps: {
+      "data-autoplay": engaged ? "handed-over" : reduced ? "static" : paused ? "paused" : "on",
+      onPointerEnter: () => setPaused(true),
+      onPointerLeave: () => setPaused(false),
+      onFocusCapture: () => setPaused(true),
+      onBlurCapture: () => setPaused(false),
+      onPointerDown: handOver,
+      onKeyDown: (event: React.KeyboardEvent) => {
+        if (event.key !== "Tab") handOver()
+      },
+    },
+  }
+}
+
 export default function RadarChartDemo() {
-  const [view, setView] = useState<"current" | "target">("current")
-  const data = view === "current" ? CURRENT : TARGET
+  const [viewIndex, setViewIndex] = React.useState(0)
+  const loop = useLivingLoop(() => {
+    setViewIndex((value) => (value + 1) % DATASETS.length)
+  })
 
   return (
-    <div className="flex w-full max-w-md flex-col gap-3">
-      <div className="flex items-center gap-1.5" role="group" aria-label="Dataset">
-        {(["current", "target"] as const).map((key) => (
-          <button
-            key={key}
-            type="button"
-            aria-pressed={view === key}
-            onClick={() => setView(key)}
-            className="rounded-lg border border-border/35 bg-card px-3 py-1.5 text-sm font-normal text-muted-foreground transition-colors duration-150 ease-[var(--ease-snappy)] outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 aria-pressed:border-border aria-pressed:bg-accent aria-pressed:text-foreground motion-reduce:transition-none"
-          >
-            {key === "current" ? "Current" : "Target"}
-          </button>
-        ))}
-      </div>
-      <RadarChart data={data} title="Agent profile" max={100} />
+    <div {...loop.loopProps} className="flex w-full max-w-md flex-col gap-3">
+      <RadarChart data={DATASETS[viewIndex % DATASETS.length]} title="Agent profile" max={100} />
     </div>
   )
 }

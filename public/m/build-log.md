@@ -42,6 +42,12 @@ Slot: `build-log`.
 - Status is announced as sr-only text (`(done)`) beside each icon; the running spinner stops under reduced motion.
 - Details hide below `md` so labels and durations keep their room at 390px; rows stay full-width tap targets.
 
+## Motion & touch
+
+- Steps stage in once with `s02-list-in`; the progress hairline tweens `width` and is a real `progressbar` with a printed `done/total` count in a polite live region.
+- Clickable step rows are 44px targets with hover, focus and active equivalents; detail text stays supplementary at 390px.
+- The example autoplays a calm 2.6s advance through the build stages, pauses on hover/focus, hands over permanently on interaction, and stays static under `prefers-reduced-motion`.
+
 ## Do / don't
 
 - Do report real `durationMs` values — the summary formats `820ms` under a second and `2.4s` above.

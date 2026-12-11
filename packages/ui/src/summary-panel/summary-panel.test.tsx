@@ -42,6 +42,20 @@ describe("SummaryPanel", () => {
     expect(screen.queryByText("Revenue grew while churn fell.")).toBeNull()
   })
 
+  it("moves selection with arrow keys and roves tabIndex", () => {
+    const onSectionChange = vi.fn()
+    render(<SummaryPanel sections={SECTIONS} onSectionChange={onSectionChange} />)
+    const highlights = screen.getByRole("tab", { name: /Highlights/ })
+    const risks = screen.getByRole("tab", { name: /Risks/ })
+    expect(highlights.getAttribute("tabindex")).toBe("0")
+    expect(risks.getAttribute("tabindex")).toBe("-1")
+    expect(highlights.className).toContain("min-h-11")
+    fireEvent.keyDown(highlights, { key: "ArrowRight" })
+    expect(onSectionChange).toHaveBeenCalledWith("risks")
+    expect(screen.getByRole("tab", { name: /Risks/ }).getAttribute("aria-selected")).toBe("true")
+    expect(screen.getByRole("tab", { name: /Risks/ }).getAttribute("tabindex")).toBe("0")
+  })
+
   it("renders the empty state", () => {
     render(<SummaryPanel sections={[]} emptyLabel="Nothing summarised." />)
     expect(screen.getByText("Nothing summarised.")).toBeTruthy()
@@ -58,5 +72,14 @@ describe("SummaryPanelExample", () => {
     render(<Example />)
     fireEvent.click(screen.getByRole("tab", { name: /Decisions/ }))
     expect(screen.getByText(/saved budget funds/)).toBeTruthy()
+  })
+
+  it("living example is static under reduced motion and hands over on pointer interaction", () => {
+    const { container } = render(<Example />)
+    const stage = container.querySelector("[data-autoplay]")
+    // tests/setup.ts reports prefers-reduced-motion in jsdom, so the loop is static there.
+    expect(stage?.getAttribute("data-autoplay")).toBe("static")
+    fireEvent.pointerDown(stage as Element)
+    expect(stage?.getAttribute("data-autoplay")).toBe("handed-over")
   })
 })

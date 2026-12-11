@@ -24,4 +24,14 @@ describe("ModelPickerGen", () => {
     const { container } = render(<Example />)
     expect(container.querySelector('[data-slot="model-picker-gen"]')).toBeTruthy()
   })
+
+  it("keeps 44px option targets and selects from the example", () => {
+    render(<Example />)
+    const flux = screen.getByRole("radio", { name: /FLUX\.1 schnell/ })
+    expect(flux.className).toContain("min-h-11")
+
+    fireEvent.click(flux)
+    expect(flux.getAttribute("aria-checked")).toBe("true")
+    expect(screen.getByText(/Model · flux-schnell/)).toBeTruthy()
+  })
 })

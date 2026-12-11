@@ -2,6 +2,7 @@ import { fireEvent, render, screen } from "@testing-library/react"
 import { describe, expect, it, vi } from "vitest"
 
 import { EvidenceCard } from "./evidence-card"
+import Example from "./examples/evidence-card"
 
 const base = {
   title: "Retention schedule v9 §4.2",
@@ -31,6 +32,14 @@ describe("EvidenceCard", () => {
   it("clamps out-of-range confidence", () => {
     render(<EvidenceCard {...base} confidence={140} />)
     expect(screen.getByText("100%")).toBeTruthy()
+  })
+
+  it("example hands over permanently on pointer interaction", () => {
+    const { container } = render(<Example />)
+    const stage = container.querySelector("[data-autoplay]")
+    expect(stage?.getAttribute("data-autoplay")).toBe("static")
+    fireEvent.pointerDown(stage as Element)
+    expect(stage?.getAttribute("data-autoplay")).toBe("handed-over")
   })
 
   it("expands long excerpts on demand", () => {

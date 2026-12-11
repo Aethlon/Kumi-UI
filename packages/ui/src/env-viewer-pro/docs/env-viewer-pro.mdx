@@ -58,3 +58,8 @@ Secret values render as a fixed mask until revealed per-row (eye toggle) or all 
 - [`env-viewer`](#/docs/env-viewer) — Env viewer
 - [`config-viewer`](#/docs/config-viewer) — Config viewer
 - [`secret-input`](#/docs/secret-input) — Secret input
+
+## Interaction notes
+
+- Reveal/copy buttons are 44px touch targets, revealed values fade in on toggle, and copy confirms in state. The example cycles variable sets (changing counts and groups) every 2.6s, pausing on hover/focus.
+- Living example: a calm deterministic 2.6s loop of the primary state change, paused on hover/focus, handed over permanently on interaction, timers cleaned up on unmount, and static under prefers-reduced-motion.

@@ -186,7 +186,7 @@ function TestimonialBlock({
       {hasTestimonials ? (
         <ul
           data-slot="testimonial-block-grid"
-          className={cn(testimonialBlockGridVariants({ layout, columns }))}
+          className={cn("s02-list-in", testimonialBlockGridVariants({ layout, columns }))}
         >
           {(testimonials ?? []).map((testimonial) => (
             <li key={testimonial.id} className="flex">

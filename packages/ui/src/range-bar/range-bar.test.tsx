@@ -22,6 +22,9 @@ describe("RangeBar", () => {
     expect(screen.getByText("$100 - $300")).toBeTruthy()
     expect(screen.getByText("40% of range")).toBeTruthy()
     expect(screen.getByText("Starter")).toBeTruthy()
+    const root = container.querySelector('[data-slot="range-bar"]')
+    expect(root?.getAttribute("data-span-pct")).toBe("40")
+    expect(root?.getAttribute("data-disabled")).toBeNull()
     // Base UI thumbs are visibility-hidden in jsdom; count the range inputs.
     const inputs = container.querySelectorAll('input[type="range"]')
     expect(inputs.length).toBe(2)
@@ -37,6 +40,10 @@ describe("RangeBar", () => {
 
   it("disables both handles when disabled", () => {
     const { container } = render(<RangeBar label="Budget" value={[10, 90]} disabled />)
+    const root = container.querySelector('[data-slot="range-bar"]')
+    expect(root?.getAttribute("data-disabled")).toBe("true")
+    expect(root?.getAttribute("aria-disabled")).toBe("true")
+    expect(root?.className).toContain("opacity-60")
     const inputs = Array.from(container.querySelectorAll<HTMLInputElement>('input[type="range"]'))
     expect(inputs.length).toBe(2)
     for (const input of inputs) {
@@ -55,11 +62,16 @@ describe("RangeBar", () => {
     expect(screen.getByText("10 - 90")).toBeTruthy()
   })
 
-  it("renders its interactive example and applies a preset", () => {
-    render(<Example />)
+  it("renders its living example and hands over on interaction", () => {
+    const { container } = render(<Example />)
     expect(screen.getByText("25/25 products in range")).toBeTruthy()
-    fireEvent.click(screen.getByRole("button", { name: "Up to $150" }))
-    expect(screen.getByText("$0 - $150")).toBeTruthy()
-    expect(screen.getByText("11/25 products in range")).toBeTruthy()
+    expect(screen.getByText("$0 - $500")).toBeTruthy()
+    const wrap = container.querySelector("[data-autoplay]")
+    // The jsdom setup reports prefers-reduced-motion, so the loop is static.
+    expect(wrap?.getAttribute("data-autoplay")).toBe("static")
+    fireEvent.pointerDown(wrap as Element)
+    expect(wrap?.getAttribute("data-autoplay")).toBe("handed-over")
+    // The slider stays user-driven after hand-over.
+    expect(screen.getByText("$0 - $500")).toBeTruthy()
   })
 })

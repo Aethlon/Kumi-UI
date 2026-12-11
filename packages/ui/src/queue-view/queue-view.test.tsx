@@ -20,6 +20,14 @@ describe("QueueView", () => {
     expect(container.querySelectorAll('[data-slot="progress"]').length).toBe(2)
   })
 
+  it("gives Drain a 44px target and prints status words beside tones", () => {
+    const { container } = render(<QueueView queues={queues} onDrain={vi.fn()} />)
+    expect(screen.getByRole("button", { name: "Drain emails" }).className).toContain("min-h-11")
+    expect(container.querySelector('[data-slot="queue-view"] ul')?.className).toContain("s02-list-in")
+    expect(screen.getByText("Running")).toBeTruthy()
+    expect(screen.getByText("Backlogged")).toBeTruthy()
+  })
+
   it("shows an empty state with no queues", () => {
     render(<QueueView queues={[]} />)
     expect(screen.getByText("No queues")).toBeTruthy()

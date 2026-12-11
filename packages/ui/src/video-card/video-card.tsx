@@ -112,7 +112,7 @@ function VideoCard({
             aria-pressed={isPlaying}
             onClick={toggle}
             className={cn(
-              "size-11 rounded-full bg-primary text-primary-foreground shadow-[var(--shadow-modal)] transition-[transform,background-color] duration-200 ease-[var(--ease-snappy)] motion-safe:hover:scale-105 motion-reduce:transition-none",
+              "size-11 rounded-full bg-primary text-primary-foreground shadow-[var(--shadow-modal)] transition-[transform,background-color] duration-200 ease-[var(--ease-snappy)] motion-safe:hover:scale-105 active:scale-95 motion-reduce:transition-none",
               isPlaying && "bg-brand text-brand-foreground hover:bg-brand/90"
             )}
           >

@@ -60,3 +60,8 @@ export default function EnvViewerDemo() {
 
 - [`regex-tester`](#/docs/regex-tester) — Regex tester
 - [`inline-diff`](#/docs/inline-diff) — Inline diff
+
+## Interaction notes
+
+- Secret values crossfade between masked and revealed states, reveal buttons are 44px touch targets with aria-pressed, and secrets print a screen-reader word. The example cycles variable sets every 2.6s and hands over on interaction.
+- Living example: a calm deterministic 2.6s loop of the primary state change, paused on hover/focus, handed over permanently on interaction, timers cleaned up on unmount, and static under prefers-reduced-motion.

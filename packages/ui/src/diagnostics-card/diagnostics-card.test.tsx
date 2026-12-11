@@ -53,6 +53,14 @@ describe("DiagnosticsCard", () => {
     expect(clearSpy).toHaveBeenCalled()
   })
 
+  it("stages check rows in and gives the run control a 44px target", () => {
+    const { container } = render(<DiagnosticsCard checks={CHECKS} />)
+    expect(container.querySelector("ul")?.className).toContain("s02-list-in")
+    expect(screen.getByRole("button", { name: /Run checks/ }).className).toContain("min-h-11")
+    const row = container.querySelector('[data-diagnostic-check="api"]')
+    expect(row?.getAttribute("data-status")).toBe("pass")
+  })
+
   it("shows an empty state without checks", () => {
     render(<DiagnosticsCard checks={[]} />)
     expect(screen.getByText("No checks configured.")).toBeTruthy()

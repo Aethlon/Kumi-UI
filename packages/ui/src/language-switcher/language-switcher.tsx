@@ -43,6 +43,7 @@ function LanguageSwitcher({
   className,
 }: LanguageSwitcherProps & LanguageSwitcherVariantProps) {
   const [internal, setInternal] = React.useState(defaultValue ?? languages[0]?.id)
+  const [open, setOpen] = React.useState(false)
   const currentId = value ?? internal
   const current = languages.find((lang) => lang.id === currentId) ?? languages[0]
 
@@ -56,7 +57,7 @@ function LanguageSwitcher({
   if (!current) return null
 
   return (
-    <DropdownMenu>
+    <DropdownMenu open={open} onOpenChange={setOpen}>
       <DropdownMenuTrigger
         render={
           <Button
@@ -83,7 +84,15 @@ function LanguageSwitcher({
         >
           {current.code}
         </span>
-        <CaretDown size={16} weight="light" aria-hidden className="shrink-0" />
+        <CaretDown
+          size={16}
+          weight="light"
+          aria-hidden
+          className={cn(
+            "shrink-0 transition-transform duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none",
+            open && "rotate-180",
+          )}
+        />
       </DropdownMenuTrigger>
       <DropdownMenuContent align="start" className="w-56 max-w-[calc(100vw-2rem)]">
         <DropdownMenuLabel className="font-dotmatrix text-xs text-muted-foreground">
@@ -94,7 +103,7 @@ function LanguageSwitcher({
           onValueChange={(next) => select(String(next))}
         >
           {languages.map((lang) => (
-            <DropdownMenuRadioItem key={lang.id} value={lang.id}>
+            <DropdownMenuRadioItem key={lang.id} value={lang.id} className="min-h-11 sm:min-h-9">
               <span className="min-w-0 flex-1 truncate">{lang.label}</span>
               <span aria-hidden className="font-dotmatrix text-xs text-muted-foreground">
                 {lang.code}

@@ -45,7 +45,7 @@ function NextLink({
       </span>
       <span
         aria-hidden
-        className="inline-flex size-7 shrink-0 items-center justify-center rounded-full border border-border/35 text-muted-foreground transition-[color,transform] duration-200 ease-[var(--ease-snappy)] group-hover:translate-x-0.5 group-hover:text-foreground [&_svg]:size-4"
+        className="inline-flex size-7 shrink-0 items-center justify-center rounded-full border border-border/35 text-muted-foreground transition-[color,transform] duration-200 ease-[var(--ease-snappy)] group-hover:translate-x-0.5 group-hover:text-foreground group-focus-visible:translate-x-0.5 group-focus-visible:text-foreground motion-reduce:transition-none [&_svg]:size-4"
       >
         <ChevronRightIcon />
       </span>

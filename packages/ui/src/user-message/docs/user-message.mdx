@@ -33,6 +33,10 @@ export default function Demo() {
 | `meta` | ReactNode | — | Extra footer content |
 | `children` | ReactNode | — | Message text |
 
+## Motion
+
+- The delivery icon is keyed by status (`[data-slot="user-message-status-icon"]`) and settles in with `s02-pop-in` whenever delivery changes, so sending → sent → delivered → read never snaps. The brand tint on Read always sits beside its printed label.
+
 ## Accessibility
 
 - The status icon is decorative; its label is exposed via visually-hidden text.

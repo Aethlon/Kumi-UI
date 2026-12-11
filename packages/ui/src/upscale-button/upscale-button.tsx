@@ -63,14 +63,14 @@ function UpscaleButton({
       <Popover open={open} onOpenChange={setOpen}>
         <PopoverTrigger
           render={
-            <Button type="button" disabled={disabled || isLoading} aria-busy={isLoading || undefined}>
-              {isLoading ? <Spinner aria-hidden /> : doneScale ? <Check size={16} weight="light" aria-hidden /> : <ArrowsOutSimple size={16} weight="light" aria-hidden />}
+            <Button type="button" disabled={disabled || isLoading} aria-busy={isLoading || undefined} className="min-h-11 sm:min-h-9">
+              {isLoading ? <Spinner aria-hidden /> : doneScale ? <Check size={16} weight="light" aria-hidden className="text-rx-emerald" /> : <ArrowsOutSimple size={16} weight="light" aria-hidden />}
               {isLoading ? "Upscaling…" : doneScale ? `Upscaled ${doneScale}×` : label}
               {!isLoading && !doneScale ? <CaretDown size={16} weight="light" aria-hidden data-icon="inline-end" /> : null}
             </Button>
           }
         />
-        <PopoverContent align="start" className="w-56">
+        <PopoverContent align="start" className="w-56 max-w-[calc(100vw-1.5rem)]">
           <p className="text-sm font-normal text-foreground">Upscale factor</p>
           <p className="text-xs font-normal text-muted-foreground">Larger output, longer wait. 4× suits print.</p>
           <div className="flex flex-col gap-1 pt-1">
@@ -79,7 +79,7 @@ function UpscaleButton({
                 key={scale}
                 type="button"
                 onClick={() => start(scale)}
-                className="flex cursor-pointer items-center justify-between rounded-lg border border-border/35 bg-card px-2.5 py-2 text-left transition-[border-color,background-color] duration-150 ease-[var(--ease-snappy)] outline-none hover:bg-accent focus-visible:ring-3 focus-visible:ring-ring/50"
+                className="flex min-h-11 cursor-pointer items-center justify-between gap-2 rounded-lg border border-border/35 bg-card px-2.5 py-2 text-left transition-[border-color,background-color,transform] duration-150 ease-[var(--ease-snappy)] outline-none hover:bg-accent focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-[0.98] motion-reduce:transition-none"
               >
                 <span className="text-sm font-normal text-foreground">{scale}× upscale</span>
                 <span className="font-dotmatrix text-[0.65rem] text-muted-foreground tabular-nums">
@@ -91,7 +91,7 @@ function UpscaleButton({
         </PopoverContent>
       </Popover>
       {isLoading ? (
-        <Progress value={progress} aria-label={`Upscale progress ${progress}%`} />
+        <Progress value={progress} aria-label={`Upscale progress ${progress}%`} className="s02-overlay-in" />
       ) : null}
       <p aria-live="polite" className="min-h-4 font-dotmatrix text-[0.65rem] text-muted-foreground tabular-nums">
         {isLoading ? `WORKING ${progress}%` : doneScale ? `DONE · ${sourceSize * doneScale} PX OUTPUT` : `${sourceSize} PX SOURCE`}

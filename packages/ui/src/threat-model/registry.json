@@ -9,7 +9,7 @@
   "status": "stable",
   "files": [
     {
-      "path": "packages/ui/src/intelligence/threat-model/threat-model.tsx",
+      "path": "packages/ui/src/threat-model/threat-model.tsx",
       "type": "registry:ui"
     }
   ],

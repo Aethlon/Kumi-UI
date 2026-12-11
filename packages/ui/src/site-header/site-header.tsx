@@ -71,6 +71,10 @@ function SiteHeader({
       data-sticky={sticky || undefined}
       className={cn(siteHeaderVariants({ variant, sticky, size }), className)}
       {...props}
+      onKeyDown={(event) => {
+        if (event.key === "Escape" && isOpen) toggleMenu()
+        props.onKeyDown?.(event)
+      }}
     >
       <div
         data-slot="site-header-bar"
@@ -115,21 +119,42 @@ function SiteHeader({
             aria-controls={panelId}
             onClick={toggleMenu}
           >
-            {isOpen ? (
-              <X weight="light" aria-hidden="true" />
-            ) : (
-              <List weight="light" aria-hidden="true" />
-            )}
+            <span aria-hidden="true" className="relative inline-flex size-4 items-center justify-center">
+              <List
+                weight="light"
+                className={cn(
+                  "absolute transition-[opacity,transform] duration-200 ease-[var(--ease-smooth)] motion-reduce:transition-none",
+                  isOpen ? "scale-50 opacity-0" : "scale-100 opacity-100",
+                )}
+              />
+              <X
+                weight="light"
+                className={cn(
+                  "absolute transition-[opacity,transform] duration-200 ease-[var(--ease-smooth)] motion-reduce:transition-none",
+                  isOpen ? "scale-100 opacity-100" : "scale-50 opacity-0",
+                )}
+              />
+            </span>
           </Button>
         ) : null}
       </div>
-      {hasMobileNav && isOpen ? (
+      {hasMobileNav ? (
         <div
           id={panelId}
           data-slot="site-header-mobile-nav"
-          className="border-t border-border/35 px-4 py-3 md:hidden"
+          data-open={isOpen || undefined}
+          data-closed={!isOpen || undefined}
+          aria-hidden={!isOpen}
+          inert={!isOpen}
+          className={cn(
+            "grid border-t border-border/35 transition-[grid-template-rows,opacity] duration-300 ease-[var(--ease-smooth)] motion-reduce:transition-none md:hidden",
+            isOpen ? "opacity-100" : "border-t-transparent opacity-0",
+          )}
+          style={{ gridTemplateRows: isOpen ? "1fr" : "0fr" }}
         >
-          {mobileNav}
+          <div className="min-h-0 overflow-hidden">
+            <div className="px-4 py-3">{mobileNav}</div>
+          </div>
         </div>
       ) : null}
     </header>

@@ -9,10 +9,13 @@ import { Bubble, BubbleContent } from "../bubble/bubble"
 import { toolMessageVariants, type ToolMessageVariantProps } from "./tool-message.variants"
 import type { ToolMessageProps, ToolMessageStatus } from "./tool-message.types"
 
-const statusBadge: Record<ToolMessageStatus, { variant: "outline" | "secondary" | "destructive"; label: string }> = {
-  running: { variant: "outline", label: "Running" },
-  done: { variant: "secondary", label: "Done" },
-  error: { variant: "destructive", label: "Error" },
+const statusBadge: Record<
+  ToolMessageStatus,
+  { variant: "outline" | "secondary" | "destructive"; label: string; dotClassName: string }
+> = {
+  running: { variant: "outline", label: "Running", dotClassName: "bg-brand s02-breathe" },
+  done: { variant: "secondary", label: "Done", dotClassName: "bg-rx-emerald" },
+  error: { variant: "destructive", label: "Error", dotClassName: "bg-rx-rose" },
 }
 
 function ToolMessage({
@@ -42,7 +45,7 @@ function ToolMessage({
         aria-expanded={open}
         aria-controls={regionId}
         onClick={() => setOpen((value) => !value)}
-        className="flex w-full min-w-0 cursor-pointer items-center gap-2 rounded-md px-3 py-2 text-left transition-colors duration-200 ease-[var(--ease-snappy)] outline-none hover:bg-accent/60 focus-visible:ring-3 focus-visible:ring-ring/50"
+        className="flex min-h-11 w-full min-w-0 cursor-pointer items-center gap-2 rounded-md px-3 py-2 text-left transition-colors duration-200 ease-[var(--ease-snappy)] outline-none hover:bg-accent/60 focus-visible:ring-3 focus-visible:ring-ring/50 active:bg-accent motion-reduce:transition-none"
       >
         <span
           aria-hidden
@@ -56,7 +59,13 @@ function ToolMessage({
         {time ? (
           <span className="shrink-0 font-dotmatrix text-[0.7rem] text-muted-foreground">{time}</span>
         ) : null}
-        <Badge variant={badge.variant} className="ml-auto shrink-0 font-dotmatrix text-[0.65rem] uppercase">
+        <Badge variant={badge.variant} className="ml-auto shrink-0 gap-1.5 font-dotmatrix text-[0.65rem] uppercase">
+          <span
+            aria-hidden
+            data-slot="tool-message-status-dot"
+            data-status={status}
+            className={cn("size-1.5 shrink-0 rounded-full", badge.dotClassName)}
+          />
           {badge.label}
         </Badge>
         <ChevronDownIcon
@@ -67,13 +76,27 @@ function ToolMessage({
           )}
         />
       </button>
-      {open ? (
-        <div id={regionId} className="px-3 pb-3">
-          <Bubble variant="outline" className="w-full max-w-full">
-            <BubbleContent className="whitespace-pre-wrap">{children}</BubbleContent>
-          </Bubble>
+      <div
+        id={regionId}
+        data-slot="tool-message-output"
+        data-state={open ? "open" : "closed"}
+        data-open={open || undefined}
+        data-closed={!open || undefined}
+        inert={!open}
+        aria-hidden={!open}
+        className={cn(
+          "grid transition-[grid-template-rows,opacity] duration-300 ease-[var(--ease-smooth)] motion-reduce:transition-none",
+          open ? "opacity-100 [grid-template-rows:1fr]" : "opacity-0 [grid-template-rows:0fr]",
+        )}
+      >
+        <div className="min-h-0 overflow-hidden">
+          <div className="px-3 pb-3">
+            <Bubble variant="outline" className="w-full max-w-full">
+              <BubbleContent className="whitespace-pre-wrap">{children}</BubbleContent>
+            </Bubble>
+          </div>
         </div>
-      ) : null}
+      </div>
     </div>
   )
 }

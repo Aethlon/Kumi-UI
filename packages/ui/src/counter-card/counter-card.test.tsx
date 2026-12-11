@@ -56,10 +56,26 @@ describe("CounterCard", () => {
     expect(visibleCountUp(container).visible?.textContent).toBe("42")
   })
 
+  it("exposes the delta tone as printed state", () => {
+    const { container, rerender } = render(<CounterCard label="Runs" value={42} delta={10} />)
+    const card = container.querySelector('[data-slot="counter-card"]')
+    expect(card).toHaveAttribute("data-delta-tone", "good")
+    rerender(<CounterCard label="Runs" value={42} delta={-10} />)
+    expect(card).toHaveAttribute("data-delta-tone", "bad")
+    rerender(<CounterCard label="Runs" value={42} delta={0} />)
+    expect(card).toHaveAttribute("data-delta-tone", "flat")
+    expect(screen.getByText("0%")).toBeTruthy()
+  })
+
   it("example steppers move the value and recompute the delta", () => {
     const { container } = render(<Example />)
+    expect(container.querySelector("[data-autoplay]")).toBeTruthy()
     expect(visibleCountUp(container).visible?.textContent).toBe("1284")
     fireEvent.click(screen.getAllByRole("button")[1] as HTMLElement)
+    expect(container.querySelector("[data-autoplay]")).toHaveAttribute(
+      "data-autoplay",
+      "handed-over",
+    )
     expect(visibleCountUp(container).visible?.textContent).toBe("1534")
     expect(visibleCountUp(container).root).toHaveAttribute("aria-label", "1534")
     expect(screen.getByText("+53.4%")).toBeTruthy()

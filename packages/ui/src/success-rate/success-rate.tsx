@@ -78,6 +78,15 @@ function SuccessRate({
   const meterLabel = label
   const meterValueText = `${Math.round(clamped)}% success rate against a ${safeTarget}% target${successes !== undefined && total !== undefined ? ` (${successes} of ${total} succeeded)` : ""}`
   const tickPercent = safeTarget
+  /* Printed word for the fill tone, so colour is never the only signal. */
+  const toneWord =
+    fillTone === "brand" ? "On target" : fillTone === "amber" ? "Near target" : "Below target"
+  const toneWordClass =
+    fillTone === "brand"
+      ? "text-brand"
+      : fillTone === "amber"
+        ? "text-rx-amber"
+        : "text-rx-rose"
 
   return (
     <div
@@ -91,12 +100,24 @@ function SuccessRate({
           <CheckCircle size={16} weight="light" aria-hidden className="shrink-0 text-muted-foreground" />
           <span className="truncate">{label}</span>
         </p>
-        <p className="shrink-0 font-dotmatrix text-xs whitespace-nowrap text-muted-foreground tabular-nums">
-          TARGET {safeTarget}%
+        <p className="flex shrink-0 items-center gap-2 font-dotmatrix text-xs whitespace-nowrap tabular-nums">
+          <span
+            data-tone-word=""
+            className={cn(
+              "inline-flex items-center gap-1.5 transition-colors duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none",
+              toneWordClass,
+            )}
+          >
+            <span aria-hidden className="size-1.5 rounded-full bg-current" />
+            {toneWord}
+          </span>
+          <span className="text-muted-foreground">TARGET {safeTarget}%</span>
         </p>
       </div>
       <p className="font-dotmatrix text-3xl tabular-nums text-foreground">
-        {Math.round(clamped)}
+        <span key={Math.round(clamped)} className="inline-block s02-overlay-in">
+          {Math.round(clamped)}
+        </span>
         <span className="text-lg text-muted-foreground">%</span>
       </p>
       <ProgressPrimitive.Root
@@ -110,7 +131,10 @@ function SuccessRate({
       >
         <ProgressTrack className="h-2">
           <ProgressIndicator
-            className={cn(FILL_TONE[fillTone], "motion-reduce:transition-none [&>span]:hidden")}
+            className={cn(
+              FILL_TONE[fillTone],
+              "duration-[400ms] ease-[var(--ease-smooth)] motion-reduce:transition-none [&>span]:hidden",
+            )}
           />
           {tickPercent !== undefined ? (
             <span

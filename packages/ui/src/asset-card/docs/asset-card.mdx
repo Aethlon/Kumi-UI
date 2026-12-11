@@ -29,6 +29,8 @@ A single generated or uploaded asset: thumbnail with a flat token fallback, kind
 ## Motion
 
 - Hover lift and action reveal are eased tweens (`--ease-snappy`, 200ms) and collapse under `prefers-reduced-motion`.
+- Thumbnails fade in once when loaded (300ms `--ease-smooth`); a failed load keeps the glyph fallback visible.
+- Action and checkbox targets are 44px; actions show on touch and on `focus-within`, never hover-only.
 
 ## Do / don't
 

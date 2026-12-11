@@ -61,3 +61,7 @@ export default function EventCalendarDemo() {
 
 - [`funnel-chart`](#/docs/funnel-chart) — Funnel Chart
 - [`gantt-chart`](#/docs/gantt-chart) — Gantt Chart
+
+## Interaction upgrade
+
+- Day and month controls are 44px targets with press feedback; today carries `aria-current="date"`, the root exposes `data-selected`, and the event list restages with `s02-list-in` per selection. The example autoplays day selection every 2.6s until interacted with.

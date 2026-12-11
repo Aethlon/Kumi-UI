@@ -1,5 +1,5 @@
-import { cleanup, fireEvent, render, screen } from "@testing-library/react"
-import { afterEach, describe, expect, it } from "vitest"
+import { act, cleanup, fireEvent, render, screen } from "@testing-library/react"
+import { afterEach, describe, expect, it, vi } from "vitest"
 
 import { TimelineScrubber } from "./timeline-scrubber"
 import Example from "./examples/timeline-scrubber"
@@ -10,8 +10,32 @@ const TICKS = [
   { value: 100, label: "100m" },
 ]
 
-afterEach(cleanup)
+afterEach(() => {
+  cleanup()
+  vi.useRealTimers()
+})
 
+
+/* jsdom's setup reports reduced motion; these tests exercise the live loop. */
+function allowMotion() {
+  const original = window.matchMedia
+  Object.defineProperty(window, "matchMedia", {
+    configurable: true,
+    writable: true,
+    value: (query: string) => ({
+      matches: false,
+      media: query,
+      onchange: null,
+      addListener: () => {},
+      removeListener: () => {},
+      addEventListener: () => {},
+      removeEventListener: () => {},
+      dispatchEvent: () => false,
+    }),
+  })
+  return () =>
+    Object.defineProperty(window, "matchMedia", { configurable: true, writable: true, value: original })
+}
 describe("TimelineScrubber", () => {
   it("renders the playhead readout and ruler ticks", () => {
     const { container } = render(
@@ -58,10 +82,33 @@ describe("TimelineScrubber", () => {
     expect(screen.getByRole("group", { name: "Clock" })).toBeTruthy()
   })
 
-  it("renders its interactive example", () => {
-    render(<Example />)
+  it("gives the play control a 44px target", () => {
+    render(<TimelineScrubber label="Clock" defaultValue={10} />)
+    const playButton = screen.getByRole("button", { name: "Play timeline" })
+    expect(playButton.className).toContain("min-h-11")
+    expect(playButton.className).toContain("min-w-11")
+  })
+
+  it("example autoplay walks the playhead and hands over on press", () => {
+    vi.useFakeTimers()
+    const restoreMotion = allowMotion()
+    const { container } = render(<Example />)
+    const loop = container.querySelector("[data-autoplay]")
     expect(screen.getByText("Deploy window")).toBeTruthy()
-    fireEvent.click(screen.getByRole("button", { name: "Markers shown" }))
-    expect(screen.getByRole("button", { name: "Markers hidden" })).toBeTruthy()
+    expect(screen.getAllByText("T+26m").length).toBeGreaterThan(0)
+
+    act(() => {
+      vi.advanceTimersByTime(2600)
+    })
+    expect(screen.getAllByText("T+47m").length).toBeGreaterThan(0)
+
+    if (loop) fireEvent.pointerDown(loop)
+    expect(loop?.getAttribute("data-autoplay")).toBe("handed-over")
+    act(() => {
+      vi.advanceTimersByTime(2600)
+    })
+    expect(screen.getAllByText("T+47m").length).toBeGreaterThan(0)
+    expect(screen.queryAllByText("T+68m")).toHaveLength(0)
+    restoreMotion()
   })
 })

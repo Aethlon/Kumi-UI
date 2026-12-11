@@ -29,6 +29,24 @@ describe("asset-card", () => {
     expect(screen.getByText(/Delete requested for voice-note/)).toBeTruthy()
   })
 
+  it("announces selection in text and fades the thumbnail in on load", () => {
+    const { container } = render(<Example />)
+    expect(screen.getByText("(selected)")).toBeTruthy()
+    const img = container.querySelector('img[src*="kumi-relay-hero"]') as HTMLImageElement
+    expect(img.className).toContain("transition-opacity")
+    expect(img.className).toContain("opacity-0")
+    fireEvent.load(img)
+    expect(img.className).toContain("opacity-100")
+  })
+
+  it("living example is static under reduced motion and hands over on pointer interaction", () => {
+    const { container } = render(<Example />)
+    const stage = container.querySelector("[data-autoplay]")
+    expect(stage?.getAttribute("data-autoplay")).toBe("static")
+    fireEvent.pointerDown(stage as Element)
+    expect(stage?.getAttribute("data-autoplay")).toBe("handed-over")
+  })
+
   it("keeps aria references resolvable", () => {
     const { container } = render(<Example />)
     for (const element of container.querySelectorAll("[aria-labelledby],[aria-describedby]")) {

@@ -39,7 +39,9 @@ import { KpiDelta } from "@kumi/ui/kpi-delta"
 
 ## Motion
 
-- Trend bar heights ease with snappy tweens when data changes; reduced motion makes them instant.
+- Trend bar heights ease with snappy tweens when data changes; reduced motion makes them instant. On mount the bars grow in once with a capped stagger (20ms per bar, max 160ms) and then keep the same tween for later data changes.
+- When `value` or the delta changes, the headline figure and pill restage with `s02-pop-in` (instant under reduced motion); tone always pairs with the printed direction word inside the pill.
+- The example cycles revenue/latency/error scenarios every 2.6s, pauses on hover/focus, and hands over permanently on first interaction.
 
 ## When to use
 

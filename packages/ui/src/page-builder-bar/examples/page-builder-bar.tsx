@@ -1,6 +1,5 @@
-import { useState } from "react"
+import { useEffect, useState } from "react"
 
-import { Button } from "@kumi/ui/button"
 import {
   PageBuilderBar,
   type PageBuilderDevice,
@@ -15,6 +14,32 @@ const DEVICE_WIDTH: Record<PageBuilderDevice, string> = {
   mobile: "w-[min(390px,100%)]",
 }
 
+interface Step {
+  device: PageBuilderDevice
+  saveState: PageBuilderSaveState
+  preview: boolean
+  /** An edit lands on this step, so undo history grows with it. */
+  edit?: boolean
+}
+
+const STEPS: Step[] = [
+  { device: "desktop", saveState: "saved", preview: false },
+  { device: "tablet", saveState: "unsaved", preview: false, edit: true },
+  { device: "mobile", saveState: "saving", preview: true },
+  { device: "desktop", saveState: "saved", preview: true },
+]
+
+function prefersReducedMotion() {
+  return (
+    typeof window !== "undefined" &&
+    typeof window.matchMedia === "function" &&
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches
+  )
+}
+
+/* Living example: a deterministic editing loop — an edit lands, the page
+   saves, the preview flips on — stepping every 2.6s. It pauses on
+   hover/focus and hands over permanently on the first interaction. */
 export default function PageBuilderBarDemo() {
   const [device, setDevice] = useState<PageBuilderDevice>("desktop")
   const [zoom, setZoom] = useState<PageBuilderZoom>(100)
@@ -23,15 +48,27 @@ export default function PageBuilderBarDemo() {
   const [saveState, setSaveState] = useState<PageBuilderSaveState>("saved")
   const [past, setPast] = useState(2)
   const [future, setFuture] = useState(0)
+  const [paused, setPaused] = useState(false)
+  const [stopped, setStopped] = useState(false)
 
-  const makeEdit = () => {
-    setPast((value) => value + 1)
-    setFuture(0)
-    setSaveState("unsaved")
-    setPublishState("idle")
-  }
-
-  const saveNow = () => setSaveState("saved")
+  useEffect(() => {
+    if (paused || stopped || prefersReducedMotion()) return
+    let step = 0
+    const timer = window.setInterval(() => {
+      step = (step + 1) % STEPS.length
+      const next = STEPS[step]
+      if (!next) return
+      setDevice(next.device)
+      setSaveState(next.saveState)
+      setPreview(next.preview)
+      setPublishState("idle")
+      if (next.edit) {
+        setPast((value) => value + 1)
+        setFuture(0)
+      }
+    }, 2600)
+    return () => window.clearInterval(timer)
+  }, [paused, stopped])
 
   const undo = () => {
     setPast((value) => Math.max(0, value - 1))
@@ -44,7 +81,17 @@ export default function PageBuilderBarDemo() {
   }
 
   return (
-    <div className="grid w-full min-w-0 gap-3">
+    <div
+      className="grid w-full min-w-0 gap-3"
+      onMouseEnter={() => setPaused(true)}
+      onMouseLeave={() => setPaused(false)}
+      onFocus={() => setPaused(true)}
+      onBlur={(event) => {
+        if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setPaused(false)
+      }}
+      onPointerDownCapture={() => setStopped(true)}
+      onClickCapture={() => setStopped(true)}
+    >
       <PageBuilderBar
         title="Spring launch landing page"
         device={device}
@@ -62,21 +109,6 @@ export default function PageBuilderBarDemo() {
         onUndo={undo}
         onRedo={redo}
       />
-
-      <div className="flex min-w-0 flex-wrap items-center gap-2">
-        <Button type="button" size="sm" variant="secondary" onClick={makeEdit}>
-          Make an edit
-        </Button>
-        <Button
-          type="button"
-          size="sm"
-          variant="ghost"
-          onClick={saveNow}
-          disabled={saveState === "saved"}
-        >
-          Mark saved
-        </Button>
-      </div>
 
       <div className="flex min-h-44 min-w-0 items-center justify-center overflow-hidden rounded-2xl border border-border/35 bg-muted/30 p-4">
         <div

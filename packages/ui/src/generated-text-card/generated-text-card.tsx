@@ -155,9 +155,10 @@ function GeneratedTextCard({
             variant="outline"
             size="xs"
             onClick={handleCopy}
+            className="min-h-11"
             disabled={disabled || !currentText}
           >
-            {copied ? <CheckIcon className="text-brand" /> : <CopyIcon />}
+            {copied ? <CheckIcon key="copied" className="s02-check-pop text-brand motion-reduce:animate-none" /> : <CopyIcon />}
             <span aria-live="polite">{copied ? copiedLabel : copyLabel}</span>
           </Button>
           <Button
@@ -165,6 +166,7 @@ function GeneratedTextCard({
             variant="secondary"
             size="xs"
             onClick={handleRegenerate}
+            className="min-h-11"
             disabled={disabled || sourceTexts.length === 0}
           >
             <ArrowsClockwise size={16} weight="light" aria-hidden data-icon="inline-start" />

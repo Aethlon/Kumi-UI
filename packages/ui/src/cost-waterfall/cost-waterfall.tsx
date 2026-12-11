@@ -89,21 +89,20 @@ function CostWaterfall({
               : 0
           return (
             <div key={`${step.label}-${index}`} className="flex items-center gap-3">
-              <span
-                title={step.label}
-                className="w-40 shrink-0 truncate text-xs font-normal text-muted-foreground"
-              >
+              <span className="w-24 shrink-0 truncate text-xs font-normal text-muted-foreground sm:w-40">
                 {step.label}
               </span>
-              <div className="relative h-4 flex-1 rounded-md bg-muted/40">
+              <div className="relative h-4 min-w-8 flex-1 rounded-md bg-muted/40">
                 <div
-                  title={`${step.label} · ${formatValue(value)}`}
-                  className="absolute top-1/2 h-2.5 -translate-y-1/2 rounded-full bg-brand transition-[left,width,opacity] duration-500 ease-[var(--ease-smooth)]"
+                  aria-hidden
+                  data-worth={formatValue(value)}
+                  className="absolute top-1/2 h-2.5 -translate-y-1/2 rounded-full bg-brand transition-[width,opacity] duration-500 ease-[var(--ease-smooth)] motion-reduce:transition-none"
                   style={{
                     left: `${offset}%`,
                     width: `${width}%`,
                     opacity,
-                    transitionDelay: `${index * 40}ms`,
+                    /* Chart stagger stays within the 300ms budget. */
+                    transitionDelay: `${Math.min(240, index * 40)}ms`,
                   }}
                 />
               </div>

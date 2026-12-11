@@ -16,6 +16,13 @@ describe("FieldHint", () => {
     expect(hint.getAttribute("data-slot")).toBe("field-hint")
   })
 
+  it("enters with a pop tween and a hint state", () => {
+    const { container } = render(<FieldHint>Helpful note.</FieldHint>)
+    const slot = container.querySelector('[data-slot="field-hint"]')
+    expect(slot?.className).toContain("s02-pop-in")
+    expect(slot?.getAttribute("data-state")).toBe("hint")
+  })
+
   it("renders nothing when empty", () => {
     const { container } = render(<FieldHint>{null}</FieldHint>)
     expect(container.querySelector('[data-slot="field-hint"]')).toBeNull()

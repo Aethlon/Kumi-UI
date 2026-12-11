@@ -36,4 +36,13 @@ describe("event-log", () => {
     render(<EventLog entries={[]} />)
     expect(screen.getByText("No events match this filter.")).toBeTruthy()
   })
+
+  it("staggers entries on mount and scrolls the log internally", () => {
+    const { container } = render(<EventLog entries={entries} />)
+    const list = container.querySelector('[role="log"]')
+    expect(list?.className).toContain("s02-list-in")
+    expect(list?.className).toContain("overscroll-contain")
+    const row = screen.getByText("invoice.paid settled").closest("li")
+    expect(row?.className).toContain("motion-reduce:transition-none")
+  })
 })

@@ -60,3 +60,7 @@ export default function FieldDemo() {
 
 - [`file-upload`](#/docs/file-upload) — File upload
 - [`date-range-picker`](#/docs/date-range-picker) — Date range picker
+
+## Motion & state
+
+The root carries `data-state="default | hint | error"` (plus `data-required`), the rose required asterisk pairs with visually-hidden "(required)" text, and hint/error swap through a staged `grid-rows 0fr -> 1fr` reveal with an `s02-pop-in` error entrance. Motion collapses under `prefers-reduced-motion`. The example autoplays a calm 2.6s cycle (error clearing to an available hint), pauses on hover/focus, and hands over permanently on first interaction.

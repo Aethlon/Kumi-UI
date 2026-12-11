@@ -41,6 +41,7 @@ All native `<label>` attributes are forwarded.
 - The label is a real `<label>` element bound with `htmlFor`; assistive tech announces it as the control's name.
 - `required` adds visually-hidden "(required)" text via `RequiredMark` — also set `aria-required` on the control.
 - Labels dim automatically when the control is `peer-disabled`.
+- The label exposes `data-state="required | optional | plain"` (plus `data-required` / `data-optional`) and tweens its marker in with `s02-pop-in` when the mode changes; motion collapses under `prefers-reduced-motion`. The example autoplays a calm 2.6s required → optional → plain cycle, pauses on hover/focus, and hands over permanently on first interaction.
 
 ## Do / Don't
 

@@ -56,10 +56,9 @@ export default function MenuBarDemo() {
 
 ## Motion
 
-- Selection indicators glide with the layout duration (450ms, ease-smooth); hover shifts are a few pixels at most.
-- Panels expand via grid-template-rows so content height animates without jumps.
-- prefers-reduced-motion is honoured globally, so motion collapses for users who request it.
-- Transitions are eased tweens only — never spring physics.
+- Each menu is a floating surface with the staged menu tier (`s02-menu-in` / `s02-menu-out` on `data-open` / `data-closed`) and `data-highlighted` item highlights from the Base UI menubar primitive — arrow-key traversal moves the highlight, never a hand-rolled focus loop.
+- Triggers are real ghost buttons, so they inherit the shared press tween, focus ring and 44px coarse-pointer height.
+- The bar wraps (`flex-wrap`) so it stays usable at 390px, and `prefers-reduced-motion` collapses menu tweens to their end states.
 
 ## When to use
 

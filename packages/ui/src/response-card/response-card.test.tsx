@@ -29,6 +29,20 @@ describe("ResponseCard", () => {
     expect(onCopy).toHaveBeenCalledWith('{"ok":true}')
   })
 
+  it("tab targets are 44px and the panel carries the active tab state", () => {
+    const { container } = render(
+      <ResponseCard status={200} headers={[{ name: "x-request-id", value: "req_1" }]} body='{"ok":true}' />,
+    )
+    const headers = screen.getByRole("button", { name: "Headers" })
+    expect(headers.className).toContain("min-h-11")
+    expect(headers.className).toContain("active:scale-[0.98]")
+    expect(screen.getByRole("button", { name: "Copy response body" }).className).toContain("min-h-11")
+    fireEvent.click(headers)
+    expect(headers.getAttribute("aria-pressed")).toBe("true")
+    expect(container.querySelector('[data-tab="headers"]')?.className).toContain("s02-fade-in")
+    expect(container.querySelector("pre") ?? container.querySelector('[data-tab="headers"]')).toBeTruthy()
+  })
+
   it("shows the empty-body state", () => {
     render(<ResponseCard status={204} />)
     expect(screen.getByText("No response body.")).toBeTruthy()

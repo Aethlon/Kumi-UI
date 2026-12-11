@@ -209,11 +209,12 @@ function ModelUsage({
                       aria-label={`${company.name}, ${model.label}: ${formatValue(value, activeMetric)} ${activeMetric}`}
                       title={`${model.label}: ${formatValue(value, activeMetric)}`}
                       className={cn(
-                        "h-full outline-none transition-[width,opacity] duration-300 ease-[var(--ease-smooth)] focus-visible:ring-3 focus-visible:ring-ring/50",
+                        "h-full outline-none transition-[width,opacity] duration-300 ease-[var(--ease-smooth)] motion-reduce:transition-none focus-visible:ring-3 focus-visible:ring-ring/50",
                         dimmed && "opacity-35",
                       )}
                       style={{
                         width: total > 0 ? `${(value / total) * 100}%` : "0%",
+                        transitionDelay: `${Math.min(index * 40, 200)}ms`,
                         background:
                           labelColors.get(model.label) ??
                           PALETTE[index % PALETTE.length],

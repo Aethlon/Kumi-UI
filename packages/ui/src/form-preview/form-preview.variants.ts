@@ -18,7 +18,7 @@ export const formPreviewFieldVariants = cva("grid w-full min-w-0 gap-2", {
   variants: {
     layout: {
       stacked: "",
-      inline: "grid-cols-[minmax(0,1fr)_auto] items-center gap-3",
+      inline: "min-h-11 grid-cols-[minmax(0,1fr)_auto] items-center gap-3",
     },
   },
   defaultVariants: { layout: "stacked" },

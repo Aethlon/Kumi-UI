@@ -116,6 +116,8 @@ function NotificationSettings({
   return (
     <div
       data-slot="notification-settings"
+      data-level={levelValue}
+      data-silenced={silenced || undefined}
       role="group"
       aria-label={title}
       className={cn(notificationSettingsVariants({ variant, size }), className)}
@@ -124,20 +126,40 @@ function NotificationSettings({
       <div className="flex items-center justify-between gap-2 px-2 pt-1 pb-1.5">
         <span className="inline-flex min-w-0 items-center gap-1.5 truncate text-sm font-normal text-foreground">
           {silenced ? (
-            <BellSlash size={16} weight="light" aria-hidden className="shrink-0 text-muted-foreground" />
+            <BellSlash
+              key="silent"
+              size={16}
+              weight="light"
+              aria-hidden
+              className="shrink-0 text-muted-foreground animate-[s02-item-in_200ms_var(--ease-snappy)_both] motion-reduce:animate-none"
+            />
           ) : (
-            <Bell size={16} weight="light" aria-hidden className="shrink-0 text-muted-foreground" />
+            <Bell
+              key="ringing"
+              size={16}
+              weight="light"
+              aria-hidden
+              className="shrink-0 text-muted-foreground animate-[s02-item-in_200ms_var(--ease-snappy)_both] motion-reduce:animate-none"
+            />
           )}
           <span className="truncate">{title}</span>
         </span>
-        <span className="font-dotmatrix shrink-0 text-xs text-muted-foreground uppercase">{levelValue}</span>
+        <span
+          key={levelValue}
+          className="font-dotmatrix shrink-0 text-xs text-muted-foreground uppercase animate-[s02-item-in_200ms_var(--ease-snappy)_both] motion-reduce:animate-none"
+        >
+          {levelValue}
+        </span>
       </div>
       <div data-slot="notification-settings-row" className={notificationSettingsRowVariants({ size: rowSize })}>
         <span className="flex min-w-0 flex-col">
           <span id={`${baseId}-level-label`} className="truncate font-normal text-foreground">
             Notify me about
           </span>
-          <span className="truncate text-xs font-normal text-muted-foreground">
+          <span
+            key={levelValue}
+            className="truncate text-xs font-normal text-muted-foreground animate-[s02-item-in_200ms_var(--ease-snappy)_both] motion-reduce:animate-none"
+          >
             {LEVELS.find((entry) => entry.value === levelValue)?.hint}
           </span>
         </span>
@@ -156,9 +178,10 @@ function NotificationSettings({
                 role="radio"
                 aria-checked={selected}
                 aria-label={entry.label}
+                data-selected={selected || undefined}
                 variant={selected ? "default" : "secondary"}
                 onClick={() => handleLevel(entry.value)}
-                className="min-h-9 sm:min-h-7"
+                className="min-h-11 transition-[transform,background-color,color] duration-150 ease-[var(--ease-snappy)] active:scale-[0.98] sm:min-h-7"
               >
                 {entry.label}
               </Button>

@@ -2,6 +2,7 @@ import { act, fireEvent, render, screen } from "@testing-library/react"
 import { afterEach, describe, expect, it, vi } from "vitest"
 
 import { StarredMessages } from "./starred-messages"
+import Example from "./examples/starred-messages"
 
 const MESSAGES = [
   { id: "m1", author: "Priya", text: "The winning pricing line is option B", meta: "11:02" },
@@ -37,6 +38,20 @@ describe("StarredMessages", () => {
   it("exposes a data-slot for composition", () => {
     const { container } = render(<StarredMessages messages={MESSAGES} />)
     expect(container.querySelector('[data-slot="starred-messages"]')).toBeTruthy()
+  })
+
+  it("example stays static under reduced motion and hands over on jump", () => {
+    const { container } = render(<Example />)
+    expect(container.querySelector("[data-autoplay]")?.getAttribute("data-autoplay")).toBe(
+      "static"
+    )
+    fireEvent.click(
+      screen.getByRole("button", { name: /jump to starred message: the winning/i })
+    )
+    expect(screen.getByRole("status").textContent).toContain("winning pricing line")
+    expect(container.querySelector("[data-autoplay]")?.getAttribute("data-autoplay")).toBe(
+      "handed-over"
+    )
   })
 })
 

@@ -37,6 +37,12 @@ import { ExposureCard } from "@kumi/ui/exposure-card"
 - Width transitions are eased tweens and collapse under `prefers-reduced-motion` (`motion-reduce:transition-none`).
 - Scores, confidence, IDs and counts use `font-dotmatrix` with tabular numbers; body text stays `font-normal`. No `font-bold`.
 
+## Motion & touch
+
+- The meter fill tweens `width` 450ms `--ease-smooth` when `exposedAssets` changes (via the shared `ProgressIndicator`), and breakdown rows stage in once with `s02-list-in` (≤300ms).
+- Level colour (`--rx-rose` High, `--rx-amber` Moderate, `--rx-emerald` Low) lives only on the badge/bar beside the printed level word and the meter's `aria-valuetext`. No hover-only affordances; the card fits 390px.
+- The example autoplays a calm 2.6s cycle (Low → Moderate → High), pauses on hover/focus, hands over permanently on interaction, and stays static under `prefers-reduced-motion`.
+
 ## Do / Don't
 
 - Do keep risk and severity tones spare (`--rx-*` only for the level signal) and always restate the level as text.

@@ -31,6 +31,12 @@ Stacked CI check rows with per-check state icons, durations, optional log links,
 - The running spinner collapses under `prefers-reduced-motion`.
 - Durations and tallies use `font-dotmatrix` with tabular numbers.
 
+## Motion & touch
+
+- Rows stage in once with `s02-list-in`; a status icon fades (`s02-overlay-in`) when its check changes state, always beside a printed status word (visually hidden on small screens, in the link's accessible name).
+- Rows are 44px targets; the summary line is a polite live region and the card fits 390px.
+- The example autoplays a calm 2.6s cycle of checks finishing, pauses on hover/focus, hands over permanently on interaction, and stays static under `prefers-reduced-motion`.
+
 ## Do / Don't
 
 - Do link each row to its log when a log URL exists.

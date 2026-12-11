@@ -61,8 +61,8 @@ function VariantGrid({
                   aria-label={`Seed ${seed}, style ${style}`}
                   onClick={() => choose(seed, style)}
                   className={cn(
-                    "relative flex aspect-square min-w-0 cursor-pointer items-center justify-center overflow-hidden rounded-lg border outline-none transition-[border-color,transform,background-color] duration-150 ease-[var(--ease-snappy)] focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-95",
-                    CELL_TONES[(rowIndex * 2 + colIndex) % CELL_TONES.length],
+                    "relative flex aspect-square min-h-11 min-w-0 cursor-pointer items-center justify-center overflow-hidden rounded-lg border outline-none transition-[border-color,box-shadow,transform,background-color] duration-150 ease-[var(--ease-snappy)] focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-95 motion-reduce:transition-none",
+                    CELL_TONES[colIndex % CELL_TONES.length],
                     selected ? "border-brand ring-2 ring-brand/50" : "border-border/35 hover:border-border",
                   )}
                 >

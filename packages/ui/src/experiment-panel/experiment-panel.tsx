@@ -42,6 +42,11 @@ function ExperimentPanel({
   ...props
 }: ExperimentPanelProps & ExperimentPanelVariantProps) {
   const [state, setState] = React.useState<ExperimentPanelVariant[]>(variants)
+  const [mounted, setMounted] = React.useState(false)
+
+  React.useEffect(() => {
+    setMounted(true)
+  }, [])
 
   React.useEffect(() => {
     setState(variants)
@@ -81,11 +86,13 @@ function ExperimentPanel({
         <Badge variant="outline" className="h-5 shrink-0 rounded-md px-1.5 py-0">
           <span
             className={cn(
-              "font-dotmatrix text-[0.65rem] leading-none tabular-nums",
+              "font-dotmatrix text-[0.65rem] leading-none tabular-nums transition-colors duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none",
               balanced ? "text-rx-emerald" : "text-rx-amber",
             )}
           >
-            TOTAL {total}%
+            <span key={total} className="s02-pop-in inline-block motion-reduce:animate-none">
+              TOTAL {total}%
+            </span>
           </span>
         </Badge>
       </div>
@@ -102,7 +109,10 @@ function ExperimentPanel({
                   "h-full shrink-0 transition-[width] duration-[var(--duration-layout)] ease-[var(--ease-smooth)] motion-reduce:transition-none",
                   TONE_FILL[entry.tone ?? DEFAULT_TONES[index % DEFAULT_TONES.length] ?? "brand"],
                 )}
-                style={{ width: `${clampWeight(entry.weight)}%` }}
+                style={{
+                  width: `${mounted ? clampWeight(entry.weight) : 0}%`,
+                  transitionDelay: `${Math.min(index * 40, 240)}ms`,
+                }}
               />
             ))}
           </div>
@@ -113,7 +123,7 @@ function ExperimentPanel({
               return (
                 <div
                   key={entry.id}
-                  className="flex min-w-0 items-center justify-between gap-3 rounded-lg border border-border/35 bg-muted/30 px-3 py-2"
+                  className="flex min-w-0 items-center justify-between gap-3 rounded-lg border border-border/35 bg-muted/30 px-3 py-2 transition-colors duration-150 ease-[var(--ease-snappy)] hover:bg-muted/60 focus-within:bg-muted/60 motion-reduce:transition-none"
                 >
                   <div className="flex min-w-0 items-center gap-2.5">
                     <span
@@ -138,6 +148,7 @@ function ExperimentPanel({
                       type="button"
                       size="icon-xs"
                       variant="ghost"
+                      className="min-h-11 min-w-11"
                       aria-label={`Decrease ${entry.name} allocation by ${step}`}
                       disabled={disabled || weight <= 0}
                       onClick={() => adjust(entry.id, -step)}
@@ -149,12 +160,15 @@ function ExperimentPanel({
                       aria-label={`${entry.name} allocation`}
                       className="w-10 text-center font-dotmatrix text-sm text-foreground tabular-nums"
                     >
-                      {weight}%
+                      <span key={weight} className="s02-pop-in inline-block motion-reduce:animate-none">
+                        {weight}%
+                      </span>
                     </span>
                     <Button
                       type="button"
                       size="icon-xs"
                       variant="ghost"
+                      className="min-h-11 min-w-11"
                       aria-label={`Increase ${entry.name} allocation by ${step}`}
                       disabled={disabled || weight >= 100}
                       onClick={() => adjust(entry.id, step)}

@@ -6,7 +6,9 @@
   "description": "Dual-series telemetry chart with interactive crosshair scrubbing.",
   "category": "Data display",
   "version": "0.1.0",
-  "status": "ready",
+  "status": "stable",
+  "dependencies": ["@phosphor-icons/react"],
+  "registryDependencies": ["@kumi/utils"],
   "files": [
     {
       "path": "packages/ui/src/kpi-chart/kpi-chart.tsx",

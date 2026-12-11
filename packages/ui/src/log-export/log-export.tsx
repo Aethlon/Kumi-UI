@@ -67,6 +67,7 @@ function LogExport({
   return (
     <div
       data-slot="log-export"
+      data-copied={copied || undefined}
       role="group"
       aria-label="Export logs"
       className={cn(logExportVariants({ variant, size }), className)}
@@ -79,14 +80,16 @@ function LogExport({
         onClick={handleCopy}
         disabled={isDisabled}
         aria-label={copied ? copiedLabel : copyLabel}
-        className="min-h-9 sm:min-h-7"
+        className="min-h-11"
       >
-        {copied ? (
-          <Check aria-hidden size={14} weight="light" data-icon="inline-start" className="text-rx-emerald" />
-        ) : (
-          <Copy aria-hidden size={14} weight="light" data-icon="inline-start" />
-        )}
-        {copied ? copiedLabel : copyLabel}
+        <span key={copied ? "copied" : "copy"} className="s02-pop-in inline-flex items-center gap-1.5 motion-reduce:animate-none">
+          {copied ? (
+            <Check aria-hidden size={14} weight="light" data-icon="inline-start" className="text-rx-emerald" />
+          ) : (
+            <Copy aria-hidden size={14} weight="light" data-icon="inline-start" />
+          )}
+          {copied ? copiedLabel : copyLabel}
+        </span>
       </Button>
       <Button
         type="button"
@@ -94,7 +97,7 @@ function LogExport({
         variant="secondary"
         onClick={handleDownload}
         disabled={isDisabled}
-        className="min-h-9 sm:min-h-7"
+        className="min-h-11"
       >
         <DownloadSimple aria-hidden size={14} weight="light" data-icon="inline-start" />
         {downloadLabel}

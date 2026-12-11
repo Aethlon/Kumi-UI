@@ -49,6 +49,12 @@ export function RunsDemo() {
 - Real `<table>` with `<th scope="col">` headers and `<th scope="row">` run names; status is a text badge, not colour alone.
 - The scroll wrapper keeps the table usable at 390px without page overflow.
 
+## Motion & touch
+
+- The table stages in once with `s02-overlay-in`; per-run status badges fade when a status changes, printing Passed/Failed/Running beside their tone.
+- At 390px the table scrolls inside its own `overflow-x-auto` container (`overscroll-contain`) instead of overflowing the page.
+- The example autoplays a calm 2.6s sort cycle by render time, pauses on hover/focus, hands over permanently on interaction, and stays static under `prefers-reduced-motion`.
+
 ## Motion
 
 - No decorative animation; only token hover/state transitions.

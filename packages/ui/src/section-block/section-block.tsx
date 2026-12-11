@@ -77,7 +77,7 @@ function SectionBlock({
         </div>
       ) : null}
       {children ? (
-        <div data-slot="section-block-content" className={cn("w-full", hasHeader && "mt-8")}>
+        <div data-slot="section-block-content" className={cn("w-full min-w-0", hasHeader && "mt-8")}>
           {children}
         </div>
       ) : null}

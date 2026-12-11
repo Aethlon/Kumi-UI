@@ -33,6 +33,9 @@ export default function ReplyChainExample() {
 
   return (
     <div
+      data-autoplay={
+        stopped ? "handed-over" : reduced ? "static" : paused ? "paused" : "on"
+      }
       className="flex w-full max-w-md flex-col gap-3"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}

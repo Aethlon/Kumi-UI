@@ -46,4 +46,23 @@ describe("RelationCard", () => {
     fireEvent.click(screen.getByText("Berlin"))
     expect(screen.getByText(/SELECTED · ATLAS AGENT HOSTED IN BERLIN/)).toBeTruthy()
   })
+
+  it("interactive selected row carries a 44px target and names its selected state", () => {
+    render(
+      <RelationCard subject="A" predicate="links" objectLabel="B" selected onSelect={vi.fn()} />,
+    )
+    const row = screen.getByRole("button", { name: /selected/ })
+    expect(row.getAttribute("aria-pressed")).toBe("true")
+    expect(row.className).toContain("min-h-11")
+    expect(row.className).toContain("active:scale-[0.99]")
+  })
+
+  it("living example is static under reduced motion and hands over on pointer interaction", () => {
+    const { container } = render(<Example />)
+    const stage = container.querySelector("[data-autoplay]")
+    expect(stage?.getAttribute("data-autoplay")).toBe("static")
+    expect(screen.getByText(/SELECTED · ATLAS AGENT BUILT BY KUMI STUDIO/)).toBeTruthy()
+    fireEvent.pointerDown(stage as Element)
+    expect(stage?.getAttribute("data-autoplay")).toBe("handed-over")
+  })
 })

@@ -33,3 +33,8 @@ Items-driven tablist wrapper over the Tabs primitive, with optional panels match
 
 - Do keep tab labels short; the list scrolls horizontally instead of wrapping.
 - Don't nest a second tablist inside a panel without its own label.
+
+
+## Motion and touch
+
+Panels fade in on switch (200ms eased, instant under reduced motion); triggers are owned by Tabs and carry 44px touch targets.

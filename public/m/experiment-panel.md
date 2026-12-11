@@ -29,6 +29,11 @@ import { ExperimentPanel } from "@kumi/ui/experiment-panel"
 - Steppers are labelled buttons (`Increase Variant B allocation by 5`); each `%` readout is `aria-live="polite"`.
 - Balanced/unbalanced state is words (`ALLOCATION BALANCED`) plus colour, never colour alone. Bar motion collapses under `prefers-reduced-motion`.
 
+## Motion
+
+- Allocation bar segments tween their widths (staggered on mount) and the weight/total readouts pop when they change, so a step is never silent. The example cycles balanced allocations every 2.6s, pauses on hover/focus, and hands over on the first stepper press.
+
+
 ## Do / Don't
 
 - Do resolve the amber `TOTAL MUST BE 100%` warning before saving the split.

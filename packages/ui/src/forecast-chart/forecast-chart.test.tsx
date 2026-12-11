@@ -40,8 +40,13 @@ describe("ForecastChart", () => {
     expect(screen.getByText("No data to plot yet.")).toBeTruthy()
   })
 
-  it("example renders the band legend", () => {
-    render(<Example />)
+  it("example renders the band legend and animates in once", () => {
+    const { container } = render(<Example />)
     expect(screen.getByText("Band")).toBeTruthy()
+    expect(container.querySelector("svg.s02-list-in")).toBeTruthy()
+    const shell = container.querySelector("[data-autoplay]")
+    expect(shell?.getAttribute("data-autoplay")).toBe("static")
+    fireEvent.pointerDown(shell as Element)
+    expect(shell?.getAttribute("data-autoplay")).toBe("handed-over")
   })
 })

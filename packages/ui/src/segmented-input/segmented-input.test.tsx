@@ -3,6 +3,7 @@ import { afterEach, describe, expect, it, vi } from "vitest"
 
 import { SegmentedInput } from "./segmented-input"
 import { segmentedInputBoxVariants } from "./segmented-input.variants"
+import Example from "./examples/segmented-input"
 
 afterEach(cleanup)
 
@@ -58,5 +59,24 @@ describe("SegmentedInput", () => {
   it("box size variants expose mobile-friendly dimensions", () => {
     expect(segmentedInputBoxVariants({ size: "sm" })).toContain("h-10")
     expect(segmentedInputBoxVariants({ size: "default" })).toContain("sm:w-11")
+    expect(segmentedInputBoxVariants({ size: "default" })).toContain("h-11")
+    expect(segmentedInputBoxVariants({ size: "default" })).toContain("w-11")
+  })
+
+  it("marks filled boxes and exposes completion state", () => {
+    const { container } = render(<SegmentedInput label="Key" length={4} />)
+    const root = container.querySelector('[data-slot="segmented-input"]') as HTMLElement
+    expect(root.getAttribute("data-complete")).toBeNull()
+    const all = boxes(container)
+    fireEvent.change(all[0] as HTMLInputElement, { target: { value: "K" } })
+    expect((all[0] as HTMLInputElement).getAttribute("data-filled")).toBe("true")
+    expect((all[1] as HTMLInputElement).getAttribute("data-filled")).toBeNull()
+    fireEvent.paste(all[1] as HTMLInputElement, { clipboardData: { getData: () => "M42" } })
+    expect(root.getAttribute("data-complete")).toBe("true")
+  })
+
+  it("renders the living example with an autoplay state", () => {
+    const { container } = render(<Example />)
+    expect(container.querySelector("[data-autoplay]")).toBeTruthy()
   })
 })

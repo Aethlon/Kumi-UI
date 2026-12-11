@@ -41,6 +41,8 @@ export default function PageNavDemo() {
 
 ## Motion
 
+- Links are 44px targets at touch widths with an eased press background; the active link is marked with `aria-current` and a tinted background.
+
 - Selection indicators glide with the layout duration (450ms, ease-smooth); hover shifts are a few pixels at most.
 - Panels expand via grid-template-rows so content height animates without jumps.
 - prefers-reduced-motion is honoured globally, so motion collapses for users who request it.

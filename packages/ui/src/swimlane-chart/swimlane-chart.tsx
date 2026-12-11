@@ -68,6 +68,26 @@ function SwimlaneChart({
 
   const [internalSelected, setInternalSelected] = React.useState<string | undefined>(undefined)
   const [hoveredId, setHoveredId] = React.useState<string | null>(null)
+  /* Blocks fade in once on mount (stagger capped at 240ms); cleared after
+     the entrance so hover dimming stays immediate. */
+  const [reducedOnMount] = React.useState(
+    () =>
+      typeof window !== "undefined" &&
+      typeof window.matchMedia === "function" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches,
+  )
+  const [entered, setEntered] = React.useState(reducedOnMount)
+  const [settled, setSettled] = React.useState(reducedOnMount)
+  React.useEffect(() => {
+    if (entered) return
+    const frame = window.requestAnimationFrame(() => setEntered(true))
+    return () => window.cancelAnimationFrame(frame)
+  }, [entered])
+  React.useEffect(() => {
+    if (!entered || settled) return
+    const timer = window.setTimeout(() => setSettled(true), 520)
+    return () => window.clearTimeout(timer)
+  }, [entered, settled])
   const activeId = selectedBlockId ?? internalSelected
   const selectedBlock = visibleBlocks.find((block) => block.id === activeId)
   const selectedLane = selectedBlock ? laneById.get(selectedBlock.laneId) : undefined
@@ -139,7 +159,7 @@ function SwimlaneChart({
                         {laneBlocks.length}
                       </span>
                     </div>
-                    <div className="relative h-9 overflow-hidden rounded-lg bg-muted/30">
+                    <div className="relative h-11 overflow-hidden rounded-lg bg-muted/30 sm:h-9">
                       {laneBlocks.map((block) => {
                         const status = block.status ?? "pending"
                         const left = pct(Math.min(block.start, block.end))
@@ -165,15 +185,19 @@ function SwimlaneChart({
                             onFocus={() => setHoveredId(block.id)}
                             onBlur={() => setHoveredId(null)}
                             className={cn(
-                              "absolute top-1/2 h-6 -translate-y-1/2 overflow-hidden rounded-md px-2 text-left text-xs font-normal whitespace-nowrap outline-none transition-[opacity,background-color] duration-150 ease-[var(--ease-snappy)] motion-reduce:transition-none focus-visible:ring-3 focus-visible:ring-ring/50",
+                              "absolute top-1/2 h-11 -translate-y-1/2 overflow-hidden rounded-md px-2 text-left text-xs font-normal whitespace-nowrap outline-none transition-[opacity,background-color,transform] duration-150 ease-[var(--ease-snappy)] motion-reduce:transition-none focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-[0.98] sm:h-6",
                               STATUS_META[status].block,
-                              dimmed && "opacity-45",
                               isSelected && "ring-2 ring-brand/70 ring-offset-1 ring-offset-card",
                             )}
                             style={{
                               left: `${left}%`,
                               width: `${width}%`,
                               minWidth: "1.75rem",
+                              opacity: entered ? (dimmed ? 0.45 : 1) : 0,
+                              transitionDelay:
+                                entered && !settled
+                                  ? `${Math.min(visibleBlocks.indexOf(block) * 30, 240)}ms`
+                                  : undefined,
                             }}
                           >
                             <span className="block truncate">{block.label}</span>
@@ -187,8 +211,17 @@ function SwimlaneChart({
             </div>
           </div>
 
+          <div
+            data-slot="swimlane-chart-detail"
+            data-open={selectedBlock ? true : undefined}
+            className="grid grid-rows-[1fr] transition-[grid-template-rows,opacity] duration-200 ease-[var(--ease-smooth)] motion-reduce:transition-none"
+          >
+            <div className="min-h-0 min-w-0 overflow-hidden">
           {selectedBlock && selectedLane ? (
-            <div className="flex flex-wrap items-center gap-x-3 gap-y-1 rounded-lg border border-border/35 bg-muted/30 px-3 py-2">
+            <div
+              key={selectedBlock.id}
+              className="flex flex-wrap items-center gap-x-3 gap-y-1 rounded-lg border border-border/35 bg-muted/30 px-3 py-2 s02-overlay-in"
+            >
               <span className="text-sm font-normal text-foreground">{selectedBlock.label}</span>
               <span className="text-xs font-normal text-muted-foreground">{selectedLane.label}</span>
               <span className="font-dotmatrix text-xs text-muted-foreground tabular-nums">
@@ -215,6 +248,8 @@ function SwimlaneChart({
               Select a block to see its lane, span and status.
             </p>
           )}
+            </div>
+          </div>
         </>
       )}
     </div>

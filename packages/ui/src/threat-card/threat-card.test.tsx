@@ -29,8 +29,23 @@ describe("ThreatCard", () => {
   })
 
   it("acknowledges from the interactive example", () => {
-    render(<ThreatCardExample />)
-    fireEvent.click(screen.getByRole("button", { name: "Acknowledge threat" }))
+    const { container } = render(<ThreatCardExample />)
+    const button = screen.getByRole("button", { name: "Acknowledge threat" })
+    expect(button.className).toContain("min-h-11")
+    const card = container.querySelectorAll('[data-slot="threat-card"]')[0]
+    expect(card?.getAttribute("data-acknowledged")).toBe("false")
+    fireEvent.click(button)
     expect(screen.getByText("Acknowledged")).toBeTruthy()
+    expect(card?.getAttribute("data-acknowledged")).toBe("true")
+    expect(screen.getByRole("status").className).toContain("motion-reduce:animate-none")
+  })
+
+  it("living example is static under reduced motion and hands over on pointer interaction", () => {
+    const { container } = render(<ThreatCardExample />)
+    const stage = container.querySelector("[data-autoplay]")
+    // tests/setup.ts reports prefers-reduced-motion in jsdom, so the loop is static there.
+    expect(stage?.getAttribute("data-autoplay")).toBe("static")
+    fireEvent.pointerDown(stage as Element)
+    expect(stage?.getAttribute("data-autoplay")).toBe("handed-over")
   })
 })

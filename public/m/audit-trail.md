@@ -41,4 +41,4 @@ import { AuditTrail } from "@kumi/ui/audit-trail"
 
 - Entries are an ordered list; the rail is decorative (`aria-hidden`).
 - Filters are real toggle buttons with visible focus rings.
-- Motion respects `prefers-reduced-motion`.
+- Motion respects `prefers-reduced-motion`. Entries stagger in when a filter widens or more are shown; filter chips are at least 44px tall on touch widths.

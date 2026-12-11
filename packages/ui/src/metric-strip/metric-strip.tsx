@@ -48,7 +48,7 @@ function MetricStrip({
           key={item.id}
           data-metric-strip-cell={item.id}
           className={cn(
-            "min-w-[8.5rem] flex-1 px-3 py-1",
+            "min-w-[8.5rem] flex-1 rounded-md px-3 py-1 transition-colors duration-150 ease-[var(--ease-snappy)] motion-reduce:transition-none hover:bg-muted/40 focus-within:bg-muted/40",
             index > 0 && "border-border/35 sm:border-l",
           )}
         >
@@ -67,11 +67,13 @@ function MetricStrip({
             ) : null}
             {item.delta !== undefined && item.delta !== 0 ? (
               <span
+                data-delta-direction={item.delta > 0 ? "up" : "down"}
                 className={cn(
-                  "inline-flex items-center gap-0.5 font-dotmatrix text-xs tabular-nums",
+                  "inline-flex items-center gap-0.5 font-dotmatrix text-xs tabular-nums transition-colors duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none",
                   item.delta > 0 ? "text-rx-emerald" : "text-rx-rose",
                 )}
               >
+                <span className="sr-only">{item.delta > 0 ? "increased " : "decreased "}</span>
                 {item.delta > 0 ? (
                   <TrendUp size={16} weight="light" aria-hidden="true" />
                 ) : (

@@ -9,7 +9,7 @@
   "status": "stable",
   "files": [
     {
-      "path": "packages/ui/src/data-display/timeline/timeline.tsx",
+      "path": "packages/ui/src/timeline/timeline.tsx",
       "type": "registry:ui"
     }
   ],

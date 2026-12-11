@@ -28,7 +28,7 @@ function QuickReplies({
       data-slot="quick-replies"
       role="group"
       aria-label={label}
-      className={cn(quickRepliesVariants({ variant, layout, size }), className)}
+      className={cn(quickRepliesVariants({ variant, layout, size }), "s02-list-in", className)}
       {...props}
     >
       {replies.map((rawReply) => {
@@ -49,8 +49,8 @@ function QuickReplies({
               onSelect?.(reply)
             }}
             className={cn(
-              "shrink-0 rounded-lg transition-[background-color,color,translate] duration-150 ease-[var(--ease-snappy)] hover:bg-accent hover:text-foreground",
-              selected && "bg-accent text-foreground"
+              "min-h-11 shrink-0 rounded-lg transition-[background-color,color,transform] duration-150 ease-[var(--ease-snappy)] hover:bg-accent hover:text-foreground active:scale-[0.98] sm:min-h-7",
+              selected && "border-brand/60 bg-accent text-foreground"
             )}
           >
             {reply.label}

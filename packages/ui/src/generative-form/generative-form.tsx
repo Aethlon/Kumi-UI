@@ -35,8 +35,10 @@ function GenerativeForm({
     () =>
       Object.fromEntries(fields.map((field) => [field.name, field.defaultValue ?? ""])),
   )
+  const [submitted, setSubmitted] = React.useState(false)
 
   function set(name: string, value: string | boolean) {
+    setSubmitted(false)
     setValues((current) => ({ ...current, [name]: value }))
   }
 
@@ -46,6 +48,7 @@ function GenerativeForm({
       className={cn("grid w-full max-w-sm gap-4", className)}
       onSubmit={(event) => {
         event.preventDefault()
+        setSubmitted(true)
         onSubmit?.(values)
       }}
     >
@@ -63,12 +66,22 @@ function GenerativeForm({
               ))}
             </NativeSelect>
           ) : field.type === "switch" ? (
-            <span className="inline-flex items-center gap-2 py-1">
+            <span className="inline-flex min-h-11 items-center gap-2 py-1">
               <Switch
                 checked={values[field.name] === true}
                 onCheckedChange={(checked) => set(field.name, checked === true)}
               />
-              <span className="text-sm font-normal text-muted-foreground">
+              <span
+                aria-hidden
+                className={cn(
+                  "size-1.5 shrink-0 rounded-full transition-colors duration-150 ease-[var(--ease-snappy)]",
+                  values[field.name] === true ? "bg-rx-emerald" : "bg-muted-foreground/40",
+                )}
+              />
+              <span
+                key={values[field.name] === true ? "on" : "off"}
+                className="s02-pop-in text-sm font-normal text-muted-foreground motion-reduce:animate-none"
+              >
                 {values[field.name] === true ? "On" : "Off"}
               </span>
             </span>
@@ -88,9 +101,20 @@ function GenerativeForm({
           )}
         </Field>
       ))}
-      <Button type="submit" className="w-fit">
-        {submitLabel}
-      </Button>
+      <div className="flex flex-wrap items-center gap-3">
+        <Button type="submit" className="min-h-11 w-fit">
+          {submitLabel}
+        </Button>
+        {submitted ? (
+          <span
+            role="status"
+            className="s02-pop-in inline-flex items-center gap-1.5 text-sm font-normal text-foreground motion-reduce:animate-none"
+          >
+            <span aria-hidden className="size-1.5 shrink-0 rounded-full bg-rx-emerald" />
+            Submitted
+          </span>
+        ) : null}
+      </div>
     </form>
   )
 }

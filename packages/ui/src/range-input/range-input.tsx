@@ -46,11 +46,14 @@ function RangeInput({
   }
 
   return (
-    <div data-slot="range-input" className={cn(rangeInputVariants({ variant, size }), className)} {...props}>
+    <div data-slot="range-input" data-value={current} className={cn(rangeInputVariants({ variant, size }), className)} {...props}>
       <div className="flex items-baseline justify-between gap-2">
         <label htmlFor={inputId} className="text-xs font-normal text-muted-foreground">{label}</label>
         <span aria-live="polite" className="font-dotmatrix text-xs text-muted-foreground">
-          {current} <span className="text-muted-foreground/60">/ {max}</span>
+          <span key={current} className="s02-list-in inline-block">
+            <span>{current}</span>
+          </span>{" "}
+          <span className="text-muted-foreground/60">/ {max}</span>
         </span>
       </div>
       <div className="flex items-center gap-3">
@@ -62,7 +65,7 @@ function RangeInput({
           step={step}
           disabled={disabled}
           aria-label={`${label} slider`}
-          className="min-w-0 flex-1"
+          className="min-w-0 flex-1 [&_[data-slot=slider-thumb]]:after:-inset-4"
         />
         <Input
           id={inputId}
@@ -76,7 +79,7 @@ function RangeInput({
             if (Number.isFinite(parsed) && e.target.value !== "") emit(parsed)
           }}
           onBlur={() => setDraft(null)}
-          className="w-20 shrink-0 text-center font-dotmatrix"
+          className="min-h-11 w-20 shrink-0 text-center font-dotmatrix sm:min-h-9 pointer-coarse:min-h-11"
         />
       </div>
     </div>

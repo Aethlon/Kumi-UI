@@ -19,7 +19,35 @@ function JumpToMessage({
   ...props
 }: JumpToMessageProps & JumpToMessageVariantProps) {
   const [open, setOpen] = React.useState(false)
+  // Presence: the menu (and its backdrop) stay mounted through the exit
+  // tween with data-closed, then unmount once the menu-out duration passes.
+  const [visible, setVisible] = React.useState(false)
+  const closeTimerRef = React.useRef<ReturnType<typeof setTimeout> | null>(null)
   const triggerRef = React.useRef<HTMLButtonElement>(null)
+  const rootRef = React.useRef<HTMLDivElement>(null)
+
+  React.useEffect(() => {
+    if (open) {
+      if (closeTimerRef.current) {
+        clearTimeout(closeTimerRef.current)
+        closeTimerRef.current = null
+      }
+      setVisible(true)
+      return
+    }
+    if (!visible) return
+    closeTimerRef.current = setTimeout(() => setVisible(false), 200)
+    return () => {
+      if (closeTimerRef.current) clearTimeout(closeTimerRef.current)
+    }
+  }, [open, visible])
+
+  React.useEffect(
+    () => () => {
+      if (closeTimerRef.current) clearTimeout(closeTimerRef.current)
+    },
+    [],
+  )
 
   function jump(target: (typeof targets)[number]) {
     setOpen(false)
@@ -29,6 +57,7 @@ function JumpToMessage({
 
   return (
     <div
+      ref={rootRef}
       data-slot="jump-to-message"
       className={cn("relative inline-flex", className)}
       onKeyDown={(event) => {
@@ -47,6 +76,17 @@ function JumpToMessage({
         aria-haspopup="menu"
         aria-expanded={open}
         onClick={() => setOpen((value) => !value)}
+        onKeyDown={(event) => {
+          if (event.key === "ArrowDown" && !open) {
+            event.preventDefault()
+            setOpen(true)
+            window.setTimeout(() => {
+              rootRef.current
+                ?.querySelector<HTMLElement>('[data-slot="jump-to-message-item"]')
+                ?.focus()
+            }, 0)
+          }
+        }}
         className="min-h-11 gap-1.5 sm:min-h-8"
       >
         <Crosshair size={16} weight="light" aria-hidden data-icon="inline-start" />
@@ -62,21 +102,48 @@ function JumpToMessage({
         />
       </Button>
 
-      {open ? (
+      {open || visible ? (
         <>
           <button
             type="button"
             aria-hidden
             tabIndex={-1}
             data-slot="jump-to-message-backdrop"
-            className="fixed inset-0 z-0 cursor-default bg-transparent"
+            data-open={open || undefined}
+            data-closed={!open || undefined}
+            className="fixed inset-0 z-0 cursor-default bg-transparent data-open:s02-overlay-in data-closed:s02-overlay-out motion-reduce:animate-none"
             onClick={() => setOpen(false)}
           />
           <div
             role="menu"
             aria-label={label}
             data-slot="jump-to-message-menu"
-            className={cn(jumpToMessageVariants({ variant, size }), "s02-pop-in")}
+            data-open={open || undefined}
+            data-closed={!open || undefined}
+            aria-hidden={!open || undefined}
+            inert={!open}
+            onKeyDown={(event) => {
+              if (!["ArrowDown", "ArrowUp", "Home", "End"].includes(event.key)) return
+              const items = Array.from(
+                event.currentTarget.querySelectorAll<HTMLElement>('[data-slot="jump-to-message-item"]'),
+              )
+              if (items.length === 0) return
+              event.preventDefault()
+              const current = items.indexOf(document.activeElement as HTMLElement)
+              const next =
+                event.key === "Home"
+                  ? items[0]
+                  : event.key === "End"
+                    ? items[items.length - 1]
+                    : event.key === "ArrowDown"
+                      ? items[(Math.max(current, -1) + 1) % items.length]
+                      : items[(Math.max(current, 0) - 1 + items.length) % items.length]
+              next?.focus()
+            }}
+            className={cn(
+              jumpToMessageVariants({ variant, size }),
+              "origin-top-left data-open:s02-menu-in data-closed:s02-menu-out motion-reduce:animate-none",
+            )}
           >
             {targets.length === 0 ? (
               <p className="px-2.5 py-3 text-sm font-normal text-muted-foreground">{emptyLabel}</p>

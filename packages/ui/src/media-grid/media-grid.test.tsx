@@ -26,6 +26,16 @@ describe("media-grid", () => {
     expect(screen.getByText("No media yet")).toBeTruthy()
   })
 
+  it("staggers tiles in on mount and counts the playing card in words", () => {
+    const { container } = render(<Example />)
+    expect(container.querySelector('[data-slot="media-grid"] .s02-list-in')).toBeTruthy()
+
+    fireEvent.click(screen.getByRole("button", { name: /Play Relay topology/ }))
+    expect(screen.getByText("1 playing")).toBeTruthy()
+    expect(screen.getByRole("button", { name: /Pause Relay topology/ })).toBeTruthy()
+    expect(screen.getByRole("button", { name: /Play Matte surfaces/ })).toBeTruthy()
+  })
+
   describe("micro-interactions", () => {
     afterEach(() => {
       vi.useRealTimers()

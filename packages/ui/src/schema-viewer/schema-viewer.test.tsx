@@ -2,6 +2,7 @@ import { fireEvent, render, screen } from "@testing-library/react"
 import { describe, expect, it, vi } from "vitest"
 
 import { SchemaViewer } from "./schema-viewer"
+import Example from "./examples/schema-viewer"
 
 const writeText = vi.fn(async (_text: string) => undefined)
 const fields = [
@@ -27,6 +28,19 @@ describe("schema-viewer", () => {
     expect(writeText).toHaveBeenCalledWith(expect.stringContaining('"customer_id"'))
     expect(writeText).toHaveBeenCalledWith(expect.stringContaining('"required"'))
     expect(writeText).toHaveBeenCalledWith(expect.stringContaining('"Create invoice"'))
+  })
+
+  it("copy is a 44px target and the table scrolls internally", () => {
+    const { container } = render(<SchemaViewer title="Create invoice" fields={fields} />)
+    expect(screen.getByRole("button", { name: "Copy schema JSON" }).className).toContain("min-h-11")
+    expect(container.querySelector(".overflow-x-auto")?.className).toContain("overscroll-contain")
+    expect(screen.getByText("Create invoice")).toBeTruthy()
+  })
+
+  it("example renders the first schema scenario", () => {
+    render(<Example />)
+    expect(screen.getByText("Create invoice")).toBeTruthy()
+    expect(screen.getAllByText("deprecated").length).toBeGreaterThan(0)
   })
 
   it("shows an empty state with no fields", () => {

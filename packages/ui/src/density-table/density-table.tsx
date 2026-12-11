@@ -13,8 +13,17 @@ function CellValue({ column, row }: { column: DensityTableColumn; row: DensityTa
   const value = row[column.key]
   const content = column.format ? column.format(value, row) : (value ?? "-")
   if (column.kind === "status") {
+    const word = typeof content === "string" || typeof content === "number" ? String(content) : ""
+    const tone = /live|pass|online|ok|active/i.test(word)
+      ? "bg-rx-emerald"
+      : /fail|error|down|offline/i.test(word)
+        ? "bg-rx-rose"
+        : /paus|warn|pending|standby/i.test(word)
+          ? "bg-rx-amber"
+          : "bg-muted-foreground"
     return (
-      <Badge variant="outline" className="font-dotmatrix">
+      <Badge variant="outline" className="gap-1.5 font-dotmatrix">
+        <span aria-hidden className={cn("size-1.5 shrink-0 rounded-full", tone)} />
         {content}
       </Badge>
     )
@@ -72,6 +81,7 @@ function DensityTable({
               size="sm"
               variant={activeDensity === value ? "default" : "ghost"}
               aria-pressed={activeDensity === value}
+              className="min-h-11 transition-[color,background-color,transform] duration-200 ease-[var(--ease-snappy)] active:scale-[0.98] motion-reduce:transition-none"
               onClick={() => update(value)}
             >
               {value === "compact" ? "Compact" : "Comfortable"}

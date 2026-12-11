@@ -28,6 +28,7 @@ describe("NavList", () => {
       </NavList>,
     )
     const list = container.querySelector('[data-slot="nav-list"]')
+    expect(list?.getAttribute("data-orientation")).toBe("horizontal")
     expect(list?.className).toContain("flex-row")
     expect(list?.className).toContain("gap-2")
   })

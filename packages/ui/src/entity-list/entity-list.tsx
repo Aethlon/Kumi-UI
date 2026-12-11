@@ -75,7 +75,7 @@ function EntityList({
     >
       <div className="flex items-baseline justify-between gap-3">
         <p className="text-sm font-normal text-foreground">{title}</p>
-        <p className="font-dotmatrix text-xs text-muted-foreground tabular-nums">
+        <p aria-live="polite" className="font-dotmatrix text-xs text-muted-foreground tabular-nums">
           {visible.length} OF {entities.length} ENTITIES
         </p>
       </div>
@@ -90,6 +90,7 @@ function EntityList({
               variant={activeFilter === option ? "secondary" : "ghost"}
               aria-pressed={activeFilter === option}
               onClick={() => pickFilter(option)}
+              className="min-h-11"
             >
               {FILTER_LABELS[option]}
             </Button>
@@ -100,7 +101,7 @@ function EntityList({
       {visible.length === 0 ? (
         <p className="py-2 text-sm font-normal text-muted-foreground">{emptyLabel}</p>
       ) : (
-        <div className="grid gap-2">
+        <div key={activeFilter} className="s02-list-in grid gap-2">
           {visible.map((entity) => (
             <EntityCard
               key={entity.id}

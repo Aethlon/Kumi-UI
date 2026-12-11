@@ -32,7 +32,8 @@ npx shadcn@latest add @kumi/mention-badge
 
 ## Accessibility
 
-- The pill carries an aria-label (`2 mentions`); the `@` icon is decorative and hidden from assistive tech.
+- The pill carries an aria-label (`2 mentions`, singular `1 mention`); the `@` icon is decorative and hidden from assistive tech. Tone colour (amber default) always sits beside the printed count/label, never alone.
+- When the displayed count/label changes the pill restages with `s02-pop-in` (keyed by the displayed value) so the delta is visible; under reduced motion the change is instant.
 - Interactive elements are real buttons with visible `focus-visible:ring-ring/50` rings and honour `prefers-reduced-motion` (`motion-reduce:transition-none` / reduced-motion motion checks).
 - Text truncates with `min-w-0` so layouts hold at 390px.
 

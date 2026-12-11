@@ -49,6 +49,12 @@ export default function FallbackChainDemo() {
 - prefers-reduced-motion is honoured globally, so motion collapses for users who request it.
 - Transitions are eased tweens only — never spring physics.
 
+## Motion & touch
+
+- Model cards (and the served-response card) fade/rise in once with `s02-overlay-in`, staggered 60ms per attempt capped at 240ms; the active OK card keeps its `--brand` ring beside the printed OK word.
+- Status is always printed (`OK` / `FAILED` / `SKIPPED`) next to the latency, with `--rx-rose`/`--brand` on the icon and word only — never the only signal. The chain scrolls inside its own container (`overscroll-contain`) so it never overflows at 390px.
+- The example autoplays a calm 2.6s cycle through fallback outcomes, pauses on hover/focus, hands over permanently on interaction, and stays static under `prefers-reduced-motion`.
+
 ## When to use
 
 - What the agent knows, spends and retrieves.

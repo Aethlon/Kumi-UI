@@ -46,6 +46,7 @@ export default function ToolCallsNetworkDemo() {
 - Auto-scroll follows new lines unless the user has scrolled away from the bottom.
 - prefers-reduced-motion is honoured globally, so motion collapses for users who request it.
 - Transitions are eased tweens only — never spring physics.
+- Waterfall rows stagger in per filter/sort (`s02-list-in`, ≤300ms, keyed by filter+sort) and bar segments tween `left`/`width`/color over 300ms `--ease-smooth`; the payload panel re-enters per call/tab (`s02-pop-in`). Status hues sit on the code chip with a printed/screen-reader word (`ok` / `failed`). Controls are 44px tall on touch screens; filter changes show an explicit empty state.
 
 ## When to use
 

@@ -236,12 +236,12 @@ function AiFormBuilder({
             Live preview
           </p>
           {fields.length === 0 ? (
-            <p className="mt-3 rounded-lg border border-border/35 bg-background/85 px-3 py-4 text-sm font-normal text-muted-foreground">
+            <p className="s02-pop-in mt-3 rounded-lg border border-border/35 bg-background/85 px-3 py-4 text-sm font-normal text-muted-foreground motion-reduce:animate-none">
               No fields yet. Add a field from the palette or generate a suggested set.
             </p>
           ) : (
             <form onSubmit={handleSubmit} className="mt-3 grid min-w-0 gap-3">
-              {fields.map((field) => {
+              {fields.map((field, index) => {
                 const labelId = `${uid}-${field.id}-label`
                 const controlId = `${uid}-${field.id}-control`
                 const value = values[field.id]
@@ -253,7 +253,8 @@ function AiFormBuilder({
                     key={field.id}
                     data-slot="ai-form-builder-field"
                     data-kind={field.kind}
-                    className="min-w-0 rounded-lg border border-border/35 bg-background/85 p-3"
+                    style={{ animationDelay: `${Math.min(index * 30, 300)}ms` }}
+                    className="s02-pop-in min-w-0 rounded-lg border border-border/35 bg-background/85 p-3 transition-[border-color,background-color] duration-200 ease-[var(--ease-snappy)] hover:border-border focus-within:border-brand/50 motion-reduce:animate-none motion-reduce:transition-none"
                   >
                     <div className="flex min-w-0 items-center gap-2">
                       {field.kind === "text" ||
@@ -284,7 +285,7 @@ function AiFormBuilder({
                         disabled={disabled}
                         aria-label={`Remove ${field.label}`}
                         onClick={() => removeField(field.id)}
-                        className="shrink-0"
+                        className="min-h-11 min-w-11 shrink-0"
                       >
                         <Trash size={16} weight="light" aria-hidden />
                       </Button>
@@ -326,6 +327,14 @@ function AiFormBuilder({
                             }
                           />
                           <span className="font-dotmatrix text-xs text-muted-foreground">
+                            <span
+                              aria-hidden
+                              data-slot="ai-form-builder-toggle-dot"
+                              className={cn(
+                                "mr-1.5 inline-block size-1.5 rounded-full align-middle transition-colors duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none",
+                                value === true ? "bg-rx-emerald" : "bg-muted-foreground/40",
+                              )}
+                            />
                             {value === true ? "ON" : "OFF"}
                           </span>
                         </span>

@@ -36,3 +36,12 @@ describe("MarkdownEditor", () => {
     expect(screen.getByText("3 words / 13 chars")).toBeTruthy()
   })
 })
+describe("MarkdownEditor toolbar touch targets", () => {
+  it("gives toolbar buttons pointer-coarse 44px targets and a brand word-count indicator", () => {
+    const { container } = render(<MarkdownEditor label="Notes" defaultValue="one two" />)
+    expect(screen.getByRole("button", { name: "Bold" }).className).toContain("pointer-coarse:min-h-11")
+    expect(screen.getByRole("button", { name: "Link" }).className).toContain("active:scale-[0.98]")
+    expect(container.querySelector(".bg-brand")).toBeTruthy()
+    expect(screen.getByText("2 words / 7 chars")).toBeTruthy()
+  })
+})

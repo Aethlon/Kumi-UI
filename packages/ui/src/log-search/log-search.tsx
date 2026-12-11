@@ -8,7 +8,7 @@ import { logSearchVariants, type LogSearchVariantProps } from "./log-search.vari
 import type { LogSearchProps } from "./log-search.types"
 
 const NAV_BUTTON =
-  "inline-flex size-7 shrink-0 items-center justify-center rounded-lg text-muted-foreground transition-colors duration-150 ease-[var(--ease-snappy)] outline-none hover:bg-accent hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-40 motion-reduce:transition-none"
+  "inline-flex size-11 shrink-0 items-center justify-center rounded-lg text-muted-foreground transition-[background-color,color,transform] duration-150 ease-[var(--ease-snappy)] outline-none hover:bg-accent hover:text-foreground focus-visible:bg-accent focus-visible:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-[0.94] disabled:pointer-events-none disabled:opacity-40 motion-reduce:transition-none sm:size-8"
 
 /*
  * LogSearch — search field for log text with a live match count and
@@ -75,14 +75,14 @@ function LogSearch({
           disabled={disabled}
           onChange={(event) => setQuery(event.target.value)}
           onKeyDown={handleKeyDown}
-          className="min-h-9 pr-8 pl-8 font-dotmatrix text-xs sm:min-h-8 [&::-webkit-search-cancel-button]:hidden [&::-webkit-search-decoration]:hidden"
+          className="min-h-11 pr-11 pl-8 font-dotmatrix text-xs sm:min-h-8 sm:pr-8 [&::-webkit-search-cancel-button]:hidden [&::-webkit-search-decoration]:hidden"
         />
         {hasQuery && !disabled ? (
           <button
             type="button"
             aria-label="Clear search"
             onClick={() => setQuery("")}
-            className="absolute top-1/2 right-1 inline-flex size-6 -translate-y-1/2 items-center justify-center rounded-md text-muted-foreground transition-colors duration-150 ease-[var(--ease-snappy)] outline-none hover:bg-accent hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 motion-reduce:transition-none"
+            className="absolute top-1/2 right-0 inline-flex size-11 -translate-y-1/2 items-center justify-center rounded-md text-muted-foreground transition-[background-color,color,transform] duration-150 ease-[var(--ease-snappy)] outline-none hover:bg-accent hover:text-foreground focus-visible:bg-accent focus-visible:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-[0.94] motion-reduce:transition-none sm:right-1 sm:size-7"
           >
             <X aria-hidden size={12} weight="light" />
           </button>
@@ -90,9 +90,10 @@ function LogSearch({
       </div>
       {countText !== null ? (
         <span
+          key={countText}
           data-slot="log-search-count"
           aria-live="polite"
-          className="shrink-0 px-0.5 font-dotmatrix text-[0.65rem] text-muted-foreground tabular-nums"
+          className="s02-pop-in shrink-0 px-0.5 font-dotmatrix text-[0.65rem] text-muted-foreground tabular-nums motion-reduce:animate-none"
         >
           {countText}
         </span>

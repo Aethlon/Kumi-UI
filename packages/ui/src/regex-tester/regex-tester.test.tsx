@@ -1,9 +1,10 @@
 /* Generated smoke test: renders the canonical example from ./examples in
    jsdom and checks that its aria references resolve. Regenerate with
    node tooling/scripts/generate-contract-modules.mjs. */
-import { render } from "@testing-library/react"
+import { fireEvent, render, screen } from "@testing-library/react"
 import { describe, expect, it } from "vitest"
 
+import { RegexTester } from "./regex-tester"
 import Example from "./examples/regex-tester"
 
 const Story = () => <Example />
@@ -26,5 +27,23 @@ describe("regex-tester", () => {
         }
       }
     }
+  })
+})
+
+describe('regex-tester interaction', () => {
+  it('flag chips are 44px targets and toggling Global changes match count', () => {
+    render(<RegexTester defaultPattern={"\\w+@\\w+\\.com"} defaultText="jane@example.com ops@grid.com" defaultFlags="g" />)
+    const global = screen.getByRole('button', { name: /Global/ })
+    expect(global.className).toContain('min-h-11')
+    expect(global.getAttribute('aria-pressed')).toBe('true')
+    expect(screen.getByText(/2 MATCHES/)).toBeTruthy()
+    fireEvent.click(global)
+    expect(global.getAttribute('aria-pressed')).toBe('false')
+    expect(screen.getByText(/1 MATCH/)).toBeTruthy()
+  })
+
+  it('example renders a live match count', () => {
+    render(<Example />)
+    expect(screen.getByText(/2 MATCHES/)).toBeTruthy()
   })
 })

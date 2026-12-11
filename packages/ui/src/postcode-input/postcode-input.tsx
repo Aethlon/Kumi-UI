@@ -115,21 +115,25 @@ function PostcodeInput({
     <div
       data-slot="postcode-input"
       data-disabled={disabled || undefined}
+      data-valid={valid || undefined}
       className={cn(postcodeInputVariants({ size }), className)}
     >
       <div className="flex items-center gap-2">
         <Label htmlFor={inputId} className={labelClassName}>
           {label}
         </Label>
-        <Badge variant="outline" className="font-dotmatrix">
+        <Badge key={country} variant="outline" className="s02-pop-in font-dotmatrix" style={{ animationDuration: "200ms" }}>
           {country}
         </Badge>
         {valid ? (
-          <CheckCircleIcon size={16} weight="light" aria-label="Valid postcode" className="text-rx-emerald" />
+          <span key={current} className="s02-pop-in flex" style={{ animationDuration: "200ms" }}>
+            <CheckCircleIcon size={16} weight="light" aria-label="Valid postcode" className="text-rx-emerald" />
+          </span>
         ) : null}
       </div>
       <Input
         id={inputId}
+        className="min-h-11 sm:min-h-9"
         value={current}
         placeholder={POSTCODE_EXAMPLES[country]}
         disabled={disabled}
@@ -141,11 +145,23 @@ function PostcodeInput({
         onBlur={() => setTouched(true)}
       />
       {valid ? (
-        <p data-slot="postcode-input-readout" aria-live="polite" className="font-dotmatrix text-xs text-muted-foreground">
+        <p
+          key={current}
+          data-slot="postcode-input-readout"
+          aria-live="polite"
+          className="s02-pop-in w-fit font-dotmatrix text-xs text-muted-foreground"
+          style={{ animationDuration: "200ms" }}
+        >
           {country} · VALID · {current.toUpperCase()}
         </p>
       ) : showError ? (
-        <p id={errorId} role="alert" className="text-xs font-normal text-destructive">
+        <p
+          key="error"
+          id={errorId}
+          role="alert"
+          className="s02-pop-in w-fit text-xs font-normal text-destructive"
+          style={{ animationDuration: "200ms" }}
+        >
           {POSTCODE_ERRORS[country]}
         </p>
       ) : null}

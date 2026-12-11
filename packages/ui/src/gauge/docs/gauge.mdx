@@ -44,6 +44,8 @@ export default function GaugeDemo() {
 - prefers-reduced-motion is honoured globally, so motion collapses for users who request it.
 - Transitions are eased tweens only — never spring physics.
 
+- The arc grows from empty on mount and tweens `stroke-dashoffset` on value changes; the percent readout rolls to the new value over 350ms. Reduced motion settles instantly.
+
 ## When to use
 
 - Dashboards, tables and status readouts.

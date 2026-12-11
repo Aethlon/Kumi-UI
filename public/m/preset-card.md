@@ -53,3 +53,7 @@ A generation preset card: preset name and badge, model/steps/guidance meta in do
 - Do control `applied` when only one preset may be active at a time, and park deletions behind an undo affordance in the consumer.
 - Do pass `onDuplicate`/`onDelete` only when the library supports those operations — absent handlers hide the buttons.
 - Don't overload `parameters` with long prose; each row is a compact label/value pair.
+
+## Interaction
+
+The example applies each preset in turn every 2.6s; apply, toggle, duplicate, delete, and undo all hand over permanently. Apply and icon actions are 44px targets, and the brand Applied badge (with its printed word) pops in on apply.

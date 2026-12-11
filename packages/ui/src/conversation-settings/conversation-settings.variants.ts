@@ -19,7 +19,7 @@ export const conversationSettingsVariants = cva(
 )
 
 export const conversationSettingsRowVariants = cva(
-  "flex min-w-0 items-center justify-between gap-3 px-2 py-2.5 transition-colors duration-150 ease-[var(--ease-snappy)] motion-reduce:transition-none [&:not(:first-child)]:border-t [&:not(:first-child)]:border-border/35",
+  "flex min-h-11 min-w-0 items-center justify-between gap-3 rounded-lg px-2 py-2.5 transition-colors duration-150 ease-[var(--ease-snappy)] outline-none motion-reduce:transition-none hover:bg-muted/40 focus-within:bg-muted/40 [&:not(:first-child)]:border-t [&:not(:first-child)]:border-border/35",
   {
     variants: {
       size: { sm: "py-2", md: "" },

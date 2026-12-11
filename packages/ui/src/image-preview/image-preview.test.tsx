@@ -26,8 +26,26 @@ describe("image-preview", () => {
     expect(screen.getByText("2 / 2")).toBeTruthy()
   })
 
+  it("gives navigation, dots and zoom 44px targets and crossfades the caption", () => {
+    const { container } = render(
+      <ImagePreview
+        images={[
+          { src: "https://picsum.photos/seed/kumi-a/320/200", alt: "First plate", caption: "First" },
+          { src: "https://picsum.photos/seed/kumi-b/320/200", alt: "Second plate", caption: "Second" },
+        ]}
+      />,
+    )
+    expect(screen.getByRole("button", { name: "Next image" }).className).toContain("min-h-11")
+    expect(screen.getByRole("button", { name: "Go to image 2" }).className).toContain("min-h-11")
+    expect(screen.getByRole("button", { name: "Zoom in" }).className).toContain("min-h-11")
+    expect(screen.getByText("First").className).toContain("s02-overlay-in")
+    expect(
+      container.querySelector('[data-slot="image-preview-media"]')?.getAttribute("data-zoomed"),
+    ).toBeNull()
+  })
+
   it("toggles zoom with the zoom button", () => {
-    render(
+    const { container } = render(
       <ImagePreview
         images={[
           { src: "https://picsum.photos/seed/kumi-a/320/200", alt: "First plate", caption: "First" },
@@ -40,5 +58,8 @@ describe("image-preview", () => {
     expect(screen.getByRole("button", { name: "Zoom out" }).getAttribute("aria-pressed")).toBe(
       "true",
     )
+    expect(
+      container.querySelector('[data-slot="image-preview-media"]')?.getAttribute("data-zoomed"),
+    ).toBe("true")
   })
 })

@@ -50,3 +50,7 @@ export default function Demo() {
 
 - Do keep row labels short — they truncate past 11 characters in the plot.
 - Don't use when order is chronological and dense — use `bar-chart` or `line-chart`.
+
+## Interaction
+
+- Bars grow once on mount (300ms ease, stagger delays capped at 240ms) and tween their width when data changes. Hover and keyboard focus highlight the same point; legend chips are 44px targets with press feedback.

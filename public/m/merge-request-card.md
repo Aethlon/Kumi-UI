@@ -37,6 +37,10 @@ Merge request summary card with title and number, author avatar, source → targ
 - Branch names use `font-dotmatrix`; check counts use tabular numbers.
 - No nested interactive elements — wrap the card in a link only if the whole card is the target.
 
+## Motion
+
+- The status pill pops when the status changes, and the checks bar grows from zero once on mount (≤300ms) then tweens its width with value changes (`--ease-smooth`); branch chips truncate (`min-w-0`) instead of overflowing at 390px. Reduced motion renders the final widths instantly.
+
 ## Do / Don't
 
 - Do pass `checksPassed`/`checksTotal` together so the footer tone (emerald when all pass, amber otherwise) is meaningful.

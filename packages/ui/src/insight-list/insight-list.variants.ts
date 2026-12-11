@@ -14,7 +14,7 @@ export const insightListVariants = cva(
 )
 
 export const insightListRowVariants = cva(
-  "flex w-full min-w-0 items-center gap-3 px-3 py-2.5 text-left transition-colors duration-150 ease-[var(--ease-snappy)] outline-none focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:ring-inset motion-reduce:transition-none",
+  "flex min-h-11 w-full min-w-0 items-center gap-3 px-3 py-2.5 text-left transition-[background-color,color,transform] duration-150 ease-[var(--ease-snappy)] outline-none focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:ring-inset active:bg-accent active:scale-[0.98] motion-reduce:transition-none motion-reduce:active:scale-100",
   {
     variants: {
       selected: {

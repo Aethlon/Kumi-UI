@@ -53,11 +53,13 @@ function ViewerList({
           <Eye size={16} weight="light" aria-hidden className="shrink-0 text-muted-foreground" />
           <span className="truncate">{title}</span>
         </span>
-        <span className="font-dotmatrix shrink-0 text-xs text-muted-foreground">{totalCount}</span>
+        <span key={totalCount} data-slot="viewer-list-count" className="s02-pop-in font-dotmatrix shrink-0 text-xs text-muted-foreground">
+          {totalCount}
+        </span>
       </div>
       {children ??
         (visible.length > 0 ? (
-          <ul className="flex flex-col" aria-label={title}>
+          <ul className="s02-list-in flex flex-col" aria-label={title}>
             {visible.map((viewer) => (
               <li
                 key={viewer.name}
@@ -90,7 +92,7 @@ function ViewerList({
           </p>
         ))}
       {hidden > 0 ? (
-        <p data-slot="viewer-list-more" className="font-dotmatrix px-2 pt-1 text-xs text-muted-foreground">
+        <p key={hidden} data-slot="viewer-list-more" className="s02-pop-in font-dotmatrix px-2 pt-1 text-xs text-muted-foreground">
           +{hidden} MORE
         </p>
       ) : null}

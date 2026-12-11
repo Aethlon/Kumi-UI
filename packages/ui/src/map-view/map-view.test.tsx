@@ -45,9 +45,17 @@ describe("MapView", () => {
   })
 
   it("example readout follows pin clicks", () => {
-    render(<Example />)
+    const { container } = render(<Example />)
     expect(screen.getByText(/HARBOR DEPOT \/ X 52/)).toBeTruthy()
     fireEvent.click(screen.getByRole("button", { name: /Ridge relay/ }))
     expect(screen.getByText(/RIDGE RELAY \/ X 76/)).toBeTruthy()
+    expect(container.querySelector("[data-autoplay]")?.getAttribute("data-autoplay")).toBe("handed-over")
+  })
+
+  it("gives pins a 44px touch target with a press state", () => {
+    render(<MapView pins={PINS} onSelect={() => undefined} />)
+    const pin = screen.getByRole("button", { name: /North gate/ })
+    expect(pin.className).toContain("min-h-11")
+    expect(pin.className).toContain("min-w-11")
   })
 })

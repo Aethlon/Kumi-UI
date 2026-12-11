@@ -89,7 +89,7 @@ function CascadeSelect({
         </div>
       </div>
       {parentLabelText ? (
-        <p role="status" className="font-dotmatrix text-xs text-muted-foreground sm:col-span-2">
+        <p key={`${currentParent}/${currentChild}`} role="status" className="s02-pop-in font-dotmatrix text-xs text-muted-foreground motion-reduce:animate-none sm:col-span-2">
           {parentLabelText.toUpperCase()}
           {childLabelText ? ` / ${childLabelText.toUpperCase()}` : ""}
         </p>

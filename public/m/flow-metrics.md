@@ -50,6 +50,8 @@ Step conversion is `value / previous value`; a zero previous step yields `0%` ra
 
 - Selection and hover use 150ms eased colour tweens; the end-to-end bar inherits the progress easing. All collapse under `prefers-reduced-motion`.
 
+- Step cards cascade in once on mount, press at 0.98, and the detail line restages with a pop on selection. All collapse under `prefers-reduced-motion`.
+
 ## When to use
 
 - Multi-step product or checkout flows where per-step conversion and period movement matter.

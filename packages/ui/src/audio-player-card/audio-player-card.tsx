@@ -134,6 +134,21 @@ function AudioPlayerCard({
     [onQueueOpenChange],
   )
 
+  // Staged queue reveal: the panel mounts on open, and on close it plays the
+  // faster exit before unmounting (OVERLAY-INTERACTION §6 tiers, menu panel).
+  const [queueMounted, setQueueMounted] = React.useState(isQueueOpen)
+  const [queueLeaving, setQueueLeaving] = React.useState(false)
+  React.useEffect(() => {
+    if (isQueueOpen) {
+      setQueueMounted(true)
+      setQueueLeaving(false)
+      return undefined
+    }
+    setQueueLeaving(true)
+    const timer = window.setTimeout(() => setQueueMounted(false), 180)
+    return () => window.clearTimeout(timer)
+  }, [isQueueOpen])
+
   // Simulated playback only: advance the playhead one second at a time
   // while "playing"; reaching the end moves to the next track or stops.
   React.useEffect(() => {
@@ -260,6 +275,7 @@ function AudioPlayerCard({
           aria-label="Previous track"
           disabled={disabled || currentIndex === 0}
           onClick={() => goToTrack(currentIndex - 1)}
+          className="min-h-11 min-w-11 focus-visible:ring-3 focus-visible:ring-ring/50"
         >
           <SkipBack size={16} weight="light" aria-hidden />
         </Button>
@@ -269,6 +285,7 @@ function AudioPlayerCard({
           aria-label={isPlaying ? "Pause" : "Play"}
           disabled={!canPlay}
           onClick={() => setPlaying(!isPlaying)}
+          className="min-h-11 min-w-11 focus-visible:ring-3 focus-visible:ring-ring/50"
         >
           {isPlaying ? (
             <Pause size={16} weight="light" aria-hidden />
@@ -283,13 +300,14 @@ function AudioPlayerCard({
           aria-label="Next track"
           disabled={disabled || currentIndex >= trackCount - 1}
           onClick={() => goToTrack(currentIndex + 1)}
+          className="min-h-11 min-w-11 focus-visible:ring-3 focus-visible:ring-ring/50"
         >
           <SkipForward size={16} weight="light" aria-hidden />
         </Button>
       </div>
 
       <div className="flex flex-wrap items-center gap-x-4 gap-y-3 border-t border-border/35 pt-3">
-        <div className="flex items-center gap-2">
+        <div className="flex min-h-11 items-center gap-2">
           <ListBullets size={16} weight="light" aria-hidden className="text-muted-foreground" />
           <Switch
             size="sm"
@@ -321,11 +339,15 @@ function AudioPlayerCard({
         </div>
       </div>
 
-      {isQueueOpen ? (
+      {queueMounted ? (
         <ul
           data-slot="audio-player-card-queue"
+          data-state={queueLeaving ? "closing" : "open"}
           aria-label="Queue"
-          className="flex flex-col gap-1 border-t border-border/35 pt-3 transition-[opacity,transform] duration-200 ease-[var(--ease-snappy)]"
+          className={cn(
+            "flex flex-col gap-1 border-t border-border/35 pt-3",
+            queueLeaving ? "s02-menu-out" : "s02-menu-in",
+          )}
         >
           {tracks.length === 0 ? (
             <li className="px-2 py-1.5 text-xs font-normal text-muted-foreground">Queue is empty</li>
@@ -343,8 +365,8 @@ function AudioPlayerCard({
                     aria-label={`Play ${track.title} by ${track.artist}`}
                     onClick={() => goToTrack(index, true)}
                     className={cn(
-                      "h-auto w-full justify-between gap-3 rounded-lg px-2.5 py-2 text-left whitespace-normal",
-                      isCurrent ? "bg-accent text-accent-foreground" : "text-foreground",
+                      "h-auto min-h-11 w-full justify-between gap-3 rounded-lg px-2.5 py-2 text-left whitespace-normal focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-[0.99]",
+                      isCurrent ? "bg-accent text-accent-foreground" : "text-foreground hover:bg-accent/70 focus-visible:bg-accent/70",
                     )}
                   >
                     <span className="flex min-w-0 items-center gap-2.5">

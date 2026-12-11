@@ -38,3 +38,7 @@ A horizontal snap-scroll rail of `MediaCard`s with arrow buttons and single-item
 - The track is a native 390px-safe snap scroller (`overscroll-contain`, internal scroll only); arrow buttons are 44px targets with press polish, and tiles press at `active:scale-[0.98]` (120ms) under their play button.
 - Optional `onLongPress` (500ms hold with filling brand bar) fires instead of toggling playback; the play button is the visible equivalent, and Shift+F10 / ContextMenu on the focused play button fires the same callback.
 - The example cycles playback every 3s, pausing on hover/focus and stopping permanently on first interaction; no loop under reduced motion.
+
+## Interaction
+
+The example hands playback across the row every 2.6s, pausing on hover/focus; scroll arrows keep 44px targets with press feedback.

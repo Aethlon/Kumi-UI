@@ -10,41 +10,75 @@ const items = [
   { id: "agents", label: "Agents", href: "/agents" },
 ]
 
+const STEPS = [
+  { orientation: "vertical", current: "docs" },
+  { orientation: "horizontal", current: "components" },
+  { orientation: "vertical", current: "agents" },
+  { orientation: "horizontal", current: "home" },
+] as const
+
+/* Living preview: a calm autoplay of the primary state change. It pauses on
+   hover/focus, hands over permanently on the first user interaction, and
+   stays static under prefers-reduced-motion. */
+function useLivingLoop(step: () => void, intervalMs = 2600) {
+  const stepRef = React.useRef(step)
+  stepRef.current = step
+  const [paused, setPaused] = React.useState(false)
+  const [engaged, setEngaged] = React.useState(false)
+  const [reduced, setReduced] = React.useState(false)
+
+  React.useEffect(() => {
+    const query = window.matchMedia?.("(prefers-reduced-motion: reduce)")
+    if (!query) return
+    const sync = () => setReduced(query.matches)
+    sync()
+    query.addEventListener?.("change", sync)
+    return () => query.removeEventListener?.("change", sync)
+  }, [])
+
+  React.useEffect(() => {
+    if (paused || engaged || reduced) return
+    const timer = window.setInterval(() => stepRef.current(), intervalMs)
+    return () => window.clearInterval(timer)
+  }, [paused, engaged, reduced, intervalMs])
+
+  const handOver = () => setEngaged(true)
+
+  return {
+    loopProps: {
+      "data-autoplay": engaged ? "handed-over" : reduced ? "static" : paused ? "paused" : "on",
+      onPointerEnter: () => setPaused(true),
+      onPointerLeave: () => setPaused(false),
+      onFocusCapture: () => setPaused(true),
+      onBlurCapture: () => setPaused(false),
+      onPointerDown: handOver,
+      onKeyDown: (event: React.KeyboardEvent) => {
+        if (event.key !== "Tab") handOver()
+      },
+    },
+  }
+}
+
 export default function NavListDemo() {
-  const [current, setCurrent] = React.useState("docs")
-  const [orientation, setOrientation] = React.useState<"vertical" | "horizontal">(
-    "vertical",
-  )
+  const [stepIndex, setStepIndex] = React.useState(0)
+  const step = STEPS[stepIndex]
+  const loop = useLivingLoop(() => {
+    setStepIndex((value) => (value + 1) % STEPS.length)
+  })
 
   return (
-    <div className="grid w-full max-w-md gap-3">
-      <div className="flex items-center gap-2">
-        {(["vertical", "horizontal"] as const).map((value) => (
-          <button
-            key={value}
-            type="button"
-            onClick={() => setOrientation(value)}
-            aria-pressed={orientation === value}
-            className={
-              orientation === value
-                ? "rounded-lg bg-muted px-2.5 py-1 text-xs font-normal text-brand outline-none transition-colors duration-200 ease-[var(--ease-snappy)] focus-visible:ring-3 focus-visible:ring-ring/50"
-                : "rounded-lg px-2.5 py-1 text-xs font-normal text-muted-foreground outline-none transition-colors duration-200 ease-[var(--ease-snappy)] hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50"
-            }
-          >
-            {value}
-          </button>
-        ))}
-      </div>
-      <NavList label="Demo" orientation={orientation} className="min-w-0">
+    <div {...loop.loopProps} className="grid w-full max-w-md gap-3">
+      <NavList label="Demo" orientation={step.orientation} className="min-w-0">
         {items.map((item) => (
-          <li key={item.id} className={orientation === "horizontal" ? "w-auto" : undefined}>
+          <li key={item.id} className={step.orientation === "horizontal" ? "w-auto" : undefined}>
             <NavItem
               href={item.href}
-              active={item.id === current}
-              className={orientation === "horizontal" ? "w-auto" : undefined}
+              active={item.id === step.current}
+              className={step.orientation === "horizontal" ? "w-auto" : undefined}
               onClick={(event) => {
                 event.preventDefault()
-                setCurrent(item.id)
+                const index = items.findIndex((entry) => entry.id === item.id)
+                setStepIndex(index % STEPS.length)
               }}
             >
               {item.label}
@@ -52,8 +86,8 @@ export default function NavListDemo() {
           </li>
         ))}
       </NavList>
-      <p className="font-dotmatrix text-xs text-muted-foreground">
-        ORIENTATION / {orientation.toUpperCase()} · ACTIVE / {current.toUpperCase()}
+      <p aria-live="polite" className="font-dotmatrix text-xs text-muted-foreground">
+        ORIENTATION / {step.orientation.toUpperCase()} · ACTIVE / {step.current.toUpperCase()}
       </p>
     </div>
   )

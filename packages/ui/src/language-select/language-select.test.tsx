@@ -26,3 +26,19 @@ describe("LanguageSelect", () => {
     expect(screen.getByText("Pick one")).toBeTruthy()
   })
 })
+describe("LanguageSelect readout reveal", () => {
+  it("opens the brand-dot readout with the printed code when a language is selected", () => {
+    const { container } = render(<LanguageSelect label="Language" defaultValue="en" />)
+    const reveal = container.querySelector('[data-slot="language-select-readout-reveal"]')
+    expect(reveal?.getAttribute("data-open")).toBe("true")
+    expect(reveal?.className).toContain("[grid-template-rows:1fr]")
+    expect(screen.getByRole("combobox", { name: "Language" }).className).toContain("pointer-coarse:min-h-11")
+  })
+
+  it("keeps the readout closed when nothing is selected", () => {
+    const { container } = render(<LanguageSelect label="Language" placeholder="Pick one" />)
+    const reveal = container.querySelector('[data-slot="language-select-readout-reveal"]')
+    expect(reveal?.getAttribute("data-closed")).toBe("true")
+    expect(reveal?.className).toContain("[grid-template-rows:0fr]")
+  })
+})

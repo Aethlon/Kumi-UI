@@ -23,7 +23,7 @@ function highlightText(text: string, highlight: string): React.ReactNode {
   while (index >= 0) {
     if (index > from) parts.push(text.slice(from, index))
     parts.push(
-      <mark key={key} className="rounded-sm bg-rx-amber/30 px-0 text-inherit">
+      <mark key={key} data-highlight className="rounded-sm bg-rx-amber/30 px-0 text-inherit transition-colors duration-150 ease-[var(--ease-snappy)] motion-reduce:transition-none">
         {text.slice(index, index + highlight.length)}
       </mark>,
     )
@@ -60,6 +60,7 @@ function LogRow({
     <div
       data-slot="log-row"
       data-level={level}
+      data-highlighted={highlight ? "true" : undefined}
       className={cn(logRowVariants({ variant, level }), className)}
       {...props}
     >

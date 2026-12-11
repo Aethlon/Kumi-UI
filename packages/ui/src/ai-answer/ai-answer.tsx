@@ -30,16 +30,20 @@ function AiAnswer({
   return (
     <div
       data-slot="ai-answer"
+      data-streaming={streaming || undefined}
       className={cn("grid w-full max-w-2xl gap-3", className)}
     >
       {reasoningSteps && reasoningSteps.length > 0 ? (
         <ReasoningSummary steps={reasoningSteps} totalDuration={reasoningDuration} />
       ) : null}
-      <p className="text-sm font-normal whitespace-pre-wrap text-foreground">
+      <p
+        aria-live={streaming ? "polite" : undefined}
+        className="text-sm font-normal whitespace-pre-wrap text-foreground"
+      >
         {streaming ? <StreamingText text={text} /> : text}
       </p>
       {sources && sources.length > 0 ? (
-        <div className="grid gap-2">
+        <div data-slot="ai-answer-sources" className="s02-list-in grid gap-2">
           <p className="text-micro">Sources</p>
           <div className="grid gap-2 sm:grid-cols-2">
             {sources.map((source, index) => (

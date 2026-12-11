@@ -1,4 +1,4 @@
-import { useState } from "react"
+import * as React from "react"
 
 import { ImagePreview } from "@kumi/ui/image-preview"
 import { useDemoValues } from "@kumi/ui/playground"
@@ -35,14 +35,43 @@ const IMAGES = [
 
 type Values = { showCaption: boolean }
 
+function prefersReducedMotion() {
+  return (
+    typeof window !== "undefined" &&
+    typeof window.matchMedia === "function" &&
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches
+  )
+}
+
 export default function ImagePreviewDemo() {
   const v = useDemoValues<Values>("image-preview")
-  const [position, setPosition] = useState(0)
+  const [position, setPosition] = React.useState(0)
+  const [paused, setPaused] = React.useState(false)
+  const [stopped, setStopped] = React.useState(false)
+
+  React.useEffect(() => {
+    if (paused || stopped || prefersReducedMotion()) return
+    const timer = window.setInterval(() => {
+      setPosition((value) => (value + 1) % IMAGES.length)
+    }, 2600)
+    return () => window.clearInterval(timer)
+  }, [paused, stopped])
 
   return (
-    <div className="grid w-full max-w-xl min-w-0 gap-4">
+    <div
+      className="grid w-full max-w-xl min-w-0 gap-4"
+      onMouseEnter={() => setPaused(true)}
+      onMouseLeave={() => setPaused(false)}
+      onFocus={() => setPaused(true)}
+      onBlur={(event) => {
+        if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setPaused(false)
+      }}
+      onPointerDownCapture={() => setStopped(true)}
+      onKeyDownCapture={() => setStopped(true)}
+    >
       <ImagePreview
         images={IMAGES}
+        index={position}
         showCaption={v.showCaption}
         onIndexChange={(next) => setPosition(next)}
       />

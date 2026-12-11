@@ -87,6 +87,7 @@ function EditableValue({
   return (
     <div
       data-slot="editable-value"
+      data-editing={editing}
       className={cn(editableValueVariants({ size }), "group", align === "right" ? "items-end" : "items-start", className)}
       onBlur={(event) => {
         if (!editing) return
@@ -97,8 +98,8 @@ function EditableValue({
       {...props}
     >
       {editing ? (
-        <div className="flex min-w-0 flex-col gap-1.5">
-          <div className="flex min-h-9 min-w-48 items-center rounded-lg border border-border/35 bg-card transition-colors duration-200 ease-[var(--ease-snappy)] hover:bg-muted/40 motion-reduce:transition-none">
+        <div className="s02-pop-in flex min-w-0 flex-col gap-1.5">
+          <div className="flex min-h-11 min-w-48 items-center rounded-lg border border-border/35 bg-card transition-[background-color,border-color] duration-200 ease-[var(--ease-snappy)] hover:bg-muted/40 motion-reduce:transition-none">
             {prefix ? (
               <span className="shrink-0 pl-3 font-dotmatrix text-xs text-muted-foreground select-none">{prefix}</span>
             ) : null}
@@ -134,20 +135,30 @@ function EditableValue({
               <span className="shrink-0 pr-3 font-dotmatrix text-xs text-muted-foreground select-none">{suffix}</span>
             ) : null}
           </div>
-          {validationError ? (
-            <p id={errorId} role="alert" className="text-xs font-normal text-destructive">
-              {validationError}
-            </p>
-          ) : null}
+          <div
+            data-slot="editable-value-error"
+            className={cn(
+              "grid transition-[grid-template-rows,opacity] duration-250 ease-[var(--ease-smooth)] motion-reduce:transition-none",
+              validationError ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0",
+            )}
+          >
+            <div className="min-h-0 overflow-hidden">
+              {validationError ? (
+                <p id={errorId} role="alert" className="s02-pop-in text-xs font-normal text-destructive">
+                  {validationError}
+                </p>
+              ) : null}
+            </div>
+          </div>
           <div className="flex items-center gap-1.5">
-            <Button type="button" size="sm" onMouseDown={(event) => event.preventDefault()} onClick={save}>
+            <Button type="button" size="sm" className="min-h-11" onMouseDown={(event) => event.preventDefault()} onClick={save}>
               Save
             </Button>
             <Button
               type="button"
               variant="ghost"
               size="sm"
-              className="text-muted-foreground hover:text-foreground"
+              className="min-h-11 text-muted-foreground hover:text-foreground"
               onMouseDown={(event) => event.preventDefault()}
               onClick={cancel}
             >
@@ -168,13 +179,18 @@ function EditableValue({
           onClick={startEdit}
         >
           {prefix ? <span className="shrink-0 text-xs text-muted-foreground">{prefix}</span> : null}
-          <span className={cn("min-w-0", !rawValue ? "text-muted-foreground" : null)}>{rawValue ? displayValue : placeholder}</span>
+          <span
+            key={rawValue ? displayValue : placeholder}
+            className={cn("s02-pop-in inline-block min-w-0", !rawValue ? "text-muted-foreground" : null)}
+          >
+            {rawValue ? displayValue : placeholder}
+          </span>
           {suffix ? <span className="shrink-0 text-xs text-muted-foreground">{suffix}</span> : null}
           <PencilSimple
             size={16}
             weight="light"
             aria-hidden
-            className="shrink-0 text-muted-foreground opacity-0 transition-opacity duration-200 ease-[var(--ease-snappy)] group-hover:opacity-100 motion-reduce:transition-none"
+            className="shrink-0 text-muted-foreground opacity-60 transition-opacity duration-200 ease-[var(--ease-snappy)] group-hover:opacity-100 group-focus-within:opacity-100 motion-reduce:transition-none"
           />
         </button>
       )}

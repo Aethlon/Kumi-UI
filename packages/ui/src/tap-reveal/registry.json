@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "tap-reveal",
+  "type": "registry:ui",
+  "title": "Tap reveal",
+  "description": "Press or tap a surface to reveal a second layer through a soft circular mask that follows the pointer.",
+  "category": "Core",
+  "version": "0.1.0",
+  "status": "stable",
+  "tags": ["tap-reveal", "core", "reveal", "pointer", "mask"],
+  "files": [
+    {
+      "path": "packages/ui/src/tap-reveal/tap-reveal.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "dependencies": ["class-variance-authority"],
+  "registryDependencies": ["@kumi/utils"],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "variants": {
+    "variant": ["default", "quiet"],
+    "size": ["sm", "md", "lg"]
+  }
+}

@@ -80,7 +80,7 @@ function DeployProgress({
   const selected = resolved.find((entry) => entry.step.id === activeId) ?? runningStep ?? firstIncomplete
 
   return (
-    <div data-slot="deploy-progress" className={cn(deployProgressVariants({ variant, size }), className)} {...props}>
+    <div data-slot="deploy-progress" data-percent={percent} data-complete={percent >= 100 || undefined} className={cn(deployProgressVariants({ variant, size }), className)} {...props}>
       <div className="flex min-w-0 items-start justify-between gap-3">
         <div className="flex min-w-0 items-center gap-2.5">
           <Rocket size={18} weight="light" aria-hidden className="shrink-0 text-muted-foreground" />
@@ -124,7 +124,7 @@ function DeployProgress({
                       setInternalSelected(step.id)
                       onSelectStep?.(step, index)
                     }}
-                    className="flex size-8 shrink-0 items-center justify-center rounded-full outline-none transition-colors duration-150 ease-[var(--ease-snappy)] hover:bg-muted focus-visible:ring-3 focus-visible:ring-ring/50 motion-reduce:transition-none"
+                    className="flex min-h-11 min-w-11 shrink-0 items-center justify-center rounded-full outline-none transition-[background-color,color,transform] duration-150 ease-[var(--ease-snappy)] hover:bg-muted focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-[0.95] motion-reduce:transition-none"
                   >
                     <StatusIcon status={status} />
                   </button>
@@ -132,7 +132,7 @@ function DeployProgress({
                     <span
                       aria-hidden
                       className={cn(
-                        "w-px flex-1",
+                        "w-px flex-1 transition-colors duration-300 ease-[var(--ease-smooth)] motion-reduce:transition-none",
                         status === "complete" ? "bg-rx-emerald/60" : "bg-border/60",
                       )}
                     />
@@ -148,7 +148,7 @@ function DeployProgress({
                     {step.label}
                   </span>
                   <span className="flex shrink-0 items-center gap-2">
-                    <span className={cn("font-dotmatrix text-[0.65rem] whitespace-nowrap tabular-nums", STATUS_META[status].text)}>
+                    <span className={cn("font-dotmatrix text-[0.65rem] whitespace-nowrap tabular-nums transition-colors duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none", STATUS_META[status].text)}>
                       {STATUS_META[status].label.toUpperCase()}
                     </span>
                     {step.duration ? (
@@ -166,8 +166,9 @@ function DeployProgress({
 
       {selected ? (
         <div
+          key={`${selected.step.id}:${selected.status}`}
           aria-live="polite"
-          className="flex min-w-0 flex-wrap items-center gap-2 rounded-lg border border-border/35 bg-muted/30 px-3 py-2"
+          className="s02-pop-in flex min-w-0 flex-wrap items-center gap-2 rounded-lg border border-border/35 bg-muted/30 px-3 py-2"
         >
           <StatusIcon status={selected.status} />
           <span className="text-sm font-normal text-foreground">{selected.step.label}</span>
@@ -185,7 +186,7 @@ function DeployProgress({
 
       {onAdvance ? (
         <div className="flex">
-          <Button type="button" size="sm" variant="secondary" onClick={onAdvance} disabled={percent >= 100 || failed}>
+          <Button type="button" size="sm" variant="secondary" className="min-h-11 px-3" onClick={onAdvance} disabled={percent >= 100 || failed}>
             {advanceLabel}
           </Button>
         </div>

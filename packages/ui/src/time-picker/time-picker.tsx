@@ -77,7 +77,9 @@ function TimePicker(props: {
         render={
           <Button
             variant="outline"
-            className={cn("gap-2", className)}
+            data-slot="time-picker-trigger"
+            data-value={current}
+            className={cn("min-h-11 touch-manipulation gap-2 transition-[transform,background-color,color] duration-[120ms] ease-[var(--ease-snappy)] motion-reduce:transition-none active:scale-[0.98] sm:min-h-9", className)}
             aria-label="Select time"
           />
         }
@@ -87,8 +89,10 @@ function TimePicker(props: {
       </PopoverTrigger>
       <PopoverContent align="start" sideOffset={8} className="w-auto min-w-60 p-3">
         <p className="text-micro">Time</p>
-        <p className="font-dotmatrix text-base text-foreground">
-          {draftHour}:{draftMinute}
+        <p data-slot="time-picker-draft" data-draft={`${draftHour}:${draftMinute}`} className="font-dotmatrix text-base text-foreground">
+          <span key={`${draftHour}:${draftMinute}`} className="s02-pop-in inline-block" style={{ animationDuration: "200ms" }}>
+            {draftHour}:{draftMinute}
+          </span>
         </p>
         <div className="flex items-center gap-2">
           <NativeSelect
@@ -125,20 +129,33 @@ function TimePicker(props: {
               size="sm"
               aria-pressed={`${draftHour}:${draftMinute}` === preset.value}
               className={cn(
+                "min-h-11 touch-manipulation transition-[transform,background-color,color] duration-[120ms] ease-[var(--ease-snappy)] motion-reduce:transition-none active:scale-[0.98] sm:min-h-8",
                 `${draftHour}:${draftMinute}` === preset.value &&
                   "bg-brand/10 text-foreground hover:bg-brand/10",
               )}
               onClick={() => applyPreset(preset.value)}
             >
+              {`${draftHour}:${draftMinute}` === preset.value ? (
+                <span aria-hidden className="size-1.5 rounded-full bg-brand" />
+              ) : null}
               {preset.label}
             </Button>
           ))}
         </div>
         <div className="flex items-center justify-end gap-1">
-          <Button variant="ghost" size="sm" onClick={() => setOpen(false)}>
+          <Button
+            variant="ghost"
+            size="sm"
+            className="min-h-11 touch-manipulation transition-[transform,background-color,color] duration-[120ms] ease-[var(--ease-snappy)] motion-reduce:transition-none active:scale-[0.98] sm:min-h-8"
+            onClick={() => setOpen(false)}
+          >
             Cancel
           </Button>
-          <Button size="sm" onClick={handleSelect}>
+          <Button
+            size="sm"
+            className="min-h-11 touch-manipulation transition-[transform,background-color,color] duration-[120ms] ease-[var(--ease-snappy)] motion-reduce:transition-none active:scale-[0.98] sm:min-h-8"
+            onClick={handleSelect}
+          >
             Select
           </Button>
         </div>

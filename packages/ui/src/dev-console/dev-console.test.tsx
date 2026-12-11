@@ -32,4 +32,18 @@ describe("DevConsole", () => {
     expect(screen.getByText("session started on :5173")).toBeTruthy()
     expect(devConsoleVariants({ variant: "quiet" })).toContain("bg-transparent")
   })
+
+  it("prints tone words, scrolls internally, and confirms copy", async () => {
+    const writeText = vi.fn(async (_text: string) => undefined)
+    Object.defineProperty(navigator, "clipboard", { value: { writeText }, configurable: true })
+    const { container } = render(<DevConsole />)
+    expect(screen.getByText(/success:/)).toBeTruthy()
+    const log = container.querySelector('[role="log"]')
+    expect(log?.className).toContain("overscroll-contain")
+    expect(log?.className).toContain("s02-list-in")
+    const run = screen.getByRole("button", { name: "Run" })
+    expect(run.className).toContain("min-h-11")
+    fireEvent.click(screen.getByRole("button", { name: "Copy console output" }))
+    expect(await screen.findByText("Copied")).toBeTruthy()
+  })
 })

@@ -39,10 +39,10 @@ export default function TextAreaDemo() {
 
 ## Motion
 
-- Focus and hover transitions run at duration-micro with ease-snappy; invalid state swaps the ring, not the layout.
-- No layout shift on state change — color and shadow only.
-- prefers-reduced-motion is honoured globally, so motion collapses for users who request it.
-- Transitions are eased tweens only — never spring physics.
+- The expand toggle carries `aria-expanded`, a 44px touch target, press scale, and a 150ms icon swap (`s02-pop-in`); the root reports `data-expanded`.
+- The character count (`text-area-count`) carries `data-count` and turns amber (`--rx-amber`) at 90% of `maxLength` — the printed count is always the signal.
+- `⌘↵`/`Ctrl+Enter` submit flashes a printed emerald-dot "Sent" status for 1.6s (timer cleaned up on unmount).
+- Transitions are eased tweens only and collapse under `prefers-reduced-motion`.
 
 ## When to use
 

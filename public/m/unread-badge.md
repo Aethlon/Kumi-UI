@@ -30,6 +30,10 @@ npx shadcn@latest add @kumi/unread-badge
 | `label` | `string` | derived | Accessible label override |
 | `children` | `ReactNode` |  | Custom pill content |
 
+## Motion
+
+- The pill is keyed by its displayed count (`[data-slot="unread-badge-pill"]`, `data-count` on the root) and settles in with `s02-pop-in` whenever the count changes, so the delta is visible; at zero it renders nothing. The dot variant breathes quietly. Both collapse under `prefers-reduced-motion`.
+
 ## Accessibility
 
 - The pill carries an aria-label with the full count (`3 unread messages`); colour alone never carries the meaning.

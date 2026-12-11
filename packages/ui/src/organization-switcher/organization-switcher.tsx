@@ -66,7 +66,7 @@ function OrganizationSwitcher({
             aria-label={label}
             className={cn(
               organizationSwitcherVariants({ variant, size }),
-              "max-w-full focus-visible:ring-3 focus-visible:ring-ring/50",
+              "group max-w-full focus-visible:ring-3 focus-visible:ring-ring/50",
               className,
             )}
           />
@@ -79,7 +79,12 @@ function OrganizationSwitcher({
             {current.code}
           </span>
         ) : null}
-        <CaretDown size={16} weight="light" aria-hidden className="shrink-0" />
+        <CaretDown
+          size={16}
+          weight="light"
+          aria-hidden
+          className="shrink-0 transition-transform duration-200 ease-[var(--ease-snappy)] group-data-popup-open:rotate-180 motion-reduce:transition-none"
+        />
       </DropdownMenuTrigger>
       <DropdownMenuContent align="start" className="w-64 max-w-[calc(100vw-2rem)]">
         <DropdownMenuLabel className="font-dotmatrix text-xs text-muted-foreground">

@@ -71,6 +71,18 @@ function EmbeddingView({
   const activeId = hoveredId ?? currentSelectedId
   const activePoint = points.find((point) => point.id === activeId)
 
+  /* Points fade in once on mount, staggered within the 300ms chart budget;
+     delays clear afterwards so hover dimming stays immediate. */
+  const [enterPhase, setEnterPhase] = React.useState(0)
+  React.useEffect(() => {
+    const start = window.setTimeout(() => setEnterPhase(1), 0)
+    const clear = window.setTimeout(() => setEnterPhase(2), 600)
+    return () => {
+      window.clearTimeout(start)
+      window.clearTimeout(clear)
+    }
+  }, [])
+
   const clusters = React.useMemo(() => {
     const seen = new Map<string, EmbeddingTone>()
     for (const point of points) {
@@ -145,14 +157,22 @@ function EmbeddingView({
               />
             </React.Fragment>
           ))}
-          {points.map((point) => {
+          {points.map((point, pointIndex) => {
             const tone = point.tone ?? "sky"
             const cx = toSvgX(point.x)
             const cy = toSvgY(point.y)
             const selected = point.id === currentSelectedId
             const dimmed = activeId !== undefined && activeId !== null && point.id !== activeId
             return (
-              <React.Fragment key={point.id}>
+              <g
+                key={point.id}
+                opacity={enterPhase === 0 ? 0 : dimmed ? 0.3 : 0.92}
+                className="transition-opacity duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none"
+                style={{
+                  transitionDelay:
+                    enterPhase === 1 ? `${Math.min(240, pointIndex * 30)}ms` : undefined,
+                }}
+              >
                 {selected ? (
                   <circle
                     cx={cx}
@@ -162,20 +182,30 @@ function EmbeddingView({
                     stroke={TONE_FILL[tone]}
                     strokeWidth={0.6}
                     aria-hidden
+                    pointerEvents="none"
                   />
                 ) : null}
+                <circle
+                  cx={cx}
+                  cy={cy}
+                  r={selected ? 2 : 1.5}
+                  fill={TONE_FILL[tone]}
+                  aria-hidden
+                  pointerEvents="none"
+                />
+                {/* Generous invisible hit area so points stay tappable. */}
                 <circle
                   data-slot="embedding-point"
                   data-point-id={point.id}
                   cx={cx}
                   cy={cy}
-                  r={selected ? 2 : 1.5}
-                  fill={TONE_FILL[tone]}
-                  opacity={dimmed ? 0.3 : 0.92}
+                  r={5.5}
+                  fill="transparent"
+                  pointerEvents="all"
                   tabIndex={0}
                   role="button"
                   aria-label={`${point.label} · x ${formatCoord(point.x)} · y ${formatCoord(point.y)}${point.cluster ? ` · ${point.cluster}` : ""}`}
-                  className="cursor-pointer transition-[opacity] duration-200 ease-[var(--ease-snappy)] outline-none focus-visible:stroke-foreground motion-reduce:transition-none"
+                  className="cursor-pointer outline-none focus-visible:stroke-foreground"
                   onMouseEnter={() => setHoveredId(point.id)}
                   onMouseLeave={() => setHoveredId(null)}
                   onFocus={() => setHoveredId(point.id)}
@@ -188,7 +218,7 @@ function EmbeddingView({
                     }
                   }}
                 />
-              </React.Fragment>
+              </g>
             )
           })}
         </svg>
@@ -226,7 +256,7 @@ function EmbeddingView({
           </>
         ) : (
           <span className="text-sm font-normal text-muted-foreground">
-            Hover, focus or select a point to inspect it.
+            Tap, focus or select a point to inspect it.
           </span>
         )}
       </div>

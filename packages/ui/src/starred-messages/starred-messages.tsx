@@ -99,7 +99,7 @@ function StarredRow({
           }
           onClick={() => onUnstar(message)}
           className={cn(
-            "min-h-11 shrink-0 self-center text-muted-foreground transition-[transform,background-color,color] duration-[120ms] ease-[var(--ease-snappy)] hover:text-foreground active:scale-[0.98] sm:min-h-7",
+            "min-h-11 min-w-11 shrink-0 touch-manipulation self-center text-muted-foreground transition-[transform,background-color,color] duration-[120ms] ease-[var(--ease-snappy)] hover:text-foreground active:scale-[0.98] motion-reduce:transition-none sm:min-h-7 sm:min-w-7",
             confirming && "bg-destructive/10 text-destructive hover:text-destructive"
           )}
         >

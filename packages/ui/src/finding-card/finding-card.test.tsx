@@ -3,6 +3,7 @@ import { afterEach, describe, expect, it, vi } from "vitest"
 
 import { FindingCard } from "./finding-card"
 import { findingCardVariants } from "./finding-card.variants"
+import Example from "./examples/finding-card"
 
 afterEach(cleanup)
 
@@ -39,6 +40,18 @@ describe("FindingCard", () => {
     render(<FindingCard title="Retries rose" onAcknowledge={onAcknowledge} />)
     fireEvent.click(screen.getByRole("button", { name: "Acknowledge" }))
     expect(onAcknowledge).toHaveBeenCalledTimes(1)
+  })
+
+  it("example acknowledges a finding and hands over the autoplay", () => {
+    const { container } = render(<Example />)
+    expect(screen.getByText("Warning")).toBeTruthy()
+    const shell = container.querySelector("[data-autoplay]")
+    expect(shell?.getAttribute("data-autoplay")).toBe("static")
+    const button = screen.getByRole("button", { name: "Acknowledge" })
+    fireEvent.pointerDown(button)
+    fireEvent.click(button)
+    expect(screen.getByRole("button", { name: "Acknowledged" })).toBeTruthy()
+    expect(shell?.getAttribute("data-autoplay")).toBe("handed-over")
   })
 
   it("findingCardVariants exposes density treatments", () => {

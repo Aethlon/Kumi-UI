@@ -1,9 +1,10 @@
 /* Generated smoke test: renders the canonical example from ./examples in
    jsdom and checks that its aria references resolve. Regenerate with
    node tooling/scripts/generate-contract-modules.mjs. */
-import { render } from "@testing-library/react"
+import { render, screen } from "@testing-library/react"
 import { describe, expect, it } from "vitest"
 
+import { DescriptionItem, DescriptionList } from "./description-list"
 import Example from "./examples/description-list"
 
 const Story = () => <Example />
@@ -26,5 +27,21 @@ describe("description-list", () => {
         }
       }
     }
+  })
+})
+
+describe("DescriptionList upgrade", () => {
+  it("renders label/value pairs with a hoverable, wrapping-safe item", () => {
+    const { container } = render(
+      <DescriptionList>
+        <DescriptionItem label="Relay">RELAY-0420</DescriptionItem>
+        <DescriptionItem label="State">ACTIVE</DescriptionItem>
+      </DescriptionList>,
+    )
+    expect(screen.getByText("Relay")).toBeTruthy()
+    expect(screen.getByText("RELAY-0420")).toBeTruthy()
+    const item = container.querySelector('[data-slot="description-item"]')
+    expect(item?.className).toContain("transition-colors")
+    expect(item?.className).toContain("min-w-0")
   })
 })

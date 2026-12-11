@@ -1,7 +1,7 @@
 import { cva, type VariantProps } from "class-variance-authority"
 
 export const optionCardVariants = cva(
-  "h-auto w-full justify-start gap-3 rounded-2xl border border-border/35 p-4 text-left whitespace-normal transition-[background-color,border-color,color,box-shadow] duration-200 ease-[var(--ease-snappy)] hover:scale-100 focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-100 aria-invalid:ring-3 aria-invalid:ring-destructive/20",
+  "h-auto min-h-11 w-full touch-manipulation justify-start gap-3 rounded-2xl border border-border/35 p-4 text-left whitespace-normal transition-[background-color,border-color,color,box-shadow,transform] duration-150 ease-[var(--ease-snappy)] focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-[0.98] motion-reduce:transition-none aria-invalid:ring-3 aria-invalid:ring-destructive/20",
   {
     variants: {
       variant: {

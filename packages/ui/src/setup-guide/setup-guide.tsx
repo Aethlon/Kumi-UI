@@ -111,6 +111,8 @@ function SetupGuide({
   return (
     <section
       data-slot="setup-guide"
+      data-complete-pct={percent}
+      data-done-count={doneCount}
       aria-label={title}
       className={cn(
         "flex w-full max-w-md flex-col gap-4 rounded-2xl bg-card p-4 text-card-foreground shadow-[var(--shadow-card)]",
@@ -122,7 +124,7 @@ function SetupGuide({
           <h3 className="text-base font-normal tracking-tight text-foreground">
             {title}
           </h3>
-          <span className="font-dotmatrix text-xs text-muted-foreground">
+          <span aria-live="polite" className="font-dotmatrix text-xs text-muted-foreground">
             {doneCount}/{total} complete
           </span>
         </div>
@@ -151,7 +153,7 @@ function SetupGuide({
                 render={
                   <button
                     type="button"
-                    className="flex w-full cursor-pointer items-center gap-2 rounded-md px-1 py-1 text-left outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
+                    className="flex min-h-11 w-full cursor-pointer items-center gap-2 rounded-md px-2 py-2 text-left transition-[background-color,color] duration-150 ease-[var(--ease-snappy)] outline-none hover:bg-accent/60 focus-visible:bg-accent/60 focus-visible:ring-3 focus-visible:ring-ring/50 active:bg-accent motion-reduce:transition-none"
                   />
                 }
               >
@@ -183,7 +185,8 @@ function SetupGuide({
                     return (
                       <li
                         key={`${task.label}-${taskIndex}`}
-                        className="flex items-center gap-2.5 rounded-lg px-1 py-1.5 transition-colors duration-200 ease-[var(--ease-snappy)] hover:bg-muted/50"
+                        data-done={done || undefined}
+                        className="flex min-h-11 items-center gap-2.5 rounded-lg px-2 py-1.5 transition-[background-color,color] duration-150 ease-[var(--ease-snappy)] hover:bg-muted/50 focus-within:bg-muted/50 motion-reduce:transition-none"
                       >
                         <Checkbox
                           aria-label={task.label}
@@ -194,7 +197,7 @@ function SetupGuide({
                         />
                         <span
                           className={cn(
-                            "min-w-0 flex-1 truncate text-sm font-normal transition-colors duration-200 ease-[var(--ease-snappy)]",
+                            "min-w-0 flex-1 truncate text-sm font-normal transition-colors duration-150 ease-[var(--ease-snappy)] motion-reduce:transition-none",
                             done
                               ? "text-muted-foreground line-through decoration-muted-foreground/50"
                               : "text-foreground",
@@ -208,6 +211,7 @@ function SetupGuide({
                               variant="secondary"
                               size="xs"
                               nativeButton={false}
+                              className="min-h-11 shrink-0 active:scale-[0.98]"
                               render={<a href={ctaHref} />}
                               onClick={() =>
                                 handleCta(task, group, groupIndex, taskIndex)
@@ -219,6 +223,7 @@ function SetupGuide({
                             <Button
                               variant="secondary"
                               size="xs"
+                              className="min-h-11 shrink-0 active:scale-[0.98]"
                               onClick={() =>
                                 handleCta(task, group, groupIndex, taskIndex)
                               }

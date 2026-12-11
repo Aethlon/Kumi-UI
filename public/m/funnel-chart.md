@@ -48,6 +48,8 @@ export default function FunnelChartDemo() {
 - prefers-reduced-motion is honoured globally, so motion collapses for users who request it.
 - Transitions are eased tweens only — never spring physics.
 
+- Bars grow from zero to their final widths once on mount (stagger capped at 200ms) and tween between datasets; the figure carries a text summary. Reduced motion renders the final widths instantly.
+
 ## When to use
 
 - Dashboards, tables and status readouts.

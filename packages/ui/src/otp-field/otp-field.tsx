@@ -130,9 +130,16 @@ function OtpField({
   }
 
   const groupLabel = label ?? ariaLabel ?? "One-time code"
+  const complete = chars.every(Boolean)
 
   return (
-    <div data-slot="otp-field" className={cn(otpFieldVariants({ size }), className)} {...props}>
+    <div
+      data-slot="otp-field"
+      data-complete={complete || undefined}
+      data-filled-count={joined.length}
+      className={cn(otpFieldVariants({ size }), className)}
+      {...props}
+    >
       {label ? (
         <Label id={labelId} htmlFor={id + "-1"}>
           {label}
@@ -168,7 +175,8 @@ function OtpField({
               required={required}
               aria-label={groupLabel + " character " + (index + 1) + " of " + safeLength}
               aria-invalid={error ? true : undefined}
-              className={cn(otpFieldBoxVariants({ size }), inputClassName)}
+              data-filled={char ? true : undefined}
+              className={cn(otpFieldBoxVariants({ size }), char && "border-brand/50 bg-card", inputClassName)}
               onChange={handleChange(index)}
               onKeyDown={handleKeyDown(index)}
               onPaste={handlePaste(index)}
@@ -182,15 +190,31 @@ function OtpField({
         ))}
         {name ? <input type="hidden" name={name} value={joined} readOnly /> : null}
       </div>
-      {error ? (
-        <p id={errorId} role="alert" className="text-xs font-normal text-destructive">
-          {error}
-        </p>
-      ) : hint ? (
-        <p id={hintId} className="text-xs font-normal text-muted-foreground">
-          {hint}
+      {complete ? (
+        <p className="sr-only" aria-live="polite">
+          Code complete
         </p>
       ) : null}
+      <div
+        className={cn(
+          "grid transition-[grid-template-rows,opacity] duration-200 ease-[var(--ease-smooth)] motion-reduce:transition-none",
+          error || hint ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0",
+        )}
+      >
+        <div className="min-h-0 overflow-hidden">
+          {error ? (
+            <p id={errorId} role="alert" className="text-xs font-normal text-destructive">
+              {error}
+            </p>
+          ) : hint ? (
+            <p id={hintId} className="text-xs font-normal text-muted-foreground">
+              {hint}
+            </p>
+          ) : (
+            <span aria-hidden="true" className="block h-0" />
+          )}
+        </div>
+      </div>
     </div>
   )
 }

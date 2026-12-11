@@ -122,7 +122,7 @@ function MediaGrid({
           <p className="max-w-xs text-sm font-normal text-muted-foreground">{emptyDescription}</p>
         </div>
       ) : (
-        <div className={cn(mediaGridColumnsVariants({ size }))}>
+        <div className={cn(mediaGridColumnsVariants({ size }), "s02-list-in motion-reduce:animate-none")}>
           {items.map((item) => (
             <MediaGridTile
               key={item.id}

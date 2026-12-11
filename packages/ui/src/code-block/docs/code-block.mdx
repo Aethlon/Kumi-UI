@@ -38,6 +38,12 @@ export default function CodeBlockDemo() {
 - Interactive elements keep a visible focus-visible ring — it is never removed.
 - Keyboard: `Tab` — Move into the surface; content itself is read-only.
 
+## Motion & touch
+
+- Highlighted lines tween their wash 150ms `--ease-snappy`; copying swaps the glyph for a printed `Copied` word (brand check plus text, never colour alone).
+- Code scrolls inside its own `overflow-x-auto` container (`overscroll-contain`) at 390px; the copy button keeps the shared Button 44px coarse-pointer target and focus ring.
+- The example autoplays a calm 2.6s cycle of the highlighted line, pauses on hover/focus, hands over permanently on interaction, and stays static under `prefers-reduced-motion`.
+
 ## Motion
 
 - Streams append without animation; the cursor breathes at a slow, quiet rate.

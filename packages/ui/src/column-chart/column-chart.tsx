@@ -80,7 +80,12 @@ function ColumnChart({
       {title ? (
         <div className="flex min-w-0 items-baseline justify-between gap-3">
           <p className="truncate text-sm font-normal text-foreground">{title}</p>
-          <p className="shrink-0 font-dotmatrix text-xs text-muted-foreground">{readout}</p>
+          <p
+            key={readout}
+            className="s02-overlay-in shrink-0 font-dotmatrix text-xs text-muted-foreground motion-reduce:animate-none"
+          >
+            {readout}
+          </p>
         </div>
       ) : null}
       {children}
@@ -141,7 +146,8 @@ function ColumnChart({
                     height={BAR_H}
                     rx={Math.min(4, BAR_H / 2)}
                     fill={colorAt(datum, index)}
-                    className="motion-safe:transition-[width] motion-safe:duration-[550ms] motion-safe:ease-[var(--ease-smooth)] motion-reduce:transition-none"
+                    className="motion-safe:transition-[width] motion-safe:duration-300 motion-safe:ease-[var(--ease-smooth)] motion-reduce:transition-none"
+                    style={{ transitionDelay: `${Math.min(index * 30, 240)}ms` }}
                   />
                   <text
                     x={PAD_L - 8}
@@ -187,7 +193,7 @@ function ColumnChart({
                   onFocus={() => setActive(index)}
                   onBlur={() => setActive(null)}
                   onClick={() => setActive(index)}
-                  className="inline-flex max-w-full items-center gap-1.5 rounded-md px-1.5 py-1 text-xs font-normal text-muted-foreground transition-colors duration-150 ease-[var(--ease-snappy)] outline-none hover:bg-accent hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 motion-reduce:transition-none"
+                  className="inline-flex min-h-11 max-w-full items-center gap-1.5 rounded-md px-2 py-1 text-xs font-normal text-muted-foreground transition-[background-color,color,transform] duration-150 ease-[var(--ease-snappy)] outline-none hover:bg-accent hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-[0.98] motion-reduce:transition-none"
                 >
                   <span
                     aria-hidden

@@ -43,6 +43,10 @@ All other anchor attributes (`target`, `rel`, `onClick`, `aria-label`, …) pass
 - Keyboard: `Tab` moves to the link, `Enter` follows it (native anchor behaviour).
 - Motion is an eased color/transform tween and collapses under `prefers-reduced-motion`.
 
+## Motion
+
+- The active link carries a brand underline indicator (scale-x tween, 200ms snappy); at touch widths the link is a 44px target.
+
 ## Do / Don't
 
 - Do use one active link per navigation region.

@@ -17,41 +17,58 @@ const LAST_WEEK: FlowStepMetric[] = [
   { id: "subscribe", label: "Subscribed", value: 572, delta: 0 },
 ]
 
+/* Living preview: a calm autoplay of the primary state change. It pauses on
+   hover/focus, hands over permanently on the first user interaction, and
+   stays static under prefers-reduced-motion. */
+function useLivingLoop(step: () => void, intervalMs = 2600) {
+  const [paused, setPaused] = React.useState(false)
+  const [handedOver, setHandedOver] = React.useState(false)
+  const stepRef = React.useRef(step)
+  stepRef.current = step
+  const reduceMotion =
+    typeof window !== "undefined" &&
+    !!window.matchMedia?.("(prefers-reduced-motion: reduce)").matches
+
+  React.useEffect(() => {
+    if (paused || handedOver || reduceMotion) return
+    const timer = window.setInterval(() => stepRef.current(), intervalMs)
+    return () => window.clearInterval(timer)
+  }, [paused, handedOver, reduceMotion, intervalMs])
+
+  return {
+    "data-autoplay": handedOver
+      ? "handed-over"
+      : reduceMotion
+        ? "static"
+        : paused
+          ? "paused"
+          : "on",
+    onMouseEnter: () => setPaused(true),
+    onMouseLeave: () => setPaused(false),
+    onFocus: () => setPaused(true),
+    onBlur: () => setPaused(false),
+    onPointerDown: () => setHandedOver(true),
+    onKeyDown: () => setHandedOver(true),
+  }
+}
+
 function FlowMetricsExample() {
-  const [period, setPeriod] = React.useState<"this" | "last">("this")
-  const steps = period === "this" ? THIS_WEEK : LAST_WEEK
+  /* Stage 0-3: this week, walking the selection. Stage 4-7: last week. */
+  const [stage, setStage] = React.useState(0)
+  const loop = useLivingLoop(() => setStage((s) => (s + 1) % 8))
+  const steps = Math.floor(stage / 4) % 2 === 0 ? THIS_WEEK : LAST_WEEK
+  const selectedId = steps[stage % steps.length].id
 
   return (
-    <div className="grid w-full gap-4">
-      <FlowMetrics label="Onboarding flow" steps={steps} />
-      <div className="flex flex-wrap items-center gap-2">
-        {(
-          [
-            { id: "this", label: "This week" },
-            { id: "last", label: "Last week" },
-          ] as const
-        ).map((option) => {
-          const active = period === option.id
-          return (
-            <button
-              key={option.id}
-              type="button"
-              aria-pressed={active}
-              onClick={() => setPeriod(option.id)}
-              className={
-                active
-                  ? "rounded-lg border border-border/35 bg-foreground px-2.5 py-1.5 text-xs font-normal text-background transition-colors duration-150 ease-[var(--ease-snappy)] outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
-                  : "rounded-lg border border-border/35 bg-muted/50 px-2.5 py-1.5 text-xs font-normal text-foreground transition-colors duration-150 ease-[var(--ease-snappy)] outline-none hover:bg-muted focus-visible:ring-3 focus-visible:ring-ring/50"
-              }
-            >
-              {option.label}
-            </button>
-          )
-        })}
-        <span className="ml-auto font-dotmatrix text-xs text-muted-foreground tabular-nums">
-          {period === "this" ? "640 subscribed" : "572 subscribed"}
-        </span>
-      </div>
+    <div className="w-full" {...loop}>
+      <FlowMetrics
+        label="Onboarding flow"
+        steps={steps}
+        selectedId={selectedId}
+        onSelect={(_step, index) =>
+          setStage((current) => Math.floor(current / 4) * 4 + index)
+        }
+      />
     </div>
   )
 }

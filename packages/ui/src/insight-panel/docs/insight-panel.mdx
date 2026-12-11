@@ -51,6 +51,12 @@ Filter chips are derived from the item categories (plus `All`) and show per-cate
 
 - Colour transitions only (`--ease-snappy`), reduced-motion safe. Scrolling is native.
 
+## Motion & touch
+
+- Filter chips and rows are at least 44px tall with 150ms `--ease-snappy` press feedback; filtered rows re-stage once with `s02-list-in` (≤300ms stagger) and the list scrolls inside its own container (`overscroll-contain`).
+- `--brand` appears only on the selected row's icon beside its printed title and CONF percentage; colour is never the only signal.
+- The example autoplays filter + selection every 2.6s, pauses on hover/focus, hands over permanently on interaction, and stays static under reduced motion.
+
 ## When to use
 
 - An inbox-like feed of insights that a user filters and picks from.

@@ -31,7 +31,11 @@ function CodeEditor({
   return (
     <div
       data-slot="code-editor"
-      className={cn("flex w-full max-w-xl flex-col overflow-hidden rounded-2xl bg-card shadow-[var(--shadow-card)]", className)}
+      data-lines={lines}
+      className={cn(
+        "flex w-full max-w-xl flex-col overflow-hidden rounded-2xl bg-card shadow-[var(--shadow-card)] transition-[box-shadow] duration-150 ease-[var(--ease-snappy)] outline-none focus-within:ring-3 focus-within:ring-ring/50 motion-reduce:transition-none",
+        className,
+      )}
     >
       {filename ? (
         <p className="px-4 pt-3 font-dotmatrix text-xs text-muted-foreground">{filename}</p>
@@ -69,7 +73,7 @@ function CodeEditor({
           placeholder={placeholder}
           aria-label={filename ? `Editor for ${filename}` : "Code editor"}
           spellCheck={false}
-          className="min-w-0 flex-1 resize-y bg-transparent px-2 py-3 font-dotmatrix text-xs leading-5 text-foreground outline-none placeholder:text-muted-foreground/50"
+          className="min-w-0 flex-1 resize-y bg-transparent px-2 py-3 font-dotmatrix text-xs leading-5 text-foreground outline-none transition-colors duration-150 ease-[var(--ease-snappy)] placeholder:text-muted-foreground/50 selection:bg-brand/25 selection:text-foreground focus-visible:outline-none motion-reduce:transition-none"
         />
       </div>
       <p className="px-4 pb-2.5 font-dotmatrix text-[0.6rem] text-muted-foreground">

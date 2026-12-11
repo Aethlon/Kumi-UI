@@ -36,6 +36,10 @@ export default function ColorPickerDemo() {
 
 ## Motion
 
+- The trigger is 44px on touch widths and presses at `active:scale-[0.98]`; its chevron rotates while the popover is open. The popup itself follows the shared Popover menu tier (`data-open:s02-menu-in` / `data-closed:s02-menu-out`), capped at `calc(100vw-1.5rem)`.
+- Preset swatches press at `0.98` and the active preset's check pops in (`s02-pop-in`) next to `aria-pressed`; the custom-colour well is 44px on touch.
+- The example autoplays preset colours every 2.6s, pauses on hover/focus, and hands over on first interaction.
+
 - Focus and hover transitions run at duration-micro with ease-snappy; invalid state swaps the ring, not the layout.
 - No layout shift on state change — color and shadow only.
 - prefers-reduced-motion is honoured globally, so motion collapses for users who request it.

@@ -28,6 +28,18 @@ describe("TocNav", () => {
     expect(onSelect).toHaveBeenCalledTimes(1)
   })
 
+  it("tweens the brand indicator between rows instead of mounting it instantly", () => {
+    const { container } = render(<TocNav items={[...ITEMS]} />)
+    const indicators = container.querySelectorAll('[data-slot="toc-nav-indicator"]')
+    expect(indicators).toHaveLength(ITEMS.length)
+    expect(indicators[0]?.className).toContain("opacity-100")
+    expect(indicators[0]?.className).toContain("scale-y-100")
+    expect(indicators[1]?.className).toContain("opacity-0")
+    expect(screen.getByRole("link", { name: /Install/ }).className).toContain(
+      "pointer-coarse:min-h-11",
+    )
+  })
+
   it("supports controlled activeId and panel variant", () => {
     render(<TocNav items={[...ITEMS]} activeId="variants" variant="panel" />)
     expect(screen.getByRole("link", { name: /Variants/ }).getAttribute("aria-current")).toBe("location")

@@ -40,8 +40,15 @@ function FormattedInput({
   )
   const value = valueProp === undefined ? internalValue : String(valueProp)
 
+  const message = error ?? hint
+  const invalid = Boolean(error) || ariaInvalidProp === true || ariaInvalidProp === "true"
+
   return (
-    <div data-slot="formatted-input" className={cn(formattedInputVariants({ size }), className)}>
+    <div
+      data-slot="formatted-input"
+      data-invalid={invalid || undefined}
+      className={cn(formattedInputVariants({ size }), className)}
+    >
       {label ? (
         <Label htmlFor={id}>
           {label}
@@ -51,6 +58,8 @@ function FormattedInput({
         </Label>
       ) : null}
       <div
+        data-slot="formatted-input-control"
+        data-invalid={invalid || undefined}
         className={cn(formattedInputControlVariants({ size }), error ? "border-destructive/60" : null, controlClassName)}
         onClick={(event) => {
           if ((event.target as HTMLElement).closest("button")) return
@@ -82,20 +91,35 @@ function FormattedInput({
           {...props}
         />
         {suffix ? (
-          <span data-slot="formatted-input-suffix" className="flex shrink-0 items-center pr-3 font-dotmatrix text-xs text-muted-foreground select-none">
+          <span data-slot="formatted-input-suffix" className="flex shrink-0 items-center pr-3 font-dotmatrix text-xs text-muted-foreground select-none transition-colors duration-150 ease-[var(--ease-snappy)] motion-reduce:transition-none group-focus-within/formatted-input:text-foreground">
             {suffix}
           </span>
         ) : null}
       </div>
-      {error ? (
-        <p id={errorId} role="alert" className="text-xs font-normal text-destructive">
-          {error}
-        </p>
-      ) : hint ? (
-        <p id={hintId} className="text-xs font-normal text-muted-foreground">
-          {hint}
-        </p>
-      ) : null}
+      <div
+        data-slot="formatted-input-message"
+        data-open={message ? true : undefined}
+        data-closed={!message || undefined}
+        aria-hidden={!message || undefined}
+        className={cn(
+          "grid transition-[grid-template-rows,opacity] duration-200 ease-[var(--ease-smooth)] motion-reduce:transition-none",
+          message ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0",
+        )}
+      >
+        <div className="min-h-0 overflow-hidden">
+          {error ? (
+            <p id={errorId} role="alert" className="text-xs font-normal text-destructive">
+              {error}
+            </p>
+          ) : hint ? (
+            <p id={hintId} className="text-xs font-normal text-muted-foreground">
+              {hint}
+            </p>
+          ) : (
+            <span aria-hidden className="block text-xs" />
+          )}
+        </div>
+      </div>
     </div>
   )
 }

@@ -37,6 +37,14 @@ describe("SubNav", () => {
     expect(screen.getByRole("link", { name: "Activity" }).getAttribute("aria-current")).toBeNull()
   })
 
+  it("gives items a 44px touch target with press feedback", () => {
+    render(<Fixture />)
+    const item = screen.getByRole("link", { name: "Activity" })
+    expect(item.className).toContain("pointer-coarse:min-h-11")
+    expect(item.className).toContain("active:opacity-70")
+    expect(item.className).toContain("focus-visible:ring-3")
+  })
+
   it("scrolls its list inside the row and forwards clicks", () => {
     const onClick = vi.fn()
     const { container } = render(<Fixture onClick={onClick} />)

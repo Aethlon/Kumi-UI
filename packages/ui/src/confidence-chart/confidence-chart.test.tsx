@@ -27,6 +27,16 @@ describe("ConfidenceChart", () => {
     expect(screen.getByText(/WIDTH 0\.3/)).toBeTruthy()
   })
 
+  it("clears the readout on blur and restores the hint", () => {
+    render(<ConfidenceChart data={DATA} />)
+    const point = screen.getByRole("button", { name: /Run 5: mean/ })
+    fireEvent.focus(point)
+    expect(screen.getByText(/MEAN 0\.9/)).toBeTruthy()
+    fireEvent.blur(point)
+    expect(screen.queryByText(/MEAN 0\.9/)).toBeNull()
+    expect(screen.getByText(/Hover or focus a point/)).toBeTruthy()
+  })
+
   it("shows the empty label with no data", () => {
     render(<ConfidenceChart data={[]} />)
     expect(screen.getByText("No data to plot yet.")).toBeTruthy()

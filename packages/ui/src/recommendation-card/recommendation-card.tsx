@@ -40,8 +40,9 @@ function Meter({ label, level, barClass }: { label: string; level: Recommendatio
           <span
             key={step}
             aria-hidden
+            style={{ animationDelay: `${(step - 1) * 60}ms` }}
             className={cn(
-              "h-1.5 flex-1 rounded-full transition-colors duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none",
+              "h-1.5 flex-1 rounded-full transition-colors duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none motion-safe:animate-[s02-fade-in_180ms_var(--ease-snappy)_both]",
               step <= filled ? barClass : "bg-muted",
             )}
           />
@@ -80,7 +81,11 @@ function RecommendationCard({
       <div
         data-slot="recommendation-card"
         data-state={state}
-        className={cn(recommendationCardVariants({ variant, size }), "flex-row items-center gap-2.5 py-3", className)}
+        className={cn(
+          recommendationCardVariants({ variant, size }),
+          "motion-safe:animate-[s02-pop-in_220ms_var(--ease-smooth)_both] flex-row items-center gap-2.5 py-3",
+          className,
+        )}
         {...props}
       >
         {accepted ? (
@@ -88,7 +93,10 @@ function RecommendationCard({
         ) : (
           <XCircle size={18} weight="light" aria-hidden className="shrink-0 text-muted-foreground" />
         )}
-        <p className="min-w-0 flex-1 truncate text-sm font-normal text-muted-foreground">
+        <p
+          role="status"
+          className="min-w-0 flex-1 truncate text-sm font-normal text-muted-foreground"
+        >
           {accepted ? "Accepted" : "Dismissed"} ·{" "}
           <span className="text-foreground">{title}</span>
         </p>
@@ -97,7 +105,7 @@ function RecommendationCard({
           variant="ghost"
           size="sm"
           onClick={() => setState("pending")}
-          className="shrink-0 gap-1 text-muted-foreground"
+          className="min-h-11 shrink-0 gap-1 text-muted-foreground sm:min-h-7"
         >
           Undo
           <ArrowRight size={14} weight="light" aria-hidden className="rotate-180" />
@@ -110,7 +118,11 @@ function RecommendationCard({
     <article
       data-slot="recommendation-card"
       data-state="pending"
-      className={cn(recommendationCardVariants({ variant, size }), className)}
+      className={cn(
+        recommendationCardVariants({ variant, size }),
+        "motion-safe:animate-[s02-pop-in_220ms_var(--ease-smooth)_both]",
+        className,
+      )}
       {...props}
     >
       <div className="flex min-w-0 items-start gap-3">
@@ -169,7 +181,7 @@ function RecommendationCard({
             setState("dismissed")
             onDismiss?.()
           }}
-          className="text-muted-foreground"
+          className="min-h-11 text-muted-foreground sm:min-h-7"
         >
           Dismiss
         </Button>
@@ -180,7 +192,7 @@ function RecommendationCard({
             setState("accepted")
             onAccept?.()
           }}
-          className="ml-auto gap-1.5"
+          className="ml-auto min-h-11 gap-1.5 sm:min-h-7"
         >
           Accept recommendation
           <ArrowRight size={14} weight="light" aria-hidden data-icon="inline-end" />

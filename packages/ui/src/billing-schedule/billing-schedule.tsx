@@ -45,12 +45,12 @@ function BillingSchedule({
     >
       <div className="flex flex-wrap items-baseline justify-between gap-2">
         <p className="text-micro">Billing phase</p>
-        <p className="font-dotmatrix text-sm text-foreground tabular-nums">
+        <p aria-live="polite" className="font-dotmatrix text-sm text-foreground tabular-nums">
           ${discountedMonthly.toLocaleString()}/MO · ${contractTotal.toLocaleString()} TOTAL
         </p>
       </div>
 
-      <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+      <div className="grid grid-cols-2 gap-2 max-sm:[&_input]:min-h-11 sm:grid-cols-4">
         <label className="grid gap-1 text-xs text-muted-foreground">
           <span>Start</span>
           <Input type="date" value={startDate} onChange={(e) => setStartDate(e.target.value)} className="font-dotmatrix text-xs" />
@@ -73,7 +73,7 @@ function BillingSchedule({
         {products.map((product) => (
           <li
             key={product.id}
-            className="flex flex-wrap items-center justify-between gap-2 rounded-lg bg-muted/40 px-3 py-2 text-xs"
+            className="flex flex-wrap items-center justify-between gap-2 rounded-lg bg-muted/40 px-3 py-2 text-xs transition-colors duration-150 ease-[var(--ease-snappy)] motion-reduce:transition-none hover:bg-muted/60 focus-within:bg-muted/60"
           >
             <div className="min-w-0 flex-1">
               <p className="truncate text-foreground">{product.name}</p>
@@ -85,6 +85,7 @@ function BillingSchedule({
               <Button
                 size="icon-xs"
                 variant="ghost"
+                className="size-11 shrink-0 touch-manipulation active:scale-[0.98] sm:size-6"
                 aria-label={`Decrease ${product.name}`}
                 onClick={() =>
                   setProducts((prev) =>
@@ -96,12 +97,13 @@ function BillingSchedule({
               >
                 -
               </Button>
-              <span className="w-7 text-center font-dotmatrix text-foreground tabular-nums">
+              <span key={product.qty} className="s02-pop-in inline-block w-7 text-center font-dotmatrix text-foreground tabular-nums motion-reduce:animate-none">
                 {product.qty}
               </span>
               <Button
                 size="icon-xs"
                 variant="ghost"
+                className="size-11 shrink-0 touch-manipulation active:scale-[0.98] sm:size-6"
                 aria-label={`Increase ${product.name}`}
                 onClick={() =>
                   setProducts((prev) =>

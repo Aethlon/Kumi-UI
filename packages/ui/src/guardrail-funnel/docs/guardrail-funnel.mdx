@@ -49,6 +49,12 @@ export default function GuardrailFunnelDemo() {
 - prefers-reduced-motion is honoured globally, so motion collapses for users who request it.
 - Transitions are eased tweens only — never spring physics.
 
+## Motion & touch
+
+- Stages stage in once with `s02-list-in` (≤300ms); funnel and passed/blocked segment widths tween 500ms `--ease-smooth` with a 60ms stagger capped at 240ms, collapsing under `prefers-reduced-motion`.
+- `--brand` fills the passed segment and `--rx-rose` hatching marks blocked — always beside the printed "passed"/"blocked" counts, never colour alone.
+- The example autoplays a calm 2.6s cycle through low/mid/high block-rate days, pauses on hover/focus, hands over permanently on interaction, and stays static under reduced motion.
+
 ## When to use
 
 - What the agent knows, spends and retrieves.

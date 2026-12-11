@@ -86,7 +86,7 @@ function NlQueryBar({
         <p
           data-slot="nl-query-readout"
           aria-live="polite"
-          className="mt-2.5 flex min-w-0 items-center gap-2 text-sm font-normal text-foreground"
+          className="s02-pop-in mt-2.5 flex min-w-0 items-center gap-2 text-sm font-normal text-foreground"
         >
           <Sparkle size={14} weight="light" aria-hidden className="shrink-0 text-rx-sky" />
           <span className="truncate">{submittedQuery}</span>

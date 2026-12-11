@@ -20,6 +20,9 @@ describe("ComponentTree", () => {
     expect(screen.getByText("×2")).toBeTruthy()
     expect(onSelectNode).toHaveBeenCalled()
     expect(screen.getByText("CheckoutPage")).toBeTruthy()
+    expect(screen.getByRole("treeitem", { name: /App/ }).getAttribute("aria-expanded")).toBe("true")
+    expect(screen.getByRole("treeitem", { name: /App/ }).getAttribute("data-open")).toBe("true")
+    expect(screen.getByRole("treeitem", { name: /App/ }).className).toContain("min-h-11")
   })
 
   it("arrow keys move between component rows", () => {

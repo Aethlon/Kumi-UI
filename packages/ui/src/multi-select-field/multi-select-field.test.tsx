@@ -33,6 +33,22 @@ describe("MultiSelectField", () => {
     expect(onValueChange).toHaveBeenCalledWith([])
   })
 
+  it("gives the trigger a 44px touch target and pops the count readout", () => {
+    render(
+      <MultiSelectField
+        label="Project tags"
+        defaultValue={["design", "ai"]}
+      />,
+    )
+    const trigger = screen.getByRole("button", { name: /Project tags: 2 selected/ })
+    expect(trigger.className).toContain("min-h-11")
+    expect(trigger.className).toContain("active:scale-[0.98]")
+    const readout = screen.getByText(/2 SELECTED/).closest('[data-slot="multi-select-field-readout"]') as HTMLElement
+    expect(readout).toBeTruthy()
+    expect(readout.getAttribute("data-count")).toBe("2")
+    expect(readout.className).toContain("s02-pop-in")
+  })
+
   it("shows the placeholder trigger when empty and exposes variants", () => {
     render(<MultiSelectField label="Project tags" placeholder="Pick tags" />)
     expect(screen.getByRole("button", { name: /Pick tags/ })).toBeTruthy()

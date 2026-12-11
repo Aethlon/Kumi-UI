@@ -21,6 +21,23 @@ describe("asset-list", () => {
     expect(screen.getByText(/2 selected/)).toBeTruthy()
   })
 
+  it("marks the toggled row data-selected and stages rows in", () => {
+    const { container } = render(<Example />)
+    const rows = [...container.querySelectorAll('[data-slot="asset-list-row"]')]
+    expect(container.querySelector("ul")?.className).toContain("s02-list-in")
+    expect(rows[1]?.getAttribute("data-selected")).toBeNull()
+    fireEvent.click(screen.getByRole("checkbox", { name: /Select launch-cut/ }))
+    expect(rows[1]?.getAttribute("data-selected")).toBe("true")
+  })
+
+  it("living example is static under reduced motion and hands over on pointer interaction", () => {
+    const { container } = render(<Example />)
+    const stage = container.querySelector("[data-autoplay]")
+    expect(stage?.getAttribute("data-autoplay")).toBe("static")
+    fireEvent.pointerDown(stage as Element)
+    expect(stage?.getAttribute("data-autoplay")).toBe("handed-over")
+  })
+
   it("renders an empty state", () => {
     render(<AssetList assets={[]} />)
     expect(screen.getByText("No assets yet")).toBeTruthy()

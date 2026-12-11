@@ -45,6 +45,11 @@ export default function Demo() {
 - Filter chips use `aria-pressed` semantics and full keyboard focus rings.
 - Status states combine clear text labels (`Done`, `Running`, `Failed`) with semantic `--rx-*` indicators.
 
+## Motion & examples
+
+- Rows are at least 44px tall with a 120–150ms press tween; a running row's dot breathes calmly and collapses under reduced motion.
+- Filtering re-staggers the visible rows once (≤300ms). The example cycles the selection every 2.6s, pausing on hover/focus and handing over permanently on first interaction; it stays static under reduced motion.
+
 ## Related
 
 - `generation-grid` for visual gallery output of historical runs.

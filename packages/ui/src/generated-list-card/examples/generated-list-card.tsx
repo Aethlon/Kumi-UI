@@ -1,7 +1,6 @@
 import * as React from "react"
 
 import { GeneratedListCard, type GeneratedListItem } from "@kumi/ui/generated-list-card"
-import { Button } from "@kumi/ui/button"
 
 interface ListSet {
   title: string
@@ -49,31 +48,85 @@ const SETS: ListSet[] = [
   },
 ]
 
+/* Living preview: a calm autoplay of the primary state change. It pauses on
+   hover/focus, hands over permanently on the first user interaction, and
+   stays static under prefers-reduced-motion. */
+function useLivingLoop(step: () => void, intervalMs = 2600) {
+  const stepRef = React.useRef(step)
+  stepRef.current = step
+  const [paused, setPaused] = React.useState(false)
+  const [engaged, setEngaged] = React.useState(false)
+  const [reduced, setReduced] = React.useState(false)
+
+  React.useEffect(() => {
+    const query = window.matchMedia?.("(prefers-reduced-motion: reduce)")
+    if (!query) return
+    const sync = () => setReduced(query.matches)
+    sync()
+    query.addEventListener?.("change", sync)
+    return () => query.removeEventListener?.("change", sync)
+  }, [])
+
+  React.useEffect(() => {
+    if (paused || engaged || reduced) return
+    const timer = window.setInterval(() => stepRef.current(), intervalMs)
+    return () => window.clearInterval(timer)
+  }, [paused, engaged, reduced, intervalMs])
+
+  const handOver = () => setEngaged(true)
+
+  return {
+    handOver,
+    loopProps: {
+      "data-autoplay": engaged ? "handed-over" : reduced ? "static" : paused ? "paused" : "on",
+      onPointerEnter: () => setPaused(true),
+      onPointerLeave: () => setPaused(false),
+      onFocusCapture: () => setPaused(true),
+      onBlurCapture: () => setPaused(false),
+      onPointerDown: handOver,
+      onKeyDown: (event: React.KeyboardEvent) => {
+        if (event.key !== "Tab") handOver()
+      },
+    },
+  }
+}
+
 function GeneratedListCardExample() {
   const [setIndex, setSetIndex] = React.useState(0)
   const [checkedIds, setCheckedIds] = React.useState<string[]>(["passport"])
-  const [showEmpty, setShowEmpty] = React.useState(false)
   const [action, setAction] = React.useState("")
 
   const set = SETS[setIndex]
 
-  function regenerate() {
+  function advance() {
     setSetIndex((index) => (index + 1) % SETS.length)
     setCheckedIds([])
-    setShowEmpty(false)
+  }
+
+  const loop = useLivingLoop(advance)
+
+  function regenerate() {
+    loop.handOver()
+    advance()
     setAction("Regenerated — new set staggered in")
   }
 
   return (
-    <div className="flex w-full max-w-md min-w-0 flex-col gap-3">
+    <div {...loop.loopProps} className="flex w-full max-w-md min-w-0 flex-col gap-3">
       <GeneratedListCard
         title={set.title}
         badgeLabel="Generated"
         tone={set.tone}
-        items={showEmpty ? [] : set.items}
+        items={set.items}
         checkedIds={checkedIds}
-        onCheckedChange={(_item, _checked, next) => setCheckedIds(next)}
-        onCopyAll={(labels) => setAction(`Copied ${labels.length} item${labels.length === 1 ? "" : "s"} — checked first, else all`)}
+        onCheckedChange={(_item, _checked, next) => {
+          loop.handOver()
+          setCheckedIds(next)
+        }}
+        onCopyAll={(labels) => {
+          loop.handOver()
+          setAction(`Copied ${labels.length} item${labels.length === 1 ? "" : "s"} — checked first, else all`)
+        }}
         onRegenerate={regenerate}
         model="Kumi-1"
         tokens={set.tokens}
@@ -81,23 +134,6 @@ function GeneratedListCardExample() {
         generation={setIndex + 1}
         cycleKey={setIndex}
       />
-      <div className="flex flex-wrap items-center gap-2">
-        <Button type="button" size="sm" variant="secondary" onClick={regenerate}>
-          Next set
-        </Button>
-        <Button type="button" size="sm" variant="ghost" onClick={() => setCheckedIds([])}>
-          Clear checks
-        </Button>
-        <Button
-          type="button"
-          size="sm"
-          variant="ghost"
-          aria-pressed={showEmpty}
-          onClick={() => setShowEmpty((value) => !value)}
-        >
-          {showEmpty ? "Show items" : "Empty state"}
-        </Button>
-      </div>
       <p aria-live="polite" className="min-h-5 font-dotmatrix text-xs text-muted-foreground">
         {action ? action.toUpperCase() : "CHECK ROWS, COPY ALL, OR REGENERATE FOR THE NEXT SET"}
       </p>

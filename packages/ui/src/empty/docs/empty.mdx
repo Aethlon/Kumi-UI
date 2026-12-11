@@ -69,3 +69,7 @@ export default function EmptyDemo() {
 
 - [`error-state`](#/docs/error-state) — Error state
 - [`marker`](#/docs/marker) — Marker
+
+## Interaction upgrade
+
+- `EmptyAction` is a 44px target with press feedback and the shell tweens colour at 200ms snappy. The example autoplays empty-state scenarios every 2.6s, pauses on hover/focus, and stays static under reduced motion.

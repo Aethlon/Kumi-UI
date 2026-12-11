@@ -138,6 +138,8 @@ function KnowledgeGraph({
   return (
     <div
       data-slot="knowledge-graph"
+      data-active-node={activeId ?? undefined}
+      data-kind-filter={kindFilter ?? undefined}
       className={cn(knowledgeGraphVariants({ variant, size }), className)}
       {...props}
     >
@@ -156,6 +158,7 @@ function KnowledgeGraph({
             variant={kindFilter === null ? "secondary" : "ghost"}
             aria-pressed={kindFilter === null}
             onClick={() => setKindFilter(null)}
+            className="min-h-11"
           >
             All kinds
           </Button>
@@ -167,6 +170,7 @@ function KnowledgeGraph({
               variant={kindFilter === kind ? "secondary" : "ghost"}
               aria-pressed={kindFilter === kind}
               onClick={() => setKindFilter(kindFilter === kind ? null : kind)}
+              className="min-h-11"
             >
               <span
                 aria-hidden
@@ -188,7 +192,7 @@ function KnowledgeGraph({
               viewBox={`0 0 ${WIDTH} ${HEIGHT}`}
               role="img"
               aria-label={`${title}: ${nodes.length} nodes and ${edges.length} labeled relations across ${kinds.length} kinds`}
-              className="h-auto min-w-[30rem] w-full"
+              className="h-auto min-w-[30rem] w-full motion-safe:s02-dialog-in"
             >
               {edges.map((edge, index) => {
                 const from = byId.get(edge.source)
@@ -243,7 +247,7 @@ function KnowledgeGraph({
                       aria-pressed={
                         entry.node.id === (selectedId !== undefined ? selectedId : internalId)
                       }
-                      className="cursor-pointer outline-none"
+                      className="cursor-pointer outline-none focus-visible:[stroke:var(--ring)] focus-visible:[stroke-width:2px]"
                       onMouseEnter={() => setHoveredId(entry.node.id)}
                       onFocus={() => setHoveredId(entry.node.id)}
                       onBlur={() => setHoveredId(null)}
@@ -284,7 +288,7 @@ function KnowledgeGraph({
 
           <div aria-live="polite" className="min-h-10">
             {active ? (
-              <div className="grid gap-1">
+              <div key={active.node.id} className="grid gap-1 motion-safe:s02-dialog-in">
                 <p className="flex flex-wrap items-baseline gap-x-2.5 gap-y-0.5">
                   <span className="text-sm font-normal text-foreground">{active.node.label}</span>
                   <span className="font-dotmatrix text-xs text-brand uppercase">
@@ -301,7 +305,7 @@ function KnowledgeGraph({
               </div>
             ) : (
               <p className="text-xs font-normal text-muted-foreground">
-                Hover a node or pick a kind to isolate part of the graph.
+                Hover, focus, or pick a node — or choose a kind to isolate part of the graph.
               </p>
             )}
           </div>

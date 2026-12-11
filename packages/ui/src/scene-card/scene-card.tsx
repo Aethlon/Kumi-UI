@@ -68,7 +68,7 @@ function SceneCard({
           <MapPin size={16} weight="light" aria-hidden className="shrink-0 text-muted-foreground" />
           <span className="truncate text-sm font-normal text-foreground">{location}</span>
         </span>
-        <span className={cn(sceneCardStatusVariants({ status }))}>
+        <span data-slot="scene-card-status" className={cn(sceneCardStatusVariants({ status }))}>
           <span aria-hidden="true" className={cn("size-1.5 rounded-full", STATUS_DOT[status])} />
           {STATUS_LABEL[status]}
         </span>
@@ -131,7 +131,7 @@ function SceneCard({
           className="focus-visible:ring-3 focus-visible:ring-ring/50"
         >
           {actionLabel}
-          <ArrowRight size={16} weight="light" aria-hidden />
+          <ArrowRight size={16} weight="light" aria-hidden data-icon="inline-end" />
         </Button>
       </footer>
     </article>

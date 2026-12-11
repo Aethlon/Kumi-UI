@@ -36,10 +36,10 @@ import { WordCloud } from "@kumi/ui/word-cloud"
 ## Motion
 
 - **Split Text entrance**: words settle from a short blur/offset one after the
-  other, ordered by weight (heaviest first) with the stagger capped so large
-  clouds never drag. The flex layout is reserved from the first frame - only
-  `transform`, `opacity` and `filter` animate. The entrance replays only when
-  the word set changes, not on selection.
+  other, ordered by weight (heaviest first) with the stagger capped at 240ms
+  (300ms tween) so large clouds never drag. The flex layout is reserved from
+  the first frame - only `transform`, `opacity` and `filter` animate. The
+  entrance replays only when the word set changes, not on selection.
 - **Shiny Text**: the selected word runs a one-shot sheen sweep across its
   glyphs (a brand-to-foreground gradient clipped to the text) before settling
   on brand with its underline.
@@ -52,7 +52,8 @@ import { WordCloud } from "@kumi/ui/word-cloud"
 
 - Every word is a button with an `aria-label` of "text, weight N" - weight is never conveyed by size alone. Selection exposes `aria-pressed` and the readout is `aria-live="polite"`.
 - The group label names the word count and the most frequent term.
-- Hover lift is an eased snappy tween, disabled under reduced motion.
+- Hover lift is an eased snappy tween with an identical focus-visible equivalent, disabled under reduced motion. Every word is a 44px-tall target with an eased press scale.
+- The living example walks the selection every 2.6s, pauses on hover/focus, hands over permanently on the first pick, and stays static under reduced motion.
 
 ## When to use
 

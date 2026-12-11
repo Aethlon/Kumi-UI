@@ -24,6 +24,16 @@ describe("TelemetryCard", () => {
     expect(screen.getByRole("meter", { name: "CPU load" })).toBeTruthy()
   })
 
+  it("sizes the pause control for touch and tweens the status dot", () => {
+    const { container } = render(<TelemetryCard label="CPU load" value={42} />)
+    const toggle = screen.getByRole("button", { name: "Pause updates" })
+    expect(toggle.className).toContain("size-11")
+    expect(toggle.className).toContain("active:scale-[0.98]")
+    const dot = container.querySelector("[data-telemetry-dot]")
+    expect(dot?.className).toContain("transition-colors")
+    expect(screen.getByText("Live")).toBeTruthy()
+  })
+
   it("ticks, reports onTick and crosses into Warning", () => {
     const onTick = vi.fn()
     render(<TelemetryCard label="CPU load" value={86} unit="%" warnAt={85} onTick={onTick} />)

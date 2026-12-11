@@ -36,4 +36,21 @@ describe("DateField", () => {
     expect(input.getAttribute("aria-invalid")).toBeFalsy()
     expect(onValueChange).toHaveBeenCalledWith("2026-12-10")
   })
+
+  it("stages the hint reveal, keeps a 44px group, and names the valid state in text", () => {
+    const { container } = render(<DateField label="Start date" defaultValue="2026-12-10" hint="First day." />)
+    const message = container.querySelector('[data-slot="date-field-message"]') as HTMLElement
+    expect(message.getAttribute("data-open")).toBe("true")
+    expect(message.className).toContain("[grid-template-rows:1fr]")
+    expect(container.innerHTML).toContain("min-h-11")
+    expect(screen.getByText("Valid date")).toBeTruthy()
+  })
+
+  it("opens the message region for the error after blur", () => {
+    const { container } = render(<DateField label="Start date" required />)
+    fireEvent.blur(screen.getByLabelText(/Start date/))
+    const message = container.querySelector('[data-slot="date-field-message"]') as HTMLElement
+    expect(message.getAttribute("data-open")).toBe("true")
+    expect(message.innerHTML).toContain("bg-rx-rose")
+  })
 })

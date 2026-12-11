@@ -56,9 +56,10 @@ function CronCard({
         </p>
         <div className="flex shrink-0 items-center gap-1.5">
           <Badge
+            key={enabled ? "enabled" : "paused"}
             variant="outline"
             className={cn(
-              "font-dotmatrix text-xs",
+              "s02-pop-in font-dotmatrix text-xs transition-colors duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none",
               enabled ? "text-rx-emerald" : "text-muted-foreground",
             )}
           >
@@ -68,6 +69,7 @@ function CronCard({
             <Button
               type="button"
               size="icon-sm"
+              className="min-h-11 min-w-11"
               variant="ghost"
               aria-label={enabled ? `Pause ${label}` : `Resume ${label}`}
               aria-pressed={!enabled}
@@ -84,11 +86,11 @@ function CronCard({
       </div>
 
       {fields.length === 5 ? (
-        <div className="grid grid-cols-5 gap-1.5" aria-label={`Cron expression ${expression}`}>
+        <div className={cn("grid grid-cols-5 gap-1.5 transition-opacity duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none", !enabled && "opacity-60")} aria-label={`Cron expression ${expression}`}>
           {fields.map((field, index) => (
             <div
               key={`${FIELD_LABELS[index]}-${index}`}
-              className="flex min-w-0 flex-col items-center gap-0.5 rounded-lg border border-border/35 bg-muted/50 px-1 py-1.5"
+              className="flex min-w-0 flex-col items-center gap-0.5 rounded-lg border border-border/35 bg-muted/50 px-1 py-1.5 transition-colors duration-150 ease-[var(--ease-snappy)] motion-reduce:transition-none"
             >
               <span className="max-w-full truncate font-dotmatrix text-xs text-foreground tabular-nums">
                 {field}

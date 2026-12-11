@@ -111,17 +111,41 @@ describe("WidgetBlock", () => {
     ).toBe(true)
   })
 
-  it("example: density switch and menu action update the widget", () => {
+  it("keeps the printed status word visible at 390px with a calm live dot", () => {
+    const { container } = render(
+      <WidgetBlock title="Signups" status="live" statusLabel="Live">
+        body
+      </WidgetBlock>,
+    )
+
+    const badge = screen.getByText("Live")
+    expect(badge.className.split(/\s+/)).not.toContain("hidden")
+    expect(badge.className).toContain("inline-flex")
+    expect(badge.className).toContain("font-dotmatrix")
+    expect(
+      container.querySelector('[data-slot="widget-block-status"]')?.textContent,
+    ).toContain("Live")
+    const dot = container.querySelector(
+      '[data-slot="widget-block-status"] > span[aria-hidden="true"]',
+    )
+    expect(dot?.className).toContain("s02-breathe")
+    expect(dot?.className).toContain("bg-rx-emerald")
+    const trigger = screen.queryByRole("button", { name: /actions/i })
+    expect(trigger).toBeNull()
+  })
+
+  it("example: starts live in the reduced-motion static state and the menu pauses it", () => {
     const { container } = render(<WidgetBlockExample />)
     const root = container.querySelector('[data-slot="widget-block"]')
+    const shell = container.querySelector("[data-autoplay]") as HTMLElement
 
-    fireEvent.click(screen.getByRole("button", { name: "compact" }))
-    expect(root?.getAttribute("data-size")).toBe("compact")
-    expect(root?.className).toContain("p-3")
-
-    fireEvent.click(screen.getByRole("button", { name: "wide" }))
-    expect(root?.getAttribute("data-size")).toBe("wide")
+    expect(shell.getAttribute("data-autoplay")).toBe("static")
+    expect(root?.getAttribute("data-size")).toBe("default")
     expect(screen.getByText(/LIVE · UPDATED 08:42/)).toBeTruthy()
+    expect(root?.getAttribute("data-status")).toBe("live")
+
+    fireEvent.pointerDown(shell)
+    expect(shell.getAttribute("data-autoplay")).toBe("handed-over")
 
     fireEvent.click(screen.getByRole("button", { name: "Signups actions" }))
     fireEvent.click(screen.getByRole("menuitem", { name: /pause updates/i }))

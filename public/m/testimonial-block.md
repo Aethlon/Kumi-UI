@@ -55,7 +55,7 @@ A dotmatrix summary (`4.7 AVG · 3 RATINGS`) appears beside the heading whenever
 - **Columns** — `"1"`, `"2"`, or `"3"`; only applies in `grid` layout.
 - **Highlighted card** — pass `highlightedId` to feature one quote. The featured card gets a brand hairline, a tinted surface, and a "Featured" badge in place of its tag.
 
-Cards are matte `bg-card` surfaces with a `/35` hairline and `rounded-2xl` corners. They lift slightly on hover (`motion-safe` only) with an eased snappy tween.
+Cards are matte `bg-card` surfaces with a `/35` hairline and `rounded-2xl` corners. They stage in once with `s02-list-in` (≤300ms stagger) and tween border/background with an eased snappy transition when the featured card changes; there is no hover lift on these non-interactive cards.
 
 ## Accessibility
 
@@ -63,7 +63,7 @@ Cards are matte `bg-card` surfaces with a `/35` hairline and `rounded-2xl` corne
 - Quotes use `<blockquote>` inside `<figure>`, with the author row in `<figcaption>`, so assistive tech announces quote and attribution together.
 - Star rows are `role="img"` with a text label such as "4 out of 5 stars from Priya Nair"; the glyphs themselves are hidden. Filled stars use the phosphor `fill` weight, empty stars `light`.
 - Avatar images are decorative (`alt=""`) because the author's name is adjacent text; initials render underneath when no image is supplied or it fails.
-- The block itself has no interactive elements, so there is no keyboard contract to operate. Hover motion collapses under `prefers-reduced-motion`.
+- The block itself has no interactive elements, so there is no keyboard contract to operate. Entrance and highlight motion collapse to the instant end state under `prefers-reduced-motion`. The example autoplays the featured card on a calm 2.6s loop, pauses on hover/focus, hands over permanently on interaction, and stays static under reduced motion.
 
 ## Do / Don't
 

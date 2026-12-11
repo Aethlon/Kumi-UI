@@ -81,7 +81,7 @@ function RegexTester({
           <Input
             value={pattern}
             onChange={(event) => setPattern(event.target.value)}
-            className="font-dotmatrix text-xs"
+            className="min-h-11 font-dotmatrix text-xs"
             aria-invalid={result.error ? true : undefined}
             placeholder="Regular expression…"
           />
@@ -104,7 +104,7 @@ function RegexTester({
                 title={option.label}
                 onClick={() => toggleFlag(option.flag)}
                 className={cn(
-                  "min-w-7 font-dotmatrix text-xs lowercase",
+                  "min-h-11 min-w-11 font-dotmatrix text-xs lowercase active:scale-[0.98] motion-reduce:active:scale-100",
                   active && "text-foreground",
                 )}
               >
@@ -125,7 +125,7 @@ function RegexTester({
 
       <div className="rounded-xl bg-card p-4 shadow-[var(--shadow-card)]">
         <div className="flex flex-wrap items-center justify-between gap-2 pb-2.5">
-          <p className="font-dotmatrix text-xs text-muted-foreground tabular-nums">
+          <p aria-live="polite" className="font-dotmatrix text-xs text-muted-foreground tabular-nums">
             {result.matches.length}{" "}
             {result.matches.length === 1 ? "MATCH" : "MATCHES"}
             {result.matches.length > 0
@@ -141,7 +141,7 @@ function RegexTester({
         </p>
 
         {result.matches.length > 0 ? (
-          <ul className="mt-3 flex flex-wrap gap-1.5 border-t border-border/30 pt-3">
+          <ul className="s02-list-in mt-3 flex flex-wrap gap-1.5 border-t border-border/30 pt-3">
             {result.matches.slice(0, 8).map((match, index) => {
               const start = match.index ?? 0
               return (

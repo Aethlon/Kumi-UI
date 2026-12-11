@@ -30,7 +30,8 @@ Method badges are toned (GET emerald, POST sky, PUT amber, PATCH violet, DELETE 
 ## Accessibility
 
 - Filters and row actions are real buttons with `aria-pressed`/`aria-label` and visible focus rings (`focus-visible:ring-3 focus-visible:ring-ring/50`).
-- Tables/lists scroll inside the panel (horizontal on narrow screens) so they stay usable at 390px.
+- Tables/lists scroll inside the panel (horizontal on narrow screens, `overscroll-contain`) so they stay usable at 390px; the URL column narrows first instead of pushing the panel out.
+- Rows are keyboard-selectable (`Tab` to a row, `Enter`/`Space` to select) with a visible focus ring, and the copied check pops in when a URL is copied. The footer count is a polite live region.
 - Motion is a 150ms eased color tween and collapses under `prefers-reduced-motion`.
 
 ## Do / Don't

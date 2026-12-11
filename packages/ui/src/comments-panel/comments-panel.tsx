@@ -28,7 +28,7 @@ const KIND_LABEL: Record<CommentKind, string> = {
 
 const KIND_BADGE_CLASS: Record<CommentKind, string | undefined> = {
   comment: undefined,
-  question: "bg-muted text-muted-foreground",
+  question: "bg-rx-amber/15 text-rx-amber border-rx-amber/30",
   edit: "bg-brand/10 text-brand",
 }
 
@@ -97,7 +97,7 @@ function CommentsPanel({
       data-slot="comments-panel"
       aria-label={title}
       className={cn(
-        "flex w-full max-w-md flex-col gap-3 rounded-2xl bg-card p-4 shadow-[var(--shadow-card)]",
+        "flex w-full max-w-md flex-col gap-3 rounded-2xl bg-card p-4 shadow-[var(--shadow-card)] motion-safe:s02-dialog-in",
         className,
       )}
     >
@@ -122,10 +122,10 @@ function CommentsPanel({
               aria-pressed={active}
               onClick={() => setFilter(tab.value)}
               className={cn(
-                "inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-sm font-normal whitespace-nowrap outline-none select-none focus-visible:ring-3 focus-visible:ring-ring/50",
+                "inline-flex min-h-11 items-center gap-1.5 rounded-full px-3.5 py-1.5 text-sm font-normal whitespace-nowrap transition-[background-color,color,transform] duration-150 ease-[var(--ease-snappy)] outline-none select-none motion-reduce:transition-none focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-[0.97] sm:min-h-9",
                 active
                   ? "bg-card text-foreground shadow-[var(--shadow-surface)]"
-                  : "text-muted-foreground transition-colors duration-200 ease-[var(--ease-snappy)] hover:text-foreground",
+                  : "text-muted-foreground hover:text-foreground",
               )}
             >
               {tab.label}
@@ -142,7 +142,7 @@ function CommentsPanel({
         })}
       </div>
 
-      <div className="flex flex-col gap-1">
+      <div key={filter} aria-live="polite" className="s02-list-in flex flex-col gap-1">
         {visible.length === 0 ? (
           <p className="py-4 text-center text-sm font-normal text-muted-foreground">
             {filter === "questions"
@@ -160,7 +160,7 @@ function CommentsPanel({
                 data-slot="comments-panel-row"
                 data-resolved={resolved || undefined}
                 className={cn(
-                  "flex items-start gap-2.5 rounded-xl px-2 py-2 transition-opacity duration-[var(--duration-layout)] ease-[var(--ease-smooth)] hover:bg-muted/40",
+                  "flex items-start gap-2.5 rounded-xl px-2 py-2 transition-[background-color,opacity] duration-[var(--duration-layout)] ease-[var(--ease-smooth)] motion-reduce:transition-none hover:bg-muted/40",
                   resolved && "opacity-60",
                 )}
               >
@@ -200,6 +200,7 @@ function CommentsPanel({
                         size="xs"
                         onClick={() => resolve(comment.id)}
                         aria-label={`Resolve comment by ${comment.author}`}
+                        className="min-h-11 sm:min-h-9"
                       >
                         Resolve
                       </Button>

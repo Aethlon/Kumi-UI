@@ -53,7 +53,10 @@ function HighlightsCard({
           {emptyMessage}
         </p>
       ) : (
-        <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-3">
+        <div
+          key={stats.map((stat) => `${stat.id}:${String(stat.value)}`).join("|")}
+          className="s02-list-in mt-4 grid grid-cols-1 gap-4 sm:grid-cols-3"
+        >
           {stats.map((stat) => {
             const DirectionIcon =
               stat.deltaDirection === "up"
@@ -79,6 +82,11 @@ function HighlightsCard({
                       className="gap-0.5 font-dotmatrix text-[0.65rem] tabular-nums"
                     >
                       <DirectionIcon size={12} weight="light" aria-hidden />
+                      {stat.deltaDirection ? (
+                        <span className="sr-only">
+                          Trend {stat.deltaDirection === "up" ? "up" : stat.deltaDirection === "down" ? "down" : "flat"}:
+                        </span>
+                      ) : null}
                       {stat.delta}
                     </Badge>
                   ) : null}

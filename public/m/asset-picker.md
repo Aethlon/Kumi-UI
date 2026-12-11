@@ -28,6 +28,7 @@ A searchable, multi-select asset browser: filter by name/kind/size, tick asset c
 ## Motion
 
 - Card and button transitions are eased (`--ease-snappy`) and collapse under `prefers-reduced-motion`.
+- Filtered results enter once as a staged list (`s02-list-in`, ≤300ms total); the results region scrolls on its own (`overscroll-contain`, capped height) so the footer count and Confirm stay put at 390px.
 
 ## Do / don't
 

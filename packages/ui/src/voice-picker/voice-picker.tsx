@@ -138,7 +138,7 @@ function VoicePicker({
             placeholder={searchPlaceholder}
             aria-label="Search voices"
             disabled={disabled}
-            className="pl-9 [&::-webkit-search-cancel-button]:hidden"
+            className="min-h-11 pl-9 sm:min-h-9 [&::-webkit-search-cancel-button]:hidden"
           />
         </div>
       ) : null}
@@ -225,7 +225,7 @@ function VoicePicker({
                     }
                     onClick={() => togglePreview(voice.id)}
                     className={cn(
-                      "shrink-0",
+                      "min-h-11 min-w-11 shrink-0 sm:min-h-9 sm:min-w-9",
                       speaking
                         ? "text-brand hover:text-brand"
                         : "text-muted-foreground",
@@ -245,8 +245,13 @@ function VoicePicker({
       )}
 
       {selectedVoice ? (
-        <p className="px-1 font-dotmatrix text-[0.65rem] text-muted-foreground">
-          SELECTED / {selectedVoice.name.toUpperCase()}
+        <p
+          aria-live="polite"
+          className="px-1 font-dotmatrix text-[0.65rem] text-muted-foreground"
+        >
+          <span key={selectedVoice.id} className="s02-overlay-in">
+            SELECTED / {selectedVoice.name.toUpperCase()}
+          </span>
         </p>
       ) : null}
     </div>

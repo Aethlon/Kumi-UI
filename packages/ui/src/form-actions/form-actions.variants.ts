@@ -12,7 +12,8 @@ export const formActionsVariants = cva(
       variant: {
         default: "border-t border-border/35 pt-4",
         quiet: "",
-        sticky: "sticky bottom-0 border-t border-border/35 bg-card py-3",
+        sticky:
+          "sticky bottom-0 border-t border-border/35 bg-card pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]",
       },
     },
     defaultVariants: { align: "end", variant: "default" },

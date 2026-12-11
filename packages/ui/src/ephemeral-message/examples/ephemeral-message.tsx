@@ -1,6 +1,5 @@
 import * as React from "react"
 
-import { Button } from "@kumi/ui/button"
 import { EphemeralMessage } from "@kumi/ui/ephemeral-message"
 
 export default function EphemeralMessageDemo() {
@@ -40,21 +39,11 @@ export default function EphemeralMessageDemo() {
       <p className="text-sm font-normal text-foreground">
         The deploy finished and the preview is live.
       </p>
-      <EphemeralMessage key={round} durationMs={4000} onExpire={() => setExpired(true)}>
-        Link copied — preview-kumi.app/ship-24
-      </EphemeralMessage>
-      <Button
-        variant="ghost"
-        size="sm"
-        onClick={() => {
-          setStopped(true)
-          setExpired(false)
-          setRound((value) => value + 1)
-        }}
-        className="w-fit"
-      >
-        Show again
-      </Button>
+      <div className="min-h-11">
+        <EphemeralMessage key={round} durationMs={4000} onExpire={() => setExpired(true)}>
+          Link copied — preview-kumi.app/ship-24
+        </EphemeralMessage>
+      </div>
       <p className="text-xs font-normal text-muted-foreground">
         Hold the note to pause it; drag sideways past the threshold to dismiss
         early. Below the threshold it snaps back.

@@ -56,6 +56,8 @@ export default function NavigationMenuDemo() {
 
 ## Motion
 
+- Panels stage in with `data-open:s02-menu-in` and leave through `data-closed:s02-menu-out` (mounted through the exit, then inert); items stagger with `s02-list-in`, and the panel closes on Escape, focus-out, mouse-leave and outside press.
+
 - Selection indicators glide with the layout duration (450ms, ease-smooth); hover shifts are a few pixels at most.
 - Panels expand via grid-template-rows so content height animates without jumps.
 - prefers-reduced-motion is honoured globally, so motion collapses for users who request it.

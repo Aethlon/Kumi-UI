@@ -31,11 +31,24 @@ describe("AlertRuleCard", () => {
     expect(screen.getByText(/will not fire/)).toBeTruthy()
   })
 
+  it("stages the paused note in with a grid-rows tween", () => {
+    const { container } = render(<AlertRuleCard title="High p95 latency" />)
+    const note = container.querySelector('[data-slot="alert-rule-card-paused-note"]')
+    expect(note?.className).toContain("grid-rows-[0fr]")
+    expect(note?.className).toContain("transition-[grid-template-rows,opacity]")
+    fireEvent.click(screen.getByRole("switch", { name: "Enable rule: High p95 latency" }))
+    expect(note?.className).toContain("grid-rows-[1fr]")
+    expect(note?.className).toContain("opacity-100")
+  })
+
   it("toggles the controlled leg in the example", () => {
-    render(<AlertRuleCardExample />)
+    const { container } = render(<AlertRuleCardExample />)
+    const stage = container.querySelector("[data-autoplay]")
+    expect(["on", "static"]).toContain(stage?.getAttribute("data-autoplay"))
     const control = screen.getByRole("switch", { name: "Enable rule: High p95 latency" })
     fireEvent.click(control)
     expect(control.getAttribute("aria-checked")).toBe("false")
     expect(screen.getAllByText("PAUSED").length).toBeGreaterThanOrEqual(1)
+    expect(stage?.getAttribute("data-autoplay")).toBe("handed-over")
   })
 })

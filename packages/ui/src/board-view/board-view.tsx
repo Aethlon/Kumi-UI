@@ -89,8 +89,8 @@ function BoardView({
       </>
     )
     const cardClass = cn(
-      "flex w-full flex-col gap-1.5 rounded-lg border border-border/35 bg-card p-2.5 text-left shadow-[var(--shadow-surface)] transition-[background-color,border-color] duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none",
-      interactive && "cursor-pointer hover:border-border/60 hover:bg-accent/50 focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none",
+      "flex min-h-11 w-full flex-col gap-1.5 rounded-lg border border-border/35 bg-card p-2.5 text-left shadow-[var(--shadow-surface)] transition-[background-color,border-color,transform] duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none",
+      interactive && "cursor-pointer hover:border-border/60 hover:bg-accent/50 focus-visible:border-border/60 focus-visible:bg-accent/50 focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none active:scale-[0.99]",
       selected && "border-brand/60 bg-accent",
     )
     if (interactive) {
@@ -127,7 +127,7 @@ function BoardView({
         )
       ) : (
         <div
-          className="flex snap-x snap-mandatory gap-3 overflow-x-auto pb-1 [scrollbar-width:thin]"
+          className="flex snap-x snap-mandatory gap-3 overflow-x-auto overscroll-contain pb-1 [scrollbar-width:thin]"
           role="group"
           aria-label="Board columns"
         >

@@ -59,3 +59,8 @@ export default function TocNavDemo() {
 
 - [`top-bar`](#/docs/top-bar) — Top Bar
 - [`tree-nav`](#/docs/tree-nav) — Tree Nav
+
+
+## Motion and touch
+
+The brand indicator tweens (opacity/scale) between rows instead of appearing instantly; rows carry 44px touch targets.

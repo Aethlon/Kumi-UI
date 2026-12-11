@@ -19,6 +19,17 @@ describe("UserMessage", () => {
     expect(screen.getByText("Read")).toBeTruthy()
   })
 
+  it("settles the status icon in on a keyed pop when delivery changes", () => {
+    const { container, rerender } = render(<UserMessage status="sending">Hi</UserMessage>)
+    const icon = () => container.querySelector('[data-slot="user-message-status-icon"]')
+    expect(icon()?.getAttribute("data-status")).toBe("sending")
+    expect(icon()?.className).toContain("s02-pop-in")
+    rerender(<UserMessage status="read">Hi</UserMessage>)
+    expect(icon()?.getAttribute("data-status")).toBe("read")
+    expect(screen.getByText("Read")).toBeTruthy()
+    expect(container.querySelector('[data-slot="user-message"]')?.getAttribute("data-status")).toBe("read")
+  })
+
   it("aligns messages to the end", () => {
     const { container } = render(<UserMessage>End aligned</UserMessage>)
     expect(container.querySelector('[data-align="end"]')).toBeTruthy()
@@ -31,11 +42,19 @@ describe("UserMessage", () => {
 })
 
 describe("UserMessageExample", () => {
-  it("updates the delivery status readout", () => {
-    render(<Example />)
-    fireEvent.click(screen.getByRole("button", { name: "sending" }))
+  it("starts at sending and hands the loop over on interaction", () => {
+    const { container } = render(<Example />)
     expect(screen.getByText("Sending")).toBeTruthy()
-    fireEvent.click(screen.getByRole("button", { name: "delivered" }))
-    expect(screen.getByText("Delivered")).toBeTruthy()
+    expect(screen.getByText(/status: sending/)).toBeTruthy()
+    const root = container.querySelector("[data-example='user-message']") as Element
+    fireEvent.pointerDown(root)
+    expect(root.getAttribute("data-handover")).toBe("true")
+  })
+
+  it("pauses the example loop on hover", () => {
+    const { container } = render(<Example />)
+    const root = container.querySelector("[data-example='user-message']") as Element
+    fireEvent.mouseEnter(root)
+    expect(root.getAttribute("data-loop-active")).toBeNull()
   })
 })

@@ -54,6 +54,19 @@ export default function ReadReceiptsDemo() {
 
 - For system-to-user notices that are not part of the thread — use Banner.
 
+## Micro-interactions
+
+- The status word (`sent` / `delivered` / `seen`) is always printed beside
+  the tick, so the brand-coloured seen tick is never colour-only; the root
+  `role="status"` label also reads "Message seen by …" for assistive tech.
+- A status change re-keys the tick (`s02-pop-in`) so the eye can follow
+  sent → delivered → seen; seen-by avatars pop in with a short stagger and
+  overflow to a `+n` count.
+- The example autoplays that delivery walk every 2.6s, pauses on
+  hover/focus, hands over permanently on first interaction, and stays on
+  the static "seen" state under `prefers-reduced-motion`. The avatar
+  tooltip is supplementary — the `seenBy` names are already in the label.
+
 ## Related
 
 - [`reaction-bar`](#/docs/reaction-bar) — Reaction bar

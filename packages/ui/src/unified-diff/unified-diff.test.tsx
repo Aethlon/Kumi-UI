@@ -36,4 +36,27 @@ describe("UnifiedDiff", () => {
     render(<UnifiedDiff />)
     expect(screen.getByText("No changes.")).toBeTruthy()
   })
+
+  it("exposes change counts and a staggered body that re-enters per file", () => {
+    const { container, rerender } = render(<UnifiedDiff filename="src/theme.ts" code={CODE} />)
+    const root = container.querySelector('[data-slot="unified-diff"]')
+    expect(root?.getAttribute("data-added")).toBe("2")
+    expect(root?.getAttribute("data-removed")).toBe("1")
+    const body = container.querySelector('[data-slot="unified-diff-body"]')
+    expect(body?.className).toContain("s02-list-in")
+    expect(container.querySelector('[data-kind="add"]')?.className).toContain("hover:bg-rx-emerald/20")
+    expect(container.querySelector('[data-kind="del"]')?.className).toContain("hover:bg-rx-rose/20")
+
+    rerender(<UnifiedDiff filename="src/motion.ts" code={["@@ -1,1 +1,1 @@", "-old", "+new"].join("\n")} />)
+    expect(container.querySelector('[data-slot="unified-diff"]')?.getAttribute("data-added")).toBe("1")
+    expect(screen.getByText("src/motion.ts")).toBeTruthy()
+    expect(screen.getByText("new")).toBeTruthy()
+  })
+
+  it("scrolls internally instead of widening the stage", () => {
+    const { container } = render(<UnifiedDiff filename="src/theme.ts" code={CODE} />)
+    const scroller = container.querySelector('[data-slot="unified-diff-body"]')?.parentElement
+    expect(scroller?.className).toContain("overflow-auto")
+    expect(scroller?.className).toContain("overscroll-contain")
+  })
 })

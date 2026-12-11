@@ -40,6 +40,22 @@ describe("WorkspaceSwitcher", () => {
     expect(workspaceSwitcherVariants({ variant: "panel" })).toContain("border-border/35")
   })
 
+  it("caps the menu at the viewport width and gives items coarse 44px targets", () => {
+    render(<WorkspaceSwitcher workspaces={WORKSPACES} />)
+    fireEvent.click(screen.getByRole("button", { name: /current Acme Labs/ }))
+    const menu = screen.getByRole("menu")
+    expect(menu.className).toContain("max-w-[calc(100vw-1.5rem)]")
+    expect(menu.className).toContain("pointer-coarse:[&_[data-slot=dropdown-menu-radio-item]]:min-h-11")
+    const trigger = screen.getByRole("button", { name: /current Acme Labs/ })
+    const caret = trigger.querySelectorAll("svg")[trigger.querySelectorAll("svg").length - 1]
+    expect(caret?.getAttribute("class") ?? "").toContain("group-data-popup-open:rotate-180")
+  })
+
+  it("living example carries the autoplay hook", () => {
+    const { container } = render(<Example />)
+    expect(container.querySelector('[data-autoplay]')).toBeTruthy()
+  })
+
   it("example creates and selects a new workspace", () => {
     render(<Example />)
     fireEvent.click(screen.getByRole("button", { name: /current Acme Labs/ }))

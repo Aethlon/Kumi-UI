@@ -95,10 +95,16 @@ function ChartLegend({
           </>
         )
         const itemClass =
-          "inline-flex max-w-full items-center gap-2 rounded-lg px-2 py-1 text-sm font-normal transition-[background-color,color] duration-150 ease-[var(--ease-snappy)] motion-reduce:transition-none"
+          "inline-flex min-h-11 max-w-full items-center gap-2 rounded-lg px-2.5 py-1 text-sm font-normal transition-[background-color,color,transform] duration-150 ease-[var(--ease-snappy)] motion-reduce:transition-none"
         if (item.disabled) {
           return (
-            <span key={item.id} data-slot="chart-legend-item" aria-disabled="true" className={cn(itemClass, "opacity-50")}>
+            <span
+              key={item.id}
+              data-slot="chart-legend-item"
+              data-visible={visible || undefined}
+              aria-disabled="true"
+              className={cn(itemClass, "opacity-50")}
+            >
               {label}
             </span>
           )
@@ -108,12 +114,13 @@ function ChartLegend({
             key={item.id}
             type="button"
             data-slot="chart-legend-item"
+            data-visible={visible || undefined}
             aria-pressed={visible}
             aria-label={`${visible ? "Hide" : "Show"} ${item.label} series`}
             onClick={() => toggleItem(item)}
             className={cn(
               itemClass,
-              "cursor-pointer hover:bg-accent/70 focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none",
+              "cursor-pointer hover:bg-accent/70 active:scale-[0.98] focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none",
               !visible && "text-muted-foreground",
             )}
           >
@@ -122,7 +129,13 @@ function ChartLegend({
         )
       })}
       {showToggleAll && resolvedItems.length > 1 ? (
-        <Button type="button" variant="ghost" size="xs" onClick={toggleAll} className="ml-1">
+        <Button
+          type="button"
+          variant="ghost"
+          size="xs"
+          onClick={toggleAll}
+          className="ml-1 min-h-11 active:scale-[0.98]"
+        >
           {anyVisible ? "Hide all" : "Show all"}
         </Button>
       ) : null}

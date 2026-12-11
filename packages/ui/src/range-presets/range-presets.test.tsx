@@ -22,6 +22,20 @@ describe("RangePresets", () => {
     expect(screen.getByText("100 – 250")).toBeTruthy()
   })
 
+  it("stages the readout reveal and gives chips 44px coarse targets", () => {
+    const { container } = render(<RangePresets />)
+    const reveal = container.querySelector('[data-slot="range-presets-readout-reveal"]')
+    expect(reveal?.className).toContain("grid-rows-[0fr]")
+    expect(reveal?.className).toContain("opacity-0")
+    const chip = screen.getByRole("button", { name: "Under $50" })
+    expect(chip.className).toContain("pointer-coarse:min-h-11")
+
+    fireEvent.click(chip)
+    expect(reveal?.className).toContain("grid-rows-[1fr]")
+    expect(reveal?.className).toContain("opacity-100")
+    expect(screen.getByText("0 – 50")).toBeTruthy()
+  })
+
   it("does not emit while disabled", () => {
     const onValueChange = vi.fn()
     render(<RangePresets disabled onValueChange={onValueChange} />)

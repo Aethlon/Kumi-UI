@@ -31,12 +31,25 @@ describe("NetworkPanel", () => {
     expect(screen.getByText(/500/)).toBeTruthy()
   })
 
-  it("example clears and restores requests", () => {
-    render(<Example />)
+  it("selects a row from the keyboard", () => {
+    const onSelectRequest = vi.fn()
+    const { container } = render(<NetworkPanel requests={REQUESTS} onSelectRequest={onSelectRequest} />)
+    const row = container.querySelector("tbody tr")
+    expect(row?.getAttribute("tabindex")).toBe("0")
+    fireEvent.keyDown(row as Element, { key: "Enter" })
+    expect(onSelectRequest).toHaveBeenCalledWith(REQUESTS[0])
+    expect(row?.getAttribute("data-selected")).toBe("true")
+    expect(row?.className).toContain("focus-visible:ring-3")
+  })
+
+  it("example clears requests and stays static under reduced motion", () => {
+    const { container } = render(<Example />)
+    expect(container.querySelector('[data-autoplay="static"]')).toBeTruthy()
     fireEvent.click(screen.getByRole("button", { name: "Clear requests" }))
     expect(screen.getByText("No requests captured.")).toBeTruthy()
-    fireEvent.click(screen.getByRole("button", { name: "Restore sample requests" }))
-    expect(screen.getByText(/orders\?limit=20/)).toBeTruthy()
     expect(networkPanelVariants({ variant: "panel" })).toContain("bg-popover")
+    const stage = container.querySelector("[data-autoplay]")
+    fireEvent.pointerDown(stage as Element)
+    expect(stage?.getAttribute("data-autoplay")).toBe("handed-over")
   })
 })

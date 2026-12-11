@@ -41,15 +41,20 @@ function TocNav({
           const level = item.level ?? 1
           return (
             <li key={item.id} className="relative flex">
-              {active ? (
-                <span aria-hidden="true" className="absolute inset-y-1 left-0 w-0.5 rounded-full bg-brand" />
-              ) : null}
+              <span
+                aria-hidden="true"
+                data-slot="toc-nav-indicator"
+                className={cn(
+                  "absolute inset-y-1 left-0 w-0.5 origin-center rounded-full bg-brand transition-[opacity,transform] duration-200 ease-[var(--ease-smooth)] motion-reduce:transition-none",
+                  active ? "scale-y-100 opacity-100" : "scale-y-50 opacity-0",
+                )}
+              />
               <a
                 href={item.href ?? `#${item.id}`}
                 aria-current={active ? "location" : undefined}
                 data-active={active || undefined}
                 className={cn(
-                  "inline-flex min-w-0 flex-1 items-baseline gap-2 rounded-lg py-1.5 pr-2.5 font-normal transition-[background-color,color,transform] duration-150 ease-[var(--ease-snappy)] hover:bg-accent/80 hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none",
+                  "inline-flex min-w-0 flex-1 items-center gap-2 rounded-lg py-1.5 pr-2.5 font-normal pointer-coarse:min-h-11 transition-[background-color,color,transform] duration-150 ease-[var(--ease-snappy)] hover:bg-accent/80 hover:text-foreground focus-visible:bg-accent/80 focus-visible:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none active:scale-[0.99] active:bg-accent motion-reduce:transition-none motion-reduce:active:scale-100",
                   INDENT[level],
                   active ? "text-foreground" : "text-muted-foreground",
                 )}

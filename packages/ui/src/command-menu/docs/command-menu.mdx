@@ -30,6 +30,10 @@ export default function CommandMenuDemo() {
 
 ## API
 
+- `actions` — `{ id, label, group: "Tools" | "Commands", shortcut? }[]`. Searchable command rows; rows are 44px touch targets.
+- `onSelect(id)` — fired when a command is activated.
+- `selectedId` / `defaultSelectedId` — controlled or initial highlighted command id (defaults to the first action).
+- `onSelectedChange(id)` — fired when the highlight moves by hover, focus, arrow keys, or click. `ArrowDown` / `ArrowUp` move the highlight and focus between filtered commands.
 - `className` — string. Additional classes merged onto the root element.
 - `children` — ReactNode. Content rendered inside the component, where it accepts children.
 - Native props — standard HTML attributes for the underlying element (such as `id`, `aria-label`, and event handlers) are forwarded where the component renders a native element.

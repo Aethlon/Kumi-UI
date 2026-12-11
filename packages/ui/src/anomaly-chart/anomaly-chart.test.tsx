@@ -39,6 +39,17 @@ describe("AnomalyChart", () => {
     expect(screen.getByText(/0 ANOMALIES/)).toBeTruthy()
   })
 
+  it("sizes point hit areas for touch and draws the line in once", () => {
+    const { container } = render(<AnomalyChart data={DATA} unit="ms" />)
+    const hit = screen.getByRole("button", { name: /12:20: 486ms, anomaly/ })
+    expect(hit.getAttribute("r")).toBe("22")
+    expect(hit.getAttribute("class")).toContain("focus-visible:[stroke:var(--brand)]")
+    const line = container.querySelector("path[pathlength='1']")
+    expect(line?.getAttribute("stroke-dasharray")).toBe("1")
+    expect(line?.getAttribute("class")).toContain("transition-[stroke-dashoffset]")
+    expect(container.querySelectorAll(".s02-overlay-in").length).toBeGreaterThan(0)
+  })
+
   it("example renders both anomaly notes on focus", () => {
     render(<Example />)
     fireEvent.focus(screen.getByRole("button", { name: /12:35: 402ms, anomaly/ }))

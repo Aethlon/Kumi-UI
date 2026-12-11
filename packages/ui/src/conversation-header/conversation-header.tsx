@@ -25,7 +25,7 @@ function ConversationHeader({
       className={cn("flex items-center gap-2 px-2 py-2", className)}
     >
       {onBack ? (
-        <Button variant="ghost" size="icon-sm" onClick={onBack} aria-label="Back to conversations">
+        <Button variant="ghost" size="icon-sm" onClick={onBack} aria-label="Back to conversations" className="min-h-11 min-w-11 sm:min-h-9 sm:min-w-9">
           <ChevronLeftIcon />
         </Button>
       ) : null}

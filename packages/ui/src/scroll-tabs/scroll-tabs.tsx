@@ -47,7 +47,13 @@ function ScrollTabsTrigger({ className, size, ...props }: ScrollTabsTriggerProps
 }
 
 function ScrollTabsContent({ className, ...props }: ScrollTabsContentProps) {
-  return <TabsContent data-slot="scroll-tabs-content" className={className} {...props} />
+  return (
+    <TabsContent
+      data-slot="scroll-tabs-content"
+      className={cn("s02-list-in", className)}
+      {...props}
+    />
+  )
 }
 
 export { ScrollTabs, ScrollTabsList, ScrollTabsTrigger, ScrollTabsContent }

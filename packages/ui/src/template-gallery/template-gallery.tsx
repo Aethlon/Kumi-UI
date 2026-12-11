@@ -95,7 +95,7 @@ function TemplateGallery({
             autoComplete="off"
             value={query}
             onChange={(event) => setQuery(event.currentTarget.value)}
-            className="pr-9 pl-9 [&::-webkit-search-cancel-button]:hidden"
+            className="min-h-11 pr-11 pl-9 [&::-webkit-search-cancel-button]:hidden"
           />
           {query !== "" ? (
             <Button
@@ -104,7 +104,7 @@ function TemplateGallery({
               size="icon-xs"
               aria-label="Clear search"
               onClick={() => setQuery("")}
-              className="absolute top-1/2 right-1.5 -translate-y-1/2 text-muted-foreground"
+              className="absolute top-1/2 right-1.5 min-h-11 min-w-11 -translate-y-1/2 text-muted-foreground"
             >
               <XIcon aria-hidden="true" />
             </Button>
@@ -144,7 +144,7 @@ function TemplateGallery({
           data-slot="template-gallery-grid"
           role="group"
           aria-label="Templates"
-          className="grid grid-cols-1 gap-2.5 min-[480px]:grid-cols-2 lg:grid-cols-3"
+          className="s02-list-in grid grid-cols-1 gap-2.5 min-[480px]:grid-cols-2 lg:grid-cols-3"
         >
           {filtered.map((template) => {
             const selected = template.id === selectedId
@@ -187,7 +187,7 @@ function TemplateGallery({
         <div
           data-slot="template-gallery-empty"
           role="status"
-          className="flex flex-col items-center gap-2 rounded-lg border border-dashed border-border/35 bg-muted/40 px-4 py-10 text-center"
+          className="s02-overlay-in flex flex-col items-center gap-2 rounded-lg border border-dashed border-border/35 bg-muted/40 px-4 py-10 text-center"
         >
           <SearchIcon aria-hidden="true" size={20} className="text-muted-foreground" />
           <p className="text-sm font-normal text-foreground">{emptyTitle}</p>

@@ -50,6 +50,12 @@ export default function ApiCardDemo() {
 - Actions are real buttons with focus-visible rings.
 - Keyboard: `Tab` reaches Docs and Try it in DOM order.
 
+## Motion & touch
+
+- The method chip is printed text tinted per method (`--rx-*`/`--brand`), never colour alone; the card border lifts on hover/focus-within equivalents and the path truncates inside its own row at 390px.
+- Docs / Try it are real buttons with visible focus rings and 44px coarse-pointer height.
+- The example autoplays a calm 2.6s cycle through operations, pauses on hover/focus, hands over permanently on interaction, and stays static under `prefers-reduced-motion`.
+
 ## Motion
 
 - Hover transitions are 200ms eased tweens (`--ease-snappy`); no spring physics.

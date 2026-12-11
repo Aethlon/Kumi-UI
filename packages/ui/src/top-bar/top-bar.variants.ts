@@ -1,6 +1,8 @@
 import { cva, type VariantProps } from "class-variance-authority"
 
-export const topBarVariants = cva("w-full bg-background text-foreground", {
+export const topBarVariants = cva(
+  "w-full bg-background text-foreground transition-[background-color,border-color] duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none",
+  {
   variants: {
     variant: {
       default: "border-b border-border/35",

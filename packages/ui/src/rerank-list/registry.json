@@ -9,7 +9,7 @@
   "status": "stable",
   "files": [
     {
-      "path": "packages/ui/src/intelligence/rerank-list/rerank-list.tsx",
+      "path": "packages/ui/src/rerank-list/rerank-list.tsx",
       "type": "registry:ui"
     }
   ],

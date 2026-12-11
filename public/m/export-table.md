@@ -35,6 +35,7 @@ CSV cells follow RFC 4180 quoting: values containing commas, quotes, or newlines
 - Copy status is announced via an `aria-live="polite"` line.
 - If the clipboard is unavailable, the payload preview stays visible as the fallback.
 - Clipboard access happens only inside the click handler, never during render.
+- The CSV payload preview opens through a staged `grid-template-rows` reveal with `aria-expanded`; copy feedback pops the status line and icon, and resets when the data changes.
 
 ## Do / Don't
 

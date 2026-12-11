@@ -32,10 +32,10 @@ import { RiskCard } from "@kumi/ui/risk-card"
 
 ## Accessibility
 
-- Meters expose `role="meter"` with `aria-valuemin`, `aria-valuemax`, `aria-valuenow`, `aria-label` and a human-readable `aria-valuetext` where a bar is shown.
-- Acknowledge actions are real buttons with visible `focus-visible` rings and keyboard support.
-- Width transitions are eased tweens and collapse under `prefers-reduced-motion` (`motion-reduce:transition-none`).
-- Scores, confidence, IDs and counts use `font-dotmatrix` with tabular numbers; body text stays `font-normal`. No `font-bold`.
+- The level badge pairs its `--rx-*` tint with the printed level word — colour is never the only signal.
+- The Acknowledge action is a real button with a visible `focus-visible` ring, keyboard support and a 44px touch target; the acknowledged state crossfades in and is announced with `role="status"`.
+- Card entrance and the acknowledged reveal are short eased tweens that collapse to the end state under `prefers-reduced-motion`.
+- Likelihood, impact and exposure use `font-dotmatrix` with tabular numbers; body text stays `font-normal`. No `font-bold`.
 
 ## Do / Don't
 

@@ -84,4 +84,27 @@ describe("BlockCard", () => {
       screen.getByRole("button", { name: /duplicate hero block/i }).hasAttribute("disabled"),
     ).toBe(true)
   })
+
+  it("pairs the visibility word with a colored status dot that flips with state", () => {
+    const { container } = render(<BlockCard title="Hero">content</BlockCard>)
+    expect(screen.getByText("Visible")).toBeTruthy()
+    expect(container.querySelector(".bg-rx-emerald")).toBeTruthy()
+    fireEvent.click(screen.getByRole("switch", { name: /show hero block/i }))
+    expect(screen.getByText("Hidden")).toBeTruthy()
+    expect(container.querySelector(".bg-rx-amber")).toBeTruthy()
+  })
+
+  it("grows duplicate and delete actions to 44px on coarse pointers", () => {
+    render(
+      <BlockCard title="Hero" onDuplicate={() => undefined} onDelete={() => undefined}>
+        content
+      </BlockCard>,
+    )
+    expect(screen.getByRole("button", { name: /duplicate hero block/i }).className).toContain(
+      "pointer-coarse:min-h-11",
+    )
+    expect(screen.getByRole("button", { name: /delete hero block/i }).className).toContain(
+      "pointer-coarse:min-w-11",
+    )
+  })
 })

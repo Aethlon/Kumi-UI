@@ -144,7 +144,10 @@ function ThreatModel({
           <ShieldWarning size={15} weight="light" aria-hidden className="shrink-0 text-rx-rose" />
           <p className="text-sm font-normal text-foreground">{title}</p>
         </div>
-        <p className="font-dotmatrix text-[0.65rem] tracking-widest text-muted-foreground tabular-nums uppercase">
+        <p
+          key={`${counts.ok}/${counts.warn}/${counts.high}`}
+          className="font-dotmatrix text-[0.65rem] tracking-widest text-muted-foreground tabular-nums uppercase motion-safe:animate-[s02-pop-in_200ms_var(--ease-smooth)] motion-reduce:animate-none"
+        >
           {flows.length} FLOWS · {counts.high} HIGH
         </p>
       </div>
@@ -204,8 +207,12 @@ function ThreatModel({
             </g>
           ))}
 
-          {arcs.map((arc) => (
-            <g key={arc.key}>
+          {arcs.map((arc, arcIndex) => (
+            <g
+              key={arc.key}
+              className="motion-safe:animate-[s02-fade-in_260ms_var(--ease-smooth)_both] motion-reduce:animate-none"
+              style={{ animationDelay: `${Math.min(arcIndex * 24, 240)}ms` }}
+            >
               <path
                 d={arc.d}
                 fill="none"
@@ -226,7 +233,7 @@ function ThreatModel({
             </g>
           ))}
 
-          {nodes.map((node) => {
+          {nodes.map((node, nodeIndex) => {
             const trust = zoneOf(node)
             const pos = position.get(node.id)
             if (!pos) return null
@@ -234,7 +241,12 @@ function ThreatModel({
             const y = pos.cy - NODE_H / 2
             const external = node.kind === "external"
             return (
-              <g key={node.id} data-node={node.id}>
+              <g
+                key={node.id}
+                data-node={node.id}
+                className="motion-safe:animate-[s02-fade-in_260ms_var(--ease-smooth)_both] motion-reduce:animate-none"
+                style={{ animationDelay: `${Math.min(nodeIndex * 24, 240)}ms` }}
+              >
                 <rect
                   x={x}
                   y={y}

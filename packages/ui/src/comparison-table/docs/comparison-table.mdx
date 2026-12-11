@@ -61,3 +61,7 @@ Values: `true` check, `false` cross, `null` dash, anything else printed as text 
 
 - For numeric rollups with totals - use `pivot-table`.
 - For heatmap intensity - use `matrix-table`.
+
+## Interaction
+
+- Value cells are 44px toggle buttons with hover, focus and press feedback and a `data-selected` ring. The selection readout stages in with a grid-rows reveal; data rows fade in with a capped stagger. Check, cross and dash glyphs always pair with accessible words.

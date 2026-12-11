@@ -43,6 +43,7 @@ function CollapseToggle({
       onClick={toggle}
       aria-label={accessibleName}
       aria-expanded={current}
+      data-expanded={current || undefined}
       aria-controls={controlsId}
       className={cn(
         collapseToggleVariants({ variant, size }),
@@ -55,8 +56,10 @@ function CollapseToggle({
         size={16}
         weight="light"
         aria-hidden
-        className="shrink-0 transition-transform duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none"
-        style={{ transform: current ? "rotate(0deg)" : "rotate(-90deg)" }}
+        className={cn(
+          "shrink-0 transition-transform duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none",
+          current ? "rotate-0" : "-rotate-90",
+        )}
       />
     </Button>
   )

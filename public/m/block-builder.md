@@ -53,7 +53,8 @@ Block types are `"hero" | "cta" | "features" | "pricing"`. Native HTML attribute
 ## Accessibility
 
 - Icon-only controls (move, remove) carry explicit `aria-label`s; palette and device buttons use visible text with `aria-pressed` on the device toggle.
-- Visibility switches are labeled per block (`Show Hero block`, …) and hidden blocks also get sr-only "(hidden)" text — state is never conveyed by color or opacity alone.
+- Visibility switches are labeled per block (`Show Hero block`, …) and hidden blocks also get sr-only "(hidden)" text — state is never conveyed by color or opacity alone. An emerald dot marks visible blocks beside the printed label.
+- Rows enter once as a staged list (`s02-list-in`, ≤300ms total) and tint on hover/focus-within; palette, device, move and remove targets are at least 44px tall.
 - The block count is real dotmatrix text (`02 BLOCKS · 01 VISIBLE`), not position-only.
 - Keyboard: `Tab` reaches every control; `Space`/`Enter` activates buttons and toggles switches via the Base UI primitives. Focus rings are visible and never removed.
 - Motion: the canvas width eases with `--ease-smooth` and collapses under `prefers-reduced-motion` (`motion-reduce:transition-none`).

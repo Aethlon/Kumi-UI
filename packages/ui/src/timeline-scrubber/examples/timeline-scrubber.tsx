@@ -11,22 +11,67 @@ const MARKERS: TimelineMarker[] = [
   { value: 86, label: "Rollback complete", tone: "amber" },
 ]
 
+const STAGES = [26, 47, 68, 86, 8]
+
+function prefersReducedMotion() {
+  return (
+    typeof window !== "undefined" &&
+    typeof window.matchMedia === "function" &&
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches
+  )
+}
+
+/* Living preview: a calm autoplay walks the playhead from event to event.
+   It pauses on hover/focus, hands over permanently on the first scrub, play,
+   or keyboard step, and stays static under prefers-reduced-motion. */
+function useLivingLoop(step: () => void, intervalMs = 2600) {
+  const [paused, setPaused] = React.useState(false)
+  const [handedOver, setHandedOver] = React.useState(false)
+  const stepRef = React.useRef(step)
+  stepRef.current = step
+
+  React.useEffect(() => {
+    if (paused || handedOver || prefersReducedMotion()) return
+    const timer = window.setInterval(() => stepRef.current(), intervalMs)
+    return () => window.clearInterval(timer)
+  }, [paused, handedOver, intervalMs])
+
+  const loopProps = {
+    "data-autoplay": handedOver ? "handed-over" : paused ? "paused" : prefersReducedMotion() ? "static" : "on",
+    onMouseEnter: () => setPaused(true),
+    onMouseLeave: () => setPaused(false),
+    onFocus: () => setPaused(true),
+    onBlur: (event: React.FocusEvent) => {
+      if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setPaused(false)
+    },
+    onPointerDownCapture: () => setHandedOver(true),
+  }
+  return { loopProps, handOver: () => setHandedOver(true) }
+}
+
 function TimelineScrubberExample() {
-  const [value, setValue] = React.useState(26)
-  const [showMarkers, setShowMarkers] = React.useState(true)
+  const [index, setIndex] = React.useState(0)
+  const [value, setValue] = React.useState(STAGES[0])
+  const { loopProps, handOver } = useLivingLoop(() => {
+    const next = (index + 1) % STAGES.length
+    setIndex(next)
+    setValue(STAGES[next])
+  })
   const passed = MARKERS.filter((marker) => marker.value <= value)
 
   return (
-    <div className="grid w-full max-w-xl gap-4">
+    <div {...loopProps} className="grid w-full max-w-xl gap-4">
       <TimelineScrubber
         label="Deploy window"
         value={value}
-        onValueChange={setValue}
+        onValueChange={(next) => {
+          handOver()
+          setValue(next)
+        }}
         min={0}
         max={100}
         step={1}
         markers={MARKERS}
-        showMarkers={showMarkers}
         formatValue={(v) => `T+${v}m`}
         ticks={[
           { value: 0, label: "T+0m" },
@@ -36,19 +81,9 @@ function TimelineScrubberExample() {
           { value: 100, label: "T+100m" },
         ]}
       />
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <button
-          type="button"
-          aria-pressed={showMarkers}
-          onClick={() => setShowMarkers((s) => !s)}
-          className="rounded-lg border border-border/35 bg-muted/50 px-2.5 py-1.5 text-xs font-normal text-foreground transition-colors duration-150 ease-[var(--ease-snappy)] outline-none hover:bg-muted focus-visible:ring-3 focus-visible:ring-ring/50"
-        >
-          {showMarkers ? "Markers shown" : "Markers hidden"}
-        </button>
-        <span className="font-dotmatrix text-xs text-muted-foreground tabular-nums">
-          {passed.length}/{MARKERS.length} events reached
-        </span>
-      </div>
+      <p className="font-dotmatrix text-xs text-muted-foreground tabular-nums">
+        {passed.length}/{MARKERS.length} events reached
+      </p>
       <ul className="grid gap-1.5">
         {passed.length === 0 ? (
           <li className="text-xs font-normal text-muted-foreground">

@@ -1,5 +1,21 @@
-import { fireEvent, render, screen } from "@testing-library/react"
-import { describe, expect, it, vi } from "vitest"
+import { act, fireEvent, render, screen } from "@testing-library/react"
+import { afterEach, describe, expect, it, vi } from "vitest"
+
+function mockMotionAllowed() {
+  vi.spyOn(window, "matchMedia").mockImplementation(
+    (query: string) =>
+      ({
+        matches: false,
+        media: query,
+        onchange: null,
+        addListener: vi.fn(),
+        removeListener: vi.fn(),
+        addEventListener: vi.fn(),
+        removeEventListener: vi.fn(),
+        dispatchEvent: vi.fn(() => false),
+      }) as MediaQueryList,
+  )
+}
 
 import { InspectorPanelDev } from "./inspector-panel-dev"
 import { inspectorPanelDevVariants } from "./inspector-panel-dev.variants"
@@ -11,16 +27,24 @@ const SECTIONS = [
 ]
 
 describe("InspectorPanelDev", () => {
-  it("collapses sections and reports selection", () => {
+  it("collapses sections with a staged grid reveal and reports selection", () => {
     const onSelectSection = vi.fn()
-    render(<InspectorPanelDev sections={SECTIONS} onSelectSection={onSelectSection} selectedSectionId="props" />)
+    const { container } = render(
+      <InspectorPanelDev sections={SECTIONS} onSelectSection={onSelectSection} selectedSectionId="props" />,
+    )
     const btn = screen.getByRole("button", { name: /Props/ })
     expect(btn.getAttribute("aria-expanded")).toBe("true")
+    expect(btn.className).toContain("min-h-11")
     expect(screen.getByText('"dark"')).toBeTruthy()
+    const bodies = container.querySelectorAll('[data-slot="inspector-section-body"]')
+    expect(bodies[0]?.className).toContain("[grid-template-rows:1fr]")
+    expect(bodies[1]?.className).toContain("[grid-template-rows:0fr]")
+
     fireEvent.click(btn)
     expect(onSelectSection).toHaveBeenCalledWith("props")
     expect(btn.getAttribute("aria-expanded")).toBe("false")
-    expect(screen.queryByText('"dark"')).toBeNull()
+    expect(bodies[0]?.className).toContain("[grid-template-rows:0fr]")
+    expect(bodies[0]?.className).toContain("[visibility:hidden]")
   })
 
   it("shows empty label and close action", () => {
@@ -36,5 +60,27 @@ describe("InspectorPanelDev", () => {
     fireEvent.click(screen.getByRole("button", { name: /State/ }))
     expect(screen.getByText(/SELECTED SECTION: STATE/)).toBeTruthy()
     expect(inspectorPanelDevVariants({ variant: "panel" })).toContain("bg-popover")
+  })
+
+  describe("living example", () => {
+    afterEach(() => {
+      vi.useRealTimers()
+      vi.restoreAllMocks()
+    })
+
+    it("cycles the selected section every 2.6s", () => {
+      mockMotionAllowed()
+      vi.useFakeTimers()
+      render(<Example />)
+      expect(screen.getByText(/SELECTED SECTION: PROPS/)).toBeTruthy()
+      act(() => {
+        vi.advanceTimersByTime(2600)
+      })
+      expect(screen.getByText(/SELECTED SECTION: STATE/)).toBeTruthy()
+      act(() => {
+        vi.advanceTimersByTime(2600)
+      })
+      expect(screen.getByText(/SELECTED SECTION: PERF/)).toBeTruthy()
+    })
   })
 })

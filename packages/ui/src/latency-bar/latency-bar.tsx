@@ -72,6 +72,7 @@ function LatencyBar({
     <div
       data-slot="latency-bar"
       data-tone={fillTone}
+      data-over={over || undefined}
       className={cn(latencyBarVariants({ variant, size }), className)}
       {...props}
     >
@@ -81,7 +82,10 @@ function LatencyBar({
           <span className="truncate">{label}</span>
         </p>
         <p className="shrink-0 font-dotmatrix text-sm whitespace-nowrap text-foreground tabular-nums">
-          {fmt(Math.round(safeValue))}<span className="ml-0.5 text-xs text-muted-foreground">ms</span>
+          <span key={safeValue} className="s02-pop-in inline-block motion-reduce:animate-none">
+            {fmt(Math.round(safeValue))}
+          </span>
+          <span className="ml-0.5 text-xs text-muted-foreground">ms</span>
         </p>
       </div>
       <ProgressPrimitive.Root
@@ -112,11 +116,21 @@ function LatencyBar({
         </p>
         {over ? (
           <p className="font-dotmatrix text-xs whitespace-nowrap text-rx-rose tabular-nums">
-            OVER BY {fmt(Math.round(safeValue - safeBudget))} MS
+            <span
+              key={`over-${Math.round(safeValue - safeBudget)}`}
+              className="s02-pop-in inline-block motion-reduce:animate-none"
+            >
+              OVER BY {fmt(Math.round(safeValue - safeBudget))} MS
+            </span>
           </p>
         ) : (
           <p className="font-dotmatrix text-xs whitespace-nowrap text-muted-foreground tabular-nums">
-            {fmt(Math.round(safeBudget - safeValue))} MS HEADROOM
+            <span
+              key={`headroom-${Math.round(safeBudget - safeValue)}`}
+              className="s02-pop-in inline-block motion-reduce:animate-none"
+            >
+              {fmt(Math.round(safeBudget - safeValue))} MS HEADROOM
+            </span>
           </p>
         )}
       </div>

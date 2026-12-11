@@ -19,6 +19,15 @@ describe("MonitorCard", () => {
     expect(screen.getByText("DOWN")).toBeTruthy()
   })
 
+  it("moves status tone with the status prop", () => {
+    const { container, rerender } = render(<MonitorCard status="up" />)
+    const card = container.querySelector('[data-slot="monitor-card"]')
+    expect(card?.getAttribute("data-status")).toBe("up")
+    rerender(<MonitorCard status="degraded" />)
+    expect(card?.getAttribute("data-status")).toBe("degraded")
+    expect(screen.getByText("DEGRADED")).toBeTruthy()
+  })
+
   it("fires onCheckNow from the button", () => {
     let clicks = 0
     render(<MonitorCard onCheckNow={() => { clicks += 1 }} />)
@@ -26,11 +35,18 @@ describe("MonitorCard", () => {
     expect(clicks).toBe(1)
   })
 
-  it("goes down from the interactive example", () => {
+  it("counts manual checks from the interactive example", () => {
     render(<MonitorCardExample />)
-    fireEvent.click(screen.getByRole("button", { name: "Simulate outage" }))
-    expect(screen.getByText("DOWN")).toBeTruthy()
+    expect(screen.getAllByText("UP").length).toBeGreaterThan(0)
     fireEvent.click(screen.getByRole("button", { name: "Check now" }))
     expect(screen.getByText(/MANUAL CHECKS 1/)).toBeTruthy()
+  })
+
+  it("living example is static under reduced motion and hands over on pointer interaction", () => {
+    const { container } = render(<MonitorCardExample />)
+    const stage = container.querySelector("[data-autoplay]")
+    expect(stage?.getAttribute("data-autoplay")).toBe("static")
+    fireEvent.pointerDown(stage as Element)
+    expect(stage?.getAttribute("data-autoplay")).toBe("handed-over")
   })
 })

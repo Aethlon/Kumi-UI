@@ -76,6 +76,13 @@ function defaultAnswerFor(
 
 function ChartRows({ rows }: { rows: ChatDataRow[] }) {
   const max = Math.max(...rows.map((row) => row.value), 1)
+  const [grown, setGrown] = React.useState(false)
+
+  React.useEffect(() => {
+    const frame = window.requestAnimationFrame(() => setGrown(true))
+    return () => window.cancelAnimationFrame(frame)
+  }, [])
+
   return (
     <div data-slot="chat-data-rows" className="mt-2 flex flex-col gap-1.5">
       {rows.map((row, index) => (
@@ -88,11 +95,15 @@ function ChartRows({ rows }: { rows: ChatDataRow[] }) {
             className="h-2 min-w-0 flex-1 overflow-hidden rounded-full bg-muted"
           >
             <span
+              data-slot="chat-data-bar"
               className={cn(
                 "block h-full rounded-full transition-[width] duration-300 ease-[var(--ease-smooth)] motion-reduce:transition-none",
                 BAR_TONES[index % BAR_TONES.length],
               )}
-              style={{ width: `${Math.max(3, (row.value / max) * 100)}%` }}
+              style={{
+                width: grown ? `${Math.max(3, (row.value / max) * 100)}%` : "0%",
+                transitionDelay: `${Math.min(index * 40, 240)}ms`,
+              }}
             />
           </span>
           <span className="w-16 shrink-0 text-right font-dotmatrix text-xs text-foreground tabular-nums">
@@ -176,7 +187,7 @@ function ChatWithData({
         role="log"
         aria-label="Data conversation"
         aria-live="polite"
-        className="mt-3 flex max-h-80 flex-col gap-3 overflow-y-auto pr-1"
+        className="mt-3 flex max-h-80 flex-col gap-3 overflow-y-auto overscroll-contain pr-1"
       >
         {currentTurns.length === 0 ? (
           <p className="text-sm font-normal text-muted-foreground">
@@ -184,7 +195,11 @@ function ChatWithData({
           </p>
         ) : (
           currentTurns.map((turn) => (
-            <div key={turn.id} data-slot="chat-data-turn" className="flex flex-col gap-2">
+            <div
+              key={turn.id}
+              data-slot="chat-data-turn"
+              className="s02-overlay-in flex flex-col gap-2"
+            >
               <p className="max-w-[85%] self-end rounded-lg bg-muted px-3 py-2 text-sm font-normal break-words text-foreground">
                 {turn.question}
               </p>
@@ -215,9 +230,13 @@ function ChatWithData({
           placeholder={placeholder}
           value={question}
           onChange={(event) => setQuestion(event.target.value)}
-          className="min-w-0 flex-1"
+          className="min-h-11 min-w-0 flex-1 sm:min-h-9"
         />
-        <Button type="submit" disabled={!question.trim()} className="shrink-0">
+        <Button
+          type="submit"
+          disabled={!question.trim()}
+          className="min-h-11 shrink-0 transition-[background-color,color,transform] duration-150 ease-[var(--ease-snappy)] active:scale-[0.98] motion-reduce:transition-none sm:min-h-9"
+        >
           <Sparkle size={14} weight="light" aria-hidden data-icon="inline-start" />
           Ask
         </Button>

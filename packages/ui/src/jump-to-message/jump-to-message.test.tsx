@@ -20,6 +20,39 @@ describe("JumpToMessage", () => {
     expect(screen.queryByRole("menu")).toBeNull()
   })
 
+  it("stages the floating menu through data-open/data-closed", () => {
+    const { container } = render(<JumpToMessage targets={TARGETS} />)
+    fireEvent.click(screen.getByRole("button", { name: /jump to message/i }))
+
+    const menu = container.querySelector('[data-slot="jump-to-message-menu"]') as HTMLElement
+    expect(menu.getAttribute("data-open")).toBe("true")
+    expect(menu.className).toContain("data-open:s02-menu-in")
+    expect(menu.className).toContain("data-closed:s02-menu-out")
+    expect(
+      container.querySelector('[data-slot="jump-to-message-backdrop"]')?.className,
+    ).toContain("data-open:s02-overlay-in")
+
+    fireEvent.keyDown(container.querySelector('[data-slot="jump-to-message"]') as Element, {
+      key: "Escape",
+    })
+    expect(menu.getAttribute("data-closed")).toBe("true")
+    expect(screen.queryByRole("menu")).toBeNull()
+  })
+
+  it("moves focus with arrow keys inside the menu", () => {
+    render(<JumpToMessage targets={TARGETS} />)
+    fireEvent.click(screen.getByRole("button", { name: /jump to message/i }))
+    const first = screen.getByRole("menuitem", { name: /priya/i })
+    const second = screen.getByRole("menuitem", { name: /marcus/i })
+    first.focus()
+    fireEvent.keyDown(screen.getByRole("menu"), { key: "ArrowDown" })
+    expect(document.activeElement).toBe(second)
+    fireEvent.keyDown(screen.getByRole("menu"), { key: "ArrowUp" })
+    expect(document.activeElement).toBe(first)
+    fireEvent.keyDown(screen.getByRole("menu"), { key: "End" })
+    expect(screen.getByRole("menuitem", { name: /marcus/i })).toBe(document.activeElement)
+  })
+
   it("closes on Escape without jumping", () => {
     const onJump = vi.fn()
     const { container } = render(<JumpToMessage targets={TARGETS} onJump={onJump} />)

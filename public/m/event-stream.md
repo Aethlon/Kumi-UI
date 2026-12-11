@@ -50,6 +50,8 @@ A `StreamEvent` is `{ id, title, time, kind?, source? }` with `kind` one of `inf
 - The live dot pulses quietly; transitions are eased tweens only.
 - `prefers-reduced-motion` is honoured globally, so motion collapses for users who request it.
 
+- New rows pop in with an eased tween, the live dot breathes (calm pulse) while streaming, and the count ticks visibly when events append. The example autoplays new events every 2.6s, pauses on hover/focus, and hands over permanently on first interaction.
+
 ## When to use
 
 - Tail-following a feed while a job, deploy or subscription runs.

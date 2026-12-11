@@ -33,6 +33,12 @@ import { SelectableRows } from "@kumi/ui/selectable-rows"
 - The count is `aria-live="polite"` and the clear action appears only when something is selected.
 - Selected rows use `data-state="selected"` tinting, never colour alone (the checkbox shows state).
 
+## Motion
+
+- Selection changes tint the row with a 150ms `--ease-snappy` tween; the clear action fades in and is a 44px target.
+- Status tones sit on a dot beside the printed word, never colour alone.
+- `prefers-reduced-motion` collapses every transition to the instant end state.
+
 ## Do / Don't
 
 - Do keep row ids stable across renders.

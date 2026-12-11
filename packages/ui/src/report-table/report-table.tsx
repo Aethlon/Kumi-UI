@@ -7,13 +7,25 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from ".
 import { reportTableVariants, type ReportTableVariantProps } from "./report-table.variants"
 import type { ReportTableColumn, ReportTableProps, ReportTableRow } from "./report-table.types"
 
+function statusDot(content: React.ReactNode) {
+  const word = String(content ?? "").toLowerCase()
+  if (/(live|pass|ok|done|healthy|complete)/.test(word)) return "bg-rx-emerald"
+  if (/(paused|warn|pending|flaky|degraded)/.test(word)) return "bg-rx-amber"
+  if (/(fail|error|down|breach|critical)/.test(word)) return "bg-rx-rose"
+  return "bg-muted-foreground"
+}
+
 function CellValue({ column, row }: { column: ReportTableColumn; row: ReportTableRow }) {
   if (column.render) return <>{column.render(row)}</>
   const value = row[column.key]
   const content = column.format ? column.format(value, row) : (value ?? "-")
   if (column.kind === "status") {
     return (
-      <Badge variant="outline" className="font-dotmatrix">
+      <Badge
+        variant="outline"
+        className="gap-1.5 font-dotmatrix transition-colors duration-150 ease-[var(--ease-snappy)] motion-reduce:transition-none"
+      >
+        <span aria-hidden data-status-dot className={cn("size-1.5 shrink-0 rounded-full", statusDot(content))} />
         {content}
       </Badge>
     )
@@ -56,7 +68,12 @@ function ReportTable({
     : `${pad(rows.length)} rows`
 
   return (
-    <div data-slot="report-table" className={cn(reportTableVariants({ variant, size }), className)} {...props}>
+    <div
+      data-slot="report-table"
+      data-row-count={rows.length}
+      className={cn(reportTableVariants({ variant, size }), className)}
+      {...props}
+    >
       <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 px-4 py-4">
         <div className="min-w-0">
           <h3 id={headingId} className="text-base font-semibold text-foreground">

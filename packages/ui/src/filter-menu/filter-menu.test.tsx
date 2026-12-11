@@ -42,6 +42,23 @@ describe("filter-menu", () => {
 })
 
 describe("FilterMenu micro-interactions", () => {
+  it("living example hands over permanently on interaction", () => {
+    const { container } = render(<Story />)
+    const stage = container.querySelector("[data-autoplay]")
+    expect(["on", "static"]).toContain(stage?.getAttribute("data-autoplay"))
+    fireEvent.pointerDown(screen.getByRole("button", { name: "Filter filters" }))
+    expect(stage?.getAttribute("data-autoplay")).toBe("handed-over")
+  })
+
+  it("collapses group options inert so hidden checkboxes leave the tab order", () => {
+    const { container } = render(<FilterMenu groups={GROUPS} defaultValue={[]} />)
+    fireEvent.click(screen.getByRole("button", { name: "Filter filters" }))
+    const header = screen.getByRole("button", { name: /Status/ })
+    fireEvent.click(header)
+    const options = container.ownerDocument.querySelector('[data-slot="filter-menu-group-options"]')
+    expect(options?.hasAttribute("inert")).toBe(true)
+  })
+
   it("pops the animated active count when the selection changes", () => {
     const onChange = vi.fn()
     const { container, rerender } = render(

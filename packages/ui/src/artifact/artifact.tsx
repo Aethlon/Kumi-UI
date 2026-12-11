@@ -23,16 +23,17 @@ function Artifact({
       data-slot="artifact"
       aria-label={title}
       className={cn(
-        "flex w-full max-w-xl flex-col overflow-hidden rounded-2xl bg-card shadow-[var(--shadow-card)]",
+        "s02-pop-in flex w-full max-w-xl flex-col overflow-hidden rounded-2xl border border-border/35 bg-card text-card-foreground shadow-[var(--shadow-card)] transition-colors duration-200 ease-[var(--ease-snappy)] motion-reduce:animate-none motion-reduce:transition-none",
         className,
       )}
     >
-      <header className="flex items-center gap-3 px-4 pt-3.5 pb-1">
+      <header className="flex min-h-11 items-center gap-3 px-4 pt-3.5 pb-1">
         <h3 className="min-w-0 flex-1 truncate text-sm font-normal text-foreground">
           {title}
         </h3>
         {version ? (
-          <Badge variant="secondary" className="font-dotmatrix text-[0.6rem]">
+          <Badge variant="secondary" className="gap-1.5 font-dotmatrix text-[0.6rem]">
+            <span aria-hidden data-slot="artifact-version-dot" className="size-1.5 rounded-full bg-rx-violet" />
             {version}
           </Badge>
         ) : null}

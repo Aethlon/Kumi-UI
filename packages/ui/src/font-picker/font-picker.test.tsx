@@ -27,6 +27,19 @@ describe("FontPicker", () => {
     expect(onValueChange).toHaveBeenCalledWith("times")
   })
 
+  it("gives options 44px targets and tracks the value on the root", () => {
+    const { container } = render(<FontPicker label="Typeface" defaultValue="serif" />)
+    const root = container.querySelector('[data-slot="font-picker"]')
+    expect(root?.getAttribute("data-value")).toBe("serif")
+    const checked = screen.getByRole("radio", { name: /Georgia serif/ })
+    expect(checked.className).toContain("min-h-11")
+    expect(checked.className).toContain("active:scale-[0.98]")
+    expect(checked.className).toContain("var(--brand)")
+    fireEvent.click(screen.getByRole("radio", { name: /Courier mono/ }))
+    // Uncontrolled picker follows the click (already covered) and the preview pops.
+    expect(screen.getAllByText("The quick brown fox jumps over the lazy dog.").some((el) => el.className.includes("s02-pop-in"))).toBe(true)
+  })
+
   it("blocks selection while disabled", () => {
     const onValueChange = vi.fn()
     render(<FontPicker label="Typeface" disabled onValueChange={onValueChange} />)

@@ -1,6 +1,5 @@
-import { useEffect, useState } from "react"
+import * as React from "react"
 
-import { Button } from "@kumi/ui/button"
 import { FormBlock, type FormBlockValues } from "@kumi/ui/form-block"
 import { useDemoValues } from "@kumi/ui/playground"
 
@@ -8,68 +7,71 @@ type Surface = "card" | "flat" | "tonal"
 
 const SURFACES: Surface[] = ["card", "tonal", "flat"]
 
+/* Living preview: a calm autoplay of the primary state change. It pauses on
+   hover/focus, hands over permanently on the first user interaction, and
+   stays static under prefers-reduced-motion. */
+function useLivingLoop(step: () => void, intervalMs = 2600) {
+  const stepRef = React.useRef(step)
+  stepRef.current = step
+  const [paused, setPaused] = React.useState(false)
+  const [engaged, setEngaged] = React.useState(false)
+  const [reduced, setReduced] = React.useState(false)
+
+  React.useEffect(() => {
+    const query = window.matchMedia?.("(prefers-reduced-motion: reduce)")
+    if (!query) return
+    const sync = () => setReduced(query.matches)
+    sync()
+    query.addEventListener?.("change", sync)
+    return () => query.removeEventListener?.("change", sync)
+  }, [])
+
+  React.useEffect(() => {
+    if (paused || engaged || reduced) return
+    const timer = window.setInterval(() => stepRef.current(), intervalMs)
+    return () => window.clearInterval(timer)
+  }, [paused, engaged, reduced, intervalMs])
+
+  const handOver = () => setEngaged(true)
+
+  return {
+    handOver,
+    loopProps: {
+      "data-autoplay": engaged ? "handed-over" : reduced ? "static" : paused ? "paused" : "on",
+      onPointerEnter: () => setPaused(true),
+      onPointerLeave: () => setPaused(false),
+      onFocusCapture: () => setPaused(true),
+      onBlurCapture: () => setPaused(false),
+      onPointerDown: handOver,
+      onKeyDown: (event: React.KeyboardEvent) => {
+        if (event.key !== "Tab") handOver()
+      },
+    },
+  }
+}
+
 export function FormBlockExample() {
   const v = useDemoValues<{
     surface: Surface
     showNameField: boolean
     disabled: boolean
   }>("form-block")
-  const [surface, setSurface] = useState<Surface>(v.surface)
-  const [showNameField, setShowNameField] = useState(v.showNameField)
-  const [disabled, setDisabled] = useState(v.disabled)
-  const [submissions, setSubmissions] = useState<FormBlockValues[]>([])
+  const [stage, setStage] = React.useState(0)
+  const [submissions, setSubmissions] = React.useState<FormBlockValues[]>([])
+  const loop = useLivingLoop(() => setStage((value) => value + 1))
 
-  useEffect(() => {
-    setSurface(v.surface)
-  }, [v.surface])
-
-  useEffect(() => {
-    setShowNameField(v.showNameField)
-  }, [v.showNameField])
-
-  useEffect(() => {
-    setDisabled(v.disabled)
-  }, [v.disabled])
+  const initialValues = React.useRef(JSON.stringify(v))
+  const playgroundTouched = JSON.stringify(v) !== initialValues.current
+  const surface = playgroundTouched ? v.surface : SURFACES[stage % SURFACES.length]
 
   const last = submissions[submissions.length - 1]
 
   return (
-    <div className="flex w-full flex-col gap-4">
-      <div className="flex flex-wrap items-center justify-center gap-2">
-        <span className="font-dotmatrix text-xs text-muted-foreground">SURFACE</span>
-        {SURFACES.map((value) => (
-          <Button
-            key={value}
-            size="sm"
-            variant={surface === value ? "secondary" : "ghost"}
-            aria-pressed={surface === value}
-            onClick={() => setSurface(value)}
-          >
-            {value}
-          </Button>
-        ))}
-        <Button
-          size="sm"
-          variant={showNameField ? "secondary" : "ghost"}
-          aria-pressed={showNameField}
-          onClick={() => setShowNameField((current) => !current)}
-        >
-          Name field
-        </Button>
-        <Button
-          size="sm"
-          variant={disabled ? "secondary" : "ghost"}
-          aria-pressed={disabled}
-          onClick={() => setDisabled((current) => !current)}
-        >
-          Fields disabled
-        </Button>
-      </div>
-
+    <div {...loop.loopProps} className="flex w-full flex-col gap-4">
       <FormBlock
         surface={surface}
-        disabled={disabled}
-        showNameField={showNameField}
+        disabled={v.disabled}
+        showNameField={v.showNameField}
         badgeLabel="Newsletter"
         title="Get the weekly briefing"
         description="One short email a week on agent tooling — what's new, what shipped, and what to try next."
@@ -79,9 +81,10 @@ export function FormBlockExample() {
             ? `SUBMISSIONS · ${submissions.length} — LAST · ${last.email.toUpperCase()}`
             : `SUBMISSIONS · ${submissions.length}`
         }
-        onSubmitSuccess={(values) =>
+        onSubmitSuccess={(values) => {
+          loop.handOver()
           setSubmissions((current) => [...current, values])
-        }
+        }}
       />
     </div>
   )

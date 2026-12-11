@@ -39,6 +39,12 @@ Each value is controlled when its prop is provided, otherwise the panel keeps in
 - Undo/redo are icon buttons with aria-labels and visible focus rings; they disable when history is empty.
 - The preview dot is decorative (`aria-hidden`) and the summary line is `aria-live`.
 
+## Motion & touch
+
+- The preview dot and summary line follow slider/switch state with an eased 200ms tween; the printed readout (`44PX · HARD 80%`) always accompanies the brand preview indicator, and motion collapses under `prefers-reduced-motion`.
+- Undo/redo and the Eraser label grow to 44px targets on coarse pointers.
+- The example autoplays deterministic brush presets every ~2.6s (history capped at 10), pauses on hover/focus, hands over permanently on interaction, and stays static under reduced motion.
+
 ## When to use
 
 - Painting, masking and retouch surfaces that need a compact brush palette.

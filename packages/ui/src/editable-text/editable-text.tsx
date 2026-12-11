@@ -77,7 +77,7 @@ function EditableText({
       {...props}
     >
       {editing ? (
-        <div className="flex min-w-0 flex-col gap-1.5">
+        <div data-open={editing || undefined} className="s02-pop-in flex min-w-0 flex-col gap-1.5 motion-reduce:animate-none">
           {multiline ? (
             <textarea
               id={id}
@@ -87,7 +87,7 @@ function EditableText({
               aria-label={ariaLabel ?? "Edit text"}
               aria-describedby={hintId}
               className={cn(
-                "w-full min-w-48 resize-y rounded-lg border border-border/35 bg-card px-3 py-2 text-sm font-normal text-foreground outline-none transition-[background-color,box-shadow] duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none hover:bg-muted/40 focus-visible:ring-3 focus-visible:ring-ring/50",
+                "min-h-11 w-full min-w-48 resize-y rounded-lg border border-border/35 bg-card px-3 py-2 text-sm font-normal text-foreground outline-none transition-[background-color,box-shadow] duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none hover:bg-muted/40 focus-visible:ring-3 focus-visible:ring-ring/50 sm:min-h-9",
                 inputClassName
               )}
               onChange={(event) => setDraft(event.target.value)}
@@ -109,7 +109,7 @@ function EditableText({
               aria-label={ariaLabel ?? "Edit text"}
               aria-describedby={hintId}
               className={cn(
-                "min-h-9 w-full min-w-48 rounded-lg border border-border/35 bg-card px-3 font-normal shadow-none hover:bg-card focus-visible:bg-card",
+                "min-h-11 w-full min-w-48 rounded-lg border border-border/35 bg-card px-3 font-normal shadow-none transition-[background-color,transform] duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none hover:bg-card focus-visible:bg-card sm:min-h-9",
                 inputClassName
               )}
               onChange={(event) => setDraft(event.target.value)}
@@ -131,6 +131,7 @@ function EditableText({
             <Button
               type="button"
               size="sm"
+              className="min-h-11 sm:min-h-8"
               onMouseDown={(event) => event.preventDefault()}
               onClick={save}
             >
@@ -140,7 +141,7 @@ function EditableText({
               type="button"
               variant="ghost"
               size="sm"
-              className="text-muted-foreground hover:text-foreground"
+              className="min-h-11 text-muted-foreground hover:text-foreground sm:min-h-8"
               onMouseDown={(event) => event.preventDefault()}
               onClick={cancel}
             >
@@ -165,7 +166,7 @@ function EditableText({
             size={16}
             weight="light"
             aria-hidden
-            className="mt-0.5 shrink-0 text-muted-foreground opacity-0 transition-opacity duration-200 ease-[var(--ease-snappy)] group-hover:opacity-100 motion-reduce:transition-none"
+            className="shrink-0 text-muted-foreground opacity-70 transition-opacity duration-200 ease-[var(--ease-snappy)] group-hover:opacity-100 group-focus-within:opacity-100 focus-visible:opacity-100 motion-reduce:transition-none"
           />
         </button>
       )}

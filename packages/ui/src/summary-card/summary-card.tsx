@@ -26,8 +26,9 @@ function SummaryCard({
 
   const limit = Math.max(0, Math.floor(collapsedCount))
   const isCollapsible = bullets.length > limit
-  const visibleBullets = expanded || !isCollapsible ? bullets : bullets.slice(0, limit)
-  const hiddenCount = bullets.length - visibleBullets.length
+  const leadBullets = isCollapsible ? bullets.slice(0, limit) : bullets
+  const extraBullets = isCollapsible ? bullets.slice(limit) : []
+  const hiddenCount = extraBullets.length
 
   function toggle() {
     const next = !expanded
@@ -38,7 +39,7 @@ function SummaryCard({
   return (
     <div
       data-slot="summary-card"
-      data-expanded={expanded || undefined}
+      data-expanded={expanded}
       className={cn(
         summaryCardVariants({ variant }),
         "flex flex-col gap-3 p-4",
@@ -69,9 +70,9 @@ function SummaryCard({
 
       <p className="text-sm font-normal break-words text-foreground">{summary}</p>
 
-      {bullets.length > 0 ? (
+      {leadBullets.length > 0 ? (
         <ul className="grid gap-1.5">
-          {visibleBullets.map((bullet, index) => (
+          {leadBullets.map((bullet, index) => (
             <li
               key={index}
               data-slot="summary-card-bullet"
@@ -88,6 +89,37 @@ function SummaryCard({
       ) : null}
 
       {isCollapsible ? (
+        <div
+          data-slot="summary-card-extra"
+          data-expanded={expanded}
+          aria-hidden={!expanded || undefined}
+          className={cn(
+            "grid transition-[grid-template-rows,opacity] duration-300 ease-[var(--ease-smooth)] motion-reduce:transition-none",
+            expanded ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0",
+          )}
+        >
+          <ul
+            key={expanded ? "open" : "closed"}
+            className={cn("grid min-h-0 gap-1.5 overflow-hidden", expanded && "s02-list-in")}
+          >
+            {extraBullets.map((bullet, index) => (
+              <li
+                key={index}
+                data-slot="summary-card-bullet"
+                className="flex min-w-0 items-start gap-2 text-sm font-normal break-words text-muted-foreground"
+              >
+                <span
+                  aria-hidden
+                  className="mt-[0.45rem] size-1.5 shrink-0 rounded-full bg-brand"
+                />
+                <span className="min-w-0">{bullet}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ) : null}
+
+      {isCollapsible ? (
         <div>
           <Button
             type="button"
@@ -95,7 +127,7 @@ function SummaryCard({
             variant="ghost"
             aria-expanded={expanded}
             onClick={toggle}
-            className="min-h-10 gap-1.5 sm:min-h-7"
+            className="min-h-11 gap-1.5"
           >
             {expanded ? (
               <>
@@ -105,10 +137,13 @@ function SummaryCard({
             ) : (
               <>
                 {expandLabel}
-                <span className="font-dotmatrix text-[0.65rem]">
-                  +{hiddenCount}
+                <span className="font-dotmatrix text-[0.65rem]">+{hiddenCount}</span>
+                <span
+                  aria-hidden
+                  className="inline-flex transition-transform duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none"
+                >
+                  <CaretDown size={12} weight="light" data-icon="inline-end" />
                 </span>
-                <CaretDown size={12} weight="light" aria-hidden data-icon="inline-end" />
               </>
             )}
           </Button>

@@ -59,3 +59,9 @@ export default function QuickNavDemo() {
 
 - [`rail-toggle`](#/docs/rail-toggle) — Rail Toggle
 - [`scroll-tabs`](#/docs/scroll-tabs) — Scroll Tabs
+
+## Interaction
+
+- Chips are 44px tall on touch widths, press to `scale(0.98)`, and tween background/color/border over 150ms `--ease-snappy` on hover, focus and active — never hover-only.
+- The active chip paints an accent well plus a `--brand` dot; the printed label and `aria-current="page"` remain the accessible signal.
+- The example autoplays the active chip every 2.6s, pauses on hover/focus, and hands over permanently on first interaction.

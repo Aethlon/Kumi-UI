@@ -71,7 +71,7 @@ const STATE_LABEL: Record<ThresholdPanelState, string> = {
 }
 
 const STATE_CLASS: Record<ThresholdPanelState, string> = {
-  ok: "text-muted-foreground",
+  ok: "text-rx-emerald",
   warning: "text-rx-amber",
   breached: "text-rx-rose",
 }
@@ -96,7 +96,7 @@ function deriveState(item: ThresholdPanelItem): ThresholdPanelState {
 }
 
 const CHIP =
-  "inline-flex h-7 items-center rounded-lg border border-border/35 px-2.5 text-xs font-normal transition-colors duration-150 ease-[var(--ease-snappy)] outline-none focus-visible:ring-3 focus-visible:ring-ring/50 motion-reduce:transition-none"
+  "inline-flex min-h-11 items-center rounded-lg border border-border/35 px-2.5 text-xs font-normal transition-[background-color,color,transform] duration-150 ease-[var(--ease-snappy)] outline-none focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-[0.98] motion-reduce:transition-none"
 
 function ThresholdPanel({
   title = "Thresholds",
@@ -138,8 +138,9 @@ function ThresholdPanel({
           <span className="truncate">{title}</span>
         </p>
         <p
+          key={breachingCount}
           className={cn(
-            "shrink-0 font-dotmatrix text-xs whitespace-nowrap tabular-nums",
+            "shrink-0 font-dotmatrix text-xs whitespace-nowrap tabular-nums transition-colors duration-200 ease-[var(--ease-snappy)] motion-safe:animate-[s02-pop-in_200ms_var(--ease-smooth)] motion-reduce:transition-none motion-reduce:animate-none",
             breachingCount > 0 ? "text-rx-rose" : "text-muted-foreground",
           )}
         >
@@ -171,7 +172,10 @@ function ThresholdPanel({
           {items.length === 0 ? "No thresholds configured yet." : "Nothing matches this filter."}
         </p>
       ) : (
-        <ul className="divide-y divide-border/35 rounded-lg border border-border/35 bg-muted/20">
+        <ul
+          key={activeFilter}
+          className="s02-list-in divide-y divide-border/35 rounded-lg border border-border/35 bg-muted/20"
+        >
           {visible.map((item) => {
             const state = deriveState(item)
             const decimals = item.decimals ?? 0
@@ -201,11 +205,14 @@ function ThresholdPanel({
                 >
                   <ProgressTrack className="h-1.5">
                     <ProgressIndicator
-                      className={cn(FILL_CLASS[state], "motion-reduce:transition-none [&>span]:hidden")}
+                      className={cn(
+                        FILL_CLASS[state],
+                        "duration-[400ms] motion-reduce:transition-none [&>span]:hidden",
+                      )}
                     />
                     <span
                       aria-hidden
-                      className="absolute inset-y-0 z-10 w-px -translate-x-1/2 bg-foreground/80"
+                      className="absolute inset-y-0 z-10 w-px -translate-x-1/2 bg-foreground/80 transition-[left] duration-[400ms] ease-[var(--ease-smooth)] motion-reduce:transition-none"
                       style={{ left: `${thresholdPct}%` }}
                     />
                   </ProgressTrack>
@@ -215,7 +222,13 @@ function ThresholdPanel({
                     LIMIT {item.threshold.toFixed(decimals)}
                     {item.unit ? ` ${item.unit.toUpperCase()}` : ""}
                   </span>
-                  <span className={cn("font-dotmatrix text-xs whitespace-nowrap tabular-nums", STATE_CLASS[state])}>
+                  <span
+                    key={state}
+                    className={cn(
+                      "font-dotmatrix text-xs whitespace-nowrap tabular-nums transition-colors duration-200 ease-[var(--ease-snappy)] motion-safe:animate-[s02-pop-in_200ms_var(--ease-snappy)] motion-reduce:transition-none motion-reduce:animate-none",
+                      STATE_CLASS[state],
+                    )}
+                  >
                     {STATE_LABEL[state]}
                   </span>
                 </div>

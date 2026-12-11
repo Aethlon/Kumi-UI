@@ -49,3 +49,10 @@ import { MultiSelectField } from "@kumi/ui/multi-select-field"
 
 - Do validate on blur and keep the formatted value in state so consumers store the canonical form.
 - Don't widen the pattern set silently — switch `country` (or pass the right pattern) instead.
+
+## Micro-interactions
+
+- The trigger and option rows are 44px on touch widths and press at scale(0.98); highlighted rows translate 2px with a background tint over 150ms (`--ease-snappy`).
+- The chevron rotates 180° over 200ms while the popover is open; the popover itself animates via the shared `s02-menu-in`/`s02-menu-out` tiers on `data-open`/`data-closed`.
+- Selected chips pop in over 200ms and the `N SELECTED` readout re-keys and pops whenever the count changes (also exposed as `data-count`).
+- The example autoplays a calm 2.6s loop of selection stages; it pauses on hover/focus, hands over permanently on interaction, and stays static under `prefers-reduced-motion`.

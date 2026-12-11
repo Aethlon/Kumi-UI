@@ -37,7 +37,7 @@ function ConversationPreview({
             </span>
           ) : null}
           {showUnread ? (
-            <Badge variant="default" className="h-5 min-w-5 shrink-0 rounded-full bg-brand px-1.5 font-dotmatrix text-[0.65rem] text-brand-foreground hover:bg-brand">{unreadCount}</Badge>
+            <Badge variant="default" className="h-5 min-w-5 shrink-0 rounded-full bg-brand px-1.5 font-dotmatrix text-[0.65rem] text-brand-foreground hover:bg-brand"><span className="sr-only">unread </span>{unreadCount}</Badge>
           ) : null}
         </span>
       </span>

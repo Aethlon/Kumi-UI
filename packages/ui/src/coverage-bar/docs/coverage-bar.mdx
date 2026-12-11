@@ -36,3 +36,7 @@ Test coverage bar with a threshold tick. Coverage at or above the threshold read
 
 - Do pass `coveredLines`/`totalLines` when you have them; counts read better than a bare percent.
 - Don't convey below-threshold state by colour alone.
+
+## Motion & interaction
+
+The fill tweens width (300-500ms smooth) and tone colors transition; the percent readout crossfades on change. Root exposes data-percent and data-tone. All motion is eased tweens only and collapses to the instant end state under prefers-reduced-motion. The example autoplays its primary state change on a calm 2.6s loop, pauses on hover/focus, hands over permanently on interaction, and stays static under reduced motion.

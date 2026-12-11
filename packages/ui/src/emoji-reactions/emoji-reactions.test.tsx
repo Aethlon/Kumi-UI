@@ -67,13 +67,18 @@ describe("EmojiReactions", () => {
     expect(entry.className).toContain("active:scale-[0.98]")
   })
 
-  it("Escape closes the picker", () => {
+  it("Escape closes the picker through its staged exit", () => {
     const { container } = render(<EmojiReactions defaultReactions={[]} />)
     fireEvent.click(screen.getByRole("button", { name: "Add reaction" }))
     const picker = container.querySelector("[data-emoji-picker]") as HTMLElement
-    expect(picker).toBeTruthy()
+    expect(picker.getAttribute("data-open")).toBe("true")
+    expect(picker.className).toContain("data-open:s02-menu-in")
+    expect(picker.className).toContain("data-closed:s02-menu-out")
     fireEvent.keyDown(picker, { key: "Escape" })
-    expect(container.querySelector("[data-emoji-picker]")).toBeNull()
+    expect(picker.getAttribute("data-closed")).toBe("true")
+    expect(picker.className).toContain("data-closed:s02-menu-out")
+    expect(screen.queryByRole("menuitem", { name: "React with heart" })).toBeNull()
+    expect(screen.getByRole("button", { name: "Add reaction" }).getAttribute("aria-expanded")).toBe("false")
   })
 })
 

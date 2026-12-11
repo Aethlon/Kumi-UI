@@ -114,7 +114,12 @@ function CalendarHeatmap({
         </div>
       ) : null}
 
-      <div role="group" aria-label={`${monthLabel} activity: ${activeDays} active days`} className="grid grid-cols-7 gap-1">
+      <div
+        key={monthLabel}
+        role="group"
+        aria-label={`${monthLabel} activity: ${activeDays} active days`}
+        className="grid grid-cols-7 gap-1 [animation:s02-fade-in_240ms_var(--ease-smooth)_both] motion-reduce:[animation:none]"
+      >
         {Array.from({ length: totalCells }, (_, index) => {
           const dayIndex = index - offset
           if (dayIndex < 0 || dayIndex >= daysInMonth) {
@@ -150,7 +155,7 @@ function CalendarHeatmap({
                 else onCellSelect?.({ date: entry.key, value: 0 }, dayIndex)
               }}
               className={cn(
-                "aspect-square w-full rounded-md transition-[opacity,transform] duration-150 ease-[var(--ease-snappy)] hover:scale-105 focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none motion-reduce:transform-none",
+                "aspect-square min-h-11 w-full rounded-md transition-[opacity,transform] duration-150 ease-[var(--ease-snappy)] hover:scale-105 focus-visible:scale-105 focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none active:scale-95 motion-reduce:transform-none motion-reduce:transition-none",
                 isActive && "ring-2 ring-ring/70 ring-offset-1 ring-offset-card",
               )}
             />
@@ -159,7 +164,7 @@ function CalendarHeatmap({
       </div>
 
       <p aria-live="polite" className="truncate font-dotmatrix text-xs text-muted-foreground tabular-nums">
-        {activeEntry ? describe(activeCell, activeEntry.date) : `Hover a day in ${monthLabel}`}
+        {activeEntry ? describe(activeCell, activeEntry.date) : `Focus or select a day in ${monthLabel}`}
       </p>
 
       {showLegend ? (

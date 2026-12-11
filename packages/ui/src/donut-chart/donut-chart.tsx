@@ -1,4 +1,4 @@
-import { useState } from "react"
+import { useEffect, useState } from "react"
 
 import { cn } from "@kumi/utils"
 
@@ -62,6 +62,16 @@ function DonutChart({
   ...props
 }: DonutChartProps & DonutChartVariantProps) {
   const [highlighted, setHighlighted] = useState<number | null>(null)
+  const [mounted, setMounted] = useState<boolean>(
+    () =>
+      typeof window !== "undefined" &&
+      !!window.matchMedia?.("(prefers-reduced-motion: reduce)").matches,
+  )
+
+  useEffect(() => {
+    const frame = window.requestAnimationFrame(() => setMounted(true))
+    return () => window.cancelAnimationFrame(frame)
+  }, [])
 
   const total = data.reduce((sum, datum) => sum + Math.max(0, datum.value), 0)
   const pctOf = (value: number) => (total > 0 ? (Math.max(0, value) / total) * 100 : 0)
@@ -133,7 +143,8 @@ function DonutChart({
                     onBlur={() => setActive(null)}
                     onClick={() => setActive(index)}
                     className="cursor-pointer transition-opacity duration-200 ease-[var(--ease-snappy)] outline-none focus-visible:outline-2 focus-visible:outline-ring motion-reduce:transition-none"
-                    opacity={dimmed ? 0.4 : 1}
+                    style={{ transitionDelay: mounted ? undefined : `${Math.min(index * 40, 240)}ms` }}
+                    opacity={mounted ? (dimmed ? 0.4 : 1) : 0}
                   >
                     <path
                       d={arcPath(start, end)}
@@ -174,7 +185,7 @@ function DonutChart({
                   onFocus={() => setActive(index)}
                   onBlur={() => setActive(null)}
                   onClick={() => setActive(index)}
-                  className="inline-flex max-w-full items-center gap-1.5 rounded-md px-1.5 py-1 text-xs font-normal text-muted-foreground transition-colors duration-150 ease-[var(--ease-snappy)] outline-none hover:bg-accent hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 motion-reduce:transition-none"
+                  className="inline-flex min-h-11 max-w-full items-center gap-1.5 rounded-md px-2 py-1 text-xs font-normal text-muted-foreground transition-[color,background-color,opacity,transform] duration-200 ease-[var(--ease-snappy)] outline-none hover:bg-accent hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-[0.98] motion-reduce:transition-none aria-pressed:bg-accent aria-pressed:text-foreground"
                 >
                   <span
                     aria-hidden

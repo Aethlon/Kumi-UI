@@ -25,7 +25,6 @@ import { cn } from "@kumi/utils"
 import { CodeBlock } from "../CodeBlock"
 import { BackToTop } from "../components/BackToTop"
 import { prefersReducedMotion } from "../components/reducedMotion"
-import { ScrollProgress } from "../components/ScrollProgress"
 import { ShortcutsDialog } from "../components/ShortcutsDialog"
 import { useCopyFeedback } from "../components/useCopy"
 
@@ -707,7 +706,6 @@ export function MdxDoc({
     <>
       {createPortal(
         <>
-          <ScrollProgress />
           {showBackToTop ? <BackToTop /> : null}
           <ShortcutsDialog />
         </>,

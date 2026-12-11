@@ -36,6 +36,7 @@ function HeroMetric({
 }: HeroMetricProps & HeroMetricVariantProps) {
   const positive = delta !== undefined && delta > 0
   const negative = delta !== undefined && delta < 0
+  const formattedValue = formatValue(value, decimals)
   const formattedDelta =
     delta === undefined
       ? null
@@ -52,19 +53,24 @@ function HeroMetric({
     >
       <span className="text-xs tracking-wide text-muted-foreground uppercase">{label}</span>
       <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-        <span className="font-dotmatrix text-4xl leading-none text-foreground tabular-nums sm:text-5xl">
-          {formatValue(value, decimals)}
+        <span
+          key={formattedValue}
+          className="s02-pop-in inline-block font-dotmatrix text-4xl leading-none text-foreground tabular-nums motion-reduce:animate-none sm:text-5xl"
+        >
+          {formattedValue}
         </span>
         {unit ? <span className="font-dotmatrix text-sm text-muted-foreground">{unit}</span> : null}
         {formattedDelta && (positive || negative) ? (
           <span
+            key={`${formattedDelta}-${positive ? "positive" : "negative"}`}
             data-slot="hero-metric-delta"
             data-tone={positive ? "positive" : "negative"}
             className={cn(
-              "inline-flex items-center gap-1 rounded-md border border-border/35 px-1.5 py-0.5 font-dotmatrix text-xs tabular-nums",
+              "s02-pop-in inline-flex items-center gap-1 rounded-md border border-border/35 px-1.5 py-0.5 font-dotmatrix text-xs tabular-nums motion-reduce:animate-none",
               positive ? "bg-rx-emerald/15 text-rx-emerald" : "bg-rx-rose/15 text-rx-rose",
             )}
           >
+            <span className="sr-only">{positive ? "increased " : "decreased "}</span>
             {positive ? (
               <TrendUp size={16} weight="light" aria-hidden="true" />
             ) : (
@@ -79,7 +85,11 @@ function HeroMetric({
         <Sparkline data={data} label={sparklineLabel ?? `${label} trend`} className="h-14" />
       ) : null}
 
-      {caption ? <span className="text-sm text-muted-foreground">{caption}</span> : null}
+      {caption ? (
+        <span aria-live="polite" className="text-sm text-muted-foreground">
+          {caption}
+        </span>
+      ) : null}
       {children}
     </div>
   )

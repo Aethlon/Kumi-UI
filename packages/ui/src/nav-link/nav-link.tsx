@@ -48,10 +48,23 @@ function NavLink({
       )}
       {...props}
     >
+      <span
+        aria-hidden="true"
+        data-slot="nav-link-indicator"
+        className={cn(
+          "absolute inset-x-2 bottom-0 h-0.5 origin-center rounded-full bg-brand transition-[transform,opacity] duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none",
+          isActive ? "scale-x-100 opacity-100" : "scale-x-0 opacity-0",
+        )}
+      />
       {icon}
       {children}
       {external ? (
-        <ArrowUpRight size={12} weight="light" aria-hidden="true" />
+        <ArrowUpRight
+          size={12}
+          weight="light"
+          aria-hidden="true"
+          className="transition-transform duration-200 ease-[var(--ease-snappy)] group-hover/nav-link:-translate-y-px group-hover/nav-link:translate-x-px group-focus-visible/nav-link:-translate-y-px group-focus-visible/nav-link:translate-x-px motion-reduce:transition-none"
+        />
       ) : null}
     </a>
   )

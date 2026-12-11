@@ -32,3 +32,8 @@ The editor is a native `<select>`, so arrow keys, type-ahead, and mobile pickers
 
 - Do keep options short and mutually exclusive.
 - Don't expect `onChange` on every draft change — it fires on commit by design.
+
+## Interaction
+
+- The trigger, native select, Save and Cancel are all 44px touch targets with press feedback; entering edit mode stages the row in with \s02-dialog-in\ (\data-editing\ on the root) and the chosen label pops when the value changes.
+- The example autoplays priority/status pairs cycling every 2.6s, pausing on hover/focus and handing over permanently on interaction; reduced motion renders a static, user-driven pair.

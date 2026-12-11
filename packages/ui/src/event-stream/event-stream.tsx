@@ -130,18 +130,22 @@ function EventStream({
       <div className="flex flex-wrap items-center gap-2.5">
         <span
           aria-hidden
+          data-live={paused ? undefined : true}
           className={cn(
             "size-1.5 rounded-full transition-colors duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none",
-            paused ? "bg-muted-foreground" : "animate-pulse bg-rx-emerald motion-reduce:animate-none",
+            paused ? "bg-muted-foreground" : "s02-breathe bg-rx-emerald motion-reduce:animate-none",
           )}
         />
         <p className="text-sm font-normal text-foreground">{title}</p>
         <span className="font-dotmatrix text-xs text-muted-foreground">
-          {paused ? "PAUSED" : "LIVE"} · {events.length}
+          {paused ? "PAUSED" : "LIVE"} ·{" "}
+          <span key={events.length} className="s02-pop-in inline-block tabular-nums motion-reduce:animate-none">
+            {events.length}
+          </span>
         </span>
         <div className="ml-auto flex items-center gap-1.5">
           {canEmit ? (
-            <Button variant="ghost" size="sm" onClick={emit}>
+            <Button variant="ghost" size="sm" className="min-h-11" onClick={emit}>
               Emit event
             </Button>
           ) : null}
@@ -149,6 +153,7 @@ function EventStream({
             <Button
               variant="ghost"
               size="sm"
+              className="min-h-11"
               aria-pressed={paused}
               onClick={() => setPaused((value) => !value)}
             >
@@ -156,7 +161,7 @@ function EventStream({
               {paused ? "Resume" : "Pause"}
             </Button>
           ) : null}
-          <Button variant="ghost" size="sm" onClick={clear} disabled={events.length === 0}>
+          <Button variant="ghost" size="sm" className="min-h-11" onClick={clear} disabled={events.length === 0}>
             Clear
           </Button>
         </div>
@@ -167,12 +172,12 @@ function EventStream({
         role="log"
         aria-live="polite"
         aria-label={title}
-        className="max-h-64 overflow-y-auto rounded-lg border border-border/35 bg-muted/40 px-3 py-2"
+        className="max-h-64 overflow-y-auto overscroll-contain rounded-lg border border-border/35 bg-muted/40 px-3 py-2"
       >
         {events.map((event) => (
           <li
             key={event.id}
-            className="flex items-center gap-2.5 border-t border-border/35 py-1.5 first:border-t-0 first:pt-0.5"
+            className="s02-pop-in flex items-center gap-2.5 border-t border-border/35 py-1.5 motion-reduce:animate-none first:border-t-0 first:pt-0.5"
           >
             <KindGlyph kind={event.kind ?? "event"} />
             <span className="min-w-0 flex-1 truncate text-sm font-normal text-foreground">

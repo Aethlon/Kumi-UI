@@ -116,7 +116,13 @@ function SplitDiff({
   const cellPad = compact ? "py-px" : "py-0.5"
 
   return (
-    <div data-slot="split-diff" className={cn(splitDiffVariants({ variant, density }), className)} {...props}>
+    <div
+      data-slot="split-diff"
+      data-additions={added}
+      data-removals={removed}
+      className={cn(splitDiffVariants({ variant, density }), className)}
+      {...props}
+    >
       <div className="flex min-w-0 items-center gap-3 border-b border-border/35 px-4 py-2.5">
         <span className="min-w-0 flex-1 truncate font-dotmatrix text-xs text-foreground">{filename ?? "Split diff"}</span>
         <span className="flex shrink-0 items-center gap-1">
@@ -129,18 +135,26 @@ function SplitDiff({
         </span>
       </div>
 
-      <div className="flex max-h-96 flex-col overflow-y-auto sm:flex-row" aria-label={filename ? `Split diff for ${filename}` : "Split diff"}>
-        <section aria-label="Before" className="min-w-0 flex-1 overflow-x-auto border-b border-border/35 sm:border-r sm:border-b-0">
+      <div
+        className="flex max-h-96 flex-col overflow-y-auto overscroll-contain sm:flex-row"
+        aria-label={filename ? `Split diff for ${filename}` : "Split diff"}
+      >
+        <section aria-label="Before" className="min-w-0 flex-1 overflow-x-auto overscroll-contain border-b border-border/35 sm:border-r sm:border-b-0">
           <h4 className="border-b border-border/35 bg-muted/40 px-3 py-1 font-dotmatrix text-[0.65rem] tracking-widest text-muted-foreground uppercase">
             Before
           </h4>
-          <div className={cn("py-2 font-dotmatrix text-xs leading-relaxed", wrap ? "whitespace-pre-wrap break-all" : "whitespace-pre")}>
+          <div
+            className={cn(
+              "s02-list-in py-2 font-dotmatrix text-xs leading-relaxed",
+              wrap ? "whitespace-pre-wrap break-all" : "whitespace-pre",
+            )}
+          >
             {rows.map((row, index) => (
               <div
                 key={index}
                 data-kind={row.kind}
                 className={cn(
-                  "flex items-center gap-2 px-3",
+                  "flex items-center gap-2 px-3 transition-colors duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none",
                   cellPad,
                   (row.kind === "del" || row.kind === "change") && "bg-rx-rose/10",
                 )}
@@ -158,17 +172,22 @@ function SplitDiff({
             ))}
           </div>
         </section>
-        <section aria-label="After" className="min-w-0 flex-1 overflow-x-auto">
+        <section aria-label="After" className="min-w-0 flex-1 overflow-x-auto overscroll-contain">
           <h4 className="border-b border-border/35 bg-muted/40 px-3 py-1 font-dotmatrix text-[0.65rem] tracking-widest text-muted-foreground uppercase">
             After
           </h4>
-          <div className={cn("py-2 font-dotmatrix text-xs leading-relaxed", wrap ? "whitespace-pre-wrap break-all" : "whitespace-pre")}>
+          <div
+            className={cn(
+              "s02-list-in py-2 font-dotmatrix text-xs leading-relaxed",
+              wrap ? "whitespace-pre-wrap break-all" : "whitespace-pre",
+            )}
+          >
             {rows.map((row, index) => (
               <div
                 key={index}
                 data-kind={row.kind}
                 className={cn(
-                  "flex items-center gap-2 px-3",
+                  "flex items-center gap-2 px-3 transition-colors duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none",
                   cellPad,
                   (row.kind === "add" || row.kind === "change") && "bg-rx-emerald/10",
                 )}

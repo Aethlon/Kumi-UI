@@ -28,7 +28,7 @@ function QuantityStepper({
   }
 
   return (
-    <div data-slot="quantity-stepper" className={cn("grid gap-1.5", className)}>
+    <div data-slot="quantity-stepper" data-value={current} className={cn("grid gap-1.5", className)}>
       {label ? (
         <label htmlFor={inputId} className="text-sm font-normal text-foreground">
           {label}
@@ -42,6 +42,7 @@ function QuantityStepper({
           aria-label="Decrease quantity"
           disabled={disabled || current <= min}
           onClick={() => update(current - step)}
+          className="active:scale-[0.95]"
         >
           <MinusIcon />
         </Button>
@@ -57,7 +58,7 @@ function QuantityStepper({
           value={current}
           aria-label={label}
           onChange={(e) => update(Number(e.target.value))}
-          className="min-h-7 w-14 bg-transparent px-1 text-center font-dotmatrix hover:bg-transparent focus-visible:bg-transparent sm:min-h-7"
+          className="min-h-11 w-14 bg-transparent px-1 text-center font-dotmatrix transition-[background-color,transform] duration-150 ease-[var(--ease-snappy)] motion-reduce:transition-none hover:bg-transparent focus-visible:bg-transparent sm:min-h-7 pointer-coarse:min-h-11"
         />
         <Button
           type="button"
@@ -66,6 +67,7 @@ function QuantityStepper({
           aria-label="Increase quantity"
           disabled={disabled || current >= max}
           onClick={() => update(current + step)}
+          className="active:scale-[0.95]"
         >
           <Plus size={16} weight="light" aria-hidden />
         </Button>

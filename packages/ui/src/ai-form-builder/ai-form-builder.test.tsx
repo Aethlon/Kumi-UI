@@ -2,6 +2,7 @@ import { fireEvent, render, screen } from "@testing-library/react"
 import { describe, expect, it, vi } from "vitest"
 
 import { AiFormBuilder } from "./ai-form-builder"
+import Example from "./examples/ai-form-builder"
 
 describe("AiFormBuilder", () => {
   it("renders the palette, title, and field count", () => {
@@ -50,6 +51,34 @@ describe("AiFormBuilder", () => {
     expect(screen.getByText("4 FIELDS")).toBeTruthy()
     expect(onFieldsChange).toHaveBeenCalledTimes(1)
     expect(onFieldsChange.mock.calls[0]?.[0]).toHaveLength(4)
+  })
+
+  it("stages field rows in and prints the toggle state word", () => {
+    const { container } = render(
+      <AiFormBuilder
+        initialFields={[
+          { kind: "text", label: "Full name", placeholder: "Jane Doe" },
+          { kind: "toggle", label: "Notify me of updates" },
+        ]}
+      />,
+    )
+    const row = container.querySelector('[data-slot="ai-form-builder-field"]') as HTMLElement
+    expect(row.className).toContain("s02-pop-in")
+    expect(screen.getByText("OFF")).toBeTruthy()
+    fireEvent.click(screen.getByRole("switch", { name: "Notify me of updates" }))
+    expect(screen.getByText("ON")).toBeTruthy()
+    expect(container.querySelector('[data-slot="ai-form-builder-toggle-dot"]')?.className).toContain(
+      "bg-rx-emerald",
+    )
+  })
+
+  it("living example is static under reduced motion and hands over on pointer interaction", () => {
+    const { container } = render(<Example />)
+    const stage = container.querySelector("[data-autoplay]")
+    // tests/setup.ts reports prefers-reduced-motion in jsdom, so the loop is static there.
+    expect(stage?.getAttribute("data-autoplay")).toBe("static")
+    fireEvent.pointerDown(stage as Element)
+    expect(stage?.getAttribute("data-autoplay")).toBe("handed-over")
   })
 
   it("keeps aria references resolvable", () => {

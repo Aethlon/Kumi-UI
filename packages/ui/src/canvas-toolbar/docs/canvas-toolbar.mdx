@@ -34,6 +34,12 @@ export default function Demo() {
 - Zoom is announced (`aria-live`) with a mono percent readout; Fit returns to 100% and disables there.
 - Every control keeps a visible focus ring. The bar wraps on narrow screens — tools, zoom and actions stack without overflowing.
 
+## Motion & touch
+
+- Tool, zoom and action state changes use eased 150–200ms tweens with press feedback (`active:scale-[0.98]`); the zoom readout is `aria-live` and printed in mono type.
+- Every control grows to a 44px target on coarse pointers (`pointer-coarse:min-h-11`, toggles also `min-w-11`), so the bar stays usable at 390px.
+- The example autoplays deterministic tool/zoom presets every ~2.6s, pauses on hover/focus, hands over permanently on interaction, and stays static under reduced motion.
+
 ## When to use
 
 - Image, illustration and generative canvas editors.

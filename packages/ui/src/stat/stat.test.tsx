@@ -5,6 +5,7 @@ import { render } from "@testing-library/react"
 import { describe, expect, it } from "vitest"
 
 import Example from "./examples/stat"
+import { Stat } from "./stat"
 
 const Story = () => <Example />
 
@@ -26,5 +27,25 @@ describe("stat", () => {
         }
       }
     }
+  })
+
+  it("prints the trend direction alongside the delta and marks live roots", () => {
+    const { container } = render(
+      <Stat label="Latency" value={42} suffix="ms" delta="-3ms" trend="down" live />,
+    )
+    const root = container.querySelector('[data-slot="stat"]')
+    expect(root?.getAttribute("data-trend")).toBe("down")
+    expect(root?.getAttribute("data-live")).toBe("true")
+    const delta = container.querySelector('[data-slot="stat-delta"]')
+    expect(delta?.getAttribute("data-trend")).toBe("down")
+    expect(delta?.textContent).toContain("decreased")
+    expect(delta?.textContent).toContain("-3ms")
+  })
+
+  it("renders the living example with a trend delta", () => {
+    const { container } = render(<Story />)
+    expect(container.querySelector("[data-autoplay]")).toBeTruthy()
+    expect(container.textContent).toContain("Uptime")
+    expect(container.querySelector('[data-slot="stat-delta"]')).toBeTruthy()
   })
 })

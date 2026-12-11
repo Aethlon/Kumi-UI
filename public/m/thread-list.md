@@ -1,6 +1,6 @@
 # Thread list
 
-Nested reply threads with indent guides and expandable replies. Conversation components compose chat threads between people and agents.
+Nested reply threads with indent guides and expandable replies.
 
 ## Installation
 
@@ -13,64 +13,35 @@ npx shadcn@latest add @kumi/thread-list
 ```tsx
 import { ThreadList } from "@kumi/ui/thread-list"
 
-export default function ThreadListDemo() {
-  return (
-    <div className="w-full max-w-lg">
-      <ThreadList
-        threads={[
-          {
-            id: "launch-window",
-            author: "Maya Chen",
-            text: "Ship the 0.2.0 build tonight so the registry sync lands before the morning standup.",
-            time: "09:41",
-            replies: [
-              {
-                author: "Jonas Berg",
-                text: "Build is green — typecheck and lint passed on the last commit.",
-                time: "09:44",
-              },
-              {
-                author: "Priya Nair",
-                text: "I'll hold the release notes until the changelog is merged.",
-                time: "09:47",
-              },
-            ],
-          },
-          {
-            id: "token-scale",
-    // …
-  )
-}
+<ThreadList
+  threads={[
+    {
+      id: "launch-window",
+      author: "Maya Chen",
+      text: "Ship the 0.2.0 build tonight.",
+      time: "09:41",
+      replies: [{ author: "Jonas Berg", text: "Build is green.", time: "09:44" }],
+    },
+  ]}
+/>
 ```
 
 ## API
 
-- `className` — string. Additional classes merged onto the root element.
-- `children` — ReactNode. Content rendered inside the component, where it accepts children.
-- Native props — standard HTML attributes for the underlying element (such as `id`, `aria-label`, and event handlers) are forwarded where the component renders a native element.
+- `threads` — `{ id, author, text, time, replies? }[]`; replies are `{ author, text, time }`.
+- `expandedIds` / `defaultExpandedIds` — controlled or initial expanded thread ids. Uncontrolled defaults to the first thread with replies.
+- `onExpandedChange` — fired with the next expanded id list.
+- `ThreadListItem` — single thread row with its own `expanded` / `defaultExpanded` / `onToggle`.
+- Standard div props are forwarded where the component renders a native element.
 
 ## Accessibility
 
-- New messages should be announced politely (aria-live) without stealing focus.
-- Avatars are aria-hidden decoration when the sender name is already text.
-- Keyboard: `Tab` — Move between messages and their actions.
+- The reply toggle is a native button (`aria-expanded`, `aria-controls`) at least 44px tall, with visible focus and press states — no hover-only affordance.
+- Collapsed replies are `inert`: they stay mounted for the exit tween but leave the tab order and accessibility tree immediately.
+- Times render in dotmatrix type; avatars are decorative initials (`aria-hidden`) beside the printed author name.
 
 ## Motion
 
-- Messages enter with a short fade-up stagger; streaming text reveals incrementally with a live cursor.
-- Scroll management animates to the newest message and respects reduced-motion settings.
-- Transitions are eased tweens only — never spring physics.
-
-## When to use
-
-- Chat threads between people and agents.
-- Compose Message + Bubble + actions instead of hand-rolling rows.
-
-## When not to use
-
-- For system-to-user notices that are not part of the thread — use Banner.
-
-## Related
-
-- [`read-receipts`](#/docs/read-receipts) — Read receipts
-- [`reaction-bar`](#/docs/reaction-bar) — Reaction bar
+- Replies reveal with `grid-template-rows: 0fr → 1fr` plus opacity over `--duration-layout` `--ease-smooth`, and each reply fades/slides in with a 40ms stagger. Collapse runs the same grid back down.
+- The caret rotates over 200ms `--ease-snappy`.
+- Under `prefers-reduced-motion` every transition collapses to the end state. The living example cycles the expanded thread every 2.6s, pauses on hover/focus, hands over on interaction, and stays static under reduced motion.

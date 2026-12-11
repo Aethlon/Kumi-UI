@@ -1,7 +1,7 @@
 import { cva, type VariantProps } from "class-variance-authority"
 
 /* Tokens only: matte pill surface, hairline rules, no palette utilities. */
-export const dateDividerVariants = cva("flex w-full min-w-0 items-center gap-3 py-1", {
+export const dateDividerVariants = cva("flex w-full min-w-0 items-center gap-3 py-1 motion-safe:s02-dialog-in", {
   variants: {
     variant: {
       default: "",
@@ -16,7 +16,7 @@ export const dateDividerVariants = cva("flex w-full min-w-0 items-center gap-3 p
 })
 
 export const dateDividerPillVariants = cva(
-  "inline-flex shrink-0 items-center gap-1.5 rounded-lg border px-2.5 py-1 font-dotmatrix text-[0.65rem] tracking-wider uppercase tabular-nums",
+  "inline-flex max-w-full min-w-0 shrink-0 items-center gap-1.5 rounded-lg border px-2.5 py-1 font-dotmatrix text-[0.65rem] tracking-wider uppercase tabular-nums [overflow-wrap:anywhere]",
   {
     variants: {
       variant: {

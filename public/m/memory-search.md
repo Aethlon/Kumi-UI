@@ -46,6 +46,12 @@ export default function MemorySearchDemo() {
 - prefers-reduced-motion is honoured globally, so motion collapses for users who request it.
 - Transitions are eased tweens only — never spring physics.
 
+## Motion & touch
+
+- Typing is immediate: the result count announces through a polite live region and matching cards re-stage once with `s02-list-in` (≤300ms stagger) per query. The empty state fades in with `s02-dialog-in`.
+- Query can be controlled (`query` / `onQueryChange`) or uncontrolled (`defaultQuery`). Forget actions keep their 44px targets from `memory-card`.
+- The example autoplays the queries "matte" → "RELAY" → "" every 2.6s, pauses on hover/focus, hands over permanently on the first keystroke or pointer press, and stays static under `prefers-reduced-motion`.
+
 ## When to use
 
 - What the agent knows, spends and retrieves.

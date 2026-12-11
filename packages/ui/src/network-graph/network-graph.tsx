@@ -181,7 +181,7 @@ function NetworkGraph({
               <span
                 key={`label-${edgeKey(edge, index)}`}
                 aria-hidden
-                className="font-dotmatrix absolute -translate-x-1/2 -translate-y-1/2 rounded-md border border-brand/40 bg-background px-1.5 py-0.5 text-xs font-normal text-foreground tabular-nums"
+                className="font-dotmatrix absolute -translate-x-1/2 -translate-y-1/2 animate-[s02-fade-in_180ms_var(--ease-snappy)] rounded-md border border-brand/40 bg-background px-1.5 py-0.5 text-xs font-normal text-foreground tabular-nums motion-reduce:animate-none"
                 style={{
                   left: `${((from.x + to.x) / 2 / W) * 100}%`,
                   top: `${((from.y + to.y) / 2 / H) * 100}%`,
@@ -213,7 +213,7 @@ function NetworkGraph({
                   top: `${(node.y / H) * 100}%`,
                 }}
                 className={cn(
-                  "absolute flex -translate-x-1/2 -translate-y-1/2 items-center gap-1.5 rounded-full border bg-card px-2.5 py-1 font-normal whitespace-nowrap text-foreground transition-[border-color,background-color,opacity,transform] duration-[var(--duration-micro)] ease-[var(--ease-snappy)] focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-none motion-safe:hover:-translate-y-[calc(50%-1px)]",
+                  "absolute flex min-h-11 -translate-x-1/2 -translate-y-1/2 items-center gap-1.5 rounded-full border bg-card px-2.5 py-1 font-normal whitespace-nowrap text-foreground transition-[border-color,background-color,opacity,transform] duration-[var(--duration-micro)] ease-[var(--ease-snappy)] focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-none active:scale-[0.97] motion-safe:hover:-translate-y-[calc(50%-1px)] motion-reduce:transition-none",
                   size === "sm" ? "text-xs" : "text-sm",
                   isActive
                     ? "border-brand bg-accent"

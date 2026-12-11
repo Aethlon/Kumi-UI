@@ -29,6 +29,12 @@ import { AbTestCard } from "@kumi/ui/ab-test-card"
 - Leader/winner state is words (`LEADER`, `Winner` with `aria-pressed`) plus colour; bars ease and collapse under `prefers-reduced-motion`.
 - Counts use dotmatrix tabular numerals so columns stay aligned at 390px.
 
+## Motion & touch
+
+- Variant rows stage in once with `s02-list-in` (≤300ms stagger); rate bars tween `width` 500ms `--ease-smooth` when values change, and the LEADER badge fades in with `s02-overlay-in`. Emerald lives only on the leader bar/badge beside the printed LEADER word.
+- Pick-winner buttons keep the shared Button press/focus treatment (44px on coarse pointers); nothing is hover-only and the card fits 390px with no horizontal overflow.
+- The example autoplays a calm 2.6s cycle of conversions (the leader flips), pauses on hover/focus, hands over permanently on interaction, and stays static under `prefers-reduced-motion`.
+
 ## Do / Don't
 
 - Do keep visitor counts honest — the note is only as good as the sample.

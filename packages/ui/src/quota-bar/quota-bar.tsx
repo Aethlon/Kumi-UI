@@ -67,6 +67,8 @@ function QuotaBar({
   const clamped = Math.min(Math.max(0, used), safeQuota)
   const percent = safeQuota > 0 ? Math.round((clamped / safeQuota) * 100) : 0
   const fillTone: MeterTone = percent >= 100 ? "rose" : percent >= warningAt ? "amber" : "brand"
+  /* Printed word for the fill tone, so colour is never the only signal. */
+  const toneWord = percent >= 100 ? "Limit reached" : percent >= warningAt ? "Warning" : "Within quota"
   const remaining = Math.max(0, safeQuota - used)
   const fmt = (n: number) => n.toLocaleString("en-US")
   const meterValue = clamped
@@ -87,8 +89,21 @@ function QuotaBar({
           <Gauge size={16} weight="light" aria-hidden className="shrink-0 text-muted-foreground" />
           <span className="truncate">{label}</span>
         </p>
-        <p className="shrink-0 font-dotmatrix text-xs whitespace-nowrap text-muted-foreground tabular-nums">
-          {percent}% USED
+        <p className="flex shrink-0 flex-wrap items-baseline gap-x-1.5 font-dotmatrix text-xs whitespace-nowrap text-muted-foreground tabular-nums">
+          <span>{percent}% USED</span>
+          <span aria-hidden className="text-muted-foreground/60">·</span>
+          <span className="inline-flex items-center gap-1.5">
+            <span
+              aria-hidden
+              className={cn(
+                "size-1.5 shrink-0 rounded-full",
+                fillTone === "rose" && "bg-rx-rose",
+                fillTone === "amber" && "bg-rx-amber",
+                fillTone === "brand" && "bg-brand",
+              )}
+            />
+            {toneWord.toUpperCase()}
+          </span>
         </p>
       </div>
       <ProgressPrimitive.Root

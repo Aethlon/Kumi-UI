@@ -37,6 +37,7 @@ export function MessageToolbarExample() {
   return (
     <div
       ref={hostRef}
+      data-autoplay={stopped ? "handed-over" : reduced ? "static" : paused ? "paused" : "on"}
       className="flex w-full min-w-0 max-w-md flex-1 flex-col gap-3"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}

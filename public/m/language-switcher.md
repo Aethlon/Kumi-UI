@@ -32,6 +32,13 @@ Base UI menu radio group: arrow keys, Enter/Space to select, Escape to
 close, check indicator + `aria-checked` on the active row, visible
 focus ring, menu capped to the viewport width.
 
+## Motion
+
+- The menu surface uses the staged menu tier (`s02-menu-in` / faster `s02-menu-out` on `data-open` / `data-closed`) with `data-highlighted` row highlights and a popping radio check.
+- The trigger caret rotates 180° over 200ms `--ease-snappy` while open; rows reach 44px tall below `sm`.
+- The active language is carried by the check, `aria-checked`, the printed name and its dotmatrix code — never colour alone.
+- Under `prefers-reduced-motion` the menu tween and caret rotation collapse to their end states.
+
 ## Do / Don't
 
 - Do keep `code` short (EN, ES…) — it renders in dotmatrix telemetry type.

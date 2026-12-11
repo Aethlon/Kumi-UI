@@ -33,6 +33,7 @@ import { AnomalyChart } from "@kumi/ui/anomaly-chart"
 - `role="img"` summary counts points and anomalies; every point is focusable with its normal/anomaly state in the label.
 - Legend states NORMAL n and ANOMALY n in words; the ring is never the only signal (note text backs it up).
 - Scrolls horizontally at 390px; transitions collapse under `prefers-reduced-motion`.
+- The line draws in once on mount (300ms `--ease-smooth`, points stagger in within 240ms); point hit areas are 44px wide and the readout fades as the active point changes.
 
 ## When to use
 

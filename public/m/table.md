@@ -96,6 +96,10 @@ const RELAYS = [
 - Row hover is a 200ms background wash with the snappy ease; the selected tint uses the same transition.
 - There is no mount animation — tables appear instantly. If rows stream in, animate the container's opacity rather than each row.
 
+## Interaction
+
+- Rows tween their hover, focus-within and selected backgrounds. A row given onClick becomes a pointer row with a press tint and data-interactive; the container owns horizontal scrolling at narrow widths.
+
 ## When to use
 
 - Comparable records: telemetry, run history, settings matrices.

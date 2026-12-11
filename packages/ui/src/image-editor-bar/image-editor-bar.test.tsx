@@ -21,6 +21,23 @@ describe("image-editor-bar", () => {
     expect(screen.getByRole("button", { name: "Crop" }).getAttribute("aria-pressed")).toBe("false")
   })
 
+  it("gives tools and end actions 44px targets", () => {
+    render(<ImageEditorBar />)
+    expect(screen.getByRole("button", { name: "Crop" }).className).toContain("min-h-11")
+    expect(screen.getByRole("button", { name: "Reset edits" }).className).toContain("min-h-11")
+    expect(screen.getByRole("button", { name: "Apply" }).className).toContain("min-h-11")
+  })
+
+  it("moves focus with arrow keys across the toolbar", () => {
+    render(<ImageEditorBar />)
+    const crop = screen.getByRole("button", { name: "Crop" })
+    crop.focus()
+    fireEvent.keyDown(screen.getByRole("toolbar", { name: "Image editor tools" }), {
+      key: "ArrowRight",
+    })
+    expect(document.activeElement).toBe(screen.getByRole("button", { name: "Rotate left" }))
+  })
+
   it("fires momentary actions without pressing the tool", () => {
     render(<ImageEditorBar />)
     fireEvent.click(screen.getByRole("button", { name: "Rotate left" }))

@@ -92,13 +92,13 @@ function ForecastCard({
         >
           <span
             aria-hidden
-            className="absolute top-0 h-full rounded-full bg-brand/30"
+            className="absolute top-0 h-full rounded-full bg-brand/30 transition-[left,width] duration-500 ease-[var(--ease-smooth)] motion-reduce:transition-none"
             style={{ left: `${bandLeft}%`, width: `${bandWidth}%` }}
           />
           <span
             aria-hidden
             data-slot="forecast-marker"
-            className="absolute top-1/2 size-3 -translate-x-1/2 -translate-y-1/2 rounded-full bg-brand ring-2 ring-card"
+            className="absolute top-1/2 size-3 -translate-x-1/2 -translate-y-1/2 rounded-full bg-brand ring-2 ring-card transition-[left] duration-500 ease-[var(--ease-smooth)] motion-reduce:transition-none"
             style={{ left: `${markerLeft}%` }}
           />
         </div>

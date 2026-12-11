@@ -41,42 +41,69 @@ const UNITS: PivotGroupDef[] = [
   },
 ]
 
+const DATASETS = [
+  { label: "Revenue by region and segment ($k)", groups: REVENUE },
+  { label: "Deals by region and segment", groups: UNITS },
+] as const
+
+/* Living preview: a calm autoplay of the primary state change. It pauses on
+   hover/focus, hands over permanently on the first user interaction, and
+   stays static under prefers-reduced-motion. */
+function useLivingLoop(step: () => void, intervalMs = 2600) {
+  const stepRef = React.useRef(step)
+  stepRef.current = step
+  const [paused, setPaused] = React.useState(false)
+  const [engaged, setEngaged] = React.useState(false)
+  const [reduced, setReduced] = React.useState(false)
+
+  React.useEffect(() => {
+    const query = window.matchMedia?.("(prefers-reduced-motion: reduce)")
+    if (!query) return
+    const sync = () => setReduced(query.matches)
+    sync()
+    query.addEventListener?.("change", sync)
+    return () => query.removeEventListener?.("change", sync)
+  }, [])
+
+  React.useEffect(() => {
+    if (paused || engaged || reduced) return
+    const timer = window.setInterval(() => stepRef.current(), intervalMs)
+    return () => window.clearInterval(timer)
+  }, [paused, engaged, reduced, intervalMs])
+
+  const handOver = () => setEngaged(true)
+
+  return {
+    handOver,
+    loopProps: {
+      "data-autoplay": engaged ? "handed-over" : reduced ? "static" : paused ? "paused" : "on",
+      onPointerEnter: () => setPaused(true),
+      onPointerLeave: () => setPaused(false),
+      onFocusCapture: () => setPaused(true),
+      onBlurCapture: () => setPaused(false),
+      onPointerDown: handOver,
+      onKeyDown: (event: React.KeyboardEvent) => {
+        if (event.key !== "Tab") handOver()
+      },
+    },
+  }
+}
+
 function PivotTableExample() {
-  const [metric, setMetric] = React.useState<"revenue" | "units">("revenue")
+  const [datasetIndex, setDatasetIndex] = React.useState(0)
+  const loop = useLivingLoop(() => {
+    setDatasetIndex((value) => (value + 1) % DATASETS.length)
+  })
+  const dataset = DATASETS[datasetIndex % DATASETS.length]
 
   return (
-    <div className="grid w-full max-w-2xl gap-4">
+    <div {...loop.loopProps} className="grid w-full max-w-2xl gap-4">
       <PivotTable
-        label={metric === "revenue" ? "Revenue by region and segment ($k)" : "Deals by region and segment"}
+        label={dataset.label}
         rowHeader="Segment"
         columns={["Q1", "Q2", "Q3", "Q4"]}
-        groups={metric === "revenue" ? REVENUE : UNITS}
+        groups={dataset.groups}
       />
-      <div className="flex flex-wrap items-center gap-2">
-        {(
-          [
-            { id: "revenue", label: "Revenue ($k)" },
-            { id: "units", label: "Deals" },
-          ] as const
-        ).map((option) => {
-          const active = metric === option.id
-          return (
-            <button
-              key={option.id}
-              type="button"
-              aria-pressed={active}
-              onClick={() => setMetric(option.id)}
-              className={
-                active
-                  ? "rounded-lg border border-border/35 bg-foreground px-2.5 py-1.5 text-xs font-normal text-background transition-colors duration-150 ease-[var(--ease-snappy)] outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
-                  : "rounded-lg border border-border/35 bg-muted/50 px-2.5 py-1.5 text-xs font-normal text-foreground transition-colors duration-150 ease-[var(--ease-snappy)] outline-none hover:bg-muted focus-visible:ring-3 focus-visible:ring-ring/50"
-              }
-            >
-              {option.label}
-            </button>
-          )
-        })}
-      </div>
     </div>
   )
 }

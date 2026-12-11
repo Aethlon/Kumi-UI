@@ -9,7 +9,7 @@
   "status": "stable",
   "files": [
     {
-      "path": "packages/ui/src/intelligence/tool-access-map/tool-access-map.tsx",
+      "path": "packages/ui/src/tool-access-map/tool-access-map.tsx",
       "type": "registry:ui"
     }
   ],

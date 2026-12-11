@@ -49,7 +49,7 @@ Inverted or out-of-bounds pairs are normalized (`min`/`max` clamped, lower first
 
 ## Motion
 
-- Handle and indicator transitions use 200ms eased tweens (`--ease-snappy`) and collapse under `prefers-reduced-motion`.
+- Handle and indicator transitions use 150ms eased tweens (`--ease-snappy`) on a 44px-tall control and collapse under `prefers-reduced-motion`.
 
 ## When to use
 

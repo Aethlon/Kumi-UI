@@ -27,6 +27,12 @@ import { DatePresets } from "@kumi/ui/date-presets"
 
 `default` and `quiet` presentations in `sm` and `md` sizes, all on semantic tokens.
 
+## Motion & touch
+
+- Chips tween background/color/transform over 150ms `--ease-snappy` and press with `active:scale-[0.98]`; the selected chip shows a `--brand` dot beside its printed label (never colour alone, plus `aria-pressed`).
+- Chips are at least 44px tall on touch widths and wrap without horizontal overflow at 390px; the range readout reveals via `grid-template-rows: 0fr → 1fr`.
+- The example autoplays a calm 2.6s loop through preset periods, pauses on hover/focus, hands over permanently on first interaction, cleans up its timers, and stays static under `prefers-reduced-motion`.
+
 ## Accessibility
 
 Presets (Today, Yesterday, Last 7/30 days, This month, Year to date) are computed from `referenceDate` at start/end of day, so results are deterministic in tests. Chips are press buttons with `aria-pressed`; the selected range shows in dotmatrix.

@@ -5,11 +5,9 @@ import { Artifact } from "../artifact/artifact"
 import { Button } from "../button/button"
 import { cn } from "@kumi/utils"
 
-function strokeColor() {
-  const foreground = getComputedStyle(document.documentElement)
-    .getPropertyValue("--foreground")
-    .trim()
-  return foreground || "#f4f4f5"
+function strokeColor(canvas: HTMLCanvasElement) {
+  const styles = getComputedStyle(canvas)
+  return styles.getPropertyValue("--foreground").trim() || styles.color
 }
 
 function CanvasArtifact({
@@ -54,7 +52,7 @@ function CanvasArtifact({
     const ctx = canvas?.getContext("2d")
     const last = lastRef.current
     if (!canvas || !ctx || !last) return
-    ctx.strokeStyle = strokeColor()
+    ctx.strokeStyle = strokeColor(canvas)
     ctx.lineWidth = 2
     ctx.lineCap = "round"
     ctx.lineJoin = "round"
@@ -121,7 +119,7 @@ function CanvasArtifact({
               size="sm"
               variant="ghost"
               onClick={clear}
-              className="focus-visible:ring-3 focus-visible:ring-ring/50"
+              className="focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-[0.98] pointer-coarse:min-h-11 pointer-coarse:min-w-11"
             >
               <Eraser size={16} weight="light" />
               Clear
@@ -131,7 +129,7 @@ function CanvasArtifact({
               size="sm"
               variant="secondary"
               onClick={download}
-              className="focus-visible:ring-3 focus-visible:ring-ring/50"
+              className="focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-[0.98] pointer-coarse:min-h-11"
             >
               <DownloadSimple size={16} weight="light" />
               Download
@@ -140,6 +138,7 @@ function CanvasArtifact({
         </div>
       }
     >
+      <div className="s02-reveal min-w-0" style={{ animationDuration: "250ms" }}>
       <canvas
         ref={canvasRef}
         data-slot="canvas-artifact-surface"
@@ -154,6 +153,7 @@ function CanvasArtifact({
         onPointerUp={stopDrawing}
         onPointerCancel={stopDrawing}
       />
+      </div>
     </Artifact>
   )
 }

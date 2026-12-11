@@ -60,7 +60,7 @@ function ClusterCard({
       className={cn(
         clusterCardVariants({ variant, density, selected }),
         interactive &&
-          "cursor-pointer focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none",
+          "min-h-11 cursor-pointer transition-[background-color,border-color,transform] duration-200 ease-[var(--ease-snappy)] hover:bg-accent/60 active:scale-[0.99] focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none motion-reduce:transition-none motion-reduce:active:scale-100",
         className,
       )}
       {...props}

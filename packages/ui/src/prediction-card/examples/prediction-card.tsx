@@ -1,41 +1,61 @@
-import { useState } from "react"
+import * as React from "react"
 
 import { PredictionCard } from "@kumi/ui/prediction-card"
 
-import { Button } from "../../button/button"
+/* Living preview: a calm autoplay of the primary state change. It pauses on
+   hover/focus, hands over permanently on the first user interaction, and
+   stays static under prefers-reduced-motion. */
+function useLivingLoop(step: () => void, intervalMs = 2600) {
+  const stepRef = React.useRef(step)
+  stepRef.current = step
+  const [paused, setPaused] = React.useState(false)
+  const [engaged, setEngaged] = React.useState(false)
+  const [reduced, setReduced] = React.useState(false)
+
+  React.useEffect(() => {
+    const query = window.matchMedia?.("(prefers-reduced-motion: reduce)")
+    if (!query) return undefined
+    const sync = () => setReduced(query.matches)
+    sync()
+    query.addEventListener?.("change", sync)
+    return () => query.removeEventListener?.("change", sync)
+  }, [])
+
+  React.useEffect(() => {
+    if (paused || engaged || reduced) return undefined
+    const timer = window.setInterval(() => stepRef.current(), intervalMs)
+    return () => window.clearInterval(timer)
+  }, [paused, engaged, reduced, intervalMs])
+
+  const handOver = () => setEngaged(true)
+
+  return {
+    handOver,
+    loopProps: {
+      "data-autoplay": engaged ? "handed-over" : reduced ? "static" : paused ? "paused" : "on",
+      onPointerEnter: () => setPaused(true),
+      onPointerLeave: () => setPaused(false),
+      onFocusCapture: () => setPaused(true),
+      onBlurCapture: (event: React.FocusEvent) => {
+        if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setPaused(false)
+      },
+      onPointerDown: handOver,
+      onKeyDown: (event: React.KeyboardEvent) => {
+        if (event.key !== "Tab") handOver()
+      },
+    },
+  }
+}
 
 export function PredictionCardExample() {
-  const [ack, setAck] = useState(false)
-  const [scenario, setScenario] = useState<"base" | "sharp">("base")
-  const sharp = scenario === "sharp"
+  const [ack, setAck] = React.useState(false)
+  const [sharp, setSharp] = React.useState(false)
+  const loop = useLivingLoop(() => {
+    setSharp((value) => !value)
+    setAck(false)
+  })
   return (
-    <div className="grid w-full max-w-md gap-3">
-      <div className="flex flex-wrap gap-2" role="group" aria-label="Prediction scenario">
-        <Button
-          type="button"
-          size="sm"
-          variant={!sharp ? "default" : "outline"}
-          aria-pressed={!sharp}
-          onClick={() => {
-            setScenario("base")
-            setAck(false)
-          }}
-        >
-          Base case
-        </Button>
-        <Button
-          type="button"
-          size="sm"
-          variant={sharp ? "default" : "outline"}
-          aria-pressed={sharp}
-          onClick={() => {
-            setScenario("sharp")
-            setAck(false)
-          }}
-        >
-          Sharpened signals
-        </Button>
-      </div>
+    <div {...loop.loopProps} className="grid w-full max-w-md gap-3">
       <PredictionCard
         label="Churn risk"
         value={sharp ? "12%" : "18%"}

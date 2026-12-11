@@ -47,7 +47,7 @@ function ReasoningSummary({
       data-status={status}
       className={cn("w-full min-w-0 max-w-md", className)}
     >
-      <CollapsibleTrigger className="group flex w-full min-w-0 items-center gap-2 rounded-lg px-2 py-1.5 text-left outline-none transition-colors duration-200 ease-[var(--ease-snappy)] hover:bg-muted/60 focus-visible:ring-3 focus-visible:ring-ring/50">
+      <CollapsibleTrigger className="group flex min-h-11 w-full min-w-0 touch-manipulation items-center gap-2 rounded-lg px-2 py-1.5 text-left outline-none transition-colors duration-200 ease-[var(--ease-snappy)] hover:bg-muted/60 focus-visible:ring-3 focus-visible:ring-ring/50 active:bg-muted motion-reduce:transition-none sm:min-h-7">
         <span className="flex size-4 shrink-0 items-center justify-center text-muted-foreground">
           {thinking ? (
             <Loader2Icon className="size-4 animate-spin" aria-hidden />

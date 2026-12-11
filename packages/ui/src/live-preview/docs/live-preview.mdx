@@ -56,3 +56,7 @@ export default function LivePreviewDemo() {
 
 - [`generative-form`](#/docs/generative-form) — Generative form
 - [`option-selector-card`](#/docs/option-selector-card) — Option selector card
+
+## Interaction
+
+The example cycles preview documents every 2.6s, replaying the loading shimmer on each switch, and hands over permanently on the first toolbar press. Device buttons are 44px touch targets with press feedback; loading is announced by a status live region, and the frame width tween collapses under reduced motion.

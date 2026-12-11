@@ -40,6 +40,9 @@ function FooterNavLinkRow({
         link.disabled && "pointer-events-none opacity-50",
       )}
     >
+      {link.active ? (
+        <span aria-hidden className="size-1.5 shrink-0 rounded-full bg-brand" />
+      ) : null}
       {link.label}
       {link.external ? <ArrowUpRight weight="light" aria-hidden="true" /> : null}
     </a>

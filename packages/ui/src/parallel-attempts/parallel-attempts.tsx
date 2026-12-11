@@ -88,7 +88,7 @@ function ParallelAttempts({
                 setAttempts((prev) => prev.map((a) => ({ ...a, progress: 12 })))
                 setRacing(true)
               }}
-              className="gap-1"
+              className="min-h-11 gap-1 active:scale-[0.98] sm:min-h-0"
             >
               {racing ? (
                 <ArrowCounterClockwise size={11} weight="light" className="animate-spin" />
@@ -125,7 +125,7 @@ function ParallelAttempts({
                   onSelectWinner?.(attempt.id)
                 }}
                 className={cn(
-                  "flex w-full flex-col gap-2 rounded-xl p-3 text-left transition-all duration-200 outline-none focus-visible:ring-3 focus-visible:ring-ring/50",
+                  "flex w-full flex-col gap-2 rounded-xl p-3 text-left transition-[background-color,box-shadow,transform] duration-200 ease-[var(--ease-snappy)] outline-none motion-reduce:transition-none focus-visible:ring-3 focus-visible:ring-ring/50",
                   isWinner
                     ? "bg-muted/75 shadow-[0_0_0_1px_color-mix(in_srgb,var(--foreground)_32%,transparent)]"
                     : "bg-muted/35 hover:bg-muted/55",
@@ -155,7 +155,7 @@ function ParallelAttempts({
                 <div className="h-1.5 w-full overflow-hidden rounded-full bg-background/80">
                   <div
                     className={cn(
-                      "h-full rounded-full transition-[width] duration-400 ease-[var(--ease-smooth)]",
+                      "h-full rounded-full transition-[width] duration-500 ease-[var(--ease-smooth)] motion-reduce:transition-none",
                       isWinner ? "bg-foreground" : "bg-foreground/45",
                       pct < 100 && "shimmer-surface",
                     )}

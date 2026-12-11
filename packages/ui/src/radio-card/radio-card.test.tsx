@@ -21,6 +21,22 @@ describe("RadioCard", () => {
     expect(onCheckedChange).toHaveBeenCalledWith(true, "pro")
   })
 
+  it("exposes checked/disabled state, press feedback and a printed Selected word", () => {
+    const { container } = render(<RadioCard value="pro" title="Pro" meta="$20" />)
+    const card = container.querySelector('[data-slot="radio-card"]') as HTMLElement
+    expect(card.getAttribute("data-checked")).toBeNull()
+    expect(card.className).toContain("active:scale-[0.99]")
+    expect(card.className).toContain("focus-within:ring-3")
+    expect(card.className).toContain("min-h-11")
+    const word = Array.from(card.querySelectorAll("span")).find((s) => s.textContent === "Selected")
+    expect(word?.className).toContain("opacity-0")
+
+    fireEvent.click(screen.getByRole("radio", { name: "Pro" }))
+    expect(card.getAttribute("data-checked")).toBe("true")
+    expect(word?.className).toContain("opacity-100")
+    expect(word?.className).toContain("text-brand")
+  })
+
   it("stays unchecked when controlled unchecked and does not fire while disabled", () => {
     const onCheckedChange = vi.fn()
     const { rerender } = render(

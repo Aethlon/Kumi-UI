@@ -60,3 +60,8 @@ export default function ErrorStackTraceDemo() {
 
 - [`api-playground`](#/docs/api-playground) — API playground
 - [`env-viewer`](#/docs/env-viewer) — Env viewer
+
+## Interaction notes
+
+- The error prints an Error word beside a rose indicator dot (message text stays foreground), frames stagger in once per error, and copy confirms with a Copied state. The example cycles three errors every 2.6s.
+- Living example: a calm deterministic 2.6s loop of the primary state change, paused on hover/focus, handed over permanently on interaction, timers cleaned up on unmount, and static under prefers-reduced-motion.

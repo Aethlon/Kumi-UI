@@ -17,12 +17,12 @@ export const siteFooterVariants = cva("w-full min-w-0 text-foreground", {
 })
 
 export const siteFooterLinkVariants = cva(
-  "inline-flex items-center gap-1 rounded-md text-sm font-normal transition-colors duration-200 ease-[var(--ease-snappy)] outline-none focus-visible:ring-3 focus-visible:ring-ring/50 motion-reduce:transition-none [&_svg]:size-3.5 [&_svg]:shrink-0",
+  "inline-flex items-center gap-1 rounded-md text-sm font-normal transition-[color,opacity] duration-200 ease-[var(--ease-snappy)] outline-none pointer-coarse:min-h-11 focus-visible:ring-3 focus-visible:ring-ring/50 active:opacity-70 motion-reduce:transition-none [&_svg]:size-3.5 [&_svg]:shrink-0 [&_svg]:transition-transform [&_svg]:duration-200 [&_svg]:ease-[var(--ease-snappy)] hover:[&_svg]:translate-x-px",
   {
     variants: {
       active: {
-        true: "text-brand",
-        false: "text-muted-foreground hover:text-foreground",
+        true: "text-foreground underline decoration-brand underline-offset-4",
+        false: "text-muted-foreground hover:text-foreground hover:underline hover:decoration-border hover:underline-offset-4",
       },
     },
     defaultVariants: { active: false },

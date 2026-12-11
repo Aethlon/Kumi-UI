@@ -7,6 +7,7 @@ import {
   ScrollTabsList,
   ScrollTabsTrigger,
 } from "./scroll-tabs"
+import Example from "./examples/scroll-tabs"
 
 const TABS = ["Overview", "Runs", "Logs", "Alerts", "Deployments", "Settings"] as const
 
@@ -74,5 +75,26 @@ describe("ScrollTabs", () => {
     expect(container.querySelectorAll('[data-slot="scroll-tabs-trigger"]').length).toBe(
       TABS.length,
     )
+  })
+
+  it("gives triggers a 44px touch target, press feedback and a staged panel", () => {
+    const { container } = render(<Fixture />)
+    const trigger = screen.getByRole("tab", { name: "Runs" })
+    expect(trigger.className).toContain("min-h-11")
+    expect(trigger.className).toContain("active:scale-[0.98]")
+    fireEvent.click(trigger)
+    expect(trigger.getAttribute("data-active")).not.toBeNull()
+    expect(
+      container.querySelector('[data-slot="scroll-tabs-content"]')?.className,
+    ).toContain("s02-list-in")
+    expect(screen.getByRole("tablist").className).toContain("overscroll-x-contain")
+  })
+
+  it("example is static under reduced motion and hands over on interaction", () => {
+    const { container } = render(<Example />)
+    const loop = container.querySelector("[data-autoplay]") as HTMLElement
+    expect(loop.getAttribute("data-autoplay")).toBe("static")
+    fireEvent.pointerDown(loop)
+    expect(loop.getAttribute("data-autoplay")).toBe("handed-over")
   })
 })

@@ -1,4 +1,5 @@
-import { useState } from "react"
+import * as React from "react"
+
 import { GeneratedTextCard } from "@kumi/ui/generated-text-card"
 import { useDemoValues } from "@kumi/ui/playground"
 
@@ -14,24 +15,76 @@ type Values = {
   disabled: boolean
 }
 
+/* Living preview: a calm autoplay of the primary state change. It pauses on
+   hover/focus, hands over permanently on the first user interaction, and
+   stays static under prefers-reduced-motion. */
+function useLivingLoop(step: () => void, intervalMs = 2600) {
+  const stepRef = React.useRef(step)
+  stepRef.current = step
+  const [paused, setPaused] = React.useState(false)
+  const [engaged, setEngaged] = React.useState(false)
+  const [reduced, setReduced] = React.useState(false)
+
+  React.useEffect(() => {
+    const query = window.matchMedia?.("(prefers-reduced-motion: reduce)")
+    if (!query) return
+    const sync = () => setReduced(query.matches)
+    sync()
+    query.addEventListener?.("change", sync)
+    return () => query.removeEventListener?.("change", sync)
+  }, [])
+
+  React.useEffect(() => {
+    if (paused || engaged || reduced) return
+    const timer = window.setInterval(() => stepRef.current(), intervalMs)
+    return () => window.clearInterval(timer)
+  }, [paused, engaged, reduced, intervalMs])
+
+  const handOver = () => setEngaged(true)
+
+  return {
+    handOver,
+    loopProps: {
+      "data-autoplay": engaged ? "handed-over" : reduced ? "static" : paused ? "paused" : "on",
+      onPointerEnter: () => setPaused(true),
+      onPointerLeave: () => setPaused(false),
+      onFocusCapture: () => setPaused(true),
+      onBlurCapture: () => setPaused(false),
+      onPointerDown: handOver,
+      onKeyDown: (event: React.KeyboardEvent) => {
+        if (event.key !== "Tab") handOver()
+      },
+    },
+  }
+}
+
 export default function GeneratedTextCardDemo() {
   const v = useDemoValues<Values>("generated-text-card")
-  const [status, setStatus] = useState("Streaming live release notes · press Regenerate for alternatives")
+  const [stage, setStage] = React.useState(0)
+  const [status, setStatus] = React.useState("Streaming live release notes — press Regenerate for alternatives")
+  const loop = useLivingLoop(() => setStage((value) => value + 1))
 
   return (
-    <div className="mx-auto flex w-full max-w-3xl flex-col gap-3">
+    <div {...loop.loopProps} className="mx-auto flex w-full max-w-3xl flex-col gap-3">
       <div className="grid gap-4 md:grid-cols-2">
         <GeneratedTextCard
+          key={stage % TEXTS.length}
           title="Release summary"
-          texts={TEXTS}
+          text={TEXTS[stage % TEXTS.length]}
           speed={14}
           chunk={3}
-          loop
           variant={v.variant}
           size={v.size}
           disabled={v.disabled}
-          onCopy={(copied) => setStatus(`Copied ${copied.split(/\s+/).length} words to clipboard`)}
-          onRegenerate={(idx) => setStatus(`Switched to variant #${idx + 1}`)}
+          onCopy={(copied) => {
+            loop.handOver()
+            setStatus(`Copied ${copied.split(/\s+/).length} words to clipboard`)
+          }}
+          onRegenerate={() => {
+            loop.handOver()
+            setStage((value) => value + 1)
+            setStatus(`Switched to variant #${(stage % TEXTS.length) + 2 > TEXTS.length ? 1 : (stage % TEXTS.length) + 2}`)
+          }}
         />
         <GeneratedTextCard
           variant="quiet"

@@ -51,7 +51,8 @@ function MaskInput({
       placeholder={placeholder ?? mask.replace(/#/g, "•")}
       inputMode="numeric"
       autoComplete="off"
-      className={cn("font-dotmatrix", className)}
+      data-slot="mask-input"
+      className={cn("pointer-coarse:min-h-11 font-dotmatrix transition-[background-color,box-shadow,color] duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none", className)}
       {...props}
     />
   )

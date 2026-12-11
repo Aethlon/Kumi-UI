@@ -63,3 +63,7 @@ export default function DataTableDemo() {
 
 - [`notification-stack`](#/docs/notification-stack) — Notification stack
 - [`sunburst-chart`](#/docs/sunburst-chart) — Sunburst chart
+
+## Interaction upgrade
+
+- Visible rows stage in with `s02-list-in` (stagger capped at 290ms) whenever page, sort or filter changes; sort controls, row actions and pagination are 44px targets with press feedback. The table scrolls inside its own container at 390px. The example autoplays a 2.6s data cycle and hands over on interaction.

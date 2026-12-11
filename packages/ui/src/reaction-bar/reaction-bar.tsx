@@ -88,13 +88,15 @@ function ReactionBar({
           const button = (
             <button
               type="button"
+              data-slot="reaction-bar-pill"
+              data-active={active || undefined}
               aria-pressed={active}
               aria-label={`${reaction.emoji} reaction, ${reaction.count} ${
                 reaction.count === 1 ? "reaction" : "reactions"
               }${active ? ", active" : ""}`}
               onClick={() => toggleReaction(index)}
               className={cn(
-                "inline-flex min-h-10 shrink-0 items-center gap-1.5 rounded-full bg-muted px-3 text-sm font-normal text-muted-foreground outline-none transition-[transform,background-color,color,box-shadow] duration-[var(--duration-micro)] ease-[var(--ease-snappy)] hover:bg-accent hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-95 sm:min-h-7 sm:px-2.5",
+                "inline-flex min-h-11 min-w-11 shrink-0 touch-manipulation items-center justify-center gap-1.5 rounded-full bg-muted px-3 text-sm font-normal text-muted-foreground outline-none transition-[transform,background-color,color,box-shadow] duration-200 ease-[var(--ease-snappy)] hover:bg-accent hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-[0.98] motion-reduce:transition-none sm:min-h-7 sm:min-w-7 sm:px-2.5",
                 active &&
                   "bg-brand/10 text-brand shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--brand)_28%,transparent)] hover:bg-brand/15 hover:text-brand"
               )}
@@ -103,9 +105,10 @@ function ReactionBar({
                 {reaction.emoji}
               </span>
               <span
+                key={reaction.count}
                 aria-hidden
                 className={cn(
-                  "font-dotmatrix text-xs tabular-nums transition-transform duration-200 ease-[var(--ease-spring)]",
+                  "s02-check-pop inline-block font-dotmatrix text-xs tabular-nums transition-transform duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none",
                   bumped === index && "scale-125"
                 )}
               >

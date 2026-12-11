@@ -36,6 +36,12 @@ export default function CodeEditorDemo() {
 - Interactive elements keep a visible focus-visible ring — it is never removed.
 - Keyboard: `Tab` — Move into the surface; content itself is read-only.
 
+## Motion & touch
+
+- The surface takes a visible `focus-within` ring (150ms eased) instead of removing the textarea outline silently; selection uses the brand wash.
+- The textarea and gutter scroll together inside the card at 390px; the printed line/character count updates with edits (`data-lines` on the root).
+- The example autoplays a calm 2.6s line-by-line build of the snippet, pauses on hover/focus, hands over permanently the moment the user types or clicks in, and stays static under `prefers-reduced-motion`.
+
 ## Motion
 
 - Streams append without animation; the cursor breathes at a slow, quiet rate.

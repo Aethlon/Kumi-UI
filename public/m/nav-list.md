@@ -45,6 +45,10 @@ All other `<ul>` attributes pass through.
 - Keyboard behaviour comes from the links inside; nothing here intercepts keys.
 - Layout shifts use no motion, so reduced-motion needs no special handling.
 
+## Motion
+
+- Orientation is exposed as `data-orientation`; layout changes tween with the rows own eased hover/press states.
+
 ## Do / Don't
 
 - Do put link rows inside `<li>` elements.

@@ -56,10 +56,12 @@ function Rating({
               aria-label={entry.label}
               onClick={() => commit(entry.val)}
               className={cn(
-                "grid size-10 place-items-center rounded-lg transition-colors outline-none focus-visible:ring-3 focus-visible:ring-ring/50 sm:size-8",
+                "grid size-10 touch-manipulation place-items-center rounded-lg transition-[background-color,color,transform] duration-150 ease-[var(--ease-snappy)] motion-reduce:transition-none outline-none focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-[0.95] pointer-coarse:min-h-11 pointer-coarse:min-w-11 sm:size-8",
                 selected
-                  ? "bg-foreground text-background"
-                  : "bg-muted/45 text-muted-foreground hover:bg-muted hover:text-foreground",
+                  ? entry.val > 0
+                    ? "bg-brand text-brand-foreground"
+                    : "bg-foreground text-background"
+                  : "bg-muted/45 text-muted-foreground hover:bg-muted hover:text-foreground focus-visible:bg-muted focus-visible:text-foreground active:bg-muted",
               )}
             >
               <Icon size={15} weight={selected ? "fill" : "light"} aria-hidden />
@@ -91,20 +93,26 @@ function Rating({
             role="radio"
             onMouseEnter={() => !readOnly && setHover(starVal)}
             onMouseLeave={() => !readOnly && setHover(null)}
+            onFocus={() => !readOnly && setHover(starVal)}
+            onBlur={() => !readOnly && setHover(null)}
             onClick={() => commit(starVal)}
-            className="grid size-9 place-items-center rounded-md text-foreground transition-transform duration-150 hover:scale-110 disabled:pointer-events-none outline-none focus-visible:ring-3 focus-visible:ring-ring/50 sm:size-7"
+            className="grid size-9 touch-manipulation place-items-center rounded-md text-foreground transition-[transform,color,background-color] duration-150 ease-[var(--ease-snappy)] motion-reduce:transition-none motion-safe:hover:scale-110 active:scale-[0.95] disabled:pointer-events-none outline-none focus-visible:bg-accent focus-visible:ring-3 focus-visible:ring-ring/50 pointer-coarse:min-h-11 pointer-coarse:min-w-11 sm:size-7"
           >
             <Star
               size={16}
               weight={filled ? "fill" : half ? "duotone" : "light"}
-              className={filled || half ? "text-foreground" : "text-muted-foreground/50"}
+              className={filled || half ? "text-brand" : "text-muted-foreground/50"}
               aria-hidden
             />
           </button>
         )
       })}
-      <span className="ml-1.5 font-dotmatrix text-xs text-muted-foreground tabular-nums">
-        {current}/{max}
+      <span aria-live="polite" className="ml-1.5 font-dotmatrix text-xs text-muted-foreground tabular-nums">
+        <span key={current} className="s02-list-in inline-block">
+          <span>
+            {current}/{max}
+          </span>
+        </span>
       </span>
     </div>
   )

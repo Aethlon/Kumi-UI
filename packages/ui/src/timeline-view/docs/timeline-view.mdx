@@ -39,3 +39,7 @@ Event `status`: `complete | active | pending | failed`.
 
 - Do keep one event per row, newest or oldest first — pick one order.
 - Don't put actions inside the event rows; selection only.
+
+## Motion
+
+Rows are 44px targets with press feedback; the selected marker scales and the summary strip fades between events. The docs example cycles the selection every 2.6s until hovered, focused, or selected, and stays static under reduced motion.

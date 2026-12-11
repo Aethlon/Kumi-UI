@@ -48,4 +48,5 @@ All native `<div>` attributes are forwarded. The active column preset is exposed
 ## Do / Don't
 
 - Do keep fields in a row short and comparable in width.
+- Every child is kept shrinkable (`[&>*]:min-w-0`) so long values cannot force horizontal overflow at 390px; the row adds layout only and introduces no layout-property transitions. The example autoplays a calm 2.6s cycle (two fields filling, then a third column popping in), pauses on hover/focus, and hands over permanently on first interaction.
 - Don't rely on visual columns to imply a relationship assistive tech cannot see — group with `FormGroup` when the relationship matters.

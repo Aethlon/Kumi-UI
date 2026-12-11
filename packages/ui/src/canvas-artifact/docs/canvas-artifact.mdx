@@ -27,9 +27,13 @@ export default function CanvasArtifactDemo() {
 
 ## API
 
-- `className` — string. Additional classes merged onto the root element.
-- `children` — ReactNode. Content rendered inside the component, where it accepts children.
-- Native props — standard HTML attributes for the underlying element (such as `id`, `aria-label`, and event handlers) are forwarded where the component renders a native element.
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `title` | string | — | Artifact heading and the drawing surface's accessible name |
+| `height` | number | `240` | Canvas height in CSS pixels (width follows the container) |
+| `version` | string | — | Revision badge in the artifact header, e.g. `V1` |
+| `fileName` | string | `"canvas-artifact.png"` | Download filename for the PNG export |
+| `className` | string | — | Additional classes merged onto the artifact root |
 
 ## Accessibility
 
@@ -41,9 +45,9 @@ export default function CanvasArtifactDemo() {
 
 ## Motion
 
-- Artifacts enter once with ease-smooth; interactive widgets keep state changes to opacity and color.
-- Playing / breathing states are slow alive cues, disabled under reduced-motion.
-- Transitions are eased tweens only — never spring physics.
+- The drawing surface enters once with a short `s02-reveal` (250ms, ease-smooth); strokes follow the pointer 1:1 with no transition while drawing. Transitions are eased tweens only — never spring physics — and everything collapses under `prefers-reduced-motion` to the same end state.
+- Clear/Download grow to 44px targets on coarse pointers. Drawing itself is pointer-only; Clear and Download are fully keyboard operable.
+- The example autoplays the version badge (V1 → V2 → V3) every ~2.6s, pauses on hover/focus, hands over permanently the moment you draw, and stays static under reduced motion.
 
 ## When to use
 

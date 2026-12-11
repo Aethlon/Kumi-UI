@@ -46,9 +46,12 @@ import { FollowUpPrompts } from "@kumi/ui/follow-up-prompts"
 
 ## Accessibility
 
-Chips are native buttons with a visible focus ring and `aria-pressed` on the
-last chosen prompt. The overflow toggle reports `aria-expanded`. Transitions
-collapse under `prefers-reduced-motion`.
+Chips are native buttons with a visible focus ring, a hover/focus tint, press
+scaling and 44px touch height, with `aria-pressed` on the last chosen prompt.
+The overflow toggle reports `aria-expanded`; the overflow row stays mounted
+and stages open/closed with a `grid-template-rows: 0fr → 1fr` tween
+(`data-state="open" | "closed"`), inert while collapsed. Transitions collapse
+under `prefers-reduced-motion`.
 
 ## Do / Don't
 

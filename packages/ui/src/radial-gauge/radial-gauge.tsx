@@ -1,3 +1,5 @@
+import * as React from "react"
+
 import { cn } from "@kumi/utils"
 
 import {
@@ -35,6 +37,13 @@ function autoTone(percent: number): NonNullable<RadialGaugeArcVariantProps["tone
   return "emerald"
 }
 
+/* Printed word for the auto tone, so the arc hue is never the only signal. */
+function autoToneWord(percent: number) {
+  if (percent >= 85) return "Critical"
+  if (percent >= 65) return "Warning"
+  return "OK"
+}
+
 function RadialGauge({
   value,
   min = 0,
@@ -52,9 +61,21 @@ function RadialGauge({
   const percent = range > 0 ? ((clamped - min) / range) * 100 : 0
   const resolvedTone = tone === "auto" ? autoTone(percent) : tone
 
+  /* Mount reveal: arc and needle sweep from zero once, then track value
+     changes with the same eased tween in the arc variant. */
+  const [mounted, setMounted] = React.useState(false)
+  React.useEffect(() => {
+    if (typeof window.requestAnimationFrame !== "function") {
+      setMounted(true)
+      return undefined
+    }
+    const frame = window.requestAnimationFrame(() => setMounted(true))
+    return () => window.cancelAnimationFrame(frame)
+  }, [])
+
   const arcLength = (SWEEP_DEG * Math.PI * RADIUS) / 180
   const angle = START_DEG + SWEEP_DEG * (percent / 100)
-  const needleTip = polar(angle, RADIUS - 18)
+  const needleTip = mounted ? polar(angle, RADIUS - 18) : polar(START_DEG, RADIUS - 18)
   const tickMarks = Array.from({ length: Math.max(0, Math.floor(ticks)) + 1 }, (_, i) => {
     const tickAngle = START_DEG + (SWEEP_DEG * i) / Math.max(1, Math.floor(ticks))
     const inner = polar(tickAngle, RADIUS - 12)
@@ -90,7 +111,7 @@ function RadialGauge({
           strokeWidth={10}
           strokeLinecap="round"
           strokeDasharray={arcLength}
-          strokeDashoffset={arcLength * (1 - percent / 100)}
+          strokeDashoffset={mounted ? arcLength * (1 - percent / 100) : arcLength}
           className={cn(radialGaugeArcVariants({ tone: resolvedTone }))}
         />
         {tickMarks.map((tick) => (
@@ -121,6 +142,11 @@ function RadialGauge({
         {formatValue(clamped)}
         {unit ? <span className="text-base text-muted-foreground">{unit}</span> : null}
       </p>
+      {tone === "auto" ? (
+        <p className="text-micro tracking-widest text-muted-foreground uppercase">
+          {autoToneWord(percent)}
+        </p>
+      ) : null}
       <div className="flex w-full items-baseline justify-between font-dotmatrix text-xs text-muted-foreground tabular-nums">
         <span>
           {formatValue(min)}

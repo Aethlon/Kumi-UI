@@ -33,6 +33,29 @@ describe("EditableValue", () => {
     expect(screen.getByText("10")).toBeTruthy()
   })
 
+  it("exposes editing state and a 44px trigger with a non-hover-only edit icon", () => {
+    render(<EditableValue defaultValue="42" suffix="tokens" ariaLabel="Edit tokens" />)
+    const root = screen.getByText("tokens").closest('[data-slot="editable-value"]') as HTMLElement
+    expect(root.getAttribute("data-editing")).toBe("false")
+    const trigger = screen.getByRole("button", { name: /Edit tokens/ })
+    expect(trigger.className).toContain("min-h-11")
+    expect(trigger.className).toContain("active:scale-[0.98]")
+    expect(trigger.querySelector("svg")?.getAttribute("class") ?? trigger.querySelector("svg")?.className.baseVal).toContain("opacity-60")
+    fireEvent.click(trigger)
+    expect(root.getAttribute("data-editing")).toBe("true")
+  })
+
+  it("reveals the validation error in a staged grid-rows container", () => {
+    const { container } = render(<EditableValue defaultValue="10" ariaLabel="Edit budget" />)
+    fireEvent.click(screen.getByRole("button", { name: /Edit budget/ }))
+    const input = screen.getByLabelText("Edit budget")
+    fireEvent.change(input, { target: { value: "abc" } })
+    fireEvent.keyDown(input, { key: "Enter" })
+    const slot = container.querySelector('[data-slot="editable-value-error"]')
+    expect(slot?.className).toContain("grid-rows-[1fr]")
+    expect(screen.getByRole("alert").className).toContain("s02-pop-in")
+  })
+
   it("uses a custom formatter for display", () => {
     render(<EditableValue defaultValue="0.5" type="text" format={(raw) => raw + "x"} ariaLabel="Edit ratio" />)
     expect(screen.getByText("0.5x")).toBeTruthy()

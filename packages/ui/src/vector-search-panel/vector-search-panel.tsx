@@ -104,7 +104,7 @@ function VectorSearchPanel({
                 aria-label={`${result.title}, score ${percent}%`}
                 onClick={() => handleSelect(result.id)}
                 className={cn(
-                  "flex w-full min-w-0 items-start gap-3 rounded-lg border px-3 py-2.5 text-left transition-colors duration-200 ease-[var(--ease-snappy)] focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none",
+                  "flex min-h-11 w-full min-w-0 items-start gap-3 rounded-lg border px-3 py-2.5 text-left transition-[background-color,border-color,transform] duration-200 ease-[var(--ease-snappy)] focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none active:scale-[0.98] motion-reduce:transition-none motion-reduce:active:scale-100",
                   selected
                     ? "border-brand/60 bg-accent/50"
                     : "border-border/35 bg-background hover:bg-accent/50",

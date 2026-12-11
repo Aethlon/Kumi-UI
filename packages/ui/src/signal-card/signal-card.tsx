@@ -59,13 +59,29 @@ function SignalCard({
           variant="outline"
           className="shrink-0 border-border/35 font-dotmatrix text-[0.62rem] tracking-wide uppercase"
         >
-          <span aria-hidden className={cn("size-1.5 rounded-full", statusMeta.dot)} />
-          <span className={statusMeta.text}>{statusMeta.label}</span>
+          <span
+            aria-hidden
+            className={cn(
+              "size-1.5 rounded-full transition-colors duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none",
+              statusMeta.dot,
+            )}
+          />
+          <span
+            className={cn(
+              "transition-colors duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none",
+              statusMeta.text,
+            )}
+          >
+            {statusMeta.label}
+          </span>
         </Badge>
       </div>
 
       <div className="flex flex-wrap items-baseline gap-x-2 gap-y-1">
-        <p className="font-dotmatrix text-xl leading-none font-normal text-foreground tabular-nums">
+        <p
+          key={String(value)}
+          className="font-dotmatrix text-xl leading-none font-normal text-foreground tabular-nums animate-[s02-fade-in_180ms_var(--ease-snappy)] motion-reduce:animate-none"
+        >
           {value}
           {unit ? (
             <span className="ml-1 text-xs text-muted-foreground">{unit}</span>
@@ -73,8 +89,9 @@ function SignalCard({
         </p>
         {delta !== undefined ? (
           <p
+            key={`${delta}-${status}`}
             className={cn(
-              "inline-flex items-center gap-1 font-dotmatrix text-xs tabular-nums",
+              "inline-flex items-center gap-1 font-dotmatrix text-xs tabular-nums transition-colors duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none animate-[s02-fade-in_180ms_var(--ease-snappy)] motion-reduce:animate-none",
               isGood === null
                 ? "text-muted-foreground"
                 : isGood

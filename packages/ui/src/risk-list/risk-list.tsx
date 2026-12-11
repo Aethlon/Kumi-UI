@@ -35,11 +35,13 @@ export interface RiskListProps extends HTMLAttributes<HTMLDivElement> {
   risks?: RiskListItem[]
 }
 
+/* Level tint lives on the badge (the indicator) only; the printed
+   Low / Medium / High / Critical word always carries the meaning. */
 const LEVEL_BADGE: Record<RiskListLevel, string> = {
-  low: "border-border/35 bg-muted/50 text-rx-emerald",
-  medium: "border-border/35 bg-muted/50 text-rx-amber",
-  high: "border-border/35 bg-muted/50 text-rx-orange",
-  critical: "border-border/35 bg-muted/50 text-rx-rose",
+  low: "border-rx-emerald/30 bg-rx-emerald/15 text-rx-emerald",
+  medium: "border-rx-amber/30 bg-rx-amber/15 text-rx-amber",
+  high: "border-rx-orange/30 bg-rx-orange/15 text-rx-orange",
+  critical: "border-rx-rose/30 bg-rx-rose/15 text-rx-rose",
 }
 
 const LEVEL_LABEL: Record<RiskListLevel, string> = {
@@ -76,7 +78,7 @@ function RiskList({
       {risks.length === 0 ? (
         <p className="font-normal text-muted-foreground">No risks to show.</p>
       ) : (
-        <ul className="grid">
+        <ul className="s02-list-in grid">
           {risks.map((risk) => (
             <li
               key={risk.id ?? risk.title}

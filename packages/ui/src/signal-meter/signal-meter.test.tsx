@@ -14,6 +14,12 @@ describe("SignalMeter", () => {
     // 68% of 4 bars rounds to 3 filled.
     expect(container.querySelectorAll("[data-filled='true']").length).toBe(3)
     expect(screen.getByText("Good")).toBeTruthy()
+    const root = container.querySelector('[data-slot="signal-meter"]')
+    expect(root?.getAttribute("data-strength")).toBe("Good")
+    expect(root?.getAttribute("data-filled-count")).toBe("3")
+    const second = container.querySelector('[data-segment="1"]') as HTMLElement
+    expect(second?.style.transitionDelay).toBe("40ms")
+    expect(second?.className).toContain("duration-300")
   })
 
   it("reports no signal at zero", () => {
@@ -21,10 +27,14 @@ describe("SignalMeter", () => {
     expect(screen.getByRole("meter", { name: "Link" })).toHaveAttribute("aria-valuetext", "No signal, 0%")
   })
 
-  it("example steppers move the signal", () => {
-    render(<Example />)
+  it("renders the living example and hands over on interaction", () => {
+    const { container } = render(<Example />)
     expect(screen.getByRole("meter", { name: "Link signal" })).toHaveAttribute("aria-valuenow", "68")
-    fireEvent.click(screen.getByRole("button", { name: /increase signal/i }))
-    expect(screen.getByRole("meter", { name: "Link signal" })).toHaveAttribute("aria-valuenow", "85")
+    const wrap = container.querySelector("[data-autoplay]")
+    // The jsdom setup reports prefers-reduced-motion, so the loop is static.
+    expect(wrap?.getAttribute("data-autoplay")).toBe("static")
+    fireEvent.pointerDown(wrap as Element)
+    expect(wrap?.getAttribute("data-autoplay")).toBe("handed-over")
+    expect(screen.getByRole("meter", { name: "Link signal" })).toHaveAttribute("aria-valuenow", "68")
   })
 })

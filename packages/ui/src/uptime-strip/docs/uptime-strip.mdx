@@ -48,3 +48,7 @@ import { UptimeStrip } from "@kumi/ui/uptime-strip"
 
 - Do pass real incidents via `label` so the tooltip explains red cells.
 - Don't rely on color alone - the readout spells the status out in text.
+
+## Motion
+
+Day cells are 44px tall on touch screens with press feedback, and hover/focus/select all drive the same printed readout. The docs example slides the recent outage every 2.6s until hovered, focused, or a day is chosen, and is static under reduced motion.

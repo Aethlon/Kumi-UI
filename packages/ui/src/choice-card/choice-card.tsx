@@ -14,7 +14,7 @@ function ChoiceCard({
   const [internal, setInternal] = React.useState(defaultChecked)
   const isChecked = checked ?? internal
   return (
-    <span data-slot="choice-card" className={cn("block w-full", className)}>
+    <span data-slot="choice-card" data-selected={isChecked || undefined} className={cn("block w-full", className)}>
       <input
         id={inputId}
         type="radio"
@@ -46,8 +46,8 @@ function ChoiceCard({
           >
             <span
               className={cn(
-                "size-2 rounded-full bg-brand transition-opacity duration-150 ease-[var(--ease-snappy)]",
-                isChecked ? "opacity-100" : "opacity-0",
+                "size-2 rounded-full bg-brand transition-[opacity,transform] duration-150 ease-[var(--ease-snappy)] motion-reduce:transition-none",
+                isChecked ? "scale-100 opacity-100" : "scale-50 opacity-0",
               )}
             />
           </span>

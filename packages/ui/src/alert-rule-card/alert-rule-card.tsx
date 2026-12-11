@@ -103,7 +103,13 @@ function AlertRuleCard({
       <div className="flex min-w-0 items-start gap-2">
         <BellRinging size={16} weight="light" aria-hidden className="mt-0.5 shrink-0 text-muted-foreground" />
         <p className="min-w-0 flex-1 truncate text-sm font-normal text-foreground">{title}</p>
-        <Badge variant="outline" className={cn("shrink-0 font-dotmatrix", SEVERITY_CLASS[severity])}>
+        <Badge
+          variant="outline"
+          className={cn(
+            "shrink-0 font-dotmatrix transition-colors duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none",
+            SEVERITY_CLASS[severity],
+          )}
+        >
           {SEVERITY_LABEL[severity]}
         </Badge>
         <Switch
@@ -143,14 +149,12 @@ function AlertRuleCard({
         <p className="flex items-center gap-1.5">
           <span
             aria-hidden
-            className={cn("size-2 rounded-full", isEnabled ? "bg-rx-emerald" : "bg-muted-foreground/60")}
-          />
-          <span
             className={cn(
-              "font-dotmatrix text-xs whitespace-nowrap tabular-nums",
-              isEnabled ? "text-muted-foreground" : "text-muted-foreground",
+              "size-2 rounded-full transition-colors duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none",
+              isEnabled ? "bg-rx-emerald" : "bg-muted-foreground/60",
             )}
-          >
+          />
+          <span className="font-dotmatrix text-xs whitespace-nowrap text-muted-foreground tabular-nums">
             {isEnabled ? "ENABLED" : "PAUSED"}
           </span>
         </p>
@@ -161,11 +165,18 @@ function AlertRuleCard({
         ) : null}
       </div>
 
-      {!isEnabled ? (
-        <p className="text-xs font-normal text-muted-foreground">
+      <div
+        data-slot="alert-rule-card-paused-note"
+        aria-hidden={isEnabled || undefined}
+        className={cn(
+          "grid transition-[grid-template-rows,opacity] duration-200 ease-[var(--ease-smooth)] motion-reduce:transition-none",
+          isEnabled ? "grid-rows-[0fr] opacity-0" : "grid-rows-[1fr] opacity-100",
+        )}
+      >
+        <p className="overflow-hidden text-xs font-normal text-muted-foreground">
           Paused — this rule will not fire until it is enabled again.
         </p>
-      ) : null}
+      </div>
     </div>
   )
 }

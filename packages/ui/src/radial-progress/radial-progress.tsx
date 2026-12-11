@@ -32,7 +32,18 @@ function RadialProgress({
   const displayedOffset = mounted ? offset : circumference
 
   return (
-    <div className="flex flex-col items-start gap-3">
+    <div
+      data-slot="radial-progress"
+      data-value={clamped}
+      data-accent={accent || undefined}
+      role="progressbar"
+      aria-valuenow={Math.round(clamped)}
+      aria-valuemin={0}
+      aria-valuemax={100}
+      aria-label={label ?? "Radial progress"}
+      aria-valuetext={`${Math.round(clamped)} percent`}
+      className="flex min-w-0 flex-col items-start gap-3"
+    >
       <div className="relative" style={{ width: size, height: size }}>
         <svg width={size} height={size} className="-rotate-90">
           <circle
@@ -55,7 +66,7 @@ function RadialProgress({
             strokeDasharray={circumference}
             strokeDashoffset={displayedOffset}
             className={cn(
-              "transition-[stroke-dashoffset] duration-[var(--duration-enter)] ease-[var(--ease-smooth)]",
+              "transition-[stroke-dashoffset] duration-[var(--duration-layout)] ease-[var(--ease-smooth)] motion-reduce:transition-none",
               accent ? "text-brand" : "text-foreground",
             )}
           />
@@ -63,7 +74,7 @@ function RadialProgress({
         <div className="absolute inset-0 flex items-center justify-center">
           <span
             className={cn(
-              "font-dotmatrix text-lg",
+              "font-dotmatrix text-lg tabular-nums transition-colors duration-150 ease-[var(--ease-snappy)] motion-reduce:transition-none",
               accent ? "text-brand" : "text-foreground",
             )}
           >
@@ -71,7 +82,7 @@ function RadialProgress({
           </span>
         </div>
       </div>
-      {label ? <p className="text-micro">{label}</p> : null}
+      {label ? <p className="text-micro text-muted-foreground">{label}</p> : null}
     </div>
   )
 }

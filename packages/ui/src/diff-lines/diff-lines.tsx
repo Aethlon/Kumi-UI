@@ -38,16 +38,31 @@ function DiffLines({
               key={index}
               data-kind={line.kind}
               data-selected={selected || undefined}
+              aria-current={selected || undefined}
+              role={onRowClick ? "button" : undefined}
+              tabIndex={onRowClick ? 0 : undefined}
               onClick={onRowClick ? () => onRowClick(line, index) : undefined}
+              onKeyDown={
+                onRowClick
+                  ? (event) => {
+                      if (event.key === "Enter" || event.key === " ") {
+                        event.preventDefault()
+                        onRowClick(line, index)
+                      }
+                    }
+                  : undefined
+              }
               className={cn(
-                "flex items-center gap-2 px-3 leading-relaxed transition-colors duration-150 ease-[var(--ease-snappy)]",
+                "flex items-center gap-2 px-3 leading-relaxed transition-[background-color,color] duration-150 ease-[var(--ease-snappy)] outline-none motion-reduce:transition-none",
                 compact ? "py-px" : "py-0.5",
-                onRowClick && "cursor-pointer hover:bg-accent/60",
-                selected && "bg-brand/10 hover:bg-brand/15",
+                onRowClick &&
+                  "min-h-11 cursor-pointer hover:bg-accent/60 focus-visible:ring-3 focus-visible:ring-ring/50 active:bg-accent sm:min-h-0",
+                selected && "bg-brand/10 hover:bg-brand/15 focus-visible:bg-brand/15",
                 line.kind === "add" && !selected && "bg-rx-emerald/10",
                 line.kind === "del" && !selected && "bg-rx-rose/10",
               )}
             >
+              {selected ? <span className="sr-only">selected: </span> : null}
               {showGutter ? (
                 <>
                   <span aria-hidden className="w-8 shrink-0 text-right text-muted-foreground/70 tabular-nums select-none">

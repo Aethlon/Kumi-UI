@@ -57,16 +57,21 @@ function BigNumber({
         <span className="text-xs tracking-wide text-muted-foreground uppercase">{label}</span>
       ) : null}
       <div className="flex flex-wrap items-baseline gap-x-3 gap-y-2">
-        <span className={cn(bigNumberValueVariants({ size }), "leading-none")}>
+        <span
+          key={String(value)}
+          data-slot="big-number-value"
+          className={cn(bigNumberValueVariants({ size }), "inline-block leading-none motion-safe:s02-dialog-in")}
+        >
           {formatValue(value, decimals)}
         </span>
         {unit ? <span className="font-dotmatrix text-sm text-muted-foreground">{unit}</span> : null}
         {formattedDelta && resolvedTone !== "neutral" ? (
           <span
+            key={`${resolvedTone}-${formattedDelta}`}
             data-slot="big-number-delta"
             data-tone={resolvedTone}
             className={cn(
-              "inline-flex items-center gap-1 rounded-md border border-border/35 px-1.5 py-0.5 font-dotmatrix text-xs tabular-nums",
+              "inline-flex items-center gap-1 rounded-md border border-border/35 px-1.5 py-0.5 font-dotmatrix text-xs tabular-nums transition-[background-color,color] duration-200 ease-[var(--ease-snappy)] motion-safe:s02-dialog-in motion-reduce:transition-none",
               resolvedTone === "positive" ? "bg-rx-emerald/15 text-rx-emerald" : "bg-rx-rose/15 text-rx-rose",
             )}
           >

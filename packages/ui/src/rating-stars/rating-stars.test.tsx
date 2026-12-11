@@ -31,6 +31,20 @@ describe("RatingStars", () => {
     expect(onValueChange).toHaveBeenCalledWith(3)
   })
 
+  it("carries 44px coarse targets, press feedback, and filled-state markers", () => {
+    render(<RatingStars label="Rate" defaultValue={2} />)
+    const third = screen.getByRole("radio", { name: "3 stars" })
+    expect(third.className).toContain("pointer-coarse:min-h-11")
+    expect(third.className).toContain("pointer-coarse:min-w-11")
+    expect(third.className).toContain("active:scale-[0.92]")
+    expect(third.className).toContain("focus-visible:bg-accent")
+    expect(third.getAttribute("data-filled")).toBeNull()
+    expect(screen.getByRole("radio", { name: "2 stars" }).getAttribute("data-filled")).toBe("true")
+    fireEvent.focus(third)
+    expect(third.getAttribute("data-filled")).toBe("true")
+    expect(third.className).toContain("text-brand")
+  })
+
   it("blocks selection while disabled", () => {
     const onValueChange = vi.fn()
     render(<RatingStars label="Rate" defaultValue={2} disabled onValueChange={onValueChange} />)

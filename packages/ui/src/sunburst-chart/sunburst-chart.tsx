@@ -107,6 +107,26 @@ function SunburstChart({
   className?: string
 }) {
   const [hovered, setHovered] = React.useState<string | null>(null)
+  /* Segments fade in once on mount (stagger capped at 240ms); the delay is
+     cleared after the entrance so hover dimming stays immediate. */
+  const [reducedOnMount] = React.useState(
+    () =>
+      typeof window !== "undefined" &&
+      typeof window.matchMedia === "function" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches,
+  )
+  const [entered, setEntered] = React.useState(reducedOnMount)
+  const [settled, setSettled] = React.useState(reducedOnMount)
+  React.useEffect(() => {
+    if (entered) return
+    const frame = window.requestAnimationFrame(() => setEntered(true))
+    return () => window.cancelAnimationFrame(frame)
+  }, [entered])
+  React.useEffect(() => {
+    if (!entered || settled) return
+    const timer = window.setTimeout(() => setSettled(true), 520)
+    return () => window.clearTimeout(timer)
+  }, [entered, settled])
   const source = nested ?? data ?? []
   const total = source.reduce((sum, item) => sum + Math.max(0, item.value), 0) || 1
   const hasChildren = source.some(
@@ -137,6 +157,7 @@ function SunburstChart({
   return (
     <div
       data-slot="sunburst-chart"
+      data-highlighted={hovered ?? undefined}
       className={cn("flex w-full max-w-md flex-col items-center gap-4", className)}
       onMouseLeave={() => setHovered(null)}
     >
@@ -181,8 +202,14 @@ function SunburstChart({
                         `color-mix(in srgb, ${segment.color} ${78 - childIndex * 9}%, var(--card))`
                       }
                       fillRule="evenodd"
-                      opacity={segmentOpacity(key, hovered)}
-                      className="transition-opacity duration-200 ease-[var(--ease-snappy)]"
+                      style={{
+                        opacity: entered ? segmentOpacity(key, hovered) : 0,
+                        transitionDelay:
+                          entered && !settled
+                            ? `${Math.min(segment.index * 40 + childIndex * 20, 240)}ms`
+                            : undefined,
+                      }}
+                      className="transition-opacity duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none"
                       onMouseEnter={() => setHovered(key)}
                       onMouseLeave={() => setHovered(null)}
                     >
@@ -198,8 +225,12 @@ function SunburstChart({
                 d={annulusPath(outerInner, outerOuter, segment.start, segment.end)}
                 fill={segment.color}
                 fillRule="evenodd"
-                opacity={segmentOpacity(segment.key, hovered)}
-                className="transition-opacity duration-200 ease-[var(--ease-snappy)]"
+                style={{
+                  opacity: entered ? segmentOpacity(segment.key, hovered) : 0,
+                  transitionDelay:
+                    entered && !settled ? `${Math.min(segment.index * 40, 240)}ms` : undefined,
+                }}
+                className="transition-opacity duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none"
                 onMouseEnter={() => setHovered(segment.key)}
                 onMouseLeave={() => setHovered(null)}
               >
@@ -245,12 +276,14 @@ function SunburstChart({
           <li key={segment.key}>
             <button
               type="button"
+              aria-pressed={hovered === segment.key}
+              data-highlighted={hovered === segment.key || undefined}
               onMouseEnter={() => setHovered(segment.key)}
               onFocus={() => setHovered(segment.key)}
               onMouseLeave={() => setHovered(null)}
               onBlur={() => setHovered(null)}
               className={cn(
-                "flex w-full items-center gap-2.5 rounded-lg px-2.5 py-1.5 text-left transition-opacity duration-200 ease-[var(--ease-snappy)] outline-none focus-visible:ring-3 focus-visible:ring-ring/50",
+                "flex min-h-11 w-full items-center gap-2.5 rounded-lg px-2.5 py-1.5 text-left transition-[opacity,background-color,transform] duration-200 ease-[var(--ease-snappy)] outline-none hover:bg-accent/60 focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-[0.99] motion-reduce:transition-none",
                 segmentOpacity(segment.key, hovered) === 0.4 && "opacity-40",
               )}
             >

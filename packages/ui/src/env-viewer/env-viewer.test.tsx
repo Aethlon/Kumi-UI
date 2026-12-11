@@ -4,6 +4,9 @@
 import { render } from "@testing-library/react"
 import { describe, expect, it } from "vitest"
 
+import { fireEvent, screen } from "@testing-library/react"
+
+import { EnvViewer } from "./env-viewer"
 import Example from "./examples/env-viewer"
 
 const Story = () => <Example />
@@ -26,5 +29,26 @@ describe("env-viewer", () => {
         }
       }
     }
+  })
+
+  it("masks secrets by default and reveals them with aria-pressed state", () => {
+    render(
+      <EnvViewer
+        variables={[
+          { key: "APP_URL", value: "https://api.kumi.dev" },
+          { key: "API_KEY", value: "sk-live-123456", secret: true },
+        ]}
+      />,
+    )
+    expect(screen.queryByText("sk-live-123456")).toBeNull()
+    expect(screen.getByText("secret")).toBeTruthy()
+    const reveal = screen.getByRole("button", { name: "Reveal API_KEY" })
+    expect(reveal.className).toContain("min-h-11")
+    expect(reveal.getAttribute("aria-pressed")).toBe("false")
+    fireEvent.click(reveal)
+    expect(screen.getByText("sk-live-123456")).toBeTruthy()
+    expect(screen.getByRole("button", { name: "Hide API_KEY" }).getAttribute("aria-pressed")).toBe("true")
+    fireEvent.click(screen.getByRole("button", { name: "Hide API_KEY" }))
+    expect(screen.queryByText("sk-live-123456")).toBeNull()
   })
 })

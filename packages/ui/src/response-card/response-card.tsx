@@ -81,7 +81,7 @@ function ResponseCard({
         {duration ? <span className="font-dotmatrix text-xs text-muted-foreground">{duration.toUpperCase()}</span> : null}
         {sizeLabel ? <span className="font-dotmatrix text-xs text-muted-foreground">{sizeLabel}</span> : null}
         <span className="flex-1" />
-        <Button type="button" variant="ghost" size="sm" onClick={copyBody} aria-label="Copy response body" disabled={!copyText}>
+        <Button type="button" variant="ghost" size="sm" className="min-h-11" onClick={copyBody} aria-label="Copy response body" disabled={!copyText}>
           {copied ? <Check size={14} weight="light" aria-hidden="true" className="text-rx-emerald" /> : <Copy size={14} weight="light" aria-hidden="true" />}
           <span className="hidden sm:inline">{copied ? "Copied" : "Copy body"}</span>
         </Button>
@@ -89,15 +89,15 @@ function ResponseCard({
 
       <div className="px-4">
         <div role="group" aria-label="Response view" className="flex gap-1.5">
-          <Button type="button" size="xs" variant={tab === "body" ? "default" : "ghost"} aria-pressed={tab === "body"} onClick={() => setTab("body")} className="font-dotmatrix text-xs">Body</Button>
-          <Button type="button" size="xs" variant={tab === "headers" ? "default" : "ghost"} aria-pressed={tab === "headers"} onClick={() => setTab("headers")} className="font-dotmatrix text-xs">Headers</Button>
+          <Button type="button" size="xs" variant={tab === "body" ? "default" : "ghost"} aria-pressed={tab === "body"} onClick={() => setTab("body")} className="min-h-11 px-2.5 font-dotmatrix text-xs active:scale-[0.98] motion-reduce:active:scale-100">Body</Button>
+          <Button type="button" size="xs" variant={tab === "headers" ? "default" : "ghost"} aria-pressed={tab === "headers"} onClick={() => setTab("headers")} className="min-h-11 px-2.5 font-dotmatrix text-xs active:scale-[0.98] motion-reduce:active:scale-100">Headers</Button>
         </div>
       </div>
 
-      <div className="px-4 pb-4">
+      <div key={tab} data-tab={tab} className="animate-[s02-fade-in_200ms_var(--ease-smooth)_both] px-4 pb-4 motion-reduce:animate-none">
         {tab === "body" ? (
           body ? (
-            <pre className="max-h-56 overflow-auto rounded-lg bg-muted/50 px-3 py-2.5 font-dotmatrix text-xs leading-relaxed break-words whitespace-pre-wrap text-foreground/90">{body}</pre>
+            <pre className="max-h-56 overflow-auto overscroll-contain rounded-lg bg-muted/50 px-3 py-2.5 font-dotmatrix text-xs leading-relaxed break-words whitespace-pre-wrap text-foreground/90">{body}</pre>
           ) : (
             <p className="rounded-lg border border-border/35 bg-background/60 px-3 py-2.5 text-sm font-normal text-muted-foreground">{emptyBodyLabel}</p>
           )

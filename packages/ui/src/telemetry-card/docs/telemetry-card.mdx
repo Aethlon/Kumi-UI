@@ -39,6 +39,10 @@ return <TelemetryCard label="CPU load" value={64} unit="%" warnAt={85} />
 
 - Meter width eases with `--ease-smooth`; the dot breathes via `s02-breathe`, which the global reduced-motion CSS parks.
 
+## Interaction
+
+- The pause control is a 44px touch target with press feedback. The meter width tweens between ticks, the status dot tweens colour, and status is always printed text (Live, Warning or Paused).
+
 ## When to use
 
 - One watched signal per panel.

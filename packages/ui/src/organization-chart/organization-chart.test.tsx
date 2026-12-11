@@ -2,6 +2,7 @@ import { fireEvent, render, screen } from "@testing-library/react"
 import { describe, expect, it, vi } from "vitest"
 
 import { OrganizationChart, type OrgChartNode } from "./organization-chart"
+import Example from "./examples/organization-chart"
 
 const root: OrgChartNode = {
   id: "ceo",
@@ -51,6 +52,23 @@ describe("OrganizationChart", () => {
     render(<OrganizationChart root={root} selectedId="ops" />)
     expect(screen.getByRole("button", { name: /Sam Okafor/ }).getAttribute("aria-pressed")).toBe("true")
     expect(screen.getByRole("button", { name: /Ada Lovelace/ }).getAttribute("aria-pressed")).toBe("false")
+  })
+
+  it("marks the selected node with data-selected and a 44px touch target", () => {
+    render(<OrganizationChart root={root} selectedId="eng" />)
+    const selected = screen.getByRole("button", { name: /Grace Hopper/ })
+    expect(selected.getAttribute("data-selected")).toBe("true")
+    expect(selected.className).toContain("min-h-11")
+    expect(screen.getByRole("button", { name: /Sam Okafor/ }).hasAttribute("data-selected")).toBe(false)
+  })
+
+  it("hands the living example over permanently on first interaction", () => {
+    const { container } = render(<Example />)
+    const stage = container.firstElementChild as HTMLElement
+    expect(stage.getAttribute("data-autoplay")).toBe("static")
+    expect(screen.getByRole("button", { name: /Maya Chen/ }).getAttribute("aria-pressed")).toBe("true")
+    fireEvent.pointerDown(stage)
+    expect(stage.getAttribute("data-autoplay")).toBe("handed-over")
   })
 
   it("renders an empty state without a root name", () => {

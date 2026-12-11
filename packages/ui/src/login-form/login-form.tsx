@@ -20,6 +20,9 @@ function LoginForm({
   forgotHref = "#forgot-password",
   forgotLabel = "Forgot password?",
   submitLabel = "Sign in",
+  defaultEmail = "",
+  defaultPassword = "",
+  defaultRemember = true,
   variant,
   className,
   children,
@@ -30,9 +33,9 @@ function LoginForm({
   const passwordId = `${uid}-password`
   const rememberId = `${uid}-remember`
 
-  const [email, setEmail] = React.useState("")
-  const [password, setPassword] = React.useState("")
-  const [remember, setRemember] = React.useState(true)
+  const [email, setEmail] = React.useState(defaultEmail)
+  const [password, setPassword] = React.useState(defaultPassword)
+  const [remember, setRemember] = React.useState(defaultRemember)
   const [errors, setErrors] = React.useState<LoginErrors>({})
   const [submitted, setSubmitted] = React.useState(false)
 
@@ -63,8 +66,10 @@ function LoginForm({
         data-state="success"
         className={cn("flex w-full min-w-0 flex-col gap-4 text-sm font-normal", className)}
       >
-        <div className="flex flex-col items-center gap-2 py-4 text-center">
-          <CheckCircle size={32} weight="light" aria-hidden className="text-rx-emerald" />
+        <div data-slot="login-form-success" data-open={true} className="s02-dialog-in flex flex-col items-center gap-2 py-4 text-center motion-reduce:animate-none">
+          <span className="s02-check-pop inline-flex motion-reduce:animate-none">
+            <CheckCircle size={32} weight="light" aria-hidden className="text-rx-emerald" />
+          </span>
           <p className="text-base font-normal text-foreground">Welcome back</p>
           <p className="text-sm font-normal text-muted-foreground">
             Signed in as{" "}
@@ -79,7 +84,7 @@ function LoginForm({
               setPassword("")
               setErrors({})
             }}
-            className="mt-1"
+            className="pointer-coarse:min-h-11 mt-1 active:scale-[0.98]"
           >
             Use a different account
           </Button>
@@ -112,11 +117,26 @@ function LoginForm({
             aria-invalid={errors.email ? true : undefined}
             aria-describedby={errors.email ? `${emailId}-error` : undefined}
           />
-          {errors.email ? (
-            <p id={`${emailId}-error`} role="alert" className="text-xs font-normal text-destructive">
-              {errors.email}
-            </p>
-          ) : null}
+          <div
+            data-slot="login-form-email-feedback"
+            data-open={errors.email ? true : undefined}
+            data-closed={!errors.email ? true : undefined}
+            aria-hidden={!errors.email || undefined}
+            inert={!errors.email || undefined}
+            className={cn(
+              "grid transition-[grid-template-rows,opacity] duration-200 ease-[var(--ease-smooth)] motion-reduce:transition-none",
+              errors.email ? "[grid-template-rows:1fr] opacity-100" : "[grid-template-rows:0fr] opacity-0",
+            )}
+          >
+            <div className="min-h-0 overflow-hidden">
+              {errors.email ? (
+                <p id={`${emailId}-error`} role="alert" className="flex items-center gap-1.5 text-xs font-normal text-destructive">
+                  <span aria-hidden className="size-1.5 shrink-0 rounded-full bg-rx-rose" />
+                  {errors.email}
+                </p>
+              ) : null}
+            </div>
+          </div>
         </div>
 
         <div className="flex flex-col gap-1.5">
@@ -134,19 +154,30 @@ function LoginForm({
             aria-describedby={errors.password ? `${passwordId}-error` : undefined}
             className="w-full max-w-none"
           />
-          {errors.password ? (
-            <p
-              id={`${passwordId}-error`}
-              role="alert"
-              className="text-xs font-normal text-destructive"
-            >
-              {errors.password}
-            </p>
-          ) : null}
+          <div
+            data-slot="login-form-password-feedback"
+            data-open={errors.password ? true : undefined}
+            data-closed={!errors.password ? true : undefined}
+            aria-hidden={!errors.password || undefined}
+            inert={!errors.password || undefined}
+            className={cn(
+              "grid transition-[grid-template-rows,opacity] duration-200 ease-[var(--ease-smooth)] motion-reduce:transition-none",
+              errors.password ? "[grid-template-rows:1fr] opacity-100" : "[grid-template-rows:0fr] opacity-0",
+            )}
+          >
+            <div className="min-h-0 overflow-hidden">
+              {errors.password ? (
+                <p id={`${passwordId}-error`} role="alert" className="flex items-center gap-1.5 text-xs font-normal text-destructive">
+                  <span aria-hidden className="size-1.5 shrink-0 rounded-full bg-rx-rose" />
+                  {errors.password}
+                </p>
+              ) : null}
+            </div>
+          </div>
         </div>
 
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <span className="flex items-center gap-2">
+        <div className="flex min-h-11 flex-wrap items-center justify-between gap-2">
+          <span className="flex min-h-11 items-center gap-2">
             <Checkbox
               id={rememberId}
               checked={remember}
@@ -158,7 +189,7 @@ function LoginForm({
           </span>
           <a
             href={forgotHref}
-            className="text-xs font-normal text-muted-foreground underline-offset-4 outline-none transition-colors duration-200 ease-[var(--ease-snappy)] hover:text-foreground hover:underline focus-visible:ring-3 focus-visible:ring-ring/50"
+            className="inline-flex min-h-11 items-center text-xs font-normal text-muted-foreground underline-offset-4 outline-none transition-[color,transform] duration-150 ease-[var(--ease-snappy)] motion-reduce:transition-none hover:text-foreground hover:underline focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-[0.98]"
           >
             {forgotLabel}
           </a>
@@ -166,7 +197,7 @@ function LoginForm({
 
         {children}
 
-        <Button type="submit" className="w-full gap-1.5">
+        <Button type="submit" className="pointer-coarse:min-h-11 w-full gap-1.5 active:scale-[0.98]">
           {submitLabel}
           <ArrowRight size={16} weight="light" aria-hidden data-icon="inline-end" />
         </Button>

@@ -40,6 +40,7 @@ npx shadcn@latest add @kumi/edited-message
 
 - Holding the history toggle for 500ms flips it exactly like a click (the following click is swallowed after a commit, so `onShowHistoryChange` never fires twice). The button is the visible and keyboard path (Enter/Space, plus `Shift+F10` while focused); drift past 8px or Escape cancels a hold.
 - The toggle is 44px tall on touch with 120ms press polish; opening history staggers its rows in with the list entrance.
+- The history region stays mounted and reveals/collapses with a staged `grid-template-rows: 0fr → 1fr` tween (`data-state="open" | "closed"`), so closing animates too instead of snapping; while closed it is `aria-hidden` and inert. The caret rotates between states in 200ms.
 
 ## Do / Don't
 

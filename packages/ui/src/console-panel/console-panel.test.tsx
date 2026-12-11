@@ -17,6 +17,7 @@ describe("ConsolePanel", () => {
       />,
     )
     expect(screen.getByRole("log", { name: "Dev console" })).toBeTruthy()
+    expect(document.querySelector('[data-slot="console-panel-body"]')?.firstElementChild?.firstElementChild?.className).toContain("s02-overlay-in")
     expect(screen.getAllByText("2 LINES").length).toBeGreaterThan(0)
     expect(screen.getByText("REPL")).toBeTruthy()
   })
@@ -30,6 +31,7 @@ describe("ConsolePanel", () => {
     fireEvent.submit(container.querySelector("form") as HTMLFormElement)
     expect(onSubmit).toHaveBeenCalledWith("status")
     expect((input as HTMLInputElement).value).toBe("")
+    expect(screen.getByRole("button", { name: "Clear console" }).className).toContain("min-h-11")
     fireEvent.click(screen.getByRole("button", { name: "Clear console" }))
     expect(onClear).toHaveBeenCalledTimes(1)
   })

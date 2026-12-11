@@ -39,3 +39,7 @@ The last visible column cannot be hidden; its checkbox is disabled.
 
 - Do pin the identifying column with `hideable: false`.
 - Don't hide every useful column by default.
+
+## Interaction
+
+- Each column toggle is a 44px-tall row with hover tint, and a printed visible-count readout updates as columns change. Newly shown headers and cells fade in; status cells carry a coloured dot beside the printed status word.

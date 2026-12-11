@@ -29,3 +29,18 @@ describe("ListEditor", () => {
     expect(onValueChange).toHaveBeenLastCalledWith([""])
   })
 })
+describe("ListEditor touch and list motion", () => {
+  it("stages row entrances and gives row actions 44px touch targets", () => {
+    const { container } = render(<ListEditor label="Steps" defaultValue={["one", "two"]} />)
+    expect(container.querySelector("ol")?.className).toContain("s02-list-in")
+    expect(screen.getByRole("button", { name: "Move Steps item 1 down" }).className).toContain("min-h-11")
+    expect(screen.getByRole("button", { name: "Remove Steps item 2" }).className).toContain("min-h-11")
+    expect(screen.getByRole("button", { name: "Add item" }).className).toContain("pointer-coarse:min-h-11")
+  })
+
+  it("shows the empty state with a printed word when there are no items", () => {
+    const { container } = render(<ListEditor label="Steps" defaultValue={[]} />)
+    expect(container.querySelector('[data-slot="list-editor-empty"]')).toBeTruthy()
+    expect(screen.getByText(/No items yet/)).toBeTruthy()
+  })
+})

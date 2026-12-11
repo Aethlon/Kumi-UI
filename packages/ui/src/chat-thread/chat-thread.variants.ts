@@ -4,7 +4,7 @@ export const chatThreadVariants = cva("w-full min-w-0", {
   variants: {
     variant: {
       default: "",
-      quiet: "[&_[data-slot=chat-thread-replies]]:border-transparent",
+      quiet: "[&_[data-slot=chat-thread-replies]>div>div]:border-transparent",
     },
   },
   defaultVariants: {

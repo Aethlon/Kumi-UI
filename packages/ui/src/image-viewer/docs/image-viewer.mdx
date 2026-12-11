@@ -47,6 +47,11 @@ export default function ImageViewerDemo() {
 
 - When a plain answer is clearer — generated UI is for interactive results.
 
+## Motion & examples
+
+- The trigger is a 44px target; the dialog stages in per the overlay contract (backdrop → panel → content, faster exit) and the plate fades in with the panel. Reduced motion collapses to the end state.
+- The example cycles plates every 2.6s, pausing on hover/focus and handing over permanently when the viewer is opened; it stays static under reduced motion.
+
 ## Related
 
 - [`document-viewer`](#/docs/document-viewer) — Document viewer

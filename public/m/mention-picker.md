@@ -2,6 +2,10 @@
 
 Type `@` inside the message to filter people or agents, move with the arrow keys, and press Enter to insert the mention.
 
+## Interaction
+
+- The suggestions listbox is a floating surface: it enters with `s02-menu-in` on `data-open`, plays `s02-menu-out` on `data-closed` before unmounting, staggers via Base UI list behaviour, and its options are at least 44px tall with an eased press.
+
 ## When to use
 
 - Use it when a form needs this exact interaction on a matte obsidian surface.

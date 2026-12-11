@@ -53,7 +53,13 @@ function IconTabsTrigger({
 }
 
 function IconTabsContent({ className, ...props }: IconTabsContentProps) {
-  return <TabsContent data-slot="icon-tabs-content" className={className} {...props} />
+  return (
+    <TabsContent
+      data-slot="icon-tabs-content"
+      className={cn("data-active:s02-pop-in motion-reduce:animate-none", className)}
+      {...props}
+    />
+  )
 }
 
 export { IconTabs, IconTabsList, IconTabsTrigger, IconTabsContent }

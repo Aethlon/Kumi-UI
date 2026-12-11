@@ -61,4 +61,12 @@ describe("DigestCardExample", () => {
     fireEvent.click(screen.getByRole("button", { name: "Mark all read" }))
     expect(screen.getByText(/0 unread/)).toBeTruthy()
   })
+
+  it("hands over permanently on pointer interaction", () => {
+    const { container } = render(<Example />)
+    const stage = container.querySelector("[data-autoplay]")
+    expect(stage?.getAttribute("data-autoplay")).toBe("static")
+    fireEvent.pointerDown(stage as Element)
+    expect(stage?.getAttribute("data-autoplay")).toBe("handed-over")
+  })
 })

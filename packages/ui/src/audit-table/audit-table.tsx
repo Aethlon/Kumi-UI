@@ -35,7 +35,11 @@ function AuditTable({
     : (labels?.denied ?? RESULT_FALLBACK.denied)
 
   return (
-    <div data-slot="audit-table" className={cn(auditTableVariants({ variant }), className)} {...props}>
+    <div
+      data-slot="audit-table"
+      className={cn(auditTableVariants({ variant }), "overflow-x-auto overscroll-contain", className)}
+      {...props}
+    >
       <Table>
         {caption ? <TableCaption>{caption}</TableCaption> : null}
         <TableHeader>

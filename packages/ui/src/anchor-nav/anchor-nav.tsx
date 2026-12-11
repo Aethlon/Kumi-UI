@@ -27,7 +27,7 @@ function AnchorNav({
       className={cn(anchorNavVariants({ variant, size }), sticky && "sticky top-0 z-10 bg-background", className)}
       {...props}
     >
-      <ul className="flex items-center gap-1">
+      <ul className="flex items-center gap-1 overscroll-x-contain">
         {items.map((item) => {
           const active = item.id === current
           return (
@@ -37,8 +37,8 @@ function AnchorNav({
                 aria-current={active ? "location" : undefined}
                 data-active={active || undefined}
                 className={cn(
-                  "inline-flex items-center gap-1 rounded-lg px-2.5 py-1.5 font-normal whitespace-nowrap transition-[background-color,color,transform] duration-150 ease-[var(--ease-snappy)] hover:bg-accent/80 hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none",
-                  active ? "bg-primary text-primary-foreground hover:bg-primary/90 hover:text-primary-foreground" : "text-muted-foreground",
+                  "inline-flex min-h-8 items-center gap-1 rounded-lg px-2.5 py-1.5 font-normal whitespace-nowrap transition-[background-color,color,transform] duration-150 ease-[var(--ease-snappy)] outline-none pointer-coarse:min-h-11 hover:bg-accent/80 hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none active:scale-[0.98] motion-reduce:transition-none",
+                  active ? "bg-primary text-primary-foreground hover:bg-primary/90 hover:text-primary-foreground active:bg-primary/80" : "text-muted-foreground active:bg-accent active:text-foreground",
                 )}
                 onClick={() => {
                   setInternal(item.id)

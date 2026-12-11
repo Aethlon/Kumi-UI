@@ -48,10 +48,10 @@ export default function IntegrationPickerDemo() {
 
 ## Motion
 
-- Selection indicators glide with the layout duration (450ms, ease-smooth); hover shifts are a few pixels at most.
-- Panels expand via grid-template-rows so content height animates without jumps.
-- prefers-reduced-motion is honoured globally, so motion collapses for users who request it.
-- Transitions are eased tweens only — never spring physics.
+- Rows, category chips and the connect button transition background/colour/transform over 150–200ms with `--ease-snappy`, with a visible press scale on chips and row buttons.
+- The detail tile replays a short `s02-pop-in` whenever the selection changes, filtered rows stagger in with `s02-list-in`, and the connected count pops as it changes.
+- The connected status dot uses `--rx-emerald` (colour is never alone: the printed word "Connected" / "Not connected" always accompanies it).
+- Targets reach 44px on touch (rows and the search field are full height; chips and connect buttons grow below `sm`). `prefers-reduced-motion` collapses every tween to its end state.
 
 ## When to use
 

@@ -6,7 +6,7 @@
   "description": "Schema-to-document provenance viewer with missing-field markers.",
   "category": "Intelligence",
   "version": "0.1.0",
-  "status": "ready",
+  "status": "stable",
   "files": [
     {
       "path": "packages/ui/src/source-map/source-map.tsx",

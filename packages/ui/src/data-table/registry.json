@@ -9,7 +9,7 @@
   "status": "stable",
   "files": [
     {
-      "path": "packages/ui/src/data-display/data-table/data-table.tsx",
+      "path": "packages/ui/src/data-table/data-table.tsx",
       "type": "registry:ui"
     }
   ],

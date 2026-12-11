@@ -59,3 +59,30 @@ describe("LoginForm", () => {
     expect(screen.getByLabelText("Password")).toBeTruthy()
   })
 })
+describe("LoginForm defaults, staged errors and success", () => {
+  it("seeds uncontrolled fields from the default props", () => {
+    render(<LoginForm defaultEmail="miko@workspace.com" defaultPassword="correct horse" defaultRemember={false} />)
+    expect((screen.getByLabelText("Email") as HTMLInputElement).value).toBe("miko@workspace.com")
+    expect((screen.getByLabelText("Password") as HTMLInputElement).value).toBe("correct horse")
+    expect((screen.getByRole("checkbox", { name: "Remember me" }) as HTMLButtonElement).getAttribute("aria-checked")).toBe("false")
+  })
+
+  it("stages field errors open on an empty submit and closed before it", () => {
+    const { container, rerender } = render(<LoginForm />)
+    expect(container.querySelector('[data-slot="login-form-email-feedback"]')?.getAttribute("data-closed")).toBe("true")
+    fireEvent.click(screen.getByRole("button", { name: /Sign in/ }))
+    const emailFeedback = container.querySelector('[data-slot="login-form-email-feedback"]')
+    expect(emailFeedback?.getAttribute("data-open")).toBe("true")
+    expect(emailFeedback?.className).toContain("[grid-template-rows:1fr]")
+    expect(container.querySelector('[data-slot="login-form-password-feedback"]')?.getAttribute("data-open")).toBe("true")
+    rerender(<LoginForm />)
+  })
+
+  it("stages the success surface in with the dialog entrance", () => {
+    const { container } = render(<LoginForm defaultEmail="miko@workspace.com" defaultPassword="correct horse" />)
+    fireEvent.click(screen.getByRole("button", { name: /Sign in/ }))
+    const success = container.querySelector('[data-slot="login-form-success"]')
+    expect(success?.className).toContain("s02-dialog-in")
+    expect(screen.getByText("Welcome back")).toBeTruthy()
+  })
+})

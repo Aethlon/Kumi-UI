@@ -31,3 +31,9 @@ The pane toggle is a labelled group with `aria-pressed` on the active pane. The 
 
 - Do keep the sandbox empty; never add `allow-scripts` to preview untrusted markup.
 - Do not override with raw palette colors, `font-bold`, or glass surfaces.
+
+## Interaction
+
+- Switching Code/Preview swaps the pane with a staged \s02-dialog-in\ entrance (\[data-slot=html-editor-pane][data-view]\) rather than an instant cut; both toggles are 44px touch targets with press feedback and \ria-pressed\.
+- The character count stays a printed, live-region readout.
+- The example autoplays Code → Preview while the markup gains a sentence, pausing on hover/focus, handing over permanently on interaction, and staying static under reduced motion.

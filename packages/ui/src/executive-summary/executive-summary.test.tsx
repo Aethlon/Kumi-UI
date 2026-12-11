@@ -26,6 +26,7 @@ describe("ExecutiveSummary", () => {
     expect(screen.getByText("Growth held while churn hit a yearly low.")).toBeTruthy()
     expect(screen.getByText("Key numbers")).toBeTruthy()
     expect(container.querySelectorAll('[data-slot="executive-summary-metric"]')).toHaveLength(3)
+    expect(container.querySelector("ul.s02-list-in")).toBeTruthy()
     expect(screen.getByText("$4.2M")).toBeTruthy()
     expect(screen.getByText(/Trend up/)).toBeTruthy()
     expect(screen.getByText("Support backlog cleared.")).toBeTruthy()
@@ -52,9 +53,13 @@ describe("ExecutiveSummary", () => {
 })
 
 describe("ExecutiveSummaryExample", () => {
-  it("tracks CTA clicks in the readout", () => {
-    render(<Example />)
+  it("tracks CTA clicks in the readout and hands over on interaction", () => {
+    const { container } = render(<Example />)
+    const shell = container.querySelector("[data-autoplay]")
+    expect(shell?.getAttribute("data-autoplay")).toBe("static")
     fireEvent.click(screen.getByRole("button", { name: "Read the full summary" }))
     expect(screen.getByText(/Full summary opened/)).toBeTruthy()
+    fireEvent.pointerDown(screen.getByRole("button", { name: "Read the full summary" }))
+    expect(shell?.getAttribute("data-autoplay")).toBe("handed-over")
   })
 })

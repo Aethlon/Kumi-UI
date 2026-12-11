@@ -6,7 +6,7 @@
   "description": "Interactive multi-phase billing builder with live totals.",
   "category": "Forms",
   "version": "0.1.0",
-  "status": "ready",
+  "status": "stable",
   "files": [
     {
       "path": "packages/ui/src/billing-schedule/billing-schedule.tsx",

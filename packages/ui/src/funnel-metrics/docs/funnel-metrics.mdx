@@ -50,6 +50,8 @@ Share, conversion and drop-off percentages are computed from neighbouring values
 
 - Bar widths transition with eased layout tweens and collapse under `prefers-reduced-motion`.
 
+- Stage bars grow from zero on mount with a capped stagger, rows press at 0.99, and the detail line restages with a pop on selection. All collapse under `prefers-reduced-motion`.
+
 ## When to use
 
 - Acquisition and activation funnels where drop-off between stages is the question.

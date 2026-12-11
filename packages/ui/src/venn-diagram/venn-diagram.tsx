@@ -46,6 +46,9 @@ function VennDiagram({
   allOverlap,
   title,
   ariaLabel,
+  highlightedIndex: highlightedProp,
+  defaultHighlightedIndex = null,
+  onHighlightedChange,
   showLegend = true,
   formatValue = (value: number) => value.toLocaleString(undefined, { maximumFractionDigits: 1 }),
   variant,
@@ -54,7 +57,7 @@ function VennDiagram({
   children,
   ...props
 }: VennDiagramProps & VennDiagramVariantProps) {
-  const [highlighted, setHighlighted] = useState<number | null>(null)
+  const [internalHighlighted, setInternalHighlighted] = useState<number | null>(defaultHighlightedIndex)
 
   const sets = inputSets.slice(0, 3)
   const maxValue = Math.max(1, ...sets.map((set) => Math.max(0, set.value)))
@@ -136,13 +139,25 @@ function VennDiagram({
     regionDescriptions.push(`${only.set.label}: ${formatValue(only.set.value)}`)
   }
 
+  const uncontrolledHighlighted =
+    internalHighlighted !== null && internalHighlighted >= 0 && internalHighlighted < sets.length
+      ? internalHighlighted
+      : null
+  const controlledHighlighted =
+    highlightedProp !== undefined && highlightedProp !== null && highlightedProp >= 0 && highlightedProp < sets.length
+      ? highlightedProp
+      : null
+  const highlighted = highlightedProp !== undefined ? controlledHighlighted : uncontrolledHighlighted
   const active = highlighted !== null ? sets[highlighted] : undefined
   const readout = active
     ? `${active.label} · ${formatValue(active.value)}`
     : `${sets.length} SETS`
   const label = ariaLabel ?? (title ? `${title} Venn diagram. ${readout}` : `Venn diagram. ${readout}`)
 
-  const setActive = (index: number | null) => setHighlighted(index)
+  const setActive = (index: number | null) => {
+    if (highlightedProp === undefined) setInternalHighlighted(index)
+    onHighlightedChange?.(index)
+  }
 
   return (
     <div
@@ -154,7 +169,12 @@ function VennDiagram({
       {title ? (
         <div className="flex min-w-0 items-baseline justify-between gap-3">
           <p className="truncate text-sm font-normal text-foreground">{title}</p>
-          <p className="shrink-0 font-dotmatrix text-xs text-muted-foreground">{readout}</p>
+          <p
+            key={readout}
+            className="shrink-0 font-dotmatrix text-xs text-muted-foreground motion-safe:[animation:s02-item-in_200ms_var(--ease-snappy)_both] motion-reduce:animate-none"
+          >
+            {readout}
+          </p>
         </div>
       ) : null}
       {children}
@@ -189,6 +209,12 @@ function VennDiagram({
                   onFocus={() => setActive(index)}
                   onBlur={() => setActive(null)}
                   onClick={() => setActive(index)}
+                  onKeyDown={(event) => {
+                    if (event.key === "Enter" || event.key === " ") {
+                      event.preventDefault()
+                      setActive(highlighted === index ? null : index)
+                    }
+                  }}
                   className="cursor-pointer transition-opacity duration-200 ease-[var(--ease-snappy)] outline-none focus-visible:outline-2 focus-visible:outline-ring motion-reduce:transition-none"
                   opacity={dimmed ? 0.55 : 1}
                 >
@@ -200,7 +226,8 @@ function VennDiagram({
                     fillOpacity={isActive ? 0.5 : 0.32}
                     stroke={colorAt(circle.set, index)}
                     strokeWidth={1.5}
-                    className="motion-safe:transition-[fill-opacity] motion-safe:duration-200 motion-safe:ease-[var(--ease-snappy)] motion-reduce:transition-none"
+                    style={{ animationDelay: `${index * 40}ms` }}
+                    className="motion-safe:[animation:s02-item-in_220ms_var(--ease-snappy)_both] motion-safe:transition-[fill-opacity] motion-safe:duration-200 motion-safe:ease-[var(--ease-snappy)] motion-reduce:transition-none motion-reduce:animate-none"
                   />
                   <text
                     x={circle.cx}
@@ -253,7 +280,12 @@ function VennDiagram({
                   onFocus={() => setActive(index)}
                   onBlur={() => setActive(null)}
                   onClick={() => setActive(index)}
-                  className="inline-flex max-w-full items-center gap-1.5 rounded-md px-1.5 py-1 text-xs font-normal text-muted-foreground transition-colors duration-150 ease-[var(--ease-snappy)] outline-none hover:bg-accent hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 motion-reduce:transition-none"
+                  className={cn(
+                    "inline-flex min-h-11 max-w-full items-center gap-1.5 rounded-md px-2.5 py-2 text-xs font-normal transition-[background-color,color,transform] duration-150 ease-[var(--ease-snappy)] outline-none hover:bg-accent hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-[0.98] motion-reduce:transition-none motion-reduce:active:scale-100",
+                    highlighted === index
+                      ? "bg-accent text-foreground"
+                      : "text-muted-foreground",
+                  )}
                 >
                   <span
                     aria-hidden

@@ -38,3 +38,7 @@ The root always carries `data-density="compact"`.
 
 - Do keep columns few — dense tables punish width.
 - Don't shrink below the preset with custom padding overrides.
+
+## Interaction
+
+- Rows fade in on mount with a stagger capped at 270ms, and the row count re-pops when it changes. Status cells pair a coloured dot (emerald/amber/rose) with the printed status word.

@@ -53,17 +53,18 @@ function Terminal({
     </span>
   )
 
-  /* Forced-dark matte terminal: #0B0B0D obsidian base with pure ash-silver
-     semantics so every instance stays crisp regardless of host theme. */
+  /* Matte terminal chrome on semantic tokens, so it tracks the host theme
+     (dark obsidian by default) instead of forcing one surface. */
   return (
     <div
       data-slot="terminal"
+      data-exit-code={resolvedExitCode}
       className={cn(
-        "w-full max-w-xl overflow-hidden rounded-2xl bg-[#0B0B0D] text-foreground shadow-[var(--shadow-card)] [--border:oklch(1_0_0_/_12%)] [--foreground:var(--s02-ghost)] [--muted-foreground:var(--s02-smoke)]",
+        "w-full max-w-xl overflow-hidden rounded-2xl border border-border/35 bg-card text-foreground shadow-[var(--shadow-card)]",
         className,
       )}
     >
-      <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-3 border-b border-border/30 bg-[color-mix(in_srgb,var(--foreground)_3%,transparent)] px-4 py-2.5">
+      <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-3 border-b border-border/35 bg-muted/40 px-4 py-2.5">
         <span aria-hidden className="flex gap-1.5">
           <span className="size-2 rounded-full bg-foreground/25" />
           <span className="size-2 rounded-full bg-foreground/15" />
@@ -72,7 +73,7 @@ function Terminal({
         <p className="min-w-0 truncate text-center font-dotmatrix text-xs text-foreground/85">
           {title}
         </p>
-        <span className="inline-flex items-center gap-1.5 justify-self-end rounded-md bg-[color-mix(in_srgb,var(--foreground)_6%,transparent)] px-2 py-0.5 font-dotmatrix text-[0.65rem] text-muted-foreground">
+        <span className="inline-flex items-center gap-1.5 justify-self-end rounded-md bg-muted px-2 py-0.5 font-dotmatrix text-[0.65rem] text-muted-foreground">
           <span aria-hidden className="size-1.5 rounded-full bg-foreground/75" />
           {tabLabel}
         </span>
@@ -81,12 +82,12 @@ function Terminal({
       <div
         ref={bodyRef}
         data-slot="terminal-body"
-        className="max-h-64 overflow-y-auto px-4 py-3 [scrollbar-color:var(--border)_transparent] [scrollbar-width:thin]"
+        className="max-h-64 overflow-y-auto overscroll-contain px-4 py-3 [scrollbar-color:var(--border)_transparent] [scrollbar-width:thin]"
       >
         <div
           role="log"
           aria-label={title}
-          className="flex flex-col gap-1 font-dotmatrix text-xs leading-relaxed"
+          className="s02-list-in flex flex-col gap-1 font-dotmatrix text-xs leading-relaxed"
         >
           {lines.map((line, index) => (
             <div key={index} className="flex min-w-0 gap-2.5">
@@ -104,7 +105,7 @@ function Terminal({
                   line.type === "command" &&
                     "font-medium text-foreground",
                   line.type === "output" && "text-muted-foreground",
-                  line.type === "error" && "text-foreground/90 underline decoration-foreground/35 underline-offset-4",
+                  line.type === "error" && "text-rx-rose",
                 )}
               >
                 {line.text}
@@ -121,15 +122,15 @@ function Terminal({
         </div>
       </div>
 
-      <div className="flex items-center justify-between gap-3 border-t border-border/30 bg-[color-mix(in_srgb,var(--foreground)_2%,transparent)] px-4 py-2">
-        <span className="inline-flex shrink-0 items-center gap-1 rounded-md bg-foreground/8 px-1.5 py-0.5 font-dotmatrix text-[0.65rem] text-foreground">
+      <div className="flex items-center justify-between gap-3 border-t border-border/35 bg-muted/30 px-4 py-2">
+        <span className="inline-flex shrink-0 items-center gap-1 rounded-md bg-muted px-1.5 py-0.5 font-dotmatrix text-[0.65rem] text-foreground">
           <GitBranch size={11} weight="light" />
           {branch}
         </span>
         <div className="flex items-center gap-3 font-dotmatrix text-[0.65rem] text-muted-foreground">
           <span>
             EXIT{" "}
-            <span className="text-foreground">
+            <span className={resolvedExitCode === 0 ? "text-rx-emerald" : "text-rx-rose"}>
               {resolvedExitCode}
             </span>
           </span>

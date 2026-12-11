@@ -16,7 +16,13 @@ function CodeArtifact({
 }) {
   return (
     <Artifact title={filename} version={version} className={className}>
-      <CodeBlock code={code} language={language} showLineNumbers={false} className="shadow-none" />
+      <div
+        key={`${filename}:${version ?? ""}:${code}`}
+        className="s02-reveal min-w-0"
+        style={{ animationDuration: "250ms" }}
+      >
+        <CodeBlock code={code} language={language} showLineNumbers={false} className="shadow-none" />
+      </div>
     </Artifact>
   )
 }

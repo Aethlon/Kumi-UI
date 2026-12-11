@@ -35,6 +35,14 @@ describe("BoardView", () => {
     expect(onSelect).toHaveBeenCalledWith("c1", expect.objectContaining({ title: "Draft notes" }), expect.objectContaining({ id: "todo" }))
   })
 
+  it("marks the selected card with brand border and a 44px press target", () => {
+    render(<BoardView columns={COLUMNS} selectedId="c1" onSelect={() => undefined} />)
+    const card = screen.getByRole("button", { name: /Draft notes/ })
+    expect(card.className).toContain("min-h-11")
+    expect(card.className).toContain("active:scale-[0.99]")
+    expect(card.className).toContain("border-brand/60")
+  })
+
   it("renders the empty state without columns", () => {
     render(<BoardView />)
     expect(screen.getByText("No columns yet")).toBeTruthy()

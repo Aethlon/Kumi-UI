@@ -43,7 +43,13 @@ function TypingUsers({
       className={cn(typingUsersVariants({ variant, size }), className)}
       {...props}
     >
-      <span className="truncate">{children ?? text}</span>
+      <span
+        key={children ? "custom" : text}
+        data-slot="typing-users-text"
+        className="s02-pop-in truncate"
+      >
+        {children ?? text}
+      </span>
       {names.length > 0 ? (
         <span aria-hidden className="inline-flex items-center gap-1">
           {[0, 1, 2].map((index) => (

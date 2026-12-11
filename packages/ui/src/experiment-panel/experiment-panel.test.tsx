@@ -1,5 +1,21 @@
-import { fireEvent, render, screen } from "@testing-library/react"
-import { describe, expect, it, vi } from "vitest"
+import { act, fireEvent, render, screen } from "@testing-library/react"
+import { afterEach, describe, expect, it, vi } from "vitest"
+
+function mockMotionAllowed() {
+  vi.spyOn(window, "matchMedia").mockImplementation(
+    (query: string) =>
+      ({
+        matches: false,
+        media: query,
+        onchange: null,
+        addListener: vi.fn(),
+        removeListener: vi.fn(),
+        addEventListener: vi.fn(),
+        removeEventListener: vi.fn(),
+        dispatchEvent: vi.fn(() => false),
+      }) as MediaQueryList,
+  )
+}
 
 import { ExperimentPanel } from "./experiment-panel"
 import { experimentPanelVariants } from "./experiment-panel.variants"
@@ -30,5 +46,38 @@ describe("ExperimentPanel", () => {
     render(<Example />)
     fireEvent.click(screen.getByRole("button", { name: "Decrease Control A allocation by 5" }))
     expect(screen.getByText("LAST CHANGE / TOTAL=95% B=30%")).toBeTruthy()
+  })
+
+  it("stepper buttons are 44px targets and the bar grows to its weights on mount", () => {
+    const { container } = render(<ExperimentPanel />)
+    for (const button of screen.getAllByRole("button")) {
+      expect(button.className).toContain("min-h-11")
+    }
+    const segments = container.querySelectorAll('[aria-hidden="true"] > span')
+    expect(segments[0]?.getAttribute("style")).toContain("width: 50%")
+    expect(segments[1]?.getAttribute("style")).toContain("width: 30%")
+  })
+
+  describe("living example", () => {
+    afterEach(() => {
+      vi.useRealTimers()
+      vi.restoreAllMocks()
+    })
+
+    it("cycles the allocation presets every 2.6s", () => {
+      mockMotionAllowed()
+      vi.useFakeTimers()
+      render(<Example />)
+      expect(screen.getByText("LAST CHANGE / BALANCED")).toBeTruthy()
+      act(() => {
+        vi.advanceTimersByTime(2600)
+      })
+      expect(screen.getByText("LAST CHANGE / TOTAL=100% B=35%")).toBeTruthy()
+      act(() => {
+        vi.advanceTimersByTime(2600)
+      })
+      expect(screen.getByText("LAST CHANGE / TOTAL=100% B=30%")).toBeTruthy()
+      expect(screen.getByText("30%")).toBeTruthy()
+    })
   })
 })

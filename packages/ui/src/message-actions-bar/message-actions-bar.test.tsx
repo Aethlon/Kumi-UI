@@ -56,6 +56,22 @@ describe("MessageActionsBar", () => {
     fireEvent.click(screen.getByRole("button", { name: "Helpful" }))
     expect(screen.getByText(/Feedback: good/)).toBeTruthy()
   })
+
+  it("carries a visible focus ring when the bar itself is tabbable for hold-to-pin", () => {
+    const { container } = render(<MessageActionsBar text="Hello" onLongPress={() => undefined} />)
+    const bar = container.querySelector('[data-slot="message-actions-bar"]')
+    expect(bar?.className).toContain("focus-visible:ring-3")
+    expect(bar?.className).toContain("focus-visible:ring-ring/50")
+    expect(bar?.getAttribute("tabindex")).toBe("0")
+  })
+
+  it("example hands over permanently on first pointer interaction", () => {
+    const { container } = render(<Example />)
+    const host = container.firstElementChild as HTMLElement
+    expect(host.getAttribute("data-autoplay")).toBe("static")
+    fireEvent.pointerDown(host)
+    expect(host.getAttribute("data-autoplay")).toBe("handed-over")
+  })
 })
 
 describe("MessageActionsBar long press", () => {

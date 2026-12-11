@@ -58,6 +58,11 @@ function SparkArea({
   ...props
 }: SparkAreaProps & SparkAreaVariantProps) {
   const [activeIndex, setActiveIndex] = React.useState<number | null>(null)
+  const [mounted, setMounted] = React.useState(false)
+  React.useEffect(() => {
+    const frame = requestAnimationFrame(() => setMounted(true))
+    return () => cancelAnimationFrame(frame)
+  }, [])
 
   if (!data || data.length === 0) {
     return (
@@ -96,6 +101,7 @@ function SparkArea({
   return (
     <div
       data-slot="spark-area"
+      data-active-index={activeIndex ?? undefined}
       className={cn(sparkAreaVariants({ variant, size }), className)}
       {...props}
     >
@@ -108,7 +114,10 @@ function SparkArea({
           }
           viewBox="0 0 100 32"
           preserveAspectRatio="none"
-          className="absolute inset-0 block h-full w-full"
+          className={cn(
+            "absolute inset-0 block h-full w-full transition-opacity duration-300 ease-[var(--ease-smooth)] motion-reduce:transition-none motion-reduce:opacity-100",
+            mounted ? "opacity-100" : "opacity-0",
+          )}
         >
           <path d={areaPath} fill={toneVar[tone]} fillOpacity={0.14} stroke="none" />
           <path
@@ -119,6 +128,8 @@ function SparkArea({
             strokeLinejoin="round"
             strokeLinecap="round"
             vectorEffect="non-scaling-stroke"
+            className="transition-opacity duration-300 ease-[var(--ease-smooth)] motion-reduce:transition-none"
+            opacity={mounted ? 1 : 0}
           />
           <line x1={0} y1={31.5} x2={100} y2={31.5} stroke="var(--border)" strokeWidth={0.5} vectorEffect="non-scaling-stroke" />
         </svg>
@@ -137,14 +148,14 @@ function SparkArea({
               onFocus={() => setActiveIndex(index)}
               onBlur={() => setActiveIndex(null)}
               style={{ left: `${p.x}%`, top: `${(p.y / 32) * 100}%` }}
-              className="absolute size-4 -translate-x-1/2 -translate-y-1/2 rounded-full focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-none"
+              className="absolute flex size-11 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full transition-transform duration-150 ease-[var(--ease-snappy)] outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50 active:scale-95 motion-reduce:transition-none"
             >
               <span
                 aria-hidden
                 className={cn(
-                  "block rounded-full border transition-[opacity,background-color] duration-[var(--duration-micro)] ease-[var(--ease-snappy)]",
+                  "block rounded-full border transition-[opacity,background-color,transform] duration-150 ease-[var(--ease-snappy)] motion-reduce:transition-none",
                   active
-                    ? "size-2.5 border-brand bg-background"
+                    ? "size-2.5 scale-125 border-brand bg-background"
                     : index === lastIndex
                       ? "size-2 border-brand bg-brand"
                       : "size-2 border-transparent bg-transparent opacity-0",

@@ -46,7 +46,13 @@ function LedgerTable({
   const closing = openingBalance + totalCredit - totalDebit
 
   return (
-    <div data-slot="ledger-table" className={cn(ledgerTableVariants({ variant }), className)} {...props}>
+    <div
+      data-slot="ledger-table"
+      data-entry-count={computed.length}
+      data-closing-negative={closing < 0 || undefined}
+      className={cn(ledgerTableVariants({ variant }), className)}
+      {...props}
+    >
       <Table>
         {caption ? <TableCaption>{caption}</TableCaption> : null}
         <TableHeader>
@@ -66,7 +72,7 @@ function LedgerTable({
             </TableRow>
           ) : (
             computed.map(({ entry, balance }) => (
-              <TableRow key={entry.id}>
+              <TableRow key={entry.id} data-entry-id={entry.id}>
                 <TableCell className="font-dotmatrix">{entry.date ?? "\u2014"}</TableCell>
                 <TableCell className="whitespace-normal text-foreground">{entry.description}</TableCell>
                 <TableCell>{entry.account ?? "\u2014"}</TableCell>
@@ -80,7 +86,13 @@ function LedgerTable({
                   data-align="right"
                   className={cn("font-dotmatrix text-foreground", balance < 0 && "text-destructive")}
                 >
-                  {formatMoney(balance, currency)}
+                  <span
+                    key={balance}
+                    className="s02-pop-in inline-block motion-reduce:animate-none"
+                  >
+                    {balance < 0 ? <span className="sr-only">Negative balance </span> : null}
+                    {formatMoney(balance, currency)}
+                  </span>
                 </TableCell>
               </TableRow>
             ))
@@ -107,7 +119,13 @@ function LedgerTable({
                 data-align="right"
                 className={cn("font-dotmatrix text-foreground", closing < 0 && "text-destructive")}
               >
-                {formatMoney(closing, currency)}
+                <span
+                  key={closing}
+                  className="s02-pop-in inline-block motion-reduce:animate-none"
+                >
+                  {closing < 0 ? <span className="sr-only">Negative closing balance </span> : null}
+                  {formatMoney(closing, currency)}
+                </span>
               </TableCell>
             </TableRow>
           </TableFooter>

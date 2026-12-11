@@ -57,7 +57,6 @@ import {
 import { Toaster } from "@kumi/ui/toast"
 import {
   ChevronDownIcon,
-  ChevronLeftIcon,
   SearchIcon,
   XIcon,
 } from "@kumi/icons"
@@ -68,6 +67,7 @@ import { NEW_COMPONENT_SLUGS } from "./catalog"
 import { DEMO_BY_SLUG, DEMOS, NEW_DEMOS, demosByCategory, demosByNewGroup } from "./demos"
 import { navigate, parseHash, useRoute } from "./route"
 import { ComponentView } from "./ComponentView"
+import { PipeTableFix } from "./ComponentDocs"
 import { Installation } from "./pages/Installation"
 import { Overview } from "./pages/Overview"
 import { Theming } from "./pages/Theming"
@@ -86,6 +86,8 @@ interface NavItem {
   id: string
   label: string
   isNew?: boolean
+  /** Curated Text reveal membership: renders the small motion glyph. */
+  textReveal?: boolean
 }
 
 const PAGES: NavItem[] = [
@@ -110,6 +112,28 @@ const SECTIONS: NavItem[] = [
   { id: "agents", label: "Agent gallery" },
   { id: "docs", label: "Docs" },
   { id: "installation", label: "Installation" },
+]
+
+/* Curated text-motion group, in reading order. This is their single home
+   in the All scope: the family groups below filter these slugs out (see
+   componentGroups), while search/favorites/collapse treat the group like
+   any other. The New scope is untouched. */
+const TEXT_REVEAL_SLUGS = [
+  "blur-text",
+  "text-scramble",
+  "streaming-text",
+  "count-up",
+  "marquee",
+  "text-stack",
+  "word-cloud",
+  "typing-bubble",
+  "thinking-loader",
+  "thinking-bubble",
+  "streaming-cursor",
+  "streaming-code",
+  "streaming-table",
+  "partial-message",
+  "reading-indicator",
 ]
 
 const NAV_COLLAPSED_KEY = "kumi-nav-collapsed-v2"
@@ -185,6 +209,7 @@ function NavGroup({
   favorites,
   onToggleFavorite,
   touch = false,
+  duplicate = false,
   idPrefix,
 }: {
   label: string
@@ -192,11 +217,17 @@ function NavGroup({
   route: string
   onNavigate: (id: string) => void
   expanded: boolean
-  onToggle: () => void
+  /* Stable identity (SidebarNav's toggleGroup useCallback): an inline
+     per-group closure here defeated MemoNavGroup on every keystroke. */
+  onToggle: (label: string) => void
   favorites: ReadonlySet<string>
   onToggleFavorite: (id: string) => void
   /** Sheet variant: 44px rows for touch, no hover-only affordances. */
   touch?: boolean
+  /** Favorites repeats items owned by a primary group: it keeps the
+      visual active treatment but only the primary copy carries
+      aria-current="page". (Text reveal is a primary group, not a shelf.) */
+  duplicate?: boolean
   /** Keeps the two mounted nav copies (sidebar + sheet) from sharing DOM ids. */
   idPrefix: string
 }) {
@@ -207,7 +238,7 @@ function NavGroup({
     <div>
       <button
         type="button"
-        onClick={onToggle}
+        onClick={() => onToggle(label)}
         aria-expanded={expanded}
         aria-controls={bodyId}
         className={cn(
@@ -256,23 +287,34 @@ function NavGroup({
                   <button
                     type="button"
                     onClick={() => onNavigate(item.id)}
-                    aria-current={active ? "page" : undefined}
+                    aria-current={active && !duplicate ? "page" : undefined}
                     className={cn(
-                      "group relative flex w-full items-center gap-2 rounded-lg py-1.5 pr-8 pl-3 text-left text-sm outline-none transition-all duration-[var(--duration-layout)] ease-[var(--ease-smooth)] hover:translate-x-0.5 focus-visible:ring-3 focus-visible:ring-ring/50",
+                      "group relative flex w-full items-center gap-2 rounded-lg py-1.5 pr-8 pl-3 text-left text-sm outline-none transition-all duration-[var(--duration-layout)] ease-[var(--ease-smooth)] hover:translate-x-0.5 focus-visible:ring-3 focus-visible:ring-ring/50 motion-reduce:transition-none",
                       touch && "min-h-11 py-2.5",
                       active
-                        ? "bg-muted font-normal text-foreground shadow-[var(--shadow-surface)]"
+                        ? "bg-muted/80 font-normal text-foreground shadow-[var(--shadow-surface)]"
                         : "font-normal text-muted-foreground hover:bg-muted/70 hover:text-foreground",
                     )}
                   >
+                    {/* Active bar: 2px brand rule that eases in on selection
+                        (and on hover for inactive rows); the token layer
+                        collapses the transition under reduced motion. */}
                     <span
                       aria-hidden
                       className={cn(
-                        "absolute top-1/2 left-0 h-4 w-[2px] -translate-y-1/2 rounded-full bg-brand opacity-0 transition-all duration-[var(--duration-layout)] ease-[var(--ease-smooth)] group-hover:scale-y-100 group-hover:opacity-60",
+                        "absolute top-1/2 left-0 h-5 w-[2px] -translate-y-1/2 rounded-full bg-brand opacity-0 transition-[opacity,transform] duration-[var(--duration-layout)] ease-[var(--ease-smooth)] group-hover:scale-y-100 group-hover:opacity-60 motion-reduce:transition-none",
                         active ? "scale-y-100 opacity-100" : "scale-y-50",
                       )}
                     />
                     <span className="min-w-0 flex-1 truncate">{item.label}</span>
+                    {item.textReveal ? (
+                      <Sparkle
+                        aria-hidden
+                        size={12}
+                        weight="light"
+                        className="shrink-0 text-muted-foreground"
+                      />
+                    ) : null}
                     {item.isNew ? (
                       <span
                         title="New component"
@@ -364,6 +406,29 @@ function SidebarNav({
     () => ({ label: "Getting started", items: PAGES }),
     [],
   )
+  /* Curated shelf directly after Getting started (before the Pages/Auth
+     families): same NavItem shape, so collapse, search and favorites all
+     treat it as an ordinary group. isNew comes from the catalog set, so
+     the dot only ever marks genuinely new components. */
+  const textRevealGroup = useMemo<{ label: string; items: NavItem[] }>(
+    () => ({
+      label: "Text reveal",
+      items: TEXT_REVEAL_SLUGS.flatMap((slug) => {
+        const demo = DEMO_BY_SLUG.get(slug)
+        return demo
+          ? [
+              {
+                id: `components/${slug}`,
+                label: demo.title,
+                isNew: NEW_COMPONENT_SLUGS.has(slug),
+                textReveal: true,
+              },
+            ]
+          : []
+      }),
+    }),
+    [],
+  )
   const pageFamilyGroups = useMemo<{ label: string; items: NavItem[] }[]>(
     () =>
       PAGE_FAMILIES.map((family) => ({
@@ -378,20 +443,28 @@ function SidebarNav({
     [],
   )
   const componentGroups = useMemo<{ label: string; items: NavItem[] }[]>(
-    () =>
-      groups.map((group) => ({
-        label: group.category,
-        items: group.demos.map((demo) => ({
-          id: `components/${demo.slug}`,
-          label: demo.title,
-          isNew: NEW_COMPONENT_SLUGS.has(demo.slug),
-        })),
-      })),
+    () => {
+      /* Text reveal is the single home for its slugs in the All scope:
+         family groups exclude them so no component renders twice. */
+      const textRevealSlugs = new Set(TEXT_REVEAL_SLUGS)
+      return groups
+        .map((group) => ({
+          label: group.category,
+          items: group.demos
+            .filter((demo) => !textRevealSlugs.has(demo.slug))
+            .map((demo) => ({
+              id: `components/${demo.slug}`,
+              label: demo.title,
+              isNew: NEW_COMPONENT_SLUGS.has(demo.slug),
+            })),
+        }))
+        .filter((group) => group.items.length > 0)
+    },
     [groups],
   )
   const staticGroups = useMemo(
-    () => [guideGroup, ...pageFamilyGroups, ...componentGroups],
-    [guideGroup, pageFamilyGroups, componentGroups],
+    () => [guideGroup, textRevealGroup, ...pageFamilyGroups, ...componentGroups],
+    [guideGroup, textRevealGroup, pageFamilyGroups, componentGroups],
   )
   const pageGroups = useMemo(
     () => [guideGroup, ...pageFamilyGroups],
@@ -488,39 +561,49 @@ function SidebarNav({
 
   const searching = debouncedQuery.trim().length > 0
   const normalizedQuery = debouncedQuery.trim().toLowerCase()
-  const matches = (item: NavItem) =>
-    item.label.toLowerCase().includes(normalizedQuery) ||
-    item.id.toLowerCase().includes(normalizedQuery)
   /* Search scans the whole index regardless of route or scope, so one
-     filter field always finds any destination. */
-  const sourceGroups = searching
-    ? [
-        ...(favoriteItems.length > 0
-          ? [{ label: "Favorites", items: favoriteItems }]
-          : []),
-        ...staticGroups,
-      ]
-    : allGroups
-  const visibleGroups = useMemo(
+     filter field always finds any destination. Memoized so an unrelated
+     re-render (route/favorites/keystroke that has not debounced yet) does
+     not hand visibleGroups a fresh source array every time. */
+  const sourceGroups = useMemo(
     () =>
-      sourceGroups
-        .map((group) => ({
-          ...group,
-          items: searching ? group.items.filter(matches) : group.items,
-        }))
-        .filter((group) => group.items.length > 0),
-    // matches closes over normalizedQuery, which is the real dependency.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-    [sourceGroups, searching, normalizedQuery],
+      searching
+        ? [
+            ...(favoriteItems.length > 0
+              ? [{ label: "Favorites", items: favoriteItems }]
+              : []),
+            ...staticGroups,
+          ]
+        : allGroups,
+    [searching, favoriteItems, staticGroups, allGroups],
   )
-  const resultCount = searching
-    ? new Set(
-        staticGroups
-          .flatMap((group) => group.items)
-          .filter(matches)
-          .map((item) => item.id),
-      ).size
-    : 0
+  const visibleGroups = useMemo(() => {
+    const matches = (item: NavItem) =>
+      item.label.toLowerCase().includes(normalizedQuery) ||
+      item.id.toLowerCase().includes(normalizedQuery)
+    return sourceGroups
+      .map((group) => ({
+        ...group,
+        items: searching ? group.items.filter(matches) : group.items,
+      }))
+      .filter((group) => group.items.length > 0)
+  }, [sourceGroups, searching, normalizedQuery])
+  const resultCount = useMemo(
+    () =>
+      searching
+        ? new Set(
+            staticGroups
+              .flatMap((group) => group.items)
+              .filter(
+                (item) =>
+                  item.label.toLowerCase().includes(normalizedQuery) ||
+                  item.id.toLowerCase().includes(normalizedQuery),
+              )
+              .map((item) => item.id),
+          ).size
+        : 0,
+    [searching, staticGroups, normalizedQuery],
+  )
   const favoriteSet = useMemo(() => new Set(favorites), [favorites])
 
   /* Persist only after idle hydration, so first-paint defaults can never
@@ -569,15 +652,22 @@ function SidebarNav({
     if (scrollRef.current) scrollRef.current.scrollTop = 0
   }, [scope])
 
-  // Keep the active item visible inside the scrolling sidebar.
+  // Center the active item in the scrolling sidebar whenever the route
+  // changes and whenever this nav (re)opens — the mobile sheet flipping
+  // `active` false -> true re-runs this effect, so the drawer no longer
+  // opens with the current component stranded at the very bottom. The
+  // double rAF lets the route effect above expand the active group
+  // (collapsed groups unmount their rows) before we look for the item.
+  // Smooth unless the user prefers reduced motion, in which case it jumps.
   useEffect(() => {
     if (!active) return
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches
     let innerFrame = 0
     const outerFrame = requestAnimationFrame(() => {
       innerFrame = requestAnimationFrame(() => {
         scrollRef.current
           ?.querySelector('[aria-current="page"]')
-          ?.scrollIntoView({ block: "nearest" })
+          ?.scrollIntoView({ block: "center", behavior: reduced ? "auto" : "smooth" })
       })
     })
     return () => {
@@ -649,7 +739,7 @@ function SidebarNav({
             )}
           >
             <span className="min-w-0">
-              <span className="block text-base leading-none font-semibold tracking-tight text-foreground">
+              <span className="block text-base leading-none font-normal tracking-tight text-foreground">
                 kumi<span className="text-brand">.</span>
               </span>
               <span className="mt-1.5 block font-dotmatrix text-[0.6rem] tracking-widest text-muted-foreground uppercase">
@@ -785,9 +875,10 @@ function SidebarNav({
               route={route}
               onNavigate={onNavigate}
               expanded={searching || !collapsed[group.label]}
-              onToggle={() => toggleGroup(group.label)}
+              onToggle={toggleGroup}
               favorites={favoriteSet}
               onToggleFavorite={toggleFavorite}
+              duplicate={group.label === "Favorites"}
               touch={inSheet}
               idPrefix={inSheet ? "sheet" : "sidebar"}
             />
@@ -980,41 +1071,54 @@ function Header({
           <SidebarSimple size={16} weight="light" aria-hidden />
         </Button>
 
-        {/* Mobile: current page, with its section above it. Depth routes get a
-            back affordance; the whole block is one 44px-tall target so the
-            header stays a single row at 390. */}
-        <div className="flex min-w-0 flex-1 items-center md:hidden">
-          {context.parent ? (
-            <button
-              type="button"
-              onClick={() => onNavigate(context.parent!.route)}
-              aria-label={`Back to ${context.parent.label}`}
-              className="flex min-h-11 min-w-0 items-center gap-1.5 rounded-lg pr-2 pl-1 text-left outline-none transition-colors duration-[var(--duration-micro)] ease-[var(--ease-snappy)] hover:bg-muted focus-visible:ring-3 focus-visible:ring-ring/50"
-            >
-              <ChevronLeftIcon
-                aria-hidden
-                className="size-4 shrink-0 text-muted-foreground"
-              />
-              <span className="min-w-0">
-                <span className="text-micro block truncate leading-none">
-                  {context.section}
-                </span>
-                <span className="mt-1 block truncate text-sm leading-tight font-normal text-foreground">
-                  {context.title}
-                </span>
-              </span>
-            </button>
-          ) : (
-            <div className="min-w-0 pl-1">
-              <span className="text-micro block truncate leading-none">
-                {context.section}
-              </span>
-              <span className="mt-1 block truncate text-sm leading-tight font-normal text-foreground">
-                {context.title}
-              </span>
-            </div>
-          )}
-        </div>
+        {/* Mobile: a real breadcrumb row ("Components / Page Header") —
+            section link first, current page last with aria-current.
+            Middle segments (and a long current title) truncate so the
+            row holds at 390; every segment is a 44px-tall target. */}
+        <nav
+          aria-label="Breadcrumb"
+          className="flex min-w-0 flex-1 items-center md:hidden"
+        >
+          <ol className="flex min-w-0 flex-1 items-center gap-1.5">
+            {crumbs.map((crumb, index) => {
+              const isLast = index === crumbs.length - 1
+              const segmentRoute =
+                index === 0 && !isLast ? context.parent?.route : undefined
+              return (
+                <li
+                  key={`${crumb}-${index}`}
+                  className="flex min-w-0 items-center gap-1.5"
+                >
+                  {index > 0 ? (
+                    <span aria-hidden className="shrink-0 text-muted-foreground/50">
+                      /
+                    </span>
+                  ) : null}
+                  {isLast ? (
+                    <span
+                      aria-current="page"
+                      className="inline-flex min-h-11 min-w-0 items-center text-left text-sm font-normal text-foreground"
+                    >
+                      <span className="truncate">{crumb}</span>
+                    </span>
+                  ) : segmentRoute ? (
+                    <button
+                      type="button"
+                      onClick={() => onNavigate(segmentRoute)}
+                      className="inline-flex min-h-11 min-w-0 items-center rounded-lg px-1 text-left text-sm font-normal text-muted-foreground outline-none transition-colors duration-[var(--duration-micro)] ease-[var(--ease-snappy)] hover:bg-muted hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50"
+                    >
+                      <span className="truncate">{crumb}</span>
+                    </button>
+                  ) : (
+                    <span className="inline-flex min-h-11 min-w-0 items-center text-sm font-normal text-muted-foreground">
+                      <span className="truncate">{crumb}</span>
+                    </span>
+                  )}
+                </li>
+              )
+            })}
+          </ol>
+        </nav>
 
         {/* Desktop: breadcrumb — parent segments navigate back cleanly. */}
         <nav
@@ -1117,7 +1221,7 @@ function Header({
                 className="absolute scale-50 text-rx-amber opacity-0 transition-[opacity,transform] duration-150 ease-[var(--ease-snappy)] group-hover:scale-100 group-hover:opacity-100"
               />
             </span>
-            <span className="max-sm:hidden">Star</span>
+            <span>Star</span>
           </a>
           <Button
             variant="ghost"
@@ -1302,6 +1406,12 @@ function CommandPalette({
 }
 
 function ComponentPage({ slug }: { slug: string }) {
+  /* Stable identity so the memoized ComponentView can actually bail out
+     when the shell re-renders for unrelated state. */
+  const handleNavigate = useCallback(
+    (nextSlug: string) => navigate(`components/${nextSlug}`),
+    [],
+  )
   const entry = DEMO_BY_SLUG.get(slug)
   const index = DEMOS.findIndex((demo) => demo.slug === slug)
   const previous = index > 0 ? DEMOS[index - 1] : undefined
@@ -1331,7 +1441,7 @@ function ComponentPage({ slug }: { slug: string }) {
       previous={previous}
       next={next}
       installCommand={`npx shadcn@latest add @kumi/${entry.slug}`}
-      onNavigate={(slug) => navigate(`components/${slug}`)}
+      onNavigate={handleNavigate}
     />
   )
 }
@@ -1829,7 +1939,9 @@ export default function Viewer() {
     ) : route === "docs" ? (
       <DocsIndex />
     ) : route.startsWith("docs/") ? (
-      <MdxDoc slug={route.replace("docs/", "")} />
+      <PipeTableFix resetKey={route}>
+        <MdxDoc slug={route.replace("docs/", "")} />
+      </PipeTableFix>
     ) : route === "pages" ? (
       <PagesBrowse />
     ) : route.startsWith("pages/") ? (
@@ -1943,7 +2055,7 @@ export default function Viewer() {
           </main>
         </div>
       ) : (
-        <div className="mx-auto flex w-full max-w-[1440px]">
+        <div className="flex w-full">
           <aside
             id="desktop-navigation"
             className={cn(
@@ -1976,6 +2088,7 @@ export default function Viewer() {
                   : "max-w-4xl px-5 pt-10 pb-24 sm:px-10 lg:px-14",
                 (route === "components" ||
                   route === "showcase" ||
+                  route === "agents" ||
                   route.startsWith("components/")) &&
                   "max-w-none",
               )}

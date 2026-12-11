@@ -69,3 +69,8 @@ Each `TabsTrigger` needs a `value` that matches exactly one `TabsContent` `value
 **Use Tabs when** one surface holds several peer views of the same thing and the user compares or moves between them often — run detail, settings sections, data tables with alternate views.
 
 **Do not use Tabs when** the choices are steps in a sequence — use a stepper — or when switching tabs would navigate to a different page entirely; use navigation links instead. For a single on/off toggle, use a switch, not two tabs.
+
+
+## Motion and touch
+
+The sliding indicator tweens with an eased snappy curve, triggers carry 44px touch targets plus press scale, and panels fade in on switch.

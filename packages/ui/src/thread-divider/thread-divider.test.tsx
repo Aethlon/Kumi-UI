@@ -47,12 +47,51 @@ describe("ThreadDivider", () => {
 })
 
 describe("ThreadDividerExample", () => {
-  it("adds replies and toggles open state", () => {
-    render(<Example />)
+  it("toggles open state from the divider button and hands the loop over", () => {
+    const { container } = render(<Example />)
     expect(screen.getByText(/Thread closed - 4 replies/)).toBeTruthy()
-    fireEvent.click(screen.getByRole("button", { name: "Add reply" }))
-    expect(screen.getByText(/Thread closed - 5 replies/)).toBeTruthy()
-    fireEvent.click(screen.getByRole("button", { name: "Open" }))
-    expect(screen.getByText(/Thread open/)).toBeTruthy()
+    expect(container.querySelector("[data-autoplay]")?.getAttribute("data-autoplay")).toBe(
+      "static",
+    )
+    fireEvent.click(screen.getByRole("button", { name: "Open thread Launch plan" }))
+    expect(screen.getByText(/Thread open - 4 replies/)).toBeTruthy()
+    expect(container.querySelector("[data-autoplay]")?.getAttribute("data-autoplay")).toBe(
+      "handed-over",
+    )
+  })
+
+  it("autoplay pauses on hover and hands over on interaction", () => {
+    const original = window.matchMedia
+    window.matchMedia = ((query: string) => ({
+      ...original(query),
+      matches: false,
+    })) as typeof window.matchMedia
+    try {
+      const { container } = render(<Example />)
+      const stage = container.querySelector("[data-autoplay]")
+      expect(stage?.getAttribute("data-autoplay")).toBe("on")
+      fireEvent.mouseEnter(stage as Element)
+      expect(stage?.getAttribute("data-autoplay")).toBe("paused")
+      fireEvent.mouseLeave(stage as Element)
+      fireEvent.pointerDown(stage as Element)
+      expect(stage?.getAttribute("data-autoplay")).toBe("handed-over")
+    } finally {
+      window.matchMedia = original
+    }
+  })
+
+  it("exposes reply and participant counts as data state", () => {
+    const { container, rerender } = render(
+      <ThreadDivider label="Launch plan" replyCount={4} participants={PEOPLE} />,
+    )
+    const divider = container.querySelector('[data-slot="thread-divider"]')
+    expect(divider?.getAttribute("data-replies")).toBe("4")
+    expect(divider?.getAttribute("data-participants")).toBe("4")
+    const first = screen.getByText("4 replies")
+    rerender(<ThreadDivider label="Launch plan" replyCount={7} participants={PEOPLE} />)
+    expect(divider?.getAttribute("data-replies")).toBe("7")
+    const next = screen.getByText("7 replies")
+    expect(next).not.toBe(first)
+    expect(next.className).toContain("motion-reduce:animate-none")
   })
 })

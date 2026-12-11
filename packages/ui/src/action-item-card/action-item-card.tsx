@@ -62,7 +62,7 @@ function ActionItemCard({
       data-priority={priority}
       className={cn(
         actionItemCardVariants({ variant }),
-        "flex items-start gap-3 p-4",
+        "flex items-start gap-3 p-4 transition-[background-color,border-color,opacity] duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none",
         isChecked && "opacity-70",
         className,
       )}
@@ -79,7 +79,7 @@ function ActionItemCard({
         <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
           <p
             className={cn(
-              "min-w-0 text-sm font-semibold break-words text-foreground",
+              "min-w-0 text-sm font-semibold break-words text-foreground transition-colors duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none",
               isChecked && "text-muted-foreground line-through decoration-muted-foreground/60",
             )}
           >
@@ -87,14 +87,15 @@ function ActionItemCard({
           </p>
           <Badge
             variant={PRIORITY_BADGE[priority]}
-            className="shrink-0 font-dotmatrix text-[0.6rem] tracking-widest uppercase"
+            className="shrink-0 font-dotmatrix text-[0.6rem] tracking-widest uppercase transition-colors duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none"
           >
             {PRIORITY_LABEL[priority]}
           </Badge>
           {isChecked ? (
             <Badge
+              key="done"
               variant="outline"
-              className="shrink-0 font-dotmatrix text-[0.6rem] tracking-widest uppercase"
+              className="s02-overlay-in shrink-0 font-dotmatrix text-[0.6rem] tracking-widest uppercase"
             >
               Done
             </Badge>

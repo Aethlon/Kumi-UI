@@ -30,12 +30,15 @@ describe("HighlightsCard", () => {
 })
 
 describe("HighlightsCard example", () => {
-  it("switches between weeks", async () => {
+  it("autoplays between weeks and hands over on interaction", async () => {
     const { default: Example } = await import("./examples/highlights-card")
-    render(<Example />)
+    const { container } = render(<Example />)
     expect(screen.getByText("128,400")).toBeTruthy()
-    fireEvent.click(screen.getByRole("button", { name: "Last week" }))
-    expect(screen.getByText("114,500")).toBeTruthy()
-    expect(screen.queryByText("128,400")).toBeNull()
+    expect(screen.getByText("Week 42 · current")).toBeTruthy()
+    const shell = container.querySelector("[data-autoplay]")
+    expect(shell?.getAttribute("data-autoplay")).toBe("static")
+    fireEvent.pointerDown(shell as Element)
+    expect(shell?.getAttribute("data-autoplay")).toBe("handed-over")
+    expect(screen.getByText("128,400")).toBeTruthy()
   })
 })

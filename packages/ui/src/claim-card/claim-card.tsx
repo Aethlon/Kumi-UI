@@ -85,7 +85,11 @@ function ClaimCard({
           <VerdictIcon verdict={verdict} />
         </span>
         <p className="min-w-0 flex-1 text-sm font-normal leading-relaxed text-foreground">{claim}</p>
-        <Badge variant="outline" className={cn("shrink-0 font-dotmatrix text-[0.65rem]", meta.badgeClass)}>
+        <Badge
+          key={meta.label}
+          variant="outline"
+          className={cn("s02-overlay-in shrink-0 font-dotmatrix text-[0.65rem]", meta.badgeClass)}
+        >
           {meta.label.toUpperCase()}
         </Badge>
       </div>
@@ -119,23 +123,34 @@ function ClaimCard({
             variant="ghost"
             aria-expanded={expanded}
             onClick={() => setExpanded((prev) => !prev)}
-            className="px-0 font-dotmatrix text-[0.7rem] text-brand"
+            className="max-sm:min-h-11 px-0 font-dotmatrix text-[0.7rem] text-brand"
           >
             {expanded ? "HIDE SOURCES" : `SHOW ${sources.length} SOURCES`}
           </Button>
-          {expanded && sources.length > 0 ? (
-            <ul className="mt-2 flex flex-col gap-1.5">
-              {sources.map((source) => (
-                <li
-                  key={source}
-                  className="flex min-w-0 items-center gap-2 rounded-lg bg-muted/40 px-2.5 py-1.5 text-xs font-normal text-muted-foreground"
-                >
-                  <FileText size={13} weight="light" aria-hidden className="shrink-0" />
-                  <span className="truncate">{source}</span>
-                </li>
-              ))}
-            </ul>
-          ) : null}
+          <div
+            data-expanded={expanded}
+              aria-hidden={!expanded}
+              className={cn(
+                "grid transition-[grid-template-rows,opacity] duration-300 ease-[var(--ease-smooth)] motion-reduce:transition-none",
+                expanded ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0",
+              )}
+            >
+              <div className="min-h-0 overflow-hidden">
+                {sources.length > 0 ? (
+                  <ul className="s02-list-in mt-2 flex flex-col gap-1.5">
+                    {sources.map((source) => (
+                      <li
+                        key={source}
+                        className="flex min-h-11 min-w-0 items-center gap-2 rounded-lg bg-muted/40 px-2.5 py-1.5 text-xs font-normal text-muted-foreground"
+                      >
+                        <FileText size={13} weight="light" aria-hidden className="shrink-0" />
+                        <span className="truncate">{source}</span>
+                      </li>
+                    ))}
+                  </ul>
+                ) : null}
+            </div>
+          </div>
         </div>
       ) : null}
     </article>

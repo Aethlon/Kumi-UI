@@ -26,9 +26,17 @@ describe("DecisionCardPro", () => {
   })
 
   it("expands alternatives considered with tradeoffs", () => {
-    render(<DecisionCardPro {...base} />)
-    expect(screen.queryByText("Dedicated purge service")).toBeNull()
-    fireEvent.click(screen.getByRole("button", { name: /ALTERNATIVES CONSIDERED/ }))
+    const { container } = render(<DecisionCardPro {...base} />)
+    const toggle = screen.getByRole("button", { name: /ALTERNATIVES CONSIDERED/ })
+    expect(toggle.getAttribute("aria-expanded")).toBe("false")
+    expect(
+      container.querySelector('[data-slot="decision-card-pro-alternatives"]')?.getAttribute("data-state"),
+    ).toBe("closed")
+    fireEvent.click(toggle)
+    expect(toggle.getAttribute("aria-expanded")).toBe("true")
+    expect(
+      container.querySelector('[data-slot="decision-card-pro-alternatives"]')?.getAttribute("data-state"),
+    ).toBe("open")
     expect(screen.getByText("Dedicated purge service")).toBeTruthy()
     expect(screen.getByText("Existing scheduler")).toBeTruthy()
     expect(screen.getByText(/fastest to ship safely/)).toBeTruthy()

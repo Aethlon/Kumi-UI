@@ -86,10 +86,14 @@ function StopwatchCard({
         <Badge
           variant="outline"
           className={cn(
-            "font-dotmatrix text-xs",
+            "gap-1.5 font-dotmatrix text-xs transition-colors duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none",
             running ? "text-brand" : "text-muted-foreground",
           )}
         >
+          <span
+            aria-hidden
+            className={cn("size-1.5 shrink-0 rounded-full", running ? "s02-breathe bg-brand" : "bg-muted-foreground/60")}
+          />
           {running ? "RUNNING" : "PAUSED"}
         </Badge>
       </div>
@@ -144,7 +148,7 @@ function StopwatchCard({
       {laps.length === 0 ? (
         <p className="text-xs text-muted-foreground">{emptyLapsLabel}</p>
       ) : (
-        <ol aria-label="Laps" className="flex flex-col gap-1.5">
+        <ol aria-label="Laps" className="s02-list-in flex flex-col gap-1.5">
           {laps.map((lap) => (
             <li
               key={lap.index}

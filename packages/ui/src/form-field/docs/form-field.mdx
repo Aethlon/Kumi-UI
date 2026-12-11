@@ -76,3 +76,7 @@ export default function FormFieldDemo() {
 
 - [`input`](#/docs/input) — Input
 - [`textarea`](#/docs/textarea) — Textarea
+
+## Motion & state
+
+The root carries `data-state="default | hint | error"`; hint/error (and the counter row) reveal through a staged `grid-rows 0fr -> 1fr` container with an `s02-pop-in` error entrance. The character counter pops on change and turns rose with `data-over-limit` past the limit — the printed count always carries the meaning. Motion collapses under `prefers-reduced-motion`. The example autoplays a calm 2.6s cycle (registered error clearing to an available hint), pauses on hover/focus, and hands over permanently on first interaction.

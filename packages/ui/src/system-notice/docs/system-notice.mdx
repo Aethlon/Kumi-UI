@@ -39,14 +39,14 @@ export default function SystemNoticeDemo() {
 
 ## Accessibility
 
-- New messages should be announced politely (aria-live) without stealing focus.
-- Avatars are aria-hidden decoration when the sender name is already text.
-- Keyboard: `Tab` — Move between messages and their actions.
+- The notice carries `role="note"`; announcements should stay polite and never steal focus.
+- The optional icon is `aria-hidden` decoration — the printed text carries the meaning.
+- Long notices truncate inside the hairlines instead of overflowing at 390px, and the rules shrink (`min-w-0`) to give the text room.
 
 ## Motion
 
-- Messages enter with a short fade-up stagger; streaming text reveals incrementally with a live cursor.
-- Scroll management animates to the newest message and respects reduced-motion settings.
+- Changed notice text settles in with a short `s02-item-in` rise (240ms `--ease-snappy`), keyed by the text so each new notice replays cleanly.
+- Under `prefers-reduced-motion` the entrance collapses to the final state. The living example cycles notices every 2.6s, pauses on hover/focus, hands over on interaction, and stays static under reduced motion.
 - Transitions are eased tweens only — never spring physics.
 
 ## When to use

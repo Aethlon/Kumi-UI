@@ -48,7 +48,7 @@ function OptionSelectorCard({
             aria-checked={active}
             onClick={() => select(option.value)}
             className={cn(
-              "flex items-center gap-3 rounded-xl p-3.5 text-left outline-none transition-all duration-200 ease-[var(--ease-snappy)] focus-visible:ring-3 focus-visible:ring-ring/50",
+              "flex min-h-11 items-center gap-3 rounded-xl p-3.5 text-left outline-none transition-[background-color,box-shadow,transform] duration-200 ease-[var(--ease-snappy)] focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-[0.99] motion-reduce:active:scale-100",
               active
                 ? "bg-brand/10 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--brand)_45%,transparent)]"
                 : "bg-muted/40 hover:bg-muted/70",

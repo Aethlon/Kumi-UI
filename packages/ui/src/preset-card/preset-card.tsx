@@ -100,7 +100,7 @@ function PresetCard({
             {isApplied ? (
               <Badge
                 data-slot="preset-card-applied-badge"
-                className="shrink-0 bg-brand/10 font-dotmatrix text-[0.65rem] tracking-wider text-brand uppercase"
+                className="s02-pop-in shrink-0 bg-brand/10 font-dotmatrix text-[0.65rem] tracking-wider text-brand uppercase motion-reduce:animate-none"
               >
                 <CheckIcon aria-hidden="true" />
                 {appliedLabel}
@@ -174,10 +174,15 @@ function PresetCard({
           aria-pressed={isApplied}
           aria-label={name ? `${applyButtonLabel} ${name} preset` : undefined}
           data-slot="preset-card-apply"
-          className="min-h-10 flex-1 sm:min-h-8"
+          className="min-h-11 flex-1 sm:min-h-8"
         >
-          {isApplied ? <CheckIcon data-icon="inline-start" aria-hidden="true" /> : null}
-          {applyButtonLabel}
+          <span
+            key={String(isApplied)}
+            className="s02-pop-in inline-flex items-center gap-1.5 motion-reduce:animate-none"
+          >
+            {isApplied ? <CheckIcon aria-hidden="true" /> : null}
+            {applyButtonLabel}
+          </span>
         </Button>
         {onDuplicate ? (
           <Button
@@ -188,7 +193,7 @@ function PresetCard({
             onClick={onDuplicate}
             aria-label={name ? `Duplicate ${name} preset` : "Duplicate preset"}
             data-slot="preset-card-duplicate"
-            className="min-h-10 min-w-10 shrink-0 text-muted-foreground hover:text-foreground sm:min-h-7 sm:min-w-7"
+            className="min-h-11 min-w-11 shrink-0 text-muted-foreground hover:text-foreground sm:min-h-7 sm:min-w-7"
           >
             <CopyIcon aria-hidden="true" />
           </Button>
@@ -202,7 +207,7 @@ function PresetCard({
             onClick={onDelete}
             aria-label={name ? `Delete ${name} preset` : "Delete preset"}
             data-slot="preset-card-delete"
-            className="min-h-10 min-w-10 shrink-0 text-muted-foreground hover:text-destructive sm:min-h-7 sm:min-w-7"
+            className="min-h-11 min-w-11 shrink-0 text-muted-foreground hover:text-destructive sm:min-h-7 sm:min-w-7"
           >
             <Trash size={16} weight="light" aria-hidden="true" />
           </Button>

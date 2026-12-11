@@ -58,4 +58,24 @@ describe("BottomBar", () => {
     const safeArea = container.querySelector('[class*="safe-area-inset-bottom"]')
     expect(safeArea).toBeTruthy()
   })
+
+  it("marks the active item with a surface indicator, press and focus states", () => {
+    render(
+      <BottomBar position="static">
+        <BottomBarItem href="#alerts" active>
+          Alerts
+        </BottomBarItem>
+        <BottomBarItem href="#home">Home</BottomBarItem>
+      </BottomBar>,
+    )
+    const activeItem = screen.getByRole("link", { name: "Alerts" })
+    const idleItem = screen.getByRole("link", { name: "Home" })
+    expect(activeItem.className).toContain("bg-muted")
+    expect(activeItem.className).toContain("min-h-11")
+    expect(activeItem.className).toContain("active:scale-[0.98]")
+    expect(activeItem.className).toContain("focus-visible:ring-3")
+    expect(activeItem.className).toContain("duration-200")
+    expect(idleItem.className).toContain("hover:bg-accent/60")
+    expect(idleItem.className).not.toContain("bg-muted")
+  })
 })

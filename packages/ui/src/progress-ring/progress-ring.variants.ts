@@ -16,7 +16,7 @@ export type ProgressRingVariantProps = VariantProps<typeof progressRingVariants>
 
 /* Indicator stroke tone (currentColor on the SVG circle). */
 export const progressRingIndicatorVariants = cva(
-  "transition-[stroke-dashoffset] duration-[var(--duration-layout)] ease-[var(--ease-smooth)]",
+  "transition-[stroke-dashoffset] duration-[var(--duration-layout)] ease-[var(--ease-smooth)] motion-reduce:transition-none",
   {
     variants: {
       tone: {

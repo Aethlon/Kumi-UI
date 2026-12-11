@@ -72,7 +72,7 @@ function MediaCard({
         {isPlaying ? (
           <Badge
             variant="outline"
-            className="absolute top-2 left-2 z-10 border-brand/40 bg-brand/10 font-dotmatrix text-[0.65rem] tracking-widest text-brand uppercase"
+            className="s02-pop-in absolute top-2 left-2 z-10 border-brand/40 bg-brand/10 font-dotmatrix text-[0.65rem] tracking-widest text-brand uppercase motion-reduce:animate-none"
           >
             Playing
           </Badge>
@@ -86,15 +86,20 @@ function MediaCard({
             aria-pressed={isPlaying}
             onClick={toggle}
             className={cn(
-              "size-11 rounded-full bg-primary text-primary-foreground shadow-[var(--shadow-modal)] transition-[transform,background-color] duration-200 ease-[var(--ease-snappy)] motion-safe:hover:scale-105 motion-reduce:transition-none",
+              "size-11 rounded-full bg-primary text-primary-foreground shadow-[var(--shadow-modal)] transition-[transform,background-color] duration-200 ease-[var(--ease-snappy)] motion-safe:hover:scale-105 motion-safe:active:scale-95 motion-reduce:transition-none",
               isPlaying && "bg-brand text-brand-foreground hover:bg-brand/90"
             )}
           >
-            {isPlaying ? (
-              <Pause size={18} weight="fill" aria-hidden />
-            ) : (
-              <Play size={18} weight="fill" aria-hidden className="translate-x-px" />
-            )}
+            <span
+              key={String(isPlaying)}
+              className="s02-pop-in inline-flex motion-reduce:animate-none"
+            >
+              {isPlaying ? (
+                <Pause size={18} weight="fill" aria-hidden />
+              ) : (
+                <Play size={18} weight="fill" aria-hidden className="translate-x-px" />
+              )}
+            </span>
           </Button>
         </span>
 

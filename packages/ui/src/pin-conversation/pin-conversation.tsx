@@ -28,6 +28,23 @@ function PinConversation({
   const [internal, setInternal] = React.useState(defaultPinned)
   const pinnedValue = pinned ?? internal
   const scope = conversationName ? ` ${conversationName}` : ""
+  /* Badge exit is staged: on unpin it plays s02-pop-out (faster, --ease-exit)
+     for 180ms before unmounting, so it never vanishes instantly. */
+  const [badgeLeaving, setBadgeLeaving] = React.useState(false)
+  const wasPinnedRef = React.useRef(pinnedValue)
+
+  React.useEffect(() => {
+    if (pinnedValue) {
+      wasPinnedRef.current = true
+      setBadgeLeaving(false)
+      return
+    }
+    if (!wasPinnedRef.current) return
+    wasPinnedRef.current = false
+    setBadgeLeaving(true)
+    const timer = window.setTimeout(() => setBadgeLeaving(false), 180)
+    return () => window.clearTimeout(timer)
+  }, [pinnedValue])
 
   function toggle() {
     const next = !pinnedValue
@@ -49,20 +66,31 @@ function PinConversation({
         aria-pressed={pinnedValue}
         aria-label={`${pinnedValue ? "Unpin" : "Pin"} conversation${scope}`}
         onClick={toggle}
+        className="min-h-11 active:scale-[0.98] sm:min-h-7"
       >
         <PushPin
+          key={pinnedValue ? "pinned" : "unpinned"}
           size={16}
           weight={pinnedValue ? "fill" : "light"}
           aria-hidden
-          className={pinnedValue ? "text-rx-amber" : undefined}
+          className={cn(
+            pinnedValue ? "text-rx-amber" : undefined,
+            "animate-[s02-item-in_200ms_var(--ease-snappy)_both] motion-reduce:animate-none",
+          )}
         />
         {children ?? (pinnedValue ? pinnedLabel : pinLabel)}
       </Button>
-      {pinnedValue && showBadge ? (
+      {showBadge && (pinnedValue || badgeLeaving) ? (
         <Badge
           variant="outline"
           data-slot="pin-conversation-badge"
-          className="border-transparent bg-rx-amber/15 font-dotmatrix text-rx-amber"
+          data-badge-state={badgeLeaving && !pinnedValue ? "leaving" : "in"}
+          className={cn(
+            "border-transparent bg-rx-amber/15 font-dotmatrix text-rx-amber",
+            badgeLeaving && !pinnedValue
+              ? "s02-pop-out motion-reduce:animate-none"
+              : "animate-[s02-item-in_200ms_var(--ease-snappy)_both] motion-reduce:animate-none",
+          )}
           aria-hidden
         >
           PINNED

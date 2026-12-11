@@ -105,12 +105,22 @@ function CodeEditorInput({
       </div>
 
       <div className="flex flex-wrap items-center gap-2">
-        <Button type="button" variant="secondary" size="sm" disabled={disabled || current === ""} onClick={() => void handleCopy()}>
-          {copied ? <Check data-icon="inline-start" aria-hidden /> : <Copy data-icon="inline-start" aria-hidden />}
+        <Button
+          type="button"
+          variant="secondary"
+          size="sm"
+          disabled={disabled || current === ""}
+          onClick={() => void handleCopy()}
+          className="touch-manipulation transition-transform duration-150 ease-[var(--ease-snappy)] motion-reduce:transition-none active:scale-[0.98] max-sm:min-h-11"
+        >
+          <span key={copied ? "copied" : "copy"} data-icon="inline-start" aria-hidden className="s02-pop-in flex motion-reduce:animate-none">
+            {copied ? <Check aria-hidden /> : <Copy aria-hidden />}
+          </span>
           {copied ? "Copied" : "Copy code"}
         </Button>
         {copied ? (
-          <span aria-live="polite" className="text-xs font-normal text-rx-emerald">
+          <span aria-live="polite" className="s02-pop-in flex items-center gap-1.5 text-xs font-normal text-rx-emerald motion-reduce:animate-none">
+            <span aria-hidden className="inline-block size-1.5 rounded-full bg-rx-emerald" />
             Copied to clipboard
           </span>
         ) : (

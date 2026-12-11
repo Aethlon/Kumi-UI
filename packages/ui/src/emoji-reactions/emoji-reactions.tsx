@@ -32,11 +32,39 @@ function EmojiReactions({
   className,
   variant,
   size = "md",
+  onKeyDown,
   ...props
 }: EmojiReactionsProps & EmojiReactionsVariantProps) {
   const [internal, setInternal] = React.useState<EmojiReaction[]>(() => defaultReactions ?? [])
   const [pickerOpen, setPickerOpen] = React.useState(false)
+  // Presence: the picker stays mounted through its exit tween (data-closed)
+  // and only unmounts once the menu-out duration has elapsed.
+  const [pickerVisible, setPickerVisible] = React.useState(false)
+  const pickerCloseTimerRef = React.useRef<ReturnType<typeof setTimeout> | null>(null)
   const current = reactions ?? internal
+
+  React.useEffect(() => {
+    if (pickerOpen) {
+      if (pickerCloseTimerRef.current) {
+        clearTimeout(pickerCloseTimerRef.current)
+        pickerCloseTimerRef.current = null
+      }
+      setPickerVisible(true)
+      return
+    }
+    if (!pickerVisible) return
+    pickerCloseTimerRef.current = setTimeout(() => setPickerVisible(false), 200)
+    return () => {
+      if (pickerCloseTimerRef.current) clearTimeout(pickerCloseTimerRef.current)
+    }
+  }, [pickerOpen, pickerVisible])
+
+  React.useEffect(
+    () => () => {
+      if (pickerCloseTimerRef.current) clearTimeout(pickerCloseTimerRef.current)
+    },
+    [],
+  )
 
   function update(next: EmojiReaction[]) {
     if (reactions === undefined) setInternal(next)
@@ -80,6 +108,10 @@ function EmojiReactions({
     <div
       data-slot="emoji-reactions"
       className={cn(emojiReactionsVariants({ variant, size }), className)}
+      onKeyDown={(event) => {
+        onKeyDown?.(event)
+        if (event.key === "Escape" && pickerOpen) setPickerOpen(false)
+      }}
       {...props}
     >
       <div className="flex flex-wrap items-center gap-1.5">
@@ -131,18 +163,22 @@ function EmojiReactions({
           <span className="hidden sm:inline">React</span>
         </Button>
       </div>
-      {pickerOpen ? (
+      {pickerOpen || pickerVisible ? (
         <div
           role="menu"
           aria-label="Choose a reaction"
           data-emoji-picker
+          data-open={pickerOpen || undefined}
+          data-closed={!pickerOpen || undefined}
+          aria-hidden={!pickerOpen || undefined}
+          inert={!pickerOpen}
           onKeyDown={(event) => {
             if (event.key === "Escape") {
               event.stopPropagation()
               setPickerOpen(false)
             }
           }}
-          className="s02-pop-in flex w-fit max-w-full flex-wrap gap-1 rounded-lg border border-border/35 bg-card p-1.5 shadow-[var(--shadow-surface)]"
+          className="flex w-fit max-w-full origin-top-left flex-wrap gap-1 rounded-lg border border-border/35 bg-card p-1.5 shadow-[var(--shadow-surface)] data-open:s02-menu-in data-closed:s02-menu-out motion-reduce:animate-none"
         >
           {emojis.map((emoji) => {
             const labelText = KNOWN_LABELS[emoji] ?? "emoji"

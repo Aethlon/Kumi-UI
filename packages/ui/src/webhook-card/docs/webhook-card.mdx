@@ -32,7 +32,7 @@ The redeliver spinner uses `motion-safe:animate-spin` only, and the 900ms settle
 
 - Copy/toggle actions are real buttons with `aria-label`/`aria-expanded`/`aria-pressed` and visible focus rings (`focus-visible:ring-3 focus-visible:ring-ring/50`).
 - Long URLs, headers, and bodies wrap or scroll inside the card, so it stays usable at 390px.
-- Motion is a 150ms eased color/chevron tween and collapses under `prefers-reduced-motion`.
+- Motion is a 150ms eased color/chevron tween; the payload preview stages open/closed via `grid-template-rows: 0fr → 1fr` (inert while closed) and the status badge re-keys with a check pop on change. Actions are 44px tall on touch screens. All motion collapses under `prefers-reduced-motion`.
 
 ## Do / Don't
 

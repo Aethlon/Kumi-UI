@@ -47,3 +47,7 @@ export function ClockDisplayDemo() {
 ## When not to use
 
 - For elapsed or remaining time — use `TimerDisplay` or `Countdown`.
+
+## Interaction
+
+- A printed Live/Fixed word sits beside its indicator dot (emerald breathing dot only while live), so state never reads by colour alone. A pinned `now` renders `data-fixed` and never ticks.

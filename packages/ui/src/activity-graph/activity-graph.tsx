@@ -80,7 +80,7 @@ function ActivityGraph({
       </p>
 
       <div role="group" aria-label={`${title} line graph, ${points.length} points, peak ${max}`} className="relative h-44 w-full sm:h-48">
-        <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" className="absolute inset-0 h-full w-full" aria-hidden>
+        <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" className="absolute inset-0 h-full w-full motion-safe:s02-dialog-in" aria-hidden>
           {[0.25, 0.5, 0.75].map((ratio) => (
             <line
               key={ratio}
@@ -140,11 +140,12 @@ function ActivityGraph({
               onPointHover?.(coord.point, index)
             }}
             onBlur={() => setHovered(null)}
+            onMouseLeave={() => setHovered(null)}
             onClick={() => {
               setSelected(index)
               onPointSelect?.(coord.point, index)
             }}
-            className="absolute size-5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-transparent transition-opacity duration-150 ease-[var(--ease-snappy)] hover:opacity-80 focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none"
+            className="absolute size-11 -translate-x-1/2 -translate-y-1/2 rounded-full bg-transparent transition-[background-color,opacity] duration-150 ease-[var(--ease-snappy)] hover:bg-brand/10 hover:opacity-80 focus-visible:bg-brand/10 focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none active:bg-brand/20 motion-reduce:transition-none"
           />
         ))}
       </div>

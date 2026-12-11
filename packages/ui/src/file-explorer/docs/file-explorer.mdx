@@ -62,6 +62,8 @@ export default function FileExplorerDemo() {
 - prefers-reduced-motion is honoured globally, so motion collapses for users who request it.
 - Transitions are eased tweens only — never spring physics.
 
+- Folder children reveal and collapse with a grid-template-rows 0fr -> 1fr tween plus opacity; rows press at 0.98 scale, are at least 44px tall, and a 500ms hold (or Shift+F10) fires onLongPress with a filling progress bar. The example steps selection every 2.6s until touched.
+
 ## When to use
 
 - IDE surfaces: files, diffs, terminals and logs.

@@ -1,5 +1,5 @@
 import * as React from "react"
-import { Hash, WarningCircle } from "@phosphor-icons/react"
+import { Check, Hash, WarningCircle } from "@phosphor-icons/react"
 
 import { InputGroup, InputGroupAddon, InputGroupInput, InputGroupText } from "../input-group/input-group"
 import { cn } from "@kumi/utils"
@@ -75,6 +75,7 @@ function SlugInput({
 
   const validationError = validateSlugValue(current, { required })
   const shownError = error ?? (touched ? validationError : undefined)
+  const isValid = !validationError && current.length > 0
   const describedBy = shownError ? errorId : hint ? hintId : ariaDescribedBy
 
   function handleChange(event: React.ChangeEvent<HTMLInputElement>) {
@@ -91,7 +92,7 @@ function SlugInput({
   }
 
   return (
-    <div data-slot="slug-input" className={cn(slugInputVariants({ size }), className)}>
+    <div data-slot="slug-input" data-valid={isValid || undefined} data-invalid={shownError ? true : undefined} className={cn(slugInputVariants({ size }), className)}>
       {label ? (
         <label htmlFor={id} className="text-sm font-normal text-foreground">
           {label}
@@ -130,6 +131,11 @@ function SlugInput({
           <InputGroupAddon align="inline-end" className="text-destructive">
             <WarningCircle size={16} weight="light" aria-hidden />
           </InputGroupAddon>
+        ) : isValid ? (
+          <InputGroupAddon align="inline-end" className="text-rx-emerald">
+            <Check size={16} weight="light" aria-hidden className="s02-pop-in" />
+            <span className="sr-only">Slug is valid</span>
+          </InputGroupAddon>
         ) : null}
         <InputGroupAddon align="inline-end">
           <InputGroupText aria-hidden className="font-dotmatrix text-xs">
@@ -137,15 +143,28 @@ function SlugInput({
           </InputGroupText>
         </InputGroupAddon>
       </InputGroup>
-      {shownError ? (
-        <p id={errorId} role="alert" className="text-sm font-normal text-destructive">
-          {shownError}
-        </p>
-      ) : hint ? (
-        <p id={hintId} className="text-xs font-normal text-muted-foreground">
-          {hint}
-        </p>
-      ) : null}
+      <div
+        data-slot="slug-input-message"
+        data-open={shownError || hint ? true : undefined}
+        className={cn(
+          "grid transition-[grid-template-rows,opacity] duration-200 ease-[var(--ease-smooth)] motion-reduce:transition-none",
+          shownError || hint ? "[grid-template-rows:1fr] opacity-100" : "[grid-template-rows:0fr] opacity-0",
+        )}
+      >
+        <div className="min-h-0 overflow-hidden">
+          {shownError ? (
+            <p id={errorId} role="alert" className="text-sm font-normal text-destructive">
+              {shownError}
+            </p>
+          ) : hint ? (
+            <p id={hintId} className="text-xs font-normal text-muted-foreground">
+              {hint}
+            </p>
+          ) : (
+            <span aria-hidden className="block text-xs">&nbsp;</span>
+          )}
+        </div>
+      </div>
     </div>
   )
 }

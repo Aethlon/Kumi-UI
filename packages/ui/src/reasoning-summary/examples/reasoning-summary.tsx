@@ -9,59 +9,85 @@ const STEPS = [
   { label: "Checked token usage", duration: "0.6s" },
 ]
 
+// Deterministic 2.6s phases: thinking with a partial step list, complete and
+// expanded (the static reduced-motion state), then complete and collapsed.
+const PHASES = [
+  { label: "Thinking · step 2/4", thinking: true, open: true, visible: 2 },
+  { label: "Complete · 3.2s", thinking: false, open: true, visible: 4 },
+  { label: "Complete · collapsed", thinking: false, open: false, visible: 4 },
+] as const
+
 export default function ReasoningSummaryDemo() {
-  const [visible, setVisible] = React.useState(1)
+  const [step, setStep] = React.useState(1)
   const [open, setOpen] = React.useState(true)
-  const thinking = visible < STEPS.length
+  const [paused, setPaused] = React.useState(false)
+  const [stopped, setStopped] = React.useState(false)
+  const [reduced] = React.useState(
+    () =>
+      typeof window !== "undefined" &&
+      typeof window.matchMedia === "function" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+  )
+  const phase = PHASES[reduced ? 1 : step % PHASES.length]
+  const thinking = phase.thinking
+  const isOpen = stopped ? open : phase.open
 
+  // Calm autoplay: advance the phase every 2.6s. Pauses on hover/focus,
+  // hands over permanently the moment the user toggles the header, and
+  // stays on the complete/expanded state under reduced motion.
   React.useEffect(() => {
-    if (!thinking) return
-    const timer = window.setTimeout(
-      () => setVisible((value) => Math.min(STEPS.length, value + 1)),
-      1000
-    )
+    if (paused || stopped || reduced) return
+    const timer = window.setTimeout(() => setStep((value) => value + 1), 2600)
     return () => window.clearTimeout(timer)
-  }, [visible, thinking])
+  }, [paused, stopped, reduced, step])
 
-  React.useEffect(() => {
-    if (thinking) return
-    const closeTimer = window.setTimeout(() => setOpen(false), 1400)
-    const loopTimer = window.setTimeout(() => {
-      setVisible(1)
-      setOpen(true)
-    }, 4000)
-    return () => {
-      window.clearTimeout(closeTimer)
-      window.clearTimeout(loopTimer)
-    }
-  }, [thinking])
-
-  const steps = STEPS.slice(0, visible).map((step, index) => ({
-    ...step,
+  const steps = STEPS.slice(0, phase.visible).map((stepItem, index) => ({
+    ...stepItem,
     status:
-      index === visible - 1 && thinking
+      index === phase.visible - 1 && thinking
         ? ("active" as const)
         : ("done" as const),
   }))
 
   return (
-    <div className="flex w-full min-w-0 max-w-md flex-1 flex-col gap-3">
+    <div
+      data-autoplay={
+        stopped ? "handed-over" : reduced ? "static" : paused ? "paused" : "on"
+      }
+      className="flex w-full min-w-0 max-w-md flex-1 flex-col gap-3"
+      onMouseEnter={() => setPaused(true)}
+      onMouseLeave={() => setPaused(false)}
+      onFocusCapture={() => setPaused(true)}
+      onBlurCapture={() => setPaused(false)}
+    >
       <ReasoningSummary
         steps={steps}
         status={thinking ? "thinking" : "complete"}
         totalDuration={thinking ? undefined : "3.2s"}
-        open={open}
-        onOpenChange={setOpen}
+        open={isOpen}
+        onOpenChange={(next) => {
+          setStopped(true)
+          setOpen(next)
+        }}
         className="max-w-full"
       />
       <div className="flex items-center justify-between gap-3 px-1">
-        <span className="font-dotmatrix text-[0.7rem] tracking-wide text-muted-foreground uppercase">
-          {thinking ? `step ${visible}/${STEPS.length}` : "collapsed after 1.4s"}
+        <span
+          aria-live="polite"
+          className="font-dotmatrix text-[0.7rem] tracking-wide text-muted-foreground uppercase"
+        >
+          {stopped
+            ? thinking
+              ? "Thinking…"
+              : isOpen
+                ? "Complete · 3.2s"
+                : "Complete · collapsed"
+            : phase.label}
         </span>
       </div>
       <p className="px-1 text-xs font-normal text-muted-foreground">
         Click the header to collapse mid-run — the panel animates its height on
-        an eased tween.
+        an eased tween and the chevron turns with it.
       </p>
     </div>
   )

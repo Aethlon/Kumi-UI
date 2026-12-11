@@ -60,7 +60,12 @@ function FontPicker({
   }
 
   return (
-    <div data-slot="font-picker" className={cn(fontPickerVariants({ variant, size }), className)} {...props}>
+    <div
+      data-slot="font-picker"
+      data-value={selected?.value}
+      className={cn(fontPickerVariants({ variant, size }), className)}
+      {...props}
+    >
       <span id={`${groupId}-label`} className="text-xs font-normal text-muted-foreground">
         {label}
       </span>
@@ -68,7 +73,7 @@ function FontPicker({
         role="radiogroup"
         aria-labelledby={`${groupId}-label`}
         onKeyDown={handleKeyDown}
-        className="grid max-h-56 gap-1 overflow-y-auto pr-1"
+        className="grid max-h-56 gap-1 overflow-y-auto overscroll-contain pr-1"
       >
         {fonts.map((font, i) => {
           const active = font.value === selected?.value
@@ -83,25 +88,35 @@ function FontPicker({
               disabled={disabled}
               onClick={() => select(font.value)}
               className={cn(
-                "flex min-h-9 w-full items-center gap-2 rounded-lg px-2.5 py-1.5 text-left text-sm font-normal outline-none transition-[background-color,color,transform] duration-150 ease-[var(--ease-snappy)] motion-reduce:transition-none focus-visible:ring-3 focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50",
-                active ? "bg-accent text-foreground" : "text-muted-foreground hover:bg-muted/60 hover:text-foreground",
+                "flex min-h-11 w-full touch-manipulation items-center gap-2 rounded-lg px-2.5 py-1.5 text-left text-sm font-normal outline-none transition-[background-color,color,transform,box-shadow] duration-150 ease-[var(--ease-snappy)] motion-reduce:transition-none focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-[0.98] disabled:pointer-events-none disabled:opacity-50",
+                active
+                  ? "bg-accent text-foreground shadow-[inset_0_0_0_1px_var(--brand)]"
+                  : "text-muted-foreground hover:bg-muted/60 hover:text-foreground focus-visible:bg-muted/60 focus-visible:text-foreground",
               )}
             >
               <span className="min-w-0 flex-1 truncate" style={{ fontFamily: font.family }}>
                 {previewText}
               </span>
               <span className="shrink-0 text-xs text-muted-foreground">{font.label}</span>
-              {active ? <CheckIcon className="shrink-0 text-brand" aria-hidden /> : null}
+              {active ? (
+                <span className="s02-pop-in inline-flex shrink-0">
+                  <CheckIcon className="text-brand" aria-hidden />
+                </span>
+              ) : null}
             </button>
           )
         })}
       </div>
       {selected ? (
         <div className="flex flex-wrap items-center gap-2 border-t border-border/35 pt-2.5">
-          <p className="min-w-0 flex-1 text-base font-normal text-foreground" style={{ fontFamily: selected.family }}>
+          <p
+            key={selected.value}
+            className="s02-pop-in min-w-0 flex-1 text-base font-normal text-foreground"
+            style={{ fontFamily: selected.family }}
+          >
             {previewText}
           </p>
-          <Badge variant="secondary" className="font-dotmatrix">
+          <Badge key={`badge-${selected.value}`} variant="secondary" className="s02-pop-in font-dotmatrix">
             {selected.value}
           </Badge>
         </div>

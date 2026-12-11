@@ -9,7 +9,7 @@
   "status": "stable",
   "files": [
     {
-      "path": "packages/ui/src/data-display/event-calendar/event-calendar.tsx",
+      "path": "packages/ui/src/event-calendar/event-calendar.tsx",
       "type": "registry:ui"
     }
   ],

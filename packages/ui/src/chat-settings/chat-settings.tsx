@@ -131,7 +131,11 @@ function ChatSettings({
     >
       <div className="flex items-center justify-between gap-2 px-2 pt-1 pb-1.5">
         <span className="truncate text-sm font-normal text-foreground">{title}</span>
-        <span className="font-dotmatrix shrink-0 text-xs text-muted-foreground">
+        {/* Keyed by density: the readout re-pops so the change reads. */}
+        <span
+          key={densityValue}
+          className="s02-check-pop inline-block shrink-0 font-dotmatrix text-xs text-muted-foreground"
+        >
           {DENSITY_COUNT[densityValue]} ROWS
         </span>
       </div>
@@ -171,7 +175,7 @@ function ChatSettings({
             size="sm"
             aria-label="Message density"
             aria-labelledby={`${baseId}-density-label`}
-            className="w-32 shrink-0 sm:w-36"
+            className="min-h-11 w-32 shrink-0 sm:min-h-8 sm:w-36"
           >
             <SelectValue />
           </SelectTrigger>

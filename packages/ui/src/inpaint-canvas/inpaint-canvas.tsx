@@ -38,6 +38,7 @@ function InpaintCanvas({
   })
   const [applied, setApplied] = React.useState(false)
   const drawingRef = React.useRef(false)
+  const keyboardStrokeRef = React.useRef<string | null>(null)
   const idRef = React.useRef(0)
   const hintId = React.useId()
 
@@ -83,6 +84,7 @@ function InpaintCanvas({
     const point = pointFromEvent(event)
     setCursor({ ...point, visible: true })
     drawingRef.current = true
+    keyboardStrokeRef.current = null
     if (eraser) {
       eraseAt(point)
       return
@@ -121,8 +123,51 @@ function InpaintCanvas({
     stopDrawing()
   }
 
+  // Keyboard equivalent for pointer painting: arrow keys move the brush on
+  // the focused surface (Shift for a larger step) and paint one continuous
+  // stroke until the pointer takes over or the mask is cleared.
+  function handleSurfaceKeyDown(event: React.KeyboardEvent<HTMLDivElement>) {
+    if (disabled) return
+    const step = event.shiftKey ? 10 : 2
+    let dx = 0
+    let dy = 0
+    if (event.key === "ArrowLeft") dx = -step
+    else if (event.key === "ArrowRight") dx = step
+    else if (event.key === "ArrowUp") dy = -step
+    else if (event.key === "ArrowDown") dy = step
+    else return
+    event.preventDefault()
+    const next = {
+      x: clampPercent(cursor.x + dx),
+      y: clampPercent(cursor.y + dy),
+    }
+    setCursor({ ...next, visible: true })
+    if (eraser) {
+      eraseAt(next)
+      return
+    }
+    setApplied(false)
+    const activeId = keyboardStrokeRef.current
+    if (activeId) {
+      setStrokes((current) =>
+        current.map((stroke) => {
+          if (stroke.id !== activeId) return stroke
+          const tail = stroke.points[stroke.points.length - 1]
+          if (tail && Math.hypot(next.x - tail.x, next.y - tail.y) < 0.4) return stroke
+          return { ...stroke, points: [...stroke.points, next] }
+        }),
+      )
+    } else {
+      idRef.current += 1
+      const stroke: InpaintStroke = { id: `stroke-${idRef.current}`, points: [next], size: brushSize }
+      keyboardStrokeRef.current = stroke.id
+      setStrokes((current) => [...current, stroke])
+    }
+  }
+
   function clear() {
     setStrokes([])
+    keyboardStrokeRef.current = null
     setApplied(false)
     onClear?.()
   }
@@ -152,10 +197,17 @@ function InpaintCanvas({
         </div>
         <span className="flex items-center gap-1.5">
           <Badge variant="outline" className="font-dotmatrix">
-            {strokes.length} {strokes.length === 1 ? "STROKE" : "STROKES"}
+            <span
+              key={strokes.length}
+              className="s02-pop-in inline-block motion-reduce:animate-none"
+            >
+              {strokes.length} {strokes.length === 1 ? "STROKE" : "STROKES"}
+            </span>
           </Badge>
           {applied ? (
-            <Badge className="bg-brand font-dotmatrix text-brand-foreground">MASK READY</Badge>
+            <Badge className="s02-pop-in bg-brand font-dotmatrix text-brand-foreground motion-reduce:animate-none">
+              MASK READY
+            </Badge>
           ) : null}
         </span>
       </div>
@@ -163,7 +215,7 @@ function InpaintCanvas({
       <div
         data-slot="inpaint-canvas-surface"
         role="img"
-        aria-label={`${title} — paint a mask over the area to regenerate. ${strokes.length} strokes painted.`}
+        aria-label={`${title} — paint a mask over the area to regenerate, or focus here and use the arrow keys to paint. ${strokes.length} strokes painted.`}
         aria-describedby={hintId}
         aria-disabled={disabled || undefined}
         tabIndex={disabled ? undefined : 0}
@@ -176,6 +228,7 @@ function InpaintCanvas({
         onPointerUp={stopDrawing}
         onPointerCancel={stopDrawing}
         onPointerLeave={handlePointerLeave}
+        onKeyDown={handleSurfaceKeyDown}
       >
         {children ?? (
           <span className="absolute inset-0 flex flex-col items-center justify-center gap-2 text-muted-foreground">
@@ -241,7 +294,7 @@ function InpaintCanvas({
             variant="ghost"
             disabled={disabled || strokes.length === 0}
             onClick={clear}
-            className="focus-visible:ring-3 focus-visible:ring-ring/50"
+            className="min-h-11 focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-[0.98] motion-reduce:active:scale-100"
           >
             <Eraser size={16} weight="light" aria-hidden />
             Clear
@@ -252,7 +305,7 @@ function InpaintCanvas({
             variant="secondary"
             disabled={disabled || strokes.length === 0}
             onClick={apply}
-            className="focus-visible:ring-3 focus-visible:ring-ring/50"
+            className="min-h-11 focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-[0.98] motion-reduce:active:scale-100"
           >
             <Check size={16} weight="light" aria-hidden />
             Apply mask

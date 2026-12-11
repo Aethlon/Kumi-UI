@@ -38,6 +38,8 @@ Native input attributes (`id`, `name`, `disabled`, `placeholder`, `autoComplete`
 - Invalid state uses `aria-invalid` plus a text message with `role="alert"` — never colour alone. A warning/valid icon reinforces the state.
 - Validation messages appear after blur (when the field is touched) so typing is never interrupted; a controlled `error` shows immediately.
 - Focus-visible rings come from the Input primitive; transitions are eased tweens (`--ease-snappy`) and collapse under `prefers-reduced-motion`.
+- The root carries `data-state="idle | valid | invalid"`; the rose required mark pairs with visually-hidden "(required)" text, and the emerald/rose status icon always sits beside a printed hint or error.
+- Hint and error swap through a staged `grid-rows 0fr -> 1fr` reveal with an `s02-pop-in` entrance; the input is a 44px touch target. The example autoplays a calm 2.6s valid-address cycle, pauses on hover/focus, and hands over permanently on first interaction.
 
 ## Motion
 

@@ -88,7 +88,7 @@ function UsageMeter({
             <span
               key={`${segment.label}-${index}`}
               title={`${segment.label}: ${formatTokens(segment.tokens)} tokens`}
-              className="h-full transition-[width] duration-500 ease-[var(--ease-smooth)]"
+              className="h-full transition-[width] duration-500 ease-[var(--ease-smooth)] motion-reduce:transition-none"
               style={{
                 width: `${limit > 0 ? Math.min(100, (segment.tokens / limit) * 100) : 0}%`,
                 background: segment.color ?? DEFAULT_COLORS[index % DEFAULT_COLORS.length],
@@ -97,14 +97,14 @@ function UsageMeter({
           ))
         ) : (
           <span
-            className={cn("h-full transition-[width] duration-500 ease-[var(--ease-smooth)]", warning ? "bg-rx-amber" : "bg-brand")}
+            className={cn("h-full transition-[width,background-color] duration-500 ease-[var(--ease-smooth)] motion-reduce:transition-none", warning ? "bg-rx-amber" : "bg-brand")}
             style={{ width: `${clamped}%` }}
           />
         )}
       </div>
 
       {warning ? (
-        <p className="flex items-center gap-1.5 text-xs font-normal text-rx-amber">
+        <p aria-live="polite" className="flex items-center gap-1.5 text-xs font-normal text-rx-amber">
           <Warning size={14} weight="light" aria-hidden className="shrink-0" />
           {percent >= 100 ? "Over limit" : "Near limit"}
           <span className="font-dotmatrix text-[0.65rem]">

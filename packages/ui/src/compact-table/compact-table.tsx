@@ -7,6 +7,14 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from ".
 import { compactTableVariants, type CompactTableVariantProps } from "./compact-table.variants"
 import type { CompactTableColumn, CompactTableProps, CompactTableRow } from "./compact-table.types"
 
+function statusDotClass(content: unknown) {
+  const text = String(content).toLowerCase()
+  if (/(live|online|active|pass|healthy|ready|done)/.test(text)) return "bg-rx-emerald"
+  if (/(pause|pending|warn|queue|degrad)/.test(text)) return "bg-rx-amber"
+  if (/(fail|error|down|critical|offline)/.test(text)) return "bg-rx-rose"
+  return "bg-brand"
+}
+
 function CellValue({ column, row }: { column: CompactTableColumn; row: CompactTableRow }) {
   if (column.render) return <>{column.render(row)}</>
   const value = row[column.key]
@@ -14,6 +22,7 @@ function CellValue({ column, row }: { column: CompactTableColumn; row: CompactTa
   if (column.kind === "status") {
     return (
       <Badge variant="outline" className="font-dotmatrix">
+        <span aria-hidden className={cn("size-1.5 rounded-full", statusDotClass(content))} />
         {content}
       </Badge>
     )
@@ -68,8 +77,12 @@ function CompactTable({
               </TableCell>
             </TableRow>
           ) : (
-            rows.map((row) => (
-              <TableRow key={row.id}>
+            rows.map((row, rowIndex) => (
+              <TableRow
+                key={row.id}
+                className="s02-overlay-in motion-reduce:animate-none"
+                style={{ animationDelay: `${Math.min(rowIndex * 30, 270)}ms` }}
+              >
                 {columns.map((column) => (
                   <TableCell key={column.key} data-align={column.align} className={column.className}>
                     <CellValue column={column} row={row} />
@@ -81,7 +94,10 @@ function CompactTable({
         </TableBody>
       </Table>
       {showCount ? (
-        <p className="border-t border-border/35 px-4 py-2 font-dotmatrix text-[0.7rem] tracking-wide text-muted-foreground uppercase">
+        <p
+          key={rows.length}
+          className="s02-pop-in border-t border-border/35 px-4 py-2 font-dotmatrix text-[0.7rem] tracking-wide text-muted-foreground uppercase motion-reduce:animate-none"
+        >
           {pad(rows.length)} rows
         </p>
       ) : null}

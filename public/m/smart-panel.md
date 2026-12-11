@@ -46,6 +46,10 @@ import { SmartPanel } from "@kumi/ui/smart-panel"
 The collapse toggle is a button with `aria-expanded` and `aria-controls`.
 The meter is an announced `progressbar`. Actions and undo are native buttons.
 
+## Motion
+
+- The body collapses with a `grid-template-rows` + opacity tween (`--ease-smooth`); the applied/dismissed footer cross-fades in. All motion collapses under `prefers-reduced-motion`.
+
 ## Do / Don't
 
 - Do keep points short and actionable.

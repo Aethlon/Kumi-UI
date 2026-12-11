@@ -42,7 +42,7 @@ return (
 
 ## Motion
 
-- Static numbers; colour transitions ease with `--ease-snappy` and collapse under reduced motion.
+- Cells stagger in on mount; a value fades (`s02-overlay-in`) when it changes, e.g. on a period switch. Colour transitions ease with `--ease-snappy` and collapse under reduced motion.
 
 ## When to use
 

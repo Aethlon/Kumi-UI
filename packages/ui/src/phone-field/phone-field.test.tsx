@@ -29,6 +29,19 @@ describe("PhoneField", () => {
     )
   })
 
+  it("pops the readout, marks validity, and holds 44px targets", () => {
+    render(<PhoneField label="Mobile phone" />)
+    const trigger = screen.getByRole("combobox", { name: "Country calling code" })
+    expect(trigger.className).toContain("min-h-11")
+    expect(trigger.className).toContain("active:scale-[0.98]")
+    const input = screen.getByLabelText("Mobile phone") as HTMLInputElement
+    expect(input.className).toContain("min-h-11")
+    fireEvent.change(input, { target: { value: "4155552671" } })
+    const readout = screen.getByText(/\+1 415 555 2671/).closest('[data-slot="phone-field-readout"]') as HTMLElement
+    expect(readout).toBeTruthy()
+    expect(readout.className).toContain("s02-pop-in")
+  })
+
   it("flags too-short numbers after blur", () => {
     render(<PhoneField label="Mobile phone" />)
     const input = screen.getByLabelText("Mobile phone")

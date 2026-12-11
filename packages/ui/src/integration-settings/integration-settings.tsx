@@ -156,7 +156,7 @@ function IntegrationSettings({
       data-slot="integration-settings"
       onSubmit={handleSave}
       className={cn(
-        "flex w-full max-w-lg flex-col gap-4 rounded-2xl bg-card p-4 text-card-foreground shadow-[var(--shadow-card)]",
+        "flex w-full max-w-lg min-w-0 flex-col gap-4 rounded-2xl bg-card p-4 text-card-foreground shadow-[var(--shadow-card)] transition-colors duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none",
         className,
       )}
     >
@@ -179,7 +179,7 @@ function IntegrationSettings({
             <span
               aria-hidden
               className={cn(
-                "size-1.5 shrink-0 rounded-full",
+                "size-1.5 shrink-0 rounded-full transition-colors duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none",
                 values.enabled ? "bg-brand" : "bg-muted-foreground/50",
               )}
             />
@@ -188,7 +188,7 @@ function IntegrationSettings({
         </div>
       </div>
 
-      <div className="flex items-center justify-between gap-3 rounded-xl bg-muted/40 p-3">
+      <div className="flex items-center justify-between gap-3 rounded-xl bg-muted/40 p-3 transition-colors duration-150 ease-[var(--ease-snappy)] hover:bg-muted/60 focus-within:bg-muted/60 motion-reduce:transition-none">
         <div className="min-w-0">
           <p className="text-sm font-normal text-foreground">Enabled</p>
           <p className="text-xs font-normal text-muted-foreground">
@@ -230,7 +230,7 @@ function IntegrationSettings({
             onClick={() => setShowKey((visible) => !visible)}
             aria-label={showKey ? "Hide API key" : "Show API key"}
             aria-pressed={showKey}
-            className="shrink-0"
+            className="size-11 shrink-0 touch-manipulation transition-[background-color,color,transform] duration-150 ease-[var(--ease-snappy)] active:scale-[0.98] sm:size-9 motion-reduce:transition-none"
           >
             {showKey ? (
               <EyeSlash size={16} weight="light" />
@@ -284,24 +284,36 @@ function IntegrationSettings({
       </Field>
 
       <div className="sticky bottom-0 -mx-4 -mb-4 mt-1 flex items-center justify-between gap-3 rounded-b-2xl bg-muted/40 px-4 py-3">
-        <p className="flex items-center gap-1.5 font-dotmatrix text-[0.65rem] tracking-widest text-muted-foreground uppercase">
+        <p
+          role="status"
+          aria-live="polite"
+          className="flex items-center gap-1.5 font-dotmatrix text-[0.65rem] tracking-widest text-muted-foreground uppercase"
+        >
           {saved ? (
-            <>
+            <span key="saved" className="s02-pop-in inline-flex items-center gap-1.5 motion-reduce:animate-none">
               <Check size={14} weight="light" className="text-brand" aria-hidden />
               Saved
-            </>
+            </span>
           ) : dirty ? (
-            "Unsaved changes"
+            <span key="dirty" className="s02-pop-in inline-block motion-reduce:animate-none">
+              Unsaved changes
+            </span>
           ) : (
-            "All changes saved"
+            <span key="clean" className="inline-block">
+              All changes saved
+            </span>
           )}
         </p>
-        <Button type="submit" disabled={!dirty || saved} className="shrink-0">
+        <Button
+          type="submit"
+          disabled={!dirty || saved}
+          className="min-h-11 shrink-0 touch-manipulation transition-[background-color,color,transform] duration-150 ease-[var(--ease-snappy)] active:scale-[0.98] motion-reduce:transition-none sm:min-h-9"
+        >
           {saved ? (
-            <>
+            <span key="saved" className="s02-pop-in inline-flex items-center gap-1.5 motion-reduce:animate-none">
               <Check size={14} weight="light" aria-hidden />
               Saved
-            </>
+            </span>
           ) : (
             "Save"
           )}

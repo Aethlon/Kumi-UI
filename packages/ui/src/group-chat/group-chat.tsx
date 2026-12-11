@@ -100,7 +100,12 @@ function GroupChat({
           <span className="flex min-w-0 items-center gap-1.5">
             <span className="truncate text-base font-normal text-foreground">{children ?? name}</span>
             {safeUnread > 0 ? (
-              <Badge variant="secondary" className="font-dotmatrix shrink-0 text-rx-rose" aria-hidden>
+              <Badge
+                key={safeUnread}
+                variant="secondary"
+                className="s02-pop-in font-dotmatrix shrink-0 text-rx-rose"
+                aria-hidden
+              >
                 {safeUnread}
               </Badge>
             ) : null}
@@ -120,6 +125,7 @@ function GroupChat({
               variant="ghost"
               aria-label={`View members of ${name}`}
               onClick={onMembers}
+              className="size-11 sm:size-8"
             >
               <Users size={16} weight="light" aria-hidden />
             </Button>
@@ -131,6 +137,7 @@ function GroupChat({
               variant="ghost"
               aria-label={`Settings for ${name}`}
               onClick={onSettings}
+              className="size-11 sm:size-8"
             >
               <Gear size={16} weight="light" aria-hidden />
             </Button>

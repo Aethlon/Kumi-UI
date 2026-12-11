@@ -82,15 +82,17 @@ function DecisionCard({
       <div
         data-slot="decision-card"
         data-state={resolved.outcome}
+        data-open="true"
+        role="status"
         className={cn(
-          "flex w-full max-w-md items-center gap-2.5 rounded-xl bg-muted/40 px-3 py-2.5",
+          "s02-pop-in flex w-full max-w-md items-center gap-2.5 rounded-xl bg-muted/40 px-3 py-2.5",
           className,
         )}
       >
         {resolved.outcome === "declined" ? (
           <OctagonXIcon className="size-4 shrink-0 text-rx-rose" />
         ) : (
-          <CheckIcon className="size-4 shrink-0 text-brand" />
+          <CheckIcon className="size-4 shrink-0 text-rx-emerald" />
         )}
         <p className="min-w-0 flex-1 truncate text-sm font-normal text-muted-foreground">
           {OUTCOME_LABEL[resolved.outcome]} ·{" "}
@@ -114,7 +116,7 @@ function DecisionCard({
       data-slot="decision-card"
       data-state="pending"
       className={cn(
-        "flex w-full max-w-md flex-col gap-3 rounded-2xl bg-card p-4 shadow-[var(--shadow-card)]",
+        "s02-reveal flex w-full max-w-md flex-col gap-3 rounded-2xl bg-card p-4 shadow-[var(--shadow-card)]",
         className,
       )}
     >

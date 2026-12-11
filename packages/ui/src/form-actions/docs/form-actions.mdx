@@ -44,3 +44,7 @@ All native `<div>` attributes are forwarded.
 
 - Do put the primary action last in DOM order for `align="end"`/`"between"`.
 - Don't crowd more than three actions into the bar; move overflow elsewhere.
+
+## Motion & state
+
+The bar exposes `data-has-status` / `data-variant`, the status line tweens in with `s02-pop-in` on change (keyed by its text), and the `sticky` variant pads for the safe-area inset. Action buttons keep the shared Button press feedback and 44px coarse-pointer targets. Motion collapses under `prefers-reduced-motion`. The example autoplays a calm 2.6s cycle (fields filling, then Saved), pauses on hover/focus, and hands over permanently on first interaction.

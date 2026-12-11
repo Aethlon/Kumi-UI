@@ -49,6 +49,18 @@ describe("TimelineView", () => {
     expect(rails[0]?.className).toContain("h-full")
   })
 
+  it("gives rows a 44px target and animates the detail swap and marker", () => {
+    const { container } = render(<TimelineView events={EVENTS} defaultSelectedId="e2" />)
+    const row = screen.getByRole("button", { name: /Canary healthy/ })
+    expect(row.className).toContain("min-h-11")
+    expect(row.className).toContain("active:bg-accent")
+    const detail = container.querySelector('[data-slot="timeline-view-detail"] .s02-overlay-in')
+    expect(detail?.textContent).toContain("Canary healthy")
+    const marker = row.querySelector('[data-slot="timeline-view-marker"]')
+    expect(marker?.className).toContain("scale-110")
+    expect(marker?.className).toContain("s02-breathe")
+  })
+
   it("shows the empty message for no events", () => {
     render(<TimelineView events={[]} />)
     expect(screen.getByText("No events to show.")).toBeTruthy()

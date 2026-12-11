@@ -39,8 +39,10 @@ import { VideoScrubber } from "@kumi/ui/video-scrubber"
 
 ## Accessibility
 
-- Frames are buttons labelled by scene + time; the seek slider is labelled `Seek video` and follows the Base UI slider keyboard contract.
-- The readout is `aria-live`. Hover lift collapses under `prefers-reduced-motion`.
+- Frames are buttons labelled by scene + time (44px targets, eased hover/focus lift and press scale); the seek slider is labelled `Seek video` and follows the Base UI slider keyboard contract.
+- The readout is `aria-live` and re-pops per frame; the active frame is ringed in `--brand` and always named in words. Hover lift collapses under `prefers-reduced-motion`, where frames render at their final state.
+- Frames fade in once on mount (staggered ≤300ms total). The strip scrolls inside its container at 390px.
+- The living example steps the playhead through frames every 2.6s, pauses on hover/focus, and hands over permanently on the first seek.
 
 ## Do / Don't
 

@@ -27,3 +27,9 @@ Options are real buttons/selects with a labelled group (`radiogroup` where appli
 - Do keep a visible `label` (or `aria-label`) and the built-in focus rings.
 - Do not override with raw palette colors, `font-bold`, or glass surfaces.
 - Don't add manual replay chrome; motion is calm eased tweens only.
+
+## Interaction
+
+- Cells are 44px touch targets (\size-11\ on touch, \size-10\ on larger screens) with press feedback; the selected cell adds a hairline ring on top of its \ria-checked\ state, and the header readout pops the chosen icon beside its printed value.
+- The grid enters with \s02-list-in\ stagger and scrolls inside its own container (\overscroll-contain\) so nothing overflows at 390px.
+- The example autoplays the selection cycling star → heart → bell → calendar every 2.6s, pausing on hover/focus and handing over on interaction.

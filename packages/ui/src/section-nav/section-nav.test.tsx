@@ -38,4 +38,23 @@ describe("SectionNav", () => {
     fireEvent.click(screen.getByRole("link", { name: /Configuration/ }))
     expect(screen.getByText("SECTION / CONFIGURATION")).toBeTruthy()
   })
+
+  it("tweens the vertical brand indicator and gives links a 44px target", () => {
+    const { container } = render(<SectionNav sections={SECTIONS} />)
+    const active = screen.getByRole("link", { name: /Getting started/ })
+    expect(active.className).toContain("min-h-11")
+    expect(active.className).toContain("active:scale-[0.98]")
+    const indicator = container.querySelector('[data-state="active"]')
+    expect(indicator?.className).toContain("bg-brand")
+    expect(indicator?.className).toContain("scale-y-100")
+    expect(container.querySelector('[data-state="inactive"]')).toBeTruthy()
+  })
+
+  it("example is static under reduced motion and hands over on interaction", () => {
+    const { container } = render(<Example />)
+    const loop = container.querySelector("[data-autoplay]") as HTMLElement
+    expect(loop.getAttribute("data-autoplay")).toBe("static")
+    fireEvent.click(screen.getByRole("link", { name: /API reference/ }))
+    expect(loop.getAttribute("data-autoplay")).toBe("handed-over")
+  })
 })

@@ -28,6 +28,15 @@ describe("EcgLine", () => {
     expect(css).toContain("kumi-ecg-sweep")
   })
 
+  it("draws the base trace in once and parks the draw under reduced motion", () => {
+    const { container } = render(<EcgLine animated={false} />)
+    const base = container.querySelector("path")
+    expect(base?.className.baseVal ?? base?.getAttribute("class")).toContain("kumi-ecg-line-draw")
+    const css = container.querySelector("style")?.textContent ?? ""
+    expect(css).toContain("kumi-ecg-draw")
+    expect(css).toContain(".kumi-ecg-line-draw { animation: none;")
+  })
+
   it("applies the tone and can hide the grid", () => {
     const { container } = render(<EcgLine tone="emerald" showGrid={false} />)
     expect(container.querySelector('[data-slot="ecg-line"]')?.getAttribute("data-tone")).toBe("emerald")

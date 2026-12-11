@@ -53,20 +53,68 @@ const TRENDS: TrendPanelItem[] = [
   },
 ]
 
+const LOOP_MS = 2600
+
+/* Living demo loop: moves the row selection one step every 2.6s.
+   Hover/focus pauses it, any user interaction hands over for good, and
+   reduced motion never starts it (the first row stays selected). */
+function useLivingLoop(tick: () => void, intervalMs = LOOP_MS) {
+  const tickRef = React.useRef(tick)
+  tickRef.current = tick
+  const [engaged, setEngaged] = React.useState(false)
+  const [paused, setPaused] = React.useState(false)
+  const [reduced, setReduced] = React.useState(false)
+
+  React.useEffect(() => {
+    const query = window.matchMedia?.("(prefers-reduced-motion: reduce)")
+    if (!query) return
+    const sync = () => setReduced(query.matches)
+    sync()
+    query.addEventListener?.("change", sync)
+    return () => query.removeEventListener?.("change", sync)
+  }, [])
+
+  React.useEffect(() => {
+    if (engaged || paused || reduced) return
+    const timer = window.setInterval(() => tickRef.current(), intervalMs)
+    return () => window.clearInterval(timer)
+  }, [engaged, paused, reduced, intervalMs])
+
+  return {
+    handOver: () => setEngaged(true),
+    pauseProps: {
+      onPointerEnter: () => setPaused(true),
+      onPointerLeave: () => setPaused(false),
+      onFocusCapture: () => setPaused(true),
+      onBlurCapture: () => setPaused(false),
+      onPointerDownCapture: () => setEngaged(true),
+    },
+  }
+}
+
 export default function TrendPanelDemo() {
   const [selectedId, setSelectedId] = React.useState<string | undefined>("t1")
+  const { handOver, pauseProps } = useLivingLoop(() => {
+    setSelectedId((current) => {
+      const index = TRENDS.findIndex((item) => item.id === current)
+      return TRENDS[(index + 1) % TRENDS.length].id
+    })
+  })
   const selected = TRENDS.find((item) => item.id === selectedId)
 
   return (
-    <div className="grid w-full max-w-xl gap-3">
+    <div className="grid w-full max-w-xl gap-3" {...pauseProps}>
       <TrendPanel
         title="Trends"
         subtitle="Movement vs last week"
         trends={TRENDS}
         selectedId={selectedId}
-        onSelect={(item) => setSelectedId(item.id)}
+        onSelect={(item) => {
+          handOver()
+          setSelectedId(item.id)
+        }}
       />
-      <p className="font-dotmatrix text-[0.65rem] text-muted-foreground uppercase">
+      <p aria-live="polite" className="font-dotmatrix text-[0.65rem] text-muted-foreground uppercase tabular-nums">
         Selected: {selected ? `${selected.id} · ${selected.deltaPercent}%` : "none"}
       </p>
     </div>

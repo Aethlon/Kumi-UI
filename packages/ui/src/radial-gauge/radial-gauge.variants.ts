@@ -15,7 +15,7 @@ export const radialGaugeVariants = cva("flex w-full flex-col items-center gap-1"
 export type RadialGaugeVariantProps = VariantProps<typeof radialGaugeVariants>
 
 export const radialGaugeArcVariants = cva(
-  "transition-[stroke-dashoffset] duration-[var(--duration-layout)] ease-[var(--ease-smooth)]",
+  "transition-[stroke-dashoffset] duration-[var(--duration-layout)] ease-[var(--ease-smooth)] motion-reduce:transition-none",
   {
     variants: {
       tone: {

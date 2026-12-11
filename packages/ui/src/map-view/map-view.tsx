@@ -1,3 +1,4 @@
+import * as React from "react"
 import { Compass, MapPin as MapPinIcon } from "@phosphor-icons/react"
 
 import { cn } from "@kumi/utils"
@@ -36,23 +37,44 @@ function MapView({
   const resolvedPins = pins ?? []
   const routePoints = resolvedPins.map((pin) => `${clamp(pin.x)},${clamp(pin.y)}`).join(" ")
 
-  const renderPin = (pin: MapPin) => {
+  // Pins settle in once on mount (opacity/scale tween, staggered <= 300ms
+  // total). Final state always renders under reduced motion.
+  const [mounted, setMounted] = React.useState(false)
+  const [settled, setSettled] = React.useState(false)
+  React.useEffect(() => {
+    const start = window.setTimeout(() => setMounted(true), 0)
+    const settle = window.setTimeout(() => setSettled(true), 600)
+    return () => {
+      window.clearTimeout(start)
+      window.clearTimeout(settle)
+    }
+  }, [])
+
+  const renderPin = (pin: MapPin, index: number) => {
     const selected = selectedId === pin.id
     const interactive = Boolean(onSelect)
     const label = pin.value ? `${pin.label}, ${pin.value}` : pin.label
     const body = (
       <>
         <span
+          style={{ transitionDelay: settled ? undefined : `${Math.min(index * 40, 200)}ms` }}
           className={cn(
-            "grid size-8 place-items-center rounded-full border border-border/35 bg-card shadow-[var(--shadow-surface)] transition-[border-color,transform] duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none",
-            interactive && "group-hover:scale-105 group-focus-visible:scale-105",
+            "grid size-8 place-items-center rounded-full border border-border/35 bg-card shadow-[var(--shadow-surface)] transition-[border-color,transform,opacity] duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none",
+            mounted ? "scale-100 opacity-100" : "scale-75 opacity-0",
+            interactive && "group-hover:scale-105 group-focus-visible:scale-105 group-active:scale-95",
             selected && "border-brand ring-2 ring-brand/50",
           )}
         >
           <MapPinIcon size={16} weight="light" aria-hidden="true" className={TONE_TEXT[pin.tone ?? "brand"]} />
         </span>
         {showLabels ? (
-          <span className="flex max-w-28 items-center gap-1 truncate rounded-md border border-border/35 bg-card px-1.5 py-0.5 text-[0.65rem] font-normal text-foreground shadow-[var(--shadow-surface)]">
+          <span
+            style={{ transitionDelay: settled ? undefined : `${Math.min(index * 40, 200)}ms` }}
+            className={cn(
+              "flex max-w-28 items-center gap-1 truncate rounded-md border border-border/35 bg-card px-1.5 py-0.5 text-[0.65rem] font-normal text-foreground shadow-[var(--shadow-surface)] transition-opacity duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none",
+              mounted ? "opacity-100" : "opacity-0",
+            )}
+          >
             <span className="truncate">{pin.label}</span>
             {pin.value ? <span className="font-dotmatrix text-muted-foreground tabular-nums">{pin.value}</span> : null}
           </span>
@@ -60,7 +82,7 @@ function MapView({
       </>
     )
     const pinClass =
-      "group absolute flex -translate-x-1/2 -translate-y-1/2 flex-col items-center gap-1 focus-visible:outline-none"
+      "group absolute flex min-h-11 min-w-11 -translate-x-1/2 -translate-y-1/2 flex-col items-center justify-center gap-1 focus-visible:outline-none"
     if (interactive) {
       return (
         <button

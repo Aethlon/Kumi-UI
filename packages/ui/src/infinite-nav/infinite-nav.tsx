@@ -79,7 +79,7 @@ function InfiniteNav({
               {loading ? loadingLabel : label}
             </Button>
           ) : loading ? (
-            <span role="status" className="inline-flex items-center gap-1.5 text-sm font-normal text-muted-foreground">
+            <span role="status" className="s02-pop-in inline-flex items-center gap-1.5 text-sm font-normal text-muted-foreground motion-reduce:animate-none">
               <Loader2Icon aria-hidden className="motion-safe:animate-spin" />
               {loadingLabel}
             </span>
@@ -92,7 +92,7 @@ function InfiniteNav({
         <p
           role="status"
           data-slot="infinite-nav-end"
-          className="font-dotmatrix text-xs text-muted-foreground"
+          className="s02-pop-in font-dotmatrix text-xs text-muted-foreground motion-reduce:animate-none"
         >
           {endLabel}
         </p>

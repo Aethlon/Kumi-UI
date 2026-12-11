@@ -45,6 +45,10 @@ export default function StatDemo() {
 - prefers-reduced-motion is honoured globally, so motion collapses for users who request it.
 - Transitions are eased tweens only — never spring physics.
 
+## Interaction
+
+- The delta prints its direction as a word (increased, decreased or unchanged) beside the arrow, and the root exposes data-trend and data-live. Values count up through CountUp; reduced motion shows the final value.
+
 ## When to use
 
 - Dashboards, tables and status readouts.

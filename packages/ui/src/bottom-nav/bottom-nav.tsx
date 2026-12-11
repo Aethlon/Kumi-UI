@@ -29,7 +29,7 @@ function BottomNav({
       data-slot="bottom-nav"
       aria-label="Primary"
       className={cn(
-        "flex w-fit items-center gap-1 rounded-full bg-card p-1.5 shadow-[var(--shadow-card)]",
+        "flex w-fit max-w-full items-center gap-1 overflow-x-auto overscroll-x-contain rounded-full bg-card p-1.5 shadow-[var(--shadow-card)]",
         className,
       )}
     >
@@ -42,11 +42,12 @@ function BottomNav({
             aria-label={item.label}
             aria-current={active ? "page" : undefined}
             onClick={() => select(item.id)}
+            data-active={active || undefined}
             className={cn(
-              "inline-flex min-w-16 flex-col items-center justify-center gap-1 rounded-full px-3 py-1.5 text-[0.65rem] outline-none transition-colors duration-200 ease-[var(--ease-snappy)] focus-visible:ring-3 focus-visible:ring-ring/50 [&_svg]:size-5 [&_svg]:shrink-0",
+              "inline-flex min-h-11 min-w-16 shrink-0 flex-col items-center justify-center gap-1 rounded-full px-3 py-1.5 text-[0.65rem] outline-none transition-[background-color,color,transform] duration-150 ease-[var(--ease-snappy)] focus-visible:bg-accent/60 focus-visible:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-[0.97] motion-reduce:transition-none [&_svg]:size-5 [&_svg]:shrink-0",
               active
-                ? "bg-muted font-normal text-foreground"
-                : "font-normal text-muted-foreground hover:text-foreground",
+                ? "bg-muted font-normal text-foreground active:bg-accent"
+                : "font-normal text-muted-foreground hover:bg-muted/60 hover:text-foreground active:bg-accent active:text-foreground",
             )}
           >
             {item.icon}

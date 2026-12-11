@@ -1,6 +1,51 @@
+import * as React from "react"
+
 import { EmbeddingView } from "@kumi/ui/embedding-view"
 
 import type { EmbeddingPoint } from "../embedding-view.types"
+
+/* Living preview: a calm autoplay of the primary state change. It pauses on
+   hover/focus, hands over permanently on the first user interaction, and
+   stays static under prefers-reduced-motion. */
+function useLivingLoop(step: () => void, intervalMs = 2600) {
+  const stepRef = React.useRef(step)
+  stepRef.current = step
+  const [paused, setPaused] = React.useState(false)
+  const [engaged, setEngaged] = React.useState(false)
+  const [reduced, setReduced] = React.useState(false)
+
+  React.useEffect(() => {
+    const query = window.matchMedia?.("(prefers-reduced-motion: reduce)")
+    if (!query) return
+    const sync = () => setReduced(query.matches)
+    sync()
+    query.addEventListener?.("change", sync)
+    return () => query.removeEventListener?.("change", sync)
+  }, [])
+
+  React.useEffect(() => {
+    if (paused || engaged || reduced) return
+    const timer = window.setInterval(() => stepRef.current(), intervalMs)
+    return () => window.clearInterval(timer)
+  }, [paused, engaged, reduced, intervalMs])
+
+  const handOver = () => setEngaged(true)
+
+  return {
+    handOver,
+    loopProps: {
+      "data-autoplay": engaged ? "handed-over" : reduced ? "static" : paused ? "paused" : "on",
+      onPointerEnter: () => setPaused(true),
+      onPointerLeave: () => setPaused(false),
+      onFocusCapture: () => setPaused(true),
+      onBlurCapture: () => setPaused(false),
+      onPointerDown: handOver,
+      onKeyDown: (event: React.KeyboardEvent) => {
+        if (event.key !== "Tab") handOver()
+      },
+    },
+  }
+}
 
 const POINTS: EmbeddingPoint[] = [
   { id: "p1", label: "Password reset flow", x: -0.62, y: 0.44, cluster: "Support", tone: "sky" },
@@ -16,9 +61,23 @@ const POINTS: EmbeddingPoint[] = [
 ]
 
 export default function EmbeddingViewDemo() {
+  const [selectedId, setSelectedId] = React.useState<string | undefined>("p5")
+  const indexRef = React.useRef(4)
+  const loop = useLivingLoop(() => {
+    indexRef.current = (indexRef.current + 1) % POINTS.length
+    setSelectedId(POINTS[indexRef.current].id)
+  })
+
   return (
-    <div className="w-full max-w-lg">
-      <EmbeddingView points={POINTS} />
+    <div {...loop.loopProps} className="w-full max-w-lg">
+      <EmbeddingView
+        points={POINTS}
+        selectedId={selectedId}
+        onSelectPoint={(point) => {
+          loop.handOver()
+          setSelectedId(point.id)
+        }}
+      />
     </div>
   )
 }

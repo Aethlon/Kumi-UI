@@ -36,3 +36,32 @@ describe("TimeField", () => {
     expect(onValueChange).toHaveBeenCalledWith("09:30")
   })
 })
+
+describe("TimeField state motion", () => {
+  it("reports valid state with a popping status icon and a staged hint", () => {
+    const { container, rerender } = render(
+      <TimeField label="Start time" hint="Local time for the event." value="09:30" />,
+    )
+    expect(container.querySelector('[data-slot="time-field"]')?.getAttribute("data-state")).toBe("valid")
+    const status = container.querySelector('[data-slot="time-field-status"]')
+    expect(status?.getAttribute("data-state")).toBe("valid")
+    expect(status?.className).toContain("s02-pop-in")
+    const message = container.querySelector('[data-slot="time-field-message"]')
+    expect(message?.getAttribute("data-state")).toBe("hint")
+    expect((message as HTMLElement).style.gridTemplateRows).toBe("1fr")
+
+    rerender(<TimeField label="Start time" hint="Local time for the event." value="" />)
+    expect(container.querySelector('[data-slot="time-field"]')?.getAttribute("data-state")).toBe("idle")
+  })
+
+  it("stages the out-of-range error after blur", () => {
+    const { container } = render(<TimeField label="Start time" max="17:00" />)
+    const input = screen.getByLabelText(/Start time/)
+    fireEvent.change(input, { target: { value: "18:30" } })
+    fireEvent.blur(input)
+    expect(container.querySelector('[data-slot="time-field"]')?.getAttribute("data-state")).toBe("error")
+    expect(container.querySelector('[data-slot="time-field-message"]')?.getAttribute("data-state")).toBe("error")
+    expect(container.querySelector('[data-slot="time-field-status"]')?.getAttribute("data-state")).toBe("error")
+    expect(screen.getByRole("alert").textContent).toContain("on or before 17:00")
+  })
+})

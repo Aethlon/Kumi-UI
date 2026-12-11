@@ -28,7 +28,16 @@ function OptionCard({
       }}
       className={cn(optionCardVariants({ variant, size, selected: isSelected }), className)}
     >
-      {icon ? <span className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-muted text-foreground">{icon}</span> : null}
+      {icon ? (
+        <span
+          className={cn(
+            "flex size-9 shrink-0 items-center justify-center rounded-lg transition-colors duration-150 ease-[var(--ease-snappy)] motion-reduce:transition-none",
+            isSelected ? "bg-brand/10 text-brand" : "bg-muted text-foreground",
+          )}
+        >
+          {icon}
+        </span>
+      ) : null}
       <span className="grid min-w-0 flex-1 gap-0.5 text-left">
         <span className="text-sm font-normal text-foreground">{title}</span>
         {description ? (
@@ -37,7 +46,12 @@ function OptionCard({
       </span>
       <span className="flex shrink-0 flex-col items-end gap-1">
         {meta ? <span className="font-dotmatrix text-xs text-muted-foreground">{meta}</span> : null}
-        {isSelected ? <CheckIcon className="text-brand" /> : null}
+        <span className="sr-only">{isSelected ? "Selected" : "Not selected"}</span>
+        {isSelected ? (
+          <span key="selected" className="s02-check-pop flex" style={{ animationDuration: "200ms" }}>
+            <CheckIcon className="text-brand" aria-hidden="true" />
+          </span>
+        ) : null}
       </span>
     </Button>
   )

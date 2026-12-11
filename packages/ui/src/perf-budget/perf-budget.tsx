@@ -1,3 +1,4 @@
+import * as React from "react"
 import { ShieldCheck } from "@phosphor-icons/react"
 
 import { cn } from "@kumi/utils"
@@ -24,6 +25,13 @@ function PerfBudget({
 }: PerfBudgetProps & PerfBudgetVariantProps) {
   const format = formatValue ?? defaultFormat
   const passingCount = budgets.filter((item) => item.current <= item.budget).length
+  /* Bars grow from zero once on mount, then tween with value changes
+     (Progress indicator transition); reduced motion collapses to the end. */
+  const [mounted, setMounted] = React.useState(false)
+  React.useEffect(() => {
+    const frame = window.requestAnimationFrame(() => setMounted(true))
+    return () => window.cancelAnimationFrame(frame)
+  }, [])
 
   return (
     <div
@@ -41,8 +49,10 @@ function PerfBudget({
           />
           <span className="truncate">{title}</span>
         </p>
-        <p className="font-dotmatrix text-xs text-muted-foreground tabular-nums">
-          {passingCount}/{budgets.length} PASSING
+        <p aria-live="polite" className="font-dotmatrix text-xs text-muted-foreground tabular-nums">
+          <span key={`${passingCount}/${budgets.length}`} className="s02-pop-in inline-block motion-reduce:animate-none">
+            {passingCount}/{budgets.length} PASSING
+          </span>
         </p>
       </div>
 
@@ -51,7 +61,7 @@ function PerfBudget({
           {emptyLabel}
         </p>
       ) : (
-        <ul className="flex flex-col gap-3">
+        <ul className="s02-list-in flex flex-col gap-3 motion-reduce:animate-none">
           {budgets.map((item) => {
             const passing = item.current <= item.budget
             const percent =
@@ -84,7 +94,7 @@ function PerfBudget({
                   </Badge>
                 </div>
                 <Progress
-                  value={Math.min(100, Math.max(0, percent))}
+                  value={mounted ? Math.min(100, Math.max(0, percent)) : 0}
                   aria-label={`${item.label} uses ${percent} percent of its budget, ${passing ? "passing" : "failing"}`}
                   className={cn(
                     "motion-reduce:[&_[data-slot=progress-indicator]]:transition-none",
@@ -94,7 +104,7 @@ function PerfBudget({
                   )}
                 />
                 <p className="flex flex-wrap items-baseline justify-between gap-x-3">
-                  <span className="font-dotmatrix text-xs text-muted-foreground tabular-nums">
+                  <span key={percent} className="s02-pop-in inline-block font-dotmatrix text-xs text-muted-foreground tabular-nums motion-reduce:animate-none">
                     {percent}% USED
                   </span>
                   <span

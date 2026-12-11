@@ -6,7 +6,7 @@
   "description": "Multi-step onboarding card with inline validation and completion.",
   "category": "Forms",
   "version": "0.1.0",
-  "status": "ready",
+  "status": "stable",
   "files": [
     {
       "path": "packages/ui/src/stepper-form/stepper-form.tsx",

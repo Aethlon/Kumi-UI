@@ -23,7 +23,7 @@ export const subNavListVariants = cva(
   {
     variants: {
       size: {
-        sm: "h-9 gap-1",
+        sm: "h-9 gap-1 pointer-coarse:h-11",
         md: "h-11 gap-2",
       },
     },
@@ -32,7 +32,7 @@ export const subNavListVariants = cva(
 )
 
 export const subNavItemVariants = cva(
-  "-mb-px inline-flex shrink-0 items-center gap-1.5 border-b-2 border-transparent px-2.5 font-normal whitespace-nowrap text-muted-foreground transition-colors duration-200 ease-[var(--ease-snappy)] outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 motion-reduce:transition-none [&_svg]:pointer-events-none [&_svg]:shrink-0",
+  "-mb-px inline-flex shrink-0 items-center gap-1.5 border-b-2 border-transparent px-2.5 font-normal whitespace-nowrap text-muted-foreground transition-[color,border-color,opacity] duration-200 ease-[var(--ease-snappy)] outline-none pointer-coarse:min-h-11 hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 active:opacity-70 motion-reduce:transition-none [&_svg]:pointer-events-none [&_svg]:shrink-0",
   {
     variants: {
       active: {

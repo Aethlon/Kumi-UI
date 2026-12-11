@@ -26,11 +26,14 @@ describe("ForecastPanel", () => {
     expect(screen.getByText("No forecast intervals yet.")).toBeTruthy()
   })
 
-  it("switches horizon in the interactive example", () => {
-    render(<ForecastPanelExample />)
+  it("autoplays horizons in the example and hands over on interaction", () => {
+    const { container } = render(<ForecastPanelExample />)
     expect(screen.getByText("Mon")).toBeTruthy()
-    fireEvent.click(screen.getByRole("button", { name: "30 days" }))
-    expect(screen.getByText("Week 1")).toBeTruthy()
-    expect(screen.queryByText("Mon")).toBeNull()
+    expect(screen.getByText("HORIZON 7 DAYS")).toBeTruthy()
+    const shell = container.querySelector("[data-autoplay]")
+    expect(shell?.getAttribute("data-autoplay")).toBe("static")
+    fireEvent.pointerDown(shell as Element)
+    expect(shell?.getAttribute("data-autoplay")).toBe("handed-over")
+    expect(screen.getByText("Mon")).toBeTruthy()
   })
 })

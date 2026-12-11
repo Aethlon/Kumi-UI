@@ -1,5 +1,5 @@
 import * as React from "react"
-import { CaretDown, CaretRight } from "@phosphor-icons/react"
+import { CaretRight } from "@phosphor-icons/react"
 
 import { cn } from "@kumi/utils"
 
@@ -112,7 +112,7 @@ function CodeDiffView({
         </span>
       </div>
 
-      <div className="max-h-96 overflow-auto">
+      <div className="max-h-96 overflow-auto overscroll-contain">
         <div
           aria-label={filename ? `Diff view for ${filename}` : "Diff view"}
           className={cn("py-2 font-dotmatrix text-xs leading-relaxed", wrap ? "whitespace-pre-wrap break-all" : "whitespace-pre")}
@@ -130,15 +130,16 @@ function CodeDiffView({
                   aria-expanded={!isCollapsed}
                   onClick={() => toggleHunk(thisHunk)}
                   className={cn(
-                    "flex w-full cursor-pointer items-center gap-1.5 bg-muted/60 px-3 text-left text-muted-foreground transition-colors duration-150 ease-[var(--ease-snappy)] hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none",
+                    "flex w-full cursor-pointer items-center gap-1.5 bg-muted/60 px-3 text-left text-muted-foreground transition-[background-color,color,transform] duration-150 ease-[var(--ease-snappy)] pointer-coarse:min-h-11 hover:text-foreground focus-visible:bg-muted focus-visible:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none active:scale-[0.99] motion-reduce:transition-none",
                     compact ? "py-px" : "py-0.5",
                   )}
                 >
-                  {isCollapsed ? (
-                    <CaretRight size={12} weight="light" aria-hidden className="shrink-0" />
-                  ) : (
-                    <CaretDown size={12} weight="light" aria-hidden className="shrink-0" />
-                  )}
+                  <CaretRight
+                    size={12}
+                    weight="light"
+                    aria-hidden
+                    className={cn("shrink-0 transition-transform duration-150 ease-[var(--ease-snappy)] motion-reduce:transition-none", !isCollapsed && "rotate-90")}
+                  />
                   <span className="truncate">{row.text}</span>
                 </button>
               )
@@ -150,7 +151,7 @@ function CodeDiffView({
                 key={index}
                 data-kind={row.kind}
                 className={cn(
-                  "flex items-center gap-2 px-3 transition-colors duration-150 ease-[var(--ease-snappy)]",
+                  "s02-overlay-in flex items-center gap-2 px-3 transition-colors duration-150 ease-[var(--ease-snappy)] motion-reduce:transition-none",
                   compact ? "py-px" : "py-0.5",
                   row.kind === "add" && "bg-rx-emerald/10",
                   row.kind === "del" && "bg-rx-rose/10",
@@ -187,7 +188,7 @@ function CodeDiffView({
       <div className="flex items-center gap-3 border-t border-border/35 px-4 py-1.5 font-dotmatrix text-[0.65rem] tracking-wide text-muted-foreground">
         <span>{hunkCount} {hunkCount === 1 ? "hunk" : "hunks"}</span>
         <span aria-hidden>+{added} −{removed}</span>
-        <span className="ml-auto">{activeMode === "changes" ? `${contextCount} context hidden` : `${contextCount} context shown`}</span>
+        <span key={activeMode} className="s02-overlay-in ml-auto">{activeMode === "changes" ? `${contextCount} context hidden` : `${contextCount} context shown`}</span>
       </div>
     </div>
   )

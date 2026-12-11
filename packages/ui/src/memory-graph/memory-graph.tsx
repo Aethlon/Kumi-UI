@@ -72,15 +72,29 @@ function MemoryGraph({
   tools = [],
   agentLabel = "Agent",
   title = "Memory graph",
+  highlighted: controlledHighlighted,
+  defaultHighlighted = null,
+  onHighlightChange,
   className,
 }: {
   memories: MemoryGraphMemory[]
   tools?: MemoryGraphTool[]
   agentLabel?: string
   title?: string
+  /** Controlled highlighted node. Omit for uncontrolled (see defaultHighlighted). */
+  highlighted?: HoveredNode | null
+  defaultHighlighted?: HoveredNode | null
+  onHighlightChange?: (node: HoveredNode | null) => void
   className?: string
 }) {
-  const [hovered, setHovered] = React.useState<HoveredNode | null>(null)
+  const [internalHovered, setInternalHovered] =
+    React.useState<HoveredNode | null>(defaultHighlighted)
+  const hovered = controlledHighlighted !== undefined ? controlledHighlighted : internalHovered
+
+  function setHovered(next: HoveredNode | null) {
+    if (controlledHighlighted === undefined) setInternalHovered(next)
+    onHighlightChange?.(next)
+  }
 
   const memoryNodes = memories.map((memory, index) => {
     const angle =
@@ -156,6 +170,8 @@ function MemoryGraph({
   return (
     <div
       data-slot="memory-graph"
+      data-highlighted-kind={hovered?.kind}
+      data-highlighted-label={hovered?.label}
       className={cn(
         "flex w-full max-w-xl flex-col gap-3 rounded-2xl bg-card p-4 shadow-[var(--shadow-card)]",
         className,
@@ -181,7 +197,7 @@ function MemoryGraph({
             viewBox={`0 0 ${WIDTH} ${HEIGHT}`}
             role="img"
             aria-label={`${title}: ${memories.length} memories and ${tools.length} tools around ${agentLabel}`}
-            className="h-auto w-full"
+            className="h-auto w-full motion-safe:s02-dialog-in"
           >
             <ellipse
               cx={CENTER_X}
@@ -257,12 +273,12 @@ function MemoryGraph({
                   <circle
                     cx={link.x}
                     cy={link.y}
-                    r={10}
+                    r={16}
                     fill="transparent"
                     tabIndex={0}
                     role="button"
                     aria-label={`Tool ${link.tool.label}`}
-                    className="cursor-pointer outline-none"
+                    className="cursor-pointer outline-none focus-visible:[stroke:var(--ring)] focus-visible:[stroke-width:2px]"
                     onMouseEnter={() =>
                       setHovered({ kind: "tool", label: link.tool.label })
                     }
@@ -279,6 +295,7 @@ function MemoryGraph({
                     r={isHovered ? 6 : 4.5}
                     fill="var(--muted-foreground)"
                     pointerEvents="none"
+                    className="transition-all duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none"
                   />
                   <text
                     x={link.x + offset.dx}
@@ -314,12 +331,12 @@ function MemoryGraph({
                   <circle
                     cx={node.x}
                     cy={node.y}
-                    r={12}
+                    r={18}
                     fill="transparent"
                     tabIndex={0}
                     role="button"
                     aria-label={`Memory ${node.memory.label}${node.memory.kind ? `, ${node.memory.kind}` : ""}`}
-                    className="cursor-pointer outline-none"
+                    className="cursor-pointer outline-none focus-visible:[stroke:var(--ring)] focus-visible:[stroke-width:2px]"
                     onMouseEnter={() =>
                       setHovered({ kind: "memory", label: node.memory.label })
                     }
@@ -336,6 +353,7 @@ function MemoryGraph({
                     r={isHovered ? 8 : 6}
                     fill={color}
                     pointerEvents="none"
+                    className="transition-all duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none"
                   />
                   <text
                     x={node.x + offset.dx}
@@ -397,7 +415,7 @@ function MemoryGraph({
                   {memories.length} MEMORIES · {tools.length} TOOLS
                 </p>
                 <p className="text-xs font-normal text-muted-foreground">
-                  Hover a node to trace its links.
+                  Hover or focus a node to trace its links.
                 </p>
               </div>
             )}
@@ -409,4 +427,4 @@ function MemoryGraph({
 }
 
 export { MemoryGraph }
-export type { MemoryGraphMemory, MemoryGraphTool }
+export type { HoveredNode, MemoryGraphMemory, MemoryGraphTool }

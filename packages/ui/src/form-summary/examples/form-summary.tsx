@@ -7,9 +7,64 @@ import { Input } from "@kumi/ui/input"
 
 import { FormSummary, type FormSummaryItem } from "@kumi/ui/form-summary"
 
+type Stage = {
+  values: { name: string; email: string; password: string }
+  submitted: boolean
+}
+
+const STAGES: Stage[] = [
+  { values: { name: "", email: "", password: "" }, submitted: false },
+  { values: { name: "", email: "", password: "" }, submitted: true },
+  { values: { name: "Ada Lovelace", email: "", password: "" }, submitted: true },
+  { values: { name: "Ada Lovelace", email: "ada@example.com", password: "" }, submitted: true },
+  { values: { name: "Ada Lovelace", email: "ada@example.com", password: "correct horse" }, submitted: true },
+]
+
+/* Living preview: a calm autoplay of the primary state change (submit
+   reveals the summary, then fields fill in until it clears). It pauses
+   on hover/focus, hands over permanently on the first interaction,
+   and stays static under prefers-reduced-motion. */
+function useLivingLoop(step: () => void, intervalMs = 2600) {
+  const [paused, setPaused] = React.useState(false)
+  const [handedOver, setHandedOver] = React.useState(false)
+  const stepRef = React.useRef(step)
+  stepRef.current = step
+  const reduceMotion =
+    typeof window !== "undefined" &&
+    !!window.matchMedia?.("(prefers-reduced-motion: reduce)").matches
+
+  React.useEffect(() => {
+    if (paused || handedOver || reduceMotion) return
+    const timer = window.setInterval(() => stepRef.current(), intervalMs)
+    return () => window.clearInterval(timer)
+  }, [paused, handedOver, reduceMotion, intervalMs])
+
+  return {
+    "data-autoplay": handedOver
+      ? "handed-over"
+      : reduceMotion
+        ? "static"
+        : paused
+          ? "paused"
+          : "on",
+    onMouseEnter: () => setPaused(true),
+    onMouseLeave: () => setPaused(false),
+    onFocus: () => setPaused(true),
+    onBlur: () => setPaused(false),
+    onPointerDown: () => setHandedOver(true),
+    onKeyDown: () => setHandedOver(true),
+  }
+}
+
 export function FormSummaryExample() {
-  const [values, setValues] = React.useState({ name: "", email: "", password: "" })
+  const [values, setValues] = React.useState(STAGES[0].values)
   const [submitted, setSubmitted] = React.useState(false)
+  const stageRef = React.useRef(0)
+  const loop = useLivingLoop(() => {
+    stageRef.current = (stageRef.current + 1) % STAGES.length
+    setValues(STAGES[stageRef.current].values)
+    setSubmitted(STAGES[stageRef.current].submitted)
+  })
 
   const items: FormSummaryItem[] = []
   if (!values.name.trim()) items.push({ label: "Name", message: "is required", fieldId: "form-summary-name" })
@@ -20,6 +75,7 @@ export function FormSummaryExample() {
 
   return (
     <form
+      {...loop}
       className="grid w-full max-w-md gap-4"
       noValidate
       onSubmit={(event) => {
@@ -69,8 +125,8 @@ export function FormSummaryExample() {
         </FieldError>
       </div>
       <div className="flex flex-wrap items-center gap-2">
-        <Button type="submit">Create account</Button>
-        <span className="font-dotmatrix text-xs text-muted-foreground">
+        <Button type="submit" className="min-h-11 sm:min-h-9">Create account</Button>
+        <span aria-live="polite" className="font-dotmatrix text-xs text-muted-foreground">
           {submitted ? `${items.length} PROBLEM${items.length === 1 ? "" : "S"}` : "NOT SUBMITTED YET"}
         </span>
       </div>

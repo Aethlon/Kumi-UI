@@ -31,6 +31,7 @@ function GuidanceSlider({
   const [internal, setInternal] = React.useState(defaultValue)
   const current = value ?? internal
   const clamped = Math.max(min, Math.min(max, current))
+  const band = bandFor(clamped)
 
   function handle(next: number | readonly number[]) {
     const list = Array.isArray(next) ? next : [next]
@@ -40,7 +41,7 @@ function GuidanceSlider({
   }
 
   return (
-    <div data-slot="guidance-slider" className={cn(guidanceSliderVariants({ variant, size }), className)} {...props}>
+    <div data-slot="guidance-slider" data-disabled={disabled || undefined} className={cn(guidanceSliderVariants({ variant, size }), disabled && "opacity-60", className)} {...props}>
       <div className="flex items-baseline justify-between gap-2">
         <span className="text-sm font-normal text-foreground">{label}</span>
         <span aria-live="polite" className="font-dotmatrix text-sm text-foreground tabular-nums">{clamped.toFixed(1)}</span>
@@ -56,7 +57,19 @@ function GuidanceSlider({
       />
       <div className="flex items-center justify-between gap-2">
         <span className="font-dotmatrix text-[0.65rem] text-muted-foreground uppercase">{lowLabel}</span>
-        <span aria-live="polite" className="min-w-0 flex-1 truncate text-center text-xs font-normal text-muted-foreground">{bandFor(clamped)}</span>
+        <span className="flex min-w-0 flex-1 items-center justify-center gap-1.5">
+          <span
+            aria-hidden
+            className="size-1.5 shrink-0 rounded-full bg-brand transition-colors duration-150 ease-[var(--ease-snappy)]"
+          />
+          <span
+            key={band}
+            aria-live="polite"
+            className="s02-pop-in min-w-0 truncate text-xs font-normal text-muted-foreground motion-reduce:animate-none"
+          >
+            {band}
+          </span>
+        </span>
         <span className="font-dotmatrix text-[0.65rem] text-muted-foreground uppercase">{highLabel}</span>
       </div>
     </div>

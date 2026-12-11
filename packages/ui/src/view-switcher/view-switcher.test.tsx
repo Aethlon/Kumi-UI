@@ -34,6 +34,20 @@ describe("ViewSwitcher", () => {
     expect((grid as HTMLButtonElement).disabled).toBe(true)
   })
 
+  it("exposes the current mode on data-mode and moves it on selection", () => {
+    const { container } = render(<ViewSwitcher />)
+    const root = container.querySelector('[data-slot="view-switcher"]')
+    expect(root?.getAttribute("data-mode")).toBe("list")
+    fireEvent.click(screen.getByRole("button", { name: "Grid" }))
+    expect(root?.getAttribute("data-mode")).toBe("grid")
+  })
+
+  it("living example autoplays and stages the collection swap in", () => {
+    const { container } = render(<Example />)
+    expect(container.querySelector('[data-autoplay]')).toBeTruthy()
+    expect(container.querySelector(".s02-list-in")).toBeTruthy()
+  })
+
   it("exposes data-slot and the item label in icon-only mode", () => {
     const { container } = render(<ViewSwitcher iconOnly />)
     expect(container.querySelector('[data-slot="view-switcher"]')).toBeTruthy()

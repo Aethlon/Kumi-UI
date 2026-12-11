@@ -37,6 +37,11 @@ import { SignalChart } from "@kumi/ui/signal-chart"
 - Legend pairs every color with a word (Below / Above / threshold name).
 - Scrolls horizontally at 390px; point tweens collapse under `prefers-reduced-motion`.
 
+## Motion
+
+- The line draws once on mount (300ms `--ease-smooth` dashoffset tween); points ease with `--ease-snappy`. Nothing loops unless the data is live.
+- Under `prefers-reduced-motion` the line renders at its final state immediately.
+
 ## When to use
 
 - "Is this signal over the line?" panels.

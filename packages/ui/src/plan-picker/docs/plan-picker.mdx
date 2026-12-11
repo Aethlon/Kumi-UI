@@ -38,3 +38,9 @@ A real `radiogroup`: Tab lands on the selected plan and arrow keys rove selectio
 
 - Do keep `options` short enough to scan on a 390px viewport, or filter them.
 - Don't use this control for free-form long text; use a text field instead.
+
+## Micro-interactions
+
+- Cards are at least 44px tall, press at scale(0.99) over 150ms (`--ease-snappy`), and gain a visible ring via `focus-within` when their radio receives keyboard focus.
+- Selection tweens border/background/ring over 150ms; cards expose `data-selected`/`data-disabled`, and the polite readout ("SELECTED: PRO · $20") re-keys and pops in on every change — the brand ring is backed by `aria-checked` and the printed readout.
+- The example autoplays a calm 2.6s loop cycling Starter → Pro → Team; it pauses on hover/focus, hands over permanently on interaction, and stays static under `prefers-reduced-motion`.

@@ -40,6 +40,10 @@ All other `<div>` attributes pass to the root.
 - Closed groups unmount their content, so hidden links leave the tab order.
 - Visible `focus-visible` ring on the trigger; `Enter`/`Space` toggle natively.
 
+## Motion
+
+- The group content reveals through a `grid-template-rows: 0fr -> 1fr` tween (300ms, ease-smooth) and is inert while closed; the trigger is a 44px target with an eased press state.
+
 ## Do / Don't
 
 - Do keep one `NavGroup` per logical section of a drawer or sidebar.

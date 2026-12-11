@@ -96,6 +96,29 @@ describe("VideoPreview", () => {
     expect(screen.getByText("00:46 / 01:36")).toBeTruthy()
   })
 
+  it("gives the seek line and icon buttons 44px touch targets on touch screens", () => {
+    render(<VideoPreview title="Clip" />)
+
+    const slider = screen.getByRole("slider", { name: "Seek preview" })
+    expect(slider.className).toContain("h-11")
+    expect(screen.getByRole("button", { name: "Mute preview" }).className).toContain(
+      "size-11",
+    )
+    expect(screen.getByRole("button", { name: "Fullscreen preview" }).className).toContain(
+      "size-11",
+    )
+  })
+
+  it("starts the example in the reduced-motion static state and hands over on press", () => {
+    const { container } = render(<Example />)
+    const shell = container.querySelector("[data-autoplay]") as HTMLElement
+
+    expect(shell.getAttribute("data-autoplay")).toBe("static")
+
+    fireEvent.pointerDown(shell)
+    expect(shell.getAttribute("data-autoplay")).toBe("handed-over")
+  })
+
   it("calls onFullscreen from the fullscreen button", () => {
     const onFullscreen = vi.fn()
     render(<VideoPreview title="Clip" onFullscreen={onFullscreen} />)

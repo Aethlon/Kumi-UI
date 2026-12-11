@@ -47,6 +47,10 @@ export default function StatCardDemo() {
 - prefers-reduced-motion is honoured globally, so motion collapses for users who request it.
 - Transitions are eased tweens only — never spring physics.
 
+## Interaction
+
+- Spark bars grow from zero once on mount with a capped stagger and tween height on later point changes. Linked cards lift on hover, depress on press, and keep a visible focus ring; the delta pill prints its signed value.
+
 ## When to use
 
 - Dashboards, tables and status readouts.

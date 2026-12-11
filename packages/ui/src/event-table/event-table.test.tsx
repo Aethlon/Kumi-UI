@@ -23,6 +23,11 @@ describe("EventTable", () => {
     expect(rows[1].textContent).toContain("Release promoted")
   })
 
+  it("stages body rows in with the list entrance", () => {
+    const { container } = render(<EventTable events={EVENTS} />)
+    expect(container.querySelector('[data-slot="table-body"]')?.className).toContain("s02-list-in")
+  })
+
   it("renders the empty state with a data-slot", () => {
     const { container } = render(<EventTable />)
     expect(screen.getByText("No events.")).toBeTruthy()

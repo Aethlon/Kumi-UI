@@ -66,7 +66,7 @@ function TopicList({
       {visible.length === 0 ? (
         <p className="py-2 text-sm font-normal text-muted-foreground">{emptyLabel}</p>
       ) : (
-        <ol className="grid gap-2">
+        <ol key={sortBy} className="s02-list-in grid gap-2">
           {visible.map((topic, index) => (
             <li key={topic.id} className="flex items-start gap-2">
               <span

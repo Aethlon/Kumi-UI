@@ -32,6 +32,7 @@ describe("StopwatchCard", () => {
     fireEvent.click(screen.getByRole("button", { name: /lap/i }))
     expect(onLap).toHaveBeenCalledWith({ index: 1, elapsedMs: 1000, deltaMs: 1000 })
     expect(screen.getByText("Lap 1")).toBeTruthy()
+    expect(screen.getByRole("list", { name: "Laps" }).className).toContain("s02-list-in")
     act(() => {
       vi.advanceTimersByTime(500)
     })
@@ -55,14 +56,23 @@ describe("StopwatchCard", () => {
     expect(screen.getByText("No laps yet")).toBeTruthy()
   })
 
-  it("example renders and starts", () => {
+  it("example renders already running and counts up", () => {
     vi.useFakeTimers()
     render(<Example />)
-    fireEvent.click(screen.getByRole("button", { name: /start/i }))
+    expect(screen.getByText("RUNNING")).toBeTruthy()
+    expect(screen.getByRole("button", { name: /pause/i })).toBeTruthy()
     act(() => {
       vi.advanceTimersByTime(1_000)
     })
     expect(screen.getByText("00:01.0")).toBeTruthy()
+  })
+
+  it("running badge carries a breathing dot beside the printed word", () => {
+    const { container } = render(<StopwatchCard label="Build" defaultRunning />)
+    const badge = screen.getByText("RUNNING")
+    expect(badge.className).toContain("transition-colors")
+    expect(badge.querySelector(".s02-breathe")).toBeTruthy()
+    expect(container.querySelector('[data-slot="stopwatch-card"]')?.getAttribute("data-running")).toBe("true")
   })
 
   it("cleans up its interval on unmount", () => {

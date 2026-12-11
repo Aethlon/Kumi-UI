@@ -198,7 +198,7 @@ function EmbedCard({
             size="icon-sm"
             aria-label={`Open ${link.title}`}
             onClick={() => onOpen(link)}
-            className="text-muted-foreground hover:text-foreground"
+            className="text-muted-foreground transition-colors duration-150 ease-[var(--ease-snappy)] motion-reduce:transition-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-[0.98] pointer-coarse:min-h-11 pointer-coarse:min-w-11"
           >
             <ArrowSquareOut size={14} weight="light" aria-hidden />
           </Button>
@@ -208,7 +208,7 @@ function EmbedCard({
             size="icon-sm"
             aria-label={`Open ${link.title} in a new tab`}
             render={<a href={link.url} target="_blank" rel="noreferrer" />}
-            className="text-muted-foreground hover:text-foreground"
+            className="text-muted-foreground transition-colors duration-150 ease-[var(--ease-snappy)] motion-reduce:transition-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-[0.98] pointer-coarse:min-h-11 pointer-coarse:min-w-11"
           >
             <ArrowSquareOut size={14} weight="light" aria-hidden />
           </Button>
@@ -224,12 +224,14 @@ function EmbedCard({
             }
             onClick={handleCopy}
             className={cn(
-              "w-20 justify-center text-xs text-muted-foreground hover:text-foreground",
+              "w-20 justify-center text-xs text-muted-foreground transition-[background-color,color,transform] duration-150 ease-[var(--ease-snappy)] motion-reduce:transition-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-[0.98] pointer-coarse:min-h-11",
               copied && "text-brand hover:text-brand"
             )}
           >
             {copied ? (
-              <Check size={14} weight="light" aria-hidden className="text-brand" />
+              <span key="copied" className="s02-check-pop flex" style={{ animationDuration: "200ms" }}>
+                <Check size={14} weight="light" aria-hidden className="text-brand" />
+              </span>
             ) : (
               <Copy size={14} weight="light" aria-hidden />
             )}

@@ -49,7 +49,7 @@ function BenchmarkTable({
     >
       <div className="flex flex-wrap items-center justify-between gap-2">
         <p className="flex min-w-0 items-center gap-2 text-sm font-normal text-foreground">
-          <ChartBar size={16} weight="light" aria-hidden="true" className="shrink-0 text-brand" />
+          <ChartBar size={16} weight="light" aria-hidden="true" className="shrink-0 text-muted-foreground" />
           <span className="truncate">{title}</span>
         </p>
         <p className="font-dotmatrix text-xs text-muted-foreground tabular-nums">
@@ -62,7 +62,7 @@ function BenchmarkTable({
           {emptyLabel}
         </p>
       ) : (
-        <div className="overflow-x-auto rounded-lg border border-border/35">
+        <div className="s02-overlay-in overflow-x-auto overscroll-contain rounded-lg border border-border/35">
           <table aria-label={title} className="w-full min-w-[420px] border-collapse text-left text-sm">
             <thead>
               <tr className="border-b border-border/35 bg-muted/40">
@@ -97,9 +97,10 @@ function BenchmarkTable({
                   <tr
                     key={run.id}
                     data-run={run.id}
+                    data-status={status}
                     data-baseline={isBaseline || undefined}
                     className={cn(
-                      "border-b border-border/35 last:border-b-0",
+                      "border-b border-border/35 transition-colors duration-150 ease-[var(--ease-snappy)] motion-reduce:transition-none last:border-b-0",
                       isBaseline && "bg-muted/60",
                     )}
                   >
@@ -131,8 +132,9 @@ function BenchmarkTable({
                     })}
                     <td className="px-3 py-2 text-right align-top">
                       <Badge
+                        key={status}
                         variant="outline"
-                        className={cn("font-dotmatrix text-xs", STATUS_TONE[status])}
+                        className={cn("s02-overlay-in font-dotmatrix text-xs transition-colors duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none", STATUS_TONE[status])}
                       >
                         {STATUS_LABEL[status]}
                       </Badge>

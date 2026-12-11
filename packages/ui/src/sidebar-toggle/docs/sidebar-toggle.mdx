@@ -36,3 +36,8 @@ Enter/Space activation. Icon swaps between open/closed panel glyphs.
 
 - Do pair with `controlsId` pointing at the sidebar region.
 - Don't use it for disclosure sections — use CollapseToggle there.
+
+
+## Motion and touch
+
+The icon crossfades on toggle with an eased opacity/transform tween; aria-expanded and data-expanded track state.

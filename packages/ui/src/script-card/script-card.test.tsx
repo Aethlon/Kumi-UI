@@ -25,6 +25,16 @@ describe("ScriptCard", () => {
     expect(screen.getByText("Draft")).toBeTruthy()
   })
 
+  it("marks the status pill and staggers dialogue lines in", () => {
+    const { container } = render(<Example />)
+    expect(container.querySelector('[data-slot="script-card-status"]')?.textContent).toContain(
+      "In review",
+    )
+    expect(
+      container.querySelector('[data-slot="script-card-lines"]')?.className,
+    ).toContain("s02-list-in")
+  })
+
   it("advances status from the example action", () => {
     const { container } = render(<Example />)
     fireEvent.click(screen.getByRole("button", { name: /advance status/i }))

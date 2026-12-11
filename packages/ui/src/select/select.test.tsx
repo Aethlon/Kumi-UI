@@ -39,6 +39,7 @@ describe("select", () => {
   it("renders its canonical example", () => {
     const { container } = render(<Story />)
     expect(container).toBeTruthy()
+    expect(container.querySelector("[data-autoplay]")).toBeTruthy()
   })
 
   it("keeps aria references resolvable", () => {
@@ -63,6 +64,7 @@ describe("Select micro-interactions", () => {
     const trigger = container.querySelector('[data-slot="select-trigger"]') as HTMLElement
     expect(trigger.className).toContain("active:scale-[0.98]")
     expect(trigger.className).toContain("min-h-11")
+    expect(trigger.className).toContain("focus-visible:ring-3")
     expect(trigger.getAttribute("data-shaking")).toBeNull()
 
     rerender(<KeyedSelect invalid />)
@@ -89,6 +91,10 @@ describe("Select micro-interactions", () => {
     const hourly = screen.getByRole("option", { name: "Hourly" })
     expect(hourly.className).toContain("active:scale-[0.98]")
     expect(hourly.className).toContain("min-h-11")
+    const popup = document.querySelector('[data-slot="select-content"]')
+    expect(popup?.className).toContain("max-w-[calc(100vw-1.5rem)]")
+    expect(popup?.className).toContain("data-open:s02-menu-in")
+    expect(popup?.className).toContain("data-closed:s02-menu-out")
     const indicator = hourly.querySelector("span.absolute") as HTMLElement | null
     // The check indicator carries the 250ms draw/pop timing.
     const checkSpan = Array.from(hourly.querySelectorAll("span")).find(

@@ -14,6 +14,27 @@ function advance(ms: number) {
   })
 }
 
+
+/* jsdom's setup reports reduced motion; these tests exercise the live loop. */
+function allowMotion() {
+  const original = window.matchMedia
+  Object.defineProperty(window, "matchMedia", {
+    configurable: true,
+    writable: true,
+    value: (query: string) => ({
+      matches: false,
+      media: query,
+      onchange: null,
+      addListener: () => {},
+      removeListener: () => {},
+      addEventListener: () => {},
+      removeEventListener: () => {},
+      dispatchEvent: () => false,
+    }),
+  })
+  return () =>
+    Object.defineProperty(window, "matchMedia", { configurable: true, writable: true, value: original })
+}
 describe("TimerDisplay", () => {
   it("starts, ticks in centiseconds, pauses, and resets", () => {
     vi.useFakeTimers()
@@ -57,9 +78,29 @@ describe("TimerDisplay", () => {
     expect(screen.getByText("01:05")).toBeTruthy()
   })
 
-  it("example renders the stopwatch controls", () => {
+  it("example autostarts counting and stays user-driven after Pause", () => {
+    vi.useFakeTimers()
+    const restoreMotion = allowMotion()
+    vi.setSystemTime(new Date("2026-01-15T08:00:00Z"))
     render(<Example />)
-    expect(screen.getByRole("button", { name: /start timer/i })).toBeTruthy()
+    expect(screen.getByRole("button", { name: /pause timer/i })).toBeTruthy()
     expect(screen.getByRole("button", { name: /reset timer/i })).toBeTruthy()
+
+    advance(1_000)
+    expect(screen.getByText("00:01.00")).toBeTruthy()
+
+    fireEvent.click(screen.getByRole("button", { name: /pause timer/i }))
+    expect(screen.getByRole("button", { name: /start timer/i })).toBeTruthy()
+    advance(1_000)
+    expect(screen.getByText("00:01.00")).toBeTruthy()
+    restoreMotion()
+  })
+
+  it("gives the controls 44px press targets", () => {
+    render(<TimerDisplay label="Session" />)
+    const startButton = screen.getByRole("button", { name: /start timer/i })
+    expect(startButton.className).toContain("min-h-11")
+    expect(startButton.className).toContain("active:scale-[0.98]")
+    expect(startButton.className).toContain("focus-visible:ring-3")
   })
 })

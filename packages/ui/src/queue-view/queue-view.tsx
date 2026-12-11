@@ -55,7 +55,7 @@ function QueueView({
           {emptyLabel}
         </p>
       ) : (
-        <ul className="flex flex-col gap-2">
+        <ul className="s02-list-in flex flex-col gap-2">
           {queues.map((queue) => {
             const status: QueueViewStatus =
               queue.status ?? (queue.depth > 0 ? "running" : "idle")
@@ -92,6 +92,7 @@ function QueueView({
                       type="button"
                       size="xs"
                       variant="ghost"
+                      className="min-h-11 px-2.5"
                       disabled={queue.depth <= 0}
                       aria-label={`Drain ${queue.name}`}
                       onClick={() => onDrain(queue.id)}

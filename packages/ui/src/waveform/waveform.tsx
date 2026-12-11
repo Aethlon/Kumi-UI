@@ -85,7 +85,7 @@ function Waveform({
           aria-label={playing ? "Pause waveform" : "Play waveform"}
           aria-pressed={playing || undefined}
           onClick={togglePlaying}
-          className="shrink-0"
+          className="min-h-11 min-w-11 shrink-0 active:scale-[0.98] motion-reduce:active:scale-100"
         >
           {playing ? <Pause size={16} weight="light" aria-hidden /> : <Play size={16} weight="light" aria-hidden />}
         </Button>
@@ -95,7 +95,13 @@ function Waveform({
             role="group"
             aria-label={label}
             data-slot="waveform-bars"
-            className={cn("relative flex w-full min-w-0 items-center gap-[3px]", barHeight)}
+            data-progress={progress.toFixed(3)}
+            onMouseLeave={() => setHovered(null)}
+            data-playing={playing || undefined}
+            className={cn(
+              "relative flex w-full min-w-0 items-center gap-[3px] motion-safe:[animation:s02-fade-in_240ms_var(--ease-smooth)_both] motion-reduce:animate-none",
+              barHeight,
+            )}
           >
             {bars.map((value, index) => {
               const barProgress = bars.length > 1 ? index / (bars.length - 1) : 0
@@ -121,13 +127,15 @@ function Waveform({
                   }}
                   onBlur={() => setHovered(null)}
                   onClick={() => setProgress(barProgress, index)}
-                  className="flex h-full min-w-0 flex-1 items-center justify-center rounded-sm bg-transparent transition-opacity duration-150 ease-[var(--ease-snappy)] hover:opacity-80 focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none"
+                  className="flex h-full min-h-11 min-w-0 flex-1 items-center justify-center rounded-sm bg-transparent transition-opacity duration-150 ease-[var(--ease-snappy)] hover:opacity-80 focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none active:scale-[0.98] motion-reduce:active:scale-100"
                 >
                   <span
                     aria-hidden
+                    data-hovered={hovered === index || undefined}
                     className={cn(
-                      "w-full max-w-2 rounded-full transition-colors duration-200 ease-[var(--ease-snappy)]",
+                      "w-full max-w-2 rounded-full transition-[background-color,transform] duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none",
                       played ? "bg-brand" : "bg-muted-foreground/35",
+                      hovered === index && (played ? "scale-y-110 bg-brand" : "scale-y-110 bg-foreground/70"),
                       playing && played && "s02-breathe",
                     )}
                     style={{ height: `${Math.max(10, value * 92)}%`, animationDelay: playing ? `${index * 60}ms` : undefined }}

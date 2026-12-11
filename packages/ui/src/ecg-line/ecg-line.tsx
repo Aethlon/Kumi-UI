@@ -16,7 +16,9 @@ const TONE_STROKE: Record<EcgLineTone, string> = {
 const SWEEP_CSS = `
 @keyframes kumi-ecg-sweep { from { stroke-dashoffset: 0; } to { stroke-dashoffset: -100; } }
 .kumi-ecg-line-sweep { stroke-dasharray: 26 74; animation: kumi-ecg-sweep 2.8s linear infinite; }
-@media (prefers-reduced-motion: reduce) { .kumi-ecg-line-sweep { animation: none; } }
+@keyframes kumi-ecg-draw { from { stroke-dashoffset: 100; } to { stroke-dashoffset: 0; } }
+.kumi-ecg-line-draw { stroke-dasharray: 100; animation: kumi-ecg-draw 0.8s var(--ease-smooth, ease-out) both; }
+@media (prefers-reduced-motion: reduce) { .kumi-ecg-line-sweep { animation: none; } .kumi-ecg-line-draw { animation: none; stroke-dasharray: none; } }
 `
 
 const WIDTH = 300
@@ -100,6 +102,8 @@ function EcgLine({
           strokeLinejoin="round"
           strokeLinecap="round"
           vectorEffect="non-scaling-stroke"
+          pathLength={100}
+          className="kumi-ecg-line-draw"
           opacity={sweep ? 0.35 : 1}
         />
         {sweep ? (

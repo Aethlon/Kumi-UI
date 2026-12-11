@@ -66,7 +66,10 @@ function FeatureFlagCard({
             size={18}
             weight="light"
             aria-hidden
-            className={cn("mt-0.5 shrink-0", isEnabled ? "text-rx-emerald" : "text-muted-foreground")}
+            className={cn(
+              "mt-0.5 shrink-0 transition-colors duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none",
+              isEnabled ? "text-rx-emerald" : "text-muted-foreground",
+            )}
           />
           <div className="min-w-0">
             <p className="truncate text-sm font-normal text-foreground">{name}</p>
@@ -92,7 +95,7 @@ function FeatureFlagCard({
           {envState.map((entry) => (
             <div
               key={entry.env}
-              className="flex min-w-0 items-center justify-between gap-3 rounded-lg border border-border/35 bg-muted/30 px-3 py-2"
+              className="flex min-w-0 items-center justify-between gap-3 rounded-lg border border-border/35 bg-muted/30 px-3 py-2 transition-colors duration-150 ease-[var(--ease-snappy)] hover:bg-muted/60 focus-within:bg-muted/60 motion-reduce:transition-none"
             >
               <div className="flex min-w-0 items-center gap-2">
                 <Badge
@@ -105,14 +108,17 @@ function FeatureFlagCard({
                   <span
                     aria-hidden
                     className={cn(
-                      "size-1.5 rounded-full",
+                      "size-1.5 rounded-full transition-colors duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none",
                       entry.enabled ? "bg-rx-emerald" : "bg-muted-foreground/50",
                     )}
                   />
                   <span className="font-dotmatrix text-[0.65rem] leading-none">{entry.env}</span>
                 </Badge>
                 {entry.rollout !== undefined ? (
-                  <span className="font-dotmatrix text-xs whitespace-nowrap text-muted-foreground tabular-nums">
+                  <span
+                    key={entry.enabled ? entry.rollout : 0}
+                    className="s02-pop-in inline-block font-dotmatrix text-xs whitespace-nowrap text-muted-foreground tabular-nums motion-reduce:animate-none"
+                  >
                     {entry.enabled ? `${entry.rollout}%` : "0%"}
                   </span>
                 ) : null}
@@ -131,7 +137,9 @@ function FeatureFlagCard({
       )}
 
       <p aria-live="polite" className="font-dotmatrix text-xs text-muted-foreground tabular-nums">
-        {isEnabled ? "ACTIVE" : "DISABLED"} / {onCount}/{envState.length} ENVS ON
+        <span key={`${isEnabled}-${onCount}`} className="s02-pop-in inline-block motion-reduce:animate-none">
+          {isEnabled ? "ACTIVE" : "DISABLED"} / {onCount}/{envState.length} ENVS ON
+        </span>
       </p>
     </div>
   )

@@ -48,6 +48,15 @@ describe("EditableGrid", () => {
     expect(onSave).not.toHaveBeenCalled()
   })
 
+  it("marks the editing row and gives row actions a 44px target", () => {
+    const { container } = render(<EditableGrid columns={COLUMNS} rows={ROWS} />)
+    const edit = screen.getByRole("button", { name: "Edit row r1" })
+    expect(edit.className).toContain("min-h-11")
+    fireEvent.click(edit)
+    expect(container.querySelector('[data-editing="true"]')).toBeTruthy()
+    expect(screen.getByRole("button", { name: /Save/ }).className).toContain("min-h-11")
+  })
+
   it("renders the empty state in a data-slot wrapper", () => {
     const { container } = render(<EditableGrid columns={COLUMNS} rows={[]} />)
     expect(screen.getByText("No rows.")).toBeTruthy()

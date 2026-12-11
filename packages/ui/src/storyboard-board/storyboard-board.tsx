@@ -85,7 +85,7 @@ function StoryboardBoard({
           </span>
           <span className="truncate text-sm font-normal text-foreground">{title}</span>
         </span>
-        <span className="flex items-center gap-1.5">
+        <span aria-live="polite" className="flex items-center gap-1.5">
           <Badge variant="outline" className="font-dotmatrix">
             {currentShots.length} {currentShots.length === 1 ? "SHOT" : "SHOTS"}
           </Badge>
@@ -99,7 +99,7 @@ function StoryboardBoard({
 
       <div
         data-slot="storyboard-board-track"
-        className="mt-3 flex snap-x snap-mandatory items-stretch gap-2 overflow-x-auto pb-2"
+        className="s02-list-in mt-3 flex snap-x snap-mandatory items-stretch gap-2 overflow-x-auto overscroll-contain pb-2"
       >
         {currentShots.map((shot, index) => {
           const selected = currentSelected === shot.id
@@ -167,7 +167,7 @@ function StoryboardBoard({
             type="button"
             data-slot="storyboard-add-shot"
             onClick={addShot}
-            className="flex w-40 shrink-0 snap-start flex-col items-center justify-center gap-1.5 self-stretch rounded-xl border border-dashed border-border/60 bg-transparent px-3 py-6 text-muted-foreground transition-[border-color,color,background-color,transform] duration-200 ease-[var(--ease-snappy)] outline-none hover:border-brand hover:bg-brand/5 hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 motion-reduce:transform-none sm:w-44"
+            className="flex min-h-11 w-40 shrink-0 snap-start flex-col items-center justify-center gap-1.5 self-stretch rounded-xl border border-dashed border-border/60 bg-transparent px-3 py-6 text-muted-foreground transition-[border-color,color,background-color,transform] duration-200 ease-[var(--ease-snappy)] outline-none hover:border-brand hover:bg-brand/5 hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-[0.98] motion-reduce:transform-none motion-reduce:active:scale-100 sm:w-44"
           >
             <Plus size={20} weight="light" aria-hidden />
             <span className="text-sm font-normal">Add shot</span>

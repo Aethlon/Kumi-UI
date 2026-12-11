@@ -41,8 +41,10 @@ Native input attributes (`id`, `name`, `disabled`, `placeholder`, `autoComplete`
 
 ## Motion
 
-- Hover/focus background transitions use `duration-200` with `var(--ease-snappy)`; the valid-state icon uses the token `s02-pop-in` keyframe.
-- No layout shift on state change beyond the hint/error line the consumer opts into.
+- Hover/focus background transitions use `duration-200` with `var(--ease-snappy)`; the valid/error icons pop in with the token `s02-pop-in` keyframe on every state change.
+- The hint/error line reveals with a staged `grid-template-rows: 0fr → 1fr` + opacity tween (`--ease-smooth`, 200ms) instead of snapping in.
+- Entering the error state shakes the field exactly once (≤4px, ~200ms, never loops; skipped under reduced motion). The field itself is a 44px touch target on small screens.
+- The example is a living demo: a deterministic ~2.6s loop through empty → invalid → valid states that pauses on hover/focus, hands over permanently on the first keystroke, and stays static under reduced motion.
 
 ## When to use
 

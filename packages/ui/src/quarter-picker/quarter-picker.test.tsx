@@ -30,6 +30,20 @@ describe("QuarterPicker", () => {
     expect(onValueChange).toHaveBeenCalledWith({ year: 2026, quarter: 3 })
   })
 
+  it("marks the active quarter, presses at 44px on coarse pointers, and animates the readout", () => {
+    render(<QuarterPicker label="Quarter" defaultValue={{ year: 2026, quarter: 2 }} />)
+    const active = screen.getByRole("radio", { name: /Q2 2026/ })
+    expect(active.getAttribute("data-active")).toBe("true")
+    expect(active.className).toContain("active:scale-[0.98]")
+    expect(active.className).toContain("min-h-11")
+    expect(screen.getByRole("radio", { name: /Q1 2026/ }).getAttribute("data-active")).toBeNull()
+    const nav = screen.getByRole("button", { name: "Next quarter" })
+    expect(nav.className).toContain("pointer-coarse:min-h-11")
+    expect(nav.className).toContain("pointer-coarse:min-w-11")
+    expect(nav.className).toContain("focus-visible:bg-accent")
+    expect(screen.getByText("2026 · Q2").parentElement?.className).toContain("s02-list-in")
+  })
+
   it("blocks selection while disabled", () => {
     const onValueChange = vi.fn()
     render(<QuarterPicker label="Quarter" defaultValue={{ year: 2026, quarter: 2 }} disabled onValueChange={onValueChange} />)

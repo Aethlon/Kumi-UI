@@ -39,6 +39,7 @@ import { AuditCardPro } from "@kumi/ui/audit-card-pro"
 - The verify control is a toggle button (`aria-pressed`); state is announced via a polite live region.
 - Hash and timestamp are text, so they survive copying and screen readers; icons are decorative.
 - Focus rings follow the library standard; motion respects `prefers-reduced-motion`.
+- Verifying tweens the status badge, pops the emerald check, and fades the CHAIN INTACT readout in; the verify control is at least 44px tall on touch widths.
 
 ## When to use
 

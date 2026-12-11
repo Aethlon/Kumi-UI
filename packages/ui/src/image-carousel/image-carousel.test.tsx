@@ -25,6 +25,11 @@ describe("image-carousel", () => {
     expect(screen.getByText("1 / 2")).toBeTruthy()
   })
 
+  it("wraps a negative controlled index to the last slide", () => {
+    render(<ImageCarousel images={IMAGES} index={-1} />)
+    expect(screen.getByText("2 / 2")).toBeTruthy()
+  })
+
   it("responds to arrow keys on the region", () => {
     render(<ImageCarousel images={IMAGES} />)
     const region = screen.getByRole("region", { name: "Image carousel" })

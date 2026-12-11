@@ -29,6 +29,14 @@ describe("ReviewCard", () => {
     expect(screen.getByText("comment")).toBeTruthy()
   })
 
+  it("example verdict buttons are 44px targets with press feedback", () => {
+    render(<ReviewCardExample />)
+    const approve = screen.getByRole("button", { name: "Approve" })
+    expect(approve.className).toContain("min-h-11")
+    expect(approve.className).toContain("active:scale-[0.98]")
+    expect(approve.className).toContain("focus-visible:bg-accent")
+  })
+
   it("switches verdict pill from the interactive example", () => {
     render(<ReviewCardExample />)
     expect(screen.getByText("Changes requested")).toBeTruthy()

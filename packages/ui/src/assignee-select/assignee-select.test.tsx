@@ -25,4 +25,18 @@ describe("AssigneeSelect", () => {
     render(<AssigneeSelect label="Assignee" placeholder="Pick one" />)
     expect(screen.getByText("Pick one")).toBeTruthy()
   })
+
+  it("prints the presence word in the list and stages the readout on select", async () => {
+    render(<AssigneeSelect label="Assignee" defaultValue="ava-chen" />)
+    const readout = screen.getByText(/AVA CHEN \/ ONLINE/)
+    expect(readout.className).toContain("s02-pop-in")
+    expect(readout.querySelector(".bg-rx-emerald")).toBeTruthy()
+
+    fireEvent.click(screen.getByRole("combobox", { name: "Assignee" }))
+    const option = await screen.findByRole("option", { name: /Priya Nair/ })
+    // Presence is never colour alone: the word is in the option for AT.
+    expect(option.textContent).toContain("away")
+    expect(option.className).toContain("data-highlighted:bg-accent")
+    expect(option.className).toContain("data-highlighted:translate-x-0.5")
+  })
 })

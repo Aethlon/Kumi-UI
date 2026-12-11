@@ -1,10 +1,11 @@
 /* Generated smoke test: renders the canonical example from ./examples in
    jsdom and checks that its aria references resolve. Regenerate with
    node tooling/scripts/generate-contract-modules.mjs. */
-import { render } from "@testing-library/react"
-import { describe, expect, it } from "vitest"
+import { fireEvent, render, screen } from "@testing-library/react"
+import { describe, expect, it, vi } from "vitest"
 
 import Example from "./examples/table"
+import { Table, TableBody, TableCell, TableRow } from "./table"
 
 const Story = () => <Example />
 
@@ -26,5 +27,38 @@ describe("table", () => {
         }
       }
     }
+  })
+
+  it("marks clickable rows as interactive with a press tint", () => {
+    const onClick = vi.fn()
+    const { container } = render(
+      <Table>
+        <TableBody>
+          <TableRow onClick={onClick}>
+            <TableCell>Clickable</TableCell>
+          </TableRow>
+          <TableRow>
+            <TableCell>Static</TableCell>
+          </TableRow>
+        </TableBody>
+      </Table>,
+    )
+    const rows = container.querySelectorAll('[data-slot="table-row"]')
+    expect(rows[0]?.getAttribute("data-interactive")).toBe("true")
+    expect(rows[0]?.className).toContain("cursor-pointer")
+    expect(rows[0]?.className).toContain("active:bg-accent/60")
+    expect(rows[1]?.getAttribute("data-interactive")).toBeNull()
+    fireEvent.click(rows[0] as Element)
+    expect(onClick).toHaveBeenCalledTimes(1)
+  })
+
+  it("selects a relay row in the living example", () => {
+    const { container } = render(<Story />)
+    expect(container.querySelector("[data-autoplay]")).toBeTruthy()
+    const row = screen.getByText("Lathe spindle").closest("tr")
+    expect(row?.getAttribute("data-state")).toBeNull()
+    fireEvent.click(row as Element)
+    expect(row?.getAttribute("data-state")).toBe("selected")
+    expect(container.textContent).toContain("SELECTED USR-2291")
   })
 })

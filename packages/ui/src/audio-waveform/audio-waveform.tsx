@@ -16,21 +16,25 @@ function AudioWaveform({
   return (
     <div
       data-slot="audio-waveform"
+      data-playing={playing || undefined}
       role="img"
-      aria-label={label}
-      className={cn("flex h-16 w-full max-w-md items-center gap-1", className)}
+      aria-label={`${label}, ${playing ? "playing" : "paused"}`}
+      className={cn(
+        "s02-pop-in flex h-16 w-full max-w-md items-center gap-1 motion-reduce:animate-none",
+        className,
+      )}
     >
       {data.map((value, index) => (
         <span
           key={index}
           aria-hidden
           className={cn(
-            "w-1.5 shrink-0 rounded-full",
+            "w-1.5 shrink-0 rounded-full transition-[height] duration-300 ease-[var(--ease-smooth)] motion-reduce:transition-none",
             playing ? "s02-breathe bg-brand" : "bg-muted-foreground/60",
           )}
           style={{
             height: `${Math.max(8, (value / max) * 100)}%`,
-            animationDelay: playing ? `${index * 90}ms` : undefined,
+            animationDelay: playing ? `${(index % 8) * 90}ms` : undefined,
           }}
         />
       ))}

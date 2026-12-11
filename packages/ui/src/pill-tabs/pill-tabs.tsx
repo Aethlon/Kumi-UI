@@ -44,7 +44,13 @@ function PillTabsTrigger({ className, size, ...props }: PillTabsTriggerProps) {
 }
 
 function PillTabsContent({ className, ...props }: PillTabsContentProps) {
-  return <TabsContent data-slot="pill-tabs-content" className={className} {...props} />
+  return (
+    <TabsContent
+      data-slot="pill-tabs-content"
+      className={cn("s02-list-in", className)}
+      {...props}
+    />
+  )
 }
 
 export { PillTabs, PillTabsList, PillTabsTrigger, PillTabsContent }

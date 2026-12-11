@@ -9,7 +9,7 @@
   "status": "stable",
   "files": [
     {
-      "path": "packages/ui/src/intelligence/context-compaction/context-compaction.tsx",
+      "path": "packages/ui/src/context-compaction/context-compaction.tsx",
       "type": "registry:ui"
     }
   ],

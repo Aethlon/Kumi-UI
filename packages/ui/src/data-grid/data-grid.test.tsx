@@ -42,4 +42,14 @@ describe("DataGrid", () => {
     expect(screen.getByText("No rows.")).toBeTruthy()
     expect(container.querySelector('[data-slot="data-grid"]')).toBeTruthy()
   })
+
+  it("gives editable cells a 44px touch target and marks the editing row", () => {
+    const { container } = render(<DataGrid columns={COLUMNS} rows={ROWS} />)
+    const button = screen.getByRole("button", { name: "Edit Status for row r1" })
+    expect(button.className).toContain("min-h-11")
+    expect(button.className).toContain("active:bg-accent")
+    fireEvent.click(button)
+    expect(container.querySelector('[data-editing="true"]')).toBeTruthy()
+    expect(screen.getByLabelText("Edit Status for row r1")).toBeTruthy()
+  })
 })

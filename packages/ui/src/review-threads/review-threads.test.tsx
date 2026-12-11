@@ -31,6 +31,17 @@ describe("ReviewThreads", () => {
     expect(screen.getByText(/No review threads yet/)).toBeTruthy()
   })
 
+  it("resolve toggle is a 44px press target with a resolved state", () => {
+    const { container } = render(<ReviewThreads threads={THREADS} />)
+    const button = screen.getByRole("button", { name: "Resolve thread by Priya Nair" })
+    expect(button.className).toContain("min-h-11")
+    expect(button.className).toContain("active:scale-[0.98]")
+    expect(button.className).toContain("focus-visible:bg-accent")
+    fireEvent.click(button)
+    expect(container.querySelector('[data-resolved="true"]')).toBeTruthy()
+    expect(screen.getByText("Resolved")).toBeTruthy()
+  })
+
   it("toggles resolve state from the interactive example", () => {
     render(<ReviewThreadsExample />)
     const button = screen.getByRole("button", { name: "Resolve thread by Priya Nair" })

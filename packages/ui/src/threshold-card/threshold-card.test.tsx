@@ -20,8 +20,25 @@ describe("ThresholdCard", () => {
 
   it("reads within limit below the threshold", () => {
     render(<ThresholdCard value={500} threshold={800} unit="ms" />)
-    expect(screen.getByText("WITHIN LIMIT")).toBeTruthy()
+    const badge = screen.getByText("WITHIN LIMIT")
+    expect(badge).toBeTruthy()
+    expect(badge.className).toContain("text-rx-emerald")
     expect(screen.getByText(/300 MS FROM LIMIT/)).toBeTruthy()
+  })
+
+  it("stepper targets are 44px in the example", () => {
+    render(<ThresholdCardExample />)
+    expect(screen.getByRole("button", { name: "Increase value" }).className).toContain("min-h-11")
+    expect(screen.getByRole("button", { name: "Decrease value" }).className).toContain("min-w-11")
+  })
+
+  it("living example is static under reduced motion and hands over on pointer interaction", () => {
+    const { container } = render(<ThresholdCardExample />)
+    const stage = container.querySelector("[data-autoplay]")
+    // tests/setup.ts reports prefers-reduced-motion in jsdom, so the loop is static there.
+    expect(stage?.getAttribute("data-autoplay")).toBe("static")
+    fireEvent.pointerDown(stage as Element)
+    expect(stage?.getAttribute("data-autoplay")).toBe("handed-over")
   })
 
   it("crosses into breach from the interactive example", () => {

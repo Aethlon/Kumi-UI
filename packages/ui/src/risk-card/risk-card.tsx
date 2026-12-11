@@ -8,7 +8,7 @@ import { Badge } from "../badge/badge"
 import { Button } from "../button/button"
 
 export const riskCardVariants = cva(
-  "flex w-full max-w-md flex-col gap-3 rounded-2xl border border-border/35 bg-card p-4 text-sm font-normal text-foreground shadow-[var(--shadow-card)]",
+  "motion-safe:animate-[s02-pop-in_220ms_var(--ease-smooth)_both] flex w-full max-w-md flex-col gap-3 rounded-2xl border border-border/35 bg-card p-4 text-sm font-normal text-foreground shadow-[var(--shadow-card)]",
   {
     variants: {
       variant: { default: "", plain: "border-transparent bg-transparent p-0 shadow-none" },
@@ -34,11 +34,13 @@ export interface RiskCardProps extends HTMLAttributes<HTMLDivElement> {
   acknowledgeLabel?: string
 }
 
+/* Level tint lives on the badge (the indicator) only; the printed
+   Low / Medium / High / Critical word always carries the meaning. */
 const LEVEL_BADGE: Record<RiskCardLevel, string> = {
-  low: "border-border/35 bg-muted/50 text-rx-emerald",
-  medium: "border-border/35 bg-muted/50 text-rx-amber",
-  high: "border-border/35 bg-muted/50 text-rx-orange",
-  critical: "border-border/35 bg-muted/50 text-rx-rose",
+  low: "border-rx-emerald/30 bg-rx-emerald/15 text-rx-emerald",
+  medium: "border-rx-amber/30 bg-rx-amber/15 text-rx-amber",
+  high: "border-rx-orange/30 bg-rx-orange/15 text-rx-orange",
+  critical: "border-rx-rose/30 bg-rx-rose/15 text-rx-rose",
 }
 
 const LEVEL_LABEL: Record<RiskCardLevel, string> = {
@@ -104,13 +106,23 @@ function RiskCard({
 
       {onAcknowledge ? (
         acknowledged ? (
-          <p className="flex items-center gap-1.5 border-t border-border/35 pt-3 text-xs font-normal text-muted-foreground">
+          <p
+            role="status"
+            className="flex items-center gap-1.5 border-t border-border/35 pt-3 text-xs font-normal text-muted-foreground motion-safe:animate-[s02-pop-in_220ms_var(--ease-smooth)_both]"
+          >
             <Check size={16} weight="light" aria-hidden className="shrink-0 text-rx-emerald" />
             Acknowledged
           </p>
         ) : (
           <div className="flex justify-end border-t border-border/35 pt-3">
-            <Button type="button" size="sm" variant="outline" onClick={onAcknowledge} aria-label={acknowledgeLabel}>
+            <Button
+              type="button"
+              size="sm"
+              variant="outline"
+              onClick={onAcknowledge}
+              aria-label={acknowledgeLabel}
+              className="min-h-11 sm:min-h-7"
+            >
               {acknowledgeLabel}
             </Button>
           </div>

@@ -56,6 +56,12 @@ export default function MemoryGraphDemo() {
 - prefers-reduced-motion is honoured globally, so motion collapses for users who request it.
 - Transitions are eased tweens only — never spring physics.
 
+## Motion & touch
+
+- The graph stages in once (`s02-dialog-in`); link emphasis and node radii tween 200ms `--ease-snappy`, focused nodes get a visible ring stroke, and hit areas are enlarged beyond the visible dots.
+- Kind colours pair with printed labels and the detail card's kind/source/time words — lit links use `--brand` only while a node is highlighted. The SVG scales to the container, so nothing overflows at 390px.
+- Highlight can be controlled (`highlighted` / `onHighlightChange`) or uncontrolled (`defaultHighlighted`). The example autoplays the highlight every 2.6s, pauses on hover/focus, hands over permanently on interaction, and stays static under reduced motion.
+
 ## When to use
 
 - What the agent knows, spends and retrieves.

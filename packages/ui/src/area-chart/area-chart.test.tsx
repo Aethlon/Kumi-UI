@@ -31,6 +31,15 @@ describe("AreaChart", () => {
     expect(container.querySelector('[data-slot="area-chart"]')?.getAttribute("data-highlighted-index")).toBe("0")
   })
 
+  it("highlights a point from the legend with a 44px target", () => {
+    const { container } = render(<AreaChart data={DATA} title="Runs by month" />)
+    const legend = container.querySelectorAll('[data-slot="area-chart"] button')
+    expect(legend[2].className).toContain("min-h-11")
+    fireEvent.mouseEnter(legend[2])
+    expect(container.querySelector('[data-slot="area-chart"]')?.getAttribute("data-highlighted-index")).toBe("2")
+    expect(legend[2].getAttribute("aria-pressed")).toBe("true")
+  })
+
   it("renders an empty state without points", () => {
     const { container } = render(<AreaChart data={[]} />)
     expect(screen.getByText("No data to chart yet.")).toBeTruthy()

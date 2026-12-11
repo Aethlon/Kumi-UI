@@ -2,6 +2,7 @@ import { fireEvent, render, screen } from "@testing-library/react"
 import { describe, expect, it } from "vitest"
 
 import { AuditTrail } from "./audit-trail"
+import Example from "./examples/audit-trail"
 
 const entries = [
   { id: "e1", actor: { name: "Mara Jensen" }, action: "created dataset", target: "cohort_q3", timestamp: "2026-09-14 · 08:42", hash: "sha256 · aa11", kind: "creation" as const },
@@ -46,6 +47,23 @@ describe("AuditTrail", () => {
   it("shows an empty state with no entries at all", () => {
     render(<AuditTrail entries={[]} />)
     expect(screen.getByText("No audit entries yet.")).toBeTruthy()
+  })
+
+  it("sizes filter chips for touch and staggers entry entrances", () => {
+    const { container } = render(<AuditTrail entries={entries} />)
+    const chip = screen.getByRole("button", { name: "ALL" })
+    expect(chip.className).toContain("min-h-11")
+    expect(chip.className).toContain("active:scale-[0.98]")
+    expect(container.querySelector("ol")?.className).toContain("s02-list-in")
+  })
+
+  it("example renders the trail and hands over on interaction", () => {
+    const { container } = render(<Example />)
+    expect(screen.getByText(/created dataset/)).toBeTruthy()
+    const stage = container.querySelector("[data-autoplay]")
+    expect(["on", "static"]).toContain(stage?.getAttribute("data-autoplay"))
+    fireEvent.pointerDown(stage as Element)
+    expect(stage?.getAttribute("data-autoplay")).toBe("handed-over")
   })
 
   it("expands beyond the first five entries on demand", () => {

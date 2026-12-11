@@ -8,6 +8,10 @@ Formats typed characters into a mask pattern as the user types: `#` digit, `A` l
 import { MaskedInput } from "@kumi/ui/masked-input"
 ```
 
+## Interaction
+
+- Hint and error lines reveal and collapse on a `grid-template-rows: 0fr → 1fr` + opacity tween, and the control is at least 44px tall on touch pointers in every size.
+
 ## When to use
 
 - Use for dates, phone numbers, and card-shaped values with a fixed shape.

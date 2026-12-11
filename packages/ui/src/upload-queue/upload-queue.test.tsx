@@ -47,6 +47,21 @@ describe("UploadQueue", () => {
     expect(screen.getByText("Nothing queued.")).toBeTruthy()
   })
 
+  it("labels queued and paused rows in words, with the bar only while transferring", () => {
+    render(
+      <UploadQueue
+        items={[
+          { id: "1", name: "waiting.zip", progress: 0, status: "queued" },
+          { id: "2", name: "held.zip", progress: 45, status: "paused" },
+        ]}
+      />,
+    )
+    expect(screen.getByText("QUEUED")).toBeTruthy()
+    expect(screen.getByText("PAUSED")).toBeTruthy()
+    expect(screen.getByRole("progressbar", { name: "Upload progress for waiting.zip" }).getAttribute("aria-valuenow")).toBe("0")
+    expect(screen.getByRole("progressbar", { name: "Upload progress for held.zip" }).getAttribute("aria-valuenow")).toBe("45")
+  })
+
   it("derives complete status from full progress", () => {
     const { container } = render(<UploadQueue items={[{ id: "9", name: "done.txt", progress: 100 }]} />)
     expect(screen.getByText("COMPLETE")).toBeTruthy()
@@ -150,6 +165,7 @@ describe("UploadQueue", () => {
         shiftKey: true,
       })
       expect(row.getAttribute("data-revealed")).toBe("true")
+      expect(container.querySelector('[data-slot="upload-queue-revealed-hint"]')?.className).toContain("s02-pop-in")
       expect(onRemove).not.toHaveBeenCalled()
     })
 

@@ -32,9 +32,14 @@ export default function ArtifactDemo() {
 
 ## API
 
-- `className` — string. Additional classes merged onto the root element.
-- `children` — ReactNode. Content rendered inside the component, where it accepts children.
-- Native props — standard HTML attributes for the underlying element (such as `id`, `aria-label`, and event handlers) are forwarded where the component renders a native element.
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `title` | string | — | Artifact name; also the section's accessible label |
+| `version` | string | — | Printed revision label (e.g. `V3`), with a violet identity dot |
+| `actions` | ReactNode | — | Header actions, usually a small button |
+| `footer` | ReactNode | — | Dotmatrix footer line (revision, timestamp) |
+| `children` | ReactNode | — | Generated content rendered in the body |
+| `className` | string | — | Additional classes merged onto the root element |
 
 ## Accessibility
 
@@ -46,9 +51,8 @@ export default function ArtifactDemo() {
 
 ## Motion
 
-- Artifacts enter once with ease-smooth; interactive widgets keep state changes to opacity and color.
-- Playing / breathing states are slow alive cues, disabled under reduced-motion.
-- Transitions are eased tweens only — never spring physics.
+- Artifacts enter once with a staged pop (`s02-pop-in`, `--ease-spring` utility tier) and keep state changes to opacity and colour; everything collapses to the end state under `prefers-reduced-motion`.
+- The version badge pairs a violet (`--rx-violet`) identity dot with the printed revision word — colour never carries the revision alone. Header actions sit in a row at least 44px tall.
 
 ## When to use
 

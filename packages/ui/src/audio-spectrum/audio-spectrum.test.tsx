@@ -15,6 +15,17 @@ describe("AudioSpectrum", () => {
     expect(screen.getByText("20 HZ")).toBeTruthy()
   })
 
+  it("toggles play back to paused and uses a 44px play target", () => {
+    render(<AudioSpectrum values={[0.5, 0.8]} />)
+    const play = screen.getByRole("button", { name: "Play spectrum" })
+    expect(play.className).toContain("size-11")
+    fireEvent.click(play)
+    const pause = screen.getByRole("button", { name: "Pause spectrum" })
+    expect(pause.getAttribute("aria-pressed")).toBe("true")
+    fireEvent.click(pause)
+    expect(screen.getByRole("button", { name: "Play spectrum" })).toBeTruthy()
+  })
+
   it("seeks on band click and reports hovered band", () => {
     const onProgressChange = vi.fn()
     const onBandHover = vi.fn()

@@ -1,33 +1,61 @@
 import * as React from "react"
 
 import { JsonEditor } from "@kumi/ui/json-editor"
-import { Badge } from "@kumi/ui/badge"
-import { Button } from "@kumi/ui/button"
 
-const BROKEN = '{\n  "name": "run,\n  "retries": 3,\n}'
+const STEPS = [
+  '{\n  "name": "run,\n  "retries": 3,\n}',
+  '{"name":"run","retries":3}',
+  '{\n  "name": "run",\n  "retries": 3\n}',
+]
+const LABELS = ["invalid", "valid compact", "valid formatted"]
 
 export default function JsonEditorDemo() {
-  const [text, setText] = React.useState(BROKEN)
-  const [status, setStatus] = React.useState<string>("not checked")
+  const [step, setStep] = React.useState(0)
+  const [text, setText] = React.useState(STEPS[0])
+  const [paused, setPaused] = React.useState(false)
+  const [handed, setHanded] = React.useState(false)
+
+  React.useEffect(() => {
+    if (handed || paused) return
+    if (typeof window.matchMedia === "function" && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return
+    const id = window.setInterval(() => {
+      setStep((s) => {
+        const next = (s + 1) % STEPS.length
+        setText(STEPS[next])
+        return next
+      })
+    }, 2600)
+    return () => window.clearInterval(id)
+  }, [handed, paused])
+
   return (
-    <div className="grid w-full max-w-lg gap-3">
+    <div
+      className="grid w-full max-w-lg gap-3"
+      onMouseEnter={() => setPaused(true)}
+      onMouseLeave={() => setPaused(false)}
+      onFocusCapture={() => setPaused(true)}
+      onBlurCapture={(event) => {
+        if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setPaused(false)
+      }}
+    >
       <JsonEditor
         label="Run config"
         value={text}
-        onValueChange={setText}
-        onValidate={(result) => setStatus(result.valid ? "valid" : "invalid")}
+        onValueChange={(next) => {
+          setHanded(true)
+          setText(next)
+        }}
       />
-      <div className="flex flex-wrap items-center gap-2">
-        <Button type="button" variant="outline" size="sm" onClick={() => setText('{"name":"run","retries":3}')}>
-          Load compact JSON
-        </Button>
-        <span className="flex items-center gap-2 text-xs font-normal text-muted-foreground">
-          Last check
-          <Badge variant="secondary" className="font-dotmatrix">
-            {status}
-          </Badge>
-        </span>
-      </div>
+      <p aria-live="polite" className="flex items-center gap-1.5 font-dotmatrix text-xs text-muted-foreground">
+        <span
+          aria-hidden
+          className={
+            "size-1.5 shrink-0 rounded-full transition-colors duration-150 ease-[var(--ease-snappy)] motion-reduce:transition-none " +
+            (step === 0 ? "bg-rx-rose" : "bg-rx-emerald")
+          }
+        />
+        {LABELS[step]}
+      </p>
     </div>
   )
 }

@@ -30,7 +30,7 @@ function InsightList({
     <ul
       data-slot="insight-list"
       aria-label={ariaLabel}
-      className={cn(insightListVariants({ variant }), className)}
+      className={cn(insightListVariants({ variant }), "motion-safe:s02-list-in", className)}
       {...props}
     >
       {items.length === 0 ? (
@@ -73,6 +73,7 @@ function InsightList({
                   <span className="flex shrink-0 flex-col items-end gap-0.5">
                     {clamped !== undefined ? (
                       <span className="font-dotmatrix text-[0.65rem] text-foreground tabular-nums">
+                        <span className="sr-only">confidence </span>
                         {clamped}%
                       </span>
                     ) : null}

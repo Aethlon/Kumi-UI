@@ -453,17 +453,21 @@ function statusLookup(tasks: ResolvedTask[]) {
   return lookup
 }
 
-/* Shared bar button body: a 24px hit/focus target around the 12px bar.
+/* Shared bar button body: a 44px hit/focus target around the 12px bar.
    The bar is a time span, so it deliberately carries no progressbar role —
    the percentage is text in the tooltip, label row and hidden table. */
 function GanttBar({
   task,
   left,
   width,
+  mounted,
+  index,
 }: {
   task: ResolvedTask
   left: number
   width: number
+  mounted: boolean
+  index: number
 }) {
   const meta = STATUS_META[task.status]
   return (
@@ -472,7 +476,7 @@ function GanttBar({
         <button
           type="button"
           aria-label={`${task.label}, ${task.startLabel} to ${task.endLabel}, ${task.progress}% complete, ${meta.label.toLowerCase()}${task.assignee ? `, ${task.assignee}` : ""}`}
-          className="absolute top-1/2 h-6 -translate-y-1/2 rounded-full outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
+          className="absolute top-1/2 h-11 -translate-y-1/2 touch-manipulation rounded-full outline-none transition-[background-color] duration-[var(--duration-micro)] ease-[var(--ease-snappy)] hover:bg-muted/25 focus-visible:ring-3 focus-visible:ring-ring/50 motion-reduce:transition-none"
           style={{ left: `${left}%`, width: `${width}%`, minWidth: "0.6rem" }}
         >
           <span
@@ -488,7 +492,10 @@ function GanttBar({
                   "absolute inset-y-[2px] left-[2px] rounded-full transition-[width] duration-[var(--duration-layout)] ease-[var(--ease-smooth)] motion-reduce:transition-none",
                   meta.fill,
                 )}
-                style={{ width: `calc((100% - 4px) * ${task.progress / 100})` }}
+                style={{
+                  width: mounted ? `calc((100% - 4px) * ${task.progress / 100})` : "0%",
+                  transitionDelay: `${Math.min(index * 40, 240)}ms`,
+                }}
               />
             ) : null}
           </span>
@@ -512,7 +519,7 @@ function GanttMilestone({
         <button
           type="button"
           aria-label={`${task.label} milestone, ${task.startLabel}, ${meta.label.toLowerCase()}${task.assignee ? `, ${task.assignee}` : ""}`}
-          className="absolute top-1/2 size-6 -translate-x-1/2 -translate-y-1/2 rounded-full outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
+          className="absolute top-1/2 size-11 -translate-x-1/2 -translate-y-1/2 touch-manipulation rounded-full outline-none transition-[background-color] duration-[var(--duration-micro)] ease-[var(--ease-snappy)] hover:bg-muted/25 focus-visible:ring-3 focus-visible:ring-ring/50 motion-reduce:transition-none"
           style={{ left: `${left}%` }}
         >
           <span
@@ -553,9 +560,13 @@ function taskTooltip(task: ResolvedTask) {
 function GanttRow({
   task,
   totalDays,
+  mounted,
+  index,
 }: {
   task: ResolvedTask
   totalDays: number
+  mounted: boolean
+  index: number
 }) {
   const meta = STATUS_META[task.status]
   const left = percentOf(task.startDay, totalDays)
@@ -563,7 +574,10 @@ function GanttRow({
   const width = Math.max(0, right - left)
 
   return (
-    <div className="group/row grid h-14 grid-cols-1 content-center items-center gap-1.5 transition-colors duration-[var(--duration-micro)] ease-[var(--ease-snappy)] hover:bg-muted/20 sm:h-12 sm:grid-cols-[11rem_minmax(0,1fr)] sm:gap-0">
+    <div
+      className="s02-overlay-in group/row grid h-14 grid-cols-1 content-center items-center gap-1.5 transition-colors duration-[var(--duration-micro)] ease-[var(--ease-snappy)] hover:bg-muted/20 motion-reduce:animate-none sm:h-12 sm:grid-cols-[11rem_minmax(0,1fr)] sm:gap-0"
+      style={{ animationDelay: `${Math.min(index * 40, 240)}ms` }}
+    >
       <div aria-hidden className="min-w-0 sm:pr-3">
         <div className="flex items-baseline gap-2">
           <span className="min-w-0 flex-1 truncate text-sm font-normal text-muted-foreground transition-colors duration-[var(--duration-micro)] ease-[var(--ease-snappy)] group-hover/row:text-foreground">
@@ -604,7 +618,7 @@ function GanttRow({
           ) : null
         ) : width > 0 ? (
           <Tooltip>
-            <GanttBar task={task} left={left} width={width} />
+            <GanttBar task={task} left={left} width={width} mounted={mounted} index={index} />
             {taskTooltip(task)}
           </Tooltip>
         ) : null}
@@ -781,6 +795,16 @@ function GanttTable({
 }
 
 function GanttChart({ tasks, range, className }: GanttChartProps) {
+  const [mounted, setMounted] = React.useState(
+    () =>
+      typeof window !== "undefined" &&
+      !!window.matchMedia?.("(prefers-reduced-motion: reduce)").matches,
+  )
+
+  React.useEffect(() => {
+    setMounted(true)
+  }, [])
+
   const today = startOfDay(new Date())
   const chart = resolveChart(tasks, range, today)
   const lookup = statusLookup(chart.tasks)
@@ -854,7 +878,7 @@ function GanttChart({ tasks, range, className }: GanttChartProps) {
         </p>
       ) : (
         <TooltipProvider delay={300}>
-          <div className="-mx-3 overflow-x-auto pb-1">
+          <div className="-mx-3 overflow-x-auto overscroll-x-contain pb-1">
             <div className="min-w-[28rem] px-3 sm:min-w-0">
               <div className="grid grid-cols-1 sm:grid-cols-[11rem_minmax(0,1fr)]">
                 <span aria-hidden className="hidden sm:block" />
@@ -898,11 +922,13 @@ function GanttChart({ tasks, range, className }: GanttChartProps) {
                 </div>
 
                 <div className="relative z-10">
-                  {chart.tasks.map((task) => (
+                  {chart.tasks.map((task, index) => (
                     <GanttRow
                       key={task.key}
                       task={task}
                       totalDays={chart.totalDays}
+                      mounted={mounted}
+                      index={index}
                     />
                   ))}
                 </div>

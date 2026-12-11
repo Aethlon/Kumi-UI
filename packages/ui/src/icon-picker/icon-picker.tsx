@@ -89,8 +89,14 @@ function IconPicker({
       <div className="flex items-baseline justify-between gap-2">
         <span id={`${groupId}-label`} className="text-xs font-normal text-muted-foreground">{label}</span>
         <span aria-live="polite" className="flex items-center gap-1.5 font-dotmatrix text-xs text-muted-foreground">
-          {SelectedIcon ? <SelectedIcon size={14} weight="light" aria-hidden className="text-brand" /> : null}
-          {selected ? selected.value : "None selected"}
+          {SelectedIcon ? (
+            <span key={current} className="s02-check-pop inline-flex motion-reduce:animate-none">
+              <SelectedIcon size={14} weight="light" aria-hidden className="text-brand" />
+            </span>
+          ) : null}
+          <span key={current} className="s02-pop-in inline-block motion-reduce:animate-none">
+            {selected ? selected.value : "None selected"}
+          </span>
         </span>
       </div>
       <Input
@@ -106,7 +112,7 @@ function IconPicker({
         role="radiogroup"
         aria-labelledby={`${groupId}-label`}
         onKeyDown={handleGridKeyDown}
-        className="grid max-h-48 grid-cols-6 gap-1 overflow-y-auto pr-0.5 sm:grid-cols-8"
+        className="s02-list-in grid max-h-56 grid-cols-6 gap-1 overflow-y-auto overscroll-contain pr-0.5 sm:grid-cols-8"
       >
         {visible.map((icon, i) => {
           const active = icon.value === current
@@ -124,8 +130,10 @@ function IconPicker({
               disabled={disabled}
               onClick={() => select(icon.value)}
               className={cn(
-                "inline-flex size-10 items-center justify-center rounded-lg outline-none transition-[background-color,color,transform] duration-150 ease-[var(--ease-snappy)] motion-reduce:transition-none focus-visible:ring-3 focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50",
-                active ? "bg-accent text-foreground" : "text-muted-foreground hover:bg-muted/60 hover:text-foreground",
+                "inline-flex size-11 touch-manipulation items-center justify-center rounded-lg outline-none transition-[background-color,color,transform,box-shadow] duration-150 ease-[var(--ease-snappy)] motion-reduce:transition-none focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-[0.94] disabled:pointer-events-none disabled:opacity-50 sm:size-10",
+                active
+                  ? "bg-accent text-foreground shadow-[var(--shadow-surface)] ring-1 ring-ring/40"
+                  : "text-muted-foreground hover:bg-muted/60 hover:text-foreground",
               )}
             >
               <Glyph size={20} weight="light" aria-hidden />

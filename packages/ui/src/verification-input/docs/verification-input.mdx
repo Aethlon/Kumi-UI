@@ -33,3 +33,9 @@ Status text is a `role="status"` live region; boxes are `disabled` while verifyi
 
 - Do keep `onVerify` fast and idempotent — auto-verify fires once per completed code.
 - Don't drive `status` manually if you also pass `onVerify`; pick one source of truth.
+
+## Micro-interactions
+
+- Boxes transition background/border/colour with `--ease-snappy`; filled boxes lift to the card surface, the live status message pops on every status change, and Verify/Resend are 44px press-polished targets on touch screens.
+- Entering the error state shakes the group exactly once (≤4px, ~200ms, never loops; skipped under reduced motion — the rose tone and printed message carry it). Success keeps the emerald tone on boxes, text and message together.
+- The example is a living demo: a deterministic ~2.6s loop through partial → correct (verifies) → wrong (fails) codes that pauses on hover/focus, hands over permanently the moment you type or paste, and stays static under reduced motion.

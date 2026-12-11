@@ -80,7 +80,7 @@ function PipelineView({
         <p className="py-1 text-sm font-normal text-muted-foreground">No pipeline stages yet.</p>
       ) : (
         <>
-          <ol className="flex flex-col overflow-hidden rounded-lg border border-border/35 bg-muted/30">
+          <ol className="s02-list-in flex flex-col overflow-hidden rounded-lg border border-border/35 bg-muted/30">
             {resolved.map(({ stage, status }, index) => {
               const isSelected = selected?.stage.id === stage.id
               return (
@@ -94,7 +94,7 @@ function PipelineView({
                       onSelectStage?.(stage, index)
                     }}
                     className={cn(
-                      "flex w-full min-w-0 items-center gap-3 px-3 py-2.5 text-left outline-none transition-colors duration-150 ease-[var(--ease-snappy)] focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:ring-inset motion-reduce:transition-none",
+                      "flex min-h-11 w-full min-w-0 items-center gap-3 px-3 py-2.5 text-left outline-none transition-[background-color,color,transform] duration-200 ease-[var(--ease-snappy)] focus-visible:bg-accent/60 focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:ring-inset active:scale-[0.99] motion-reduce:transition-none motion-reduce:active:scale-100",
                       isSelected ? "bg-accent/60 text-foreground" : "text-foreground hover:bg-accent/40",
                     )}
                   >
@@ -130,8 +130,10 @@ function PipelineView({
 
           {selected ? (
             <div
+              key={selected.stage.id}
+              data-status={selected.status}
               aria-live="polite"
-              className="flex min-w-0 flex-wrap items-center gap-2 rounded-lg border border-border/35 bg-muted/30 px-3 py-2"
+              className="flex min-w-0 flex-wrap items-center gap-2 rounded-lg border border-border/35 bg-muted/30 px-3 py-2 transition-[background-color,opacity] duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none"
             >
               <StatusIcon status={selected.status} />
               <span className="text-sm font-normal text-foreground">{selected.stage.label}</span>

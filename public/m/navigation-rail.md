@@ -52,6 +52,8 @@ export default function NavigationRailDemo() {
 
 ## Motion
 
+- The active item carries a brand edge indicator; hover and keyboard focus both reveal it, icon targets are 44px, and press scales to 0.98 on a snappy tween.
+
 - Selection indicators glide with the layout duration (450ms, ease-smooth); hover shifts are a few pixels at most.
 - Panels expand via grid-template-rows so content height animates without jumps.
 - prefers-reduced-motion is honoured globally, so motion collapses for users who request it.

@@ -30,6 +30,12 @@ Approval status bar that rolls reviewer states up against the required approval 
 - The footer restates the outcome ("Required approvals met", "1 more approval needed", "1 reviewer requested changes") — colour is never the only signal.
 - Counts use `font-dotmatrix` with tabular numbers; width transitions collapse under `prefers-reduced-motion`.
 
+## Motion & touch
+
+- The approval fill tweens `width` 500ms `--ease-smooth`; emerald/rose live on the fill, avatar rings and printed status words together, and the summary line is a polite live region.
+- Avatars and labels wrap inside the card at 390px; the component carries no hover-only affordance.
+- The example autoplays a calm 2.6s cycle of reviewers approving, pauses on hover/focus, hands over permanently on interaction, and stays static under `prefers-reduced-motion`.
+
 ## Do / Don't
 
 - Do pass `requiredApprovals` when the branch rules differ from the reviewer count.

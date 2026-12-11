@@ -61,7 +61,7 @@ function FloatingActionButton({
       data-slot="floating-action-button"
       data-open={open || undefined}
       className={cn(
-        "group/fab fixed right-6 bottom-6 z-50 flex flex-col items-end gap-3",
+        "group/fab fixed right-6 bottom-[max(1.5rem,env(safe-area-inset-bottom))] z-50 flex flex-col items-end gap-3",
         className,
       )}
       onMouseEnter={() => setHovered(true)}
@@ -73,13 +73,14 @@ function FloatingActionButton({
       <div
         id={actionsId}
         aria-hidden={!revealed}
+        data-state={revealed ? "open" : "closed"}
         className="flex flex-col-reverse items-end gap-2.5"
       >
         {actions.map((action, index) => (
           <div
             key={action.id}
             className={cn(
-              "flex items-center gap-2 transition-all duration-[var(--duration-menu)] ease-[var(--ease-spring)]",
+              "flex items-center gap-2 transition-[opacity,transform] duration-[var(--duration-menu)] ease-[var(--ease-smooth)] motion-reduce:transition-none",
               revealed
                 ? "translate-y-0 opacity-100"
                 : "pointer-events-none translate-y-2 opacity-0",
@@ -103,7 +104,7 @@ function FloatingActionButton({
                 action.onClick?.()
                 setOpen(false)
               }}
-              className="flex size-11 shrink-0 items-center justify-center rounded-full bg-secondary text-secondary-foreground shadow-[var(--shadow-surface)] transition-[transform,background-color,color] duration-200 ease-[var(--ease-snappy)] outline-none hover:scale-[1.04] focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-[0.97]"
+              className="flex size-11 shrink-0 items-center justify-center rounded-full bg-secondary text-secondary-foreground shadow-[var(--shadow-surface)] transition-[transform,background-color,color] duration-200 ease-[var(--ease-snappy)] outline-none hover:scale-[1.04] motion-reduce:transition-none motion-reduce:hover:scale-100 motion-reduce:active:scale-100 focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-[0.97]"
             >
               {action.icon}
             </button>
@@ -116,14 +117,14 @@ function FloatingActionButton({
         aria-expanded={open}
         aria-controls={actionsId}
         onClick={() => setOpen(!open)}
-        className="flex size-14 shrink-0 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-[var(--shadow-modal)] transition-[transform,background-color] duration-200 ease-[var(--ease-snappy)] outline-none hover:scale-[1.03] focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-[0.97]"
+        className="flex size-14 shrink-0 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-[var(--shadow-modal)] transition-[transform,background-color] duration-200 ease-[var(--ease-snappy)] outline-none hover:scale-[1.03] motion-reduce:transition-none motion-reduce:hover:scale-100 motion-reduce:active:scale-100 focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-[0.97]"
       >
         <Plus
           size={24}
           weight="light"
           aria-hidden="true"
           className={cn(
-            "transition-transform duration-[var(--duration-menu)] ease-[var(--ease-spring)]",
+            "transition-transform duration-[var(--duration-menu)] ease-[var(--ease-smooth)] motion-reduce:transition-none",
             open && "rotate-45",
           )}
         />

@@ -80,7 +80,7 @@ function DatetimeField({
           ) : null}
         </label>
       ) : null}
-      <InputGroup>
+      <InputGroup className="min-h-11 sm:min-h-9">
         <InputGroupAddon align="inline-start">
           <CalendarBlank size={16} weight="light" aria-hidden />
         </InputGroupAddon>
@@ -110,18 +110,33 @@ function DatetimeField({
             <span className="s02-pop-in flex">
               <CheckCircle size={16} weight="light" aria-hidden />
             </span>
+            <span className="sr-only">Valid date and time</span>
           </InputGroupAddon>
         ) : null}
       </InputGroup>
-      {shownError ? (
-        <p id={errorId} role="alert" className="text-sm font-normal text-destructive">
-          {shownError}
-        </p>
-      ) : hint ? (
-        <p id={hintId} className="text-xs font-normal text-muted-foreground">
-          {hint}
-        </p>
-      ) : null}
+      <div
+        data-slot="datetime-field-message"
+        data-open={shownError || hint ? true : undefined}
+        className={cn(
+          "grid transition-[grid-template-rows,opacity] duration-200 ease-[var(--ease-smooth)] motion-reduce:transition-none",
+          shownError || hint ? "[grid-template-rows:1fr] opacity-100" : "[grid-template-rows:0fr] opacity-0",
+        )}
+      >
+        <div className="min-h-0 overflow-hidden">
+          {shownError ? (
+            <p id={errorId} role="alert" className="flex items-center gap-1.5 text-sm font-normal text-destructive">
+              <span aria-hidden className="size-1.5 shrink-0 rounded-full bg-rx-rose" />
+              {shownError}
+            </p>
+          ) : hint ? (
+            <p id={hintId} className="text-xs font-normal text-muted-foreground">
+              {hint}
+            </p>
+          ) : (
+            <span aria-hidden className="block text-xs">&nbsp;</span>
+          )}
+        </div>
+      </div>
     </div>
   )
 }

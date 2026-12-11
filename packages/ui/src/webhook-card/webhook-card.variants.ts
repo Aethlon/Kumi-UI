@@ -2,7 +2,7 @@ import { cva, type VariantProps } from "class-variance-authority"
 
 /* Tokens only: no palette utilities, no hex, no bold. */
 export const webhookCardVariants = cva(
-  "flex w-full max-w-full flex-col gap-3 overflow-hidden rounded-2xl border border-border/35 bg-card font-normal text-foreground shadow-[var(--shadow-surface)]",
+  "flex w-full max-w-full flex-col gap-3 overflow-hidden rounded-2xl border border-border/35 bg-card font-normal text-foreground shadow-[var(--shadow-surface)] transition-colors duration-200 ease-[var(--ease-snappy)] motion-reduce:transition-none",
   {
     variants: {
       variant: {

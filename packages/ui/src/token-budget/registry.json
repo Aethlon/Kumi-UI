@@ -9,7 +9,7 @@
   "status": "stable",
   "files": [
     {
-      "path": "packages/ui/src/intelligence/token-budget/token-budget.tsx",
+      "path": "packages/ui/src/token-budget/token-budget.tsx",
       "type": "registry:ui"
     }
   ],

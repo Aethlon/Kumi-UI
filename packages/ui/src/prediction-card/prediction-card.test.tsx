@@ -21,16 +21,24 @@ describe("PredictionCard", () => {
     expect(container.querySelector('[data-slot="prediction-card"]')).toBeTruthy()
   })
 
+  it("marks a falling trend with its printed label", () => {
+    const { container } = render(<PredictionCard label="Churn risk" value="12%" confidence={91} trend="down" />)
+    expect(screen.getByText("Falling")).toBeTruthy()
+    expect(container.querySelector('[data-slot="prediction-card"]')?.getAttribute("data-trend")).toBe("down")
+    expect(screen.getByRole("meter").getAttribute("aria-valuenow")).toBe("91")
+  })
+
   it("acknowledges from the interactive example", () => {
     render(<PredictionCardExample />)
     fireEvent.click(screen.getByRole("button", { name: "Acknowledge prediction" }))
     expect(screen.getAllByText("Acknowledged").length).toBeGreaterThan(0)
   })
 
-  it("sharpened scenario raises confidence in the example", () => {
-    render(<PredictionCardExample />)
-    const before = screen.getAllByRole("meter")[0]?.getAttribute("aria-valuenow")
-    fireEvent.click(screen.getByRole("button", { name: "Sharpened signals" }))
-    expect(screen.getAllByRole("meter")[0]?.getAttribute("aria-valuenow")).not.toBe(before)
+  it("living example is static under reduced motion and hands over on pointer interaction", () => {
+    const { container } = render(<PredictionCardExample />)
+    const stage = container.querySelector("[data-autoplay]")
+    expect(stage?.getAttribute("data-autoplay")).toBe("static")
+    fireEvent.pointerDown(stage as Element)
+    expect(stage?.getAttribute("data-autoplay")).toBe("handed-over")
   })
 })

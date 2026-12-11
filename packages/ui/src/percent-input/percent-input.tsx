@@ -109,7 +109,12 @@ function PercentInput({
   }
 
   return (
-    <div data-slot="percent-input" className={cn(percentInputVariants({ size }), className)}>
+    <div
+      data-slot="percent-input"
+      data-valid={isValid || undefined}
+      data-invalid={shownError ? true : undefined}
+      className={cn(percentInputVariants({ size }), className)}
+    >
       {label ? (
         <label htmlFor={id} className="text-sm font-normal text-foreground">
           {label}
@@ -152,15 +157,26 @@ function PercentInput({
           </InputGroupAddon>
         ) : null}
       </InputGroup>
-      {shownError ? (
-        <p id={errorId} role="alert" className="text-sm font-normal text-destructive">
-          {shownError}
-        </p>
-      ) : hint ? (
-        <p id={hintId} className="text-xs font-normal text-muted-foreground">
-          {hint}
-        </p>
-      ) : null}
+      <div
+        className={cn(
+          "grid transition-[grid-template-rows,opacity] duration-200 ease-[var(--ease-smooth)] motion-reduce:transition-none",
+          shownError || hint ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0",
+        )}
+      >
+        <div className="min-h-0 overflow-hidden">
+          {shownError ? (
+            <p id={errorId} role="alert" className="text-sm font-normal text-destructive">
+              {shownError}
+            </p>
+          ) : hint ? (
+            <p id={hintId} className="text-xs font-normal text-muted-foreground">
+              {hint}
+            </p>
+          ) : (
+            <span aria-hidden="true" className="block h-0" />
+          )}
+        </div>
+      </div>
     </div>
   )
 }

@@ -78,7 +78,7 @@ function RateLimitPlanner({
                     key={`${hour.label}-${index}`}
                     title={`${hour.label} · planned ${formatCount(value)} / limit ${formatCount(hour.limit)}${over ? " · over limit" : ""}`}
                     className={cn(
-                      "flex-1 rounded-t-[3px] transition-[height] duration-500 ease-[var(--ease-smooth)]",
+                      "flex-1 rounded-t-[3px] transition-[height,background-color] duration-500 ease-[var(--ease-smooth)] motion-reduce:transition-none",
                       over ? "bg-rx-rose" : "bg-brand",
                     )}
                     style={{
@@ -130,7 +130,10 @@ function RateLimitPlanner({
                 Limit
               </span>
             </div>
-            <p className="font-dotmatrix text-xs whitespace-nowrap text-muted-foreground">
+            <p
+              aria-live="polite"
+              className="font-dotmatrix text-xs whitespace-nowrap text-muted-foreground"
+            >
               PEAK <span className="text-foreground">{formatCount(peak)}</span> / LIMIT{" "}
               <span className="text-foreground">{formatCount(lineLimit)}</span>
               {overCount > 0 ? <span className="text-rx-rose"> · {overCount}H OVER</span> : null}

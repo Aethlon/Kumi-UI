@@ -43,3 +43,7 @@ import { ContributionGraph } from "@kumi/ui/contribution-graph"
 
 - Do pass sparse data as explicit zero-count days so dates stay truthful.
 - Don't use it below ~4 weeks of data - a strip reads better.
+
+## Interaction
+
+- Cells fade in on mount with a stagger capped at 270ms; the clicked day carries `aria-pressed` and `data-selected`. Hover, focus and press all scale the cell, and the live readout cross-fades as the active day changes.

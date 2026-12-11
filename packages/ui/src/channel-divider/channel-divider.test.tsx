@@ -1,11 +1,35 @@
-import { cleanup, fireEvent, render, screen } from "@testing-library/react"
+import { act, cleanup, fireEvent, render, screen } from "@testing-library/react"
 import { afterEach, describe, expect, it, vi } from "vitest"
 
 import { ChannelDivider } from "./channel-divider"
 import { channelDividerVariants } from "./channel-divider.variants"
 import Example from "./examples/channel-divider"
 
-afterEach(cleanup)
+/* jsdom reports prefers-reduced-motion: reduce by default (tests/setup.ts),
+   which parks every autoplay loop; this helper observes the motion-allowed
+   states instead. */
+function motionEnabled() {
+  return vi.spyOn(window, "matchMedia").mockImplementation(
+    (query: string) =>
+      ({
+        matches: false,
+        media: query,
+        onchange: null,
+        addListener: vi.fn(),
+        removeListener: vi.fn(),
+        addEventListener: vi.fn(),
+        removeEventListener: vi.fn(),
+        dispatchEvent: vi.fn(() => false),
+      }) as unknown as MediaQueryList,
+  )
+}
+
+
+afterEach(() => {
+  cleanup()
+  vi.restoreAllMocks()
+  vi.useRealTimers()
+})
 
 describe("ChannelDivider", () => {
   it("renders channel name, members and unread count", () => {
@@ -39,5 +63,31 @@ describe("ChannelDividerExample", () => {
     expect(screen.getByText(/Not joined/)).toBeTruthy()
     fireEvent.click(screen.getByRole("button", { name: "Join channel design-crit" }))
     expect(screen.getByText(/Joined - 0 unread/)).toBeTruthy()
+  })
+
+  it("advances the unread count as the loop steps, and hands over on interaction", () => {
+    motionEnabled()
+    vi.useFakeTimers()
+    const { container } = render(<Example />)
+    expect(screen.getByText(/Not joined - 2 unread/)).toBeTruthy()
+
+    act(() => {
+      vi.advanceTimersByTime(2600)
+    })
+    expect(screen.getByText(/Not joined - 5 unread/)).toBeTruthy()
+
+    const host = container.querySelector("[data-autoplay]")
+    fireEvent.pointerDown(host as Element)
+    expect(host?.getAttribute("data-autoplay")).toBe("handed-over")
+    vi.useRealTimers()
+  })
+
+  it("unread badge re-pops when the count changes", () => {
+    const { container, rerender } = render(<ChannelDivider label="general" unreadCount={2} />)
+    rerender(<ChannelDivider label="general" unreadCount={7} />)
+    const pop = Array.from(container.querySelectorAll("span")).find((el) =>
+      el.className.includes("s02-check-pop"),
+    )
+    expect(pop?.textContent).toBe("7")
   })
 })

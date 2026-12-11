@@ -45,6 +45,16 @@ describe("SemanticSearchBar", () => {
 })
 
 describe("SemanticSearchBar example", () => {
+  it("living example is static under reduced motion and hands over on pointer interaction", async () => {
+    const { default: Example } = await import("./examples/semantic-search-bar")
+    const { container } = render(<Example />)
+    const stage = container.querySelector("[data-autoplay]")
+    // tests/setup.ts reports prefers-reduced-motion in jsdom, so the loop is static there.
+    expect(stage?.getAttribute("data-autoplay")).toBe("static")
+    fireEvent.pointerDown(stage as Element)
+    expect(stage?.getAttribute("data-autoplay")).toBe("handed-over")
+  })
+
   it("searches with controlled filters", async () => {
     const { default: Example } = await import("./examples/semantic-search-bar")
     render(<Example />)

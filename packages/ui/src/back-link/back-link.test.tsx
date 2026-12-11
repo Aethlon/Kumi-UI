@@ -25,6 +25,20 @@ describe("BackLink", () => {
     expect(link).toHaveAttribute("tabindex", "-1")
   })
 
+  it("carries a focus ring, underline and 44px coarse target on both forms", () => {
+    const { rerender } = render(<BackLink href="#/previous" />)
+    const link = screen.getByRole("link", { name: /back/i })
+    expect(link.className).toContain("focus-visible:ring-3")
+    expect(link.className).toContain("hover:underline")
+    expect(link.className).toContain("pointer-coarse:min-h-11")
+    expect(link.className).toContain("duration-200")
+
+    rerender(<BackLink>All relays</BackLink>)
+    const button = screen.getByRole("button", { name: /all relays/i })
+    expect(button.className).toContain("pointer-coarse:min-h-11")
+    expect(button.className).toContain("focus-visible:ring-3")
+  })
+
   it("disables the button form when disabled", () => {
     render(<BackLink disabled />)
     expect(screen.getByRole("button", { name: /back/i })).toBeDisabled()

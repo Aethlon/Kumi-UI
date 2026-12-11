@@ -56,6 +56,8 @@ function ImageCompare({
         data-slot="image-compare-stage"
         role="img"
         aria-label={label}
+        data-position={Math.round(value)}
+        data-dragging={dragging || undefined}
         onPointerDown={(event) => {
           event.currentTarget.setPointerCapture?.(event.pointerId)
           setDragging(true)
@@ -95,7 +97,11 @@ function ImageCompare({
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute top-1/2 z-10 inline-flex size-8 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-border/35 bg-background text-foreground shadow-[var(--shadow-surface)]"
+          data-slot="image-compare-handle"
+          className={cn(
+            "pointer-events-none absolute top-1/2 z-10 inline-flex size-8 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-border/35 bg-background text-foreground shadow-[var(--shadow-surface)] transition-transform duration-150 ease-[var(--ease-snappy)] motion-reduce:transition-none motion-reduce:scale-100",
+            dragging && "scale-110",
+          )}
           style={{ left: `${value}%` }}
         >
           <ArrowsLeftRight size={16} weight="light" />
@@ -104,13 +110,13 @@ function ImageCompare({
           <>
             <Badge
               variant="secondary"
-              className="absolute top-2 left-2 z-10 max-w-[45%] truncate shadow-[var(--shadow-surface)]"
+              className="s02-pop-in absolute top-2 left-2 z-10 max-w-[45%] truncate shadow-[var(--shadow-surface)] motion-reduce:animate-none"
             >
               {before.label ?? "Before"}
             </Badge>
             <Badge
               variant="secondary"
-              className="absolute top-2 right-2 z-10 max-w-[45%] truncate shadow-[var(--shadow-surface)]"
+              className="s02-pop-in absolute top-2 right-2 z-10 max-w-[45%] truncate shadow-[var(--shadow-surface)] motion-reduce:animate-none"
             >
               {after.label ?? "After"}
             </Badge>
@@ -128,7 +134,10 @@ function ImageCompare({
           onValueChange={(next) => setValue(Array.isArray(next) ? (next[0] ?? 0) : next)}
           className="min-w-0 flex-1"
         />
-        <span className="shrink-0 font-dotmatrix text-xs text-muted-foreground tabular-nums">
+        <span
+          aria-live="polite"
+          className="shrink-0 font-dotmatrix text-xs text-muted-foreground tabular-nums"
+        >
           {Math.round(value)}%
         </span>
       </div>

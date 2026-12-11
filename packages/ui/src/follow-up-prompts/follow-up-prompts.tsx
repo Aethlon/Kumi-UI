@@ -22,7 +22,30 @@ function FollowUpPrompts({
   const [expanded, setExpanded] = React.useState(false)
 
   const overflow = maxVisible > 0 ? Math.max(0, prompts.length - maxVisible) : 0
-  const visible = expanded || overflow === 0 ? prompts : prompts.slice(0, maxVisible)
+  const primary = overflow === 0 ? prompts : prompts.slice(0, maxVisible)
+  const overflowPrompts = overflow === 0 ? [] : prompts.slice(maxVisible)
+
+  function renderChip(prompt: (typeof prompts)[number]) {
+    const active = activeId === prompt.id
+    return (
+      <button
+        key={prompt.id}
+        type="button"
+        data-slot="follow-up-prompt"
+        aria-pressed={active}
+        onClick={() => select(prompt)}
+        className={cn(followUpPromptsVariants({ variant, size }), active && "bg-accent text-foreground")}
+      >
+        <Sparkle size={14} weight="light" aria-hidden className="shrink-0 text-brand" />
+        <span className="min-w-0 truncate">{prompt.label}</span>
+        {prompt.hint ? (
+          <span className="hidden shrink-0 font-dotmatrix text-[0.65rem] text-muted-foreground tabular-nums sm:inline">
+            {prompt.hint}
+          </span>
+        ) : null}
+      </button>
+    )
+  }
 
   if (prompts.length === 0 && !children) return null
 
@@ -44,41 +67,43 @@ function FollowUpPrompts({
         </p>
       ) : null}
 
-      <div className="flex flex-wrap items-center gap-1.5">
-        {visible.map((prompt) => {
-          const active = activeId === prompt.id
-          return (
-            <button
-              key={prompt.id}
-              type="button"
-              data-slot="follow-up-prompt"
-              aria-pressed={active}
-              onClick={() => select(prompt)}
-              className={cn(followUpPromptsVariants({ variant, size }), active && "bg-accent text-foreground")}
-            >
-              <Sparkle size={14} weight="light" aria-hidden className="shrink-0 text-brand" />
-              <span className="min-w-0 truncate">{prompt.label}</span>
-              {prompt.hint ? (
-                <span className="hidden shrink-0 font-dotmatrix text-[0.65rem] text-muted-foreground tabular-nums sm:inline">
-                  {prompt.hint}
-                </span>
-              ) : null}
-            </button>
-          )
-        })}
+      <div className="flex flex-col">
+        <div className="flex flex-wrap items-center gap-1.5">
+          {primary.map(renderChip)}
 
-        {overflow > 0 ? (
-          <button
-            type="button"
-            data-slot="follow-up-prompts-toggle"
-            aria-expanded={expanded}
-            onClick={() => setExpanded((value) => !value)}
-            className={cn(followUpPromptsVariants({ variant, size }), "text-muted-foreground")}
+          {overflow > 0 ? (
+            <button
+              type="button"
+              data-slot="follow-up-prompts-toggle"
+              aria-expanded={expanded}
+              onClick={() => setExpanded((value) => !value)}
+              className={cn(followUpPromptsVariants({ variant, size }), "text-muted-foreground")}
+            >
+              <span className="font-dotmatrix text-[0.7rem] tabular-nums">
+                {expanded ? "LESS" : `+${overflow} MORE`}
+              </span>
+            </button>
+          ) : null}
+        </div>
+
+        {overflowPrompts.length > 0 ? (
+          <div
+            data-slot="follow-up-prompts-overflow"
+            data-state={expanded ? "open" : "closed"}
+            data-open={expanded || undefined}
+            aria-hidden={!expanded || undefined}
+            inert={!expanded}
+            className={cn(
+              "grid transition-[grid-template-rows,opacity] duration-300 ease-[var(--ease-smooth)] motion-reduce:transition-none",
+              expanded ? "[grid-template-rows:1fr] opacity-100" : "[grid-template-rows:0fr] opacity-0",
+            )}
           >
-            <span className="font-dotmatrix text-[0.7rem] tabular-nums">
-              {expanded ? "LESS" : `+${overflow} MORE`}
-            </span>
-          </button>
+            <div className="min-h-0 overflow-hidden">
+              <div className="flex flex-wrap items-center gap-1.5 pt-1.5">
+                {overflowPrompts.map(renderChip)}
+              </div>
+            </div>
+          </div>
         ) : null}
       </div>
 

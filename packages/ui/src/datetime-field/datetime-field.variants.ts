@@ -6,7 +6,7 @@ export const datetimeFieldVariants = cva("grid w-full max-w-sm gap-2", {
   variants: {
     size: {
       default: "",
-      sm: "max-w-xs [&_input]:min-h-8 [&_input]:py-1 [&_input]:text-xs",
+      sm: "max-w-xs [&_input]:min-h-11 sm:[&_input]:min-h-8 [&_input]:py-1 [&_input]:text-xs",
     },
   },
   defaultVariants: { size: "default" },

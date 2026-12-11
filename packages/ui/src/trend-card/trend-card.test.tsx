@@ -3,6 +3,7 @@ import { afterEach, describe, expect, it } from "vitest"
 
 import { TrendCard } from "./trend-card"
 import { trendCardVariants } from "./trend-card.variants"
+import Example from "./examples/trend-card"
 
 afterEach(cleanup)
 
@@ -41,6 +42,24 @@ describe("TrendCard", () => {
     const card = container.querySelector('[data-slot="trend-card"]')
     expect(card?.getAttribute("data-direction")).toBe("down")
     expect(screen.getByText("-4.2%").className).toContain("text-rx-emerald")
+  })
+
+  it("updates direction and delta tone on rerender", () => {
+    const { container, rerender } = render(
+      <TrendCard label="Active trials" value="1,284" direction="up" deltaPercent={12.4} />,
+    )
+    const card = container.querySelector('[data-slot="trend-card"]')
+    expect(card?.getAttribute("data-direction")).toBe("up")
+    rerender(<TrendCard label="Active trials" value="900" direction="down" deltaPercent={-6.8} />)
+    expect(card?.getAttribute("data-direction")).toBe("down")
+    expect(screen.getByText("-6.8%").className).toContain("text-rx-rose")
+  })
+
+  it("renders the living example in its rising scenario", () => {
+    const { container } = render(<Example />)
+    expect(screen.getByText("Active trials")).toBeTruthy()
+    expect(screen.getByText("+12.4%")).toBeTruthy()
+    expect(container.querySelector('[data-slot="sparkline"]')).toBeTruthy()
   })
 
   it("trendCardVariants exposes the documented variants", () => {

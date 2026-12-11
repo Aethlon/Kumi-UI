@@ -45,3 +45,7 @@ All native `<div>` attributes are forwarded; explicit `aria-labelledby` / `aria-
 
 - Do write the legend as the question the controls answer ("Email notifications").
 - Don't put a single control in a group.
+
+## Motion & state
+
+The group exposes `data-has-legend`, `data-has-description`, and `data-variant`, and the description tweens in with `s02-pop-in` when its text changes — state changes stay eased (`--ease-snappy` on the surface) and collapse under `prefers-reduced-motion`. The example autoplays a calm 2.6s cycle through notification selections (44px label rows, ON/OFF printed state), pauses on hover/focus, and hands over permanently on first interaction.

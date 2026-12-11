@@ -73,7 +73,7 @@ function EvidenceList({
             <p className="mt-0.5 text-xs font-normal text-muted-foreground">{description}</p>
           ) : null}
         </div>
-        <span className="shrink-0 font-dotmatrix text-xs text-muted-foreground tabular-nums">
+        <span aria-live="polite" className="shrink-0 font-dotmatrix text-xs text-muted-foreground tabular-nums">
           {verifiedIds.size}/{items.length} VERIFIED
         </span>
       </div>
@@ -91,7 +91,7 @@ function EvidenceList({
             variant={filter === item.value ? "secondary" : "ghost"}
             aria-pressed={filter === item.value}
             onClick={() => setFilter(item.value)}
-            className="font-dotmatrix text-[0.7rem]"
+            className="min-h-11 font-dotmatrix text-[0.7rem]"
           >
             {item.label.toUpperCase()}
           </Button>
@@ -102,14 +102,14 @@ function EvidenceList({
           variant={verifiedOnly ? "secondary" : "ghost"}
           aria-pressed={verifiedOnly}
           onClick={() => setVerifiedOnly((prev) => !prev)}
-          className="ml-auto font-dotmatrix text-[0.7rem]"
+          className="ml-auto min-h-11 font-dotmatrix text-[0.7rem]"
         >
           VERIFIED ONLY
         </Button>
       </div>
 
       {visible.length > 0 ? (
-        <div className="flex flex-col gap-2.5">
+        <div key={`${filter}-${verifiedOnly}`} className="s02-list-in flex flex-col gap-2.5">
           {visible.map((item) => (
             <EvidenceCard
               key={item.id}

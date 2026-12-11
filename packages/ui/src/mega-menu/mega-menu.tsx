@@ -128,7 +128,7 @@ function MegaMenu({
           onMouseLeave={scheduleClose}
           className="w-[42rem] max-w-[92vw] gap-0 p-2"
         >
-          <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
+          <div className="s02-list-in grid grid-cols-1 gap-2 sm:grid-cols-3">
             {groups.map((group) => (
               <div key={group.heading} className="flex min-w-0 flex-col gap-1">
                 <p className="text-micro px-3 pt-2 pb-1">{group.heading}</p>
@@ -137,7 +137,7 @@ function MegaMenu({
                     key={link.label}
                     href={link.href ?? "#"}
                     onClick={(event) => handleLinkClick(event, link)}
-                    className="group flex flex-col gap-0.5 rounded-lg px-3 py-2 outline-none transition-colors duration-200 ease-[var(--ease-snappy)] hover:bg-muted focus-visible:ring-3 focus-visible:ring-ring/50"
+                    className="group flex min-h-11 flex-col justify-center gap-0.5 rounded-lg px-3 py-2 outline-none transition-colors duration-200 ease-[var(--ease-snappy)] hover:bg-muted focus-visible:bg-muted focus-visible:ring-3 focus-visible:ring-ring/50 motion-reduce:transition-none"
                   >
                     <span className="text-sm font-normal text-foreground">
                       {link.label}
@@ -164,7 +164,7 @@ function MegaMenu({
                   cancelClose()
                   setOpen(false)
                 }}
-                className="group inline-flex shrink-0 items-center gap-1.5 text-sm font-normal whitespace-nowrap text-foreground outline-none transition-colors duration-200 ease-[var(--ease-snappy)] hover:text-brand focus-visible:ring-3 focus-visible:ring-ring/50"
+                className="group inline-flex min-h-11 shrink-0 items-center gap-1.5 px-1 text-sm font-normal whitespace-nowrap text-foreground outline-none transition-colors duration-200 ease-[var(--ease-snappy)] hover:text-brand focus-visible:ring-3 focus-visible:ring-ring/50 motion-reduce:transition-none"
               >
                 {promo.ctaLabel ?? "Explore"}
                 <ArrowRight

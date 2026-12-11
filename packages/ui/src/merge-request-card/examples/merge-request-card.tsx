@@ -1,17 +1,48 @@
-import { useState } from "react"
+import * as React from "react"
 
 import { MergeRequestCard, type MergeRequestStatus } from "@kumi/ui/merge-request-card"
 
-const OPTIONS: { value: MergeRequestStatus; label: string }[] = [
-  { value: "open", label: "Open" },
-  { value: "draft", label: "Draft" },
-  { value: "merged", label: "Merged" },
-]
+/* Living preview: a calm autoplay of the primary state change. It pauses on
+   hover/focus, hands over permanently on the first user interaction, and stays
+   static under prefers-reduced-motion. */
+function useLivingLoop(step: () => void, intervalMs = 2600) {
+  const [paused, setPaused] = React.useState(false)
+  const [handedOver, setHandedOver] = React.useState(false)
+  const stepRef = React.useRef(step)
+  stepRef.current = step
+  const reduceMotion =
+    typeof window !== "undefined" &&
+    !!window.matchMedia?.("(prefers-reduced-motion: reduce)").matches
+
+  React.useEffect(() => {
+    if (paused || handedOver || reduceMotion) return
+    const timer = window.setInterval(() => stepRef.current(), intervalMs)
+    return () => window.clearInterval(timer)
+  }, [paused, handedOver, reduceMotion, intervalMs])
+
+  return {
+    "data-autoplay": handedOver ? "handed-over" : reduceMotion ? "static" : paused ? "paused" : "on",
+    onMouseEnter: () => setPaused(true),
+    onMouseLeave: () => setPaused(false),
+    onFocus: () => setPaused(true),
+    onBlur: () => setPaused(false),
+    onPointerDown: () => setHandedOver(true),
+    onKeyDown: () => setHandedOver(true),
+  }
+}
+
+const STATUSES: MergeRequestStatus[] = ["draft", "merged", "open"]
 
 export function MergeRequestCardExample() {
-  const [status, setStatus] = useState<MergeRequestStatus>("open")
+  const [status, setStatus] = React.useState<MergeRequestStatus>("open")
+  const stepRef = React.useRef(-1)
+  const loop = useLivingLoop(() => {
+    stepRef.current = (stepRef.current + 1) % STATUSES.length
+    setStatus(STATUSES[stepRef.current] ?? "open")
+  })
+
   return (
-    <div className="grid w-full max-w-md gap-4">
+    <div {...loop} className="grid w-full max-w-md gap-4">
       <MergeRequestCard
         title="Add bundle budget checks to CI"
         number={482}
@@ -24,19 +55,6 @@ export function MergeRequestCardExample() {
         approvalsLabel="2 approvals"
         updatedLabel="2h ago"
       />
-      <div className="flex flex-wrap items-center gap-2" role="group" aria-label="Request status">
-        {OPTIONS.map((option) => (
-          <button
-            key={option.value}
-            type="button"
-            aria-pressed={status === option.value}
-            onClick={() => setStatus(option.value)}
-            className="inline-flex h-8 items-center rounded-lg border border-border/35 bg-card px-2.5 text-xs font-normal text-foreground transition-colors duration-150 ease-[var(--ease-snappy)] hover:bg-accent focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none aria-pressed:bg-accent"
-          >
-            {option.label}
-          </button>
-        ))}
-      </div>
       <MergeRequestCard
         title="Bump icons peer range"
         authorName="Leo Chen"

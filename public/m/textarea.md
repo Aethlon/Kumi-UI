@@ -41,10 +41,9 @@ export default function TextareaDemo() {
 
 ## Motion
 
-- Focus and hover transitions run at duration-micro with ease-snappy; invalid state swaps the ring, not the layout.
-- No layout shift on state change — color and shadow only.
-- prefers-reduced-motion is honoured globally, so motion collapses for users who request it.
-- Transitions are eased tweens only — never spring physics.
+- Hover/focus transitions are eased tweens (200ms `--ease-snappy` background, 220ms `--ease-smooth` shadow) with a visible `focus-visible:ring-3 focus-visible:ring-ring/50`; `aria-invalid` swaps to a destructive ring, never colour alone.
+- Long content scrolls inside the textarea (`overscroll-contain`); the field is at least 64px tall, well above the 44px touch minimum.
+- Transitions collapse to the instant end state under `prefers-reduced-motion` (`motion-reduce:transition-none`).
 
 ## When to use
 

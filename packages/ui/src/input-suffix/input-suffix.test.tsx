@@ -48,3 +48,22 @@ describe("InputSuffix", () => {
     expect(inputSuffixControlVariants({ size: "lg" })).toContain("min-h-11")
   })
 })
+describe("InputSuffix feedback reveal", () => {
+  it("stages the error reveal open with a rose indicator and the printed message", () => {
+    render(<InputSuffix label="Weight" suffix="kg" error="Enter a number" />)
+    const feedback = document.querySelector('[data-slot="input-suffix-feedback"]')
+    expect(feedback?.getAttribute("data-open")).toBe("true")
+    expect(feedback?.className).toContain("[grid-template-rows:1fr]")
+    expect(feedback?.className).toContain("transition-[grid-template-rows,opacity]")
+    expect(screen.getByRole("alert").textContent).toContain("Enter a number")
+    expect(screen.getByText("kg").className).toContain("transition-colors")
+  })
+
+  it("keeps the feedback reveal closed without hint or error", () => {
+    render(<InputSuffix label="Weight" suffix="kg" />)
+    const feedback = document.querySelector('[data-slot="input-suffix-feedback"]')
+    expect(feedback?.getAttribute("data-closed")).toBe("true")
+    expect(feedback?.className).toContain("[grid-template-rows:0fr]")
+    expect(screen.queryByRole("alert")).toBeNull()
+  })
+})

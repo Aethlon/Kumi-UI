@@ -36,7 +36,9 @@ return <VitalsCard bpm={72} spo2={98} temp={36.6} />
 
 ## Motion
 
-- BPM updates in place; the ECG sweep is motion-safe only (see `ecg-line`).
+- BPM updates in place with a short eased re-pop per tick; the ECG sweep is motion-safe only (see `ecg-line`) and the heartbeat mark breathes calmly while running.
+- The pause/resume control is a 44px target with an eased press scale, and the resting/elevated status pill tweens its tone (dot + printed words, never colour alone). The root exposes `data-bpm` / `data-in-range`.
+- Under `prefers-reduced-motion` the breath, re-pop and sweep collapse to the static end state. The living example cycles a BPM preset every 2.6s, pauses on hover/focus, and hands over on the first pause/resume press.
 
 ## When to use
 

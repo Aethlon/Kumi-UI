@@ -35,6 +35,30 @@ describe("OtpField", () => {
     expect(document.activeElement).toBe(all[2])
   })
 
+  it("marks filled boxes, completes with a printed word, and keeps 44px boxes", () => {
+    const { container } = render(<OtpField label="Code" defaultValue="KM48" />)
+    const root = container.querySelector('[data-slot="otp-field"]') as HTMLElement
+    const all = boxes(container)
+    expect(root.getAttribute("data-filled-count")).toBe("4")
+    expect(root.getAttribute("data-complete")).toBeNull()
+    expect(all[0]?.getAttribute("data-filled")).toBe("true")
+    expect(all[4]?.getAttribute("data-filled")).toBeNull()
+    expect(all[0]?.className).toContain("h-11")
+    expect(all[0]?.className).toContain("w-11")
+    fireEvent.change(all[4] as HTMLInputElement, { target: { value: "2" } })
+    fireEvent.change(all[5] as HTMLInputElement, { target: { value: "9" } })
+    // Controlled by internal state after edits when uncontrolled.
+    expect(root.getAttribute("data-complete")).toBe("true")
+    expect(screen.getByText("Code complete")).toBeTruthy()
+  })
+
+  it("stages the error reveal open with grid rows", () => {
+    const { container } = render(<OtpField label="Code" error="Code expired" />)
+    const reveal = [...container.querySelectorAll("div")].find((d) => d.className.includes("grid-rows-[1fr]"))
+    expect(reveal).toBeTruthy()
+    expect(screen.getByRole("alert").textContent).toContain("Code expired")
+  })
+
   it("hides the separator when separator is false", () => {
     render(<OtpField label="Code" separator={false} />)
     expect(screen.queryByText("-")).toBeNull()
