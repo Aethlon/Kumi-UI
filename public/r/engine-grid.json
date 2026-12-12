@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "engine-grid",
+  "title": "Engine Grid",
+  "description": "Grid of AI engine and model status cells with neon status dots, latency and uptime telemetry.",
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "path": ".kumi-registry/engine-grid.tsx",
+      "content": "import { cn } from \"@/lib/utils\"\n\nimport {\n  engineGridCellVariants,\n  engineGridDotVariants,\n  engineGridVariants,\n  type EngineGridVariantProps,\n} from \"./engine-grid.variants\"\nimport type { EngineCell, EngineGridProps, EngineStatus } from \"./engine-grid.types\"\n\nconst STATUS_ORDER: EngineStatus[] = [\"online\", \"running\", \"degraded\", \"offline\"]\n\nfunction summarize(engines: EngineCell[]) {\n  const parts = STATUS_ORDER.map((status) => {\n    const count = engines.filter((engine) => engine.status === status).length\n    return count > 0 ? `${count} ${status}` : null\n  }).filter((part): part is string => part !== null)\n  return parts.join(\" · \")\n}\n\nfunction telemetry(engine: EngineCell) {\n  const parts: string[] = []\n  if (typeof engine.latencyMs === \"number\" && Number.isFinite(engine.latencyMs)) {\n    parts.push(`${Math.round(engine.latencyMs)} ms`)\n  }\n  if (engine.uptime) parts.push(engine.uptime)\n  if (engine.meta) parts.push(engine.meta)\n  return parts.join(\" · \")\n}\n\nfunction EngineCellView({\n  engine,\n  size,\n}: {\n  engine: EngineCell\n  size: \"sm\" | \"md\"\n}) {\n  return (\n    <div\n      role=\"listitem\"\n      data-engine-id={engine.id}\n      data-status={engine.status}\n      className={engineGridCellVariants({ size })}\n    >\n      <div className=\"flex min-w-0 items-center gap-2\">\n        <span\n          aria-hidden\n          data-status-dot={engine.status}\n          className={engineGridDotVariants({ tone: engine.status })}\n        />\n        <span className=\"min-w-0 truncate font-normal text-foreground\">{engine.name}</span>\n        <span className=\"sr-only\">{engine.status}</span>\n      </div>\n      <p className=\"mt-1.5 truncate font-dotmatrix text-xs text-muted-foreground tabular-nums\">\n        {telemetry(engine) || engine.status}\n      </p>\n    </div>\n  )\n}\n\nfunction EngineGrid({\n  engines,\n  title = \"Engines\",\n  className,\n  variant,\n  size,\n  ...props\n}: EngineGridProps & EngineGridVariantProps) {\n  if (!engines?.length) return null\n\n  const density = size ?? \"md\"\n\n  return (\n    <div\n      data-slot=\"engine-grid\"\n      className={cn(engineGridVariants({ variant, size }), className)}\n      {...props}\n    >\n      <div className=\"flex items-baseline justify-between gap-4\">\n        <p className=\"min-w-0 truncate font-normal text-foreground\">{title}</p>\n        <p\n          aria-live=\"polite\"\n          className=\"shrink-0 font-dotmatrix text-xs text-muted-foreground tabular-nums\"\n        >\n          {summarize(engines)}\n        </p>\n      </div>\n      <div\n        role=\"list\"\n        aria-label={title}\n        className={cn(\n          \"grid grid-cols-2 sm:grid-cols-3\",\n          density === \"sm\" ? \"gap-2\" : \"gap-2.5\",\n        )}\n      >\n        {engines.map((engine) => (\n          <EngineCellView key={engine.id} engine={engine} size={density} />\n        ))}\n      </div>\n    </div>\n  )\n}\n\nexport { EngineGrid }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

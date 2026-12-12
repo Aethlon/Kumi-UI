@@ -1,0 +1,31 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "status-matrix",
+  "type": "registry:ui",
+  "title": "Status Matrix",
+  "description": "Uptime-style service matrix with one row per service, a cell per period, and per-service uptime readouts.",
+  "category": "Developer",
+  "version": "0.1.2",
+  "status": "stable",
+  "tags": ["status", "uptime", "matrix", "services", "cells", "developer"],
+  "dependencies": ["class-variance-authority"],
+  "registryDependencies": ["@kumi/utils"],
+  "files": [
+    {
+      "path": "packages/ui/src/status-matrix/status-matrix.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "variants": {
+    "variant": ["default", "quiet"],
+    "size": ["sm", "md"],
+    "tone": ["ok", "degraded", "down", "nodata"]
+  }
+}

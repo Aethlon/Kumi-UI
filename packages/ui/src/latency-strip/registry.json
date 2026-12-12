@@ -1,0 +1,31 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "latency-strip",
+  "type": "registry:ui",
+  "title": "Latency Strip",
+  "description": "Per-request latency dots over time with p50/p95 percentile markers and threshold tones.",
+  "category": "Developer",
+  "version": "0.1.2",
+  "status": "stable",
+  "tags": ["latency", "percentile", "p50", "p95", "dotted", "matrix", "telemetry"],
+  "dependencies": ["class-variance-authority"],
+  "registryDependencies": ["@kumi/utils"],
+  "files": [
+    {
+      "path": "packages/ui/src/latency-strip/latency-strip.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "variants": {
+    "variant": ["default", "quiet"],
+    "size": ["sm", "md"],
+    "tone": ["fast", "sky", "amber", "rose", "fast-peak", "sky-peak", "amber-peak", "rose-peak"]
+  }
+}

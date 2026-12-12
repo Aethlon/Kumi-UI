@@ -6,11 +6,11 @@ Site: https://kumi.aethlon.xyz
 Catalog JSON: https://kumi.aethlon.xyz/api/components.json
 Registry: https://kumi.aethlon.xyz/r/{name}.json
 Install: npx shadcn@latest add @kumi/<name>
-Total: 1291 components
+Total: 1298 components
 
 ## What is Kumi
 
-Kumi (@aethlon/kumi-ui) is an MIT-licensed, matte and borderless React 19 component library by Aethlon, built on Base UI primitives and distributed through a shadcn-compatible registry at https://kumi.aethlon.xyz/r/{name}.json. It combines design tokens with dark and light themes, accessible interactive components, live demos and documentation at https://kumi.aethlon.xyz, and the catalog currently lists 1291 components.
+Kumi (@aethlon/kumi-ui) is an MIT-licensed, matte and borderless React 19 component library by Aethlon, built on Base UI primitives and distributed through a shadcn-compatible registry at https://kumi.aethlon.xyz/r/{name}.json. It combines design tokens with dark and light themes, accessible interactive components, live demos and documentation at https://kumi.aethlon.xyz, and the catalog currently lists 1298 components.
 
 ## Entry points
 
@@ -3457,6 +3457,14 @@ Install: npx shadcn@latest add @kumi/donut-chart
 Source: https://kumi.aethlon.xyz/r/donut-chart.json
 Docs: https://kumi.aethlon.xyz/m/donut-chart.md
 
+### Dot Sparkline (`dot-sparkline`)
+
+Dotted-matrix sparkline where each value is a column of stacked dots, with min, average and max captions.
+
+Install: npx shadcn@latest add @kumi/dot-sparkline
+Source: https://kumi.aethlon.xyz/r/dot-sparkline.json
+Docs: https://kumi.aethlon.xyz/m/dot-sparkline.md
+
 ## Composer
 
 ### Draft Composer (`draft-composer`)
@@ -3778,6 +3786,16 @@ Compact selectable route row with method chip and auth badge.
 Install: npx shadcn@latest add @kumi/endpoint-card
 Source: https://kumi.aethlon.xyz/r/endpoint-card.json
 Docs: https://kumi.aethlon.xyz/m/endpoint-card.md
+
+## Agents
+
+### Engine Grid (`engine-grid`)
+
+Grid of AI engine and model status cells with neon status dots, latency and uptime telemetry.
+
+Install: npx shadcn@latest add @kumi/engine-grid
+Source: https://kumi.aethlon.xyz/r/engine-grid.json
+Docs: https://kumi.aethlon.xyz/m/engine-grid.md
 
 ## Intelligence
 
@@ -5706,6 +5724,16 @@ Hourly p50-p95 range whisker chart against SLO target.
 Install: npx shadcn@latest add @kumi/latency-range
 Source: https://kumi.aethlon.xyz/r/latency-range.json
 Docs: https://kumi.aethlon.xyz/m/latency-range.md
+
+## Developer
+
+### Latency Strip (`latency-strip`)
+
+Per-request latency dots over time with p50/p95 percentile markers and threshold tones.
+
+Install: npx shadcn@latest add @kumi/latency-strip
+Source: https://kumi.aethlon.xyz/r/latency-strip.json
+Docs: https://kumi.aethlon.xyz/m/latency-strip.md
 
 ## Core
 
@@ -8033,6 +8061,14 @@ Install: npx shadcn@latest add @kumi/quota-bar
 Source: https://kumi.aethlon.xyz/r/quota-bar.json
 Docs: https://kumi.aethlon.xyz/m/quota-bar.md
 
+### Quota Meter (`quota-meter`)
+
+A single dotted segmented meter showing usage against a quota, with threshold-toned fills and a remaining-units readout.
+
+Install: npx shadcn@latest add @kumi/quota-meter
+Source: https://kumi.aethlon.xyz/r/quota-meter.json
+Docs: https://kumi.aethlon.xyz/m/quota-meter.md
+
 ## Intelligence
 
 ### Quote Card (`quote-card`)
@@ -8770,6 +8806,14 @@ Shareable run link with a copy button that flips to Copied feedback.
 Install: npx shadcn@latest add @kumi/run-share
 Source: https://kumi.aethlon.xyz/r/run-share.json
 Docs: https://kumi.aethlon.xyz/m/run-share.md
+
+### Run Timeline (`run-timeline`)
+
+Live agent-run timeline: ticking clock, dotted track with solidifying segments, floating step captions and an auto-scrolling steps list.
+
+Install: npx shadcn@latest add @kumi/run-timeline
+Source: https://kumi.aethlon.xyz/r/run-timeline.json
+Docs: https://kumi.aethlon.xyz/m/run-timeline.md
 
 ### Run Trace (`run-trace`)
 
@@ -9915,6 +9959,16 @@ Install: npx shadcn@latest add @kumi/status-indicator
 Source: https://kumi.aethlon.xyz/r/status-indicator.json
 Docs: https://kumi.aethlon.xyz/m/status-indicator.md
 
+## Developer
+
+### Status Matrix (`status-matrix`)
+
+Uptime-style service matrix with one row per service, a cell per period, and per-service uptime readouts.
+
+Install: npx shadcn@latest add @kumi/status-matrix
+Source: https://kumi.aethlon.xyz/r/status-matrix.json
+Docs: https://kumi.aethlon.xyz/m/status-matrix.md
+
 ## Forms
 
 ### Status Select (`status-select`)
@@ -9934,6 +9988,16 @@ Service status-per-day strip with operational percentage, incident counts, reado
 Install: npx shadcn@latest add @kumi/status-strip
 Source: https://kumi.aethlon.xyz/r/status-strip.json
 Docs: https://kumi.aethlon.xyz/m/status-strip.md
+
+## Core
+
+### Step Dots (`step-dots`)
+
+Dotted-matrix stepper for sequential runs, with emerald completed steps, a breathing brand current step, and dotted connectors.
+
+Install: npx shadcn@latest add @kumi/step-dots
+Source: https://kumi.aethlon.xyz/r/step-dots.json
+Docs: https://kumi.aethlon.xyz/m/step-dots.md
 
 ## Navigation
 

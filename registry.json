@@ -6738,6 +6738,21 @@
       ]
     },
     {
+      "name": "dot-sparkline",
+      "type": "registry:ui",
+      "title": "Dot Sparkline",
+      "description": "Dotted-matrix sparkline where each value is a column of stacked dots, with min, average and max captions.",
+      "files": [
+        {
+          "path": ".kumi-registry/dot-sparkline.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "utils"
+      ]
+    },
+    {
       "name": "draft-composer",
       "type": "registry:ui",
       "title": "Draft Composer",
@@ -7343,6 +7358,21 @@
       "registryDependencies": [
         "badge",
         "icons",
+        "utils"
+      ]
+    },
+    {
+      "name": "engine-grid",
+      "type": "registry:ui",
+      "title": "Engine Grid",
+      "description": "Grid of AI engine and model status cells with neon status dots, latency and uptime telemetry.",
+      "files": [
+        {
+          "path": ".kumi-registry/engine-grid.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
         "utils"
       ]
     },
@@ -10979,6 +11009,21 @@
       "registryDependencies": [
         "agent-ui",
         "icons",
+        "utils"
+      ]
+    },
+    {
+      "name": "latency-strip",
+      "type": "registry:ui",
+      "title": "Latency Strip",
+      "description": "Per-request latency dots over time with p50/p95 percentile markers and threshold tones.",
+      "files": [
+        {
+          "path": ".kumi-registry/latency-strip.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
         "utils"
       ]
     },
@@ -15348,6 +15393,21 @@
       ]
     },
     {
+      "name": "quota-meter",
+      "type": "registry:ui",
+      "title": "Quota Meter",
+      "description": "A single dotted segmented meter showing usage against a quota, with threshold-toned fills and a remaining-units readout.",
+      "files": [
+        {
+          "path": ".kumi-registry/quota-meter.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "utils"
+      ]
+    },
+    {
       "name": "quote-card",
       "type": "registry:ui",
       "title": "Quote Card",
@@ -16792,6 +16852,26 @@
         "button",
         "icons",
         "input",
+        "utils"
+      ]
+    },
+    {
+      "name": "run-timeline",
+      "type": "registry:ui",
+      "title": "Run Timeline",
+      "description": "Live agent-run timeline: ticking clock, dotted track with solidifying segments, floating step captions and an auto-scrolling steps list.",
+      "files": [
+        {
+          "path": ".kumi-registry/run-timeline.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "button",
+        "icons",
         "utils"
       ]
     },
@@ -18943,6 +19023,21 @@
       ]
     },
     {
+      "name": "status-matrix",
+      "type": "registry:ui",
+      "title": "Status Matrix",
+      "description": "Uptime-style service matrix with one row per service, a cell per period, and per-service uptime readouts.",
+      "files": [
+        {
+          "path": ".kumi-registry/status-matrix.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "utils"
+      ]
+    },
+    {
       "name": "status-select",
       "type": "registry:ui",
       "title": "Status Select",
@@ -18976,6 +19071,21 @@
       ],
       "registryDependencies": [
         "icons",
+        "utils"
+      ]
+    },
+    {
+      "name": "step-dots",
+      "type": "registry:ui",
+      "title": "Step Dots",
+      "description": "Dotted-matrix stepper for sequential runs, with emerald completed steps, a breathing brand current step, and dotted connectors.",
+      "files": [
+        {
+          "path": ".kumi-registry/step-dots.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
         "utils"
       ]
     },

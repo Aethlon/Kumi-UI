@@ -1,9 +1,9 @@
 {
   "name": "@aethlon/kumi-ui",
-  "version": "0.1.2",
+  "version": "0.2.0",
   "license": "MIT",
   "description": "Matte, borderless, motion-first React component library on Base UI with a shadcn-compatible registry.",
-  "definition": "Kumi (@aethlon/kumi-ui) is an MIT-licensed, matte and borderless React 19 component library by Aethlon, built on Base UI primitives and distributed through a shadcn-compatible registry at https://kumi.aethlon.xyz/r/{name}.json. It combines design tokens with dark and light themes, accessible interactive components, live demos and documentation at https://kumi.aethlon.xyz, and the catalog currently lists 1291 components.",
+  "definition": "Kumi (@aethlon/kumi-ui) is an MIT-licensed, matte and borderless React 19 component library by Aethlon, built on Base UI primitives and distributed through a shadcn-compatible registry at https://kumi.aethlon.xyz/r/{name}.json. It combines design tokens with dark and light themes, accessible interactive components, live demos and documentation at https://kumi.aethlon.xyz, and the catalog currently lists 1298 components.",
   "entryPoints": {
     "home": "https://kumi.aethlon.xyz/",
     "docs": "https://kumi.aethlon.xyz/docs",
@@ -26,7 +26,7 @@
   "llmsFull": "https://kumi.aethlon.xyz/llms-full.txt",
   "registryBase": "https://kumi.aethlon.xyz/r/{name}.json",
   "install": "npx shadcn@latest add @kumi/<name>",
-  "total": 1291,
+  "total": 1298,
   "components": [
     {
       "name": "ab-test-card",
@@ -10100,6 +10100,33 @@
       }
     },
     {
+      "name": "dot-sparkline",
+      "title": "Dot Sparkline",
+      "description": "Dotted-matrix sparkline where each value is a column of stacked dots, with min, average and max captions.",
+      "category": "Data display",
+      "variants": [],
+      "status": "stable",
+      "tags": [
+        "data-display",
+        "kumi",
+        "base-ui"
+      ],
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registry": "https://kumi.aethlon.xyz/r/dot-sparkline.json",
+      "docs": "https://kumi.aethlon.xyz/components/dot-sparkline",
+      "guide": "https://kumi.aethlon.xyz/m/dot-sparkline.md",
+      "example": "https://kumi.aethlon.xyz/components/dot-sparkline",
+      "capabilities": {
+        "ssr": true,
+        "darkMode": true,
+        "keyboardNavigation": true,
+        "responsive": true,
+        "reducedMotion": true
+      }
+    },
+    {
       "name": "draft-composer",
       "title": "Draft Composer",
       "description": "A long-form draft composer with autosave status, word count and explicit save/discard.",
@@ -11009,6 +11036,33 @@
       "docs": "https://kumi.aethlon.xyz/components/endpoint-card",
       "guide": "https://kumi.aethlon.xyz/m/endpoint-card.md",
       "example": "https://kumi.aethlon.xyz/components/endpoint-card",
+      "capabilities": {
+        "ssr": true,
+        "darkMode": true,
+        "keyboardNavigation": true,
+        "responsive": true,
+        "reducedMotion": true
+      }
+    },
+    {
+      "name": "engine-grid",
+      "title": "Engine Grid",
+      "description": "Grid of AI engine and model status cells with neon status dots, latency and uptime telemetry.",
+      "category": "Agents",
+      "variants": [],
+      "status": "stable",
+      "tags": [
+        "agents",
+        "kumi",
+        "base-ui"
+      ],
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registry": "https://kumi.aethlon.xyz/r/engine-grid.json",
+      "docs": "https://kumi.aethlon.xyz/components/engine-grid",
+      "guide": "https://kumi.aethlon.xyz/m/engine-grid.md",
+      "example": "https://kumi.aethlon.xyz/components/engine-grid",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -16598,6 +16652,33 @@
       "docs": "https://kumi.aethlon.xyz/components/latency-range",
       "guide": "https://kumi.aethlon.xyz/m/latency-range.md",
       "example": "https://kumi.aethlon.xyz/components/latency-range",
+      "capabilities": {
+        "ssr": true,
+        "darkMode": true,
+        "keyboardNavigation": true,
+        "responsive": true,
+        "reducedMotion": true
+      }
+    },
+    {
+      "name": "latency-strip",
+      "title": "Latency Strip",
+      "description": "Per-request latency dots over time with p50/p95 percentile markers and threshold tones.",
+      "category": "Developer",
+      "variants": [],
+      "status": "stable",
+      "tags": [
+        "developer",
+        "kumi",
+        "base-ui"
+      ],
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registry": "https://kumi.aethlon.xyz/r/latency-strip.json",
+      "docs": "https://kumi.aethlon.xyz/components/latency-strip",
+      "guide": "https://kumi.aethlon.xyz/m/latency-strip.md",
+      "example": "https://kumi.aethlon.xyz/components/latency-strip",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -23303,6 +23384,33 @@
       }
     },
     {
+      "name": "quota-meter",
+      "title": "Quota Meter",
+      "description": "A single dotted segmented meter showing usage against a quota, with threshold-toned fills and a remaining-units readout.",
+      "category": "Data display",
+      "variants": [],
+      "status": "stable",
+      "tags": [
+        "data-display",
+        "kumi",
+        "base-ui"
+      ],
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registry": "https://kumi.aethlon.xyz/r/quota-meter.json",
+      "docs": "https://kumi.aethlon.xyz/components/quota-meter",
+      "guide": "https://kumi.aethlon.xyz/m/quota-meter.md",
+      "example": "https://kumi.aethlon.xyz/components/quota-meter",
+      "capabilities": {
+        "ssr": true,
+        "darkMode": true,
+        "keyboardNavigation": true,
+        "responsive": true,
+        "reducedMotion": true
+      }
+    },
+    {
       "name": "quote-card",
       "title": "Quote Card",
       "description": "Pull-quote card with attribution avatar, source line and expandable long quotes.",
@@ -25481,6 +25589,33 @@
       "docs": "https://kumi.aethlon.xyz/components/run-share",
       "guide": "https://kumi.aethlon.xyz/m/run-share.md",
       "example": "https://kumi.aethlon.xyz/components/run-share",
+      "capabilities": {
+        "ssr": true,
+        "darkMode": true,
+        "keyboardNavigation": true,
+        "responsive": true,
+        "reducedMotion": true
+      }
+    },
+    {
+      "name": "run-timeline",
+      "title": "Run Timeline",
+      "description": "Live agent-run timeline: ticking clock, dotted track with solidifying segments, floating step captions and an auto-scrolling steps list.",
+      "category": "Agents",
+      "variants": [],
+      "status": "stable",
+      "tags": [
+        "agents",
+        "kumi",
+        "base-ui"
+      ],
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registry": "https://kumi.aethlon.xyz/r/run-timeline.json",
+      "docs": "https://kumi.aethlon.xyz/components/run-timeline",
+      "guide": "https://kumi.aethlon.xyz/m/run-timeline.md",
+      "example": "https://kumi.aethlon.xyz/components/run-timeline",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -28757,6 +28892,33 @@
       }
     },
     {
+      "name": "status-matrix",
+      "title": "Status Matrix",
+      "description": "Uptime-style service matrix with one row per service, a cell per period, and per-service uptime readouts.",
+      "category": "Developer",
+      "variants": [],
+      "status": "stable",
+      "tags": [
+        "developer",
+        "kumi",
+        "base-ui"
+      ],
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registry": "https://kumi.aethlon.xyz/r/status-matrix.json",
+      "docs": "https://kumi.aethlon.xyz/components/status-matrix",
+      "guide": "https://kumi.aethlon.xyz/m/status-matrix.md",
+      "example": "https://kumi.aethlon.xyz/components/status-matrix",
+      "capabilities": {
+        "ssr": true,
+        "darkMode": true,
+        "keyboardNavigation": true,
+        "responsive": true,
+        "reducedMotion": true
+      }
+    },
+    {
       "name": "status-select",
       "title": "Status Select",
       "description": "Workflow status picker with reactive telemetry tones and a dotmatrix status code.",
@@ -28802,6 +28964,33 @@
       "docs": "https://kumi.aethlon.xyz/components/status-strip",
       "guide": "https://kumi.aethlon.xyz/m/status-strip.md",
       "example": "https://kumi.aethlon.xyz/components/status-strip",
+      "capabilities": {
+        "ssr": true,
+        "darkMode": true,
+        "keyboardNavigation": true,
+        "responsive": true,
+        "reducedMotion": true
+      }
+    },
+    {
+      "name": "step-dots",
+      "title": "Step Dots",
+      "description": "Dotted-matrix stepper for sequential runs, with emerald completed steps, a breathing brand current step, and dotted connectors.",
+      "category": "Core",
+      "variants": [],
+      "status": "stable",
+      "tags": [
+        "core",
+        "kumi",
+        "base-ui"
+      ],
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registry": "https://kumi.aethlon.xyz/r/step-dots.json",
+      "docs": "https://kumi.aethlon.xyz/components/step-dots",
+      "guide": "https://kumi.aethlon.xyz/m/step-dots.md",
+      "example": "https://kumi.aethlon.xyz/components/step-dots",
       "capabilities": {
         "ssr": true,
         "darkMode": true,

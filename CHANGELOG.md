@@ -13,6 +13,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 > (`tooling/scripts/build-changelog.mjs`). Do not edit between the
 > markers — rerun the script instead.
 
+### 2026-12-12 · unreleased — Unreleased changes in working tree
+
+- Contributors: Jenithpaul
+- Added 7 components · changed 0
+- Build & repo configuration: 2 files
+- Docs app: 1 file
+- Registry: 1 file
+- Shared UI core: 1 file
+
+### 2026-12-13 · fbc550a — docs(changelog): fold BatchProgress into release history (37 releases)
+
+- Contributors: Jenithpaul
+- Added 0 components · changed 0
+- Docs app: 1 file
+
 ### 2026-12-13 · 2a13495 — feat: BatchProgress component — dotted-matrix batch runs with neon status tones
 
 - Contributors: Jenithpaul

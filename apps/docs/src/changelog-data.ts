@@ -13,9 +13,50 @@ export interface ChangelogRelease {
   contributors: string[]
 }
 
-export const CURRENT_VERSION: string = "0.1.2"
+export const CURRENT_VERSION: string = "0.2.0"
 
 export const CHANGELOG_RELEASES: ChangelogRelease[] = [
+  {
+    "id": "unreleased",
+    "label": "Unreleased",
+    "date": "2026-12-12",
+    "subject": "Unreleased changes in working tree",
+    "author": "Jenithpaul",
+    "added": [
+      "dot-sparkline",
+      "engine-grid",
+      "latency-strip",
+      "quota-meter",
+      "run-timeline",
+      "status-matrix",
+      "step-dots"
+    ],
+    "changed": [],
+    "notes": [
+      "Build & repo configuration: 2 files",
+      "Docs app: 1 file",
+      "Registry: 1 file",
+      "Shared UI core: 1 file"
+    ],
+    "contributors": [
+      "Jenithpaul"
+    ]
+  },
+  {
+    "id": "fbc550a",
+    "label": "2026-12-13 · fbc550a",
+    "date": "2026-12-13",
+    "subject": "docs(changelog): fold BatchProgress into release history (37 releases)",
+    "author": "Jenithpaul",
+    "added": [],
+    "changed": [],
+    "notes": [
+      "Docs app: 1 file"
+    ],
+    "contributors": [
+      "Jenithpaul"
+    ]
+  },
   {
     "id": "2a13495",
     "label": "2026-12-13 · 2a13495",
@@ -6738,6 +6779,9 @@ export const COMPONENT_CREDITS: Record<string, string[]> = {
   "donut-chart": [
     "Jenithpaul"
   ],
+  "dot-sparkline": [
+    "Jenithpaul"
+  ],
   "draft-composer": [
     "Jenithpaul"
   ],
@@ -6844,6 +6888,9 @@ export const COMPONENT_CREDITS: Record<string, string[]> = {
     "Jenithpaul"
   ],
   "endpoint-card": [
+    "Jenithpaul"
+  ],
+  "engine-grid": [
     "Jenithpaul"
   ],
   "entity-card": [
@@ -7506,6 +7553,9 @@ export const COMPONENT_CREDITS: Record<string, string[]> = {
     "jenithpaul-2"
   ],
   "latency-range": [
+    "Jenithpaul"
+  ],
+  "latency-strip": [
     "Jenithpaul"
   ],
   "lattice-loader": [
@@ -8301,6 +8351,9 @@ export const COMPONENT_CREDITS: Record<string, string[]> = {
   "quota-bar": [
     "Jenithpaul"
   ],
+  "quota-meter": [
+    "Jenithpaul"
+  ],
   "quote-card": [
     "Jenithpaul"
   ],
@@ -8563,6 +8616,9 @@ export const COMPONENT_CREDITS: Record<string, string[]> = {
     "Jenithpaul"
   ],
   "run-share": [
+    "Jenithpaul"
+  ],
+  "run-timeline": [
     "Jenithpaul"
   ],
   "run-trace": [
@@ -8954,10 +9010,16 @@ export const COMPONENT_CREDITS: Record<string, string[]> = {
     "Jenithpaul",
     "jenithpaul-2"
   ],
+  "status-matrix": [
+    "Jenithpaul"
+  ],
   "status-select": [
     "Jenithpaul"
   ],
   "status-strip": [
+    "Jenithpaul"
+  ],
+  "step-dots": [
     "Jenithpaul"
   ],
   "step-nav": [

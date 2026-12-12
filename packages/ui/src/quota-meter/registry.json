@@ -1,0 +1,31 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "quota-meter",
+  "type": "registry:ui",
+  "title": "Quota Meter",
+  "description": "A single dotted segmented meter showing usage against a quota, with threshold-toned fills and a remaining-units readout.",
+  "category": "Data display",
+  "version": "0.1.2",
+  "status": "stable",
+  "tags": ["quota", "meter", "usage", "limit", "dotted", "matrix", "capacity"],
+  "dependencies": ["class-variance-authority"],
+  "registryDependencies": ["@kumi/utils"],
+  "files": [
+    {
+      "path": "packages/ui/src/quota-meter/quota-meter.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "variants": {
+    "variant": ["default", "quiet"],
+    "size": ["sm", "md"],
+    "tone": ["healthy", "warning", "critical", "track"]
+  }
+}

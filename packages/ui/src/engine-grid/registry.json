@@ -1,0 +1,31 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "engine-grid",
+  "type": "registry:ui",
+  "title": "Engine Grid",
+  "description": "Grid of AI engine and model status cells with neon status dots, latency and uptime telemetry.",
+  "category": "Agents",
+  "version": "0.1.2",
+  "status": "stable",
+  "tags": ["engines", "models", "status", "grid", "telemetry", "agents"],
+  "dependencies": ["class-variance-authority"],
+  "registryDependencies": ["@kumi/utils"],
+  "files": [
+    {
+      "path": "packages/ui/src/engine-grid/engine-grid.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "variants": {
+    "variant": ["default", "quiet"],
+    "size": ["sm", "md"],
+    "tone": ["online", "running", "degraded", "offline"]
+  }
+}

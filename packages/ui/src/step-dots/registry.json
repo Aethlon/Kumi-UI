@@ -1,0 +1,31 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "step-dots",
+  "type": "registry:ui",
+  "title": "Step Dots",
+  "description": "Dotted-matrix stepper for sequential runs, with emerald completed steps, a breathing brand current step, and dotted connectors.",
+  "category": "Core",
+  "version": "0.1.2",
+  "status": "stable",
+  "tags": ["steps", "stepper", "dots", "dotted", "matrix", "progress", "navigation"],
+  "dependencies": ["class-variance-authority"],
+  "registryDependencies": ["@kumi/utils"],
+  "files": [
+    {
+      "path": "packages/ui/src/step-dots/step-dots.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "variants": {
+    "variant": ["default", "quiet"],
+    "size": ["sm", "md"],
+    "tone": ["done", "current", "upcoming"]
+  }
+}

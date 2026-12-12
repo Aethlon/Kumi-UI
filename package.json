@@ -1,6 +1,6 @@
 {
   "name": "@aethlon/kumi-ui",
-  "version": "0.1.2",
+  "version": "0.2.0",
   "description": "Kumi — modern matte React component library built on Base UI.",
   "private": false,
   "license": "MIT",
