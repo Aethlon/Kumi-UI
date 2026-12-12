@@ -17,10 +17,10 @@ export const CURRENT_VERSION: string = "0.2.0"
 
 export const CHANGELOG_RELEASES: ChangelogRelease[] = [
   {
-    "id": "unreleased",
-    "label": "Unreleased",
-    "date": "2026-12-12",
-    "subject": "Unreleased changes in working tree",
+    "id": "8d04af7",
+    "label": "2026-12-13 · 8d04af7",
+    "date": "2026-12-13",
+    "subject": "feat: seven dotted-matrix neon components (quota-meter, engine-grid, dot-sparkline, status-matrix, latency-strip, step-dots, run-timeline)",
     "author": "Jenithpaul",
     "added": [
       "dot-sparkline",
@@ -34,7 +34,7 @@ export const CHANGELOG_RELEASES: ChangelogRelease[] = [
     "changed": [],
     "notes": [
       "Build & repo configuration: 2 files",
-      "Docs app: 1 file",
+      "Docs app: 2 files",
       "Registry: 1 file",
       "Shared UI core: 1 file"
     ],

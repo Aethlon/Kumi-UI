@@ -13,12 +13,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 > (`tooling/scripts/build-changelog.mjs`). Do not edit between the
 > markers — rerun the script instead.
 
-### 2026-12-12 · unreleased — Unreleased changes in working tree
+### 2026-12-13 · 8d04af7 — feat: seven dotted-matrix neon components (quota-meter, engine-grid, dot-sparkline, status-matrix, latency-strip, step-dots, run-timeline)
 
 - Contributors: Jenithpaul
 - Added 7 components · changed 0
 - Build & repo configuration: 2 files
-- Docs app: 1 file
+- Docs app: 2 files
 - Registry: 1 file
 - Shared UI core: 1 file
 
