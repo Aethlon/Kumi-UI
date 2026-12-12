@@ -1,9 +1,9 @@
 {
   "name": "@aethlon/kumi-ui",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "license": "MIT",
   "description": "Matte, borderless, motion-first React component library on Base UI with a shadcn-compatible registry.",
-  "definition": "Kumi (@aethlon/kumi-ui) is an MIT-licensed, matte and borderless React 19 component library by Aethlon, built on Base UI primitives and distributed through a shadcn-compatible registry at https://kumi.aethlon.xyz/r/{name}.json. It combines design tokens with dark and light themes, accessible interactive components, live demos and documentation at https://kumi.aethlon.xyz, and the catalog currently lists 1290 components.",
+  "definition": "Kumi (@aethlon/kumi-ui) is an MIT-licensed, matte and borderless React 19 component library by Aethlon, built on Base UI primitives and distributed through a shadcn-compatible registry at https://kumi.aethlon.xyz/r/{name}.json. It combines design tokens with dark and light themes, accessible interactive components, live demos and documentation at https://kumi.aethlon.xyz, and the catalog currently lists 1291 components.",
   "entryPoints": {
     "home": "https://kumi.aethlon.xyz/",
     "docs": "https://kumi.aethlon.xyz/docs",
@@ -26,7 +26,7 @@
   "llmsFull": "https://kumi.aethlon.xyz/llms-full.txt",
   "registryBase": "https://kumi.aethlon.xyz/r/{name}.json",
   "install": "npx shadcn@latest add @kumi/<name>",
-  "total": 1290,
+  "total": 1291,
   "components": [
     {
       "name": "ab-test-card",
@@ -3611,6 +3611,33 @@
       "docs": "https://kumi.aethlon.xyz/components/bar-chart",
       "guide": "https://kumi.aethlon.xyz/m/bar-chart.md",
       "example": "https://kumi.aethlon.xyz/components/bar-chart",
+      "capabilities": {
+        "ssr": true,
+        "darkMode": true,
+        "keyboardNavigation": true,
+        "responsive": true,
+        "reducedMotion": true
+      }
+    },
+    {
+      "name": "batch-progress",
+      "title": "Batch Progress",
+      "description": "Dotted-matrix progress for parallel batches or runs, with per-row status tones and counts.",
+      "category": "Agents",
+      "variants": [],
+      "status": "stable",
+      "tags": [
+        "agents",
+        "kumi",
+        "base-ui"
+      ],
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registry": "https://kumi.aethlon.xyz/r/batch-progress.json",
+      "docs": "https://kumi.aethlon.xyz/components/batch-progress",
+      "guide": "https://kumi.aethlon.xyz/m/batch-progress.md",
+      "example": "https://kumi.aethlon.xyz/components/batch-progress",
       "capabilities": {
         "ssr": true,
         "darkMode": true,

@@ -13,9 +13,128 @@ export interface ChangelogRelease {
   contributors: string[]
 }
 
-export const CURRENT_VERSION: string = "0.1.0"
+export const CURRENT_VERSION: string = "0.1.2"
 
 export const CHANGELOG_RELEASES: ChangelogRelease[] = [
+  {
+    "id": "unreleased",
+    "label": "Unreleased",
+    "date": "2026-12-12",
+    "subject": "Unreleased changes in working tree",
+    "author": "Jenithpaul",
+    "added": [
+      "batch-progress"
+    ],
+    "changed": [],
+    "notes": [
+      "Build & repo configuration: 2 files",
+      "Docs app: 2 files",
+      "Registry: 1 file",
+      "Shared UI core: 1 file",
+      "Tooling: 1 file"
+    ],
+    "contributors": [
+      "Jenithpaul"
+    ]
+  },
+  {
+    "id": "2ced7d1",
+    "label": "2026-12-12 · 2ced7d1",
+    "date": "2026-12-12",
+    "subject": "fix(docs): serve link preview as 1200x600 JPEG (75 KB) so platforms unfurl it",
+    "author": "Jenithpaul",
+    "added": [],
+    "changed": [],
+    "notes": [
+      "Docs app: 1 file"
+    ],
+    "contributors": [
+      "Jenithpaul"
+    ]
+  },
+  {
+    "id": "5885821",
+    "label": "2026-12-12 · 5885821",
+    "date": "2026-12-12",
+    "subject": "feat(docs): use kumi_prev.png (1774x887) as link preview image",
+    "author": "Jenithpaul",
+    "added": [],
+    "changed": [],
+    "notes": [
+      "Docs app: 1 file"
+    ],
+    "contributors": [
+      "Jenithpaul"
+    ]
+  },
+  {
+    "id": "96ffa46",
+    "label": "2026-12-12 · 96ffa46",
+    "date": "2026-12-12",
+    "subject": "fix(artifacts): read package version dynamically instead of hardcoded 0.1.0",
+    "author": "Jenithpaul",
+    "added": [],
+    "changed": [],
+    "notes": [
+      "Tooling: 1 file"
+    ],
+    "contributors": [
+      "Jenithpaul"
+    ]
+  },
+  {
+    "id": "419a497",
+    "label": "2026-12-12 · 419a497",
+    "date": "2026-12-12",
+    "subject": "feat: violet brand accent + npm announcement; publish v0.1.1",
+    "author": "Jenithpaul",
+    "added": [],
+    "changed": [],
+    "notes": [
+      "Build & repo configuration: 2 files",
+      "Design tokens: 3 files",
+      "Docs pages: 5 files"
+    ],
+    "contributors": [
+      "Jenithpaul"
+    ]
+  },
+  {
+    "id": "dd17f23",
+    "label": "2026-12-11 · dd17f23",
+    "date": "2026-12-11",
+    "subject": "chore: publish npm package as @aethlon/kumi-ui",
+    "author": "Jenithpaul",
+    "added": [],
+    "changed": [],
+    "notes": [
+      "Build & repo configuration: 2 files",
+      "Tooling: 1 file"
+    ],
+    "contributors": [
+      "Jenithpaul"
+    ]
+  },
+  {
+    "id": "cd9013b",
+    "label": "2026-12-11 · cd9013b",
+    "date": "2026-12-11",
+    "subject": "feat(docs): frontend Skills directory, Changelog with contributor credits, dedicated section layouts, scrollspy, calmer node animation",
+    "author": "Jenithpaul",
+    "added": [],
+    "changed": [
+      "node-canvas"
+    ],
+    "notes": [
+      "Build & repo configuration: 1 file",
+      "Docs app: 3 files",
+      "Docs pages: 4 files",
+      "Tooling: 1 file"
+    ],
+    "contributors": [
+      "Jenithpaul"
+    ]
+  },
   {
     "id": "60e3fc3",
     "label": "2026-12-11 · 60e3fc3",
@@ -5838,6 +5957,9 @@ export const COMPONENT_CREDITS: Record<string, string[]> = {
     "jenithpaul-2"
   ],
   "bar-chart": [
+    "Jenithpaul"
+  ],
+  "batch-progress": [
     "Jenithpaul"
   ],
   "battery-meter": [

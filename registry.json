@@ -2517,6 +2517,22 @@
       ]
     },
     {
+      "name": "batch-progress",
+      "type": "registry:ui",
+      "title": "Batch Progress",
+      "description": "Dotted-matrix progress for parallel batches or runs, with per-row status tones and counts.",
+      "files": [
+        {
+          "path": ".kumi-registry/batch-progress.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "icons",
+        "utils"
+      ]
+    },
+    {
       "name": "battery-meter",
       "type": "registry:ui",
       "title": "Battery Meter",

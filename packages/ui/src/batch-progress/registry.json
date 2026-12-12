@@ -1,0 +1,31 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "batch-progress",
+  "type": "registry:ui",
+  "title": "Batch Progress",
+  "description": "Dotted-matrix progress for parallel batches or runs, with per-row status tones and counts.",
+  "category": "Agents",
+  "version": "0.1.1",
+  "status": "stable",
+  "tags": ["progress", "batch", "runs", "dotted", "matrix", "status"],
+  "dependencies": ["class-variance-authority"],
+  "registryDependencies": ["@kumi/icons", "@kumi/utils"],
+  "files": [
+    {
+      "path": "packages/ui/src/batch-progress/batch-progress.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "variants": {
+    "variant": ["default", "quiet"],
+    "size": ["sm", "md"],
+    "tone": ["running", "running-front", "done", "failed", "idle", "track"]
+  }
+}

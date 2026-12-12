@@ -268,6 +268,74 @@ function buildReleases(groups) {
   return releases.reverse()
 }
 
+/**
+ * Unreleased group from the working tree (`git status --porcelain`): new
+ * component folders not yet in HEAD-land are "added", touched existing slugs
+ * are "changed". Returns null when the tree is clean. Also credits the
+ * configured git user on the touched slugs so component pages show the
+ * contributor line before the first commit lands.
+ */
+function unreleasedRelease(releases, credits) {
+  const raw = git(["status", "--porcelain"])
+  const seen = new Set(releases.flatMap((release) => release.added))
+  const added = new Set()
+  const changed = new Set()
+  const areaFiles = new Map()
+  for (const line of lines(raw)) {
+    let path = line.slice(3).trim()
+    if (path.includes(" -> ")) path = path.split(" -> ").pop().trim()
+    path = path.replace(/^"|"$/g, "")
+    if (!path) continue
+    const slug = slugForPath(path)
+    if (slug) {
+      if (seen.has(slug)) changed.add(slug)
+      else added.add(slug)
+      continue
+    }
+    const area = areaForPath(path)
+    if (area) {
+      if (!areaFiles.has(area)) areaFiles.set(area, new Set())
+      areaFiles.get(area).add(path)
+    }
+  }
+  if (added.size === 0 && changed.size === 0 && areaFiles.size === 0) return null
+
+  let author = "Unreleased contributor"
+  try {
+    author = git(["config", "user.name"]).trim() || author
+  } catch {
+    /* keep fallback */
+  }
+  for (const slug of [...added, ...changed]) {
+    if (!credits[slug]) credits[slug] = []
+    if (!credits[slug].includes(author)) credits[slug].push(author)
+    credits[slug].sort()
+  }
+  if (credits && Object.keys(credits).length) {
+    const sorted = {}
+    for (const slug of Object.keys(credits).sort()) sorted[slug] = credits[slug]
+    for (const slug of Object.keys(credits)) delete credits[slug]
+    Object.assign(credits, sorted)
+  }
+
+  const notes = [...areaFiles.entries()]
+    .map(([label, files]) => ({ label, count: files.size }))
+    .sort((a, b) => a.label.localeCompare(b.label))
+    .map(({ label, count }) => `${label}: ${count} file${count === 1 ? "" : "s"}`)
+
+  return {
+    id: "unreleased",
+    label: "Unreleased",
+    date: new Date().toISOString().slice(0, 10),
+    subject: "Unreleased changes in working tree",
+    author,
+    added: [...added].sort(),
+    changed: [...changed].sort(),
+    notes,
+    contributors: [author],
+  }
+}
+
 function currentVersion() {
   try {
     const pkg = JSON.parse(
@@ -364,6 +432,8 @@ function main() {
   const groups = releaseGroups(commits, tags)
   const releases = buildReleases(groups)
   const credits = componentCredits()
+  const unreleased = unreleasedRelease(releases, credits)
+  if (unreleased) releases.unshift(unreleased)
   const version = currentVersion()
 
   writeFileSync(DATA_PATH, renderDataFile(releases, credits, version))

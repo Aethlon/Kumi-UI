@@ -6,11 +6,11 @@ Site: https://kumi.aethlon.xyz
 Catalog JSON: https://kumi.aethlon.xyz/api/components.json
 Registry: https://kumi.aethlon.xyz/r/{name}.json
 Install: npx shadcn@latest add @kumi/<name>
-Total: 1290 components
+Total: 1291 components
 
 ## What is Kumi
 
-Kumi (@aethlon/kumi-ui) is an MIT-licensed, matte and borderless React 19 component library by Aethlon, built on Base UI primitives and distributed through a shadcn-compatible registry at https://kumi.aethlon.xyz/r/{name}.json. It combines design tokens with dark and light themes, accessible interactive components, live demos and documentation at https://kumi.aethlon.xyz, and the catalog currently lists 1290 components.
+Kumi (@aethlon/kumi-ui) is an MIT-licensed, matte and borderless React 19 component library by Aethlon, built on Base UI primitives and distributed through a shadcn-compatible registry at https://kumi.aethlon.xyz/r/{name}.json. It combines design tokens with dark and light themes, accessible interactive components, live demos and documentation at https://kumi.aethlon.xyz, and the catalog currently lists 1291 components.
 
 ## Entry points
 
@@ -1196,6 +1196,18 @@ Vertical bar chart with hoverable bars, a legend and a screen-reader data list.
 Install: npx shadcn@latest add @kumi/bar-chart
 Source: https://kumi.aethlon.xyz/r/bar-chart.json
 Docs: https://kumi.aethlon.xyz/m/bar-chart.md
+
+## Agents
+
+### Batch Progress (`batch-progress`)
+
+Dotted-matrix progress for parallel batches or runs, with per-row status tones and counts.
+
+Install: npx shadcn@latest add @kumi/batch-progress
+Source: https://kumi.aethlon.xyz/r/batch-progress.json
+Docs: https://kumi.aethlon.xyz/m/batch-progress.md
+
+## Data display
 
 ### Battery Meter (`battery-meter`)
 

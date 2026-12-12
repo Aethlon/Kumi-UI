@@ -13,6 +13,58 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 > (`tooling/scripts/build-changelog.mjs`). Do not edit between the
 > markers — rerun the script instead.
 
+### 2026-12-12 · unreleased — Unreleased changes in working tree
+
+- Contributors: Jenithpaul
+- Added 1 component · changed 0
+- Build & repo configuration: 2 files
+- Docs app: 2 files
+- Registry: 1 file
+- Shared UI core: 1 file
+- Tooling: 1 file
+
+### 2026-12-12 · 2ced7d1 — fix(docs): serve link preview as 1200x600 JPEG (75 KB) so platforms unfurl it
+
+- Contributors: Jenithpaul
+- Added 0 components · changed 0
+- Docs app: 1 file
+
+### 2026-12-12 · 5885821 — feat(docs): use kumi_prev.png (1774x887) as link preview image
+
+- Contributors: Jenithpaul
+- Added 0 components · changed 0
+- Docs app: 1 file
+
+### 2026-12-12 · 96ffa46 — fix(artifacts): read package version dynamically instead of hardcoded 0.1.0
+
+- Contributors: Jenithpaul
+- Added 0 components · changed 0
+- Tooling: 1 file
+
+### 2026-12-12 · 419a497 — feat: violet brand accent + npm announcement; publish v0.1.1
+
+- Contributors: Jenithpaul
+- Added 0 components · changed 0
+- Build & repo configuration: 2 files
+- Design tokens: 3 files
+- Docs pages: 5 files
+
+### 2026-12-11 · dd17f23 — chore: publish npm package as @aethlon/kumi-ui
+
+- Contributors: Jenithpaul
+- Added 0 components · changed 0
+- Build & repo configuration: 2 files
+- Tooling: 1 file
+
+### 2026-12-11 · cd9013b — feat(docs): frontend Skills directory, Changelog with contributor credits, dedicated section layouts, scrollspy, calmer node animation
+
+- Contributors: Jenithpaul
+- Added 0 components · changed 1
+- Build & repo configuration: 1 file
+- Docs app: 3 files
+- Docs pages: 4 files
+- Tooling: 1 file
+
 ### 2026-12-11 · 60e3fc3 — feat(icons): complete icon-pack migration — all glyphs routed through @kumi/icons
 
 - Contributors: Jenithpaul

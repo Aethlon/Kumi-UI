@@ -304,6 +304,8 @@
   - Registry dependencies: icons, utils
 - [Bar Chart](https://kumi.aethlon.xyz/r/bar-chart.json): Vertical bar chart with hoverable bars, a legend and a screen-reader data list. — install: npx shadcn@latest add @kumi/bar-chart
   - Registry dependencies: utils
+- [Batch Progress](https://kumi.aethlon.xyz/r/batch-progress.json): Dotted-matrix progress for parallel batches or runs, with per-row status tones and counts. — install: npx shadcn@latest add @kumi/batch-progress
+  - Registry dependencies: icons, utils
 - [Battery Meter](https://kumi.aethlon.xyz/r/battery-meter.json): Segmented battery cell with threshold tones and an optional charging state. — install: npx shadcn@latest add @kumi/battery-meter
   - Registry dependencies: icons, utils
 - [Before / after slider](https://kumi.aethlon.xyz/r/before-after-slider.json): Range-driven before-and-after clip with a live percentage readout. — install: npx shadcn@latest add @kumi/before-after-slider
