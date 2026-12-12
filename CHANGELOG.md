@@ -13,6 +13,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 > (`tooling/scripts/build-changelog.mjs`). Do not edit between the
 > markers — rerun the script instead.
 
+### 2026-12-12 · unreleased — Unreleased changes in working tree
+
+- Contributors: Jenithpaul
+- Added 0 components · changed 0
+- Build & repo configuration: 2 files
+
+### 2026-12-13 · c558f67 — docs(changelog): fold seven new components into release history
+
+- Contributors: Jenithpaul
+- Added 0 components · changed 0
+- Docs app: 1 file
+
 ### 2026-12-13 · 8d04af7 — feat: seven dotted-matrix neon components (quota-meter, engine-grid, dot-sparkline, status-matrix, latency-strip, step-dots, run-timeline)
 
 - Contributors: Jenithpaul
