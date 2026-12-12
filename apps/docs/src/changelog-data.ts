@@ -17,10 +17,10 @@ export const CURRENT_VERSION: string = "0.1.2"
 
 export const CHANGELOG_RELEASES: ChangelogRelease[] = [
   {
-    "id": "unreleased",
-    "label": "Unreleased",
-    "date": "2026-12-12",
-    "subject": "Unreleased changes in working tree",
+    "id": "2a13495",
+    "label": "2026-12-13 · 2a13495",
+    "date": "2026-12-13",
+    "subject": "feat: BatchProgress component — dotted-matrix batch runs with neon status tones",
     "author": "Jenithpaul",
     "added": [
       "batch-progress"

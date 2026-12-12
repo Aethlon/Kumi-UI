@@ -13,7 +13,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 > (`tooling/scripts/build-changelog.mjs`). Do not edit between the
 > markers — rerun the script instead.
 
-### 2026-12-12 · unreleased — Unreleased changes in working tree
+### 2026-12-13 · 2a13495 — feat: BatchProgress component — dotted-matrix batch runs with neon status tones
 
 - Contributors: Jenithpaul
 - Added 1 component · changed 0
