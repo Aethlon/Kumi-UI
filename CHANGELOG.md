@@ -13,11 +13,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 > (`tooling/scripts/build-changelog.mjs`). Do not edit between the
 > markers — rerun the script instead.
 
-### 2026-12-13 · unreleased — Unreleased changes in working tree
+### 2026-12-14 · d50c92b — fix(docs): dedupe contributors and ship v0.2.1 registry artifacts
 
 - Contributors: Jenithpaul
 - Added 0 components · changed 0
-- Docs app: 1 file
+- Docs app: 2 files
+- Registry: 1 file
 
 ### 2026-12-13 · b4986cb — feat: landing redesign, telemetry batch, bump v0.2.1
 

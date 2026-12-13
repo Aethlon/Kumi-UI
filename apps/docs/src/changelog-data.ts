@@ -17,15 +17,16 @@ export const CURRENT_VERSION: string = "0.2.1"
 
 export const CHANGELOG_RELEASES: ChangelogRelease[] = [
   {
-    "id": "unreleased",
-    "label": "Unreleased",
-    "date": "2026-12-13",
-    "subject": "Unreleased changes in working tree",
+    "id": "d50c92b",
+    "label": "2026-12-14 · d50c92b",
+    "date": "2026-12-14",
+    "subject": "fix(docs): dedupe contributors and ship v0.2.1 registry artifacts",
     "author": "Jenithpaul",
     "added": [],
     "changed": [],
     "notes": [
-      "Docs app: 1 file"
+      "Docs app: 2 files",
+      "Registry: 1 file"
     ],
     "contributors": [
       "Jenithpaul"
