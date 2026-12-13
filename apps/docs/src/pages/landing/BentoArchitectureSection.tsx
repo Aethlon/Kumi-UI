@@ -8,7 +8,6 @@ import {
 
 import { AgentCheckpoints } from "@kumi/ui/agent-checkpoints"
 import { AgentPlan } from "@kumi/ui/agent-plan"
-import { LatticeLoader } from "@kumi/ui/lattice-loader"
 import { cn } from "@kumi/utils"
 
 import { navigate } from "../../route"
@@ -102,7 +101,7 @@ export function BentoArchitectureSection() {
 
           {/* Token matrix — click to copy var(--token), no raw values printed */}
           <Reveal className="lg:col-span-5" delayMs={80}>
-            <div className="flex h-full flex-col justify-between gap-5 rounded-2xl border border-border/35 bg-card p-5 sm:p-6">
+            <div className="flex h-full flex-col gap-5 rounded-2xl border border-border/35 bg-card p-5 sm:p-6">
               <div className="flex items-start justify-between gap-3">
                 <div>
                   <p className="font-dotmatrix text-xs tracking-wider text-muted-foreground uppercase">
@@ -159,16 +158,9 @@ export function BentoArchitectureSection() {
                 })}
               </ul>
 
-              <div className="flex items-center justify-between gap-3 border-t border-border/30 pt-4">
-                <div className="flex items-center gap-4" aria-hidden>
-                  <LatticeLoader grid={3} size="sm" pattern="diagonal" tone="sky" />
-                  <LatticeLoader grid={4} size="sm" pattern="wave" tone="emerald" />
-                  <LatticeLoader grid={5} size="sm" pattern="ripple" tone="spectrum" />
-                </div>
-                <PanelLink href="/components/lattice-loader" route="components/lattice-loader">
-                  lattice-loader
-                </PanelLink>
-              </div>
+              <p className="mt-auto border-t border-border/30 pt-4 font-dotmatrix text-xs tracking-wider text-muted-foreground uppercase">
+                Click a token to copy var(--…)
+              </p>
             </div>
           </Reveal>
 

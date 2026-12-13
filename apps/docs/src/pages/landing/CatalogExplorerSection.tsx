@@ -55,10 +55,10 @@ export function CatalogExplorerSection() {
                   aria-pressed={active}
                   onClick={() => setSelectedCategory(category)}
                   className={cn(
-                    "inline-flex min-h-11 items-center gap-2 rounded-lg px-3 font-dotmatrix text-xs tracking-wider uppercase transition-[background-color,color,transform] duration-200 ease-[var(--ease-snappy)] outline-none focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-[0.97] motion-reduce:transition-none",
+                    "inline-flex min-h-11 items-center gap-2 rounded-lg border px-3.5 font-dotmatrix text-xs tracking-wider uppercase transition-[background-color,color,border-color,transform] duration-200 ease-[var(--ease-snappy)] outline-none focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-[0.97] motion-reduce:transition-none",
                     active
-                      ? "bg-foreground text-background"
-                      : "border border-border/35 bg-card text-muted-foreground hover:bg-accent hover:text-foreground",
+                      ? "border-foreground bg-foreground text-background"
+                      : "border-transparent bg-transparent text-muted-foreground hover:border-border/35 hover:bg-card hover:text-foreground",
                   )}
                 >
                   <span>{category}</span>

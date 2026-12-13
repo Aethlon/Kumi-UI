@@ -1,0 +1,31 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "parallel-run",
+  "type": "registry:ui",
+  "title": "Parallel Run",
+  "description": "Parallel agent run card: forked task branches on a violet elbow rail, blur-to-sharp sub-steps, green per-task results, a streamed cited answer and ticking time/sources/tokens stats.",
+  "category": "Agents",
+  "version": "0.1.2",
+  "status": "stable",
+  "tags": ["parallel", "agents", "research", "branches", "fork", "run", "streaming", "citations"],
+  "dependencies": ["class-variance-authority"],
+  "registryDependencies": ["@kumi/icons", "@kumi/utils", "button"],
+  "files": [
+    {
+      "path": "packages/ui/src/parallel-run/parallel-run.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "variants": {
+    "variant": ["default", "quiet"],
+    "size": ["sm", "md"],
+    "tone": ["brand", "done", "stopped", "muted"]
+  }
+}

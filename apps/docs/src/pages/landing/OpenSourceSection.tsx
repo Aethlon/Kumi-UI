@@ -7,7 +7,7 @@ import {
   SparkleIcon as Sparkle,
 } from "@kumi/icons"
 
-import { DEMOS } from "../../demos"
+import { DEMOS, demosByCategory } from "../../demos"
 import { GITHUB_ISSUES_URL, GITHUB_REPO_URL } from "./landingData"
 import {
   LANDING_CONTAINER,
@@ -48,13 +48,21 @@ const COMMUNITY_ROWS = [
 ] as const
 
 const componentCount = DEMOS.length.toLocaleString("en-US")
+const familyCount = demosByCategory().length
+
+const LICENSE_SPECS = [
+  { label: "License", value: "MIT" },
+  { label: "Components", value: componentCount },
+  { label: "Families", value: String(familyCount) },
+  { label: "Commercial use", value: "Allowed" },
+] as const
 
 export function OpenSourceSection() {
   return (
     <section aria-label="Open source and community" className={LANDING_SECTION}>
       <div className={`${LANDING_CONTAINER} ${LANDING_PAD}`}>
         <SectionHeader
-          index="05"
+          index="06"
           eyebrow="Open source"
           title="MIT licensed. Built in public."
           description="Every component, token scale and canvas is free to fork, extend and ship in production. Contributions that sharpen motion, accessibility and interaction are prioritized."
@@ -68,13 +76,25 @@ export function OpenSourceSection() {
                   <ShieldCheck size={14} weight="light" className="text-rx-emerald" aria-hidden />
                   License
                 </p>
-                <h3 className="mt-4 text-2xl font-semibold tracking-tight text-foreground">
+                <h3 className="mt-4 font-sans text-2xl font-medium tracking-[-0.02em] text-foreground">
                   MIT · no seat limits
                 </h3>
                 <p className="mt-2 max-w-[42ch] text-sm leading-relaxed font-normal text-muted-foreground">
                   Use it commercially, fork it privately, ship it publicly. {componentCount}{" "}
-                  components across 11 families, one permissive license.
+                  components across {familyCount} families, one permissive license.
                 </p>
+                <ul className="mt-6 divide-y divide-border/25 border-y border-border/25">
+                  {LICENSE_SPECS.map((spec) => (
+                    <li key={spec.label} className="flex items-center justify-between gap-4 py-2.5">
+                      <span className="font-dotmatrix text-xs tracking-wider text-muted-foreground uppercase">
+                        {spec.label}
+                      </span>
+                      <span className="text-sm font-normal text-foreground tabular-nums">
+                        {spec.value}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
               </div>
 
               <div className="flex flex-wrap items-center gap-3">

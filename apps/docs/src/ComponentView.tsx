@@ -13,7 +13,8 @@ import {
 } from "@kumi/icons"
 import { cn } from "@kumi/utils"
 
-import { COMPONENT_CREDITS } from "./changelog-data"
+import { COMPONENT_CREATED_AT, COMPONENT_CREDITS } from "./changelog-data"
+import { ContributorAvatar, githubIdFor } from "./ContributorAvatar"
 import { componentDocSections, ComponentDocs } from "./ComponentDocs.tsx"
 import { getComponentDoc } from "./componentDocsData.ts"
 import { DEMO_BY_SLUG, type DemoEntry } from "./demos"
@@ -231,6 +232,31 @@ function ComponentView({ entry, previous, next, installCommand, onNavigate }: Co
         <h1 className="mt-2 text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
           {entry.title}
         </h1>
+        {COMPONENT_CREDITS[entry.slug]?.length ? (
+          <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1.5">
+            <span className="font-dotmatrix text-[0.65rem] tracking-widest text-muted-foreground uppercase">
+              Contributed by
+            </span>
+            {COMPONENT_CREDITS[entry.slug].map((contributor) => (
+              <span key={contributor} className="inline-flex items-center gap-1.5">
+                <ContributorAvatar name={contributor} size={20} />
+                <span className="text-xs font-normal text-foreground">{contributor}</span>
+                <span className="font-dotmatrix text-[0.65rem] text-muted-foreground">
+                  @{githubIdFor(contributor)}
+                </span>
+              </span>
+            ))}
+            {COMPONENT_CREATED_AT[entry.slug] ? (
+              <span className="font-dotmatrix text-[0.65rem] text-muted-foreground tabular-nums">
+                · created{" "}
+                {new Date(`${COMPONENT_CREATED_AT[entry.slug]}T00:00:00`).toLocaleDateString("en-US", {
+                  month: "short",
+                  year: "numeric",
+                })}
+              </span>
+            ) : null}
+          </div>
+        ) : null}
         <p className="mt-3 max-w-[62ch] text-[0.95rem] leading-relaxed font-normal text-muted-foreground">
           {entry.description}
         </p>
@@ -238,9 +264,6 @@ function ComponentView({ entry, previous, next, installCommand, onNavigate }: Co
             eyebrow above), keeping the xl rail to navigation only. */}
         <p className="mt-2 font-dotmatrix text-[0.65rem] break-all text-muted-foreground">
           {`src/components/ui/${entry.slug}.tsx · React 19 · Base UI · tokens`}
-          {COMPONENT_CREDITS[entry.slug]?.length
-            ? ` · by ${COMPONENT_CREDITS[entry.slug].join(", ")}`
-            : null}
         </p>
       </header>
 

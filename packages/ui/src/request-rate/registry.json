@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "request-rate",
+  "type": "registry:ui",
+  "title": "Request Rate",
+  "description": "Light metric card with a headline rate, delta caption and a dense bar histogram with crosshair tooltip.",
+  "category": "Data display",
+  "version": "0.1.2",
+  "status": "stable",
+  "tags": ["requests", "rate", "metric", "histogram", "bars", "tooltip", "chart"],
+  "dependencies": ["class-variance-authority"],
+  "registryDependencies": ["@kumi/icons", "@kumi/utils"],
+  "files": [
+    {
+      "path": "packages/ui/src/request-rate/request-rate.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "variants": {
+    "variant": ["default", "quiet"],
+    "size": ["sm", "md"]
+  }
+}

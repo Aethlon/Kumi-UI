@@ -1,0 +1,31 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "launch-plan",
+  "type": "registry:ui",
+  "title": "Launch Plan",
+  "description": "Grouped launch-plan table: teams, owners with avatars, status pills, priorities, sparkline progress, due dates and Open actions — with search and team filtering.",
+  "category": "Agents",
+  "version": "0.1.2",
+  "status": "stable",
+  "tags": ["tasks", "plan", "table", "roadmap", "groups", "sparkline"],
+  "dependencies": ["class-variance-authority"],
+  "registryDependencies": ["@kumi/icons", "@kumi/utils", "button", "input"],
+  "files": [
+    {
+      "path": "packages/ui/src/launch-plan/launch-plan.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "variants": {
+    "variant": ["default", "quiet"],
+    "size": ["sm", "md"],
+    "tone": ["done", "blocked", "review"]
+  }
+}

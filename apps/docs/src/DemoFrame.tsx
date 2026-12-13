@@ -49,6 +49,9 @@ const PREVIEW_THEMES: { value: PreviewTheme; label: string; title: string }[] = 
    - table: container/table are `w-full` datasets meant to span the stage.
    Everything else (avatar grid, button row, kanban/agent boards with fixed
    shrink-0 columns capped by max-w-full, …) keeps the default w-fit. */
+/* Wide demos that should span the full inline stage width, not the 42rem cap. */
+const WIDE_STAGE = new Set(["dashboard-skeleton", "launch-plan", "provider-icons"])
+
 const FULL_WIDTH = new Set([
   "agent-activity-log",
   "agent-board",
@@ -103,6 +106,7 @@ const FULL_WIDTH = new Set([
   "cost-waterfall",
   "critical-path",
   "cta-block",
+  "dashboard-skeleton",
   "data-table",
   "deep-research-progress",
   "delegate-board",
@@ -145,6 +149,7 @@ const FULL_WIDTH = new Set([
   "kpi-chart",
   "latency-range",
   "lattice-loader",
+  "launch-plan",
   "layout-card",
   "live-preview",
   "mask-editor",
@@ -160,6 +165,7 @@ const FULL_WIDTH = new Set([
   "preset-card",
   "pricing-block",
   "prompt-gallery",
+  "provider-icons",
   "repo-map",
   "resizable",
   "run-controls",
@@ -582,7 +588,7 @@ function DemoFrame({ entry }: { entry: DemoEntry }) {
               <div className="flex flex-1 items-center justify-center">
                 <StageDemo
                   key={entry.slug}
-                  maxWidth={stageMaxWidth}
+                  maxWidth={WIDE_STAGE.has(entry.slug) ? "100%" : stageMaxWidth}
                   fullWidth={FULL_WIDTH.has(entry.slug)}
                   values={values}
                 >

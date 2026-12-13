@@ -1,7 +1,6 @@
 import * as React from "react"
 
 import { CheckIcon, SparkleIcon, XIcon } from "@kumi/icons"
-import { useReducedMotion } from "motion/react"
 import { cn } from "@kumi/utils"
 
 import { Button } from "../button/button"
@@ -55,6 +54,35 @@ function formatDuration(seconds: number): string {
   return secs ? `${mins} min ${secs} s` : `${mins} min`
 }
 
+const REDUCED_MOTION_QUERY = "(prefers-reduced-motion: reduce)"
+
+function subscribeReducedMotion(onChange: () => void) {
+  if (typeof window === "undefined" || typeof window.matchMedia !== "function") return () => {}
+  const mql = window.matchMedia(REDUCED_MOTION_QUERY)
+  if (typeof mql.addEventListener === "function") {
+    mql.addEventListener("change", onChange)
+    return () => mql.removeEventListener("change", onChange)
+  }
+  mql.addListener?.(onChange)
+  return () => mql.removeListener?.(onChange)
+}
+
+/**
+ * Fresh reduced-motion read per mount. Motion's useReducedMotion caches its
+ * first matchMedia result in a module singleton, which leaks across test
+ * files sharing a worker and can permanently disable autoplay.
+ */
+function usePrefersReducedMotion(): boolean {
+  return React.useSyncExternalStore(
+    subscribeReducedMotion,
+    () =>
+      typeof window !== "undefined" && typeof window.matchMedia === "function"
+        ? window.matchMedia(REDUCED_MOTION_QUERY).matches
+        : false,
+    () => false,
+  )
+}
+
 function RunTimeline({
   title,
   subtitle,
@@ -75,7 +103,7 @@ function RunTimeline({
   size,
   ...props
 }: RunTimelineProps & RunTimelineVariantProps) {
-  const reduceMotion = useReducedMotion()
+  const reduceMotion = usePrefersReducedMotion()
   const [elapsedMs, setElapsedMs] = React.useState(0)
   const [stopped, setStopped] = React.useState(false)
   const finishFired = React.useRef(false)
@@ -103,10 +131,10 @@ function RunTimeline({
 
   React.useEffect(() => {
     if (!playing) return
-    const id = window.setInterval(() => {
+    const id = setInterval(() => {
       setElapsedMs((value) => value + 50)
     }, 50)
-    return () => window.clearInterval(id)
+    return () => clearInterval(id)
   }, [playing])
 
   // Derive active step + within-step progress.
@@ -142,11 +170,11 @@ function RunTimeline({
     finishFired.current = true
     onFinish?.()
     if (loop) {
-      const id = window.setTimeout(() => {
+      const id = setTimeout(() => {
         finishFired.current = false
         setElapsedMs(0)
       }, 700)
-      return () => window.clearTimeout(id)
+      return () => clearTimeout(id)
     }
   }, [playing, finished, loop, onFinish])
 
@@ -240,7 +268,7 @@ function RunTimeline({
         </div>
       </div>
 
-      <div className="relative rounded-xl border border-border/30 bg-background/40 px-3 pt-7 pb-3 sm:px-4">
+      <div className="relative rounded-xl border border-border/30 bg-background/40 px-3 pt-3 pb-3 sm:px-4">
         <div
           aria-hidden
           className="pointer-events-none absolute inset-y-0 left-0 w-px bg-foreground/5"
@@ -262,22 +290,27 @@ function RunTimeline({
           ))}
         </div>
 
-        <div className="relative mt-1.5">
+        <div className="relative mt-0.5 h-5" aria-hidden>
           {activeStep && status !== "stopped" ? (
             <div
               key={activeStep.id}
-              aria-hidden
-              className="s02-list-in absolute -top-6 z-10 -translate-x-1/2 text-xs whitespace-nowrap text-foreground"
+              className="s02-list-in absolute top-0 z-10 flex -translate-x-1/2 items-center gap-1.5 text-xs whitespace-nowrap"
               style={{
-                left: `clamp(56px, ${playheadPct}%, calc(100% - 56px))`,
+                left: `clamp(64px, ${playheadPct}%, calc(100% - 64px))`,
               }}
             >
-              <span className="font-normal">{activeStep.label}</span>{" "}
-              <span className="font-normal text-muted-foreground">
-                {status === "running" ? "Working" : ""}
-              </span>
+              {status === "running" ? (
+                <span className="size-1.5 rounded-full bg-brand shadow-[0_0_5px_var(--brand)] motion-safe:animate-[s02-breathe_1.6s_ease-in-out_infinite]" />
+              ) : null}
+              <span className="font-normal text-foreground">{activeStep.label}</span>
+              {status === "running" ? (
+                <span className="font-normal text-muted-foreground">Working</span>
+              ) : null}
             </div>
           ) : null}
+        </div>
+
+        <div className="relative">
 
           <div
             role="progressbar"
@@ -286,7 +319,7 @@ function RunTimeline({
             aria-valuemax={steps.length}
             aria-valuenow={doneCount}
             aria-valuetext={`${doneCount} of ${steps.length} finished`}
-            className="relative flex h-7 items-stretch gap-[3px] overflow-hidden rounded-lg border border-border/30 p-[3px]"
+            className="relative flex h-8 items-stretch gap-[3px] overflow-hidden rounded-lg border border-border/30 p-[3px]"
             style={DOT_PATTERN}
           >
             <span
@@ -313,11 +346,14 @@ function RunTimeline({
                         style={{
                           width: `${activeProgress * 100}%`,
                           background:
-                            "linear-gradient(90deg, color-mix(in srgb, var(--brand) 45%, transparent), var(--brand))",
+                            "linear-gradient(90deg, color-mix(in srgb, var(--brand) 30%, transparent), var(--brand))",
                           transition: "width 60ms linear",
                         }}
                       />
-                      <span className="absolute top-1/2 right-0 h-[70%] w-[9px] -translate-y-1/2 translate-x-1/2 rounded-full border border-brand/70 bg-foreground shadow-[var(--shadow-surface)]" />
+                      <span className="absolute top-1/2 right-0 flex h-[74%] w-[13px] -translate-y-1/2 translate-x-1/2 flex-col items-center justify-center gap-[3px] rounded-full border border-brand/70 bg-foreground shadow-[var(--shadow-surface)]">
+                        <span className="size-[3px] rounded-full bg-background/50" />
+                        <span className="size-[3px] rounded-full bg-background/50" />
+                      </span>
                     </>
                   ) : null}
                 </div>
@@ -337,7 +373,7 @@ function RunTimeline({
 
         <div
           ref={listRef}
-          className="mt-2.5 max-h-36 overflow-y-auto rounded-xl border border-border/30 bg-background/40 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+          className="mt-2.5 max-h-36 overflow-y-auto rounded-xl border border-border/30 bg-background/40 [mask-image:linear-gradient(to_bottom,transparent,black_14px,black_calc(100%-14px),transparent)] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
         >
           {steps.map((step, index) => {
             const state = finished || index < activeIndex ? "done" : index === activeIndex ? "active" : "upcoming"
@@ -352,20 +388,24 @@ function RunTimeline({
                 }}
                 data-step-state={state}
                 className={cn(
-                  "flex items-center gap-2.5 px-3 py-2.5",
+                  "flex items-center gap-2.5 px-3 py-3",
                   index > 0 && "border-t border-border/20",
                 )}
               >
                 <span
                   aria-hidden
                   className={cn(
-                    "grid size-4 shrink-0 place-items-center rounded-[4px] border",
+                    "grid size-[18px] shrink-0 place-items-center rounded-[5px] border",
                     state === "done" && "border-transparent bg-foreground/30 text-background",
                     state === "active" && "border-brand/70 bg-brand/15 text-brand",
                     state === "upcoming" && "border-border/60 bg-transparent",
                   )}
                 >
-                  {state === "done" ? <CheckIcon size={10} weight="bold" /> : null}
+                  {state === "done" ? (
+                    <CheckIcon size={11} weight="bold" />
+                  ) : state === "active" ? (
+                    <span className="size-1.5 rounded-full bg-brand motion-safe:animate-[s02-breathe_1.6s_ease-in-out_infinite]" />
+                  ) : null}
                 </span>
                 <div className="min-w-0 flex-1">
                   <p

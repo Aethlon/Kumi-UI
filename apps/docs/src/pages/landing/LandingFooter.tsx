@@ -1,5 +1,6 @@
 import { ArrowUpRightIcon as ArrowUpRight, GithubLogoIcon as GithubLogo } from "@kumi/icons"
 
+import { CURRENT_VERSION } from "../../changelog-data"
 import { DEMOS } from "../../demos"
 import { navigate } from "../../route"
 import { GITHUB_ISSUES_URL, GITHUB_REPO_URL } from "./landingData"
@@ -108,7 +109,7 @@ export function LandingFooter() {
         <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border/25 py-6 font-dotmatrix text-xs tracking-wider text-muted-foreground uppercase">
           <span>Kumi UI · MIT License · Aethlon</span>
           <span className="tabular-nums">
-            {DEMOS.length.toLocaleString("en-US")} components · v0.1.0
+            {DEMOS.length.toLocaleString("en-US")} components · v{CURRENT_VERSION}
           </span>
         </div>
       </div>

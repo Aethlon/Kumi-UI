@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "provider-icons",
+  "type": "registry:ui",
+  "title": "Provider Icons",
+  "description": "Searchable gallery of 40 AI provider logo marks from @kumi/icons — click any tile to copy its import.",
+  "category": "Core",
+  "version": "0.1.2",
+  "status": "stable",
+  "tags": ["icons", "providers", "brands", "ai", "logos", "gallery"],
+  "dependencies": ["class-variance-authority"],
+  "registryDependencies": ["@kumi/icons", "@kumi/utils", "input"],
+  "files": [
+    {
+      "path": "packages/ui/src/provider-icons/provider-icons.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "variants": {
+    "variant": ["default", "quiet"],
+    "size": ["sm", "md"]
+  }
+}

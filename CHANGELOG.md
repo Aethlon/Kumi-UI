@@ -13,11 +13,24 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 > (`tooling/scripts/build-changelog.mjs`). Do not edit between the
 > markers — rerun the script instead.
 
-### 2026-12-12 · unreleased — Unreleased changes in working tree
+### 2026-12-13 · unreleased — Unreleased changes in working tree
+
+- Contributors: Jenithpaul
+- Added 10 components · changed 1
+- Build & repo configuration: 1 file
+- Design tokens: 1 file
+- Docs app: 6 files
+- Docs pages: 12 files
+- Icons (@kumi/icons): 1 file
+- Shared UI core: 1 file
+- Tooling: 1 file
+
+### 2026-12-13 · 3e96fc9 — revert: restore version 0.1.2 (0.2.0 bump was unapproved)
 
 - Contributors: Jenithpaul
 - Added 0 components · changed 0
 - Build & repo configuration: 2 files
+- Docs app: 1 file
 
 ### 2026-12-13 · c558f67 — docs(changelog): fold seven new components into release history
 

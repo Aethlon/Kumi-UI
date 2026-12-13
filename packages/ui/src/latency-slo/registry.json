@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "latency-slo",
+  "type": "registry:ui",
+  "title": "Latency SLO",
+  "description": "Latency metric card with stepped p95/p50 series over periods, a dashed SLO threshold line, and rose breach segments above the SLO.",
+  "category": "Developer",
+  "version": "0.1.2",
+  "status": "stable",
+  "tags": ["latency", "slo", "p95", "p50", "stepped", "threshold", "telemetry"],
+  "dependencies": ["class-variance-authority"],
+  "registryDependencies": ["@kumi/utils"],
+  "files": [
+    {
+      "path": "packages/ui/src/latency-slo/latency-slo.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "variants": {
+    "variant": ["default", "quiet"],
+    "size": ["sm", "md"]
+  }
+}

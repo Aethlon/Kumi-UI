@@ -1,0 +1,33 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "thinking-selector",
+  "type": "registry:ui",
+  "title": "Thinking Selector",
+  "description": "Multi-provider model selector with provider logo marks, search, hover capability cards, and a springy thinking-effort control with an animated depth meter.",
+  "category": "Agents",
+  "version": "0.1.2",
+  "status": "stable",
+  "tags": ["model", "provider", "thinking", "reasoning", "effort", "picker"],
+  "dependencies": ["class-variance-authority"],
+  "registryDependencies": ["@kumi/icons", "@kumi/utils", "input"],
+  "files": [
+    {
+      "path": "packages/ui/src/thinking-selector/thinking-selector.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "variants": {
+    "variant": ["default", "quiet"],
+    "size": ["sm", "md"],
+    "tone": ["anthropic", "openai", "google", "xai", "mistral", "deepseek", "qwen", "groq", "cohere", "perplexity", "meta"],
+    "selected": [true, false],
+    "filled": [true, false]
+  }
+}

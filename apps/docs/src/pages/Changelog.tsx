@@ -17,6 +17,7 @@ import {
   CURRENT_VERSION,
   type ChangelogRelease,
 } from "../changelog-data"
+import { ContributorAvatar, githubIdFor } from "../ContributorAvatar"
 
 /*
  * Changelog — release history derived from git by
@@ -150,10 +151,7 @@ function ExpandableSlugs({
 }
 
 function ReleaseSection({ release }: { release: ChangelogRelease }) {
-  const byline =
-    release.contributors.length > 0
-      ? release.contributors.join(", ")
-      : release.author
+  const authors = release.contributors.length > 0 ? release.contributors : [release.author]
 
   return (
     <section aria-label={release.subject} className="border-t border-border/35 pt-10">
@@ -173,7 +171,18 @@ function ReleaseSection({ release }: { release: ChangelogRelease }) {
       <h2 className="mt-3 text-xl font-semibold tracking-tight text-foreground sm:text-2xl">
         {release.subject}
       </h2>
-      <p className="mt-2 text-sm font-normal text-muted-foreground">by {byline}</p>
+      <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1">
+        <span className="text-sm font-normal text-muted-foreground">by</span>
+        {authors.map((contributor) => (
+          <span key={contributor} className="inline-flex items-center gap-1.5">
+            <ContributorAvatar name={contributor} size={18} />
+            <span className="text-sm font-normal text-foreground">{contributor}</span>
+            <span className="font-dotmatrix text-[0.65rem] text-muted-foreground">
+              @{githubIdFor(contributor)}
+            </span>
+          </span>
+        ))}
+      </div>
 
       <div className="mt-8 grid gap-8">
         {release.added.length > 0 ? (

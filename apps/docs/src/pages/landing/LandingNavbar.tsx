@@ -50,48 +50,9 @@ export function LandingNavbar({
   }
 
   return (
-    <header className="sticky top-0 z-30 border-b border-border/30 bg-background">
-      {announceOpen ? (
-        <div className="border-b border-brand/25 bg-brand/10">
-          <div
-            className={`${LANDING_CONTAINER} relative flex flex-wrap items-center justify-center gap-x-2.5 gap-y-1 py-1.5 pr-11 pl-4 text-center sm:pr-4`}
-          >
-            <span className="font-dotmatrix text-[0.65rem] tracking-widest text-brand uppercase">
-              New
-            </span>
-            <p className="text-xs font-normal text-foreground">
-              Kumi is on npm —{" "}
-              <code className="font-dotmatrix text-xs text-foreground">
-                npm install @aethlon/kumi-ui
-              </code>
-            </p>
-            <button
-              type="button"
-              onClick={copyNpmInstall}
-              aria-label="Copy npm install command"
-              className="inline-flex min-h-8 min-w-8 items-center justify-center gap-1.5 rounded-md text-muted-foreground outline-none transition-colors duration-150 ease-[var(--ease-snappy)] hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 motion-reduce:transition-none"
-            >
-              {announceCopied ? (
-                <Check size={13} weight="light" aria-hidden />
-              ) : (
-                <Copy size={13} weight="light" aria-hidden />
-              )}
-              <span className="sr-only" aria-live="polite">
-                {announceCopied ? "Install command copied" : ""}
-              </span>
-            </button>
-            <button
-              type="button"
-              onClick={() => setAnnounceOpen(false)}
-              aria-label="Dismiss announcement"
-              className="absolute top-1/2 right-2 inline-flex min-h-8 min-w-8 -translate-y-1/2 items-center justify-center rounded-md text-muted-foreground outline-none transition-colors duration-150 ease-[var(--ease-snappy)] hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 motion-reduce:transition-none sm:right-4"
-            >
-              <X size={13} weight="light" aria-hidden />
-            </button>
-          </div>
-        </div>
-      ) : null}
-      <div className={`${LANDING_CONTAINER} flex h-14 items-center justify-between gap-4`}>
+    <>
+      <header className="sticky top-0 z-30 border-b border-border/30 bg-background">
+        <div className={`${LANDING_CONTAINER} flex h-14 items-center justify-between gap-4`}>
         <div className="flex items-center gap-3">
           {onOpenNav ? (
             <Button
@@ -205,8 +166,61 @@ export function LandingNavbar({
             Browse components
             <ArrowRight size={13} weight="light" aria-hidden />
           </Button>
+          </div>
         </div>
-      </div>
-    </header>
+      </header>
+      {announceOpen ? (
+        <div className="border-b border-brand/25 bg-brand/10">
+          <div
+            className={`${LANDING_CONTAINER} flex flex-nowrap items-center justify-between gap-x-4 py-1.5`}
+          >
+            <div className="flex min-w-0 flex-1 items-center gap-2.5">
+              <span className="shrink-0 font-dotmatrix text-[0.65rem] tracking-widest text-brand uppercase">
+                New
+              </span>
+              <p className="truncate text-xs font-normal text-foreground">
+                Kumi is on npm —{" "}
+                <code className="font-dotmatrix text-xs text-foreground">
+                  npm install @aethlon/kumi-ui
+                </code>
+              </p>
+              <button
+                type="button"
+                onClick={copyNpmInstall}
+                aria-label="Copy npm install command"
+                className="inline-flex min-h-8 min-w-8 shrink-0 items-center justify-center gap-1.5 rounded-md text-muted-foreground outline-none transition-colors duration-150 ease-[var(--ease-snappy)] hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 motion-reduce:transition-none"
+              >
+                {announceCopied ? (
+                  <Check size={13} weight="light" aria-hidden />
+                ) : (
+                  <Copy size={13} weight="light" aria-hidden />
+                )}
+                <span className="sr-only" aria-live="polite">
+                  {announceCopied ? "Install command copied" : ""}
+                </span>
+              </button>
+            </div>
+            <div className="flex shrink-0 items-center gap-1.5">
+              <button
+                type="button"
+                onClick={() => navigate("changelog")}
+                className="hidden min-h-8 items-center gap-1 rounded-md px-2 text-xs font-normal text-muted-foreground outline-none transition-colors duration-150 ease-[var(--ease-snappy)] hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 motion-reduce:transition-none sm:inline-flex"
+              >
+                See what's new
+                <ArrowRight size={12} weight="light" aria-hidden />
+              </button>
+              <button
+                type="button"
+                onClick={() => setAnnounceOpen(false)}
+                aria-label="Dismiss announcement"
+                className="inline-flex min-h-8 min-w-8 items-center justify-center rounded-md text-muted-foreground outline-none transition-colors duration-150 ease-[var(--ease-snappy)] hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 motion-reduce:transition-none"
+              >
+                <X size={13} weight="light" aria-hidden />
+              </button>
+            </div>
+          </div>
+        </div>
+      ) : null}
+    </>
   )
 }

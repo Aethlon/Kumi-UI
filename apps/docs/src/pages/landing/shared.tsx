@@ -91,13 +91,13 @@ export function SectionHeader({
         <div className="max-w-2xl">
           <p className="flex items-center gap-3 font-dotmatrix text-xs tracking-wider text-muted-foreground uppercase">
             <span className="text-foreground">{index}</span>
-            <span aria-hidden className="h-px w-6 bg-border/35" />
+            <span aria-hidden className="h-px w-8 bg-border/35" />
             <span>{eyebrow}</span>
           </p>
-          <h2 className="mt-4 text-3xl leading-tight font-semibold tracking-tight text-pretty text-foreground sm:text-4xl">
+          <h2 className="mt-5 max-w-2xl font-sans text-4xl leading-[1.1] font-medium tracking-[-0.025em] text-pretty text-foreground sm:text-[2.75rem]">
             {title}
           </h2>
-          <p className="mt-3 max-w-[58ch] text-base leading-relaxed font-normal text-muted-foreground">
+          <p className="mt-4 max-w-[60ch] text-base leading-relaxed font-normal text-pretty text-muted-foreground sm:text-lg">
             {description}
           </p>
         </div>
@@ -142,7 +142,7 @@ export function CopyCommand({
       <span aria-hidden className="shrink-0 text-muted-foreground">
         $
       </span>
-      <span className="min-w-0 flex-1 truncate">{command}</span>
+      <span className="min-w-0 flex-1 leading-snug break-words">{command}</span>
       <span className="inline-flex shrink-0 items-center gap-1.5 text-xs text-muted-foreground transition-colors duration-200 ease-[var(--ease-snappy)] group-hover:text-foreground">
         {copied ? (
           <>

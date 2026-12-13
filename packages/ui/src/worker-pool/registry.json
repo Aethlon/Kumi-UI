@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "worker-pool",
+  "type": "registry:ui",
+  "title": "Worker Pool",
+  "description": "Light metric card for busy workers over time: a stepped area chart with a dashed pool ceiling, rose plateau runs where the pool was full, and a derived full-periods caption.",
+  "category": "Agents",
+  "version": "0.1.2",
+  "status": "stable",
+  "tags": ["workers", "pool", "capacity", "step-chart", "telemetry", "metric-card"],
+  "dependencies": ["class-variance-authority"],
+  "registryDependencies": ["@kumi/utils"],
+  "files": [
+    {
+      "path": "packages/ui/src/worker-pool/worker-pool.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "capabilities": {
+    "ssr": true,
+    "darkMode": true,
+    "keyboardNavigation": true,
+    "responsive": true,
+    "reducedMotion": true
+  },
+  "variants": {
+    "variant": ["default", "quiet"],
+    "size": ["sm", "md"]
+  }
+}

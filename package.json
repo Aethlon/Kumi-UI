@@ -1,6 +1,6 @@
 {
   "name": "@aethlon/kumi-ui",
-  "version": "0.1.2",
+  "version": "0.2.1",
   "description": "Kumi — modern matte React component library built on Base UI.",
   "private": false,
   "license": "MIT",
@@ -54,7 +54,7 @@
     "changelog": "node tooling/scripts/build-changelog.mjs",
     "scaffold": "node tooling/scripts/scaffold-component.mjs",
     "components": "node tooling/scripts/build-agent-artifacts.mjs",
-    "registry": "node tooling/scripts/build-registry.mjs && shadcn build && node tooling/scripts/build-llms.mjs && node tooling/scripts/build-mdx-docs.mjs && node tooling/scripts/build-agent-artifacts.mjs",
+    "registry": "node tooling/scripts/build-changelog.mjs && node tooling/scripts/build-registry.mjs && shadcn build && node tooling/scripts/build-llms.mjs && node tooling/scripts/build-mdx-docs.mjs && node tooling/scripts/build-agent-artifacts.mjs",
     "docs:mdx": "node tooling/scripts/build-mdx-docs.mjs",
     "llms": "node tooling/scripts/build-llms.mjs",
     "prepublishOnly": "npm run check && npm run build:lib",

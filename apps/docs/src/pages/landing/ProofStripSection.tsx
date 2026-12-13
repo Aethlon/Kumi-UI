@@ -2,6 +2,7 @@ import { CodeIcon as Code, KeyboardIcon as Keyboard, PaletteIcon as Palette } fr
 
 import { cn } from "@kumi/utils"
 
+import { DEMOS, demosByCategory } from "../../demos"
 import { REGISTRY_COMMAND } from "./landingData"
 import {
   CopyCommand,
@@ -32,22 +33,33 @@ const PROOF_POINTS = [
   },
 ] as const
 
+const PROOF_STATS = [
+  { value: DEMOS.length.toLocaleString("en-US"), label: "Components" },
+  { value: String(demosByCategory().length), label: "Families" },
+  { value: "8", label: "Files per component" },
+  { value: "0", label: "Raw values in components" },
+] as const
+
 export function ProofStripSection() {
   return (
     <section aria-label="Install from the registry" className={LANDING_SECTION}>
       <div className={cn(LANDING_CONTAINER, LANDING_PAD)}>
         <div className="grid gap-10 lg:grid-cols-12 lg:items-start lg:gap-12">
           <Reveal className="lg:col-span-5">
-            <h2 className="font-dotmatrix text-xs tracking-wider text-muted-foreground uppercase">
-              Copy it into your app
+            <p className="flex items-center gap-3 font-dotmatrix text-xs tracking-wider text-muted-foreground uppercase">
+              <span aria-hidden className="h-px w-8 bg-border/35" />
+              <span>Registry</span>
+            </p>
+            <h2 className="mt-5 font-sans text-4xl leading-[1.1] font-medium tracking-[-0.025em] text-pretty text-foreground sm:text-[2.75rem]">
+              Copy it into your app.
             </h2>
-            <div className="mt-4">
-              <CopyCommand command={REGISTRY_COMMAND} label="Registry install command" />
-            </div>
-            <p className="mt-3 max-w-[46ch] text-sm leading-relaxed font-normal text-muted-foreground">
+            <p className="mt-4 max-w-[46ch] text-base leading-relaxed font-normal text-pretty text-muted-foreground sm:text-lg">
               Every component ships through the same registry as this one — swap the slug
               and the command stays identical.
             </p>
+            <div className="mt-6">
+              <CopyCommand command={REGISTRY_COMMAND} label="Registry install command" />
+            </div>
           </Reveal>
 
           <Reveal className="lg:col-span-7" delayMs={80}>
@@ -67,6 +79,21 @@ export function ProofStripSection() {
             </ul>
           </Reveal>
         </div>
+
+        <Reveal delayMs={120}>
+          <ul className="mt-16 grid grid-cols-2 gap-x-6 gap-y-8 border-t border-border/30 pt-8 lg:grid-cols-4">
+            {PROOF_STATS.map((stat) => (
+              <li key={stat.label}>
+                <p className="font-sans text-3xl font-medium tracking-[-0.02em] text-foreground tabular-nums">
+                  {stat.value}
+                </p>
+                <p className="mt-2 font-dotmatrix text-xs tracking-wider text-muted-foreground uppercase">
+                  {stat.label}
+                </p>
+              </li>
+            ))}
+          </ul>
+        </Reveal>
       </div>
     </section>
   )
