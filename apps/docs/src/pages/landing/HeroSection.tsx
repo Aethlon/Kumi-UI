@@ -128,7 +128,7 @@ export function HeroSection() {
       className="relative overflow-hidden border-b border-border/30"
       style={{
         backgroundImage:
-          "radial-gradient(50% 34% at 50% 0%, rgba(255,255,255,0.04) 0%, transparent 70%), linear-gradient(to bottom, #060607 0%, var(--background) 82%)",
+          "radial-gradient(50% 34% at 50% 0%, rgba(255,255,255,0.04) 0%, transparent 70%), linear-gradient(to bottom, var(--muted) 0%, var(--background) 82%)",
       }}
     >
       <div className={cn(LANDING_CONTAINER, "relative pt-16 pb-20 lg:pt-28")}>
