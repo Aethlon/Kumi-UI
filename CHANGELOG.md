@@ -13,6 +13,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 > (`tooling/scripts/build-changelog.mjs`). Do not edit between the
 > markers — rerun the script instead.
 
+### 2026-12-14 · f883552 — fix(docs): light-theme hero contrast and fresh X link preview
+
+- Contributors: Jenithpaul
+- Added 0 components · changed 0
+- Docs app: 1 file
+- Docs pages: 1 file
+
+### 2026-12-14 · 6f04418 — docs(changelog): fold v0.2.1 registry fix into release history
+
+- Contributors: Jenithpaul
+- Added 0 components · changed 0
+- Docs app: 1 file
+
 ### 2026-12-14 · d50c92b — fix(docs): dedupe contributors and ship v0.2.1 registry artifacts
 
 - Contributors: Jenithpaul

@@ -17,6 +17,37 @@ export const CURRENT_VERSION: string = "0.2.1"
 
 export const CHANGELOG_RELEASES: ChangelogRelease[] = [
   {
+    "id": "f883552",
+    "label": "2026-12-14 · f883552",
+    "date": "2026-12-14",
+    "subject": "fix(docs): light-theme hero contrast and fresh X link preview",
+    "author": "Jenithpaul",
+    "added": [],
+    "changed": [],
+    "notes": [
+      "Docs app: 1 file",
+      "Docs pages: 1 file"
+    ],
+    "contributors": [
+      "Jenithpaul"
+    ]
+  },
+  {
+    "id": "6f04418",
+    "label": "2026-12-14 · 6f04418",
+    "date": "2026-12-14",
+    "subject": "docs(changelog): fold v0.2.1 registry fix into release history",
+    "author": "Jenithpaul",
+    "added": [],
+    "changed": [],
+    "notes": [
+      "Docs app: 1 file"
+    ],
+    "contributors": [
+      "Jenithpaul"
+    ]
+  },
+  {
     "id": "d50c92b",
     "label": "2026-12-14 · d50c92b",
     "date": "2026-12-14",
