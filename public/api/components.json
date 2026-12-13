@@ -1,9 +1,9 @@
 {
   "name": "@aethlon/kumi-ui",
-  "version": "0.1.2",
+  "version": "0.2.1",
   "license": "MIT",
   "description": "Matte, borderless, motion-first React component library on Base UI with a shadcn-compatible registry.",
-  "definition": "Kumi (@aethlon/kumi-ui) is an MIT-licensed, matte and borderless React 19 component library by Aethlon, built on Base UI primitives and distributed through a shadcn-compatible registry at https://kumi.aethlon.xyz/r/{name}.json. It combines design tokens with dark and light themes, accessible interactive components, live demos and documentation at https://kumi.aethlon.xyz, and the catalog currently lists 1298 components.",
+  "definition": "Kumi (@aethlon/kumi-ui) is an MIT-licensed, matte and borderless React 19 component library by Aethlon, built on Base UI primitives and distributed through a shadcn-compatible registry at https://kumi.aethlon.xyz/r/{name}.json. It combines design tokens with dark and light themes, accessible interactive components, live demos and documentation at https://kumi.aethlon.xyz, and the catalog currently lists 1308 components.",
   "entryPoints": {
     "home": "https://kumi.aethlon.xyz/",
     "docs": "https://kumi.aethlon.xyz/docs",
@@ -26,7 +26,7 @@
   "llmsFull": "https://kumi.aethlon.xyz/llms-full.txt",
   "registryBase": "https://kumi.aethlon.xyz/r/{name}.json",
   "install": "npx shadcn@latest add @kumi/<name>",
-  "total": 1298,
+  "total": 1308,
   "components": [
     {
       "name": "ab-test-card",
@@ -3341,6 +3341,33 @@
       "docs": "https://kumi.aethlon.xyz/components/autosave-status",
       "guide": "https://kumi.aethlon.xyz/m/autosave-status.md",
       "example": "https://kumi.aethlon.xyz/components/autosave-status",
+      "capabilities": {
+        "ssr": true,
+        "darkMode": true,
+        "keyboardNavigation": true,
+        "responsive": true,
+        "reducedMotion": true
+      }
+    },
+    {
+      "name": "availability-grid",
+      "title": "Availability Grid",
+      "description": "Single-service availability card with a headline uptime percentage, failed-check caption, and one thin segment per health check.",
+      "category": "Developer",
+      "variants": [],
+      "status": "stable",
+      "tags": [
+        "developer",
+        "kumi",
+        "base-ui"
+      ],
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registry": "https://kumi.aethlon.xyz/r/availability-grid.json",
+      "docs": "https://kumi.aethlon.xyz/components/availability-grid",
+      "guide": "https://kumi.aethlon.xyz/m/availability-grid.md",
+      "example": "https://kumi.aethlon.xyz/components/availability-grid",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -8858,6 +8885,33 @@
       }
     },
     {
+      "name": "dashboard-skeleton",
+      "title": "Dashboard Skeleton",
+      "description": "Mobile-compatible loading skeleton for dashboards: sidebar rail, header, KPI stat cards and chart cards with shimmer blocks.",
+      "category": "Core",
+      "variants": [],
+      "status": "stable",
+      "tags": [
+        "core",
+        "kumi",
+        "base-ui"
+      ],
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registry": "https://kumi.aethlon.xyz/r/dashboard-skeleton.json",
+      "docs": "https://kumi.aethlon.xyz/components/dashboard-skeleton",
+      "guide": "https://kumi.aethlon.xyz/m/dashboard-skeleton.md",
+      "example": "https://kumi.aethlon.xyz/components/dashboard-skeleton",
+      "capabilities": {
+        "ssr": true,
+        "darkMode": true,
+        "keyboardNavigation": true,
+        "responsive": true,
+        "reducedMotion": true
+      }
+    },
+    {
       "name": "data-grid",
       "title": "Data Grid",
       "description": "Spreadsheet-style grid with click-to-edit cells and optional row selection.",
@@ -11333,6 +11387,33 @@
       "docs": "https://kumi.aethlon.xyz/components/error-message",
       "guide": "https://kumi.aethlon.xyz/m/error-message.md",
       "example": "https://kumi.aethlon.xyz/components/error-message",
+      "capabilities": {
+        "ssr": true,
+        "darkMode": true,
+        "keyboardNavigation": true,
+        "responsive": true,
+        "reducedMotion": true
+      }
+    },
+    {
+      "name": "error-rate",
+      "title": "Error Rate",
+      "description": "Sparse error-rate metric card with rose breach spikes, a dashed threshold line and a scrubbable tooltip.",
+      "category": "Developer",
+      "variants": [],
+      "status": "stable",
+      "tags": [
+        "developer",
+        "kumi",
+        "base-ui"
+      ],
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registry": "https://kumi.aethlon.xyz/r/error-rate.json",
+      "docs": "https://kumi.aethlon.xyz/components/error-rate",
+      "guide": "https://kumi.aethlon.xyz/m/error-rate.md",
+      "example": "https://kumi.aethlon.xyz/components/error-rate",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -16661,6 +16742,33 @@
       }
     },
     {
+      "name": "latency-slo",
+      "title": "Latency SLO",
+      "description": "Latency metric card with stepped p95/p50 series over periods, a dashed SLO threshold line, and rose breach segments above the SLO.",
+      "category": "Developer",
+      "variants": [],
+      "status": "stable",
+      "tags": [
+        "developer",
+        "kumi",
+        "base-ui"
+      ],
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registry": "https://kumi.aethlon.xyz/r/latency-slo.json",
+      "docs": "https://kumi.aethlon.xyz/components/latency-slo",
+      "guide": "https://kumi.aethlon.xyz/m/latency-slo.md",
+      "example": "https://kumi.aethlon.xyz/components/latency-slo",
+      "capabilities": {
+        "ssr": true,
+        "darkMode": true,
+        "keyboardNavigation": true,
+        "responsive": true,
+        "reducedMotion": true
+      }
+    },
+    {
       "name": "latency-strip",
       "title": "Latency Strip",
       "description": "Per-request latency dots over time with p50/p95 percentile markers and threshold tones.",
@@ -16706,6 +16814,33 @@
       "docs": "https://kumi.aethlon.xyz/components/lattice-loader",
       "guide": "https://kumi.aethlon.xyz/m/lattice-loader.md",
       "example": "https://kumi.aethlon.xyz/components/lattice-loader",
+      "capabilities": {
+        "ssr": true,
+        "darkMode": true,
+        "keyboardNavigation": true,
+        "responsive": true,
+        "reducedMotion": true
+      }
+    },
+    {
+      "name": "launch-plan",
+      "title": "Launch Plan",
+      "description": "Grouped launch-plan table: teams, owners with avatars, status pills, priorities, sparkline progress, due dates and Open actions — with search and team filtering.",
+      "category": "Agents",
+      "variants": [],
+      "status": "stable",
+      "tags": [
+        "agents",
+        "kumi",
+        "base-ui"
+      ],
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registry": "https://kumi.aethlon.xyz/r/launch-plan.json",
+      "docs": "https://kumi.aethlon.xyz/components/launch-plan",
+      "guide": "https://kumi.aethlon.xyz/m/launch-plan.md",
+      "example": "https://kumi.aethlon.xyz/components/launch-plan",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -21116,6 +21251,33 @@
       }
     },
     {
+      "name": "parallel-run",
+      "title": "Parallel Run",
+      "description": "Parallel agent run card: forked task branches on a violet elbow rail, blur-to-sharp sub-steps, green per-task results, a streamed cited answer and ticking time/sources/tokens stats.",
+      "category": "Agents",
+      "variants": [],
+      "status": "stable",
+      "tags": [
+        "agents",
+        "kumi",
+        "base-ui"
+      ],
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registry": "https://kumi.aethlon.xyz/r/parallel-run.json",
+      "docs": "https://kumi.aethlon.xyz/components/parallel-run",
+      "guide": "https://kumi.aethlon.xyz/m/parallel-run.md",
+      "example": "https://kumi.aethlon.xyz/components/parallel-run",
+      "capabilities": {
+        "ssr": true,
+        "darkMode": true,
+        "keyboardNavigation": true,
+        "responsive": true,
+        "reducedMotion": true
+      }
+    },
+    {
       "name": "parameter-input",
       "title": "Parameter Input",
       "description": "Named typed parameter fields (string, number, boolean, select) backed by one value record.",
@@ -22871,6 +23033,33 @@
       }
     },
     {
+      "name": "provider-icons",
+      "title": "Provider Icons",
+      "description": "Searchable gallery of 40 AI provider logo marks from @kumi/icons — click any tile to copy its import.",
+      "category": "Core",
+      "variants": [],
+      "status": "stable",
+      "tags": [
+        "core",
+        "kumi",
+        "base-ui"
+      ],
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registry": "https://kumi.aethlon.xyz/r/provider-icons.json",
+      "docs": "https://kumi.aethlon.xyz/components/provider-icons",
+      "guide": "https://kumi.aethlon.xyz/m/provider-icons.md",
+      "example": "https://kumi.aethlon.xyz/components/provider-icons",
+      "capabilities": {
+        "ssr": true,
+        "darkMode": true,
+        "keyboardNavigation": true,
+        "responsive": true,
+        "reducedMotion": true
+      }
+    },
+    {
       "name": "pulse-card",
       "title": "Pulse Card",
       "description": "Status metric with a breathing pulse dot and printed status word.",
@@ -24482,6 +24671,33 @@
       "docs": "https://kumi.aethlon.xyz/components/request-inspector",
       "guide": "https://kumi.aethlon.xyz/m/request-inspector.md",
       "example": "https://kumi.aethlon.xyz/components/request-inspector",
+      "capabilities": {
+        "ssr": true,
+        "darkMode": true,
+        "keyboardNavigation": true,
+        "responsive": true,
+        "reducedMotion": true
+      }
+    },
+    {
+      "name": "request-rate",
+      "title": "Request Rate",
+      "description": "Light metric card with a headline rate, delta caption and a dense bar histogram with crosshair tooltip.",
+      "category": "Data display",
+      "variants": [],
+      "status": "stable",
+      "tags": [
+        "data-display",
+        "kumi",
+        "base-ui"
+      ],
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registry": "https://kumi.aethlon.xyz/r/request-rate.json",
+      "docs": "https://kumi.aethlon.xyz/components/request-rate",
+      "guide": "https://kumi.aethlon.xyz/m/request-rate.md",
+      "example": "https://kumi.aethlon.xyz/components/request-rate",
       "capabilities": {
         "ssr": true,
         "darkMode": true,
@@ -31187,6 +31403,33 @@
       }
     },
     {
+      "name": "thinking-selector",
+      "title": "Thinking Selector",
+      "description": "Multi-provider model selector with provider logo marks, search, hover capability cards, and a springy thinking-effort control with an animated depth meter.",
+      "category": "Agents",
+      "variants": [],
+      "status": "stable",
+      "tags": [
+        "agents",
+        "kumi",
+        "base-ui"
+      ],
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registry": "https://kumi.aethlon.xyz/r/thinking-selector.json",
+      "docs": "https://kumi.aethlon.xyz/components/thinking-selector",
+      "guide": "https://kumi.aethlon.xyz/m/thinking-selector.md",
+      "example": "https://kumi.aethlon.xyz/components/thinking-selector",
+      "capabilities": {
+        "ssr": true,
+        "darkMode": true,
+        "keyboardNavigation": true,
+        "responsive": true,
+        "reducedMotion": true
+      }
+    },
+    {
       "name": "thinking-state",
       "title": "Thinking state",
       "description": "Collapsible reasoning trace with elapsed clock and sources.",
@@ -34850,6 +35093,33 @@
       "docs": "https://kumi.aethlon.xyz/components/worker-panel",
       "guide": "https://kumi.aethlon.xyz/m/worker-panel.md",
       "example": "https://kumi.aethlon.xyz/components/worker-panel",
+      "capabilities": {
+        "ssr": true,
+        "darkMode": true,
+        "keyboardNavigation": true,
+        "responsive": true,
+        "reducedMotion": true
+      }
+    },
+    {
+      "name": "worker-pool",
+      "title": "Worker Pool",
+      "description": "Light metric card for busy workers over time: a stepped area chart with a dashed pool ceiling, rose plateau runs where the pool was full, and a derived full-periods caption.",
+      "category": "Agents",
+      "variants": [],
+      "status": "stable",
+      "tags": [
+        "agents",
+        "kumi",
+        "base-ui"
+      ],
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registry": "https://kumi.aethlon.xyz/r/worker-pool.json",
+      "docs": "https://kumi.aethlon.xyz/components/worker-pool",
+      "guide": "https://kumi.aethlon.xyz/m/worker-pool.md",
+      "example": "https://kumi.aethlon.xyz/components/worker-pool",
       "capabilities": {
         "ssr": true,
         "darkMode": true,

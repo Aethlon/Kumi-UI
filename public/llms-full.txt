@@ -6,11 +6,11 @@ Site: https://kumi.aethlon.xyz
 Catalog JSON: https://kumi.aethlon.xyz/api/components.json
 Registry: https://kumi.aethlon.xyz/r/{name}.json
 Install: npx shadcn@latest add @kumi/<name>
-Total: 1298 components
+Total: 1308 components
 
 ## What is Kumi
 
-Kumi (@aethlon/kumi-ui) is an MIT-licensed, matte and borderless React 19 component library by Aethlon, built on Base UI primitives and distributed through a shadcn-compatible registry at https://kumi.aethlon.xyz/r/{name}.json. It combines design tokens with dark and light themes, accessible interactive components, live demos and documentation at https://kumi.aethlon.xyz, and the catalog currently lists 1298 components.
+Kumi (@aethlon/kumi-ui) is an MIT-licensed, matte and borderless React 19 component library by Aethlon, built on Base UI primitives and distributed through a shadcn-compatible registry at https://kumi.aethlon.xyz/r/{name}.json. It combines design tokens with dark and light themes, accessible interactive components, live demos and documentation at https://kumi.aethlon.xyz, and the catalog currently lists 1308 components.
 
 ## Entry points
 
@@ -1104,6 +1104,16 @@ Presentational autosave indicator with last-save timestamp, cadence readout, and
 Install: npx shadcn@latest add @kumi/autosave-status
 Source: https://kumi.aethlon.xyz/r/autosave-status.json
 Docs: https://kumi.aethlon.xyz/m/autosave-status.md
+
+## Developer
+
+### Availability Grid (`availability-grid`)
+
+Single-service availability card with a headline uptime percentage, failed-check caption, and one thin segment per health check.
+
+Install: npx shadcn@latest add @kumi/availability-grid
+Source: https://kumi.aethlon.xyz/r/availability-grid.json
+Docs: https://kumi.aethlon.xyz/m/availability-grid.md
 
 ## Data display
 
@@ -3031,6 +3041,14 @@ Install: npx shadcn@latest add @kumi/dashboard-shell
 Source: https://kumi.aethlon.xyz/r/dashboard-shell.json
 Docs: https://kumi.aethlon.xyz/m/dashboard-shell.md
 
+### Dashboard Skeleton (`dashboard-skeleton`)
+
+Mobile-compatible loading skeleton for dashboards: sidebar rail, header, KPI stat cards and chart cards with shimmer blocks.
+
+Install: npx shadcn@latest add @kumi/dashboard-skeleton
+Source: https://kumi.aethlon.xyz/r/dashboard-skeleton.json
+Docs: https://kumi.aethlon.xyz/m/dashboard-skeleton.md
+
 ## Data display
 
 ### Data Grid (`data-grid`)
@@ -3890,6 +3908,16 @@ Failed message bubble with an optional retry action.
 Install: npx shadcn@latest add @kumi/error-message
 Source: https://kumi.aethlon.xyz/r/error-message.json
 Docs: https://kumi.aethlon.xyz/m/error-message.md
+
+## Developer
+
+### Error Rate (`error-rate`)
+
+Sparse error-rate metric card with rose breach spikes, a dashed threshold line and a scrubbable tooltip.
+
+Install: npx shadcn@latest add @kumi/error-rate
+Source: https://kumi.aethlon.xyz/r/error-rate.json
+Docs: https://kumi.aethlon.xyz/m/error-rate.md
 
 ## Data display
 
@@ -5727,6 +5755,14 @@ Docs: https://kumi.aethlon.xyz/m/latency-range.md
 
 ## Developer
 
+### Latency SLO (`latency-slo`)
+
+Latency metric card with stepped p95/p50 series over periods, a dashed SLO threshold line, and rose breach segments above the SLO.
+
+Install: npx shadcn@latest add @kumi/latency-slo
+Source: https://kumi.aethlon.xyz/r/latency-slo.json
+Docs: https://kumi.aethlon.xyz/m/latency-slo.md
+
 ### Latency Strip (`latency-strip`)
 
 Per-request latency dots over time with p50/p95 percentile markers and threshold tones.
@@ -5744,6 +5780,18 @@ Programmable 3x3, 4x4, and 5x5 matrix dot loader with 7 wave presets and semanti
 Install: npx shadcn@latest add @kumi/lattice-loader
 Source: https://kumi.aethlon.xyz/r/lattice-loader.json
 Docs: https://kumi.aethlon.xyz/m/lattice-loader.md
+
+## Agents
+
+### Launch Plan (`launch-plan`)
+
+Grouped launch-plan table: teams, owners with avatars, status pills, priorities, sparkline progress, due dates and Open actions — with search and team filtering.
+
+Install: npx shadcn@latest add @kumi/launch-plan
+Source: https://kumi.aethlon.xyz/r/launch-plan.json
+Docs: https://kumi.aethlon.xyz/m/launch-plan.md
+
+## Core
 
 ### Layout (`layout`)
 
@@ -7259,6 +7307,16 @@ Install: npx shadcn@latest add @kumi/parallel-attempts
 Source: https://kumi.aethlon.xyz/r/parallel-attempts.json
 Docs: https://kumi.aethlon.xyz/m/parallel-attempts.md
 
+## Agents
+
+### Parallel Run (`parallel-run`)
+
+Parallel agent run card: forked task branches on a violet elbow rail, blur-to-sharp sub-steps, green per-task results, a streamed cited answer and ticking time/sources/tokens stats.
+
+Install: npx shadcn@latest add @kumi/parallel-run
+Source: https://kumi.aethlon.xyz/r/parallel-run.json
+Docs: https://kumi.aethlon.xyz/m/parallel-run.md
+
 ## Composer
 
 ### Parameter Input (`parameter-input`)
@@ -7881,6 +7939,14 @@ Install: npx shadcn@latest add @kumi/prose
 Source: https://kumi.aethlon.xyz/r/prose.json
 Docs: https://kumi.aethlon.xyz/m/prose.md
 
+### Provider Icons (`provider-icons`)
+
+Searchable gallery of 40 AI provider logo marks from @kumi/icons — click any tile to copy its import.
+
+Install: npx shadcn@latest add @kumi/provider-icons
+Source: https://kumi.aethlon.xyz/r/provider-icons.json
+Docs: https://kumi.aethlon.xyz/m/provider-icons.md
+
 ## Data display
 
 ### Pulse Card (`pulse-card`)
@@ -8436,6 +8502,16 @@ HTTP request and response detail with headers and bodies in tabs.
 Install: npx shadcn@latest add @kumi/request-inspector
 Source: https://kumi.aethlon.xyz/r/request-inspector.json
 Docs: https://kumi.aethlon.xyz/m/request-inspector.md
+
+## Data display
+
+### Request Rate (`request-rate`)
+
+Light metric card with a headline rate, delta caption and a dense bar histogram with crosshair tooltip.
+
+Install: npx shadcn@latest add @kumi/request-rate
+Source: https://kumi.aethlon.xyz/r/request-rate.json
+Docs: https://kumi.aethlon.xyz/m/request-rate.md
 
 ## Forms
 
@@ -10747,6 +10823,16 @@ Install: npx shadcn@latest add @kumi/thinking-loader
 Source: https://kumi.aethlon.xyz/r/thinking-loader.json
 Docs: https://kumi.aethlon.xyz/m/thinking-loader.md
 
+## Agents
+
+### Thinking Selector (`thinking-selector`)
+
+Multi-provider model selector with provider logo marks, search, hover capability cards, and a springy thinking-effort control with an animated depth meter.
+
+Install: npx shadcn@latest add @kumi/thinking-selector
+Source: https://kumi.aethlon.xyz/r/thinking-selector.json
+Docs: https://kumi.aethlon.xyz/m/thinking-selector.md
+
 ## Conversation
 
 ### Thinking state (`thinking-state`)
@@ -12032,6 +12118,14 @@ Worker detail panel with current task, progress, telemetry metrics and pause con
 Install: npx shadcn@latest add @kumi/worker-panel
 Source: https://kumi.aethlon.xyz/r/worker-panel.json
 Docs: https://kumi.aethlon.xyz/m/worker-panel.md
+
+### Worker Pool (`worker-pool`)
+
+Light metric card for busy workers over time: a stepped area chart with a dashed pool ceiling, rose plateau runs where the pool was full, and a derived full-periods caption.
+
+Install: npx shadcn@latest add @kumi/worker-pool
+Source: https://kumi.aethlon.xyz/r/worker-pool.json
+Docs: https://kumi.aethlon.xyz/m/worker-pool.md
 
 ### Worker row (`worker-row`)
 

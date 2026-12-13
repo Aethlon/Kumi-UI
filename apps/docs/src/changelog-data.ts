@@ -22,6 +22,21 @@ export const CHANGELOG_RELEASES: ChangelogRelease[] = [
     "date": "2026-12-13",
     "subject": "Unreleased changes in working tree",
     "author": "Jenithpaul",
+    "added": [],
+    "changed": [],
+    "notes": [
+      "Docs app: 1 file"
+    ],
+    "contributors": [
+      "Jenithpaul"
+    ]
+  },
+  {
+    "id": "b4986cb",
+    "label": "2026-12-13 · b4986cb",
+    "date": "2026-12-13",
+    "subject": "feat: landing redesign, telemetry batch, bump v0.2.1",
+    "author": "Jenithpaul",
     "added": [
       "availability-grid",
       "dashboard-skeleton",

@@ -281,6 +281,8 @@
   - Registry dependencies: icons, motion, utils
 - [Autosave Status](https://kumi.aethlon.xyz/r/autosave-status.json): Presentational autosave indicator with last-save timestamp, cadence readout, and error/offline retry. — install: npx shadcn@latest add @kumi/autosave-status
   - Registry dependencies: button, icons, spinner, utils
+- [Availability Grid](https://kumi.aethlon.xyz/r/availability-grid.json): Single-service availability card with a headline uptime percentage, failed-check caption, and one thin segment per health check. — install: npx shadcn@latest add @kumi/availability-grid
+  - Registry dependencies: utils
 - [Availability Strip](https://kumi.aethlon.xyz/r/availability-strip.json): Availability-per-day strip with derived status, average and lowest readout, and legend. — install: npx shadcn@latest add @kumi/availability-strip
   - Registry dependencies: icons, utils
 - [Avatar](https://kumi.aethlon.xyz/r/avatar.json): Identity marker with fallback initials, groups and status. — install: npx shadcn@latest add @kumi/avatar
@@ -726,6 +728,8 @@
   - Registry dependencies: button, icons, utils
 - [Dashboard Shell](https://kumi.aethlon.xyz/r/dashboard-shell.json): Dashboard shell with a collapsible navigation rail, header, and main column. — install: npx shadcn@latest add @kumi/dashboard-shell
   - Registry dependencies: icons, sidebar-layout, utils
+- [Dashboard Skeleton](https://kumi.aethlon.xyz/r/dashboard-skeleton.json): Mobile-compatible loading skeleton for dashboards: sidebar rail, header, KPI stat cards and chart cards with shimmer blocks. — install: npx shadcn@latest add @kumi/dashboard-skeleton
+  - Registry dependencies: skeleton, utils
 - [Data Grid](https://kumi.aethlon.xyz/r/data-grid.json): Spreadsheet-style grid with click-to-edit cells and optional row selection. — install: npx shadcn@latest add @kumi/data-grid
   - Registry dependencies: checkbox, input, table, utils
 - [Data table](https://kumi.aethlon.xyz/r/data-table.json): Table with search filter, column sorting and pagination. — install: npx shadcn@latest add @kumi/data-table
@@ -919,6 +923,8 @@
   - Registry dependencies: empty, icons, utils
 - [Error Message](https://kumi.aethlon.xyz/r/error-message.json): Failed message bubble with an optional retry action. — install: npx shadcn@latest add @kumi/error-message
   - Registry dependencies: bubble, button, icons, message, utils
+- [Error Rate](https://kumi.aethlon.xyz/r/error-rate.json): Sparse error-rate metric card with rose breach spikes, a dashed threshold line and a scrubbable tooltip. — install: npx shadcn@latest add @kumi/error-rate
+  - Registry dependencies: utils
 - [Error Rate Bar](https://kumi.aethlon.xyz/r/error-rate-bar.json): Error-rate bar against an SLO threshold, where lower is better, with error and request counts. — install: npx shadcn@latest add @kumi/error-rate-bar
   - Dependencies: @base-ui/react, class-variance-authority
   - Registry dependencies: icons, progress, utils
@@ -1337,10 +1343,14 @@
   - Registry dependencies: utils
 - [Latency range](https://kumi.aethlon.xyz/r/latency-range.json): Hourly p50-p95 range whisker chart against SLO target. — install: npx shadcn@latest add @kumi/latency-range
   - Registry dependencies: agent-ui, icons, utils
+- [Latency SLO](https://kumi.aethlon.xyz/r/latency-slo.json): Latency metric card with stepped p95/p50 series over periods, a dashed SLO threshold line, and rose breach segments above the SLO. — install: npx shadcn@latest add @kumi/latency-slo
+  - Registry dependencies: utils
 - [Latency Strip](https://kumi.aethlon.xyz/r/latency-strip.json): Per-request latency dots over time with p50/p95 percentile markers and threshold tones. — install: npx shadcn@latest add @kumi/latency-strip
   - Registry dependencies: utils
 - [Lattice loader](https://kumi.aethlon.xyz/r/lattice-loader.json): Programmable 3x3, 4x4, and 5x5 matrix dot loader with 7 geometric animation presets, shapes, speeds, and color tones. — install: npx shadcn@latest add @kumi/lattice-loader
   - Registry dependencies: utils
+- [Launch Plan](https://kumi.aethlon.xyz/r/launch-plan.json): Grouped launch-plan table: teams, owners with avatars, status pills, priorities, sparkline progress, due dates and Open actions — with search and team filtering. — install: npx shadcn@latest add @kumi/launch-plan
+  - Registry dependencies: button, icons, input, utils
 - [Layout](https://kumi.aethlon.xyz/r/layout.json): Root layout primitive with header, sidebar, aside, main and footer region slots. — install: npx shadcn@latest add @kumi/layout
   - Registry dependencies: utils
 - [Layout body](https://kumi.aethlon.xyz/r/layout-body.json): Page main landmark region between header and footer, with density padding and optional vertical scrolling. — install: npx shadcn@latest add @kumi/layout-body
@@ -1691,6 +1701,8 @@
   - Registry dependencies: utils
 - [Parallel attempts](https://kumi.aethlon.xyz/r/parallel-attempts.json): Live race across candidate models with scores and selection. — install: npx shadcn@latest add @kumi/parallel-attempts
   - Registry dependencies: agent-ui, badge, button, icons, utils
+- [Parallel Run](https://kumi.aethlon.xyz/r/parallel-run.json): Parallel agent run card: forked task branches on a violet elbow rail, blur-to-sharp sub-steps, green per-task results, a streamed cited answer and ticking time/sources/tokens stats. — install: npx shadcn@latest add @kumi/parallel-run
+  - Registry dependencies: button, icons, utils
 - [Parameter Input](https://kumi.aethlon.xyz/r/parameter-input.json): Named typed parameter fields (string, number, boolean, select) backed by one value record. — install: npx shadcn@latest add @kumi/parameter-input
   - Registry dependencies: button, icons, input, utils
 - [Parent Run Link](https://kumi.aethlon.xyz/r/parent-run-link.json): Link row back to the parent run that spawned the current subagent. — install: npx shadcn@latest add @kumi/parent-run-link
@@ -1832,6 +1844,8 @@
   - Registry dependencies: badge, button, icons, input, utils
 - [Prose](https://kumi.aethlon.xyz/r/prose.json): Token typography scope for headings, lists, code, quotes and rules in markdown-ish content. — install: npx shadcn@latest add @kumi/prose
   - Registry dependencies: utils
+- [Provider Icons](https://kumi.aethlon.xyz/r/provider-icons.json): Searchable gallery of 40 AI provider logo marks from @kumi/icons — click any tile to copy its import. — install: npx shadcn@latest add @kumi/provider-icons
+  - Registry dependencies: icons, input, utils
 - [Pulse Card](https://kumi.aethlon.xyz/r/pulse-card.json): Status metric with a breathing pulse dot and printed status word. — install: npx shadcn@latest add @kumi/pulse-card
   - Registry dependencies: icons, utils
 - [Pulse Graph](https://kumi.aethlon.xyz/r/pulse-graph.json): ECG-style pulse graph with BPM readout, traveling signal animation and a run/pause toggle; static under reduced motion. — install: npx shadcn@latest add @kumi/pulse-graph
@@ -1958,6 +1972,8 @@
   - Registry dependencies: button, icons, utils
 - [Request inspector](https://kumi.aethlon.xyz/r/request-inspector.json): HTTP request and response detail with headers and bodies in tabs. — install: npx shadcn@latest add @kumi/request-inspector
   - Registry dependencies: table, tabs, utils
+- [Request Rate](https://kumi.aethlon.xyz/r/request-rate.json): Light metric card with a headline rate, delta caption and a dense bar histogram with crosshair tooltip. — install: npx shadcn@latest add @kumi/request-rate
+  - Registry dependencies: icons, utils
 - [Required Mark](https://kumi.aethlon.xyz/r/required-mark.json): Asterisk marking a required field with screen-reader text. — install: npx shadcn@latest add @kumi/required-mark
   - Registry dependencies: utils
 - [Rerank list](https://kumi.aethlon.xyz/r/rerank-list.json): Retrieval results reordered by a reranker, with similarity and relevance meters and a prompt cutoff. — install: npx shadcn@latest add @kumi/rerank-list
@@ -2049,7 +2065,6 @@
 - [Run Share](https://kumi.aethlon.xyz/r/run-share.json): Shareable run link with a copy button that flips to Copied feedback. — install: npx shadcn@latest add @kumi/run-share
   - Registry dependencies: agent-ui, badge, button, icons, input, utils
 - [Run Timeline](https://kumi.aethlon.xyz/r/run-timeline.json): Live agent-run timeline: ticking clock, dotted track with solidifying segments, floating step captions and an auto-scrolling steps list. — install: npx shadcn@latest add @kumi/run-timeline
-  - Dependencies: motion
   - Registry dependencies: button, icons, utils
 - [Run Trace](https://kumi.aethlon.xyz/r/run-trace.json): Mini span waterfall for one run with selectable rows and a detail readout. — install: npx shadcn@latest add @kumi/run-trace
   - Registry dependencies: agent-ui, icons, utils
@@ -2502,6 +2517,8 @@
 - [Thinking loader](https://kumi.aethlon.xyz/r/thinking-loader.json): Pill spinner with rotating phase labels, elapsed time and phase dots. — install: npx shadcn@latest add @kumi/thinking-loader
   - Dependencies: motion
   - Registry dependencies: motion, spinner, utils
+- [Thinking Selector](https://kumi.aethlon.xyz/r/thinking-selector.json): Multi-provider model selector with provider logo marks, search, hover capability cards, and a springy thinking-effort control with an animated depth meter. — install: npx shadcn@latest add @kumi/thinking-selector
+  - Registry dependencies: icons, input, utils
 - [Thinking state](https://kumi.aethlon.xyz/r/thinking-state.json): Collapsible reasoning trace with elapsed clock and sources. — install: npx shadcn@latest add @kumi/thinking-state
   - Registry dependencies: agent-ui, icons, spinner, utils
 - [Thread Divider](https://kumi.aethlon.xyz/r/thread-divider.json): Hairline divider summarising a thread: reply count, participant stack, last-active readout and an open action. — install: npx shadcn@latest add @kumi/thread-divider
@@ -2815,6 +2832,8 @@
   - Registry dependencies: utils
 - [Worker panel](https://kumi.aethlon.xyz/r/worker-panel.json): Worker detail panel with current task, progress, telemetry metrics and pause controls. — install: npx shadcn@latest add @kumi/worker-panel
   - Registry dependencies: agent-ui, badge, button, icons, progress, utils, worker-status
+- [Worker Pool](https://kumi.aethlon.xyz/r/worker-pool.json): Light metric card for busy workers over time: a stepped area chart with a dashed pool ceiling, rose plateau runs where the pool was full, and a derived full-periods caption. — install: npx shadcn@latest add @kumi/worker-pool
+  - Registry dependencies: utils
 - [Worker row](https://kumi.aethlon.xyz/r/worker-row.json): Dense worker row with agent mark, current task, progress hairline and status label. — install: npx shadcn@latest add @kumi/worker-row
   - Registry dependencies: agent-ui, utils, worker-status
 - [Worker status](https://kumi.aethlon.xyz/r/worker-status.json): Status pill or dot-plus-label for a worker or run, with running, waiting, queued, done and failed states. — install: npx shadcn@latest add @kumi/worker-status

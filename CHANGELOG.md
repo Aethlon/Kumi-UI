@@ -16,6 +16,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### 2026-12-13 · unreleased — Unreleased changes in working tree
 
 - Contributors: Jenithpaul
+- Added 0 components · changed 0
+- Docs app: 1 file
+
+### 2026-12-13 · b4986cb — feat: landing redesign, telemetry batch, bump v0.2.1
+
+- Contributors: Jenithpaul
 - Added 10 components · changed 1
 - Build & repo configuration: 1 file
 - Design tokens: 1 file

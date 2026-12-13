@@ -223,6 +223,14 @@ function ComponentView({ entry, previous, next, installCommand, onNavigate }: Co
     }
   }
 
+  /* One entry per GitHub identity, keeping each person's latest alias:
+     the same contributor can appear under several git author names. */
+  const credits = COMPONENT_CREDITS[entry.slug] ?? []
+  const latestCredits = credits.filter(
+    (name, index) =>
+      !credits.slice(index + 1).some((other) => githubIdFor(other) === githubIdFor(name)),
+  )
+
   return (
     <article className="w-full pb-6">
       <header className="min-w-0">
@@ -232,20 +240,26 @@ function ComponentView({ entry, previous, next, installCommand, onNavigate }: Co
         <h1 className="mt-2 text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
           {entry.title}
         </h1>
-        {COMPONENT_CREDITS[entry.slug]?.length ? (
+        {latestCredits.length ? (
           <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1.5">
             <span className="font-dotmatrix text-[0.65rem] tracking-widest text-muted-foreground uppercase">
               Contributed by
             </span>
-            {COMPONENT_CREDITS[entry.slug].map((contributor) => (
-              <span key={contributor} className="inline-flex items-center gap-1.5">
-                <ContributorAvatar name={contributor} size={20} />
-                <span className="text-xs font-normal text-foreground">{contributor}</span>
-                <span className="font-dotmatrix text-[0.65rem] text-muted-foreground">
-                  @{githubIdFor(contributor)}
+            {latestCredits.map((contributor) => {
+              const githubId = githubIdFor(contributor)
+              const showName = contributor.trim().toLowerCase() !== githubId.toLowerCase()
+              return (
+                <span key={githubId} className="inline-flex items-center gap-1.5">
+                  <ContributorAvatar name={contributor} size={20} />
+                  {showName ? (
+                    <span className="text-xs font-normal text-foreground">{contributor}</span>
+                  ) : null}
+                  <span className="font-dotmatrix text-[0.65rem] text-muted-foreground">
+                    @{githubId}
+                  </span>
                 </span>
-              </span>
-            ))}
+              )
+            })}
             {COMPONENT_CREATED_AT[entry.slug] ? (
               <span className="font-dotmatrix text-[0.65rem] text-muted-foreground tabular-nums">
                 · created{" "}
